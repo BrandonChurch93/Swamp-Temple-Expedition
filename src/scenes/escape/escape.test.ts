@@ -292,12 +292,15 @@ describe('the escape, drawn', () => {
     expect(builtFaults(onDisk.parts, []).sort()).toEqual([unmade(rising.part), unmade(swamp.part)].sort());
     expect(builtFaults(onDisk.parts, [rising.part])).toEqual([unmade(swamp.part)]);
     expect(builtFaults(onDisk.parts, [swamp.part])).toEqual([unmade(rising.part)]);
-    const standInRow = onDisk.parts.find((row) => !builtStates.includes(row.state) && !row.madeOf.script && !handedIn.some((r) => r.part === row.id) && !builtAlone.includes(row.id))!;
+    // The row whose words a water's row is turned back to: with both waters built, the one row of the escape that reads a stand-in still is one a made file
+    // is handed in for, so it is no longer asked to have none.
+    const standInRow = onDisk.parts.find((row) => !builtStates.includes(row.state) && !row.madeOf.script && !builtAlone.includes(row.id))!;
+    expect(standInRow).toBeDefined();
     expect(builtFaults(onDisk.parts.map((row) => (row.id === swamp.part ? { ...row, state: standInRow.state, madeOf: { ...row.madeOf, by: standInRow.madeOf.by } } : row)))).not.toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
-    // The rising water's row is a built row now, so the broken copy that turned it to built is shown on a row that is a stand-in's still: turned to built
-    // with no made file, it is caught. And the rising water's row read as the stand-in it was, while the escape draws it as a built sheet, is caught.
-    expect(builtFaults(onDisk.parts.map((row) => (row.id === standInRow.id ? { ...row, state: builtStates[0] } : row)))).toEqual([unmade(standInRow.id)]);
+    // The rising water's row is a built row now, and no row of the escape is left that reads a stand-in with no made file: the broken copy that turned the
+    // rising row to built (a row that reads built with no made file) is the row withheld above, caught in those words. And the rising water's row read as
+    // the stand-in it was, while the escape draws it as a built sheet, is caught.
     expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.part ? { ...row, state: standInRow.state, madeOf: { ...row.madeOf, by: standInRow.madeOf.by } } : row)))).not.toEqual([]);
     const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && !builtStates.includes(row.state));
     expect(waits).toBeDefined();
