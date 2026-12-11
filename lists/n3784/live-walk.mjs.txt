@@ -162,6 +162,9 @@ try {
     } catch (e) { besideBroken = String(e?.message ?? e).slice(0, 200); }
   };
   let lastAt = s.walker.table.at; let lastSaid = t1; let stoppedBy = null;
+  const toolsOf = (q) => JSON.stringify(q.walker.table.tools ?? null);
+  const holds = (q) => `grip ${+q.walker.grip.main}${+q.walker.grip.other} tools ${toolsOf(q)}`;
+  let lastTools = toolsOf(s); let takenUp = 0; const UP_MOST = 2;
   const faultOf = () => {
     if (pageErrors.length) return `the first fault: a page error after tick ${pageErrors[0].afterTick}, in ${pageErrors[0].inState}: ${pageErrors[0].text}`;
     if (s.fault) return `the first fault: the page's state names a fault at tick ${s.tick}, in ${s.walker.table.at}: ${JSON.stringify(s.fault).slice(0, 300)}`;
@@ -176,6 +179,9 @@ try {
     if (stoppedBy || person.over) break;
     if (stamp() - t1 > WALL) { stoppedBy = `the wall seconds given (${WALL})`; break; }
     const parts = partsOf(person.looks(s));
+    // What his hands hold beside the take's, at each look in which he presses a button, and wherever his tools change place.
+    const presses = parts.flat().filter((c) => 'press' in c).map((c) => c.press);
+    if (presses.length) say(`   PRESS ${presses.join(',')} at tick ${s.tick} in ${s.walker.table.at}: his ${holds(s)}; the take k ${person.k} in ${person.take.walker.table.at}: ${holds(person.take)}`);
     looks += 1; if (parts.length > 1) splitLooks += 1;
     let [ranAll, refused] = [0, 0]; const setBacks = [];
     for (const part of parts) {
@@ -195,6 +201,13 @@ try {
     if (stoppedBy) break;
     if (outOfPage) continue;
     person.wentOn(s, ranAll, setBacks, refused);
+    if (toolsOf(s) !== lastTools) { lastTools = toolsOf(s); say(`   TOOLS at tick ${s.tick} in ${s.walker.table.at}: his ${holds(s)}; the take k ${person.k} in ${person.take.walker.table.at}: ${holds(person.take)}`); }
+    const up = person.run.takenUp ?? [];
+    if (up.length > takenUp) {
+      takenUp = up.length; const t = up[up.length - 1];
+      say(`   TAKEN UP AGAIN at tick ${t.tick}: he stood in ${t.inState}, the take in ${t.takeWasIn}; from the take's tick ${t.takeFrom} (time ${t.times} in that state); his ${holds(s)}; wall ${(stamp() - t1).toFixed(0)} s`);
+      if (t.times >= UP_MOST) { stoppedBy = `he stood behind the take in ${t.inState} ${t.times} times (tick ${t.tick}): the take in ${t.takeWasIn}`; break; }
+    }
     for (const b of setBacks) say(`   SET BACK at tick ${b.tick}: ${b.id} (cause ${b.cause}); he stands in ${s.walker.table.at}; wall ${(stamp() - t1).toFixed(0)} s`);
     if (s.walker.table.at !== lastAt) { say(`   tick ${s.tick}: ${s.walker.table.at}; wall ${(stamp() - t1).toFixed(0)} s; free ${freeMb()} MB; pictures ${pictures}, apart from node ${apart}`); lastAt = s.walker.table.at; lastSaid = stamp(); }
     else if (stamp() - lastSaid > 300) { say(`   tick ${s.tick}: still in ${lastAt}; feet ${s.walker.feet.map((v) => v.toFixed(2)).join(', ')}; wall ${(stamp() - t1).toFixed(0)} s; free ${freeMb()} MB; pictures ${pictures}, apart from node ${apart}`); lastSaid = stamp(); }

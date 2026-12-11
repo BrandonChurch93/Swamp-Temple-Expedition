@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/ids.test.ts (13 tests) 1093ms
+ ✓  others  src/walk/person-coarse.test.ts (5 tests) 275328ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  57435ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  76726ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  54236ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  11736ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  09:57:01
+   Duration  277.13s (transform 1.29s, setup 0ms, import 1.91s, tests 276.42s, environment 0ms)
+
+DONE rc 0

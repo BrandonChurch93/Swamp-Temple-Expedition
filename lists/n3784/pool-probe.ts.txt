@@ -1,0 +1,60 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { floorAt, makeState, makeWorld, stepState, stillInputs } from '../../../src/walk/state.ts';
+import { headingOf } from '../../../src/walk/geometry.ts';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+const SEED = 1936;
+
+// Scratch: the deep pool of the flooded room, as the walk's ground has it, and a walker sent into it.
+export function probe(root: string): string[] {
+  const out: string[] = [];
+  const world: any = makeWorld(readWalkSources(root), gatherSystems());
+  const turnTo = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
+  const walkTo = (state: any, target: readonly number[], options: { maxTicks?: number } = {}): any => {
+    let now = state;
+    for (let i = 0; i < (options.maxTicks ?? 6000); i++) {
+      const dx = target[0] - now.walker.feet[0];
+      const dz = target[2] - now.walker.feet[2];
+      const far = Math.hypot(dx, dz);
+      if (far <= 0.05) return now;
+      const stride = world.sources.config.walk.wadeSpeedMps * world.tickSeconds;
+      now = stepState(world, now, { ...stillInputs(world), turnDeg: turnTo(now.walker.rig.yawDeg, headingOf(dx, dz)), move: { forward: Math.min(1, far / stride), right: 0, run: false } }).state;
+    }
+    return now;
+  };
+  const g: any = world.ground;
+  const layout = JSON.parse(readFileSync(resolve(root, 'world/layout.json'), 'utf8'));
+  const area = layout.areas.find((a: any) => a.pool && a.walk_keep_out);
+  out.push(`AREA ${area.id} ${area.unit ?? ''} floor_y ${area.floor_y}`);
+  const n = 41;
+  let all = 0; let ledge = 0; const ids = new Map<string, number>();
+  for (const part of area.pool.parts) {
+    let [pAll, pLedge] = [0, 0];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const x = part.min[0] + ((part.max[0] - part.min[0]) * i) / (n - 1);
+      const z = part.min[2] + ((part.max[2] - part.min[2]) * j) / (n - 1);
+      const y = floorAt(g, x, z);
+      pAll++;
+      if (y !== null && Math.abs(y - -2.2) < 1e-6) {
+        pLedge++;
+        for (const f of g.floors) if (f.shape.kind === 'box' && Math.abs(f.shape.centre[1] + f.shape.size[1] / 2 - -2.2) < 1e-6 && Math.abs(x - f.shape.centre[0]) <= f.shape.size[0] / 2 + 1e-9 && Math.abs(z - f.shape.centre[2]) <= f.shape.size[2] / 2 + 1e-9 && f.shape.turnYDeg === 0) ids.set(f.id, (ids.get(f.id) ?? 0) + 1);
+      }
+    }
+    out.push(`PART x ${part.min[0]}..${part.max[0]} z ${part.min[2]}..${part.max[2]}: floorAt at ledge height under ${pLedge} of ${pAll} points`);
+    all += pAll; ledge += pLedge;
+  }
+  out.push(`ALL ${ledge} of ${all}; the floors at ledge height there: ${[...ids].map(([id, c]) => `${id} (${c})`).join('; ')}`);
+  for (const f of g.floors) if (ids.has(f.id)) out.push(`FLOOR ${f.id} ${JSON.stringify(f.shape)}${f.fall ? ' fall' : ''}`);
+  for (const s of g.solids) if (/pool/i.test(s.id)) out.push(`SOLID ${s.id} x ${(s.shape.centre[0] - s.shape.size[0] / 2).toFixed(2)}..${(s.shape.centre[0] + s.shape.size[0] / 2).toFixed(2)} y ${(s.shape.centre[1] - s.shape.size[1] / 2).toFixed(2)}..${(s.shape.centre[1] + s.shape.size[1] / 2).toFixed(2)} z ${(s.shape.centre[2] - s.shape.size[2] / 2).toFixed(2)}..${(s.shape.centre[2] + s.shape.size[2] / 2).toFixed(2)}`);
+  const start = makeState(world, SEED, 'flooded');
+  const f = (v: readonly number[]) => v.map((q) => q.toFixed(2)).join(',');
+  out.push(`START ${start.walker.table.at} feet ${f(start.walker.feet)}`);
+  const mid = [(area.pool.parts[0].min[0] + area.pool.parts[0].max[0]) / 2, 0, (area.pool.parts[0].min[2] + area.pool.parts[0].max[2]) / 2];
+  const a = walkTo(start, mid, { maxTicks: 3000 });
+  out.push(`TOWARD the middle of the main part ${f(mid)}: feet ${f(a.walker.feet)} in ${a.walker.table.at}`);
+  const far = [(area.pool.parts[1].min[0] + area.pool.parts[1].max[0]) / 2, 0, (area.pool.parts[1].min[2] + area.pool.parts[1].max[2]) / 2];
+  const b = walkTo(walkTo(walkTo(start, [1.1, 0, -33.0], { maxTicks: 3000 }), [1.1, 0, far[2]], { maxTicks: 3000 }), far, { maxTicks: 3000 });
+  out.push(`ALONG the right ledge, then toward the middle of the far part ${f(far)}: feet ${f(b.walker.feet)} in ${b.walker.table.at}`);
+  return out;
+}

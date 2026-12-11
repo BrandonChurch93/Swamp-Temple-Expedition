@@ -27,10 +27,26 @@ export function probe(root: string, every: string, idle = '30', late = '0', wher
     if (where === 'jitter') { if (when !== 'before') return; let n = 0; while (waits.length && waits[0].due <= look) { const w = waits.shift()!; if (n === 0) device.wheel(w.sign); else joined++; n++; } return; }
     if (where === when || (where === 'mixed' && (look % 2 === 0) === (when === 'before'))) while (waits.length && waits[0].due <= look) device.wheel(waits.shift()!.sign);
   };
+  // The live page as the run of Dec 11 showed it (env ROUGH = "<one look in so many heard a look late>,<one look in so
+  // many runs other than N ticks>,<seed>"): what he does in such a look is heard after its ticks, before his next
+  // look's; such a look runs 1 to 24 ticks.
+  const ROUGH = (process.env.ROUGH ?? '').split(',').map(Number);
+  let seedNow = (ROUGH[2] ?? 1) >>> 0;
+  const rnd = () => { seedNow = (seedNow + 0x6d2b79f5) >>> 0; let t = seedNow; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let carried: any[] = []; let [heardLate, otherTicks] = [0, 0];
+  const offRoute = new Set<string>();
+  const DBG = (process.env.DBG ?? '').split(',').map(Number); let dbgLast = '';
   while (!person.over) {
-    const calls = person.looks(mine);
+    let calls = person.looks(mine);
     look++;
     landed('before');
+    if (ROUGH[0] > 0) {
+      const late = rnd() < 1 / ROUGH[0];
+      const now = carried; carried = [];
+      if (late) { carried = calls; calls = now; heardLate++; } else calls = [...now, ...calls];
+    }
+    const ticksNow = ROUGH[1] > 0 && rnd() < 1 / ROUGH[1] ? 1 + Math.floor(rnd() * 24) : N;
+    if (ticksNow !== N) otherTicks++;
     let [moves, wheel, press] = [0, 0, 0];
     let shape = '';
     for (const c of calls) {
@@ -43,17 +59,26 @@ export function probe(root: string, every: string, idle = '30', late = '0', wher
     [lx, hx, ly, hy] = [Math.min(lx, x), Math.max(hx, x), Math.min(ly, y), Math.max(hy, y)];
     mostMoves = Math.max(mostMoves, moves); mostWheel = Math.max(mostWheel, wheel); mostPress = Math.max(mostPress, press);
     shapes.set(shape, (shapes.get(shape) ?? 0) + 1);
+    if (DBG.length === 2 && mine.tick >= DBG[0] && mine.tick < DBG[1]) {
+      const pp = person as any; const t = pp.take; const tl = (q: any) => JSON.stringify(q.walker.table.tools);
+      const f = (v: number[]) => v.map((n) => n.toFixed(2)).join(',');
+      const line = `${mine.walker.table.at} | take k ${pp.k} in ${t.walker.table.at} grip ${+t.walker.grip.main}${+t.walker.grip.other} ${tl(t)} feet ${f(t.walker.feet)} | his grip ${+mine.walker.grip.main}${+mine.walker.grip.other} ${tl(mine)} feet ${f(mine.walker.feet)}`;
+      if (line.replace(/feet [-0-9.,]+/g, '') !== dbgLast || /p/.test(shape)) console.log(`tick ${mine.tick} [${shape}] n${ticksNow} ${line}`);
+      dbgLast = line.replace(/feet [-0-9.,]+/g, '');
+    }
     const setBacks: { id: string; cause: number }[] = [];
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i < ticksNow; i++) {
       const stepped = stepState(world, mine, device.take());
       mine = stepped.state;
       for (const e of stepped.events) if (e.kind === 'setBack') setBacks.push({ id: e.id, cause: e.cause });
     }
-    person.wentOn(mine, N, setBacks, 0);
+    person.wentOn(mine, ticksNow, setBacks, 0);
     if (!at.has(mine.walker.table.at)) at.set(mine.walker.table.at, [x, y]);
   }
   const run = person.found(mine);
+  console.log(`BEHIND most ticks on end ${run.behindMost ?? 0} in ${run.behindMostIn ?? 'no state'}; taken up again ${(run.takenUp ?? []).map((t) => `${t.inState}@${t.tick} take in ${t.takeWasIn} from k ${t.takeFrom} (${t.times})`).join('; ') || 'never'}`);
   return [
+    `ROUGH ${process.env.ROUGH ?? 'not given'}: looks heard a look late ${heardLate}, looks of other than ${N} ticks ${otherTicks}; states off the take's route: ${run.offRoute.join(', ') || 'none'}; states: ${run.states.map((q) => `${q.state}@${q.tick}`).join(' ')}`,
     `EVERY ${every} IDLE ${idle} PACE ${pace} (${slow}); last stood in ${run.states.slice(-2).map((x) => `${x.state}@${x.tick}`).join(', ')}; the wheel heard ${late} looks late (${where}); the take stood for his reach in ${run.gripWaits ?? 0} looks; notches turned ${notches}, joined and lost ${joined}; set back ${run.setBacks.length} times (${[...new Set(run.setBacks.map((b) => b.id))].join(', ')}); stopped by ${run.stoppedBy ?? 'nothing'}: ticks ${run.ticks}, looks ${run.looks}; ended in ${run.endedIn}; the take ends in ${run.takeEndedIn}`,
     `POINTER from where it began: x ${lx} to ${hx}, y ${ly} to ${hy}; at the end ${x}, ${y}`,
     `IN ONE LOOK at the most: moves ${mostMoves}, notches of the wheel ${mostWheel}, presses ${mostPress}; the longest move ${mostPx} px`,

@@ -1,0 +1,35 @@
+WHO walk_builder
+HEAD 3eb6390bc13e521a8452b46fdca855904dc1afdc
+COMMAND npx vitest run src/walk/ids.test.ts src/walk/clock.test.ts tests/core/no-wall-clock.test.ts tests/core/hand-rest.test.ts src/walk/person.test.ts src/walk/person-keys.test.ts src/walk/person-route-keys.test.ts src/walk/person-coarse.test.ts src/walk/doorrolls.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/ids.test.ts (13 tests) 2006ms
+ ✓  others  src/walk/doorrolls.test.ts (5 tests) 21031ms
+     ✓ played twice, what is held is the same  2221ms
+     ✓ a broken copy of the door fails: a door that never moves, a door that stands aside until he has left the log run, a door that moves back  7442ms
+     ✓ a broken copy of the walker fails as at the round door: a step short he never comes through, set back he was caught, standing a tick his feet stood  5757ms
+ ✓  others  src/walk/person-route-keys.test.ts (5 tests) 159090ms
+     ✓ a broken copy fails: on a page too small to aim a hand on, he does not come to every state  55190ms
+ ✓  others  src/walk/person-keys.test.ts (5 tests) 1011ms
+     ✓ turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced  439ms
+ ✓  others  src/walk/clock.test.ts (5 tests) 42ms
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 213ms
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 72ms
+ ✓  others  src/walk/person.test.ts (8 tests) 142611ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4386ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  16340ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  4016ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  17134ms
+ ✓  others  src/walk/person-coarse.test.ts (5 tests) 311602ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  63167ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  100658ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  54460ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  11516ms
+
+ Test Files  9 passed (9)
+      Tests  61 passed (61)
+   Start at  10:20:13
+   Duration  314.17s (transform 2.48s, setup 0ms, import 7.35s, tests 637.68s, environment 1ms)
+
+RC 0
