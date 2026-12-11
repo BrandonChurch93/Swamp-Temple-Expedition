@@ -1,0 +1,30 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { PERSON_PAGE, personFollows, personLines } from '../../../src/walk/person.ts';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeWorld } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+// The follower by the keys (the way of --keys) beside the whole take: one sum over every tick's inputs out of his
+// device, every call done at the device, and where he stood; to hold one tree's person against another's.
+export function probe(root: string): string[] {
+  const world = makeWorld(readWalkSources(root), gatherSystems());
+  const take = JSON.parse(readFileSync(resolve(root, 'out/work/takes/whole.take.json'), 'utf8')).take;
+  const [inputs, calls, stood] = [createHash('sha256'), createHash('sha256'), createHash('sha256')];
+  let [ticks, callCount] = [0, 0];
+  const run = personFollows(world, take.seed, take.preset, take.inputs, { keys: { pageWidthPx: PERSON_PAGE.widthPx, pageHeightPx: PERSON_PAGE.heightPx } }, (_take, his, _given, hisInputs, done) => {
+    ticks += 1;
+    callCount += done.length;
+    inputs.update(JSON.stringify(hisInputs));
+    calls.update(JSON.stringify(done));
+    stood.update(JSON.stringify([his.state.walker.feet, his.state.walker.rig.yawDeg, his.state.walker.table.at]));
+  });
+  return [
+    `ticks ${ticks}; calls at the device ${callCount}`,
+    `sha256 of his inputs, every tick: ${inputs.digest('hex')}`,
+    `sha256 of his calls at the device, every tick: ${calls.digest('hex')}`,
+    `sha256 of where he stood (feet, yaw, state), every tick: ${stood.digest('hex')}`,
+    ...personLines(run).slice(0, 3),
+  ];
+}
