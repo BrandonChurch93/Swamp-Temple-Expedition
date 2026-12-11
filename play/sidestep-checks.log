@@ -1,0 +1,9 @@
+WHO scenes_near_builder
+HEAD d32d85f7c39639f6fd32599b34ef7b53200a9d0b + src/scenes/logrun/sidestep.test.ts
+COMMAND npx tsc --noEmit -p . ; node tools/parts.mjs --check
+RC-tsc 0
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC-parts 0
+AT Thu Dec 10 20:19:07 MST 2026

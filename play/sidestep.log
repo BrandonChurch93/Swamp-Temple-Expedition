@@ -1,0 +1,23 @@
+WHO scenes_near_builder
+HEAD d32d85f7c39639f6fd32599b34ef7b53200a9d0b (main's head; the new case alone, nothing else changed)
+COMMAND npx vitest run src/scenes/logrun/sidestep.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+stdout | src/scenes/logrun/sidestep.test.ts > the dead logs on the way out, by a person's keys alone > W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back
+SIDESTEP KeyD: at the log [0.000, 0.000, -7.402] in escape.logrun at tick 509, 0 set-backs; aside [-0.898, 0.000, -7.402] in escape.logrun at tick 616, 0 set-backs; then W: [-0.898, 0.000, -0.520] in escape.logrun at tick 1217, 0 set-backs
+
+stdout | src/scenes/logrun/sidestep.test.ts > the dead logs on the way out, by a person's keys alone > and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt
+SIDESTEP ON KeyD: [-1.288, -2.000, 23.488] in escape.flight at tick 2458, 0 set-backs
+
+ ✓  others  src/scenes/logrun/sidestep.test.ts (3 tests) 3402ms
+     ✓ W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back  1485ms
+     ✓ and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt  1912ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  03:18:16
+   Duration  5.48s (transform 750ms, setup 0ms, import 1.84s, tests 3.40s, environment 0ms)
+
+RC 0
+AT Thu Dec 10 20:18:21 MST 2026

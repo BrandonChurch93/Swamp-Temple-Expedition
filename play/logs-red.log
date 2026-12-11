@@ -1,0 +1,74 @@
+WHO scenes_near_builder
+HEAD d32d85f7c39639f6fd32599b34ef7b53200a9d0b (main; the new case alone, before the mend: red first)
+COMMAND npx vitest run src/scenes/logrun/way-out.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ❯  others  src/scenes/logrun/way-out.test.ts (6 tests | 4 failed) 3255ms
+     × has a set-back point in the log run on the way out and on the way in, and a gap of the round door to one side 5ms
+     × in the escape hangs each log that still hangs still at the end of its swing away from the gap, and lays the cut log there on the floor; none swings, none gets the walker 9ms
+     × leaves the axis and the lane on the gap's side free in the escape: no log reaches nearer to the axis than half a body and a twentieth 8ms
+     ✓ before the escape lays a cut log on the axis as it always did 0ms
+     × brings a person who only holds W from the hall door, the view untouched, past the three logs to the round door on the axis, never set back 1086ms
+     ✓ brings him out to the forecourt when the view is turned 5 degrees toward the gap, never set back; turned 5 degrees away from it he passes the logs and stands at the door  2144ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/logrun/way-out.test.ts > the way out past the logs > has a set-back point in the log run on the way out and on the way in, and a gap of the round door to one side
+AssertionError: expected 0 to be greater than 0
+ ❯ src/scenes/logrun/way-out.test.ts:65:26
+     63|   it('has a set-back point in the log run on the way out and on the wa…
+     64|     expect(wayOut.length).toBeGreaterThan(0);
+     65|     expect(wayIn.length).toBeGreaterThan(0);
+       |                          ^
+     66|     expect(Math.abs(gapSide)).toBe(1);
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   others  src/scenes/logrun/way-out.test.ts > the way out past the logs > in the escape hangs each log that still hangs still at the end of its swing away from the gap, and lays the cut log there on the floor; none swings, none gets the walker
+AssertionError: expected +0 to be close to 0.8, received difference is 0.8, but expected 5e-10
+ ❯ src/scenes/logrun/way-out.test.ts:79:38
+     77|           const at = logAt(slot, i, tick, world);
+     78|           expect(at.stands).toBe(slot.down.includes(i) ? 'down' : 'dea…
+     79|           expect(at.shape.centre[0]).toBeCloseTo(log.solid.centre[0] -…
+       |                                      ^
+     80|           expect(at.shape.centre[2]).toBeCloseTo(log.solid.centre[2], …
+     81|           if (slot.down.includes(i)) expect(topOf(at.shape)).toBeClose…
+ ❯ src/scenes/logrun/way-out.test.ts:75:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   others  src/scenes/logrun/way-out.test.ts > the way out past the logs > leaves the axis and the lane on the gap's side free in the escape: no log reaches nearer to the axis than half a body and a twentieth
+AssertionError: expected -0.375 to be greater than or equal to 0.22
+ ❯ src/scenes/logrun/way-out.test.ts:92:26
+     90|         const at = logAt(slotOf(name), i, 0, world).shape;
+     91|         const nearFace = -gapSide * (at.centre[0] - log.solid.centre[0…
+     92|         expect(nearFace).toBeGreaterThanOrEqual(body / 2 + body / 20);
+       |                          ^
+     93|       });
+     94|     }
+ ❯ src/scenes/logrun/way-out.test.ts:89:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL   others  src/scenes/logrun/way-out.test.ts > the way out past the logs > brings a person who only holds W from the hall door, the view untouched, past the three logs to the round door on the axis, never set back
+AssertionError: expected 7.251666666666644 to be less than 0.44999999999999996
+ ❯ src/scenes/logrun/way-out.test.ts:115:46
+    113|     const reach = (door.size?.[2] ?? 0) / 2 + body / 2;
+    114|     expect(gate.insideM(sources, went.feet)).toBeGreaterThanOrEqual(re…
+    115|     expect(gate.insideM(sources, went.feet)).toBeLessThan(reach + body…
+       |                                              ^
+    116|   });
+    117|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  03:11:51
+   Duration  5.18s (transform 643ms, setup 0ms, import 1.68s, tests 3.25s, environment 0ms)
+
+RC 1
+AT Thu Dec 10 20:11:56 MST 2026

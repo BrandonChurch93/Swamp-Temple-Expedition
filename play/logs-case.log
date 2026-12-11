@@ -1,0 +1,17 @@
+WHO scenes_near_builder
+HEAD d32d85f7c39639f6fd32599b34ef7b53200a9d0b + the mend in the tree
+COMMAND npx vitest run src/scenes/logrun/way-out.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  others  src/scenes/logrun/way-out.test.ts (6 tests) 3347ms
+     ✓ brings a person who only holds W from the hall door, the view untouched, past the three logs to the round door on the axis, never set back  1122ms
+     ✓ brings him out to the forecourt when the view is turned 5 degrees toward the gap, never set back; turned 5 degrees away from it he does not come out: no gap is there  2179ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  03:12:40
+   Duration  4.71s (transform 550ms, setup 0ms, import 1.19s, tests 3.35s, environment 0ms)
+
+RC 0
+AT Thu Dec 10 20:12:45 MST 2026

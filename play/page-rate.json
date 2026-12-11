@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "size": {
+    "width": 160,
+    "height": 90
+   },
+   "info": {
+    "mode": "live",
+    "device": null,
+    "tier": {
+     "name": "rough",
+     "samples": 1
+    }
+   },
+   "loadMs": 72422,
+   "seconds": 8.01,
+   "ticks": 12,
+   "ticksASecond": 1.5,
+   "framesASecond": 0.4,
+   "inner": [
+    160,
+    90
+   ],
+   "pageErrors": []
+  },
+  {
+   "size": {
+    "width": 320,
+    "height": 180
+   },
+   "info": {
+    "mode": "live",
+    "device": null,
+    "tier": {
+     "name": "rough",
+     "samples": 1
+    }
+   },
+   "loadMs": 14338,
+   "seconds": 8.01,
+   "ticks": 0,
+   "ticksASecond": 0,
+   "framesASecond": 0,
+   "inner": [
+    320,
+    180
+   ],
+   "pageErrors": []
+  },
+  {
+   "size": {
+    "width": 640,
+    "height": 360
+   },
+   "info": {
+    "mode": "live",
+    "device": null,
+    "tier": {
+     "name": "rough",
+     "samples": 1
+    }
+   },
+   "loadMs": 11512,
+   "seconds": 8.27,
+   "ticks": 0,
+   "ticksASecond": 0,
+   "framesASecond": 0,
+   "inner": [
+    640,
+    360
+   ],
+   "pageErrors": []
+  }
+ ],
+ "browser": "shell build 1255, version 159.0.8154.6"
+}

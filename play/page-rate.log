@@ -1,0 +1,41 @@
+WHO scenes_near_builder
+HEAD e03e7640e54877773338628d7e4b1af600b8a520 (dist of b5545496b)
+COMMAND npx vitest run tests/scenes/zz-page-rate.test.mjs --maxWorkers=1
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/scenes/zz-page-rate.test.mjs[2m > [22m[2mscratch: the live clock by the size of the picture[2m > [22m[2mis measured
+[22m[39mRATE {"size":{"width":160,"height":90},"info":{"mode":"live","device":null,"tier":{"name":"rough","samples":1}},"loadMs":72422,"seconds":8.01,"ticks":12,"ticksASecond":1.5,"framesASecond":0.4,"inner":[160,90],"pageErrors":[]} shell build 1255, version 159.0.8154.6
+
+[90mstdout[2m | tests/scenes/zz-page-rate.test.mjs[2m > [22m[2mscratch: the live clock by the size of the picture[2m > [22m[2mis measured
+[22m[39mRATE {"size":{"width":320,"height":180},"info":{"mode":"live","device":null,"tier":{"name":"rough","samples":1}},"loadMs":14338,"seconds":8.01,"ticks":0,"ticksASecond":0,"framesASecond":0,"inner":[320,180],"pageErrors":[]} shell build 1255, version 159.0.8154.6
+
+[90mstdout[2m | tests/scenes/zz-page-rate.test.mjs[2m > [22m[2mscratch: the live clock by the size of the picture[2m > [22m[2mis measured
+[22m[39mRATE {"size":{"width":640,"height":360},"info":{"mode":"live","device":null,"tier":{"name":"rough","samples":1}},"loadMs":11512,"seconds":8.27,"ticks":0,"ticksASecond":0,"framesASecond":0,"inner":[640,360],"pageErrors":[]} shell build 1255, version 159.0.8154.6
+
+ [31m❯[39m [30m[43m others [49m[39m tests/scenes/zz-page-rate.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 210559[2mms[22m[39m
+     [33m[2m✓[22m[39m is measured [33m 196826[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/zz-page-rate.test.mjs[2m [ tests/scenes/zz-page-rate.test.mjs ][22m
+[31m[1mError[22m: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".[39m
+[36m [2m❯[22m tests/scenes/zz-page-rate.test.mjs:[2m14:1[22m[39m
+    [90m 12|[39m [35mconst[39m wait [33m=[39m (ms) [33m=>[39m [35mnew[39m [33mPromise[39m((r) [33m=>[39m [34msetTimeout[39m(r[33m,[39m ms))[33m;[39m
+    [90m 13|[39m beforeAll(async () => { server = await serveDist(); launched = await l…
+    [90m 14|[39m afterAll(async () => { writeFileSync(rootPath('out/work/near/play/page…
+    [90m   |[39m [31m^[39m
+    [90m 15|[39m
+    [90m 16|[39m [34mdescribe[39m([32m'scratch: the live clock by the size of the picture'[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 03:06:50
+[2m   Duration [22m 211.78s[2m (transform 60ms, setup 0ms, import 934ms, tests 210.56s, environment 1ms)[22m
+
+RC 1
+AT Thu Dec 10 20:10:22 MST 2026

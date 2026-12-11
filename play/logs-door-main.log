@@ -1,0 +1,17 @@
+WHO scenes_near_builder
+HEAD d32d85f7c39639f6fd32599b34ef7b53200a9d0b (main, my change stashed)
+COMMAND npx vitest run src/scenes/escape/door.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  others  src/scenes/escape/door.test.ts (2 tests) 4445ms
+     ✓ is walked from the far end of the log run through the last gap: the door rolls shut after the walker, the gate reports him through once, the door slams, and the escape reports nothing of it  2332ms
+     ✓ fails on a broken copy: a gate that does not step its door, so that nobody reports the walker through  2111ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  03:16:52
+   Duration  6.28s (transform 726ms, setup 0ms, import 1.63s, tests 4.44s, environment 0ms)
+
+RC 0
+AT Thu Dec 10 20:16:58 MST 2026

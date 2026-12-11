@@ -1,0 +1,115 @@
+WHO scenes_near_builder
+HEAD d32d85f7c39639f6fd32599b34ef7b53200a9d0b + the logs' mend in the tree (not yet committed)
+COMMAND npx vitest run src/scenes/logrun src/scenes/escape src/scenes/gate --maxWorkers=2
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ❯  others  src/scenes/escape/door.test.ts (2 tests | 1 failed) 2491ms
+     × is walked from the far end of the log run through the last gap: the door rolls shut after the walker, the gate reports him through once, the door slams, and the escape reports nothing of it 1434ms
+     ✓ fails on a broken copy: a gate that does not step its door, so that nobody reports the walker through  1051ms
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 33836ms
+     ✓ fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009  429ms
+     ✓ has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards  724ms
+     ✓ gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height  1832ms
+     ✓ gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms  1599ms
+     ✓ fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it  2461ms
+     ✓ fails on a broken copy: a water that never rises, and one that is not put back  762ms
+     ✓ moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over  906ms
+     ✓ fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb  2452ms
+     ✓ sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)  1994ms
+     ✓ never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs  3532ms
+     ✓ fails on a broken copy: a water that rises at its rate whether he moves or not  1592ms
+     ✓ fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18  977ms
+     ✓ sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break)  3300ms
+     ✓ fails on a broken copy: a water that holds while he is behind the point of the room he came into  4493ms
+     ✓ gives the cue of a block that falls into water once, in the tick it goes from over the sheet to not over it, from the sheet's top there, where water stands over the floor; and none at the floor after it  308ms
+     ✓ fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet  699ms
+     ✓ fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls  586ms
+     ✓ waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table  479ms
+     ✓ fails on a broken copy: a system that reports nothing, and a boat that is not moved  829ms
+     ✓ fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick  1654ms
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 1549ms
+     ✓ stands while the walker is in the temple, goes down from the tick he is out by where he is on the way out with no jump, never comes back up, and is drawn by every folder of a room that goes down, lower by the same metres  365ms
+     ✓ fails on a broken copy: a folder that does not hold the metres; one that follows the walker back up; one that is down in the temple; one that is down at once  1029ms
+ ✓  others  src/scenes/escape/site-config.test.ts (4 tests) 408ms
+     ✓ is in the site as it is built, and a copy of that site's config without the key is caught  364ms
+ ✓  others  src/scenes/escape/made.test.ts (9 tests) 39866ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in  315ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  704ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  37874ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  543ms
+stdout | src/scenes/escape/torrents-top.test.ts > the torrents through the side walls of the hall, their top > stand no higher over the hall's floor than the layout's words have the water burst in, in the full set and in every smaller one; a point one millimetre over it is caught
+torrents-through-the-side-walls-of-the-hall.glb, the full set, MEASURED from the file: top 2.993 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.993 m (570 points in the wall's face); the right lip from 2.483 to 2.992 m (573 points)
+torrents-through-the-side-walls-of-the-hall.glb, the rough set, MEASURED from the file: top 2.992 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.992 m (297 points in the wall's face); the right lip from 2.483 to 2.992 m (308 points)
+
+ ✓  others  src/scenes/escape/torrents-top.test.ts (1 test) 201ms
+ ✓  others  src/scenes/gate/gate.test.ts (15 tests) 4695ms
+     ✓ lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit  301ms
+     ✓ poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it  969ms
+     ✓ holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut  1802ms
+     ✓ lets the walker through the last gap, reports him through once, and slams the door shut behind him for good  325ms
+     ✓ draws the same frame from the same tick  374ms
+ ✓  others  src/scenes/gate/models.test.ts (8 tests) 1731ms
+     ✓ names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size, and hands every one of them in at every state, where the file has it  381ms
+     ✓ shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, a tenth of the points of each part lie, and points of the roof tree  931ms
+ ✓  others  src/scenes/gate/stone.test.ts (10 tests) 1674ms
+     ✓ holds the front's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of the door that rolls and of the vines that are cut and off the walker's way, drawn with the stone at every state and with no grey box; a point in the door's box or on the way is caught  515ms
+ ✓  others  src/scenes/gate/vines.test.ts (4 tests) 309ms
+ ✓  others  src/scenes/logrun/dressing.test.ts (3 tests) 71ms
+ ✓  others  src/scenes/logrun/ground.test.ts (4 tests) 60ms
+ ✓  others  src/scenes/logrun/hands.test.ts (5 tests) 11420ms
+     ✓ hears every act on a thing of a far folder once, from its one reporter, when the hands do it in the whole world  1992ms
+     ✓ fails on a broken copy: far scenes deaf where he stands at a stop of the path beyond the first  1613ms
+     ✓ counts a tool by the hands' own shapes: a blade that does not swing cuts nothing, and a light held low lights nothing  2427ms
+     ✓ fails on a broken copy: far scenes that are not shown the hands' slot, and so count the hand's point  2585ms
+     ✓ fails on a broken copy: scenes that report nothing, and hands that grip nothing  2800ms
+ ✓  others  src/scenes/logrun/logrun.test.ts (14 tests) 199ms
+ ✓  others  src/scenes/logrun/logs.test.ts (4 tests) 254ms
+ ✓  others  src/scenes/logrun/mercy.test.ts (6 tests) 6077ms
+     ✓ lets a walker who walks straight down the middle through at his third try at the latest, from every start of the swing  3055ms
+     ✓ lets a walk along the wall of the logged line through at any start once the logs have given way  2953ms
+ ✓  others  src/scenes/logrun/method.test.ts (5 tests) 46ms
+ ✓  others  src/scenes/logrun/reach.test.ts (2 tests) 110ms
+ ✓  others  src/scenes/logrun/readings.test.ts (12 tests) 129ms
+ ✓  others  src/scenes/logrun/stone.test.ts (5 tests) 438ms
+ ✓  others  src/scenes/escape/slow.test.ts (6 tests) 46137ms
+     ✓ rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise  28298ms
+     ✓ sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third  9055ms
+     ✓ has a person who holds his keys a third of the time through every room by his third try  3201ms
+     ✓ fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note  5533ms
+ ✓  others  src/scenes/logrun/words.test.ts (3 tests) 30ms
+ ✓  others  src/scenes/logrun/way-out.test.ts (6 tests) 3652ms
+     ✓ brings a person who only holds W from the hall door, the view untouched, past the three logs to the round door on the axis, never set back  1355ms
+     ✓ brings him out to the forecourt when the view is turned 5 degrees toward the gap, never set back; turned 5 degrees away from it he does not come out: no gap is there  2251ms
+ ✓  others  src/scenes/logrun/walk.test.ts (5 tests) 39961ms
+     ✓ goes from the sill of the log run to the boat with no fault and no set-back, each act of the table in the outline's order, each act on a thing reported once by its one reporter  7434ms
+     ✓ finds a fault on a broken copy of the water: an escape whose water stands at a room's own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room's floor at once, as it stood before the ruling of 11:18  13252ms
+     ✓ finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good  12448ms
+     ✓ takes an act that changes no state, reported by another system beside the hands' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so  6551ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/escape/door.test.ts > the way out through the round door, which is the gate's > is walked from the far end of the log run through the last gap: the door rolls shut after the walker, the gate reports him through once, the door slams, and the escape reports nothing of it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the walker is stopped at 0.28, 0.00, -7.34 on the way to 0.57, 0.00, -1.00, the table in escape.logrun, the door rolling shut",
++ ]
+
+ ❯ src/scenes/escape/door.test.ts:80:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 23 passed (24)
+      Tests  1 failed | 209 passed (210)
+   Start at  03:13:14
+   Duration  123.59s (transform 2.82s, setup 0ms, import 14.54s, tests 195.34s, environment 2ms)
+
+RC 1
+AT Thu Dec 10 20:15:17 MST 2026
