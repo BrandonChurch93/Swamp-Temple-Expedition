@@ -1,0 +1,66 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { DesktopDevice } from '../../../src/capture/desktop.ts';
+import { CoarsePerson, desktopNumbersOf } from '../../../src/walk/person.ts';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+// Scratch: the coarse person by node, as coarsePersonFollows steps him; what his mouse does is counted.
+export function probe(root: string, every: string, idle = '30', late = '0', where = 'before', pace = '1', slow = 'all'): string[] {
+  const world = makeWorld(readWalkSources(root), gatherSystems());
+  const take = JSON.parse(readFileSync(resolve(root, 'out/work/takes/whole.take.json'), 'utf8')).take;
+  const N = Number(every);
+  const person = new CoarsePerson(world, take.seed, take.preset, take.inputs, { every: N, pace: Number(pace), slow: slow as 'all' | 'stands' });
+  const device = new DesktopDevice(desktopNumbersOf(world));
+  let mine = makeState(world, take.seed, take.preset);
+  for (let i = 0; i < Number(idle); i++) mine = stepState(world, mine, device.take()).state;
+  let [x, y] = [0, 0]; let [lx, hx, ly, hy] = [0, 0, 0, 0];
+  const shapes = new Map<string, number>();
+  let [mostMoves, mostWheel, mostPress, mostPx] = [0, 0, 0, 0];
+  const at = new Map<string, [number, number]>();
+  // The page's wheel, as probed: a notch is heard so many looks after it was turned, before or after that look's keys.
+  const LATE = Number(late); let look = 0; let notches = 0; const waits: { due: number; sign: number }[] = [];
+  // 'jitter': a notch is heard one look late or two by turns, and two heard in one look are heard as one.
+  let joined = 0;
+  const landed = (when: string) => {
+    if (where === 'jitter') { if (when !== 'before') return; let n = 0; while (waits.length && waits[0].due <= look) { const w = waits.shift()!; if (n === 0) device.wheel(w.sign); else joined++; n++; } return; }
+    if (where === when || (where === 'mixed' && (look % 2 === 0) === (when === 'before'))) while (waits.length && waits[0].due <= look) device.wheel(waits.shift()!.sign);
+  };
+  while (!person.over) {
+    const calls = person.looks(mine);
+    look++;
+    landed('before');
+    let [moves, wheel, press] = [0, 0, 0];
+    let shape = '';
+    for (const c of calls) {
+      if ('key' in c) { device.key(c.key, c.down); if (c.key === 'KeyE' || c.key === 'KeyQ') shape += (c.down ? 'd' : 'u') + c.key.slice(3); }
+      else if ('move' in c) { device.mouseMove(c.move[0], c.move[1]); x += c.move[0]; y += c.move[1]; moves++; shape += 'm'; mostPx = Math.max(mostPx, Math.abs(c.move[0]), Math.abs(c.move[1])); }
+      else if ('wheel' in c) { if (LATE > 0) waits.push({ due: look + (where === 'jitter' ? (look % 2 === 0 ? LATE : LATE - 1) : LATE), sign: c.wheel }); else device.wheel(c.wheel); wheel++; notches++; if (!shape.endsWith('w')) shape += 'w'; }
+      else { device.press(c.press); press++; shape += 'p' + c.press; }
+    }
+    landed('after');
+    [lx, hx, ly, hy] = [Math.min(lx, x), Math.max(hx, x), Math.min(ly, y), Math.max(hy, y)];
+    mostMoves = Math.max(mostMoves, moves); mostWheel = Math.max(mostWheel, wheel); mostPress = Math.max(mostPress, press);
+    shapes.set(shape, (shapes.get(shape) ?? 0) + 1);
+    const setBacks: { id: string; cause: number }[] = [];
+    for (let i = 0; i < N; i++) {
+      const stepped = stepState(world, mine, device.take());
+      mine = stepped.state;
+      for (const e of stepped.events) if (e.kind === 'setBack') setBacks.push({ id: e.id, cause: e.cause });
+    }
+    person.wentOn(mine, N, setBacks, 0);
+    if (!at.has(mine.walker.table.at)) at.set(mine.walker.table.at, [x, y]);
+  }
+  const run = person.found(mine);
+  return [
+    `EVERY ${every} IDLE ${idle} PACE ${pace} (${slow}); last stood in ${run.states.slice(-2).map((x) => `${x.state}@${x.tick}`).join(', ')}; the wheel heard ${late} looks late (${where}); the take stood for his reach in ${run.gripWaits ?? 0} looks; notches turned ${notches}, joined and lost ${joined}; set back ${run.setBacks.length} times (${[...new Set(run.setBacks.map((b) => b.id))].join(', ')}); stopped by ${run.stoppedBy ?? 'nothing'}: ticks ${run.ticks}, looks ${run.looks}; ended in ${run.endedIn}; the take ends in ${run.takeEndedIn}`,
+    `POINTER from where it began: x ${lx} to ${hx}, y ${ly} to ${hy}; at the end ${x}, ${y}`,
+    `IN ONE LOOK at the most: moves ${mostMoves}, notches of the wheel ${mostWheel}, presses ${mostPress}; the longest move ${mostPx} px`,
+    `SHAPES of a look (d/u an aim key down/up, m a move, w notches, p a press): ${[...shapes].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} x [${k}]`).join('; ')}`,
+    `STATES ${run.states.map((x) => `${x.state}@${x.tick}${x.times > 1 ? `x${x.times}` : ''}`).join(' ')}`,
+    `NEVER ${run.never.join(', ')}; OFF ROUTE ${run.offRoute.join(', ')}`,
+    `POINTER where he first stood in a state: ${[...at].map(([k, v]) => `${k} ${v[0]},${v[1]}`).join('; ')}`,
+    'DONE',
+  ];
+}

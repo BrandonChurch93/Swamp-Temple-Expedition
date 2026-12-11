@@ -1,0 +1,15 @@
+WHO walk_builder
+HEAD 297548b2a906206b61958b63f0f67f7f2c6529ac
+COMMAND npm run walk -- --inputs out/work/takes/whole.inputs.json
+BEGAN 1:41:52 AM MT, Dec 11
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --inputs out/work/takes/whole.inputs.json
+
+walk: out/work/takes/whole.inputs.json: preset `start`, seed 1936, 1 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.away` at [6.221, -1.100, 50.243] after 41152 ticks: 685.87 s (11.43 min) at 60 ticks a second.
+walk: 0 set-backs, 519 cues, 209 steps of the table, 0 refused.
+walk: take of 41152 inputs and 20577 frames; first entered: `landing` at tick 0, `boardwalk` at tick 2913, `crossing` at tick 5365, `causeway` at tick 8605, `gate` at tick 11217, `logrun` at tick 14095, `roots` at tick 16018, `flooded` at tick 24766, `sideroom` at tick 28275, `heart` at tick 31606, `escape` at tick 34272.
+walk: report in out/work/walk/whole.inputs.report.json; take and areas in out/work/walk/whole.inputs.take.json.
+SECONDS 31
+RC 0

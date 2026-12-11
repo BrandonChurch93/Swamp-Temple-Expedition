@@ -1,0 +1,49 @@
+WHO walk_builder
+HEAD 621164a3898b022c1b2e6312f478b7c7d53362f1 (run on the tree before the commit; the tree was the commit's)
+COMMAND npx vitest run src/walk/person-coarse.test.ts src/walk/ids.test.ts src/walk/person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/ids.test.ts (13 tests) 540ms
+ ✓  others  src/walk/person.test.ts (8 tests) 135817ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4302ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  16675ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  4031ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  17307ms
+ ❯  others  src/walk/person-coarse.test.ts (5 tests | 1 failed) 249708ms
+     × at 12 ticks a look he comes to the last state of the take, and no obstacle stops him 52051ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  54079ms
+     ✓ refuses a number that is no count of ticks, and a pace that is no share 2ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  55165ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  11790ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/person-coarse.test.ts > a coarse person at the desktop, who looks and presses once in so many ticks, beside the whole take > at 12 ticks a look he comes to the last state of the take, and no obstacle stops him
+AssertionError: expected [ 'gate.backCauseway' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gate.backCauseway",
++ ]
+
+ ❯ src/walk/person-coarse.test.ts:72:101
+     70|     // He looked once in 12 ticks and not oftener.
+     71|     expect(run.looks * 12).toBe(run.ticks);
+     72|     expect(run.offRoute.filter((id) => !run.setBacks.some((s) => s.inS…
+       |                                                                                                     ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 25 passed (26)
+   Start at  08:35:12
+   Duration  251.47s (transform 2.20s, setup 0ms, import 3.47s, tests 386.06s, environment 0ms)
+
+RC 1

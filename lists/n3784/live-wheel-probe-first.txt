@@ -1,0 +1,22 @@
+WHO walk_builder
+HEAD 1954bf74500a56b6e9e7b87e2e7332a422d0728b; the page: dist/, a working build of main ca04403f6
+COMMAND node out/work/n3784/live-wheel-probe.mjs 1280 720 0.125 12 first
+BROWSER shell build 1255, version 159.0.8154.6; window 1280 by 720 CSS px at device scale 0.125
+MODE first: twelve pictures, a look in each: even [dE m+10 w-1 uE], odd [dQ m-10 w+1 uQ], the notch of the look before sent first in the next
+   look 0 sent at tick 110; heard by tick 122: [dE m10,0 uE]
+   look 1 sent at tick 122; heard by tick 134: [dQ m-10,0 uQ]
+   look 2 sent at tick 134; heard by tick 146: [dE m10,0 uE w-800]
+   look 3 sent at tick 146; heard by tick 158: [dQ m-10,0 uQ w800]
+   look 4 sent at tick 158; heard by tick 170: [dE m10,0 uE w-800]
+   look 5 sent at tick 170; heard by tick 182: [dQ m-10,0 uQ w800]
+   look 6 sent at tick 182; heard by tick 194: [dE m10,0 uE w-800]
+   look 7 sent at tick 194; heard by tick 206: [dQ m-10,0 uQ]
+   look 8 sent at tick 206; heard by tick 218: [w800 dE m10,0 uE]
+   look 9 sent at tick 218; heard by tick 230: [w-800 dQ m-10,0 uQ w800]
+   look 10 sent at tick 230; heard by tick 242: [dE m10,0 uE]
+   look 11 sent at tick 242; heard by tick 254: [w-800 dQ m-10,0 uQ]
+   look 12 sent at tick 254; heard by tick 266: [w800]
+   look 13 sent at tick 266; heard by tick 278: [w-800]
+PAGE ERRORS 0
+DONE
+RC 0

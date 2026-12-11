@@ -1,20 +1,27 @@
 // Scratch, not for the repo's tree: the whole way on the LIVE clock of a page of the built site (dist/), by a
 // desktop's keys and mouse alone. The page's own clock runs (mode=live); nothing here steps it. Once a picture of
 // the page the state is read by code (window.showcase.state), the coarse person (src/walk/person.ts CoarsePerson)
-// looks at it and what he does is sent as the browser's own key and mouse events; what he holds is held until
-// the page's clock has gone on. No picture is taken and none is opened; nothing is drawn to a file.
-// usage: node out/work/n3784/live-walk.mjs <every> <width> <height> <wall seconds at most> [pace] [all|stands]
+// looks at it, and what he does is sent as the browser's own key and mouse events, all at once and not waited
+// for, so that they are heard before the page's next picture; what he holds is held until the clock has gone on.
+// The page is wide in CSS pixels at a small device scale, so the pointer never leaves it: a move that would
+// carry it out stops the run, named. No picture is taken and none is opened; nothing is drawn to a file.
+// usage: node out/work/n3784/live-walk.mjs <every> <css width> <css height> <device scale> <wall seconds at most> [pointer x] [pointer y] [pace] [all|stands]
 // <every> is the proof switch's number too (catchup=<every> in the address) when it is above the config's own.
+// DIST_OF in the environment names what dist/ was built of, for the log. It stops at the first fault (a page
+// error, a fault in the page's state, a clock that does not go on, an event the browser refused, a pointer that
+// would leave the page, free MB under the floor), naming the tick and the state.
 import { execSync } from 'node:child_process';
 import { readFileSync, statfsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runnerImport } from 'vite';
-import { launchBrowser, openPage } from '../../../tools/lib/browser.mjs';
+import { launchBrowser } from '../../../tools/lib/browser.mjs';
 import { serveDist } from '../../../tools/lib/serve.mjs';
 
 const root = resolve('.');
-const [EVERY, W, H, WALL] = [Number(process.argv[2] ?? 12), Number(process.argv[3] ?? 64), Number(process.argv[4] ?? 36), Number(process.argv[5] ?? 600)];
-const [PACE, SLOW] = [Number(process.argv[6] ?? 1), process.argv[7] ?? 'all'];
+const A = process.argv;
+const [EVERY, W, H, DSF, WALL] = [Number(A[2] ?? 12), Number(A[3] ?? 8000), Number(A[4] ?? 4500), Number(A[5] ?? 0.02), Number(A[6] ?? 600)];
+const [PX, PY] = [Number(A[7] ?? Math.round(W / 2)), Number(A[8] ?? Math.round(H / 2))];
+const [PACE, SLOW] = [Number(A[9] ?? 1), A[10] ?? 'all'];
 const FLOOR_MB = 350;
 const say = (...a) => console.log(...a);
 const stamp = () => Number(process.hrtime.bigint() / 1000000n) / 1000;
@@ -23,7 +30,7 @@ const config = JSON.parse(readFileSync(resolve(root, 'config/showcase.json'), 'u
 const own = config.clock.maxCatchUpTicks;
 
 say('WHO walk_builder');
-say('HEAD', execSync('git rev-parse HEAD').toString().trim(), '(the node side: the coarse person); the page: dist/, the working build of 84ce1ac3fe0236814453c25856a3d290815c04e0');
+say('HEAD', execSync('git rev-parse HEAD').toString().trim(), '(the node side: the coarse person, src/walk/person.ts CoarsePerson); the page: dist/,', process.env.DIST_OF ?? 'DIST_OF not named');
 say('COMMAND node out/work/n3784/live-walk.mjs', process.argv.slice(2).join(' '));
 let least = freeMb(); let under = false;
 say(`FREE ${least} MB at the start; read every 2 s; the floor ${FLOOR_MB} MB`);
@@ -40,11 +47,14 @@ const launched = await launchBrowser();
 let rc = 1;
 const t0 = stamp();
 try {
-  const { context, page } = await openPage(launched.browser, { width: W, height: H });
+  const context = await launched.browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DSF, colorScheme: 'dark', reducedMotion: 'no-preference' });
+  const page = await context.newPage();
   context.setDefaultTimeout(600000);
   const pageErrors = [];
-  page.on('pageerror', (e) => pageErrors.push(String(e.message).slice(0, 300)));
-  page.on('console', (m) => { if (m.type() === 'error') pageErrors.push(`console: ${m.text()}`.slice(0, 300)); });
+  let seenAt = { tick: null, at: null };
+  const noted = (text) => pageErrors.push({ text: String(text).slice(0, 300), afterTick: seenAt.tick, inState: seenAt.at });
+  page.on('pageerror', (e) => noted(`pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') noted(`console: ${m.text()}`); });
   const q = new URLSearchParams({ mode: 'live', tier: 'rough', scene: 'world', device: 'desktop', preset: made.preset });
   if (EVERY > own) q.set('catchup', String(EVERY));
   const address = `${served.url}?${q}`;
@@ -52,8 +62,8 @@ try {
   await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 600000 });
   await page.evaluate(async () => { await window.showcase.ready; });
   const info = await page.evaluate(() => { const i = window.showcase.info(); return { mode: i.mode, tier: i.tier, device: i.world?.device?.name, preset: i.preset, seed: i.seed, tickHz: i.tickHz, catchUp: i.catchUp ?? null }; });
-  const box = await page.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
-  say(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; window ${W} by ${H}`);
+  const box = await page.evaluate(() => { const c = document.querySelector('canvas'); const r = c.getBoundingClientRect(); return [r.left, r.top, r.width, r.height, c.width, c.height, window.devicePixelRatio]; });
+  say(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; the page ${W} by ${H} CSS px at a device scale of ${DSF} (the page says ${box[6]}); its picture ${box[4]} by ${box[5]} px`);
   say(`PAGE ready after ${(stamp() - t0).toFixed(1)} s; address ${address}`);
   say(`INFO ${JSON.stringify(info)}`);
   say(`SWITCH ${EVERY > own ? `catchup=${EVERY} is in the address (the config's own is ${own})` : `no switch in the address: the config's own ${own} ticks a picture at the most`}; the page says ${JSON.stringify(info.catchUp)}`);
@@ -61,84 +71,140 @@ try {
   if (info.seed !== made.seed) throw new Error(`the page's seed is ${info.seed}, the take's ${made.seed}`);
   if (box[0] > 0 || box[1] > 0 || box[2] < W || box[3] < H) throw new Error(`the picture does not fill the window: ${JSON.stringify(box)}`);
 
-  // The mouse, as tests/walk/person-page.mjs lays and moves it: its first event lays it in the middle; a move
-  // that would carry it out of the window goes round its edge, so that the one event the page hears carries
-  // exactly the pixels he moved. A long move goes in parts of half the window at the most.
-  let [mx, my] = [W / 2, H / 2];
-  let [events, wraps] = [0, 0];
-  await page.mouse.move(mx, my);
-  const moveOne = async (dx, dy) => {
-    let [nx, ny] = [mx + dx, my + dy];
-    if (nx < 0 || nx > W - 1 || ny < 0 || ny > H - 1) {
-      if (nx > W - 1) nx = dx - 1; else if (nx < 0) nx = W + dx;
-      if (ny > H - 1) ny = dy - 1; else if (ny < 0) ny = H + dy;
-      await page.mouse.move(nx - dx, ny - dy);
-      wraps += 1;
-    }
-    [mx, my] = [nx, ny];
-    await page.mouse.move(mx, my);
-  };
-  const [partX, partY] = [Math.floor(W / 2), Math.floor(H / 2)];
-  const move = async (dx, dy) => {
-    let [rx, ry] = [dx, dy];
-    while (rx !== 0 || ry !== 0) {
-      const [cx, cy] = [Math.max(-partX, Math.min(partX, rx)), Math.max(-partY, Math.min(partY, ry))];
-      await moveOne(cx, cy);
-      [rx, ry] = [rx - cx, ry - cy];
-    }
-  };
-  const BUTTON_NAME = { 0: 'left', 1: 'middle', 2: 'right' };
-  const send = async (calls) => {
+  // The keys and the mouse: each a browser's own event, sent on one line to the browser and not waited for.
+  const cdp = await context.newCDPSession(page);
+  const refusedByBrowser = [];
+  const acks = [];
+  const fire = (method, params) => { acks.push(cdp.send(method, params).catch((e) => refusedByBrowser.push(`${method} ${params.type}: ${String(e?.message ?? e).slice(0, 160)}`))); if (acks.length > 4000) acks.splice(0, 2000); };
+  const KEY = { ShiftLeft: ['Shift', 16], ShiftRight: ['Shift', 16], ArrowLeft: ['ArrowLeft', 37], ArrowUp: ['ArrowUp', 38], ArrowRight: ['ArrowRight', 39], ArrowDown: ['ArrowDown', 40], Space: [' ', 32] };
+  const keyOf = (code) => { if (KEY[code]) return KEY[code]; if (/^Key[A-Z]$/.test(code)) return [code[3].toLowerCase(), code.charCodeAt(3)]; throw new Error(`no key is known here for the code ${code}`); };
+  const BUTTON = { 0: ['left', 1], 2: ['right', 2] };
+  let [mx, my] = [PX, PY];
+  let [lowX, highX, lowY, highY] = [mx, mx, my, my];
+  let events = 0;
+  let outOfPage = null;
+  const send = (calls) => {
     for (const c of calls) {
+      if ('key' in c) { const [key, vk] = keyOf(c.key); fire('Input.dispatchKeyEvent', { type: c.down ? 'rawKeyDown' : 'keyUp', code: c.key, key, windowsVirtualKeyCode: vk }); }
+      else if ('move' in c) {
+        const [nx, ny] = [mx + c.move[0], my + c.move[1]];
+        if (nx < 1 || nx > W - 2 || ny < 1 || ny > H - 2) { outOfPage = `a move of ${c.move[0]}, ${c.move[1]} px from ${mx}, ${my} would carry the pointer out of the page of ${W} by ${H}`; return; }
+        [mx, my] = [nx, ny];
+        [lowX, highX, lowY, highY] = [Math.min(lowX, mx), Math.max(highX, mx), Math.min(lowY, my), Math.max(highY, my)];
+        fire('Input.dispatchMouseEvent', { type: 'mouseMoved', x: mx, y: my, button: 'none', buttons: 0 });
+      } else if ('wheel' in c) fire('Input.dispatchMouseEvent', { type: 'mouseWheel', x: mx, y: my, deltaX: 0, deltaY: c.wheel * 100, button: 'none', buttons: 0 });
+      else { const [name, bit] = BUTTON[c.press]; fire('Input.dispatchMouseEvent', { type: 'mousePressed', x: mx, y: my, button: name, buttons: bit, clickCount: 1 }); fire('Input.dispatchMouseEvent', { type: 'mouseReleased', x: mx, y: my, button: name, buttons: 0, clickCount: 1 }); }
       events += 1;
-      if ('key' in c) await (c.down ? page.keyboard.down(c.key) : page.keyboard.up(c.key));
-      else if ('move' in c) await move(c.move[0], c.move[1]);
-      else if ('wheel' in c) await page.mouse.wheel(0, c.wheel * 100);
-      else { await page.mouse.down({ button: BUTTON_NAME[c.press] }); await page.mouse.up({ button: BUTTON_NAME[c.press] }); }
     }
+    // A key the page does not own comes up last: what was sent is heard as soon as the page is free, not held
+    // for the picture after.
+    fire('Input.dispatchKeyEvent', { type: 'keyUp', code: 'F15', key: 'F15', windowsVirtualKeyCode: 126 });
   };
-  // The state, whole, and what happened since a tick: the set-backs and how often the table refused him.
-  const read = (since) => page.evaluate((t) => {
-    const state = window.showcase.state();
-    const e = window.showcase.events();
-    const setBacks = []; let refused = 0;
-    for (const x of e.events ?? []) {
-      if (!(x.tick > t)) continue;
-      if (x.event.kind === 'setBack') setBacks.push({ tick: x.tick, id: x.event.id, cause: x.event.cause });
-      else if (x.event.kind === 'refused') refused += 1;
+  // One look of his is sent in parts where it holds more than one move of the mouse or more than one notch: the
+  // page hears the moves of one picture as one. Each part has a picture of its own.
+  const partsOf = (calls) => {
+    const parts = [[]]; let [move, wheel] = [false, false];
+    for (const c of calls) {
+      if (('move' in c && move) || ('wheel' in c && wheel)) { parts.push([]); [move, wheel] = [false, false]; }
+      parts[parts.length - 1].push(c);
+      if ('move' in c) move = true; else if ('wheel' in c) wheel = true;
     }
-    return { state, setBacks, refused, through: e.through ?? null, placeholder: e.placeholder ?? null };
-  }, since);
+    return parts;
+  };
+  // The page's clock is waited for and the state read in one call: the state whole, and what happened since a
+  // tick: the set-backs and how often the table refused him.
+  const waitRead = (since) => {
+    let timer;
+    const stalled = new Promise((_, no) => { timer = setTimeout(() => no(new Error('the clock did not go on in 180 s')), 180000); });
+    const read = page.evaluate((t) => new Promise((done) => {
+      const look = () => {
+        const state = window.showcase.state();
+        if (!(state.tick > t)) { setTimeout(look, 1); return; }
+        const e = window.showcase.events();
+        const setBacks = []; let refused = 0;
+        for (const x of e.events ?? []) {
+          if (!(x.tick > t)) continue;
+          if (x.event.kind === 'setBack') setBacks.push({ tick: x.tick, id: x.event.id, cause: x.event.cause });
+          else if (x.event.kind === 'refused') refused += 1;
+        }
+        done({ state, setBacks, refused, through: e.through ?? null, placeholder: e.placeholder ?? null });
+      };
+      look();
+    }), since);
+    return Promise.race([read, stalled]).finally(() => clearTimeout(timer));
+  };
 
-  let got = await read(-1);
+  // The first event lays the pointer where it begins; two pictures go by before he looks.
+  fire('Input.dispatchMouseEvent', { type: 'mouseMoved', x: mx, y: my, button: 'none', buttons: 0 });
+  let got = await waitRead(-1);
+  got = await waitRead(got.state.tick);
+  got = await waitRead(got.state.tick);
   let s = got.state;
+  say(`POINTER laid at ${mx}, ${my}`);
   say(`START tick ${s.tick} (the page's clock ran before he touched it), in ${s.walker.table.at}; events through ${got.through}, placeholder ${got.placeholder}`);
   const t1 = stamp();
   const first = s.tick;
-  let [looks, late, frames, mostTicks, leastTicks, otherThanEvery] = [0, 0, 0, 0, Infinity, 0];
+  let [looks, pictures, mostTicks, leastTicks, otherThanEvery, splitLooks] = [0, 0, 0, Infinity, 0, 0];
+  // Beside the page: where node says the page should stand after each picture, from the state it stood in.
+  let [checked, apart, besideBroken] = [0, 0, null];
+  const apartAt = [];
+  let owed = null;
+  const check = () => {
+    if (!owed || besideBroken) { owed = null; return; }
+    const o = owed; owed = null;
+    try {
+      const p = made.beside.after(o.from, o.inputs);
+      const w = o.to.walker;
+      const far = Math.hypot(p.feet[0] - w.feet[0], p.feet[1] - w.feet[1], p.feet[2] - w.feet[2]);
+      const turn = Math.abs(p.yaw - w.rig.yawDeg);
+      checked += 1;
+      if (p.at !== w.table.at || far > 1e-6 || turn > 1e-6) { apart += 1; if (apartAt.length < 12) apartAt.push(`tick ${o.from.tick}->${o.to.tick} in ${o.from.walker.table.at}: the page stands in ${w.table.at}, node says ${p.at}; feet ${far.toFixed(4)} m apart, the turn ${turn.toFixed(3)} deg apart`); }
+    } catch (e) { besideBroken = String(e?.message ?? e).slice(0, 200); }
+  };
   let lastAt = s.walker.table.at; let lastSaid = t1; let stoppedBy = null;
+  const faultOf = () => {
+    if (pageErrors.length) return `the first fault: a page error after tick ${pageErrors[0].afterTick}, in ${pageErrors[0].inState}: ${pageErrors[0].text}`;
+    if (s.fault) return `the first fault: the page's state names a fault at tick ${s.tick}, in ${s.walker.table.at}: ${JSON.stringify(s.fault).slice(0, 300)}`;
+    if (refusedByBrowser.length) return `the first fault: the browser refused an event after tick ${s.tick}, in ${s.walker.table.at}: ${refusedByBrowser[0]}`;
+    if (outOfPage) return `the first fault: at tick ${s.tick}, in ${s.walker.table.at}, ${outOfPage}`;
+    if (under) return `free MB under the floor of ${FLOOR_MB}, at tick ${s.tick}, in ${s.walker.table.at}`;
+    return null;
+  };
   while (true) {
-    if (person.over) break;
-    if (under) { stoppedBy = `free MB under the floor of ${FLOOR_MB}`; break; }
+    seenAt = { tick: s.tick, at: s.walker.table.at };
+    stoppedBy = faultOf();
+    if (stoppedBy || person.over) break;
     if (stamp() - t1 > WALL) { stoppedBy = `the wall seconds given (${WALL})`; break; }
-    await send(person.looks(s));
-    looks += 1;
-    const after = await page.evaluate(() => window.showcase.state().tick);
-    if (after !== s.tick) late += 1;
-    const before = s.tick;
-    await page.waitForFunction((t) => window.showcase.state().tick > t, before, { timeout: 120000, polling: 4 });
-    got = await read(before);
-    s = got.state;
-    const ran = s.tick - before;
-    frames += 1; mostTicks = Math.max(mostTicks, ran); leastTicks = Math.min(leastTicks, ran); if (ran !== EVERY) otherThanEvery += 1;
-    person.wentOn(s, ran, got.setBacks, got.refused);
-    for (const b of got.setBacks) say(`   SET BACK at tick ${b.tick}: ${b.id} (cause ${b.cause}); he stands in ${s.walker.table.at}; wall ${(stamp() - t1).toFixed(0)} s`);
-    if (s.walker.table.at !== lastAt) { say(`   tick ${s.tick}: ${s.walker.table.at}; wall ${(stamp() - t1).toFixed(0)} s; free ${freeMb()} MB`); lastAt = s.walker.table.at; lastSaid = stamp(); }
-    else if (stamp() - lastSaid > 120) { say(`   tick ${s.tick}: still in ${lastAt}; feet ${s.walker.feet.map((v) => v.toFixed(2)).join(', ')}; wall ${(stamp() - t1).toFixed(0)} s; free ${freeMb()} MB`); lastSaid = stamp(); }
+    const parts = partsOf(person.looks(s));
+    looks += 1; if (parts.length > 1) splitLooks += 1;
+    let [ranAll, refused] = [0, 0]; const setBacks = [];
+    for (const part of parts) {
+      send(part);
+      if (outOfPage) break;
+      for (const c of part) made.beside.did(c);
+      check();
+      const from = s;
+      try { got = await waitRead(from.tick); }
+      catch (e) { stoppedBy = `the first fault: after tick ${from.tick}, in ${from.walker.table.at}: ${String(e?.message ?? e).slice(0, 200)}`; break; }
+      s = got.state;
+      const ran = s.tick - from.tick;
+      owed = { from, inputs: made.beside.takes(ran), to: s };
+      pictures += 1; mostTicks = Math.max(mostTicks, ran); leastTicks = Math.min(leastTicks, ran); if (ran !== EVERY) otherThanEvery += 1;
+      ranAll += ran; refused += got.refused; setBacks.push(...got.setBacks);
+    }
+    if (stoppedBy) break;
+    if (outOfPage) continue;
+    person.wentOn(s, ranAll, setBacks, refused);
+    for (const b of setBacks) say(`   SET BACK at tick ${b.tick}: ${b.id} (cause ${b.cause}); he stands in ${s.walker.table.at}; wall ${(stamp() - t1).toFixed(0)} s`);
+    if (s.walker.table.at !== lastAt) { say(`   tick ${s.tick}: ${s.walker.table.at}; wall ${(stamp() - t1).toFixed(0)} s; free ${freeMb()} MB; pictures ${pictures}, apart from node ${apart}`); lastAt = s.walker.table.at; lastSaid = stamp(); }
+    else if (stamp() - lastSaid > 300) { say(`   tick ${s.tick}: still in ${lastAt}; feet ${s.walker.feet.map((v) => v.toFixed(2)).join(', ')}; wall ${(stamp() - t1).toFixed(0)} s; free ${freeMb()} MB; pictures ${pictures}, apart from node ${apart}`); lastSaid = stamp(); }
   }
+  check();
   const wall = stamp() - t1;
-  for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyE', 'KeyQ', 'ShiftLeft']) await page.keyboard.up(k);
+  for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyE', 'KeyQ', 'ShiftLeft']) { const [key, vk] = keyOf(k); fire('Input.dispatchKeyEvent', { type: 'keyUp', code: k, key, windowsVirtualKeyCode: vk }); }
+  await Promise.race([Promise.all(acks), new Promise((r) => setTimeout(r, 20000))]);
   const run = person.found(s);
+  const rcOf = () => (s.walker.table.at === run.takeEndedIn && pageErrors.length === 0 && !stoppedBy ? 0 : 1);
   const by = new Map();
   for (const b of run.setBacks) by.set(`${b.id} (cause ${b.cause}) in ${b.inState}, put in ${b.to}`, (by.get(`${b.id} (cause ${b.cause}) in ${b.inState}, put in ${b.to}`) ?? 0) + 1);
   say(`END tick ${s.tick}, in ${s.walker.table.at}; the take ends in ${run.takeEndedIn}; stopped by ${stoppedBy ?? run.stoppedBy ?? 'nothing: his run was over'}`);
@@ -148,11 +214,14 @@ try {
   for (const [what, times] of by) say(`   ${times} times by ${what}`);
   say(`TICKS of the page's clock while he drove: ${s.tick - first} (${((s.tick - first) / info.tickHz).toFixed(1)} s of the world); the take's ticks stepped beside him ${run.takeTicks} of ${made.ticks}; refused by the table ${run.refused} times`);
   say(`WALL ${wall.toFixed(1)} s of driving, ${(stamp() - t0).toFixed(1)} s with the page's load; ${((s.tick - first) / wall).toFixed(2)} ticks a wall second`);
-  say(`PICTURES ${frames} waits for the clock; ticks in one wait: least ${leastTicks}, most ${mostTicks}; waits of other than ${EVERY} ticks ${otherThanEvery}; looks ${looks}; looks whose keys were still going out when the clock went on ${late}`);
-  say(`EVENTS ${events} sent to the page; the mouse went round the window's edge ${wraps} times`);
+  say(`PICTURES ${pictures} waits for the clock; ticks in one wait: least ${leastTicks}, most ${mostTicks}; waits of other than ${EVERY} ticks ${otherThanEvery}; looks ${looks}, of which sent in parts ${splitLooks}`);
+  say(`BESIDE node's own step from the page's state, the same keys and mouse given: pictures laid beside ${checked}; the page stood otherwise (state, feet or turn) after ${apart}${apartAt.length ? ':' : ''}${besideBroken ? `; it broke: ${besideBroken}` : ''}`);
+  for (const l of apartAt) say(`   ${l}`);
+  say(`EVENTS ${events} sent to the page; the pointer stayed inside x ${lowX} to ${highX}, y ${lowY} to ${highY} of a page of ${W} by ${H}; events the browser refused ${refusedByBrowser.length}`);
   say(`PAGE ERRORS ${pageErrors.length}${pageErrors.length ? `: ${JSON.stringify(pageErrors.slice(0, 8))}` : ''}`);
+  say(`PROVES ${rcOf() === 0 ? 'the whole way on the live clock of the page at a coarse step of ' + EVERY + ' ticks a look, not at step 1' : 'not the whole way: see END and HOW FAR; what was tried is a coarse step of ' + EVERY + ' ticks a look, not step 1'}`);
   say(`FREE least ${Math.min(least, freeMb())} MB`);
-  rc = s.walker.table.at === run.takeEndedIn && pageErrors.length === 0 && !stoppedBy ? 0 : 1;
+  rc = rcOf();
   await context.close();
 } catch (e) {
   say('FAILED', String(e?.stack ?? e).slice(0, 1500));

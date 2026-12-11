@@ -1,0 +1,11 @@
+WHO walk_builder
+HEAD 297548b2a906206b61958b63f0f67f7f2c6529ac
+COMMAND npm run walk
+BEGAN 1:41:50 AM MT, Dec 11
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs
+
+walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs   or: npm run walk -- --logs   or: npm run walk -- --escape   or: npm run walk -- --person
+SECONDS 2
+RC 1

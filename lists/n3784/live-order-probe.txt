@@ -1,0 +1,39 @@
+WHO walk_builder
+HEAD 3bd04a157a99a9d4b9136e2badc6d8d4ff75ecf4; the page: dist/, a working build of main e7569ee2e
+COMMAND node out/work/n3784/live-order-probe.mjs 1280 720 0.125 12
+BROWSER shell build 1255, version 159.0.8154.6; window 1280 by 720 CSS px at device scale 0.125
+T1 the touch as the person gives it: dE m+1 m-1 uE dQ m+1 m-1 uQ
+   heard by the next picture (tick 180 -> 192): [dE m0,0 uE dQ uQ]
+   by the one after (-> 204): []; by the third: []
+   yaw -5.03, closed false/false -> yaw -5.03, closed false/false
+T2 the touch with the aim key let go and pressed between: dE m+1 uE dE m-1 uE dQ m+1 uQ dQ m-1 uQ
+   heard by the next picture (tick 216 -> 228): [dE m0,0 uE dE uE dQ uQ dQ uQ]
+   by the one after (-> 240): []; by the third: []
+   yaw -5.03, closed false/false -> yaw -5.03, closed false/false
+T3 dE m+30 and five notches away, uE
+   heard by the next picture (tick 252 -> 264): [dE m30,0 uE]
+   by the one after (-> 276): [w-800 w-1600]; by the third: [w-1600]
+   yaw -5.03, closed false/false -> yaw -5.03, closed false/false
+T4 dE m-30, five notches toward him with uE dE between each, uE
+   heard by the next picture (tick 288 -> 300): [dE m-30,0 uE dE uE dE uE dE uE dE uE dE uE]
+   by the one after (-> 312): [w800]; by the third: [w1600 w1600]
+   yaw -5.03, closed false/false -> yaw -5.03, closed false/false
+T5 dE m+30 uE, then m+40 with no key held (the view)
+   heard by the next picture (tick 326 -> 338): [dE m70,0 uE]
+   by the one after (-> 350): []; by the third: []
+   yaw -5.03, closed false/false -> yaw -5.03, closed false/false
+T6 m-40 (the view), dQ m-30 uQ, the left button, KeyW down
+   heard by the next picture (tick 362 -> 374): [m-40,0 dQ m-30,0 uQ p0 r0 dW]
+   by the one after (-> 386): []; by the third: []
+   yaw -5.03, closed false/false -> yaw -0.23, closed true/false
+T7 KeyW up, the left button again, twelve notches away with uE dE between each
+   heard by the next picture (tick 398 -> 410): [uW p0 r0 dE uE dE uE dE uE dE uE dE uE dE uE dE uE dE uE dE uE dE uE dE uE dE uE dE uE]
+   by the one after (-> 422): [w-800]; by the third: [w-1600]
+   yaw -0.23, closed true/false -> yaw -0.23, closed false/false
+T8 twelve notches toward him, nothing between
+   heard by the next picture (tick 434 -> 446): [w-1600]
+   by the one after (-> 458): [w-1600]; by the third: [w-1600]
+   yaw -0.23, closed false/false -> yaw -0.23, closed false/false
+PAGE ERRORS 0
+DONE
+RC 0
