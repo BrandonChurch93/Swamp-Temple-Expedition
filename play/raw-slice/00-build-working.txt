@@ -1,0 +1,43 @@
+WHO: /root/tools_builder
+HEAD: 24469526bb9813812c26706c73dbff5be94600ff
+TREE: 79f37d0dafdfa15931749e21b498d928cf86d382
+BUILD MODE: this log is the build: npm run build -- --mode working
+PROOF SWITCH: not on: no address is opened by a build; none set by me
+FREE MB AT START: 762
+TIME: 4:40:29 AM MT, Dec 11, 2026
+COMMAND: npm run build -- --mode working
+---- output
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 207 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 417602360 bytes before, 243263420 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.75 kB │ gzip:   1.09 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-Db0dc85_.js                        8.80 kB │ gzip:   3.98 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DVR7XG1J.js                   61.35 kB │ gzip:  22.37 kB
+dist/assets/walked-DuUSP2ZT.js                     224.96 kB │ gzip:  71.75 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-BRbYN9g8.js  1,418.80 kB │ gzip: 215.19 kB
+dist/assets/world-CxtB7USF.js                    1,480.44 kB │ gzip: 391.23 kB
+
+✓ built in 12.34s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 11.8s of the 12.3s build (96%).
+
+  total  %build  calls   avg   max  callback
+   6.1s     49%      1  6.1s  6.1s  plugin showcase-packed-models · writeBundle
+   2.4s     20%      1  2.4s  2.4s  plugin vite:prepare-out-dir · renderStart
+   2.2s     18%    203  11ms  2.2s  plugin showcase-facts · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+---- end of output
+WALL SECONDS: 14
+RC: 0

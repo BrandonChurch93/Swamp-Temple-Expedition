@@ -1,0 +1,39 @@
+The slow set on the candidate: the slice of tools (n4097, n4098), Dec 11, 2026, 4:40 to 4:45 AM MT
+
+Head 24469526bb9813812c26706c73dbff5be94600ff (main, the candidate), detached, tree clean by git status.
+Tree 79f37d0dafdfa15931749e21b498d928cf86d382.
+Places checked against tests/SLOW-SET.txt on that head, comment lines not counted: 50 is
+tests/hands/reading.test.mjs and 58 is src/scenes/escape/gap-angles.test.ts, as the note has them.
+
+The way (MEASURED): npm run build -- --mode working once, RC 0, built in 12.34 s, 14 s wall. Then each file
+once, in the list's order, by npm test -- <file>, the exit code caught. No switch and no variable was set by
+me. Nothing was run twice. Nothing was mended.
+
+The table (MEASURED)
+  place  file                                    RC  count line                  seconds (vitest / wall)
+  51     src/scenes/escape/site-config.test.ts   0   1 file passed, 4 of 4       3.30 / 5
+  52     tests/scenes/near-held.test.ts          0   1 file passed, 3 of 3       135.30 / 136
+  54     src/scenes/heart/held.test.ts           0   1 file passed, 4 of 4       49.42 / 51
+  57     tests/hands/route-hands.test.ts         0   1 file passed, 13 of 13     44.07 / 44
+  58     src/scenes/escape/gap-angles.test.ts    0   1 file passed, 5 of 5       37.46 / 39
+  Five files, 29 of 29 cases, no red.
+
+NOT RUN on this machine, by n4098: 50 tests/hands/reading.test.mjs, 53 tests/creatures/live-page.test.mjs,
+55 tests/hands/route-emulator.test.mjs, 56 tests/core/hint-session-emulator.test.mjs. Each builds the site
+again (340 MB) into a folder of its own; the machine has 762 MB free and a floor of 600.
+
+The proof switch (the address word catchup): not on in any of the five. No file of the five asks it in its
+own text (0 lines each, counted by grep for catchup and CATCH_UP); none was set by me. Each log says so.
+
+The disk (MEASURED, sampled every 2 s by the run's script)
+  before the build 762 MB; after the build 762 MB; at the start and the end of each of the five files 762 MB.
+  The least sample of the whole run is 600 MB. Every sample named beside a file is 762, so the dip was in
+  the build's 14 seconds or between two of those samples; the script kept one least number, not its time.
+  600 is on the floor, not above it. No run was stopped by it: the script's check stood after the build.
+
+Left as it was: out/work/test-core-hint-session/dist in that tree, a link to dist/ made at 11:01 PM MT,
+Dec 10 (my device for the disk, named in mail 176). No file of the five reads it. Nothing was removed.
+
+The raw logs: play/raw-slice/ on this branch, one file per command (WHO, HEAD, TREE, BUILD MODE, PROOF SWITCH,
+FREE MB AT START, TIME, COMMAND, the output, WALL SECONDS, RC), with status.txt, free-least.txt and the
+script as it ran (slice-run.sh.txt).
