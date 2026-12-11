@@ -4683,7 +4683,11 @@ part('world.particles', 'the world on the page', () => {
       expect(bare.all[i].scene.particleParts, `frame ${frame}`).toEqual([]);
       expect(bare.all[i].scene.particlesInTheAir, `frame ${frame}`).toBe(0);
       expect(run.all[i].scene.particleParts, `frame ${frame}`).toEqual([SMALL_SOURCE.part]);
-      expect(run.all[i].scene.standInParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
+      // No look line draws a source yet: the part reads a stand-in's by the count alone (the lead's ruling of Dec 11, 2026, 4:54 AM MT).
+      expect(run.all[i].scene.standInParts, `frame ${frame}`).toContain(SMALL_SOURCE.part);
+      expect(run.all[i].scene.sourcesWithout, `frame ${frame}`).toEqual([{ part: SMALL_SOURCE.part, piece: null }]);
+      expect(bare.all[i].scene.sourcesWithout, `frame ${frame}`).toEqual([]);
+      expect(bare.all[i].scene.standInParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
       expect(run.all[i].scene.modelParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
       expect(run.all[i].scene.waterParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
       // How many fly is what the pure reckoning gives for the frame's own tick: nothing is stepped or kept on the page.
@@ -4705,7 +4709,8 @@ part('world.particles', 'the world on the page', () => {
     expect(alone.rgb.equals(run.all[1].rgb)).toBe(true);
     // A look of the source's part: the record names it in the list with its one source, no stand-in piece, no model and no sheet, and counts its own pixels.
     const looked = await drawn({ ...asked, part: SMALL_SOURCE.part });
-    expect(looked.record.part).toMatchObject({ id: SMALL_SOURCE.part, inList: true, pieces: 0, standIn: false, sources: 1 });
+    expect(looked.record.part).toMatchObject({ id: SMALL_SOURCE.part, inList: true, pieces: 0, standIn: true, sources: 1, undrawnSources: 1 });
+    expect(looked.record.standIns.find((row) => row.part === SMALL_SOURCE.part)).toEqual({ part: SMALL_SOURCE.part, unit: looked.record.part.unit, pieces: 1 });
     expect(looked.record.part.models).toBeUndefined();
     expect(looked.record.part.sheets).toBeUndefined();
     expect(looked.scene.particlesInTheAir).toBe(countOf(particlesAt(source, looked.record.tick, HZ)));
@@ -4716,6 +4721,7 @@ part('world.particles', 'the world on the page', () => {
     const other = await drawn({ ...asked, part: 'small.box' });
     expect(other.record.part.inList).toBe(true);
     expect(other.record.part.sources).toBeUndefined();
+    expect(other.record.part.undrawnSources).toBeUndefined();
   });
 });
 
