@@ -139,6 +139,13 @@ export interface MovingShape {
   solid: boolean;
   /** Meeting the walker's body gets the walker: the set-back of the obstacle the walker is in. */
   touch: boolean;
+  /**
+   * Where it leads a body it stops: a point of the plan (x, z). The part of his move that slides along its side
+   * then goes toward that point, as long as his whole move, whichever way it lay (./state.ts, `alongLed`): he is
+   * turned along it by his own walking and moved by nothing else. Left out: he slides the way his move lies. A
+   * solid one alone leads. (The side that steers him into the round door's last gap in the escape names the gap.)
+   */
+  leadsTo?: readonly [number, number];
 }
 
 /** What a system hands the walk at every tick: its moving shapes, the water that rises or falls, and a floor that moves. */
