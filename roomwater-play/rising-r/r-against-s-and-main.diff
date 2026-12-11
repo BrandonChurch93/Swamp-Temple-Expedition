@@ -1,0 +1,396 @@
+diff --git a/parts/PARTS.json b/parts/PARTS.json
+index c1fb7bbbd..c94208900 100644
+--- a/parts/PARTS.json
++++ b/parts/PARTS.json
+@@ -26,8 +26,8 @@
+     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
+   },
+   "counts": {
+-    "stand-in": 13,
+-    "built": 333,
++    "stand-in": 12,
++    "built": 334,
+     "fallback": 0,
+     "ended": 2
+   },
+@@ -13685,7 +13685,7 @@
+             },
+             {
+               "path": "src/scenes/escape/draw.ts",
+-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
++              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
+             },
+             {
+               "path": "src/scenes/escape/made.ts",
+@@ -13727,7 +13727,7 @@
+             },
+             {
+               "path": "src/scenes/escape/draw.ts",
+-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
++              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
+             },
+             {
+               "path": "src/scenes/escape/made.ts",
+@@ -13769,7 +13769,7 @@
+             },
+             {
+               "path": "src/scenes/escape/draw.ts",
+-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
++              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
+             },
+             {
+               "path": "src/scenes/escape/made.ts",
+@@ -13784,25 +13784,37 @@
+         },
+         {
+           "id": "escape.the-rising-water",
+-          "name": "The rising water",
++          "name": "The rising water (first pass, unjudged: handed in as a built sheet of water by builtWaterOf; no spray this pass)",
+           "unit": "escape",
+           "usedBy": [],
+           "method": "Rooms that break",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
++            "by": "code",
+             "script": null,
+-            "planned": null,
++            "planned": {
++              "file": "kit/03-METHOD.md",
++              "heading": "Rooms that break",
++              "words": [
++                "The rising water is a moving surface"
++              ]
++            },
+             "assets": []
+           },
+           "files": [
++            {
++              "path": "src/core/draw.ts",
++              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
++            },
+             {
+               "path": "src/scenes/escape/draw.ts",
+-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
++              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "src/scenes/escape/draw.ts": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
++          },
+           "light": null,
+           "fallback": null
+         },
+@@ -13833,7 +13845,7 @@
+             },
+             {
+               "path": "src/scenes/escape/draw.ts",
+-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
++              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
+             },
+             {
+               "path": "src/scenes/escape/sinking.ts",
+@@ -13871,7 +13883,7 @@
+             },
+             {
+               "path": "src/scenes/escape/draw.ts",
+-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
++              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
+             },
+             {
+               "path": "src/scenes/escape/made.ts",
+diff --git a/src/scenes/escape/draw.ts b/src/scenes/escape/draw.ts
+index bd8e09b89..4f0f69d22 100644
+--- a/src/scenes/escape/draw.ts
++++ b/src/scenes/escape/draw.ts
+@@ -7,7 +7,10 @@
+ // share of its line: it is born at the round door, follows the boat, catches it up and passes it, by the boat's
+ // metres and by no clock. Outside, where the temple has gone down, the swamp stands over its rooms at the height
+ // it holds. The blocks of the hall are drawn only in the escape: in the hole of the roof until their fall is set off, then falling to the floor in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
+-// The block of the hall and the flat boat are drawn as their made files (./made.ts), a first built pass; the wave and the waters are grey stand-ins.
++// The block of the hall and the flat boat are drawn as their made files (./made.ts), a first built pass; the swamp over the temple is a grey stand-in.
++// The rising water is handed in as a built sheet of water (src/core/draw.ts, `builtWaterOf`; the deputy's note n4056 of Dec 11, 2026, 2:31 AM MT, after
++// the heart's waters): the sheet `risingOf` gives, lowered with its room, then turned, once, the flag false, the same shape and pose. A first pass,
++// unjudged; its spray is not drawn.
+ // The torrents through the side walls of the hall (the layout's `changes` for the hall of roots) are dressing, a made file and no thing of the layout:
+ // in the scene from the escape's first state on, where they stand in the layout's frame, and lower with the temple once it goes down.
+ import { builtWaterOf, type DrawList, type FolderDrawing, type PlanPoint, type StandIn } from '../../core/draw.ts';
+@@ -62,6 +65,8 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
+     const places = new Map(thingsOf(world.sources, UNIT).map((thing) => [thing.part, poseOf(thing.solid).p]));
+     const things = greyDrawing(part, world).map((thing) => {
+       if (thing.is !== 'standin') return thing;
++      // The rising water: the sheet as it lies after it is lowered with its room, handed in as a built sheet.
++      if (thing.part === rising.part && thing.shape.kind === 'water') return builtWaterOf(thing);
+       // The swamp over the temple is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheets at the same
+       // places, saying they are no stand-in, their surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
+       // on ruling W3; the deputy's note n4037). A first pass, unjudged.
+diff --git a/src/scenes/escape/escape.test.ts b/src/scenes/escape/escape.test.ts
+index 843603802..38c08700c 100644
+--- a/src/scenes/escape/escape.test.ts
++++ b/src/scenes/escape/escape.test.ts
+@@ -264,9 +264,12 @@ describe('the escape, drawn', () => {
+     const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
+     // The one exception to a row that reads built with no made file (the lead's rulings of Dec 11, 2026, 12:13 AM MT and 2:36 AM MT, on ruling W3): a row
+     // whose part is drawn as a built sheet of water and nowhere as a stand-in, decided with the scenes check's own helper of ruling W3 (builtSheetsOf).
+-    // Here it is the swamp over the temple, which is in the scene once the temple is down. Such a row reads built, by code, and names no script. A first pass, unjudged.
++    // Here they are the swamp over the temple, which is in the scene once the temple is down, and the rising water, which is in the scene in each state of a
++    // room (the deputy's notes n4056 and n4079 of Dec 11, 2026): so the lists read are the temple down and every state of the table. Such a row reads built,
++    // by code, and names no script. A first pass, unjudged.
+     const sunk = page.draw({ ...at(states[states.length - 1].id), sink: { fromM: 0, downM: 1 } }, 0, world);
+-    const builtAlone = [...new Set(builtSheetsOf(sunk).map((t) => t.part))].filter((id) => !standInsOf(sunk).some((t) => t.part === id)).sort();
++    const seen = [...sunk, ...states.flatMap((state) => page.draw(at(state.id), 0, world))];
++    const builtAlone = [...new Set(builtSheetsOf(seen).map((t) => t.part))].filter((id) => !standInsOf(seen).some((t) => t.part === id)).sort();
+     const byCode = builtByCode();
+     const builtFaults = (rows: typeof onDisk.parts, admitted: readonly string[] = builtAlone): string[] => rows.flatMap((row) => {
+       const made = handedIn.find((r) => r.part === row.id);
+@@ -282,13 +285,23 @@ describe('the escape, drawn', () => {
+     });
+     expect(handedIn.length).toBeGreaterThan(0);
+     expect(builtFaults(onDisk.parts)).toEqual([]);
+-    // The exception is the swamp and no other row: withheld, the swamp's row is caught as before; and its row turned back to a stand-in's, with the sheet still built, is caught.
+-    expect(builtAlone).toEqual([swamp.part]);
+-    expect(builtFaults(onDisk.parts, [])).toEqual([`${swamp.part}: it reads built and no made file is handed in for it`]);
+-    const standInRow = onDisk.parts.find((row) => !builtStates.includes(row.state) && !row.madeOf.script && !handedIn.some((r) => r.part === row.id) && !builtAlone.includes(row.id))!;
++    // The exception is the two waters and no other row: withheld, each water's row is caught as before, both and one by one; and each row turned back to a
++    // stand-in's, with the sheet still built, is caught.
++    expect(builtAlone).toEqual([rising.part, swamp.part].sort());
++    const unmade = (id: string): string => `${id}: it reads built and no made file is handed in for it`;
++    expect(builtFaults(onDisk.parts, []).sort()).toEqual([unmade(rising.part), unmade(swamp.part)].sort());
++    expect(builtFaults(onDisk.parts, [rising.part])).toEqual([unmade(swamp.part)]);
++    expect(builtFaults(onDisk.parts, [swamp.part])).toEqual([unmade(rising.part)]);
++    // The row whose words a water's row is turned back to: with both waters built, the one row of the escape that reads a stand-in still is one a made file
++    // is handed in for, so it is no longer asked to have none.
++    const standInRow = onDisk.parts.find((row) => !builtStates.includes(row.state) && !row.madeOf.script && !builtAlone.includes(row.id))!;
++    expect(standInRow).toBeDefined();
+     expect(builtFaults(onDisk.parts.map((row) => (row.id === swamp.part ? { ...row, state: standInRow.state, madeOf: { ...row.madeOf, by: standInRow.madeOf.by } } : row)))).not.toEqual([]);
+     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
+-    expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.part ? { ...row, state: builtStates[0] } : row)))).not.toEqual([]);
++    // The rising water's row is a built row now, and no row of the escape is left that reads a stand-in with no made file: the broken copy that turned the
++    // rising row to built (a row that reads built with no made file) is the row withheld above, caught in those words. And the rising water's row read as
++    // the stand-in it was, while the escape draws it as a built sheet, is caught.
++    expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.part ? { ...row, state: standInRow.state, madeOf: { ...row.madeOf, by: standInRow.madeOf.by } } : row)))).not.toEqual([]);
+     const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && !builtStates.includes(row.state));
+     expect(waits).toBeDefined();
+     expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, madeOf: { ...row.madeOf, script: onDisk.parts.find((r) => r.madeOf.script)!.madeOf.script } } : row)))).not.toEqual([]);
+@@ -296,7 +309,7 @@ describe('the escape, drawn', () => {
+     // (./made.ts): its row stands after the escape's other own parts, and it has no stand-in to be drawn at rest.
+     const own = [rising, swamp, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: rising.method }))];
+     const asked = partRows(sources, UNIT, own) as { parts: { id: string }[] };
+-    // The swamp's row, built as a sheet of water, is read here as the row it began as too (the water turned back): the layout's list is held as before.
++    // Each water's row, built as a sheet of water, is read here as the row it began as too (the water turned back): the layout's list is held as before.
+     const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) || builtAlone.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+     // The list with everything of the escape in it: the first slot that has the wave in the scene.
+     const list = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world);
+@@ -314,11 +327,14 @@ describe('the escape, drawn', () => {
+  */
+ function risingFaults(list: DrawList, slot: EscapeSlot): string[] {
+   const faults: string[] = [];
+-  const sheets = list.flatMap((t) => (t.is === 'standin' && t.part === rising.part ? [t] : []));
++  // The rising water is handed in as a built sheet (the deputy's note n4056 of Dec 11, 2026, 2:31 AM MT): a sheet of it in either kind is read here,
++  // and one that is no built sheet with the flag false is a fault.
++  const sheets = list.flatMap((t) => ((t.is === 'standin' || t.is === 'water') && t.part === rising.part ? [t] : []));
+   const handed = waterOf(slot, world);
+   if (sheets.length !== handed.length) return [`${sheets.length} sheets of rising water are drawn, and the walk is handed ${handed.length}`];
+   for (const sheet of sheets) {
+     if (sheet.shape.kind !== 'water') { faults.push('the rising water is drawn as no sheet of water'); continue; }
++    if (sheet.is !== 'water' || sheet.standIn !== false) faults.push('the rising water is drawn as no built sheet of water');
+     if (Math.abs(sheet.pose.p[1] - slot.surfaceYM) > 1e-9) faults.push(`the sheet lies at ${sheet.pose.p[1]}, and the water stands at ${slot.surfaceYM}`);
+     const xs = sheet.shape.outline.map((q) => sheet.pose.p[0] + q[0]);
+     const zs = sheet.shape.outline.map((q) => sheet.pose.p[2] + q[1]);
+@@ -352,7 +368,9 @@ describe('the rising water of the escape, drawn', () => {
+     const risen = { ...slot, surfaceYM: slot.surfaceYM + 1 };
+     expect(waterOf(risen, world).length).toBe(1);
+     expect(risingFaults(drawing.draw(slot, 0, world), risen)).not.toEqual([]);
+-    expect(risingFaults(drawing.draw(risen, 0, world).filter((t) => !(t.is === 'standin' && t.part === rising.part)), risen)).not.toEqual([]);
++    expect(risingFaults(drawing.draw(risen, 0, world).filter((t) => !((t.is === 'standin' || t.is === 'water') && t.part === rising.part)), risen)).not.toEqual([]);
++    // And the sheet as it was drawn: the stand-in sheet `risingOf` gives, in the built sheet's place.
++    expect(risingFaults([...drawing.draw(risen, 0, world).filter((t) => !(t.is === 'water' && t.part === rising.part)), ...risingOf(risen, world)], risen)).not.toEqual([]);
+     expect(risingFaults(drawing.draw(risen, 0, world), mechanism.rest(world))).not.toEqual([]);
+   });
+ });
+diff --git a/src/scenes/escape/parts.json b/src/scenes/escape/parts.json
+index 9a329160a..ad2dffe90 100644
+--- a/src/scenes/escape/parts.json
++++ b/src/scenes/escape/parts.json
+@@ -63,14 +63,22 @@
+     },
+     {
+       "id": "escape.the-rising-water",
+-      "name": "The rising water",
++      "name": "The rising water (first pass, unjudged: handed in as a built sheet of water by builtWaterOf; no spray this pass)",
+       "method": "Rooms that break",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
++          "src/core/draw.ts",
+           "src/scenes/escape/draw.ts"
+-        ]
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Rooms that break",
++          "words": [
++            "The rising water is a moving surface"
++          ]
++        }
+       }
+     },
+     {
+diff --git a/tests/scenes/escape-waters.test.ts b/tests/scenes/escape-waters.test.ts
+new file mode 100644
+index 000000000..a8c42db65
+--- /dev/null
++++ b/tests/scenes/escape-waters.test.ts
+@@ -0,0 +1,146 @@
++// The rising water of the escape, handed in by the contract's built form (src/core/draw.ts, `builtWaterOf`; the
++// deputy's note n4056 of Dec 11, 2026, 2:31 AM MT, after the heart's waters and the lead's ruling of Dec 10, 2026,
++// 11:50 PM MT, on ruling W3): in every state of the escape, and as the water rises, it is drawn once for each water
++// the walk is handed, as a built sheet of water that carries the flag false, in the shape and at the place of the
++// stand-in sheet of the same slot after that sheet is lowered with its room, and nowhere as a stand-in; and its row
++// reads built, by code. A first pass, unjudged: the unit's number is not touched, nothing here says the water is
++// done, and its spray is not drawn. The torrents and the swamp over the temple are not held here.
++// By node alone: no page, no picture.
++//
++// Run alone: npx vitest run tests/scenes/escape-waters.test.ts
++import { describe, expect, it } from 'vitest';
++import { builtWaterOf, faultsOf, standInsOf, waterSheetsOf, type DrawList, type StandIn } from '../../src/core/draw.ts';
++import { drawing, greyDrawing, risingOf } from '../../src/scenes/escape/draw.ts';
++import { goesDown, sinkingOf } from '../../src/scenes/escape/sinking.ts';
++import { mechanism, rising, UNIT, waterOf, type EscapeSlot } from '../../src/scenes/escape/system.ts';
++import { slotAt, statesOf, withSink } from '../../src/scenes/logrun/blockout.ts';
++import { builtByCode, builtSheetsOf, partsFaults, partsFileOf, SEED, sources, world } from './checks.ts';
++
++const NAME = 'The rising water';
++const NOTE = '(first pass, unjudged: handed in as a built sheet of water by builtWaterOf; no spray this pass)';
++const UPS = [0, 0.4, 1.1];
++const states = statesOf(world.table, sources, UNIT);
++const at = (id: string, up = 0): EscapeSlot => { const slot = slotAt(mechanism, world, SEED, id); return { ...slot, surfaceYM: slot.surfaceYM + up }; };
++/** Every slot the cases read: each state of the escape, with the water where it stands there and risen. */
++const slots = states.flatMap((state) => UPS.map((up) => ({ name: `${state.id}, the water ${up} m up`, slot: at(state.id, up) })));
++/** The temple as far down as it goes: the sink of a slot whose rooms have gone down whole. */
++const sinking = sinkingOf(world);
++const sunk = (slot: EscapeSlot): EscapeSlot => withSink(slot, { fromM: sinking.fromM, downM: sinking.settledM });
++/** The stand-in sheets of the rising water as the escape's grey drawing has them at a slot: lowered with their room. */
++const greySheets = (slot: EscapeSlot | undefined): StandIn[] => standInsOf(greyDrawing(slot, world)).filter((t) => t.part === rising.part);
++const mineOf = (list: DrawList) => (list as unknown as { is: string; part: string }[]).filter((t) => t.part === rising.part);
++
++/**
++ * The faults of a list against the rule of this file at a slot: the rising water once for each water the walk is
++ * handed, each the built sheet of the grey drawing's sheet (the same shape and pose, the flag false), and no thing
++ * of that part in any other kind.
++ */
++function risingFaults(list: DrawList, slot: EscapeSlot | undefined): string[] {
++  const faults: string[] = [];
++  const of = slot ?? mechanism.rest(world);
++  const handed = waterOf(of, world).length;
++  const under = greySheets(slot);
++  const built = builtSheetsOf(list).filter((t) => t.part === rising.part);
++  if (under.length !== handed) faults.push(`the grey drawing has ${under.length} sheets, and the walk is handed ${handed}`);
++  if (mineOf(list).length !== handed) faults.push(`it is drawn ${mineOf(list).length} times, and the walk is handed ${handed}`);
++  if (standInsOf(list).some((t) => t.part === rising.part)) faults.push('it is drawn as a stand-in');
++  if (built.length !== handed) faults.push(`${built.length} built sheets of it are drawn, and the walk is handed ${handed}`);
++  for (const sheet of built) if ((sheet as { standIn?: unknown }).standIn !== false) faults.push('a built sheet of it carries no flag false');
++  if (JSON.stringify(built) !== JSON.stringify(under.map((sheet) => builtWaterOf(sheet)))) faults.push('its built sheets are not the stand-in sheets of the slot, turned');
++  return faults;
++}
++
++describe('the escape: its rising water is handed in as a built sheet', () => {
++  it('once for each water the walk is handed, a built sheet in the shape and at the place of the stand-in sheet, nowhere a stand-in, in every state of the escape and as the water rises; none where no water stands', () => {
++    expect(states.length).toBeGreaterThan(1);
++    expect(risingFaults(drawing.draw(undefined, 0, world), undefined)).toEqual([]);
++    expect(mineOf(drawing.draw(undefined, 0, world))).toEqual([]);
++    let drawn = 0;
++    for (const { name, slot } of slots) {
++      const list = drawing.draw(slot, 0, world);
++      expect(risingFaults(list, slot), name).toEqual([]);
++      for (const sheet of builtSheetsOf(list).filter((t) => t.part === rising.part)) {
++        expect([sheet.is, sheet.standIn, sheet.unit, sheet.shape.kind], name).toEqual(['water', false, UNIT, 'water']);
++        // Its top is the surface the slot has, as the stand-in sheet's was.
++        expect(Math.abs(sheet.pose.p[1] - slot.surfaceYM), name).toBeLessThan(1e-9);
++        drawn += 1;
++      }
++    }
++    expect(drawn).toBeGreaterThan(0);
++  });
++
++  it('fails on a broken copy: the grey sheet as it was drawn, the grey sheet beside the built one, the sheet left out, a sheet that carries the flag, a sheet left where the water started', () => {
++    const wet = slots.find(({ slot }) => waterOf(slot, world).length > 0)!;
++    expect(wet).toBeDefined();
++    const list = drawing.draw(wet.slot, 0, world);
++    expect(risingFaults(list, wet.slot)).toEqual([]);
++    const turnedBack = list.map((t) => (t.is === 'water' && t.part === rising.part ? ({ ...t, is: 'standin', standIn: true } as unknown as StandIn) : t));
++    expect(risingFaults(turnedBack, wet.slot)).not.toEqual([]);
++    expect(risingFaults([...list, ...greySheets(wet.slot)], wet.slot)).not.toEqual([]);
++    expect(risingFaults(list.filter((t) => !mineOf([t]).length), wet.slot)).not.toEqual([]);
++    expect(risingFaults(list.map((t) => (t.is === 'water' && t.part === rising.part ? ({ ...t, standIn: true } as unknown as typeof t) : t)), wet.slot)).not.toEqual([]);
++    expect(risingFaults(list, { ...wet.slot, surfaceYM: wet.slot.surfaceYM + 1 })).not.toEqual([]);
++    // And a list with the sheet where no water stands.
++    expect(risingFaults(list, undefined)).not.toEqual([]);
++  });
++
++  it('goes down with its room: with the temple down the built sheet lies lower than the sheet `risingOf` gives by what its room is down, and a sheet turned before it is lowered is caught', () => {
++    const down = goesDown(world);
++    expect(sinking.settledM).toBeGreaterThan(0);
++    let lowered = 0;
++    for (const { name, slot } of slots) {
++      const deep = sunk(slot);
++      const before = risingOf(deep, world);
++      const list = drawing.draw(deep, 0, world);
++      expect(risingFaults(list, deep), name).toEqual([]);
++      const built = builtSheetsOf(list).filter((t) => t.part === rising.part);
++      expect(built.length, name).toBe(before.length);
++      before.forEach((sheet, i) => {
++        const by = down(sheet.pose.p) ? sinking.settledM : 0;
++        expect(built[i].pose.p, name).toEqual([sheet.pose.p[0], sheet.pose.p[1] - by, sheet.pose.p[2]]);
++        expect(built[i].shape, name).toEqual(sheet.shape);
++        if (by > 0) {
++          lowered += 1;
++          // The broken copy: the sheet turned as `risingOf` gives it, left up while its room is down.
++          const leftUp = list.map((t) => (t === built[i] ? builtWaterOf(sheet) : t));
++          expect(risingFaults(leftUp, deep), name).not.toEqual([]);
++        }
++      });
++    }
++    expect(lowered).toBeGreaterThan(0);
++  });
++
++  it('the whole list keeps the contract, with the temple standing and down, and no sheet of the rising water is a stand-in sheet', () => {
++    const units = Object.keys(sources.config.units);
++    for (const { name, slot } of slots) {
++      for (const of of [slot, sunk(slot)]) {
++        const list = drawing.draw(of, 0, world);
++        expect(faultsOf(list, units), name).toEqual([]);
++        expect(waterSheetsOf(list).filter((t) => t.part === rising.part).map((t) => t.is), name).toEqual(waterOf(of, world).map(() => 'water'));
++      }
++    }
++  });
++
++  it('its row reads built, by code, under the kit\'s own words for it, as ruling W3 asks of a water drawn as a built sheet, and the check names it not; read as the stand-in it was, the check names it', () => {
++    const made = builtByCode();
++    const file = partsFileOf(UNIT);
++    const lists = slots.map(({ slot }) => drawing.draw(slot, 0, world));
++    const row = file.parts.find((p) => p.id === rising.part)! as (typeof file.parts)[number] & { madeOf: { planned?: { file: string; heading: string; words: string[] }; script?: unknown } };
++    expect(row).toBeDefined();
++    expect([row.method, row.state, row.madeOf.by]).toEqual([rising.method, made.state, made.by]);
++    expect(row.madeOf.files).toEqual(['src/core/draw.ts', 'src/scenes/escape/draw.ts']);
++    expect(row.madeOf.script).toBeUndefined();
++    expect(row.madeOf.planned).toEqual({ file: 'kit/03-METHOD.md', heading: rising.method, words: ['The rising water is a moving surface'] });
++    // The row's note (the format has no key for one): its name is the part's name, then that it is a first pass, unjudged, how it is handed in, and that no spray is drawn.
++    expect(rising.name).toBe(NAME);
++    expect(row.name).toBe(`${NAME} ${NOTE}`);
++    const ofMine = (faults: string[]): string[] => faults.filter((fault) => fault.startsWith(`${rising.part} `) || fault.startsWith(`${rising.part}:`));
++    expect(ofMine(partsFaults(UNIT, lists, file))).toEqual([]);
++    // The broken copy: the same row read as a stand-in, as it did, and the check names it.
++    const old = { ...file, parts: file.parts.map((p) => (p.id === rising.part ? { ...p, state: 'stand-in', madeOf: { ...p.madeOf, by: 'stand-in' } } : p)) };
++    expect(partsFaults(UNIT, lists, old).filter((fault) => fault.startsWith(`${rising.part} is drawn as a built sheet of water`)).length).toBe(1);
++    // And the other way: the row as it stands over a drawing that still hands the grey sheet in.
++    const greyLists = slots.map(({ slot }) => greyDrawing(slot, world));
++    expect(ofMine(partsFaults(UNIT, greyLists, file))).not.toEqual([]);
++  });
++});
