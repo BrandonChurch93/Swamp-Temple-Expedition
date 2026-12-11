@@ -796,8 +796,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           state: seam !== null,
           drawings: seam ? [...seam.drawings] : [],
           reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
-          // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
-          device: headset && (session !== null || !desktop) ? headsetNow() : desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : null,
+          // The device whose mouse and keys make the ticks once it is used, and the lines of its keys: the list as
+          // its panel lays it (./key-list.ts), the very lines `#keys` shows, a long row going on in the next line.
+          device: headset && (session !== null || !desktop) ? headsetNow() : desktop ? { name: 'desktop', used: desktop.touched, keys: listInPanel(keyLines()) } : null,
           // The headset beside the desktop, where the page offers both: what its session is and what was drawn into it.
           headset: headset ? headsetNow() : null,
           byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },

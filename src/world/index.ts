@@ -192,6 +192,23 @@ export function areaAt(areas: readonly AreaIn[], p: readonly number[]): AreaIn |
 }
 
 /**
+ * The area the carried light burns by, at the place of its flame: the area the flame stands in. A box that holds
+ * another area's box whole (the escape's, which spans the swamp and the rooms alike) is no room of its own: where
+ * that box alone holds the flame, the light burns by the nearest of the other areas, by the distance from the flame
+ * to their boxes. So a flame held over the side of an outdoor area burns as outside, and one in the strip between
+ * two rooms as inside. Null where no box holds the flame.
+ */
+export function flameAreaAt(areas: readonly AreaIn[], p: readonly number[]): AreaIn | null {
+  const found = areaAt(areas, p);
+  if (found === null) return null;
+  const within = (outer: Box, inner: Box) => [0, 1, 2].every((i) => outer.min[i] <= inner.min[i] && outer.max[i] >= inner.max[i]);
+  const others = areas.filter((a) => a !== found);
+  if (!others.some((a) => within(found.bounds, a.bounds))) return found;
+  const away = (b: Box) => Math.hypot(...[0, 1, 2].map((i) => Math.max(b.min[i] - p[i], 0, p[i] - b.max[i])));
+  return others.reduce((near, a) => (away(a.bounds) < away(near.bounds) ? a : near));
+}
+
+/**
  * The exposure where the eyes stand in the outside area `area`: a function of the place alone, so a frame drawn alone
  * has the exposure of the same frame in a run. With `exposure.blendM` of the look file at 0 it is that area's own
  * number, as it was before the key: a switch at the area's wall. Over 0 the switch is a stretch of that width astride
@@ -335,8 +352,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     get grade(): GradeNumbers | undefined {
       return area?.outside ? { ...outside.grade, exposure } : undefined;
     },
-    // The flame is inside where it stands in an area of the layout that is not outside; between areas it burns as outside.
-    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight, areaAt(areas, carriedLight)?.outside === false, areaAt(areas, carriedLight)?.id ?? null) } : lights,
+    // The flame is inside where it stands in an area of the layout that is not outside; where only the box that
+    // spans other areas holds it, it burns by the nearest of them (`flameAreaAt`); in no box it burns as outside.
+    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight, flameAreaAt(areas, carriedLight)?.outside === false, flameAreaAt(areas, carriedLight)?.id ?? null) } : lights,
     setPicture(picture: WorldPicture): void {
       // The carried light moves with the walker, tick by tick, while the list of stand-ins stays: its place is
       // taken before anything below returns early. A picture without the field is one where no light is carried.

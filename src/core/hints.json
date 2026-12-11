@@ -19,7 +19,7 @@
     {"act": "hold lantern", "verb": "hold", "thing": "lantern", "states": ["logrun.sill"], "words": "Hold the lantern.", "standIn": true},
     {"act": "cut rope", "verb": "cut", "thing": "rope", "states": ["logrun.sill"], "words": "Cut the rope.", "standIn": true},
     {"act": "cut roots", "verb": "cut", "thing": "roots", "states": ["roots.curtains", "heart.altar"], "words": "Cut the roots.", "standIn": true},
-    {"act": "light murals", "verb": "light", "thing": "murals", "states": ["roots.murals"], "words": "Light the murals.", "standIn": true},
+    {"act": "light murals", "verb": "light", "thing": "murals", "states": ["roots.murals"], "words": "Light the murals.", "standIn": true, "once": true},
     {"act": "cut thin roots", "verb": "cut", "thing": "thin roots", "states": ["roots.thin"], "words": "Cut the thin roots.", "standIn": true},
     {"act": "cut webs", "verb": "cut", "thing": "webs", "states": ["roots.webs"], "words": "Cut the webs.", "standIn": true},
     {"act": "back", "verb": "back", "thing": null, "states": ["roots.cutWebs"], "words": "Back away from the spider.", "standIn": true},

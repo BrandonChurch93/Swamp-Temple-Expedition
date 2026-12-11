@@ -41,14 +41,20 @@ export function firstFrameAfter(ready: Promise<unknown>, nextFrame: (then: () =>
   }));
 }
 
-/** The part of the page's drawing side (its WebGL2 context) that a mark reads. */
-export type DrawingSide = Pick<WebGL2RenderingContext, 'SYNC_GPU_COMMANDS_COMPLETE' | 'SYNC_STATUS' | 'SIGNALED' | 'fenceSync' | 'getSyncParameter' | 'deleteSync' | 'flush' | 'isContextLost'>;
+/** The part of the page's drawing side (its WebGL2 context) that a mark reads; `isSync` where it has it, as every browser's context has. */
+export type DrawingSide = Pick<WebGL2RenderingContext, 'SYNC_GPU_COMMANDS_COMPLETE' | 'SYNC_STATUS' | 'SIGNALED' | 'fenceSync' | 'getSyncParameter' | 'deleteSync' | 'flush' | 'isContextLost'> & Partial<Pick<WebGL2RenderingContext, 'isSync'>>;
 
 /**
  * A mark on the drawing side, laid now: what comes back says whether everything asked of it before the mark
  * is drawn through (the context's own fence; asking never waits). It says yes at once where there is no
  * drawing side or it gives no fence, and where the context is lost: the line never waits on what cannot answer.
- * Once it has said yes it asks the drawing side nothing more.
+ * A context that was taken and given back between two frames is never met lost by an asking (a tab laid aside
+ * draws no frame): the context in hand is a new one then and the fence is a thing of the old one, which the
+ * drawing side refuses to be asked about (0x502, at every frame, and the page's check of its first frame back
+ * stops the page for it: tests/core/page.test.mjs, "counts a context that was taken and given back between two
+ * frames"). So before the fence is asked the context is asked whether the fence is still its own (`isSync`,
+ * which raises nothing), and a fence that is not says yes like a lost context: it is neither asked nor dropped.
+ * Once the mark has said yes it asks the drawing side nothing more.
  */
 export function drawnThroughMark(gl: DrawingSide | null): () => boolean {
   const fence = gl && !gl.isContextLost() ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
@@ -57,7 +63,7 @@ export function drawnThroughMark(gl: DrawingSide | null): () => boolean {
   let through = false;
   return () => {
     if (through) return true;
-    if (gl.isContextLost()) { through = true; return true; }
+    if (gl.isContextLost() || (gl.isSync !== undefined && !gl.isSync(fence))) { through = true; return true; }
     if (gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) return false;
     gl.deleteSync(fence);
     through = true;
