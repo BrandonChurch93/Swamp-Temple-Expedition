@@ -1,0 +1,32 @@
+WHO scenes_near_builder
+HEAD 24469526bb9813812c26706c73dbff5be94600ff (main, detached, clean); TREE 79f37d0dafdfa15931749e21b498d928cf86d382
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH off: no switch and no variable set by the runner (env holds none of WORDS_DUMP RIG_DUMP HERO_SITE HERO_LINES WALK_UNREAD PAGE_PART CREATURES_PRINT CARRIED_LINES: 0 set)
+FILE 33 of tests/SLOW-SET.txt: tests/creatures/alligator-judged.test.ts (listed 25 s); free disk 567 MB
+STARTED Fri Dec 11 04:49:43 MST 2026
+COMMAND npm test -- tests/creatures/alligator-judged.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/alligator-judged.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/creatures/alligator-judged.test.ts[2m > [22m[2mthe alligator at the judged tick of the broken end[2m > [22m[2mis judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+[22m[39malligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.73732 show from S02 and 0.62009 show from LOOK.
+
+[90mstdout[2m | tests/creatures/alligator-judged.test.ts[2m > [22m[2mthe alligator at the judged tick of the broken end[2m > [22m[2mlies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+[22m[39malligator, judged: dry points 1076; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 83.1 and 76.2 percent show at the last of them.
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-judged.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 27299[2mms[22m[39m
+     [33m[2m✓[22m[39m is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look [33m 11225[2mms[22m[39m
+     [33m[2m✓[22m[39m lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under [33m 16071[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 11:49:43
+[2m   Duration [22m 28.33s[2m (transform 380ms, setup 0ms, import 816ms, tests 27.30s, environment 0ms)[22m
+
+RC 0
+SECONDS 29
+ENDED Fri Dec 11 04:50:12 MST 2026

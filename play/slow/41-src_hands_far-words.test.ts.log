@@ -1,0 +1,25 @@
+WHO scenes_near_builder
+HEAD 24469526bb9813812c26706c73dbff5be94600ff (main, detached, clean); TREE 79f37d0dafdfa15931749e21b498d928cf86d382
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH off: no switch and no variable set by the runner (env holds none of WORDS_DUMP RIG_DUMP HERO_SITE HERO_LINES WALK_UNREAD PAGE_PART CREATURES_PRINT CARRIED_LINES: 0 set)
+FILE 41 of tests/SLOW-SET.txt: src/hands/far-words.test.ts (listed 90 s); free disk 567 MB
+STARTED Fri Dec 11 04:57:30 MST 2026
+COMMAND npm test -- src/hands/far-words.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/hands/far-words.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/far-words.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 84213[2mms[22m[39m
+   [33m[2m✓[22m[39m the far words of a thing that was let go do not lie across the thing, from where he stands and from further back [33m 84212[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 11:57:30
+[2m   Duration [22m 85.76s[2m (transform 815ms, setup 0ms, import 1.37s, tests 84.21s, environment 0ms)[22m
+
+RC 0
+SECONDS 86
+ENDED Fri Dec 11 04:58:56 MST 2026
