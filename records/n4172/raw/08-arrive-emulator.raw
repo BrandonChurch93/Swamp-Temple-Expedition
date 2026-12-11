@@ -1,0 +1,22 @@
+head 609b3e776dda2c86e8b919e66a4d820374f52740
+tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a
+build: npm run build -- --mode working, rc 0
+proof switch (the address word catchup): set by the runner: no; named in the file's own text 0 time(s). No switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/hands/arrive-emulator.test.mjs, by: npm test -- tests/hands/arrive-emulator.test.mjs
+start 11:27:31 AM MT, free disk MB 1479
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/arrive-emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/arrive-emulator.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 108450[2mms[22m[39m
+     [33m[2m✓[22m[39m sees no line of the shut way farther from its solid than messages.readDistanceM, and within it a line for each thing he left, with the words of its leftBehind, drawn by the page; the way stays shut [33m 97579[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 18:27:32
+[2m   Duration [22m 111.69s[2m (transform 359ms, setup 0ms, import 2.93s, tests 108.45s, environment 0ms)[22m
+

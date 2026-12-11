@@ -1,0 +1,22 @@
+head 609b3e776dda2c86e8b919e66a4d820374f52740
+tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a
+build: npm run build -- --mode working, rc 0
+proof switch (the address word catchup): set by the runner: no; named in the file's own text 0 time(s). No switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/hands/emulator.test.mjs, by: npm test -- tests/hands/emulator.test.mjs
+start 11:21:25 AM MT, free disk MB 1479
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/hands/emulator.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 113345[2mms[22m[39m
+     [33m[2m✓[22m[39m stand in the picture of a session, each start message in rows of its own and brighter than its ground, and the stills kept beside this test are that picture [33m 99909[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 18:21:26
+[2m   Duration [22m 114.21s[2m (transform 91ms, setup 0ms, import 575ms, tests 113.35s, environment 0ms)[22m
+
