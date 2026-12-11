@@ -230,3 +230,26 @@ A scratch copy, never pushed: main 550d8a904748859d448901ba8f85d70f4d40bb8a merg
 - Disk / free 792 MB before, least 777, 791 after; memory disk free 1,598 MB before and after, least 1,448; memory free least 2,091 MB; oom count 3 and 3.
 
 NOT RUN on the merge at mine: the quick list, tsc, the parts check (the deputy's trial), the take.
+
+## 14. The slow set on the new candidate, engine's four files (n4170, n4172, n4173), added 11:34 AM MT, Dec 11
+
+Main 609b3e776dda2c86e8b919e66a4d820374f52740 (the new candidate), detached, tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a (the deputy's, n4172), read before and after the runs (the same; nothing listed against the head but the three links dist, node_modules, references). All MEASURED at mine, one run each, nothing run twice, no switch and no variable set; the proof switch (the address word catchup) off. Nothing was removed on the way. The script: red-green/slow-on-cand2.sh.
+
+The build, once: npm run build -- --mode working, rc 0, 11:08:32 to 11:08:38 AM MT (the made models came out of the store); 703 files. dist is a link into the memory disk.
+
+- Plain list sha256: 08fbf6e19011e211a5cbd7464e247f663bd8a52eb465ae908e0b55911963dd3d (red-green/Z-slow2-1-plain-list.txt).
+- The deputy's sum (STATED, n4173): 107c2d69263da62ffd4a5782326461506bebd1775a0414555ca404c28b874efb.
+- A copy of my list with the deputy's notices sum of n4153 (8038d89ec10b0567717066c326beff5aea456dc0fa00822db7bb231ab7634770) on the notices line in place of mine (8e20b48df764c1b65bf148dd8c362027b0bd5945d4450a47286a41ba5328d1c5) sums to 107c2d69263da62ffd4a5782326461506bebd1775a0414555ca404c28b874efb (red-green/Z-slow2-1-plain-list-with-deputys-notices-sum.txt). So: the plain list differs in the notices text alone, MEASURED.
+
+The files, in the list's order (places 2, 3, 5, 6 of tests/SLOW-SET.txt on that head, comment lines not counted; the list has 60 files), each by npm test -- <file>:
+
+| place | file | RC | count line | seconds | raw |
+|---|---|---|---|---|---|
+| 2 | src/perform/whole.test.ts | 0 | 134 passed (134) | 605.91 | red-green/Z-slow2-file-1.txt |
+| 3 | tests/tools/determinism.test.mjs | 0 | 3 passed (3) | 398.92 | red-green/Z-slow2-file-2.txt |
+| 5 | tests/tools/preset.test.mjs | 0 | 19 passed (19) | 271.81 | red-green/Z-slow2-file-3.txt |
+| 6 | tests/tools/seq.test.mjs | 0 | 32 passed (32) | 268.69 | red-green/Z-slow2-file-4.txt |
+
+No red, nothing skipped. Each raw begins with the head, the build's mode and the proof switch's state.
+
+Disk / free: 789 MB before the build, least 778 MB, 788 MB after (the floor is 600 MB). Memory disk free 1,598 MB before and after, least 1,560. Memory free 4,784 MB before, least 2,469, 4,772 after; oom count 3 and 3. Samples every 5 s: red-green/Z-slow2-memory-5s.txt.
