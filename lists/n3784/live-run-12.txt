@@ -1,0 +1,58 @@
+WHO walk_builder
+HEAD 621164a3898b022c1b2e6312f478b7c7d53362f1 (the node side: the coarse person, src/walk/person.ts CoarsePerson); the page: dist/, a working build of main ca04403f671c786cc5b647c1be7072403a68afd9
+COMMAND node out/work/n3784/live-walk.mjs 12 8000 4500 0.02 21600 3700 2050
+FREE 512 MB at the start; read every 2 s; the floor 350 MB
+TAKE out/work/takes/whole.take.json, sha256 of the file 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322; preset start, seed 1936; 41152 ticks
+PERSON coarse: he looks once in 12 ticks; the take beside him at 1 of its pace (all)
+BROWSER shell build 1255, version 159.0.8154.6; the page 8000 by 4500 CSS px at a device scale of 0.02 (the page says 0.019999999552965164); its picture 160 by 90 px
+PAGE ready after 57.5 s; address http://127.0.0.1:44195/?mode=live&tier=rough&scene=world&device=desktop&preset=start&catchup=12
+INFO {"mode":"live","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60,"catchUp":{"word":"catchup","most":12,"configured":4,"lifted":true,"asked":"12"}}
+SWITCH catchup=12 is in the address (the config's own is 4); the page says {"word":"catchup","most":12,"configured":4,"lifted":true,"asked":"12"}
+POINTER laid at 3700, 2050
+START tick 108 (the page's clock ran before he touched it), in landing.boat; events through 108, placeholder false
+   tick 1337: landing.dock; wall 299 s; free 506 MB; pictures 99, apart from node 1
+   tick 2765: landing.run; wall 578 s; free 506 MB; pictures 215, apart from node 2
+   tick 3152: boardwalk.curtain; wall 675 s; free 506 MB; pictures 246, apart from node 7
+   tick 3940: boardwalk.cut; wall 868 s; free 506 MB; pictures 308, apart from node 12
+   tick 4808: boardwalk.end; wall 1066 s; free 506 MB; pictures 373, apart from node 17
+   tick 5602: crossing.climb; wall 1224 s; free 506 MB; pictures 435, apart from node 17
+   tick 6003: crossing.water; wall 1323 s; free 506 MB; pictures 466, apart from node 17
+   tick 7217: still in crossing.water; feet 0.60, -2.20, 27.88; wall 1625 s; free 506 MB; pictures 558, apart from node 24
+   tick 7687: crossing.shallows; wall 1719 s; free 506 MB; pictures 590, apart from node 27
+   tick 9202: causeway.flight; wall 2001 s; free 506 MB; pictures 707, apart from node 34
+   tick 9540: causeway.vines; wall 2070 s; free 506 MB; pictures 728, apart from node 39
+   tick 10467: causeway.open; wall 2230 s; free 506 MB; pictures 798, apart from node 47
+   tick 12095: still in causeway.open; feet -0.11, 0.00, 8.54; wall 2532 s; free 506 MB; pictures 902, apart from node 60
+   tick 12396: gate.vines; wall 2593 s; free 506 MB; pictures 920, apart from node 68
+   tick 14138: still in gate.vines; feet 0.09, 0.00, 3.94; wall 2895 s; free 506 MB; pictures 1010, apart from node 97
+   tick 15809: still in gate.vines; feet -0.27, 0.00, 0.65; wall 3199 s; free 506 MB; pictures 1100, apart from node 116
+   tick 17621: still in gate.vines; feet 1.09, 0.00, 0.21; wall 3500 s; free 506 MB; pictures 1188, apart from node 123
+END tick 17693, in gate.vines; the take ends in escape.away; stopped by the first fault: after tick 17693, in gate.vines: page.evaluate: Target page, context or browser has been closed
+HOW FAR 13 states stood in; the take's states he never stood in 40: gate.socket, gate.fitted, gate.open, logrun.sill, logrun.cut1, logrun.logs1, logrun.past, roots.curtains, roots.murals, roots.thin, roots.webs, roots.cutWebs, roots.rears, roots.opening, roots.fallen, roots.far, flooded.foot, flooded.under, flooded.under1, flooded.catch1, flooded.catch2, flooded.catch3, flooded.open, sideroom.cell, sideroom.read, heart.chamber, heart.altar, heart.freed, escape.altar, escape.heart, escape.farDoor, escape.flooded, escape.stairTop, escape.roots, escape.hallDoor, escape.logrun, escape.forecourt, escape.flight, escape.boat, escape.away; states off the take's route 0: none
+STATES landing.boat@108 landing.dock@1337 landing.run@2765 boardwalk.curtain@3152 boardwalk.cut@3940 boardwalk.end@4808 crossing.climb@5602 crossing.water@6003 crossing.shallows@7687 causeway.flight@9202 causeway.vines@9540 causeway.open@10467 gate.vines@12396
+SET BACK 0 times.
+TICKS of the page's clock while he drove: 17585 (293.1 s of the world); the take's ticks stepped beside him 15231 of 41152; refused by the table 0 times
+WALL 3513.1 s of driving, 3595.2 s with the page's load; 5.01 ticks a wall second
+PICTURES 1191 waits for the clock; ticks in one wait: least 1, most 24; waits of other than 12 ticks 338; looks 1188, of which sent in parts 1
+BESIDE node's own step from the page's state, the same keys and mouse given: pictures laid beside 1191; the page stood otherwise (state, feet or turn) after 125:
+   tick 1193->1205 in landing.boat: the page stands in landing.boat, node says landing.boat; feet 0.2600 m apart, the turn 0.000 deg apart
+   tick 2667->2679 in landing.dock: the page stands in landing.dock, node says landing.dock; feet 0.5200 m apart, the turn 0.000 deg apart
+   tick 2825->2837 in landing.run: the page stands in landing.run, node says landing.run; feet 0.2600 m apart, the turn 5.040 deg apart
+   tick 2837->2849 in landing.run: the page stands in landing.run, node says landing.run; feet 0.0457 m apart, the turn 5.040 deg apart
+   tick 3067->3091 in landing.run: the page stands in landing.run, node says landing.run; feet 0.1289 m apart, the turn 0.000 deg apart
+   tick 3091->3103 in landing.run: the page stands in landing.run, node says landing.run; feet 0.2600 m apart, the turn 18.360 deg apart
+   tick 3103->3115 in landing.run: the page stands in landing.run, node says landing.run; feet 0.0000 m apart, the turn 18.360 deg apart
+   tick 3274->3286 in boardwalk.curtain: the page stands in boardwalk.curtain, node says boardwalk.curtain; feet 0.5200 m apart, the turn 0.000 deg apart
+   tick 3323->3347 in boardwalk.curtain: the page stands in boardwalk.curtain, node says boardwalk.curtain; feet 0.2600 m apart, the turn 0.000 deg apart
+   tick 3347->3359 in boardwalk.curtain: the page stands in boardwalk.curtain, node says boardwalk.curtain; feet 0.3103 m apart, the turn 26.640 deg apart
+   tick 3359->3371 in boardwalk.curtain: the page stands in boardwalk.curtain, node says boardwalk.curtain; feet 0.2396 m apart, the turn 26.640 deg apart
+   tick 3650->3662 in boardwalk.curtain: the page stands in boardwalk.curtain, node says boardwalk.curtain; feet 0.2600 m apart, the turn 0.000 deg apart
+EVENTS 4524 sent to the page; the pointer stayed inside x 2255 to 5574, y 1030 to 3342 of a page of 8000 by 4500; events the browser refused 14
+PAGE ERRORS 0
+PROVES not the whole way: see END and HOW FAR; what was tried is a coarse step of 12 ticks a look, not step 1
+FREE least 506 MB
+FAILED browserContext.close: Target page, context or browser has been closed
+    at async file:///home/user/workspace/Swamp-Temple-Expedition/out/work/n3784/live-walk.mjs:225:3
+RC 1
+DONE
+DONE rc 1
