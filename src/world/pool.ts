@@ -30,7 +30,10 @@ export interface WetRoom { bounds: Box; waterY: number; bedY: number | null }
  * True where a sheet of water (its triangles, nine numbers each) is a room's by the ground plan: it lies whole in
  * the plan of the room's box, or it lies over the whole of that plan (water that has risen through many rooms is
  * one sheet over them all: each corner of the plan lies in a triangle of it). A sheet that lies over a part of the
- * plan alone is another room's water that reaches in at a doorway, and is not this room's.
+ * plan alone is another room's water that reaches in at a doorway, and is not this room's. The corners are taken
+ * `nearM` inside the plan, as the first way takes the sheet `nearM` outside it: the risen water ends on the outer
+ * wall of the last room, and a sheet's corner is held as a shorter number than the plan's, so a corner of the plan
+ * that lies on the sheet's edge would else fall outside the sheet by the rounding alone.
  */
 export function sheetInPlan(sheet: ArrayLike<number>, box: Box, nearM: number): boolean {
   if (sheet.length < 9) return false;
@@ -39,7 +42,8 @@ export function sheetInPlan(sheet: ArrayLike<number>, box: Box, nearM: number): 
   for (let i = 0; within && i < sheet.length; i += 3) within = sheet[i] >= min[0] - nearM && sheet[i] <= max[0] + nearM && sheet[i + 2] >= min[2] - nearM && sheet[i + 2] <= max[2] + nearM;
   if (within) return true;
   const side = (px: number, pz: number, ax: number, az: number, bx: number, bz: number): number => (bx - ax) * (pz - az) - (bz - az) * (px - ax);
-  return [[min[0], min[2]], [max[0], min[2]], [max[0], max[2]], [min[0], max[2]]].every(([x, z]) => {
+  const [x0, x1, z0, z1] = [Math.min(min[0] + nearM, max[0]), Math.max(max[0] - nearM, min[0]), Math.min(min[2] + nearM, max[2]), Math.max(max[2] - nearM, min[2])];
+  return [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].every(([x, z]) => {
     for (let i = 0; i + 8 < sheet.length; i += 9) {
       const [a, b, c] = [side(x, z, sheet[i], sheet[i + 2], sheet[i + 3], sheet[i + 5]), side(x, z, sheet[i + 3], sheet[i + 5], sheet[i + 6], sheet[i + 8]), side(x, z, sheet[i + 6], sheet[i + 8], sheet[i], sheet[i + 2])];
       if ((a >= 0 && b >= 0 && c >= 0) || (a <= 0 && b <= 0 && c <= 0)) return true;

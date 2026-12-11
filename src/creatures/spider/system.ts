@@ -21,6 +21,9 @@
 //              2026). The table's row of the step back sets off none of them.
 //   flinches   the act `light spider`, which this system reports: the lantern held up to it while it is reared.
 //   falls      the table comes to the state of the fallen spider, by the last `hit spider`, which this system reports.
+//   is taken   the table comes to the flood of the escape (./rig.ts, `floodFrom`): the water takes the fallen spider
+//              (the lead's ruling of Dec 10, 2026, 5:29 PM MT, point 3). From then on it is not drawn, no hand hits
+//              or lights it and it stops nobody; it is gone when the walker comes back down the hall.
 //
 // The cues of a beat that hangs on an act are set off by the walk with the act. The cues of a beat that hangs on a
 // state are set off here, at the tick the action begins and at the spider's place.
@@ -118,10 +121,25 @@ function stepBody(slot: SpiderSlot, ctx: TickContext, n: SpiderNumbers): { body:
   return { body: { p, yawDeg: slot.body.yawDeg + turn }, cameM };
 }
 
+/** The fallen spider as the flood has taken it: at its place in the fight, marked gone. */
+function takenAway(world: World, tick: number, n: SpiderNumbers): SpiderSlot {
+  return { ...standing(world, 'fallen', tick, { p: n.fight, yawDeg: headingTo(n.fight, n.walkerFight, n.upHallDeg) }, n.travelM), taken: true };
+}
+
+/** True from the state of the table at which the flood of the escape begins. */
+function flooded(world: World, at: string, n: SpiderNumbers): boolean {
+  const here = routeIndex(world, at);
+  return here >= 0 && here >= n.floodFrom;
+}
+
 function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   const { world, tick } = ctx;
+  // The flood has taken it: nothing of it moves, is heard or is asked again.
+  if (slot.taken) return slot;
   const n = spiderNumbers(world);
   const at = ctx.table().at;
+  // The flood of the escape rises: the water takes the fallen spider, however the table came there.
+  if (flooded(world, at, n)) return slot.action === 'fallen' ? { ...slot, taken: true } : takenAway(world, tick, n);
   const was = ctx.before.walker.table.at;
   const t = tick - slot.since;
   const inFight = at === n.states.rears || at === n.states.opening;
@@ -240,6 +258,7 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
 function make(world: World, at: string): SpiderSlot {
   const n = spiderNumbers(world);
   const here = routeIndex(world, at);
+  if (flooded(world, at, n)) return takenAway(world, 0, n);
   if (at === n.states.webs) return inWebs(world, 0, spiderDropTicks(world));
   if (here < routeIndex(world, n.states.webs)) return inWebs(world, 0, -1);
   const atFight = { p: n.fight, yawDeg: headingTo(n.fight, n.walkerFight, n.upHallDeg) };

@@ -9,6 +9,7 @@ import type { PageConfig } from '../core/page-config.ts';
 import type { Pose, Shape, System, TickInputs, World, WorldState } from '../walk/contract.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import { enterPresets, floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
+import { allActs, allStates } from '../walk/table.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { START_PRESET } from './presets.ts';
 import { drawEach, DrawingRefused, gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
@@ -79,6 +80,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
   const backs = setBackPresets(world);
   // The states a preset of their own name starts the world in (enterPresets, src/walk/state.ts): the walk's names.
   const enters = enterPresets(world);
+  // The states of the table that no act leaves for another: where the walk has ended (the seam's `ended`).
+  const lastStates = new Set(allStates(world.table).filter((row) => !allActs(world.table).some((act) => act.from === row.id && act.to !== row.id)).map((row) => row.id));
   /** Where a preset puts the walker, and in which words; or why the state has no place of its own for the name. */
   const placeOf = (preset: string): { p: Vec3; where: string } | { no: string } => {
     const areas = world.sources.layout.areas;
@@ -309,6 +312,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       };
     },
     plain: (state) => JSON.parse(JSON.stringify({ walker: state.walker, slots: state.slots })) as Record<string, unknown>,
+    // The end is the table's own: a state that no act of the table leaves for another (the last look back done).
+    ended: (state) => lastStates.has(state.walker.table.at),
   };
 }
 
