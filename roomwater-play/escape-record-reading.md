@@ -1,6 +1,6 @@
 # The escape test's record: what was read (nothing run)
 
-Room waters' builder, Dec 11, 2026, 1:56 AM to 2:05 AM MT, on the deputy's note n4031. READ at main 3be963e78 by
+Room waters' builder, Dec 11, 2026, 1:55 AM to 1:58 AM MT, on the deputy's note n4031. READ at main 3be963e78 by
 `git show`; no command of the repo was run, no file made. Every line below is READ from the code unless it says otherwise.
 
 ## Which command makes the report, and where
