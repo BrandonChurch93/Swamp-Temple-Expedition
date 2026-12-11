@@ -51,3 +51,15 @@ No line of S's swamp checks is taken out but the four named in 1.
 - `tests/scenes/escape-waters.test.ts` stands in neither tests/QUICK-SET.txt nor tests/SLOW-SET.txt (79 ms of tests): yours to place. `tests/scenes/near-waters.test.ts` and `tests/world/roofed-waters.test.ts` read NONE in the lists on R too.
 - The escape record on main goes stale when R lands (src/ changes).
 - Torrents and spray: no row touched.
+
+## After the lead's word (the deputy's notes n4081 and n4085, 3:33 and 3:35 AM MT)
+
+The lead, 3:20 AM: the rising sheet YES; built stands for the sheet alone; spray and foam stay owed (end list and the particle build); torrents stay a stand-in; "The merged case of 2 and 3 lands holding both edits and nothing else". So R does not land. Three heads now:
+
+- **R** `d8cf67470` on `agent/roomwater-rising-b`: not moved, unlanded.
+- **P, the plain head, which rides in group three**: `34fd3efc1362d162dea53135a3c4b3f684751cad` on `agent/roomwater-rising-b-plain` = R plus one commit, 3 in, 8 out, in src/scenes/escape/escape.test.ts alone (`plain-against-r.diff`; against S the file is 23 in, 10 out, `escape-test-plain-against-s.diff`). Out of R: the helper `unmade`, each water withheld alone, the guard `toBeDefined`, and the sort (the two faults stand in the file's order, each written in full).
+  - The one line of P's case that is neither edit, for the lead's spot check: line 293, `standInRow`, the swamp's line less `&& !handedIn.some((r) => r.part === row.id)`. With both waters built, the escape's one stand-in row left (the torrents') has a made file handed in; with the clause kept no row is found and the case cannot run.
+  - Ran on P (`tests-p.txt`): escape.test.ts 68 of 68, sinking.test.ts 9 of 9, made.test.ts 9 of 9, tests/scenes/escape-waters.test.ts 5 of 5; 91 of 91, RC 0, 42 s. Parts check RC 0 (12 stand-in, 334 built, 0 fallback, 2 ended). tsc RC 0.
+- **The additions**, to land after the candidate: `agent/roomwater-rising-more` = P plus one commit, 4 lines in, none out (`more-against-p.diff`): each water withheld alone is caught, and the borrowed row is found. escape.test.ts 68 of 68, tsc RC 0.
+
+Spray and foam of the rising water: no stand-in row of the register holds either (14 rows that read stand-in searched, 12 counted and 2 ended); the one row naming either word is `escape.the-rising-water` itself. They go on the end list.
