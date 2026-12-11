@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch74 is on `main`; batch75 is not cut.
+- Open step: batches: batch75 is on `main`; batch76 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3048,6 +3048,7 @@ none
 - Dec 10, 2026, 11:22 PM MT: Landed, by addendum 019: batch 74, agent/scenes-near-held 68d1da03e merged into main: near's case that walking wrong holds him nowhere for good from the boat to the log run's far end
 - Dec 10, 2026, 11:22 PM MT: Recorded: the lists grown by tests/scenes/hero-fallen.test.ts (quick) and tests/scenes/near-held.test.ts (slow, 117 s by near's run).
 - Dec 10, 2026, 11:23 PM MT: Recorded: one Decisions line, the case of no wall clock widened (group 71). Removed on the lead's mail of 11:12 PM: the unpublished second build, out/work/in/root/publish/site-84ce1ac3f-w, 340 MB freed.
+- Dec 11, 2026, 12:02 AM MT: Landed, by addendum 019: batch 75, agent/creatures-all-drawn 4e3349863 merged into main: creatures' node case that all five creature parts are drawn, one new test file
 
 ## From planning (Dec 1, 2026)
 
