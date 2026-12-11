@@ -1,0 +1,32 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD eb0751625a45846a8166023e088883af9605f41b
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 9:04:24 AM MT, Dec 11; ended 9:14:59 AM MT, Dec 11
+what: n4150 a.: agent/core-look-sources eb0751625 (off main c7636729f): the part world.look alone of tests/core/page.test.mjs, PAGE_PART=world.look
+command: env PAGE_PART=world.look npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs > the world on the page > a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part
+A part asked of the page, the part and the mark of a look at landing.test, the site as it ships: landing.swamp-water-landing; pieces 0, flaggedModels 0 (the page's list after the still); the record's standIn false.
+
+stdout | tests/core/page.test.mjs > the world on the page > a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit's view, has a flagged model in the list of the draw, and the still's record says standIn true
+A part asked of the page, a flagged row, the part alone at escape.test, the site as it ships: escape.torrents-through-the-side-walls-of-the-hall; pieces 0, flaggedModels 1 (the list of the draw in the still's record); the record's standIn true.
+
+stdout | tests/core/page.test.mjs > the world on the page > a part that holds sources of particles is said by the still as the register has its row: a row whose part the list of the draw at its unit's view gives a source, a stand-in's row before a built one, asked as a look asks it, has its sources told and reads a stand-in exactly where the register has it as one
+A part asked of the page, a row that holds sources (the stand-in's side; 1 such row(s) of 14 unit(s) drawn), the part and the mark of a look at escape.test, the site as it ships: escape.torrents-through-the-side-walls-of-the-hall; pieces 0, models 1, flaggedModels 1, sources 4, undrawnSources 0 (the list of the draw in the still's record); the register's state stand-in; the record's standIn true; its own pixels 297381 of 921600.
+
+ ✓ |pages| tests/core/page.test.mjs (4 tests) 630574ms
+     ✓ a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part  79520ms
+     ✓ a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit's view, has a flagged model in the list of the draw, and the still's record says standIn true  58036ms
+     ✓ a part that holds sources of particles is said by the still as the register has its row: a row whose part the list of the draw at its unit's view gives a source, a stand-in's row before a built one, asked as a look asks it, has its sources told and reads a stand-in exactly where the register has it as one  411514ms
+     ✓ a look of a part is of that part: with the part and the mark of a look in the address the still's camera is turned to the part's middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole  2770ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:04:26
+   Duration  633.13s (transform 1.35s, setup 0ms, import 2.29s, tests 630.57s, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,34 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD eb0751625a45846a8166023e088883af9605f41b
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/record-list.ts;?? dist;?? node_modules;?? references;
+when: started 9:24:12 AM MT, Dec 11; ended 9:31:48 AM MT, Dec 11
+what: n4143, red first: agent/core-look-sources eb0751625 with a SCRATCH change never committed (src/capture/record-list.ts: the record of a still tells no sources), the added case alone: PAGE_PART=world.look, -t a part that holds sources of particles
+command: env PAGE_PART=world.look npx vitest run tests/core/page.test.mjs -t a part that holds sources of particles
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (4 tests | 1 failed | 3 skipped) 450799ms
+     ↓ a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part
+     ↓ a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit's view, has a flagged model in the list of the draw, and the still's record says standIn true
+     × a part that holds sources of particles is said by the still as the register has its row: a row whose part the list of the draw at its unit's view gives a source, a stand-in's row before a built one, asked as a look asks it, has its sources told and reads a stand-in exactly where the register has it as one 358726ms
+     ↓ a look of a part is of that part: with the part and the mark of a look in the address the still's camera is turned to the part's middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a part that holds sources of particles is said by the still as the register has its row: a row whose part the list of the draw at its unit's view gives a source, a stand-in's row before a built one, asked as a look asks it, has its sources told and reads a stand-in exactly where the register has it as one
+AssertionError: no row of the register holds a source of particles at its unit's view: this case has nothing left to ask, and it is to be taken out on the lead's word, never left to end green without asking; drawn: landing: no row of it holds a source in the list of the draw at landing.test; boardwalk: no row of it holds a source in the list of the draw at boardwalk.test; crossing: no row of it holds a source in the list of the draw at crossing.test; causeway: no row of it holds a source in the list of the draw at causeway.test; gate: no row of it holds a source in the list of the draw at gate.test; logrun: no row of it holds a source in the list of the draw at logrun.test; roots: no row of it holds a source in the list of the draw at roots.test; flooded: no row of it holds a source in the list of the draw at flooded.test; sideroom: no row of it holds a source in the list of the draw at sideroom.test; heart: no row of it holds a source in the list of the draw at heart.test; escape: no row of it holds a source in the list of the draw at escape.test; alligator: no row of it holds a source in the list of the draw at alligator.test; spider: no row of it holds a source in the list of the draw at spider.test; hands: no row of it holds a source in the list of the draw at hands.test: expected 0 to be greater than 0
+ ❯ tests/core/page.test.mjs:2220:250
+
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  16:24:14
+   Duration  453.71s (transform 1.24s, setup 0ms, import 2.71s, tests 450.80s, environment 0ms)
+
+--- end of output ---

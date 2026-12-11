@@ -1,0 +1,13 @@
+diff --git a/src/capture/record-list.ts b/src/capture/record-list.ts
+index 1a44f47c1..ea6c73e9b 100644
+--- a/src/capture/record-list.ts
++++ b/src/capture/record-list.ts
+(hunk -55,7 +55,7) export interface ListOfFrame { listOf: typeof LIST_OF.opening }
+  */
+ export function listOfDraw(kind: unknown, drawer: ListDrawer | null): ListOfStill | ListOfFrame | Record<string, never> {
+   if (drawer === null) return {};
+-  if (kind === 'still') return { listOf: LIST_OF.draw, standIns: drawer.standInParts(), partsOfList: drawer.countsOfList() };
++  if (kind === 'still') return { listOf: LIST_OF.draw, standIns: drawer.standInParts(), partsOfList: drawer.countsOfList().map(({ sources: _s, undrawnSources: _u, ...rest }) => rest as ListPart) };
+   if (kind === 'frame') return { listOf: LIST_OF.opening };
+   return {};
+ }

@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD eb0751625a45846a8166023e088883af9605f41b
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 9:32:12 AM MT, Dec 11; ended 9:32:18 AM MT, Dec 11
+what: the added case: tsc on agent/core-look-sources eb0751625 (off main c7636729f), tree 2d613529a
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

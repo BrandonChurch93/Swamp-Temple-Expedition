@@ -190,3 +190,31 @@ The files, in the list's order (places 2, 3, 5, 6 of tests/SLOW-SET.txt, comment
 No red, nothing skipped. Each raw begins with the head, the build's mode and the proof switch's state.
 
 Disk / free: 795 MB before the build, least 779 MB, 793 MB after (the floor is 600 MB). Memory free 4,762 MB before, least 2,446, 4,750 after; memory disk least 1,457 MB free; oom count 3 and 3. Samples every 5 s: red-green/Y-slow-memory-5s.txt.
+
+## 12. The pin's added case: a row that holds sources (n4143, n4150, n4161, n4162), added 10:08 AM MT, Dec 11
+
+ONE ADDED CASE in tests/core/page.test.mjs, additions only (93 lines in, 0 out; no landed line touched; the test's helpers unchanged). It waits on its branch for the lead (n4143).
+
+Branch agent/core-look-sources, head eb0751625a45846a8166023e088883af9605f41b, tree 2d613529ad9dbbd45c7d717e8c38c89a2fb4d243, off main c7636729f50b7cee7ba66a73c1c8f55e42f00fb2. Main 550d8a904 (n4162) is NOT merged in: the deputy trials it merged (n4162).
+
+What the case asks. It stands in the part world.look, after the flagged case. The row is found by code and no name is typed: one page draws the test view of every unit of the register that has rows and a test view, and the list of each draw (the still's record, partsOfList) says which rows hold a source of particles. The row asked is the first of them the register has in the stand-in's state, else the first of them; with none it fails by name and never ends green without asking. The row is then asked as the first test of the part asks its row (capture, the part, the mark of a look): the list is of the draw, its sources are 1 or more, the still's part reads as the list counts it, and the still's standIn is true exactly where the register has the row as a stand-in (both ways), with its own pixels over 0 and under the picture's.
+
+MEASURED at mine, one run each:
+
+- GREEN, the part world.look alone (X-sources-2-look-part.txt, 9:04 to 9:14 AM MT): rc 0, 4 of 4; the row found: escape.torrents-through-the-side-walls-of-the-hall, the stand-in's side (1 such row of 14 units drawn); pieces 0, models 1, flaggedModels 1, sources 4, undrawnSources 0; the register's state stand-in; the still's standIn true; own pixels 297381 of 921600.
+- RED by name, the case alone on a scratch change never committed (X-sources-3-red-no-sources.txt, 9:24 to 9:31 AM MT; the change: X-sources-3-red-scratch.patch.txt, src/capture/record-list.ts made to tell no sources in the record of a still): rc 1, 1 failed, 3 skipped; "no row of the register holds a source of particles at its unit's view: this case has nothing left to ask, and it is to be taken out on the lead's word, never left to end green without asking", with the 14 units named.
+- Then on the head, the tree the same before and after (script red-green/page-on-sources.sh):
+  - X-sources-page-1-parts-check: rc 0; 5 stand-in, 341 built, 0 fallback, 2 ended.
+  - X-sources-page-2-tsc: rc 0.
+  - X-sources-page-3-quick (tests/QUICK-SET.txt whole): rc 0, 300 files of 300; 2903 passed, 1 expected fail, 2 skipped (2906); 294.30 s.
+  - X-sources-page-4-build (working mode): rc 0.
+  - X-sources-page-6-page-whole: tests/core/page.test.mjs whole and alone by npm test, one worker, no switch and no variable set: rc 0, 86 of 86, 1567.94 s. The added case took 440.7 s of it (the page file was 1180.73 s at 85 cases).
+  - X-sources-page-8-site: rc 0, 15 of 15, 183.89 s.
+  - X-sources-page-9-take: rc 0, 77 of the 77 acts, ended in escape.away after 41152 ticks.
+  - Memory free 4,778 MB before, least 2,090, 4,747 after; memory disk least 1,435 MB free; disk / 793, least 759, 793; oom count 3 and 3.
+
+The lead's c. (n4150): the case must not go red on main once the row turns. Read in the code, NOT RUN on a turned row: the model's flag of a stand-in is read from the row's state (src/scenes/escape/made.ts, readsStandIn), and the look draws all 4 sources (undrawnSources 0), so with the row turned by the command the still's standIn reads false, as the register then has the row: green. By the lead's word of 9:41 AM (n4161) the row stays a stand-in until the end list, so the case runs the stand-in's side at every run of the page file.
+
+Named, not hidden: the case costs about 7 minutes of the page file, since one page draws 14 test views to find the row. A cheaper finder (the units that hold a stand-in's row first, and stop at the first row found) is not built; it would change the case and wants its own page run.
+
+NOT RUN: anything on main 550d8a904 merged in; the case on a turned row.
