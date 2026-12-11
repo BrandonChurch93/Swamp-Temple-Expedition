@@ -10,9 +10,11 @@ import { flaggedOf } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { thingsOf } from '../logrun/blockout.ts';
+import { joinsOf } from '../logrun/blockout.ts';
 import { drawing } from './draw.ts';
 import { bake, builtOf, greyOf, handedIn, handedInBy, madeFaults, withMade } from './made.ts';
 import { readsStandIn } from './made.ts';
+import { vi } from 'vitest';
 import { mechanism, sinkersOf, system, UNIT, type FloodedSlot } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -40,6 +42,33 @@ const waterParts = drawing.draw(undefined, 0, world).filter((t) => t.is === 'wat
 const models = (list: DrawList): BuiltModel[] => list.flatMap((t) => (t.is === 'model' ? [t] : []));
 const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
 const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
+type Row = (typeof file.parts)[number];
+/**
+ * The rows a case takes its waiting row from (the lead's ruling of Dec 11, 2026, 6:42 AM MT, in the deputy's note n4126).
+ * While a live row of the room waits and names a made file, they are the register file's own rows, as they stand. Only
+ * where none waits are they a copy in memory: the first row that reads built with a made file is turned back to waiting
+ * (its word and its making the first state, no script named). The file on disk is never written.
+ */
+function heldRows(rows: Row[]): { rows: Row[]; live: boolean } {
+  if (rows.some((row) => row.state === waits && handedIn.some((r) => r.part === row.id))) return { rows, live: true };
+  const turned = rows.findIndex((row) => row.state === built && handedIn.some((r) => r.part === row.id));
+  return { live: false, rows: rows.map((row, i) => (i === turned ? { ...row, state: waits, madeOf: { by: waits, files: [...row.madeOf.files] } } : row)) };
+}
+/**
+ * The room's drawing and its check as they read those rows: for the file's own rows the modules as loaded; for a copy,
+ * the same modules loaded anew with the copy in the place of `./parts.json`, so that a row of the copy is drawn and
+ * checked by the functions that draw and check a live row.
+ */
+async function roomOver(held: { rows: Row[]; live: boolean }): Promise<{ drawing: typeof drawing; madeFaults: typeof madeFaults }> {
+  if (held.live) return { drawing, madeFaults };
+  vi.resetModules();
+  vi.doMock('./parts.json', () => ({ default: { ...file, parts: held.rows } }));
+  const drawn = await import('./draw.ts');
+  const made = await import('./made.ts');
+  vi.doUnmock('./parts.json');
+  vi.resetModules();
+  return { drawing: drawn.drawing, madeFaults: made.madeFaults };
+}
 
 /** What a binary glTF 2 says of itself: its surface names, the box of its points and the points, in the file's own frame. */
 function readGlb(path: string): { materials: string[]; min: number[]; max: number[]; posed: boolean; points: number[][] } {
@@ -136,7 +165,14 @@ describe('the made shapes of the flooded room', () => {
   });
   it('holds every file of both sets in its own thing\'s box of the layout, with no pose, wearing only surfaces the look holds', () => {
     const things = thingsOf(sources, UNIT);
-    const faults = (proudM: number, known: readonly string[], boxOf = (part: string) => things.find((t) => t.part === part)?.solid, leavesM: Record<string, number> = build.leavesM ?? {}): { faults: string[]; most: number } => {
+    // A joined floor is no thing of the layout: where the layout lists no floor under the room's way, the blockout joins the floors on both sides with a box
+    // (`joinsOf`, src/scenes/logrun/blockout.ts). A made file of one is held to that box as a thing's file is held to its thing's, by the same lines below
+    // (the lead's word of Dec 11, 2026, 6:42 AM MT, in the deputy's note n4126: "A floor is held to its own box or area of the layout, never left out of a check").
+    const joinBoxOf = (part: string): { centre: readonly number[]; size?: readonly number[] } | undefined => {
+      const join = joinsOf(sources, UNIT).find((j) => j.part === part);
+      return join && join.shape.kind === 'box' ? join.shape : undefined;
+    };
+    const faults = (proudM: number, known: readonly string[], boxOf = (part: string) => things.find((t) => t.part === part)?.solid ?? joinBoxOf(part), leavesM: Record<string, number> = build.leavesM ?? {}): { faults: string[]; most: number } => {
       const out: string[] = [];
       let most = 0;
       // A thing the config names (`leavesM`) is held to its own allowance, and every other thing to `proudM`.
@@ -166,7 +202,7 @@ describe('the made shapes of the flooded room', () => {
     // The broken copies of the allowance: one that names no thing of the layout; one of nothing for a thing whose file
     // stands out of its box, which `proudM` would let pass.
     expect(faults(build.proudM, surfaces, undefined, { ...build.leavesM, [`${UNIT}.no-such-thing`]: 1 }).faults).toEqual([`leavesM names ${UNIT}.no-such-thing, which is no thing of the layout`]);
-    const proudest = bake.parts.filter((row) => !(row.part in (build.leavesM ?? {}))).map((row) => ({ part: row.part, proud: outOf(readGlb(`${folder}/${row.file}`), things.find((t) => t.part === row.part)!.solid) })).sort((p, q) => q.proud - p.proud)[0];
+    const proudest = bake.parts.filter((row) => !(row.part in (build.leavesM ?? {}))).map((row) => ({ part: row.part, proud: outOf(readGlb(`${folder}/${row.file}`), (things.find((t) => t.part === row.part)?.solid ?? joinBoxOf(row.part))!) })).sort((p, q) => q.proud - p.proud)[0];
     expect(proudest.proud).toBeGreaterThan(0);
     expect(faults(build.proudM, surfaces, undefined, { ...build.leavesM, [proudest.part]: 0 }).faults.some((f) => f.includes('out of its thing\'s box'))).toBe(true);
     expect(Object.keys(build.leavesM ?? {}).length).toBeGreaterThan(0);
@@ -244,10 +280,13 @@ describe('the made shapes of the flooded room', () => {
     const withFirst = (change: (row: (typeof file.parts)[number]) => (typeof file.parts)[number]): typeof file.parts => file.parts.map((row, i) => (i === first ? change(JSON.parse(JSON.stringify(row))) : row));
     expect(builtFaults(withFirst((row) => ({ ...row, state: 'stand-in' })))).not.toEqual([]);
     // A row that waits and names its made file: called built on no word, or given a script, it is caught.
-    const waiting = file.parts.findIndex((row) => row.state === waits && handedIn.some((r) => r.part === row.id));
+    // A live one while the room has one, else the copy's (heldRows above). The copy is read by the same check as the file's rows, and is clean.
+    const held = heldRows(file.parts).rows;
+    expect(builtFaults(held)).toEqual([]);
+    const waiting = held.findIndex((row) => row.state === waits && handedIn.some((r) => r.part === row.id));
     expect(waiting).toBeGreaterThan(-1);
-    expect(builtFaults(file.parts.map((row, i) => (i === waiting ? { ...row, state: built } : row)))).not.toEqual([]);
-    expect(builtFaults(file.parts.map((row, i) => (i === waiting ? { ...row, madeOf: { ...row.madeOf, script: { branch: 'b', commit: 'c', path: 'p' } } } : row)))).not.toEqual([]);
+    expect(builtFaults(held.map((row, i) => (i === waiting ? { ...row, state: built } : row)))).not.toEqual([]);
+    expect(builtFaults(held.map((row, i) => (i === waiting ? { ...row, madeOf: { ...row.madeOf, script: { branch: 'b', commit: 'c', path: 'p' } } } : row)))).not.toEqual([]);
     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => f !== tablePath) } })))).not.toEqual([]);
     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
     const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id) && !waterParts.includes(row.id));
@@ -280,18 +319,21 @@ describe('the made shapes of the flooded room', () => {
     }
     expect(readsStandIn(`${handedIn[0].part}-never-made`, file)).toBe(false);
   });
-  it('calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
-    const list = drawing.draw(undefined, 0, world);
-    const stateOf = (part: string): string | undefined => file.parts.find((row) => row.id === part)?.state;
+  it('calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', async () => {
+    // The rows the case reads (heldRows above): the file's own while a live row waits; where none waits, the copy, drawn and checked over by the same modules.
+    const held = heldRows(file.parts);
+    const room = await roomOver(held);
+    const list = room.drawing.draw(undefined, 0, world);
+    const stateOf = (part: string): string | undefined => held.rows.find((row) => row.id === part)?.state;
     const flagged = models(list).find((m) => stateOf(m.part) === waits)!;
     const plain = models(list).find((m) => stateOf(m.part) === built)!;
     expect(flagged?.standIn).toBe(true);
     expect(plain?.standIn).toBe(false);
     const fault = (part: string): string[] => [`${part}: it is not drawn as its made file`];
     // As the page draws them each flag is its row's word, and the check finds nothing.
-    expect(madeFaults(sources, list)).toEqual([]);
+    expect(room.madeFaults(sources, list)).toEqual([]);
     // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
-    expect(madeFaults(sources, list.map((t) => (t === plain ? { ...plain, standIn: true } : t)))).toEqual(fault(plain.part));
-    expect(madeFaults(sources, list.map((t) => (t === flagged ? { ...flagged, standIn: false } : t)))).toEqual(fault(flagged.part));
+    expect(room.madeFaults(sources, list.map((t) => (t === plain ? { ...plain, standIn: true } : t)))).toEqual(fault(plain.part));
+    expect(room.madeFaults(sources, list.map((t) => (t === flagged ? { ...flagged, standIn: false } : t)))).toEqual(fault(flagged.part));
   });
 });
