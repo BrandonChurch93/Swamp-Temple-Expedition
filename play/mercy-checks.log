@@ -1,0 +1,37 @@
+WHO scenes_near_builder
+HEAD 6ba5faabc3de462e48f6ca8164663ba88ccf71d4 + the mercy (working copy; committed after these)
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND node tools/parts.mjs --check
+hash  passes        hands.beltHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.postHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is fail
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+COMMAND npm run walk -- --set-backs
+walk: step 1 (walk to) ended stopped after 539 ticks.
+walk: step 2 (wait) ended set back after 1519 ticks.
+walk: take of 2 inputs and 1030 frames; first entered: `escape` at tick 0.
+walk: set-back list `set-back-6-escape.hallDoor`: sha256 of its inputs 16f3631f260bb57d1dfff1cc89262c51f9c9c49c85c1aa0ca9ba17a721237674; ended in `escape.hallDoor` at tick 2058; should end in `escape.hallDoor`; PASS.
+walk: list in out/work/walk/lists/set-back-6-escape.hallDoor.json; report in out/work/walk/set-back-6-escape.hallDoor.report.json.
+walk: every set-back list ended where it should.
+RC 0
+COMMAND npm run walk -- --logs
+walk: 1 set-backs, 4 cues, 4 steps of the table, 0 refused.
+walk: step 3 (walk to) ended set back after 10 ticks.
+walk: log list `logs-start-59`: start 59 of 60, 5.9 s into the swing; sha256 of its inputs b66820e93c3ad5f4761bd1b561b66d7383c1e3e802cdd44017fc963ba10903ec; hit, 1 touches, 1 set-backs; ended in `logrun.sill` at tick 420; PASS.
+walk: list in out/work/walk/lists/logs-start-59.json; report in out/work/walk/logs-start-59.report.json.
+walk: the log lists: 60 starts, 0.1 s apart; untouched (o) or hit (x), in their order: xooooooxxxxxxxxxxxxxxxxxxxxxxxxooooooxxxxxxxxxxxxxxxxxxxxxxx.
+walk: the log lists: the longest row of starts that follow each other and pass untouched is 6, from start 1; start 0, outside it, is hit and ends on the sill; PASS.
+RC 0
+COMMAND npm run walk -- --escape
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1202 ticks: 20.03 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-20`: a walker who heads for the last gap of the round door, place 20, 1.0 m from the corridor's middle; sha256 of its inputs c331f7237625b2fb9801c610a8fc6cb444e89f1f00c5e94625385150b69282fd; 0 set-backs; his feet stood 0 ti
+walk: list in out/work/walk/lists/escape-round-door-20.json; report in out/work/walk/escape-round-door-20.report.json.
+walk: the escape lists: 4 rooms, each with a walker who stops, one who turns back and one who keeps moving; 3 doorways; 21 places at the round door, 0.1 m apart; held (o) or not (x), in their order: stops oooo, turns back oooo, keeps moving oooo, doorway ooo, 
+walk: the escape lists: the round door, measured from the world: the corridor's walls end at z -1; the last gap is 0.5 m wide, its middle at x -1.25; PASS.
+RC 0
+AT Thu Dec 10 18:19:48 MST 2026

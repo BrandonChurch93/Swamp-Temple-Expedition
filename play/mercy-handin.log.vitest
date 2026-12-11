@@ -1,0 +1,45 @@
+WHO scenes_near_builder
+HEAD b546a113b5da3359d9a86f6cf5ae780d6972c138
+COMMAND npx vitest run src/scenes/landing src/scenes/boardwalk src/scenes/crossing src/scenes/gate src/scenes/logrun src/scenes/escape src/walk tests/scenes --maxWorkers=2 --exclude tests/scenes/zz-*
+  the crossing: 14.60 m in 390 ticks (6.50 s), 2.25 m/s; the boat lies at its rest at tick 600 (10.00 s)
+  behind the stern: 4.85 m at the least, at tick 0
+  under: it goes under from tick 270 (10.11 m along), is wholly under and not drawn from tick 390 (6.50 s), at the line's end (-6, 84), to tick 480 (8.00 s); 29.1 m from there to its rest (-4, 55)
+  up: it comes up at its rest from tick 480 and is afloat there from tick 600 (10.00 s); feet first on the platform: boat/off/rest/ahead at tick 749; a runner who presses for the platform from tick 0 at tick 614
+  from the path's point on the platform, facing the next: its rest 9.43 m ahead, 7.11 m to the left
+the arrival begins with the boat's glide in: landing begins, boardwalk no, crossing no, causeway no, gate no, logrun no, roots no, flooded no, sideroom no, heart no, escape no, alligator begins, spider begins, hands begins; the set-backs setback.boardwalk.end, setback.logrun.sill, setback.logrun.cut1, setback.logrun.cut2, setback.roots.cutWebs, setback.escape.altar, setback.escape.farDoor, setback
+RECORD {"preset":"landing","seed":1936,"stopped":null,"endAt":"logrun.sill","wantAt":"logrun.sill","calls":29840,"ticks":5750,"marks":36,"endTick":5750,"unitsNear":["landing","boardwalk","crossing","causeway","gate"]}
+public: 61 model files asked on the route; 121 addresses load, 0 stop
+FLOORS WITH NO GROUND KIND: 2 of 156
+boardwalk: boardwalk.fall/0/0 (a floor he falls onto)
+crossing: crossing.bed-under-the-crossing
+PRESETS MADE STANDING IN WATER WITH A MARK: 3; WITH NONE (dry, or the head under): 20
+torrents-through-the-side-walls-of-the-hall.glb, the full set, MEASURED from the file: top 2.993 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.993 m (570 points in the wall's face); the right lip from 2.483 to 2.992 m (573 points)
+torrents-through-the-side-walls-of-the-hall.glb, the rough set, MEASURED from the file: top 2.992 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.992 m (297 points in the wall's face); the right lip from 2.483 to 2.992 m (308 points)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   others  tests/scenes/zz-page-mercy.test.mjs > scratch: the mercy of the log run on the built page, at a desktop > W straight ahead, three tries, he is through
+AssertionError: expected [ …(6) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "wait 0: not through after 3 tries, in logrun.sill",
++   "wait 20: not through after 3 tries, in logrun.sill",
++   "wait 47: not through after 3 tries, in logrun.sill",
++   "wait 90: not through after 3 tries, in logrun.sill",
++   "wait 133: not through after 3 tries, in logrun.sill",
++   "the wall after the mercy: set back in logrun.sill",
++ ]
+ ❯ tests/scenes/zz-page-mercy.test.mjs:117:20
+    115|       await p.close();
+    116|     }
+    117|     expect(faults).toEqual([]);
+       |                    ^
+    118|   }, TEST_MS);
+    119| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 100 passed (101)
+      Tests  1 failed | 799 passed | 1 expected fail (801)
+   Start at  01:30:09
+   Duration  477.47s (transform 4.36s, setup 0ms, import 135.90s, tests 798.40s, environment 9ms)
+RC 1
+AT Thu Dec 10 18:38:06 MST 2026

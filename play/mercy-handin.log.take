@@ -1,0 +1,17 @@
+WHO scenes_near_builder
+HEAD b546a113b5da3359d9a86f6cf5ae780d6972c138 (agent/scenes-near-play: the mercy, with main 6ec7d78fe merged in)
+COMMAND npm run perform -- --take whole
+perform: out/work/takes/whole.inputs.json: preset `start`, seed 1936, 1 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+perform: ended in `escape.away` at [6.221, -1.100, 50.243] after 41152 ticks: 685.87 s (11.43 min) at 60 ticks a second.
+perform: 0 set-backs, 519 cues, 209 steps of the table, 0 refused.
+perform: 77 of the 77 acts of the route come past: the whole route.
+perform: the whole take runs 11.43 min; walk.minPlayMinutes is 10: not short.
+perform: the skin of `alligator` comes within 1.580 m of the walker's body at the least, at tick 4915 (drawn at 38196 ticks).
+RC 0
+0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb  out/work/takes/whole.inputs.json
+8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322  out/work/takes/whole.take.json
+COMMAND npm run take -- --file out/work/takes/whole.take.json
+take: out/work/takes/whole.take.json: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+kept take: THE SAME: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700, as tools/kept-take.json keeps it
+RC 0
+AT Thu Dec 10 18:29:32 MST 2026

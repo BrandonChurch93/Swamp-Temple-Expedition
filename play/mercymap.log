@@ -1,0 +1,14 @@
+WHO scenes_near_builder
+HEAD 6ba5faabc3de462e48f6ca8164663ba88ccf71d4 + the mercy (working copy)
+COMMAND node out/work/near/play/mercymap.mjs
+middle, walking, three tries {"pass":"180 of 180","triesTaken":{"3":180},"notPast":[]}
+two tries down the middle, then the wall of the logged line, walking {"pass":"180 of 180","triesTaken":{"3":180},"notPast":[]}
+two tries down the middle, then the other wall, walking {"pass":"0 of 180","triesTaken":{"3":180},"notPast":[{"s":0,"at":"logrun.logs","x":-0.88,"z":-1.4,"ends":"done,set back,set back,done,stopped,stopped,stopped","backs":2},{"s":1,"at":"logrun.logs","x":-0.88,"z":-1.4,"ends":"done,set back,set back,done,stopped,stopped,stopped","backs":2},{"s":2,"at":"logrun.logs","x":-0.88,"z":-1.4,"ends":"done,set back,set back,done,stopped,stopped,stopped","backs":2}]}
+two tries down the middle, then the middle running {"pass":"180 of 180","triesTaken":{"3":180},"notPast":[]}
+two tries down the middle, then the wall of the logged line running {"pass":"180 of 180","triesTaken":{"3":180},"notPast":[]}
+the wall of the logged line three times, walking (each try anew from the sill to the first point) {"pass":"180 of 180","triesTaken":{"1":35,"2":8,"3":137},"notPast":[]}
+the middle running, three tries {"pass":"180 of 180","triesTaken":{"3":180},"notPast":[]}
+two tries down the middle, a wait of s ticks more, then the middle {"pass":"180 of 180","triesTaken":{"3":180},"notPast":[]}
+slot after two set-backs {"at":"logrun.sill","down":[],"dead":false,"backs":2}
+RC 0
+AT Thu Dec 10 18:17:14 MST 2026

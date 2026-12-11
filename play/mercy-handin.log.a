@@ -1,0 +1,18 @@
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND node tools/parts.mjs --check
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is fail
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+COMMAND npm run walk -- --logs
+walk: list in out/work/walk/lists/logs-start-59.json; report in out/work/walk/logs-start-59.report.json.
+walk: the log lists: 60 starts, 0.1 s apart; untouched (o) or hit (x), in their order: xooooooxxxxxxxxxxxxxxxxxxxxxxxxooooooxxxxxxxxxxxxxxxxxxxxxxx.
+walk: the log lists: the longest row of starts that follow each other and pass untouched is 6, from start 1; start 0, outside it, is hit and ends on the sill; PASS.
+RC 0
+COMMAND npm run walk -- --set-backs
+walk: set-back list `set-back-6-escape.hallDoor`: sha256 of its inputs 16f3631f260bb57d1dfff1cc89262c51f9c9c49c85c1aa0ca9ba17a721237674; ended in `escape.hallDoor` at tick 2058; should end in `escape.hallDoor`; PASS.
+walk: list in out/work/walk/lists/set-back-6-escape.hallDoor.json; report in out/work/walk/set-back-6-escape.hallDoor.report.json.
+walk: every set-back list ended where it should.
+RC 0
+AT Thu Dec 10 18:29:41 MST 2026

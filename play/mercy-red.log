@@ -1,0 +1,30 @@
+WHO scenes_near_builder
+HEAD 6ba5faabc3de462e48f6ca8164663ba88ccf71d4 + the new case src/scenes/logrun/mercy.test.ts alone (red first: nothing built yet)
+COMMAND npx vitest run src/scenes/logrun/mercy.test.ts --maxWorkers=2
+     98|     for (const slot of [rest, { ...rest, backs: mercySetBacks(base) - …
+       |                                                 ^
+     99|       expect(gaveWay(slot, base)).toBe(false);
+    100|       for (const [i, log] of logs.entries()) for (const tick of starts…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL   others  src/scenes/logrun/mercy.test.ts > the log run's mercy > ends the count with the visit: a row of the table that leads out of the area leaves a slot without it
+TypeError: mercySetBacks is not a function
+ ❯ src/scenes/logrun/mercy.test.ts:121:79
+    119|     const out = actsFrom(world.table, run.past).find((row) => stateRow…
+    120|     expect(out).toBeDefined();
+    121|     const slot: LogRunSlot = { ...mechanism.rest(world), at: run.past,…
+       |                                                                               ^
+    122|     const left = mechanism.on(slot, out!, world);
+    123|     expect('backs' in left).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  01:15:31
+   Duration  1.35s (transform 547ms, setup 0ms, import 1.09s, tests 63ms, environment 0ms)
+
+RC 1
+AT Thu Dec 10 18:15:33 MST 2026

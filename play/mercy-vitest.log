@@ -1,0 +1,88 @@
+WHO scenes_near_builder
+HEAD 6ba5faabc3de462e48f6ca8164663ba88ccf71d4 + the mercy (working copy; committed after these)
+COMMAND npx vitest run src/scenes/landing src/scenes/boardwalk src/scenes/crossing src/scenes/gate src/scenes/logrun src/scenes/escape src/walk --maxWorkers=2
+-         1.2,
+-         -6.4,
+-       ],
+-       "kind": "box",
+-       "size": [
+-         0.75,
+-         0.75,
+-         1.6,
+-       ],
+-       "turnYDeg": 0,
+-     },
+-     "solid": false,
+-     "touch": true,
+-   },
+- ]
++ []
+ ❯ src/walk/logs.test.ts:102:28
+    100|     expect(stood.state.tick).toBe(walked.state.tick);
+    101|     const shapes = (p: Played) => movingOf(world, p.state).flatMap((m)…
+    102|     expect(shapes(walked)).toEqual(shapes(stood));
+       |                            ^
+    103|     if (standIn) run.logs.forEach((log, i) => expect(shapes(walked)[i]…
+    104|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL   others  src/walk/logs.test.ts > the three logs > one more start, outside that run, is hit and ends on the sill
+AssertionError: expected 'done' to be 'set back' // Object.is equality
+Expected: "set back"
+Received: "done"
+ ❯ src/walk/logs.test.ts:124:33
+    122|     expect(p.events.filter((e) => e.kind === 'touch').length).toBeGrea…
+    123|     expect(p.events.find((e) => e.kind === 'setBack')).toMatchObject({…
+    124|     expect(p.steps.at(-1)!.end).toBe('set back');
+       |                                 ^
+    125|     expect(p.state.walker.feet).toEqual(sillOf(run));
+    126|     expect(p.state.walker.table.at).toBe(run.row.to);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed | 82 passed (83)
+      Tests  2 failed | 724 passed | 1 expected fail (727)
+   Start at  01:19:57
+   Duration  379.05s (transform 3.78s, setup 0ms, import 133.00s, tests 607.72s, environment 8ms)
+RC 1
+AT Thu Dec 10 18:26:16 MST 2026
+COMMAND npx vitest run tests/scenes --maxWorkers=2 --exclude tests/scenes/zz-page-logrun.test.mjs
+MERCY {"way":"two tries down the middle, then the wall of the logged line","tries":[{"end":"set back","at":"logrun.sill","tick":61},{"end":"set back","at":"logrun.sill","tick":98}],"end":"set back","at":"logrun.sill","feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false},"through":fals
+ ❯  others  tests/scenes/zz-page-mercy.test.mjs (1 test | 1 failed) 20388ms
+     × W straight ahead, three tries, he is through 20094ms
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   others  tests/scenes/zz-page-half.test.mjs [ tests/scenes/zz-page-half.test.mjs ]
+Error: ENOENT: no such file or directory, open '/home/user/workspace/ste-pairs/out/work/near/play/desk-calls.json'
+ ❯ tests/scenes/zz-page-half.test.mjs:15:24
+     13| const size = config.formats.preview;
+     14| const mid = [Math.round(size.width / 2), Math.round(size.height / 2)];
+     15| const rec = JSON.parse(readFileSync(rootPath('out/work/near/play/desk-…
+       |                        ^
+     16| const out = { marks: [], notes: [] };
+     17| let server; let launched;
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   others  tests/scenes/zz-page-mercy.test.mjs > scratch: the mercy of the log run on the built page, at a desktop > W straight ahead, three tries, he is through
+AssertionError: expected [ …(6) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "wait 0: not through after 3 tries, in logrun.sill",
++   "wait 20: not through after 3 tries, in logrun.sill",
++   "wait 47: not through after 3 tries, in logrun.sill",
++   "wait 90: not through after 3 tries, in logrun.sill",
++   "wait 133: not through after 3 tries, in logrun.sill",
++   "the wall after the mercy: set back in logrun.sill",
++ ]
+ ❯ tests/scenes/zz-page-mercy.test.mjs:117:20
+    115|       await p.close();
+    116|     }
+    117|     expect(faults).toEqual([]);
+       |                    ^
+    118|   }, TEST_MS);
+    119| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  2 failed | 16 passed (18)
+      Tests  1 failed | 72 passed (73)
+   Start at  01:26:17
+   Duration  81.55s (transform 1.57s, setup 0ms, import 12.05s, tests 136.48s, environment 2ms)
+RC 1
+AT Thu Dec 10 18:27:39 MST 2026
