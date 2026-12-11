@@ -1,0 +1,51 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD d9823f7f644c388ebb0e4bd94df6685f8204d820
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:50:09 AM MT, Dec 11; ended 5:50:16 AM MT, Dec 11
+what: the next item (n4106), GREEN: the drawer's node file and every node file under src/core, src/capture, src/testscene, src/build, with record-list and world-run, and tests/world/surfaces.test.ts, on agent/core-particles-standin
+command: npx vitest run tests/core/standins.test.ts tests/core/record-list.test.ts tests/core/world-run.test.ts tests/world/surfaces.test.ts src/core src/capture src/testscene src/build
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/standins.test.ts (39 tests) 182ms
+ ✓ |others| src/core/letters.test.ts (26 tests) 2082ms
+     ✓ N3: lacks nothing for a line drawn large: none of the desktop readings is touched  431ms
+     ✓ N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack  627ms
+     ✓ N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message  534ms
+     ✓ N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured  351ms
+ ✓ |others| src/core/config.test.ts (42 tests) 1848ms
+ ✓ |others| src/core/random.test.ts (8 tests) 464ms
+     ✓ stays in range and spreads evenly  450ms
+ ✓ |others| tests/world/surfaces.test.ts (71 tests) 532ms
+ ✓ |others| src/core/models.test.ts (7 tests) 421ms
+ ✓ |others| tests/core/world-run.test.ts (23 tests) 1570ms
+     ✓ says a preset is built only where a folder hands in the floor it stands on, and says why where it is not  321ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  495ms
+     ✓ hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it  316ms
+ ✓ |others| src/core/hint-line.test.ts (5 tests) 348ms
+ ✓ |others| src/core/particles.test.ts (13 tests) 123ms
+ ✓ |others| src/capture/handed.test.ts (4 tests) 251ms
+ ✓ |others| src/testscene/pieces.test.ts (3 tests) 134ms
+ ✓ |others| src/build/notices.test.ts (17 tests) 89ms
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 28ms
+ ✓ |others| src/core/sampler.test.ts (11 tests) 30ms
+ ✓ |others| src/core/page-config.test.ts (7 tests) 17ms
+ ✓ |others| src/core/draw.test.ts (14 tests) 18ms
+ ✓ |others| src/core/moved.test.ts (11 tests) 11ms
+ ✓ |others| src/core/view-angle.test.ts (3 tests) 8ms
+ ✓ |others| src/capture/window.test.ts (8 tests) 8ms
+ ✓ |others| src/core/clock.test.ts (5 tests) 7ms
+ ✓ |others| src/capture/frame-times.test.ts (6 tests) 8ms
+ ✓ |others| src/capture/host.test.ts (5 tests) 5ms
+ ✓ |others| src/core/view-camera.test.ts (3 tests) 5ms
+ ✓ |others| src/core/draw-order.test.ts (2 tests) 6ms
+ ✓ |others| src/capture/presets.test.ts (4 tests) 5ms
+
+ Test Files  25 passed (25)
+      Tests  340 passed (340)
+   Start at  12:50:10
+   Duration  6.00s (transform 2.48s, setup 0ms, import 4.84s, tests 8.20s, environment 2ms)
+
+--- end of output ---

@@ -1,0 +1,89 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 73e6fecd4682da71184da9b4df5137c05d307763
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:49:08 AM MT, Dec 11; ended 5:49:45 AM MT, Dec 11
+what: n4105: the 13 files of the quick list that were red in the thin tree, again in one call on agent/core-particles 73e6fecd4, after the 26 tracked files under pipeline/sound and pipeline/generated were laid out from git (out/work/tests is there now, made by the run before)
+command: npx vitest run tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/texts.test.mjs tests/tools/film.test.mjs tests/creatures/alligator-model.test.ts tests/tools/sound-scratch.test.mjs src/scenes/boardwalk/models.test.ts src/scenes/gate/models.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest in the escape it floats higher by the config's number, its back and tail flat behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+ESCAPE REST floating 0.04 m higher: 2039 of 14527 points over the water (head 954, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+ESCAPE REST at 0: 211 of 14527 points over the water (head 206, back 5, tail 0)
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before
+ESCAPE REST drawn 0.02 m lower than it floats (line 2): 950 of 14527 points over the water (head 540, behind it 410), the highest 85 mm; at the float itself 2039 (head 954, behind it 1085), the highest 164 mm
+ESCAPE REST drawn 0.02 m lower than it floats (line 1): 950 of 14527 points over the water (head 540, behind it 410), the highest 85 mm; at the float itself 2039 (head 954, behind it 1085), the highest 164 mm
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+LANDING REST drawn 0.04 m higher: 2039 of 14527 points over the water (head 954, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+THE PASS drawn 0.04 m higher: 1076 of 14527 points over the water (head 896, back 180, tail 0), the highest 70 mm
+THE PASS at 0: 211 of 14527 points over the water (head 206, back 5, tail 0), the highest 30 mm
+LANDING REST at 0: 211 of 14527 points over the water (head 206, back 5, tail 0)
+
+ ✓ |others| tests/creatures/alligator-model.test.ts (15 tests) 4418ms
+     ✓ fails on a broken copy of each thing it guards  1723ms
+     ✓ lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none  639ms
+     ✓ at its rest in the escape it floats higher by the config's number, its back and tail flat behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more  307ms
+     ✓ at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before  491ms
+     ✓ fails on broken copies: no tone, a tone under another name, a tone held as shares of a whole number, a tone of nought, no masks, moss, a hide that is not open, a wet its record does not say, a hide that shows through, and a record of another tone  360ms
+ ✓ |others| src/scenes/gate/models.test.ts (8 tests) 2560ms
+     ✓ names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size, and hands every one of them in at every state, where the file has it  672ms
+     ✓ shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, a tenth of the points of each part lie, and points of the roof tree  1170ms
+ ✓ |others| src/scenes/boardwalk/models.test.ts (18 tests) 13723ms
+     ✓ names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size  2127ms
+     ✓ holds each node of a file in pieces once, at the rest the table gives, and each length that fell lies on the planks or in the water  315ms
+     ✓ lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks  3733ms
+     ✓ puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names  4133ms
+     ✓ cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours  1760ms
+     ✓ stands each model where world/layout.json has its thing  683ms
+ ✓ |others| tests/sound/cause.test.mjs (11 tests) 15ms
+ ✓ |others| tests/tools/sound-scratch.test.mjs (3 tests) 18583ms
+     ✓ are gone after a run of the sound's tests  17196ms
+     ✓ are gone after a test that fails, and after one that made its folder before any test ran  1377ms
+ ✓ |others| tests/sound/files.test.mjs (20 tests) 569ms
+ ✓ |others| tests/sound/buy.test.mjs (57 tests) 7104ms
+     ✓ commits and pushes each cue before the next is started, and does not buy a kept clip twice  311ms
+     ✓ the command stops with a plain line when it has none, before anything is bought or read  442ms
+     ✓ the command, on the ledger as it stands, prints the credits of the takes not yet kept and no more  511ms
+     ✓ a run buys each cue of the list once, in its order, each cue committed and pushed before the next call, and the ledger ends at the planned credits  832ms
+     ✓ a kept take is not bought twice: not in a second run, not after a run that was cut short  1586ms
+     ✓ gets a ledger row of its own with 0 charged and uses up no retry  777ms
+     ✓ goes on where the charge is less than one credit from the counted price  395ms
+     ✓ gives one line where the clip on the model in use fails a check that the other model's clip passes, and goes on  455ms
+ ✓ |others| tests/sound/code.test.mjs (7 tests) 5210ms
+     ✓ a clean clone of the branch is the code on it  879ms
+     ✓ a changed file of the sound code, not committed, is not the code on the branch  633ms
+     ✓ a commit that the branch does not hold is not the code on the branch  644ms
+     ✓ a new file that git does not know yet is counted  621ms
+     ✓ a newer commit on the branch is seen: the question fetches first  1108ms
+     ✓ a change outside the sound code does not count  761ms
+     ✓ where the branch cannot be read, the answer is no  561ms
+ ✓ |others| tests/sound/ledger.test.mjs (3 tests) 9ms
+ ✓ |others| tests/sound/texts.test.mjs (19 tests) 80ms
+ ✓ |others| tests/sound/fix.test.mjs (27 tests) 3832ms
+     ✓ a check compares the number as it is, not as it is written: a take a hair past a limit fails though both round to the same  406ms
+     ✓ joins two takes into one bed that is checked as one loop against both lengths  313ms
+     ✓ is a number that puts the peak at elevenlabs.soundTest.reviewPeakDb, read from the config, and changes no sample and no file  305ms
+     ✓ a trim refuses while its key holds no number, whatever the cut and the row, and is made when it does  398ms
+     ✓ a join refuses while its key holds no number, with a crossfade named by the caller as without, and is made when it does  873ms
+ ✓ |others| tests/sound/format.test.mjs (7 tests) 3791ms
+     ✓ holds the sounds of the model test end to end, the loop between two shots, the same every time  3720ms
+ ✓ |others| tests/tools/film.test.mjs (60 tests) 11866ms
+       ✓ draws nothing again where nothing changed, and gives the same film  526ms
+       ✓ draws only the chunk whose take changed  680ms
+       ✓ draws again a chunk whose file is no longer the one its record names, and one whose record is gone  794ms
+       ✓ draws every chunk again on another commit of the code that draws  1015ms
+       ✓ is caught where the chunks were joined in another order  1779ms
+       ✓ adds the sound and still copies the picture  1221ms
+       ✓ draws in no more lanes at once than the render processes of one machine  1866ms
+     ✓ gives no film and writes no record of one where the joined file is not as its chunks are  1386ms
+
+ Test Files  13 passed (13)
+      Tests  255 passed (255)
+   Start at  12:49:10
+   Duration  35.55s (transform 2.85s, setup 0ms, import 14.89s, tests 71.76s, environment 1ms)
+
+--- end of output ---

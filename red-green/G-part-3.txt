@@ -1,0 +1,60 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 4e475c6fc22a3fee97220bbed3dd50e4552a71e2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:33:37 AM MT, Dec 11; ended 4:34:03 AM MT, Dec 11
+what: particles step 2, GREEN: the drawer's node file and every node file under src/core, src/capture, src/testscene, src/build, with record-list and world-run
+command: npx vitest run tests/core/standins.test.ts tests/core/record-list.test.ts tests/core/world-run.test.ts src/core src/capture src/testscene src/build
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/standins.test.ts (36 tests) 179ms
+ ✓ |others| src/core/hint-line.test.ts (5 tests) 2603ms
+ ✓ |others| src/core/config.test.ts (42 tests) 3045ms
+ ✓ |others| src/core/random.test.ts (8 tests) 496ms
+     ✓ stays in range and spreads evenly  478ms
+ ✓ |others| src/core/models.test.ts (7 tests) 443ms
+ ✓ |others| src/capture/handed.test.ts (4 tests) 271ms
+ ✓ |others| src/core/particles.test.ts (13 tests) 146ms
+ ✓ |others| src/core/letters.test.ts (26 tests) 2148ms
+     ✓ N3: lacks nothing for a line drawn large: none of the desktop readings is touched  473ms
+     ✓ N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack  582ms
+     ✓ N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message  585ms
+     ✓ N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured  378ms
+ ✓ |others| src/testscene/pieces.test.ts (3 tests) 140ms
+ ✓ |others| src/build/notices.test.ts (17 tests) 82ms
+ ✓ |others| src/core/page-config.test.ts (7 tests) 21ms
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 37ms
+ ✓ |others| src/core/sampler.test.ts (11 tests) 30ms
+ ✓ |others| src/core/draw.test.ts (14 tests) 21ms
+ ✓ |others| src/capture/frame-times.test.ts (6 tests) 6ms
+ ✓ |others| src/core/moved.test.ts (11 tests) 12ms
+ ✓ |others| src/core/clock.test.ts (5 tests) 7ms
+ ✓ |others| src/capture/window.test.ts (8 tests) 8ms
+ ✓ |others| src/core/view-camera.test.ts (3 tests) 6ms
+ ✓ |others| src/core/view-angle.test.ts (3 tests) 18ms
+ ✓ |others| src/capture/host.test.ts (5 tests) 6ms
+ ✓ |others| src/capture/presets.test.ts (4 tests) 6ms
+ ✓ |others| src/core/draw-order.test.ts (2 tests) 5ms
+ ✓ |others| tests/core/world-run.test.ts (23 tests) 17644ms
+     ✓ says a preset is built only where a folder hands in the floor it stands on, and says why where it is not  4386ms
+     ✓ says a preset is built where the walker stands on a floor that moves in the state it makes, with no floor of the ground under it  4141ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  4577ms
+     ✓ hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it  4312ms
+
+ Test Files  24 passed (24)
+      Tests  266 passed (266)
+   Start at  11:33:38
+   Duration  25.67s (transform 3.31s, setup 0ms, import 9.56s, tests 27.38s, environment 2ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 4e475c6fc22a3fee97220bbed3dd50e4552a71e2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:34:04 AM MT, Dec 11; ended 4:34:09 AM MT, Dec 11
+what: particles step 2: tsc over the whole tree
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

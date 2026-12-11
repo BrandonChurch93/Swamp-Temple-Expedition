@@ -1,0 +1,28 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-gate-pin109, HEAD afbdda3e816e0e628ce31bf137dfd1cc9271e670
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 6:02:09 AM MT, Dec 11; ended 6:06:06 AM MT, Dec 11
+what: n4109: the side of the pin of batch 109 that no run had reached (the first row with a test view is no sheet of water): the page part world.look alone, once, on the scratch tree over 24469526b; tests/core/page.test.mjs byte for byte as on 24469526b
+command: env PAGE_PART=world.look npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs > the world on the page > a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part
+A part asked of the page, the part and the mark of a look at landing.test, the site as it ships: landing.landing-platform-of-the-dock; pieces 0, flaggedModels 0 (the page's list after the still); the record's standIn false.
+
+stdout | tests/core/page.test.mjs > the world on the page > a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit's view, has a flagged model in the list of the draw, and the still's record says standIn true
+A part asked of the page, a flagged row, the part alone at causeway.test, the site as it ships: causeway.bed-beside-the-causeway; pieces 0, flaggedModels 1 (the list of the draw in the still's record); the record's standIn true.
+
+ ✓ |pages| tests/core/page.test.mjs (3 tests) 232134ms
+     ✓ a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part  76160ms
+     ✓ a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit's view, has a flagged model in the list of the draw, and the still's record says standIn true  64836ms
+     ✓ a look of a part is of that part: with the part and the mark of a look in the address the still's camera is turned to the part's middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole  2761ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:02:10
+   Duration  235.77s (transform 1.20s, setup 0ms, import 3.46s, tests 232.13s, environment 0ms)
+
+--- end of output ---

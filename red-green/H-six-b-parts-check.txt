@@ -1,0 +1,367 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-gate-six-b, HEAD 47432dd54f4f556a61f4b3e23d2091737cbf52c0
+tree against that head (git status --short, whole; nothing listed = equal):  M parts/PARTS.json;?? node_modules;?? references;
+when: started 5:22:42 AM MT, Dec 11; ended 5:23:04 AM MT, Dec 11
+what: n4107: npm run parts -- --check on the six merged with the register just written
+command: npm run parts -- --check
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 parts
+> node tools/parts.mjs --check
+
+pass  landing: 22 part(s) from src/scenes/landing/parts.json
+pass  boardwalk: 19 part(s) from src/scenes/boardwalk/parts.json
+pass  crossing: 17 part(s) from src/scenes/crossing/parts.json
+pass  causeway: 31 part(s) from src/scenes/causeway/parts.json
+pass  gate: 31 part(s) from src/scenes/gate/parts.json
+pass  logrun: 21 part(s) from src/scenes/logrun/parts.json
+pass  roots: 57 part(s) from src/scenes/roots/parts.json
+pass  flooded: 57 part(s) from src/scenes/flooded/parts.json
+pass  sideroom: 26 part(s) from src/scenes/sideroom/parts.json
+pass  heart: 46 part(s) from src/scenes/heart/parts.json
+pass  escape: 6 part(s) from src/scenes/escape/parts.json
+pass  alligator: 2 part(s) from src/creatures/alligator/parts.json
+pass  spider: 3 part(s) from src/creatures/spider/parts.json
+pass  hands: 10 part(s) from src/hands/parts.json
+pass  `ended` roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall: ended by rule 7 of kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md at 1dac84b, which lies behind the head; its id stands in none of the 432 tracked files under src but its own list; no solid of the 11 areas of the layout carries its name; "Webs across the far end" and "Left wall" of area 6 leave 0.000 m open between them (along x their faces meet) (world/layout.json); the record read: out/keep/batch-15/world-roots-rough-2720x1530.png.record.json, a still of the world at the preset roots, no tick asked for, made 2026-12-04T03:07:58.100Z: the list read is of the page as it opened, not of the frame's own draw; it holds 279 stand-ins and the part is not among them; it was drawn at 5b8aa37578e417e3b284d6e0bac35fdc4f4011f8, which holds the commit 1dac84b
+pass  `ended` roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower: ended by rule 7 of kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md at 1dac84b, which lies behind the head; its id stands in none of the 432 tracked files under src but its own list; no solid of the 11 areas of the layout carries its name; "Webs across the far end" and "Right wall, lower" of area 6 leave 0.000 m open between them (along x their faces meet) (world/layout.json); the record read: out/keep/batch-15/world-roots-rough-2720x1530.png.record.json, a still of the world at the preset roots, no tick asked for, made 2026-12-04T03:07:58.100Z: the list read is of the page as it opened, not of the frame's own draw; it holds 279 stand-ins and the part is not among them; it was drawn at 5b8aa37578e417e3b284d6e0bac35fdc4f4011f8, which holds the commit 1dac84b
+hash  passes        landing.swamp-water-landing: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        landing.bed-under-the-landing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.landing-platform-of-the-dock: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.boardwalk-first-run-from-the-platform: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.flat-boat: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.sunken-plank-beside-the-dock: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.pale-roots-under-the-surface-beside-the-dock: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-far-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-leaning-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-far-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-centre-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-right-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.boardwalk-post: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.giant-trunk-beside-the-dock-left-of-the-boardwalk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-right-of-the-boardwalk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-far-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-right-near: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-far-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-left-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.step-off: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.swamp-water-boardwalk: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        boardwalk.bed-under-the-boardwalk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.boardwalk-bend-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.boardwalk-bend-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.boardwalk-last-run-to-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.vine-curtain-across-the-boardwalk: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.fallen-branch-across-the-planks: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.loose-plank-standing-on-end-at-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.snapped-posts-at-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.near-trunk-left-of-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.near-trunk-right-of-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.trunk-boardwalk-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.trunk-boardwalk-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  boardwalk.canopy: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.lianas: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.hanging-moss: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.reeds: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.bracket-fungus: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.torn-planks-at-the-break: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  passes        crossing.swamp-water-crossing: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        crossing.bed-under-the-crossing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-left-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-left-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-left-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-right-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-right-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.fallen-head-lying-in-the-water-left-of-the-steps: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.pale-roots-under-the-surface-on-the-path: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.sunken-plank-on-the-path: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-right-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-right-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-left-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-right-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-behind-the-platform-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.climb: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-1: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-2: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-3: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-4: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-5: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-6: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-7: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-8: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-9: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-10: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.swamp-water-causeway-left: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        causeway.swamp-water-causeway-right: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        causeway.flight-side-wall-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-side-wall-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.head-platform-left-wing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.head-platform-right-wing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.causeway-deck-paved-way: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.kerb-left: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.kerb-right: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.plinth-of-the-near-left-head: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.plinth-of-the-near-right-head: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.near-left-head-wrapped-in-roots: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.near-right-head-flat-disc-and-fringe: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.plinth-of-the-far-left-head: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.plinth-of-the-far-right-head: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.far-left-head-wrapped-in-roots: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.far-right-head-plain-brow-band: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.fallen-head-in-the-water-left: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.fallen-head-in-the-water-right: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.thick-vines-that-close-the-way: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.forecourt-paving: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.sill-slabs-under-the-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.water-round-the-forecourt-left: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        gate.water-round-the-forecourt-right: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        gate.temple-front-base-tier-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-base-tier-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-second-tier-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-second-tier-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-third-tier-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-third-tier-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.top-blocks-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.top-blocks-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.door-jamb-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.door-jamb-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.door-lintel: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.wall-above-the-lintel: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       gate.leafy-vines-and-hanging-roots-over-the-door: it is made by a script and none of its 2 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/gate/draw.ts
+hash  relabel       gate.roots-and-moss-over-the-tiers-of-the-temple-front: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/gate/draw.ts, src/scenes/gate/stone.ts
+hash  relabel       gate.stone-in-the-corners-of-the-round-door-opening: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/gate/draw.ts, src/scenes/gate/stone.ts
+hash  relabel       gate.ferns-on-the-steps-of-the-temple-front: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/gate/draw.ts, src/scenes/gate/stone.ts
+hash  relabel       gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/gate/draw.ts, src/scenes/gate/stone.ts
+hash  passes        gate.giant-tree-on-the-roof-front-trunk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.trunk-in-the-fog-left-of-the-front: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.trunk-in-the-fog-right-of-the-front: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  gate.far-canopy: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.hanging-moss: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.more-trunks-in-the-fog: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.roots-over-the-temple-top: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.thin-bare-limbs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.thin-roots-beside-the-door: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  passes        logrun.floor-slabs: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.right-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.roof-slabs-near: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.roof-slabs-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.wall-pier-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.wall-pier-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.beam-between-the-piers: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.spiked-log-1: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.spiked-log-2: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.spiked-log-3: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  logrun.roots-through-hole-in-the-roof: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.bracket-fungi-on-left-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.bracket-fungi-on-right-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.low-bracket-fungi-on-left-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.low-bracket-fungi-on-right-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.rootlets-under-roof-slabs-near: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.rootlets-under-roof-slabs-far: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.roots-climbing-left-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.fallen-branch-on-the-floor-at-the-left: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.broken-wood-on-floor-slabs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  passes        roots.floor-slabs: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.right-wall-lower: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.right-wall-upper-near: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.right-wall-upper-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-1-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-1-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-2-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-2-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-3-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-3-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.vault-crown-entry-end: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.vault-crown-middle: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.far-wall-left-of-the-way-on: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.far-wall-right-of-the-way-on: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.far-wall-above-the-way-on: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.entry-wall-left-of-the-way-in: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.entry-wall-right-of-the-way-in: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.entry-wall-above-the-way-in: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-left-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-left-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-left-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-right-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-right-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-right-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.hanging-roots-thick-near-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.hanging-roots-thin-across-the-hall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.hanging-roots-thick-right-over-the-murals: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.murals-on-the-right-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.roots-sprawling-over-the-floor-on-the-path: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.webs-across-the-far-end: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.web-sheets-on-the-left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.strands-down-the-left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.strands-down-the-right-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.strands-twisting-into-one-trunk-at-the-pier: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.clinging-roots-on-the-left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.loose-strands-before-the-pier: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  roots.root-mass-down-the-left-wall-at-the-far-end: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.root-mass-down-the-right-wall-at-the-far-end: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-that-grip-the-stones-of-the-left-wall-near: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-that-grip-the-stones-of-the-right-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.veil-of-web-hole-in-the-roof-above-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.arched-head-way-on-behind-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.broken-left-jamb-way-on-behind-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.broken-right-jamb-way-on-behind-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.broken-edge-near-hole-in-the-roof: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.broken-edge-hole-in-the-roof-above-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-through-near-hole-in-the-roof: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-through-hole-in-the-roof-above-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-hanging-from-the-vault-before-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-from-the-vault-to-the-floor-before-the-webs-left: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-from-the-vault-to-the-floor-before-the-webs-right: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.pale-mushrooms-at-the-foot-of-the-roots: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  passes        flooded.step-down-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-4: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-5: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-6: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-7: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-8: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-9: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-10: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.stair-side-wall-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.stair-side-wall-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.stair-roof: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.entry-wall-of-the-room-above-the-stair-mouth: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.entry-wall-left-of-the-stair-mouth: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.entry-wall-right-of-the-stair-mouth: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       flooded.wading-ledge-along-the-right-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.wading-ledge-in-front-of-the-back-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.floor-of-the-deep-pool-main-part: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.floor-of-the-deep-pool-far-part: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-landing: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-right-ledge: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-back-ledge: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-widened-left-end-side: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-widened-left-end-front: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  passes        flooded.water-of-the-flooded-room: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  relabel       flooded.left-wall-near-part: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.left-wall-beyond-the-doorway: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.left-wall-above-the-doorway: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.right-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  passes        flooded.back-wall-left-of-the-far-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.back-wall-right-of-the-far-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.back-wall-above-the-far-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.far-door-the-block-that-carries-the-middle-head: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.roof-slabs-main: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.roof-slabs-back-strip: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       flooded.roof-slabs-back-left-edge: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-back-wall-left-ring: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-back-wall-middle-no-ring: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-back-wall-right-ring: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-right-wall-near-no-ring: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-head-under-the-surface-in-the-pool: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-back-wall-left-head: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-back-wall-right-head: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-right-wall-far-head-half-in-the-water: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-under-the-surface: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.sunken-head-toppled-wrapped-in-roots: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  passes        flooded.sunken-head-pitted-on-its-side: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       flooded.sunken-boulder-or-broken-piece: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  passes        flooded.sunken-plank: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.pale-roots-on-the-floor-under-the-water: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       sideroom.side-passage-step-up-1: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-step-up-2: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  passes        sideroom.side-passage-step-up-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       sideroom.side-passage-step-up-5: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-step-up-6: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-floor-wet-end: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-wall-north: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-wall-south: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-roof: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  passes        sideroom.water-in-the-side-passage: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  relabel       sideroom.cell-floor: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-back-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-wall-left-of-the-camera: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-wall-right-of-the-camera: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.jamb-left-of-the-camera: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.jamb-right-of-the-camera: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-roof-main: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-roof-edge: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.skeleton-sitting-against-the-back-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.bedroll: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.raised-slab: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.journal-on-the-raised-slab: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.rusted-lantern-on-its-side: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cans-mug-and-candle-stub: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  passes        heart.step-up-to-the-heart-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-4: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-5: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-6: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.passage-wall-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.passage-wall-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.passage-roof: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.passage-landing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.water-at-the-foot-of-the-steps: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        heart.chamber-paving: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-4: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-5: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-6: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-7: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-8: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-9: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-10: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-11: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-12: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-13: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-14: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-15: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.fluted-pier-near-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.pier-with-roots-near-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.giant-tree-of-the-heart-root-flare: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.giant-tree-of-the-heart-trunk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.altar-under-the-tree: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       heart.roots-round-the-idol: it is made by a script and none of its 2 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/heart/draw.ts
+hash  passes        heart.thick-root-across-the-altar-front: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.stepping-slabs-in-front-of-the-altar: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.puddle-in-front-of-the-altar: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        heart.fallen-slab-carved-with-ripple-rings-near-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.fallen-fragment-carved-with-ripple-rings-near-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.giant-tree-of-the-heart-crown: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  heart.low-boughs-of-the-giant-tree-with-their-leaves: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  heart.ferns-on-the-paving: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  relabel       heart.orchids-at-the-foot-of-the-tree: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/heart/draw.ts
+hash  relabel       heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/heart/draw.ts
+hash  no kept sums  heart.roots-of-the-tree-down-its-trunk-and-over-the-altar: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  relabel       heart.moss-on-the-chamber-wall-and-roots-down-it: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/heart/draw.ts
+hash  relabel       heart.roots-that-clasp-the-pier-at-the-near-right: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/heart/draw.ts
+hash  passes        escape.flat-boat-waiting: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        escape.the-wave: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        escape.falling-blocks-in-the-hall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        escape.the-rising-water: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        escape.the-swamp-over-the-temple: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        alligator.big: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        alligator.second: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.body: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.fangs: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.legs: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.main: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.other: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.machete: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.sheath: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.lantern: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.beltHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.postHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.messages: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  of 336 part(s) that read built, by the sums the register keeps: 235 passes; 59 relabel (0 with every file at its kept sum, 59 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 10 stand-in, 336 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+--- end of output ---

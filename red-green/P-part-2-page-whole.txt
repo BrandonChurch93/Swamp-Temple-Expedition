@@ -1,0 +1,35 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 4e475c6fc22a3fee97220bbed3dd50e4552a71e2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:36:51 AM MT, Dec 11; ended 4:46:50 AM MT, Dec 11
+what: particles step 2: tests/core/page.test.mjs whole on agent/core-particles, by npm test, one worker, no switch, no variable; builds in /dev/shm/test-page by a link
+command: npm test -- tests/core/page.test.mjs --maxWorkers=1
+rc 130
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/page.test.mjs --maxWorkers=1
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs > the page in a window > what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place
+What moves by itself: 6248 places; the picture stands 1.97 from a frame alone and 26.95 from the past held within nine pixels (mean colour, 0 to 255).
+
+stdout | tests/core/page.test.mjs > the page in a window > a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does
+A thing thinner than a pixel: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 0.03 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too
+Half a round kept (960 x 2185): 263 places; a frame alone stands 28.33 from the film frame there, the picture at its worst frame 4.38.
+A card of less than a whole cover (960 x 2185, 8 frames kept): 3066 places; a frame alone stands 143.49 from the film frame there, the picture at its worst frame of a round 12.34 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still
+A card of less than a whole cover (640 x 360, 16 frames kept): 1372 places; a frame alone stands 145.33 from the film frame there, the picture at its worst frame of a round 9.55 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark
+The kept frames refused: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 14.35.
+
+stdout | tests/core/page.test.mjs > the world on the page > a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part
+A part asked of the page, the part and the mark of a look at landing.test, the site as it ships: landing.swamp-water-landing; pieces 0, flaggedModels 0 (the page's list after the still); the record's standIn false.
+
+--- end of output ---

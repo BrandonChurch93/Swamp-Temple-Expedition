@@ -1,0 +1,73 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 2bf25c2c1ae19e55994e14f446e505dde57b1660
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:22:40 AM MT, Dec 11; ended 4:22:42 AM MT, Dec 11
+what: particles step 1, GREEN: the two node files at the commit that holds the kind and the reckoning
+command: npx vitest run src/core/particles.test.ts src/core/draw.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/core/draw.test.ts (14 tests) 22ms
+ ✓ |others| src/core/particles.test.ts (13 tests) 103ms
+
+ Test Files  2 passed (2)
+      Tests  27 passed (27)
+   Start at  11:22:42
+   Duration  494ms (transform 252ms, setup 0ms, import 305ms, tests 124ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 2bf25c2c1ae19e55994e14f446e505dde57b1660
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:22:42 AM MT, Dec 11; ended 4:22:47 AM MT, Dec 11
+what: particles step 1: tsc over the whole tree
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 2bf25c2c1ae19e55994e14f446e505dde57b1660
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:23:14 AM MT, Dec 11; ended 4:23:23 AM MT, Dec 11
+what: particles step 1: every node file under src/core, src/capture, src/testscene and src/build
+command: npx vitest run src/core src/capture src/testscene src/build
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/build/notices.test.ts (17 tests) 60ms
+ ✓ |others| src/core/draw.test.ts (14 tests) 26ms
+ ✓ |others| src/core/sampler.test.ts (11 tests) 30ms
+ ✓ |others| src/core/letters.test.ts (26 tests) 2098ms
+     ✓ N3: lacks nothing for a line drawn large: none of the desktop readings is touched  442ms
+     ✓ N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack  569ms
+     ✓ N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message  524ms
+     ✓ N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured  417ms
+ ✓ |others| src/core/particles.test.ts (13 tests) 142ms
+ ✓ |others| src/core/hint-line.test.ts (5 tests) 3432ms
+ ✓ |others| src/core/config.test.ts (42 tests) 3482ms
+ ✓ |others| src/core/moved.test.ts (11 tests) 18ms
+ ✓ |others| src/core/page-config.test.ts (7 tests) 17ms
+ ✓ |others| src/capture/window.test.ts (8 tests) 8ms
+ ✓ |others| src/capture/handed.test.ts (4 tests) 238ms
+ ✓ |others| src/capture/frame-times.test.ts (6 tests) 6ms
+ ✓ |others| src/core/models.test.ts (7 tests) 446ms
+ ✓ |others| src/capture/host.test.ts (5 tests) 6ms
+ ✓ |others| src/core/draw-order.test.ts (2 tests) 5ms
+ ✓ |others| src/core/view-camera.test.ts (3 tests) 5ms
+ ✓ |others| src/core/clock.test.ts (5 tests) 7ms
+ ✓ |others| src/capture/presets.test.ts (4 tests) 6ms
+ ✓ |others| src/core/view-angle.test.ts (3 tests) 16ms
+ ✓ |others| src/core/random.test.ts (8 tests) 458ms
+     ✓ stays in range and spreads evenly  443ms
+ ✓ |others| src/testscene/pieces.test.ts (3 tests) 120ms
+
+ Test Files  21 passed (21)
+      Tests  204 passed (204)
+   Start at  11:23:16
+   Duration  6.34s (transform 1.73s, setup 0ms, import 2.98s, tests 10.63s, environment 2ms)
+
+--- end of output ---

@@ -1,0 +1,117 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD e5c51e8d1d18292a4dcefeb2c59c15ce3a7e741c
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:22:32 AM MT, Dec 11; ended 4:22:34 AM MT, Dec 11
+what: particles step 1, RED: the two node files at the commit that holds the cases alone
+command: npx vitest run src/core/particles.test.ts src/core/draw.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| src/core/particles.test.ts (0 test)
+ ❯ |others| src/core/draw.test.ts (14 tests | 3 failed) 29ms
+     ✓ lets a folder say what stands in the world at a tick, as plain data, and finds nothing wrong with it 7ms
+     ✓ gives the same list for the same part of the state and the same tick, and moves a thing only with them 1ms
+     ✓ hands the folder the world that is made once, and the list follows what the folder reads from it 2ms
+     ✓ takes a pose of the state as it stands: the same two names, p and q 0ms
+     ✓ finds every stand-in in the list the picture is drawn from, by the flag in the data 1ms
+     ✓ names what is wrong with a list, a line a fault 0ms
+     ✓ takes a line of words that says how long it has stood and in how many ticks it is gone, in whole ticks, and names one that says it otherwise 1ms
+     ✓ takes a built model with a file for a tier beside its file, and names one whose files by tier are not a path under each name 1ms
+     ✓ takes a built sheet of water beside a stand-in sheet: both are the list's water, only the stand-in is a stand-in, and a built sheet that carries the flag, has no water's shape or stands twice with a stand-in of its part is named 3ms
+     ✓ takes a built model that carries the flag of a stand-in, a file drawn for a part that is still one: no fault, counted with the stand-ins by flaggedOf and never by standInsOf 1ms
+     ✓ carries no three.js type across the line between two folders, and reads no clock and no random number 1ms
+     × takes a source beside the other kinds: no fault, found by its own taker, and no stand-in, water or flagged thing 8ms
+     × names what is wrong with a source, field by field 1ms
+     × names a source that stands twice, a source with more in the air than one may have, and a list with more than a list may have 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/core/particles.test.ts [ src/core/particles.test.ts ]
+Error: Cannot find module './particles.ts' imported from /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play/src/core/particles.test.ts
+ ❯ src/core/particles.test.ts:3:1
+      1| import { describe, expect, it } from 'vitest';
+      2| import { PARTICLES_MOST, type Particles } from './draw.ts';
+      3| import { PARTICLE_NUMBERS, bornAtOf, countOf, particlesAt, seedOfSourc…
+       | ^
+      4|
+      5| const HZ = 60;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/core/draw.test.ts > a source of particles in the drawing contract > takes a source beside the other kinds: no fault, found by its own taker, and no stand-in, water or flagged thing
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "thing 5 (small.torrent): \"particles\" is not a kind of thing of the contract",
++   "thing 6 (small.torrent): \"particles\" is not a kind of thing of the contract",
++ ]
+
+ ❯ src/core/draw.test.ts:206:35
+    204|   it('takes a source beside the other kinds: no fault, found by its ow…
+    205|     const list: DrawList = [...folder.draw({ swingTicks: 240, taken: t…
+    206|     expect(faultsOf(list, units)).toEqual([]);
+       |                                   ^
+    207|     expect(particlesOf(list)).toEqual([source, { ...source, piece: 'ri…
+    208|     expect(particlesOf(folder.draw({ swingTicks: 240, taken: true }, 0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| src/core/draw.test.ts > a source of particles in the drawing contract > names what is wrong with a source, field by field
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "thing 0 (small.torrent): it is a source of particles and carries the flag of a stand-in",
++   "thing 0 (small.torrent): \"particles\" is not a kind of thing of the contract",
+  ]
+
+ ❯ src/core/draw.test.ts:219:38
+    217|     const wrong = (change: Record<string, unknown>) => faultsOf([{ ...…
+    218|     const at = 'thing 0 (small.torrent): ';
+    219|     expect(wrong({ standIn: true })).toEqual([`${at}it is a source of …
+       |                                      ^
+    220|     expect(wrong({ pose: undefined })).toEqual([`${at}its place is not…
+    221|     expect(wrong({ pose: { p: [1, 2, 3], q: [0, 1, 0, 0] } })).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| src/core/draw.test.ts > a source of particles in the drawing contract > names a source that stands twice, a source with more in the air than one may have, and a list with more than a list may have
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "thing 1 (small.torrent): the part and piece \"small.torrent\" stand twice in the list",
++   "thing 0 (small.torrent): \"particles\" is not a kind of thing of the contract",
++   "thing 1 (small.torrent): \"particles\" is not a kind of thing of the contract",
+  ]
+
+ ❯ src/core/draw.test.ts:245:47
+    243|
+    244|   it('names a source that stands twice, a source with more in the air …
+    245|     expect(faultsOf([source, source], units)).toEqual(['thing 1 (small…
+       |                                               ^
+    246|     expect(faultsOf([{ ...source, piece: 'left' }, { ...source, piece:…
+    247|     // A source and a stand-in of one part and piece stand twice as tw…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 11 passed (14)
+   Start at  11:22:33
+   Duration  397ms (transform 219ms, setup 0ms, import 147ms, tests 29ms, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 2de4a875579ddd5d90e08bafa6d1070861ace94f
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:51:03 AM MT, Dec 11; ended 5:52:49 AM MT, Dec 11
+what: the next item (n4106): the page case of the particles alone (PAGE_PART=world.particles) on agent/core-particles-standin 2de4a8755
+command: npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/core/page.test.mjs (1 test) 100987ms
+     ✓ a source of particles is drawn from the tick alone: a frame is the same bytes alone, in a run and out of order, the page says how many fly, and they are the part's own pixels  10886ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:51:05
+   Duration  104.51s (transform 1.31s, setup 0ms, import 3.35s, tests 100.99s, environment 0ms)
+
+--- end of output ---

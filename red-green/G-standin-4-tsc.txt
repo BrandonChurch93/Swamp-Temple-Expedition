@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 2de4a875579ddd5d90e08bafa6d1070861ace94f
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:50:49 AM MT, Dec 11; ended 5:50:54 AM MT, Dec 11
+what: the next item (n4106): tsc on agent/core-particles-standin, whole tree
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

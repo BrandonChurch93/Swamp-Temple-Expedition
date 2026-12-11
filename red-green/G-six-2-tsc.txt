@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-gate-six, HEAD 04a7b8895e3ad68b4765d57d0ec69ddc0383d7f6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:51:22 AM MT, Dec 11; ended 4:51:28 AM MT, Dec 11
+what: n4102: tsc on the six merged over main 7c1ddb708 with the register of npm run parts, HEAD 04a7b8895, tree b842d5952
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

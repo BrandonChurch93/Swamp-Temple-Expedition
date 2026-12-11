@@ -1,0 +1,143 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD a7af3146e6d1943d368e8a05010275ccdff21492
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:49:54 AM MT, Dec 11; ended 5:49:56 AM MT, Dec 11
+what: the next item (n4106), the cases first, red: tests/core/standins.test.ts on agent/core-particles-standin a7af3146e (cases alone, no code yet)
+command: npx vitest run tests/core/standins.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/standins.test.ts (39 tests | 4 failed) 152ms
+     ✓ a box has its sizes, twelve triangles, and every face looks out 3ms
+     ✓ a cylinder has its sizes about each of the three axes, and every face looks out 9ms
+     ✓ a floor from an outline has its top at its height, its body below, and the area of its outline, whichever way the outline runs 2ms
+     ✓ a wall from an outline stands from its height up, as thick as it says, and fills its corner 1ms
+     ✓ a sheet of water is flat at its height and has the area of its outline 0ms
+     ✓ is handed a list the contract finds no fault in 2ms
+     ✓ builds one shape a stand-in, and only moves it at the next tick 10ms
+     ✓ puts the camera at the walker's eyes 2ms
+     ✓ finds every stand-in for the `standins` view in the list the picture is drawn from, and colours a part by its id in `ids` 3ms
+     ✓ shows a built sheet of water wherever a stand-in sheet is shown: by its depth in water, by its part in ids, dim in path and messages, grey in the plain picture; and in standins without the mark 5ms
+     ✓ names a built sheet's part among the parts of the list with its ball and among the water parts, never among the stand-in parts 8ms
+     ✓ marks a built model that carries the flag in the `standins` view as it marks a stand-in, leaves a built one dim, and counts the flagged one in the picture's flag and its stand-in parts 2ms
+     ✓ copies the rows of the look's without into `modelsDrawn.lookWithout` as they are: a row with a part, and one with a part and its piece, hold no field named file 34ms
+     ✓ shows in `colliders` the shapes that stop and the walker's round shape, walk.bodyWidthM across, from the floor to the head 1ms
+     ✓ shows the water alone in `water`, by its depth, the path and the allowed floor in `path`, and where each message floats in `messages` 2ms
+     ✓ gives a rig that moves by itself a set of greys of its own, in the plain picture alone, and names its parts 3ms
+     ✓ keeps the rig's greys apart from the room's: its lightest face is darker than the darkest face of a room and than the water 0ms
+     ✓ draws the six views a blockout can show and refuses a view it cannot 1ms
+     ✓ is plain and unlit: no light, shadow, mirror, fog or surface in its code, and no clock or random number 1ms
+     ✓ a mark that stands, born at the picture's own tick, draws nothing: the drawer still tells what moved 1ms
+     ✓ a ring that spreads (a mark born before the picture's tick) and a wake (a mark that moves) are changes no ball tells 2ms
+     ✓ a picture that names no tick cannot say how old its marks are: any mark is a change no ball tells 1ms
+     ✓ where the look tells what it draws for the marks, a ring is told by its ball, and once more after it has left 2ms
+     ✓ a ring past the life the look gives it draws nothing, though the walk still keeps its mark: the page is at rest 1ms
+     ✓ where the look cannot say, or hands what is no ball, the marks are a change no ball tells, as without the hook 2ms
+     ✓ a sheet of water that rises is told as boxes, from its face down as deep as it is: where it lay and where it lies 2ms
+     ✓ a ring over a built sheet of water is told by the sheet's box, and a built sheet that rises is told as boxes, as a stand-in sheet is 3ms
+     ✓ with no look that says where a mark draws, the water of the picture is told whole, a box round each sheet 4ms
+     × is handed a list with a source the contract finds no fault in, and names its part beside the other kinds 12ms
+     ✓ builds one mesh a source and fills it again at the next tick without building another 4ms
+     ✓ draws none of a source where the picture names no tick or the drawer was handed no ticks of a second, and still counts it 2ms
+     ✓ fills the same tick the same: the ball of the part is the same alone and after any other tick, and holds every particle 7ms
+     ✓ lays each particle as a square of its size about its place, turned to the eyes, the same bytes for the same numbers 2ms
+     ✓ keeps room for what a source can have in the air at once, and never for more than one source may have 0ms
+     ✓ colours the particles flat in every view: lighter than the water in the plain picture, by the part in ids, away in colliders, dim elsewhere 0ms
+     × reads a part with a source as a stand-in while no look line draws the source, by the count alone: with no look, with a look that says nothing of sources, and with one that answers false 7ms
+     × reads the part as no stand-in once a look line draws its sources, asks the look of each source as it is handed, and counts the ones it answers false for 4ms
+     × marks the particles of a source no look line draws as a stand-in in the standins view, and leaves a drawn source dim there 2ms
+     ✓ tells the gathering of frames that particles in the air are a change no ball tells, and that a picture laid again as it was is none 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/standins.test.ts > the drawer of stand-ins and the sources of particles > is handed a list with a source the contract finds no fault in, and names its part beside the other kinds
+AssertionError: expected [ 'small.floor', 'small.walls', …(5) ] to include 'small.torrent'
+ ❯ tests/core/standins.test.ts:665:31
+    663|     // A source is built by code and carries no flag: it is no model a…
+    664|     // (here no look is handed in), its part reads a stand-in's all th…
+    665|     expect(said.standInParts).toContain(torrent.part);
+       |                               ^
+    666|     expect(said.modelParts).not.toContain(torrent.part);
+    667|     expect(said.waterParts).not.toContain(torrent.part);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |others| tests/core/standins.test.ts > the drawer of stand-ins and the sources of particles > reads a part with a source as a stand-in while no look line draws the source, by the count alone: with no look, with a look that says nothing of sources, and with one that answers false
+AssertionError: expected { part: 'small.torrent', …(6) } to deeply equal { part: 'small.torrent', …(7) }
+
+- Expected
++ Received
+
+(hunk -3,8 +3,7)
+    "models": 0,
+    "part": "small.torrent",
+    "pieces": 0,
+    "sheets": 0,
+    "sources": 2,
+-   "undrawnSources": 2,
+    "unit": "landing",
+  }
+
+ ❯ tests/core/standins.test.ts:798:28
+    796|       const world = shownWith(look);
+    797|       // The row counts both sources and says that none is drawn by a …
+    798|       expect(rowOf(world)).toEqual({ part: torrent.part, unit, pieces:…
+       |                            ^
+    799|       expect(listed(world)).toEqual({ part: torrent.part, unit, pieces…
+    800|       const said = world.describe();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| tests/core/standins.test.ts > the drawer of stand-ins and the sources of particles > reads the part as no stand-in once a look line draws its sources, asks the look of each source as it is handed, and counts the ones it answers false for
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ tests/core/standins.test.ts:827:33
+    825|     expect(said.standIns).toBe(bare.describe().standIns);
+    826|     expect(said.standIn).toBe(bare.describe().standIn);
+    827|     expect(said.sourcesWithout).toEqual([]);
+       |                                 ^
+    828|     expect(asked.length).toBeGreaterThan(0);
+    829|     expect(asked.every((source) => source === torrent || source === fo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| tests/core/standins.test.ts > the drawer of stand-ins and the sources of particles > marks the particles of a source no look line draws as a stand-in in the standins view, and leaves a drawn source dim there
+AssertionError: expected [ 0.06, 0.06, 0.06 ] to deeply equal [ 1, 0.12, 0.55 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   0.12,
+-   0.55,
++   0.06,
++   0.06,
++   0.06,
+  ]
+
+ ❯ tests/core/standins.test.ts:849:68
+    847|     world.show(picture(0));
+    848|     const mark = world.tintOf(standInsOf(picture(0).things)[0], 'stand…
+    849|     expect(particlesTintOf(torrent.part, 'standins', water, true)).toE…
+       |                                                                    ^
+    850|     expect(mark).not.toEqual(dim);
+    851|     // Every other view is what it is for a drawn source.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 35 passed (39)
+   Start at  12:49:55
+   Duration  1.00s (transform 415ms, setup 0ms, import 659ms, tests 152ms, environment 0ms)
+
+--- end of output ---

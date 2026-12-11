@@ -1,0 +1,13 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD d9823f7f644c388ebb0e4bd94df6685f8204d820
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:50:16 AM MT, Dec 11; ended 5:50:22 AM MT, Dec 11
+what: the next item (n4106): tsc on agent/core-particles-standin, whole tree
+command: npx tsc --noEmit
+rc 1
+--- output, raw ---
+tests/core/standins.test.ts(795,47): error TS2352: Conversion of type '{ sourceDrawn: () => false; }' to type 'LookHook' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Property 'lights' is missing in type '{ sourceDrawn: () => false; }' but required in type 'LookHook'.
+tests/core/standins.test.ts(839,18): error TS2352: Conversion of type '{ sourceDrawn: () => true; }' to type 'LookHook' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Property 'lights' is missing in type '{ sourceDrawn: () => true; }' but required in type 'LookHook'.
+--- end of output ---
