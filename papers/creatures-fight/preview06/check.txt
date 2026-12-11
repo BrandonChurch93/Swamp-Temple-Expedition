@@ -1,0 +1,12 @@
+WHO creatures_builder
+WHEN 1:29:07 PM Dec 11 MT
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740
+COMMAND python3 check.py r7-s1.mp4 36112 8 frames-s1.json
+video frames read: 2520; drawn frames by the hold of 8: 315
+BLACK (mean luma under 20 of 16..235, or over 98% of the picture under 24): 0 drawn frames of 315 in 0 stretches; the longest 0 drawn frames (0.00 s)
+ONE COLOUR (luma spread under 1.0): 0 drawn frames of 315 in 0 stretches; the longest 0 drawn frames (0.00 s)
+FROZEN by the video (mean luma change from the drawn frame before under 0.05): 0 drawn frames of 315 in 0 stretches; the longest 0 drawn frames (0.00 s)
+FROZEN by the page (the same pixel sum as the drawn frame before, from the records): 0 drawn frames of 315 in 0 stretches; the longest 0 drawn frames (0.00 s)
+held video frames that differ from their first by more than 6 of luma: 1416
+mean luma: least 30.9, most 129.7; change between drawn frames: least 4.770, median 14.520, most 60.599
+RC 0

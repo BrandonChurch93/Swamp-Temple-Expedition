@@ -1,0 +1,19 @@
+12:10:19 PM MT: BEGIN range 7: take frames 18056 to 20576 (ticks 36112 to 41152); head 609b3e776dda2c86e8b919e66a4d820374f52740; tools/seq.mjs sha256 2a7dc051629455e572d1704289748e060f8b689f45834a4efec0744949ca479b; take sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322; free 750 MB
+12:10:19 PM MT: sweep 1 run 0 try 0: take frames 18056 to 18848 at step 8 (100 drawn); browser opens
+12:39:10 PM MT: sweep 1 run 0 try 0: drawn, exit 0, 100 frames, wall 1731 s, least free 745 MB
+12:39:13 PM MT: sweep 1 run 0: its PNGs moved to /dev/shm/prev06-moved/r7-s1-r0000-frames-000
+12:39:13 PM MT: sweep 1 run 0 DONE: 100 frames in the keep file (11313068 bytes, counted 100); page open 2.314 s, take 50.613 s, first frame 48.8 s, the others mean 16.25 s; draw 1657.65 s; keep encode 4 s; tries 1; free 739 MB
+12:39:13 PM MT: sweep 1 run 1 try 0: take frames 18856 to 19648 at step 8 (100 drawn); browser opens
+1:06:04 PM MT: sweep 1 run 1 try 0: drawn, exit 0, 100 frames, wall 1610 s, least free 733 MB
+1:06:07 PM MT: sweep 1 run 1: its PNGs moved to /dev/shm/prev06-moved/r7-s1-r0001-frames-000
+1:06:07 PM MT: sweep 1 run 1 DONE: 100 frames in the keep file (10126300 bytes, counted 100); page open 4.643 s, take 26.195 s, first frame 71.5 s, the others mean 14.98 s; draw 1554.28 s; keep encode 3 s; tries 1; free 729 MB
+1:06:07 PM MT: sweep 1 run 2 try 0: take frames 19656 to 20448 at step 8 (100 drawn); browser opens
+1:23:03 PM MT: sweep 1 run 2 try 0: drawn, exit 0, 100 frames, wall 1015 s, least free 723 MB
+1:23:07 PM MT: sweep 1 run 2: its PNGs moved to /dev/shm/prev06-moved/r7-s1-r0002-frames-000
+1:23:07 PM MT: sweep 1 run 2 DONE: 100 frames in the keep file (12541615 bytes, counted 100); page open 9.788 s, take 29.06 s, first frame 55.5 s, the others mean 9.09 s; draw 955.12 s; keep encode 4 s; tries 1; free 717 MB
+1:23:07 PM MT: sweep 1 run 3 try 0: take frames 20456 to 20568 at step 8 (15 drawn); browser opens
+1:27:17 PM MT: sweep 1 run 3 try 0: drawn, exit 0, 15 frames, wall 250 s, least free 711 MB
+1:27:19 PM MT: sweep 1 run 3: its PNGs moved to /dev/shm/prev06-moved/r7-s1-r0003-frames-000
+1:27:19 PM MT: sweep 1 run 3 DONE: 15 frames in the keep file (2001927 bytes, counted 15); page open 10.631 s, take 25.574 s, first frame 68.1 s, the others mean 9.52 s; draw 201.34 s; keep encode 2 s; tries 1; free 715 MB
+1:27:42 PM MT: SWEEP 1 WHOLE: /home/user/workspace/ste/out/work/creatures/prev06/r7/r7-s1.mp4, 28349548 bytes, 2520 frames (each drawn frame held 8), sha256 10405b997c1b4c1d34f60fcd273c133573ba3de4fbc4224c49365e45f4ea6e65
+1:27:42 PM MT: END range 7: sweeps (1,) whole; repeats 0; free 688 MB

@@ -1,0 +1,8 @@
+run 0: frames told 100 of 100; the opening list (standIns, listOf opening): 0 entries; scene world; walk/world: {"address": {"scene": "world"}}
+  from take frame 18056 (tick 36112): parts 1, pieces 1, sum ca5ed8d6d694; joined: escape: escape.torrents-through-the-side-walls-of-the-hall (1 piece); left: []
+run 1: frames told 100 of 100; the opening list (standIns, listOf opening): 0 entries; scene world; walk/world: {"address": {"scene": "world"}}
+  from take frame 18856 (tick 37712): parts 1, pieces 1, sum ca5ed8d6d694; joined: escape: escape.torrents-through-the-side-walls-of-the-hall (1 piece); left: []
+run 2: frames told 100 of 100; the opening list (standIns, listOf opening): 0 entries; scene world; walk/world: {"address": {"scene": "world"}}
+  from take frame 19656 (tick 39312): parts 1, pieces 1, sum ca5ed8d6d694; joined: escape: escape.torrents-through-the-side-walls-of-the-hall (1 piece); left: []
+run 3: frames told 15 of 15; the opening list (standIns, listOf opening): 0 entries; scene world; walk/world: {"address": {"scene": "world"}}
+  from take frame 20456 (tick 40912): parts 1, pieces 1, sum ca5ed8d6d694; joined: escape: escape.torrents-through-the-side-walls-of-the-hall (1 piece); left: []

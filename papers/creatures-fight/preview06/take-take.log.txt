@@ -1,0 +1,11 @@
+WHEN 12:09:59 PM Dec 11
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740
+COMMAND npm run take -- --file out/work/takes/whole.take.json
+
+> swamp-temple-expedition@0.0.0 take
+> node tools/take.mjs --file out/work/takes/whole.take.json
+
+take: out/work/takes/whole.take.json: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+kept take: THE SAME: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700, as tools/kept-take.json keeps it
+RC 0
+END 12:10:01 PM Dec 11
