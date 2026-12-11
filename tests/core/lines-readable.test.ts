@@ -1,0 +1,187 @@
+// Two lines of the page that could not be read (the deputy's note n3905 B of Dec 10, 2026; the hosting's look
+// check): "(i) the loading line is light text on pale fog, partly unreadable" and "(iii) the controls list's
+// first line runs to its panel's edge". Both are mended in the page's own style and proved here by code, from
+// the style's own numbers: nothing is judged by eye, no picture is made.
+//
+//   (i)   The loading line stands on a dark ground of its own that nothing shows through, so it reads over any
+//         fog. The contrast of its words on that ground is worked out here from the two colours of its rule in
+//         index.html, by the sum the web's own guideline gives (WCAG 2, relative luminance), and held.
+//   (iii) The list of the keys is laid in lines of at most KEY_LIST_WIDTH characters (src/capture/key-list.ts),
+//         what runs over going on under the words of its own row; the panel's letters are all one width and
+//         the panel is as wide as that many of them, so every line ends inside it.
+//
+// What is read here, by name: index.html as text (the rules of `#loading` and `#keys`); `KEY_LIST_WIDTH` and
+// `listInPanel` of src/capture/key-list.ts; `keyLines` of src/capture/desktop.ts and `PAUSE_LINE` of
+// src/capture/pause.ts (the lines the page lists); src/capture/interface.ts as text (the page lays the list by it).
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { keyLines } from '../../src/capture/desktop.ts';
+import { KEY_LIST_WIDTH, listInPanel } from '../../src/capture/key-list.ts';
+import { mouseHold as mouseFree } from '../../src/capture/mouse-free.ts';
+import { mouseHold as mouseHeld } from '../../src/capture/mouse-held.ts';
+import { PAUSE_LINE } from '../../src/capture/pause.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
+const page = readFileSync(resolve(ROOT, 'src/capture/interface.ts'), 'utf8');
+
+/** The one rule of the page's style for `#id`, as its declarations by name. */
+function ruleOf(id: string): Record<string, string> {
+  const found = [...html.matchAll(new RegExp(`^\\s*#${id} \\{([^}]*)\\}`, 'gm'))];
+  expect(found.length, `#${id}`).toBe(1);
+  const out: Record<string, string> = {};
+  for (const part of found[0][1].split(';')) {
+    const at = part.indexOf(':');
+    if (at > 0) out[part.slice(0, at).trim()] = part.slice(at + 1).trim();
+  }
+  return out;
+}
+
+/** A colour written as #rgb or #rrggbb: its three parts, 0 to 255. Anything else is no colour here. */
+function solid(colour: string): [number, number, number] {
+  const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(colour);
+  expect(m, colour).not.toBeNull();
+  const hex = m![1].length === 3 ? [...m![1]].map((c) => c + c).join('') : m![1];
+  return [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
+}
+
+/** WCAG 2's relative luminance of a colour. */
+function luminance([r, g, b]: [number, number, number]): number {
+  const lin = (v: number): number => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+/** WCAG 2's contrast of two colours: 1 (the same) to 21 (black on white). */
+function contrast(a: [number, number, number], b: [number, number, number]): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+describe('the loading line, readable over any fog', () => {
+  it('the sum is the guideline\'s: black on white is 21, a colour on itself 1', () => {
+    expect(contrast([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 9);
+    expect(contrast([216, 210, 192], [216, 210, 192])).toBe(1);
+    // The same light words on a pale ground (a pale grey green of the test's own): far under what reads.
+    expect(contrast(solid('#d8d2c0'), solid('#c9cfc6'))).toBeLessThan(1.5);
+  });
+
+  it('stands on a dark ground of its own that nothing shows through, and its words read on it: 7 to 1 or more, from the style\'s own numbers', () => {
+    const rule = ruleOf('loading');
+    // A ground of its own, solid: no rgba, no opacity, so what lies behind it changes nothing.
+    const ground = solid(rule.background);
+    const words = solid(rule.color);
+    expect(rule.opacity).toBeUndefined();
+    expect(luminance(ground)).toBeLessThan(0.02);
+    const ratio = contrast(words, ground);
+    // The guideline asks 4.5 for words to read and 7 for its higher mark.
+    expect(ratio).toBeGreaterThanOrEqual(7);
+    // The ratio by name, as the style stands: #d8d2c0 on #000.
+    expect(Math.round(ratio * 100) / 100).toBe(13.9);
+    // The ground is under the words: it has room above and below them.
+    expect(rule.padding).toMatch(/^[1-9]\d*px 20px$/);
+  });
+});
+
+describe('the list of the keys, inside its panel', () => {
+  const laid = (lines: readonly string[]): string[] => listInPanel(lines);
+  const pageLines = [...keyLines(), PAUSE_LINE];
+
+  it('no line of it is longer than the panel is wide, with either way a build has the mouse', () => {
+    expect(KEY_LIST_WIDTH).toBe(96);
+    // The first line was the one that ran to the edge: it is longer than the panel as it comes.
+    expect(pageLines[0].length).toBeGreaterThan(KEY_LIST_WIDTH);
+    for (const line of laid(pageLines)) expect(line.length, line).toBeLessThanOrEqual(KEY_LIST_WIDTH);
+    for (const hold of [mouseFree, mouseHeld]) {
+      const first = `${'Mouse'.padEnd(34)}  looks: turns the walker and tilts the head. ${hold.words}`;
+      const got = laid([first]);
+      expect(got.length).toBeGreaterThan(1);
+      for (const line of got) expect(line.length, line).toBeLessThanOrEqual(KEY_LIST_WIDTH);
+    }
+  });
+
+  it('loses nothing and adds nothing: the words of every row stand in their order, and a row that fits is as it came', () => {
+    const words = (lines: readonly string[]): string[] => lines.join(' ').split(/\s+/).filter((w) => w !== '');
+    expect(words(laid(pageLines))).toEqual(words(pageLines));
+    for (const line of pageLines) {
+      if (line.length <= KEY_LIST_WIDTH) expect(laid([line])).toEqual([line]);
+    }
+    expect(laid([])).toEqual([]);
+    expect(laid(['', 'R  x'])).toEqual(['', 'R  x']);
+  });
+
+  it('what runs over goes on under the words of its own row, not under the key', () => {
+    const row = `${'Mouse'.padEnd(10)}  ${'word '.repeat(30).trim()}`;
+    const got = listInPanel([row], 40);
+    expect(got.length).toBeGreaterThan(1);
+    expect(got[0].startsWith('Mouse       word')).toBe(true);
+    for (const line of got.slice(1)) {
+      expect(line.startsWith(`${' '.repeat(12)}word`), line).toBe(true);
+      expect(line.length).toBeLessThanOrEqual(40);
+    }
+    // No line ends in a space, and none is empty.
+    for (const line of got) expect(line).toMatch(/\S$/);
+    // A word longer than the room is cut, never let out over the edge.
+    for (const line of listInPanel([`K  ${'x'.repeat(100)} y`], 40)) expect(line.length).toBeLessThanOrEqual(40);
+    expect(listInPanel([`K  ${'x'.repeat(100)} y`], 40).join('').replace(/\s/g, '')).toBe(`K${'x'.repeat(100)}y`);
+    expect(() => listInPanel(['a'], 0)).toThrow(/whole number/);
+  });
+
+  it('the panel is as wide as that many letters of one width, and wraps inside itself on a narrow page; the page lays the list by it', () => {
+    const rule = ruleOf('keys');
+    expect(rule.font).toMatch(/ui-monospace, monospace$/);
+    expect(rule['max-width']).toBe(`${KEY_LIST_WIDTH}ch`);
+    expect(rule['white-space']).toBe('pre-wrap');
+    expect(rule['overflow-wrap']).toBe('anywhere');
+    // Room between the letters and the panel's edge on every side.
+    expect(rule.padding).toBe('10px 14px');
+    expect(page).toContain("from './key-list.ts'");
+    expect(page).toMatch(/list\.textContent = listInPanel\(\[\.\.\.keyLines\(\), [^\n]*\]\)\.join\('\\n'\);/);
+  });
+
+  it('the list, longer now by its broken rows, does not come under the loading line\'s ground on a page of 1280 by 720: by the style\'s own numbers', () => {
+    const [loading, keys] = [ruleOf('loading'), ruleOf('keys')];
+    const px = (text: string): number => { const m = /^(\d+(?:\.\d+)?)px$/.exec(text); expect(m, text).not.toBeNull(); return Number(m![1]); };
+    /** A font written as `<size>px/<line height as a count of sizes> <face>`: the height of one line, px. */
+    const lineOf = (font: string): number => { const m = /^(\d+)px\/(\d+(?:\.\d+)?) /.exec(font); expect(m, font).not.toBeNull(); return Number(m![1]) * Number(m![2]); };
+    const HEIGHT = 720;
+    // The list stands on its `bottom`, as many lines high as it is laid, with its padding above and below.
+    const lines = listInPanel(pageLines).length;
+    const listTop = HEIGHT - px(keys.bottom) - 2 * px(keys.padding.split(' ')[0]) - lines * lineOf(keys.font);
+    // The loading line hangs from its `top`, a share of the page's height: two lines of words at the most here.
+    const share = /^(\d+)%$/.exec(loading.top);
+    expect(share, loading.top).not.toBeNull();
+    const groundBottom = (Number(share![1]) / 100) * HEIGHT + 2 * px(loading.padding.split(' ')[0]) + 2 * lineOf(loading.font);
+    expect(lines).toBe(22);
+    expect(listTop).toBe(280);
+    expect(groundBottom).toBeCloseTo(168.4, 6);
+    expect(listTop - groundBottom).toBeGreaterThanOrEqual(100);
+  });
+
+  // The lead's question of Dec 10, 2026, 10:13 PM (the deputy's note n3912): the band crosses no other words.
+  it('the loading line\'s ground crosses no other words on a page of 1280 by 720: the tell above it, of one line or of two, and what stands on the page\'s foot; by the style\'s own numbers', () => {
+    const px = (text: string): number => { const m = /^(\d+(?:\.\d+)?)px$/.exec(text); expect(m, text).not.toBeNull(); return Number(m![1]); };
+    const lineOf = (font: string): number => { const m = /^(\d+)px\/(\d+(?:\.\d+)?) /.exec(font); expect(m, font).not.toBeNull(); return Number(m![1]) * Number(m![2]); };
+    const HEIGHT = 720;
+    const [loading, hint] = [ruleOf('loading'), ruleOf('hint')];
+    const bandTop = (Number(/^(\d+)%$/.exec(loading.top)![1]) / 100) * HEIGHT;
+    expect(bandTop).toBeCloseTo(86.4, 6);
+    // The tell hangs from the page's top: its `top`, its padding above and below, its lines.
+    const tellBottom = (lines: number): number => px(hint.top) + 2 * px(hint.padding.split(' ')[0]) + lines * lineOf(hint.font);
+    expect(tellBottom(1)).toBeCloseTo(62.4, 6);
+    expect(tellBottom(2)).toBeCloseTo(84.8, 6);
+    expect(bandTop - tellBottom(1)).toBeGreaterThanOrEqual(20);
+    expect(tellBottom(2)).toBeLessThan(bandTop);
+    // The list, the start panel and the stats line stand on the page's foot: each is held by its `bottom` and
+    // by no `top`, so each grows upward from there, and the band hangs in the page's top fifth.
+    for (const id of ['keys', 'startPanel', 'stats']) {
+      const rule = ruleOf(id);
+      expect(rule.bottom, id).toMatch(/^(0|\d+px)$/);
+      expect(rule.top, id).toBeUndefined();
+      expect(rule.inset, id).toBeUndefined();
+    }
+    const bandBottom = bandTop + 2 * px(loading.padding.split(' ')[0]) + lineOf(loading.font);
+    expect(bandBottom).toBeCloseTo(141.4, 6);
+    expect(bandBottom).toBeLessThanOrEqual(HEIGHT / 5);
+  });
+});

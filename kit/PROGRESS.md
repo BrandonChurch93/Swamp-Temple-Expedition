@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch69 is on `main`; batch70 is not cut.
+- Open step: batches: batch70 is on `main`; batch71 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3039,6 +3039,7 @@ none
 - Dec 10, 2026, 10:22 PM MT: Landed, by addendum 019: batch 69, agent/hands-far-words-case 2bd35b758 merged into main: hands' case of the far words reads the lift from config, held between 0 and 0.05, the lead's way (a)
 - Dec 10, 2026, 10:23 PM MT: Recorded: the lists grown by the group; gap.test.ts 52 s and spider-mercy-person.test.ts 170 s slow by their builders' seconds; tests/hands/reading.test.mjs placed at 572 s by hands' run.
 - Dec 10, 2026, 10:23 PM MT: Recorded, the lead's word of 9:08 PM: Decisions lines for gapSteerInM 0.45 (with its known gap) and mercySetBacks 2; one later item in Open items.
+- Dec 10, 2026, 10:35 PM MT: Landed, by addendum 019: batch 70, agent/core-lines-readable aba4aae3c merged into main: engine's page mends: the loading words on a black band at 12 percent; the keys list inside its panel
 
 ## From planning (Dec 1, 2026)
 

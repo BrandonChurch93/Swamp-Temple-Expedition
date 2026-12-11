@@ -22,6 +22,7 @@ import { HintWatch } from '../core/hint-line.ts';
 import { Ending } from './ending.ts';
 import { Flash } from './flash.ts';
 import { Pause, PAUSE_LINE } from './pause.ts';
+import { listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -576,7 +577,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const list = document.getElementById('keys');
     if (list) {
       // The pause's key stands in the list where the pause is: on the visitor's own walk (./pause.ts).
-      list.textContent = [...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])].join('\n');
+      // Laid inside the panel: no line longer than the panel is wide (./key-list.ts).
+      list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\n');
       list.hidden = mode !== 'live';
     }
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
