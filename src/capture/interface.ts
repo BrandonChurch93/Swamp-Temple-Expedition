@@ -206,6 +206,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
         ...(wordsOff ? {} : { words: wordsNumbers(config.engine, config.clock.tickHz) }),
+        // The ticks of a second: where the particles of a source are at a tick is reckoned by it (../core/particles.ts).
+        tickHz: config.clock.tickHz,
       // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A model's file is a file of the site itself, read once.

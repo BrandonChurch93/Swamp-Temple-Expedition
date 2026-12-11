@@ -7,9 +7,10 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { flaggedOf, standInsOf, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
+import { flaggedOf, PARTICLES_MOST, particlesOf, standInsOf, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type Particles, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
 import { Moved, ballOfShape, boxOfShape, isBall, roundHolds, type Ball, type Box, type Stood } from './moved.ts';
+import { PARTICLE_NUMBERS, countOf, particlesAt } from './particles.ts';
 import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
@@ -42,6 +43,11 @@ export interface StandInNumbers {
   roundSides: number;
   /** The look of the words that float in the world. Left out, the words of a list are counted and not drawn. */
   words?: WordsNumbers;
+  /**
+   * The ticks of a second of the fixed clock (clock.tickHz): where the particles of a source are at a tick is
+   * reckoned by it (./particles.ts). Left out, the sources of a list are counted and none of their particles is drawn.
+   */
+  tickHz?: number;
 }
 
 /** A shape that stops the walker or a thing, as the `colliders` view is handed it. */
@@ -313,6 +319,67 @@ interface Kept {
   stood: Stood | null;
 }
 
+/** What the drawer keeps for a source of particles (./draw.ts, Particles): one mesh, filled whole for each picture. */
+interface KeptSource {
+  mesh: THREE.Mesh;
+  source: Particles;
+  /** How many particles the mesh has room for. */
+  room: number;
+  /** How many of them it draws in the picture shown last. */
+  drawn: number;
+  /** What it was filled from last, as one word: the same word is the same triangles. */
+  filledOf: string;
+  /** The box round the particles it draws, as six numbers (the least corner, the greatest); null where it draws none. */
+  box: [number, number, number, number, number, number] | null;
+}
+
+/** How many particles a mesh of a source has room for: what it can have in the air at once, and never over the cap of one source. */
+export const roomOfSource = (source: Pick<Particles, 'perSecond' | 'lifeS'>): number => {
+  const most = Math.ceil(source.perSecond * source.lifeS) + 2;
+  return Number.isFinite(most) && most > 0 ? Math.min(PARTICLES_MOST, most) : 1;
+};
+
+/** How many numbers the triangles of one particle are: two triangles, three corners each, three numbers a corner. */
+export const PARTICLE_TRIANGLE_NUMBERS = 18;
+
+/**
+ * The triangles of the particles of a source into `out`: for each, a square of `sizeM` about its place, turned to
+ * the eyes (`eyesQ`, the turn of the picture's eyes), as two triangles. `numbers` is what `particlesAt` gave
+ * (./particles.ts). Answers how many particles it wrote: no more than `out` has room for. It adds, takes away
+ * and multiplies, and nothing else, so the same numbers and the same eyes are the same triangles on any machine.
+ */
+export function particleTriangles(numbers: Float32Array, sizeM: number, eyesQ: Pose['q'], out: Float32Array): number {
+  const [x, y, z, w] = eyesQ;
+  // The eyes' own right and up, in the world: the turn laid on [1, 0, 0] and on [0, 1, 0].
+  const h = sizeM / 2;
+  const right = [(1 - 2 * (y * y + z * z)) * h, 2 * (x * y + w * z) * h, 2 * (x * z - w * y) * h];
+  const up = [2 * (x * y - w * z) * h, (1 - 2 * (x * x + z * z)) * h, 2 * (y * z + w * x) * h];
+  const count = Math.min(countOf(numbers), Math.floor(out.length / PARTICLE_TRIANGLE_NUMBERS));
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
+  for (let i = 0; i < count; i += 1) {
+    for (let c = 0; c < 6; c += 1) {
+      for (let axis = 0; axis < 3; axis += 1) {
+        out[i * PARTICLE_TRIANGLE_NUMBERS + c * 3 + axis] = numbers[i * PARTICLE_NUMBERS + axis] + corners[c][0] * right[axis] + corners[c][1] * up[axis];
+      }
+    }
+  }
+  return count;
+}
+
+/**
+ * The flat colour of the particles of a source in the plain picture (`null`) or in a view of the drawer's, or
+ * null where the view does not show them: lighter than a sheet of water in the plain picture (water that flies
+ * is white water), its part's colour in `ids`, away in `colliders`, the shallow mark in `water`, dim elsewhere.
+ * A source carries no flag, so `standins` leaves it dim.
+ */
+export function particlesTintOf(part: string, view: string | null, greyWater01: number): Vec3 | null {
+  if (view === null) return [(1 + greyWater01) / 2, (1 + greyWater01) / 2, (1 + greyWater01) / 2];
+  if (view === 'ids') return colourOfName(part);
+  if (view === 'colliders') return null;
+  if (view === 'water') return MARK_SHALLOW;
+  return [DIM * greyWater01, DIM * greyWater01, DIM * greyWater01];
+}
+
 const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
 
 /** The grey world: what the frame renderer draws once the page draws the world. */
@@ -356,6 +423,8 @@ export class StandInWorld implements DrawableScene {
   /** The camera of each eye of a session where a look draws it: the device's own, copied whole for the look's passes. */
   private readonly eyeCameras: THREE.PerspectiveCamera[] = [];
   private readonly kept = new Map<string, Kept>();
+  /** The sources of particles of the picture, each with its one mesh, under its part and piece. */
+  private readonly sources = new Map<string, KeptSource>();
   private picture: WorldPicture = { things: [], eyes: { p: [0, 0, 0], q: [0, 0, 0, 1] } };
   /** The parts of the picture that are rigs which move by themselves. */
   private rigs: ReadonlySet<string> = new Set();
@@ -512,6 +581,7 @@ export class StandInWorld implements DrawableScene {
       this.drop(kept);
       this.kept.delete(key);
     }
+    this.showSources(picture);
     // What no ball tells: a light that is not the light of the picture before.
     const light = JSON.stringify(picture.lights ?? null);
     if (light !== this.lightOf) this.untold = true;
@@ -602,6 +672,80 @@ export class StandInWorld implements DrawableScene {
     const untold = this.untold;
     this.untold = false;
     return untold ? null : [...own, ...built, ...marks];
+  }
+
+  /**
+   * Lays the sources of particles of a picture: one mesh a source, kept under its part and piece, and filled
+   * whole from the source and the picture's tick (./particles.ts), so that nothing of the picture before is in
+   * it. A picture that names no tick, and a drawer that was handed no `tickHz`, draw none. Particles that fly are
+   * a change no ball tells: while a source draws any, and in the picture after its last, the whole frame is
+   * gathered anew. A picture laid again as it was laid (the same tick, source and eyes) fills nothing and tells nothing.
+   */
+  private showSources(picture: WorldPicture): void {
+    const seen = new Set<string>();
+    const hz = this.numbers.tickHz;
+    for (const source of particlesOf(picture.things)) {
+      const key = `${source.part}\u0000${source.piece ?? ''}`;
+      seen.add(key);
+      const room = roomOfSource(source);
+      let kept = this.sources.get(key);
+      if (kept && kept.room !== room) {
+        this.dropSource(kept);
+        kept = undefined;
+      }
+      if (!kept) {
+        const geometry = new THREE.BufferGeometry();
+        const position = new THREE.BufferAttribute(new Float32Array(room * PARTICLE_TRIANGLE_NUMBERS), 3);
+        position.setUsage(THREE.DynamicDrawUsage);
+        geometry.setAttribute('position', position);
+        // The drawer's one shader reads a normal; a particle is flat in every view, so each corner looks up.
+        const normal = new Float32Array(room * PARTICLE_TRIANGLE_NUMBERS);
+        for (let i = 1; i < normal.length; i += 3) normal[i] = 1;
+        geometry.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
+        geometry.setDrawRange(0, 0);
+        const mesh = new THREE.Mesh(geometry, this.material([1, 1, 1], true));
+        // The triangles are in the world's own frame and change with every picture: the mesh is never placed and never left out by its box.
+        mesh.frustumCulled = false;
+        mesh.userData = { part: source.part, unit: source.unit, piece: source.piece ?? null, standIn: false, particles: true };
+        this.builtCount += 1;
+        kept = { mesh, source, room, drawn: 0, filledOf: '', box: null };
+        this.scene.add(mesh);
+        this.sources.set(key, kept);
+      }
+      kept.source = source;
+      const filledOf = `${picture.tick} ${JSON.stringify(source)} ${picture.eyes.q.join(' ')}`;
+      if (filledOf === kept.filledOf) continue;
+      kept.filledOf = filledOf;
+      const numbers = hz !== undefined && picture.tick !== undefined ? particlesAt(source, picture.tick, hz) : new Float32Array(0);
+      const position = kept.mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
+      const before = kept.drawn;
+      kept.drawn = particleTriangles(numbers, source.sizeM, picture.eyes.q, position.array as Float32Array);
+      position.needsUpdate = true;
+      kept.mesh.geometry.setDrawRange(0, kept.drawn * 6);
+      kept.box = null;
+      const half = source.sizeM / 2;
+      for (let i = 0; i < kept.drawn; i += 1) {
+        const at = [numbers[i * PARTICLE_NUMBERS], numbers[i * PARTICLE_NUMBERS + 1], numbers[i * PARTICLE_NUMBERS + 2]];
+        if (kept.box === null) kept.box = [at[0] - half, at[1] - half, at[2] - half, at[0] + half, at[1] + half, at[2] + half];
+        else for (let axis = 0; axis < 3; axis += 1) {
+          kept.box[axis] = Math.min(kept.box[axis], at[axis] - half);
+          kept.box[axis + 3] = Math.max(kept.box[axis + 3], at[axis] + half);
+        }
+      }
+      if (before > 0 || kept.drawn > 0) this.untold = true;
+    }
+    for (const [key, kept] of this.sources) {
+      if (seen.has(key)) continue;
+      if (kept.drawn > 0) this.untold = true;
+      this.dropSource(kept);
+      this.sources.delete(key);
+    }
+  }
+
+  private dropSource(kept: KeptSource): void {
+    this.scene.remove(kept.mesh);
+    kept.mesh.geometry.dispose();
+    (kept.mesh.material as THREE.Material).dispose();
   }
 
   private drop(kept: Kept): void {
@@ -710,6 +854,15 @@ export class StandInWorld implements DrawableScene {
       u.uFlat.value = flat ? 1 : 0;
       u.uMark.value = view === null ? 0 : 1;
       kept.mesh.visible = shown;
+    }
+    // The particles of a source are flat in every view (particlesTintOf), and away where a view does not show them.
+    for (const kept of this.sources.values()) {
+      const tint = particlesTintOf(kept.source.part, view, this.numbers.greyWater01);
+      const u = (kept.mesh.material as THREE.RawShaderMaterial).uniforms;
+      if (tint) u.uTint.value.set(tint[0], tint[1], tint[2]);
+      u.uFlat.value = 1;
+      u.uMark.value = view === null ? 0 : 1;
+      kept.mesh.visible = tint !== null;
     }
     // A built model wears its file's materials in the picture. A view marks by colour, so there it is flat: its
     // part's colour in `ids`, away in `colliders` as the stand-ins are, the stand-in's mark in `standins` where it
@@ -892,6 +1045,15 @@ export class StandInWorld implements DrawableScene {
         u.uMark.value = 0;
         kept.mesh.visible = true;
       }
+      // The particles of a source are the part's own where the source is: white for it, black for every other part.
+      for (const kept of this.sources.values()) {
+        const u = (kept.mesh.material as THREE.RawShaderMaterial).uniforms;
+        const own = kept.source.part === part ? 1 : 0;
+        u.uTint.value.set(own, own, own);
+        u.uFlat.value = 1;
+        u.uMark.value = 0;
+        kept.mesh.visible = true;
+      }
       this.models?.dress((thing) => (thing.part === part ? [1, 1, 1] : [0, 0, 0]));
       this.marks.visible = false;
       if (this.words) this.words.group.visible = false;
@@ -939,6 +1101,9 @@ export class StandInWorld implements DrawableScene {
       waterParts: [...new Set(built.map((t) => t.part))],
       // The built sheets the look says it draws no surface for (its `surfaceOf`, ./look-hook.ts), each by its part and piece; null where no look can say.
       waterWithout: surfaceOf ? built.filter((t) => surfaceOf(t) !== true).map((t) => ({ part: t.part, piece: t.piece ?? null })) : null,
+      // The parts that stand in the picture as sources of particles (./draw.ts, Particles), as the list names them, and how many particles of them the drawer draws in this picture.
+      particleParts: [...new Set(particlesOf(this.picture.things).map((t) => t.part))],
+      particlesInTheAir: [...this.sources.values()].reduce((sum, kept) => sum + kept.drawn, 0),
       // The parts of the rigs that move by themselves, as the picture names them. A stand-in of such a part is drawn in the rig's own set of greys; a built model of one is drawn as the model it is.
       rigParts: [...this.rigs],
       // Whether a look draws the sample of the clean picture, in the flat view and in each eye of a session; where none does, the drawer's plain pass runs.
@@ -969,6 +1134,10 @@ export class StandInWorld implements DrawableScene {
     const one = new THREE.Box3();
     for (const kept of this.kept.values()) if (kept.thing.part === part) all.union(one.setFromObject(kept.mesh));
     for (const root of this.models?.rootsOf(part) ?? []) all.union(one.setFromObject(root));
+    // The particles a source of the part draws now, by the box round them.
+    for (const kept of this.sources.values()) {
+      if (kept.source.part === part && kept.box) all.union(one.set(new THREE.Vector3(kept.box[0], kept.box[1], kept.box[2]), new THREE.Vector3(kept.box[3], kept.box[4], kept.box[5])));
+    }
     if (all.isEmpty()) return null;
     const ball = all.getBoundingSphere(new THREE.Sphere());
     return { middle: [ball.center.x, ball.center.y, ball.center.z], radiusM: ball.radius };
