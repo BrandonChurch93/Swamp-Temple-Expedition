@@ -1,0 +1,75 @@
+PRESETS setback.boardwalk.end setback.logrun.sill setback.logrun.cut1 setback.logrun.cut2 setback.roots.cutWebs setback.escape.altar setback.escape.farDoor setback.escape.stairTop setback.escape.hallDoor
+WORLD PRESETS 
+  landing landing.boat | alligator.big:model:20 spider.body:model:27
+  landing landing.dock | alligator.big:model:20 spider.body:model:27
+  landing landing.run | alligator.big:model:20 spider.body:model:27
+  boardwalk boardwalk.curtain | alligator.big:model:20 spider.body:model:27
+  boardwalk boardwalk.cut | alligator.big:model:20 spider.body:model:27
+  boardwalk boardwalk.end | alligator.big:model:20 spider.body:model:27
+  crossing crossing.climb | spider.body:model:27
+  crossing crossing.water | spider.body:model:27
+  crossing crossing.shallows | spider.body:model:27
+  causeway causeway.flight | alligator.big:model:20 spider.body:model:27
+  causeway causeway.vines | alligator.big:model:20 spider.body:model:27
+  causeway causeway.open | alligator.big:model:20 spider.body:model:27
+  gate gate.vines | alligator.big:model:20 spider.body:model:27
+  gate gate.socket | alligator.big:model:20 spider.body:model:27
+  gate gate.fitted | alligator.big:model:20 spider.body:model:27
+  gate gate.backCauseway | REFUSED the outline never stands in gate.backCauseway
+  gate gate.backFlight | REFUSED the outline never stands in gate.backFlight
+  gate gate.backShallows | REFUSED the outline never stands in gate.backShallows
+  gate gate.open | alligator.big:model:20 spider.body:model:27
+  logrun logrun.sill | alligator.big:model:20 spider.body:model:27
+  logrun logrun.cut1 | alligator.big:model:20 spider.body:model:27
+  logrun logrun.cut2 | REFUSED the outline never stands in logrun.cut2
+  logrun logrun.cut3 | REFUSED the outline never stands in logrun.cut3
+  logrun logrun.logs | REFUSED the outline never stands in logrun.logs
+  logrun logrun.logs1 | alligator.big:model:20 spider.body:model:27
+  logrun logrun.logs2 | REFUSED the outline never stands in logrun.logs2
+  logrun logrun.past | alligator.big:model:20 spider.body:model:27
+  roots roots.curtains | alligator.big:model:20 spider.body:model:27
+  roots roots.murals | alligator.big:model:20 spider.body:model:27
+  roots roots.thin | alligator.big:model:20 spider.body:model:27
+  roots roots.webs | alligator.big:model:20 spider.body:model:27
+  roots roots.cutWebs | alligator.big:model:20 spider.body:model:27
+  roots roots.rears | alligator.big:model:20 spider.body:model:27
+  roots roots.opening | alligator.big:model:20 spider.body:model:27
+  roots roots.fallen | alligator.big:model:20 spider.body:model:27
+  roots roots.far | alligator.big:model:20 spider.body:model:27
+  roots roots.backInLogRun | REFUSED the outline never stands in roots.backInLogRun
+  flooded flooded.foot | alligator.big:model:20 spider.body:model:27
+  flooded flooded.under | alligator.big:model:20 spider.body:model:27
+  flooded flooded.under1 | alligator.big:model:20 spider.body:model:27
+  flooded flooded.catch1 | alligator.big:model:20 spider.body:model:27
+  flooded flooded.catch2 | alligator.big:model:20 spider.body:model:27
+  flooded flooded.catch3 | alligator.big:model:20 spider.body:model:27
+  flooded flooded.open | alligator.big:model:20 spider.body:model:27
+  sideroom sideroom.cellFoot | REFUSED the outline never stands in sideroom.cellFoot
+  sideroom sideroom.readFoot | REFUSED the outline never stands in sideroom.readFoot
+  sideroom sideroom.cellCatch1 | REFUSED the outline never stands in sideroom.cellCatch1
+  sideroom sideroom.readCatch1 | REFUSED the outline never stands in sideroom.readCatch1
+  sideroom sideroom.cellCatch2 | REFUSED the outline never stands in sideroom.cellCatch2
+  sideroom sideroom.readCatch2 | REFUSED the outline never stands in sideroom.readCatch2
+  sideroom sideroom.cellCatch3 | REFUSED the outline never stands in sideroom.cellCatch3
+  sideroom sideroom.readCatch3 | REFUSED the outline never stands in sideroom.readCatch3
+  sideroom sideroom.cell | alligator.big:model:20 spider.body:model:27
+  sideroom sideroom.read | alligator.big:model:20 spider.body:model:27
+  heart heart.chamber | alligator.big:model:20 spider.body:model:27
+  heart heart.altar | alligator.big:model:20 spider.body:model:27
+  heart heart.freed | alligator.big:model:20 spider.body:model:27
+  escape escape.altar | alligator.big:model:20
+  escape escape.heart | alligator.big:model:20
+  escape escape.farDoor | alligator.big:model:20
+  escape escape.behindFarDoor | REFUSED the outline never stands in escape.behindFarDoor
+  escape escape.flooded | alligator.big:model:20
+  escape escape.stairTop | alligator.big:model:20
+  escape escape.behindStairTop | REFUSED the outline never stands in escape.behindStairTop
+  escape escape.roots | alligator.big:model:20
+  escape escape.hallDoor | alligator.big:model:20
+  escape escape.behindHallDoor | REFUSED the outline never stands in escape.behindHallDoor
+  escape escape.logrun | alligator.big:model:20
+  escape escape.forecourt | alligator.big:model:20
+  escape escape.flight | alligator.big:model:20
+  escape escape.boat | alligator.big:model:20 alligator.second:model:20
+  escape escape.away | 
+ms 1236
