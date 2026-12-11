@@ -48,7 +48,6 @@ src/scenes/crossing/crossing.test.ts
 src/scenes/crossing/models.test.ts
 src/scenes/escape/door.test.ts
 src/scenes/escape/sinking.test.ts
-src/scenes/escape/site-config.test.ts
 src/scenes/escape/torrents-top.test.ts
 src/scenes/flooded/flooded.test.ts
 src/scenes/flooded/made.test.ts
@@ -128,6 +127,7 @@ tests/core/carried-light.test.ts
 tests/core/config-paths.test.ts
 tests/core/desktop-focus.test.ts
 tests/core/desktop.test.ts
+tests/core/flash.test.ts
 tests/core/font-pairs.test.mjs
 tests/core/frame-list.test.ts
 tests/core/hand-rest.test.ts
@@ -143,6 +143,7 @@ tests/core/pack-model.test.mjs
 tests/core/packed-model.test.mjs
 tests/core/page-lines.test.ts
 tests/core/papers.test.ts
+tests/core/pause.test.ts
 tests/core/record-list.test.ts
 tests/core/session-rig.test.ts
 tests/core/stand-in-stays-out.test.ts

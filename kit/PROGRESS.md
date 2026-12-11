@@ -3020,6 +3020,7 @@ none
 - Dec 10, 2026, 9:18 PM MT: Landed, by addendum 019: batch 58, agent/core-flash 76c71429d merged into main: engine's flash of the whole picture on a set-back, once, never a strobe, by its own case
 - Dec 10, 2026, 9:19 PM MT: Landed, by addendum 019: batch 59, agent/core-pause cf8a4d471 merged into main: engine's pause on one key, P, for a visitor's own walk, by its own case
 - Dec 10, 2026, 9:20 PM MT: Landed, by addendum 019: batch 60, agent/creatures-fight 4875aa9c7 merged into main: creatures' case of a late person: he cuts 600 ticks after the take and still fells the spider
+- Dec 10, 2026, 9:21 PM MT: Recorded: the lists grown by the late person's case, 133 s, slow; src/scenes/escape/site-config.test.ts moves to the slow set as a built-site file on the lead's word of 9:08 PM, case untouched.
 
 ## From planning (Dec 1, 2026)
 
