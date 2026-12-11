@@ -12,7 +12,7 @@ change of the look and waits for the lead: say so in the hand-in's first line. I
 
 ## The change
 
-- Branch `agent/look-passes`, head `931826e7a6474c5f30a83c8fc769aef9d66707bb` (the change is `ebbd1ba5d`, cut from
+- Branch `agent/look-passes`, head at the hand-in `931826e7a6474c5f30a83c8fc769aef9d66707bb`, now `bf8e06298` (see the section after note n3882; the change is `ebbd1ba5d`, cut from
   main `579b3f4cb`; main's head `8d45e1c6f` merged in, not rebased). One file: `src/world/outside.ts`, 29 lines in,
   4 out.
 - The cause, STATED from the renderer's source (three.js 0.185.0): a material's program is fetched anew when the
@@ -72,6 +72,25 @@ time. Driver: `passes-run-pair.sh` over `page-frames.mjs`.
 - `npx vitest run tests/world tests/core/standins.test.ts`: 34 files, 382 tests pass, RC 0. The whole suite was not
   run.
 - `npx vite build` of both sites: RC 0, 697 files each, in shared memory.
+
+## After the note n3882 (8:23 PM MT, Dec 10): main's head merged in again
+
+- Head now `bf8e06298140244843bb3a1f5b1e20ac536509f3`: main's head `9ebc9653a` merged in, not rebased; no conflict; main
+  changed no file of the look. On it: tsc RC 0; `node tools/parts.mjs --check` RC 0; `tests/world` and
+  `tests/core/standins.test.ts` 34 files, 382 tests pass in 13.5 s (the slowest file, `tests/world/inside.test.ts`,
+  6.2 s: every one of them stands in the quick set).
+- THE SLOW FILE that covers the changed code, named for the gate: `tests/tools/determinism.test.mjs`. It draws the
+  frames of a take in the world on the built page (the start, which is outside) in a run, out of order and alone in
+  fresh processes, and finds them the same bytes: the proof that fits a change that sets the one fog's density pass
+  by pass. It needs a built site. NOT RUN by me: it opens several pages one after another and writes its frames'
+  record, and I keep to one page and no picture on this machine.
+- `tests/core/page.test.mjs` draws mostly the tests' own small scenes; whether a case of it draws through
+  `src/world/outside.ts` is UNKNOWN to me (not read to the end).
+- No node test draws through a real graphics side: the node cases of `tests/world` that call the outside's drawing
+  do so on a stand-in renderer. They pass unchanged.
+- The bytes' sums were NOT read again on this head.
+- One slip in this report branch: the push `526cbf616` listed the folder whole and took in five old working texts
+  of the builder's own (text only); `4dae89b09` holds the twenty files again; nothing was forced.
 
 ## What a visitor gains
 

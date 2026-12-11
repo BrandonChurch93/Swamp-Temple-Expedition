@@ -117,3 +117,76 @@ HEAD: 931826e7a6474c5f30a83c8fc769aef9d66707bb
 COMMAND: git push origin agent/look-passes
 origin/agent/look-passes = 931826e7a6474c5f30a83c8fc769aef9d66707bb
 RC: 0
+
+==== After the merge of main's head 9ebc9653a (note n3882) ====
+
+WHO: look_builder
+WHEN: Thu Dec 10 20:25:17 MST 2026
+HEAD: bf8e06298140244843bb3a1f5b1e20ac536509f3
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 20:25:20 MST 2026
+HEAD: bf8e06298140244843bb3a1f5b1e20ac536509f3
+COMMAND: node tools/parts.mjs --check
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not p
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 20:25:21 MST 2026
+HEAD: bf8e06298140244843bb3a1f5b1e20ac536509f3
+COMMAND: npx vitest run --reporter=default tests/world tests/core/standins.test.ts
+ ✓ |others| tests/world/inside.test.ts (19 tests) 6180ms
+     ✓ cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rul
+     ✓ lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06)  760ms
+ ✓ |others| tests/world/thrown.test.ts (11 tests) 1020ms
+     ✓ is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown  403m
+     ✓ takes the water's colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool's light is the shaft's times the share times the colour, and the page hands the file's colour
+ ✓ |others| tests/world/outside.test.ts (22 tests) 943ms
+     ✓ stand by the seed alone, as many as the look file says, each beyond the box the areas fill by its foot and nearM, none past farM  344ms
+     ✓ are closed tubes of triangles from under the water to their height, the foot wider than the trunk, every corner outside the box  314ms
+ ✓ |others| tests/world/shore.test.ts (4 tests) 896ms
+     ✓ is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach  889ms
+ ✓ |others| tests/world/maps.test.ts (21 tests) 526ms
+ ✓ |others| tests/world/surfaces.test.ts (71 tests) 493ms
+ ✓ |others| tests/world/spread.test.ts (4 tests) 373ms
+ ✓ |others| tests/world/wear.test.ts (4 tests) 376ms
+     ✓ dresses the gate's roots, which their files name as the pale bark of the temple's roots, in a bark that is darker and warmer; the same name in another unit stays pale  342ms
+ ✓ |others| tests/world/water-drawn.test.ts (7 tests) 391ms
+     ✓ is what the hook says: a word on each built sheet, and the sheets without a surface named in what the look left out  325ms
+ ✓ |others| tests/world/tables.test.ts (2 tests) 30ms
+ ✓ |others| tests/world/runs.test.ts (4 tests) 159ms
+ ✓ |others| tests/world/flood.test.ts (1 test) 199ms
+ ✓ |others| tests/world/by-place.test.ts (10 tests) 217ms
+ ✓ |others| tests/world/hollow.test.ts (3 tests) 184ms
+ ✓ |others| tests/world/look.test.ts (8 tests) 142ms
+ ✓ |others| tests/world/pits.test.ts (5 tests) 204ms
+ ✓ |others| tests/core/standins.test.ts (28 tests) 120ms
+ ✓ |others| tests/world/coat-mirror.test.ts (4 tests) 80ms
+ ✓ |others| tests/world/glow.test.ts (9 tests) 102ms
+ ✓ |others| tests/world/rim-cone.test.ts (5 tests) 102ms
+ ✓ |others| tests/world/wet-floor.test.ts (5 tests) 63ms
+ ✓ |others| tests/world/exposure-blend.test.ts (3 tests) 132ms
+ ✓ |others| tests/world/shafts.test.ts (2 tests) 64ms
+ ✓ |others| tests/world/room-roof.test.ts (5 tests) 57ms
+ ✓ |others| tests/world/room-tint.test.ts (5 tests) 56ms
+ ✓ |others| tests/world/low-mist.test.ts (5 tests) 32ms
+ ✓ |others| tests/world/laid.test.ts (3 tests) 32ms
+ ✓ |others| tests/world/silt-soft.test.ts (3 tests) 23ms
+ ✓ |others| tests/world/over-air.test.ts (2 tests) 4ms
+
+ Test Files  34 passed (34)
+      Tests  382 passed (382)
+   Start at  03:25:22
+   Duration  13.52s (transform 2.83s, setup 0ms, import 10.21s, tests 23.29s, environment 3ms)
+
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 20:25:56 MST 2026
+HEAD: bf8e06298140244843bb3a1f5b1e20ac536509f3
+COMMAND: git push origin agent/look-passes   (main's head 9ebc9653a merged in, not rebased; note n3882)
+origin/agent/look-passes = bf8e06298140244843bb3a1f5b1e20ac536509f3
+RC: 0
