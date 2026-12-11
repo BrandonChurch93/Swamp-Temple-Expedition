@@ -1,0 +1,18 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-once)
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0
+TIME: 10:51:48 PM MT, Dec 10, 2026
+COMMAND: npx vitest run src/scenes/escape/sinking.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 1411ms
+     ✓ fails on a broken copy: a folder that does not hold the metres; one that follows the walker back up; one that is down in the temple; one that is down at once  960ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:51:48
+   Duration  2.84s (transform 587ms, setup 0ms, import 1.25s, tests 1.41s, environment 0ms)
+
+---- end of output
+RC: 0

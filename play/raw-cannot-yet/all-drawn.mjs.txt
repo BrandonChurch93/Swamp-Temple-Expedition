@@ -1,0 +1,50 @@
+// A scratch of tools_builder (n3923), read only, by node: every row of parts/PARTS.json that is not ended, of the
+// units that have a way of states (tests/scenes/checks.ts, statesOnTheWay): is its part in the list the unit's own
+// drawing hands the page at the first tick of at least one state of that way? Nothing is drawn, no page, no picture.
+// It does not see a thing that comes only later within a state (a fall, a sinking) and says so by "first tick".
+// Run from the tree's root: node ../play/all-drawn.mjs
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
+const root = process.cwd();
+const { runnerImport } = await import(pathToFileURL(createRequire(`${root}/package.json`).resolve('vite')).href);
+const load = async (f) => (await runnerImport(`${root}/${f}`, { root, configFile: false })).module;
+// tests/scenes/checks.ts reads __dirname (vitest gives it; Vite's runner does not): the scratch hands it its own folder.
+globalThis.__dirname = `${root}/tests/scenes`;
+const C = await load('tests/scenes/checks.ts');
+const reg = JSON.parse(readFileSync(`${root}/parts/PARTS.json`, 'utf8'));
+const units = Array.isArray(reg.units) ? reg.units : Object.values(reg.units);
+let all = 0, ended = 0;
+for (const u of units) {
+  const live = u.parts.filter((r) => r.mark !== 'ended'); all += u.parts.length; ended += u.parts.length - live.length;
+  const unit = (u.parts[0] || {}).unit ?? u.folder;
+  const drawnIds = new Set(); let states = []; let fault = null;
+  try {
+    states = C.statesOnTheWay(unit);
+    for (const id of states) for (const t of C.drawn(unit, C.stateIn(unit, id))) if (t && typeof t.part === 'string') drawnIds.add(t.part);
+  } catch (e) { fault = String(e && e.message || e).split('\n')[0].slice(0, 140); }
+  const not = live.filter((r) => !drawnIds.has(r.id));
+  const by = {}; for (const r of not) by[r.method] = (by[r.method] || 0) + 1;
+  console.log(`${unit} (${u.folder}): ${live.length} rows not ended, ${states.length} states of the way${fault ? `, NOT ASKED: ${fault}` : ''}; in a first-tick list ${live.length - not.length}, in none ${not.length} ${JSON.stringify(by)}`);
+  if (!fault && states.length > 0) for (const r of not) console.log(`   in none: ${r.id} | ${r.state} | ${r.method} | ${r.name.slice(0, 70)}`);
+}
+console.log(`END: ${all} rows, ${ended} ended.`);
+// The units with no way of their own (the creatures, the hands): asked in every state of every other unit's way.
+const scene = units.map((u) => (u.parts[0] || {}).unit ?? u.folder).filter((unit) => { try { return C.statesOnTheWay(unit).length > 0; } catch { return false; } });
+for (const u of units) {
+  const unit = (u.parts[0] || {}).unit ?? u.folder;
+  if (scene.includes(unit)) continue;
+  const live = u.parts.filter((r) => r.mark !== 'ended');
+  const where = new Map(); let asked = 0; const faults = new Set();
+  // The unit's own drawing, from its own folder (tests/scenes/checks.ts knows only the folders of src/scenes).
+  const own = (await load(`${u.folder}/draw.ts`)).drawing;
+  for (const s of scene) for (const id of C.statesOnTheWay(s)) {
+    try { asked += 1; const st = C.stateIn(s, id); for (const t of own.draw(st.slots[own.slot], st.tick, C.world)) if (t && typeof t.part === 'string' && !where.has(t.part)) where.set(t.part, id); }
+    catch (e) { faults.add(String(e && e.message || e).split('\n')[0].slice(0, 120)); }
+  }
+  console.log(`${unit}, asked in ${asked} states of the whole way${faults.size ? ` (${faults.size} kinds of refusal: ${[...faults].slice(0, 2).join(' / ')})` : ''}:`);
+  // A unit whose drawing refused in every state was not asked: the world of tests/scenes/checks.ts is made of the
+  // scenes' systems alone and holds no part of the state for it. That is no word on whether the page draws it.
+  const notAsked = where.size === 0 && faults.size > 0;
+  for (const r of live) console.log(`   ${notAsked ? 'NOT ASKED' : where.has(r.id) ? `in a list, first in ${where.get(r.id)}` : 'in none'}: ${r.id} | ${r.state} | ${r.method} | ${r.name.slice(0, 60)}`);
+}

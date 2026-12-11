@@ -1,0 +1,10 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-once)
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0
+TIME: 10:54:27 PM MT, Dec 10, 2026
+COMMAND: node ../play/murals-gate.mjs
+---- output
+left out: light murals in roots.murals
+the next act after the murals, unlit: walk [roots.murals > roots.thin] taken
+END: 76 acts done, 1 left out; the walker stands in escape.away, the last state.
+---- end of output
+RC: 0

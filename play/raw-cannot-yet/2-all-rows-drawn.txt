@@ -1,0 +1,41 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-once)
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0
+TIME: 10:51:43 PM MT, Dec 10, 2026
+COMMAND: node ../play/all-drawn.mjs
+---- output
+landing (src/scenes/landing): 22 rows not ended, 3 states of the way; in a first-tick list 22, in none 0 {}
+boardwalk (src/scenes/boardwalk): 19 rows not ended, 3 states of the way; in a first-tick list 19, in none 0 {}
+crossing (src/scenes/crossing): 17 rows not ended, 3 states of the way; in a first-tick list 17, in none 0 {}
+causeway (src/scenes/causeway): 31 rows not ended, 3 states of the way; in a first-tick list 31, in none 0 {}
+gate (src/scenes/gate): 31 rows not ended, 4 states of the way; in a first-tick list 31, in none 0 {}
+logrun (src/scenes/logrun): 21 rows not ended, 4 states of the way; in a first-tick list 21, in none 0 {}
+roots (src/scenes/roots): 54 rows not ended, 9 states of the way; in a first-tick list 54, in none 0 {}
+flooded (src/scenes/flooded): 57 rows not ended, 7 states of the way; in a first-tick list 57, in none 0 {}
+sideroom (src/scenes/sideroom): 26 rows not ended, 2 states of the way; in a first-tick list 26, in none 0 {}
+heart (src/scenes/heart): 46 rows not ended, 3 states of the way; in a first-tick list 46, in none 0 {}
+escape (src/scenes/escape): 6 rows not ended, 12 states of the way; in a first-tick list 5, in none 1 {"Rooms that break":1}
+   in none: escape.the-swamp-over-the-temple | stand-in | Rooms that break | The swamp over the temple
+alligator (src/creatures/alligator): 2 rows not ended, 0 states of the way; in a first-tick list 0, in none 2 {"The creatures":2}
+spider (src/creatures/spider): 3 rows not ended, 0 states of the way; in a first-tick list 0, in none 3 {"The creatures":3}
+hands (src/hands): 10 rows not ended, 0 states of the way; in a first-tick list 0, in none 10 {"The hands and the tools":9,"Words in the world":1}
+END: 347 rows, 2 ended.
+alligator, asked in 53 states of the whole way (1 kinds of refusal: Cannot read properties of undefined (reading 'animals')):
+   NOT ASKED: alligator.big | built | The creatures | the big alligator: its body from the nose to the tip of the 
+   NOT ASKED: alligator.second | built | The creatures | the second alligator of the escape: the same body on its own
+spider, asked in 53 states of the whole way (1 kinds of refusal: Cannot read properties of undefined (reading 'taken')):
+   NOT ASKED: spider.body | built | The creatures | the spider's body: the front piece and the abdomen, with its
+   NOT ASKED: spider.fangs | built | The creatures | the spider's two fangs
+   NOT ASKED: spider.legs | built | The creatures | the spider's eight legs, two bones each
+hands, asked in 53 states of the whole way (1 kinds of refusal: Cannot read properties of undefined (reading 'hands')):
+   NOT ASKED: hands.main | built | The hands and the tools | the walker's main hand: one skin over a skeleton, its bones 
+   NOT ASKED: hands.other | built | The hands and the tools | the walker's other hand: one skin over a skeleton, its bones
+   NOT ASKED: hands.machete | built | The hands and the tools | the machete: a grip and a blade, one built file laid on the 
+   NOT ASKED: hands.sheath | built | The hands and the tools | the sheath on the hip, where the machete rides: a built file
+   NOT ASKED: hands.lantern | built | The hands and the tools | the lantern: its body and its flame, one built file hung by 
+   NOT ASKED: hands.beltHook | built | The hands and the tools | the hook on the belt, where the lantern rides: a built file
+   NOT ASKED: hands.postHook | built | The hands and the tools | the hook on the mooring post, where the lantern hangs when t
+   NOT ASKED: hands.disc | built | The hands and the tools | the stone disc, where it waits, in the hands and where it is
+   NOT ASKED: hands.idol | built | The hands and the tools | the jade idol, where it waits and in the hand: a built file
+   NOT ASKED: hands.messages | stand-in | Words in the world | the pick-up messages: the place and the words of each, hande
+---- end of output
+RC: 0

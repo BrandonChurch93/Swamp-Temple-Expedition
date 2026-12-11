@@ -1,0 +1,23 @@
+// A scratch of tools_builder (n3927), read only, by node: does lighting the murals gate the way on? The table's own
+// outline is played with the table's own step, the act `light murals` left out, to the last state.
+// Run from the tree's root: node ../play/murals-gate.mjs
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.cwd();
+const { runnerImport } = await import(pathToFileURL(createRequire(`${root}/package.json`).resolve('vite')).href);
+const load = async (f) => (await runnerImport(`${root}/${f}`, { root, configFile: false })).module;
+const { readWalkSources } = await load('src/walk/sources-node.ts');
+const T = await load('src/walk/table.ts');
+const S = await load('src/walk/step.ts');
+const src = readWalkSources(root);
+const t = T.buildWalkTable(src);
+let { walker } = S.startWalk(t, src.config.seed);
+let n = 0, left = 0;
+for (const area of t.areas) for (const input of area.outline) {
+  if (input.verb === 'light' && input.thing === 'murals') { left += 1; console.log(`left out: ${input.verb} ${input.thing} in ${walker.at}`); continue; }
+  const from = walker.at; const r = S.step(t, walker, input); n += 1;
+  if (!r.ok) { console.log(`REFUSED in ${from}: ${input.verb} ${input.thing ?? ''}: ${r.why}`); process.exit(1); }
+  walker = r.walker;
+  if (from === 'roots.murals' && walker.at !== from) console.log(`the next act after the murals, unlit: ${input.verb} [${from} > ${walker.at}] taken`);
+}
+console.log(`END: ${n} acts done, ${left} left out; the walker stands in ${walker.at}${walker.at === t.last ? ', the last state' : ', NOT the last state'}.`);

@@ -1,0 +1,35 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-once)
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0
+TIME: 10:51:41 PM MT, Dec 10, 2026
+COMMAND: node ../play/standins-drawn.mjs
+---- output
+DRAWN    landing.swamp-water-landing: as standin flagged in 3 of 3 states of the way (first landing.boat)
+DRAWN    boardwalk.swamp-water-boardwalk: as standin flagged in 3 of 3 states of the way (first boardwalk.curtain)
+DRAWN    crossing.swamp-water-crossing: as standin flagged in 3 of 3 states of the way (first crossing.climb)
+DRAWN    causeway.swamp-water-causeway-left: as standin flagged in 3 of 3 states of the way (first causeway.flight)
+DRAWN    causeway.swamp-water-causeway-right: as standin flagged in 3 of 3 states of the way (first causeway.flight)
+DRAWN    causeway.bed-beside-the-causeway: as model flagged in 3 of 3 states of the way (first causeway.flight)
+DRAWN    gate.water-round-the-forecourt-left: as standin flagged in 4 of 4 states of the way (first gate.vines)
+DRAWN    gate.water-round-the-forecourt-right: as standin flagged in 4 of 4 states of the way (first gate.vines)
+DRAWN    gate.round-stone-door: as model flagged in 4 of 4 states of the way (first gate.vines)
+DRAWN    flooded.wading-ledge-landing-at-the-foot-of-the-stair: as model flagged in 7 of 7 states of the way (first flooded.foot)
+DRAWN    flooded.water-of-the-flooded-room: as standin flagged in 7 of 7 states of the way (first flooded.foot)
+DRAWN    flooded.sunken-head-pitted-on-its-side: as model flagged in 7 of 7 states of the way (first flooded.foot)
+DRAWN    flooded.sunken-plank: as model flagged in 7 of 7 states of the way (first flooded.foot)
+DRAWN    flooded.pale-roots-on-the-floor-under-the-water: as model flagged in 7 of 7 states of the way (first flooded.foot)
+DRAWN    flooded.floor-joined-where-the-layout-lists-none-1: as standin flagged in 7 of 7 states of the way (first flooded.foot)
+DRAWN    flooded.floor-joined-where-the-layout-lists-none-2: as standin flagged in 7 of 7 states of the way (first flooded.foot)
+DRAWN    flooded.floor-joined-where-the-layout-lists-none-3: as standin flagged in 7 of 7 states of the way (first flooded.foot)
+DRAWN    sideroom.side-passage-step-up-3: as model flagged in 2 of 2 states of the way (first sideroom.cell)
+DRAWN    sideroom.side-passage-step-up-4: as model flagged in 2 of 2 states of the way (first sideroom.cell)
+DRAWN    sideroom.side-passage-landing: as model flagged in 2 of 2 states of the way (first sideroom.cell)
+DRAWN    sideroom.water-in-the-side-passage: as standin flagged in 2 of 2 states of the way (first sideroom.cell)
+DRAWN    heart.water-at-the-foot-of-the-steps: as standin flagged in 3 of 3 states of the way (first heart.chamber)
+DRAWN    heart.puddle-in-front-of-the-altar: as standin flagged in 3 of 3 states of the way (first heart.chamber)
+DRAWN    escape.the-rising-water: as standin flagged in 8 of 12 states of the way (first escape.altar)
+NOT IN A FIRST-TICK LIST escape.the-swamp-over-the-temple: in none of the 12 states of the way through escape, at the first tick of each
+DRAWN    escape.torrents-through-the-side-walls-of-the-hall: as model flagged in 12 of 12 states of the way (first escape.altar)
+NOT ASKED hands.messages: hands has no way of states of its own; this scratch asks the scenes alone
+END: 27 stand-in rows that are not ended; 25 in a list, 1 in no first-tick list, 1 not asked.
+---- end of output
+RC: 0

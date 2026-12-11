@@ -1,0 +1,21 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-once)
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0
+TIME: 10:51:53 PM MT, Dec 10, 2026
+COMMAND: npx vitest run src/walk/person.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  src/walk/person.test.ts (8 tests) 127256ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4015ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  14944ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3703ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  15673ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  05:51:54
+   Duration  128.72s (transform 806ms, setup 0ms, import 1.30s, tests 127.26s, environment 0ms)
+
+---- end of output
+RC: 0

@@ -1,0 +1,24 @@
+#!/bin/bash
+# The raw log of the list of what a visitor cannot yet do or see (the deputy's note n3923), on main 84ce1ac3f.
+# Run from the tree's root (out/work/water-wt): bash ../play/cannot-run.sh
+OUT=../play/cannot-raw
+run() { # name, command...
+  local name=$1; shift
+  { echo "WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch $(git branch --show-current))"
+    echo "HEAD: $(git rev-parse HEAD)"
+    echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p') MT, Dec 10, 2026"
+    echo "COMMAND: $*"
+    echo "---- output"
+    "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+    local rc=${PIPESTATUS[0]}
+    echo "---- end of output"
+    echo "RC: $rc"; } > "$OUT/$name.txt"
+  tail -1 "$OUT/$name.txt" | sed "s/^/$name /"
+}
+run 1-stand-ins-drawn node ../play/standins-drawn.mjs
+run 2-all-rows-drawn node ../play/all-drawn.mjs
+run 3-acts-landing-to-escape node ../play/acts-paper.mjs
+run 4-case-sinking npx vitest run src/scenes/escape/sinking.test.ts
+run 5-case-hint-line npx vitest run src/core/hint-line.test.ts
+run 6-case-person npx vitest run src/walk/person.test.ts
+run 7-murals-gate node ../play/murals-gate.mjs

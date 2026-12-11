@@ -1,0 +1,56 @@
+// A scratch of tools_builder (n3790, task 3), read only: builds the walk's table by node (Vite's own runner, as
+// src/walk/run-walk.mjs loads it; nothing is drawn, no page), plays the table's own outline act by act with the
+// table's own step, and prints one line an act with the words of config.messages that the act answers, or "not told".
+// Run from the tree's root: node ../play/acts-paper.mjs > ../play/acts/acts-lines.txt
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.cwd();
+const { runnerImport } = await import(pathToFileURL(createRequire(`${root}/package.json`).resolve('vite')).href);
+const load = async (f) => (await runnerImport(`${root}/${f}`, { root, configFile: false })).module;
+const { readWalkSources } = await load('src/walk/sources-node.ts');
+const T = await load('src/walk/table.ts');
+const S = await load('src/walk/step.ts');
+const src = readWalkSources(root);
+const t = T.buildWalkTable(src);
+const cfg = src.config.messages;
+const rows = new Map(T.allMessages(t).map((m) => [m.id, m]));
+// The key of the config a message row's words lie under, found by the words themselves: no key is made up.
+const keyOf = (m) => {
+  for (const list of ['items', 'neededLater']) {
+    const i = (cfg[list] || []).findIndex((it) => it.thing === m.thing && it[m.kind] === m.words);
+    if (i >= 0) return `messages.${list}[${i}].${m.kind}`;
+  }
+  return `NO KEY FOUND for ${m.id}`;
+};
+const say = (id) => `${keyOf(rows.get(id))} "${rows.get(id).words}"`;
+let { walker } = S.startWalk(t, src.config.seed);
+const lines = []; let n = 0; let told = 0; let late = 0; let optional = 0; const answered = new Set();
+console.log(`first state ${t.first}; last state ${t.last}; at the start these words show: ${S.messagesShowing(t, walker).map(say).join('; ') || 'none'}`);
+for (const area of t.areas) {
+  console.log(`AREA ${area.area}, ${area.name} (unit ${area.unit}): ${area.outline.length} act(s) of the outline${area.optional.length ? `, ${area.optional.length} of them the optional side way` : ''}`);
+  for (const input of area.outline) {
+    n += 1;
+    const from = walker.at;
+    // For an act that picks a thing up: would its dropped words show had it lain messages.dropSeconds? Asked of the
+    // table's own step on the side (a wait of that length); the walker of the walk itself is not changed by it.
+    let waited = null;
+    if (input.verb === 'pick up' && rows.has(`${input.thing}.dropped`)) {
+      const w = S.step(t, walker, { verb: 'wait', seconds: t.numbers.dropSeconds });
+      waited = w.ok && S.messagesShowing(t, w.walker).includes(`${input.thing}.dropped`);
+    }
+    const r = S.step(t, walker, input);
+    if (!r.ok) { console.log(`${String(n).padStart(3)}  STOPPED in ${from}: ${input.verb} ${input.thing ?? ''}: ${r.why}`); process.exit(1); }
+    walker = r.walker;
+    const cleared = r.events.filter((e) => e.kind === 'message' && e.change === 'clears').map((e) => e.id);
+    const shown = r.events.filter((e) => e.kind === 'message' && e.change === 'shows').map((e) => e.id);
+    cleared.forEach((id) => answered.add(id));
+    const opt = area.optional.includes(input); if (opt) optional += 1;
+    if (cleared.length) told += 1; if (waited && !cleared.length) late += 1;
+    const what = `${input.verb}${input.thing ? ` ${input.thing}` : ''}${input.seconds ? ` ${input.seconds} s` : ''}`;
+    const where = from === walker.at ? `in ${from}` : `${from} > ${walker.at}`;
+    console.log(`${String(n).padStart(3)}${opt ? ' (optional)' : ''}  ${what}  [${where}]  | ${cleared.length ? cleared.map(say).join('; ') : (waited ? `not told at once; told once the thing has lain ${t.numbers.dropSeconds} s: ${say(`${input.thing}.dropped`)}` : 'not told')}${shown.length ? `  (this act brings up: ${shown.map(say).join('; ')})` : ''}`);
+  }
+}
+console.log(`END: the walker stands in ${walker.at}${walker.at === t.last ? ', the last state' : ', NOT the last state'}; ${n} acts, ${optional} of the optional side way; ${told} told, ${late} told only once the thing has lain, ${n - told - late} not told.`);
+console.log('THE WORDS OF config.messages THAT NO ACT OF THE OUTLINE ANSWERS (they belong to acts off the outline):');
+for (const m of rows.values()) if (!answered.has(m.id)) console.log(`  ${keyOf(m)} "${m.words}": shows ${m.shows}; clears ${m.clears}`);

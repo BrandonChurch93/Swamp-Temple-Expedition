@@ -1,0 +1,42 @@
+// A scratch of tools_builder (n3923), read only, by node: for every stand-in row of parts/PARTS.json, is the part
+// in the list its unit's own drawing hands the page (tests/scenes/checks.ts, drawn) in at least one state of the
+// way through that unit (statesOnTheWay)? Nothing is drawn, no page, no picture.
+// Run from the tree's root: node ../play/standins-drawn.mjs
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
+const root = process.cwd();
+const { runnerImport } = await import(pathToFileURL(createRequire(`${root}/package.json`).resolve('vite')).href);
+const load = async (f) => (await runnerImport(`${root}/${f}`, { root, configFile: false })).module;
+// tests/scenes/checks.ts reads __dirname (vitest gives it; Vite's runner does not): the scratch hands it its own folder.
+globalThis.__dirname = `${root}/tests/scenes`;
+const C = await load('tests/scenes/checks.ts');
+const reg = JSON.parse(readFileSync(`${root}/parts/PARTS.json`, 'utf8'));
+const units = Array.isArray(reg.units) ? reg.units : Object.values(reg.units);
+let rows = 0, seen = 0, unseen = 0, unknown = 0;
+for (const u of units) {
+  const stand = u.parts.filter((r) => r.state === 'stand-in' && r.mark !== 'ended');
+  if (stand.length === 0) continue;
+  const unit = stand[0].unit;
+  const where = new Map(); let states = []; let fault = null;
+  try {
+    states = C.statesOnTheWay(unit);
+    for (const id of states) {
+      const list = C.drawn(unit, C.stateIn(unit, id));
+      for (const t of list) if (t && typeof t.part === 'string') {
+        const k = `${t.is}${t.standIn ? ' flagged' : ''}`;
+        if (!where.has(t.part)) where.set(t.part, { kinds: new Set(), states: [] });
+        where.get(t.part).kinds.add(k); if (!where.get(t.part).states.includes(id)) where.get(t.part).states.push(id);
+      }
+    }
+  } catch (e) { fault = String(e && e.message || e).split('\n')[0].slice(0, 160); }
+  for (const r of stand) {
+    rows += 1;
+    const w = where.get(r.id);
+    if (w) { seen += 1; console.log(`DRAWN    ${r.id}: as ${[...w.kinds].join(', ')} in ${w.states.length} of ${states.length} states of the way (first ${w.states[0]})`); }
+    else if (fault) { unknown += 1; console.log(`UNKNOWN  ${r.id}: the unit's drawing could not be asked here: ${fault}`); }
+    else if (states.length === 0) { unknown += 1; console.log(`NOT ASKED ${r.id}: ${unit} has no way of states of its own; this scratch asks the scenes alone`); }
+    else { unseen += 1; console.log(`NOT IN A FIRST-TICK LIST ${r.id}: in none of the ${states.length} states of the way through ${unit}, at the first tick of each`); }
+  }
+}
+console.log(`END: ${rows} stand-in rows that are not ended; ${seen} in a list, ${unseen} in no first-tick list, ${unknown} not asked.`);
