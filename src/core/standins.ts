@@ -1162,21 +1162,24 @@ export class StandInWorld implements DrawableScene {
    * read a stand-in. `flaggedModels` is how many of its models carry the flag of a stand-in (a file drawn for a
    * part that is still one).
    */
-  partsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
+  partsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
     return this.countsOfList().map((have) => ({ ...have, ball: this.ballOfPart(have.part) }));
   }
 
   /**
+   * `sources` is how many sources of particles of it the list names (./draw.ts, Particles), left out where it names none.
    * The same parts in the same order with their counts alone: what `partsOfList` tells without the ball, so with
    * nothing measured of what is drawn. What a record of a draw keeps of the list (src/capture/record-list.ts).
    */
-  countsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number }[] {
-    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number }>();
+  countsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number }[] {
+    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number }>();
     for (const thing of this.picture.things) {
-      if (thing.is !== 'standin' && thing.is !== 'model' && thing.is !== 'water') continue;
+      if (thing.is !== 'standin' && thing.is !== 'model' && thing.is !== 'water' && thing.is !== 'particles') continue;
       const have = out.get(thing.part) ?? { part: thing.part, unit: thing.unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0 };
       if (thing.is === 'standin') have.pieces += 1;
       else if (thing.is === 'water') have.sheets += 1;
+      // A row of a part with no source carries no such field: it is the row it was before the kind.
+      else if (thing.is === 'particles') have.sources = (have.sources ?? 0) + 1;
       else {
         have.models += 1;
         if (thing.standIn === true) have.flaggedModels += 1;
