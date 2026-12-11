@@ -1,0 +1,39 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-press-focus, HEAD dc5848059828e18104146a0c35ee2e4587406328
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 6:58:17 PM MT, Dec 10; ended 6:58:27 PM MT, Dec 10
+what: n3823, on the committed head (main 2ca14f095 under it): the working build once, into memory (/dev/shm/play-dist), for the frame
+command: npm run build -- --mode working --outDir /dev/shm/play-dist --emptyOutDir
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working --outDir /dev/shm/play-dist --emptyOutDir
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 200 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 416989772 bytes before, 242891848 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+../../../../../../../dev/shm/play-dist/index.html                                      2.27 kB │ gzip:   0.94 kB
+../../../../../../../dev/shm/play-dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+../../../../../../../dev/shm/play-dist/assets/index-BLe9VUK2.js                        7.88 kB │ gzip:   3.56 kB
+../../../../../../../dev/shm/play-dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+../../../../../../../dev/shm/play-dist/assets/interface-BUkt-Uce.js                   53.51 kB │ gzip:  19.59 kB
+../../../../../../../dev/shm/play-dist/assets/walked-BmZRhRHZ.js                     221.58 kB │ gzip:  70.60 kB
+../../../../../../../dev/shm/play-dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+../../../../../../../dev/shm/play-dist/assets/_virtual_showcase-world-CMhhseKE.js  1,415.58 kB │ gzip: 214.04 kB
+../../../../../../../dev/shm/play-dist/assets/world-Dwpk9bL4.js                    1,467.27 kB │ gzip: 386.16 kB
+
+✓ built in 10.14s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 9.8s of the 10.1s build (96%).
+
+  total  %build  calls   avg   max  callback
+   5.9s     59%      1  5.9s  5.9s  plugin vite:prepare-out-dir · renderStart
+   2.7s     26%      1  2.7s  2.7s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+--- end of output ---

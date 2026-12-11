@@ -1,0 +1,23 @@
+==================================================================
+A COPY OF THE RUN'S OUTPUT SO FAR, taken 7:00:47 PM MT, Dec 10 while the run goes on (the whole log, with rc, follows as red-green/Y-focus-5-frame.txt)
+who: engine_builder, in out/work/wt-play, agent/core-press-focus, HEAD dc5848059828e18104146a0c35ee2e4587406328
+command: node ../scratch/page-frame.mjs /dev/shm/play-dist allow-scripts 160 90 2400
+--- output so far, raw ---
+[2.29 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 150, frame 160 x 90
+[2.29 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:43405/ with Access-Control-Allow-Origin: * on every answer
+[2.29 s] the outer page: http://127.0.0.1:41057/, which holds only: <iframe src="http://127.0.0.1:43405/" sandbox="allow-scripts" width="160" height="90" style="border:0;display:block">
+[3.23 s] HELD   the outer page has the frame
+[3.25 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:43405/"}
+[3.25 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[3.63 s] CONSOLE ERROR: Permissions policy violation: xr-spatial-tracking is not allowed in this document.
+[61.22 s] showcase.ready inside the frame after 58.4 s: ready, mode live
+[61.22 s] HELD   the world came ready in the frame
+[61.55 s] before the click: {"inside":false,"outerActive":"BODY","lock":false}; state {"tick":22,"at":"landing.boat","feet":[3.1,-1.1,75.035],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[61.55 s] HELD   before the click the frame's document has no focus: {"inside":false,"outerActive":"BODY","lock":false}
+[62.09 s] after one real click on the picture: {"inside":true,"outerActive":"IFRAME","lock":false}; defaultPrevented of the press: [false]; state {"tick":22,"at":"landing.boat","feet":[3.1,-1.1,75.035],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[62.09 s] HELD   after the click the frame's document has the focus: {"inside":true,"outerActive":"IFRAME","lock":false}
+[62.09 s] HELD   the outer page's active element is the frame: "IFRAME"
+[62.09 s] HELD   the press that took the focus kept its default: [false]
+[62.09 s] HELD   the press that took the focus closed no hand: {"main":false,"other":false}
+[64.10 s] W held: {"tick":22,"at":"landing.boat","feet":[3.1,-1.1,75.035],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[124.39 s] W held: {"tick":114,"at":"landing.boat","feet":[3.275,-1.1,70.874],"yaw":-5.026,"gait":"walk","grip":{"main":false,"other":false},"fault":null}

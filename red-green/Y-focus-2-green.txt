@@ -1,0 +1,19 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-press-focus, HEAD 7922b9857ff2ced081616a38b57f0c776ab781e2
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/desktop.ts;?? node_modules;?? references;
+when: started 6:57:55 PM MT, Dec 10; ended 6:57:56 PM MT, Dec 10
+what: n3823: the node case after the change: green is owed
+command: npx vitest run tests/core/desktop-focus.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 8ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:57:56
+   Duration  285ms (transform 69ms, setup 0ms, import 91ms, tests 8ms, environment 0ms)
+
+--- end of output ---

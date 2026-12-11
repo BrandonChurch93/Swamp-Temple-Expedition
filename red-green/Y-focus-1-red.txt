@@ -1,0 +1,103 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-press-focus, HEAD 2ca14f095081ab02edb20433813c1ea6703de4c5
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;?? tests/core/desktop-focus.test.ts;
+when: started 6:57:46 PM MT, Dec 10; ended 6:57:47 PM MT, Dec 10
+what: n3823: the node case first, on main before any change: red is owed
+command: npx vitest run tests/core/desktop-focus.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/desktop-focus.test.ts (5 tests | 4 failed) 17ms
+     × where the page does not hold the mouse and has no focus: the press takes the focus, its default is left alone, and it closes no hand 8ms
+     × the same in a page that was handed the free mouse by its address, and for the other button 1ms
+     × every press of a page that stays without the focus asks for it again, and closes no hand 1ms
+     × where the page holds the mouse: the first press asks for the mouse as before, and takes the focus too where the page has none 1ms
+     ✓ changes no input of a tick for a page that has the focus, in either build: the same play gives the same inputs as on a page that cannot say, and the window is never focused 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/desktop-focus.test.ts > a press on the picture gives the page the keyboard > where the page does not hold the mouse and has no focus: the press takes the focus, its default is left alone, and it closes no hand
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/core/desktop-focus.test.ts:76:28
+     74|     attachDesktop(d, p.canvas, { free: false, onList: () => undefined,…
+     75|     p.send('mousedown', { button: 0 });
+     76|     expect(p.page.focused).toBe(1);
+       |                            ^
+     77|     expect(p.page.prevented).toBe(0);
+     78|     expect(d.take().grip).toEqual({ main: false, other: false });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |others| tests/core/desktop-focus.test.ts > a press on the picture gives the page the keyboard > the same in a page that was handed the free mouse by its address, and for the other button
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/core/desktop-focus.test.ts:95:28
+     93|     attachDesktop(d, p.canvas, { free: true, onList: () => undefined, …
+     94|     p.send('mousedown', { button: 2 });
+     95|     expect(p.page.focused).toBe(1);
+       |                            ^
+     96|     expect(p.page.prevented).toBe(0);
+     97|     expect(d.take().grip).toEqual({ main: false, other: false });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| tests/core/desktop-focus.test.ts > a press on the picture gives the page the keyboard > every press of a page that stays without the focus asks for it again, and closes no hand
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ tests/core/desktop-focus.test.ts:106:28
+    104|     attachDesktop(d, p.canvas, { free: false, onList: () => undefined,…
+    105|     for (let i = 0; i < 3; i += 1) p.send('mousedown', { button: 0 });
+    106|     expect(p.page.focused).toBe(3);
+       |                            ^
+    107|     expect(p.page.prevented).toBe(0);
+    108|     expect(d.take().grip.main).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| tests/core/desktop-focus.test.ts > a press on the picture gives the page the keyboard > where the page holds the mouse: the first press asks for the mouse as before, and takes the focus too where the page has none
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/core/desktop-focus.test.ts:117:28
+    115|     p.send('mousedown', { button: 0 });
+    116|     expect(p.page.asked).toBe(1);
+    117|     expect(p.page.focused).toBe(1);
+       |                            ^
+    118|     expect(p.page.prevented).toBe(0);
+    119|     expect(d.take().grip.main).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  01:57:47
+   Duration  339ms (transform 95ms, setup 0ms, import 121ms, tests 17ms, environment 0ms)
+
+--- end of output ---
