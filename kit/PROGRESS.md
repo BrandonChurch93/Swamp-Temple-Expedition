@@ -3086,6 +3086,7 @@ none
 - Dec 11, 2026, 1:50 AM MT: Landed, by addendum 019: batch 92, agent/scenes-near-ropes f188f8dc0 merged into main: near's ropes at a desktop: after a cut the sill runs on, so a hand reaches ropes 2 and 3
 - Dec 11, 2026, 1:50 AM MT: Landed, by addendum 019: batch 93, agent/tools-hint-headset 499edfd64 merged into main: tools' line of the next owed act in a headset session, and case 2 of hint-once as the lead ruled
 - Dec 11, 2026, 1:51 AM MT: Landed, by addendum 019: batch 94, agent/hands-route-hands 78a027a12 merged into main: hands' one new test file: every hand act of the route stepped as the take does it, twelve cases, node only
+- Dec 11, 2026, 1:51 AM MT: Recorded: quick list +2 (ropes-desk, hint-session), slow list +2 (hint-session-emulator 71 s, route-hands 46 s).
 
 ## From planning (Dec 1, 2026)
 
