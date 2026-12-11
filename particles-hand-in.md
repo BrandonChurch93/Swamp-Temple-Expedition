@@ -89,3 +89,17 @@ The run: GREEN, on a built model's row, NOT on a stand-in's.
 - The page's own line of that run: landing.landing-platform-of-the-dock; pieces 0, flaggedModels 0; the record's standIn false.
 
 NOT RUN on that tree: any other file. The landing's own node cases may hold the order of its rows.
+
+## 6. The look's line for particles, on the second machine (n4112), added 6:35 AM MT, Dec 11
+
+main 2ef19f1c03712d01b45c7342d2603eef3b01b74b with agent/look-particles 0008ac169472721f076a1e3931cf76ef47c3ca77 merged alone, in out/work/wt-play, never pushed: HEAD 4e47f38ad204879470f17d9bcd4facb9f168aa04, tree aaa9f7e8866e6b0f8d8ee6394857469058c288cd. Against main: src/world/flying.ts (144 in), src/world/index.ts (21 in, 1 out), tests/world/flying-water.test.ts (202 in). The register is main's own.
+
+- K-look-a-parts-check (not asked; it writes nothing): rc 0. K-look-1-build: rc 0. K-look-2-tsc: rc 0.
+- K-look-4-page-whole: tests/core/page.test.mjs whole and alone, 84 of 84, rc 0, 1251.23 s.
+- K-look-6-site: 15 of 15, rc 0, 205.76 s.
+- K-look-8-take: rc 0, 77 of the 77 acts, 41152 ticks.
+- Memory free 4,769 MB before, least 2,244, 4,783 after; memory disk least 1,447 MB free; disk / 817, least 803, 817; oom count 3 and 3. The tree after the runs is the tree before them.
+
+The script: red-green/page-on-look.sh.
+
+On part 5: the lead's word of 6:14 AM MT (STATED in n4115) is that the run of part 5 is not taken for the stand-in side, since its row is a built model's. That side stays UNRUN.

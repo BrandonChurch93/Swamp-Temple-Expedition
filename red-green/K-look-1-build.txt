@@ -1,0 +1,43 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-gate-look, HEAD 4e47f38ad204879470f17d9bcd4facb9f168aa04
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 6:07:15 AM MT, Dec 11; ended 6:07:59 AM MT, Dec 11
+what: n4112: the build in working mode of agent/look-particles 0008ac169 merged alone on main 2ef19f1c0, HEAD 4e47f38ad (scratch, never pushed), tree aaa9f7e88, into /dev/shm/play-dist
+command: npm run build -- --mode working --outDir /dev/shm/play-dist --emptyOutDir
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 build
+> vite build --mode working --outDir /dev/shm/play-dist --emptyOutDir
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 209 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 417602360 bytes before, 243263420 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+../../../../../../../dev/shm/play-dist/index.html                                      2.75 kB │ gzip:   1.09 kB
+../../../../../../../dev/shm/play-dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+../../../../../../../dev/shm/play-dist/assets/index-BZhNgC2P.js                        8.80 kB │ gzip:   3.97 kB
+../../../../../../../dev/shm/play-dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+../../../../../../../dev/shm/play-dist/assets/interface-B6X3CwDu.js                   61.41 kB │ gzip:  22.39 kB
+../../../../../../../dev/shm/play-dist/assets/walked-ChDG3PUR.js                     226.81 kB │ gzip:  72.41 kB
+../../../../../../../dev/shm/play-dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+../../../../../../../dev/shm/play-dist/assets/_virtual_showcase-world-BRbYN9g8.js  1,418.80 kB │ gzip: 215.19 kB
+../../../../../../../dev/shm/play-dist/assets/world-IFRDo8cH.js                    1,486.55 kB │ gzip: 393.07 kB
+
+✓ built in 43.16s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 42.6s of the 43.1s build (99%).
+
+  total  %build  calls    avg    max  callback
+  24.8s     57%      1  24.8s  24.8s  plugin vite:prepare-out-dir · renderStart
+  15.0s     35%      1  15.0s  15.0s  plugin showcase-packed-models · writeBundle
+   1.8s      4%      1   1.8s   1.8s  plugin vite:build-html · transform
+   1.7s      4%    205  8.4ms   1.7s  plugin showcase-facts · load
+
+Some callbacks overlapped, so the rows add up to more than 42.6s.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+--- end of output ---
