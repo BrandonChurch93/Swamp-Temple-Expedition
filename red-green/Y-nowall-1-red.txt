@@ -1,0 +1,90 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-no-wall-clock, HEAD 9ebc9653a46d672a27dee1a620725b76a4645480
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/no-wall-clock.test.ts;?? node_modules;?? references;
+when: started 8:28:04 PM MT, Dec 10; ended 8:28:06 PM MT, Dec 10
+what: n3879 1: tests/core/no-wall-clock.test.ts with process.hrtime, process.uptime and console.time among the BANNED, on main 9ebc9653a, the tree changed in that one file and not committed yet: red is expected, on walk's two harness files
+command: npx vitest run tests/core/no-wall-clock.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/no-wall-clock.test.ts (1 test | 1 failed) 63ms
+     × src/ holds none of them outside the one real-time file 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/no-wall-clock.test.ts > no wall clock and no unseeded random on the way to a pixel > src/ holds none of them outside the one real-time file
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "walk/person-page.mjs:16: const stamp = () => Number(process.hrtime.bigint() / 1000000n);",
++   "walk/run-walk.mjs:51: const stamp = () => Number(process.hrtime.bigint() / 1000000n);",
++ ]
+
+ ❯ tests/core/no-wall-clock.test.ts:39:18
+     37|       });
+     38|     }
+     39|     expect(hits).toEqual([]);
+       |                  ^
+     40|   });
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:28:05
+   Duration  281ms (transform 25ms, setup 0ms, import 40ms, tests 63ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-no-wall-clock, HEAD f50987339c419c1d1cf773b20efaff4871c32918
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:28:28 PM MT, Dec 10; ended 8:28:29 PM MT, Dec 10
+what: the same, on the committed head f50987339 (main 9ebc9653a and the one change): red, on walk's two lines
+command: npx vitest run tests/core/no-wall-clock.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/no-wall-clock.test.ts (1 test | 1 failed) 63ms
+     × src/ holds none of them outside the one real-time file 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/no-wall-clock.test.ts > no wall clock and no unseeded random on the way to a pixel > src/ holds none of them outside the one real-time file
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "walk/person-page.mjs:16: const stamp = () => Number(process.hrtime.bigint() / 1000000n);",
++   "walk/run-walk.mjs:51: const stamp = () => Number(process.hrtime.bigint() / 1000000n);",
++ ]
+
+ ❯ tests/core/no-wall-clock.test.ts:39:18
+     37|       });
+     38|     }
+     39|     expect(hits).toEqual([]);
+       |                  ^
+     40|   });
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:28:29
+   Duration  310ms (transform 24ms, setup 0ms, import 34ms, tests 63ms, environment 0ms)
+
+--- end of output ---
