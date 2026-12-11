@@ -4,7 +4,7 @@ The first hand-in (head 5a1215b36, the number at 0.9) is in `README-first-hand-i
 
 **The hand-in: branch `agent/scenes-far-gap`, head `de6982b9ca2db1f87a3cd706f1dac544da155094`** (main `0c14344736e74a5e2befee0e0e9b37a549d215a2` merged in, never rebased). Against main three files: `config/showcase.json` (M: one new number and its note), `src/scenes/escape/system.ts` (M), `src/scenes/escape/gap.test.ts` (A). No old case is changed; `world/` is untouched.
 
-## THE HEAD TO TAKE (notes n3897 and n3909; written 9:47 PM MT)
+## THE HEAD TO TAKE (notes n3897 and n3909; written 9:45 PM MT by the clock; the line first read 9:47 PM, my slip)
 
 **Head `00bd76603690ac369b907f39aba107add3fc88b8`** on `agent/scenes-far-gap`: main `1055f5aa51418a096b3e46fd54457f5240758449` merged into 272c262b7 (never rebased). Main's own lines at the end of `tests/SLOW-SET.txt` met mine there; the gap's line now lies after `src/scenes/escape/slow.test.ts 49 s`, so against main that file differs by that one line. Main had changed `src/capture/desktop.ts`, the device the gap's case holds W with, so everything was run again on this head.
 

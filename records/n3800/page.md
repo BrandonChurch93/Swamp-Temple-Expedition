@@ -31,6 +31,8 @@ MEASURED, each run alone, `npx vitest run tests/hands/reading.test.mjs --maxWork
 - `read7` on main `d32d85f7c39639f6fd32599b34ef7b53200a9d0b` (batch 50): RC 0, START 8:09:08 PM MT, END 8:17:54 PM MT, 1 test passed, 523.06 s; tracked files changed after: 0 (`read7.*`).
 - `read8` on main `9ebc9653a46d672a27dee1a620725b76a4645480`: RC 0, START 8:34:16 PM MT, END 8:43:05 PM MT, 1 test passed, 527.98 s; tracked files changed after: 0 (`read8.*`).
 - `read9` on main `f20e5f424342bdb311c9d6379b25fc078d60e817` (batch 55): RC 0, START 8:58:27 PM MT, END 9:07:06 PM MT, 1 test passed, 517.59 s; tracked files changed after: 0 (`read9.*`).
+- `read10` on main `1055f5aa51418a096b3e46fd54457f5240758449` (batches 56 to 60): RC 0, START 9:46:26 PM MT, END 9:55:05 PM MT, 1 test passed, 517.00 s; tracked files changed after: 0 (`read10.*`).
+- `read11` on main `647e92188d6257e5beef7be650fa18f8a637ead0` (batches 61 to 64): RC 0, START 9:59:34 PM MT, END 10:08:06 PM MT, 1 test passed, 511.02 s; tracked files changed after: 0 (`read11.*`).
 - Batches 36 to 38, 40 to 42 and 44 were not read one by one: they landed while far built the mend or while a run of 9 minutes stood; the later runs stand on all of them.
 
 ## The files
