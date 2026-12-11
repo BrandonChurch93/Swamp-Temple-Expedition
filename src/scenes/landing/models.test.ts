@@ -6,9 +6,9 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf } from '../../core/draw.ts';
+import { builtWaterOf, standInsOf } from '../../core/draw.ts';
 import { makeState } from '../../walk/state.ts';
-import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
+import { builtSheetsOf, drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
 import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { areaOf, buildOf, grown, partOf, stairsOf, thingOf, within, type UnitBuild } from '../area.ts';
 import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
@@ -95,8 +95,13 @@ describe('the landing\'s first built pass', () => {
     expect(models.map((thing) => thing.part).sort()).toEqual(parts);
     expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
     expect(standInsOf(list).filter((thing) => parts.includes(thing.part))).toEqual([]);
-    // Every other still thing of the area is drawn as its stand-in, as before.
-    expect(laid.filter((part) => !parts.includes(part) && !standInsOf(list).some((thing) => thing.part === part))).toEqual([]);
+    // Every other still thing of the area is drawn as its stand-in, as before; but the water, which is handed in as a built sheet (the lead's ruling of
+    // Dec 10, 2026, 11:50 PM MT, on ruling W3): once, in the shape and at the place of the stand-in sheet it is made from, nowhere as a stand-in.
+    const sheets = builtSheetsOf(list);
+    expect(sheets).toEqual(stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water').map(builtWaterOf));
+    expect(sheets).toHaveLength(1);
+    expect(standInsOf(list).filter((thing) => thing.shape.kind === 'water' || sheets.some((sheet) => sheet.part === thing.part))).toEqual([]);
+    expect(laid.filter((part) => !parts.includes(part) && !sheets.some((sheet) => sheet.part === part) && !standInsOf(list).some((thing) => thing.part === part))).toEqual([]);
   });
 
   it('holds each file to its row of the table and to the sheets of the folder it lies in, and a material of no table is found', () => {

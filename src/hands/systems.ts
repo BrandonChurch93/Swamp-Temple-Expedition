@@ -52,6 +52,19 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<st
   return slot;
 }
 
+/**
+ * Whether a point lies over the deep pool of an area (config `messages.unreachable`, the first of its places: "in
+ * the deep pool of the flooded room past its kerb"; world/layout.json, an area's `pool.parts`, each a box). The
+ * floor under a hand does not say it: the walk's ground has a floor at the ledge's height under part of the pool
+ * (MEASURED Dec 11, 2026, ./tools.test.ts), and a thing let go there lay on it. The boxes are taken as the layout
+ * has them, the kerb that stands inside their edge with them: the simplest thing that holds the sentence.
+ */
+function overDeepPool(world: World, at: Vec3): boolean {
+  interface Box { min: number[]; max: number[] }
+  return world.sources.layout.areas.some((area) => ((area as { pool?: { parts?: Box[] } }).pool?.parts ?? [])
+    .some((box) => [0, 2].every((i) => at[i] >= box.min[i] && at[i] <= box.max[i])));
+}
+
 /** An opening hand lets its thing go: into the place where it rides if the hand is there, else down onto the floor under the hand, else, over no floor, out of reach. */
 function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   const { world } = tick;
@@ -66,6 +79,8 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   const was = slot.things[id];
   const ride = slot.rides[id];
   if (ride && apart(ride, at) <= n.stowReachM && tick.act({ verb: 'stow', thing: id }, { p: at }).ok) return gone({ ...was, place: 'rides', lastHand: hand });
+  // Over the deep pool it is out of reach, whatever the walk's ground has under the hand (overDeepPool, below).
+  if (overDeepPool(world, at)) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
   const floor = floorAt(world.ground, at[0], at[2]);
   if (floor === null) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
   if (!tick.act({ verb: 'set down', thing: id }, { p: at }).ok) return slot;
@@ -74,10 +89,34 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   return gone({ ...was, place, pose: place === 'down' ? lyingPose(world, tool, at[0], floor, at[2], yawOf(slot.hands[hand].pose.q)) : null, lastHand: hand });
 }
 
+/**
+ * Room for a thing that comes back into a hand at this tick (kit/03-METHOD.md, Words in the world: "If both are
+ * full, what the first hand holds goes to its own `returnsTo`, or is let fall if it has none, and the thing takes
+ * that hand"). The table makes room by its own order of things and knows no hand; so where both hands are full
+ * and the time of this tick brings the thing back, the hands report first that the hand that held it lets go of
+ * what it holds: put away where that rides, or set down. The table then finds the room, and the thing takes the
+ * hand it was in (./slot.ts).
+ */
+function makeRoom(slot: HandsSlot, tick: TickContext): void {
+  const { world } = tick;
+  const table = tick.table();
+  if (!HAND_NAMES.every((h) => slot.hands[h].holds !== null)) return;
+  for (const tool of world.table.tools) {
+    if (tool.returnPlace !== 'hand' || table.tools[tool.id] !== 'lost') continue;
+    if (table.seconds[tool.id] + world.tickSeconds < world.table.numbers.returnSeconds) continue;
+    const hand = slot.things[tool.id]?.lastHand ?? null;
+    const held = world.table.tools.find((t) => hand !== null && t.id === slot.hands[hand].holds);
+    if (hand === null || !held || table.tools[held.id] !== 'hand') continue;
+    tick.act({ verb: held.returnPlace === 'rides' ? 'stow' : 'set down', thing: held.id }, { p: slot.hands[hand].pose.p });
+  }
+}
+
 const hands: System<HandsSlot> = {
   name: HANDS,
   make: (at) => settle(at.world, null, at.walker, at.table, true),
   step(before, tick) {
+    // Before the time is told: room in the hand a thing comes back to at this tick, where both are full.
+    makeRoom(before, tick);
     // The time of the things that lie or are out of reach, once at every tick, in the shape src/walk/HANDING-IN.md
     // gives it (Who reports an act, point 4): nobody else tells the table of it.
     tick.act({ verb: 'wait', seconds: tick.world.tickSeconds });

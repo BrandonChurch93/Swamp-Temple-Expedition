@@ -26,7 +26,7 @@ const grey = goneDrawing(UNIT);
  */
 export const orderPart: OwnPart = {
   part: `${UNIT}.murals.order`,
-  name: 'STAND-IN at 4: the order of the rings in words at the murals, shown once they are lit; departs from the interface sentence (kit/03-METHOD.md, The interface); out when the built murals read or if Brandon says no',
+  name: 'STAND-IN at 4: the order of the rings in words at the murals, shown once they are lit; departs from the interface sentence (kit/03-METHOD.md, The interface); out when the built murals read or if the project\'s owner says no',
   method: 'Words in the world',
 };
 

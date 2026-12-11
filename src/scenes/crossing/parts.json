@@ -3,15 +3,22 @@
   "parts": [
     {
       "id": "crossing.swamp-water-crossing",
-      "name": "Swamp water, crossing",
+      "name": "Swamp water, crossing (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
       "method": "Water",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "code",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/core/draw.ts",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "planned": {
+          "file": "kit/03-METHOD.md",
+          "heading": "Water",
+          "words": [
+            "one real water surface for each body of water"
+          ]
+        }
       }
     },
     {
