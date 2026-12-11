@@ -1,0 +1,17 @@
+WHO perform_builder. THE SIXTH RUN (n4020), read after its end, 1:41 AM MT Dec 11. MEASURED here unless marked.
+Trees, by merge-tree first and by the real merge the same, each RC 0, no conflict:
+  after the ropes (the fifth run's merge 8862cba8e + f188f8dc0): 2845bf73c1732079e62643361d1c9406631d9484
+  after tools (+ 499edfd64ef3059225e2b973b99ad33eaec498c8):       bb77546192d0115613bced89449b1c3cfd6902d9
+A merge on my machine, never pushed (commit 4fe7c8a97). See MERGE.txt.
+tests/core/page.test.mjs whole and alone, no switch and no variable set by me:
+  page-1 RC 0  began 01:23:14 ended 01:40:52 (1058 s)
+  " Test Files  1 passed (1)"
+  "      Tests  83 passed (83)"
+  "   Duration  1057.41s (transform 1.41s, setup 0ms, import 1.87s, tests 1055.07s, environment 0ms)"
+Reds: none. Cross lines in the log: 0.
+Once-more lines (once more|retry|run again|ended by the machine): 0.
+oom_kill 5 at the first sample and 5 at the last. Least free disk 1,433 MB; least memory avail 4,615 MB. Under 300 MB: no.
+Processes alive after the end: 0. Status lines at the end: 0.
+Before it: npm-ci RC 0 (9 s), build RC 0 (28 s), tsc RC 0 (4 s), pre-take RC 0 (56 s); the take 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322.
+Tick lines of the log: 80, the file's line among them (the fifth run: 81). Noted by the deputy as not an item; the count line is the file's own word.
+The page's build under wt/out/work/test-page is again taken away at the green end by the project's reporter, not by me. Free disk now 2,166 MB. The 340 MB build test-hands-dropped stands untouched.

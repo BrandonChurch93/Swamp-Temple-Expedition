@@ -1,0 +1,10 @@
+Merge made by the 'ort' strategy.
+ src/capture/interface.ts                  |  23 +++-
+ src/core/hint-session.ts                  |  54 ++++++++
+ tests/core/hint-once.test.ts              |  19 ++-
+ tests/core/hint-session-emulator.test.mjs | 217 ++++++++++++++++++++++++++++++
+ tests/core/hint-session.test.ts           |  62 +++++++++
+ 5 files changed, 369 insertions(+), 6 deletions(-)
+ create mode 100644 src/core/hint-session.ts
+ create mode 100644 tests/core/hint-session-emulator.test.mjs
+ create mode 100644 tests/core/hint-session.test.ts

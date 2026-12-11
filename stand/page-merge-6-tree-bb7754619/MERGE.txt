@@ -1,0 +1,7 @@
+WHO perform_builder; 01:21:32 MT Dec 11; a merge on my machine, never pushed (n4020)
+by merge-tree first, each RC 0: fifth run's merge 8862cba8e + f188f8dc0 (ropes) tree 2845bf73c1732079e62643361d1c9406631d9484; + 499edfd64 (tools) tree bb77546192d0115613bced89449b1c3cfd6902d9
+start: HEAD 8862cba8ee2c4d9d982e4b8eec942d94a33eb5b7 tree 4b3cf7d623dabb3e89fd6ca80bba32b26baebe86 (the fifth run's merge: main 3aeefb12c + a7de5f846 + f0b2c249e)
+git merge --no-edit f188f8dc0: RC 0; HEAD c0fd3dae93336c5c56963d3f270880c78151c65b tree 2845bf73c1732079e62643361d1c9406631d9484
+git merge --no-edit 499edfd64: RC 0; HEAD 4fe7c8a97194cc947289a695f46f6b8828cbc944 tree bb77546192d0115613bced89449b1c3cfd6902d9
+THE TREE IS bb77546192d0115613bced89449b1c3cfd6902d9, as by merge-tree
+status lines 0; free disk 2166 MB
