@@ -17,7 +17,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { FixedClock } from '../../src/core/clock.ts';
-import { CATCH_UP_WORD, catchUpOf } from '../../src/capture/catch-up.ts';
+import { CATCH_UP_TOP, CATCH_UP_WORD, catchUpOf } from '../../src/capture/catch-up.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const config = readRawConfig(ROOT) as { clock: { tickHz: number; physicsSubsteps: number; captureFps: number; maxCatchUpTicks: number } };
@@ -102,5 +102,39 @@ describe('the most ticks of one drawn frame', () => {
     expect(page).toMatch(/new FixedClock\(\{[^}]*maxCatchUpTicks: config\.clock\.maxCatchUpTicks \}\)/);
     // The evidence names it.
     expect(page).toMatch(/catchUp: \{ word: catchUp\.word, most: catchUp\.most, configured: catchUp\.configured, lifted: catchUp\.lifted, asked: catchUp\.asked \},/);
+  });
+
+  // The lead's terms of Dec 10, 2026, 9:36 PM (the deputy's note n3905 A): the value is clamped, bottom and top.
+  it('is clamped at both ends: never under the config\'s 4, never over the top of 600, and a note says so', () => {
+    // The top: ten seconds of the world in one drawn frame, at the config's 60 ticks a second.
+    expect(CATCH_UP_TOP).toBe(600);
+    expect(CATCH_UP_TOP).toBe(10 * config.clock.tickHz);
+    // The bottom: at the config's most or under it, it is the config's most, not lifted.
+    for (const value of ['0', '1', '3', '4']) expect(catchUpOf(`?catchup=${value}`, 'live', null, CONFIGURED), value).toMatchObject({ most: 4, lifted: false, asked: value });
+    // Between the two it is what was asked, the top itself too.
+    for (const n of [5, 150, 599, 600]) {
+      const got = catchUpOf(`?catchup=${n}`, 'live', null, CONFIGURED);
+      expect(got, String(n)).toMatchObject({ most: n, configured: 4, lifted: true, asked: String(n) });
+      expect(got.note, String(n)).not.toMatch(/the most a load may ask/);
+    }
+    // Over the top it is the top, lifted, and the note names both what was asked and what is taken.
+    for (const value of ['601', '1000', '36000', '9007199254740991']) {
+      const got = catchUpOf(`?catchup=${value}`, 'live', null, CONFIGURED);
+      expect(got, value).toMatchObject({ most: 600, configured: 4, lifted: true, asked: value });
+      expect(got.note, value).toMatch(/the most a load may ask/);
+      expect(got.note, value).toContain(`catchup="${value}"`);
+      expect(got.note, value).toMatch(/from 4 to 600 /);
+    }
+    // Whatever the address has, the most is a whole number from 4 to 600: the clock is never handed another.
+    for (const value of ['', '-1', '0', '4', '5', '600', '601', '1e9', '99999999999999999999', 'Infinity', 'NaN', 'on']) {
+      for (const [mode, device] of [['live', null], ['live', 'desktop'], ['live', 'headset'], ['capture', null], ['autopilot', null], ['probe', null]] as const) {
+        const { most } = catchUpOf(`?${new URLSearchParams({ catchup: value })}`, mode, device, CONFIGURED);
+        expect(Number.isSafeInteger(most) && most >= 4 && most <= 600, `${value} ${mode} ${device}`).toBe(true);
+        if (mode !== 'live' || device === 'headset') expect(most, `${value} ${mode} ${device}`).toBe(4);
+      }
+    }
+    // And the clock at the top runs no more than the top for one drawn frame, however long the frame took.
+    const clock = new FixedClock(numbers);
+    expect(clock.follow(3600, catchUpOf('?catchup=36000', 'live', null, CONFIGURED).most)).toBe(600);
   });
 });

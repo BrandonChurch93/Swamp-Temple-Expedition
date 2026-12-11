@@ -2,11 +2,15 @@
 // 2026). A slow machine runs slow: one drawn frame runs at most `clock.maxCatchUpTicks` ticks, and that is the
 // number people get. A proof that draws by software takes seconds for a frame, so a walk of a minute takes it
 // hours. For proofs only, the address of a live page at a desktop may lift that most for that load:
-// `catchup=<ticks>`, a whole number above the config's. Absent, it is the config's. Capture, a take, the film
+// `catchup=<ticks>`, a whole number above the config's and at most 600 (more is taken as 600). Absent, it is
+// the config's. Capture, a take, the film
 // and a headset ignore it. What was taken is told by `info().catchUp`, so that the evidence names it.
 
 /** The word of the address. */
 export const CATCH_UP_WORD = 'catchup';
+
+/** The most a load may ask: ten seconds of the world in one drawn frame at 60 ticks a second. What is asked above it is taken as this. */
+export const CATCH_UP_TOP = 600;
 
 /** What the address gave for the most ticks of one drawn frame. */
 export interface CatchUp {
@@ -36,5 +40,6 @@ export function catchUpOf(search: string, mode: string, device: string | null, c
   if (device === 'headset') return { ...kept, note: `${said} is ignored: it is for the proofs of a live page at a desktop only; a headset runs at most ${configured} ticks for a drawn frame.` };
   const n = /^\d+$/.test(asked) ? Number(asked) : Number.NaN;
   if (!Number.isSafeInteger(n) || n <= configured) return { ...kept, note: `${said} is not a whole number of ticks above the config's ${configured}; using ${configured}.` };
+  if (n > CATCH_UP_TOP) return { ...kept, most: CATCH_UP_TOP, lifted: true, note: `${said} is over ${CATCH_UP_TOP}, the most a load may ask: it lifts the most ticks of one drawn frame from ${configured} to ${CATCH_UP_TOP} for this load. It is for proofs only: people get ${configured}.` };
   return { ...kept, most: n, lifted: true, note: `${said} lifts the most ticks of one drawn frame from ${configured} to ${n} for this load. It is for proofs only: people get ${configured}.` };
 }
