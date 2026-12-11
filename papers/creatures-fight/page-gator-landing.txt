@@ -1,0 +1,24 @@
+WHO creatures_builder
+HEAD 71c9113bc5faf66bf0649f3d68314712d5798228
+HOW {"goes":"landing","waitTicks":1200,"seconds":240,"reachedM":0.15,"tolM":0.04}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 1.2 s; address http://127.0.0.1:37153/?mode=capture&tier=rough&scene=world&device=desktop
+START {"tick":0,"at":"landing.boat","x":3.1,"y":-1.1,"z":75.611,"yaw":-5.026273299318888,"beat":0,"animals":[{"line":3,"alongM":0,"deepM":0}],"fault":null}
+   1 landing.boat|beat 0|animals 1|afloat|leg 0 feet 3.10 -1.10 75.58
+   271 landing.boat|beat 0|animals 1|down|leg 0 feet 3.10 -1.10 70.02
+   600 landing.boat|beat 0|animals 1|afloat|leg 0 feet 3.10 -1.10 67.61
+   1200 landing.boat|beat 0|animals 1|afloat|leg 1 feet 3.10 -1.10 67.61
+   1349 landing.dock|beat 0|animals 1|afloat|leg 1 feet 3.38 -0.70 64.40
+   1800 landing.dock|beat 0|animals 1|afloat|leg 2 feet 4.24 -0.70 60.40
+END {"tick":1800,"at":"landing.dock","x":4.238963074657828,"y":-0.7,"z":60.40216101156928,"yaw":-5.026273299318888,"beat":0,"animals":[{"line":0,"alongM":1.9,"deepM":0}],"fault":null}
+TICKS 1800 SECONDS OF THE WORLD 30.0 WALL SECONDS 11
+LEGS DONE 2 of 2 TICKS A KEY WAS HELD AND HE DID NOT MOVE 0
+STATES ["landing.boat","landing.dock"]
+TABLE ACTS ["1349:landing.boat:step off","1349:landing.boat:step off","1349:landing.boat:step off"]
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"cue":13,"table":3}
+LEAST FROM HIS FEET TO A NOSE AFLOAT m {"m":8.597574646460364,"tick":1} TO ANY NOSE {"m":8.597574646460364,"tick":1,"deepM":0}
+TICKS AN ANIMAL GAVE WAY 0 DEEPEST m 0.650
+PAGE SAID []
+RC 0

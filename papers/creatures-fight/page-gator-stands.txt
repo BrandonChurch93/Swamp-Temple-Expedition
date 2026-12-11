@@ -1,0 +1,30 @@
+WHO creatures_builder
+HEAD 71c9113bc5faf66bf0649f3d68314712d5798228
+HOW {"goes":"stands","waitTicks":1500,"seconds":240,"reachedM":0.15,"tolM":0.04}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 1.0 s; address http://127.0.0.1:40555/?mode=capture&tier=rough&scene=world&device=desktop&preset=setback.boardwalk.end
+START {"tick":0,"at":"boardwalk.end","x":0,"y":-0.7,"z":40.6,"yaw":0,"beat":1,"animals":[{"line":0,"alongM":8.602325267042627,"deepM":0}],"fault":null}
+   1 boardwalk.end|beat 1|animals 1|afloat|leg 0 feet 0.00 -0.70 40.60
+   494 boardwalk.end|beat 1|animals 1|down|leg 0 feet 0.00 -0.70 40.60
+   1500 boardwalk.end|beat 1|animals 1|down|leg 1 feet 0.00 -0.70 40.60
+   1533 crossing.climb|beat 1|animals 1|down|leg 1 feet 0.00 -1.08 39.88
+   1559 crossing.climb|beat 1|animals 1|down|leg 2 feet -0.01 -1.83 39.54
+   1638 crossing.water|beat 1|animals 1|down|leg 2 feet -0.56 -2.20 38.85
+   2128 crossing.water|beat 1|animals 1|down|leg 3 feet -0.55 -2.20 33.13
+   2597 crossing.water|beat 1|animals 1|down|leg 4 feet 0.57 -2.20 28.13
+   2813 crossing.shallows|beat 2|animals 1|down|leg 4 feet 1.16 -2.20 25.85
+   2970 crossing.shallows|beat 2|animals 1|down|leg 5 feet 1.15 -2.20 24.03
+   3120 causeway.flight|beat 2|animals 1|down|leg 5 feet 0.03 -1.60 22.74
+   3186 causeway.flight|beat 2|animals 1|down|leg 6 feet 0.03 -1.20 21.86
+END {"tick":3266,"at":"causeway.flight","x":0.03299831645537221,"y":-0.19999999999999996,"z":20.12696591353679,"yaw":0,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+TICKS 3266 SECONDS OF THE WORLD 54.4 WALL SECONDS 17
+LEGS DONE 7 of 7 TICKS A KEY WAS HELD AND HE DID NOT MOVE 0
+STATES ["boardwalk.end","crossing.climb","crossing.water","crossing.shallows","causeway.flight"]
+TABLE ACTS ["1533:boardwalk.end:climb down","1638:crossing.climb:wade","1638:crossing.climb:wade","2813:crossing.water:wade","2813:crossing.water:wade","3120:crossing.shallows:climb"]
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"cue":38,"table":6}
+LEAST FROM HIS FEET TO A NOSE AFLOAT m {"m":2.169020710134206,"tick":343} TO ANY NOSE {"m":2.169020710134206,"tick":343,"deepM":0}
+TICKS AN ANIMAL GAVE WAY 0 DEEPEST m 0.650
+PAGE SAID []
+RC 0

@@ -1,0 +1,159 @@
+{
+ "preset": "setback.boardwalk.end",
+ "states": {
+  "wake": "landing.boat",
+  "pass": "boardwalk.end",
+  "eyes": "crossing.shallows",
+  "scatter": "escape.boat"
+ },
+ "start": [
+  0,
+  40.6
+ ],
+ "yawDeg": 0,
+ "wadePath": [
+  [
+   0,
+   39.4
+  ],
+  [
+   -0.6,
+   33
+  ],
+  [
+   0.6,
+   28
+  ],
+  [
+   1.2,
+   23.9
+  ]
+ ],
+ "dryPath": [
+  [
+   0,
+   21.75
+  ],
+  [
+   0,
+   20
+  ]
+ ],
+ "backPath": [
+  [
+   1.5,
+   49
+  ],
+  [
+   0,
+   46
+  ],
+  [
+   0,
+   44.8
+  ],
+  [
+   0,
+   40.6
+  ]
+ ],
+ "slot": {
+  "beat": 1,
+  "animals": [
+   {
+    "line": 0,
+    "alongM": 8.602325267042627,
+    "deepM": 0
+   }
+  ],
+  "owes": true
+ },
+ "presets": [
+  "setback.boardwalk.end",
+  "setback.logrun.sill",
+  "setback.logrun.cut1",
+  "setback.logrun.cut2",
+  "setback.roots.cutWebs",
+  "setback.escape.altar",
+  "setback.escape.farDoor",
+  "setback.escape.stairTop",
+  "setback.escape.hallDoor"
+ ],
+ "lines": [
+  {
+   "lengthM": 34.25572618642283,
+   "points": [
+    [
+     -4,
+     55
+    ],
+    [
+     -9,
+     48
+    ],
+    [
+     -7,
+     42.8
+    ],
+    [
+     4,
+     35.2
+    ],
+    [
+     4.4,
+     28.5
+    ]
+   ]
+  },
+  {
+   "lengthM": 8.0156097709407,
+   "points": [
+    [
+     -4,
+     32.4
+    ],
+    [
+     -9.2,
+     38.5
+    ]
+   ]
+  },
+  {
+   "lengthM": 8.544592875913205,
+   "points": [
+    [
+     4.17,
+     32.29
+    ],
+    [
+     4.09,
+     33.59
+    ],
+    [
+     8.67,
+     39.2
+    ]
+   ]
+  },
+  {
+   "lengthM": 14.59931505242626,
+   "points": [
+    [
+     8.5,
+     82.3
+    ],
+    [
+     -6,
+     84
+    ]
+   ]
+  }
+ ],
+ "toM": {
+  "wake": 8.602325267042627,
+  "pass": 27.543796508602888,
+  "eyes": 34.25572618642283,
+  "scatter": 0
+ },
+ "glideTickM": 0.03666666666666667
+}
