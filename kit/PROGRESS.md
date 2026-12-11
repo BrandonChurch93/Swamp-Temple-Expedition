@@ -3136,6 +3136,7 @@ none
 - Dec 11, 2026, 5:57 AM MT: Recorded: five Decisions lines for 111 to 117: the solid that leads, the corner, the test's person, the messages' row, the particle kind.
 - Dec 11, 2026, 5:57 AM MT: Cut, on the lead's yes of 4:02 AM: Running agents is one table row a live builder, name, day, branch and work; start times, limits, states and the idle picture helper's row stay in this file's history.
 - Dec 11, 2026, 6:34 AM MT: Landed, by addendum 019: batch 118, agent/look-particles 0008ac169 merged into main: look's line for the engine's sources of particles, a first pass
+- Dec 11, 2026, 6:34 AM MT: Recorded: the quick list grown by the look's flying-water test file.
 
 ## From planning (Dec 1, 2026)
 
