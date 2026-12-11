@@ -697,7 +697,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         smooth.checked = headset.turn === TURNS[1];
         smooth.addEventListener('change', () => headset.setTurn(smooth.checked ? TURNS[1] : TURNS[0]));
       }
-      void sessionOffered().then((yes) => { panel.hidden = !yes; });
+      void sessionOffered(host().xr.allowed).then((yes) => { panel.hidden = !yes; });
     }
   }
 
