@@ -1,0 +1,45 @@
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Usual: walk's person beside the whole take fells the spider and is set back nowhere
+Usual: {"takeCut":21291,"cut":20709,"drop":20949,"takeFell":23546,"fell":23545,"hits":13,"setBacks":[],"ticks":23576}
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+Late: stands 1182 ticks longer from index 20064: {"takeCut":22473,"cut":21891,"drop":null,"takeFell":null,"fell":null,"hits":0,"setBacks":["The spider"],"ticks":42334}
+
+ ❯  others  tests/creatures/spider-late.test.ts (2 tests | 1 failed) 85142ms
+     ✓ Usual: walk's person beside the whole take fells the spider and is set back nowhere  31799ms
+     × Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not 53341ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "his spider never leaves the webs",
++   "he never comes to `roots.fallen` (0 hits taken)",
++   "1 set-backs: The spider",
++ ]
+
+ ❯ tests/creatures/spider-late.test.ts:123:26
+    121|     const seen = fights(late.inputs, preset);
+    122|     console.log(`Late: stands ${longer} ticks longer from index ${late…
+    123|     expect(faults(seen)).toEqual([]);
+       |                          ^
+    124|     expect(seen.cut! - usual.takeCut!).toBeGreaterThanOrEqual(OWN.late…
+    125|     // The spider's clock is its own: it leaves the webs as long after…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  03:36:55
+   Duration  124.98s (transform 856ms, setup 0ms, import 39.57s, tests 85.14s, environment 0ms)
+
+rc 1

@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Usual: walk's person beside the whole take fells the spider and is set back nowhere
+Usual: {"takeCut":21291,"cut":20709,"drop":20949,"takeFell":null,"fell":null,"hits":0,"setBacks":["The spider"],"ticks":23100}
+
+ ❯  others  tests/creatures/spider-late.test.ts (2 tests | 1 failed | 1 skipped) 28038ms
+     × Usual: walk's person beside the whole take fells the spider and is set back nowhere 28036ms
+     ↓ Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Usual: walk's person beside the whole take fells the spider and is set back nowhere
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "he never comes to `roots.fallen` (0 hits taken)",
++   "1 set-backs: The spider",
++ ]
+
+ ❯ tests/creatures/spider-late.test.ts:111:27
+    109|     usual = fights(inputs, preset);
+    110|     console.log(`Usual: ${JSON.stringify(usual)}`);
+    111|     expect(faults(usual)).toEqual([]);
+       |                           ^
+    112|     expect(usual.takeCut).not.toBeNull();
+    113|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  03:39:11
+   Duration  50.13s (transform 912ms, setup 0ms, import 21.87s, tests 28.04s, environment 0ms)
+
+rc 1
