@@ -3016,6 +3016,7 @@ none
 - Dec 10, 2026, 8:57 PM MT: Landed, by addendum 019: batch 55, agent/tools-hint-keys 2d7c9f16c merged into main: tools' two tells on the hint line, stand-ins: each by its own case, the 33 rows' case unchanged
 - Dec 10, 2026, 8:58 PM MT: Landed, by addendum 019: batch 56, agent/scenes-near-sidestep 764ea43ac merged into main: near's case of the sidestep: a person by his keys alone steps aside of a hanging log and comes out
 - Dec 10, 2026, 8:59 PM MT: Landed, by addendum 019: batch 57, agent/walk-turn-keys 5f7abbf85 merged into main: walk's person is handed the keys' share of a turn as the page hands it; no old case moved
+- Dec 10, 2026, 9:00 PM MT: Recorded, on the lead's word of 8:36 PM MT: tests/QUICK-SET.txt, the gate beside each group, and tests/SLOW-SET.txt with measured seconds; a test file in neither fails the gate.
 
 ## From planning (Dec 1, 2026)
 
