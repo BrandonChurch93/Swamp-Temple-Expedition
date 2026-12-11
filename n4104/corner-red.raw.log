@@ -1,0 +1,81 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/escape/gap-corner.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 13821[2mms[22m[39m
+[31m     [31m×[31m every walk of the sweep past 45 degrees on the door's side is through, set back nowhere[39m[33m 13444[2mms[22m[39m
+     [32m✓[39m the place is on the door's side, where the steering side's far end comes to the end of the layout's right wall; in a copy whose side names no point he stands in it[32m 8[2mms[22m[39m
+[31m     [31m×[31m both stop his move at the place and the wall's parts are stopped; the part along the steering side toward the gap is free, and pressed on at 45 to 85 degrees he is through[39m[32m 40[2mms[22m[39m
+     [33m[2m✓[22m[39m from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through [33m 327[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/escape/gap-corner.test.ts[2m > [22mthe corner beside the round door's last gap (the deputy's notes n4091 and n4104)[2m > [22mevery walk of the sweep past 45 degrees on the door's side is through, set back nowhere
+[31m[1mAssertionError[22m: expected [ …(30) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "from 0.20 m beside, 1.20 m inside, at 85 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 0.60 m beside, 1.20 m inside, at 80 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 0.60 m beside, 1.20 m inside, at 85 degrees: stands 0.02 m from the place",[39m
+[31m+   "from 0.80 m beside, 1.20 m inside, at 75 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 0.80 m beside, 1.20 m inside, at 80 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 0.80 m beside, 1.20 m inside, at 85 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 1.00 m beside, 1.20 m inside, at 80 degrees: stands 0.02 m from the place",[39m
+[31m+   "from 1.00 m beside, 1.20 m inside, at 85 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 1.20 m beside, 1.20 m inside, at 70 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 1.20 m beside, 1.20 m inside, at 80 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 1.20 m beside, 1.20 m inside, at 85 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 1.40 m beside, 1.20 m inside, at 75 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 1.60 m beside, 1.20 m inside, at 60 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 1.60 m beside, 1.20 m inside, at 70 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 1.60 m beside, 1.20 m inside, at 80 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 1.60 m beside, 1.20 m inside, at 85 degrees: stands 0.02 m from the place",[39m
+[31m+   "from 1.80 m beside, 1.20 m inside, at 60 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 1.80 m beside, 1.20 m inside, at 65 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 1.80 m beside, 1.20 m inside, at 70 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 1.80 m beside, 1.20 m inside, at 85 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 2.00 m beside, 1.20 m inside, at 60 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 2.00 m beside, 1.20 m inside, at 65 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 2.00 m beside, 1.20 m inside, at 80 degrees: stands 0.02 m from the place",[39m
+[31m+   "from 2.00 m beside, 1.20 m inside, at 85 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 2.20 m beside, 1.20 m inside, at 50 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 2.20 m beside, 1.20 m inside, at 65 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 2.20 m beside, 1.20 m inside, at 75 degrees: stands 0.01 m from the place",[39m
+[31m+   "from 2.20 m beside, 1.20 m inside, at 80 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 2.20 m beside, 1.20 m inside, at 85 degrees: stands 0.00 m from the place",[39m
+[31m+   "from 2.20 m beside, 0.75 m inside, at 85 degrees: stands 0.00 m from the place",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/escape/gap-corner.test.ts:[2m169:19[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/escape/gap-corner.test.ts[2m > [22mthe corner beside the round door's last gap (the deputy's notes n4091 and n4104)[2m > [22mboth stop his move at the place and the wall's parts are stopped; the part along the steering side toward the gap is free, and pressed on at 45 to 85 degrees he is through
+[31m[1mAssertionError[22m: at 45 degrees: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/scenes/escape/gap-corner.test.ts:[2m204:46[22m[39m
+    [90m202|[39m     [35mfor[39m ([35mlet[39m off [33m=[39m [33mON_FROM_DEG[39m[33m;[39m off [33m<=[39m [33mON_TO_DEG[39m[33m;[39m off [33m+=[39m [33mON_STEP_DEG[39m) {
+    [90m203|[39m       [35mconst[39m r [33m=[39m [34mwalk[39m(place[33m,[39m [34myawOfOff[39m(off))[33m;[39m
+    [90m204|[39m       [34mexpect[39m(r[33m.[39mthrough[33m,[39m [32m`at [39m[36m${[39moff[36m}[39m[32m degrees`[39m)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m205|[39m       [34mexpect[39m(r[33m.[39msetBack[33m,[39m [32m`at [39m[36m${[39moff[36m}[39m[32m degrees`[39m)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m206|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 11:58:39
+[2m   Duration [22m 15.45s[2m (transform 466ms, setup 0ms, import 1.44s, tests 13.82s, environment 0ms)[22m
+

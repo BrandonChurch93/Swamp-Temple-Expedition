@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: f25e76c295b601aa6e3c2344b242f42164e7b291 on agent/scenes-far-gap-corner-mend (origin/main: 24469526bb9813812c26706c73dbff5be94600ff)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4104 N3848_OUT=/home/user/workspace/ste/out/work/n4104 npx vitest run tests/zz-n4104-corner3.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4104/corner3.raw.log 2>&1
+scratch cases copied in for the run: zz-n4104-corner3.test.ts
+processes of earlier starts alive (pgrep count): 0
+free before: 892 MB
+git status --short before:  M src/walk/state.ts;?? node_modules;?? tests/zz-n4104-corner3.test.ts;
+START: 4:57:54 AM MT, Dec 11, 2026
+RC: 0
+END: 4:58:00 AM MT, Dec 11, 2026
+free after: 892 MB
+git status --short after:  M src/walk/state.ts;?? node_modules;

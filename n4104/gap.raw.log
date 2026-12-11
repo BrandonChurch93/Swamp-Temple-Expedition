@@ -1,0 +1,33 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mtakes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+[22m[39mN3848 GAP places 44; through 44; stood 0; set back 0; most ticks 174 from x 1.05 z -1.35; heading 180
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mtakes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+[22m[39mN3848 GAP close: places 35 from -0.04 m to 0.30 m beside the line; through 35; not through 0; most ticks 50 from 0.30 m
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mterm 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+[22m[39mN3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mterm 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+[22m[39mN3848 GAP term 5: ways 22; places looked at 107; in the corridor's width 74, S back out from 74; in the gap's lane 33, S back out from 2 with the side and 2 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.216 z -0.421: with the side stood at x -1.216 z -0.789; without it stood at x -1.216 z -0.789
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mfails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+[22m[39mN3848 GAP without the side: places 44; not through 44
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 31722[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere [33m 2854[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them [33m 1222[2mms[22m[39m
+     [33m[2m✓[22m[39m term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood [33m 3297[2mms[22m[39m
+     [33m[2m✓[22m[39m term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side [33m 10465[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line [33m 13588[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 12:04:41
+[2m   Duration [22m 33.16s[2m (transform 543ms, setup 0ms, import 1.27s, tests 31.72s, environment 0ms)[22m
+

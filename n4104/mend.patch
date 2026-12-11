@@ -1,0 +1,22 @@
+diff --git a/src/walk/state.ts b/src/walk/state.ts
+index 79bb201fe..2cceede94 100644
+--- a/src/walk/state.ts
++++ b/src/walk/state.ts
+@@ -307,14 +307,15 @@ function alongLed(shape: Shape, lead: readonly [number, number], from: readonly
+ /**
+  * Where a move takes the body: the whole of it where the way is free; else the longest part of it that is,
+  * along the thing that stopped it or along the sides of the floor he stands on, so that he slides along a
+- * wall and along an edge. Null where no part of it is free. `leads`: the stops that name where they lead (`alongLed`).
++ * wall and along an edge. Null where no part of it is free. `leads`: the stops that name where they lead (`alongLed`);
++ * they are asked before the rest, so that where two stop a move the slide is laid along the one that leads.
+  */
+ function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = [], leads: ReadonlyMap<Shape, readonly [number, number]> = new Map()): { to: [number, number]; y: number } | null {
+   const tryMove = (mx: number, mz: number): { to: [number, number]; y: number; stop: null } | { stop: Shape | null; to: null } => {
+     const to: [number, number] = [from[0] + mx, from[1] + mz];
+     const y = standAt(floors, to[0], to[1], y0, body, holes);
+     if (y === null) return { stop: null, to: null };
+-    const stop = stopOf(stops, from, to, y, body);
++    const stop = stopOf([...leads.keys()], from, to, y, body) ?? stopOf(stops, from, to, y, body);
+     return stop ? { stop, to: null } : { to, y, stop: null };
+   };
+   const whole = tryMove(dx, dz);

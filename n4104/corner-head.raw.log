@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap-corner.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 15732[2mms[22m[39m
+     [33m[2m✓[22m[39m every walk of the sweep past 45 degrees on the door's side is through, set back nowhere [33m 15079[2mms[22m[39m
+     [33m[2m✓[22m[39m both stop his move at the place and the wall's parts are stopped; the part along the steering side toward the gap is free, and pressed on at 45 to 85 degrees he is through [32m 300[2mms[22m[39m
+     [33m[2m✓[22m[39m from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through [33m 343[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 12:10:04
+[2m   Duration [22m 18.33s[2m (transform 446ms, setup 0ms, import 2.40s, tests 15.73s, environment 0ms)[22m
+
