@@ -1,0 +1,27 @@
+WHO walk_builder
+HEAD ca04403f671c786cc5b647c1be7072403a68afd9 (node side and harness); the page: dist/, a working build of the same head
+COMMAND npm run walk -- --person --page
+BEGAN 2:51:12 AM MT, Dec 11
+FREE 511 MB at the start; read every 2 s; the floor 350 MB
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --person --page
+
+WHO walk_builder
+COMMAND npm run walk -- --person --page
+TAKE out/work/takes/whole.inputs.json, sha256 0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb; preset start, seed 1936; 41152 ticks
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+BROWSER shell build 1255, version 159.0.8154.6; window 800 by 450
+HEAD ca04403f671c786cc5b647c1be7072403a68afd9
+PAGE http://127.0.0.1:41485/?mode=capture&tier=rough&scene=world&device=desktop&preset=start; ready after 2.6 s; {"mode":"capture","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60}; the picture's box [0,0,800,450]
+   tick 1: the page's walker in landing.boat; node's in landing.boat
+RAN 1198 ticks in 19.2 s (62 a second); 3366 events; the state read 1198 times; the mouse went round the window's edge 7 times; page errors 0
+DIFFERS at tick 1198: the page {"at":"landing.boat","feet":[3.255736034991588,-0.8999999999999999,64.47442342790016],"yawDeg":-31.18627329931891}; node {"at":"landing.boat","feet":[3.25627248114112,-0.8999999999999999,64.47358157953549],"yawDeg":-33.826273299318906}; his keys and mouse of that tick [{"move":[22,1]},{"key":"KeyW","down":false},{"key":"KeyA","down":true}]
+walk: person: page: 1198 of 41152 ticks; the page's walker stood elsewhere than node's at tick 1198; it ended in `landing.boat`, the take ends in `escape.away`: FAIL.
+RC 1
+SECONDS 105
+FREE least 509 MB
+RC 1
+BACK ON agent/walk-live 621164a3898b022c1b2e6312f478b7c7d53362f1
+DONE rc 1
