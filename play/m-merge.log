@@ -1,0 +1,15 @@
+WHO scenes_near_builder
+HEAD 6a758061207caa2f842aa7ec12d209d485c4ab93 (agent/scenes-near-floors = 85b01363e + merge of main 524329c65; clean merge)
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND node tools/parts.mjs --check
+hash  of 323 part(s) that read built, by the sums the register keeps: 222 passes; 59 relabel (0 with every file at its kept sum, 59 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 23 stand-in, 323 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+COMMAND npx vitest run --maxWorkers=2 src/scenes/causeway/sample/head.test.ts
+ ✓  others  src/scenes/causeway/sample/head.test.ts (48 tests) 15313ms
+ Test Files  1 passed (1)
+      Tests  48 passed (48)
+   Duration  17.57s (transform 794ms, setup 0ms, import 2.08s, tests 15.31s, environment 0ms)
+RC 0
+Fri Dec 11 03:06:50 MST 2026

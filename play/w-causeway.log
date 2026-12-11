@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD c4e4b4c73ce6b66a5fdc605904845e38fc63a27e
+COMMAND npx vitest run --maxWorkers=2 src/scenes/causeway/causeway.test.ts
+ ✓  others  src/scenes/causeway/causeway.test.ts (7 tests) 2050ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  3.61s (transform 635ms, setup 0ms, import 1.39s, tests 2.05s, environment 0ms)
+RC 0
+Fri Dec 11 03:12:39 MST 2026
+DONE
