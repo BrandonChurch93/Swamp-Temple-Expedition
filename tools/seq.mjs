@@ -73,6 +73,10 @@ async function main() {
   const { flags } = readFlags();
   const config = readConfig();
   const settings = seqSettings(config);
+  // SCRATCH (n3472, the preview recording; never on main): a size of the frame other than formats.preview, set on the page by its own setFormat.
+  const scratchSize = flags['scratch-size'] !== undefined ? /^(\d+)x(\d+)$/.exec(String(flags['scratch-size'])) : null;
+  if (flags['scratch-size'] !== undefined && !scratchSize) throw new Error('--scratch-size takes WIDTHxHEIGHT');
+  if (scratchSize) { settings.width = Number(scratchSize[1]); settings.height = Number(scratchSize[2]); }
   const tier = typeof flags.tier === 'string' ? flags.tier : settings.tier;
   if (typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier of tiers`);
   if (flags.blockout && tier !== settings.tier) throw new Error(`the preview of the blockout walk is drawn at the ${settings.tier} tier (tools.seq.tier)`);
@@ -123,6 +127,8 @@ async function main() {
     runs = plan.runs;
   } else {
     take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
+    // SCRATCH (n3468): the file `npm run perform` writes holds the take under `take` (beside format, list, areas); --take reads the take itself out of it.
+    if (typeof flags.take === 'string' && typeof take.format === 'string' && take.take && Array.isArray(take.take.inputs)) take = take.take;
     const from = flags.from !== undefined ? Number(flags.from) : 0;
     const count = flags.seconds !== undefined ? Math.round(Number(flags.seconds) * settings.fps) : Number(flags.count);
     if (flags.count === undefined && flags.seconds === undefined) throw new Error('give --count <frames> or --seconds <s>. Example: npm run seq -- --from 0 --count 60');
@@ -141,6 +147,12 @@ async function main() {
   // before a folder is cleared, a page opened or a frame drawn. The figure is the machine's own unless a test hands one in.
   const disk = diskFigure({ flag: flags['free-disk-gb'], need: config.work.freeDiskGb, preview: Boolean(flags.blockout || motion) && !check && !trial, tier, testTier: settings.tier });
   if (disk.handed) console.log(`seq: NOTE: the disk rule was given ${disk.free} GB by --free-disk-gb, in the place of the machine's own figure; it needs ${disk.need} GB (work.freeDiskGb).`);
+  else if (flags['scratch-min-free-mb'] !== undefined) {
+    // SCRATCH (n3468, the preview recording; never on main): the lead's disk line for this recording in the place of work.freeDiskGb.
+    const minMb = Number(flags['scratch-min-free-mb']); const freeMb = (freeDiskGb() * 1e9) / 1048576;
+    disk.free = +freeDiskGb().toFixed(1); disk.scratchMinFreeMb = minMb; disk.need = null;
+    if (!(minMb >= 600) || freeMb < minMb) throw new Error(`Free disk is ${freeMb.toFixed(0)} MB and this recording needs ${minMb} MB (n3468; at least 600). Nothing was drawn.`);
+  }
   else { checkFreeDisk(config); disk.free = +freeDiskGb().toFixed(1); }
 
   const name = check ? 'blockout-check' : trial ? own ?? (motion ? 'motion-trial' : 'blockout-trial') : motion ? 'motion' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
@@ -148,7 +160,12 @@ async function main() {
   const framesDir = `${outDir}/frames`;
   const inWorld = Boolean(walkFile) || flags.scene === WORLD.scene;
   const query = inWorld ? WORLD : {};
+  const scratchStep = flags['scratch-step'] !== undefined ? Number(flags['scratch-step']) : 1; // SCRATCH (n3468): every n-th frame of the take is drawn
+  if (!Number.isInteger(scratchStep) || scratchStep < 1) throw new Error('--scratch-step takes a whole number of 1 or more');
+  const scratchT0 = Date.now();
   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
+  if (scratchSize) await session.page.evaluate(({ width, height }) => window.showcase.setFormat({ width, height }), { width: settings.width, height: settings.height });
+  const scratchT1 = Date.now(); let scratchT2 = null; let scratchFirst = null;
   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
   try {
     rmSync(framesDir, { recursive: true, force: true });
@@ -166,6 +183,7 @@ async function main() {
       throw new Error(`the page at ${new URL(session.url).search} refused the take: ${said}`);
     }
     // A take that was given asks for a place, and so does a page that draws the world: no frame is drawn of a preset that is not built, or with a hand standing at the head.
+    scratchT2 = Date.now();
     const given = Boolean(walkFile) || typeof flags.take === 'string';
     await mayRecord(session, loaded, { given });
     if (inWorld) {
@@ -175,13 +193,14 @@ async function main() {
     }
     let place = 0;
     for (const run of runs) {
-      for (let index = run.from; index < run.from + run.count; index += 1) {
+      for (let index = run.from; index < run.from + run.count; index += scratchStep) {
         const drawn = await drawFrame(session, index);
+        if (scratchFirst === null) scratchFirst = drawn.seconds;
         // The hands are read again at this frame's tick, before the frame is written.
         await mayKeep(session, loaded, index, { given });
         if (drawn.width !== settings.width || drawn.height !== settings.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${settings.width}x${settings.height}`);
         if (!check) writeOut(`${framesDir}/${frameName(place)}`, drawn.png);
-        const row = { place, frame: index, unit: run.unit, sha256: drawn.sha256, pixelSha256: drawn.pixelSha256 };
+        const row = { place, frame: index, unit: run.unit, sha256: drawn.sha256, pixelSha256: drawn.pixelSha256, scratchSeconds: +drawn.seconds.toFixed(3), scratchAt: new Date().toISOString() };
         if (check) {
           // What the page says of its own state once the frame is drawn: the tick it stands at and the inputs its run holds.
           const state = await session.page.evaluate(() => window.showcase.state());
@@ -207,6 +226,7 @@ async function main() {
     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
     disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
+scratch: { note: 'SCRATCH timing and step of the preview recording (n3468)', step: scratchStep, openPageSeconds: (scratchT1 - scratchT0) / 1000, loadTakeSeconds: (scratchT2 - scratchT1) / 1000, firstFrameSeconds: scratchFirst, wallSeconds: (Date.now() - scratchT0) / 1000 },
     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
     frames,
   };
