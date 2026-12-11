@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DrawList } from '../../core/draw.ts';
+import { builtWaterOf, standInsOf, type DrawList, type StandIn } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, groundOf, partRows, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
@@ -15,6 +15,7 @@ import { GRIPPING, carriedOf, goneDrawing, goneList, handsParts, takeReaches, ta
 import { reach } from './system.ts';
 import { crown, crownStandIns, handedInOfCrown, hung } from './crown.ts';
 import { drawing } from './draw.ts';
+import { builtSheetsOf } from '../../../tests/scenes/checks.ts';
 import { partOf } from '../area.ts';
 import { handedInPieces } from './roots.ts';
 import { bake, handedIn } from './stone.ts';
@@ -34,10 +35,18 @@ const idol = handsParts(world, UNIT);
 // stand-ins, so each made thing is read here as the grey box the layout gives it (what the page drew before the
 // file); `stone.test.ts` holds each made file to its thing's box and to its place in the drawing.
 const grey = goneDrawing(UNIT, (src) => crownStandIns(src));
+// THE WATER (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling W3). The heart's sheets of water are handed
+// in as built sheets (src/core/draw.ts, `builtWaterOf`): for the same checks each is read here as the stand-in sheet
+// it was made from, and the first test below holds each built sheet to that sheet, once and nowhere as a stand-in.
 const greyOf = (list: DrawList, slot?: GoneSlot): DrawList => {
   const under = grey.draw(slot, 0, world);
-  return list.flatMap((t) => (t.is === 'model' ? under.filter((u) => u.is === 'standin' && u.part === t.part) : [t]));
+  return list.flatMap((t) => (t.is === 'model' || t.is === 'water' ? under.filter((u) => u.is === 'standin' && u.part === t.part && (t.is === 'model' || u.piece === t.piece)) : [t]));
 };
+/** The heart's sheets of water as its grey drawing has them at rest, and the parts they are of. */
+const greyWaters = grey.draw(undefined, 0, world).filter((t): t is StandIn => t.is === 'standin' && t.shape.kind === 'water');
+const waterParts = greyWaters.map((t) => t.part);
+/** The parts the heart draws at rest as a built sheet of water and nowhere as a stand-in, by the scenes check's own helper of ruling W3 (`builtSheetsOf`). */
+const builtAlone = ((list: DrawList): string[] => builtSheetsOf(list).map((t) => t.part).filter((part) => !standInsOf(list).some((t) => t.part === part)))(drawing.draw(undefined, 0, world));
 const greyAt = (slot?: GoneSlot): DrawList => greyOf(drawing.draw(slot, 0, world), slot);
 
 /** What of the idol a drawing of the heart draws, at every state of the table. */
@@ -56,6 +65,10 @@ describe('the heart, drawn', () => {
     const drawnNow = drawing.draw(undefined, 0, world);
     expect(handedIn.length).toBeGreaterThan(0);
     expect(handedIn.filter((row) => drawnNow.filter((t) => t.is === 'model' && t.part === row.part).length !== 1 || drawnNow.some((t) => t.is === 'standin' && t.part === row.part)).map((row) => row.part)).toEqual([]);
+    // And each water stands in the drawing itself once: the built sheet of its stand-in sheet, at the same place and in the same shape, and nowhere as a stand-in.
+    expect(greyWaters.length).toBe(2);
+    expect(drawnNow.filter((t) => t.is === 'water')).toEqual(greyWaters.map((sheet) => builtWaterOf(sheet)));
+    expect(drawnNow.filter((t) => (t.is === 'standin' || t.is === 'model') && waterParts.includes(t.part))).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out', () => {
     const list = greyAt();
@@ -91,8 +104,11 @@ describe('the heart, drawn', () => {
     // does. The list of the layout is held with each built row read as the row it began as.
     const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
     const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
-    const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
+    const builtFaults = (rows: typeof onDisk.parts, admitted: readonly string[] = builtAlone): string[] => rows.flatMap((row) => {
       const made = [...handedIn, ...handedInOfCrown, ...handedInPieces()].find((r) => r.part === row.id);
+      // The one exception (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is drawn as a built sheet of water and nowhere
+      // as a stand-in has no made file and may read built; it names no script.
+      if (!made && admitted.includes(row.id) && !row.madeOf.script) return [];
       if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
       // A made file that is laid and drawn while its row's word waits for the lead's look (the lead's note n2630 of Dec 4, 2026,
       // 8:10 PM MT, point 1: a row's word never changes on a builder's word): the row reads a stand-in still and names no script.
@@ -107,12 +123,18 @@ describe('the heart, drawn', () => {
     const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && builtStates.includes(row.state));
     expect(waits).toBeDefined();
     expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, state: Object.keys(partsConfig.madeBy).find((state) => !builtStates.includes(state))! } : row)))).not.toEqual([]);
+    // The exception is the two waters and no other row. A row with no made file that is no such water, made to read built, is caught:
+    // a water's own row under an id the heart draws nothing for. And with the exception withheld each water's row, reading built, is caught.
+    expect([...builtAlone].sort()).toEqual([...waterParts].sort());
+    const noSuch = `${UNIT}.no-such-part`;
+    expect(builtFaults([...onDisk.parts, { ...onDisk.parts.find((row) => row.id === builtAlone[0])!, id: noSuch }])).toEqual([`${noSuch}: it reads built and no made file is handed in for it`]);
+    expect(builtFaults(onDisk.parts, [])).toEqual(onDisk.parts.filter((row) => builtAlone.includes(row.id)).map((row) => `${row.id}: it reads built and no made file is handed in for it`));
     // The tree's dressing is the heart's own too, and no thing of the layout (./stone.ts): its row stands under the
     // heading of the thing it clings to, and it has no stand-in to be drawn at rest.
     const things = partRows(sources, UNIT, [crown], idol);
     const own = [crown, ...hung, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method }))];
     const asked = partRows(sources, UNIT, own, idol) as { parts: { id: string }[] };
-    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPieces()].some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPieces()].some((r) => r.part === row.id) || builtAlone.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     const list = greyAt();
     expect(partsFaults(sources, UNIT, file, list, own, idol)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own, idol)).not.toEqual([]);

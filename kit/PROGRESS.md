@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch85 is on `main`; batch86 is not cut.
+- Open step: batches: batch86 is on `main`; batch87 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3068,6 +3068,7 @@ none
 - Dec 11, 2026, 12:34 AM MT: Recorded: quick list grown by the hint-again, lit, throat and gives-way-path cases; slow list by tests/creatures/live-page.test.mjs, 365 s, creatures' own run.
 - Dec 11, 2026, 12:34 AM MT: Recorded: three Decisions lines: the murals' words (batch 82), the telling on each coming in (80), the throat's unseen side (81).
 - Dec 11, 2026, 12:51 AM MT: Landed, by addendum 019: batch 85, agent/look-built-water 720a99a46 merged into main: look's mend of function that a room whose sheet of water is built stays wet to the look, one new case file
+- Dec 11, 2026, 12:52 AM MT: Landed, by addendum 019: batch 86, agent/hero-heart-water c8889db80 merged into main: hero's two waters of the heart as built sheets, first pass, unjudged, the unit at 4, by the lead's narrow exception
 
 ## From planning (Dec 1, 2026)
 
