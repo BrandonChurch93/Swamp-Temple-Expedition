@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 297548b2a906206b61958b63f0f67f7f2c6529ac on agent/scenes-far-gap-round (origin/main: 297548b2a906206b61958b63f0f67f7f2c6529ac)
+COMMAND: npx tsc --noEmit -p .
+processes of earlier starts alive (pgrep count): 0
+free before: 984 MB
+git status --short before:  M src/scenes/escape/system.ts;?? node_modules;?? src/scenes/escape/gap-angles.test.ts;
+START: 1:50:43 AM MT, Dec 11, 2026
+RC: 0
+END: 1:50:45 AM MT, Dec 11, 2026
+free after: 984 MB
+git status --short after:  M src/scenes/escape/system.ts;?? node_modules;?? src/scenes/escape/gap-angles.test.ts;

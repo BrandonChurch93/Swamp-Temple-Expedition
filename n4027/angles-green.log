@@ -1,0 +1,32 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 297548b2a906206b61958b63f0f67f7f2c6529ac on agent/scenes-far-gap-round (origin/main: 297548b2a906206b61958b63f0f67f7f2c6529ac)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4027 N3848_OUT=/home/user/workspace/ste/out/work/n4027 npx vitest run src/scenes/escape/gap-angles.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4027/angles-green.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 984 MB
+git status --short before:  M src/scenes/escape/system.ts;?? node_modules;?? src/scenes/escape/gap-angles.test.ts;
+START: 1:51:03 AM MT, Dec 11, 2026
+RC: 0
+END: 1:51:40 AM MT, Dec 11, 2026
+free after: 984 MB
+git status --short after:  M src/scenes/escape/system.ts;?? node_modules;?? src/scenes/escape/gap-angles.test.ts;
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/escape/gap-angles.test.ts[2m > [22m[2mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22m[2mtakes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+[22m[39mN4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+[90mstdout[2m | src/scenes/escape/gap-angles.test.ts[2m > [22m[2mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22m[2mtakes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+[22m[39mN4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap-angles.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 33794[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap [33m 11867[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line [33m 4062[2mms[22m[39m
+     [33m[2m✓[22m[39m takes one who walks straight at the door from the hall through, as before [33m 1269[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: the round end asked first everywhere; the side alone everywhere [33m 16589[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 08:51:04
+[2m   Duration [22m 35.50s[2m (transform 440ms, setup 0ms, import 1.55s, tests 33.79s, environment 0ms)[22m
+

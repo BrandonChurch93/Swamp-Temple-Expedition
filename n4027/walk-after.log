@@ -1,0 +1,29 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 297548b2a906206b61958b63f0f67f7f2c6529ac on agent/scenes-far-gap-round (origin/main: 297548b2a906206b61958b63f0f67f7f2c6529ac)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4027 N3848_OUT=/home/user/workspace/ste/out/work/n4027 npx vitest run src/walk/person.test.ts src/walk/escapelists.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4027/walk-after.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 984 MB
+git status --short before:  M src/scenes/escape/system.ts;?? node_modules;?? src/scenes/escape/gap-angles.test.ts;
+START: 1:52:32 AM MT, Dec 11, 2026
+RC: 0
+END: 1:56:00 AM MT, Dec 11, 2026
+free after: 984 MB
+git status --short after:  M src/scenes/escape/system.ts;?? node_modules;?? src/scenes/escape/gap-angles.test.ts;
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 122673[2mms[22m[39m
+     [33m[2m✓[22m[39m gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps [33m 3798[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named [33m 14309[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person with no keys to walk never leaves the boat [33m 3580[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person with no mouse turns nowhere and aims no hand [33m 15406[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 82382[2mms[22m[39m
+     [33m[2m✓[22m[39m made twice, the lists are the same [33m 10090[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short [33m 7638[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 08:52:33
+[2m   Duration [22m 207.45s[2m (transform 911ms, setup 0ms, import 2.05s, tests 205.06s, environment 0ms)[22m
+

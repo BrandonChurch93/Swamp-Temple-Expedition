@@ -1,0 +1,57 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 297548b2a906206b61958b63f0f67f7f2c6529ac on agent/scenes-far-gap-round (origin/main: 297548b2a906206b61958b63f0f67f7f2c6529ac)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4027 N3848_OUT=/home/user/workspace/ste/out/work/n4027 npx vitest run tests/hands/zz-gap-cone.test.mjs --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4027/cone-after.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 984 MB
+git status --short before:  M src/scenes/escape/system.ts;?? node_modules;?? src/scenes/escape/gap-angles.test.ts;?? tests/hands/zz-gap-cone.test.mjs;
+START: 1:56:47 AM MT, Dec 11, 2026
+RC: 0
+END: 1:57:58 AM MT, Dec 11, 2026
+free after: 984 MB
+git status --short after:  M src/scenes/escape/system.ts;?? node_modules;?? src/scenes/escape/gap-angles.test.ts;?? tests/hands/zz-gap-cone.test.mjs;
+ENV of the run: CONE_OUT=/home/user/workspace/ste/out/work/n4027/cone-after.tsv CONE_STEP_DEG=5 CONE_MOST_DEG=90 CONE_APART_M=0.2 CONE_LINES=1.2,0.75,0.55 CONE_SECONDS=20 CONE_VARIANTS="as it stands"; the scratch laid as tests/hands/zz-gap-cone.test.mjs and moved out after
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/hands/zz-gap-cone.test.mjs[2m > [22m[2mthe cone of headings at the round door's last gap, by node
+[22m[39mbody 0.4 m wide; the gap 0.5 m; the rig's heading out 180; a heading of +30 moves him toward the door's side (so the headings below are as turned: plus is toward the door's side); the gap's middle at the door -1.25,-0.15; across 1.00,0.00; inward 0.00,-1.00; 60 ticks a second; a walk ends after 1200 ticks or a second with his feet nowhere new
+as it stands | the side: near end 0.23 m beside the gap's line, 0.20 m inside; far end 2.83 m beside, 0.55 m inside; 2.62 m long, 0.10 m thick, slanted 7.67 degrees from the door's face
+as it stands | line 1.2 m inside, 0.20 m beside the gap's line (-1.05,-1.35): through at 19 of 37 headings: -85..5
+as it stands | line 1.2 m inside, 0.40 m beside the gap's line (-0.85,-1.35): through at 19 of 37 headings: -85..5
+as it stands | line 1.2 m inside, 0.60 m beside the gap's line (-0.65,-1.35): through at 19 of 37 headings: -85..5
+as it stands | line 1.2 m inside, 0.80 m beside the gap's line (-0.45,-1.35): through at 19 of 37 headings: -85..5
+as it stands | line 1.2 m inside, 1.00 m beside the gap's line (-0.25,-1.35): through at 19 of 37 headings: -85..5
+as it stands | line 1.2 m inside, 1.20 m beside the gap's line (-0.05,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 1.40 m beside the gap's line (0.15,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 1.60 m beside the gap's line (0.35,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 1.80 m beside the gap's line (0.55,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 2.00 m beside the gap's line (0.75,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 2.20 m beside the gap's line (0.95,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 0.20 m beside the gap's line (-1.05,-0.90): through at 19 of 37 headings: -85..5
+as it stands | line 0.75 m inside, 0.40 m beside the gap's line (-0.85,-0.90): through at 19 of 37 headings: -85..5
+as it stands | line 0.75 m inside, 0.60 m beside the gap's line (-0.65,-0.90): through at 19 of 37 headings: -85..5
+as it stands | line 0.75 m inside, 0.80 m beside the gap's line (-0.45,-0.90): through at 19 of 37 headings: -85..5
+as it stands | line 0.75 m inside, 1.00 m beside the gap's line (-0.25,-0.90): through at 19 of 37 headings: -85..5
+as it stands | line 0.75 m inside, 1.20 m beside the gap's line (-0.05,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 1.40 m beside the gap's line (0.15,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 1.60 m beside the gap's line (0.35,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 1.80 m beside the gap's line (0.55,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 2.00 m beside the gap's line (0.75,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 2.20 m beside the gap's line (0.95,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.55 m inside, 0.00 m beside the gap's line (-1.25,-0.70): through at 26 of 37 headings: -85..40
+as it stands | line 0.55 m inside, 0.20 m beside the gap's line (-1.05,-0.70): through at 19 of 37 headings: -85..5
+as it stands | line 0.55 m inside, 0.40 m beside the gap's line (-0.85,-0.70): through at 19 of 37 headings: -85..5
+as it stands | line 0.55 m inside, 0.60 m beside the gap's line (-0.65,-0.70): through at 19 of 37 headings: -85..5
+as it stands | line 0.55 m inside, 0.80 m beside the gap's line (-0.45,-0.70): through at 19 of 37 headings: -85..5
+as it stands | IN ALL: through at 292 of 513 walks with the head within 45 degrees of straight; 508 of 999 from -90 to 90; by kind: stands 464, through 508, still moving 27
+as it stands | where he was not through, the most: 277 x stands at beside 2.33 inside 0.74; 62 x stands at beside 2.32 inside 0.74; 44 x stands at beside 2.32 inside 0.73; 16 x stands at beside 2.34 inside 0.74; 10 x stands at beside 2.33 inside 0.73; 7 x stands at beside 2.29 inside 1.20; 6 x stands at beside 0.20 inside 1.20; 6 x stands at beside 0.18 inside 0.75
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/zz-gap-cone.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 68563[2mms[22m[39m
+   [33m[2m✓[22m[39m the cone of headings at the round door's last gap, by node [33m 68561[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 08:56:48
+[2m   Duration [22m 69.80s[2m (transform 407ms, setup 0ms, import 1.06s, tests 68.56s, environment 0ms)[22m
+
