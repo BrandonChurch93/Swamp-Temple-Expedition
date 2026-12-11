@@ -237,28 +237,42 @@
     },
     {
       "id": "causeway.swamp-water-causeway-left",
-      "name": "Swamp water, causeway left",
+      "name": "Swamp water, causeway left (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
       "method": "Water",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "code",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/core/draw.ts",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "planned": {
+          "file": "kit/03-METHOD.md",
+          "heading": "Water",
+          "words": [
+            "one real water surface for each body of water"
+          ]
+        }
       }
     },
     {
       "id": "causeway.swamp-water-causeway-right",
-      "name": "Swamp water, causeway right",
+      "name": "Swamp water, causeway right (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
       "method": "Water",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "code",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/core/draw.ts",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "planned": {
+          "file": "kit/03-METHOD.md",
+          "heading": "Water",
+          "words": [
+            "one real water surface for each body of water"
+          ]
+        }
       }
     },
     {

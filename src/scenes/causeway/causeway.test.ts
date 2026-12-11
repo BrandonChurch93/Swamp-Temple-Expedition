@@ -6,10 +6,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
+import { builtWaterOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { partOf, thingOf } from '../area.ts';
 import { CUT, cutBuildOf, cutRow } from '../cut.ts';
-import { standInOf } from '../standins.ts';
+import { standInOf, stillStandIns } from '../standins.ts';
 import { makeState } from '../../walk/state.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
@@ -40,7 +40,12 @@ describe('the causeway', () => {
     expect(vines.filter((model) => model.part !== vinesPart)).toEqual([]);
     expect(heads.length).toBe(solids.length);
     for (const model of heads) expect(filesFaults(model, sources), model.part).toEqual([]);
-    expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual([]);
+    // The two waters are handed in as built sheets (./draw.ts, sheetOf: the lead's word of Dec 10, 2026, 11:52 PM MT, on ruling W3): each once, as the
+    // sheet its stand-in was, at the same place, and nowhere as a stand-in. Nothing else is neither a model nor a stand-in.
+    const waters = stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water');
+    expect(waters.length).toBe(2);
+    expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual(waters.map(builtWaterOf));
+    expect(standInsOf(list).filter((s) => s.shape.kind === 'water')).toEqual([]);
     expect(standInsOf(list).filter((s) => models.some((model) => model.part === s.part))).toEqual([]);
     // Each is held to its solid in ./sample/head.test.ts, ./sample/others.test.ts, ./sample/plinth.test.ts, ./sample/fallen.test.ts and ./sample/stone.test.ts (the stone floors and walls: the lead's notes n2550 and n2570). Here the layout's own stand-in
     // of each head takes the model's place, so that the one check of the layout reads the whole area.
