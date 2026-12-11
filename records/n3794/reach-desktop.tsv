@@ -1,0 +1,47 @@
+what	tick	headKey	pointsOfTheDesktop	pointsInReach	nearestMissM
+the machete from found into the hand	1766	no key	2695	404 of 404	0.01
+the machete from found into the hand	1766	C held	2747	45 of 404	0.01
+the lantern from found into the hand	2017	no key	2695	399 of 404	0.008
+the lantern from found into the hand	2017	C held	2747	390 of 404	0.008
+cut curtain (boardwalk.curtain -> boardwalk.cut)	3670	no key	2695	80 of 401	0.008
+cut curtain (boardwalk.curtain -> boardwalk.cut)	3670	C held	2747	45 of 401	0.008
+the disc from found into the hand	8410	no key	2695	254 of 403	0
+the disc from found into the hand	8410	C held	2747	382 of 403	0
+the machete from rides into the hand	9409	no key	2695	405 of 406	0.003
+the machete from rides into the hand	9409	C held	2747	360 of 406	0.003
+cut vines (causeway.vines -> causeway.open)	9655	no key	2695	76 of 401	0.006
+cut vines (causeway.vines -> causeway.open)	9655	C held	2747	44 of 401	0.006
+the disc from down into the hand	10172	no key	2695	19 of 423	0.01
+the disc from down into the hand	10172	C held	2747	423 of 423	0.01
+the machete from rides into the hand	11713	no key	2695	404 of 405	0.002
+the machete from rides into the hand	11713	C held	2747	364 of 405	0.002
+cut vines (gate.vines -> gate.socket)	11976	no key	2695	99 of 401	0.001
+cut vines (gate.vines -> gate.socket)	11976	C held	2747	56 of 401	0.001
+the disc from down into the hand	12923	no key	2695	23 of 423	0.01
+the disc from down into the hand	12923	C held	2747	423 of 423	0.01
+turn disc (gate.fitted -> gate.open)	13627	no key	2695	301 of 405	0.002
+turn disc (gate.fitted -> gate.open)	13627	C held	2747	50 of 405	0.002
+turn disc (gate.fitted -> gate.open)	13627	no key	2695	301 of 405	0.002
+turn disc (gate.fitted -> gate.open)	13627	C held	2747	50 of 405	0.002
+the machete from rides into the hand	14182	no key	2695	403 of 404	0.004
+the machete from rides into the hand	14182	C held	2747	359 of 404	0.004
+the lantern from rides into the hand	14248	no key	2695	405 of 405	0.003
+the lantern from rides into the hand	14248	C held	2747	402 of 405	0.003
+pull ring 1 (flooded.under -> flooded.under1)	25517	no key	2695	29 of 440	0.001
+pull ring 1 (flooded.under -> flooded.under1)	25517	C held	2747	440 of 440	0.001
+pull ring 2 (flooded.catch1 -> flooded.catch2)	26558	no key	2695	408 of 442	0.008
+pull ring 2 (flooded.catch1 -> flooded.catch2)	26558	C held	2747	229 of 442	0.008
+pull ring 3 (flooded.catch2 -> flooded.catch3)	26931	no key	2695	442 of 442	0.008
+pull ring 3 (flooded.catch2 -> flooded.catch3)	26931	C held	2747	0 of 442	0.049
+pull ring 4 (flooded.catch3 -> flooded.open)	27438	no key	2695	439 of 442	0.009
+pull ring 4 (flooded.catch3 -> flooded.open)	27438	C held	2747	0 of 442	0.043
+read journal (sideroom.cell -> sideroom.read)	28980	no key	2695	0 of 440	0.09
+read journal (sideroom.cell -> sideroom.read)	28980	C held	2747	440 of 440	0.004
+read journal (sideroom.cell -> sideroom.read)	28980	no key	2695	0 of 418	0.131
+read journal (sideroom.cell -> sideroom.read)	28980	C held	2747	418 of 418	0.005
+the lantern from rides into the hand	32702	no key	2695	405 of 405	0.005
+the lantern from rides into the hand	32702	C held	2747	400 of 405	0.005
+take idol (heart.freed -> escape.altar)	34272	no key	2695	332 of 410	0.01
+take idol (heart.freed -> escape.altar)	34272	C held	2747	42 of 410	0.01
+the idol from found into the hand	34272	no key	2695	306 of 412	0.01
+the idol from found into the hand	34272	C held	2747	59 of 412	0.01

@@ -1,0 +1,142 @@
+tick	tableAt	what	from	to	gripMain	gripOther
+1	landing.boat	table.at		landing.boat	false	false
+1	landing.boat	table.machete		found	false	false
+1	landing.boat	table.lantern		found	false	false
+1	landing.boat	table.disc		found	false	false
+1	landing.boat	table.idol		found	false	false
+1	landing.boat	hand.main			false	false
+1	landing.boat	hand.other			false	false
+1	landing.boat	slot.machete		found	false	false
+1	landing.boat	slot.lantern		found	false	false
+1	landing.boat	slot.disc		found	false	false
+1	landing.boat	slot.idol		found	false	false
+1214	landing.dock	table.at	landing.boat	landing.dock	false	false
+1766	landing.dock	table.machete	found	hand	true	false
+1766	landing.dock	hand.main		machete	true	false
+1766	landing.dock	slot.machete	found	hand	true	false
+2017	landing.dock	table.lantern	found	hand	true	true
+2017	landing.dock	hand.other		lantern	true	true
+2017	landing.dock	slot.lantern	found	hand	true	true
+2499	landing.run	table.at	landing.dock	landing.run	true	true
+2913	boardwalk.curtain	table.at	landing.run	boardwalk.curtain	true	true
+3670	boardwalk.cut	table.at	boardwalk.curtain	boardwalk.cut	true	true
+4554	boardwalk.end	table.at	boardwalk.cut	boardwalk.end	true	true
+5365	crossing.climb	table.at	boardwalk.end	crossing.climb	true	true
+5746	crossing.water	table.at	crossing.climb	crossing.water	true	true
+7434	crossing.shallows	table.at	crossing.water	crossing.shallows	true	true
+7506	crossing.shallows	table.machete	hand	rides	false	true
+7506	crossing.shallows	hand.main	machete		false	true
+7506	crossing.shallows	slot.machete	hand	rides	false	true
+7578	crossing.shallows	table.lantern	hand	rides	false	false
+7578	crossing.shallows	hand.other	lantern		false	false
+7578	crossing.shallows	slot.lantern	hand	rides	false	false
+8410	crossing.shallows	table.disc	found	hand	true	true
+8410	crossing.shallows	hand.main		disc	true	true
+8410	crossing.shallows	hand.other		disc	true	true
+8410	crossing.shallows	slot.disc	found	hand	true	true
+8605	causeway.flight	table.at	crossing.shallows	causeway.flight	true	true
+8937	causeway.vines	table.at	causeway.flight	causeway.vines	true	true
+9312	causeway.vines	table.disc	hand	down	false	true
+9312	causeway.vines	hand.main	disc		false	true
+9312	causeway.vines	hand.other	disc		false	true
+9312	causeway.vines	slot.disc	hand	down	false	true
+9409	causeway.vines	table.machete	rides	hand	true	false
+9409	causeway.vines	hand.main		machete	true	false
+9409	causeway.vines	slot.machete	rides	hand	true	false
+9655	causeway.open	table.at	causeway.vines	causeway.open	true	false
+9751	causeway.open	table.machete	hand	rides	false	false
+9751	causeway.open	hand.main	machete		false	false
+9751	causeway.open	slot.machete	hand	rides	false	false
+10172	causeway.open	table.disc	down	hand	true	true
+10172	causeway.open	hand.main		disc	true	true
+10172	causeway.open	hand.other		disc	true	true
+10172	causeway.open	slot.disc	down	hand	true	true
+11217	gate.vines	table.at	causeway.open	gate.vines	true	true
+11593	gate.vines	table.disc	hand	down	false	true
+11593	gate.vines	hand.main	disc		false	true
+11593	gate.vines	hand.other	disc		false	true
+11593	gate.vines	slot.disc	hand	down	false	true
+11713	gate.vines	table.machete	rides	hand	true	false
+11713	gate.vines	hand.main		machete	true	false
+11713	gate.vines	slot.machete	rides	hand	true	false
+11976	gate.socket	table.at	gate.vines	gate.socket	true	false
+12073	gate.socket	table.machete	hand	rides	false	false
+12073	gate.socket	hand.main	machete		false	false
+12073	gate.socket	slot.machete	hand	rides	false	false
+12923	gate.socket	table.disc	down	hand	true	true
+12923	gate.socket	hand.main		disc	true	true
+12923	gate.socket	hand.other		disc	true	true
+12923	gate.socket	slot.disc	down	hand	true	true
+13257	gate.fitted	table.at	gate.socket	gate.fitted	false	false
+13257	gate.fitted	table.disc	hand	done	false	false
+13257	gate.fitted	hand.main	disc		false	false
+13257	gate.fitted	hand.other	disc		false	false
+13257	gate.fitted	slot.disc	hand	done	false	false
+13627	gate.open	table.at	gate.fitted	gate.open	true	true
+14095	logrun.sill	table.at	gate.open	logrun.sill	false	false
+14182	logrun.sill	table.machete	rides	hand	true	false
+14182	logrun.sill	hand.main		machete	true	false
+14182	logrun.sill	slot.machete	rides	hand	true	false
+14248	logrun.sill	table.lantern	rides	hand	true	true
+14248	logrun.sill	hand.other		lantern	true	true
+14248	logrun.sill	slot.lantern	rides	hand	true	true
+14431	logrun.cut1	table.at	logrun.sill	logrun.cut1	true	true
+15170	logrun.logs1	table.at	logrun.cut1	logrun.logs1	true	true
+15506	logrun.past	table.at	logrun.logs1	logrun.past	true	true
+16018	roots.curtains	table.at	logrun.past	roots.curtains	true	true
+16411	roots.murals	table.at	roots.curtains	roots.murals	true	true
+19664	roots.thin	table.at	roots.murals	roots.thin	true	true
+20009	roots.webs	table.at	roots.thin	roots.webs	true	true
+21291	roots.cutWebs	table.at	roots.webs	roots.cutWebs	true	true
+21862	roots.rears	table.at	roots.cutWebs	roots.rears	true	true
+22283	roots.opening	table.at	roots.rears	roots.opening	true	true
+22557	roots.rears	table.at	roots.opening	roots.rears	true	true
+22737	roots.opening	table.at	roots.rears	roots.opening	true	true
+22888	roots.rears	table.at	roots.opening	roots.rears	true	true
+23067	roots.opening	table.at	roots.rears	roots.opening	true	true
+23218	roots.rears	table.at	roots.opening	roots.rears	true	true
+23396	roots.opening	table.at	roots.rears	roots.opening	true	true
+23546	roots.fallen	table.at	roots.opening	roots.fallen	true	true
+24175	roots.far	table.at	roots.fallen	roots.far	true	true
+24766	flooded.foot	table.at	roots.far	flooded.foot	true	true
+24852	flooded.foot	table.lantern	hand	rides	true	false
+24852	flooded.foot	hand.other	lantern		true	false
+24852	flooded.foot	slot.lantern	hand	rides	true	false
+25053	flooded.under	table.at	flooded.foot	flooded.under	true	false
+25517	flooded.under1	table.at	flooded.under	flooded.under1	true	true
+25711	flooded.catch1	table.at	flooded.under1	flooded.catch1	true	false
+26558	flooded.catch2	table.at	flooded.catch1	flooded.catch2	true	true
+26931	flooded.catch3	table.at	flooded.catch2	flooded.catch3	true	true
+27438	flooded.open	table.at	flooded.catch3	flooded.open	true	true
+28275	sideroom.cell	table.at	flooded.open	sideroom.cell	true	false
+28980	sideroom.read	table.at	sideroom.cell	sideroom.read	true	true
+31192	flooded.open	table.at	sideroom.read	flooded.open	true	false
+31606	heart.chamber	table.at	flooded.open	heart.chamber	true	false
+32547	heart.altar	table.at	heart.chamber	heart.altar	true	false
+32586	heart.freed	table.at	heart.altar	heart.freed	true	false
+32702	heart.freed	table.lantern	rides	hand	true	true
+32702	heart.freed	hand.other		lantern	true	true
+32702	heart.freed	slot.lantern	rides	hand	true	true
+34016	heart.freed	table.lantern	hand	rides	true	false
+34016	heart.freed	hand.other	lantern		true	false
+34016	heart.freed	slot.lantern	hand	rides	true	false
+34102	heart.freed	table.machete	hand	rides	false	false
+34102	heart.freed	hand.main	machete		false	false
+34102	heart.freed	slot.machete	hand	rides	false	false
+34272	escape.altar	table.at	heart.freed	escape.altar	true	false
+34272	escape.altar	table.idol	found	hand	true	false
+34272	escape.altar	hand.main		idol	true	false
+34272	escape.altar	slot.idol	found	hand	true	false
+34541	escape.heart	table.at	escape.altar	escape.heart	true	false
+35068	escape.farDoor	table.at	escape.heart	escape.farDoor	true	false
+35069	escape.flooded	table.at	escape.farDoor	escape.flooded	true	false
+36064	escape.stairTop	table.at	escape.flooded	escape.stairTop	true	false
+36080	escape.roots	table.at	escape.stairTop	escape.roots	true	false
+37255	escape.hallDoor	table.at	escape.roots	escape.hallDoor	true	false
+37256	escape.logrun	table.at	escape.hallDoor	escape.logrun	true	false
+38666	escape.forecourt	table.at	escape.logrun	escape.forecourt	true	false
+38820	escape.flight	table.at	escape.forecourt	escape.flight	true	false
+39913	escape.boat	table.at	escape.flight	escape.boat	true	false
+40494	escape.away	table.at	escape.boat	escape.away	true	false
+# ticks 41152; tools of the table: [{"id":"machete","name":"machete","mustCarry":true,"ridesAt":"the sheath on the hip","returnsTo":"the sheath on the hip","hands":1,"returnPlace":"rides","foundIn":"landing.dock","foundArea":"1"},{"id":"lantern","name":"lantern","mustCarry":true,"ridesAt":"the hook on the belt, where it keeps lighting","returnsTo":"the hook on the belt","hands":1,"returnPlace":"rides","foundIn":"landing.dock","foundArea":"1"},{"id":"disc","name":"stone disc","mustCarry":false,"ridesAt":null,"returnsTo":"on the ground in front of the walker, within reach","hands":2,"returnPlace":"down","foundIn":"crossing.shallows","foundArea":"2a"},{"id":"idol","name":"jade idol","mustCarry":false,"ridesAt":null,"returnsTo":"the walker's hand: the hand that held it, or the other if that one is full","hands":1,"returnPlace":"hand","foundIn":"heart.freed","foundArea":"8"}]
+# states: [{"id":"landing.boat"},{"id":"landing.dock"},{"id":"landing.run"},{"id":"boardwalk.curtain"},{"id":"boardwalk.cut"},{"id":"boardwalk.end"},{"id":"crossing.climb"},{"id":"crossing.water"},{"id":"crossing.shallows"},{"id":"causeway.flight"},{"id":"causeway.vines"},{"id":"causeway.open"},{"id":"gate.vines"},{"id":"gate.socket"},{"id":"gate.fitted"},{"id":"gate.backCauseway"},{"id":"gate.backFlight"},{"id":"gate.backShallows"},{"id":"gate.open"},{"id":"logrun.sill"},{"id":"logrun.cut1"},{"id":"logrun.cut2"},{"id":"logrun.cut3"},{"id":"logrun.logs"},{"id":"logrun.logs1"},{"id":"logrun.logs2"},{"id":"logrun.past"},{"id":"roots.curtains"},{"id":"roots.murals"},{"id":"roots.thin"},{"id":"roots.webs"},{"id":"roots.cutWebs"},{"id":"roots.rears"},{"id":"roots.opening"},{"id":"roots.fallen"},{"id":"roots.far"},{"id":"roots.backInLogRun"},{"id":"flooded.foot"},{"id":"flooded.under"},{"id":"flooded.under1"},{"id":"flooded.catch1"},{"id":"flooded.catch2"},{"id":"flooded.catch3"},{"id":"flooded.open"},{"id":"sideroom.cellFoot"},{"id":"sideroom.readFoot"},{"id":"sideroom.cellCatch1"},{"id":"sideroom.readCatch1"},{"id":"sideroom.cellCatch2"},{"id":"sideroom.readCatch2"},{"id":"sideroom.cellCatch3"},{"id":"sideroom.readCatch3"},{"id":"sideroom.cell"},{"id":"sideroom.read"},{"id":"heart.chamber"},{"id":"heart.altar"},{"id":"heart.freed"},{"id":"escape.altar","noReach":true},{"id":"escape.heart","noReach":true},{"id":"escape.farDoor","noReach":true},{"id":"escape.behindFarDoor","noReach":true},{"id":"escape.flooded","noReach":true},{"id":"escape.stairTop","noReach":true},{"id":"escape.behindStairTop","noReach":true},{"id":"escape.roots","noReach":true},{"id":"escape.hallDoor","noReach":true},{"id":"escape.behindHallDoor","noReach":true},{"id":"escape.logrun","noReach":true},{"id":"escape.forecourt"},{"id":"escape.flight"},{"id":"escape.boat","noReach":true},{"id":"escape.away"}]

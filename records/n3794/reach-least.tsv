@@ -1,0 +1,47 @@
+what	tick	at	headOverFloorM	leastHeadToHandM	handOverFloorMThere	pointsTried	pointsIn
+the machete from found into the hand	1766	landing.dock	1.65	0.282	1.53	226981	2826
+the machete from found into the hand	1766	landing.dock	0.6	0.611	1.09	226981	2826
+the lantern from found into the hand	2017	landing.dock	1.65	0.632	1.132	226981	2828
+the lantern from found into the hand	2017	landing.dock	0.6	0.269	0.692	226981	2828
+cut curtain (boardwalk.curtain -> boardwalk.cut)	3670	boardwalk.cut	1.65	0.403	1.668	226981	113216
+cut curtain (boardwalk.curtain -> boardwalk.cut)	3670	boardwalk.cut	0.6	0.403	0.588	226981	113216
+the disc from found into the hand	8410	crossing.shallows	1.65	0.593	1.14	226981	10875
+the disc from found into the hand	8410	crossing.shallows	0.6	0.03	0.58	226981	10875
+the machete from rides into the hand	9409	causeway.vines	1.65	0.322	1.337	226981	2838
+the machete from rides into the hand	9409	causeway.vines	0.6	0.123	0.697	226981	2838
+cut vines (causeway.vines -> causeway.open)	9655	causeway.open	1.65	0.426	1.634	226981	115351
+cut vines (causeway.vines -> causeway.open)	9655	causeway.open	0.6	0.426	0.594	226981	115351
+the disc from down into the hand	10172	causeway.open	1.65	1.158	0.57	226981	6343
+the disc from down into the hand	10172	causeway.open	0.6	0.26	0.41	226981	6343
+the machete from rides into the hand	11713	gate.vines	1.65	0.322	1.338	226981	2829
+the machete from rides into the hand	11713	gate.vines	0.6	0.127	0.698	226981	2829
+cut vines (gate.vines -> gate.socket)	11976	gate.socket	1.65	0.428	1.639	226981	81313
+cut vines (gate.vines -> gate.socket)	11976	gate.socket	0.6	0.427	0.599	226981	81313
+the disc from down into the hand	12923	gate.socket	1.65	1.148	0.57	226981	6336
+the disc from down into the hand	12923	gate.socket	0.6	0.241	0.45	226981	6336
+turn disc (gate.fitted -> gate.open)	13627	gate.open	1.65	0.181	1.658	226981	18225
+turn disc (gate.fitted -> gate.open)	13627	gate.open	0.6	0.384	0.938	226981	18225
+turn disc (gate.fitted -> gate.open)	13627	gate.open	1.65	0.181	1.642	226981	18225
+turn disc (gate.fitted -> gate.open)	13627	gate.open	0.6	0.369	0.922	226981	18225
+the machete from rides into the hand	14182	logrun.sill	1.65	0.317	1.344	226981	2826
+the machete from rides into the hand	14182	logrun.sill	0.6	0.133	0.704	226981	2826
+the lantern from rides into the hand	14248	logrun.sill	1.65	0.415	1.243	226981	2830
+the lantern from rides into the hand	14248	logrun.sill	0.6	0.045	0.643	226981	2830
+pull ring 1 (flooded.under -> flooded.under1)	25517	flooded.under1	1.65	1.168	0.541	226981	2640
+pull ring 1 (flooded.under -> flooded.under1)	25517	flooded.under1	0.6	0.371	0.541	226981	2640
+pull ring 2 (flooded.catch1 -> flooded.catch2)	26558	flooded.catch2	1.65	0.64	1.188	226981	2651
+pull ring 2 (flooded.catch1 -> flooded.catch2)	26558	flooded.catch2	0.6	0.481	0.788	226981	2651
+pull ring 3 (flooded.catch2 -> flooded.catch3)	26931	flooded.catch3	1.65	0.453	1.592	226981	2651
+pull ring 3 (flooded.catch2 -> flooded.catch3)	26931	flooded.catch3	0.6	0.743	1.192	226981	2651
+pull ring 4 (flooded.catch3 -> flooded.open)	27438	flooded.open	1.65	0.451	1.591	226981	2651
+pull ring 4 (flooded.catch3 -> flooded.open)	27438	flooded.open	0.6	0.741	1.191	226981	2651
+read journal (sideroom.cell -> sideroom.read)	28980	sideroom.read	1.65	1.266	0.396	226981	3960
+read journal (sideroom.cell -> sideroom.read)	28980	sideroom.read	0.6	0.267	0.396	226981	3960
+read journal (sideroom.cell -> sideroom.read)	28980	sideroom.read	1.65	1.295	0.365	226981	4180
+read journal (sideroom.cell -> sideroom.read)	28980	sideroom.read	0.6	0.286	0.365	226981	4180
+the lantern from rides into the hand	32702	heart.freed	1.65	0.413	1.245	226981	2829
+the lantern from rides into the hand	32702	heart.freed	0.6	0.045	0.645	226981	2829
+take idol (heart.freed -> escape.altar)	34272	escape.altar	1.65	0.583	1.57	226981	4913
+take idol (heart.freed -> escape.altar)	34272	escape.altar	0.6	0.665	0.93	226981	4913
+the idol from found into the hand	34272	escape.altar	1.65	0.499	1.45	226981	8221
+the idol from found into the hand	34272	escape.altar	0.6	0.62	0.97	226981	8221

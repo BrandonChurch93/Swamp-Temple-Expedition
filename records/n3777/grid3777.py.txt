@@ -1,0 +1,16 @@
+import csv,collections
+R=list(csv.DictReader(open('/home/user/workspace/Swamp-Temple-Expedition/out/work/hands/lift/records/lift-grid.tsv'),delimiter='\t'))
+R=[r for r in R if r.get('kind')=='liftM' and r.get('value') not in (None,'')]
+C=['behindB2at0','behindB2at0p5','behindB2at1','behindB2at2']
+g=collections.OrderedDict()
+for r in R:
+    k=(float(r['value']),r['thing']); a=g.setdefault(k,[0,0,0])
+    for c in C:
+        a[0]+=1
+        if int(r[c])>0: a[1]+=1; a[2]=max(a[2],int(r[c]))
+vals=sorted({k[0] for k in g}); things=sorted({k[1] for k in g})
+out=['| lift, m | '+' | '.join('the '+t for t in things)+' | most points of one disc row behind the thing |','|---|'+'---|'*(len(things)+1)]
+for v in vals:
+    out.append('| %g | '%v+' | '.join('%d of %d'%(g[(v,t)][1],g[(v,t)][0]) for t in things)+' | %d |'%g[(v,'disc')][2])
+open('/tmp/next/grid3777.md','w').write('\n'.join(out)+'\n')
+print(len(R),len(vals),things)

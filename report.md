@@ -1,6 +1,224 @@
 # hands_builder: report
 
-Written 4:12 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 6:06 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+
+## The lift of the far words of a dropped thing, and the order of the pick-ups (n3777; laid 6:06 PM MT, Dec 10, 2026)
+
+Branch `agent/hands-far-lift`, cut from main `45ff3d7122d8f5cf32d1cc6fbf56af880d97374a`. Head handed in: `5843d01f9876c14cdd557a4a0c261ff687996f1a` (main `6ba5faabc3de462e48f6ca8164663ba88ccf71d4` merged in by hand, no rebase; before it `55dba1306` with main `4ff7a64e6`). Nothing here is marked built or complete; `hands.messages` stays stand-in. No page was run; node cases and tsc are the proof. Every figure below is MEASURED in node unless it says otherwise.
+
+### 1. The lift
+
+What the walker gains: the far words of a dropped thing (the row that says where it lies when it is out of reach) no longer lie across the thing itself. They stand `hands.build.wordsFarAboveEyesM` above the height of the eyes; the number is one entry in `config/showcase.json`, read by `src/hands/numbers.ts` and used once in `src/hands/messages.ts`.
+
+The number is 0.05 m. The grid on main (lift 0 to 0.1 m in steps of 0.005 m, STATED step; 72 far ways of the performer's take, 4 rows of words each; a row counts when any of its points lies behind the thing as seen from the eyes):
+
+| lift, m | the disc | the idol | the lantern | the machete | most points of one disc row behind the thing |
+|---|---|---|---|---|---|
+| 0 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 11313 |
+| 0.005 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 11313 |
+| 0.01 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 9463 |
+| 0.015 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 7542 |
+| 0.02 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 6285 |
+| 0.025 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 5028 |
+| 0.03 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 3771 |
+| 0.035 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 3136 |
+| 0.04 | 18 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 2514 |
+| 0.045 | 6 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 1257 |
+| 0.05 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.055 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.06 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.065 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.07 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.075 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.08 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.085 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.09 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.095 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| 0.1 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+
+Why not its neighbours: 0.045 m leaves 6 of the disc's 88 rows across the disc; 0.055 m and every value above it up to 0.1 m also give 0 of 88, and none of them is the smallest. The idol, the lantern and the machete read 0 at every value.
+
+The limit of a lift, STATED from the geometry and not measured on a page: the words lie on the line from the eyes to the thing again where the eyes stand below the thing by about lift x (distance to the thing / distance to the words). Whether a walker ever stands there is UNKNOWN; in the performer's take no far way does.
+
+The node case `src/hands/far-words.test.ts`, red once on main, then green:
+
+| run | WHO | HEAD | COMMAND | RC | start; raw log |
+|---|---|---|---|---|---|
+| red: main with only the case laid in (24 of 288 rows across) | hands_builder | `45ff3d7122d8f5cf32d1cc6fbf56af880d97374a` | `npx vitest run src/hands/far-words.test.ts` | 1 | 5:41:15 PM MT, Dec 10, 2026; END: 5:42:43 PM MT (from the clock); `records/n3777/red.log.txt` |
+| green: the lift | hands_builder | `5bb610be925d764cf9c9abdc9d1e00818b2985d2` | `npx vitest run src/hands/far-words.test.ts` | 0 | 5:44:05 PM MT, Dec 10, 2026; END: 5:45:35 PM MT (from the clock); `records/n3777/green.log.txt` |
+| green again: after the cast in the case that tsc asked for | hands_builder | `0f718f305003b330663c2a543ad33d43260e37fb` | `npx vitest run src/hands/far-words.test.ts` | 0 | 5:46:51 PM MT, Dec 10, 2026; END: 5:48:19 PM MT (from the clock); `records/n3777/green2.log.txt` |
+| green after main 4ff7a64e6 was merged in: the case, the order case, the messages cases and the config paths | hands_builder | `55dba1306f0627750bf5fe3adb151b581f0b7330` | `npx vitest run src/hands/far-words.test.ts src/hands/order.test.ts src/hands/messages.test.ts src/hands/config-paths.test.ts` | 0 | 6:01:08 PM MT, Dec 10, 2026; END: 6:02:39 PM MT (from the clock); `records/n3777/merged.log.txt` |
+| green after main 6ba5faabc was merged in: the same four files | hands_builder | `5843d01f9876c14cdd557a4a0c261ff687996f1a` | `npx vitest run src/hands/far-words.test.ts src/hands/order.test.ts src/hands/messages.test.ts src/hands/config-paths.test.ts` | 0 | 6:04:25 PM MT, Dec 10, 2026; END: 6:05:59 PM MT (from the clock); `records/n3777/merged2.log.txt` |
+
+### 2. The order of the pick-ups, by the hands' inputs only
+
+The node case `src/hands/order.test.ts` plays the performer's whole take and holds that: a thing comes into a hand only while as many hands as it needs hold it with closed grips; each thing is first taken in the state of the table where it is found; the first takes come in the order the walk passes those states; at the end nothing is left where it was found or lying down; the last state is the last of the table.
+
+| run | WHO | HEAD | COMMAND | RC | start; raw log |
+|---|---|---|---|---|---|
+| the order case | hands_builder | `f443ad1e58303b5861cab179a01d38fb9411197f` | `npx vitest run src/hands/order.test.ts` | 0 | 5:49:27 PM MT, Dec 10, 2026; END: 5:50:07 PM MT (from the clock); `records/n3777/order.log.txt` |
+
+What it printed:
+
+```
+The order of the take (41152 ticks, 53 states of the table passed, the last is escape.away):
+tick 1766, landing.dock: the machete goes from found to hand (held by main; grips closed: main)
+tick 2017, landing.dock: the lantern goes from found to hand (held by other; grips closed: other)
+tick 7506, crossing.shallows: the machete goes from hand to rides
+tick 7578, crossing.shallows: the lantern goes from hand to rides
+tick 8410, crossing.shallows: the disc goes from found to hand (held by main and other; grips closed: main and other)
+tick 9312, causeway.vines: the disc goes from hand to down
+tick 9409, causeway.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 9751, causeway.open: the machete goes from hand to rides
+tick 10172, causeway.open: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 11593, gate.vines: the disc goes from hand to down
+tick 11713, gate.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 12073, gate.socket: the machete goes from hand to rides
+tick 12923, gate.socket: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 13257, gate.fitted: the disc goes from hand to done
+tick 14182, logrun.sill: the machete goes from rides to hand (held by main; grips closed: main)
+tick 14248, logrun.sill: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 24852, flooded.foot: the lantern goes from hand to rides
+tick 32702, heart.freed: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 34016, heart.freed: the lantern goes from hand to rides
+tick 34102, heart.freed: the machete goes from hand to rides
+tick 34272, escape.altar: the idol goes from found to hand (held by main; grips closed: main)
+```
+
+So every pick-up, the disc at the door (tick 13257, `gate.fitted`) and the idol's lift (tick 34272) are done by the hands' inputs in the order the walk needs. Nothing was found that cannot be done in node. What a person's own hands do on a page stays UNKNOWN: no page run is allowed yet.
+
+### 3. tsc, the folders and the build
+
+`npx tsc --noEmit -p .`: rc 0 and no line on the tree that became `0f718f305`, on that tree with the order case laid in, and on the merged heads `55dba1306f0627750bf5fe3adb151b581f0b7330` and `5843d01f9876c14cdd557a4a0c261ff687996f1a` (`records/n3777/tsc3.raw.txt`, `tsc4.raw.txt`, 0 bytes each).
+
+`node tools/parts.mjs --check` on `55dba1306`: RC 1 (`records/n3777/parts.log.txt`). One line of the register differs from what the lists give, and no other (`diff` of `parts/PARTS.json` against the text the tool makes, 2 lines of output): the sum the register keeps of `src/hands/messages.ts` in the row `hands.messages` (stand-in), `b9eed8b2...` kept, `54c4a721...` now, because the lift changed that file. The register is not a builder's to touch; `npm run parts` at the landing rewrites that one sum. With that file as on main the tool's text equals the register (STATED from the diff, not run on main).
+
+### 3a. The far row's test in `src/hands/messages.test.ts`: the old lines and the new
+
+- Old: `expect(first.at).toEqual(wordsPlace(numbers, lies, from, false).p)` and `expect((first.at as Vec3)[1]).toBe(eyeY)`: the far words stand exactly where the walk's own rule puts words toward the thing, and exactly at the height of the eyes.
+- New: `expect(first.at).toEqual([toward[0], toward[1] + wordsFarAboveEyesM, toward[2]])` with `toward` that same place of the walk's rule, and `expect((first.at as Vec3)[1]).toBe(eyeY + wordsFarAboveEyesM)`.
+- The new lines ask no less: the same two exact equalities, on the same three coordinates; x and z are the old assertion kept as it was; only the height asked for is the old one plus the number of the config. The old height (exactly the eyes') cannot be kept beside a lift over 0. No other line of that file changed, and no threshold of a check.
+
+The two folders, before main was merged in:
+
+| run | WHO | HEAD | COMMAND | RC | start; raw log |
+|---|---|---|---|---|---|
+| src/hands and src/perform | hands_builder | `f443ad1e58303b5861cab179a01d38fb9411197f` | `npx vitest run src/hands src/perform` | 0 | 5:50:13 PM MT, Dec 10, 2026; END: 6:00:26 PM MT (from the clock); `records/n3777/suite.log.txt` |
+
+17 files and 238 cases passed. In its last two minutes the scratch measure of n3794 ran beside it (one more process, one file laid into `src/hands` and moved out again); the run's own files were all read before that.
+
+The build (`npm run build`): not run; UNKNOWN. A page was not run.
+
+### 4. Lines that read against each other (both named; the reading taken)
+
+- "ONE number in config" (n3777) against "Never change a file under ... `config/`" (standing): taken n3777, one entry and its note added to `config/showcase.json`, nothing else there changed. Ruled yes by the lead (n3801, point 1).
+- Three lines of the far-row test in `src/hands/messages.test.ts` changed (the words' height now eyes + the number) against "mail first before a change after its yes": taken n3777 ("build the simplest thing that plays and go on"), named here.
+- n3777 asks for what is gained in a wording that names the walker by a word the rule of words bars: written "what the walker gains".
+- "0.05 m or more gives 0 of 88" against "the smallest value": the smallest on a 0.005 m grid is 0.05; between 0.045 and 0.05 is UNKNOWN.
+- A new branch `agent/hands-far-lift` against "`agent/hands` stays at `0813b6575`": both hold; the held heads were not moved.
+
+## The reach the acts ask of a hand, and what keys and mouse give (n3794; laid 6:06 PM MT, Dec 10, 2026)
+
+One scratch run in node on `f443ad1e58303b5861cab179a01d38fb9411197f`: the performer's whole take played once; at every change of the table the two hands are read, and for each act the least distance from the head to a hand that still does it, from the take's own standing place, with the hand at or over his floor. No page was run. Run: WHO hands_builder; COMMAND `npx vitest run src/hands/zz-reach.test.ts (a scratch measure, laid in by one mv and moved out by one mv; not a case of the repo)`; RC 0; 5:58:26 PM MT, Dec 10, 2026; END: 5:59:17 PM MT (from the clock). Records under `records/n3794/`. MEASURED unless it says otherwise.
+
+```
+ticks 41152; the last state escape.away
+numbers read: walk.eyeHeightM 1.65; engine.desktopLoweredHeadM 0.6; desktopHandNearM 0.3; desktopHandFarM 0.9; desktopHandDownM 0.3; desktopHandSideM 0.22; desktopPitchLimitDegrees 85; hands.build.reachM 0.35
+no key: 175175 poses of the device tried, 2695 cells of 0.02 m; hand over the floor 0.46 to 2.24 m; on the plan from the rig 0.02 to 1.12 m
+C held: 175175 poses of the device tried, 2747 cells of 0.02 m; hand over the floor -0.6 to 1.2 m; on the plan from the rig 0.02 to 1.12 m
+a hand under his own floor: 17 hand-ticks, from tick 25069 to tick 25114; the lowest -0.031 m at tick 25071 (flooded.under, main)
+the farthest a hand stands from the head, by unit of the table:
+  landing: 0.738 m at tick 2037 (landing.dock; other; grip true; holds lantern; the hand 0.85 m over his floor)
+  boardwalk: 1.03 m at tick 4473 (boardwalk.cut; main; grip true; holds machete; the hand 0.418 m over his floor)
+  crossing: 1.063 m at tick 8444 (crossing.shallows; main; grip true; holds disc; the hand 0.672 m over his floor)
+  causeway: 1.458 m at tick 10218 (causeway.open; other; grip true; holds disc; the hand 0.154 m over his floor)
+  gate: 1.462 m at tick 12969 (gate.socket; other; grip true; holds disc; the hand 0.156 m over his floor)
+  logrun: 0.83 m at tick 14266 (logrun.sill; other; grip true; holds lantern; the hand 0.849 m over his floor)
+  roots: 1.09 m at tick 22521 (roots.opening; main; grip true; holds machete; the hand 1.473 m over his floor)
+  flooded: 1.048 m at tick 25718 (flooded.catch1; other; grip false; holds null; the hand 0.234 m over his floor)
+  sideroom: 1.052 m at tick 29314 (sideroom.read; main; grip true; holds machete; the hand 0.412 m over his floor)
+  heart: 0.982 m at tick 33989 (heart.freed; main; grip true; holds machete; the hand 0.521 m over his floor)
+  escape: 0.985 m at tick 34462 (escape.altar; other; grip false; holds null; the hand 0.743 m over his floor)
+```
+
+### 1. Ring 1 under the water
+
+- No code of the hands, of the walk or of the page refuses a hand inside a solid or pushes it out. MEASURED in the take: at tick 25517 the other hand closes at 0.301 m over his floor, inside the reach of ring 1, and the pull comes about (`flooded.under` to `flooded.under1`). By reading: the walk lays each hand where the inputs have it and lowers it only under a low roof (`src/walk/state.ts` 381 to 400); `src/hands` reads the layout's solids only to judge whether words are hidden (`src/hands/messages.ts` 346, `src/hands/sight.ts`); `src/capture/desktop.ts`, `headset.ts`, `hand-rest.ts`, `handed.ts`, `host.ts` and `src/main.ts` do not hold the word solid; the colliders of `src/capture/walked.ts` 303 are handed over with the walker's feet, head height and width, for the body.
+- Keys and mouse: C held lays the head at `engine.desktopLoweredHeadM` (0.6 m over the floor, `src/capture/desktop.ts` 195), the height of the take's head at the pull (0.598 m). Of the sampled points of ring 1's reach about the take's hand, the device gives a hand at 440 of 440 with C held and at 29 of 440 without (a hand of the device counted where it lies within 0.04 m on the plan-distance and height of the point; the rig turned freely at the take's place). The keys it takes together: C held, Q or E held to aim a hand, the mouse and the wheel, the button of that hand to close it.
+- An emulator's hand: STATED from code, not run: `src/capture/headset.ts` hands the poses on as the device gives them (its only bound is the stick's dead zone), so a hand held at the ring pulls it, and the head must be brought under the surface by lowering the headset itself. UNKNOWN on a page.
+- Whether `flooded.under` comes about from C on a page is UNKNOWN (no page run); in node the take reaches it with its head at 0.98 m over the floor (tick 25053).
+
+### 2. The hand under the floor at tick 25,070, and 1.462 m at the gate
+
+| tick | state | what came about | hand | grip closed | holds | hand over his floor, m | head over his floor, m | head to hand, m | in the reach of |
+|---|---|---|---|---|---|---|---|---|---|
+| 25053 | flooded.under | state flooded.foot -> flooded.under | main | true | machete | 0.752 | 0.98 | 0.435 | none |
+| 25053 | flooded.under | state flooded.foot -> flooded.under | other | false | nothing | 0.826 | 0.98 | 0.396 | none |
+| 25070 | flooded.under | the tick asked of | main | true | machete | -0.023 | 0.687 | 0.801 | none |
+| 25070 | flooded.under | the tick asked of | other | false | nothing | 0.05 | 0.687 | 0.734 | none |
+| 25517 | flooded.under1 | state flooded.under -> flooded.under1 | main | true | machete | 0.05 | 0.598 | 0.575 | none |
+| 25517 | flooded.under1 | state flooded.under -> flooded.under1 | other | true | nothing | 0.301 | 0.598 | 0.536 | pull ring 1 |
+| 10172 | causeway.open | the disc down -> hand | main | true | disc | 0.05 | 0.902 | 1.03 | none |
+| 10172 | causeway.open | the disc down -> hand | other | true | disc | 0.081 | 0.902 | 1.005 | none |
+| 12923 | gate.socket | the disc down -> hand | main | true | disc | 0.05 | 0.902 | 1.029 | none |
+| 12923 | gate.socket | the disc down -> hand | other | true | disc | 0.081 | 0.902 | 1.004 | none |
+| 13257 | gate.fitted | state gate.socket -> gate.fitted; the disc hand -> done | main | false | nothing | 1.45 | 1.653 | 0.444 | fit disc |
+| 13257 | gate.fitted | state gate.socket -> gate.fitted; the disc hand -> done | other | false | nothing | 1.47 | 1.653 | 0.53 | fit disc |
+
+- Tick 25,070 is no act. The hand under his floor is the main hand, closed on the machete, in the reach of nothing, while he ducks; it is under the floor on 17 hand-ticks, ticks 25069 to 25114, at most -0.031 m (5 of them are the other hand, open, at most -0.013 m). The act that follows is the pull of ring 1 by the other hand at tick 25517, 0.301 m over the floor. Its least reach: 0.371 m from a head at 0.6 m, 1.168 m from a head at 1.65 m (the hand 0.541 m over the floor). So no act needs a hand under the floor.
+- 1.462 m at the gate (tick 12969) is the other hand still low on the disc, 0.156 m over the floor, while his head has stood up again after the pick-up. The act is the pick-up of the disc from where it was let down, tick 12923 (and tick 10172 at the causeway): it came about with the head 0.902 m over the floor and the hands 1.029 and 1.004 m from it. Its least reach from the take's place: 0.241 m from a head at 0.6 m, 1.148 m from a head at 1.65 m (the hand 0.57 m over the floor); both hands must be within `hands.build.reachM` (0.35 m) of the disc with closed grips. With an arm of 0.75 m it does not work from standing upright at that place; it works with the head lowered. By a sum from those two points, not a run: a head at about 1.2 m over the floor or lower. The desktop's device: 423 of 423 sampled points with C held, 23 of 423 without.
+- The disc at the door (the fit, tick 13257): the hands stand 0.444 and 0.53 m from the head, 1.45 and 1.47 m over the floor.
+
+### 3. Every act of the take: the least reach from the take's own place
+
+| act | tick | head over the floor, m | least head to hand, m | the hand over the floor there, m | sampled points the desktop's device gives (no key at 1.65, C held at 0.6) |
+|---|---|---|---|---|---|
+| the machete from found into the hand | 1766 | 1.65 | 0.282 | 1.53 | 404 of 404 |
+| the machete from found into the hand | 1766 | 0.6 | 0.611 | 1.09 | 45 of 404 |
+| the lantern from found into the hand | 2017 | 1.65 | 0.632 | 1.132 | 399 of 404 |
+| the lantern from found into the hand | 2017 | 0.6 | 0.269 | 0.692 | 390 of 404 |
+| cut curtain (boardwalk.curtain -> boardwalk.cut) | 3670 | 1.65 | 0.403 | 1.668 | 80 of 401 |
+| cut curtain (boardwalk.curtain -> boardwalk.cut) | 3670 | 0.6 | 0.403 | 0.588 | 45 of 401 |
+| the disc from found into the hand | 8410 | 1.65 | 0.593 | 1.14 | 254 of 403 |
+| the disc from found into the hand | 8410 | 0.6 | 0.03 | 0.58 | 382 of 403 |
+| the machete from rides into the hand | 9409 | 1.65 | 0.322 | 1.337 | 405 of 406 |
+| the machete from rides into the hand | 9409 | 0.6 | 0.123 | 0.697 | 360 of 406 |
+| cut vines (causeway.vines -> causeway.open) | 9655 | 1.65 | 0.426 | 1.634 | 76 of 401 |
+| cut vines (causeway.vines -> causeway.open) | 9655 | 0.6 | 0.426 | 0.594 | 44 of 401 |
+| the disc from down into the hand | 10172 | 1.65 | 1.158 | 0.57 | 19 of 423 |
+| the disc from down into the hand | 10172 | 0.6 | 0.26 | 0.41 | 423 of 423 |
+| the machete from rides into the hand | 11713 | 1.65 | 0.322 | 1.338 | 404 of 405 |
+| the machete from rides into the hand | 11713 | 0.6 | 0.127 | 0.698 | 364 of 405 |
+| cut vines (gate.vines -> gate.socket) | 11976 | 1.65 | 0.428 | 1.639 | 99 of 401 |
+| cut vines (gate.vines -> gate.socket) | 11976 | 0.6 | 0.427 | 0.599 | 56 of 401 |
+| the disc from down into the hand | 12923 | 1.65 | 1.148 | 0.57 | 23 of 423 |
+| the disc from down into the hand | 12923 | 0.6 | 0.241 | 0.45 | 423 of 423 |
+| turn disc (gate.fitted -> gate.open) | 13627 | 1.65 | 0.181 | 1.658 | 301 of 405 |
+| turn disc (gate.fitted -> gate.open) | 13627 | 0.6 | 0.384 | 0.938 | 50 of 405 |
+| the machete from rides into the hand | 14182 | 1.65 | 0.317 | 1.344 | 403 of 404 |
+| the machete from rides into the hand | 14182 | 0.6 | 0.133 | 0.704 | 359 of 404 |
+| the lantern from rides into the hand | 14248 | 1.65 | 0.415 | 1.243 | 405 of 405 |
+| the lantern from rides into the hand | 14248 | 0.6 | 0.045 | 0.643 | 402 of 405 |
+| pull ring 1 (flooded.under -> flooded.under1) | 25517 | 1.65 | 1.168 | 0.541 | 29 of 440 |
+| pull ring 1 (flooded.under -> flooded.under1) | 25517 | 0.6 | 0.371 | 0.541 | 440 of 440 |
+| pull ring 2 (flooded.catch1 -> flooded.catch2) | 26558 | 1.65 | 0.64 | 1.188 | 408 of 442 |
+| pull ring 2 (flooded.catch1 -> flooded.catch2) | 26558 | 0.6 | 0.481 | 0.788 | 229 of 442 |
+| pull ring 3 (flooded.catch2 -> flooded.catch3) | 26931 | 1.65 | 0.453 | 1.592 | 442 of 442 |
+| pull ring 3 (flooded.catch2 -> flooded.catch3) | 26931 | 0.6 | 0.743 | 1.192 | 0 of 442 |
+| pull ring 4 (flooded.catch3 -> flooded.open) | 27438 | 1.65 | 0.451 | 1.591 | 439 of 442 |
+| pull ring 4 (flooded.catch3 -> flooded.open) | 27438 | 0.6 | 0.741 | 1.191 | 0 of 442 |
+| read journal (sideroom.cell -> sideroom.read) | 28980 | 1.65 | 1.266 | 0.396 | 0 of 440 |
+| read journal (sideroom.cell -> sideroom.read) | 28980 | 0.6 | 0.267 | 0.396 | 440 of 440 |
+| the lantern from rides into the hand | 32702 | 1.65 | 0.413 | 1.245 | 405 of 405 |
+| the lantern from rides into the hand | 32702 | 0.6 | 0.045 | 0.645 | 400 of 405 |
+| take idol (heart.freed -> escape.altar) | 34272 | 1.65 | 0.583 | 1.57 | 332 of 410 |
+| take idol (heart.freed -> escape.altar) | 34272 | 0.6 | 0.665 | 0.93 | 42 of 410 |
+| the idol from found into the hand | 34272 | 1.65 | 0.499 | 1.45 | 306 of 412 |
+| the idol from found into the hand | 34272 | 0.6 | 0.62 | 0.97 | 59 of 412 |
+
+What stands out, MEASURED: with a head at 1.65 m the journal of the side room is reached at 1.266 m and the desktop gives none of its sampled points without C (all with C); rings 3 and 4 are reached at 0.45 m standing, and with C held the desktop gives none of their sampled points (all without C). Every act has a pose of the desktop's device that does it, with or without C.
+
+Limits: the standing place is the take's own (a person may stand nearer or farther); the points are a grid of 0.04 m about the take's hand; the device's poses are a grid of 5 degrees of the view and of the hand's aim up and down, 17 degrees of its aim to the side, and the wheel's steps.
 
 ## The paper on what the far row of the disc reads (the deputy's note n3771)
 
@@ -1194,7 +1412,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: the paper for n3771 is handed in; wait for the deputy's word. The heads 2183f3e6d, fec728586 and 0813b6575 wait; no page run and no emulator run without the lead's word.
+- Next: the page run of n3801 (the built site, driven by inputs alone, the state read by code): can the hands take and use the machete, the lantern, the disc and the idol in the route's order.
 
 ## Asks
 

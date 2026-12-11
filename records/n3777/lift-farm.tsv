@@ -1,0 +1,3 @@
+where	thing	dropFarM	isLaid	tick	tableAt	eyes	thingAt	eyesOverThingM	planAwayM	wordsAt	pointsB2	behindB2at0	behindB2at0p5	behindB2at1	behindB2at2
+# values tried: 0 from undefined to undefined; ways walked: 136 (17 cases, 8 ways each, 20 s at most)
+# at messages.dropFarM as laid (4): of the 72 far ways the engine showed, 0 are reached here, and in 0 of them the tick, the place of the words and the counts equal the engine's

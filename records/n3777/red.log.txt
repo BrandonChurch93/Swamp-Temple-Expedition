@@ -1,0 +1,69 @@
+WHO: hands_builder
+HEAD: 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a (branch agent/hands-far-lift)
+COMMAND: npx vitest run src/hands/far-words.test.ts
+RC: 1
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 886M
+START: 5:41:15 PM MT, Dec 10, 2026; END: 5:42:43 PM MT (from the clock)
+TREE AT THE START (git status --short): ?? src/hands/far-words.test.ts 
+--- raw output (colour codes taken out; lines cut at 400 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  src/hands/far-words.test.ts (1 test | 1 failed) 85534ms
+   × the far words of a thing that was let go do not lie across the thing, from where he stands and from further back 85532ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/hands/far-words.test.ts > the far words of a thing that was let go do not lie across the thing, from where he stands and from further back
+AssertionError: rows across the thing: 24 of 288: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "causeway.main way 3 (disc, tick 501, causeway.flight), 0 m back: 11313 points of the thing behind its words",
++   "causeway.main way 3 (disc, tick 501, causeway.flight), 0.5 m back: 9563 points of the thing behind its words",
++   "causeway.main way 3 (disc, tick 501, causeway.flight), 1 m back: 8799 points of the thing behind its words",
++   "causeway.main way 3 (disc, tick 501, causeway.flight), 2 m back: 7619 points of the thing behind its words",
++   "causeway.main way 4 (disc, tick 476, causeway.flight), 0 m back: 11313 points of the thing behind its words",
++   "causeway.main way 4 (disc, tick 476, causeway.flight), 0.5 m back: 9539 points of the thing behind its words",
++   "causeway.main way 4 (disc, tick 476, causeway.flight), 1 m back: 8799 points of the thing behind its words",
++   "causeway.main way 4 (disc, tick 476, causeway.flight), 2 m back: 7581 points of the thing behind its words",
++   "causeway.main way 5 (disc, tick 475, causeway.flight), 0 m back: 11313 points of the thing behind its words",
++   "causeway.main way 5 (disc, tick 475, causeway.flight), 0.5 m back: 9523 points of the thing behind its words",
++   "causeway.main way 5 (disc, tick 475, causeway.flight), 1 m back: 8799 points of the thing behind its words",
++   "causeway.main way 5 (disc, tick 475, causeway.flight), 2 m back: 7567 points of the thing behind its words",
++   "causeway.other way 3 (disc, tick 475, causeway.flight), 0 m back: 11313 points of the thing behind its words",
++   "causeway.other way 3 (disc, tick 475, causeway.flight), 0.5 m back: 9523 points of the thing behind its words",
++   "causeway.other way 3 (disc, tick 475, causeway.flight), 1 m back: 8799 points of the thing behind its words",
++   "causeway.other way 3 (disc, tick 475, causeway.flight), 2 m back: 7567 points of the thing behind its words",
++   "causeway.other way 4 (disc, tick 476, causeway.flight), 0 m back: 11313 points of the thing behind its words",
++   "causeway.other way 4 (disc, tick 476, causeway.flight), 0.5 m back: 9539 points of the thing behind its words",
++   "causeway.other way 4 (disc, tick 476, causeway.flight), 1 m back: 8799 points of the thing behind its words",
++   "causeway.other way 4 (disc, tick 476, causeway.flight), 2 m back: 7581 points of the thing behind its words",
++   "causeway.other way 5 (disc, tick 498, causeway.flight), 0 m back: 11313 points of the thing behind its words",
++   "causeway.other way 5 (disc, tick 498, causeway.flight), 0.5 m back: 9505 points of the thing behind its words",
++   "causeway.other way 5 (disc, tick 498, causeway.flight), 1 m back: 8799 points of the thing behind its words",
++   "causeway.other way 5 (disc, tick 498, causeway.flight), 2 m back: 7555 points of the thing behind its words",
++ ]
+
+ ❯ src/hands/far-words.test.ts:198:72
+    196|   expect(Object.keys(shownBy).sort()).toEqual([...new Set(cases.map((c…
+    197|   expect(rows).toBeGreaterThan(0);
+    198|   expect(across, `rows across the thing: ${across.length} of ${rows}`)…
+       |                                                                        ^
+    199|   expect(lift).toBeGreaterThan(0);
+    200|   expect(low).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:41:16
+   Duration  87.21s (transform 911ms, setup 0ms, import 1.50s, tests 85.53s, environment 0ms)
+
+--- the tree after, 5:42:43 PM MT ---
+?? src/hands/far-words.test.ts
+45ff3d7122d8f5cf32d1cc6fbf56af880d97374a

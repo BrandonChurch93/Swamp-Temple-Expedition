@@ -1,0 +1,6 @@
+import { writeFileSync } from 'node:fs';
+import { readConfig } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/config.mjs';
+import { readParts } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/parts-run.mjs';
+const got = readParts(readConfig());
+writeFileSync('/home/user/workspace/Swamp-Temple-Expedition/out/work/hands/lift/parts-generated.json', got.text);
+console.log('same', got.same, 'faults', got.faults.length);

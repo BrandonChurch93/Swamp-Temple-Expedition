@@ -1,0 +1,32 @@
+WHO: hands_builder
+HEAD: f443ad1e58303b5861cab179a01d38fb9411197f (branch agent/hands-far-lift)
+COMMAND: npx vitest run src/hands/zz-reach.test.ts (a scratch measure, laid in by one mv and moved out by one mv; not a case of the repo)
+RC: 1
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 4 (the run of src/hands and src/perform, started 5:50 PM MT, was at its last file, src/perform/whole.test.ts); free disk: 876M
+START: 5:57:58 PM MT, Dec 10, 2026; END: 5:58:01 PM MT (from the clock)
+THE SCRATCH: sha256 f1b5e28fef43c411f132365cd98f67b6bce6557bc12d8f72df6cde282c16491a before it was laid in, f1b5e28fef43c411f132365cd98f67b6bce6557bc12d8f72df6cde282c16491a after it was moved out
+--- raw output (colour codes taken out; lines cut at 400 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  src/hands/zz-reach.test.ts (1 test | 1 failed) 705ms
+   × the reach of the acts 704ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/hands/zz-reach.test.ts > the reach of the acts
+RangeError: Maximum call stack size exceeded
+ ❯ src/hands/zz-reach.test.ts:52:124
+
+ ❯ src/hands/zz-reach.test.ts:52:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:57:58
+   Duration  2.80s (transform 1.23s, setup 0ms, import 1.89s, tests 705ms, environment 0ms)
+
+--- the tree after, 5:58:01 PM MT ---
+f443ad1e58303b5861cab179a01d38fb9411197f

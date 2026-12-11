@@ -1,0 +1,17 @@
+ticks 41152; the last state escape.away
+numbers read: walk.eyeHeightM 1.65; engine.desktopLoweredHeadM 0.6; desktopHandNearM 0.3; desktopHandFarM 0.9; desktopHandDownM 0.3; desktopHandSideM 0.22; desktopPitchLimitDegrees 85; hands.build.reachM 0.35
+no key: 175175 poses of the device tried, 2695 cells of 0.02 m; hand over the floor 0.46 to 2.24 m; on the plan from the rig 0.02 to 1.12 m
+C held: 175175 poses of the device tried, 2747 cells of 0.02 m; hand over the floor -0.6 to 1.2 m; on the plan from the rig 0.02 to 1.12 m
+a hand under his own floor: 17 hand-ticks, from tick 25069 to tick 25114; the lowest -0.031 m at tick 25071 (flooded.under, main)
+the farthest a hand stands from the head, by unit of the table:
+  landing: 0.738 m at tick 2037 (landing.dock; other; grip true; holds lantern; the hand 0.85 m over his floor)
+  boardwalk: 1.03 m at tick 4473 (boardwalk.cut; main; grip true; holds machete; the hand 0.418 m over his floor)
+  crossing: 1.063 m at tick 8444 (crossing.shallows; main; grip true; holds disc; the hand 0.672 m over his floor)
+  causeway: 1.458 m at tick 10218 (causeway.open; other; grip true; holds disc; the hand 0.154 m over his floor)
+  gate: 1.462 m at tick 12969 (gate.socket; other; grip true; holds disc; the hand 0.156 m over his floor)
+  logrun: 0.83 m at tick 14266 (logrun.sill; other; grip true; holds lantern; the hand 0.849 m over his floor)
+  roots: 1.09 m at tick 22521 (roots.opening; main; grip true; holds machete; the hand 1.473 m over his floor)
+  flooded: 1.048 m at tick 25718 (flooded.catch1; other; grip false; holds null; the hand 0.234 m over his floor)
+  sideroom: 1.052 m at tick 29314 (sideroom.read; main; grip true; holds machete; the hand 0.412 m over his floor)
+  heart: 0.982 m at tick 33989 (heart.freed; main; grip true; holds machete; the hand 0.521 m over his floor)
+  escape: 0.985 m at tick 34462 (escape.altar; other; grip false; holds null; the hand 0.743 m over his floor)

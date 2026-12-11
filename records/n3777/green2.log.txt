@@ -1,0 +1,21 @@
+WHO: hands_builder
+HEAD: 0f718f305003b330663c2a543ad33d43260e37fb (branch agent/hands-far-lift)
+COMMAND: npx vitest run src/hands/far-words.test.ts
+RC: 0
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 886M
+START: 5:46:51 PM MT, Dec 10, 2026; END: 5:48:19 PM MT (from the clock)
+TREE AT THE START (git status --short): 
+--- raw output (colour codes taken out; lines cut at 400 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/hands/far-words.test.ts (1 test) 85595ms
+   ✓ the far words of a thing that was let go do not lie across the thing, from where he stands and from further back  85593ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:46:52
+   Duration  87.28s (transform 915ms, setup 0ms, import 1.49s, tests 85.60s, environment 0ms)
+
+--- the tree after, 5:48:19 PM MT ---
+0f718f305003b330663c2a543ad33d43260e37fb

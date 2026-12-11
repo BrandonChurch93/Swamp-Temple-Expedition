@@ -1,0 +1,141 @@
+// A scratch measure, not a case of the repo: the reach the take's acts ask of a hand, and what the desktop's keys and mouse give.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, it } from 'vitest';
+import { DesktopDevice } from '../capture/desktop.ts';
+import { buildOf as performBuild } from '../perform/numbers.ts';
+import { worldOf } from '../perform/perform-node.ts';
+import { perform } from '../perform/take.ts';
+import { within } from '../scenes/area.ts';
+import { reachAt } from '../scenes/reach.ts';
+import { slotOf } from '../walk/state.ts';
+import { buildOf, HANDS, HAND_NAMES } from './numbers.ts';
+import { gapToThing } from './places.ts';
+import type { HandsSlot } from './slot.ts';
+
+type V = [number, number, number];
+const root = resolve(import.meta.dirname, '..', '..');
+const out = resolve(root, 'out', 'work', 'hands', 'reach', 'records');
+const world = worldOf(root);
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+const dist = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+it('the reach of the acts', () => {
+  mkdirSync(out, { recursive: true });
+  const cfg = world.sources.config as unknown as { walk: Record<string, number>; engine: Record<string, number> };
+  const n = buildOf(world);
+  const tools = world.table.tools as unknown as { id: string; hands: number }[];
+  const rows: string[] = ['tick\tat\twhat\thand\tgrip\tholds\thandOverFloorM\theadOverFloorM\theadToHandM\thandFromRigOnPlanM\tinReachOf'];
+  const low: string[] = ['tick\tat\thand\tgrip\tholds\thandOverFloorM\theadOverFloorM\theadToHandM\tinReachOf'];
+  const least: string[] = ['what\ttick\tat\theadOverFloorM\tleastHeadToHandM\thandOverFloorMThere\tpointsTried\tpointsIn'];
+  const desk: string[] = ['what\ttick\theadKey\tpointsOfTheDesktop\tpointsInReach\tnearestMissM'];
+  const place: Record<string, string> = {};
+  let lastAt = '';
+  const far: Record<string, { tick: number; at: string; hand: string; m: number; over: number; grip: boolean; holds: string | null }> = {};
+  let under = 0; let underFirst = -1; let underLast = -1; let lowest = { tick: -1, m: 9, at: '', hand: '' };
+  // The points the desktop gives a hand, on the plan from the rig and over the floor, for each key of the head.
+  const deskPoints: Record<string, [number, number][]> = {};
+  const deskMade: Record<string, number> = {};
+  const lowOf = (v: number[]) => v.reduce((m, x) => Math.min(m, x), Infinity);
+  const highOf = (v: number[]) => v.reduce((m, x) => Math.max(m, x), -Infinity);
+  for (const lowered of [false, true]) {
+    const pts: [number, number][] = [];
+    for (let view = -85; view <= 85; view += 5) for (let aimP = -85; aimP <= 85; aimP += 5) for (let aimY = -85; aimY <= 85; aimY += 17) for (let w = 0; w <= 12; w += 1) {
+      const d = new DesktopDevice({ eyeHeightM: cfg.walk.eyeHeightM, mouseDegreesPerPixel: 1, pitchLimitDegrees: cfg.engine.desktopPitchLimitDegrees, loweredHeadM: cfg.engine.desktopLoweredHeadM, handSideM: cfg.engine.desktopHandSideM, handDownM: cfg.engine.desktopHandDownM, handNearM: cfg.engine.desktopHandNearM, handFarM: cfg.engine.desktopHandFarM, handWheelStepM: cfg.engine.desktopHandWheelStepM, handRestDownM: cfg.engine.desktopHandRestDownM, handRestNearM: cfg.engine.desktopHandRestNearM });
+      if (lowered) d.key('KeyC', true);
+      d.mouseMove(0, -view);
+      d.key('KeyE', true);
+      d.mouseMove(-aimY, -aimP);
+      for (let k = 0; k < w; k += 1) d.wheel(-1);
+      const p = d.take().hands.main.p;
+      pts.push([Math.hypot(p[0], p[2]), p[1]]);
+    }
+    const cells = new Map<string, [number, number]>();
+    for (const q of pts) cells.set(`${Math.round(q[0] / 0.02)},${Math.round(q[1] / 0.02)}`, [Math.round(q[0] / 0.02) * 0.02, Math.round(q[1] / 0.02) * 0.02]);
+    deskPoints[lowered ? 'C held' : 'no key'] = [...cells.values()];
+    deskMade[lowered ? 'C held' : 'no key'] = pts.length;
+  }
+  const deskSpan = Object.entries(deskPoints).map(([k, pts]) => `${k}: ${deskMade[k]} poses of the device tried, ${pts.length} cells of 0.02 m; hand over the floor ${r3(lowOf(pts.map((p) => p[1])))} to ${r3(highOf(pts.map((p) => p[1])))} m; on the plan from the rig ${r3(lowOf(pts.map((p) => p[0])))} to ${r3(highOf(pts.map((p) => p[0])))} m`);
+  // The least reach of a shape or of a thing from the take's own standing place, by points tried about the take's hand.
+  const leastOf = (what: string, tick: number, at: string, rig: V, about: V, isIn: (p: V) => boolean) => {
+    const pts: V[] = [];
+    for (let x = -1.2; x <= 1.2001; x += 0.04) for (let y = -1.2; y <= 1.2001; y += 0.04) for (let z = -1.2; z <= 1.2001; z += 0.04) {
+      const p: V = [about[0] + x, about[1] + y, about[2] + z];
+      if (p[1] >= rig[1] && isIn(p)) pts.push(p);
+    }
+    const tried = 61 * 61 * 61;
+    for (const h of [cfg.walk.eyeHeightM, cfg.engine.desktopLoweredHeadM]) {
+      const head: V = [rig[0], rig[1] + h, rig[2]];
+      let best: V | null = null;
+      for (const p of pts) if (best === null || dist(head, p) < dist(head, best)) best = p;
+      least.push([what, tick, at, h, best ? r3(dist(head, best)) : 'none', best ? r3(best[1] - rig[1]) : '', tried, pts.length].join('\t'));
+    }
+    for (const [k, dp] of Object.entries(deskPoints)) {
+      let hit = 0; let miss = 9;
+      const stride = Math.max(1, Math.floor(pts.length / 400));
+      for (let k2 = 0; k2 < pts.length; k2 += stride) {
+        const p = pts[k2];
+        const want: [number, number] = [Math.hypot(p[0] - rig[0], p[2] - rig[2]), p[1] - rig[1]];
+        let nearest = 9;
+        for (const q of dp) { const g = Math.hypot(q[0] - want[0], q[1] - want[1]); if (g < nearest) nearest = g; }
+        if (nearest <= 0.04) hit += 1;
+        if (nearest < miss) miss = nearest;
+      }
+      desk.push([what, tick, k, dp.length, `${hit} of ${Math.ceil(pts.length / stride)}`, pts.length ? r3(miss) : ''].join('\t'));
+    }
+  };
+  let ticks = 0;
+  perform(world, performBuild(world).wholeTake, world.sources.config.seed, (was, inputs, state) => {
+    ticks += 1;
+    const w = state.walker;
+    const at = w.table.at;
+    const slot = slotOf<HandsSlot>(state, HANDS);
+    const floor = w.rig.p[1];
+    const changes: string[] = [];
+    if (at !== lastAt) changes.push(`state ${lastAt || '(start)'} -> ${at}`);
+    for (const tool of tools) {
+      const now = String(w.table.tools[tool.id]);
+      if (place[tool.id] !== undefined && place[tool.id] !== now) changes.push(`the ${tool.id} ${place[tool.id]} -> ${now}`);
+      place[tool.id] = now;
+    }
+    const reaches = changes.length > 0 || state.tick === 25070 || HAND_NAMES.some((h) => w.hands[h].p[1] < floor) ? reachAt(world, was) : [];
+    for (const h of HAND_NAMES) {
+      const p = w.hands[h].p;
+      const over = p[1] - floor;
+      const m = dist(w.head.p, p);
+      const unit = at.split('.')[0];
+      if (!far[unit] || m > far[unit].m) far[unit] = { tick: state.tick, at, hand: h, m, over, grip: inputs.grip[h], holds: slot.hands[h].holds };
+      const inReach = () => reaches.filter((r) => within(r.shape, p)).map((r) => `${r.verb} ${r.thing}`).join('; ') || 'none';
+      if (over < 0) { under += 1; if (underFirst < 0) underFirst = state.tick; underLast = state.tick; if (over < lowest.m) lowest = { tick: state.tick, m: over, at, hand: h }; if (under <= 400) low.push([state.tick, at, h, inputs.grip[h], slot.hands[h].holds, r3(over), r3(w.head.p[1] - floor), r3(m), inReach()].join('\t')); }
+      if (changes.length > 0 || state.tick === 25070) rows.push([state.tick, at, changes.join('; ') || 'the tick asked of', h, inputs.grip[h], slot.hands[h].holds, r3(over), r3(w.head.p[1] - floor), r3(m), r3(Math.hypot(p[0] - w.rig.p[0], p[2] - w.rig.p[2])), inReach()].join('\t'));
+    }
+    // The least reach of each act of the scenes that came about at this tick, and of each thing that came into a hand.
+    if (at !== lastAt && lastAt !== '') {
+      const before = reachAt(world, was);
+      for (const h of HAND_NAMES) for (const r of before.filter((x) => within(x.shape, w.hands[h].p) && inputs.grip[h])) leastOf(`${r.verb} ${r.thing} (${lastAt} -> ${at})`, state.tick, at, w.rig.p as V, w.hands[h].p as V, (p) => within(r.shape, p));
+    }
+    const wasSlot = slotOf<HandsSlot>(was, HANDS);
+    for (const tool of tools) {
+      if (String(w.table.tools[tool.id]) !== 'hand' || String(was.walker.table.tools[tool.id]) === 'hand') continue;
+      const pose = wasSlot.things[tool.id]?.pose;
+      if (!pose) continue;
+      const holder = HAND_NAMES.find((h) => slot.hands[h].holds === tool.id) ?? 'main';
+      leastOf(`the ${tool.id} from ${String(was.walker.table.tools[tool.id])} into the hand`, state.tick, at, w.rig.p as V, w.hands[holder].p as V, (p) => gapToThing(world, tool as never, pose, p) <= n.reachM);
+    }
+    lastAt = at;
+  });
+  const notes = [
+    `ticks ${ticks}; the last state ${lastAt}`,
+    `numbers read: walk.eyeHeightM ${cfg.walk.eyeHeightM}; engine.desktopLoweredHeadM ${cfg.engine.desktopLoweredHeadM}; desktopHandNearM ${cfg.engine.desktopHandNearM}; desktopHandFarM ${cfg.engine.desktopHandFarM}; desktopHandDownM ${cfg.engine.desktopHandDownM}; desktopHandSideM ${cfg.engine.desktopHandSideM}; desktopPitchLimitDegrees ${cfg.engine.desktopPitchLimitDegrees}; hands.build.reachM ${n.reachM}`,
+    ...deskSpan,
+    `a hand under his own floor: ${under} hand-ticks, from tick ${underFirst} to tick ${underLast}; the lowest ${r3(lowest.m)} m at tick ${lowest.tick} (${lowest.at}, ${lowest.hand})`,
+    'the farthest a hand stands from the head, by unit of the table:',
+    ...Object.entries(far).map(([unit, f]) => `  ${unit}: ${r3(f.m)} m at tick ${f.tick} (${f.at}; ${f.hand}; grip ${f.grip}; holds ${f.holds}; the hand ${r3(f.over)} m over his floor)`),
+  ];
+  writeFileSync(resolve(out, 'reach-acts.tsv'), rows.join('\n') + '\n');
+  writeFileSync(resolve(out, 'reach-under-floor.tsv'), low.join('\n') + '\n');
+  writeFileSync(resolve(out, 'reach-least.tsv'), least.join('\n') + '\n');
+  writeFileSync(resolve(out, 'reach-desktop.tsv'), desk.join('\n') + '\n');
+  writeFileSync(resolve(out, 'reach-notes.txt'), notes.join('\n') + '\n');
+  expect(ticks).toBeGreaterThan(0);
+}, 900000);

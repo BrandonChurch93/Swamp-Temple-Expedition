@@ -1,0 +1,161 @@
+tick	at	what	hand	grip	holds	handOverFloorM	headOverFloorM	headToHandM	handFromRigOnPlanM	inReachOf
+1	landing.boat	state (start) -> landing.boat	main	false		1.35	1.65	0.478	0.373	none
+1	landing.boat	state (start) -> landing.boat	other	false		1.349	1.65	0.478	0.372	none
+1214	landing.dock	state landing.boat -> landing.dock	main	false		1.36	1.658	0.491	0.39	none
+1214	landing.dock	state landing.boat -> landing.dock	other	false		1.365	1.658	0.461	0.356	none
+1766	landing.dock	the machete found -> hand	main	true	machete	1.37	1.647	0.624	0.56	none
+1766	landing.dock	the machete found -> hand	other	false		1.353	1.647	0.478	0.377	none
+2017	landing.dock	the lantern found -> hand	main	true	machete	1.035	1.33	0.478	0.376	none
+2017	landing.dock	the lantern found -> hand	other	true	lantern	0.852	1.33	0.734	0.557	none
+2499	landing.run	state landing.dock -> landing.run	main	true	machete	1.363	1.662	0.491	0.389	none
+2499	landing.run	state landing.dock -> landing.run	other	true	lantern	1.372	1.662	0.456	0.352	none
+2913	boardwalk.curtain	state landing.run -> boardwalk.curtain	main	true	machete	1.368	1.664	0.457	0.349	none
+2913	boardwalk.curtain	state landing.run -> boardwalk.curtain	other	true	lantern	1.373	1.664	0.485	0.388	none
+3670	boardwalk.cut	state boardwalk.curtain -> boardwalk.cut	main	true	machete	1.428	1.654	0.546	0.497	cut curtain
+3670	boardwalk.cut	state boardwalk.curtain -> boardwalk.cut	other	true	lantern	1.328	1.654	0.56	0.455	none
+4554	boardwalk.end	state boardwalk.cut -> boardwalk.end	main	true	machete	1.356	1.653	0.473	0.368	none
+4554	boardwalk.end	state boardwalk.cut -> boardwalk.end	other	true	lantern	1.346	1.653	0.471	0.357	none
+5365	crossing.climb	state boardwalk.end -> crossing.climb	main	true	machete	1.352	1.653	0.492	0.389	none
+5365	crossing.climb	state boardwalk.end -> crossing.climb	other	true	lantern	1.35	1.653	0.468	0.356	none
+5746	crossing.water	state crossing.climb -> crossing.water	main	true	machete	1.351	1.654	0.474	0.364	none
+5746	crossing.water	state crossing.climb -> crossing.water	other	true	lantern	1.352	1.654	0.479	0.371	none
+7434	crossing.shallows	state crossing.water -> crossing.shallows	main	true	machete	1.358	1.655	0.489	0.388	none
+7434	crossing.shallows	state crossing.water -> crossing.shallows	other	true	lantern	1.365	1.655	0.471	0.37	none
+7506	crossing.shallows	the machete hand -> rides	main	false		0.953	1.652	0.727	0.199	none
+7506	crossing.shallows	the machete hand -> rides	other	true	lantern	1.353	1.652	0.474	0.367	none
+7578	crossing.shallows	the lantern hand -> rides	main	false		1.359	1.653	0.474	0.373	none
+7578	crossing.shallows	the lantern hand -> rides	other	false		0.953	1.653	0.728	0.199	none
+8410	crossing.shallows	the disc found -> hand	main	true	disc	0.66	1.508	1.026	0.578	none
+8410	crossing.shallows	the disc found -> hand	other	true	disc	0.691	1.508	1.001	0.578	none
+8605	causeway.flight	state crossing.shallows -> causeway.flight	main	true	disc	1.013	1.657	0.75	0.385	none
+8605	causeway.flight	state crossing.shallows -> causeway.flight	other	true	disc	1.022	1.657	0.732	0.366	none
+8937	causeway.vines	state causeway.flight -> causeway.vines	main	true	disc	0.995	1.647	0.747	0.366	none
+8937	causeway.vines	state causeway.flight -> causeway.vines	other	true	disc	0.999	1.647	0.752	0.381	none
+9312	causeway.vines	the disc hand -> down	main	false		0.25	1.102	1.021	0.562	cut vines
+9312	causeway.vines	the disc hand -> down	other	true		0.252	1.102	1.03	0.581	cut vines
+9409	causeway.vines	the machete rides -> hand	main	true	machete	1.017	1.65	0.663	0.198	none
+9409	causeway.vines	the machete rides -> hand	other	false		1.228	1.65	0.594	0.419	none
+9655	causeway.open	state causeway.vines -> causeway.open	main	true	machete	1.474	1.652	0.548	0.518	cut vines
+9655	causeway.open	state causeway.vines -> causeway.open	other	false		1.249	1.652	0.561	0.389	none
+9751	causeway.open	the machete hand -> rides	main	false		0.953	1.646	0.721	0.199	none
+9751	causeway.open	the machete hand -> rides	other	false		1.348	1.646	0.48	0.376	none
+10172	causeway.open	the disc down -> hand	main	true	disc	0.05	0.902	1.03	0.579	none
+10172	causeway.open	the disc down -> hand	other	true	disc	0.081	0.902	1.005	0.579	none
+11217	gate.vines	state causeway.open -> gate.vines	main	true	disc	1.013	1.652	0.732	0.357	none
+11217	gate.vines	state causeway.open -> gate.vines	other	true	disc	1.013	1.652	0.751	0.394	none
+11593	gate.vines	the disc hand -> down	main	false		0.252	1.098	1.017	0.564	cut vines
+11593	gate.vines	the disc hand -> down	other	true		0.251	1.098	1.027	0.581	cut vines
+11713	gate.vines	the machete rides -> hand	main	true	machete	1.018	1.652	0.665	0.201	none
+11713	gate.vines	the machete rides -> hand	other	false		1.362	1.652	0.466	0.364	none
+11976	gate.socket	state gate.vines -> gate.socket	main	true	machete	1.479	1.652	0.544	0.516	cut vines
+11976	gate.socket	state gate.vines -> gate.socket	other	false		1.25	1.652	0.56	0.389	none
+12073	gate.socket	the machete hand -> rides	main	false		0.954	1.646	0.721	0.201	none
+12073	gate.socket	the machete hand -> rides	other	false		1.351	1.646	0.474	0.371	none
+12923	gate.socket	the disc down -> hand	main	true	disc	0.05	0.902	1.029	0.578	none
+12923	gate.socket	the disc down -> hand	other	true	disc	0.081	0.902	1.004	0.578	none
+13257	gate.fitted	state gate.socket -> gate.fitted; the disc hand -> done	main	false		1.45	1.653	0.444	0.395	fit disc
+13257	gate.fitted	state gate.socket -> gate.fitted; the disc hand -> done	other	false		1.47	1.653	0.53	0.498	fit disc
+13627	gate.open	state gate.fitted -> gate.open	main	true		1.578	1.646	0.387	0.381	turn disc
+13627	gate.open	state gate.fitted -> gate.open	other	true		1.322	1.646	0.612	0.519	turn disc
+14095	logrun.sill	state gate.open -> logrun.sill	main	false		1.362	1.663	0.463	0.351	none
+14095	logrun.sill	state gate.open -> logrun.sill	other	false		1.366	1.663	0.486	0.385	none
+14182	logrun.sill	the machete rides -> hand	main	true	machete	1.024	1.649	0.657	0.201	none
+14182	logrun.sill	the machete rides -> hand	other	false		1.345	1.649	0.482	0.374	none
+14248	logrun.sill	the lantern rides -> hand	main	true	machete	1.347	1.654	0.476	0.364	none
+14248	logrun.sill	the lantern rides -> hand	other	true	lantern	0.923	1.654	0.758	0.202	none
+14431	logrun.cut1	state logrun.sill -> logrun.cut1	main	true	machete	1.462	1.648	0.631	0.603	none
+14431	logrun.cut1	state logrun.sill -> logrun.cut1	other	true	lantern	1.355	1.648	0.474	0.372	none
+15170	logrun.logs1	state logrun.cut1 -> logrun.logs1	main	true	machete	1.361	1.663	0.389	0.246	none
+15170	logrun.logs1	state logrun.cut1 -> logrun.logs1	other	true	lantern	1.369	1.663	0.459	0.353	none
+15506	logrun.past	state logrun.logs1 -> logrun.past	main	true	machete	1.35	1.655	0.49	0.384	none
+15506	logrun.past	state logrun.logs1 -> logrun.past	other	true	lantern	1.364	1.655	0.483	0.385	none
+16018	roots.curtains	state logrun.past -> roots.curtains	main	true	machete	1.353	1.655	0.481	0.375	none
+16018	roots.curtains	state logrun.past -> roots.curtains	other	true	lantern	1.348	1.655	0.481	0.371	none
+16411	roots.murals	state roots.curtains -> roots.murals	main	true	machete	1.415	1.648	0.424	0.354	none
+16411	roots.murals	state roots.curtains -> roots.murals	other	true	lantern	1.341	1.648	0.48	0.369	none
+19664	roots.thin	state roots.murals -> roots.thin	main	true	machete	1.353	1.654	0.474	0.367	none
+19664	roots.thin	state roots.murals -> roots.thin	other	true	lantern	1.367	1.654	0.455	0.353	none
+20009	roots.webs	state roots.thin -> roots.webs	main	true	machete	1.533	1.649	0.299	0.276	none
+20009	roots.webs	state roots.thin -> roots.webs	other	true	lantern	1.35	1.649	0.48	0.376	none
+21291	roots.cutWebs	state roots.webs -> roots.cutWebs	main	true	machete	1.403	1.65	0.322	0.207	none
+21291	roots.cutWebs	state roots.webs -> roots.cutWebs	other	true	lantern	1.359	1.65	0.47	0.369	none
+21862	roots.rears	state roots.cutWebs -> roots.rears	main	true	machete	1.021	1.655	0.724	0.349	none
+21862	roots.rears	state roots.cutWebs -> roots.rears	other	true	lantern	1.012	1.655	0.756	0.397	none
+22283	roots.opening	state roots.rears -> roots.opening	main	true	machete	1.016	1.666	0.764	0.402	none
+22283	roots.opening	state roots.rears -> roots.opening	other	true	lantern	1.017	1.666	0.748	0.372	none
+22557	roots.rears	state roots.opening -> roots.rears	main	true	machete	1.232	1.652	0.546	0.349	none
+22557	roots.rears	state roots.opening -> roots.rears	other	true	lantern	0.751	1.652	0.974	0.369	none
+22737	roots.opening	state roots.rears -> roots.opening	main	true	machete	1.021	1.663	0.742	0.373	none
+22737	roots.opening	state roots.rears -> roots.opening	other	true	lantern	1.019	1.663	0.738	0.361	none
+22888	roots.rears	state roots.opening -> roots.rears	main	true	machete	1.124	1.646	0.636	0.363	none
+22888	roots.rears	state roots.opening -> roots.rears	other	true	lantern	0.746	1.646	0.972	0.368	none
+23067	roots.opening	state roots.rears -> roots.opening	main	true	machete	1.014	1.654	0.744	0.379	none
+23067	roots.opening	state roots.rears -> roots.opening	other	true	lantern	1.006	1.654	0.747	0.371	none
+23218	roots.rears	state roots.opening -> roots.rears	main	true	machete	1.173	1.65	0.616	0.39	none
+23218	roots.rears	state roots.opening -> roots.rears	other	true	lantern	0.752	1.65	0.97	0.369	none
+23396	roots.opening	state roots.rears -> roots.opening	main	true	machete	1.011	1.657	0.746	0.373	none
+23396	roots.opening	state roots.rears -> roots.opening	other	true	lantern	1.002	1.657	0.761	0.387	none
+23546	roots.fallen	state roots.opening -> roots.fallen	main	true	machete	1.226	1.654	0.512	0.282	none
+23546	roots.fallen	state roots.opening -> roots.fallen	other	true	lantern	0.766	1.654	0.96	0.367	none
+24175	roots.far	state roots.fallen -> roots.far	main	true	machete	1.346	1.646	0.472	0.364	none
+24175	roots.far	state roots.fallen -> roots.far	other	true	lantern	1.353	1.646	0.487	0.389	none
+24766	flooded.foot	state roots.far -> flooded.foot	main	true	machete	1.356	1.655	0.463	0.354	none
+24766	flooded.foot	state roots.far -> flooded.foot	other	true	lantern	1.361	1.655	0.469	0.366	none
+24852	flooded.foot	the lantern hand -> rides	main	true	machete	0.764	1.654	0.965	0.373	none
+24852	flooded.foot	the lantern hand -> rides	other	false		0.953	1.654	0.728	0.201	none
+25053	flooded.under	state flooded.foot -> flooded.under	main	true	machete	0.752	0.98	0.435	0.37	none
+25053	flooded.under	state flooded.foot -> flooded.under	other	false		0.826	0.98	0.396	0.364	none
+25070	flooded.under	the tick asked of	main	true	machete	-0.023	0.687	0.801	0.371	none
+25070	flooded.under	the tick asked of	other	false		0.05	0.687	0.734	0.367	none
+25517	flooded.under1	state flooded.under -> flooded.under1	main	true	machete	0.05	0.598	0.575	0.176	none
+25517	flooded.under1	state flooded.under -> flooded.under1	other	true		0.301	0.598	0.536	0.446	pull ring 1
+25711	flooded.catch1	state flooded.under1 -> flooded.catch1	main	true	machete	0.119	1.008	0.907	0.182	none
+25711	flooded.catch1	state flooded.under1 -> flooded.catch1	other	false		0.112	1.008	0.913	0.177	none
+26558	flooded.catch2	state flooded.catch1 -> flooded.catch2	main	true	machete	1.348	1.648	0.482	0.376	none
+26558	flooded.catch2	state flooded.catch1 -> flooded.catch2	other	true		1.148	1.648	0.73	0.531	pull ring 2
+26931	flooded.catch3	state flooded.catch2 -> flooded.catch3	main	true	machete	1.363	1.653	0.469	0.368	none
+26931	flooded.catch3	state flooded.catch2 -> flooded.catch3	other	true		1.352	1.653	0.608	0.529	pull ring 3
+27438	flooded.open	state flooded.catch3 -> flooded.open	main	true	machete	1.348	1.653	0.474	0.363	none
+27438	flooded.open	state flooded.catch3 -> flooded.open	other	true		1.351	1.653	0.616	0.537	pull ring 4
+28275	sideroom.cell	state flooded.open -> sideroom.cell	main	true	machete	1.353	1.649	0.468	0.363	none
+28275	sideroom.cell	state flooded.open -> sideroom.cell	other	false		1.348	1.649	0.479	0.372	none
+28980	sideroom.read	state sideroom.cell -> sideroom.read	main	true	machete	0.276	1.179	0.957	0.319	read journal
+28980	sideroom.read	state sideroom.cell -> sideroom.read	other	true		0.325	1.179	0.887	0.243	read journal
+31192	flooded.open	state sideroom.read -> flooded.open	main	true	machete	1.357	1.652	0.481	0.379	none
+31192	flooded.open	state sideroom.read -> flooded.open	other	false		1.362	1.652	0.464	0.362	none
+31606	heart.chamber	state flooded.open -> heart.chamber	main	true	machete	1.349	1.651	0.47	0.36	none
+31606	heart.chamber	state flooded.open -> heart.chamber	other	false		1.359	1.651	0.47	0.369	none
+32547	heart.altar	state heart.chamber -> heart.altar	main	true	machete	1.374	1.663	0.46	0.358	none
+32547	heart.altar	state heart.chamber -> heart.altar	other	false		1.364	1.663	0.489	0.387	none
+32586	heart.freed	state heart.altar -> heart.freed	main	true	machete	1.368	1.664	0.488	0.388	none
+32586	heart.freed	state heart.altar -> heart.freed	other	false		1.363	1.664	0.472	0.364	none
+32702	heart.freed	the lantern rides -> hand	main	true	machete	1.348	1.646	0.472	0.367	none
+32702	heart.freed	the lantern rides -> hand	other	true	lantern	0.925	1.646	0.749	0.201	none
+34016	heart.freed	the lantern hand -> rides	main	true	machete	0.719	1.631	0.938	0.217	none
+34016	heart.freed	the lantern hand -> rides	other	false		0.953	1.631	0.707	0.199	none
+34102	heart.freed	the machete hand -> rides	main	false		0.948	1.654	0.734	0.2	none
+34102	heart.freed	the machete hand -> rides	other	false		0.748	1.654	0.946	0.272	none
+34272	escape.altar	state heart.freed -> escape.altar; the idol found -> hand	main	true	idol	1.25	1.647	0.981	0.897	take idol
+34272	escape.altar	state heart.freed -> escape.altar; the idol found -> hand	other	false		0.752	1.647	0.938	0.284	none
+34541	escape.heart	state escape.altar -> escape.heart	main	true	idol	1.349	1.653	0.491	0.385	none
+34541	escape.heart	state escape.altar -> escape.heart	other	false		1.178	1.653	0.597	0.362	none
+35068	escape.farDoor	state escape.heart -> escape.farDoor	main	true	idol	1.361	1.655	0.467	0.363	none
+35068	escape.farDoor	state escape.heart -> escape.farDoor	other	false		1.356	1.655	0.477	0.372	none
+35069	escape.flooded	state escape.farDoor -> escape.flooded	main	true	idol	1.362	1.656	0.467	0.363	none
+35069	escape.flooded	state escape.farDoor -> escape.flooded	other	false		1.356	1.656	0.478	0.372	none
+36064	escape.stairTop	state escape.flooded -> escape.stairTop	main	true	idol	1.358	1.65	0.475	0.376	none
+36064	escape.stairTop	state escape.flooded -> escape.stairTop	other	false		1.353	1.65	0.494	0.395	none
+36080	escape.roots	state escape.stairTop -> escape.roots	main	true	idol	1.364	1.647	0.489	0.399	none
+36080	escape.roots	state escape.stairTop -> escape.roots	other	false		1.359	1.647	0.455	0.352	none
+37255	escape.hallDoor	state escape.roots -> escape.hallDoor	main	true	idol	1.371	1.662	0.481	0.383	none
+37255	escape.hallDoor	state escape.roots -> escape.hallDoor	other	false		1.37	1.662	0.463	0.359	none
+37256	escape.logrun	state escape.hallDoor -> escape.logrun	main	true	idol	1.371	1.662	0.481	0.383	none
+37256	escape.logrun	state escape.hallDoor -> escape.logrun	other	false		1.371	1.662	0.462	0.359	none
+38666	escape.forecourt	state escape.logrun -> escape.forecourt	main	true	idol	1.377	1.66	0.344	0.195	none
+38666	escape.forecourt	state escape.logrun -> escape.forecourt	other	false		1.367	1.66	0.49	0.393	none
+38820	escape.flight	state escape.forecourt -> escape.flight	main	true	idol	1.357	1.656	0.474	0.367	none
+38820	escape.flight	state escape.forecourt -> escape.flight	other	false		1.358	1.656	0.476	0.372	none
+39913	escape.boat	state escape.flight -> escape.boat	main	true	idol	1.374	1.661	0.453	0.351	none
+39913	escape.boat	state escape.flight -> escape.boat	other	false		1.372	1.661	0.49	0.395	none
+40494	escape.away	state escape.boat -> escape.away	main	true	idol	1.149	1.649	0.625	0.375	none
+40494	escape.away	state escape.boat -> escape.away	other	false		1.347	1.649	0.475	0.367	none

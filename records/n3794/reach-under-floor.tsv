@@ -1,0 +1,18 @@
+tick	at	hand	grip	holds	handOverFloorM	headOverFloorM	headToHandM	inReachOf
+25069	flooded.under	main	true	machete	-0.003	0.695	0.79	none
+25070	flooded.under	main	true	machete	-0.023	0.687	0.801	none
+25071	flooded.under	main	true	machete	-0.031	0.679	0.801	none
+25072	flooded.under	main	true	machete	-0.024	0.672	0.788	none
+25073	flooded.under	main	true	machete	-0.004	0.666	0.766	none
+25084	flooded.under	main	true	machete	-0.007	0.625	0.733	none
+25084	flooded.under	other	false		-0.003	0.625	0.729	none
+25085	flooded.under	main	true	machete	-0.017	0.623	0.739	none
+25085	flooded.under	other	false		-0.013	0.623	0.736	none
+25086	flooded.under	main	true	machete	-0.015	0.621	0.735	none
+25086	flooded.under	other	false		-0.011	0.621	0.732	none
+25087	flooded.under	main	true	machete	0	0.62	0.721	none
+25099	flooded.under	main	true	machete	-0.007	0.608	0.718	none
+25099	flooded.under	other	false		-0.004	0.608	0.717	none
+25100	flooded.under	main	true	machete	-0.008	0.608	0.718	none
+25100	flooded.under	other	false		-0.005	0.608	0.717	none
+25114	flooded.under	main	true	machete	-0.002	0.604	0.71	none
