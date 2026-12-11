@@ -46,10 +46,6 @@ import { runnerImport } from 'vite';
 import { readFlags } from '../../tools/lib/config.mjs';
 import { makeRecord, writeJson } from '../../tools/lib/record.mjs';
 
-// Seconds for a line of the log alone, by the harness's own counter (process.hrtime), in thousandths of a second: nothing
-// of it reaches the state, a decision or a pixel (tests/core/no-wall-clock.test.ts).
-const stamp = () => Number(process.hrtime.bigint() / 1000000n);
-
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const { flags } = readFlags();
 const { module } = await runnerImport(resolve(root, 'src/walk/play-node.ts'), { root, configFile: false });
@@ -132,12 +128,10 @@ if (flags.person) {
       say(`COMMAND npm run walk -- --person --page${typeof flags.ticks === 'string' ? ` --ticks ${flags.ticks}` : ''}`);
       say(`TAKE ${list}, sha256 ${person.inputsSha256}; preset ${person.preset}, seed ${person.seed}; ${person.ticks.length} ticks`);
       for (const line of person.lines.slice(0, 2)) say(line);
-      const t0 = stamp();
       const found = await drivePage({ root, person, say, upTo: typeof flags.ticks === 'string' ? Number(flags.ticks) : person.ticks.length });
       const whole = found.ticks === person.ticks.length && found.differs === null && found.endedIn === person.run.takeEndedIn && person.run.endedIn === person.run.takeEndedIn;
       if (found.differs) say(`DIFFERS at tick ${found.differs.tick}: the page ${JSON.stringify(found.differs.page)}; node ${JSON.stringify(found.differs.node)}; his keys and mouse of that tick ${JSON.stringify(found.differs.calls)}`);
       say(`walk: person: page: ${found.ticks} of ${person.ticks.length} ticks; the page's walker ${found.differs ? `stood elsewhere than node's at tick ${found.differs.tick}` : 'stood where node\'s stood at every tick read'}; it ended in \`${found.endedIn}\`, the take ends in \`${person.run.takeEndedIn}\`: ${whole ? 'PASS' : 'FAIL'}.`);
-      say(`TIME ${((stamp() - t0) / 1000).toFixed(1)} s for the page, after the follower by node`);
       say(`RC ${whole ? 0 : 1}`);
       writeJson(resolve(folder, 'person.page.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: person.inputsSha256, verdict: whole ? 'PASS' : 'FAIL', found, lines });
       process.exit(whole ? 0 : 1);
