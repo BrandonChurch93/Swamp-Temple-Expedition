@@ -1,0 +1,23 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-packer)
+HEAD: dd5b0fb7f39ec56b1ab30814e1c2498809b1078c
+TIME: 6:53:13 AM MT, Dec 11, 2026
+COMMAND: for f in pipeline/generated/alligator/alligator-hide.generated.png; do echo "in the head: $(GIT_NO_LAZY_FETCH=1 git ls-tree -r --name-only HEAD -- $f | wc -l); in this tree: $(ls $f 2>/dev/null | wc -l); $f"; done; for p in swamp-trunk-bark.generated.png hanging-moss.generated.png; do echo "in the head: $(GIT_NO_LAZY_FETCH=1 git ls-tree -r --name-only HEAD -- pipeline/generated | grep -c "/$p\$"); in this tree: $(find pipeline/generated -name "$p" 2>/dev/null | wc -l); pipeline/generated/**/$p"; done; echo "tracked .json under out/, cut/, deliver/ in the head: $(GIT_NO_LAZY_FETCH=1 git ls-tree -r --name-only HEAD -- out cut deliver | grep -c "\.json\$"); of them in this tree: $(GIT_NO_LAZY_FETCH=1 git ls-tree -r --name-only HEAD -- out cut deliver | grep "\.json\$" | while read f; do [ -f "$f" ] && echo y; done | wc -l)"; echo "sparse patterns that leave them out:"; git sparse-checkout list | grep -n -E "^!/out/|^/pipeline/"; echo "what this branch changes against main (origin/main ad22a5e4e):"; GIT_NO_LAZY_FETCH=1 git diff --stat origin/main HEAD | cat
+---- output
+in the head: 1; in this tree: 0; pipeline/generated/alligator/alligator-hide.generated.png
+in the head: 1; in this tree: 0; pipeline/generated/**/swamp-trunk-bark.generated.png
+in the head: 1; in this tree: 0; pipeline/generated/**/hanging-moss.generated.png
+tracked .json under out/, cut/, deliver/ in the head: 171; of them in this tree: 1
+sparse patterns that leave them out:
+4:!/out/
+8:/pipeline/**/*.json
+9:/pipeline/**/*.mjs
+10:/pipeline/**/*.py
+11:/pipeline/**/*.md
+what this branch changes against main (origin/main ad22a5e4e):
+ pipeline/sound/lib/pack.mjs | 334 +++++++++++++++++++++++++++
+ pipeline/sound/sound.mjs    |  47 ++++
+ tests/QUICK-SET.txt         |   1 +
+ tests/sound/pack.test.mjs   | 547 ++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 929 insertions(+)
+---- end of output
+RC: 0

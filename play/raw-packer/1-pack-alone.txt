@@ -1,0 +1,33 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-packer)
+HEAD: dd5b0fb7f39ec56b1ab30814e1c2498809b1078c
+TREE: fc29a2afd88305116853f32fe7ccc342af44652c
+FREE MB AT START: 729
+TIME: 6:46:22 AM MT, Dec 11, 2026
+COMMAND: npm test -- tests/sound/pack.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/sound/pack.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/sound/pack.test.mjs (49 tests) 6085ms
+     ✓ keeps one pack and an index in which each sound is its source folded, sample for sample  1013ms
+     ✓ writes the form the reader takes: these keys, in this order, and no other  392ms
+     ✓ gives the same index text and the same packs, byte for byte, from the same input twice  1006ms
+     ✓ a loop between two shots still passes the checks of a loop on its slice of the decoded pack  503ms
+     ✓ splits over several packs where one would be over the limit: none over it and none of one sound  607ms
+     ✓ leaves a take of a FAILED line and the clips of a test out of the pack  348ms
+     ✓ a loop that does not join, and a sound the fold empties, are found on the decoded pack  747ms
+     ✓ passes a good index and one a run wrote  349ms
+     ✓ with the hold lifted, on tones: dry by default, written with --write, stopped where the code is not on main  418ms
+
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  13:46:25
+   Duration  6.84s (transform 209ms, setup 0ms, import 325ms, tests 6.09s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 10
+RC: 0
