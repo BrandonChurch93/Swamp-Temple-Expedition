@@ -133,6 +133,7 @@ tests/core/capture-lib.test.mjs
 tests/core/carried-light.test.ts
 tests/core/catch-up.test.ts
 tests/core/config-paths.test.ts
+tests/core/cue-sound.test.ts
 tests/core/desktop-focus.test.ts
 tests/core/desktop-return.test.ts
 tests/core/desktop.test.ts
