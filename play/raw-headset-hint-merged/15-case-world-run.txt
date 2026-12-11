@@ -1,0 +1,18 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 499edfd64ef3059225e2b973b99ad33eaec498c8
+TIME: 1:11:31 AM MT, Dec 11, 2026
+COMMAND: npx vitest run tests/core/world-run.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/world-run.test.ts (23 tests) 1179ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  392ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  08:11:32
+   Duration  3.61s (transform 1.39s, setup 0ms, import 2.25s, tests 1.18s, environment 0ms)
+
+---- end of output
+RC: 0

@@ -1,0 +1,58 @@
+THE HEADSET'S HINT, MAIN AND THE EYE MERGED IN; CASE 2 OF hint-once.test.ts BY THE LEAD'S RULING (n4015)
+Time: 1:14 AM MT, Dec 11, 2026 (read from the clock). By /root/tools_builder.
+Named first: a standing case is changed, by the lead's ruling of 1:04 AM MT ("Hint again, case 2: add the missing
+expectation and make the title match the rule. Additions only beyond the title."): the second case of
+tests/core/hint-once.test.ts. Its title line is replaced; beyond it 17 lines are added (10 of them
+expectations), none removed. No kit sentence edited; no word written or changed; no config number.
+
+BRANCH agent/tools-hint-headset, HEAD 499edfd64ef3059225e2b973b99ad33eaec498c8, pushed. Three commits on
+74a4e9ff9: main 3aeefb12c merged (cff15c06e), agent/core-eye-drawn a7de5f846 merged (0553b7398), case 2
+(499edfd64). Merged, never rebased; neither merge had a conflict (src/capture/interface.ts merged by git).
+
+WHAT THE HEAD HOLDS THAT MAIN WITH THE EYE LACKS (MEASURED: git diff --numstat of the tree of 3aeefb12c merged
+with a7de5f846, d8fd34f41, against the head; lines in, lines out)
+- src/capture/interface.ts              18 in, 5 out
+- src/core/hint-session.ts              54 in, 0 out (new)
+- tests/core/hint-session.test.ts       62 in, 0 out (new; 4 cases, quick)
+- tests/core/hint-session-emulator.test.mjs  217 in, 0 out (new; 1 case, SLOW)
+- tests/core/hint-once.test.ts          18 in, 1 out (the title out and in; 17 lines added)
+Test files touched: the last three. No other test file differs from main with the eye.
+
+CASE 2 (the lead's ruling)
+- Title now: "a walker is told once on each coming in and never twice in one stay; a walk started again forgets
+  what was told". Before: "a walker told once is not told again until the walk is started again".
+- Added: he walks back to the log run (the murals' sentence is not said there) and in again; nothing for the
+  wait, the sentence for 12 s, then nothing however long he stays. Every line that stood still stands.
+- That the additions prove something (MEASURED, raw log 0): with the line's file as (a) had it, without the
+  telling again, the case fails, RC 1, 1 failed and 4 passed of 5: "expected null to be 'Light the murals.'" at
+  tests/core/hint-once.test.ts line 88. On the head: 5 of 5.
+
+ON THE HEAD (MEASURED, raw logs 1 to 24, each with WHO, HEAD, COMMAND, RC)
+- npx tsc --noEmit -p . : RC 0.
+- node tools/parts.mjs --check : RC 1, 2 faults, the same two fault lines as in my last base of main
+  (out/work/play/parts-base.txt: roots' two webs to the wall, "ended"); on main 3aeefb12c NOT RUN by me. No file
+  of a part is mine.
+- tests/core/hint-session.test.ts 4 of 4; tests/core/hint-session-emulator.test.mjs 1 of 1, 70.97 s (the case
+  itself 70.1 s); tests/core/hint-once.test.ts 5 of 5; tests/core/hint-again.test.ts 1 of 1;
+  src/core/hint-line.test.ts 5 of 5; tests/core/hint-tell.test.ts 12 of 12; tests/core/hint-tell-form.test.ts
+  6 of 6; tests/core/ending.test.ts 9 of 9 (41.76 s); tests/core/papers.test.ts 7 of 7; tests/core/pause.test.ts
+  8 of 8; tests/core/turn-keys.test.ts 7 of 7; tests/core/lines-readable.test.ts 11 of 11;
+  tests/core/catch-up.test.ts 7 of 7; tests/core/headset-quiet.test.ts 4 of 4; tests/core/world-run.test.ts
+  23 of 23; tests/core/frame-list.test.ts 16 of 16; tests/core/hand-rest.test.ts 14 of 14; engine's new
+  tests/core/eye-drawn.test.ts 6 of 6.
+- My scratches (out/work/play, not in git's tree): hint-page.mjs RC 1 with the same 2 FAIL lines as on 74a4e9ff9
+  (stale lines of the scratch itself: they expect no line where the keys' tell now stands); tell-page.mjs RC 0;
+  tell-keys-page.mjs RC 0.
+
+FOR THE GATE
+- Slow files: tests/core/hint-session-emulator.test.mjs, 70.97 s here (71 to 89 s on 74a4e9ff9);
+  tests/core/ending.test.ts, 41.76 s.
+- Quick files: tests/core/hint-session.test.ts, tests/core/hint-once.test.ts.
+- tests/core/page.test.mjs runs beside it (the page loads src/capture/interface.ts): NOT RUN by me; perform's.
+- New config numbers: none.
+
+UNKNOWN
+- How the hint reads in a headset: nothing was opened, nothing judged by eye.
+
+RAW: play/raw-headset-hint-merged/ (0 the broken copy; 1 tsc; 2 parts-check; 3 to 24 the cases and the three
+scratches; the run script as .txt).

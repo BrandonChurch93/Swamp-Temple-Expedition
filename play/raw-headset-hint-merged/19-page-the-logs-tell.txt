@@ -1,0 +1,27 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 499edfd64ef3059225e2b973b99ad33eaec498c8
+TIME: 1:11:57 AM MT, Dec 11, 2026
+COMMAND: node ../play/tell-page.mjs
+---- output
+browser: shell build 1255
+the log run: {"preset":"setback.logrun.sill","putBackTo":"logrun.sill","beside":"logrun.logs","past":"logrun.past","mercySetBacks":2,"words":"The logs hang still now. Walk through."}
+page 1: mode live, device desktop, preset setback.logrun.sill, at logrun.sill, tick 4
+HOLDS  at the preset setback.logrun.sill: he stands in logrun.sill, no set-back counted, the line hidden and empty, the keys shown  [read: {"at":"logrun.sill","backs":0,"hint":{"text":"","hidden":true,"box":[0,0,0,0]}}]
+W held, to the first set-back: {"tick":68,"at":"logrun.sill","backs":1,"z":-0.6,"hint":{"text":"","hidden":true},"shownOnTheWay":0,"firstShown":null}
+HOLDS  W held: the logs set him back once; the tell does not show at that tick  [read: {"tick":68,"at":"logrun.sill","backs":1,"z":-0.6,"hint":{"text":"","hidden":true},"shownOnTheWay":0,"firstShown":null}]
+W held on, to set-back 2: {"tick":105,"at":"logrun.sill","backs":2,"z":-0.6,"hint":{"text":"The logs hang still now. Walk through.","hidden":false},"shownOnTheWay":1,"firstShown":[105,"The logs hang still now. Walk through."]}
+HOLDS  W held on: at the tick of set-back 2 (tick 105) the line reads "The logs hang still now. Walk through.", in logrun.sill  [read: {"tick":105,"at":"logrun.sill","backs":2,"z":-0.6,"hint":{"text":"The logs hang still now. Walk through.","hidden":false},"shownOnTheWay":1,"firstShown":[105,"The logs hang still now. Walk through."]}]
+HOLDS  between the first set-back and set-back 2 the line showed nothing but, at the last tick, the tell  [read: {"shownOnTheWay":1,"firstShown":[105,"The logs hang still now. Walk through."],"ticksBetween":37}]
+HOLDS  the line's box and the list of keys' box do not meet, and the line lies within the page  [read: {"hint":[483,24,797,62],"keys":[0,280,722,696]}]
+HOLDS  H: the list of keys is hidden, and the line with it  [read: {"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":true,"lines":22,"box":[0,0,0,0]},"tick":106,"at":"logrun.sill"}]
+HOLDS  H again: both show, and the line reads "The logs hang still now. Walk through."  [read: {"hint":{"text":"The logs hang still now. Walk through.","hidden":false,"box":[483,24,797,62]},"keys":{"hidden":false,"lines":22,"box":[0,280,722,696]},"tick":107,"at":"logrun.sill"}]
+HOLDS  he stands three seconds: the line still reads the tell  [read: {"text":"The logs hang still now. Walk through.","hidden":false,"box":[483,24,797,62]}]
+W held, through the logs: {"tick":615,"at":"logrun.past","backs":2,"z":-7.706666666666627,"hint":{"text":"","hidden":true},"shownOnTheWay":327,"firstShown":[288,"The logs hang still now. Walk through."]}
+HOLDS  W alone takes him through: the table has him in logrun.past with no set-back more, and the line is hidden and empty there  [read: {"tick":615,"at":"logrun.past","backs":2,"z":-7.706666666666627,"hint":{"text":"","hidden":true},"shownOnTheWay":327,"firstShown":[288,"The logs hang still now. Walk through."]}]
+page 2: mode capture, device desktop, at logrun.sill
+capture, after the set-backs: {"w":{"tick":105,"at":"logrun.sill","backs":2,"z":-0.6,"hint":{"text":"","hidden":true},"shownOnTheWay":0,"firstShown":null},"r":{"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":true,"lines":21,"box":[0,0,0,0]},"tick":110,"at":"logrun.sill"}}
+HOLDS  mode capture: after set-back 2 in logrun.sill the line is hidden and empty, and it never showed on the way (the list of keys is hidden)  [read: {"w":{"tick":105,"at":"logrun.sill","backs":2,"z":-0.6,"hint":{"text":"","hidden":true},"shownOnTheWay":0,"firstShown":null},"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":true}]
+HOLDS  the pages threw no error  [read: []]
+ALL HOLD
+---- end of output
+RC: 0

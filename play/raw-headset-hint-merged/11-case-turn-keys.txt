@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 499edfd64ef3059225e2b973b99ad33eaec498c8
+TIME: 1:11:26 AM MT, Dec 11, 2026
+COMMAND: npx vitest run tests/core/turn-keys.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/turn-keys.test.ts (7 tests) 18ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  08:11:27
+   Duration  285ms (transform 66ms, setup 0ms, import 89ms, tests 18ms, environment 0ms)
+
+---- end of output
+RC: 0

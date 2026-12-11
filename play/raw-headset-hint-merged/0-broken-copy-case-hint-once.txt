@@ -1,0 +1,44 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 0553b73983b8a0bf4d6a463c3c88c4bc571adee4
+TIME: 1:09:00 AM MT, Dec 11, 2026
+COMMAND: npx vitest run tests/core/hint-once.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/core/hint-once.test.ts (5 tests | 1 failed) 430ms
+     ✓ the murals row alone is said once, and its act leaves no mark on the table's state 2ms
+     × a walker is told once on each coming in and never twice in one stay; a walk started again forgets what was told 6ms
+     ✓ a telling broken off is not taken up again 0ms
+     ✓ a row that is not said once is told for as long as its act is owed 0ms
+     ✓ the proof fails on a broken copy of the rows: without the field he is told for as long as he stands 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/core/hint-once.test.ts > the sentence said once > a walker is told once on each coming in and never twice in one stay; a walk started again forgets what was told
+AssertionError: expected null to be 'Light the murals.' // Object.is equality
+
+- Expected:
+"Light the murals."
+
++ Received:
+null
+
+ ❯ tests/core/hint-once.test.ts:88:52
+     86|     expect(watch.shown(stateOf(again), v, hz)).toBe(null);
+     87|     expect(watch.shown(stateOf(again), v + n - 1, hz)).toBe(null);
+     88|     expect(watch.shown(stateOf(again), v + n, hz)).toBe(words);
+       |                                                    ^
+     89|     expect(watch.shown(stateOf(again), v + 2 * n - 1, hz)).toBe(words);
+     90|     expect(watch.shown(stateOf(again), v + 2 * n, hz)).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  08:09:01
+   Duration  865ms (transform 202ms, setup 0ms, import 245ms, tests 430ms, environment 0ms)
+
+---- end of output
+RC: 1

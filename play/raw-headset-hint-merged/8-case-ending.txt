@@ -1,0 +1,20 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 499edfd64ef3059225e2b973b99ad33eaec498c8
+TIME: 1:10:42 AM MT, Dec 11, 2026
+COMMAND: npx vitest run tests/core/ending.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ ✓  others  tests/core/ending.test.ts (9 tests) 39292ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  08:10:42
+   Duration  41.76s (transform 1.43s, setup 0ms, import 2.25s, tests 39.29s, environment 0ms)
+
+---- end of output
+RC: 0
