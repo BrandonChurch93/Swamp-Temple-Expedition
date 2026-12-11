@@ -31,6 +31,12 @@ function tell(text: string | null): void {
   }
 }
 
+/** The set-back's flash: how strongly the whole picture is covered, from 0 (not at all) to 1 (src/capture/flash.ts). */
+function flash(strength: number): void {
+  const cover = document.getElementById('flash');
+  if (cover) cover.style.opacity = String(strength);
+}
+
 /** The loading line of index.html goes: the first frame after the world is ready has come, or the world has failed, or this is no person's page (./capture/loading.ts). */
 function loaded(): void {
   const line = document.getElementById(LOADING_ID);
@@ -54,6 +60,7 @@ async function start(): Promise<void> {
     build,
     fail,
     tell,
+    flash,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
     loadStandIn: async (seed) => {
       const { createTestScene, TESTSCENE_DIAGNOSTICS } = await import('./testscene/index.ts');

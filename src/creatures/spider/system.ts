@@ -228,7 +228,10 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       const offM = distFlat(ctx.walker.feet, n.landed);
       if (offM < n.fightGapM) {
         // The wait has an end: after a stand-off's length it drops all the same, once he is clear of where its body comes down.
-        const waitsSince = slot.waitsSince ?? tick;
+        // It runs only while his blade is still: a swing starts it again, so one who still works the blade at the webs
+        // is waited for, as he was before the wait had an end (the deputy's note n3853: the person at the desktop
+        // cuts the webs before the take does and follows its hand there).
+        const waitsSince = swings ? tick : slot.waitsSince ?? tick;
         if (tick - waitsSince < n.standOffTicks || offM < n.clearM) return { ...now, dropAt: -1, waits: true, waitsSince };
       }
       const { waits: _waits, waitsSince: _waitsSince, ...free } = now;
@@ -250,7 +253,15 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
         // The table still stands at the cut webs: a walker who is backing up the hall is followed; to one who backs
         // no farther the spider reports the table's going to the rear itself, wherever he stands in the hall.
         const backs = dot(sub(ctx.walker.feet, ctx.before.walker.feet), facing(n.upHallDeg)) > 0;
-        if (at !== n.states.webs || backs || !ctx.act({ verb: n.meets.verb }).ok) return now;
+        const { quietSince: _quiet, ...came } = now;
+        if (at !== n.states.webs || backs) return came;
+        // He backs no farther. It is one who gives nothing more that is met where he stands: his feet still and his
+        // blade still for a stand-off's length. One who still walks or works the blade short of his place is
+        // waited for, as before the spider told the going itself (the deputy's note n3853).
+        const gives = swings || distFlat(ctx.walker.feet, ctx.before.walker.feet) > 0;
+        const quietSince = gives ? tick : slot.quietSince ?? tick;
+        if (tick - quietSince < n.standOffTicks || !ctx.act({ verb: n.meets.verb }).ok) return { ...came, quietSince };
+        now = came;
       }
       cue(ctx, SPIDER_DOES.rears, pose().p);
       return begin(now, 'rear', tick, n);
