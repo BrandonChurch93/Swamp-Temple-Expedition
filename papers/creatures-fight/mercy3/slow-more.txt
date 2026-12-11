@@ -1,0 +1,9 @@
+WHO creatures_builder
+WHEN 9:50:33 PM Dec 10 MT
+HEAD ec79f522b3ffd9ef1ba197d956c1034f393facf6 ; changed paths: none
+COMMAND node out/work/creatures/mercy/v3/slow-more.mjs /home/user/workspace/ste/out/work/creatures/mercy/v3/slow-more.txt 0.25:all 0.5:stands 0.25:stands
+THE TAKE comes to roots.fallen at 23546 and to roots.far at 24175; cut off 120 ticks after
+PACE 0.25 SLOW all: PAST YES; his ticks 125566; set-backs in the fight 2 [[102837,"The spider","roots.rears"],[113456,"The spider","roots.rears"]]; set-backs of all 4 [[61160,"The spiked logs","logrun.logs1"],[64730,"The spiked logs","logrun.logs1"]]; roots.fallen at 119375; roots.far at 125083; ended in roots.far; stopped by null; wall s 90
+PACE 0.5 SLOW stands: PAST YES; his ticks 42522; set-backs in the fight 2 [[37302,"The spider","roots.rears"],[38792,"The spider","roots.opening"]]; set-backs of all 4 [[23521,"The spiked logs","logrun.logs1"],[24990,"The spiked logs","logrun.logs1"]]; roots.fallen at 40728; roots.far at 42402; ended in roots.far; stopped by null; wall s 42
+PACE 0.25 SLOW stands: PAST YES; his ticks 68400; set-backs in the fight 2 [[61283,"The spider","roots.rears"],[63454,"The spider","roots.opening"]]; set-backs of all 4 [[40070,"The spiked logs","logrun.logs1"],[42855,"The spiked logs","logrun.logs1"]]; roots.fallen at 66054; roots.far at 68280; ended in roots.far; stopped by null; wall s 50
+RC 0

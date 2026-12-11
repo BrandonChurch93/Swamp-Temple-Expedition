@@ -1,0 +1,40 @@
+// Scratch: walk's slower person past the spider on the tree as it stands, at other paces than the kept case's (nothing written to the repo).
+import { resolve } from 'node:path';
+import { execSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { runnerImport } from 'vite';
+const root = '/home/user/workspace/ste';
+const imp = async (f) => (await runnerImport(resolve(root, f), { root, configFile: false })).module;
+const sh = (c) => execSync(c, { cwd: root }).toString().trim();
+const lines = [];
+const say = (s) => { lines.push(s); console.log(s); writeFileSync(process.argv[2], lines.join('\n') + '\n'); };
+say('WHO creatures_builder');
+say('WHEN ' + sh("TZ=America/Boise date '+%-I:%M:%S %p %b %-d'") + ' MT');
+say('HEAD ' + sh('git rev-parse HEAD') + ' ; changed paths: ' + (sh('git status --short') || 'none').split('\n').join(' | '));
+say('COMMAND node out/work/creatures/mercy/v3/slow-more.mjs ' + process.argv.slice(2).join(' '));
+const { readWalkSources } = await imp('src/walk/sources-node.ts');
+const { makeWorld } = await imp('src/walk/state.ts');
+const { gatherSystems } = await imp('src/walk/systems.ts');
+const { buildOf } = await imp('src/perform/numbers.ts');
+const { perform } = await imp('src/perform/take.ts');
+const { slowPersonFollows } = await imp('src/walk/person.ts');
+const { spiderNumbers } = await imp('src/creatures/spider/rig.ts');
+const sources = readWalkSources(root);
+const world = makeWorld(sources, gatherSystems());
+const n = spiderNumbers(world);
+const cameTo = new Map();
+let k = 0;
+const p = perform(world, buildOf(world).wholeTake, sources.config.seed, (_w, _i, state) => { k++; if (!cameTo.has(state.walker.table.at)) cameTo.set(state.walker.table.at, k); });
+const states = [...cameTo.keys()];
+const past = states[states.indexOf(n.states.fallen) + 1];
+const inputs = p.played.inputs.slice(0, cameTo.get(past) + 120);
+const fight = [n.states.webs, n.states.rears, n.states.opening];
+say(`THE TAKE comes to ${n.states.fallen} at ${cameTo.get(n.states.fallen)} and to ${past} at ${cameTo.get(past)}; cut off 120 ticks after`);
+for (const [pace, slow] of process.argv.slice(3).map((a) => a.split(':'))) {
+  const t0 = Date.now();
+  const run = slowPersonFollows(world, sources.config.seed, p.list.preset, inputs, Number(pace), slow);
+  const inFight = run.setBacks.filter((b) => fight.includes(b.inState));
+  const at = (id) => run.states.find((s) => s.state === id)?.tick ?? null;
+  say(`PACE ${pace} SLOW ${slow}: PAST ${run.endedIn === past ? 'YES' : 'NO'}; his ticks ${run.ticks}; set-backs in the fight ${inFight.length} ${JSON.stringify(inFight.map((b) => [b.tick, b.id, b.inState]))}; set-backs of all ${run.setBacks.length} ${JSON.stringify(run.setBacks.filter((b) => !fight.includes(b.inState)).map((b) => [b.tick, b.id, b.inState]))}; ${n.states.fallen} at ${at(n.states.fallen)}; ${past} at ${at(past)}; ended in ${run.endedIn}; stopped by ${run.stoppedBy}; wall s ${Math.round((Date.now() - t0) / 1000)}`);
+}
+say('RC 0');
