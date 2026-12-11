@@ -1,0 +1,121 @@
+STAND-IN WORDS FOR THE ACTS OF THE HANDS AND THE BLADE, FROM THE TABLE'S OUTLINE (n3809)
+Time: 6:13 PM MT, Dec 10, 2026 (read from the clock). By /root/tools_builder. Read only, by node and by reading.
+On main's head 25672e0a5877a6f0c831cb0ef40e5dcf7e6c09f8. No page was opened. NO WORD WAS WRITTEN INTO THE
+CONFIG OR INTO ANY FILE OF THE REPO: these are STAND-IN words for Brandon's look in the quality round, and
+hands lays them, not I. The data file: play/hints.json beside this paper. How it was made: play/raw-hints/.
+
+1 AND 2. THE DISTINCT ACTS AND A SENTENCE FOR EACH
+- 33 rows: 30 STAND-IN; 3 are in config.messages already and are given as they stand there. They answer 49
+  of the 77 acts of the outline. The other 28 are plain moves and are left out (the last line of the list).
+- A row: the act (verb and thing, the table's own), [the states of the outline it is done in], the words.
+- The form held by the script for every row: imperative, a capital first, a full stop, at most six words,
+  no key named; where the thing is a tool of the table its name is the config's (hands.items.<thing>.name:
+  machete, lantern, stone disc, jade idol). The other things are named by the table's own word for them
+  (curtain as "vine curtain", the config's word in units.boardwalk).
+- "the table asks first": what must be in the hand or riding before the act is taken (the row's needs).
+- Nine rows are moves and no act of the hands; each is kept for the reason beside it. Drop them freely.
+- The rings: the table names them ring 1 to ring 4 (the order of the layout's path) and a ring pulled out
+  of its turn starts the order again. "first" to "fourth" say the turn, not which ring it is in the room:
+  whether a person can tell the second ring from the third by what he sees is UNKNOWN to me.
+
+ 1  take machete  [landing.dock]  | "Take the machete."  IN THE CONFIG ALREADY
+ 2  take lantern  [landing.dock]  | "Take the lantern."  IN THE CONFIG ALREADY
+ 3  cut curtain  [boardwalk.curtain]  | "Cut the vine curtain."  STAND-IN
+      the table asks first: {"withWalker": ["machete", "lantern"], "inHand": ["machete"]}
+ 4  climb down  [boardwalk.end]  | "Climb down into the water."  STAND-IN
+      kept though no act of the hands: a move; the way on is not plain: the boardwalk ends broken over open water
+ 5  stow machete  [crossing.shallows, causeway.open, gate.socket, heart.freed]  | "Stow the machete."  STAND-IN
+ 6  stow lantern  [crossing.shallows, flooded.foot]  | "Stow the lantern."  STAND-IN
+ 7  take disc  [crossing.shallows]  | "Take the stone disc."  STAND-IN
+      the same act off the outline: gate.backShallows
+ 8  set down disc  [causeway.vines, gate.vines]  | "Set down the stone disc."  STAND-IN
+ 9  hold machete  [causeway.vines, gate.vines, logrun.sill]  | "Hold the machete."  STAND-IN
+10  cut vines  [causeway.vines, gate.vines]  | "Cut the vines."  STAND-IN
+      the table asks first: {"inHand": ["machete"]}
+11  pick up disc  [causeway.open, gate.socket]  | "Pick up the stone disc."  IN THE CONFIG ALREADY
+12  fit disc  [gate.socket]  | "Fit the stone disc."  STAND-IN
+      the table asks first: {"inHand": ["disc"]}
+13  turn disc  [gate.fitted]  | "Turn the stone disc."  STAND-IN
+      the table asks first: {"riding": ["machete", "lantern"]}
+14  hold lantern  [logrun.sill]  | "Hold the lantern."  STAND-IN
+15  cut rope  [logrun.sill]  | "Cut the rope."  STAND-IN
+      the table asks first: {"inHand": ["machete"]}
+      the same act off the outline: logrun.cut1, logrun.cut2
+16  cut roots  [roots.curtains, heart.altar]  | "Cut the roots."  STAND-IN
+      the table asks first: {"inHand": ["machete"]}
+17  light murals  [roots.murals]  | "Light the murals."  STAND-IN
+      the table asks first: {"inHand": ["lantern"]}
+18  cut thin roots  [roots.thin]  | "Cut the thin roots."  STAND-IN
+      the table asks first: {"inHand": ["machete"]}
+19  cut webs  [roots.webs]  | "Cut the webs."  STAND-IN
+      the table asks first: {"inHand": ["machete"]}
+20  back  [roots.cutWebs]  | "Back away from the spider."  STAND-IN
+      kept though no act of the hands: a move; the way on is not plain: he must go back, not on
+21  step back  [roots.rears]  | "Step back from the spider."  STAND-IN
+      kept though no act of the hands: a move; the way on is not plain: one step back before each hit
+22  hit spider  [roots.opening]  | "Hit the spider."  STAND-IN
+      the table asks first: {"inHand": ["machete"]}
+23  duck  [flooded.foot]  | "Put your head under the water."  STAND-IN
+      kept though no act of the hands: a move of the head; not plain: the first ring is found under the water
+24  pull ring 1  [flooded.under]  | "Pull the first ring."  STAND-IN
+25  rise  [flooded.under1]  | "Lift your head."  STAND-IN
+      kept though no act of the hands: a move of the head; kept so that every state of the rings has its sentence
+      the same act off the outline: flooded.under
+26  pull ring 2  [flooded.catch1]  | "Pull the second ring."  STAND-IN
+27  pull ring 3  [flooded.catch2]  | "Pull the third ring."  STAND-IN
+28  pull ring 4  [flooded.catch3]  | "Pull the fourth ring."  STAND-IN
+29  read journal (optional)  [sideroom.cell]  | "Read the journal."  STAND-IN
+      the same act off the outline: sideroom.cellFoot, sideroom.cellCatch1, sideroom.cellCatch2, sideroom.cellCatch3
+30  take idol  [heart.freed]  | "Take the jade idol."  STAND-IN
+31  squeeze through gap  [escape.logrun]  | "Squeeze through the gap."  STAND-IN
+      kept though no act of the hands: a move; the way on is not plain: the round door is rolling shut
+32  board boat  [escape.flight]  | "Board the boat."  STAND-IN
+33  look back  [escape.boat]  | "Look back at the temple."  STAND-IN
+      kept though no act of the hands: a move of the head; the last act of the walk, with the idol in the hand
+      the table asks first: {"inHand": ["idol"]}
+LEFT OUT (plain moves): step off (acts 1); walk (acts 4, 5, 7, 15, 21, 29, 35, 38, 50, 51, 62, 63); wade (acts 9, 
+10); climb (acts 14); go (acts 33, 34); turn aside (acts 59); walk back (acts 61); run (acts 67, 68, 69, 70, 71, 72, 
+73, 75). Of these, go (past the swinging logs) and run (the escape) are moves a person may not guess: no
+      sentence was made for them, since the note leaves plain moves out; say the word and I add them.
+
+3. THE DATA FILE AND THE SIMPLEST RULE
+- play/hints.json: a list of 33 objects. The four asked: act, thing, states, words. Beside them, for hands
+  to use or leave: verb, standIn, inConfigAlready, optional, outlineActs (the numbers of
+  play/acts-landing-to-escape.txt), alsoInStatesOffTheOutline, needs, why.
+- THE RULE, in one line: in a state of the outline, when no act of the table has been taken for N seconds,
+  show the sentence of the first act of that state's outline not yet done; clear it at the tick the table
+  takes an act (StepResult.act is set), by the table's own events.
+- Which act is "owed" in a state with more than one (crossing.shallows: stow machete, stow lantern, take
+  disc): one way, from what the Walker keeps (tools: where each tool is): go down the state's acts in the
+  outline's order and take the first whose end does not hold yet (stow: the tool rides; hold: it is in the
+  hand; take, pick up: it is with the walker; set down: it is down). Whether step() refuses an act whose
+  end holds already: UNKNOWN to me (not read).
+- CAN src/hands/messages.ts AND THE TABLE'S EVENTS CARRY IT AS THEY STAND? NO, by reading; four lacks:
+  a. The table's messages have three kinds only (src/walk/types.ts, line 178: take, dropped, leftBehind) and
+     every message row belongs to a tool (id "<thing>.<kind>"). messagesShowing (src/walk/step.ts, 149-157)
+     makes only <tool>.take and <tool>.dropped. A hint for "cut curtain" or "pull ring 1" has no tool.
+  b. src/hands/messages.ts reads its words by tool: textOf (line 73) looks only in messages.items and
+     messages.neededLater by thing; fixedOf (line 265) drops every row whose thing is no tool of the table.
+  c. Nothing counts "no act for N seconds". The Walker (src/walk/types.ts, 356-368) keeps seconds for each
+     tool let go, and no time in a state or since the last act. WorldState keeps the tick only. (A search
+     of src/walk, src/hands, src/capture for such a counter found none.)
+  d. Where the words float: a message is placed by its tool (beside, above, far, shut way). An act's thing
+     (the curtain, a ring, the socket) is a solid or a mechanism of the layout; its place must be read from
+     world/layout.json by its name. The place of "shut way" (the curtain's solid, shutSolid, line 90) is
+     the nearest thing that is there to copy.
+  What does carry: the events. step() gives 'message' events with shows and clears (src/walk/step.ts,
+  267-268) from the difference of messagesShowing before and after, so a new kind that messagesShowing
+  returns is shown and cleared by the table's own events with no new event. And a Message of hands
+  (messages.ts, lines 23-53) is text, a place, a letter height and whether it shows: only its fields thing
+  and row tie it to a tool. Whether the engine draws a line whose thing is no tool: UNKNOWN (not read).
+- So the smallest build, for hands and the walk together: a fourth kind of message; a counter on the
+  Walker; messagesShowing returns the owed act's id when the counter passes N; textOf reads the words from
+  a new list of the config; a place for each thing. N is a number for the config; it is not mine to set.
+
+4. DOES THE PAGE TELL A PERSON THE KEYS? (by reading src/ and index.html alone)
+- YES at a desktop, in the mode live: index.html has <pre id="keys" hidden>; src/capture/interface.ts,
+  lines 564-569, fills it with keyLines() (src/capture/desktop.ts, DESKTOP_KEYS, 11 lines: Mouse; W A S D or
+  the arrow keys; Shift; C; left and right mouse button; E and Q held with the mouse; the mouse wheel; R; H)
+  and shows it where mode is live; H shows or hides it. It lies at the lower left, 12 px monospace.
+  In a headset: no line about the controllers was found in src/capture/interface.ts. Whether a person
+  sees and reads the list on the live page: UNKNOWN (no page run).

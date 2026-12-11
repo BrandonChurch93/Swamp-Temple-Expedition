@@ -1,0 +1,683 @@
+[
+ {
+  "act": "take machete",
+  "verb": "take",
+  "thing": "machete",
+  "states": [
+   "landing.dock"
+  ],
+  "words": "Take the machete.",
+  "standIn": false,
+  "inConfigAlready": true,
+  "optional": false,
+  "outlineActs": [
+   2
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "take lantern",
+  "verb": "take",
+  "thing": "lantern",
+  "states": [
+   "landing.dock"
+  ],
+  "words": "Take the lantern.",
+  "standIn": false,
+  "inConfigAlready": true,
+  "optional": false,
+  "outlineActs": [
+   3
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "cut curtain",
+  "verb": "cut",
+  "thing": "curtain",
+  "states": [
+   "boardwalk.curtain"
+  ],
+  "words": "Cut the vine curtain.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   6
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "withWalker": [
+    "machete",
+    "lantern"
+   ],
+   "inHand": [
+    "machete"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "climb down",
+  "verb": "climb down",
+  "thing": null,
+  "states": [
+   "boardwalk.end"
+  ],
+  "words": "Climb down into the water.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   8
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": "a move; the way on is not plain: the boardwalk ends broken over open water"
+ },
+ {
+  "act": "stow machete",
+  "verb": "stow",
+  "thing": "machete",
+  "states": [
+   "crossing.shallows",
+   "causeway.open",
+   "gate.socket",
+   "heart.freed"
+  ],
+  "words": "Stow the machete.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   11,
+   19,
+   25,
+   65
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "stow lantern",
+  "verb": "stow",
+  "thing": "lantern",
+  "states": [
+   "crossing.shallows",
+   "flooded.foot"
+  ],
+  "words": "Stow the lantern.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   12,
+   52
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "take disc",
+  "verb": "take",
+  "thing": "disc",
+  "states": [
+   "crossing.shallows"
+  ],
+  "words": "Take the stone disc.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   13
+  ],
+  "alsoInStatesOffTheOutline": [
+   "gate.backShallows"
+  ],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "set down disc",
+  "verb": "set down",
+  "thing": "disc",
+  "states": [
+   "causeway.vines",
+   "gate.vines"
+  ],
+  "words": "Set down the stone disc.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   16,
+   22
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "hold machete",
+  "verb": "hold",
+  "thing": "machete",
+  "states": [
+   "causeway.vines",
+   "gate.vines",
+   "logrun.sill"
+  ],
+  "words": "Hold the machete.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   17,
+   23,
+   30
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "cut vines",
+  "verb": "cut",
+  "thing": "vines",
+  "states": [
+   "causeway.vines",
+   "gate.vines"
+  ],
+  "words": "Cut the vines.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   18,
+   24
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "inHand": [
+    "machete"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "pick up disc",
+  "verb": "pick up",
+  "thing": "disc",
+  "states": [
+   "causeway.open",
+   "gate.socket"
+  ],
+  "words": "Pick up the stone disc.",
+  "standIn": false,
+  "inConfigAlready": true,
+  "optional": false,
+  "outlineActs": [
+   20,
+   26
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "fit disc",
+  "verb": "fit",
+  "thing": "disc",
+  "states": [
+   "gate.socket"
+  ],
+  "words": "Fit the stone disc.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   27
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "inHand": [
+    "disc"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "turn disc",
+  "verb": "turn",
+  "thing": "disc",
+  "states": [
+   "gate.fitted"
+  ],
+  "words": "Turn the stone disc.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   28
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "riding": [
+    "machete",
+    "lantern"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "hold lantern",
+  "verb": "hold",
+  "thing": "lantern",
+  "states": [
+   "logrun.sill"
+  ],
+  "words": "Hold the lantern.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   31
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "cut rope",
+  "verb": "cut",
+  "thing": "rope",
+  "states": [
+   "logrun.sill"
+  ],
+  "words": "Cut the rope.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   32
+  ],
+  "alsoInStatesOffTheOutline": [
+   "logrun.cut1",
+   "logrun.cut2"
+  ],
+  "needs": {
+   "inHand": [
+    "machete"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "cut roots",
+  "verb": "cut",
+  "thing": "roots",
+  "states": [
+   "roots.curtains",
+   "heart.altar"
+  ],
+  "words": "Cut the roots.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   36,
+   64
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "inHand": [
+    "machete"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "light murals",
+  "verb": "light",
+  "thing": "murals",
+  "states": [
+   "roots.murals"
+  ],
+  "words": "Light the murals.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   37
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "inHand": [
+    "lantern"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "cut thin roots",
+  "verb": "cut",
+  "thing": "thin roots",
+  "states": [
+   "roots.thin"
+  ],
+  "words": "Cut the thin roots.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   39
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "inHand": [
+    "machete"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "cut webs",
+  "verb": "cut",
+  "thing": "webs",
+  "states": [
+   "roots.webs"
+  ],
+  "words": "Cut the webs.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   40
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "inHand": [
+    "machete"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "back",
+  "verb": "back",
+  "thing": null,
+  "states": [
+   "roots.cutWebs"
+  ],
+  "words": "Back away from the spider.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   41
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": "a move; the way on is not plain: he must go back, not on"
+ },
+ {
+  "act": "step back",
+  "verb": "step back",
+  "thing": null,
+  "states": [
+   "roots.rears"
+  ],
+  "words": "Step back from the spider.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   42,
+   44,
+   46,
+   48
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": "a move; the way on is not plain: one step back before each hit"
+ },
+ {
+  "act": "hit spider",
+  "verb": "hit",
+  "thing": "spider",
+  "states": [
+   "roots.opening"
+  ],
+  "words": "Hit the spider.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   43,
+   45,
+   47,
+   49
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "inHand": [
+    "machete"
+   ]
+  },
+  "why": null
+ },
+ {
+  "act": "duck",
+  "verb": "duck",
+  "thing": null,
+  "states": [
+   "flooded.foot"
+  ],
+  "words": "Put your head under the water.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   53
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": "a move of the head; not plain: the first ring is found under the water"
+ },
+ {
+  "act": "pull ring 1",
+  "verb": "pull",
+  "thing": "ring 1",
+  "states": [
+   "flooded.under"
+  ],
+  "words": "Pull the first ring.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   54
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "rise",
+  "verb": "rise",
+  "thing": null,
+  "states": [
+   "flooded.under1"
+  ],
+  "words": "Lift your head.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   55
+  ],
+  "alsoInStatesOffTheOutline": [
+   "flooded.under"
+  ],
+  "needs": null,
+  "why": "a move of the head; kept so that every state of the rings has its sentence"
+ },
+ {
+  "act": "pull ring 2",
+  "verb": "pull",
+  "thing": "ring 2",
+  "states": [
+   "flooded.catch1"
+  ],
+  "words": "Pull the second ring.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   56
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "pull ring 3",
+  "verb": "pull",
+  "thing": "ring 3",
+  "states": [
+   "flooded.catch2"
+  ],
+  "words": "Pull the third ring.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   57
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "pull ring 4",
+  "verb": "pull",
+  "thing": "ring 4",
+  "states": [
+   "flooded.catch3"
+  ],
+  "words": "Pull the fourth ring.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   58
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "read journal",
+  "verb": "read",
+  "thing": "journal",
+  "states": [
+   "sideroom.cell"
+  ],
+  "words": "Read the journal.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": true,
+  "outlineActs": [
+   60
+  ],
+  "alsoInStatesOffTheOutline": [
+   "sideroom.cellFoot",
+   "sideroom.cellCatch1",
+   "sideroom.cellCatch2",
+   "sideroom.cellCatch3"
+  ],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "take idol",
+  "verb": "take",
+  "thing": "idol",
+  "states": [
+   "heart.freed"
+  ],
+  "words": "Take the jade idol.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   66
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "squeeze through gap",
+  "verb": "squeeze through",
+  "thing": "gap",
+  "states": [
+   "escape.logrun"
+  ],
+  "words": "Squeeze through the gap.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   74
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": "a move; the way on is not plain: the round door is rolling shut"
+ },
+ {
+  "act": "board boat",
+  "verb": "board",
+  "thing": "boat",
+  "states": [
+   "escape.flight"
+  ],
+  "words": "Board the boat.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   76
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": null,
+  "why": null
+ },
+ {
+  "act": "look back",
+  "verb": "look back",
+  "thing": null,
+  "states": [
+   "escape.boat"
+  ],
+  "words": "Look back at the temple.",
+  "standIn": true,
+  "inConfigAlready": false,
+  "optional": false,
+  "outlineActs": [
+   77
+  ],
+  "alsoInStatesOffTheOutline": [],
+  "needs": {
+   "inHand": [
+    "idol"
+   ]
+  },
+  "why": "a move of the head; the last act of the walk, with the idol in the hand"
+ }
+]

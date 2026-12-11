@@ -1,0 +1,73 @@
+# A scratch of tools_builder (n3809), read only of the repo: makes out/work/play/hints/hints.json and the lines of the
+# paper from the table's rows (out/work/play/acts/table.json, written by acts-dump.mjs at main's head) and the
+# outline as played (out/work/play/acts/acts-lines.txt). The sentences are the list below: STAND-IN words, written
+# into no file of the repo. It fails where a row of the list is no act of the table or a sentence breaks the form.
+import json, re
+W = '/home/user/workspace/Swamp-Temple-Expedition/out/work/play'
+d = json.load(open(W + '/acts/table.json'))
+acts = [a for a in d['acts'] if a['by'] == 'walker']
+names = {t['id']: t['name'] for t in d['tools']}
+have = {m['words'] for m in d['messages']}
+# the outline as played: number, optional, verb+thing, from
+played = []
+for l in open(W + '/acts/acts-lines.txt'):
+    m = re.match(r'\s*(\d+)( \(optional\))?  (.*?)  \[(.*?)\]', l)
+    if m:
+        w = m.group(4); played.append((int(m.group(1)), bool(m.group(2)), m.group(3), w[3:] if w.startswith('in ') else w.split(' > ')[0]))
+HAND = ['stow', 'hold', 'set down', 'pick up']
+# verb, thing, words, why it is in the list where it is no act of the hands
+S = [
+ ('take', 'machete', 'Take the machete.', None), ('take', 'lantern', 'Take the lantern.', None),
+ ('cut', 'curtain', 'Cut the vine curtain.', None),
+ ('climb down', None, 'Climb down into the water.', 'a move; the way on is not plain: the boardwalk ends broken over open water'),
+ ('stow', 'machete', 'Stow the machete.', None), ('stow', 'lantern', 'Stow the lantern.', None),
+ ('take', 'disc', 'Take the stone disc.', None), ('set down', 'disc', 'Set down the stone disc.', None),
+ ('hold', 'machete', 'Hold the machete.', None), ('cut', 'vines', 'Cut the vines.', None),
+ ('pick up', 'disc', 'Pick up the stone disc.', None), ('fit', 'disc', 'Fit the stone disc.', None),
+ ('turn', 'disc', 'Turn the stone disc.', None), ('hold', 'lantern', 'Hold the lantern.', None),
+ ('cut', 'rope', 'Cut the rope.', None), ('cut', 'roots', 'Cut the roots.', None),
+ ('light', 'murals', 'Light the murals.', None), ('cut', 'thin roots', 'Cut the thin roots.', None),
+ ('cut', 'webs', 'Cut the webs.', None),
+ ('back', None, 'Back away from the spider.', 'a move; the way on is not plain: he must go back, not on'),
+ ('step back', None, 'Step back from the spider.', 'a move; the way on is not plain: one step back before each hit'),
+ ('hit', 'spider', 'Hit the spider.', None),
+ ('duck', None, 'Put your head under the water.', 'a move of the head; not plain: the first ring is found under the water'),
+ ('pull', 'ring 1', 'Pull the first ring.', None),
+ ('rise', None, 'Lift your head.', 'a move of the head; kept so that every state of the rings has its sentence'),
+ ('pull', 'ring 2', 'Pull the second ring.', None), ('pull', 'ring 3', 'Pull the third ring.', None),
+ ('pull', 'ring 4', 'Pull the fourth ring.', None),
+ ('read', 'journal', 'Read the journal.', None), ('take', 'idol', 'Take the jade idol.', None),
+ ('squeeze through', 'gap', 'Squeeze through the gap.', 'a move; the way on is not plain: the round door is rolling shut'),
+ ('board', 'boat', 'Board the boat.', None),
+ ('look back', None, 'Look back at the temple.', 'a move of the head; the last act of the walk, with the idol in the hand'),
+]
+out = []; used = set()
+for verb, thing, words, why in S:
+    said = f'{verb} {thing}' if thing else verb
+    on = [p for p in played if p[2] == said]
+    assert on, said
+    for p in on: used.add(p[0])
+    rows = [a for a in acts if a['verb'] == verb and a.get('thing') == thing]
+    if verb not in HAND: assert rows, said
+    states = list(dict.fromkeys(p[3] for p in on))
+    right = [a['from'] for a in rows if a.get('turn') != 'wrong']
+    also = [s for s in dict.fromkeys(right) if s not in states]
+    assert words.endswith('.') and words[0].isupper() and len(words[:-1].split()) <= 6, words
+    if thing in names: assert names[thing] in words, words
+    needs = next((a['needs'] for a in rows if a['from'] in states and a.get('needs')), None)
+    out.append({'act': said, 'verb': verb, 'thing': thing, 'states': states, 'words': words, 'standIn': words not in have,
+                'inConfigAlready': words in have, 'optional': all(p[1] for p in on), 'outlineActs': [p[0] for p in on],
+                'alsoInStatesOffTheOutline': also, 'needs': needs, 'why': why})
+left = {}
+for n, opt, said, frm in played:
+    if n not in used: left.setdefault(said, []).append(n)
+json.dump(out, open(W + '/hints/hints.json', 'w'), indent=1); open(W + '/hints/hints.json', 'a').write('\n')
+with open(W + '/hints/lines.txt', 'w') as f:
+    for i, h in enumerate(out, 1):
+        mark = 'IN THE CONFIG ALREADY' if h['inConfigAlready'] else 'STAND-IN'
+        f.write(f"{i:>2}  {h['act']}{' (optional)' if h['optional'] else ''}  [{', '.join(h['states'])}]  | \"{h['words']}\"  {mark}\n")
+        if h['why']: f.write(f"      kept though no act of the hands: {h['why']}\n")
+        if h['needs']: f.write(f"      the table asks first: {json.dumps(h['needs'])}\n")
+        if h['alsoInStatesOffTheOutline']: f.write(f"      the same act off the outline: {', '.join(h['alsoInStatesOffTheOutline'])}\n")
+    f.write('LEFT OUT (plain moves): ' + '; '.join(f"{k} (acts {', '.join(map(str, v))})" for k, v in left.items()) + '\n')
+print(len(out), 'rows;', sum(h['standIn'] for h in out), 'stand-in;', sum(h['inConfigAlready'] for h in out), 'in the config already; acts of the outline covered:', len(used), 'of', len(played), '; left out:', {k: len(v) for k, v in left.items()})

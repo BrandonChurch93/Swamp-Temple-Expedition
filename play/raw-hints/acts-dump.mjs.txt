@@ -1,0 +1,20 @@
+// A scratch of tools_builder (n3790, task 3), read only: builds the walk's table by node (Vite's own runner, as
+// src/walk/run-walk.mjs loads it; nothing is drawn, no page) and writes its rows as JSON to out/work/play/acts/.
+// Run from the tree's root: node ../play/acts-dump.mjs
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.cwd();
+const { runnerImport } = await import(pathToFileURL(createRequire(`${root}/package.json`).resolve('vite')).href);
+const load = async (f) => (await runnerImport(`${root}/${f}`, { root, configFile: false })).module;
+const { readWalkSources } = await load('src/walk/sources-node.ts');
+const T = await load('src/walk/table.ts');
+const src = readWalkSources(root);
+const t = T.buildWalkTable(src);
+const out = `${root}/../play/acts`;
+mkdirSync(out, { recursive: true });
+const dump = { keys: Object.keys(t), areas: t.areas.map((a) => ({ area: a.area, keys: Object.keys(a), states: a.states.length, acts: a.acts.length })),
+  states: T.allStates(t), acts: T.allActs(t), messages: T.allMessages(t), mechanisms: T.allMechanisms(t), setBacks: T.allSetBacks(t), beats: T.allBeats(t),
+  tools: t.tools ?? null, free: t.free ?? null, hands: t.hands ?? null, messagesOfConfig: src.config.messages };
+writeFileSync(`${out}/table.json`, JSON.stringify(dump, null, 1));
+console.log(`areas ${t.areas.length}, states ${dump.states.length}, acts ${dump.acts.length} (${dump.acts.filter((a) => a.by === 'walker').length} by the walker), messages ${dump.messages.length}`);
