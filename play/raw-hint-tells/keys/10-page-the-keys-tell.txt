@@ -1,0 +1,23 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-keys)
+HEAD: 10b60637a67cbce1b3d57c708ce1200bd82534dc
+TIME: 7:31:58 PM MT, Dec 10, 2026
+COMMAND: node ../play/tell-keys-page.mjs
+---- output
+browser: shell build 1255
+the tell: {"words":"Left and Right arrows turn, I and K look up and down.","state":"landing.boat"}
+page 1: mode live, device desktop, at landing.boat, tick 0
+at the start: {"hint":{"text":"Left and Right arrows turn, I and K look up and down.","hidden":false,"box":[425,24,855,62]},"keys":{"hidden":false,"lines":11,"box":[0,478,1162,696]},"tick":1,"at":"landing.boat"}
+HOLDS  at the start, in landing.boat, one tick made: the keys show and the line reads "Left and Right arrows turn, I and K look up and down."  [read: {"hint":{"text":"Left and Right arrows turn, I and K look up and down.","hidden":false,"box":[425,24,855,62]},"keys":{"hidden":false,"lines":11,"box":[0,478,1162,696]},"tick":1,"at":"landing.boat"}]
+HOLDS  the line's box and the list of keys' box do not meet, and the line lies within the page  [read: {"hint":[425,24,855,62],"keys":[0,478,1162,696]}]
+HOLDS  H: the list of keys is hidden, and the line with it  [read: {"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":true,"lines":11,"box":[0,0,0,0]},"tick":2,"at":"landing.boat"}]
+HOLDS  H again: both show, and the line reads the tell  [read: {"hint":{"text":"Left and Right arrows turn, I and K look up and down.","hidden":false,"box":[425,24,855,62]},"keys":{"hidden":false,"lines":11,"box":[0,478,1162,696]},"tick":3,"at":"landing.boat"}]
+HOLDS  the boat has glided in (tick 600), he is still in landing.boat: the line still reads the tell  [read: {"hint":{"text":"Left and Right arrows turn, I and K look up and down.","hidden":false,"box":[425,24,855,62]},"keys":{"hidden":false,"lines":11,"box":[0,478,1162,696]},"tick":600,"at":"landing.boat"}]
+HOLDS  W walks him off the boat: in landing.dock the line is hidden and empty  [read: {"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":false,"lines":11,"box":[0,478,1162,696]},"tick":749,"at":"landing.dock"}]
+HOLDS  one tick before 12 s since the step off: still nothing  [read: {"text":"","hidden":true,"box":[0,0,0,0]}]
+HOLDS  at 12 s since the step off (tick 1469, off at 749): the line reads "Take the machete.", as before  [read: {"text":"Take the machete.","hidden":false,"box":[558,24,722,62]}]
+page 2: mode capture, device desktop
+HOLDS  mode capture: at the start, in landing.boat, the line is hidden and empty (and the list of keys is hidden)  [read: {"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":true,"lines":11,"box":[0,0,0,0]},"tick":5,"at":"landing.boat"}]
+HOLDS  the pages threw no error  [read: []]
+ALL HOLD
+---- end of output
+RC: 0
