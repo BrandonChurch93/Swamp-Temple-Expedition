@@ -95,3 +95,83 @@ describe('a pause on one key', () => {
     }
   });
 });
+
+// The deputy's note n3869 of Dec 10, 2026, 1: whether the view jumps at the second press by the mouse's turn made
+// while the walk was held. The device (src/capture/desktop.ts) gathers the mouse's turn until a tick takes it, and
+// no tick is made while the pause holds: what the mouse did meanwhile must be dropped, not laid into the first
+// tick after. The pause tells the device (`press(code, clock, device)` sets the device's `held`), and a device
+// that is held takes nothing from the mouse: no turn, no tilt, no aim of a hand, no reach, no grip.
+import { resolve } from 'node:path';
+import { DesktopDevice, type DesktopNumbers } from '../../src/capture/desktop.ts';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+
+describe('a pause drops what the mouse did while it held', () => {
+  const config = readRawConfig(resolve(__dirname, '..', '..')) as { walk: { eyeHeightM: number }; engine: Record<string, number> };
+  const deviceNumbers: DesktopNumbers = {
+    eyeHeightM: config.walk.eyeHeightM,
+    mouseDegreesPerPixel: config.engine.desktopMouseDegreesPerPixel,
+    pitchLimitDegrees: config.engine.desktopPitchLimitDegrees,
+    loweredHeadM: config.engine.desktopLoweredHeadM,
+    handSideM: config.engine.desktopHandSideM,
+    handDownM: config.engine.desktopHandDownM,
+    handNearM: config.engine.desktopHandNearM,
+    handFarM: config.engine.desktopHandFarM,
+    handWheelStepM: config.engine.desktopHandWheelStepM,
+  };
+
+  it('the turn and the tilt the mouse made while the walk was held are not in the first tick after: the view does not jump', () => {
+    const { clock } = pageClock();
+    const pause = new Pause();
+    const device = new DesktopDevice(deviceNumbers);
+    device.mouseMove(-50, -20);
+    const before = device.take();
+    expect(before.turnDeg).toBeCloseTo(50 * deviceNumbers.mouseDegreesPerPixel, 9);
+    expect(pause.press(PAUSE_KEY, clock, device)).toBe(PAUSED_WORDS);
+    expect(device.held).toBe(true);
+    device.mouseMove(-400, -150);
+    device.mouseMove(90, 30);
+    expect(pause.press(PAUSE_KEY, clock, device)).toBeNull();
+    expect(device.held).toBe(false);
+    const after = device.take();
+    expect(after.turnDeg).toBe(0);
+    expect(after.head).toEqual(before.head);
+    // And the mouse turns him again from there, as before the pause.
+    device.mouseMove(-10, 0);
+    expect(device.take().turnDeg).toBeCloseTo(10 * deviceNumbers.mouseDegreesPerPixel, 9);
+  });
+
+  it('a button, the wheel and a hand\'s aim made while held are dropped too: the hands are where they were', () => {
+    const { clock } = pageClock();
+    const pause = new Pause();
+    const device = new DesktopDevice(deviceNumbers);
+    device.key('KeyQ', true);
+    device.mouseMove(-30, 10);
+    device.key('KeyQ', false);
+    device.wheel(-1);
+    const before = device.take();
+    pause.press(PAUSE_KEY, clock, device);
+    expect(device.press(0)).toBe(false);
+    expect(device.press(2)).toBe(false);
+    device.wheel(-1);
+    device.wheel(-1);
+    device.key('KeyQ', true);
+    device.mouseMove(200, -90);
+    device.key('KeyQ', false);
+    pause.press(PAUSE_KEY, clock, device);
+    const after = device.take();
+    expect(after.grip).toEqual(before.grip);
+    expect(after.hands).toEqual(before.hands);
+    expect(after.head).toEqual(before.head);
+    expect(after.turnDeg).toBe(0);
+    // After the pause a button closes a hand again.
+    expect(device.press(0)).toBe(true);
+    expect(device.take().grip.main).toBe(!before.grip.main);
+  });
+
+  it('a pause with no device beside it holds and lets go as before', () => {
+    const { clock } = pageClock();
+    const pause = new Pause();
+    expect(pause.press(PAUSE_KEY, clock)).toBe(PAUSED_WORDS);
+    expect(pause.press(PAUSE_KEY, clock)).toBeNull();
+  });
+});
