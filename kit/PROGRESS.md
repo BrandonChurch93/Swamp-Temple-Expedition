@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch24 is on `main`; batch25 is not cut.
+- Open step: batches: batch25 is on `main`; batch26 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2978,6 +2978,7 @@ none
 - Dec 10, 2026, 5:33 PM MT: Fault 88: hands': dropped things' words cross them (agent/hands-report 3fe6b5452): rows over 0, largest share: machete 12/24, 0.1645; disc 10/16, 0.1201; idol 5/12, 0.0458; lantern 2/16, 0.0048; disc far 24/88, 0.8182.
 - Dec 10, 2026, 5:33 PM MT: Landed, on the lead's word of 5:29 PM MT: lead/batch24 7ba202a55 merged into main: look's part, draw-seconds, walk's escape lists, parts' verdict and `planned`.
 - Dec 10, 2026, 5:40 PM MT: Addendum 019 on main, on the lead's mail of 5:29 PM MT: the aim is the whole experience playable at the live address, quality last. Eight old lines moved whole to kit/PROGRESS-archive.md.
+- Dec 10, 2026, 5:41 PM MT: Landed, by addendum 019 (the deputy lands what adds no new red): batch 25, agent/core-session-rig 3269e95f1 merged into main: in a session the rig stands lower under the side passage's roof; its case red on 4369111cf, green here.
 
 ## From planning (Dec 1, 2026)
 

@@ -298,8 +298,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         ...(heldUp === undefined ? {} : { heldUp }),
         // The camera is the walker's eyes: the head of the state, in the world's frame; or of the walker who stands at a place of his own.
         eyes,
-        // The rig a session stands its eyes on: the state's, at this tick.
-        rig: { p: state.walker.rig.p, q: turnAboutY(state.walker.rig.yawDeg) },
+        // The rig a session stands its eyes on: the state's, at this tick, lower by what the walk names under a low roof (walker.sunkM); the state's own rig stays the point on the floor.
+        rig: { p: state.walker.sunkM ? [state.walker.rig.p[0], state.walker.rig.p[1] - state.walker.sunkM, state.walker.rig.p[2]] : state.walker.rig.p, q: turnAboutY(state.walker.rig.yawDeg) },
         colliders: [...solids, ...moving],
         walker: { feet: state.walker.feet, headY: state.walker.head.p[1], widthM: config.walk.bodyWidthM },
         path,
