@@ -1,0 +1,41 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 08:32:20 MST 2026
+HEAD: c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (main, the candidate of n4144; detached, clean; tree 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5)
+BUILD: none made on this machine for this run (no npm run build; the file reads no built page); mode: none
+PROOF SWITCH (the address word catchup): off (no page is opened by this file)
+FILE: 7 of tests/SLOW-SET.txt: tests/creatures/whole-take.test.ts
+FREE-MB-BEFORE: 879
+COMMAND: npm test -- tests/creatures/whole-take.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/whole-take.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+[90mstdout[2m | tests/creatures/whole-take.test.ts[2m > [22m[2mthe alligator's giving way and the performer's whole walk[2m > [22m[2mLanding: the animal of the arrival lies afloat at its rest, its swim in ended, by the tick the performer stands on the landing platform
+[22m[39mLANDING the animal lies at its rest from tick 775; the performer stands on the platform from tick 1214
+
+[90mstdout[2m | tests/creatures/whole-take.test.ts[2m > [22m[2mthe escape's two hand the water their marks (kit/addenda/009, rule 9; the lead's note n2590, point 3)[2m > [22m[2mMarks: each of the two hands one mark at every tick the walk's timetable has it draw a wake, and none at its rest before or once it is under
+[22m[39mEscape: the beat of the two runs from tick 39913 to 41152. alligator.big: a mark at each of 180 ticks, 40398 to 40577, strength 1.000 falling to 0.011, top speed 2.848 m/s; alligator.second: a mark at each of 180 ticks, 40398 to 40577, strength 1.000 falling to 0.011, top speed 2.672 m/s.
+
+[90mstdout[2m | tests/creatures/whole-take.test.ts[2m > [22m[2mthe alligator drawn higher at its rest and the performer's whole take[2m > [22m[2mSum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place
+[22m[39mREST UP AND THE TAKE: with restUpM 0.04 and escapeDrawnDownM 0.02: 41152 ticks, sum 04e45ef8632cffdb1c8c3a3e4dc57d323063faeb91ae6a8575228addcb45ea21; with 0: 41152 ticks, sum 04e45ef8632cffdb1c8c3a3e4dc57d323063faeb91ae6a8575228addcb45ea21
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/whole-take.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 269929[2mms[22m[39m
+     [33m[2m✓[22m[39m Beside: no part of the fallen spider is nearer to the performer's middle line than half his body and the lead's 0.1 m [33m 9371[2mms[22m[39m
+     [33m[2m✓[22m[39m Beside, broken: a spider that falls where it stood lies on his way [33m 9198[2mms[22m[39m
+     [33m[2m✓[22m[39m Clear: no part of it is inside a solid as it falls and as it lies [33m 38194[2mms[22m[39m
+     [33m[2m✓[22m[39m Reach: no leg is short of its foot as it falls and as it lies [33m 6883[2mms[22m[39m
+     [33m[2m✓[22m[39m Still: once settled it lies the same to the end of the take [33m 6853[2mms[22m[39m
+     [33m[2m✓[22m[39m Still, broken: a run in which it is back on its feet at one later tick [33m 3487[2mms[22m[39m
+     [33m[2m✓[22m[39m Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place [33m 39889[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m   Start at [22m 15:32:21
+[2m   Duration [22m 272.52s[2m (transform 1.18s, setup 0ms, import 2.36s, tests 269.93s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 273
+FREE-MB-AFTER: 880

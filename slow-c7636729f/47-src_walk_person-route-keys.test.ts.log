@@ -1,0 +1,26 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 08:48:39 MST 2026
+HEAD: c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (main, the candidate of n4144; detached, clean; tree 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5)
+BUILD: none made on this machine for this run (no npm run build; the file reads no built page); mode: none
+PROOF SWITCH (the address word catchup): off (no page is opened by this file)
+FILE: 47 of tests/SLOW-SET.txt: src/walk/person-route-keys.test.ts
+FREE-MB-BEFORE: 879
+COMMAND: npm test -- src/walk/person-route-keys.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/person-route-keys.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-route-keys.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 144038[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: on a page too small to aim a hand on, he does not come to every state [33m 52794[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 15:48:39
+[2m   Duration [22m 145.66s[2m (transform 822ms, setup 0ms, import 1.39s, tests 144.04s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 146
+FREE-MB-AFTER: 879
