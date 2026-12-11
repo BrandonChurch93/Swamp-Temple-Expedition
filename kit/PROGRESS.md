@@ -3040,6 +3040,7 @@ none
 - Dec 10, 2026, 10:23 PM MT: Recorded: the lists grown by the group; gap.test.ts 52 s and spider-mercy-person.test.ts 170 s slow by their builders' seconds; tests/hands/reading.test.mjs placed at 572 s by hands' run.
 - Dec 10, 2026, 10:23 PM MT: Recorded, the lead's word of 9:08 PM: Decisions lines for gapSteerInM 0.45 (with its known gap) and mercySetBacks 2; one later item in Open items.
 - Dec 10, 2026, 10:35 PM MT: Landed, by addendum 019: batch 70, agent/core-lines-readable aba4aae3c merged into main: engine's page mends: the loading words on a black band at 12 percent; the keys list inside its panel
+- Dec 10, 2026, 10:35 PM MT: Recorded: the quick list grown by tests/core/lines-readable.test.ts.
 
 ## From planning (Dec 1, 2026)
 
