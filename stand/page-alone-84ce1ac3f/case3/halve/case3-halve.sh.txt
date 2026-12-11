@@ -1,0 +1,39 @@
+#!/bin/bash
+# The landing that brought case 3 of tests/core/page.test.mjs red (the deputy's note n3942): main's first parents
+# between 9ebc9653a (5 green of 5) and 84ce1ac3f (4 red of 5), halved. A head: three runs of the same command; five
+# where all three are green. A head with a red run counts red; a head green five times counts green.
+# A head is made ready by npm ci alone: the test builds its own two sites under out/work/test-page at every run
+# and reads neither dist/ nor the take.
+set -u
+P=/home/user/workspace/ste/out/work/perform; W=$P/wt
+L=(af509f1b5 0c1434473 f20e5f424 e2dc989b2 8e9d9953a fc15b4fe5 b6d9d7a8c 091cd6e51 9bb0fcd81 1055f5aa5 506195501 b5d8535ca b0f180976 9db50e48e 74fdeb280 647e92188 acdfdd40e 74729d684 382269d3b 91f25036e c23588416 c95d61e1f 8e18f3920 f2dc749e5)
+now() { TZ=America/Boise date +%H:%M:%S; }
+oom() { grep '^oom_kill ' /sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup | head -1)/memory.events; }
+cd "$W" || exit 1
+lo=-1; hi=${#L[@]}; i=9; n=0
+echo "HALVE START $(now); green end 9ebc9653a (index -1), red end 84ce1ac3f (index $hi); $(oom); free disk $(df -m $P | tail -1 | awk '{print $4}') MB"
+while [ $(( hi - lo )) -gt 1 ]; do
+  h=${L[$i]}; H=$(git rev-parse "$h^{commit}") || exit 9; G=$P/gates/case3-$h; mkdir -p "$G"
+  [ "$(git status --porcelain | wc -l)" = 0 ] || { echo "TREE NOT CLEAN: stop"; exit 3; }
+  git -c gc.auto=0 checkout -q --detach "$H" || exit 4
+  s=$(now); t=$(date +%s); npm ci --no-audit --no-fund > "$G/npm-ci.log" 2>&1; x=$?
+  echo "HEAD $h (index $i) $(git rev-parse HEAD) tree $(git rev-parse HEAD^{tree}); npm-ci RC $x began $s ($(( $(date +%s) - t )) s); status lines $(git status --porcelain | wc -l); disk $(df -m $P | tail -1 | awk '{print $4}') MB"
+  [ $x = 0 ] || { echo "RED AT npm-ci on $h: stopped here; nothing mended"; exit 5; }
+  red=0; row=""
+  for k in 1 2 3 4 5; do
+    [ $k -gt 3 ] && [ $red -gt 0 ] && break
+    s=$(now); t=$(date +%s)
+    npx vitest run tests/core/page.test.mjs -t "counts a context that was taken and given back" > "$G/run-$k.log" 2>&1; x=$?
+    d=$(( $(date +%s) - t )); [ $x = 0 ] || red=$(( red + 1 ))
+    c=$(sed 's/\x1b\[[0-9;]*m//g' "$G/run-$k.log" | grep -E " (×|✓) counts a context" | sed 's/^ *\(.\) .* \([0-9]*ms\)$/\1 \2/' | head -1)
+    w=$(sed 's/\x1b\[[0-9;]*m//g' "$G/run-$k.log" | grep -m1 -o "WebGL error [0-9a-fx, ]*")
+    echo "  $h run $k RC $x  began $s ($d s)  case: ${c:-NO CASE LINE}  ${w}"
+    row="$row $x"
+  done
+  if [ $red -gt 0 ]; then echo "ROW $h (index $i): RC$row : RED ($red red)"; hi=$i; else echo "ROW $h (index $i): RC$row : green five times"; lo=$i; fi
+  n=$(( n + 1 ))
+  if [ $n = 1 ]; then if [ $hi = 9 ]; then i=4; else i=15; fi; else i=$(( (lo + hi) / 2 )); fi
+done
+fr=84ce1ac3f; [ $hi -lt ${#L[@]} ] && fr=${L[$hi]}; lg=9ebc9653a; [ $lo -ge 0 ] && lg=${L[$lo]}
+echo "FIRST RED HEAD: $fr (index $hi); LAST GREEN HEAD: $lg (index $lo)"
+echo "HALVE END $(now); $(oom); free disk $(df -m $P | tail -1 | awk '{print $4}') MB; status lines $(git status --porcelain | wc -l); head $(git rev-parse HEAD)"

@@ -1,0 +1,118 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [31m❯[39m [30m[42m pages [49m[39m tests/core/page.test.mjs [2m([22m[2m81 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m80 skipped[39m[2m)[22m[33m 55877[2mms[22m[39m
+     [2m[90m↓[39m[22m answers with every call of the frame interface, and says what stands in
+     [2m[90m↓[39m[22m draws a frame as the same pixels alone, in a run and out of order, and a take made twice is the same take
+     [2m[90m↓[39m[22m is stepped by the test: the same tick one at a time or in groups, and a reload starts at the start
+     [2m[90m↓[39m[22m flags the still of a view that is not built, and refuses a view of the world that cannot be drawn yet
+     [2m[90m↓[39m[22m fills a window of 1356x848 in live mode, at the size it is shown, and again after a resize
+     [2m[90m↓[39m[22m fills a window of 800x600 in live mode, at the size it is shown, and again after a resize
+     [2m[90m↓[39m[22m fills the window when the page is opened with no parameters
+     [2m[90m↓[39m[22m a page whose seam is given no drawing, opened with no word on the scene, fills its window with the test scene, and again after a resize
+     [2m[90m↓[39m[22m a page whose seam is given one drawing, opened with no word on the scene, fills its window with the world, and again after a resize
+     [2m[90m↓[39m[22m the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize
+     [2m[90m↓[39m[22m keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels
+     [2m[90m↓[39m[22m a page that draws by itself gathers its frames in the flat view: each frame is laid into the frames before it, over the samples of the film tier; the gathered picture is smoother than a frame alone; a still asked through the interface is drawn alone and what was gathered is forgotten; a capture gathers nothing
+     [2m[90m↓[39m[22m a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does
+     [2m[90m↓[39m[22m what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place
+     [2m[90m↓[39m[22m a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does
+     [2m[90m↓[39m[22m in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too
+     [2m[90m↓[39m[22m a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still
+     [2m[90m↓[39m[22m where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark
+     [2m[90m↓[39m[22m the light scene of these tests is in their own build only: the site as it ships does not hold it
+     [2m[90m↓[39m[22m state() after a refused drawing: from the tick at which the contract refuses a folder's list, state() gives the walk's state as at any other tick and beside it the fault (the refusal's words, its tick, the part's name); a still asked there is refused as before
+     [2m[90m↓[39m[22m state(), step(ticks), inputs(list) and events() answer from the one state, made and stepped by src/walk/
+     [2m[90m↓[39m[22m the set-back points are presets by the names the walk gives them: listed, taken from the address and named by a take, and not built where no floor lies
+     [2m[90m↓[39m[22m the words of the list are drawn as letters in the world: turned to the walker, and gone when their line leaves the list
+     [2m[90m↓[39m[22m a capture asked for the picture without the floating words draws the same tick without them: the list still counts its line, nothing of it is drawn, and the two pictures differ by the letters alone
+     [2m[90m↓[39m[22m a capture turns the floating words off and on at a call: with the call off the picture is the bytes of the page opened without them, and on again the bytes of the page with them, on either page; the state is the same; outside a capture and on the test scene the call is refused
+     [2m[90m↓[39m[22m the reading test on the grey world: a line at messages.readDistanceM in the desktop view stands where the world puts it, warm white on its shadow, and turns out of the view with the world
+     [2m[90m↓[39m[22m under a look whose last pass lays air by the depth it reads, a line of words takes the air of its own place: the same before nothing and before the floor, never the air of what lies behind it, and the look is handed no words
+     [2m[90m↓[39m[22m before a bright ground a line of words gets the stronger shadow, by the light that lies behind it: its letters stand at 4.5 to 1 or more against what is round them, and before the dark the shadow is the look's own
+     [2m[90m↓[39m[22m a line of words comes and goes softly: it shows by how long it has stood and by how soon it is gone, over engine.wordsFadeInSeconds and engine.wordsFadeOutSeconds, and whole it is the same picture as a line that says neither
+     [2m[90m↓[39m[22m a line of words is not cut by a thing beside it: it is drawn over what stands within engine.desktopHandFarM before it, and a wall further off before it still hides it
+     [2m[90m↓[39m[22m a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load
+     [2m[90m↓[39m[22m the views of the blockout are drawn from the same data, each its own picture, and a view of a surface says it is not built
+     [2m[90m↓[39m[22m a rig that moves by itself reads against floor and wall from the walker's eyes at 2.5 m, by the pixels; drawn as a thing like any other, its top is the floor's grey
+     [2m[90m↓[39m[22m live draws the world when a folder hands over a thing to draw, steps it in real time, and autopilot says the performer is not built
+     [2m[90m↓[39m[22m the site as it ships makes the one state from its own cut of the config and the world files, and names what its folders hand in to draw
+     [2m[90m↓[39m[22m a world that no folder draws says so and is empty; a world that one folder draws names it, and a visitor is shown it
+     [2m[90m↓[39m[22m autopilot plays a take that is handed in as a file of the site named in the address: it ends in the state and at the tick that `npm run walk` gives for its inputs, and holds there; the page makes no take
+     [2m[90m↓[39m[22m autopilot with a take that is not there, or a word that is no file of the site: the page says that it is not played, and the walker stands at the start
+     [2m[90m↓[39m[22m autopilot plays a take that is packed with gzip: told by its bytes, under its own name and under a plain one, unpacked by the browser, and the same take inside, by its id and its end
+     [2m[90m↓[39m[22m autopilot with a file of the site that cannot be played, a packed file cut short or a file that holds no take: the page says the fault and plays nothing
+     [2m[90m↓[39m[22m a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part
+     [2m[90m↓[39m[22m a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit's view, has a flagged model in the list of the draw, and the still's record says standIn true
+     [2m[90m↓[39m[22m a look of a part is of that part: with the part and the mark of a look in the address the still's camera is turned to the part's middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole
+     [2m[90m↓[39m[22m a built model is drawn: its .glb is loaded with its colour and normal maps and stands under the light groups, the same picture on every load
+     [2m[90m↓[39m[22m a built model with a skin is drawn with it: at rest the picture of the same shape with no skeleton, bent where a bone is set by its name, the same frame for the same tick in any order
+     [2m[90m↓[39m[22m a still of a judged view is drawn from the view's own camera, as the layout carries it; a view with none stays at the walker's eyes
+     [2m[90m↓[39m[22m a still that sits beside a picture is drawn without what the hands' folder hands in, and its record names it; every other still and a frame of a take hold it as before
+     [2m[90m↓[39m[22m a still beside no picture whose view names a place is the eyes of a walker who stands there, with the hands' things and the light as they are on him; every other still and a frame of a take stay as they were
+     [2m[90m↓[39m[22m a still beside no picture whose view names a folder's own unit shows that folder's things held up, where its drawing knows how, and its record says so; every other still and a frame of a take stay as they were
+     [2m[90m↓[39m[22m the light the walker carries: a seam whose folders hand none in gives a picture without the field and asks its look as before; where a folder hands one in, the look is handed its place, from the state in a frame and in a still that holds the hands, and in a still that sits beside a picture on a walker standing at the camera's place in plan
+     [2m[90m↓[39m[22m a still of a view that names a state is drawn of the world in that state: made anew from the state's preset, at its tick; the page's own run stands as it was after it; a state that cannot be reached stops the still
+     [2m[90m↓[39m[22m a still takes a tick in capture mode: the world of the view's state at the tick asked for in place of the state's, said in the record as a working still; the page's own run stands; a tick that is none, a word it does not know, and a view with no state are refused
+     [2m[90m↓[39m[22m on the site as it ships, every view of the config that names a state is drawn in it, from its camera or, beside no picture, from a walker's eyes; the views the look sample is judged by are not blind: no one part fills most of their frame
+     [2m[90m↓[39m[22m on the site as it ships, the still of the landing keeps what waits on the hands' post and names it: the machete, the lantern on its hook and the hook on the post stay in the still beside its picture, and what is on the walker is left out; where he carries the two things, they are left out and wait no more
+     [2m[90m↓[39m[22m on the site as it ships, a look is of the part it is given: with the two words `npm run look -- --part <id>` puts in the address, the still of the unit's view is drawn from that view's own camera turned to the part's middle, and with the part alone the view is whole
+     [2m[90m↓[39m[22m the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer's group, draws the sample and its own views, dresses a model and grades the frame
+     [2m[90m↓[39m[22m the last pass turns its contrast about the middle and cuts no channel that held light to nothing: a dark colour with red over green and blue keeps all three through it, at a mild contrast, at a stronger one and at the look file's own where that is over 1
+     [2m[90m↓[39m[22m a built model that names a file for a tier is drawn from the file of the page's tier, and from the new tier's once the tier is changed; at a tier it does not name it is drawn from its own file, and a tier's file that is not there is said by its own name
+     [2m[90m↓[39m[22m built models are drawn in the order of the list, whichever file was read first: two sheets that lie in one plane give the same frame with the first file held back and with the second, and the later of the list shows
+     [2m[90m↓[39m[22m the look is told the tier by its name before every frame: the page's tier with its count of samples, and the same name with one sample where a diagnostic view is drawn, so that a number kept by tier is never found by the count
+     [2m[90m↓[39m[22m the small world of these tests is in their own build only: the site as it ships does not hold it
+     [2m[90m↓[39m[22m a desktop walks the world: the keys and the mouse become the inputs of a tick, and state() shows what they did
+     [2m[90m↓[39m[22m an emulator run: a session is entered, and the head, a hand, a squeeze and the sticks become the inputs of a tick
+     [2m[90m↓[39m[22m an emulator run with smooth turning switched on by the page's address: the main hand's stick turns the walker a tick's share of walk.turn.smoothDegreesPerSecond each tick; with no word it snaps; a word that is no way to turn is repaired, with a note
+     [2m[90m↓[39m[22m an emulator run on the site as it ships: the same page a visitor gets enters a session, and the head and a squeeze reach state()
+     [2m[90m↓[39m[22m an emulator run: the world is drawn into the session, both eyes; each eye holds drawn pixels, the two differ, the picture follows the rig of the state, and only the scene's pass ran
+     [2m[90m↓[39m[22m an emulator run: the words that float are drawn into the session too, each eye: a line against the dark adds drawn pixels, and the pictures are not the ones without it
+     [2m[90m↓[39m[22m an emulator run: the call that turns the floating words off and on holds in the session too: each eye with the call off is the eye of the page opened without them, and on again the eye it was
+     [2m[90m↓[39m[22m an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255: the drawer applies the flat view's curve and the display's transfer itself where no last pass runs
+     [2m[90m↓[39m[22m an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look's sky and the stand-ins in the flat view's colours
+     [2m[90m↓[39m[22m an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+     [2m[90m↓[39m[22m an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again
+     [2m[90m↓[39m[22m an emulator run: the same inputs give the same state with a session and without one
+     [2m[90m↓[39m[22m an emulator run: the start panel shows one button where the browser can give a session, a session is asked only from its press, and the control beside it switches smooth turning on
+     [2m[90m↓[39m[22m in a browser with no WebXR the page has no session to enter, and says s
+     [2m[90m↓[39m[22m is thrown by the frame in capture, as before
+     [2m[90m↓[39m[22m stops the drawing in a window and says so on the page, after a resize too
+     [2m[90m↓[39m[22m holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one
+[31m     [31m×[31m counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault[39m[33m 2427[2mms[22m[39m
+     [2m[90m↓[39m[22m after a context was given back, a thing made before the loss may be dropped in any frame, the first one too: the graphics side refuses that delete, which says nothing about the frame, and the page draws on; a call of a frame itself that is refused still stops the drawing, and is told with its own number
+     [2m[90m↓[39m[22m says so loudly in a browser with no WebGL2, and its ready fails instead of hanging
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m pages [49m[39m tests/core/page.test.mjs[2m > [22ma graphics context that is taken from the page for a while[2m > [22mcounts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault
+[31m[1mError[22m: page.evaluate: Error: Swamp Temple Expedition stopped drawing. The graphics side refused a call while this frame was drawn (WebGL error 0x502): the frame is not trusted.
+    at Object.g [as fail] (http://127.0.0.1:46781/assets/index-Bmlwc2EQ.js:2:6750)
+    at http://127.0.0.1:46781/assets/interface-4_wJdD81.js:3:1617
+    at i (http://127.0.0.1:46781/assets/interface-4_wJdD81.js:1:13401)
+    at window.frame (eval at evaluate (:370:30), <anonymous>:15:31)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:14)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)[39m
+[90m [2m❯[22m Object.g [as fail] ../../../../../../../../assets/index-Bmlwc2EQ.js:[2m2:6750[22m[39m
+[90m [2m❯[22m ../../../../../../../../assets/interface-4_wJdD81.js:[2m3:1617[22m[39m
+[90m [2m❯[22m i ../../../../../../../../assets/interface-4_wJdD81.js:[2m1:13401[22m[39m
+[36m [2m❯[22m framesUntil tests/core/page.test.mjs:[2m192:23[22m[39m
+    [90m190|[39m     if (await page.evaluate(ask, arg)) return handed;
+    [90m191|[39m     expect(Date.now(), `the page said what was waited for within the $…
+    [90m192|[39m     expect(await page.evaluate(() => window.frame()), 'a frame of the …
+    [90m   |[39m                       [31m^[39m
+    [90m193|[39m   }
+    [90m194|[39m };
+[90m [2m❯[22m tests/core/page.test.mjs:[2m4415:5[22m[39m
+[90m [2m❯[22m tests/core/page.test.mjs:[2m101:9[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m80 skipped[39m[90m (81)[39m
+[2m   Start at [22m 06:22:52
+[2m   Duration [22m 58.11s[2m (transform 1.15s, setup 0ms, import 1.99s, tests 55.88s, environment 0ms)[22m
+

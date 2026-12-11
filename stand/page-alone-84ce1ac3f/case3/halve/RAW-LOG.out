@@ -1,0 +1,16 @@
+HALVE START 23:17:21; green end 9ebc9653a (index -1), red end 84ce1ac3f (index 24); oom_kill 5; free disk 1516 MB
+HEAD 1055f5aa5 (index 9) 1055f5aa51418a096b3e46fd54457f5240758449 tree 096c58aad41271d477828df24288681504576e35; npm-ci RC 0 began 23:17:21 (10 s); status lines 0; disk 1749 MB
+  1055f5aa5 run 1 RC 0  began 23:17:31 (62 s)  case:   3042ms  
+  1055f5aa5 run 2 RC 0  began 23:18:33 (60 s)  case:   3133ms  
+  1055f5aa5 run 3 RC 0  began 23:19:33 (59 s)  case:   3494ms  
+  1055f5aa5 run 4 RC 0  began 23:20:32 (71 s)  case:   3609ms  
+  1055f5aa5 run 5 RC 0  began 23:21:43 (58 s)  case:   2694ms  
+ROW 1055f5aa5 (index 9): RC 0 0 0 0 0 : green five times
+HEAD 647e92188 (index 15) 647e92188d6257e5beef7be650fa18f8a637ead0 tree 440208ac5c187751414faea0fb05fede2bd216f1; npm-ci RC 0 began 23:22:41 (10 s); status lines 0; disk 1749 MB
+  647e92188 run 1 RC 1  began 23:22:51 (59 s)  case:   2427ms  WebGL error 0x502
+  647e92188 run 2 RC 1  began 23:23:50 (57 s)  case:   2384ms  WebGL error 0x502
+  647e92188 run 3 RC 1  began 23:24:47 (57 s)  case:   2804ms  WebGL error 0x502, 0x502
+ROW 647e92188 (index 15): RC 1 1 1 : RED (3 red)
+HEAD b0f180976 (index 12) b0f1809762b51efcf4ab52f188c32e20529a06dd tree f3d1cf663dd532f76cde3566be9849c12caea267; npm-ci RC 0 began 23:25:44 (10 s); status lines 0; disk 1749 MB
+  b0f180976 run 1 RC 0  began 23:25:54 (63 s)  case:   2870ms  
+STOPPED by the deputy's note n3952 at 23:27:30 MT: the script ended by me (kill of its shell) while run 2 on b0f180976 ran; that run was cut and gives no result (its log holds the runner's first line alone). No process left alive at 23:27:50.
