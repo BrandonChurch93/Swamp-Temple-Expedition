@@ -1,0 +1,9 @@
+SLOW-SET slow-set-c7636729f THE SLICE [ 1 10 53 ] START 08:32:22 free disk 2414 MB, memory disk free 3979 MB; WHO perform_builder
+HEAD c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 tree 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5 status lines 0
+01 RC 0 green  1183 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 85 passed (85)]  08:32:23 to 08:52:06  disk 2414 MB
+10 RC 0 green  108 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  08:52:06 to 08:53:54  disk 2414 MB
+53 RC 0 green  391 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  08:53:54 to 09:00:25  disk 2414 MB
+SLOW-SET slow-set-c7636729f THE SLICE END 09:00:29; wall time of this part 1687 s
+rows 3 of 60; green rows 3; RED rows 0
+least disk: 1369 MB; least memory disk free: 3979 MB; least avail: 4428 MB; oom_kill 5 first, oom_kill 5 last; under 300: no
+free disk now 2414 MB; memory disk free now 3979 MB; status lines at the end: 0; head c7636729f50b7cee7ba66a73c1c8f55e42f00fb2

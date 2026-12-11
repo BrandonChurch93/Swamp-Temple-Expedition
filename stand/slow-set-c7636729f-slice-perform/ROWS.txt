@@ -1,0 +1,3 @@
+01 RC 0 green  1183 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 85 passed (85)]  08:32:23 to 08:52:06  disk 2414 MB
+10 RC 0 green  108 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  08:52:06 to 08:53:54  disk 2414 MB
+53 RC 0 green  391 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  08:53:54 to 09:00:25  disk 2414 MB

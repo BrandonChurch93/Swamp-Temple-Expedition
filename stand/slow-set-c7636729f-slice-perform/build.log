@@ -1,0 +1,35 @@
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 212 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (0 out of the store): 419159832 bytes before, 244800908 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.75 kB │ gzip:   1.09 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-D43UqEL7.js                       11.85 kB │ gzip:   5.16 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-xPV-8UKL.js                   61.59 kB │ gzip:  22.45 kB
+dist/assets/walked-rOeIeT0R.js                     226.81 kB │ gzip:  72.41 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-DoMnN3Xb.js  1,421.78 kB │ gzip: 216.26 kB
+dist/assets/world-DNgVV1wA.js                    1,491.80 kB │ gzip: 394.80 kB
+
+✓ built in 26.06s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 25.6s of the 26.1s build (98%).
+
+  total  %build  calls    avg    max  callback
+  10.9s     42%      1  10.9s  10.9s  plugin vite:prepare-out-dir · renderStart
+   5.5s     21%    208   27ms   5.5s  plugin showcase-facts · load
+   4.7s     18%      1   4.7s   4.7s  plugin vite:css-post · transform
+   4.6s     18%    207   22ms   4.6s  plugin showcase-world · load
+   4.4s     17%      1   4.4s   4.4s  plugin showcase-packed-models · writeBundle
+
+Some callbacks overlapped, so the rows add up to more than 25.6s.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+

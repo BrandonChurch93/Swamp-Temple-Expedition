@@ -1,0 +1,19 @@
+WHO perform_builder. THE SLOW SET ON THE NEW CANDIDATE, MY SLICE (n4144): files 1, 10 and 53 of tests/SLOW-SET.txt (60 files) as numbered on main c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (tree 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5, detached, status lines 0 before and after). Read 9:01 AM MT Dec 11. MEASURED here. Nothing judged, nothing mended.
+THE WAY: my own work committed and pushed first (every agent/perform* branch equal to its origin). Made ready once (08:31:28 to 08:32:10): npm ci RC 0 (8 s), npm run build -- --mode working RC 0 (08:31:37 to 08:32:04, 27 s), tsc RC 0 (4 s); no take made. Then each file once, in the list's order, by `npm test -- <file>`, its exit code caught, no switch and no variable set by me, nothing run twice. Each log begins with the head, the build's mode with this run's own build time, and the proof switch.
+THE BUILD'S PLAIN LIST: 697 files, 356,404,847 bytes; sha256 385a0f8dec2c9c3fe8128c76fbb500d52de9ca6f7b3bf459da0b9cab1d70f19e, EQUAL to the deputy's of n4145 (697 files, the same sum) (recipe: sha256sum lines of dist, paths without a leading ./, LC_ALL=C sort by path; the list itself: dist-sha256-list.txt beside this file).
+THE PROOF SWITCH (the address word catchup): none set by me. The word stands on one line of each log, my own third head line, and on no line of what the files printed.
+Wall time: 08:31:28 to 09:00:29, 1,741 s (the files 1,682 s; making ready 42 s; 12 s between the making ready and file 1, where the build's list was read).
+Free disk before the build 2,420 MB; least 1,369 MB (08:53:50, as file 10 ended); now 2,414 MB. Memory disk (/dev/shm) free 3,979 MB first, least and now. Least memory avail 4,428 MB (08:55:11). oom_kill 5 first and last. Under 600 MB: never.
+
+FILES: 3 passed of 3 (the slice 1 10 53 of the 60 of the list); 0 red.
+CASES: 102 passed of 102; 0 failed; 0 neither (skipped, expected to fail or the like), by the count line of each file summed.
+Seconds of the files summed: 1682 s in 3 rows (the list sums 9309 s over the files it gives a number).
+MORE THAN TWICE ITS LISTED SECONDS: none
+
+THE REDS, each case by its title and its first fault line:
+- none
+
+EVERY FILE, in the list's order:
+01  RC 0  1183 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 85 passed (85)]  08:32:23 to 08:52:06  disk after 2414 MB  green
+10  RC 0  108 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  08:52:06 to 08:53:54  disk after 2414 MB  green
+53  RC 0  391 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  08:53:54 to 09:00:25  disk after 2414 MB  green
