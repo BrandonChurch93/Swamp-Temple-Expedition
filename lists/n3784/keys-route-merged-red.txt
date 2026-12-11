@@ -1,0 +1,69 @@
+WHO walk_builder
+HEAD 4dc12f28a766c77de02bea186fb6eb16e2e572c5 (agent/walk-keys-route: b4868ef82 with agent/walk-ids-page 1e2fae258 merged in, which holds main fc15b4fe5)
+COMMAND npx tsc --noEmit -p . ; node tools/parts.mjs --check ; npx vitest run src/walk/ids.test.ts src/walk/clock.test.ts tests/core/no-wall-clock.test.ts tests/core/hand-rest.test.ts src/walk/person.test.ts src/walk/person-keys.test.ts src/walk/person-route-keys.test.ts
+RC(tsc) 0
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC(parts) 0
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/person-keys.test.ts (5 tests) 1256ms
+     ✓ turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced  434ms
+     ✓ turns the full circle to the right with the right turn key held, and nowhere with both held or with none  332ms
+ ❯  others  src/walk/ids.test.ts (13 tests | 1 failed) 447ms
+     ✓ every area and unit is the one of world/layout.json, world/inventory.json and units, in route order 6ms
+     ✓ every act joins two states of the table and names only tools and creatures of the config 5ms
+     ✓ every mechanism is one of world/inventory.json, and every one there has its rows 4ms
+     ✓ every set-back is an obstacle of world/layout.json with its cause in danger.causes, and puts the walker at that obstacle's point 2ms
+     ✓ every pick-up message is a line of messages, word for word, and every line there has its row 1ms
+     ✓ every tool is a thing of messages and of hands.items 1ms
+     ✓ every creature beat is a line of creatures, word for word, in an area the creature lives in, and every line there has its beat 4ms
+     ✓ the walker's hands are counted from hands.items, and a thing for both hands asks for two 9ms
+     ✓ the logs and the rings are the layout's own lists, one row a log and one a ring 9ms
+     ✓ the numbers of the table are the config's 0ms
+     ✓ load with no drawing: none reads three.js, the page or the browser 7ms
+     ✓ no hook of a test of the walk stands under the runner's own limit of time 4ms
+     × keep to the build's words for the one who walks and for the work 20ms
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 70ms
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 65ms
+ ✓  others  src/walk/clock.test.ts (5 tests) 39ms
+ ✓  others  src/walk/person.test.ts (8 tests) 133332ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4154ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15703ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3924ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  16574ms
+ ✓  others  src/walk/person-route-keys.test.ts (5 tests) 148148ms
+     ✓ a broken copy fails: on a page too small to aim a hand on, he does not come to every state  54280ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/ids.test.ts > the files of the walk > keep to the build's words for the one who walks and for the work
+AssertionError: /home/user/workspace/Swamp-Temple-Expedition/src/walk/person.ts: /level/i: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/walk/ids.test.ts:254:74
+    252|     for (const f of mine) {
+    253|       const text = `${f.slice(__dirname.length)}\n${readFileSync(f, 'u…
+    254|       for (const word of never) expect(word.test(text), `${f}: ${word}…
+       |                                                                          ^
+    255|     }
+    256|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 50 passed (51)
+   Start at  04:09:40
+   Duration  149.79s (transform 2.30s, setup 0ms, import 4.51s, tests 283.36s, environment 1ms)
+
+RC 1
+DONE
