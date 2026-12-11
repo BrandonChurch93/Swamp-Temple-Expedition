@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch42 is on `main`; batch43 is not cut.
+- Open step: batches: batch43 is on `main`; batch44 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2996,6 +2996,7 @@ none
 - Dec 10, 2026, 6:46 PM MT: Landed, by addendum 019: batch 40, agent/tools-lock-check 54d011a8c merged into main: tools' lock check: npm run lockcheck refuses a publish folder whose files name the mouse lock, or over budget
 - Dec 10, 2026, 6:51 PM MT: Landed, by addendum 019: batch 41, agent/walk-play 290bf5031 merged into main: walk's page proof: npm run walk -- --person --page drives the built page by real keys and mouse to escape.away
 - Dec 10, 2026, 6:55 PM MT: Landed, by addendum 019: batch 42, agent/tools-lock-commit 1f760bd5e merged into main: tools' lockcheck also refuses a folder whose scripts name no commit, a dirty one, or another than --commit
+- Dec 10, 2026, 6:57 PM MT: Landed, by addendum 019: batch 43, agent/scenes-near-play b5545496b merged into main: near's log-run mercy: after two set-backs in one visit the logs hang still at the far side and hit nobody
 
 ## From planning (Dec 1, 2026)
 
