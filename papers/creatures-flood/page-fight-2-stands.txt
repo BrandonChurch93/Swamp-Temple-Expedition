@@ -1,0 +1,20 @@
+WHO creatures_builder
+HEAD 064551df058fc55d471a5afbe446ca8634411f8d
+HOW {"px":20,"notches":6,"stands":true,"seconds":30}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 1.0 s; address http://127.0.0.1:37589/?mode=capture&tier=rough&scene=world&device=desktop&preset=setback.roots.webs
+INFO {"mode":"capture","device":"desktop","preset":"setback.roots.cutWebs"}
+START {"tick":0,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"spiderZ":-27,"blade":{"speedMps":0,"tip":[0.22,1.3499999999999999,-26.42]},"fault":null}
+AFTER THE MOUSE IS LAID {"tick":1,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"spiderZ":-27,"blade":{"speedMps":12.727922061357802,"tip":[0.22,1.5,-26.57]},"fault":null}
+   {"tick":2,"now":"roots.cutWebs/webs","z":-25.6,"spiderZ":-27}
+   {"tick":90,"now":"roots.cutWebs/webs+waits","z":-25.6,"spiderZ":-27}
+END {"tick":1801,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":true,"spiderZ":-27,"blade":{"speedMps":0,"tip":[0.22,1.5,-26.57]},"fault":null}
+TICKS 1800 SECONDS OF THE WORLD 30.0 WALL SECONDS 11
+DROP null
+HITS []
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"cue":1}
+FASTEST TIP OF THE BLADE m/s 0.00
+PAGE SAID []
+RC 0

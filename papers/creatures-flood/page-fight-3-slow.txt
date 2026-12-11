@@ -1,0 +1,76 @@
+WHO creatures_builder
+HEAD 064551df058fc55d471a5afbe446ca8634411f8d
+HOW {"px":8,"notches":6,"stands":false,"seconds":60}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 0.9 s; address http://127.0.0.1:45717/?mode=capture&tier=rough&scene=world&device=desktop&preset=setback.roots.webs
+INFO {"mode":"capture","device":"desktop","preset":"setback.roots.cutWebs"}
+START {"tick":0,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"spiderZ":-27,"blade":{"speedMps":0,"tip":[0.22,1.3499999999999999,-26.42]},"fault":null}
+AFTER THE MOUSE IS LAID {"tick":1,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"spiderZ":-27,"blade":{"speedMps":12.727922061357802,"tip":[0.22,1.5,-26.57]},"fault":null}
+   {"tick":2,"now":"roots.cutWebs/webs","z":-25.58,"spiderZ":-27}
+   {"tick":90,"now":"roots.cutWebs/drop","z":-23.67,"spiderZ":-27}
+   {"tick":144,"now":"roots.cutWebs/land","z":-22.5,"spiderZ":-27}
+   {"tick":168,"now":"roots.cutWebs/come","z":-21.98,"spiderZ":-27}
+   {"tick":371,"now":"roots.rears/come","z":-17.58,"spiderZ":-21.59}
+   {"tick":489,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":513,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":561,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":570,"now":"roots.opening/rear","z":-15.26,"spiderZ":-18.5}
+   {"tick":585,"now":"roots.opening/strike","z":-15.26,"spiderZ":-18.5}
+   {"tick":615,"now":"roots.opening/standOff","z":-15.26,"spiderZ":-18.5}
+   {"tick":651,"now":"roots.rears/hurt","z":-16,"spiderZ":-18.5}
+   {"tick":675,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":699,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":747,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":755,"now":"roots.opening/rear","z":-15.29,"spiderZ":-18.5}
+   {"tick":771,"now":"roots.opening/strike","z":-15.29,"spiderZ":-18.5}
+   {"tick":801,"now":"roots.opening/standOff","z":-15.29,"spiderZ":-18.5}
+   {"tick":951,"now":"roots.opening/rear","z":-16,"spiderZ":-18.5}
+   {"tick":1041,"now":"roots.opening/strike","z":-16,"spiderZ":-18.5}
+   {"tick":1048,"now":"roots.cutWebs/webs","z":-25.6,"spiderZ":-27}
+   {"tick":1138,"now":"roots.cutWebs/drop","z":-23.65,"spiderZ":-27}
+   {"tick":1192,"now":"roots.cutWebs/land","z":-22.48,"spiderZ":-27}
+   {"tick":1216,"now":"roots.cutWebs/come","z":-21.96,"spiderZ":-27}
+   {"tick":1418,"now":"roots.rears/come","z":-17.58,"spiderZ":-21.61}
+   {"tick":1537,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":1561,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":1609,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":1618,"now":"roots.opening/rear","z":-15.26,"spiderZ":-18.5}
+   {"tick":1633,"now":"roots.opening/strike","z":-15.26,"spiderZ":-18.5}
+   {"tick":1663,"now":"roots.opening/standOff","z":-15.26,"spiderZ":-18.5}
+   {"tick":1813,"now":"roots.opening/rear","z":-16,"spiderZ":-18.5}
+   {"tick":1903,"now":"roots.opening/strike","z":-16,"spiderZ":-18.5}
+   {"tick":1910,"now":"roots.cutWebs/webs","z":-25.6,"spiderZ":-27}
+   {"tick":2000,"now":"roots.cutWebs/drop","z":-23.65,"spiderZ":-27}
+   {"tick":2054,"now":"roots.cutWebs/land","z":-22.48,"spiderZ":-27}
+   {"tick":2078,"now":"roots.cutWebs/come","z":-21.96,"spiderZ":-27}
+   {"tick":2280,"now":"roots.rears/come","z":-17.58,"spiderZ":-21.61}
+   {"tick":2399,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":2423,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":2471,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":2480,"now":"roots.opening/rear","z":-15.26,"spiderZ":-18.5}
+   {"tick":2495,"now":"roots.opening/strike","z":-15.26,"spiderZ":-18.5}
+   {"tick":2525,"now":"roots.opening/standOff","z":-15.26,"spiderZ":-18.5}
+   {"tick":2675,"now":"roots.opening/rear","z":-16,"spiderZ":-18.5}
+   {"tick":2765,"now":"roots.opening/strike","z":-16,"spiderZ":-18.5}
+   {"tick":2772,"now":"roots.cutWebs/webs","z":-25.6,"spiderZ":-27}
+   {"tick":2862,"now":"roots.cutWebs/drop","z":-23.65,"spiderZ":-27}
+   {"tick":2916,"now":"roots.cutWebs/land","z":-22.48,"spiderZ":-27}
+   {"tick":2940,"now":"roots.cutWebs/come","z":-21.96,"spiderZ":-27}
+   {"tick":3142,"now":"roots.rears/come","z":-17.58,"spiderZ":-21.61}
+   {"tick":3261,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":3285,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":3333,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":3342,"now":"roots.opening/rear","z":-15.26,"spiderZ":-18.5}
+   {"tick":3357,"now":"roots.opening/strike","z":-15.26,"spiderZ":-18.5}
+   {"tick":3387,"now":"roots.opening/standOff","z":-15.26,"spiderZ":-18.5}
+   {"tick":3537,"now":"roots.opening/rear","z":-16,"spiderZ":-18.5}
+END {"tick":3601,"at":"roots.opening","z":-16.001666666665955,"x":0,"yaw":0,"action":"rear","waits":false,"spiderZ":-18.5,"blade":{"speedMps":0,"tip":[-0.4307055522827552,1.3499999999999999,-16.913248963679447]},"fault":null}
+TICKS 3600 SECONDS OF THE WORLD 60.0 WALL SECONDS 28
+DROP {"tick":90,"walkerZ":-23.671666666666525}
+HITS [{"tick":651,"kind":"table","what":"hit","hits":1,"of":4,"system":null}]
+SET-BACKS [{"tick":1048,"kind":"setBack","what":2,"hits":null,"of":null,"system":null},{"tick":1910,"kind":"setBack","what":2,"hits":null,"of":null,"system":null},{"tick":2772,"kind":"setBack","what":2,"hits":null,"of":null,"system":null}]
+REFUSED 0 []
+EVENT KINDS {"cue":119,"table":47,"setBack":3}
+FASTEST TIP OF THE BLADE m/s 12.77
+PAGE SAID []
+RC 1
