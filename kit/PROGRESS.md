@@ -3078,6 +3078,7 @@ none
 - Dec 11, 2026, 12:53 AM MT: Recorded: two Decisions lines: a built sheet of water reads built, first pass, unjudged (batch 86); the light number of the heart, 3.9 (87).
 - Dec 11, 2026, 1:20 AM MT: Landed, by addendum 019: batch 90, agent/core-eye-drawn a7de5f846 merged into main: engine's eye mend that tells a pixel drawn black from one nothing drew, with the lead's page case, own group
 - Dec 11, 2026, 1:21 AM MT: Landed, by addendum 019: batch 91, agent/look-plain-water f0b2c249e merged into main: look's plain water tone under a roof for a sheet no room's water holds, first pass, unjudged, one new case file
+- Dec 11, 2026, 1:21 AM MT: Recorded: quick list grown by tests/core/eye-drawn.test.ts and tests/world/plain-water.test.ts; tests/core/page.test.mjs gains two cases, 83 of 83 by its own run.
 
 ## From planning (Dec 1, 2026)
 
