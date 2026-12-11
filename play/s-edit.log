@@ -1,0 +1,165 @@
+WHO scenes_near_builder
+TREE agent/scenes-near-swamp de0120715 + the test edits (before the commit)
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND npx vitest run --maxWorkers=2 src/scenes/escape src/scenes/logrun/method.test.ts tests/scenes tests/world tests/tools tests/core/standins.test.ts tests/core/frame-list.test.ts tests/core/record-list.test.ts src/core/draw.test.ts
+Fri Dec 11 02:46:09 MST 2026
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 31193ms
+ ✓  others  src/scenes/escape/gap.test.ts (8 tests) 49897ms
+ ✓  others  src/scenes/escape/slow.test.ts (6 tests) 44555ms
+ ✓  others  tests/scenes/near-held.test.ts (3 tests) 117719ms
+ ✓  others  tests/scenes/hands-on.test.ts (4 tests) 27673ms
+ ✓  others  src/scenes/escape/made.test.ts (9 tests) 39141ms
+ ✓  others  tests/tools/film.test.mjs (60 tests) 15763ms
+ ✓  others  tests/tools/sound-scratch.test.mjs (3 tests) 11647ms
+ ✓  others  tests/world/lamp-follow.test.ts (7 tests) 8996ms
+ ✓  others  tests/scenes/hands-on-back.test.ts (2 tests) 8258ms
+ ✓  others  tests/tools/film-proof.test.mjs (18 tests) 6714ms
+ ✓  others  tests/scenes/hands-on-strays.test.ts (1 test) 8083ms
+ ✓  others  tests/tools/look.test.mjs (22 tests) 6182ms
+ ✓  others  tests/tools/seq-take.test.mjs (9 tests) 5795ms
+ ✓  others  tests/world/inside.test.ts (19 tests) 5645ms
+ ✓  others  src/scenes/escape/door.test.ts (2 tests) 4687ms
+ ✓  others  tests/tools/film-command.test.mjs (25 tests) 4288ms
+ ✓  others  tests/scenes/hands-on-desk.test.ts (1 test) 3748ms
+ ✓  others  tests/scenes/causeway-vines.test.ts (5 tests) 3603ms
+ ✓  others  tests/tools/still.test.mjs (26 tests) 4105ms
+ ✓  others  tests/tools/pictures.test.mjs (29 tests) 3888ms
+ ✓  others  tests/tools/status.test.mjs (13 tests) 3033ms
+ ✓  others  tests/world/index.test.ts (37 tests) 3418ms
+ ✓  others  tests/scenes/hero-fallen.test.ts (14 tests) 2748ms
+ ✓  others  tests/tools/audiomap.test.mjs (19 tests | 2 skipped) 2391ms
+ ✓  others  tests/world/pool.test.ts (21 tests) 1977ms
+ ✓  others  tests/world/open-sky.test.ts (11 tests) 1614ms
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 1720ms
+ ✓  others  tests/tools/lockcheck.test.mjs (29 tests) 1675ms
+ ✓  others  tests/tools/gate-phase4.test.mjs (50 tests) 1609ms
+ ✓  others  tests/scenes/near.test.ts (5 tests) 1467ms
+ ✓  others  tests/tools/kept-take.test.mjs (10 tests) 1310ms
+ ✓  others  tests/world/air.test.ts (27 tests) 1349ms
+ ✓  others  tests/tools/draw-seconds.test.mjs (8 tests) 1367ms
+ ✓  others  tests/scenes/hero-files.test.ts (2 tests) 983ms
+ ✓  others  tests/tools/frame-list.test.mjs (11 tests) 1133ms
+ ✓  others  tests/world/afloat.test.ts (11 tests) 1127ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 1221ms
+ ✓  others  tests/tools/budget.test.mjs (10 tests) 1148ms
+ ✓  others  tests/world/thrown.test.ts (11 tests) 1055ms
+ ✓  others  tests/tools/status-check.test.mjs (21 tests) 894ms
+ ✓  others  tests/scenes/room-water-flooded.test.ts (6 tests) 1088ms
+ ✓  others  tests/world/shore.test.ts (4 tests) 824ms
+ ✓  others  tests/world/outside.test.ts (22 tests) 779ms
+ ✓  others  tests/tools/record.test.mjs (5 tests) 810ms
+ ✓  others  tests/scenes/room-water-sideroom.test.ts (6 tests) 688ms
+ ✓  others  tests/tools/gate-phase3.test.mjs (41 tests) 591ms
+ ✓  others  tests/tools/animatic-page.test.mjs (8 tests) 873ms
+ ✓  others  tests/world/built-rooms.test.ts (7 tests) 488ms
+ ✓  others  tests/scenes/water.test.ts (6 tests) 576ms
+ ✓  others  tests/world/surfaces.test.ts (71 tests) 413ms
+ ✓  others  tests/world/maps.test.ts (21 tests) 510ms
+ ✓  others  tests/tools/working-review.test.mjs (13 tests) 583ms
+ ✓  others  tests/tools/parts.test.mjs (38 tests) 691ms
+ ✓  others  tests/tools/animatic-label.test.mjs (8 tests) 2688ms
+ ✓  others  tests/tools/gate-phase2.test.mjs (35 tests) 410ms
+ ✓  others  tests/world/spread.test.ts (4 tests) 352ms
+ ✓  others  tests/world/water-drawn.test.ts (7 tests) 356ms
+ ✓  others  src/scenes/escape/site-config.test.ts (4 tests) 361ms
+ ✓  others  tests/tools/unit-sheet.test.mjs (18 tests) 230ms
+ ✓  others  tests/world/wear.test.ts (4 tests) 314ms
+ ✓  others  tests/world/flood.test.ts (1 test) 193ms
+ ✓  others  tests/world/plain-water.test.ts (4 tests) 245ms
+ ✓  others  tests/tools/gate-phase1.test.mjs (12 tests) 117ms
+ ✓  others  src/scenes/escape/torrents-top.test.ts (1 test) 244ms
+ ✓  others  tests/world/by-place.test.ts (10 tests) 171ms
+ ✓  others  tests/world/pits.test.ts (5 tests) 144ms
+ ✓  others  tests/tools/test-builds.test.mjs (6 tests) 341ms
+ ✓  others  tests/world/hollow.test.ts (3 tests) 151ms
+ ✓  others  tests/world/look.test.ts (8 tests) 118ms
+ ✓  others  tests/world/runs.test.ts (4 tests) 126ms
+ ✓  others  tests/world/coat-mirror.test.ts (4 tests) 76ms
+ ✓  others  tests/world/glow.test.ts (9 tests) 92ms
+ ✓  others  tests/world/rim-cone.test.ts (5 tests) 89ms
+ ✓  others  tests/core/standins.test.ts (28 tests) 93ms
+ ✓  others  tests/tools/page-door.test.mjs (4 tests) 119ms
+ ✓  others  tests/world/tables.test.ts (2 tests) 110ms
+ ✓  others  tests/tools/cut.test.mjs (30 tests) 129ms
+ ✓  others  tests/world/exposure-blend.test.ts (3 tests) 134ms
+ ✓  others  tests/tools/world.test.mjs (13 tests) 70ms
+ ✓  others  tests/core/frame-list.test.ts (16 tests) 78ms
+ ✓  others  tests/world/shafts.test.ts (2 tests) 57ms
+ ✓  others  tests/world/room-roof.test.ts (5 tests) 59ms
+ ✓  others  tests/world/room-tint.test.ts (5 tests) 50ms
+ ✓  others  tests/world/wet-floor.test.ts (5 tests) 59ms
+ ✓  others  tests/tools/judged.test.mjs (18 tests) 38ms
+ ✓  others  tests/scenes/ground-kinds.test.ts (4 tests) 44ms
+ ✓  others  tests/tools/animatic.test.mjs (16 tests) 34ms
+ ✓  others  tests/scenes/hero-heart-water.test.ts (7 tests) 34ms
+ ✓  others  src/scenes/logrun/method.test.ts (5 tests) 47ms
+ ✓  others  tests/core/record-list.test.ts (3 tests) 24ms
+ ✓  others  tests/tools/record-list.test.mjs (8 tests) 33ms
+ ✓  others  tests/tools/gate.test.mjs (16 tests) 26ms
+ ✓  others  tests/world/low-mist.test.ts (5 tests) 28ms
+ ✓  others  tests/world/silt-soft.test.ts (3 tests) 26ms
+ ✓  others  tests/tools/parts-hash.test.mjs (11 tests) 24ms
+ ✓  others  tests/scenes/checks.test.ts (8 tests) 24ms
+ ✓  others  tests/world/laid.test.ts (3 tests) 27ms
+ ✓  others  tests/scenes/checks-parts.test.ts (10 tests) 22ms
+ ✓  others  tests/tools/hostcheck.test.mjs (18 tests) 16ms
+ ✓  others  tests/tools/parts-planned.test.mjs (11 tests) 19ms
+ ✓  others  src/core/draw.test.ts (11 tests) 15ms
+ ✓  others  tests/tools/determinism-core.test.mjs (9 tests) 15ms
+ ✓  others  tests/tools/still-says.test.mjs (12 tests) 9ms
+ ✓  others  tests/world/heart-way.test.ts (4 tests) 9ms
+ ✓  others  tests/tools/site-head.test.mjs (10 tests) 13ms
+ ✓  others  tests/tools/caps.test.mjs (5 tests) 8ms
+ ✓  others  tests/tools/redraw-core.test.mjs (7 tests) 8ms
+ ✓  others  tests/tools/still-sheets.test.mjs (4 tests) 5ms
+ ✓  others  tests/tools/runner.test.mjs (3 tests) 7ms
+ ✓  others  tests/world/over-air.test.ts (2 tests) 4ms
+ ❯  pages  tests/tools/determinism.test.mjs (3 tests | 2 failed) 10923ms
+     × draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was 3874ms
+     × makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record 2700ms
+ ❯  pages  tests/tools/seq.test.mjs (32 tests | 3 failed) 12332ms
+     × reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame 3085ms
+     × the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them 2807ms
+     × the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused 2833ms
+ ❯  pages  tests/tools/preset.test.mjs (19 tests | 4 failed) 10704ms
+     × makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0 1776ms
+     × makes a still of the world at a preset only where the page says the preset is built, and none where it does not 2599ms
+     × makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear 4727ms
+     × still records the heavy test scene from its own take, flagged as a stand-in 1578ms
+ FAIL   pages  tests/tools/determinism.test.mjs > npm run determinism -- --scene world, on the built page > draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was
+AssertionError: expected 'determinism: nothing was drawn: dist/…' to match /the preset "start" is not built/
+ ❯ tests/tools/determinism.test.mjs:77:27
+ FAIL   pages  tests/tools/determinism.test.mjs > npm run determinism -- --scene world, on the built page > makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record
+AssertionError: expected 'determinism: nothing was drawn: dist/…' to match /the hands stand at the head and hide …/
+ ❯ tests/tools/determinism.test.mjs:90:25
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+ ❯ tests/tools/preset.test.mjs:242:25
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes a still of the world at a preset only where the page says the preset is built, and none where it does not
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+ ❯ tests/tools/preset.test.mjs:262:27
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+ ❯ tests/tools/preset.test.mjs:292:28
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > still records the heavy test scene from its own take, flagged as a stand-in
+AssertionError: expected 1 to be +0 // Object.is equality
+ ❯ tests/tools/preset.test.mjs:317:25
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq -- --blockout --walk <file> --check, on the built page > reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+ ❯ tests/tools/seq.test.mjs:415:27
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq, a trial on the built page: from a take file to an encoded file > the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+ ❯ tests/tools/seq.test.mjs:491:27
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq, a trial on the built page: from a take file to an encoded file > the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+ ❯ tests/tools/seq.test.mjs:509:27
+ Test Files  3 failed | 111 passed (114)
+      Tests  9 failed | 1425 passed | 2 skipped (1436)
+   Duration  300.79s (transform 5.38s, setup 0ms, import 50.42s, tests 496.04s, environment 11ms)
+RC 1
+Fri Dec 11 02:51:11 MST 2026
+COMMAND node tools/parts.mjs --check
+parts: 25 stand-in, 321 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+ALL-DONE

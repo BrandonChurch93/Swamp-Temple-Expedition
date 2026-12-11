@@ -1,0 +1,24 @@
+WHO scenes_near_builder
+HEAD f3d0523d975da34fa363e429002f53207b06f664 (agent/scenes-near-swamp; on main 3be963e78)
+COMMAND git diff -U0 origin/main HEAD -- <each test file>, each edit (hunk) with its lines added and removed
+
+== src/scenes/escape/sinking.test.ts  17/10 (in/out)
+  edit at new line 6: +1 -1 | import { faultsOf, standInsOf, waterSheetsOf, type DrawList } from '../../core/draw.ts';
+  edit at new line 9: +1 -1 | import { builtSheetsOf, drawingOf, sources, stateIn, statesOnTheWay, walkTo, world } from '../../../tests/scenes/checks.ts';
+  edit at new line 196: +4 -1 | // The swamp's sheets in either form the contract has for a sheet of water (src/core/draw.ts, waterSheetsOf): every measure below is taken of
+  edit at new line 216: +1 -1 | if (sheets.some((t) => t.unit !== UNIT || t.is !== 'water' || t.standIn)) faults.push('a sheet of the swamp is no built sheet of water of the escape');
+  edit at new line 229: +3 -2 | expect(builtSheetsOf(drawn(down(m))).filter((t) => t.part === swamp.part).length).toBe(rule.whole.length);
+  edit at new line 241: +1 -1 | expect(builtSheetsOf(list).filter((t) => t.part === swamp.part).map((t) => t.piece).sort(), `${m} m down`).toEqual([...rule.whole].sort());
+  edit at new line 243: +1 -1 | const bare = list.map((t) => (t.is === 'water' && t.part === swamp.part ? { ...t, piece: undefined } : t));
+  edit at new line 259: +1 -1 | const isSheet = (t: DrawList[number]): boolean => t.is === 'water' && t.part === swamp.part;
+  edit at new line 263: +2 -1 | // The sheets that go down with the temple: `lowered` moves stand-ins alone, so the copy's built sheets are set down by the same metres here.
+  edit at new line 266: +2 -0 | // And a copy that hands the same sheets over as stand-ins, as they were before the ruling: at the same places, and caught.
+
+== src/scenes/escape/escape.test.ts  17/3 (in/out)
+  edit at new line 10: +1 -1 | import { standInsOf, type DrawList, type FolderDrawing } from '../../core/draw.ts';
+  edit at new line 19: +1 -0 | import { builtByCode, builtSheetsOf } from '../../../tests/scenes/checks.ts';
+  edit at new line 265: +7 -1 | // The one exception to a row that reads built with no made file (the lead's rulings of Dec 11, 2026, 12:13 AM MT and 2:36 AM MT, on ruling W3): a row
+  edit at new line 273: +1 -0 | if (!made && admitted.includes(row.id)) return row.state === byCode.state && row.madeOf.by === byCode.by && !row.madeOf.script ? [] : [`${row.id}: it is drawn as a built 
+  edit at new line 285: +5 -0 | // The exception is the swamp and no other row: withheld, the swamp's row is caught as before; and its row turned back to a stand-in's, with the sheet still built, is cau
+  edit at new line 299: +2 -1 | // The swamp's row, built as a sheet of water, is read here as the row it began as too (the water turned back): the layout's list is held as before.
+RC 0

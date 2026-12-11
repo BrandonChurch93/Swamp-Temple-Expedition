@@ -1,0 +1,12 @@
+WHO scenes_near_builder
+TREE agent/scenes-near-swamp de0120715 + the test edits as committed next
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND npx vitest run --maxWorkers=2 src/scenes/escape/sinking.test.ts src/scenes/escape/escape.test.ts
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 1811ms
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 31797ms
+ Test Files  2 passed (2)
+      Tests  77 passed (77)
+   Duration  33.84s (transform 1.16s, setup 0ms, import 3.31s, tests 33.61s, environment 0ms)
+RC 0
+Fri Dec 11 02:52:13 MST 2026
