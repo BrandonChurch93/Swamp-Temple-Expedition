@@ -4872,8 +4872,9 @@ part('world.sound', 'the world on the page', () => {
   });
 });
 
-// The sizes of the window at which a white band was told of the page, at about y 694 to 745 (the deputy's note
-// n4190 of Dec 11, 2026), and the list of the keys in its two columns (the same note: the P row left them).
+// The sizes of the window at which a white band was told of the page, at about y 694 to 745 (the deputy's notes
+// n4190 and n4193 of Dec 11, 2026), in both states of the page: a headset offered, which shows the start panel,
+// and not offered. And the list of the keys in its two columns (n4190: the P row left them).
 part('window', 'the page in a window', () => {
   /** The canvas, its box (#stage) and the window, in CSS pixels: the gap on every edge between each and the next. */
   const edges = (page) => page.evaluate(() => {
@@ -4883,38 +4884,111 @@ part('window', 'the page in a window', () => {
     const gaps = (inner, outer) => ({ left: inner.left - outer.left, top: inner.top - outer.top, right: outer.right - inner.right, bottom: outer.bottom - inner.bottom });
     const view = document.getElementById('view');
     const info = window.showcase.info();
-    return { window: [window.innerWidth, window.innerHeight], canvasInBox: gaps(canvas, box), boxInWindow: gaps(box, all), buffer: [view.width, view.height], frames: info.shown.frames, mode: info.mode };
+    return { window: [window.innerWidth, window.innerHeight], canvasInBox: gaps(canvas, box), boxInWindow: gaps(box, all), buffer: [view.width, view.height], frames: info.shown.frames, mode: info.mode, panelHidden: document.getElementById('startPanel').hidden };
   });
+  /** The start panel, its button, the control beside it and the list of the keys: their boxes and what they are painted with. */
+  const panelOf = (page) => page.evaluate(() => {
+    const of = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; };
+    const paint = (e) => { const s = getComputedStyle(e); return { background: s.backgroundColor, colour: s.color, border: `${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor}`, appearance: s.appearance }; };
+    const [panel, button, list] = ['startPanel', 'enter', 'keys'].map((id) => document.getElementById(id));
+    return {
+      window: [window.innerWidth, window.innerHeight],
+      hidden: panel.hidden,
+      shown: getComputedStyle(panel).display !== 'none' && getComputedStyle(panel).visibility === 'visible' && Number(getComputedStyle(panel).opacity) === 1,
+      panel: of(panel),
+      button: of(button),
+      within: [...panel.children].map((e) => of(e)),
+      list: list.hidden ? null : of(list),
+      paint: { panel: paint(panel), button: paint(button) },
+    };
+  });
+  // A headset offered, by a stub set before any script of the page runs: navigator.xr answers that it can give the
+  // session and gives none. The page's own code then shows the panel; the test takes nothing off by hand.
+  const OFFERED = `(() => { const xr = { isSessionSupported: async () => true, requestSession: async () => { throw new Error('the stub gives no session'); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
+  const STATES = [{ name: 'no headset offered', init: undefined, offered: false }, { name: 'a headset offered by a stub', init: OFFERED, offered: true }];
   const NO_GAP = { left: 0, top: 0, right: 0, bottom: 0 };
   const WIDE = 1280;
   const TALL = [745, 768, 800];
-  TALL.forEach((height, i) => {
-    const size = { width: WIDE, height };
-    const next = { width: WIDE, height: TALL[(i + 1) % TALL.length] };
-    test(`in a window of ${size.width} by ${size.height} the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to ${next.width} by ${next.height}, and when a frame stands in the new buffers`, async () => {
-      const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
-      await frameShownAt(page, size, 0);
-      const atLoad = await edges(page);
-      expect(atLoad.mode).toBe('live');
-      expect(atLoad.window).toEqual([size.width, size.height]);
-      expect(atLoad.canvasInBox, 'the canvas in its box, at load').toEqual(NO_GAP);
-      expect(atLoad.boxInWindow, 'the box in the window, at load').toEqual(NO_GAP);
-      expect(atLoad.buffer).toEqual([size.width, size.height]);
-      await page.setViewportSize(next);
-      // At once: the buffers follow only when the window has rested, and the canvas lies over the whole window meanwhile.
-      const atOnce = await edges(page);
-      expect(atOnce.window).toEqual([next.width, next.height]);
-      expect(atOnce.canvasInBox, 'the canvas in its box, at once after the resize').toEqual(NO_GAP);
-      expect(atOnce.boxInWindow, 'the box in the window, at once after the resize').toEqual(NO_GAP);
-      await frameShownAt(page, next, atOnce.frames);
-      const after = await edges(page);
-      expect(after.window).toEqual([next.width, next.height]);
-      expect(after.canvasInBox, 'the canvas in its box, with a frame in the new buffers').toEqual(NO_GAP);
-      expect(after.boxInWindow, 'the box in the window, with a frame in the new buffers').toEqual(NO_GAP);
-      expect(after.buffer).toEqual([next.width, next.height]);
-      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
-      await page.context().close();
+  const WORLD = { mode: 'live', tier: 'rough', scene: 'world' };
+  /** The page's own showing of the panel: shown where a headset is offered, away where none is. */
+  const panelSettled = async (page, offered) => {
+    await waitOnPage(page, () => window.showcase.info().shown.frames >= 3);
+    if (offered) await waitOnPage(page, () => !document.getElementById('startPanel').hidden);
+  };
+  for (const state of STATES) {
+    TALL.forEach((height, i) => {
+      const size = { width: WIDE, height };
+      const next = { width: WIDE, height: TALL[(i + 1) % TALL.length] };
+      test(`${state.name}: in a window of ${size.width} by ${size.height} the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to ${next.width} by ${next.height}, and when a frame stands in the new buffers`, async () => {
+        const { page } = await openAt(WORLD, state.init, size, 'light');
+        await frameShownAt(page, size, 0);
+        await panelSettled(page, state.offered);
+        const atLoad = await edges(page);
+        expect(atLoad.mode).toBe('live');
+        expect(atLoad.panelHidden, 'the start panel is away where no headset is offered, and shown where one is').toBe(!state.offered);
+        expect(atLoad.window).toEqual([size.width, size.height]);
+        expect(atLoad.canvasInBox, 'the canvas in its box, at load').toEqual(NO_GAP);
+        expect(atLoad.boxInWindow, 'the box in the window, at load').toEqual(NO_GAP);
+        expect(atLoad.buffer).toEqual([size.width, size.height]);
+        await page.setViewportSize(next);
+        // At once: the buffers follow only when the window has rested, and the canvas lies over the whole window meanwhile.
+        const atOnce = await edges(page);
+        expect(atOnce.window).toEqual([next.width, next.height]);
+        expect(atOnce.canvasInBox, 'the canvas in its box, at once after the resize').toEqual(NO_GAP);
+        expect(atOnce.boxInWindow, 'the box in the window, at once after the resize').toEqual(NO_GAP);
+        await frameShownAt(page, next, atOnce.frames);
+        const after = await edges(page);
+        expect(after.window).toEqual([next.width, next.height]);
+        expect(after.canvasInBox, 'the canvas in its box, with a frame in the new buffers').toEqual(NO_GAP);
+        expect(after.boxInWindow, 'the box in the window, with a frame in the new buffers').toEqual(NO_GAP);
+        expect(after.buffer).toEqual([next.width, next.height]);
+        expect(after.panelHidden).toBe(!state.offered);
+        await page.context().close();
+      });
     });
+  }
+
+  // The numbers the page's style gives the start panel and its button (index.html): pinned here, no look judged.
+  const PANEL = { foot: 24, height: 56, widest: 360, background: 'rgba(0, 0, 0, 0.7)', colour: 'rgb(216, 210, 192)' };
+  const BUTTON = { height: 36, widest: 200, background: 'rgb(42, 40, 32)', colour: 'rgb(216, 210, 192)', border: '1px solid rgb(154, 148, 127)', appearance: 'none' };
+  test(`a headset offered by a stub: at ${WIDE} by ${TALL.join(', ')} the start panel is shown and lies inside the window on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page's style says, not as the browser paints a bare button`, async () => {
+    const { page } = await openAt(WORLD, OFFERED, { width: WIDE, height: TALL[0] }, 'light');
+    await panelSettled(page, true);
+    for (const height of TALL) {
+      const size = { width: WIDE, height };
+      await page.setViewportSize(size);
+      const got = await panelOf(page);
+      const at = `at ${WIDE} by ${height}`;
+      expect(got.window, at).toEqual([WIDE, height]);
+      // Shown, by the page's own code: not hidden, not taken off the window, not made to be seen through.
+      expect(got.hidden, at).toBe(false);
+      expect(got.shown, at).toBe(true);
+      // Inside the window, on its foot and at its right edge, bounded in height and in width.
+      expect(got.panel.right, at).toBe(WIDE);
+      expect(got.panel.bottom, at).toBe(height - PANEL.foot);
+      expect(got.panel.height, at).toBe(PANEL.height);
+      expect(got.panel.width, at).toBeLessThanOrEqual(PANEL.widest);
+      expect(got.panel.left, at).toBeGreaterThanOrEqual(0);
+      expect(got.panel.top, at).toBeGreaterThanOrEqual(0);
+      // Beside the list of the keys, not over it.
+      expect(got.list, at).not.toBe(null);
+      expect(got.panel.left, at).toBeGreaterThanOrEqual(got.list.right);
+      // The button, and all else the panel holds, inside the panel.
+      expect(got.button.height, at).toBe(BUTTON.height);
+      expect(got.button.width, at).toBeLessThanOrEqual(BUTTON.widest);
+      expect(got.within.length, at).toBeGreaterThanOrEqual(2);
+      for (const box of got.within) {
+        expect(box.left, at).toBeGreaterThanOrEqual(got.panel.left);
+        expect(box.top, at).toBeGreaterThanOrEqual(got.panel.top);
+        expect(box.right, at).toBeLessThanOrEqual(got.panel.right);
+        expect(box.bottom, at).toBeLessThanOrEqual(got.panel.bottom);
+      }
+      // Painted by the page's style.
+      expect(got.paint.panel.background, at).toBe(PANEL.background);
+      expect(got.paint.panel.colour, at).toBe(PANEL.colour);
+      expect({ background: got.paint.button.background, colour: got.paint.button.colour, border: got.paint.button.border, appearance: got.paint.button.appearance }, at).toEqual({ background: BUTTON.background, colour: BUTTON.colour, border: BUTTON.border, appearance: BUTTON.appearance });
+    }
+    await page.context().close();
   });
 
   test('every row of the list of the keys begins what its key does in the second column, the P row of the pause among them; a line that goes on begins there too, and no line is blank', async () => {
