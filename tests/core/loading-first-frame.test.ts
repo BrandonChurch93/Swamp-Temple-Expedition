@@ -1,13 +1,16 @@
-// The loading line stays until the first frame after the world is ready (the deputy's note n3879 of Dec 10,
-// 2026, 2). Measured on a top page of main 8d45e1c6f: `ready` was told, and for 25 s and more after it no frame
-// came at all, so the line went and the page stood still with nothing said. Measured then on this branch: the
-// display hands the page a frame within a second of `ready`, and the long wait comes after that one, while the
-// drawing side works off what it was asked. So the line goes with the first frame after `ready` at which the
-// drawing side says it has caught up; where the world fails it goes at once, as before.
+// The loading line stays until the first frame after the world is ready is drawn through (the deputy's note
+// n3879 of Dec 10, 2026, 2). Measured on a top page of main 8d45e1c6f: `ready` was told, and for 25 s and more
+// after it no frame came at all, so the line went and the page stood still with nothing said. Measured then on
+// this branch, frame by frame: the display hands the page a frame at once after `ready`, and in that one the
+// world is drawn for the first time (77 programs, 2,614 buffers, 204 pictures); the frame after it came 23 s
+// later, and the drawing side was through with the first one 34 s after that. So the line waits two frames, lays
+// a mark behind what the first one asked, and goes with the first frame after that at which the drawing side
+// says the mark is passed; where the world fails it goes at once, as before.
 //
 // What is read here, by name:
 //   - the engine's `firstFrameAfter(ready, nextFrame, mark)` of src/capture/loading.ts: a promise that fails as
-//     `ready` fails, and holds only with a frame after `ready` at which the mark says yes. `nextFrame` is the
+//     `ready` fails, and holds only with a frame after `ready` at which the mark, laid at the second frame
+//     after `ready`, says yes. `nextFrame` is the
 //     display's own asking (requestAnimationFrame on the page); here it is a list the case runs by hand, so no
 //     clock is read;
 //   - the engine's `drawnThroughMark(gl)` there: the mark, one fence of the page's own WebGL2 context. Here the
@@ -51,7 +54,7 @@ describe('the loading line and the first frame after ready', () => {
     expect(gone).toBe(0);
   });
 
-  it('stays when the world is ready until the display hands out the next frame, and goes with that one', async () => {
+  it('stays when the world is ready through the frame the world is first drawn in and the one the mark is laid in, and goes with the next where nothing is waited on', async () => {
     const d = display();
     let gone = 0;
     let failed = 0;
@@ -67,18 +70,27 @@ describe('the loading line and the first frame after ready', () => {
     // Ready, and no frame yet: the line stands, and the display was asked once.
     expect(d.asked()).toBe(1);
     expect(gone).toBe(0);
-    // However long that takes: nothing but the frame takes the line away.
+    // However long that takes: nothing but the frames takes the line away.
     await settle();
     await settle();
     expect(gone).toBe(0);
+    // The first frame after ready: the world is first drawn in it. The line stands.
+    d.frame();
+    await settle();
+    expect([d.asked(), gone]).toEqual([2, 0]);
+    // The second: the mark is laid. The line stands.
+    d.frame();
+    await settle();
+    expect([d.asked(), gone]).toEqual([3, 0]);
+    // The third: with no mark given there is nothing to wait on, and the line goes.
     d.frame();
     await settle();
     expect(gone).toBe(1);
     expect(failed).toBe(0);
-    // One frame is asked for, no more: the frames after it are the walk's own.
+    // Three frames are asked for, no more: the frames after are the walk's own.
     d.frame();
     await settle();
-    expect(d.asked()).toBe(1);
+    expect(d.asked()).toBe(3);
     expect(gone).toBe(1);
   });
 
@@ -93,7 +105,7 @@ describe('the loading line and the first frame after ready', () => {
     expect(String(failed)).toContain('the world did not load');
   });
 
-  it('stays through the frames after ready at which the drawing side has not caught up, and goes with the first at which it has', async () => {
+  it('lays the mark at the second frame after ready, never before, and stays through the frames at which it is not passed; it goes with the first at which it is', async () => {
     const d = display();
     let gone = 0;
     let marks = 0;
@@ -103,17 +115,24 @@ describe('the loading line and the first frame after ready', () => {
     const ready = new Promise<void>((r) => { tell = r; });
     firstFrameAfter(ready, d.nextFrame, () => { marks += 1; return () => { asked += 1; return caughtUp; }; }).then(() => { gone += 1; }, () => { gone -= 1; });
     await settle();
-    // The mark is laid when the world is ready, not before.
+    d.frame();
+    await settle();
     expect(marks).toBe(0);
     tell();
     await settle();
-    expect(marks).toBe(1);
-    expect(asked).toBe(0);
+    // Ready alone lays no mark: what the first frame after it asks of the drawing side must lie before the mark.
+    expect([marks, asked, gone]).toEqual([0, 0, 0]);
+    d.frame();
+    await settle();
+    expect([marks, asked, gone]).toEqual([0, 0, 0]);
+    // The second frame after ready lays it, once, and does not ask it yet.
+    d.frame();
+    await settle();
+    expect([marks, asked, gone]).toEqual([1, 0, 0]);
     for (let i = 1; i <= 3; i += 1) {
       d.frame();
       await settle();
-      expect(asked).toBe(i);
-      expect(gone).toBe(0);
+      expect([marks, asked, gone]).toEqual([1, i, 0]);
     }
     caughtUp = true;
     // Not without a frame: the drawing side is asked at the display's frames alone.
@@ -124,10 +143,11 @@ describe('the loading line and the first frame after ready', () => {
     expect(gone).toBe(1);
     expect(marks).toBe(1);
     expect(asked).toBe(4);
-    expect(d.asked()).toBe(4);
+    expect(d.asked()).toBe(6);
     d.frame();
     await settle();
     expect(asked).toBe(4);
+    expect(d.asked()).toBe(6);
   });
 
   /** A drawing side that counts what it is asked: one fence, not passed until the case says so. */
