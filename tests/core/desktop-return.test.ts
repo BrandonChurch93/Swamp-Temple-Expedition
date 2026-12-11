@@ -10,6 +10,7 @@
 // the two ways a build has the mouse (src/capture/mouse-held.ts, src/capture/mouse-free.ts). The page is the
 // test's own: a document with a root element (`documentElement`), which is where a browser tells that the
 // pointer left the page (`mouseleave`). No browser, nothing drawn; the frame itself is proved on a built site.
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
@@ -142,5 +143,47 @@ describe('the pointer that left the page and came back', () => {
     page.move(200);
     expect(d.take().turnDeg).toBeCloseTo(-100 * PX, 12);
     expect(page.listening().root).toEqual([]);
+  });
+
+  // The guard has no threshold (the lead's terms of Dec 10, 2026, 9:36 PM, the deputy's note n3905 A): it goes by
+  // what the browser tells, the leaving, and never by how far a movement went. So no turn is too fast for it.
+  it('has no threshold: a fast real turn is unchanged where the pointer did not leave, whatever its size', () => {
+    for (const hold of [mouseFree]) {
+      for (const px of [200, 201, 2000, 20000, -200, -2000, -20000]) {
+        const { page, d } = wired(hold);
+        // The very first movement of the page, and one after slow ones: neither is dropped.
+        page.move(px);
+        expect(d.take().turnDeg, String(px)).toBeCloseTo(-px * PX, 9);
+        page.move(1);
+        page.move(px, -30);
+        page.move(px);
+        expect(d.take().turnDeg, String(px)).toBeCloseTo(-(1 + 2 * px) * PX, 9);
+      }
+    }
+    // 200 px in one movement is the size of the jump that was measured: here it is a turn a person made.
+    const { page, d } = wired(mouseFree);
+    page.move(200);
+    expect(d.take().turnDeg).toBeCloseTo(-24, 9);
+  });
+
+  it('a run of mouse inputs in which the pointer never leaves gives the inputs it gave before the guard, by sha256', () => {
+    // The run is the case's own, made by whole-number sums alone: 600 ticks, in each none to three movements of
+    // up to 400 px aside and 60 up or down, every 97th tick a fast turn of 2,000 px, every 41st a notch of the
+    // wheel. What the device hands each tick is written down whole and hashed.
+    const { page, d } = wired(mouseFree);
+    const canvas = page.canvas as unknown as { send(name: string, e: Record<string, unknown>): void };
+    let seed = 20261210;
+    const next = (span: number): number => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % span; };
+    const ticks: unknown[] = [];
+    for (let tick = 0; tick < 600; tick += 1) {
+      const moves = next(4);
+      for (let i = 0; i < moves; i += 1) page.move(next(801) - 400, next(121) - 60);
+      if (tick % 97 === 96) page.move(tick % 2 === 0 ? 2000 : -2000, 0);
+      if (tick % 41 === 40) canvas.send('wheel', { deltaY: tick % 2 === 0 ? 100 : -100 });
+      ticks.push(d.take());
+    }
+    const sum = createHash('sha256').update(JSON.stringify(ticks)).digest('hex');
+    // Made on main 1055f5aa5's src/capture/desktop.ts, before the guard (the raw log beside the hand-in).
+    expect(sum).toBe('e98d32a7075bf4a10b0c9bab51b4fcb0a06436416c27729383f6c5081e136c44');
   });
 });
