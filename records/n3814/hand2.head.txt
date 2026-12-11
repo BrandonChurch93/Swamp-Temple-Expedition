@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: aaa5efc839cb3919c024c484aeb33695dbd4520e on agent/scenes-far-play (origin/main: c636f3d406c9c83a7aed6786cd8a054f60a4d69d)
+COMMAND: N3814_OUT=/home/user/workspace/ste/out/work/n3814 npx vitest run src/scenes/escape/slow.test.ts src/scenes/escape/site-config.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n3814/hand2.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 1380 MB
+git status --short before: ?? node_modules;
+START: 6:38:35 PM MT, Dec 10, 2026

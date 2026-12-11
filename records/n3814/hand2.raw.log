@@ -1,0 +1,16 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/slow.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 45243[2mms[22m[39m
+     [33m[2m✓[22m[39m rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise [33m 27798[2mms[22m[39m
+     [33m[2m✓[22m[39m sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third [33m 9151[2mms[22m[39m
+     [33m[2m✓[22m[39m has a person who holds his keys a third of the time through every room by his third try [33m 3168[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note [33m 5079[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/site-config.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 450[2mms[22m[39m
+     [33m[2m✓[22m[39m is in the site as it is built, and a copy of that site's config without the key is caught [33m 385[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 01:38:36
+[2m   Duration [22m 51.73s[2m (transform 825ms, setup 0ms, import 5.42s, tests 45.69s, environment 0ms)[22m
+
