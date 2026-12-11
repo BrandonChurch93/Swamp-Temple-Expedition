@@ -90,3 +90,17 @@ the look's row their surface names, where today they would be flat squares.
   (STATED by engine: known to the helper, n4103; the register is written on the merged tree).
 - Engine's branch changes tests/core/page.test.mjs and src/capture/interface.ts; they are engine's, merged as they
   stand, and the page file was not run by me.
+
+## Added 7:19 AM MT, Dec 11, 2026 (the clock): the added case on main's head (the helper's note n4133)
+
+- STATED by the helper: batch 118 put agent/look-particles 0008ac169 on main (n4122); batch 119 put engine's count
+  item on main, d12e29ab70e23f75a2f875cca5e13ded470e19d0 (n4133).
+- agent/look-particles-standin, head 9d294b0e85ae25674ef2f90c409b0a5e7013db61 = cd787841e with main d12e29ab7 merged
+  in (no rebase, no clash). MEASURED by git: against main d12e29ab7 the head differs in one file alone,
+  tests/world/flying-water.test.ts, 40 in, 2 out (two import lines of that file, widened; no case changed; one case
+  added, 6 in all). None of the seven roofed-water files is touched; no code of the look differs from main.
+- MEASURED at 9d294b0e8 (raw log look-particles-run4.log): tsc rc 0; node tools/parts.mjs --check rc 0, 10 stand-in,
+  336 built, 0 fallback, 2 ended, the register on disk reads as the lists give it; my 17 files, 322 cases, rc 0; the
+  quick list whole, 297 files: 2839 passed, 1 expected fail, 2 skipped, rc 0, 278 s.
+- No slow file of mine; the added case runs in under a second. tests/core/page.test.mjs is not touched by this head
+  and was not run.
