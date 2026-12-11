@@ -125,7 +125,30 @@ export function reachOf(slot: LogRunSlot, world: World): Reach[] {
   });
 }
 
-/** The places of the table's states: the sill at the set-back point, beside the logs to the far face of the piers, past them from there on. */
+/** How many logs lie fallen in each state a set-back of the logs stands the walker in: the cuts of a rope that lead to it from the one no cut leads to. */
+function logsDownAt(table: WalkTable, sources: WalkSources, sills: readonly string[]): Map<string, number> {
+  const rope = ropeAct(table, sources);
+  const cut = (from: string): string | undefined => actsFrom(table, from).find((a) => a.by === BY_WALKER && a.verb === rope.verb && a.thing === rope.thing)?.to;
+  const down = new Map<string, number>();
+  let at = sills.find((s) => !sills.some((o) => cut(o) === s));
+  for (let n = 0; at !== undefined && !down.has(at); n++) {
+    down.set(at, n);
+    at = cut(at);
+  }
+  return down;
+}
+
+/**
+ * The places of the table's states: the sill at the set-back point, beside the logs to the far face of the piers,
+ * past them from there on.
+ *
+ * With no rope cut the sill ends at the corridor's mouth and the logs begin there. Once a rope is cut its log lies
+ * fallen and is walked round (kit/02-SUBJECT.md), and the sill's state after that cut runs on beside the fallen
+ * logs, to as far before the next log that hangs as the mouth lies before the first; the logs of that state begin
+ * there. So a hand with the blade comes to the next rope from where the table still has its cut (the lead's ruling
+ * of Dec 10, 2026, 11:12 PM MT; the deputy's note n3962; ./ropes-desk.test.ts), and the logs that still hang are
+ * passed in one go from that line, as all three are from the mouth.
+ */
 export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   const area = areaOf(sources, UNIT);
   const b = boundsOf(area);
@@ -135,12 +158,19 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   const pierFarZ = Math.min(...piers.map((s) => s.centre[2] - s.size![2] / 2));
   const places: Place[] = [];
   const pasts = new Set<string>();
+  const logs = logsOf(sources);
+  // The end of a log the walker comes to first: the mouth lies at the greater z.
+  const nearEnd = (log: number): number => logs[log].solid.centre[2] + (logs[log].solid.length ?? 0) / 2;
+  const down = logsDownAt(table, sources, rows.map((r) => r.to));
   for (const row of rows) {
     // The sill lies before the corridor's mouth: as far out from it as the set-back point stands, and as far again.
     const out = Math.abs(row.point[2] - b.max[2]);
-    places.push({ state: row.to, shape: span(area, b.max[2], row.point[2] + out) });
+    // Where the sill ends and the logs begin: the mouth, moved in by as far as the next log that hangs lies behind the first.
+    const next = Math.min(down.get(row.to) ?? 0, logs.length - 1);
+    const line = b.max[2] + (nearEnd(next) - nearEnd(0));
+    places.push({ state: row.to, shape: span(area, line, row.point[2] + out) });
     for (const beside of row.obstacle) {
-      places.push({ state: beside, shape: span(area, b.max[2], pierFarZ) });
+      places.push({ state: beside, shape: span(area, line, pierFarZ) });
       for (const act of actsFrom(table, beside)) if (act.by === BY_WALKER && act.thing === undefined && !row.obstacle.includes(act.to)) pasts.add(act.to);
     }
   }
