@@ -1,0 +1,12 @@
+WHO walk_builder
+HEAD agent/walk-keys-route (the tree of a5a5d12d3 before its commit, with its two debug hooks still in) + src/creatures/spider/rig.ts and system.ts as on agent/creatures-fight 49bc16cc3, laid over for the measure only
+COMMAND node out/work/n3784/run.mjs out/work/n3784/keys-probe.ts 0 0
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 0.449 m from the take's at the farthest (tick 39961); at the 41 ticks a hand of the take closed or opened his hand stood 0.268 m from the take's at the farthest (tick 24852).
+walk: person: by keys: the view turned by ArrowLeft and ArrowRight in 6823 ticks and tilted by KeyI and KeyK in 4465 (the desktop device's own keys); the mouse moved only with E or Q held.
+walk: person: by keys: on a page of 1280 by 720 pixels his pointer began in the middle and went from 0 to 1279 across and from 0 to 719 down; a move was cut short at the page's edge in 1855 ticks (`landing.boat` 3, `landing.dock` 5, `boardwalk.cut` 14, `crossing.climb` 31, `crossing.shallows` 123, `causeway.flight` 1, `causeway.vines` 71, `causeway.open` 152, `gate.vines` 76, `gate.socket` 73, `logrun.sill` 38, `logrun.logs1` 3, `logrun.past` 102, `roots.cutWebs` 44, `roots.opening` 21, `roots.rears` 47, `roots.fallen` 15, `roots.far` 4, `flooded.foot` 74, `flooded.under` 9, `flooded.catch1` 1
+set back: []
+fell behind 52 times
+take only: 
+RC 0

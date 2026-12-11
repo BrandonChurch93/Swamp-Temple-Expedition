@@ -1,0 +1,15 @@
+WHO walk_builder
+HEAD 5f7abbf857ede4bf0481791d60113c13305808b4 (agent/walk-keys-route) + the keys route, not yet committed + src/creatures/spider/rig.ts and system.ts as on agent/creatures-fight 49bc16cc3 (batch 54 to be), laid over for the measure only
+COMMAND npx vitest run src/walk/person-route-keys.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/person-route-keys.test.ts (5 tests) 139394ms
+     ✓ a broken copy fails: on a page too small to aim a hand on, he does not come to every state  51213ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  03:30:37
+   Duration  141.10s (transform 897ms, setup 0ms, import 1.52s, tests 139.39s, environment 0ms)
+
+RC 0
