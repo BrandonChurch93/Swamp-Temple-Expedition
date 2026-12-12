@@ -1070,6 +1070,27 @@
      ]
     },
     {
+     "note": "rust flakes on the tubes: between the tank's top and the hood, crisp and lighter than the broad patches, as T-B's tubes have them (Dec 12, 2026, 2:50 AM MT, the deputy's n4425, point 2; the tube's orange share stood at 0.076 against T-B's 0.394, measured in the film still of n4372)",
+     "colour": [
+      0.3,
+      0.13,
+      0.05
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 100.0,
+     "detail": 8.0,
+     "from": 0.53,
+     "to": 0.58,
+     "band01": [
+      0.26,
+      0.3,
+      0.7,
+      0.74
+     ],
+     "notOn": "worn"
+    },
+    {
      "note": "thin streaks of rust that run down the tin; after the same view: the picture's tubes carry rust in runs down their length",
      "colour": [
       0.15,
