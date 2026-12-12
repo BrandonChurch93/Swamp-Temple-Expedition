@@ -1,0 +1,20 @@
+# lay-legs2-texts.py: the words of model.json's note and of the recipe for trial 73 (the legs from the knee out), after lay-take.py.
+import json
+S = '/home/user/workspace/ste'
+body = json.load(open(f'{S}/src/creatures/spider/body.json', encoding='utf8')); model = json.load(open(f'{S}/src/creatures/spider/model.json', encoding='utf8'))
+short = model['script']['commit'][:8]; branch = model['script']['branch']
+pts, thin = body['coat']['count'], body['thin']['coat']['count']
+p = f'{S}/src/creatures/spider/model.json'; t = open(p, encoding='utf8').read()
+old = 'The take is the body of cfcaff6a of the bake branch agent/creatures-bake-spider-legs, packed by its pack.py (trial 72 of the bake, '
+new = (f'The take is the body of {short} of the bake branch {branch}, packed by its pack.py (trial 73 of the bake, on the deputy\'s note n4542 of Dec 12, 2026, point 3, with the reader\'s words on trial 72\'s take from the camera of S08 beside S08, a leg that thins to a long bare needle point with a smooth edge: the thigh and the swollen knee of trial 72 kept; from the knee out the shin and the foot keep their body and end blunt, the first leg\'s skin, by code, 0.16 to 0.18 m thick along the shin where it was 0.12 to 0.17, 0.14 m at the foot\'s head and 0.09 m over its last tenth where it was 0.11 and 0.035, the last ring 0.069 m across; the coat\'s hair stands off the outline to the tip, legs.hair.byPart for the shin and the foot and coat.tipBareM 0.03 for 0.12 in the bake\'s table; the knee a corner, the skeleton\'s own, where the skin laid an arch: a leg built by legs.form carries numbers of its own for its joints, and the run of the rings\' middles turns 100.2 degrees at one ring where it turned 41.2 at most; no bone and no joint added or moved, 28 bones as before, no pose changed; {pts:,} points in the skin and {thin:,} in the thinner file; on the take of cfcaff6a of the same bake branch, of which the rest of this sentence tells: trial 72 of the bake, ')
+assert t.count(old) == 1; open(p, 'w', encoding='utf8').write(t.replace(old, new))
+p = f'{S}/pipeline/blender/spider/RECIPE.md'; t = open(p, encoding='utf8').read()
+a = 'for the take of `cfcaff6a` of the branch `agent/creatures-bake-spider-legs` (trial 72, the leg\'s profile), packed by `pack.py`'
+b = f'for the take of `{short}` of the branch `{branch}` (trial 73, the legs from the knee out), packed by `pack.py`'
+c = 'it holds the takes before it: `80564f3c`'; d = 'it holds the takes before it: `cfcaff6a`, `80564f3c`'
+e = '- branch `agent/creatures-bake-spider-legs`, commit `cfcaff6a`: trial 72 ('
+f = (f'- branch `{branch}`, commit `{short}`: trial 73 (the legs from the knee out, `legs.form` in `proportions.json`: the thigh and the swollen knee of trial 72 kept; the shin and the foot keep their body and end blunt, the first leg\'s skin 0.16 to 0.18 m thick along the shin, 0.14 m at the foot\'s head, 0.09 m over its last tenth, the last ring 0.069 m across; the coat\'s hair stands off the outline to the tip, `legs.hair.byPart` and `coat.tipBareM`; the knee a corner, by `form.kneeRound01`, `form.bandRadii` and `form.bandMost01`, three reads in `limb()` of `build.py`, the feelers keeping the legs\' own; no bone and no joint added or moved, no pose changed), laid on the deputy\'s note n4542 of Dec 12, 2026, point 3, as a commit of its own that one revert takes back, on the take of the next line.\n' + e)
+for x, y in ((a, b), (c, d), (e, f)):
+    assert t.count(x) == 1, x; t = t.replace(x, y)
+open(p, 'w', encoding='utf8').write(t)
+print(short, branch, pts, thin)

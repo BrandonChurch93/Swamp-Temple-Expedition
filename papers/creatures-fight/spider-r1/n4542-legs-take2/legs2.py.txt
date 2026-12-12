@@ -1,0 +1,41 @@
+# legs2.py <folder of a bake>: the form of a leg of the spider's built body, by code from the file and its record of the skeleton.
+# For each of the three bones of the first leg, in tenths along the bone: how thick the skin is and how thick the coat is (twice the
+# 90th share of the points' distance from the tenth's own middle, square to the bone), and how far that middle stands off the bone's line.
+# Draws nothing; prints a table.
+import json, struct, sys, numpy as np
+F=sys.argv[1]; unit='spider'
+rec=json.load(open('%s/%s.skeleton.json'%(F,unit)))
+d=open('%s/%s.glb'%(F,unit),'rb').read(); n=struct.unpack_from('<I',d,12)[0]; g=json.loads(d[20:20+n]); bin0=d[20+n+8:]
+CT={5126:('f',4),5123:('H',2),5121:('B',1),5125:('I',4)}; NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}
+def acc(i):
+    a=g['accessors'][i]; bv=g['bufferViews'][a['bufferView']]; f,sz=CT[a['componentType']]; c=NC[a['type']]
+    off=bv.get('byteOffset',0)+a.get('byteOffset',0); st=bv.get('byteStride') or sz*c
+    raw=np.frombuffer(bin0,dtype=np.uint8,count=st*(a['count']-1)+sz*c,offset=off)
+    idx=(np.arange(a['count'])[:,None]*st+np.arange(sz*c)[None,:]).ravel()
+    return np.frombuffer(raw[idx].tobytes(),dtype='<'+f).reshape(a['count'],c)
+skin=g['skins'][0]; names=[g['nodes'][j]['name'] for j in skin['joints']]
+at=[p['attributes'] for m in g['meshes'] for p in m['primitives'] if 'JOINTS_0' in p['attributes']][0]
+P=acc(at['POSITION']).astype(float); J=acc(at['JOINTS_0']); Wt=acc(at['WEIGHTS_0']).astype(float); C=acc(at['_COAT'])[:,0]
+top=J[np.arange(len(J)),Wt.argmax(1)]
+bones={b['name']:b for b in rec['bones']}
+legs=[b['name'] for b in rec['bones'] if b['on'] and bones[b['on']]['on'] is None and any(x['on']==b['name'] for x in rec['bones']) and b['name']!=rec['bones'][1]['name']]
+first=legs[0]; chain=[first]
+while True:
+    nxt=[b['name'] for b in rec['bones'] if b['on']==chain[-1]]
+    if not nxt: break
+    chain.append(nxt[0])
+print('file %s: %d bytes, %d points, skin points (coat over nought) %d, bones %d'%(F,len(d),len(P),int((C>0).sum()),len(names)))
+for b in chain:
+    h,t=np.array(bones[b]['head']),np.array(bones[b]['tail']); L=np.linalg.norm(t-h); ax=(t-h)/L
+    idx=top==names.index(b); Q=P[idx]; s=(Q-h)@ax/L; sk=C[idx]>0
+    rows=[]
+    for k in range(10):
+        sel=(s>=k/10)&(s<(k+1)/10)
+        if sel.sum()<8: rows.append('   -     -     - '); continue
+        q=Q[sel]; mid=q[sk[sel]].mean(0) if sk[sel].sum()>3 else q.mean(0)
+        off=(mid-h)-ax*((mid-h)@ax)
+        r=np.linalg.norm((q-mid)-np.outer((q-mid)@ax,ax),axis=1)
+        rs=r[sk[sel]]
+        rows.append('%.3f %.3f %+.3f'%(2*np.percentile(rs,90) if len(rs)>3 else float('nan'),2*np.percentile(r,90),np.linalg.norm(off)))
+    print('%s, %.3f m long; each tenth from its head: skin thick, coat thick, middle off the bone (m)'%(b,L))
+    for k,r in enumerate(rows): print('   %d  %s'%(k,r))

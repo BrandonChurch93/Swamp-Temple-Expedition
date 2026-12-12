@@ -1,0 +1,20 @@
+# angles.py (legs, take 2): the corner the bones themselves make at a leg's knee and at its ankle in the built stand, by code from the
+# config, the layout and proportions.json of the tree it is run in, with the build script's own rules (ankle_of, knee_of). Draws nothing.
+import json, math, numpy as np
+CFG = json.load(open('config/showcase.json')); LAY = json.load(open(CFG['world']['layout']['path'])); PR = json.load(open('pipeline/blender/spider/proportions.json'))
+UNIT = PR.get('unit') or 'spider'
+C = [c for c in CFG['creatures'].values() if isinstance(c, dict) and c.get('unit') == UNIT]
+C = C[0] if C else CFG['creatures']['spider']; BUILD = C['build']; LG = PR['legs']
+AREA = [a for a in LAY['areas'] if str(a['id']) == str(C['area'])][0]; SOLID = [s for s in AREA['solids'] if s.get('moves') and 'travel' in s and 'size' in s][0]
+STAND = SOLID['centre'][1] + SOLID['travel'][1] - AREA['floor_y']; GROUND = -(STAND - BUILD['standLowerM'])
+un = lambda v: v / np.linalg.norm(v)
+def ang(a, b, c): return math.degrees(math.acos(np.clip(np.dot(un(a - b), un(c - b)), -1, 1)))
+print('thigh %.3f m, shin %.3f m, foot\'s part %.3f m; the floor %.3f m under the hips' % (BUILD['upperLegM'], BUILD['lowerLegM'] * (1 - LG['footLong01']), BUILD['lowerLegM'] * LG['footLong01'], -GROUND))
+for pair, deg in enumerate(BUILD['legAnglesDegrees']):
+    r = math.radians(deg); side = 1
+    hip = np.array([side * math.sin(r) * BUILD['hipRadiusM'], 0, -math.cos(r) * BUILD['hipRadiusM']]); foot = np.array([side * math.sin(r) * BUILD['legSpanM'] / 2, GROUND, -math.cos(r) * BUILD['legSpanM'] / 2])
+    inward = un(np.array([hip[0] - foot[0], 0, hip[2] - foot[2]])); st = math.radians(LG['footSteepDeg'])
+    ankle = foot + (inward * math.cos(st) + np.array([0, 1, 0]) * math.sin(st)) * (LG['footLong01'] * BUILD['lowerLegM'])
+    a, b = BUILD['upperLegM'], BUILD['lowerLegM'] * (1 - LG['footLong01']); d = np.linalg.norm(ankle - hip); u = (ankle - hip) / d; x = (a * a - b * b + d * d) / (2 * d)
+    out = np.array([side, 1, 0.0]); out = un(out - u * np.dot(out, u)); knee = hip + u * x + out * math.sqrt(max(0, a * a - x * x))
+    print('pair %d: the bones turn by %5.1f deg at the knee (inside corner %5.1f) and by %5.1f deg at the ankle (inside corner %5.1f); the knee stands %.2f m over the hip' % (pair, 180 - ang(hip, knee, ankle), ang(hip, knee, ankle), 180 - ang(knee, ankle, foot), ang(knee, ankle, foot), knee[1] - hip[1]))

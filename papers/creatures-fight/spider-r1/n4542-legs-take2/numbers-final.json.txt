@@ -1,0 +1,128 @@
+{
+ "shin01": [
+  [
+   0,
+   0.8
+  ],
+  [
+   0.05,
+   0.68
+  ],
+  [
+   0.13,
+   0.6
+  ],
+  [
+   0.2,
+   0.5
+  ],
+  [
+   0.27,
+   0.56
+  ],
+  [
+   0.45,
+   0.55
+  ],
+  [
+   0.55,
+   0.52
+  ],
+  [
+   0.62,
+   0.45
+  ],
+  [
+   0.69,
+   0.5
+  ],
+  [
+   0.85,
+   0.48
+  ],
+  [
+   0.94,
+   0.45
+  ],
+  [
+   1,
+   0.44
+  ]
+ ],
+ "foot01": [
+  [
+   0,
+   0.44
+  ],
+  [
+   0.15,
+   0.46
+  ],
+  [
+   0.5,
+   0.42
+  ],
+  [
+   0.8,
+   0.36
+  ],
+  [
+   0.93,
+   0.3
+  ],
+  [
+   1,
+   0.24
+  ]
+ ],
+ "lines": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    0.55,
+    0.03
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  [
+   [
+    0,
+    0
+   ],
+   [
+    0.2,
+    0
+   ],
+   [
+    0.62,
+    0.05
+   ],
+   [
+    1,
+    0
+   ]
+  ]
+ ],
+ "lineRound01": 0,
+ "kneeRound01": 0.4,
+ "bandRadii": 2.0,
+ "bandMost01": 0.2,
+ "byPart1": {
+  "leanDeg": 62,
+  "longRadii": 1.1
+ },
+ "byPart2": {
+  "leanDeg": 58,
+  "longRadii": 1.1,
+  "around01": 0.9
+ },
+ "tipBareM": 0.03,
+ "bodyNote": "Trial 73 (Dec 12, 2026; the deputy's note n4542 of that day, point 3, with the reader's words on the still of trial 72's take from S08's camera beside S08: the leg thins to a long bare needle point, no shin, no foot, the edge smooth, no hair standing off it). The thigh and the swollen knee of trial 72 are kept: upper01 stands as it stood. From the knee out the shin and the foot keep their body and end blunt: shin01 runs 0.68 to 0.44 where it ran 0.68 to 0.30, its two necks (at 0.2 and 0.62) shallower; foot01 runs 0.44 to 0.24 where it ran 0.30 to 0.073. MEASURED by code on the bake's own body (the first leg's skin, twice the 90th share of the points' distance from the middle): the shin 0.16 to 0.18 m thick where it was 0.12 to 0.17, the foot 0.14 m at its head and 0.09 m over its last tenth where it was 0.11 and 0.035; the last ring itself is 0.069 m across (no thinner than about 0.06 m, as the note asks). The coat's hair stands off the outline to the tip: legs.hair.byPart for the shin and for the foot (a hair there leans 62 and 58 degrees off the skin's square where the legs' leans 84, and is 1.1 radii long where the legs' is 0.8; the foot's as many to a round as nine tenths of the legs'), and coat.tipBareM 0.03 for 0.12. MEASURED the same way with the hair counted in: 0.19 to 0.23 m along the shin, 0.17 to 0.19 m over the foot's outer half.",
+ "cornerNote": "Trial 73 (the same note: the knee a corner, not an arch, if the bones allow it without a new pose). The bones allow it: by the build's own rules (ankle_of, knee_of) the thigh and the shin turn by 134.6 degrees at the knee in the built stand, an inside corner of 45.4, so the corner is the skeleton's own and no pose is changed. The arch was the skin's: the legs' kneeRound01 1.0 (the lead's note n2680 of Dec 4, 2026, point 5: the limb bends there as an arch and not as a kink) laid the turn over five rings. A leg built by this form carries numbers of its own for its joints over the legs' (kneeRound01 0.4, bandRadii 2.0, bandMost01 0.2 here; the feelers keep the legs' 1.0, 1.0 and 0.2), the joint's own ring is larger (shin01 at 0: 0.8 for 0.66) so that the skin is not pinched where it turns, the shin's middle line runs straight out of the knee and turns at its second neck alone (lines), and no line is rounded (lineRound01 0). MEASURED by code on the bake's own body (first leg, the rings within 0.3 m of the knee): the run of the rings' middles turns 100.2 degrees at one ring where trial 72's most at one ring was 41.2; the outer outline 90.9 where it was 43.3. Two lines read against each other here, n2680 point 5 and n4542 point 3: both are named in the hand-in, and which stands is the lead's to rule."
+}

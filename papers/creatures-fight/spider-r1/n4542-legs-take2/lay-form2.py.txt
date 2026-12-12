@@ -1,0 +1,38 @@
+# lay-form2.py (legs, take 2; the deputy's note n4542 of Dec 12, 2026, point 3): lays the numbers of take 2 into
+# pipeline/blender/spider/proportions.json of the bake tree by exact text, and three reads of a leg's own numbers into build.py's limb().
+# use: lay-form2.py <json file with the numbers>   (keys: shin01, foot01, lines, lineRound01, kneeRound01, bandRadii, bandMost01, byPart1, byPart2, tipBareM)
+import sys, json, re
+N = json.load(open(sys.argv[1])); p = 'pipeline/blender/spider/proportions.json'; t = open(p, encoding='utf8').read()
+j = lambda v: json.dumps(v)
+def sub(pattern, new, count=1):
+    global t
+    found = re.findall(pattern, t); assert len(found) == count, (pattern, len(found))
+    t = re.sub(pattern, lambda m: new, t)
+a = t.index('"form": {'); e = t.index('\n    }\n', a); form = t[a:e]; rest0, rest1 = t[:a], t[e:]
+def infile(text, pattern, new):
+    assert len(re.findall(pattern, text)) == 1, pattern
+    return re.sub(pattern, lambda m: new, text)
+form = infile(form, r'"shin01": \[\[.*?\]\],\n', '"shin01": %s,\n' % j(N['shin01']))
+form = infile(form, r'"foot01": \[\[.*?\]\],\n', '"foot01": %s,\n' % j(N['foot01']))
+form = infile(form, r'"lines": \[\[\[.*?\]\]\],\n', '"lines": %s,\n' % j(N['lines']))
+tail = '"lineRound01": %s,\n      "cornerNote": %s,\n      "kneeRound01": %s, "bandRadii": %s, "bandMost01": %s' % (j(N['lineRound01']), j(N['cornerNote']), j(N['kneeRound01']), j(N['bandRadii']), j(N['bandMost01']))
+form = infile(form, r'"lineRound01": [0-9.]+(,\n      "cornerNote": .*\n      "kneeRound01": [0-9.]+, "bandRadii": [0-9.]+, "bandMost01": [0-9.]+)?$', tail)
+if '"bodyNote"' in form: form = infile(form, r'      "bodyNote": .*\n', '      "bodyNote": %s,\n' % j(N['bodyNote']))
+else: form = form.replace('      "shin01": ', '      "bodyNote": %s,\n      "shin01": ' % j(N['bodyNote']), 1)
+t = rest0 + form + rest1
+m = re.search(r'("byPart": \[\{[^{}]*\}, )\{[^{}]*\}, \{[^{}]*\}\]', t); assert m and len(re.findall(r'"byPart": \[', t)) == 1
+t = t[:m.start()] + m.group(1) + j(N['byPart1']) + ', ' + j(N['byPart2']) + ']' + t[m.end():]
+sub(r'"tipBareM": [0-9.]+,', '"tipBareM": %s,' % j(N['tipBareM']))
+json.loads(t); open(p, 'w', encoding='utf8').write(t)
+b = 'pipeline/blender/spider/build.py'; s = open(b, encoding='utf8').read()
+if "JOINT = " not in s:
+    for old, new in (
+        ("    M, parts = (form or LG)['rings'], len(joints) - 1\n",
+         "    M, parts = (form or LG)['rings'], len(joints) - 1\n"
+         "    # A leg built by legs.form may carry its own numbers for its joints over the legs' (form.bandMost01, form.bandRadii, form.kneeRound01): the feelers keep the legs'.\n"
+         "    JOINT = {k: (form or {}).get(k, LG.get(k, 0)) for k in ('bandMost01', 'bandRadii', 'kneeRound01')}\n"),
+        ("band = lambda u, other: min(LG['bandMost01'], LG['bandRadii'] * eased(outlines[i], u)", "band = lambda u, other: min(JOINT['bandMost01'], JOINT['bandRadii'] * eased(outlines[i], u)"),
+        ("            R01 = LG.get('kneeRound01', 0)\n", "            R01 = JOINT['kneeRound01']\n")):
+        assert s.count(old) == 1, old; s = s.replace(old, new)
+    open(b, 'w', encoding='utf8').write(s)
+print('laid:', {k: v for k, v in N.items() if not k.endswith('Note')})

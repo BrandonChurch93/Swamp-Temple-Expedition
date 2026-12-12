@@ -1,0 +1,10 @@
+WHO creatures_builder
+WHEN 9:03:57 AM Dec 12 MT
+HEAD 28894449f733e16085f955c09c67b18eb70f90d1 (agent/creatures-spider-legs)
+TREE 0 changed paths
+COMMAND node src/creatures/show.mjs --take out/work/creatures/legs2/fight-legs2-28894449.json --tick 512 --tier preview
+show: /home/user/workspace/ste/out/work/creatures/fight-legs2-28894449-tick-512.png
+  preset setback.roots.cutWebs, 25 inputs, scene "world", tick 512, 1280x720, tier preview, 11304270 triangles, sha256 2d894066c4616e7d898b2eca3cfb94fc3f329ebb6aba8e4d8764faa8c08fe1d2
+  at the load: head (0.000, 1.650, -25.600), hand "main" (0.220, 1.350, -25.900), hand "other" (-0.220, 1.350, -25.900)
+RC 0
+
