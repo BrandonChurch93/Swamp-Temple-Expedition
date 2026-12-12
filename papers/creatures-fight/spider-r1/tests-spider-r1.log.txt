@@ -1,0 +1,64 @@
+WHO creatures_builder
+WHEN 10:58:00 PM Dec 11 MT
+HEAD ea512abc919a860bcf4ae0816057439f93c1ef97 (agent/creatures-spider-r1)
+TREE 0 changed paths
+COMMAND npx tsc --noEmit -p .
+RC 0
+
+WHO creatures_builder
+WHEN 10:58:04 PM Dec 11 MT
+HEAD ea512abc919a860bcf4ae0816057439f93c1ef97 (agent/creatures-spider-r1)
+TREE 0 changed paths
+COMMAND npx vitest run tests/creatures/spider-model.test.ts tests/creatures/spider-skin.test.ts tests/creatures/spider-flood.test.ts tests/creatures/spider-mercy.test.ts tests/creatures/spider-person.test.ts tests/creatures/spider-rows.test.ts tests/creatures/spider-table.test.ts tests/creatures/spider-wait.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/creatures/spider-person.test.ts (5 tests) 4167ms
+     ✓ stands at the cut webs: the spider waits a stand-off's length after its drop falls due, then drops clear of him, never onto him, and the fight goes on where he stands  1304ms
+     ✓ stands under it, nearer than its body is wide: it goes on waiting, and drops at the first tick he is clear  410ms
+     ✓ backs a little and stands: the spider comes to the fight's distance from him and the table goes to the rear there, far from his place of the fight  935ms
+     ✓ backs all the way to his place: the spider follows and reports nothing; the walk tells the going as he comes into his place, as before  614ms
+     ✓ a slow sweep hits: a blade that never moves as fast as a swing hits by its path within reach, and a blade held still hits nothing  897ms
+ ✓  others  tests/creatures/spider-model.test.ts (8 tests) 11330ms
+     ✓ is the file its record names: one skin of the kit's material with UVs over one skeleton of 28 bones  1266ms
+     ✓ fails on a broken copy of each thing it guards  8534ms
+     ✓ is one number a point over nought under the record's name, dark on the skin and paler toward a hair's tip, and fails on a file without it and on a record of another count  376ms
+     ✓ is the file its record names: the same skin over the same 28 bones in the same material, with fewer triangles  344ms
+     ✓ fails on a broken copy of each thing it guards  498ms
+ ✓  others  tests/creatures/spider-wait.test.ts (3 tests) 3236ms
+     ✓ Works: a walker who swings his blade at the cut webs is waited for, however long; he rests it, and the spider drops a wait's length after his last swing  850ms
+     ✓ Quiet: a walker who stands short of his place and still swings his blade is not met there; he rests it, and the spider tells the going a wait's length after his last swing  1932ms
+     ✓ Still: a walker who holds the blade out still at the cut webs is met after one wait's length, as one who gives nothing is  452ms
+ ✓  others  tests/creatures/spider-flood.test.ts (4 tests) 2115ms
+     ✓ at every preset the spider is taken from the flood on and stays so, and is whole before it  731ms
+     ✓ fought down it lies fallen and drawn; at the tick the table comes to the flood it is taken where it lay, and a blade swung at it hits nothing  1372ms
+ ✓  others  tests/creatures/spider-rows.test.ts (4 tests) 1547ms
+     ✓ at every tick of the fight the one built file alone is handed in, with every bone of its legs and fangs set, and no stand-in  384ms
+     ✓ the built file and each thinner file hold the legs and the fangs: every such bone is a joint of the skin and triangles hang on it  960ms
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before
+Never, a walker set back in roots.rears: set-backs at 585, 1171, 1757, 2343, 2929; a visit: webs 89, drop 54, land 24, come 321, rear 90, strike 7, webs 1
+Never, a walker set back in roots.opening: set-backs at 798, 1597, 2396, 3195, 3994; a visit: webs 89, drop 54, land 24, come 321, rear 33, strike 30, standOff 150, rear 90, strike 7, webs 1
+
+ ✓  others  tests/creatures/spider-table.test.ts (2 tests) 6ms
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them
+Count: at the rear set-backs at 585, 1171 of 4172 ticks; out of the opening at 798, 1597 of 4598 ticks
+
+ ✓  others  tests/creatures/spider-skin.test.ts (6 tests) 132ms
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 413 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 316 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+
+ ✓  others  tests/creatures/spider-mercy.test.ts (5 tests) 30039ms
+     ✓ Before: until the count comes the fight is the kit's, tick for tick the fight of a world whose count never comes  7532ms
+     ✓ Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before  8187ms
+     ✓ Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them  4367ms
+     ✓ Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes  7295ms
+     ✓ Anew: a new visit counts anew; a walker who passes at once carries no count at any tick  2654ms
+
+ Test Files  8 passed (8)
+      Tests  37 passed (37)
+   Start at  05:58:05
+   Duration  34.64s (transform 2.43s, setup 0ms, import 25.90s, tests 52.57s, environment 1ms)
+
+RC 0
+
