@@ -1,0 +1,174 @@
+{
+  "note": "The numbers of pipeline/blender/boardwalk/weather_planks.py, take 2: a step on the laid plank files of the boardwalk (no bake run). Lengths in metres, shares from 0 to 1, a pair is the least and the most. `finer`: how many times each triangle of the file is cut in four (the same shape). `keep.red` 1: the file keeps the moss mask that lay on it. tone: `board` the lightness a board draws for itself (times the look's colour of the wood), `endDark` how much darker its last `endM` are, `streak` the share by which long streaks along the grain lighten and darken it, `endsFace` the tone of a break face (1: as laid), `stainDark` how much darker a stain of rot is (`stainAlongM` long, `stainAcrossM` wide, from `stainAt` of its draw, `stainOwn` one board more than the next), `dampDark` how much darker the wood beside the moss is. moss (the patches of the second set of sheets, the mesh's `_FIELD`; a file with `keep` gets none): `edgeM` the width of the band along a long edge, `edgeEveryM` the length of its stretches, `edgeAt` from where to where of the stretch's draw the band comes in, `endShare` the share of board ends that carry moss over their last `endM`, `clumpM` the width of a clump, `clumpAt` from where to where of the clump's field it comes in, `board` and the two `Own` how much one board has more than the next, `standing` the share of it on a board that stands on end, `tuftM` and `tuft` the width and the reach of the tufts that tear a patch's border, `at` from where to where of the patch the moss comes in, `tone` the lightness of the moss (the same on every board). mossSheet: the second set, made of hashed numbers: `cushions` pairs of (cells across the sheet, weight), colours linear (`hollow`, `top`, `tip`, `dead`), `reliefM` the height of the mat for its normal map. sheet: `cast` and `gain` times the unit's wood sheet, at `sizePx`, in `levels` steps a channel.",
+  "take": 2,
+  "seed": 1936,
+  "endsMaterial": "broken-plank-wood",
+  "files": [
+    {
+      "file": "torn-planks-at-the-break.glb",
+      "finer": 2
+    },
+    {
+      "file": "loose-plank-standing-on-end-at-the-break.glb",
+      "finer": 2
+    },
+    {
+      "file": "boardwalk-last-run-to-the-break.glb",
+      "finer": 0,
+      "keep": {
+        "red": 1
+      }
+    },
+    {
+      "file": "boardwalk-bend-2.glb",
+      "finer": 0,
+      "keep": {
+        "red": 1
+      }
+    },
+    {
+      "file": "boardwalk-bend-1.glb",
+      "finer": 0,
+      "keep": {
+        "red": 1
+      }
+    }
+  ],
+  "tone": {
+    "board": [
+      1.2,
+      1.9
+    ],
+    "endM": [
+      0.04,
+      0.12
+    ],
+    "endDark": 0.4,
+    "streak": 0.15,
+    "streakAlongM": 0.6,
+    "streakAcrossM": 0.04,
+    "endsFace": 1.0,
+    "least": 0.6,
+    "most": 3.0,
+    "stainAt": [
+      0.55,
+      0.8
+    ],
+    "stainAlongM": 0.5,
+    "stainAcrossM": 0.07,
+    "stainOwn": 0.4,
+    "stainDark": 0.45,
+    "dampDark": 0.3
+  },
+  "moss": {
+    "edgeM": 0.05,
+    "edgeEveryM": 0.3,
+    "edgeAt": [
+      0.47,
+      0.62
+    ],
+    "edgeOwn": 0.5,
+    "edge": 1.0,
+    "endM": 0.08,
+    "endShare": 0.35,
+    "end": 0.9,
+    "clumpM": 0.22,
+    "clumpAt": [
+      0.57,
+      0.65
+    ],
+    "clumpOwn": 0.3,
+    "clump": 1.0,
+    "board": [
+      0.0,
+      1.0
+    ],
+    "standing": 0.45,
+    "tuftM": 0.03,
+    "tuft": 0.6,
+    "at": [
+      0.35,
+      0.65
+    ],
+    "tone": 2.0
+  },
+  "sheet": {
+    "from": "dock-and-boardwalk-wood.colour.png",
+    "file": "boardwalk-plank-wood.colour.png",
+    "sizePx": 1024,
+    "cast": [
+      0.84,
+      0.95,
+      1.0
+    ],
+    "gain": 1.2,
+    "levels": 256,
+    "materials": [
+      "dock-and-boardwalk-wood"
+    ]
+  },
+  "mossSheet": {
+    "colour": "boardwalk-plank-moss.colour.png",
+    "normal": "boardwalk-plank-moss.normal.png",
+    "sizePx": 512,
+    "tileM": [
+      1.0,
+      1.0
+    ],
+    "reliefM": 0.012,
+    "cushions": [
+      [
+        10,
+        0.35
+      ],
+      [
+        24,
+        0.3
+      ],
+      [
+        60,
+        0.22
+      ],
+      [
+        150,
+        0.13
+      ]
+    ],
+    "hollowAt": [
+      0.25,
+      0.75
+    ],
+    "hollow": [
+      0.09,
+      0.15,
+      0.025
+    ],
+    "top": [
+      0.28,
+      0.4,
+      0.07
+    ],
+    "tipCells": 128,
+    "tipAt": [
+      0.55,
+      0.9
+    ],
+    "tip": [
+      0.42,
+      0.48,
+      0.08
+    ],
+    "tipShare": 0.6,
+    "deadCells": 36,
+    "deadAt": [
+      0.72,
+      0.85
+    ],
+    "dead": [
+      0.16,
+      0.11,
+      0.04
+    ],
+    "deadShare": 0.4
+  }
+}

@@ -22,7 +22,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 10024,
-   "bytes": 559764
+   "bytes": 595556
   },
   {
    "part": "boardwalk.boardwalk-bend-2",
@@ -32,7 +32,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 6660,
-   "bytes": 357008
+   "bytes": 379756
   },
   {
    "part": "boardwalk.boardwalk-last-run-to-the-break",
@@ -42,7 +42,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 10588,
-   "bytes": 561852
+   "bytes": 597544
   },
   {
    "part": "boardwalk.bracket-fungus",
@@ -97,8 +97,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 348,
-   "bytes": 19224
+   "triangles": 5568,
+   "bytes": 234072
   },
   {
    "part": "boardwalk.near-trunk-left-of-the-break",
@@ -144,8 +144,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 2848,
-   "bytes": 150704
+   "triangles": 45568,
+   "bytes": 1951588
   },
   {
    "part": "boardwalk.trunk-boardwalk-left",
@@ -4365,6 +4365,49 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "torn-planks-at-the-break.glb": {
+   "dock-and-boardwalk-wood": {
+    "colour": "boardwalk-plank-wood.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png",
+    "second": {
+     "colour": "boardwalk-plank-moss.colour.png",
+     "normal": "boardwalk-plank-moss.normal.png"
+    }
+   }
+  },
+  "loose-plank-standing-on-end-at-the-break.glb": {
+   "dock-and-boardwalk-wood": {
+    "colour": "boardwalk-plank-wood.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png",
+    "second": {
+     "colour": "boardwalk-plank-moss.colour.png",
+     "normal": "boardwalk-plank-moss.normal.png"
+    }
+   }
+  },
+  "boardwalk-last-run-to-the-break.glb": {
+   "dock-and-boardwalk-wood": {
+    "colour": "boardwalk-plank-wood.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
+   }
+  },
+  "boardwalk-bend-2.glb": {
+   "dock-and-boardwalk-wood": {
+    "colour": "boardwalk-plank-wood.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
+   }
+  },
+  "boardwalk-bend-1.glb": {
+   "dock-and-boardwalk-wood": {
+    "colour": "boardwalk-plank-wood.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
    }
   }
  }

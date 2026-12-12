@@ -186,3 +186,118 @@ describe('the numbers one vine has of its own, and the tone of the stems on the 
     }
   });
 });
+
+// The weathering of the boardwalk's planks (pipeline/blender/boardwalk/weather_planks.py, take 2, a step on the laid
+// files): each file the step's numbers name carries a tone a point inside the step's own bounds; a file without `keep`
+// has the look's moss mask at nought and moss in patches by a field of its own, never over the whole board; and each
+// wears the planks' own sheets by its own row of the table.
+interface PlankNumbers {
+  take: number;
+  files: { file: string; finer: number; keep?: { red: number } }[];
+  tone: { least: number; most: number };
+  sheet: { file: string; materials: string[] };
+  mossSheet: { colour: string; normal: string };
+}
+const planks = json<PlankNumbers>('pipeline/blender/boardwalk/weather_planks.json');
+type PlankRows = Record<string, Record<string, { colour?: string; normal?: string; height?: string; second?: { colour?: string; normal?: string; height?: string } }>>;
+const plankRows = (table as unknown as { mapsByFile?: PlankRows }).mapsByFile ?? {};
+
+/** One attribute of a file, a list of numbers a point for each shape that has it (a normalized whole number is read as its share); a shape without it gives null. */
+function numbersOf(file: string, name: string): (number[][] | null)[] {
+  const glb = readGlb(resolve(ROOT, folder, file));
+  const out: (number[][] | null)[] = [];
+  for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+    const index = (prim.attributes as Record<string, number | undefined>)[name];
+    if (index === undefined) { out.push(null); continue; }
+    const acc = glb.json.accessors[index]; const view = glb.json.bufferViews[acc.bufferView];
+    const width = ({ SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 } as Record<string, number>)[acc.type];
+    const size = acc.componentType === 5126 ? 4 : acc.componentType === 5123 ? 2 : 1;
+    const p0 = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0); const stride = view.byteStride || width * size;
+    expect(acc.count, `${file}: ${name}`).toBe(glb.json.accessors[prim.attributes.POSITION].count);
+    const read = (at: number): number => (acc.componentType === 5126 ? glb.bin.readFloatLE(at) : acc.componentType === 5123 ? glb.bin.readUInt16LE(at) / 65535 : glb.bin.readUInt8(at) / 255);
+    out.push(Array.from({ length: acc.count }, (_, i) => Array.from({ length: width }, (_, k) => read(p0 + i * stride + k * size))));
+  }
+  return out;
+}
+
+describe('the weathering of the boardwalk\'s planks', () => {
+  it('names files of the unit\'s own table, each once, in the planks\' two surfaces, as the table\'s rows have them', () => {
+    expect(planks.files.length).toBeGreaterThan(0);
+    for (const row of planks.files) {
+      const part = table.parts.filter((p) => p.file === row.file);
+      expect(part.length, row.file).toBe(1);
+      for (const material of planks.sheet.materials) expect(part[0].materials, row.file).toContain(material);
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      expect((glb.json as unknown as { asset: { extras?: { weatherPlanks?: number } } }).asset.extras?.weatherPlanks, row.file).toBe(planks.take);
+      let triangles = 0;
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) triangles += glb.json.accessors[prim.indices ?? 0].count / 3;
+      expect(triangles, row.file).toBe(part[0].triangles);
+      expect(statSync(resolve(ROOT, folder, row.file)).size, row.file).toBe(part[0].bytes);
+    }
+  });
+
+  it('lays a tone on every point of each file, inside the step\'s bounds, and no file in one tone', () => {
+    for (const row of planks.files) {
+      const tones = tonesOf(row.file).flat();
+      expect(tones.length, row.file).toBeGreaterThan(0);
+      let least = Infinity; let most = -Infinity;
+      for (const t of tones) { expect(Number.isFinite(t), row.file).toBe(true); least = Math.min(least, t); most = Math.max(most, t); }
+      expect(least, row.file).toBeGreaterThanOrEqual(planks.tone.least - 1e-6);
+      expect(most, row.file).toBeLessThanOrEqual(planks.tone.most + 1e-6);
+      // Weathered, not one flat coat: the darkest point has under two thirds of the light of the lightest.
+      expect(least / most, `${row.file}: darkest over lightest`).toBeLessThan(2 / 3);
+    }
+  });
+
+  it('puts moss on a file in patches, never as a film: most points bare, some mossy, and the look\'s own mask at nought there', () => {
+    const patched = planks.files.filter((row) => !row.keep?.red);
+    expect(patched.length).toBeGreaterThan(0);
+    for (const row of patched) {
+      const fields = numbersOf(row.file, '_FIELD');
+      for (const shape of fields) expect(shape, `${row.file}: a shape without _FIELD`).not.toBeNull();
+      const all = fields.flatMap((shape) => (shape ?? []).map((v) => v[0]));
+      for (const f of all) { expect(f, row.file).toBeGreaterThanOrEqual(0); expect(f, row.file).toBeLessThanOrEqual(1); }
+      const mossy = all.filter((f) => f > 0.5).length / all.length;
+      const bare = all.filter((f) => f < 0.05).length / all.length;
+      expect(mossy, `${row.file}: the share of points in moss`).toBeGreaterThan(0.02);
+      expect(mossy, `${row.file}: the share of points in moss`).toBeLessThan(0.4);
+      expect(bare, `${row.file}: the share of bare points`).toBeGreaterThan(0.5);
+      for (const shape of numbersOf(row.file, 'COLOR_0')) {
+        expect(shape, `${row.file}: a shape without COLOR_0`).not.toBeNull();
+        for (const colour of shape ?? []) expect(colour[0], `${row.file}: the look's moss mask`).toBe(0);
+      }
+    }
+    // A file that keeps its masks as laid has no patch of the second set.
+    for (const row of planks.files.filter((r) => r.keep?.red)) for (const shape of numbersOf(row.file, '_FIELD')) expect(shape, row.file).toBeNull();
+  });
+
+  it('dresses each file in the planks\' own sheets by a row of its own, the moss only where the file has patches, and no other file in them', () => {
+    const own = [planks.sheet.file, planks.mossSheet.colour, planks.mossSheet.normal];
+    for (const name of own) {
+      const sheet = resolve(ROOT, folder, name);
+      expect(existsSync(sheet), name).toBe(true);
+      expect(statSync(sheet).size, name).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+    }
+    for (const row of planks.files) {
+      const rows = plankRows[row.file];
+      expect(rows, row.file).toBeDefined();
+      for (const material of planks.sheet.materials) {
+        const entry = rows?.[material];
+        expect(entry?.colour, `${row.file}: ${material}`).toBe(planks.sheet.file);
+        expect(entry?.normal, `${row.file}: ${material}`).toBe((table.maps as Record<string, { normal?: string }>)[material].normal);
+        expect(entry?.height, `${row.file}: ${material}`).toBe((table.maps as Record<string, { height?: string }>)[material].height);
+        if (row.keep?.red) expect(entry?.second, `${row.file}: ${material}`).toBeUndefined();
+        else expect(entry?.second, `${row.file}: ${material}`).toEqual({ colour: planks.mossSheet.colour, normal: planks.mossSheet.normal });
+      }
+    }
+    const named = new Set(planks.files.map((row) => row.file));
+    for (const [file, rows] of Object.entries(plankRows)) {
+      if (named.has(file)) continue;
+      for (const [material, entry] of Object.entries(rows)) for (const name of own) {
+        expect(entry.colour, `${file}: ${material}`).not.toBe(name);
+        expect(entry.second?.colour, `${file}: ${material}`).not.toBe(name);
+      }
+    }
+    for (const [material, entry] of Object.entries(table.maps as Record<string, { colour?: string }>)) for (const name of own) expect(entry.colour, material).not.toBe(name);
+  });
+});
