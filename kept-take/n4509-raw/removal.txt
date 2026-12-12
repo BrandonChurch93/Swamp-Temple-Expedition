@@ -1,0 +1,7 @@
+rm -r -- /dev/shm/tools-moved/dist rc 0
+rm -r -- /dev/shm/tools-moved/dist-gate-2f62d0b37 rc 0
+rm -r -- /dev/shm/tools-moved/dist-gate-f4be589b9 rc 0
+rm -r -- /dev/shm/tools-moved/dist-s1-merged-3c74a0a61 rc 0
+BEFORE the removal: work 552 MB, memory 2223 MB. AFTER the removal: work 552 MB, memory 3589 MB. 7:17 AM MT
+26 sums equal after the move
+AFTER the move: work 1036 MB, memory 3105 MB. 7:17 AM MT

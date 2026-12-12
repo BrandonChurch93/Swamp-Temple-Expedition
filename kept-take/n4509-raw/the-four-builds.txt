@@ -1,0 +1,20 @@
+/dev/shm/tools-moved/dist: 342 MB, 703 files, no link or other thing; built Dec 11 11:07 AM MT
+  commit 609b3e776dda2c86e8b919e66a4d820374f52740, in origin/main (65dcc1e81 by ls-remote; my origin/main c16473725): yes
+  list of names and SHA-256 sums today: 08fbf6e19011e211a5cbd7464e247f663bd8a52eb465ae908e0b55911963dd3d; the same sum in the paper written at the build (agent/tools-report, play/slice4-51-60.txt): 1 line(s)
+  names not in public/ of the commit (9): THIRD-PARTY-NOTICES.txt assets/_virtual_showcase-world-C7RKugDV.js assets/index-BXCT5IUP.js assets/interface-Bo7PwFgl.js assets/random-KyYaSpGI.js assets/testscene-C9NV44rN.js assets/walked-lhmHxsHQ.js assets/world-4uvFf2wz.js index.html
+  public/ files of the commit missing from it: 0; byte-equal to public/: 143; .glb not byte-equal, as the build writes them (one read: hands/belt-hook.glb 90,172 bytes in the tree, 56,816 in the build): 551; other file differing: 0
+/dev/shm/tools-moved/dist-gate-2f62d0b37: 342 MB, 703 files, no link or other thing; built Dec 11 5:38 PM MT
+  commit 2f62d0b374dfc52ef0f1772267e70fc49360b036, in origin/main (65dcc1e81 by ls-remote; my origin/main c16473725): yes
+  list of names and SHA-256 sums today: dff63211b016ee12d32a8047a368d6bd3ea00a7c8fa609c37524e93419838f6d; the same sum in the paper written at the build (agent/tools-report, play/lightgate-2f62d0b37.txt): 1 line(s)
+  names not in public/ of the commit (9): THIRD-PARTY-NOTICES.txt assets/_virtual_showcase-world-C7RKugDV.js assets/index-CxJRiixa.js assets/interface-ivjA_V_P.js assets/random-KyYaSpGI.js assets/testscene-C9NV44rN.js assets/walked-vCB8Ayiz.js assets/world-C5ljRh2w.js index.html
+  public/ files of the commit missing from it: 0; byte-equal to public/: 143; .glb not byte-equal, as the build writes them (one read: hands/belt-hook.glb 90,172 bytes in the tree, 56,816 in the build): 551; other file differing: 0
+/dev/shm/tools-moved/dist-gate-f4be589b9: 342 MB, 703 files, no link or other thing; built Dec 11 2:53 PM MT
+  commit f4be589b9cfe6b5724f8ab36e16ead31f271034b, in origin/main (65dcc1e81 by ls-remote; my origin/main c16473725): yes
+  list of names and SHA-256 sums today: 4810d97300ba7cc4827b9d42fc779e2bcba7b98fa9718d6cd5560130980e251a; the same sum in the paper written at the build (agent/tools-report, play/lightgate-f4be589b9.txt): 1 line(s)
+  names not in public/ of the commit (9): THIRD-PARTY-NOTICES.txt assets/_virtual_showcase-world-C7RKugDV.js assets/index-KnmWbos0.js assets/interface-QImbAFe6.js assets/random-KyYaSpGI.js assets/testscene-C9NV44rN.js assets/walked-CVamgJW4.js assets/world-C5ljRh2w.js index.html
+  public/ files of the commit missing from it: 0; byte-equal to public/: 143; .glb not byte-equal, as the build writes them (one read: hands/belt-hook.glb 90,172 bytes in the tree, 56,816 in the build): 551; other file differing: 0
+/dev/shm/tools-moved/dist-s1-merged-3c74a0a61: 342 MB, 703 files, no link or other thing; built Dec 11 3:01 PM MT
+  commit 3c74a0a614c357508f6a1e2f4477d1ad47afe1f9, in origin/main (65dcc1e81 by ls-remote; my origin/main c16473725): yes
+  list of names and SHA-256 sums today: 045213a213926fc5342677f53503be225bc36bbdd739ac7d30d4c4a2caaadecc; the same sum in the paper written at the build (agent/tools-report, play/../sound/s1-merged.md): 1 line(s)
+  names not in public/ of the commit (9): THIRD-PARTY-NOTICES.txt assets/_virtual_showcase-world-C7RKugDV.js assets/index-DanuZw0D.js assets/interface-CvnZOVxN.js assets/random-KyYaSpGI.js assets/testscene-C9NV44rN.js assets/walked-D7KuR3vS.js assets/world-C5ljRh2w.js index.html
+  public/ files of the commit missing from it: 0; byte-equal to public/: 143; .glb not byte-equal, as the build writes them (one read: hands/belt-hook.glb 90,172 bytes in the tree, 56,816 in the build): 551; other file differing: 0
