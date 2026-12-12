@@ -353,7 +353,7 @@ Units and their pictures: `units` in `config/showcase.json`. Judged views: `kit/
 | `sideroom` | not started | 0 | | | | |
 | `heart` | not started | 0 | | | | |
 | `escape` | not started | 0 | | | | |
-| `alligator` | not started | 0 | | | | |
+| `alligator` | round 1 open (Dec 11, 2026) | 0 | 5 (the lowest reading in hand, that of walk; the ceiling is 6: no stand-in, 2 severe faults open; never a pass; `kit/FAULTS.md`) | | | |
 | `spider` | not started | 0 | | | | |
 | `hands` | not started | 0 | | | | |
 
@@ -3221,6 +3221,10 @@ none
 - Dec 11, 2026, 7:07 PM MT: The lead's mail of 7:02 PM lifted the stop on look rounds, trial draws and polish: first round escape and the alligator, the heart's waters as building beside; the deputy looks and scores.
 - Dec 11, 2026, 7:07 PM MT: The quality clock was set running at 7:07 PM by its command as the first round opened: 70.9 of 108.0 hours used, 37.1 left; no time added.
 - Dec 11, 2026, 7:07 PM MT: The lead published the head 2f62d0b37 at about 6:25 PM, one try, the hosting check on: uploaded, not blocked; the same private address; main since adds tests and records only.
+- Dec 11, 2026, 7:42 PM MT: Round 1 opened with escape and the alligator. The alligator's first look, by the deputy alone on the film still of alligator.test: two severe faults, four major, one minor, in kit/FAULTS.md.
+- Dec 11, 2026, 7:42 PM MT: The alligator is recorded 5, the lowest reading in hand (walk's), on the lead's word of 7:37 PM; its ceiling is 6: no stand-in by code, two severe faults open; no clip judged.
+- Dec 11, 2026, 7:42 PM MT: Walk's look sample, a reading and no score: heart 3; landing, boardwalk, crossing, gate, logrun, roots, spider 4; causeway, alligator 5; flooded, sideroom set aside, walk built on them; escape, hands not made.
+- Dec 11, 2026, 7:42 PM MT: Rule 9 is departed from by Brandon's words of Dec 6: the lead gives no build finished word, sound is not made and stand-ins remain; rounds go on; the clock runs as started.
 
 ## From planning (Dec 1, 2026)
 
