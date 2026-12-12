@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch135 is on `main`; batch136 is not cut.
+- Open step: batches: batch136 is on `main`; batch137 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3203,6 +3203,14 @@ none
 - Dec 11, 2026, 5:02 PM MT: Landed, by addendum 019: batch 135, agent/tools-sound-placing eebfb21aa merged into main: S1, sound placing code and its tests: allow list, fail-closed build step, no pack and no piece placed; quick set 311
 - Dec 11, 2026, 5:03 PM MT: Batch 135, S1: L01 Bullfrog accepted as stated, L01.1 off, its check and open row stay; pack.test.mjs line 464 turned by ASK 29a; build step fail closed, one line a build.
 - Dec 11, 2026, 5:03 PM MT: Record copy of group2.sh renewed: after the quick set it runs the sound files once more with no network and the credential unset (lead-1324, ASK 32 answer 5).
+- Dec 11, 2026, 5:33 PM MT: Landed, by addendum 019: batch 136, agent/core-loading-cover 333d2cf62 merged into main: the loading line's cover: nothing of the scene shows while the line stands (ASK 38); one page case added
+- Dec 11, 2026, 5:33 PM MT: Fault 93: engine's code: the part-loaded world showed behind the loading line, against the loading code; batch 136 covers it; the band's cause at rows 694 to 746 stays unknown.
+- Dec 11, 2026, 5:33 PM MT: Batch 135 count squared (the lead, 5:21 PM): 16 files added, ten under tests/sound and six elsewhere, 7 modified; mail 121's twelve new test files were eleven, tests/sound/helpers.mjs being modified.
+- Dec 11, 2026, 5:33 PM MT: S1, tests/sound/no-network.test.mjs stands (the lead, 5:21 PM): tools ran its two breaks: a tracked file changed while --place ran, then while --pack ran; each turned its one case red.
+- Dec 11, 2026, 5:33 PM MT: The lead, 5:21 PM: sound's two hosts lines stay, a guard of Brandon's sound stop; no check or script may depend on them; the old no-call-check.sh is retired, never run again.
+- Dec 11, 2026, 5:33 PM MT: The old check's 19 saved runs, 11:24:14 AM to 1:34:41 PM, exit 0 each: agent/sound-report b6fc07812, records/n4215/old-check-runs-2026-12-11.txt; the network up at each is STATED by sound.
+- Dec 11, 2026, 5:33 PM MT: The band hunt ended (the lead, 5:21 PM): no solid band on rows 694 to 746 in my captures or near's 141 pictures; a soft one under a half, tilted 19 degrees.
+- Dec 11, 2026, 5:33 PM MT: Batch 136: the new case of tests/core/page.test.mjs (part window) is UNRUN on this machine, which runs no page test; its runs are engine's and perform's, in the gate mail.
 
 ## From planning (Dec 1, 2026)
 

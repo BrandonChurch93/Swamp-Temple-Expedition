@@ -5234,5 +5234,138 @@ part('window', 'the page in a window', () => {
   }
 });
 
+// The cover of the scene while the loading line stands (the deputy's notes n4212 and n4214 of Dec 11, 2026; the
+// lead's ruling of that day: "nothing of the scene shows while the loading line stands; the first frame shown after
+// it goes is whole"). The fault: the page drew what it had of the world behind the line. MEASURED Dec 11, 2026 on
+// main b111ee8da, this site at 1,280 by 745 with the load held as below: 22 files waited, and in each of the 4 frames
+// drawn meanwhile 419 to 424 of the canvas's 745 rows were over half pale. So the load is held by code (every file
+// the page fetches waits until the test lets it go) and the display's frames are handed out by the test, and the
+// window is read as the browser paints it, as numbers: the picture is decoded in memory and kept nowhere.
+// One case, added to the part `window` and its group; it opens one page of the site as it ships.
+part('window', 'the page in a window', () => {
+  const WINDOW = { width: 1280, height: 835 };
+  /** A pixel is pale where each of its three channels is this or more; a row is pale where over half of it is. */
+  const PALE = 200;
+  // Runs in the page before its own code: a file the page fetches is asked of the site only when the test lets the load go.
+  const loadHeld = () => {
+    const ask = window.fetch.bind(window);
+    let go = () => {};
+    const let_ = new Promise((done) => { go = done; });
+    window.loadWaits = 0;
+    window.fetch = async (...all) => { window.loadWaits += 1; await let_; return ask(...all); };
+    window.letLoad = () => go();
+  };
+  /** The line, the cover, the page's own words that are shown, and the canvas under them, as the page has them now. */
+  const pageNow = (page) => page.evaluate(() => {
+    const [line, stage, view] = ['loading', 'stage', 'view'].map((id) => document.getElementById(id));
+    const seen = (e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return !e.hidden && s.display !== 'none' && s.visibility === 'visible' && Number(s.opacity) > 0 && r.width > 0 && r.height > 0; };
+    const box = (e) => { const r = e.getBoundingClientRect(); return [Math.floor(r.left), Math.floor(r.top), Math.ceil(r.right), Math.ceil(r.bottom)]; };
+    const own = [...document.body.children].filter((e) => e !== stage && e !== line && e.tagName !== 'SCRIPT' && e.tagName !== 'NOSCRIPT' && seen(e));
+    const flat = document.createElement('canvas');
+    [flat.width, flat.height] = [view.width, view.height];
+    const pen = flat.getContext('2d');
+    pen.drawImage(view, 0, 0);
+    const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+    let lit = 0;
+    for (let i = 0; i < px.length; i += 4) if (px[i] > 0 || px[i + 1] > 0 || px[i + 2] > 0) lit += 1;
+    return {
+      window: [window.innerWidth, window.innerHeight],
+      lineStands: seen(line),
+      line: box(line),
+      covered: stage.classList.contains('covered'),
+      own: own.map((e) => ({ id: e.id, box: box(e) })),
+      canvas: { size: [flat.width, flat.height], litShare: lit / (flat.width * flat.height) },
+      frames: window.showcase.info().shown.frames,
+      waited: window.loadWaits,
+      worldCame: window.worldCame === true,
+    };
+  });
+  /**
+   * The window as the browser paints it, read by code. `line` is the line's own box where it stands and `own` the
+   * boxes of the page's own words: the rows that cross the line's box are left out of the pale rows, and the pixels
+   * inside any of the boxes out of the count of those that are not black. `under` is the canvas's own picture,
+   * where the two are to be compared outside the boxes.
+   */
+  const windowNow = async (page, { line, own, under }) => {
+    const { decodePng } = await import('../../tools/lib/png.mjs');
+    const png = decodePng(await page.screenshot({ type: 'png' }));
+    const boxes = [...(line ? [line] : []), ...own];
+    const inBox = (x, y) => boxes.some(([left, top, right, bottom]) => x >= left && x < right && y >= top && y < bottom);
+    const paleRows = [];
+    let [outside, notBlack, lineLit, differ] = [0, 0, 0, 0];
+    for (let y = 0; y < png.height; y += 1) {
+      const crossesLine = Boolean(line) && y >= line[1] && y < line[3];
+      let pale = 0;
+      for (let x = 0; x < png.width; x += 1) {
+        const i = (y * png.width + x) * png.channels;
+        const [r, g, b] = [png.data[i], png.data[i + 1], png.data[i + 2]];
+        if (r >= PALE && g >= PALE && b >= PALE) pale += 1;
+        if (inBox(x, y)) {
+          if (crossesLine && x >= line[0] && x < line[2] && (r >= 128 || g >= 128 || b >= 128)) lineLit += 1;
+          continue;
+        }
+        outside += 1;
+        if (r > 0 || g > 0 || b > 0) notBlack += 1;
+        if (under) {
+          const j = (y * under.width + x) * 3;
+          if (r !== under.rgb[j] || g !== under.rgb[j + 1] || b !== under.rgb[j + 2]) differ += 1;
+        }
+      }
+      if (!crossesLine && 2 * pale > png.width) paleRows.push(y);
+    }
+    return { size: [png.width, png.height], paleRows, outside, notBlack, lineLit, differ };
+  };
+  /** While the line stands: it is seen, and outside it and the page's own words the window is black, whatever the canvas under the cover holds. */
+  const nothingShows = async (page, when) => {
+    const before = await pageNow(page);
+    const seen = await windowNow(page, { line: before.line, own: before.own.map((each) => each.box) });
+    const after = await pageNow(page);
+    expect([before.lineStands, after.lineStands], `${when}: the loading line stands before and after the window is read`).toEqual([true, true]);
+    expect(seen.size, `${when}: the window is read at its own size`).toEqual(before.window);
+    expect(before.canvas.size, `${when}: the canvas is as large as the window`).toEqual(before.window);
+    // The page has drawn, and what it drew is not black: the cover hides a picture, not an empty canvas.
+    expect(before.frames, `${when}: the page has shown a frame`).toBeGreaterThan(0);
+    expect(before.canvas.litShare, `${when}: the share of the canvas under the cover that is not black`).toBeGreaterThan(0.5);
+    expect(seen.paleRows.length, `${when}: rows of the window over half pale (each channel ${PALE} or more) outside the line's own box, of ${seen.size[1]}: the first ${seen.paleRows[0]}, the last ${seen.paleRows[seen.paleRows.length - 1]}`).toBe(0);
+    expect(seen.outside, `${when}: more than half of the window lies outside the line and the page's own words (${before.own.map((each) => each.id).join(', ')})`).toBeGreaterThan((seen.size[0] * seen.size[1]) / 2);
+    expect(seen.notBlack, `${when}: pixels of the window that are not black, of the ${seen.outside} outside the line and the page's own words (${before.own.map((each) => each.id).join(', ')})`).toBe(0);
+    expect(seen.lineLit, `${when}: the line's words are painted in its box`).toBeGreaterThan(0);
+    expect([before.covered, after.covered], `${when}: the canvas's box carries the cover`).toEqual([true, true]);
+    return before;
+  };
+
+  test(`while the loading line stands nothing of the scene shows, in a window of ${WINDOW.width} by ${WINDOW.height} through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on black, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas`, async () => {
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough' }, `(${framesHeld})();(${loadHeld})();`, WINDOW);
+    await page.evaluate(() => { window.showcase.ready.then(() => { window.worldCame = true; }, () => { window.worldCame = false; }); });
+    await waitOnPage(page, () => window.framesWaiting() > 0 && window.loadWaits > 0);
+    // The world part loaded: its files wait, and the page draws what it has, two frames more.
+    for (const frame of [1, 2]) {
+      expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+      const held = await nothingShows(page, `the load held, frame ${frame} handed out`);
+      expect(held.waited, 'files of the world wait on the test').toBeGreaterThan(0);
+      expect(held.worldCame, 'the world is not ready while its files wait').toBe(false);
+    }
+    // The load let go: the world comes ready, and its first two frames are drawn. The line waits for the third at least.
+    await page.evaluate(() => window.letLoad());
+    await waitOnPage(page, () => window.worldCame === true);
+    for (let frame = 0; frame < 2; frame += 1) expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const ready = await nothingShows(page, 'the world ready and two frames of it drawn');
+    expect(ready.worldCame).toBe(true);
+    // The line goes with a frame of the ready world drawn through, and the cover with it: the window shows the canvas.
+    await framesUntil(page, () => document.getElementById('loading').hidden);
+    const gone = await pageNow(page);
+    expect([gone.lineStands, gone.covered], 'the line is gone and the cover with it').toEqual([false, false]);
+    expect(gone.frames, 'frames of the ready world were drawn before the line went').toBeGreaterThanOrEqual(ready.frames + 1);
+    const under = await shownOn(page);
+    const shows = await windowNow(page, { line: null, own: gone.own.map((each) => each.box), under });
+    expect([under.width, under.height]).toEqual(shows.size);
+    expect(shows.outside).toBeGreaterThan((shows.size[0] * shows.size[1]) / 2);
+    expect(shows.differ, `pixels of the window that differ from the canvas, of the ${shows.outside} outside the page's own words (${gone.own.map((each) => each.id).join(', ')})`).toBe(0);
+    expect(shows.notBlack / shows.outside, 'the share of the window outside the page\'s own words that is not black: the scene is there').toBeGreaterThan(0.5);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await page.context().close();
+  }, 1);
+});
+
 // A word of `PAGE_PART` that names no part stops the file here, where every part has said its name.
 for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`tests/core/page.test.mjs has no part "${word}". Its parts: ${PARTS.join(', ')}.`);

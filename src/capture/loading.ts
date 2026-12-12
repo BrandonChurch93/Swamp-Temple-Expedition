@@ -9,6 +9,20 @@
 /** The id of the line's element in index.html. */
 export const LOADING_ID = 'loading';
 
+/**
+ * The cover of the scene while the line stands (the deputy's note n4212 of Dec 11, 2026: "While the loading line
+ * stands on the visitor's page, nothing of the scene shows: the window is the line on black."). Before the world
+ * is ready the page draws what it has, and what it has is part of a world (MEASURED by the deputy on the built
+ * page of f4be589b9: whole rows of the canvas pale behind the line in its first frames). So the canvas's box in
+ * index.html carries this class from the first paint, and the style there lays black over the whole box
+ * for it; the page's start takes the class away in the same breath as it hides the line (../main.ts, `loaded`),
+ * so the two stand and go together. The canvas under the cover is as it was: it is drawn, read and asked as
+ * before, and the cover takes no click. The page's own words (the list of the keys, a tell, a fault's notice)
+ * lie over the box and are not covered.
+ */
+export const STAGE_ID = 'stage';
+export const COVERED = 'covered';
+
 /** What the page says from its first paint until the world is ready. A stand-in sentence; index.html holds the same words. */
 export const LOADING_WORDS = 'The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready.';
 
