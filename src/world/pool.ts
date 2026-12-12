@@ -137,6 +137,65 @@ export function wetRoomOf(picture: WorldPicture, roundSides: number, area: { bou
 }
 
 /**
+ * True where the water of a room (wetRoomOf) is water that has risen through the rooms, and not water of the
+ * room's own: it stands off the room's own line by `nearM` or more (or the room has no line), and the sheet that
+ * stands there is one sheet over many rooms (sheetInPlan's second way): it lies over the whole plan of this room
+ * or of another of `areas`, out past it, and off that room's own line. The flood of the escape is such water in
+ * every room it stands in, and in the doorways between them. Water at the room's own line is not, whichever sheet
+ * lies there; nor is a sheet that lies over no room's whole plan, at whatever height (the heart's water at the
+ * foot of its steps and the puddle before its altar). Risen water wears the block `water.risen` of the look file
+ * where the file has one (RoomWater.wear).
+ */
+export function risenOf(picture: WorldPicture, roundSides: number, room: Pick<WetRoom, 'waterY'>, area: { bounds: Box; waterY: number | null }, areas: readonly { bounds: Box; waterY: number | null }[], nearM: number): boolean {
+  const off = (of: { waterY: number | null }): boolean => of.waterY === null || Math.abs(room.waterY - of.waterY) >= nearM;
+  if (!off(area)) return false;
+  // Past a plan: a corner of the sheet lies outside it by `nearM` or more.
+  const past = (sheet: ArrayLike<number>, { min, max }: Box): boolean => {
+    for (let i = 0; i < sheet.length; i += 3) {
+      if (sheet[i] < min[0] - nearM || sheet[i] > max[0] + nearM || sheet[i + 2] < min[2] - nearM || sheet[i + 2] > max[2] + nearM) return true;
+    }
+    return false;
+  };
+  for (const thing of picture.things) {
+    if ((thing.is !== 'standin' && thing.is !== 'water') || thing.shape.kind !== 'water') continue;
+    const sheet = standInTriangles({ ...picture, things: [thing] }, roundSides).water;
+    if (sheet.length < 9 || Math.abs(sheet[1] - room.waterY) >= nearM || !sheetInPlan(sheet, area.bounds, nearM)) continue;
+    if ([area, ...areas].some((of) => off(of) && sheetInPlan(sheet, of.bounds, nearM) && past(sheet, of.bounds))) return true;
+  }
+  return false;
+}
+
+/** The most places of foam round falling water that the sheets take. */
+export const FEET_MOST = 4;
+
+/** A place where water that flies comes down on a room's water: its middle in plan and half its width, in metres. */
+export interface Foot { x: number; z: number; halfM: number }
+
+/**
+ * Where water that flies comes down on the water of a room at a tick: each source of particles of the picture
+ * (src/core/draw.ts, Particles) whose box of birth lies in the plan of the room and holds the height of the room's
+ * water within `nearM` (the spray thrown up where a fall meets the water is born there). The first `FEET_MOST`, in
+ * the picture's order. A source that is born over the water or under it, or outside the room, gives none.
+ */
+export function feetOf(picture: Pick<WorldPicture, 'things'>, room: WetRoom, nearM: number): Foot[] {
+  const feet: Foot[] = [];
+  const { min, max } = room.bounds;
+  for (const thing of picture.things as readonly unknown[]) {
+    const source = thing as { is?: unknown; pose?: { p?: readonly number[] }; box?: { min?: readonly number[]; max?: readonly number[] } };
+    if (source.is !== 'particles' || !source.pose?.p || !source.box?.min || !source.box.max) continue;
+    const p = source.pose.p;
+    const [lo, hi] = [source.box.min, source.box.max];
+    if (room.waterY < p[1] + lo[1] - nearM || room.waterY > p[1] + hi[1] + nearM) continue;
+    const x = p[0] + (lo[0] + hi[0]) / 2;
+    const z = p[2] + (lo[2] + hi[2]) / 2;
+    if (x < min[0] || x > max[0] || z < min[2] || z > max[2]) continue;
+    feet.push({ x, z, halfM: Math.max(hi[0] - lo[0], hi[2] - lo[2]) / 2 });
+    if (feet.length === FEET_MOST) break;
+  }
+  return feet;
+}
+
+/**
  * The parts of the water of a room as a tick's picture has it: the parts the look draws as that room's water for an
  * eye that stands in the room (wetRoomOf, roomSheetsOf). None where the room is dry. The look's own drawing and its
  * word on a built sheet (./water-drawn.ts, `roomParts`) take them from here, so the two cannot say two things.
@@ -245,6 +304,19 @@ uniform vec4 uBeamGap[${cones}];
 uniform vec2 uBeamSecond[${cones}];
 uniform float uBeamOn[${cones}];
 uniform float uBeamSoftM;
+// Water that has risen in a room (the look file's block water.risen; all at nothing for every other water): the
+// way it runs in plan, its speed, and whether the water is such water; the foam's cover, one over a patch's
+// length, how many times longer a patch is along the run, how soft its rim is; the foam's colour; the froth at
+// the sides (one over its reach, what it adds), one over the depth from which the foam shows whole, one over the
+// reach of the foam round a foot and what it adds there; the room's plan (least x, greatest x, least z, greatest
+// z); and the feet: where water that flies comes down (x, z, half its width, 1 where there is one).
+uniform vec4 uRun;
+uniform vec4 uFoam;
+uniform vec3 uFoamTone;
+uniform vec4 uFoamAt;
+uniform vec2 uFoamFoot;
+uniform vec4 uSides;
+uniform vec4 uFeet[${FEET_MOST}];
 varying vec3 vWorld;
 ${BEAM_SHARE}
 ${BEAM_OFF}
@@ -280,6 +352,12 @@ ${lamp ? wakeLampLines.sum : ''}  }
   // go out smoothly. An eye over the water sees the mirror waver by them (roomRippleSlope); an eye under it sees
   // them against the light (underRippleSlope, below).
   vec2 q = vWorld.xz * uLid.y + uLid.w * vec2(sin(uRipple.y * vWorld.z + turn), sin(uRipple.y * vWorld.x - turn));
+  // Risen water runs: its small ripples and its foam are read at the place the water there has come from.
+  vec2 ran = vWorld.xz;
+  if (uRun.w > 0.5) {
+    ran -= uRun.xy * (uRun.z * uRipple.w);
+    q -= uRun.xy * (uRun.z * uRipple.w * uLid.y);
+  }
   float beat = uRipple.w * uLid.z;
   float fineLid = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uLid.y;
   vec2 wave = (1.0 - smoothstep(uFade.x, uFade.y, fineLid)) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));
@@ -310,6 +388,35 @@ ${lamp ? wakeLampLines.sum : ''}  }
     gl_FragColor = vec4(mix(uMurk * uUnder.w, above * uUnder.z, window), 1.0);
     return;
   }
+  // The foam of risen water: patches drawn out along the run and carried with it (three patterns of swells that
+  // bend each other, each finer than the last, so that they stand in no rows), more of it along the sides of the
+  // room that the water runs along and round each place where water that flies comes down, where it trails off
+  // down the run; less of it on thin water. Foam finer than the picture can hold goes over into its even share.
+  float foam = 0.0;
+  if (uRun.w > 0.5) {
+    vec2 across = vec2(-uRun.y, uRun.x);
+    vec2 f = vec2(dot(ran, uRun.xy) / uFoam.z, dot(ran, across)) * (6.2831853 * uFoam.y);
+    float f1 = cos(f.x + 1.7 * sin(0.8 * f.y + 0.6 * sin(0.5 * f.x))) * cos(1.3 * f.y + 1.3 * sin(0.7 * f.x + 1.0));
+    float f2 = cos(2.3 * f.x + 2.1 * sin(1.9 * f.y + 0.4)) * cos(2.9 * f.y + 1.6 * sin(1.7 * f.x));
+    float f3 = cos(5.1 * f.x + 2.0 * sin(4.3 * f.y)) * cos(6.3 * f.y + 1.4 * sin(3.7 * f.x + 2.0));
+    float field = 0.5 + 0.5 * (0.55 * f1 + 0.3 * f2 + 0.15 * f3);
+    vec4 toSide = vec4(vWorld.x - uSides.x, uSides.y - vWorld.x, vWorld.z - uSides.z, uSides.w - vWorld.z);
+    vec2 runsAlong = max(abs(across), vec2(0.001));
+    float side = max(min(min(toSide.x, toSide.y) / runsAlong.x, min(toSide.z, toSide.w) / runsAlong.y), 0.0);
+    float more = uFoamAt.y * (1.0 - smoothstep(0.0, 1.0, side * uFoamAt.x));
+    for (int i = 0; i < ${FEET_MOST}; i++) {
+      vec4 foot = uFeet[i];
+      if (foot.w <= 0.0) continue;
+      vec2 off = vWorld.xz - foot.xy;
+      float down = dot(off, uRun.xy);
+      float far = length(vec2(down > 0.0 ? down / uFoam.z : down, dot(off, across)));
+      more = max(more, uFoamFoot.y * (1.0 - smoothstep(foot.z, foot.z + 1.0 / uFoamFoot.x, far)));
+    }
+    float cover = clamp(uFoam.x + more, 0.0, 1.0);
+    float fineFoam = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 * uFoam.y;
+    float patchy = smoothstep(1.0 - cover - uFoam.w, 1.0 - cover + uFoam.w, field);
+    foam = smoothstep(0.0, 1.0, uSee.z * uFoamAt.z) * mix(patchy, cover, smoothstep(uFade.x, uFade.y, fineFoam));
+  }
   float cosV = max(dot(n, V), 0.0);
   float fres = uFresnel.x + (1.0 - uFresnel.x) * pow(1.0 - cosV, uFresnel.y);
   // The way under the surface down to the bed, bent as water bends it: the sine under the surface is the sine
@@ -317,6 +424,8 @@ ${lamp ? wakeLampLines.sum : ''}  }
   float way = uSee.z / sqrt(1.0 - (1.0 - cosV * cosV) * uSee.w);
   vec3 through = pow(uHue, vec3(way * uSee.x)) * exp(-way * uSee.y);
   if (uAdds < 0.5) {
+    // Foam lets nothing of what lies under it through.
+    if (uRun.w > 0.5) through *= 1.0 - foam;
     gl_FragColor = vec4(through * (1.0 - fres), 1.0);
     return;
   }
@@ -332,11 +441,14 @@ ${lamp ? wakeLampLines.sum : ''}  }
   // read at the place shifted by the ripples (roomRippleShiftM at their steepest), not along a ruled edge.
   vec3 lit = vWorld + vec3(wave.x, 0.0, wave.y) * uTop.y;
   vec3 light = uSoft * uDeepSoft;
+  // The light that falls on the water's top, whole: what foam, which lies on the top, is lit by.
+  vec3 onTop = uSoft;
   for (int i = 0; i < ${cones}; i++) {
     vec3 d = normalize(vWorld - uConeAt[i].xyz);
     float plain = smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz));
     float cut = beamShare(lit, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i], uBeamSoftM, uBeamSplit[i], uBeamGap[i]) * secondShare(lit, uBeamFrom[i], uBeamAlong[i], uBeamHalf[i], uBeamSplit[i], uBeamGap[i], uBeamSecond[i]);
     light += uConeLight[i] * (uDeepSun * mix(plain, cut, uBeamOn[i]) * max(-d.y, 0.0));
+    onTop += uConeLight[i] * (mix(plain, cut, uBeamOn[i]) * max(-d.y, 0.0));
     // Round the lit pool the silt carries the shaft's light on (roomSiltSpread01 of it at the pool's rim, dying away
     // over roomSiltSpreadM): a glow in the water round where the beam lands, and between its streaks.
     float off = beamOff(lit, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i]);
@@ -349,7 +461,10 @@ ${lamp ? wakeLampLines.sum : ''}  }
   // own; roomSightM is the sight of the eye under the water's top, which ./air.ts reads), and the water lays its hue on the bed once
   // for each roomSeeIntoM of the way (uSee.x): a room's water is clear amber, with its floor seen through it.
   float kept = (through.r + through.g + through.b) / 3.0;
-  gl_FragColor = vec4(refl * fres + uDeep * light * (0.3183098862 * (1.0 - fres) * (1.0 - kept)), 1.0);
+  vec3 shown = refl * fres + uDeep * light * (0.3183098862 * (1.0 - fres) * (1.0 - kept));
+  // Foam mirrors nothing and hides the water under it: a matte pale skin, lit as the top is lit.
+  if (uRun.w > 0.5) shown = mix(shown, uFoamTone * onTop * 0.3183098862, foam);
+  gl_FragColor = vec4(shown, 1.0);
 ${lamp ? wakeLampLines.light('gl_FragColor.rgb') : ''}}
 `;
 
@@ -491,6 +606,10 @@ export class RoomWater {
       uTop: { value: new THREE.Vector2(w.roomRippleSlope, w.roomRippleShiftM) },
       // The second pattern of those ripples: one over its length's multiple, the cosine and sine of its turn, its share.
       uTop2: { value: new THREE.Vector4(1 / w.roomRippleSecond[0], Math.cos(2 * Math.PI * w.roomRippleSecond[1]), Math.sin(2 * Math.PI * w.roomRippleSecond[1]), w.roomRippleSecond[2]) },
+      // Water that has risen in a room: all at nothing until `wear` says the room's water is such water.
+      uRun: { value: new THREE.Vector4(0, 0, 0, 0) }, uFoam: { value: new THREE.Vector4(0, 1, 1, 1) }, uFoamTone: { value: new THREE.Vector3() },
+      uFoamAt: { value: new THREE.Vector4(1, 0, 1, 0) }, uFoamFoot: { value: new THREE.Vector2(1, 0) }, uSides: { value: new THREE.Vector4() },
+      uFeet: { value: Array.from({ length: FEET_MOST }, () => new THREE.Vector4(0, 0, 0, 0)) },
     };
     // The carried light on a wake: its three uniforms stand only where the look file holds the keys (wakeLampOn of
     // outside.ts); the flame's place, light, reach and least distance are handed in tick by tick (setLantern).
@@ -519,6 +638,41 @@ export class RoomWater {
     this.lid = new THREE.Mesh(geometry, this.below);
     this.lid.frustumCulled = false;
     this.lid.name = 'the top of a room\'s water, from under it';
+  }
+
+  /**
+   * Says what water the room's water is at this picture: water that has risen in the room (risenOf) wears the look
+   * file's block `water.risen` (the silt's colour and its shares of the light, how far the eye sees into it, the
+   * slope of its small ripples, its run and its foam, with the foam round each of `feet`); every other water, and
+   * risen water where the file has no such block, wears the numbers every room's water has, and none of the block.
+   * True where the block is worn. An eye under the water's top sees its ripples run with it, and no more of the block.
+   */
+  wear(risen: boolean, room: WetRoom | null = null, feet: readonly Foot[] = []): boolean {
+    const w = this.look.water;
+    const r = risen && room !== null ? w.risen : null;
+    const u = this.over.uniforms;
+    const silt = r ? r.siltColour : w.roomSiltColour;
+    (u.uDeep.value as THREE.Vector3).set(silt[0], silt[1], silt[2]);
+    const see = u.uSee.value as THREE.Vector4;
+    see.x = 1 / (r ? r.seeIntoM : w.roomSeeIntoM);
+    see.y = 1 / (r ? r.sightOverM : w.roomSightOverM);
+    u.uDeepSun.value = r ? r.siltSun01 : w.roomSiltSun01;
+    u.uDeepSoft.value = r ? r.siltSoft01 : w.roomSiltSoft01;
+    (u.uTop.value as THREE.Vector2).x = r ? r.rippleSlope : w.roomRippleSlope;
+    const at = u.uFeet.value as THREE.Vector4[];
+    if (r && room) {
+      (u.uRun.value as THREE.Vector4).set(r.runTo[0], r.runTo[1], r.runMps, 1);
+      (u.uFoam.value as THREE.Vector4).set(r.foamCover01, 1 / r.foamPatchM, r.foamStretch, r.foamSoft01);
+      (u.uFoamTone.value as THREE.Vector3).set(r.foamColour[0], r.foamColour[1], r.foamColour[2]);
+      (u.uFoamAt.value as THREE.Vector4).set(1 / r.foamSideM, r.foamSide01, 1 / r.foamDeepM, 0);
+      (u.uFoamFoot.value as THREE.Vector2).set(1 / r.foamFootM, r.foamFoot01);
+      (u.uSides.value as THREE.Vector4).set(room.bounds.min[0], room.bounds.max[0], room.bounds.min[2], room.bounds.max[2]);
+      at.forEach((foot, i) => (feet[i] ? foot.set(feet[i].x, feet[i].z, feet[i].halfM, 1) : foot.set(0, 0, 0, 0)));
+    } else {
+      (u.uRun.value as THREE.Vector4).set(0, 0, 0, 0);
+      at.forEach((foot) => foot.set(0, 0, 0, 0));
+    }
+    return r !== null;
   }
 
   /**

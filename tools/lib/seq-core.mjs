@@ -3,6 +3,7 @@
 // the route, from the tick the walker first enters it. Plain functions on data: nothing here draws,
 // reads a disk or starts a program.
 import { fileArgs } from './animatic-core.mjs';
+import { createHash } from 'node:crypto';
 
 /** What the command reads of the config. Throws and names what is missing. */
 export function seqSettings(config) {
@@ -248,6 +249,164 @@ export function diskFigure({ flag, need, preview = false, tier = null, testTier 
   if (!Number.isFinite(free) || free < 0) throw new Error('--free-disk-gb takes a number of GB that is not negative: the figure the disk rule is given in the place of the machine\'s own, for a test');
   if (free < need) throw new Error(`Free disk is ${free.toFixed(1)} GB and a render needs ${need} GB (work.freeDiskGb). Nothing was drawn. The figure was handed in by --free-disk-gb.`);
   return { handed: true, need, free };
+}
+
+/**
+ * THE LOWER FLOOR OF ONE RUN, a departure from the disk rule (kit/05-ARCHITECTURE.md, Commands: "Every render checks
+ * free disk (`work.freeDiskGb`) and deletes frames once their chunk is encoded"). The lead, Dec 11, 2026, 8:22 PM MT,
+ * word for word: "The 10 GB setting stays unedited and a film clip stays refused. For a preview tier clip of one unit
+ * the flag may carry a lower figure for that run, recorded as a departure, never under 930 MB: rule 10 by count, the
+ * 500 MB stop line plus the largest clip, 430 MB. One clip at a time. Under 500 MB free the run stops. Frames go
+ * under the removal rules once the clip is checked and its sum recorded."
+ *
+ * `--disk-floor-mb <MB>` is that flag. It is no handed figure of free disk: the free disk is always the machine's
+ * own, read at the start and again before every frame. The three numbers are the lead's, of that word; they stand
+ * here and not in config/showcase.json, which he leaves unedited.
+ *
+ * The lead again, Dec 11, 2026, 8:37 PM MT, word for word: "Without the new flag nothing changes: the 10 GB figure,
+ * the kit line and the old flag stay untouched. The new flag takes a floor in MB, reads the real free disk and serves
+ * one preview clip of one unit: refused under 930, at film tier, for more than one unit. It counts the clip first and
+ * refuses unless 500 stays free after it, reads again while running and stops under 500, or under 2,000 on the
+ * memory disk if frames go there. Each refusal has a test, red once on a planted fault. Each run records floor,
+ * count, free before and after, clip sum."
+ *
+ * THE COUNT. No tool knows the size of a frame before it is drawn. The clip is counted by the lead's own figure: the
+ * largest clip, 430 MB, is a whole clip of quality.clipSeconds; a shorter run is counted in proportion to its frames,
+ * rounded up. THE REAL FREE DISK is the disk the frames go to. Where that is a memory disk the stop line is 2,000 MB.
+ */
+export const LOWER_FLOOR = Object.freeze({ flag: 'disk-floor-mb', leastMb: 930, stopMb: 500, memoryStopMb: 2000, largestClipMb: 430, by: 'the lead, Dec 11, 2026, 8:22 PM MT', again: 'the lead, Dec 11, 2026, 8:37 PM MT' });
+
+/** The kinds of disk that are memory, by what statfs says of them (its `type`): tmpfs and ramfs. */
+const MEMORY_DISKS = Object.freeze({ tmpfs: 0x01021994, ramfs: 0x858458f6 });
+/** Whether a disk of that statfs `type` is a memory disk: frames that go there take memory, and the stop line is 2,000 MB. */
+export function isMemoryDisk(type) {
+  return Object.values(MEMORY_DISKS).includes(Number(type));
+}
+
+/** What a run of that many frames is counted at before it is drawn, in MB: its share of the largest clip, rounded up. */
+export function clipCountMb({ frames, mostFrames }) {
+  return Math.ceil((frames * LOWER_FLOOR.largestClipMb) / mostFrames);
+}
+
+/**
+ * What a run under `--disk-floor-mb` is held to, asked before a folder is made or a page opened. Returns null where
+ * the flag is not given: the run is then held to work.freeDiskGb as it always was. Otherwise it refuses in words, in
+ * this order: a handed figure beside it; a preview of the blockout walk or a motion clip (more than one unit); a tier
+ * other than the tier of a working clip (a film clip stays refused); no unit, more than one, or a name that is no
+ * unit; a run longer than a clip (quality.clipSeconds); a figure that is no whole number of MB or is under 930; and
+ * then the machine's own free disk, read by `freeMb`, under the figure; and last the count: the clip is counted first
+ * (`clipCountMb`) and refused unless the stop line stays free after it, 500 MB, or 2,000 MB where `memory` says the
+ * frames go to a memory disk. Nothing here reads a disk: `freeMb` and `memory` are given, of the disk the frames go to.
+ */
+export function lowerFloor({ flag, handed, tier, clipTier, recordTier = null, blockout = false, motion = false, unit, units = [], frames, fps, clipSeconds, freeMb, memory = false }) {
+  if (flag === undefined) return null;
+  const F = `--${LOWER_FLOOR.flag}`;
+  const { leastMb, stopMb, largestClipMb, memoryStopMb } = LOWER_FLOOR;
+  if (handed !== undefined) throw new Error(`${F} and --free-disk-gb are not given together: under ${F} the free disk is the machine's own, read at the start, never a handed figure`);
+  if (typeof clipTier !== 'string' || !clipTier) throw new Error('config/showcase.json is missing: tools.judged.clipTiers.working');
+  if (typeof clipSeconds !== 'number' || !(clipSeconds > 0) || !Number.isInteger(fps) || fps < 1) throw new Error('config/showcase.json is missing: quality.clipSeconds, or the frames a second of the format');
+  if (blockout || motion) throw new Error(`${F} is taken for a clip of one unit: ${blockout ? 'the preview of the blockout walk' : 'a motion clip'} runs through more than one unit and is held to work.freeDiskGb as it stands`);
+  if (tier !== clipTier) throw new Error(`${F} is taken at the ${clipTier} tier only (tools.judged.clipTiers.working), for a clip of one unit: ${tier === recordTier ? `a clip of the ${tier} tier stays refused` : `a run of the ${tier} tier is held to work.freeDiskGb as it stands`}`);
+  const named = typeof unit === 'string' ? unit.split(/[\s,+;]+/).filter(Boolean) : [];
+  if (named.length === 0) throw new Error(`${F} is taken for a clip of one unit: name it with --unit <unit> (${units.join(', ')})`);
+  if (named.length > 1) throw new Error(`${F} is taken for a clip of one unit, one clip at a time: --unit names ${named.length} (${named.join(', ')})`);
+  if (!units.includes(named[0])) throw new Error(`${F} is taken for a clip of one unit: "${named[0]}" is no unit of units (${units.join(', ')})`);
+  const most = Math.round(clipSeconds * fps);
+  if (!Number.isInteger(frames) || frames < 1 || frames > most) throw new Error(`${F} is taken for a run no longer than a clip: ${clipSeconds} s (quality.clipSeconds) at ${fps} frames a second is ${most} frames, and this run holds ${frames}`);
+  const figure = typeof flag === 'string' && /^[0-9]+$/.test(flag.trim()) ? Number(flag.trim()) : NaN;
+  if (!Number.isFinite(figure)) throw new Error(`${F} takes a whole number of MB: the free disk this one run needs, in the place of work.freeDiskGb`);
+  if (figure < leastMb) throw new Error(`${F} is never under ${leastMb} MB: the ${stopMb} MB stop line and the largest clip, ${largestClipMb} MB (${LOWER_FLOOR.by}). ${figure} MB was given. Nothing was drawn.`);
+  if (typeof freeMb !== 'function') throw new Error(`${F}: no reader of the machine's own free disk was given`);
+  const free = freeMb();
+  if (typeof free !== 'number' || !Number.isFinite(free)) throw new Error(`The free disk of the machine could not be read, and this run needs ${figure} MB (${F}). Nothing was drawn.`);
+  if (free < figure) throw new Error(`Free disk is ${free} MB and this run needs ${figure} MB (${F}, in the place of work.freeDiskGb for this one run). Nothing was drawn.`);
+  const stop = memory ? memoryStopMb : stopMb;
+  const count = clipCountMb({ frames, mostFrames: most });
+  if (free - count < stop) throw new Error(`Free disk${memory ? ' of the memory disk, where the frames go,' : ''} is ${free} MB and this clip is counted at ${count} MB (${frames} of the ${most} frames of the largest clip, ${largestClipMb} MB): ${free - count} MB would stay free after it, and ${stop} MB must (${F}). Nothing was drawn.`);
+  return { flag: F, figureMb: figure, freeMbAtStart: free, unit: named[0], frames, mostFrames: most, stopMb: stop, countMb: count, memory: Boolean(memory) };
+}
+
+/**
+ * The stop line while a run under the lower floor draws ("Under 500 MB free the run stops"). `before(place, frame)`
+ * is asked before each frame is drawn: it reads the machine's own free disk again through `freeMb`, keeps the least
+ * it saw, and answers null to go on or { place, frame, freeMb, words } to stop. Once it has said stop it says stop.
+ */
+export function floorWatch({ floor, freeMb }) {
+  const seen = { least: floor.freeMbAtStart, readings: 0, stopped: null };
+  return {
+    before(place, frame) {
+      if (seen.stopped) return seen.stopped;
+      const free = freeMb();
+      seen.readings += 1;
+      const readable = typeof free === 'number' && Number.isFinite(free);
+      if (readable && free < seen.least) seen.least = free;
+      if (readable && free >= floor.stopMb) return null;
+      seen.stopped = {
+        place, frame, freeMb: readable ? free : null,
+        words: readable
+          ? `free disk is ${free} MB, under the ${floor.stopMb} MB stop line${floor.memory ? ' of the memory disk' : ''}: the run stops before frame ${frame}; ${place} frames were written and are kept`
+          : `the free disk could not be read: the run stops before frame ${frame}; ${place} frames were written and are kept`,
+      };
+      return seen.stopped;
+    },
+    said: () => ({ leastFreeMb: seen.least, readings: seen.readings, stopped: seen.stopped }),
+  };
+}
+
+/** A folder that already holds something is never cleared by a run under the lower floor: the fault in words, or null. */
+export function floorFolderFault({ folder, entries }) {
+  if (!entries.length) return null;
+  return `--${LOWER_FLOOR.flag} removes nothing: ${folder} already holds ${entries.length} ${entries.length === 1 ? 'file' : 'files'} (${entries.slice(0, 3).join(', ')}${entries.length > 3 ? ', ...' : ''}). Give another --name. Frames go under the removal rules once the clip is checked and its sum recorded.`;
+}
+
+/**
+ * "One clip at a time": the fault in words where the note of a run under the lower floor names a process that is
+ * still alive and is not this one, else null. `note` is what the last such run wrote ({ pid, unit, folder }), or null.
+ */
+export function floorBusy({ note, alive, self }) {
+  if (!note || !Number.isInteger(note.pid) || note.pid === self || note.ended || !alive(note.pid)) return null;
+  return `--${LOWER_FLOOR.flag}: one clip at a time. A run under the lower floor is drawing now (process ${note.pid}, unit ${note.unit}, ${note.folder}). Nothing was drawn.`;
+}
+
+/**
+ * The sum of a clip of frames: `files` are the frames as they stand in the folder, [{ name, bytes, sha256 }]. They are
+ * taken in order of name, and the sum is the sha256 of the lines `sha256sum` prints of them ("<sum>  <name>"), so a
+ * hand can check it: `sha256sum frame-*.png | sha256sum`. No frames, no sum.
+ */
+export function clipSum(files) {
+  const list = [...files].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  const bytes = list.reduce((sum, file) => sum + file.bytes, 0);
+  return {
+    frames: list.length, bytes, mb: Math.ceil(bytes / 1048576),
+    sha256: list.length ? createHash('sha256').update(list.map((file) => `${file.sha256}  ${file.name}\n`).join('')).digest('hex') : null,
+    of: 'the frames as they stand in the folder, in order of name: the sha256 of the lines `sha256sum` prints of them. This run encodes no file.',
+  };
+}
+
+/**
+ * What the record of a run under the lower floor says of the departure: the flag, its figure, the free MB read. And
+ * the five things each run records (the lead, 8:37 PM MT): the floor, the count, the free disk before and after, and
+ * the sum of the clip. `clip` is `clipSum` of the frames in the folder and `freeMbAfter` the free disk read when the
+ * record is written; `fault` is given where the run ended without its record.json.
+ */
+export function floorDeparture({ floor, watch, settingGb, framesDrawn, folder, clip = null, freeMbAfter = null, fault = undefined }) {
+  const said = watch.said();
+  return {
+    floorMb: floor.figureMb, countMb: floor.countMb, freeMbBefore: floor.freeMbAtStart, freeMbAfter, clipSum: clip?.sha256 ?? null,
+    clip, counted: `${floor.frames} of the ${floor.mostFrames} frames of the largest clip, ${LOWER_FLOOR.largestClipMb} MB, rounded up: counted before a frame was drawn, never measured`,
+    wroteOverTheCount: clip ? clip.bytes > floor.countMb * 1048576 : null,
+    disk: floor.memory ? 'a memory disk, where the frames go' : 'the disk the frames go to; no memory disk',
+    ...(fault === undefined ? {} : { fault }),
+    is: 'a departure from the disk rule (kit/05-ARCHITECTURE.md, Commands: every render checks free disk, work.freeDiskGb), for this one run',
+    by: LOWER_FLOOR.by,
+    flag: floor.flag, figureMb: floor.figureMb,
+    inThePlaceOf: { setting: 'work.freeDiskGb', gb: settingGb, edited: false },
+    freeMbAtStart: floor.freeMbAtStart, freeFigure: 'the machine\'s own, read at the start and again before every frame; never handed in',
+    neverUnderMb: LOWER_FLOOR.leastMb, stopUnderMb: floor.stopMb, again: LOWER_FLOOR.again, leastFreeMbSeen: said.leastFreeMb, readingsWhileDrawing: said.readings,
+    stopped: said.stopped,
+    unit: floor.unit, frames: floor.frames, mostFrames: floor.mostFrames, framesDrawn,
+    framesKept: `this run removed nothing: its frames are kept in ${folder} and go under the removal rules once the clip is checked and its sum recorded`,
+  };
 }
 
 /**

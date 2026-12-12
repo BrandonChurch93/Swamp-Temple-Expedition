@@ -135,6 +135,11 @@ export interface LookNumbers {
     leafCellM: number; leafShare01: number; leafShore01: number; leafLengthM: number; leafSmall01: number; leafWidth01: number; leafColour: Triple; leafShade01: number; leafDriftM: number; leafDriftMps: number;
     /** The parting: the share of the duckweed, the scum and the leaves that a ring or a wake at its full strength pushes aside where it has passed. */
     partShare01: number;
+    /**
+     * Water that has risen in a room (the flood of the escape): the block `water.risen` of the look file, or null
+     * where the file leaves it out, and then such water is drawn as every other room's water is (./pool.ts, risenOf).
+     */
+    risen: RisenWater | null;
   };
   lens: { apertureM: number; focusM: number; nearM: number; farM: number };
   dust: { perCubicM: number; sizeM: number; brightness: number };
@@ -275,6 +280,46 @@ class Reader {
 }
 
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
+
+/**
+ * The look of water that has risen in a room, where it parts from the water that stands in one (./pool.ts): what
+ * the silt in it gives back and how far the eye sees into it, how it runs, and the foam it carries.
+ */
+export interface RisenWater {
+  /** The colour of the silt it carries, and the shares of a shaft's light and of the room's even light that it gives back. */
+  siltColour: Triple; siltSun01: number; siltSoft01: number;
+  /** How far the eye over it sees down into it, and the length of water that lays the water's hue on a thing once, in metres. */
+  sightOverM: number; seeIntoM: number;
+  /** The slope of its small ripples for an eye over it. */
+  rippleSlope: number;
+  /** Where it runs to, in plan (x, z; made one long), and how fast, in metres a second: its ripples and its foam go with it. */
+  runTo: readonly [number, number]; runMps: number;
+  /** The foam: its colour; the share of the water it covers; the length of a patch across the run, in metres; how many times longer a patch is along the run; how soft a patch's rim is. */
+  foamColour: Triple; foamCover01: number; foamPatchM: number; foamStretch: number; foamSoft01: number;
+  /** The froth along the sides of the room that the water runs along: how far from a side it reaches, in metres, and what it adds there. */
+  foamSideM: number; foamSide01: number;
+  /** The foam round where water that flies comes down on it: how far past the place it reaches, in metres, and what it adds there. */
+  foamFootM: number; foamFoot01: number;
+  /** The depth of water, in metres, from which the foam shows whole: thinner water carries less. */
+  foamDeepM: number;
+}
+
+/** The block `water.risen` of the look file as the pool takes it, or a loud failure. */
+function risenWater(r: Reader): RisenWater {
+  const runTo = r.pair('runTo');
+  const long = Math.hypot(runTo[0], runTo[1]);
+  if (!(long > 0)) throw new Error('`risen.runTo` of the look file is no way: one of its two numbers is not 0.');
+  const stretch = r.number('foamStretch');
+  if (!(stretch >= 1)) throw new Error(`\`risen.foamStretch\` of the look file is ${stretch}: a patch of foam is as long along the run as across it (1) or longer.`);
+  return {
+    siltColour: r.triple('siltColour'), siltSun01: least0(r, 'siltSun01'), siltSoft01: share01(r, 'siltSoft01'),
+    sightOverM: over0(r, 'sightOverM'), seeIntoM: over0(r, 'seeIntoM'), rippleSlope: share01(r, 'rippleSlope'),
+    runTo: [runTo[0] / long, runTo[1] / long], runMps: least0(r, 'runMps'),
+    foamColour: r.triple('foamColour'), foamCover01: share01(r, 'foamCover01'), foamPatchM: over0(r, 'foamPatchM'), foamStretch: stretch, foamSoft01: shareOver0(r, 'foamSoft01'),
+    foamSideM: over0(r, 'foamSideM'), foamSide01: share01(r, 'foamSide01'), foamFootM: over0(r, 'foamFootM'), foamFoot01: share01(r, 'foamFoot01'),
+    foamDeepM: over0(r, 'foamDeepM'),
+  };
+}
 
 /** A length of the look file that may be none: a number of 0 or more, or a loud failure. */
 function least0(r: Reader, key: string): number {
@@ -714,6 +759,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       scumColour: water.triple('scumColour'), scumPatchM: over0(water, 'scumPatchM'), scumCover01: share01(water, 'scumCover01'), scumEdge01: shareOver0(water, 'scumEdge01'), scumShore01: share01(water, 'scumShore01'), scumFilm01: share01(water, 'scumFilm01'),
       leafCellM: over0(water, 'leafCellM'), leafShare01: share01(water, 'leafShare01'), leafShore01: share01(water, 'leafShore01'), leafLengthM: over0(water, 'leafLengthM'), leafSmall01: share01(water, 'leafSmall01'), leafWidth01: shareOver0(water, 'leafWidth01'),
       leafColour: water.triple('leafColour'), leafShade01: share01(water, 'leafShade01'), ...leafDrift(water), partShare01: share01(water, 'partShare01'),
+      risen: water.has('risen') ? risenWater(water.child('risen')) : null,
     },
     lens: { apertureM: lens.number('apertureM'), focusM: lens.number('focusM'), nearM: lens.number('nearM'), farM: lens.number('farM') },
     dust: { perCubicM: dust.number('perCubicM'), sizeM: dust.number('sizeM'), brightness: dust.number('brightness') },

@@ -300,7 +300,7 @@ describe('the lantern\'s shine on a wake', () => {
     const s = swampWaterLines(withWake.water);
     expect(s.indexOf(wakeLampLines.light('col'))).toBeGreaterThan(s.indexOf('col = mix(col, uWakeGlint.rgb, glint);'));
     expect(s.indexOf(wakeLampLines.light('col'))).toBeLessThan(s.indexOf('col = mix(col, uScum.rgb * light, scum);'));
-    expect(lit.over.fragmentShader.indexOf(wakeLampLines.light('gl_FragColor.rgb'))).toBeGreaterThan(lit.over.fragmentShader.indexOf('gl_FragColor = vec4(refl * fres + uDeep * light'));
+    expect(lit.over.fragmentShader.indexOf(wakeLampLines.light('gl_FragColor.rgb'))).toBeGreaterThan(lit.over.fragmentShader.indexOf('gl_FragColor = vec4(shown, 1.0);'));
   });
 
   it('is the wakes\' own: the lean it reads is summed in the loop of the wakes alone, toward the flame, and the light falls as a point light\'s does', () => {
