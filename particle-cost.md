@@ -181,3 +181,37 @@ tests/core/particles-round.test.ts, tests/QUICK-SET.txt.
 
 NOT RUN on this head: the slow files, the page file, the probe with the key on.
 Logs: red-green/particles/particles-key-*-merge.txt.
+
+## The probe with the key on (probe 17; written 8:59 AM MT, Dec 12)
+
+MEASURED. On agent/core-particles-key ee0e71b6d, PARTICLES_ROUND set true in the working tree only, a working build
+(rc 0), then the band probe in probe 12's state: every file in but boardwalk/canopy.glb, then 450 frames with no
+input, one device pixel a CSS pixel, the canvas 1,280 by 835, drawn by ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits),
+OpenGL 4.5). RC 0, 407.6 seconds, 32 readings, 453 frames. The constant was set back at once (the tree clean again
+at ee0e71b6d) and the working build made again with the key off, so no build with the key on lies in dist.
+
+| | key on, probe 17 (ee0e71b6d, ratio 1) | today's, probe 16 (main fb5b11846, key off, ratio 2) |
+|---|---|---|
+| pale runs in the first two readings | rows 0 to 460 and 462 to 465, twice | rows 0 to 865; then 0 to 239, 303 to 350, 611 to 801 (of 1,550) |
+| readings after them with any pale run | 0 of 30 | 0 of 30 |
+| readings with a pale run low in the window | 0 of 32 | 0 of 32 |
+| rows 694 to 746 (the same rows of the window), mean of 255 | 51 to 52 | 51 |
+| the same, least | 17 to 18 | 16 |
+| the same, most | 112 to 127 | 225 |
+| solid, white or flat bright runs after the first two | none | none |
+| the loading line | stands in all 32 | stands in all 32 |
+| the world's tick | 0 in all 32 | 0 in all 32 |
+
+What it shows: with the key on, rows 694 to 746 are pale in no reading, as today's.
+
+What it does not show, said plainly: in this state the loading line stands and the world's tick stays 0 in every
+reading, on today's heads (since the cover of batch 136 and the landing's mend the walker no longer travels under the
+line). A world that has not ticked has, as far as I know, no particle in the air (UNKNOWN, not counted in the page),
+so this probe says little about the particles themselves: it shows that the key does not bring the band back, not what
+the particles cost or look like. The two columns also differ in the head and the ratio, not in the key alone: no
+reading with the key off was taken on ee0e71b6d (the rule of n4348: no more probes on builds save one that changes
+what none has changed). A twin with the key off on the same build would take 7 minutes; a probe with the world in
+and running would show the particles. Both wait on a word.
+
+Lines: red-green/band/probe17.txt. Builds: red-green/particles/particles-key-on-build-ee0e71b6d.txt and
+particles-key-off-build-ee0e71b6d.txt.
