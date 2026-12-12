@@ -1,0 +1,38 @@
+{
+ "/dev/shm/far-n4284/t75a/chamber-paving.glb": {
+  "leaves": 3565,
+  "otherPieces": 193,
+  "flat": 137,
+  "tilted": 3428,
+  "flatThatTouchAFlatLeaf": 0,
+  "flatThatTouchAnyLeaf": 25,
+  "lengthM": [
+   0.1,
+   0.24
+  ]
+ },
+ "/dev/shm/far-n4284/t75a/passage-landing.glb": {
+  "leaves": 3,
+  "otherPieces": 1,
+  "flat": 3,
+  "tilted": 0,
+  "flatThatTouchAFlatLeaf": 0,
+  "flatThatTouchAnyLeaf": 0,
+  "lengthM": [
+   0.149,
+   0.1888
+  ]
+ },
+ "/dev/shm/far-n4284/t75a/stepping-slabs-in-front-of-the-altar.glb": {
+  "leaves": 10,
+  "otherPieces": 10,
+  "flat": 10,
+  "tilted": 0,
+  "flatThatTouchAFlatLeaf": 0,
+  "flatThatTouchAnyLeaf": 0,
+  "lengthM": [
+   0.1013,
+   0.2222
+  ]
+ }
+}

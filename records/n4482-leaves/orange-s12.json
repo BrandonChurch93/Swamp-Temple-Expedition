@@ -1,0 +1,239 @@
+{
+ "camera": {
+  "p": [
+   -0.301,
+   0.225,
+   -39.8
+  ],
+  "lookAt": [
+   -0.175,
+   0.179,
+   -44.798
+  ],
+  "vfovDeg": 34.62
+ },
+ "floorTopY": -0.9999999999999999,
+ "innerRingM": 5.0,
+ "pictures": {
+  "S12": {
+   "file": "out/work/wt-far2/references/approved/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png",
+   "sizePx": [
+    2720,
+    1530
+   ],
+   "floorPixels": 712036,
+   "floorShareOfPicture": 0.1711,
+   "orangeShareOfFloor": {
+    "leaf": 0.0322,
+    "leafNarrow": 0.0113,
+    "leafWide": 0.0896,
+    "gold": 0.2651
+   },
+   "floorMeanColourBytes": [
+    82.3,
+    72.1,
+    45.5
+   ],
+   "orangeMeanColourBytes": [
+    111.6,
+    75.0,
+    39.8
+   ],
+   "byPlace": {
+    "roots": {
+     "shareOfFloorPixels": 0.2063,
+     "orangeShareThere": 0.0128,
+     "shareOfAllOrange": 0.0823
+    },
+    "block": {
+     "shareOfFloorPixels": 0.1104,
+     "orangeShareThere": 0.0037,
+     "shareOfAllOrange": 0.0125
+    },
+    "wall": {
+     "shareOfFloorPixels": 0.0165,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "open": {
+     "shareOfFloorPixels": 0.6668,
+     "orangeShareThere": 0.0437,
+     "shareOfAllOrange": 0.9052
+    }
+   },
+   "fromAbove": {
+    "cellM": 0.05,
+    "floorSeenM2": 19.41,
+    "orangeM2": 0.2,
+    "orangeShareOfSeenFloor": 0.0103,
+    "inDriftsM2": 0,
+    "scatterM2": 0.2,
+    "drifts": 0
+   },
+   "drifts": []
+  },
+  "mainPreview": {
+   "file": "out/work/wt-far2/out/work/trunk/heart.test.main-c164pv.png",
+   "sizePx": [
+    1280,
+    720
+   ],
+   "floorPixels": 157616,
+   "floorShareOfPicture": 0.171,
+   "orangeShareOfFloor": {
+    "leaf": 0.0,
+    "leafNarrow": 0.0,
+    "leafWide": 0.0064,
+    "gold": 0.2428
+   },
+   "floorMeanColourBytes": [
+    68.3,
+    64.8,
+    42.3
+   ],
+   "orangeMeanColourBytes": null,
+   "byPlace": {
+    "roots": {
+     "shareOfFloorPixels": 0.2061,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "block": {
+     "shareOfFloorPixels": 0.1105,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "wall": {
+     "shareOfFloorPixels": 0.0164,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "open": {
+     "shareOfFloorPixels": 0.6669,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    }
+   },
+   "fromAbove": {
+    "cellM": 0.05,
+    "floorSeenM2": 18.24,
+    "orangeM2": 0.0,
+    "orangeShareOfSeenFloor": 0.0,
+    "inDriftsM2": 0,
+    "scatterM2": 0.0,
+    "drifts": 0
+   },
+   "drifts": []
+  },
+  "takePreview": {
+   "file": "out/work/wt-far2/out/work/trunk/heart.test.t75pv.png",
+   "sizePx": [
+    1280,
+    720
+   ],
+   "floorPixels": 157616,
+   "floorShareOfPicture": 0.171,
+   "orangeShareOfFloor": {
+    "leaf": 0.0,
+    "leafNarrow": 0.0,
+    "leafWide": 0.0029,
+    "gold": 0.1967
+   },
+   "floorMeanColourBytes": [
+    67.0,
+    64.2,
+    42.5
+   ],
+   "orangeMeanColourBytes": null,
+   "byPlace": {
+    "roots": {
+     "shareOfFloorPixels": 0.2061,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "block": {
+     "shareOfFloorPixels": 0.1105,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "wall": {
+     "shareOfFloorPixels": 0.0164,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "open": {
+     "shareOfFloorPixels": 0.6669,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    }
+   },
+   "fromAbove": {
+    "cellM": 0.05,
+    "floorSeenM2": 18.24,
+    "orangeM2": 0.0,
+    "orangeShareOfSeenFloor": 0.0,
+    "inDriftsM2": 0,
+    "scatterM2": 0.0,
+    "drifts": 0
+   },
+   "drifts": []
+  },
+  "mainLeavesFilm(trunk head)": {
+   "file": "out/work/wt-far2/out/work/trunk/heart.test.t72m.png",
+   "sizePx": [
+    2720,
+    1530
+   ],
+   "floorPixels": 712036,
+   "floorShareOfPicture": 0.1711,
+   "orangeShareOfFloor": {
+    "leaf": 0.0,
+    "leafNarrow": 0.0,
+    "leafWide": 0.0069,
+    "gold": 0.2443
+   },
+   "floorMeanColourBytes": [
+    68.2,
+    64.7,
+    42.1
+   ],
+   "orangeMeanColourBytes": [
+    86.2,
+    60.8,
+    30.6
+   ],
+   "byPlace": {
+    "roots": {
+     "shareOfFloorPixels": 0.2063,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "block": {
+     "shareOfFloorPixels": 0.1104,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "wall": {
+     "shareOfFloorPixels": 0.0165,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "open": {
+     "shareOfFloorPixels": 0.6668,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 1.0
+    }
+   },
+   "fromAbove": {
+    "cellM": 0.05,
+    "floorSeenM2": 19.41,
+    "orangeM2": 0.0,
+    "orangeShareOfSeenFloor": 0.0,
+    "inDriftsM2": 0,
+    "scatterM2": 0.0,
+    "drifts": 0
+   },
+   "drifts": []
+  }
+ }
+}

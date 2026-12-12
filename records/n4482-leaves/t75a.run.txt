@@ -1,0 +1,14 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: c3b8a134945c0f4ae6bc600768fe885e9276fb07 on agent/scenes-far-bake; git status --short:  M pipeline/blender/heart/stone-shapes.json; M pipeline/blender/roots/build.py; M pipeline/blender/roots/shapes.json;
+COMMAND: /home/user/tools-far/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/heart/stone.py -- --out /dev/shm/far-n4284/t75a (in out/work/wt-bake)
+shapes sha256: ca4b82233759abbd4ba4c704cc2606684a70057155e53bb753aeed164fc97c1b
+processes of earlier starts alive (pgrep count): 0
+free before: 2634 MB where it writes; work disk 673 MB
+START: 6:39:41 AM MT, Dec 12, 2026
+RC: 0
+END: 6:40:15 AM MT, Dec 12, 2026
+free after: 2597 MB where it wrote; work disk 673 MB
+written: 88 files, 37 MB
+4223424 a908cf935f47681693f8e75e750ee283ec2843001f7fc841e79f4b805b52f33c giant-tree-of-the-heart-trunk.glb
+255728 0b957f30b27eeebfda77d789079e3a1ba0ff5fdc761866fbcbb2de230883a69b rough/giant-tree-of-the-heart-trunk.glb
+git status --short of the bake tree after:  M pipeline/blender/heart/stone-shapes.json; M pipeline/blender/roots/build.py; M pipeline/blender/roots/shapes.json;

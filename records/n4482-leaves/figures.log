@@ -1,0 +1,5 @@
+6:38:50 AM MT before fetch of main + switch to a new branch (counted: fetch <= 40 MB of objects, checkout swaps tracked files, no net growth): work 689 MB, memory 2634 MB
+6:39:37 AM MT before the heart's bake t75a under /dev/shm/far-n4284 (counted: 38 MB on the memory disk, as t73; work disk: logs under 1 MB): work 673 MB, memory 2634 MB
+6:42:27 AM MT before the quick list and the seven slow guards at the leaves' tree (counted: logs under 2 MB; the quick list took 13 MB at its lowest at 5:32 AM): work 674 MB, memory 2597 MB
+6:54:47 AM MT before build-t75 at 68245a5d2 and a preview still (counted: the build writes dist over the dist that is there, no net growth beyond 5 MB; the still under 2 MB): work 671 MB, memory 2597 MB
+6:58:10 AM MT before build-main-c164 (main c16473725, detached) and its preview still (counted: dist over dist, under 5 MB; still under 2 MB): work 661 MB, memory 2597 MB

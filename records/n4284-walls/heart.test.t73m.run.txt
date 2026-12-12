@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: c09510374ee1b8a30aa29d0a0c1bb153e7165b4f on agent/scenes-far-heart-walls (origin/main: 71d40e9ccf1daebe74eea698f433e5c6baa55e41)
+COMMAND: timeout 5400 npm run still -- --scene world --view heart.test --out out/work/trunk/heart.test.t73m.png
+processes of earlier starts alive (pgrep count): 0
+free before: 701 MB
+git status --short before: ?? node_modules;
+START: 5:40:53 AM MT, Dec 12, 2026
+RC: 0
+END: 6:08:51 AM MT, Dec 12, 2026
+free after: 696 MB
+written: 55874 /home/user/workspace/ste/out/work/wt-far2/out/work/trunk/heart.test.t73m.json;5085047 /home/user/workspace/ste/out/work/wt-far2/out/work/trunk/heart.test.t73m.png;
