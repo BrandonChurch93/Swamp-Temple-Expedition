@@ -674,18 +674,18 @@
   "tin": {
    "colour": [
     0.2805,
-    0.2609,
-    0.3142
+    0.2665,
+    0.3478
    ],
    "metal": 1.0,
    "rough": 0.5,
-   "toneNoteQ1": "Dec 12, 2026, quality round 1 (the readers' lines of that day on hands.test: 'blue-grey with painted-on rust dabs', 'blotchy blue-grey with white flecks, like dabbed paint', 'white smears like paint, not worn dull steel with rust at the joints'). The look's row of the hands' tin no longer tints this sheet (config/look.json, surfaces.byName.hands-lantern-tin.sheetTint [0.47, 0.53, 0.62] to [1, 1, 1], the deputy's note n4619): the colour seen is the colour written here. The bare tin and every grey layer are one grey, red 1, green 0.93, blue 1.12 of its value (bare 0.2805, 0.2609, 0.3142), a little to the violet because the world's light among the leaves is green and a grey of equal parts stood mint in it (MEASURED on four trial stills of hands.test at the preview tier; T-B's steel is a neutral grey a little warm: its hood 102, 99, 96 of 255). Gone: the pale band of the hood, the pale patches, the pale streaks at 0.62 and the bright rim in the planes (the white flecks and smears). New: a light and a dark blotch of the size of a thumb, a dark grime in the creases, rust where the tubes stand on the tank, more rust in the creases and on the ridges with a dark heart, fewer specks in the tubes' planes; the soot of the chimney covers it whole (scuff 1.6 to 0.3: its bare gaps stood as pale tabs). The pits are fewer and wider and the layers' detail is 5 at most: finer than a point of the sheet it stood as a stipple. The swatch before: bare 0.5, 0.45, 0.54.",
+   "toneNoteQ1": "Dec 12, 2026, quality round 1 (the readers' lines of that day on hands.test: 'blue-grey with painted-on rust dabs', 'blotchy blue-grey with white flecks, like dabbed paint', 'white smears like paint, not worn dull steel with rust at the joints'). The colours written here are the colours as they are seen: the sheet holds each over the look's tint of the hands' tin (sheets.laidUnder), and the look's row is not touched. The bare tin and every grey layer are one grey, red 1, green 0.95, blue 1.24 of its value (bare 0.2805, 0.2665, 0.3478; the blue is as high as it is because tests/hands/tin-tint.test.mjs holds the sheet's mean as laid to the blue, rust and all), a little to the violet because the world's light among the leaves is green and a grey of equal parts stood mint in it (MEASURED on four trial stills of hands.test at the preview tier; T-B's steel is a neutral grey a little warm: its hood 102, 99, 96 of 255). Gone: the pale band of the hood, the pale patches, the pale streaks at 0.62 and the bright rim in the planes (the white flecks and smears). New: a light and a dark blotch of the size of a thumb, a dark grime in the creases, rust where the tubes stand on the tank, more rust in the creases and on the ridges with a dark heart, fewer specks in the tubes' planes; the soot of the chimney covers more of it (scuff 1.6 to 0.3; one pale tab is left on the wall, as on main: not cured). The pits are fewer and wider and the layers' detail is 5 at most: finer than a point of the sheet it stood as a stipple. The swatch before: bare 0.5, 0.45, 0.54.",
    "wear": [
     {
      "colour": [
       0.136,
-      0.1265,
-      0.1523
+      0.1292,
+      0.1686
      ],
      "rough": 0.72,
      "metal": 0.55,
@@ -696,8 +696,8 @@
     {
      "colour": [
       0.1785,
-      0.166,
-      0.1999
+      0.1696,
+      0.2213
      ],
      "rough": 0.55,
      "perMetre": 70.0,
@@ -708,8 +708,8 @@
     {
      "colour": [
       0.3655,
-      0.3399,
-      0.4094
+      0.3472,
+      0.4532
      ],
      "rough": 0.5,
      "perMetre": 55.0,
@@ -720,8 +720,8 @@
     {
      "colour": [
       0.3825,
-      0.3557,
-      0.4284
+      0.3634,
+      0.4743
      ],
      "rough": 0.5,
      "perMetre": 150.0,
@@ -737,8 +737,8 @@
     {
      "colour": [
       0.0978,
-      0.0909,
-      0.1095
+      0.0929,
+      0.1213
      ],
      "rough": 0.7,
      "metal": 0.5,
@@ -751,8 +751,8 @@
      "note": "dark streaks that run down the tin",
      "colour": [
       0.085,
-      0.0791,
-      0.0952
+      0.0808,
+      0.1054
      ],
      "rough": 0.8,
      "metal": 0.5,
@@ -771,8 +771,8 @@
      "note": "dark stains in broad patches, as old handled tin has; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tin read as one clean pale coat where the picture's is blotched dark",
      "colour": [
       0.0723,
-      0.0672,
-      0.0809
+      0.0687,
+      0.0897
      ],
      "rough": 0.75,
      "metal": 0.45,
@@ -787,8 +787,8 @@
      "note": "grime on the tank, from its foot to the top of its dome; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tank was the palest part of the lantern where the picture's is its darkest tin",
      "colour": [
       0.1062,
-      0.0988,
-      0.119
+      0.1009,
+      0.1317
      ],
      "rough": 0.7,
      "metal": 0.5,
@@ -808,8 +808,8 @@
      "note": "a darker, duller skin on the faces that look up (the tank's dome, the hood's skirt and top); after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:59 AM MT): those faces stood pale and a little green under the sky's light where the picture's are as dark as the walls",
      "colour": [
       0.17,
-      0.1581,
-      0.1904
+      0.1615,
+      0.2108
      ],
      "rough": 0.6,
      "metal": 0.6,
@@ -843,8 +843,8 @@
     {
      "colour": [
       0.442,
-      0.4111,
-      0.495
+      0.4199,
+      0.5481
      ],
      "rough": 0.35,
      "perMetre": 60.0,
@@ -869,8 +869,8 @@
      "metal": 0.05,
      "perMetre": 26.0,
      "detail": 5.0,
-     "from": 0.555,
-     "to": 0.7,
+     "from": 0.63,
+     "to": 0.73,
      "notOn": "worn",
      "note3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the tin stood cleaner than the picture's, which is blotched with rust on every part; the patches are more now (from 0.555 to 0.7, were 0.58 to 0.72).",
      "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin, a little redder (before: colour [0.11, 0.058, 0.034], from 0.555, to 0.7)",
@@ -913,8 +913,8 @@
      "rough": 0.95,
      "metal": 0.05,
      "perMetre": 140.0,
-     "from": 0.67,
-     "to": 0.75,
+     "from": 0.7,
+     "to": 0.77,
      "notOn": "worn",
      "detail": 5.0
     },
@@ -971,8 +971,8 @@
      "metal": 0.05,
      "perMetre": 34.0,
      "detail": 5.0,
-     "from": 0.42,
-     "to": 0.62,
+     "from": 0.5,
+     "to": 0.66,
      "band01": [
       0.7,
       0.735,
@@ -1012,8 +1012,8 @@
      "metal": 0.05,
      "perMetre": 48.0,
      "detail": 5.0,
-     "from": 0.57,
-     "to": 0.78,
+     "from": 0.6,
+     "to": 0.8,
      "hollow": [
       0.012,
       0.65
@@ -1037,8 +1037,8 @@
      "metal": 0.05,
      "perMetre": 48.0,
      "detail": 5.0,
-     "from": 0.66,
-     "to": 0.86,
+     "from": 0.7,
+     "to": 0.88,
      "hollow": [
       0.012,
       0.65
@@ -1063,8 +1063,8 @@
      "metal": 0.05,
      "perMetre": 45.0,
      "detail": 5.0,
-     "from": 0.59,
-     "to": 0.76,
+     "from": 0.67,
+     "to": 0.83,
      "edge": [
       0.51,
       0.58,
@@ -1117,8 +1117,8 @@
      "metal": 0.05,
      "perMetre": 240.0,
      "detail": 5.0,
-     "from": 0.66,
-     "to": 0.7,
+     "from": 0.69,
+     "to": 0.72,
      "band01": [
       0.26,
       0.3,
@@ -1150,8 +1150,8 @@
       1.0,
       0.04
      ],
-     "from": 0.61,
-     "to": 0.64,
+     "from": 0.66,
+     "to": 0.69,
      "edge": [
       0.56,
       0.62,
@@ -1181,8 +1181,8 @@
       1.0,
       0.05
      ],
-     "from": 0.66,
-     "to": 0.78,
+     "from": 0.7,
+     "to": 0.8,
      "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: more of them (before: from 0.66, to 0.78)",
      "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: from 0.58, to 0.72). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
@@ -1288,9 +1288,9 @@
   },
   "rust": {
    "colour": [
-    0.059,
-    0.0465,
-    0.045
+    0.055,
+    0.05,
+    0.058
    ],
    "metal": 0.3,
    "rough": 0.9,
@@ -1299,9 +1299,9 @@
     {
      "note": "the lid's grain, lighter: the lid on top of the hood read as one flat grey-green on the still at the phone's size; T-B's is near black and rough, a cast grain (the deputy's note n4445 of Dec 12, 2026, point 4; written Dec 12, 2026, 4:09 AM MT). Fine paler specks over the lid alone; the neck under it is below this band and stays plain.",
      "colour": [
-      0.1061,
-      0.0891,
-      0.0927
+      0.09,
+      0.082,
+      0.095
      ],
      "rough": 0.8,
      "metal": 0.3,
@@ -1327,7 +1327,7 @@
      "colour": [
       0.012,
       0.012,
-      0.012
+      0.013
      ],
      "rough": 0.97,
      "metal": 0.1,
@@ -1361,7 +1361,31 @@
      0.0927
     ]
    },
-   "note511": "Dec 12, 2026, 7:15 AM MT, beside T-B (the deputy's notes n4484, point 1, and n4511, point 3): the lid's dome read blue-green in the walker's hand (mean 45.8, 50.1, 49.1 on the phone's still) where T-B's lid is a charcoal with no colour to speak of (59.1, 57.9, 60.9). The dome faces up and takes the colour of the world's light from above, which is the look's; the hands' part is the sheet alone: the metal and its grain warmed, red up about a sixth, green down a hundredth, blue as it was. A first step (red up a tenth, blue down a twentieth: 0.055, 0.047, 0.043 and 0.099, 0.09, 0.088) left green over red by 1.7 on the dome and put red over blue by 1.0; this is the second step and the last. The pits stay."
+   "note511": "Dec 12, 2026, 7:15 AM MT, beside T-B (the deputy's notes n4484, point 1, and n4511, point 3): the lid's dome read blue-green in the walker's hand (mean 45.8, 50.1, 49.1 on the phone's still) where T-B's lid is a charcoal with no colour to speak of (59.1, 57.9, 60.9). The dome faces up and takes the colour of the world's light from above, which is the look's; the hands' part is the sheet alone: the metal and its grain warmed, red up about a sixth, green down a hundredth, blue as it was. A first step (red up a tenth, blue down a twentieth: 0.055, 0.047, 0.043 and 0.099, 0.09, 0.088) left green over red by 1.7 on the dome and put red over blue by 1.0; this is the second step and the last. The pits stay.",
+   "was_q1": {
+    "colour": [
+     0.059,
+     0.0465,
+     0.045
+    ],
+    "wear": [
+     {
+      "colour": [
+       0.1061,
+       0.0891,
+       0.0927
+      ]
+     },
+     {
+      "colour": [
+       0.012,
+       0.012,
+       0.012
+      ]
+     }
+    ]
+   },
+   "toneNoteQ1": "Dec 12, 2026, quality round 1: the cap's and the chimney's dark tin as it is seen, near black with a little blue as T-B's cap is (MEASURED on T-B: 22, 22, 24 of 255); the sheet holds it over the look's tint (sheets.laidUnder). Before, the swatch was 0.059, 0.0465, 0.045 and the look's tint of 2.6, 3, 3.9 laid it at 0.153, 0.14, 0.175: a grey cap."
   },
   "glass": {
    "colour": [
@@ -2960,7 +2984,20 @@
   "plainPlace01": 0.002,
   "plainPlace01Note": "A wire marked plain is laid, whole, into a square this share of the sheet's side, on the middle of the broadest other face of its material: every corner of it then reads a drawn place. With places of its own the faces of the lantern's twists lay under a pixel and the bake drew nothing on one in seven of them (tests/hands/sheets.test.mjs, Dec 5, 2026).",
   "plainClearPx": 2,
-  "plainClearPxNote": "The plain wire's place is on a face whose place with the sheet turned over has no face nearer than the bake's margin (marginPx) and this many pixels more: empty ground for sure."
+  "plainClearPxNote": "The plain wire's place is on a face whose place with the sheet turned over has no face nearer than the bake's margin (marginPx) and this many pixels more: empty ground for sure.",
+  "laidUnder": {
+   "tin": [
+    0.47,
+    0.53,
+    0.62
+   ],
+   "rust": [
+    2.6,
+    3.0,
+    3.9
+   ]
+  },
+  "laidUnderNote": "Dec 12, 2026, quality round 1: the look's own tint of the row a sheet is worn under (config/look.json, surfaces.byName.hands-lantern-tin.sheetTint and hands-rusted-tin.sheetTint, as they stand on main 8f77a8ff; tests/hands/tin-tint.test.mjs holds them leaning to the blue). A swatch named here gives its colours as they are seen; the sheet holds each colour over the tint, so that the look's product is the swatch's colour. The post's hook is not named: its sheet stays as it was made."
  },
  "beltHook": {
   "note": "The hook on the walker's belt, where the lantern rides (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey box). A strap of leather looped over the belt, a brass rivet on each of its faces, and a hook of brass wire under it. Every length is a share of the box the config gives the hook (hands.build.beltHookM: across, up, deep), measured from the box's middle; the shape stays inside that box, and the file's origin is the box's middle. The builder's starting numbers.",

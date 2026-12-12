@@ -711,6 +711,12 @@ def sheets(objs, folder, worn_only=False):
         e = nt.nodes.new('ShaderNodeEmission'); i = b.inputs['Base Color']
         if i.is_linked: nt.links.new(i.links[0].from_socket, e.inputs['Color'])
         else: e.inputs['Color'].default_value = tuple(i.default_value)
+        tint = S.get('laidUnder', {}).get(kind)       # laidUnder: the look's own tint of the row this sheet is worn under (sheetTint, config/look.json); the swatch names the colour as it is seen, so the sheet holds that colour over the tint
+        if tint and not flat:
+            dv = nt.nodes.new('ShaderNodeVectorMath'); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = tint
+            if i.is_linked: nt.links.new(i.links[0].from_socket, dv.inputs[0])
+            else: dv.inputs[0].default_value = tuple(i.default_value)[:3]
+            nt.links.new(dv.outputs[0], e.inputs['Color'])
         was = outn.inputs['Surface'].links[0].from_socket; nt.links.new(e.outputs[0], outn.inputs['Surface'])
         t = nt.nodes.new('ShaderNodeTexImage'); t.image = img; nt.nodes.active = t
         undo.append((nt, e, t, was, outn, b, flat)); images[kind] = (img, flat)
@@ -723,6 +729,10 @@ def sheets(objs, folder, worn_only=False):
         nt.links.new(was, outn.inputs['Surface']); nt.nodes.remove(e)
         if flat: nt.nodes.remove(t); continue
         nt.links.new(t.outputs['Color'], b.inputs['Base Color'])       # the working render reads the sheet from here on: what it shows is what the sheet carries
+        kind_of = next(k for k, m in MATS.items() if m.node_tree == nt); tint = S.get('laidUnder', {}).get(kind_of)
+        if tint:       # under the look's tint, as the page lays it
+            mu = nt.nodes.new('ShaderNodeVectorMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = tint
+            nt.links.new(t.outputs['Color'], mu.inputs[0]); nt.links.new(mu.outputs[0], b.inputs['Base Color'])
         for name in ('Roughness', 'Metallic'):
             for l in list(b.inputs[name].links): nt.links.remove(l)
     for kind, (img, flat) in images.items():
