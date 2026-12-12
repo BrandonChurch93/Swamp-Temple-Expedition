@@ -1833,16 +1833,31 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
 // square of how far the face looks at the eye; where the face turns away, at the shape's edge, it keeps the row's
 // colour. It is the surface's own glow alone: no light that falls on the surface is changed and none is thrown, and
 // the air, the sky and the water do not read it. The two lines and their uniform are laid only for a surface whose
-// row holds the key over 0, after the surface's own lines and with a name of their own in the program's key; every
-// other surface is drawn by the lines, the uniforms and the key of before the key stood.
+// row holds the key over 0, after the surface's own lines; every other surface is drawn by the lines, the uniforms
+// and the key of before the key stood.
+// The program's key stays the surface's own, with or without the pale middle: the key says how the grain is found
+// and which of the look's terms the program holds, and the cases that pin it for every carried surface hold for a
+// surface with the pale middle too. The two programs are told apart by a define of the material instead
+// (`LOOK_GLOW_CORE`), which three.js counts into its own key of a program beside the material's.
+// The lines stand between two places of a standard surface's shader: after its own glow is read
+// (emissivemap_fragment) and before light is counted (lights_physical_fragment). A text that holds neither place is
+// no whole shader of a standard surface, and has no glow of its own to turn pale: it takes no line and no uniform.
+// A text that counts light and does not read the glow exactly once, or does not hold the place of its uniforms
+// exactly once, is a loud failure: the lines are laid nowhere rather than in a wrong place.
 const GLOW_CORE_AT = ['#include <common>', '#include <emissivemap_fragment>'] as const;
+const GLOW_CORE_BEFORE = '#include <lights_physical_fragment>';
+const GLOW_CORE_DEFINE = 'LOOK_GLOW_CORE';
 const GLOW_CORE_PARS = /* glsl */ `
 uniform float uSfGlowCore;`;
 const GLOW_CORE = /* glsl */ `
   float sfCoreFace = abs(dot(nonPerturbedNormal, normalize(vViewPosition)));
   totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(max(totalEmissiveRadiance.r, max(totalEmissiveRadiance.g, totalEmissiveRadiance.b))), uSfGlowCore * sfCoreFace * sfCoreFace);`;
-/** The lines of the shader that turn a surface's own glow pale at its middle, the uniform they read, and the name they add to the program's key. */
-export const glowCoreLines: { pars: string; glow: string; key: string } = { pars: GLOW_CORE_PARS, glow: GLOW_CORE, key: '-glowcore' };
+/**
+ * The lines of the shader that turn a surface's own glow pale at its middle, the uniform they read, what they add to
+ * the program's key (nothing: the key stays the surface's own), and the define of the material that tells the
+ * program apart.
+ */
+export const glowCoreLines: { pars: string; glow: string; key: string; define: string } = { pars: GLOW_CORE_PARS, glow: GLOW_CORE, key: '', define: GLOW_CORE_DEFINE };
 /** How far a surface's own glow goes pale at its middle, by the look file's row for its name; null where the row leaves the key out or holds it at 0. */
 export const glowCoreOf = (look: LookNumbers, name: string | null): number | null => {
   const row = name !== null && Object.hasOwn(look.surfaces.byName, name) ? look.surfaces.byName[name] : null;
@@ -1859,17 +1874,20 @@ export function glowCoreGlow(glow: readonly [number, number, number], core01: nu
 }
 function layGlowCore(material: THREE.MeshStandardMaterial, core01: number): void {
   const before = material.onBeforeCompile;
-  const keyBefore = material.customProgramCacheKey;
   const uniform = { value: core01 };
+  const times = (text: string, piece: string): number => text.split(piece).length - 1;
   material.onBeforeCompile = (shader, renderer) => {
     before.call(material, shader, renderer);
+    // No whole shader of a standard surface: nothing reads the surface's own glow and no light is counted in it.
+    if (times(shader.fragmentShader, GLOW_CORE_AT[1]) === 0 && times(shader.fragmentShader, GLOW_CORE_BEFORE) === 0) return;
     for (const at of GLOW_CORE_AT) {
-      if (shader.fragmentShader.split(at).length !== 2) throw new Error(`The pale middle of a glow (glowCore01 of the look file) finds the line "${at}" ${shader.fragmentShader.split(at).length - 1} times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.`);
+      if (times(shader.fragmentShader, at) !== 1) throw new Error(`The pale middle of a glow (glowCore01 of the look file) finds the line "${at}" ${times(shader.fragmentShader, at)} times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.`);
     }
     shader.uniforms.uSfGlowCore = uniform;
     shader.fragmentShader = shader.fragmentShader.replace(GLOW_CORE_AT[0], () => `${GLOW_CORE_AT[0]}${GLOW_CORE_PARS}`).replace(GLOW_CORE_AT[1], () => `${GLOW_CORE_AT[1]}${GLOW_CORE}`);
   };
-  material.customProgramCacheKey = () => `${keyBefore.call(material)}${glowCoreLines.key}`;
+  // The program's key is left as it is; the define tells the program with the two lines from the one without.
+  material.defines = { ...(material.defines ?? {}), [GLOW_CORE_DEFINE]: '' };
 }
 
 /**

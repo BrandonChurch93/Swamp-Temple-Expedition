@@ -196,6 +196,7 @@ tests/creatures/spider-skin.test.ts
 tests/creatures/spider-table.test.ts
 tests/creatures/spider-wait.test.ts
 tests/hands/all-drawn.test.ts
+tests/hands/flame-row.test.mjs
 tests/hands/lines.test.mjs
 tests/hands/once-more.test.mjs
 tests/hands/sheets.test.mjs
@@ -291,6 +292,7 @@ tests/world/coat-mirror.test.ts
 tests/world/exposure-blend.test.ts
 tests/world/flood.test.ts
 tests/world/flooded-heads.test.ts
+tests/world/flooded-rings.test.ts
 tests/world/flooded-walls.test.ts
 tests/world/flying-water.test.ts
 tests/world/glow-core.test.ts
