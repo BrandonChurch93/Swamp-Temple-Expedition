@@ -1,0 +1,11 @@
+PROBE (masks are separate images; nothing is drawn on a picture)
+S12, inside the pool as traced (26 points): 113284 pixels; mean r 125.9 g 101.2 b 55.0 of 255; light mean 103.1, tenth part 45.6, middle 94.5, ninetieth part 180.2; share brighter than 128: 27.8 percent
+unit points 26 [-1.0, -0.242]
+the rim of the build cast by the layout's camera of S12: x 827..2215, y 1420..1524 (the frame ends at y 1530)
+after-still (4dc4fd491), inside the rim through its 26 points: 101013 pixels inside the frame; mean r 54.1 g 51.3 b 36.1 of 255; light mean 50.8, tenth part 19.9, middle 46.6, ninetieth part 96.0; share brighter than 128: 2.4 percent
+before-still (main 13767c9c2), the same pixels: 101013 pixels inside the frame; mean r 54.0 g 51.2 b 36.1 of 255; light mean 50.8, tenth part 19.9, middle 46.5, ninetieth part 96.0; share brighter than 128: 2.4 percent
+before-still, inside the rectangle: 146201 pixels inside the frame; mean r 50.4 g 47.9 b 33.7 of 255; light mean 47.4, tenth part 18.9, middle 44.1, ninetieth part 83.8; share brighter than 128: 1.7 percent
+sight meets the sheet at z -44.2: 4.41 m off, 1.22 m under the eye, 15.4 degrees over the water; mirror by 0.04+(0.96)(1-sin)^7.5: 0.135
+sight meets the sheet at z -43.9: 4.11 m off, 1.22 m under the eye, 16.4 degrees over the water; mirror by 0.04+(0.96)(1-sin)^7.5: 0.119
+sight meets the sheet at z -43.6: 3.82 m off, 1.22 m under the eye, 17.7 degrees over the water; mirror by 0.04+(0.96)(1-sin)^7.5: 0.104
+PROBE END

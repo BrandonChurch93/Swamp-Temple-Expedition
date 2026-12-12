@@ -147,3 +147,18 @@ Largest first. The largest are not mine to mend; I began with the largest that i
 - The row of the puddle lists `src/core/draw.ts` and `src/scenes/heart/draw.ts` as its files, not `src/scenes/heart/puddle.ts`. The rows are untouched; if the row should name the new file, that is a word of the lead's.
 - `tests/scenes/hero-heart-water.test.ts` line 75 holds that each row "reads built"; the notes say rows stay stand-in. Not touched.
 - Needs in others' places, one line each: section 7.
+
+## 11. Added 9:45 PM MT on the deputy's n4295: numbers for look (the pool does not read as water)
+
+The deputy's word (n4295): the rim waits on its branch, pair kept, and lands together with the first change that makes the pool read as water at phone size; "send look your numbers and ask its yes".
+
+MEASURED, `probes/probe-through-144745c35.txt` (look's own `poolThrough` from `src/world/pool.ts`, run by `probes/zz-through-probe.test.ts` on 144745c35):
+- poolHue(deepColour) 1.000, 0.824, 0.529; roomSeeIntoM 0.9; roomSightOverM 1.8.
+- What comes through to an eye straight over it, red, green, blue: at 0.02 m 0.989, 0.985, 0.975; at 0.04 m 0.978, 0.970, 0.951; at 0.07 m 0.962, 0.947, 0.915; at 0.15 m 0.920, 0.891, 0.828; at 0.3 m 0.846, 0.793, 0.685; at 0.6 m 0.717, 0.630, 0.469.
+- The sheet's depth is 0.02 m and the paving's tops lie 4 to 7 cm under its top (section 5): so 92 to 99 percent of the paving comes through. Which depth the shader takes for this sheet (the sheet's own, or the way down to the stone) I have not read: UNKNOWN; in both it is nearly clear.
+
+MEASURED, `probes/probe-tone-4dc4fd491.txt` (masks are separate images; nothing is drawn on a picture):
+- S12 inside the pool as traced: mean red 125.9, green 101.2, blue 55.0 of 255; light mean 103.1 (tenth part 45.6, middle 94.5, ninetieth part 180.2); 27.8 percent brighter than 128.
+- The after-still inside the rim: mean 54.1, 51.3, 36.1; light mean 50.8 (19.9, 46.6, 96.0); 2.4 percent brighter than 128. The before-still on the same pixels: 54.0, 51.2, 36.1; 50.8.
+- The build's rim casts to x 827..2215, y 1420..1524 of a frame that ends at y 1530; S12's pool lies at x 885..2070, y 1332..1470. So the build's pool is a band at the very foot of the frame. The place is the layout's.
+- The eye of S12 stands 1.22 m over the sheet and 3.8 to 4.4 m off: its sight meets the water at 15 to 18 degrees. With fresnelFloor01 0.04 and fresnelPower 7.5 in the form 0.04 + 0.96 (1 - sin)^7.5 the mirror's share would be 0.10 to 0.14. That form is my arithmetic; the shader's own I have not read.
