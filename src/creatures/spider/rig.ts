@@ -163,6 +163,10 @@ export interface SpiderNumbers {
   rearPitchDeg: number;
   rearLiftM: number;
   rearFeet: Vec3[];
+  /** How far the abdomen hangs turned on its joint while the body stands reared, in degrees, in the sense of `pitchDeg`: more than nothing hangs it down under the body's own line, as far as the floor lets its far end go. */
+  rearAbdomenDeg: number;
+  /** Where each foot's place under the body is while the spider rears, as `homes`: the feet of the hind pairs stand spread out, each at its own angle; a raised pair's place is its own. */
+  rearHomes: Vec3[];
   strikeTicks: number;
   strikeOutTicks: number;
   strikeHoldTicks: number;
@@ -279,6 +283,14 @@ export function spiderNumbers(world: World): SpiderNumbers {
     return out;
   };
   const homes = around(spanM / 2, -standM);
+  // While it rears the hind pairs stand spread out: each foot at its own angle, as far from the body's middle as the config says for its pair.
+  const rearStand = numbersOf(b, SPIDER, 'rearStandRadiusM', PAIRS - RAISED_PAIRS);
+  const rearHomes = homes.map((home, leg): Vec3 => {
+    const pair = leg % PAIRS;
+    if (pair < RAISED_PAIRS) return home;
+    const k = rearStand[pair - RAISED_PAIRS] / (spanM / 2);
+    return [home[0] * k, home[1], home[2] * k];
+  });
   const curlIn = n('fallCurlIn01');
   const strikes = beatOf(world, SPIDER, SPIDER_DOES.strikes);
   const flinches = beatOf(world, SPIDER, SPIDER_DOES.flinches);
@@ -332,6 +344,8 @@ export function spiderNumbers(world: World): SpiderNumbers {
     rearPitchDeg: n('rearPitchDegrees'),
     rearLiftM: n('rearLiftM'),
     rearFeet: pointsOf(b, SPIDER, 'rearFeetM', RAISED_PAIRS),
+    rearAbdomenDeg: n('rearAbdomenDegrees'),
+    rearHomes,
     strikeTicks: ticks('strikeSeconds'),
     strikeOutTicks: ticks('strikeOutSeconds'),
     strikeHoldTicks: ticks('strikeHoldSeconds'),
@@ -476,7 +490,7 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
     case 'come':
       return blend(slot.from, noCarry(n), t, n.rearRiseTicks, n);
     case 'rear':
-      return blend(slot.from, frontHeld(n, n.rearFeet, { aheadM: 0, asideM: 0, upM: n.rearLiftM + n.standLowerM, pitchDeg: n.rearPitchDeg, rollDeg: 0, abdomenDeg: 0, life01: 1, fangDeg: n.fangBareDeg }), t, n.rearRiseTicks, n, true);
+      return blend(slot.from, frontHeld(n, n.rearFeet, { aheadM: 0, asideM: 0, upM: n.rearLiftM + n.standLowerM, pitchDeg: n.rearPitchDeg, rollDeg: 0, abdomenDeg: n.rearAbdomenDeg, life01: 1, fangDeg: n.fangBareDeg }), t, n.rearRiseTicks, n, true);
     case 'strike': {
       const far = frontHeld(n, n.strikeFeet, { aheadM: n.strikeLungeM, asideM: 0, upM: n.standLowerM - n.standOffLowerM, pitchDeg: n.strikePitchDeg, rollDeg: 0, abdomenDeg: 0, life01: 0, fangDeg: n.fangBareDeg });
       const held = n.strikeOutTicks + n.strikeHoldTicks;
@@ -587,9 +601,9 @@ export function floorUnder(world: World, n: SpiderNumbers, x: number, z: number)
   return floorAt(world.ground, x, z) ?? n.floorY;
 }
 
-/** Where a foot's place under the body is, on the floor, for a body that stands at `p` with a heading. */
-export function homeOf(world: World, n: SpiderNumbers, body: { p: Vec3; yawDeg: number }, leg: number): Vec3 {
-  const h = turned(bodyTurn(body.yawDeg, 0, 0), n.homes[leg]);
+/** Where a foot's place under the body is, on the floor, for a body that stands at `p` with a heading; `reared` gives the place it has while the spider rears, where the hind pairs stand spread out. */
+export function homeOf(world: World, n: SpiderNumbers, body: { p: Vec3; yawDeg: number }, leg: number, reared = false): Vec3 {
+  const h = turned(bodyTurn(body.yawDeg, 0, 0), (reared ? n.rearHomes : n.homes)[leg]);
   const x = body.p[0] + h[0];
   const z = body.p[2] + h[2];
   return [x, floorUnder(world, n, x, z), z];

@@ -85,13 +85,18 @@ function inWebs(world: World, tick: number, dropAt: number): SpiderSlot {
   return { ...standing(world, 'webs', tick, { p: n.landed, yawDeg: n.upHallDeg }, 0), dropAt };
 }
 
-/** The feet one tick on: a step that has run its length is planted; in a gait, a foot that lies too far from its place steps; in a hold, one plants again. */
+/**
+ * The feet one tick on: a step that has run its length is planted; in a gait, a foot that lies too far from its place steps; in a hold, one plants again.
+ * As it rears the feet step too, by the gait's own rule, to the places they have while it stands reared (./rig.ts, `rearHomes`): the hind pairs step out,
+ * one set and then the other, while the body rises; in the gait that follows they step back under the body.
+ */
 function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot['body'], tick: number, world: World, n: SpiderNumbers, gait: boolean): Foot[] {
   const feet: Foot[] = slot.feet.map((f) => (f.began >= 0 && tick - f.began >= n.stepTicks ? { p: f.to, from: f.to, to: f.to, began: -1 } : f));
-  if (gait) gaitSteps(feet, body, before, tick, world, n);
+  const reared = slot.action === 'rear';
+  if (gait || reared) gaitSteps(feet, body, before, tick, world, n, reared);
   // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body.
   const again = plantsAgain(slot, feet, tick, n);
-  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again), began: tick };
+  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again, reared), began: tick };
   return stumbleFeet(slot, feet, tick, world, n);
 }
 
@@ -102,12 +107,12 @@ function stumbleFeet(slot: SpiderSlot, feet: Foot[], tick: number, world: World,
 }
 
 /** The steps of a gait at a tick: a foot that lies too far from its place steps, in the order of the gait. */
-function gaitSteps(feet: Foot[], body: SpiderSlot['body'], before: SpiderSlot['body'], tick: number, world: World, n: SpiderNumbers): void {
+function gaitSteps(feet: Foot[], body: SpiderSlot['body'], before: SpiderSlot['body'], tick: number, world: World, n: SpiderNumbers, reared = false): void {
   // The two sets of four that step in turn: a leg and its neighbours never leave the floor together.
   const set = (leg: number): number => ((leg % PAIRS) + (leg < PAIRS ? 0 : 1)) % SIDES;
   const moved: Vec3 = sub(body.p, before.p);
   const lead = Math.hypot(moved[0], moved[2]) > 0 ? n.stepTriggerM * n.stepLead01 / Math.hypot(moved[0], moved[2]) : 0;
-  const place = (leg: number): Vec3 => homeOf(world, n, body, leg);
+  const place = (leg: number): Vec3 => homeOf(world, n, body, leg, reared);
   const hipOf = (leg: number): Vec3 => add(body.p, turned(bodyTurn(body.yawDeg, 0, 0), n.hips[leg]));
   const order = feet.map((_, leg) => leg).filter((leg) => feet[leg].began < 0).map((leg) => ({ leg, off: distFlat(feet[leg].p, place(leg)) })).sort((a, b) => b.off - a.off || a.leg - b.leg);
   for (const { leg, off } of order) {
