@@ -1,6 +1,6 @@
 # n4259: the blade, the hands and the lantern in walk's film still, by code
 
-Read on main `592a510f8156e0c1dd905d5cf06fef96f83c7a19` (tree `e48484f7f877d02970a3d11c00389f6947318a31`), Dec 11, 2026, 7:50 to 8:15 PM MT. Every figure below is MEASURED by code from the files named (the sheets' pixels read as numbers, no picture opened by eye); every mend is a number to try, NOT measured: nothing was built and nothing drawn for this answer.
+Read on main `592a510f8156e0c1dd905d5cf06fef96f83c7a19` (tree `e48484f7f877d02970a3d11c00389f6947318a31`), Dec 11, 2026, 7:50 to 7:55 PM MT (the clock). Every figure below is MEASURED by code from the files named (the sheets' pixels read as numbers, no picture opened by eye); every mend is a number to try, NOT measured: nothing was built and nothing drawn for this answer.
 
 Two lines of n4259 that read against each other: "Still stopped: ... any film render" and "One film still is owed ... hands.test on main, drawn on your machine". Taken as: one still picture at the film tier is asked (`npm run still`), the film itself (`npm run film`) stays stopped.
 
