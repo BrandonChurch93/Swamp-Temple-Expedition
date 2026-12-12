@@ -1,4 +1,4 @@
-# n4375 point 2: the record that names the head of the band's "before" site (read 12:17 AM MT, Dec 12)
+# n4375 point 2: the record that names the head of the band's "before" site (read 12:15 AM MT, Dec 12, by the clock; a first writing said 12:17, a guess, mended at 12:15 AM MT)
 
 Nothing here is written after the fact but this page; the record itself was pushed at the time.
 
