@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch175 is on `main`; batch176 is not cut.
+- Open step: batches: batch189 is on `main`; batch190 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3319,6 +3319,20 @@ none
 - Dec 12, 2026, 4:20 AM MT: Landed, by addendum 019: batch 173, agent/hands-tube 5e23ab77d merged into main: tubes' rust flakes; unreviewed.
 - Dec 12, 2026, 4:20 AM MT: Landed, by addendum 019: batch 174, agent/hands-hood 1a8283747 merged into main: hood's pale tin; unreviewed.
 - Dec 12, 2026, 4:37 AM MT: Landed, by addendum 019: batch 175, agent/walk-coarse-pin 41edcbfda merged into main: person-coarse.test.ts pin 41,152 to 41,158 and three sums, ASK 74; main stood red at line 99 from batch 167 until this landing.
+- Dec 12, 2026, 5:05 AM MT: Landed, by addendum 019: batch 176, agent/look-glow-core-set 5299cdb7a merged into main: glow's pale middle keeps the surface's key, a define tells programs apart, ASK 73; the lantern's flame sets it; unreviewed.
+- Dec 12, 2026, 5:06 AM MT: Landed, by addendum 019: batch 177, agent/look-flooded-heads-darker 5861ea713 merged into main: flooded room's heads darker, grey with runs; unreviewed.
+- Dec 12, 2026, 5:07 AM MT: Landed, by addendum 019: batch 178, agent/look-flooded-rings 614a3bc97 merged into main: flooded room's rings pale grey; unreviewed.
+- Dec 12, 2026, 5:07 AM MT: Landed, by addendum 019: batch 179, agent/creatures-spider-slim e447d7cd1 merged into main: spider's legs a little slimmer; unreviewed.
+- Dec 12, 2026, 6:27 AM MT: Landed, by addendum 019: batch 180, agent/scenes-near-landing-hang 5ea65d3ca merged into main: the landing's trunks carry short moss; unreviewed.
+- Dec 12, 2026, 6:27 AM MT: Landed, by addendum 019: batch 181, agent/hands-knuckle da9bec7f2 merged into main: the hands' knuckle creases told; unreviewed.
+- Dec 12, 2026, 6:28 AM MT: Landed, by addendum 019: batch 182, agent/hands-lid 54539af8c merged into main: the lantern's lid dark and mottled; unreviewed.
+- Dec 12, 2026, 6:29 AM MT: Landed, by addendum 019: batch 183, agent/hands-flakes 03cc0b92a merged into main: the lantern's rust in small flakes; unreviewed.
+- Dec 12, 2026, 7:09 AM MT: Landed, by addendum 019: batch 184, agent/tools-kept-take-175 762b56eea merged into main: kept take 41,158, by its tool; batch 167's six ticks, the spider's rear numbers.
+- Dec 12, 2026, 7:22 AM MT: Landed, by addendum 019: batch 185, agent/look-escape-mirror 66278f11b merged into main: the escape's risen water mirrors the room's mist: the black oval gone; unreviewed.
+- Dec 12, 2026, 7:22 AM MT: Landed, by addendum 019: batch 186, agent/tools-seq-second 7fa8ff38b merged into main: seq reads the free disk each second under its floor.
+- Dec 12, 2026, 7:57 AM MT: Landed, by addendum 019: batch 187, agent/scenes-near-wisps f7766083e merged into main: the crossing's hung moss narrows to points; unreviewed.
+- Dec 12, 2026, 7:58 AM MT: Landed, by addendum 019: batch 188, agent/hands-ring 0f7ac82d2 merged into main: the lantern's lid: grain and wire ring; unreviewed.
+- Dec 12, 2026, 7:58 AM MT: Landed, by addendum 019: batch 189, agent/scenes-far-heart-walls c09510374 merged into main: the heart's seven wall rows baked anew; unreviewed.
 
 ## From planning (Dec 1, 2026)
 

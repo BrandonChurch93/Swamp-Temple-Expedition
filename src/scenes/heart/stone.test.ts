@@ -256,3 +256,100 @@ describe('the made stone of the heart', () => {
     }
   });
 });
+
+// The wall's rings are worn and half lost (the deputy's notes n4284, point 3, of Dec 11, 2026: the walls read as
+// "hard grey blocks with dark drawn rings"; "S12 has a worn, mossed, lower wall with carved spirals half lost"; and
+// n4355, point 3: one named fault against S12; the wall's: its rings are cut whole and deep on every run). Held here
+// by code, with no picture, on the full set's files of the seven runs behind the tree: the points of a run's face
+// toward the chamber's middle that lie in the relief's field (RINGS rings of PITCH_M about the face's middle,
+// OVER_FLOOR_M over the floor, the recipe's figures) are sorted into cells, each ring in each of PARTS parts of the
+// turn. In a cell the ring's cut is read by its own shape: the depth of its points behind the solid's face is laid
+// beside the ring's wave (a cosine of the distance from the middle, one turn to a ring), and the cut is twice the
+// wave's share in that depth (least squares, with a height of its own for the cell, so that a stone standing a little
+// proud or back is not counted as a ring). Over the seven runs: no cell is cut deeper than DEEP_M; the mean cut is
+// at most LOST_01 of the deepest (half of the carving is gone); and in every run rings can still be found (a cut of
+// FELT_M or more) in at least KEPT_01 of the cells. Read: the layout, the table, the files. Not read: the smaller
+// set, the masks, the look, the light; whether the rings read as worn is seen in a still, not here.
+describe('the wall\'s rings are worn and half lost, as its made files have them', () => {
+  const DEEP_M = 0.065;
+  const LOST_01 = 0.5;
+  const KEPT_01 = 0.3;
+  const FELT_M = 0.01;
+  const RINGS = 7;
+  const PITCH_M = 0.14;
+  const OVER_FLOOR_M = 1.75;
+  const PARTS = 16;
+  const SKIN_M = [-0.03, 0.12];
+  const CELL_POINTS = 12;
+  const CELLS = 80;
+  const RUNS = [5, 6, 7, 8, 9, 10, 11].map((k) => `Chamber wall, run ${k}`);
+  interface Spot { rho: number; part: number; depth: number }
+  const layoutOf = json<{ areas: { unit?: string; floor_y?: number }[] }>('world', 'layout.json');
+  const floor = layoutOf.areas.find((a) => a.unit === UNIT)!.floor_y!;
+  const walls = solids.filter((solid) => solid.name.startsWith('Chamber wall, run '));
+  const middle = [0, 2].map((axis) => walls.reduce((sum, solid) => sum + solid.centre[axis], 0) / walls.length);
+  /** The points of a run's field: how far each lies from the relief's middle, in which part of the turn, and how deep behind the solid's face toward the chamber's middle. */
+  const fieldOf = (name: string, points: number[][]): Spot[] => {
+    const run = solids.find((solid) => solid.name === name)!;
+    const t = -((run.turn_y_deg ?? 0) * Math.PI) / 180;
+    const back = (x: number, z: number): number[] => [x * Math.cos(t) + z * Math.sin(t), -x * Math.sin(t) + z * Math.cos(t)];
+    const inward = Math.sign(back(middle[0] - run.centre[0], middle[1] - run.centre[2])[1]);
+    const spots: Spot[] = [];
+    for (const p of points) {
+      const [along, thick] = back(p[0] - run.centre[0], p[2] - run.centre[2]);
+      const up = p[1] - (floor + OVER_FLOOR_M);
+      const rho = Math.hypot(along, up);
+      const depth = run.size![2] / 2 - thick * inward;
+      if (rho >= RINGS * PITCH_M || depth < SKIN_M[0] || depth > SKIN_M[1]) continue;
+      spots.push({ rho, part: Math.min(PARTS - 1, Math.floor(((Math.atan2(up, along) + Math.PI) / (2 * Math.PI)) * PARTS)), depth });
+    }
+    return spots;
+  };
+  /** The cut of each cell of a field that holds CELL_POINTS points or more. */
+  const cutsOf = (spots: Spot[]): number[] => {
+    const cells = new Map<number, Spot[]>();
+    for (const spot of spots) {
+      const key = spot.part * RINGS + Math.min(RINGS - 1, Math.floor(spot.rho / PITCH_M));
+      cells.set(key, [...(cells.get(key) ?? []), spot]);
+    }
+    return [...cells.values()].filter((cell) => cell.length >= CELL_POINTS).map((cell) => {
+      const wave = cell.map((spot) => Math.cos((2 * Math.PI * spot.rho) / PITCH_M));
+      const meanWave = wave.reduce((sum, x) => sum + x, 0) / cell.length;
+      const meanDepth = cell.reduce((sum, spot) => sum + spot.depth, 0) / cell.length;
+      let both = 0;
+      let ww = 0;
+      cell.forEach((spot, i) => {
+        both += (wave[i] - meanWave) * (spot.depth - meanDepth);
+        ww += (wave[i] - meanWave) ** 2;
+      });
+      return (-2 * both) / Math.max(1e-12, ww);
+    });
+  };
+  const read = (fields: Spot[][]): { deepest: number; mean: number; keptLeast: number; cellsLeast: number } => {
+    const cuts = fields.map(cutsOf);
+    const all = cuts.flat();
+    return {
+      deepest: Math.max(...all),
+      mean: all.reduce((sum, x) => sum + x, 0) / all.length,
+      keptLeast: Math.min(...cuts.map((run) => run.filter((cut) => cut >= FELT_M).length / run.length)),
+      cellsLeast: Math.min(...cuts.map((run) => run.length)),
+    };
+  };
+
+  it('cuts no ring deeper than a worn one, keeps at most half of the carving over the seven runs, and leaves rings to be found on every run; rings cut whole and a face with none are caught', () => {
+    const fields = RUNS.map((name) => {
+      const row = bake.parts.find((made) => made.part === partOf(UNIT, name))!;
+      return fieldOf(name, allPoints(readGlb(resolve(ROOT, dirname(stone.models), row.file))));
+    });
+    const got = read(fields);
+    expect(got.cellsLeast).toBeGreaterThanOrEqual(CELLS);
+    expect(got.deepest).toBeLessThanOrEqual(DEEP_M);
+    expect(got.mean / got.deepest).toBeLessThanOrEqual(LOST_01);
+    expect(got.keptLeast).toBeGreaterThanOrEqual(KEPT_01);
+    const whole = read(fields.map((field) => field.map((spot) => ({ ...spot, depth: (got.deepest / 2) * (1 - Math.cos((2 * Math.PI * spot.rho) / PITCH_M)) }))));
+    expect(whole.mean / whole.deepest).toBeGreaterThan(LOST_01);
+    expect(whole.keptLeast).toBeGreaterThan(0.99);
+    const none = read(fields.map((field) => field.map((spot) => ({ ...spot, depth: 0.001 * (spot.part % 2) }))));
+    expect(none.keptLeast).toBeLessThan(KEPT_01);
+  });
+});

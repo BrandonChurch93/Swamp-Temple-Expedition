@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { builtWaterOf, standInsOf } from '../../core/draw.ts';
 import { makeState } from '../../walk/state.ts';
 import { builtSheetsOf, drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
-import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+import { type Glb, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { areaOf, buildOf, grown, partOf, stairsOf, thingOf, within, type UnitBuild } from '../area.ts';
 import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { ownParts, stairPart, stillStandIns } from '../standins.ts';
@@ -249,5 +249,66 @@ describe('the landing\'s first built pass', () => {
       }
       expect(inwardShare(turned), `${post.file}: the copy with a side turned about`).toBeGreaterThan(0.1);
     }
+  });
+
+  it('hangs moss lower than the top fifth of the frame of the landing\'s picture, and a copy whose moss hangs from the frame\'s top alone is found', () => {
+    // The deputy's notes n4375 (Dec 12, 2026, 12:12 AM MT) and n4396 (1:11 AM MT), point 4: "the landing's hang". Named in REPORT-near.md (take 146): "ours hangs
+    // from the limbs at the frame's top alone", where S01's moss is "draped along side limbs at many heights and down the flank of the great left trunk". The figure:
+    // a tress is a piece of triangles of the surface hanging-moss joined by a shared point; its top is its highest point, its foot its lowest; through the layout's
+    // camera of the picture the view landing.test is judged beside, of the tresses whose foot lies in the frame at least HUNG_LOWER hang from a top lower than the
+    // top fifth of the frame, and the feet's 99th of a hundred lies FEET_REACH of the frame's height down or lower.
+    // MEASURED on the files as they lay on main 7913246f1: 0 of 1,531 hung lower, the 99th at 0.277; with take 175 of the bake (hang_moss.py, a row with flank):
+    // 102 of 1,980 and 0.318; with take 177 (the bunches at the trunks' edges, flank.facingMost): 138 of 2,049 and 0.328. The config holds no key for it.
+    const HUNG_LOWER = 60; const FEET_REACH = 0.3;
+    const cfg = json<{ world: { layout: { path: string } }; views: Record<string, { unit: string; beside: string }>; keys: Record<string, { now: string }> }>('config/showcase.json');
+    const lay = json<{ areas: { cameras: { picture: string; picture_size: number[]; p: number[]; look_at: number[]; vfov_deg: number }[] }[] }>(cfg.world.layout.path);
+    const view = cfg.views[`${UNIT}.test`]; expect(view.unit).toBe(UNIT);
+    const cam = lay.areas.flatMap((a) => a.cameras).filter((c) => c.picture === cfg.keys[view.beside].now)[0];
+    const sub = (a: number[], b: number[]): number[] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const unit = (a: number[]): number[] => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+    const cross = (a: number[], b: number[]): number[] => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const ahead = unit(sub(cam.look_at, cam.p)); const right = unit(cross(ahead, [0, 1, 0])); const up = cross(right, ahead);
+    const [wide, high] = cam.picture_size; const k = high / 2 / Math.tan((cam.vfov_deg * Math.PI) / 360);
+    /** Where the camera sees a point: across and down in parts of the frame, or nothing behind it. */
+    const seenAt = (p: number[]): { x: number; y: number } | undefined => { const d = sub(p, cam.p); const depth = dot(d, ahead); return depth > 0.5 ? { x: (wide / 2 + (dot(d, right) / depth) * k) / wide, y: (high / 2 - (dot(d, up) / depth) * k) / high } : undefined; };
+    /** The tresses of a file: of each piece of the surface hanging-moss its highest and its lowest point. */
+    const tressesOf = (glb: Glb): { top: number[]; foot: number[] }[] => {
+      const out: { top: number[]; foot: number[] }[] = [];
+      for (const node of glb.json.nodes ?? []) expect((node.translation ?? []).every((v) => Math.abs(v) < 1e-9) && node.scale === undefined && (node.rotation === undefined || Math.abs(Math.abs(node.rotation[3]) - 1) < 1e-6)).toBe(true);
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        if (glb.json.materials?.[prim.material ?? -1]?.name !== 'hanging-moss' || prim.indices === undefined) continue;
+        const pa = glb.json.accessors[prim.attributes.POSITION]; const pv = glb.json.bufferViews[pa.bufferView]; const p0 = (pv.byteOffset ?? 0) + (pa.byteOffset ?? 0); const stride = pv.byteStride || 12;
+        const ia = glb.json.accessors[prim.indices]; const i0 = (glb.json.bufferViews[ia.bufferView].byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (n: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + 4 * n) : ia.componentType === 5123 ? glb.bin.readUInt16LE(i0 + 2 * n) : glb.bin.readUInt8(i0 + n));
+        const parent = Int32Array.from({ length: pa.count }, (_, i) => i);
+        const find = (x: number): number => { let at = x; while (parent[at] !== at) { parent[at] = parent[parent[at]]; at = parent[at]; } return at; };
+        for (let t = 0; t < ia.count; t += 3) { const a = find(index(t)); parent[find(index(t + 1))] = a; parent[find(index(t + 2))] = a; }
+        const pieces = new Map<number, { top: number[]; foot: number[] }>();
+        for (let i = 0; i < pa.count; i += 1) {
+          const p = [glb.bin.readFloatLE(p0 + i * stride), glb.bin.readFloatLE(p0 + i * stride + 4), glb.bin.readFloatLE(p0 + i * stride + 8)];
+          const root = find(i); const piece = pieces.get(root);
+          if (piece === undefined) pieces.set(root, { top: p, foot: p }); else { if (p[1] > piece.top[1]) piece.top = p; if (p[1] < piece.foot[1]) piece.foot = p; }
+        }
+        out.push(...pieces.values());
+      }
+      return out;
+    };
+    /** Of the tresses whose foot lies in the frame: how many, how many hang from lower than the top fifth, and how far down the frame the 99th foot of a hundred lies. */
+    const hang = (tresses: { top: number[]; foot: number[] }[]): { feet: number; lower: number; reach: number } => {
+      const feet: number[] = []; let lower = 0;
+      for (const tress of tresses) {
+        const foot = seenAt(tress.foot); if (foot === undefined || foot.x < 0 || foot.x >= 1 || foot.y < 0 || foot.y >= 1) continue;
+        feet.push(foot.y); const top = seenAt(tress.top); if (top !== undefined && top.y >= 0.2) lower += 1;
+      }
+      feet.sort((a, b) => a - b); const f = (feet.length - 1) * 0.99; const lo = Math.floor(f);
+      return { feet: feet.length, lower, reach: feet.length ? feet[lo] + (feet[Math.min(lo + 1, feet.length - 1)] - feet[lo]) * (f - lo) : 0 };
+    };
+    const tresses = table.parts.filter((row) => row.materials.includes('hanging-moss')).flatMap((row) => tressesOf(readGlb(resolve(ROOT, modelsFolder(tablePath), row.file))));
+    expect(tresses.length).toBeGreaterThan(1000);
+    const now = hang(tresses);
+    expect(now.feet).toBeGreaterThan(1000); expect(now.lower).toBeGreaterThanOrEqual(HUNG_LOWER); expect(now.reach).toBeGreaterThanOrEqual(FEET_REACH);
+    // The broken copy: the same files without the tresses that hang from lower than the top fifth, so that the moss hangs from the frame's top alone.
+    const topAlone = hang(tresses.filter((tress) => { const top = seenAt(tress.top); return top === undefined || top.y < 0.2; }));
+    expect(topAlone.lower).toBeLessThan(HUNG_LOWER); expect(topAlone.reach).toBeLessThan(FEET_REACH);
   });
 });
