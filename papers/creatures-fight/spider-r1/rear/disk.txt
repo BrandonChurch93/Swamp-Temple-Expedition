@@ -1,0 +1,6 @@
+1:04:36 AM Dec 12 | trial b of the rear pose: npm run build (the built site on memory, replaced in place) and a rough still 1360 wide to out/work/creatures/sp1/trial (2 MB) | writes 3 MB work, 5 MB memory | free before: work 775 MB, memory 2582 MB | start: yes
+1:08:16 AM Dec 12 | trial still rear-c: build (dist replaced in place on the memory disk) + rough 1360 still | writes 3 MB work, 20 MB memory | free before: work 774 MB, memory 2581 MB | start: yes
+1:18:18 AM Dec 12 | trial of the lists on 7414fae1e: quick list whole + spider's 3 slow files (logs only) | writes 3 MB work, 30 MB memory | free before: work 771 MB, memory 2581 MB | start: yes
+1:30:23 AM Dec 12 | trial of the lists on the rear take's head: quick list whole + spider's 3 slow files (logs only) | writes 3 MB work, 30 MB memory | free before: work 771 MB, memory 2581 MB | start: yes
+1:40:16 AM Dec 12 | trial of the lists on b9a678ce6 (the rear take with main 7913246f1 merged): quick list whole + spider's 3 slow files (logs only) | writes 3 MB work, 30 MB memory | free before: work 768 MB, memory 2581 MB | start: yes
+1:49:17 AM Dec 12 | rear pair: two builds (dist replaced in place on the memory disk) + two rough 1360 stills of spider.test, before from main 7913246f1 and after from b9a678ce6 | writes 6 MB work, 30 MB memory | free before: work 768 MB, memory 2581 MB | start: yes
