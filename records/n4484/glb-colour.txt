@@ -1,0 +1,7 @@
+nodes the same: True | materials the same: False | the rest of the header the same: True
+lantern-flame/lantern-flame: points 142 -> 142, triangles 192 -> 192; every number the same
+lantern/lantern-glass: points 2488 -> 2488, triangles 3200 -> 3200; every number the same
+lantern/lantern-tin: points 47424 -> 47424, triangles 57260 -> 57260; every number the same
+lantern/rusted-tin: points 1837 -> 1837, triangles 1644 -> 1644; every number the same
+lantern/tool-brass: points 1659 -> 1659, triangles 1356 -> 1356; every number the same
+lantern/tool-copper: points 1665 -> 1665, triangles 976 -> 976; every number the same

@@ -1,0 +1,10 @@
+before-on-main the dome (325, 292, 400, 304): mean [45.8, 50.1, 49.1] | green less red +4.3 | red less blue -3.2 | mean light 49.1 | light 10th 38 90th 57
+before-on-main the lid with its rim (320, 295, 405, 310): mean [50.0, 49.4, 46.5] | green less red -0.7 | red less blue +3.6 | mean light 49.3 | light 10th 38 90th 61
+before-on-main the hood (305, 340, 400, 370): mean [78.5, 75.5, 76.8] | green less red -3.1 | red less blue +1.7 | mean light 76.2 | light 10th 48 90th 99
+step1-c194 the dome (325, 292, 400, 304): mean [48.4, 50.1, 47.4] | green less red +1.7 | red less blue +1.0 | mean light 49.5 | light 10th 39 90th 58
+step1-c194 the lid with its rim (320, 295, 405, 310): mean [52.7, 49.3, 44.8] | green less red -3.4 | red less blue +7.9 | mean light 49.7 | light 10th 38 90th 62
+step1-c194 the hood (305, 340, 400, 370): mean [78.5, 75.5, 76.8] | green less red -3.1 | red less blue +1.7 | mean light 76.2 | light 10th 48 90th 99
+step2-c195 the dome (325, 292, 400, 304): mean [50.5, 49.8, 49.0] | green less red -0.8 | red less blue +1.5 | mean light 49.9 | light 10th 39 90th 58
+step2-c195 the lid with its rim (320, 295, 405, 310): mean [55.0, 49.0, 46.4] | green less red -6.0 | red less blue +8.6 | mean light 50.1 | light 10th 38 90th 62
+step2-c195 the hood (305, 340, 400, 370): mean [78.5, 75.5, 76.8] | green less red -3.1 | red less blue +1.7 | mean light 76.2 | light 10th 48 90th 99
+T-B the lid (1230, 95, 1490, 140): mean [59.1, 57.9, 60.9] | green less red -1.1 | red less blue -1.8 | mean light 58.4 | light 10th 8 90th 128
