@@ -90,10 +90,11 @@
      "take83Note": "Hand take 83 (the deputy's note n4445 of Dec 12, 2026, point 3; written 3:40 AM MT, Dec 12, 2026): on the still at the phone's size the fingers' backs read smooth, the creases at the knuckles hardly at all. One mend in the sheet alone: this share 0.5 to 1.0, so that a crease takes the whole of its tint. The form and the skin's own colour stay.",
      "deep": 0.8,
      "share": 1.0,
+     "take84Note": "Hand take 84 (the same note n4445, point 3; written 3:47 AM MT, Dec 12, 2026): take 83 was drawn and did not read: the still at the phone's size changed by 12 of 255 at the most, the fine step of the fingers' backs stayed 2.1. The mark's tint [0.62, 0.48, 0.44] to [0.38, 0.27, 0.24]: a crease holds shade. The skin's own colour is not this number and stays.",
      "tint": [
-      0.62,
-      0.48,
-      0.44
+      0.38,
+      0.27,
+      0.24
      ]
     },
     "knuckle": {
@@ -107,8 +108,9 @@
     "root": {"share": 0.75, "tint": [1.08, 1.13, 1.15], "take67Note": "Hand take 67 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): on the open hand the first and the last root knuckle glowed orange. The tint was [1.17, 1.1, 1.06], which made the skin over the bone redder as well as paler; skin drawn tight over a bone is paler and less red. The build's starting number.", "note": "Hand take 58 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the knuckles at the fingers' roots, and with them the fist's knuckles, were of one tone with the back of the hand. Over the bone's head the skin is drawn thin and is paler: the sheet's colour is multiplied by this tint, by this share, where the knuckle's dome was raised. The build's starting numbers."},
     "wrinkle": {
      "take83Note": "Hand take 83 (the same note, written 3:40 AM MT, Dec 12, 2026): a line of 0.2 of a 2.4 mm step is under one dot of the phone's still and half of its tint, so no line reads. stepM 0.0024 to 0.0036, wide01 0.2 to 0.35, deep 0.45 to 0.8, share 0.5 to 1.0: fewer lines, each wider than a dot, of the whole tint and deeper in the height sheet.",
-     "stepM": 0.0036,
-     "wide01": 0.35,
+     "take84Note": "Hand take 84 (the same, written 3:47 AM MT, Dec 12, 2026): stepM 0.0036 to 0.0048, wide01 0.35 to 0.5: two or three lines over a joint, each near three dots of the phone's still.",
+     "stepM": 0.0048,
+     "wide01": 0.5,
      "deep": 0.8,
      "share": 1.0,
      "bendOfStep01": 0.3,
