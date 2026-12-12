@@ -806,7 +806,8 @@ def main():
     record['lantern']['ring'] = {'wireM': round(2 * Rg['wire01'] * Rl, 6), 'outerM': round(2 * (Rg['radius01'] + Rg['wire01']) * Rl, 6), 'innerM': round(2 * (Rg['radius01'] - Rg['wire01']) * Rl, 6)}
     rise = (T['lantern'].get('bail') or {}).get('rise01', 0) * at(T['config']['lantern'])[1]
     if rise: record['lantern']['ring']['riseM'] = round(rise, 6)       # a tall bail: how far the place the lantern hangs by stands over where the ring had it, on the cap
-    if 'lid' in MADE: record['lantern']['lid'] = MADE['lid']       # the cap's form, as lantern() made it (tests/hands/lid-ring.test.mjs holds the file to it)\n    if 'lidRing' in MADE: record['lantern']['lidRing'] = MADE['lidRing']       # the wire ring on the lid's crown, as lantern() made it (tests/hands/lid-ring.test.mjs holds the file to it)
+    if 'lid' in MADE: record['lantern']['lid'] = MADE['lid']       # the cap's form, as lantern() made it (tests/hands/lid-ring.test.mjs holds the file to it)
+    if 'lidRing' in MADE: record['lantern']['lidRing'] = MADE['lidRing']       # the wire ring on the lid's crown, as lantern() made it (tests/hands/lid-ring.test.mjs holds the file to it)
     out = flag('out'); sheet = flag('sheets')       # --sheets <folder>: the wear as one colour sheet for each material, beside the model files
     if sheet: unwrap([mach, she, lan])
     if out:
