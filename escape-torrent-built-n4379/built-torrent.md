@@ -1,6 +1,6 @@
 # Report 112: the built torrent of the escape, a made file by a plain script (notes n4379, n4392, n4399)
 
-Written Dec 12, 2026, 1:48 AM MT, by hero_second_builder. Nothing here is marked built, complete or passed. The row is not turned by me. The deputy looks and scores; my own look below is a trial only.
+Written Dec 12, 2026, 1:47 AM MT (clock read at the push), by hero_second_builder. Nothing here is marked built, complete or passed. The row is not turned by me. The deputy looks and scores; my own look below is a trial only.
 
 ## The hand-in
 
