@@ -1,0 +1,28 @@
+WHO scenes_near_builder
+HEAD config and layout of ste-pairs at 8a4fae1f27862d5dde1f80f5e1a79456bcec134c; the crossing's trunk files of take 176 (ste/out/work/near/bake/feet-176, the bytes laid on agent/scenes-near-level-feet f0261cefb); the landing's of the tree
+COMMAND python3 ste/out/work/near/scratch/wisp_measure.py /home/user/workspace/ste-pairs crossing.test ste/out/work/near/bake/feet-176
+crossing.test beside S03: tresses seen 1925
+  length m: quarter 0.89, middle 1.30, three quarters 1.99, ninth of ten 2.38
+  width m (the mean over its height): quarter 0.10, middle 0.15, three quarters 0.21, ninth of ten 0.27
+  width over length: quarter 0.07, middle 0.11, three quarters 0.17, ninth of ten 0.27
+  wander m (the middle line's farthest step aside from the straight line between its ends): quarter 0.03, middle 0.04, three quarters 0.05, ninth of ten 0.06
+  wander over length: quarter 0.02, middle 0.03, three quarters 0.04, ninth of ten 0.07
+  points a tress: quarter 10.00, middle 10.00, three quarters 10.00, ninth of ten 10.00
+  in the frame, px: width quarter 18.39, middle 27.73, three quarters 43.14, ninth of ten 63.72; height quarter 152.82, middle 226.61, three quarters 342.50, ninth of ten 390.32
+  0 to 8 m from the camera: 7 tresses; width px middle 91; height px middle 516; wander over length middle 0.024
+  8 to 14 m from the camera: 369 tresses; width px middle 52; height px middle 261; wander over length middle 0.026
+  14 to 22 m from the camera: 1549 tresses; width px middle 25; height px middle 218; wander over length middle 0.029
+RC 0
+COMMAND python3 ste/out/work/near/scratch/wisp_measure.py /home/user/workspace/ste-pairs landing.test
+landing.test beside S01: tresses seen 2051
+  length m: quarter 0.72, middle 1.06, three quarters 1.47, ninth of ten 1.87
+  width m (the mean over its height): quarter 0.10, middle 0.15, three quarters 0.21, ninth of ten 0.26
+  width over length: quarter 0.08, middle 0.14, three quarters 0.24, ninth of ten 0.38
+  wander m (the middle line's farthest step aside from the straight line between its ends): quarter 0.02, middle 0.04, three quarters 0.06, ninth of ten 0.07
+  wander over length: quarter 0.02, middle 0.03, three quarters 0.05, ninth of ten 0.07
+  points a tress: quarter 10.00, middle 10.00, three quarters 10.00, ninth of ten 10.00
+  in the frame, px: width quarter 17.61, middle 27.60, three quarters 39.74, ninth of ten 54.04; height quarter 107.38, middle 152.84, three quarters 213.24, ninth of ten 277.11
+  0 to 8 m from the camera: 1 tresses; width px middle 68; height px middle 526; wander over length middle 0.022
+  8 to 14 m from the camera: 480 tresses; width px middle 36; height px middle 173; wander over length middle 0.029
+  14 to 22 m from the camera: 1570 tresses; width px middle 26; height px middle 148; wander over length middle 0.034
+RC 0
