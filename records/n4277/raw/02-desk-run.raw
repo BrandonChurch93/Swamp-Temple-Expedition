@@ -1,0 +1,23 @@
+head 1b125ef1ca804380a289b3843fae7ceb5c48f118
+tree 4983f710e79b36d742082fb50ac3c5b3a747f067
+build: npm run build -- --mode working, rc 0
+proof switch (the address word catchup): set by the runner: no; named in the file's own text 0 time(s). No switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/hands/desk-run.test.mjs, by: npm test -- tests/hands/desk-run.test.mjs
+start 9:05:12 PM MT, free disk MB 1250
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/desk-run.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/desk-run.test.mjs [2m([22m[2m2 tests[22m[2m)[22m[33m 134027[2mms[22m[39m
+     [33m[2m✓[22m[39m a thing let go out of reach has no place, is not drawn and gets no words, and is back where its returnsTo says after messages.returnSeconds, drawn again, where a hand takes it [33m 65738[2mms[22m[39m
+     [33m[2m✓[22m[39m the stone disc set down within reach gets no words while he cuts beside it, and its words messages.dropSeconds after the cut, above it, drawn by the drawer [33m 56214[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 04:05:13
+[2m   Duration [22m 136.73s[2m (transform 681ms, setup 0ms, import 2.42s, tests 134.03s, environment 0ms)[22m
+
