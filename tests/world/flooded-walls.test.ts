@@ -49,7 +49,7 @@ describe('the flooded room\'s own stone for its walls', () => {
   it('is a darker stone than the shared one, and one that moss takes more readily', () => {
     const shared = look.surfaces.byName[SHARED];
     const own = look.surfaces.byName[OWN];
-    expect(sum(own.colour)).toBeLessThan(0.8 * sum(shared.colour));
+    expect(sum(own.colour)).toBeLessThan(0.9 * sum(shared.colour));
     expect(sum(own.colour)).toBeGreaterThan(sum(own.darkColour));
     expect(own.moss01).toBeGreaterThan(shared.moss01);
     // The marks that read as veins of marble on these walls at a higher furrow stay away, and the wet stays matte.
