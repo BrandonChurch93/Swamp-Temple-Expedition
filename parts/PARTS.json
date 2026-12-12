@@ -27,7 +27,7 @@
   },
   "counts": {
     "stand-in": 2,
-    "built": 345,
+    "built": 344,
     "fallback": 0,
     "ended": 2
   },
@@ -14503,7 +14503,7 @@
         },
         {
           "id": "hands.lantern",
-          "name": "the lantern: its body and its flame, one built file hung by its top",
+          "name": "the lantern: its body, its flame and the wire ring on its lid, one built file hung by its top",
           "unit": "hands",
           "usedBy": [],
           "method": "The hands and the tools",
@@ -14546,42 +14546,6 @@
             "src/hands/places.ts": "80dbea546ffe4d1789ce2d619f7fde2e9d9c0cb4ea4beafa7db8cc954e65e7a4"
           },
           "light": "lantern",
-          "fallback": null
-        },
-        {
-          "id": "hands.lidRing",
-          "name": "the wire ring on the lantern's lid: a loop of thin wire lying on the lid's crown, held by a tab folded over it; a part of the lantern's built file",
-          "unit": "hands",
-          "usedBy": [],
-          "method": "The hands and the tools",
-          "state": "built",
-          "mark": null,
-          "madeOf": {
-            "by": "script",
-            "script": {
-              "branch": "agent/hands-bake",
-              "commit": "8a0b6f2f",
-              "path": "pipeline/blender/hands/tools.py"
-            },
-            "planned": null,
-            "assets": []
-          },
-          "files": [
-            {
-              "path": "src/hands/model.json",
-              "sha256": "fb4aeaa7c36d08411fcc688db05ee2420b5e0455e8a00f2adcbfb7a43c825d91"
-            },
-            {
-              "path": "public/models/hands/lantern.glb",
-              "sha256": "26f6867ed75bb32f3b865ecb085239ec97c81ff85190349b2937bb100cb64a23"
-            },
-            {
-              "path": "tests/hands/lid-ring.test.mjs",
-              "sha256": "d6436fb427ff8e36a5798814fb2284e654ea8172b9fef9e2a68ab63fa411b61e"
-            }
-          ],
-          "standInSha256": null,
-          "light": null,
           "fallback": null
         },
         {
