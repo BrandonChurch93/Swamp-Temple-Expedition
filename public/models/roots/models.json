@@ -192,9 +192,9 @@
     "mural-paint",
     "wet-wall-block-stone"
    ],
-   "triangles": 77293,
-   "bytes": 3611824,
-   "sha256": "7c2ee6020aa5495928e84fbf01dbc2a7a52438e354eaa6c3f69e873cadff0b89"
+   "triangles": 78565,
+   "bytes": 3666676,
+   "sha256": "7890204914d2bc6df66194aaee324b8a0e0b99478f90a550fba19de992351a75"
   },
   {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 564479,
+ "triangles": 565751,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -1014,44 +1014,60 @@
    "stones": 3,
    "paint": {
     "surface": "mural-paint",
-    "triangles": 4385,
+    "triangles": 4431,
     "order": [
      "Ring under the surface",
      "Ring, right wall far head (half in the water)",
      "Ring, back wall right head",
      "Ring, back wall left head"
     ],
-    "waterLineUpM": 0.0454,
+    "waterLineUpM": 0.0,
     "signs": [
      {
       "ring": "Ring under the surface",
       "turn": 1,
       "dots": 1,
-      "rightM": -0.0009,
-      "upM": -0.18
+      "rightM": -0.0006,
+      "upM": -0.36
      },
      {
       "ring": "Ring, right wall far head (half in the water)",
       "turn": 2,
       "dots": 2,
-      "rightM": 0.26,
-      "upM": 0.0454
+      "rightM": 0.18,
+      "upM": 0.0
      },
      {
       "ring": "Ring, back wall right head",
       "turn": 3,
       "dots": 3,
-      "rightM": 0.1836,
-      "upM": 0.18
+      "rightM": 0.18,
+      "upM": 0.36
      },
      {
       "ring": "Ring, back wall left head",
       "turn": 4,
       "dots": 4,
-      "rightM": -0.26,
-      "upM": 0.18
+      "rightM": -0.18,
+      "upM": 0.36
      }
-    ]
+    ],
+    "stone": {
+     "middle": [
+      2.455,
+      1.7,
+      -15.7925
+     ],
+     "right": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "acrossM": 0.785,
+     "highM": 1.15,
+     "signM": 0.35,
+     "cutM": 0.028
+    }
    }
   },
   "farEnd": {

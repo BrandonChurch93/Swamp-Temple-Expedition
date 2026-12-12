@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch147 is on `main`; batch148 is not cut.
+- Open step: batches: batch152 is on `main`; batch153 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -311,13 +311,13 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 11, 2026, 10:26 PM MT. 57 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 74.2 of 108.0 hours used, 33.8 left (running).
+- Clock tick, Dec 11, 2026, 11:01 PM MT. 35 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 74.8 of 108.0 hours used, 33.2 left (running).
 - Kept for the finished film: 54.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 72.0 (2 times).
 - Project score: none yet, 1 of 14 units judged, alligator 5. Lowest in hand: heart 3, escape 3, readings, not scores.
 - Quality check: answered.
-- Build time so far, measured only (build work has no hour cap): 108.2 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 102.5).
+- Build time so far, measured only (build work has no hour cap): 108.7 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 103.1).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -1064,6 +1064,7 @@ Later calls:
 - Dec 10, 2026, between 1:07 and 1:35 AM MT, in the Desert Tomb chat, relayed by Partner's mail of 2:13 AM MT, house rule 23 (https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1): "Can you fix your rules so this doesn’t keep happening?? Please fix yourself and continue the work. Send the update for the jungle chat as well it probably has the same issue" Applied: no stop is lifted by them.
 - Dec 10, 2026, 5:21 PM MT, to the lead, whole, as the lead's mail of 5:29 PM MT to its deputy gives it: "I’ll go with your recommendations on all the open questions, and feel free to alter to the rules if there getting in the way of your speed, for as long as you have been working to still be on phase one is crazy. We need to move forward with this project. If it’s the quality that you suck on, I say go ahead and continue and build the rest of the experience so we can come back and update the quality at the very end". Applied: addendum 019: the whole experience playable from landing to escape at the live address first, quality last; the deputy lands what adds no new red.
 - Dec 11, 2026, 10:38 AM MT, in Partner's chat, relayed by Partner's mail of 10:39 AM MT, house rule 23 (whole: Decisions): "I'll go with all of them across the board" Applied: the lead's reading: the Dec 3 test sounds may be placed as placeholders, no new credits, no ElevenLabs call; 36 quality hours added, the limit 108.0; the clock rests until the lead starts it.
+- Dec 11, 2026, 10:28 PM MT, to the lead, whole, as the lead's mail of 10:41 PM MT gives it (three contraction marks restored): "Yeah, 11 labs is down right now so don't worry about that. I need to establish the API connection. I'll do that tomorrow. You can just keep working on other stuff if you're done with everything and then just get back to work on quality for another 12 hours" Applied: the lead's reading: sound unchanged, no ElevenLabs call until his word; building first; quality beside it for 12 hours, a mark at 10:28 AM MT, Dec 12; no hours added.
 
 ## Blocked turns
 
@@ -3281,6 +3282,20 @@ none
 - Dec 11, 2026, 10:26 PM MT: The deputy moved 17 test cache folders (ssr alone, 105 MB) from /tmp to /dev/shm at 9:37 PM, before the lead's word on ASK 50; its count of 30 was wrong: 17.
 - Dec 11, 2026, 10:26 PM MT: Trial g147: the 1 expected fail is src/walk/edges.test.ts line 163, the kerbs; the 2 skipped are tests/tools/audiomap.test.mjs lines 349 and 408; 315 of 316 ran together: the own file ran first, apart.
 - Dec 11, 2026, 10:26 PM MT: The lead, 10:17 PM: look_builder's turn failed at 9:59 PM, the filter's notice; its step, the heart's light (note n4301), is stopped; no other way before the lead's answer; hero's pool waits.
+- Dec 11, 2026, 10:43 PM MT: Landed, by addendum 019: batch 148, agent/scenes-near-mends 54661511c merged into main: the boardwalk's reeds, take 169: tapered stems in tufts where flat sheets stood; one test case added; reading 4 and 4, unreviewed.
+- Dec 11, 2026, 10:44 PM MT: Landed, by addendum 019: batch 149, agent/creatures-alligator-r1-lines 1cf53723a merged into main: two lines of paper for the alligator's laid take 9f87c0a4: ASSETS.md one row, the recipe's line 9; no test file touched.
+- Dec 11, 2026, 11:01 PM MT: ASK 53 done, 10:27 PM: 17 of 17 cache folders removed by full path, rc 0; memory disk 2,871 to 2,976 MB free.
+- Dec 11, 2026, 11:01 PM MT: ASK 55 done by near, 10:23 PM, listing first (ee474ba0c): folders b and d removed; work disk 719 to 1,736 MB free. STATED.
+- Dec 11, 2026, 11:01 PM MT: The stop proved once by tools on 8cc32a9a7: 836 MB free, floor 930, exit 1, no frame. Not shown: a stop while drawing.
+- Dec 11, 2026, 11:01 PM MT: The lead, 10:17 PM: ASK 51 and 54 yes if as strict and red once; ASK 52: no level change, hero writes a proposal.
+- Dec 11, 2026, 11:01 PM MT: The lead, 10:41 PM: ASK 56 yes; hero's rim as a pair on main's light; lowest first; the 14 units' table by 10 AM.
+- Dec 11, 2026, 11:01 PM MT: The lead, 10:41 PM: the heart's light and lit air stay stopped for every builder until Brandon rules; list: out/work/stopped-steps.md.
+- Dec 11, 2026, 11:01 PM MT: Brandon's words of 10:28 PM recorded whole under Notes from Brandon; sound unchanged; quality 12 hours from them.
+- Dec 11, 2026, 11:01 PM MT: Band, probe 15, once, staged copy of 2f62d0b37, local: 453 frames, rows 694 to 746 pale in none; mean 47 to 73 of 255.
+- Dec 11, 2026, 11:01 PM MT: The kerbs' expected fail names the manager's ruling; this log has it Dec 4, 1:31 AM: kerbs stay, the walk is right.
+- Dec 11, 2026, 11:36 PM MT: Landed, by addendum 019: batch 150, agent/scenes-near-mends e761ca24b merged into main: the boardwalk's lianas, take 171: wound ropes in a slack curve where poles stood; no test touched; reading 4 and 4, unreviewed.
+- Dec 11, 2026, 11:52 PM MT: Landed, by addendum 019: batch 151, agent/roomwater-feet-foam 1ed938643 merged into main: the escape's near sheet shows water again; one test case added; unreviewed.
+- Dec 11, 2026, 11:52 PM MT: Landed, by addendum 019: batch 152, agent/scenes-far-murals-order 1b4302e5e merged into main: the murals' order stone, take 60: four signs readable at phone size; tests by additions; still a stand-in, 4.
 
 ## From planning (Dec 1, 2026)
 

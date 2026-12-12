@@ -87,8 +87,8 @@
    "materials": [
     "leafy-door-vines"
    ],
-   "triangles": 22112,
-   "bytes": 1527336
+   "triangles": 63000,
+   "bytes": 4857484
   },
   {
    "part": "boardwalk.loose-plank-standing-on-end-at-the-break",
@@ -124,8 +124,8 @@
    "materials": [
     "reed"
    ],
-   "triangles": 17332,
-   "bytes": 1214804
+   "triangles": 30204,
+   "bytes": 1498348
   },
   {
    "part": "boardwalk.snapped-posts-at-the-break",
@@ -175,8 +175,8 @@
     "swamp-trunk-bark",
     "vine-leaf"
    ],
-   "triangles": 108240,
-   "bytes": 8750768,
+   "triangles": 108210,
+   "bytes": 8748652,
    "nodes": [
     {
      "node": "still",
@@ -2792,15 +2792,15 @@
      "node": "fall-17-single",
      "at": {
       "p": [
-       -0.0305,
-       -0.6633,
-       41.1211
+       -0.0256,
+       -0.6642,
+       41.2409
       ],
       "q": [
-       -0.075704,
-       0.505569,
-       -0.502926,
-       0.696946
+       0.442024,
+       0.45261,
+       0.734527,
+       0.245416
       ]
      },
      "moves": {
@@ -2881,15 +2881,15 @@
      "node": "fall-18-single",
      "at": {
       "p": [
-       -0.2962,
-       -0.6174,
-       41.9375
+       0.3253,
+       -0.669,
+       43.5619
       ],
       "q": [
-       -0.263635,
-       -0.735853,
-       0.468918,
-       0.411256
+       -0.835803,
+       0.418167,
+       -0.111572,
+       0.337819
       ]
      },
      "moves": {
@@ -4017,8 +4017,8 @@
     "swamp-trunk-bark",
     "vine-leaf"
    ],
-   "triangles": 94138,
-   "bytes": 6902068
+   "triangles": 94108,
+   "bytes": 6899868
   }
  ],
  "maps": {
