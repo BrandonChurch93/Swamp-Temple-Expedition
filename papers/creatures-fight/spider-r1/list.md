@@ -43,3 +43,12 @@ The shape of the legs today was set in the trials up to 68 (the last on Dec 8) b
 - A trial bake of the spider writes 13.6 MB (the file and its thin twin): I bake into `/dev/shm` (3,016 MB free there), not onto the work disk.
 - A film still of `spider.walker`: 36.5 minutes and 4.9 MB each. A before and after pair of one place is over an hour of this machine.
 - The work disk stands at 514 MB free; the stop is 500. If it nears: the scratch trees `ste-sc` (1,609 MB) or `ste-hand` (1,226 MB) could be moved to `/dev/shm`; nothing is moved or removed without the word.
+
+## The stand in the frame, by code (the deputy's note n4322, point 2), written 10:39 PM MT, Dec 11, 2026
+
+`spider-stand.mjs.txt`, run on main's files (`spider-stand.log.txt`): the world made from the view's preset `roots.rears` with the config's seed and no inputs, stepped to the view's tick 60.
+
+- **The camera.** `views.spider.walker.place` names the view `spider.test`; `src/build/view-cameras.ts` reads the place in plan and the heading of the camera of `S08` from `world/layout.json`: x 0.075, z -15.086, looking along [-0.182, -4.842]; the eye is raised to `walk.eyeHeightM` (1.65 m) and looks straight ahead; `formats.captureFovDegrees` is 70 wide, which is 43.0 degrees high at 2720x1530. None of these is my file.
+- **The spider's place.** `world/layout.json` puts the fight at z -18.5 and the walker's stop at z -16.0 (the same words stand in `config/showcase.json` under `creatures.spider.does`); the walk's preset `roots.rears` puts both there. My part: how tall and wide it rears (`src/creatures/spider/rig.ts` from `creatures.spider.build`: the bones 1.25 m and 1.55 m, the rear's lift and pitch).
+- **MEASURED at tick 60.** The body's middle stands at [0, 0.94, -18.5], pitched up 55 degrees; the camera at [0.075, 1.65, -15.086]: 3.41 m off in plan, 3.49 m straight. The state's own walker stands at z -16.0, 0.91 m nearer than the camera.
+- **What the frame holds there.** At 3.41 m the frame is 2.69 m high: from 0.31 m to 3.00 m over the floor. The raised tips stand at 3.11 m (at [1.55, 3.11, -17.95] and its mirror), 27 degrees over the eye's line where the frame's top is 21.5: out at the top. The floor under the body is 26 degrees under the line: out at the bottom. To hold the whole reared animal at half the frame's height, as `S08` does, the same lens would stand about 7.9 m off, or the animal would rear to about 1.35 m.

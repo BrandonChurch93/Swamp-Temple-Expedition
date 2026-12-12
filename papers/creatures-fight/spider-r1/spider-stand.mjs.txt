@@ -1,0 +1,34 @@
+// spider-stand.mjs: where the spider and the camera stand at a view's own tick, by code; draws nothing.
+//   node out/work/creatures/sp1/code/spider-stand.mjs --view spider.walker
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+const args = process.argv.slice(2);
+const flag = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
+const root = resolve('.');
+const viewId = flag('view');
+const load = async (file) => (await runnerImport(resolve(root, file), { root, configFile: false })).module;
+const walk = await load('src/walk/state.ts');
+const { readWalkSources } = await load('src/walk/sources-node.ts');
+const { gatherSystems } = await load('src/walk/systems.ts');
+const rig = await load('src/creatures/spider/rig.ts');
+const { viewCameras } = await load('src/build/view-cameras.ts');
+const { viewHeightDegrees } = await load('src/core/renderer.ts');
+const sources = readWalkSources(root);
+const config = sources.config; const layout = sources.layout;
+const view = config.views[viewId];
+const byPath = (path) => path.split('.').reduce((at, key) => at[key], config);
+const world = walk.makeWorld(sources, gatherSystems());
+let state = walk.makeState(world, config.seed, view.state.preset);
+while (state.tick < view.state.tick) state = walk.stepState(world, state, walk.stillInputs(world)).state;
+const slot = walk.slotOf(state, rig.SPIDER);
+const pose = rig.spiderPose(slot, state.tick, world);
+const cameras = viewCameras(config, layout);
+const place = cameras.places[viewId];
+console.log('tick', state.tick, 'slot keys', Object.keys(slot).join(','));
+console.log('pose keys', Object.keys(pose).join(','));
+console.log('place', JSON.stringify(place));
+console.log('walker of the state: feet', JSON.stringify(state.walker.feet), 'head', JSON.stringify(state.walker.head?.p));
+console.log('body', JSON.stringify(pose.body ?? pose.p), 'slot body', JSON.stringify(slot.body ?? null));
+globalThis.OUT = { pose, slot, place, config, view, byPath, viewHeightDegrees, state };
+const short = (v) => JSON.stringify(v, (k, x) => (typeof x === 'number' ? Math.round(x * 1000) / 1000 : x));
+for (const k of Object.keys(pose)) console.log(' pose.' + k, short(pose[k]).slice(0, 420));

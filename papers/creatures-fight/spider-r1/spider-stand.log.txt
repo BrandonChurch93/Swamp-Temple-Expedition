@@ -1,0 +1,12 @@
+tick 60 slot keys action,since,from,dropAt,own,catches,body,cameM,feet,near,lit,blade
+pose keys p,q,yawDeg,carry,legs,fangDeg,abdomenDeg
+place {"at":[0.075,-15.086],"look":{"along":[-0.182,-4.8420000000000005]}}
+walker of the state: feet [0,0,-16] head [0,1.65,-16]
+body [0,0.9361355599202669,-18.5] slot body {"p":[0,0.45600000000000007,-18.5],"yawDeg":-180}
+ pose.p [0,0.936,-18.5]
+ pose.q [-0.003,-0.886,0.463,-0.001]
+ pose.yawDeg -180
+ pose.carry {"aheadM":0,"asideM":0,"upM":0.484,"pitchDeg":55,"rollDeg":0,"abdomenDeg":0.111,"life01":1,"fangDeg":22,"lift":[0.999,0.998,0,0,1.001,0.998,0,0],"held":[[1.549,0.799,-2.099],[1.101,-0.35,-0.55],[1.331,-0.456,0.433],[1.103,-0.456,0.862],[1.551,0.801,-2.101],[1.1,-0.35,-0.55],[1.331,-0.456,0.433],[1.103,-0.456,0.862]]}
+ pose.legs [{"hip":[0.215,1.162,-18.341],"foot":[1.553,3.106,-17.948],"planted":false,"pole":[1,1,0],"knee":[1.275,1.751,-18.646],"tip":[1.553,3.106,-17.948],"missM":0},{"hip":[0.333,1.024,-18.437],"foot":[1.099,1.181,-17.894],"planted":false,"pole":[1,1,0],"knee":[0.628,2.049,-19.088],"tip":[1.099,1.181,-17.894],"missM":0},{"hip":[0.333,0.846,-18.56],"foot":[1.331,0,-18.933],"planted":true,"pole":[1,1,0],"knee":[1.383,1.52,-18
+ pose.fangDeg [28.894,23.216]
+ pose.abdomenDeg 0.111
