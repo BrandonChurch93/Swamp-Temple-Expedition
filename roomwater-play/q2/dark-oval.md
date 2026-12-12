@@ -8,7 +8,7 @@ Room waters, Dec 12, 3:31 AM MT. Two trial stills on scratch branches of my clon
 
 The oval's box: 0.44 0.79 0.62 0.88 of the picture.
 
-| still | what differs from main | dark under 25 | dark under 40 | places under a luma of 12 (of 16,560) |
+| still | what differs from main | dark under 25 | dark under 40 | places under a luma of 12 (of 14,950) |
 |---|---|---|---|---|
 | main 0b1baf1ec | | 15.4% | 20.8% | 1,801, the darkest 0, 0, 0 |
 | trial o1 ceccd6138 | siltSoft01 0.35 to 0.6 | 15.2% | 20.3% | |
