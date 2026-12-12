@@ -232,8 +232,8 @@
     "bark-of-the-heart-tree"
    ],
    "triangles": 7680,
-   "bytes": 281432,
-   "sha256": "33dea6f0c045036146b4a14d500e3ba8aa61a185424b4b44b65990278a2c4526"
+   "bytes": 298268,
+   "sha256": "2036b5730d04a0b14efc76e044b6056138a1a42f789463bac054d0c3047f9608"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -242,8 +242,8 @@
     "bark-of-the-heart-tree"
    ],
    "triangles": 116160,
-   "bytes": 3988300,
-   "sha256": "97fb57a1f82c3c2f49970a72f55ab5c33affddde61d95a40336043b491e56c74"
+   "bytes": 4223424,
+   "sha256": "a908cf935f47681693f8e75e750ee283ec2843001f7fc841e79f4b805b52f33c"
   },
   {
    "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",

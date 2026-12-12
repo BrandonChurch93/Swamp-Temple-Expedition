@@ -357,3 +357,64 @@ describe('the trunk\'s bark is broken into short plates, as its made file has it
     expect(unbroken.like).toBeGreaterThan(LIKE_01);
   });
 });
+
+// The hollow behind the figure (the deputy's notes n4289, point 3, of Dec 11, 2026: "a dark hollow behind the figure
+// so it reads by value", and n4423, point 2, of Dec 12: "the hollow with it", with the trunk). Held here by code,
+// with no picture, on the full set's file of the trunk: on the side the camera of S12 sees, between the heights of
+// the layout's Idol, the points of the skin that lie behind the figure (no farther to either side of its middle than
+// half its width) are laid beside the points at the same heights that lie BESIDE_M[0] to BESIDE_M[1] round the skin
+// to either side of it: behind the figure the skin lies at least HOLLOW_M nearer the trunk's middle line than beside
+// it, and at least BACK_M behind the figure's back. Read: the layout, the table, the file. Not read: the smaller set
+// (made without it), the skin's masks, the look, the light; whether the hollow reads dark is seen in a still, not here.
+describe('the trunk\'s skin stands back in a hollow behind the figure, as its made file has it', () => {
+  const HOLLOW_M = 0.15;
+  const BACK_M = 0.1;
+  const BESIDE_M = [0.5, 0.7];
+  const POINTS = 60;
+  const TRUNK = 'Giant tree of the heart, trunk';
+  const FIGURE = 'Idol';
+  const layoutOf = json<{ areas: { unit?: string; cameras?: { scene: string; p: number[] }[]; solids?: Solid[]; things?: Solid[] }[] }>('world', 'layout.json');
+  const area = layoutOf.areas.find((a) => a.unit === UNIT)!;
+  const eye = area.cameras!.find((c) => c.scene.startsWith('12 '))!.p;
+  const figure = [...(area.solids ?? []), ...(area.things ?? [])].find((thing) => thing.name === FIGURE)!;
+  const trunk = solids.find((solid) => solid.name === TRUNK)!;
+  const row = bake.parts.find((made) => made.part === partOf(UNIT, TRUNK))!;
+  const mean = (v: number[]): number => v.reduce((sum, x) => sum + x, 0) / v.length;
+  /** The skin's distance from the trunk's middle line behind the figure and beside it, and how far behind the figure's back it lies. */
+  const hollow = (points: number[][]): { behind: number[]; beside: number[]; back: number } => {
+    const toEye = Math.sign(eye[2] - trunk.centre[2]);
+    const size = figure.size!;
+    const [low, high] = [figure.centre[1] - size[1] / 2, figure.centre[1] + size[1] / 2];
+    const backOfFigure = figure.centre[2] - (toEye * size[2]) / 2;
+    const behind: number[] = [];
+    const beside: number[] = [];
+    const backs: number[] = [];
+    for (const p of points) {
+      if (p[1] < low || p[1] > high || (p[2] - trunk.centre[2]) * toEye <= 0) continue;
+      const r = Math.hypot(p[0] - trunk.centre[0], p[2] - trunk.centre[2]);
+      const round = Math.abs(Math.atan2(p[0] - figure.centre[0], (p[2] - trunk.centre[2]) * toEye)) * r;
+      if (Math.abs(p[0] - figure.centre[0]) <= size[0] / 2) {
+        behind.push(r);
+        backs.push((backOfFigure - p[2]) * toEye);
+      } else if (round >= BESIDE_M[0] && round <= BESIDE_M[1]) beside.push(r);
+    }
+    return { behind, beside, back: mean(backs) };
+  };
+
+  it('lies nearer the trunk\'s middle line behind the figure than beside it, and behind the figure\'s back; a skin that runs on round the trunk is caught', () => {
+    expect(figure.centre[0]).toBeCloseTo(trunk.centre[0], 6);
+    const points = allPoints(readGlb(resolve(ROOT, dirname(stone.models), row.file)));
+    const got = hollow(points);
+    expect(got.behind.length).toBeGreaterThanOrEqual(POINTS);
+    expect(got.beside.length).toBeGreaterThanOrEqual(POINTS);
+    expect(mean(got.beside) - mean(got.behind)).toBeGreaterThanOrEqual(HOLLOW_M);
+    expect(got.back).toBeGreaterThanOrEqual(BACK_M);
+    const runsOn = hollow(points.map((p) => {
+      const r = Math.hypot(p[0] - trunk.centre[0], p[2] - trunk.centre[2]);
+      const k = mean(got.beside) / r;
+      return [trunk.centre[0] + (p[0] - trunk.centre[0]) * k, p[1], trunk.centre[2] + (p[2] - trunk.centre[2]) * k];
+    }));
+    expect(runsOn.behind.length).toBeGreaterThanOrEqual(POINTS);
+    expect(mean(runsOn.beside) - mean(runsOn.behind)).toBeLessThan(HOLLOW_M);
+  });
+});
