@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch146 is on `main`; batch147 is not cut.
+- Open step: batches: batch147 is on `main`; batch148 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3274,6 +3274,7 @@ none
 - Dec 11, 2026, 10:06 PM MT: Landed, by addendum 019: batch 144, agent/tools-seq-lines 925ef04ed merged into main: the flag writes refusal, start and end lines, so a kill shows; one new test file.
 - Dec 11, 2026, 10:24 PM MT: Landed, by addendum 019: batch 145, agent/roomwater-torrents-spray 5bb09fc38 merged into main: the escape's torrents by numbers alone: a faster fall beside the arch's foot, fine spray at each foot; reading 3 and 3.
 - Dec 11, 2026, 10:25 PM MT: Landed, by addendum 019: batch 146, agent/hands-look-r1 0af1f8381 merged into main: the hands' things, look numbers: a darker blue-grey blade nearer T-A, a sooted lantern nearer T-B; look's yes; reading 4 and 4.
+- Dec 11, 2026, 10:25 PM MT: Landed, by addendum 019: batch 147, agent/scenes-far-order-state f7dc99b80 merged into main: order line drawn in lighting state alone; lit.test's going-down case proves a draw no walk reaches, nothing about the walk; murals stand-in.
 
 ## From planning (Dec 1, 2026)
 
