@@ -1,0 +1,15 @@
+tick 2801: curtain whole vine-curtain-across-the-boardwalk.whole.glb; feet 2.55, -0.70, 55.84; 340 things
+tick 2881: curtain whole vine-curtain-across-the-boardwalk.whole.glb; feet 2.38, -0.70, 54.55; 340 things
+tick 3121: curtain whole vine-curtain-across-the-boardwalk.whole.glb; feet 1.62, -0.70, 51.55; 340 things
+tick 3361: curtain whole vine-curtain-across-the-boardwalk.whole.glb; feet 0.54, -0.70, 47.91; 340 things
+tick 3581: curtain cut:still vine-curtain-across-the-boardwalk.cut.glb; feet 0.08, -0.70, 45.55; 468 things
+tick 3601: curtain cut:still vine-curtain-across-the-boardwalk.cut.glb; feet 0.08, -0.70, 45.55; 468 things
+tick 3761: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet 0.08, -0.70, 45.55; 340 things
+tick 3841: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet 0.08, -0.70, 45.55; 340 things
+tick 4081: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet 0.08, -0.70, 45.49; 340 things
+tick 4321: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet 0.00, -0.70, 42.60; 340 things
+tick 4561: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet -0.01, -0.70, 41.27; 340 things
+tick 4801: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet -0.00, -0.70, 40.60; 340 things
+tick 5041: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet -0.00, -0.70, 40.60; 340 things
+tick 5281: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet -0.00, -0.70, 40.60; 339 things
+tick 5521: curtain cut vine-curtain-across-the-boardwalk.cut.glb; feet 0.00, -2.01, 39.40; 339 things

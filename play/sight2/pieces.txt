@@ -1,0 +1,31 @@
+camera keys ['p', 'at', 'vfov', 'size'], frame 2720 x 1530; the near right trunk: 73492 points, x 0.81..9.64, z 35.32..41.49
+UPPER RIGHT of the frame (x over 1900, y under 800):
+  liana: 900 points, 202 in the box; frame x 2554..2719, y 407..788; 4.7..5.6 m off; world y -1.99..-0.76; length 1.28 m, off its straight line 0.024 m (rms), thick 0.017; from the trunk's points: least 0.152, middle 0.329, most 0.451 m
+  liana: 900 points, 198 in the box; frame x 2284..2709, y 57..769; 2.7..3.3 m off; world y -0.76..0.38; length 1.27 m, off its straight line 0.041 m (rms), thick 0.014; from the trunk's points: least 0.559, middle 0.643, most 0.763 m
+  (liana: 2 pieces in the box)
+  (curtain still, vines: 0 pieces in the box)
+  (hanging moss: 0 pieces in the box)
+  (reeds: 0 pieces in the box)
+the alligator: [1.3029764904478522, -1.31, 37.06339806114512] public/models/alligator/alligator.glb
+TORN PLANKS, each piece in the whole frame:
+  plank: 132 points, 112 in the box; frame x 1660..2293, y 1127..1523; 3.5..4.4 m off; world y -2.11..-2.01; length 1.33 m, off its straight line 0.108 m (rms), thick 0.021; from the trunk's points: least 0.192, middle 0.874, most 1.321 m
+  plank: 132 points, 106 in the box; frame x 1054..1519, y 898..1524; 3.5..4.9 m off; world y -2.10..-1.90; length 1.98 m, off its straight line 0.107 m (rms), thick 0.021; from the trunk's points: least 1.551, middle 2.043, most 2.418 m
+  plank: 8 points, 8 in the box; frame x 1660..1732, y 1127..1200; 4.2..4.4 m off; world y -2.05..-2.01; length 0.34 m, off its straight line 0.021 m (rms), thick 0.011; from the trunk's points: least 1.065, middle 1.198, most 1.321 m
+  plank: 8 points, 8 in the box; frame x 1054..1150, y 898..947; 4.8..4.9 m off; world y -1.96..-1.90; length 0.33 m, off its straight line 0.022 m (rms), thick 0.016; from the trunk's points: least 2.180, middle 2.285, most 2.418 m
+  plank: 8 points, 7 in the box; frame x 2062..2209, y 1435..1519; 3.5..3.6 m off; world y -2.03..-1.99; length 0.31 m, off its straight line 0.043 m (rms), thick 0.019; from the trunk's points: least 0.434, middle 0.499, most 0.634 m
+  (plank: 5 pieces in the box)
+  snapped post: 24 points, 24 in the box; frame x 1758..1788, y 1358..1468; 1.9..2.0 m off; world y -0.69..-0.55; length 0.24 m, off its straight line 0.003 m (rms), thick 0.003; from the trunk's points: least 2.282, middle 2.315, most 2.338 m
+  snapped post: 24 points, 24 in the box; frame x 1757..1772, y 1394..1430; 2.0..2.0 m off; world y -0.67..-0.62; length 0.07 m, off its straight line 0.004 m (rms), thick 0.003; from the trunk's points: least 2.275, middle 2.290, most 2.295 m
+  snapped post: 24 points, 24 in the box; frame x 1744..1779, y 1334..1455; 1.9..2.0 m off; world y -0.69..-0.54; length 0.27 m, off its straight line 0.002 m (rms), thick 0.002; from the trunk's points: least 2.281, middle 2.312, most 2.337 m
+  snapped post: 24 points, 24 in the box; frame x 1743..1768, y 1351..1443; 1.9..2.0 m off; world y -0.68..-0.57; length 0.20 m, off its straight line 0.002 m (rms), thick 0.001; from the trunk's points: least 2.283, middle 2.307, most 2.326 m
+  snapped post: 24 points, 24 in the box; frame x 1735..1759, y 1369..1455; 1.9..2.0 m off; world y -0.68..-0.57; length 0.19 m, off its straight line 0.002 m (rms), thick 0.002; from the trunk's points: least 2.302, middle 2.327, most 2.345 m
+  snapped post: 24 points, 24 in the box; frame x 1734..1768, y 1384..1494; 1.9..1.9 m off; world y -0.68..-0.54; length 0.24 m, off its straight line 0.004 m (rms), thick 0.003; from the trunk's points: least 2.322, middle 2.357, most 2.381 m
+  snapped post: 24 points, 24 in the box; frame x 1732..1766, y 1338..1451; 1.9..2.0 m off; world y -0.69..-0.55; length 0.25 m, off its straight line 0.004 m (rms), thick 0.002; from the trunk's points: least 2.287, middle 2.318, most 2.340 m
+  snapped post: 24 points, 24 in the box; frame x 1730..1746, y 1387..1433; 2.0..2.0 m off; world y -0.67..-0.61; length 0.10 m, off its straight line 0.002 m (rms), thick 0.001; from the trunk's points: least 2.302, middle 2.316, most 2.324 m
+  snapped post: 24 points, 24 in the box; frame x 1726..1752, y 1371..1448; 1.9..2.0 m off; world y -0.68..-0.58; length 0.17 m, off its straight line 0.002 m (rms), thick 0.002; from the trunk's points: least 2.306, middle 2.327, most 2.342 m
+  snapped post: 24 points, 24 in the box; frame x 1726..1743, y 1426..1470; 1.9..1.9 m off; world y -0.66..-0.61; length 0.09 m, off its straight line 0.004 m (rms), thick 0.004; from the trunk's points: least 2.332, middle 2.351, most 2.359 m
+  snapped post: 24 points, 24 in the box; frame x 1717..1737, y 1328..1410; 2.0..2.0 m off; world y -0.68..-0.58; length 0.18 m, off its straight line 0.002 m (rms), thick 0.002; from the trunk's points: least 2.276, middle 2.297, most 2.313 m
+  snapped post: 24 points, 24 in the box; frame x 1715..1736, y 1366..1438; 2.0..2.0 m off; world y -0.67..-0.59; length 0.16 m, off its straight line 0.002 m (rms), thick 0.002; from the trunk's points: least 2.308, middle 2.327, most 2.341 m
+  snapped post: 24 points, 24 in the box; frame x 1712..1729, y 1380..1430; 2.0..2.0 m off; world y -0.67..-0.61; length 0.10 m, off its straight line 0.003 m (rms), thick 0.003; from the trunk's points: least 2.308, middle 2.324, most 2.332 m
+  snapped post: 24 points, 24 in the box; frame x 1708..1733, y 1399..1485; 1.9..1.9 m off; world y -0.67..-0.56; length 0.20 m, off its straight line 0.004 m (rms), thick 0.003; from the trunk's points: least 2.345, middle 2.378, most 2.399 m
+  (snapped post: 28 pieces in the box)
