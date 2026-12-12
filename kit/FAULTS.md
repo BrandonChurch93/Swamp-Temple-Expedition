@@ -102,7 +102,17 @@ none
 
 ### `alligator` · The alligator
 
-none
+Round 1, Dec 11, 2026: looked at by the deputy alone, not by two fresh reviewers (a departure from rules 30 and 41, told to the lead): at phone size first, then at full size, on the film still of `alligator.test` (2720x1530, sha256 68eb0603f8cdda3d6bdbe401d1f28ed49e2f4a3a100cd5f7ff808cdee89ca53e, the same on 609b3e776 and 13767c9c2), beside `T-F` and `S02`. Severe: seen at phone size. Major: seen only at full size. No clip was judged. The number recorded: 5, the lowest reading in hand (the reading of this still by walk, Dec 11; the lead, 7:37 PM MT: a record never stands above the lowest reading in hand). Its ceiling is 6: no stand-in (0 flagged of 4,161,600 pixels of the standins view, by code) and 2 severe faults open. Never a pass.
+
+| No. | Found (round, MT) | Time in the clip | Place in the frame | Kind | How bad | Cropped picture | State | Words |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator-1` | round 1, Dec 11, 2026, 7:15 PM MT | a still, the view `alligator.test` | right of the middle, upper half: the head | Does not match the approved picture | severe | `out/work/in/rounds/alligator/r1/crop-b-head-full-size-x1500-y330-800x560.jpg` | open | At the judged tick the animal heads away from the walker: no face, no eye and no shine are seen, though the view's own words say the eyes shine in the lantern. (By code, creatures: it heads 153 degrees away; 7 of 130 points of the near eye are seen, none of the far.) |
+| `alligator-2` | round 1, Dec 11, 2026, 7:15 PM MT | a still, the view `alligator.test` | the whole animal, middle of the frame | One thing reads as another | severe | `out/work/in/rounds/alligator/r1/crop-a-animal-full-size-x350-y120-1500x900.jpg` | open | At phone size the animal reads as a scaled log lying under the surface: no head, no eye, no wake, no line of water on it. |
+| `alligator-3` | round 1, Dec 11, 2026, 7:15 PM MT | a still, the view `alligator.test` | the head, right of the middle | Flat or plastic material | major | `out/work/in/rounds/alligator/r1/crop-b-head-full-size-x1500-y330-800x560.jpg` | open | The head is a smooth pale lump with dark oval hollows: no plates, no brow, no jaw line. |
+| `alligator-4` | round 1, Dec 11, 2026, 7:15 PM MT | a still, the view `alligator.test` | the neck and back, middle | Flat or plastic material | major | `out/work/in/rounds/alligator/r1/crop-a-animal-full-size-x350-y120-1500x900.jpg` | open | Every plate shines hard and gold, with black pits between the plates at the neck; the rows read as a pressed pattern, not the keeled plates of T-F. |
+| `alligator-5` | round 1, Dec 11, 2026, 7:15 PM MT | a still, the view `alligator.test` | the edge of the body all along, and the water behind it | Looks like a game | major | `out/work/in/rounds/alligator/r1/crop-c-tail-and-water-full-size-x700-y800-1100x730.jpg` | open | A body that glides leaves no ripple, no wake and no wet line; the part under water only darkens. |
+| `alligator-6` | round 1, Dec 11, 2026, 7:15 PM MT | a still, the view `alligator.test` | lower middle, under the water | One thing reads as another | minor | `out/work/in/rounds/alligator/r1/crop-c-tail-and-water-full-size-x700-y800-1100x730.jpg` | open | The legs are thin with spread toes and read as roots. |
+| `alligator-7` | round 1, Dec 11, 2026, 7:15 PM MT | a still, the view `alligator.test` | the whole animal | Does not match the approved picture | major | `out/work/in/rounds/alligator/r1/crop-a-animal-full-size-x350-y120-1500x900.jpg` | open | Gold and orange all over; the dark grey and olive skin of T-F is seen nowhere on it. |
 
 ### `spider` · The spider
 
