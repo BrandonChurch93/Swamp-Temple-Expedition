@@ -280,6 +280,7 @@ tests/tools/test-builds.test.mjs
 tests/tools/unit-sheet.test.mjs
 tests/tools/working-review.test.mjs
 tests/tools/world.test.mjs
+tests/walk/carried-tool-cuts-nothing.test.ts
 tests/world/afloat.test.ts
 tests/world/air.test.ts
 tests/world/alligator-trial.test.ts
