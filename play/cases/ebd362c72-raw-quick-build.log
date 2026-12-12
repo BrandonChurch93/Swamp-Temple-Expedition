@@ -1,0 +1,40 @@
+WHO scenes_near_builder
+HEAD ebd362c72585acf3a4888f41beb3b4ff3e0ccaaa (branch agent/scenes-near-band-cases)
+DATE Fri Dec 11 18:05:05 MST 2026
+FREE DISK BEFORE 980 MB
+COMMAND npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 212 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 419230432 bytes before, 244857468 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-w69NTn-K.js                       11.92 kB │ gzip:   5.19 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-FeA8UT4Z.js                   61.60 kB │ gzip:  22.46 kB
+dist/assets/walked-CE5zQPAk.js                     226.81 kB │ gzip:  72.41 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-C7RKugDV.js  1,421.79 kB │ gzip: 216.27 kB
+dist/assets/world-C5ljRh2w.js                    1,493.76 kB │ gzip: 395.10 kB
+
+✓ built in 4.16s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.9s of the 4.1s build (94%).
+
+  total  %build  calls   avg   max  callback
+   1.5s     37%      1  1.5s  1.5s  plugin showcase-packed-models · writeBundle
+   1.4s     34%      1  1.4s  1.4s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 4
+FREE DISK AFTER 980 MB
+ENDED Fri Dec 11 18:05:09 MST 2026
