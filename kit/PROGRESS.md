@@ -359,6 +359,24 @@ Units and their pictures: `units` in `config/showcase.json`. Judged views: `kit/
 
 Score reads a number and its word, for example `6, clear` (`kit/07-QUALITY-BAR.md`, The critics). "What ended its loop" is one of `Accepted by Brandon`, `parked`, or the hours.
 
+### Readings
+
+Readings in hand, never scores (the lead, Dec 11, 2026, 8:37 PM MT): one eye alone at phone size beside the approved picture, before or between rounds. One line a unit, its lowest reading: unit, number, whose eye, when. No record of a unit stands above its line here. A unit with a score in the table above has no line.
+
+- `landing`: 4, the deputy, Dec 11, 2026, 7:48 PM MT
+- `boardwalk`: 4, walk, Dec 11, 2026, 7:18 PM MT
+- `crossing`: 4, the deputy, Dec 11, 2026, 7:48 PM MT
+- `causeway`: 5, walk, Dec 11, 2026, 7:18 PM MT
+- `gate`: 4, walk, Dec 11, 2026, 7:18 PM MT
+- `logrun`: 4, walk, Dec 11, 2026, 7:18 PM MT
+- `roots`: 4, walk, Dec 11, 2026, 7:18 PM MT
+- `flooded`: 4, the deputy, Dec 11, 2026, 7:48 PM MT
+- `sideroom`: 4, the deputy, Dec 11, 2026, 7:48 PM MT
+- `heart`: 3, the deputy, Dec 11, 2026, 8:49 PM MT
+- `escape`: 3, the deputy, Dec 11, 2026, 8:45 PM MT
+- `spider`: 4, walk, Dec 11, 2026, 7:31 PM MT
+- `hands`: 4, the deputy, Dec 11, 2026, 8:32 PM MT
+
 ### Parts
 
 Parts not built yet, with state and why. The full register is `parts/PARTS.json`.
@@ -3241,6 +3259,9 @@ none
 - Dec 11, 2026, 8:41 PM MT: Landed, by addendum 019: batch 139, agent/scenes-near-band-cases 3e0edb91f merged into main: page test cases by near: the canvas fills the window at load and after a resize; the start panel shown or away.
 - Dec 11, 2026, 8:57 PM MT: Landed, by addendum 019: batch 140, agent/roomwater-flood-sheet c76e85993 merged into main: the escape's risen water draws by its own look block (brown, flowing, foam); one new test file; a working round, nothing finished.
 - Dec 11, 2026, 8:58 PM MT: Recorded: the quick list grown by room waters' new test file tests/world/risen-water.test.ts; 314 quick files, 61 slow.
+- Dec 11, 2026, 8:58 PM MT: Recorded: a list of readings under Units, apart from the Score column (lead, 8:37 PM): unit, number, whose eye, when. Lowest in hand: heart 3 and escape 3, readings, not scores.
+- Dec 11, 2026, 8:58 PM MT: kit/FAULTS.md: landing-1, by engine's measure on a local page: the walk begins under the loading line. Alligator-8 and -9 carry near's and creatures' words on the slabs and polygons.
+- Dec 11, 2026, 8:58 PM MT: Batch 140's look, the deputy alone: the escape reads 3 before and after the flood's sheet, the heart 3 before and after the puddle's rim. Nothing closed, nothing marked finished.
 
 ## From planning (Dec 1, 2026)
 
