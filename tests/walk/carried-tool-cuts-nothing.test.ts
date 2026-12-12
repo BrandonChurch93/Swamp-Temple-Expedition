@@ -21,7 +21,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import { handsOf } from '../../src/hands/shapes.ts';
-import type { CutSlot } from '../../src/scenes/cut.ts';
+import { cutBuildOf, type CutSlot } from '../../src/scenes/cut.ts';
 import type { TickInputs, Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
@@ -60,7 +60,7 @@ beforeAll(() => {
   world = makeWorld(sources, gatherSystems());
   seed = sources.config.seed;
   hz = Math.round(1 / world.tickSeconds);
-  swingsToCut = sources.config.units.boardwalk.build.cut.swings;
+  swingsToCut = cutBuildOf(sources, CURTAIN.unit).swings;
 });
 
 /** The still inputs with the main hand at a place of the rig's frame, the move asked for, and the turn of the rig. */
