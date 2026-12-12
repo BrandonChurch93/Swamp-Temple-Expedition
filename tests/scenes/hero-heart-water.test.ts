@@ -4,13 +4,20 @@
 // the same state has, and nowhere as a stand-in; and its row reads built, by code, as ruling W3 asks of a water
 // drawn so. A first pass, unjudged: the unit's number is not touched and nothing here says the water is done.
 // By node alone: no page, no picture.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { builtWaterOf, faultsOf, standInsOf, waterSheetsOf, type StandIn } from '../../src/core/draw.ts';
 import { makeState } from '../../src/walk/state.ts';
 import { areaOf, partOf } from '../../src/scenes/area.ts';
 import { goneDrawing } from '../../src/scenes/logrun/takes.ts';
 import { BETWEEN, PUDDLE, RIM, puddleOf, rimIn } from '../../src/scenes/heart/puddle.ts';
-import { builtByCode, builtSheetsOf, drawn, partsFaults, partsFileOf, SEED, sources, stateIn, statesOnTheWay, world } from './checks.ts';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import type { WorldPicture } from '../../src/core/standins.ts';
+import { areasOf } from '../../src/world/index.ts';
+import { readLook } from '../../src/world/look.ts';
+import { roomSheetsOf, wetRoomOf } from '../../src/world/pool.ts';
+import { builtByCode, builtSheetsOf, drawn, partsFaults, partsFileOf, ROOT, SEED, sources, stateIn, statesOnTheWay, world } from './checks.ts';
 
 const UNIT = 'heart';
 const NAMES = ['Water at the foot of the steps', 'Puddle in front of the altar'];
@@ -143,6 +150,81 @@ describe('the heart: the rim of the puddle in front of the altar', () => {
     const rim = puddleOf(sheet).shape.outline;
     expect(rimFaults(rim, builtWaterOf(sheet).shape.outline)).toEqual([]);
     expect(faultsOf([puddleOf(sheet)], Object.keys(sources.config.units))).toEqual([]);
+  });
+
+  // The fifth case, on the lead's word of Dec 11, 2026, 7:37 PM MT: the rim's area is no less than a stated share of the
+  // rectangle. Measured on the day the rim was laid: 0.9406 m2 of 1.38 m2, a share of 0.6816; the share stated is just under it.
+  const SHARE_LEAST = 0.68;
+  it('holds no less than 0.68 of the rectangle of the stand-in sheet, and a narrower rim is caught', () => {
+    const sheet = under();
+    const flat = builtWaterOf(sheet).shape.outline;
+    const rim = puddleOf(sheet).shape.outline;
+    expect(areaOfRing(flat)).toBeCloseTo(2.3 * 0.6, 6);
+    expect(areaOfRing(rim) / areaOfRing(flat)).toBeGreaterThanOrEqual(SHARE_LEAST);
+    // The broken copy: the same rim drawn in to nine tenths of its width holds less than the share.
+    const mid = (flat[0][1] + flat[2][1]) / 2;
+    expect(areaOfRing(rim.map(([x, z]) => [x, mid + (z - mid) * 0.9] as P)) / areaOfRing(flat)).toBeLessThan(SHARE_LEAST);
+  });
+
+  // On the same word: rings or steps drawn on the puddle stay inside the rim. The look draws a room's water, its rings
+  // and the wakes of steps in it, on the triangles of the room's sheets and on nothing else (src/world/pool.ts: the
+  // sheets' one geometry is `roomSheetsOf(...).triangles`, and the rings and wakes are that geometry's own colour). So
+  // it is shown from the triangles: for an eye in the heart they are the puddle's alone, every corner a point of the
+  // rim at the sheet's height, and together they cover the inside of the rim and nothing past it.
+  const raw = readRawConfig(ROOT) as unknown as { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
+  const readJson = (path: string) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
+  const layout = readJson(raw.world.layout.path) as { areas: { id: string | number }[] };
+  const look = readLook(readJson(raw.look.file), raw.look.lightGroups, layout.areas.map((a) => String(a.id)));
+  const room = areasOf(layout as Parameters<typeof areasOf>[0]).find((a) => a.id === '8')!;
+  const EYES = [0, 0.6, -45];
+  const pictureOf = (things: unknown[]) => ({ things, eyes: { p: EYES, q: [0, 0, 0, 1] } }) as unknown as WorldPicture;
+  /** Whether a point in plan lies inside a ring (a ray along x, the crossings counted). */
+  const insideRing = (ring: readonly P[], x: number, z: number) => ring.reduce((odd, [ax, az], i) => {
+    const [bx, bz] = ring[(i + 1) % ring.length];
+    return az > z !== bz > z && x < ax + ((z - az) * (bx - ax)) / (bz - az) ? !odd : odd;
+  }, false);
+  /** What is wrong with the triangles the look draws a room's water on, for a rim that lies in the world at `at`. */
+  const drawnFaultsOf = (triangles: ArrayLike<number>, rim: readonly P[], at: readonly number[]): string[] => {
+    const faults: string[] = [];
+    const ring = rim.map(([x, z]) => [x + at[0], z + at[2]] as P);
+    let area = 0;
+    for (let i = 0; i + 8 < triangles.length; i += 9) {
+      const corners = [0, 3, 6].map((k) => [triangles[i + k], triangles[i + k + 1], triangles[i + k + 2]]);
+      if (corners.some((c) => Math.abs(c[1] - at[1]) > 1e-4)) faults.push(`triangle ${i / 9} does not lie at the sheet's height`);
+      if (corners.some((c) => !ring.some((p) => Math.hypot(p[0] - c[0], p[1] - c[2]) < 1e-4))) faults.push(`triangle ${i / 9} has a corner that is no point of the rim`);
+      if (!insideRing(ring, (corners[0][0] + corners[1][0] + corners[2][0]) / 3, (corners[0][2] + corners[1][2] + corners[2][2]) / 3)) faults.push(`triangle ${i / 9} lies past the rim`);
+      area += Math.abs((corners[1][0] - corners[0][0]) * (corners[2][2] - corners[0][2]) - (corners[2][0] - corners[0][0]) * (corners[1][2] - corners[0][2])) / 2;
+    }
+    if (triangles.length / 9 !== rim.length - 2) faults.push(`${triangles.length / 9} triangles, not the ${rim.length - 2} of a ring of ${rim.length} points`);
+    if (Math.abs(area - areaOfRing(ring)) > 1e-3) faults.push(`the triangles hold ${area.toFixed(4)} m2 and the rim ${areaOfRing(ring).toFixed(4)} m2`);
+    return faults;
+  };
+
+  it('is all the look draws its rings and the wakes of steps on: the triangles of the heart\'s water are the rim\'s, in every state on the way', () => {
+    const nearM = look.water.mirrorKeepUnderM;
+    let shown = 0;
+    for (const [id, state] of states) {
+      const list = drawn(UNIT, state) as unknown as unknown[];
+      const [built] = builtSheetsOf(list as Parameters<typeof builtSheetsOf>[0]).filter((t) => t.part === PUDDLE);
+      const wet = wetRoomOf(pictureOf(list), raw.engine.standInRoundSidesCount, room, nearM);
+      // The temple's sinking takes the sheet down with it; where the room still holds water, it is the puddle's alone.
+      if (wet === null) continue;
+      const sheets = roomSheetsOf(pictureOf(list), raw.engine.standInRoundSidesCount, wet, nearM);
+      expect(sheets.parts, id).toEqual([PUDDLE]);
+      expect(drawnFaultsOf(sheets.triangles, built.shape.outline, built.pose.p), id).toEqual([]);
+      shown += 1;
+    }
+    expect(shown).toBeGreaterThan(0);
+    // As the heart starts the room is wet, so the case above is not passed over.
+    const first = drawn(UNIT, makeState(world, SEED, UNIT)) as unknown as unknown[];
+    const wet = wetRoomOf(pictureOf(first), raw.engine.standInRoundSidesCount, room, nearM);
+    expect(wet).not.toBeNull();
+    // The broken copy: the triangles of the rectangle, held against the rim, are caught.
+    const sheet = under();
+    const flat = [...first.filter((t) => (t as { part?: string }).part !== PUDDLE), builtWaterOf(sheet)];
+    const old = roomSheetsOf(pictureOf(flat), raw.engine.standInRoundSidesCount, wet!, nearM);
+    expect(old.parts).toEqual([PUDDLE]);
+    expect(drawnFaultsOf(old.triangles, puddleOf(sheet).shape.outline, sheet.pose.p)).not.toEqual([]);
   });
 
   it('fails on a broken copy: the rectangle put back, a rim past the sheet, a rim that crosses itself', () => {
