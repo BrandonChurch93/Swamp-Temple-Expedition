@@ -1,0 +1,26 @@
+WHO scenes_near_builder
+HEAD 5cc91c49ffcf0daf67da65c40e32929025818627 (branch agent/scenes-near-wisp-trial); changed files: public/models/boardwalk/crossing-trunk-behind-the-platform-left.glb public/models/boardwalk/crossing-trunk-crossing-left-far.glb public/models/boardwalk/crossing-trunk-crossing-left.glb public/models/boardwalk/crossing-trunk-crossing-right-1.glb public/models/boardwalk/crossing-trunk-crossing-right-2.glb 
+DATE Sat Dec 12 04:23:15 MST 2026
+FREE DISK BEFORE 1240 MB
+COMMAND npm run build -- --mode working
+   1.2s     34%      1  1.2s  1.2s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 4
+COMMAND npm run still -- --scene world --view crossing.test --tier film --width 2720 --height 1530 --out out/work/near/mends/wisp-179-after-crossing.test.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view crossing.test --tier film --width 2720 --height 1530 --out out/work/near/mends/wisp-179-after-crossing.test.png
+
+still: out/work/near/mends/wisp-179-after-crossing.test.png
+  the world, the view crossing.test in the state it names: the preset crossing at tick 0; from the camera of S03 in area 2a; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 1074.68 s to draw, 1.46 s to load
+  of the 1074.681 s to draw: 1073.984 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.697 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 5686f5e0f5f854fd799c2c0637a809750a5dc7097427f8f33b4cd94305452359
+  No stand-in piece is in the list the picture is drawn from: it names 322 built models of 317 parts and 11 built sheets of water of 11 parts.
+RC 0
+SECONDS 1079
+FREE DISK AFTER 1228 MB
+ENDED Sat Dec 12 04:41:18 MST 2026

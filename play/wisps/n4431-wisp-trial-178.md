@@ -37,3 +37,11 @@ Each place of half a metre where moss hangs in crossing.test's frame draws one d
 
 ## If wanted next
 One more draw with the lean halved and one tress in three taken out of the frame's bunches (a thinning step is not written yet). About 20 minutes a draw.
+
+## Take 179, added 4:43 AM MT by the clock: the lean more than halved
+- Trial branch head now: agent/scenes-near-wisp-trial ba33e790c08179c33f0d52c7a132550660a13e03 (take 179 on top of take 178's 5cc91c49f; the register by npm run parts alone; parts --check RC 0). The step: agent/scenes-near-bake d1565f3ba69ed9e391344153e8a9a3dfe5588979; wisp_moss.py now reads a named row; "wispMoss179": lean 0.02 to 0.06, bulge 0.02 to 0.05, the rest as take 178. Without the row's name the step still writes take 178's bytes (checked on one file).
+- MEASURED (raw-wisp179.log): 1,924 tresses in the frame; width, middle 0.11 m; leaves the straight line by 0.04 of its length at the middle, 0.06 at the ninth of ten; farthest step aside, middle 0.07 to 0.09 m, greatest 0.21 m; moss within 0.6 m of the way 0. A second run wrote the same bytes (one file tried). Bytes' and triangles' counts as take 176.
+- Still: crossing.test at film, RC 0, 1,079 s, drawn on 5cc91c49f (main 0b1baf1ec merged) + the five files; lowest free 1,199 MB (reckoned about 1,170).
+- NOT RUN on ba33e790c: tsc, the quick list, the crossing's cases. Main fb5b11846 is not merged into the trial branch.
+- SEEN by me: wisp-179-take-176-and-179-left-cut- and -right-cut-phone-844.png (176 at the left), wisp-179-take-178-and-179- (178 at the left). The tresses hang nearly straight down again but end in points and stand a little apart; the sprays of take 178 are gone. Of the three I would put take 179 beside S03. The moss is still darker and more than S03's.
+- No picture of take 179 beside S03 was made (the compare tool was not run while the gates ran).

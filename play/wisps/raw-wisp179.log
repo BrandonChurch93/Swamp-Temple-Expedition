@@ -1,0 +1,38 @@
+WHO scenes_near_builder
+HEAD agent/scenes-near-bake 3772d565b90358912bceb2c1fbab85c37b7d4f82 + the fourth word of wisp_moss.py and the row wispMoss179, not yet committed; inputs: take 176's files in ste/out/work/near/bake/feet-176; the tree read: ste-pairs at 5cc91c49ffcf0daf67da65c40e32929025818627
+DATE Sat Dec 12 04:23:03 MST 2026
+COMMAND python3 ste-bake/pipeline/blender/boardwalk/wisp_moss.py ste/out/work/near/bake/feet-176/crossing-trunk-behind-the-platform-left.glb ste/out/work/near/bake/wisp-179/crossing-trunk-behind-the-platform-left.glb /home/user/workspace/ste-pairs wispMoss179
+WISP MOSS {"file": "crossing-trunk-behind-the-platform-left.glb", "view": "crossing.test", "tresses": 1525, "places": 23, "placesInTheFrame": 21, "tressesInTheFrame": 1523, "swayed": 1523, "leftBeforeASolid": 0, "farthestStepAsideM": [0.05, 0.09, 0.14, 0.21], "bytes": 2506572}
+RC 0
+crossing-trunk-behind-the-platform-left.glb: 2506572 -> 2506572 bytes
+COMMAND python3 ste-bake/pipeline/blender/boardwalk/wisp_moss.py ste/out/work/near/bake/feet-176/crossing-trunk-crossing-left-far.glb ste/out/work/near/bake/wisp-179/crossing-trunk-crossing-left-far.glb /home/user/workspace/ste-pairs wispMoss179
+WISP MOSS {"file": "crossing-trunk-crossing-left-far.glb", "view": "crossing.test", "tresses": 315, "places": 36, "placesInTheFrame": 3, "tressesInTheFrame": 12, "swayed": 12, "leftBeforeASolid": 0, "farthestStepAsideM": [0.05, 0.07, 0.08, 0.1], "bytes": 1278760}
+RC 0
+crossing-trunk-crossing-left-far.glb: 1278760 -> 1278760 bytes
+COMMAND python3 ste-bake/pipeline/blender/boardwalk/wisp_moss.py ste/out/work/near/bake/feet-176/crossing-trunk-crossing-left.glb ste/out/work/near/bake/wisp-179/crossing-trunk-crossing-left.glb /home/user/workspace/ste-pairs wispMoss179
+WISP MOSS {"file": "crossing-trunk-crossing-left.glb", "view": "crossing.test", "tresses": 660, "places": 64, "placesInTheFrame": 12, "tressesInTheFrame": 178, "swayed": 178, "leftBeforeASolid": 0, "farthestStepAsideM": [0.05, 0.07, 0.11, 0.14], "bytes": 1529196}
+RC 0
+crossing-trunk-crossing-left.glb: 1529196 -> 1529196 bytes
+COMMAND python3 ste-bake/pipeline/blender/boardwalk/wisp_moss.py ste/out/work/near/bake/feet-176/crossing-trunk-crossing-right-1.glb ste/out/work/near/bake/wisp-179/crossing-trunk-crossing-right-1.glb /home/user/workspace/ste-pairs wispMoss179
+WISP MOSS {"file": "crossing-trunk-crossing-right-1.glb", "view": "crossing.test", "tresses": 823, "places": 88, "placesInTheFrame": 33, "tressesInTheFrame": 406, "swayed": 406, "leftBeforeASolid": 0, "farthestStepAsideM": [0.05, 0.07, 0.12, 0.19], "bytes": 1746208}
+RC 0
+crossing-trunk-crossing-right-1.glb: 1746208 -> 1746208 bytes
+COMMAND python3 ste-bake/pipeline/blender/boardwalk/wisp_moss.py ste/out/work/near/bake/feet-176/crossing-trunk-crossing-right-2.glb ste/out/work/near/bake/wisp-179/crossing-trunk-crossing-right-2.glb /home/user/workspace/ste-pairs wispMoss179
+WISP MOSS {"file": "crossing-trunk-crossing-right-2.glb", "view": "crossing.test", "tresses": 499, "places": 65, "placesInTheFrame": 6, "tressesInTheFrame": 90, "swayed": 90, "leftBeforeASolid": 0, "farthestStepAsideM": [0.05, 0.08, 0.15, 0.2], "bytes": 1740384}
+RC 0
+crossing-trunk-crossing-right-2.glb: 1740384 -> 1740384 bytes
+crossing-trunk-crossing-left.glb second run: same bytes
+crossing-trunk-crossing-left.glb without the fourth word: take 178's bytes
+COMMAND python3 ste/out/work/near/scratch/wisp_measure.py /home/user/workspace/ste-pairs crossing.test ste/out/work/near/bake/wisp-179
+crossing.test beside S03: tresses seen 1924
+  length m: quarter 0.89, middle 1.30, three quarters 1.99, ninth of ten 2.38
+  width m (the mean over its height): quarter 0.08, middle 0.11, three quarters 0.16, ninth of ten 0.21
+  width over length: quarter 0.05, middle 0.08, three quarters 0.13, ninth of ten 0.21
+  wander m (the middle line's farthest step aside from the straight line between its ends): quarter 0.04, middle 0.05, three quarters 0.07, ninth of ten 0.10
+  wander over length: quarter 0.03, middle 0.04, three quarters 0.05, ninth of ten 0.06
+  points a tress: quarter 10.00, middle 10.00, three quarters 10.00, ninth of ten 10.00
+  in the frame, px: width quarter 18.95, middle 28.36, three quarters 44.28, ninth of ten 64.09; height quarter 152.72, middle 226.61, three quarters 342.36, ninth of ten 390.20
+  0 to 8 m from the camera: 7 tresses; width px middle 89; height px middle 512; wander over length middle 0.035
+  8 to 14 m from the camera: 367 tresses; width px middle 52; height px middle 259; wander over length middle 0.037
+  14 to 22 m from the camera: 1550 tresses; width px middle 26; height px middle 217; wander over length middle 0.041
+RC 0

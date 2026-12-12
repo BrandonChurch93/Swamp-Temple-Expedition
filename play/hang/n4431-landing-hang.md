@@ -62,3 +62,10 @@ SEEN by me in take 177's pairs, for the deputy's look:
 
 - The before still's files carry main's old short name (927cb45db); the picture is named rightly (0b1baf1ec).
 - Take 175's after still and gates (20 minutes) were spent on a take I then did not hand in.
+
+## Added 4:48 AM MT by the clock: main fb5b11846 merged in (the deputy's note n4463, point 3)
+- Head now: agent/scenes-near-landing-hang 5ea65d3ca473fba7358a022f1ab3e7c0de900838 = 8a4fae1f2 + the merge of main fb5b1184659c51fa93558040646e75b254ef434a (merge, no rebase). Three files met in the merge (ASSETS.md, pipeline/blender/boardwalk/RECIPE.md, src/scenes/REPORT-near.md): both sides' lines kept, main's feet lines and the landing's lines; against main each now only adds (2, 2 and 12 lines). The register by npm run parts alone (RC 0).
+- Against main, ten files as before: the four landing trunk glbs, landing.models.json, parts/PARTS.json, ASSETS.md +2, RECIPE.md +2, REPORT-near.md +12, src/scenes/landing/models.test.ts +63 -1.
+- Gates on 5ea65d3ca: tsc RC 0; node tools/parts.mjs --check RC 0; the quick list whole 327 files, 3,238 passed, 1 expected fail, 2 skipped, RC 0, 324 s. Lowest free 1,160 MB; reckoned about 1,170 (10 MB heavier than counted).
+- The still and the pairs were drawn on 8a4fae1f2's files before this merge; the four glbs are the same bytes. No picture was drawn again.
+- src/walk/person-coarse.test.ts (n4463, point 2): not run; the head touches no file of walk, creatures, config/showcase.json, the engine, the layout or the colliders. tests/core/page.test.mjs alone: not run. tests/tools: not run, no row's state changed.
