@@ -237,6 +237,7 @@ tests/tools/animatic.test.mjs
 tests/tools/audiomap.test.mjs
 tests/tools/budget.test.mjs
 tests/tools/caps.test.mjs
+tests/tools/clock-score.test.mjs
 tests/tools/cut.test.mjs
 tests/tools/determinism-core.test.mjs
 tests/tools/draw-seconds.test.mjs

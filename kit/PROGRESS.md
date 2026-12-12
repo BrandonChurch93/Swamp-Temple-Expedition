@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch141 is on `main`; batch142 is not cut.
+- Open step: batches: batch142 is on `main`; batch143 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3263,6 +3263,7 @@ none
 - Dec 11, 2026, 8:58 PM MT: kit/FAULTS.md: landing-1, by engine's measure on a local page: the walk begins under the loading line. Alligator-8 and -9 carry near's and creatures' words on the slabs and polygons.
 - Dec 11, 2026, 8:58 PM MT: Batch 140's look, the deputy alone: the escape reads 3 before and after the flood's sheet, the heart 3 before and after the puddle's rim. Nothing closed, nothing marked finished.
 - Dec 11, 2026, 9:14 PM MT: Landed, by addendum 019: batch 141, agent/tools-seq-floor 54c262885 merged into main: flag --disk-floor-mb for one preview clip of one unit, a departure from the disk rule (ASK 45; Brandon, Dec 10, 5:21 PM).
+- Dec 11, 2026, 9:28 PM MT: Landed, by addendum 019: batch 142, agent/tools-clock-readings da82f932a merged into main: the clock reads the list of readings and prints the project score and the lowest in hand apart; one new test file.
 
 ## From planning (Dec 1, 2026)
 

@@ -174,7 +174,7 @@ export function readScores(progressText) {
   const units = [];
   const lines = progressText.split('\n');
   const head = lines.findIndex((l) => /^\|\s*Unit\s*\|\s*State\s*\|/.test(l));
-  if (head < 0) return { units, judged: [], lowest: null };
+  if (head < 0) return { units, judged: [], lowest: null, readings: readReadings(progressText, []) };
   for (let i = head + 2; i < lines.length && lines[i].startsWith('|'); i += 1) {
     const cells = lines[i].split('|').slice(1, -1).map((c) => c.trim());
     const name = (cells[0].match(/`([^`]+)`/) || [null, cells[0]])[1];
@@ -184,7 +184,51 @@ export function readScores(progressText) {
   }
   const judged = units.filter((u) => u.score !== null);
   const lowest = judged.length ? judged.reduce((a, b) => (b.score < a.score ? b : a)) : null;
-  return { units, judged, lowest };
+  return { units, judged, lowest, readings: readReadings(progressText, units.map((u) => u.unit)) };
+}
+
+// Reads the list of readings of kit/PROGRESS.md: the lines under the heading "### Readings", up to the next heading.
+// A reading is what an eye read of a unit that has no score yet: "- `heart`: 3, the deputy, Dec 11, 2026, 8:49 PM MT"
+// is the unit, the number, whose eye, when. A reading is never a score: nothing here goes into the Units table's
+// scores, and nothing of `readScores` above reads this list for a score. The lead, Dec 11, 2026, 8:37 PM MT: "Give the
+// readings a list of their own, never the Units score column: unit, number, whose eye, when."
+// `order` is the units in the order of the Units table: units that read the same lowest number are named in that order.
+// A line of the list that begins "- " and is not in the form, or names a unit a second time, is kept in `unread`.
+export function readReadings(progressText, order = []) {
+  const lines = progressText.split('\n');
+  const readings = []; const unread = [];
+  const head = lines.findIndex((l) => l.trim() === '### Readings');
+  if (head < 0) return { found: false, readings, unread, lowest: [] };
+  for (let i = head + 1; i < lines.length && !/^#{1,6}\s/.test(lines[i]); i += 1) {
+    if (!lines[i].startsWith('- ')) continue;
+    const m = lines[i].match(/^- `([^`]+)`: (\d+(?:\.\d+)?), ([^,]+), (.+)$/);
+    if (!m || readings.some((r) => r.unit === m[1])) { unread.push(lines[i]); continue; }
+    readings.push({ unit: m[1], number: Number(m[2]), numberText: m[2], eye: m[3].trim(), when: m[4].trim() });
+  }
+  const least = readings.length ? Math.min(...readings.map((r) => r.number)) : null;
+  const place = (unit) => (order.includes(unit) ? order.indexOf(unit) : order.length);
+  const lowest = readings.map((r, at) => ({ r, at })).filter((x) => x.r.number === least)
+    .sort((a, b) => place(a.r.unit) - place(b.r.unit) || a.at - b.at).map((x) => x.r);
+  return { found: true, readings, unread, lowest };
+}
+
+// The first sentence of the score line. The lead, Dec 11, 2026, 8:37 PM MT: "The line may not say 5 for the project:
+// no record stands above the lowest reading in hand". So the project has a score only when every unit of the table
+// has one (rule 3: the lowest of them); until then it says none yet, how many units are judged, and each with its
+// score. It reads the Units table alone: no reading reaches it.
+export function scoreSentence(scores) {
+  if (!scores || scores.units.length === 0) return 'Project score: none yet. Lowest scene: none yet (no Units table found).';
+  if (scores.judged.length < scores.units.length) return `Project score: none yet, ${scores.judged.length} of ${scores.units.length} units judged${scores.judged.map((u) => `, ${u.unit} ${u.score}`).join('')}.`;
+  return `Project score: ${scores.lowest.score}. Lowest scene: ${scores.lowest.unit} (${scores.lowest.scoreText}).`;
+}
+
+// The second sentence: the lowest reading in hand, named as a reading. Units that read the same lowest number are each
+// named, in the order of the Units table. It reads the list of readings alone: no score reaches it.
+export function inHandSentence(scores) {
+  const lowest = scores?.readings?.lowest ?? [];
+  if (lowest.length === 0) return 'Lowest in hand: none.';
+  const named = lowest.map((r) => `${r.unit} ${r.numberText}`).join(', ');
+  return lowest.length === 1 ? `Lowest in hand: ${named}, a reading, not a score.` : `Lowest in hand: ${named}, readings, not scores.`;
 }
 
 const h = (x) => (Math.round(x * 10) / 10).toFixed(1);
@@ -201,12 +245,9 @@ export function plainLines(state, scores) {
   if (state.quality.buildTeamDone) lines.push(`The build team has finished, so all ${h(s.leftHours)} hours left are for the finished film.`);
   else lines.push(`Kept for the finished film: ${h(s.keptForFilmHours)} hours. Free before the build team has finished: ${h(s.usableNowHours)} hours.`);
   if (state.quality.added.length > 0) lines.push(`Hours added on Brandon's word: ${h(addedHours(state))} (${state.quality.added.length} time${state.quality.added.length === 1 ? '' : 's'}).`);
-  if (!scores || scores.units.length === 0) lines.push('Project score: none yet. Lowest scene: none yet (no Units table found).');
-  else if (!scores.lowest) lines.push(`Project score: none yet. Lowest scene: none yet (0 of ${scores.units.length} units judged).`);
-  else {
-    const all = scores.judged.length === scores.units.length;
-    lines.push(`Project score: ${scores.lowest.score}${all ? '' : ` so far (${scores.judged.length} of ${scores.units.length} units judged)`}. Lowest scene: ${scores.lowest.unit} (${scores.lowest.scoreText}).`);
-  }
+  lines.push(`${scoreSentence(scores)} ${inHandSentence(scores)}`);
+  const unread = scores?.readings?.unread ?? [];
+  if (unread.length > 0) lines.push(`Readings not read: ${unread.length} ${unread.length === 1 ? 'line' : 'lines'} of the list of readings in kit/PROGRESS.md ${unread.length === 1 ? 'is' : 'are'} not in the form "- \`unit\`: number, whose eye, when", or name${unread.length === 1 ? 's' : ''} a unit a second time: ${unread.map((l) => `"${l}"`).join(' / ')}`);
   const phases = Object.entries(s.buildHoursByPhase).map(([k, v]) => `Phase ${k}: ${h(v)}`).join('; ');
   if (s.check !== 'not reached') lines.push(`Quality check: ${s.check}.`);
   lines.push(`Build time so far, measured only (build work has no hour cap): ${h(s.buildHours)} hours${phases ? ` (${phases})` : ''}.`);
