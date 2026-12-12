@@ -17,8 +17,8 @@
           "public/models/alligator/alligator.glb"
         ],
         "script": {
-          "branch": "agent/creatures-bake",
-          "commit": "ac7c31de3cf495311ccdbc5bd5f41a10d17cc79e",
+          "branch": "agent/creatures-bake-r1",
+          "commit": "05e76c8839666f08d79440a98987a5c0d3046fa9",
           "path": "pipeline/blender/alligator/build.py"
         }
       }
@@ -39,8 +39,8 @@
           "public/models/alligator/alligator.glb"
         ],
         "script": {
-          "branch": "agent/creatures-bake",
-          "commit": "ac7c31de3cf495311ccdbc5bd5f41a10d17cc79e",
+          "branch": "agent/creatures-bake-r1",
+          "commit": "05e76c8839666f08d79440a98987a5c0d3046fa9",
           "path": "pipeline/blender/alligator/build.py"
         }
       }
