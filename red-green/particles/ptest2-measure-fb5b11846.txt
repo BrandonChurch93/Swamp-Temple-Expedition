@@ -1,0 +1,32 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-particles-key, HEAD fb5b1184659c51fa93558040646e75b254ef434a
+tree against that head (git status --short, whole; nothing listed = equal):  M src/core/draw.ts; M src/core/standins.ts; M src/scenes/escape/torrents.ts; M src/world/flying.ts;?? dist;?? node_modules;?? references;
+when: started 5:11:02 AM MT, Dec 12; ended 5:38:11 AM MT, Dec 12
+what: the particles' second cost measure (n4327 points 1 and 4): scratch build of main fb5b11846, preview tier, 1280x720, tick 36,972 drawn twice, one session a mode
+command: node ../scratch/ptest-measure.mjs today-fb5b11846 preview 1280x720 ../takes/whole.take.json 18486,18486 off:0 square:0 softnow:0 soft:0:1:0.85 soft:1536:1:1
+rc 0
+--- output, raw ---
+off:0 preview 1280x720 {"frame":18486,"seconds":170.159,"pageDraw":169.98,"sha":"14afafb67884","tick":36972,"inAir":0,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4038,"leastMb":3855}
+off:0 preview 1280x720 {"frame":18486,"seconds":131.786,"pageDraw":131.636,"sha":"14afafb67884","tick":36972,"inAir":0,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4046,"leastMb":3855}
+square:0 preview 1280x720 {"frame":18486,"seconds":170.183,"pageDraw":169.915,"sha":"6ba39a64d0cf","tick":36972,"inAir":1795,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":3949,"leastMb":3747}
+square:0 preview 1280x720 {"frame":18486,"seconds":132.121,"pageDraw":131.996,"sha":"6ba39a64d0cf","tick":36972,"inAir":1795,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4010,"leastMb":3747}
+softnow:0 preview 1280x720 {"frame":18486,"seconds":170.164,"pageDraw":169.871,"sha":"a4d685b3a378","tick":36972,"inAir":1795,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4015,"leastMb":3747}
+softnow:0 preview 1280x720 {"frame":18486,"seconds":131.719,"pageDraw":131.59,"sha":"a4d685b3a378","tick":36972,"inAir":1795,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":3996,"leastMb":3747}
+soft:0:1:0.85 preview 1280x720 {"frame":18486,"seconds":192.302,"pageDraw":192.167,"sha":"70fee02784c4","tick":36972,"inAir":1795,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":3994,"leastMb":3747}
+soft:0:1:0.85 preview 1280x720 {"frame":18486,"seconds":153.272,"pageDraw":153.14,"sha":"70fee02784c4","tick":36972,"inAir":1795,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4003,"leastMb":3747}
+soft:1536:1:1 preview 1280x720 {"frame":18486,"seconds":191.513,"pageDraw":191.206,"sha":"8b557f51eb08","tick":36972,"inAir":1338,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":3951,"leastMb":3747}
+soft:1536:1:1 preview 1280x720 {"frame":18486,"seconds":154.385,"pageDraw":154.236,"sha":"8b557f51eb08","tick":36972,"inAir":1338,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4017,"leastMb":3747}
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-particles-key, HEAD fb5b1184659c51fa93558040646e75b254ef434a
+tree against that head (git status --short, whole; nothing listed = equal):  M src/core/draw.ts; M src/core/standins.ts; M src/scenes/escape/torrents.ts; M src/world/flying.ts;?? dist;?? node_modules;?? references;
+when: started 5:38:34 AM MT, Dec 12; ended 5:49:13 AM MT, Dec 12
+what: the same measure, two more sets: the size cut to 0.45 of the wants at today's count; the wants' size at 400 asked in the air
+command: node ../scratch/ptest-measure.mjs today-fb5b11846 preview 1280x720 ../takes/whole.take.json 18486,18486 soft:0:1:0.45 soft:400:1:1
+rc 0
+--- output, raw ---
+soft:0:1:0.45 preview 1280x720 {"frame":18486,"seconds":176.828,"pageDraw":176.675,"sha":"036822adcee9","tick":36972,"inAir":1795,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4038,"leastMb":3829}
+soft:0:1:0.45 preview 1280x720 {"frame":18486,"seconds":137.686,"pageDraw":137.537,"sha":"036822adcee9","tick":36972,"inAir":1795,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4031,"leastMb":3829}
+soft:400:1:1 preview 1280x720 {"frame":18486,"seconds":175.846,"pageDraw":175.61,"sha":"39efddcf6820","tick":36972,"inAir":347,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":3933,"leastMb":3732}
+soft:400:1:1 preview 1280x720 {"frame":18486,"seconds":137.433,"pageDraw":137.307,"sha":"39efddcf6820","tick":36972,"inAir":347,"rig":[0.02,0,-15.4],"yaw":-345,"fault":null,"availMb":4003,"leastMb":3732}
+--- end of output ---

@@ -1,0 +1,42 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-particles-key, HEAD fb5b1184659c51fa93558040646e75b254ef434a
+tree against that head (git status --short, whole; nothing listed = equal):  M src/core/draw.ts; M src/core/standins.ts; M src/scenes/escape/torrents.ts; M src/world/flying.ts;?? dist;?? node_modules;?? references;
+when: started 5:10:35 AM MT, Dec 12; ended 5:10:51 AM MT, Dec 12
+what: scratch build for the particles' second cost measure: main fb5b11846 with the scratch patch (never committed)
+command: npm run build
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 424744472 bytes before, 247750708 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-_rTBAYUD.js                       24.17 kB │ gzip:   9.67 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-Dd1hc-Nh.js                   61.88 kB │ gzip:  22.57 kB
+dist/assets/walked-C68ki1kY.js                     242.06 kB │ gzip:  77.21 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/world-CmDzwIld.js                    1,495.43 kB │ gzip: 396.09 kB
+dist/assets/_virtual_showcase-world-DDSZJVl8.js  1,520.63 kB │ gzip: 226.78 kB
+
+✓ built in 14.40s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 13.6s of the 14.4s build (95%).
+
+  total  %build  calls    avg   max  callback
+   8.4s     58%      1   8.4s  8.4s  plugin showcase-packed-models · writeBundle
+   2.5s     18%      1   2.5s  2.5s  plugin vite:prepare-out-dir · renderStart
+   1.3s      9%    209  6.4ms  1.3s  plugin showcase-facts · load
+   1.0s      7%    208  4.9ms  1.0s  plugin showcase-world · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+--- end of output ---

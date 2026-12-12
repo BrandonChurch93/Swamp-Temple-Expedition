@@ -71,3 +71,50 @@ Seconds of the second draw of one frame (the first draw of a frame after a jump 
 The first try handed the take to the page through node and drove the machine out of memory (76 MB of 7,957
 left, no swap). I stopped my own job. Since then the page fetches the take and the script stops itself under
 300 MB free; 1.0 to 2.7 GB stayed free through every run above (the leastMb column).
+
+## Added 6:12 AM MT, Dec 12: the second measure, on today's torrents (n4327 points 1 and 4)
+
+Asked by the deputy's note n4327: on one view, the largest set under 5 percent, once with the count held at what
+the escape's torrents put in the air today and the size cut, once with the size held and the count cut; and what
+a soft round spot of the squares' size costs.
+
+MEASURED on a scratch build of main fb5b11846 with a scratch patch (never committed; kept on the machine as
+out/work/scratch/particle-cost-scratch-2.diff, not put up here), preview tier, 1,280 by 720, the whole take, tick 36,972
+drawn twice, the second draw read. Rig [0.02, 0, -15.4], yaw -345: NOT the view of the table above (the old take
+replays to another place on today's main), so these rows compare with each other only. One browser session a
+mode. Both draws of a mode gave the same bytes in every mode. Least memory free 3,732 MB.
+
+| Mode | In the air | Size | Second draw | Against off |
+|---|---|---|---|---|
+| off (no sources) | 0 | | 131.786 s | |
+| square, today | 1,795 | 0.011 to 0.015 m | 132.121 s | +0.25 percent |
+| soft round, today's sizes | 1,795 | 0.011 to 0.015 m | 131.719 s | -0.05 percent |
+| soft round, the wants' sizes times 0.85 | 1,795 | fall 0.1275 to 0.51 m, spray 0.255 to 1.02 m | 153.272 s | +16.30 percent |
+| soft round, the wants' sizes | 1,338 | fall 0.15 to 0.6 m, spray 0.3 to 1.2 m | 154.385 s | +17.15 percent |
+| soft round, SIZE CUT to 0.45 of the wants | 1,795 | fall 0.0675 to 0.27 m, spray 0.135 to 0.54 m | 137.686 s | +4.48 percent |
+| soft round, COUNT CUT, the wants' sizes | 347 | fall 0.15 to 0.6 m, spray 0.3 to 1.2 m | 137.433 s | +4.28 percent |
+
+THE TWO LINES ASKED (point 1):
+- Count held at today's 1,795 in the air: the size cut to 0.45 of the wants costs +4.48 percent.
+- Size held at the wants: the count cut to 347 in the air costs +4.28 percent.
+
+Both stand under the cap by about half a point, and from session to session the reading moves by about 1.5
+percent (the table above). So neither is safely under: a set meant to hold the cap wants more room. RECKONED,
+not measured, by a straight line through these rows (the cost goes with the count, and with the square of the
+size): about 0.4 of the wants at today's count, or about 280 in the air at the wants' sizes, would stand near
++3.5 percent.
+
+THE LINE ASKED (point 4): a soft round spot of the size the squares have now (0.011 to 0.015 m), 1,795 in the
+air, costs nothing that can be measured: -0.05 percent against off, where today's squares read +0.25, both
+inside the noise. That is the simplest thing and comes first.
+
+WHAT A SOFT EDGE TAKES IN THE DRAW (a finding of the build, not a measure): in the world the particles wear the
+look's material (src/world/flying.ts, the look's label), so a soft edge needs lines of the look's there (blend
+on, no depth write, a round sheet for the alpha). Inside the engine's label a ROUND patch by shape alone can be
+built: eight sides instead of four, the same size across, no blend and no sort, behind a key that is off.
+
+TESTS THAT HOLD THE SQUARE TODAY (named for the lead, none edited): tests/core/standins.test.ts line 730 ("lays
+each particle as a square of its size"); tests/world/flying-water.test.ts lines 42 to 51, 116 and 131 to 149.
+
+Raw: red-green/particles/today-fb5b11846.jsonl.txt, ptest2-build-fb5b11846.txt, ptest2-measure-fb5b11846.txt.
+NOT RUN: any other view, tier or size; the key's build; the probe with the key on.
