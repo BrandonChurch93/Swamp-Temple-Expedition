@@ -1,0 +1,17 @@
+WHO creatures_builder
+WHEN 9:42:17 PM Dec 11 MT
+HEAD 62b36d0df9d64ffaeaa1e3c4857debd9694ff9cd (agent/creatures-alligator-r1)
+TREE 0 changed paths
+COMMAND npm run still -- --scene world --view spider.walker --out out/work/creatures/sp1/draw/spider-walker-film.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view spider.walker --out out/work/creatures/sp1/draw/spider-walker-film.png
+
+still: out/work/creatures/sp1/draw/spider-walker-film.png
+  the world, the view spider.walker in the state it names: the preset roots.rears at tick 60; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 2191.25 s to draw, 13.61 s to load
+  of the 2191.253 s to draw: 2190.223 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 1.030 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 eb992fc509cd9b715d6376fba707541ab8d5882c54dde36fc99bdc08ac7cffed
+  No stand-in piece is in the list the picture is drawn from: it names 325 built models of 321 parts and 11 built sheets of water of 11 parts.
+RC 0
+
