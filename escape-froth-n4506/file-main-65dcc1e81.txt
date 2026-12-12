@@ -1,0 +1,9 @@
+extensions: None ; nodes: [('escape.torrents-through-the-side-walls-of-the-hall:torrent-wate', None, None, None)]
+points 113536, triangles 157504; types: pos 5126, tint 5126 SCALAR, flow 5126 VEC2, colour 5123 VEC4 normalized True
+y  0.00..0.20:  38170 points; tint mean 0.435, tenth 0.149, nine tenths 0.727; flow down 2.80..3.55; colour mean [    0.        0.    49768.433 65535.   ]
+y  0.20..0.30:  15884 points; tint mean 0.419, tenth 0.252, nine tenths 0.677; flow down 2.70..3.38; colour mean [    0.        0.    50564.635 65535.   ]
+y  0.30..0.45:   8812 points; tint mean 0.495, tenth 0.311, nine tenths 0.732; flow down 2.55..3.38; colour mean [    0.        0.    55998.033 65535.   ]
+y  0.45..0.70:   7723 points; tint mean 0.482, tenth 0.108, nine tenths 0.747; flow down 2.30..3.22; colour mean [    0.        0.    53400.631 65535.   ]
+y  0.70..1.20:   6318 points; tint mean 0.289, tenth 0.000, nine tenths 0.716; flow down 1.80..2.91; colour mean [    0.        0.    33135.368 65535.   ]
+y  1.20..2.00:  11069 points; tint mean 0.203, tenth 0.000, nine tenths 0.671; flow down 0.90..2.35; colour mean [    0.        0.    24380.866 65535.   ]
+y  2.00..9.00:  25560 points; tint mean 0.203, tenth 0.000, nine tenths 0.680; flow down 0.00..1.51; colour mean [    0.        0.    23694.938 65535.   ]
