@@ -90,6 +90,8 @@
   "material": "swamp-trunk-bark",
   "leastShareOfPoints": 0.5
  },
+ "wispMoss": {"view": "crossing.test", "material": "hanging-moss", "placeM": 0.5, "lean": [0.04, 0.14], "bulge": [0.03, 0.08], "ownTurn": 0.6, "footWidth": 0.35},
+ "wispMossNote": "A TRIAL, take 178 (Dec 12, 2026, 3:54 AM MT; the deputy's note n4431, point 1: the crossing's tresses are still denser and straighter than S03's wisps). wisp_moss.py, run after uneven_feet.py on the crossing's trunk files: a bunch sways together and each tress narrows toward its foot; heights stay. Not laid on any hand-in; it waits for the deputy's look at a trial draw.",
  "unevenFeet": {
   "note": "uneven_feet.py beside this file (take 174, written Dec 12, 2026; the deputy's note n4375 of 12:12 AM MT, point 4: the crossing's level feet). The hanging moss of a trunk's file as it lies, with no Blender: each place where moss hangs (a tress and those hung from the same top) of which view's camera sees a point in its frame gets one share, and each of its tresses is stretched by it down from its own top. The share: e to the power of (wave.ln times the sine along wave.along, one wave every wave.everyM metres, plus a draw of the place's own within ownLn to either side), held inside stretch. No foot is brought under lowestYM (a height of the world; the water stands at -1.2 and the camera of S03 at 1.17), and no tress is made longer where the camera would see it before a solid of thickenMoss.leftAsItIsBeforeKinds. placeM: tops nearer than this count as one place. framePx: the frame the feet are counted in for the step's own line. Run on a file as it lay before the step, never on its own output.",
   "material": "hanging-moss",
