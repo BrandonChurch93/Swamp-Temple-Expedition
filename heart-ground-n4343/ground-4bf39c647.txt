@@ -1,0 +1,34 @@
+the camera of heart.test: the layout's S12 of area 8, at [-0.301, 0.225, -39.8], looks at [-0.175, 0.179, -44.798], 34.62 degrees high; frame 1280 by 720
+chamber-paving.glb
+  wet-wall-block-stone: 19899 triangles in 243 joined pieces; y -1.296..-0.973; material "wet-wall-block-stone", colour factor [0.8, 0.8, 0.8, 1], texture no, alpha OPAQUE, two-sided True
+    in the frame (by the middle of a triangle): 11711 triangles of 142 pieces; in the frame's lowest third: 10915 triangles of 142 pieces
+    area facing up: 168.95 square m in all; in the frame 98.05; in the lowest third 94.45
+    the pieces in the lowest third: across x 0.04..11.08 m (median 0.65), across z 0.08..11.08 (median 0.70), high 0.000..0.297 (median 0.248); their tops y -1.060..-0.977
+  leaf-litter: 24176 triangles in 5199 joined pieces; y -1.044..-0.883; material "leaf-litter", colour factor [0.8, 0.8, 0.8, 1], texture no, alpha OPAQUE, two-sided True
+    in the frame (by the middle of a triangle): 16855 triangles of 3633 pieces; in the frame's lowest third: 16578 triangles of 3602 pieces
+    area facing up: 42.05 square m in all; in the frame 29.14; in the lowest third 28.94
+    the pieces in the lowest third: across x 0.00..0.36 m (median 0.11), across z 0.00..0.33 (median 0.11), high 0.000..0.051 (median 0.013); their tops y -1.041..-0.883
+stepping-slabs-in-front-of-the-altar.glb
+  wet-wall-block-stone: 467 triangles in 5 joined pieces; y -0.995..-0.909; material "wet-wall-block-stone", colour factor [0.8, 0.8, 0.8, 1], texture no, alpha OPAQUE, two-sided True
+    in the frame (by the middle of a triangle): 467 triangles of 5 pieces; in the frame's lowest third: 467 triangles of 5 pieces
+    area facing up: 2.28 square m in all; in the frame 2.28; in the lowest third 2.28
+    the pieces in the lowest third: across x 0.20..1.00 m (median 0.64), across z 0.16..1.09 (median 0.69), high 0.028..0.061 (median 0.049); their tops y -0.952..-0.909
+  leaf-litter: 784 triangles in 152 joined pieces; y -1.031..-0.931; material "leaf-litter", colour factor [0.8, 0.8, 0.8, 1], texture no, alpha OPAQUE, two-sided True
+    in the frame (by the middle of a triangle): 784 triangles of 152 pieces; in the frame's lowest third: 784 triangles of 152 pieces
+    area facing up: 1.20 square m in all; in the frame 1.20; in the lowest third 1.20
+    the pieces in the lowest third: across x 0.04..0.28 m (median 0.12), across z 0.01..0.24 (median 0.11), high 0.000..0.008 (median 0.004); their tops y -1.029..-0.931
+ferns-on-the-paving.glb
+  fern: 10056 triangles in 50 joined pieces; y -1.045..-0.480; material "fern", colour factor [0.8, 0.8, 0.8, 1], texture no, alpha OPAQUE, two-sided True
+    in the frame (by the middle of a triangle): 7437 triangles of 42 pieces; in the frame's lowest third: 6841 triangles of 42 pieces
+    area facing up: 33.56 square m in all; in the frame 27.22; in the lowest third 22.35
+    the pieces in the lowest third: across x 0.35..1.96 m (median 0.80), across z 0.36..2.05 (median 0.75), high 0.082..0.539 (median 0.258); their tops y -0.923..-0.480
+thick-root-across-the-altar-front.glb
+  bark-of-the-heart-tree: 2580 triangles in 3 joined pieces; y -1.000..-0.502; material "bark-of-the-heart-tree", colour factor [0.8, 0.8, 0.8, 1], texture no, alpha OPAQUE, two-sided True
+    in the frame (by the middle of a triangle): 2580 triangles of 3 pieces; in the frame's lowest third: 2580 triangles of 3 pieces
+    area facing up: 0.53 square m in all; in the frame 0.53; in the lowest third 0.53
+    the pieces in the lowest third: across x 1.72..1.77 m (median 1.76), across z 0.16..0.18 (median 0.17), high 0.413..0.498 (median 0.455); their tops y -0.587..-0.502
+roots-of-the-tree-down-its-trunk-and-over-the-altar.glb
+  bark-: 66456 triangles in 31 joined pieces; y -1.055..3.380; material "bark-of-the-heart-tree", colour factor [0.8, 0.8, 0.8, 1], texture no, alpha OPAQUE, two-sided True
+    in the frame (by the middle of a triangle): 65986 triangles of 31 pieces; in the frame's lowest third: 25730 triangles of 31 pieces
+    area facing up: 14.55 square m in all; in the frame 14.55; in the lowest third 9.51
+    the pieces in the lowest third: across x 0.28..2.88 m (median 1.27), across z 0.28..2.24 (median 0.92), high 0.583..4.381 (median 1.907); their tops y -0.438..3.380
