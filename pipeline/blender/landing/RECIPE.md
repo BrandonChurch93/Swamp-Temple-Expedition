@@ -22,3 +22,5 @@ Blender 4.5.17 LTS (linux x64), no window:
 ## The takes
 
 Each take: the commit of this branch it was baked at, and what it wrote.
+
+- Take 1 (Dec 12, 2026, 1:55 PM MT), at commit `6af10954ee467571f5094ef2d617e7f4235a2459` of this branch, read against `agent/landing-quality` (main `8f77a8ff6` with the landing's two rows of `config/look.json`): `landing-step-off.glb` 440 triangles, 28,632 bytes, sha256 `349f27f180052a5ab3631ba0d6cc86f43f4fed4b8d64d189be43811f383ed7bc`, materials `broken-plank-wood`, `dock-and-boardwalk-wood`; `landing-flat-boat.dressing.glb` 2,696 triangles, 178,360 bytes, sha256 `1183e49c800ba7b3762b97ed089731dc7bff30b9000044547b60d654069d9158`, materials `boat-wood`, `hemp-rope`. MEASURED: baked twice, the same bytes both times.
