@@ -4,7 +4,7 @@ A READING, NOT A SCORE, until the lead has read the table (n4195) and the deputy
 
 FLAG, found at 7:20 PM MT while reading my own folders for n4235 point 3: I am NOT a looker who built none of the units for TWO rows. The lead's note n2650 of Dec 4, 2026, 8:52 PM MT (saved as out/work/walk-note-148.md) set me to build the side room and the flooded room "as the third scene builder", and my folders out/work/sideroom and out/work/flooded hold that work of Dec 4 to Dec 9. Later work on both rooms is of other builders. So the rows of flooded and sideroom below are a builder's reading of rooms he worked on: I leave them as written, marked, and the deputy rules whether their numbers count. The other rows are of units I did not build.
 
-State: 12 of 14 rows (spider added 7:35 PM MT, Dec 11, after spider.walker was made in 2,168 s, not cut). hands follows its still; escape follows its two stills (both NOT MADE yet). No new still begins under 500 MB free (n4235); free stood at 443 MB when the runner ended.
+State: 12 of 14 rows (spider added 7:31 PM MT, Dec 11 (commit 0765ea853 wrote 7:35 PM here, a time I had not read from the clock; mended at 7:31 PM MT, Dec 11), after spider.walker was made in 2,168 s, not cut). hands follows its still; escape follows its two stills (both NOT MADE yet). No new still begins under 500 MB free (n4235); free stood at 443 MB when the runner ended.
 
 ## The table
 
