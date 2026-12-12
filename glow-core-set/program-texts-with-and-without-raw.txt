@@ -1,0 +1,60 @@
+{
+ "errors": [],
+ "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+ "keyWithout": "look-surface-attribute-own",
+ "keyWith": "look-surface-attribute-own",
+ "materialKeysSame": true,
+ "programs": 2,
+ "threeKeysSame": false,
+ "fragment": {
+  "same": false,
+  "lettersFirst": 96555,
+  "lettersSecond": 96867,
+  "linesFirst": 2319,
+  "linesSecond": 2323,
+  "firstDifferingLetter": 1117,
+  "linesOnlyInFirst": [],
+  "linesOnlyInSecond": [
+   "#define LOOK_GLOW_CORE ",
+   "uniform float uSfGlowCore;",
+   "  float sfCoreFace = abs(dot(nonPerturbedNormal, normalize(vViewPosition)));",
+   "  totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(max(totalEmissiveRadiance.r, max(totalEmissiveRadiance.g, totalEmissiveRadiance.b))), uSfGlowCore * sfCoreFace * sfCoreFace);"
+  ],
+  "firstHasDefine": false,
+  "secondHasDefine": true,
+  "firstHasUniform": false,
+  "secondHasUniform": true
+ },
+ "vertex": {
+  "same": false,
+  "lettersFirst": 19394,
+  "lettersSecond": 19418,
+  "firstDifferingLetter": 729,
+  "linesOnlyInFirst": [],
+  "linesOnlyInSecond": [
+   "#define LOOK_GLOW_CORE "
+  ]
+ },
+ "threeKeyFirstDiffersAt": 19,
+ "threeKeyLengths": [
+  284,
+  300
+ ],
+ "threeKeyAround": [
+  "physical,STANDARD,,highp,srgb-linear,false,,false,false,fal",
+  "physical,STANDARD,,LOOK_GLOW_CORE,,highp,srgb-linear,false,"
+ ]
+}
+CONSOLE: ["warning: [.WebGL-0x183c00378a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) @ http://127.0.0.1:5199/out/work/glow/check-5.html"]
+ANSWERS OF 400 OR MORE, AND FAILED REQUESTS: []
+REQUESTS: 17
+http://127.0.0.1:5199/out/work/glow/check-5.html
+http://127.0.0.1:5199/@vite/client
+http://127.0.0.1:5199/out/work/glow/check-5.ts
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three.js?v=4de82ef4
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three.module-CMu24Vqm.js?v=4de82ef4
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js?v=4de82ef4
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three_examples_jsm_libs_meshopt___decoder__module__js.js?v=4de82ef4
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three_examples_jsm_utils_SkeletonUtils__js.js?v=4de82ef4
+http://127.0.0.1:5199/config/look.json
+http://127.0.0.1:5199/world/layout.json
