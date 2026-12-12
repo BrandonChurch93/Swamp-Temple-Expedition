@@ -1667,15 +1667,15 @@
       "hands": {
         "lantern-tin": {
           "wears": "hands-lantern-tin",
-          "wearsNote": "The hands' own row in place of the shared one (the deputy's note n4262 of Dec 11, 2026): a trial on agent/hands-look-r1."
+          "wearsNote": "The build's starting number (here a name: the surface worn), set by the hands builder at 8:33 PM MT, Dec 11, 2026 (the deputy's note n4262 of that day: a shared row is not changed, the hands' thing gets a row of its own): a trial on agent/hands-look-r1, where it can be taken back."
         },
         "rusted-tin": {
           "wears": "hands-rusted-tin",
-          "wearsNote": "The hands' own row in place of the shared one (the deputy's note n4262 of Dec 11, 2026): a trial on agent/hands-look-r1."
+          "wearsNote": "The build's starting number (here a name: the surface worn), set by the hands builder at 8:33 PM MT, Dec 11, 2026 (the deputy's note n4262 of that day: a shared row is not changed, the hands' thing gets a row of its own): a trial on agent/hands-look-r1, where it can be taken back."
         },
         "lantern-glass": {
           "wears": "hands-lantern-glass",
-          "wearsNote": "The hands' own row in place of the shared one (the deputy's note n4262 of Dec 11, 2026): a trial on agent/hands-look-r1."
+          "wearsNote": "The build's starting number (here a name: the surface worn), set by the hands builder at 8:33 PM MT, Dec 11, 2026 (the deputy's note n4262 of that day: a shared row is not changed, the hands' thing gets a row of its own): a trial on agent/hands-look-r1, where it can be taken back."
         }
       }
     },
@@ -2806,7 +2806,7 @@
           0.1
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.3,
+        "roughness01": 0.35,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"pale lilac, no steel shine\"); was 0.4.",
         "grainM": [
           0.05,
@@ -2823,14 +2823,14 @@
         "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
         "lichen01": 0,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
-        "metal01": 1,
+        "metal01": 0.5,
         "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal. Set to 0.5 by the lead's note of 11:18 PM MT, Dec 3, 2026: at 1 the blade read flat black in the page, because a whole metal has no colour of its own and the look has no environment for it to mirror yet. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"pale lilac, no steel shine\"); was 0.3.",
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          2.4,
-          2.55,
-          1.95
+          1.0,
+          1.05,
+          1.35
         ],
         "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Raised on the steel with its metal share lowered (the lead's note of 11:18 PM MT, Dec 3, 2026): a start, to be tuned beside the machete's picture. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"pale lilac, no steel shine\"); was [1.9, 1.9, 1.85].",
         "through01": 0,
@@ -3126,8 +3126,8 @@
           0.115
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.6,
-        "roughness01Note": "The build's starting number, ruled by the lead's note n2480 (Dec 4, 2026, 1:21 PM MT), to be judged by the eye at the next look; it is tuned by measuring, and every change is logged. How rough it is, dry. It was 0.5, which laid a sheen on the wrist and the knuckles that skin in a swamp's shade does not have. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"waxy even skin\"); was 0.8.",
+        "roughness01": 0.8,
+        "roughness01Note": "The build's starting number, ruled by the lead's note n2480 (Dec 4, 2026, 1:21 PM MT), to be judged by the eye at the next look; it is tuned by measuring, and every change is logged. How rough it is, dry. It was 0.5, which laid a sheen on the wrist and the knuckles that skin in a swamp's shade does not have.",
         "grainM": [
           0.006,
           0.006
@@ -3135,7 +3135,7 @@
         "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
         "furrow01": 0,
         "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
-        "reliefM": 0.002,
+        "reliefM": 0.005,
         "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"waxy even skin\"); was 0.0005.",
         "seamM": 0,
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
@@ -5739,17 +5739,17 @@
       "hands-lantern-glass": {
         "note": "The hands' own row of the surface \"lantern-glass\", which other units wear too: a copy of that row as it stood on main 592a510f8, with `clear01` changed for the trial of Dec 11, 2026 (the deputy's note n4262: a shared row is not changed, the hands' thing gets a row of its own). Worn through surfaces.wearByUnit.hands.",
         "colour": [
-          0.5,
-          0.48,
-          0.42
+          0.1,
+          0.095,
+          0.085
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"its glass a cloudy white bottle\", the deputy's note n4272); was [0.5, 0.48, 0.42].",
         "darkColour": [
-          0.3,
-          0.28,
-          0.24
+          0.05,
+          0.047,
+          0.04
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"its glass a cloudy white bottle\", the deputy's note n4272); was [0.3, 0.28, 0.24].",
         "roughness01": 0.15,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
@@ -5785,7 +5785,7 @@
         "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
         "rim01": 0,
         "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
-        "clear01": 0.8,
+        "clear01": 0.75,
         "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog. LOG 10:55 PM MT, Dec 5, 2026: 0.8 -> 0.94 by the hands builder's measure of 10:54 PM MT, Dec 5, 2026 (STATED by it, one scratch frame of its own at the film tier, the lantern held near at the landing, beside the lantern's picture T-B; not measured by the quality team): the globe's file has an outer and an inner wall, so two to four skins of 0.2 lay over one another and the globe read milky white; at 0.94 the wires behind it and the flame stand through it. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"dark dome on pale loops, not a lamp\"); was 0.94.",
         "lichenSizeTimes": 1,
         "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
