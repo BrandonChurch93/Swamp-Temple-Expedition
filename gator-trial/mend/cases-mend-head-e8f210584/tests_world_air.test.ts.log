@@ -1,0 +1,24 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:12:55 MST 2026
+HEAD: e8f210584d9823636b09937852c3ec2db48d780d (branch agent/look-alligator-trial; 0 lines of git status)
+FREE-MB-BEFORE: 1581
+COMMAND: npm test -- tests/world/air.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/air.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/air.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 1407[2mms[22m[39m
+     [33m[2m✓[22m[39m gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`) [33m 337[2mms[22m[39m
+     [33m[2m✓[22m[39m holds a share of a shaft's whole light in the mist between its rays, by its row's own number, and leaves the stone and a row without the number as they stand (the lead's note n3045 of Dec 5, 2026: the log run beside S06, whose rays stand in a glow of their own light; `haze01` of `inside.shaftSplitByFire`) [33m 323[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m   Start at [22m 08:12:56
+[2m   Duration [22m 2.38s[2m (transform 377ms, setup 0ms, import 797ms, tests 1.41s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1581

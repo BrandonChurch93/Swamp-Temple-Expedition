@@ -1,0 +1,7 @@
+00:30:17 START head 4128541da4a1bd526e29ff5a26cac52352b030c3 work-MB 1611 shm-MB 2965
+00:30:17 BEFORE BUILD mend (counted: dips about 165 MB, net 0) work-MB 1611 shm-MB 2965
+00:31:10 build mend SECONDS: 53 FREE-MB-LEAST: 1444 
+00:31:10 BEFORE STILL mend-404 (counted: about 5 MB) work-MB 1605 shm-MB 2965
+00:40:28 still mend-404 SECONDS: 558 RC: 0  bdb9a51db13b639bcbe471553b527f1af5e31edd6f2d5e119660a19077ac1544 work-MB 1602 shm-MB 2965
+00:40:28 BEFORE STILL mend-479 (counted: about 5 MB) work-MB 1602 shm-MB 2965
+00:41:42 round 3 stopped by me while mend-479 drew (no picture written): the eye at tick 404 with lanternBack 1 stood at 230, 195, 84 (a brightness of 180 in the orb's middle), over the figure of 145; the number is lowered and the stills are drawn anew

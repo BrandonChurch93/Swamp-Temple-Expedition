@@ -1,0 +1,23 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:12:52 MST 2026
+HEAD: e8f210584d9823636b09937852c3ec2db48d780d (branch agent/look-alligator-trial; 0 lines of git status)
+FREE-MB-BEFORE: 1581
+COMMAND: npm test -- tests/world/afloat.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/afloat.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/afloat.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1154[2mms[22m[39m
+     [33m[2m✓[22m[39m cover the water where a leaf lies and nowhere else, with a leaf's outline [33m 987[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 08:12:53
+[2m   Duration [22m 1.97s[2m (transform 349ms, setup 0ms, import 604ms, tests 1.15s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1581

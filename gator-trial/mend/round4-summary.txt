@@ -1,0 +1,13 @@
+00:42:11 START head 6f549a4575a40a6b25098c0e620e0af1a3bf1078 work-MB 1600 shm-MB 2965
+00:42:11 BEFORE BUILD mend (counted: dips about 165 MB, net 0) work-MB 1600 shm-MB 2965
+00:43:49 build mend SECONDS: 98 FREE-MB-LEAST: 1433 
+00:43:49 BEFORE STILL mend2-404 (counted: about 5 MB) work-MB 1599 shm-MB 2965
+00:53:17 still mend2-404 SECONDS: 568 RC: 0  15377bb14aba42f5e6e1330f99e9885c6fd8f07a566377924fb629ce6b86ec2b work-MB 1594 shm-MB 2965
+00:53:17 BEFORE STILL mend2-479 (counted: about 5 MB) work-MB 1594 shm-MB 2965
+01:01:49 still mend2-479 SECONDS: 512 RC: 0  b651d742f5d3d2154517e1f22ef28cd7ee9563955f14bd3addde1b87d227ac85 work-MB 1587 shm-MB 2965
+01:01:50 at main 8f8401fcaea2771cb01a05ff733f0ceb6f70ecc3 status-lines 0
+01:01:50 BEFORE BUILD main (counted: dips about 165 MB, net 0) work-MB 1587 shm-MB 2965
+01:03:21 build main SECONDS: 91 FREE-MB-LEAST: 1419 
+01:03:21 BEFORE STILL head-479 (counted: about 5 MB) work-MB 1585 shm-MB 2965
+01:11:45 still head-479 SECONDS: 504 RC: 0  f0ac3ee135efeb4c664107a4dc9f33ed05cdcc2135a13663c71a0abfb23ba86c work-MB 1581 shm-MB 2965
+01:11:45 END on agent/look-alligator-trial 6f549a4575a40a6b25098c0e620e0af1a3bf1078 status-lines 0 work-MB 1581 shm-MB 2965 (dist is main's build)

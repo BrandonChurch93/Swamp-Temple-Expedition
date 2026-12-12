@@ -1,0 +1,42 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 00:30:17 MST 2026
+HEAD: 4128541da4a1bd526e29ff5a26cac52352b030c3 (0 lines of git status; branch agent/look-alligator-trial)
+FREE-MB-BEFORE: 1611 memory available 5988
+COMMAND: npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (573 out of the store): 422988944 bytes before, 247194076 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-GDIUxDwy.js                       23.93 kB │ gzip:   9.58 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DwrU-PSh.js                   61.78 kB │ gzip:  22.52 kB
+dist/assets/walked-DMc_2KXN.js                     240.07 kB │ gzip:  76.60 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-fW1NeYS5.js  1,460.38 kB │ gzip: 220.97 kB
+dist/assets/world-YLX8P2UW.js                    1,494.42 kB │ gzip: 395.35 kB
+
+✓ built in 51.61s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 50.8s of the 51.6s build (98%).
+
+  total  %build  calls    avg    max  callback
+  25.3s     49%      1  25.3s  25.3s  plugin vite:prepare-out-dir · renderStart
+  13.2s     26%      1  13.2s  13.2s  plugin showcase-packed-models · writeBundle
+   6.1s     12%    209   29ms   6.1s  plugin showcase-facts · load
+   5.8s     11%    208   28ms   5.8s  plugin showcase-world · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+SECONDS: 53
+FREE-MB-LEAST: 1444
+FREE-MB-AFTER: 1605
+RC: 0

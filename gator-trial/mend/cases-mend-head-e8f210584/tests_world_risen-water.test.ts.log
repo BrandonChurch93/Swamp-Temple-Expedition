@@ -1,0 +1,25 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:14:43 MST 2026
+HEAD: e8f210584d9823636b09937852c3ec2db48d780d (branch agent/look-alligator-trial; 0 lines of git status)
+FREE-MB-BEFORE: 1580
+COMMAND: npm test -- tests/world/risen-water.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/risen-water.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/risen-water.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2340[2mms[22m[39m
+     [33m[2m✓[22m[39m in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of [33m 1309[2mms[22m[39m
+     [33m[2m✓[22m[39m is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area [33m 404[2mms[22m[39m
+     [33m[2m✓[22m[39m at the judged state of the escape are two in the hall, one at the foot of each torrent, and none in any other room [33m 313[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 08:14:43
+[2m   Duration [22m 11.17s[2m (transform 1.13s, setup 0ms, import 8.66s, tests 2.34s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 11
+FREE-MB-AFTER: 1580

@@ -1,0 +1,18 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 00:31:10 MST 2026
+HEAD: 4128541da4a1bd526e29ff5a26cac52352b030c3 (0 lines of git status)
+FREE-MB-BEFORE: 1605 memory available 5775
+COMMAND: npm run still -- --scene world --view alligator.test --tick 404 --tier film --out out/work/gator/mend-404.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view alligator.test --tick 404 --tier film --out out/work/gator/mend-404.png
+
+still: out/work/gator/mend-404.png
+  the world, the view alligator.test at tick 404, the tick asked for: NOT the state the view names, which is the preset setback.boardwalk.end at tick 479. A working still, never the judged one: compare puts it beside no picture. The preset setback.boardwalk.end with the config's seed and no inputs; from the eyes of a walker who stands at the place the view names (x 0, z 40.6, facing -20.16 degrees), looking at the point [1.3,-1.35,37.06]; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 539.40 s to draw, 11.98 s to load
+  of the 539.405 s to draw: 537.920 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 1.485 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 bdb9a51db13b639bcbe471553b527f1af5e31edd6f2d5e119660a19077ac1544
+  No stand-in piece is in the list the picture is drawn from: it names 329 built models of 324 parts and 11 built sheets of water of 11 parts.
+SECONDS: 558
+FREE-MB-AFTER: 1602
+RC: 0
