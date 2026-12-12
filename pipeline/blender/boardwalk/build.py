@@ -570,7 +570,7 @@ def trunk(s, part, rng):
     # Take 128 (the lead's note n3045): a hung liana of this unit's own trunks is one woody stem that thins toward its lower end and wears little moss
     # (the keys hungShape and skin of the liana), where it was one or two thick strands side by side, mossed like a thing that lies face up. No draw is added or left out.
     Hs = Lz.get('hungShape') or {}
-    for A in LIMB_ENDS:
+    for li, A in enumerate(LIMB_ENDS):
       for hv in range(rng.randint(*Lz['hung'])):
         A = A + Vector((rng.uniform(-0.5, 0.5), 0, rng.uniform(-0.5, 0.5))); ha = rng.uniform(0, 2 * math.pi); hd = rng.uniform(*Lz['footOutM'])
         h_b = Vector((A.x + hd * math.cos(ha), BED_Y, A.z + hd * math.sin(ha))); h_sag = rng.uniform(0.0, 0.5); h_r = rng.uniform(*Lz['radiusM']) * 0.8; h_n = rng.choice((1, 1, 2)); h_at = (False, False)
@@ -581,7 +581,15 @@ def trunk(s, part, rng):
             h_b = point(y_, math.atan2(A.z - c_.z, A.x - c_.x) + (ha - math.pi) * Lz['hungAsideOfTurn']); lo_, hi_ = Lz['hungSlackOfLength']
             h_sag = (h_b - A).length * (lo_ + (hi_ - lo_) * h_sag / 0.5); h_n = 1; h_at = (False, True)
         if Hs: h_n = Hs.get('strands', h_n); h_r *= Hs.get('radiusOf', 1.0)
-        vine_run(vsh, A, h_b, h_sag, h_r, rng, strands=h_n, n=Lz.get('hungRings', 48), at_trunk=h_at, skin=Lz.get('skin'), tip=Hs.get('tipOfBase'))
+        # Take 170 (hungShape.twist, wave, bowM; the deputy's note n4263, point 4b): a hung liana stood as one straight strand from its limb to the bed, a pole to the eye.
+        # With the keys its strands are twisted round each other, it wanders more, and its middle hangs aside as a slack rope's does, by a draw of its own stream
+        # (away from the walker's way where the other side is clear). No draw of the trunk's stream is added or left out.
+        h_bow = None
+        if Hs.get('bowM'):
+            rb = rng_for(f'{part}:hung bow:{li}:{hv}'); ba = rb.uniform(0, 2 * math.pi); h_bow = Vector((math.cos(ba), 0, math.sin(ba))) * rb.uniform(*Hs['bowM']); mid = A.lerp(h_b, 0.5)
+            if in_the_way(mid.x + h_bow.x, mid.z + h_bow.z, Hs['bowClearM']) and not in_the_way(mid.x - h_bow.x, mid.z - h_bow.z, Hs['bowClearM']): h_bow = -h_bow
+            print('HUNG', json.dumps({'part': part, 'from': [round(v, 2) for v in A], 'to': [round(v, 2) for v in h_b], 'bow': [round(v, 2) for v in h_bow], 'strands': h_n}))
+        vine_run(vsh, A, h_b, h_sag, h_r, rng, strands=h_n, n=Lz.get('hungRings', 48), at_trunk=h_at, skin=Lz.get('skin'), tip=Hs.get('tipOfBase'), twist=Hs.get('twist'), wave=Hs.get('wave'), bow=h_bow)
     del LIMB_ENDS[:]
     # Knees round the foot, out of the walker's way.
     for ki in range(rng.randint(*T['knees'])):
@@ -731,17 +739,21 @@ def in_the_way(x, z, clear=1.3):
             if abs(d.dot(ax)) < s_['size'][0] / 2 + 0.45 and abs(d.dot(az)) < s_['size'][2] / 2 + 0.45: return True
     return False
 
-def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=(False, False), skin=None, tip=None):
-    """A vine from A to B, sagging; two strands wind round each other. skin: the masks of a hanging stem (take 128); tip: its girth at B as a part of its girth at A."""
+def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=(False, False), skin=None, tip=None, twist=None, wave=None, bow=None):
+    """A vine from A to B, sagging; two strands wind round each other. skin: the masks of a hanging stem (take 128); tip: its girth at B as a part of its girth at A.
+    Take 170 (the deputy's note n4263, point 4b): twist: the strands stand evenly round the middle line and turn turnsPerM times a metre, outOfGirth of a strand's girth out of it;
+    wave: how far the line wanders (m, metres) and how often (perM); bow: how far its middle hangs aside of the straight line, a slack rope's belly. Without them: as before."""
     kk = rng.random() * 77; d = (B - A); ln = d.length; d = d.normalized()
     e1 = d.cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = d.cross(e1)
-    wob = SH['liana']['waveM'] * min(1.0, ln / 4)
+    wob = (wave['m'] if wave else SH['liana']['waveM']) * min(1.0, ln / 4); every = wave['perM'] if wave else 0.8
     for sidx in range(strands):
         pts = []
         for i in range(n + 1):
             q = i / n; p = A.lerp(B, q); p.y -= sag * 4 * q * (1 - q); ends = math.sin(math.pi * q) if not broken_end else math.sin(math.pi * q / 2)
-            p += (e1 * nz(kk, q * ln * 0.8, 0) + e2 * nz(0, q * ln * 0.8, kk)) * (wob * ends)
-            if strands > 1: tw = sidx * math.pi + q * ln * 2.4; p += (e1 * math.cos(tw) + e2 * math.sin(tw)) * (r0 * 1.05)
+            p += (e1 * nz(kk, q * ln * every, 0) + e2 * nz(0, q * ln * every, kk)) * (wob * ends)
+            if bow is not None: p += bow * (4 * q * (1 - q))
+            if strands > 1 and twist: tw = 2 * math.pi * (sidx / strands + q * ln * twist['turnsPerM']); p += (e1 * math.cos(tw) + e2 * math.sin(tw)) * (r0 * twist['outOfGirth'])
+            elif strands > 1: tw = sidx * math.pi + q * ln * 2.4; p += (e1 * math.cos(tw) + e2 * math.sin(tw)) * (r0 * 1.05)
             pts.append(p)
         # Moss gathers on a vine where it meets its trunk.
         Cu = SH['curtain']; near = [min((q_ * ln) if at_trunk[0] else 1e9, ((1 - q_) * ln) if at_trunk[1] else 1e9) for q_ in (i / n for i in range(n + 1))]
@@ -803,14 +815,29 @@ def winds(sw, side, hold, s):
         return max(found) if found else t['size'][0] / 2
     def flat(p): return math.hypot(p.x - tc.x, p.z - tc.z)
     def ang(p): return math.atan2(p.z - tc.z, p.x - tc.x)
+    # Take 170 (winds.held; the deputy's note n4263, point 4b): `bark` is the widest reach of the trunk over a patch of it, so round a trunk with ribs and hollows
+    # the liana ran from rib to rib and stood off the hollows between them, a loop of wire off the trunk to the eye (MEASURED by this take's line WINDS, insideTheWidestReachM:
+    # round the near trunk right of the break the line held to the skin runs 0.03 to 0.83 m inside the line the widest reach gave; round the trunk at the boardwalk's left, 0.01 to 0.64 m).
+    # With the key the trunk's skin is met by a ray toward its middle at each step's own height and way round, never further out than `bark` says, and the line
+    # is eased by the key's own count of passes: it lies on the skin it winds round. Where it leaves the trunk, and every draw, stay. Without the key: as before.
+    Hd = Wd.get('held'); skin_at = bark
+    if Hd:
+        from mathutils.bvhtree import BVHTree
+        V_, F_ = [], []
+        for shp in PARTS.get(part, {}).values():
+            base = len(V_); V_ += [Vector(v) for v in shp.v]; F_ += [[base + i for i in f] for f in shp.f]
+        skin_tree = BVHTree.FromPolygons(V_, F_); far_ = t['size'][0] * Wd['trunkWithinOfWidth']
+        def skin_at(h, a):
+            dirn = Vector((math.cos(a), 0, math.sin(a))); hit = skin_tree.ray_cast(Vector((tc.x, h, tc.z)) + dirn * far_, -dirn, far_)
+            return min(bark(h, a), far_ - hit[3]) if hit[0] is not None else bark(h, a)
     # 1. Round the trunk: the line is taken up where it first stands clear of the bark, and before that it climbs round the trunk.
     out_at = next((i for i, p_ in enumerate(line) if flat(p_) > bark(p_.y, ang(p_)) + girth + Wd['clearM']), None)
     if out_at is not None and out_at < len(line) - 6:
         X = line[out_at]; aX = ang(X); dX = flat(X); phi = Vector((-math.sin(aX), 0, math.cos(aX))); sg = 1.0 if (line[out_at + 4] - X).dot(phi) >= 0 else -1.0
         turns = rs.uniform(*Wd['trunkTurns']); rise = rs.uniform(*Wd['trunkRiseM']); m = max(24, int(2 * math.pi * turns * dX / Wd['stepM'])); rho = []
         for j in range(m + 1):
-            q = j / m; a = aX - sg * 2 * math.pi * turns * (1 - q); h = max(WATER_Y + Wd['overWaterM'], X.y - rise * turns * (1 - q)); rho.append((a, h, bark(h, a) + girth * Wd['onBarkOfGirth']))
-        for _ in range(Wd['trunkEven']): rho = [rho[0]] + [(rho[j][0], rho[j][1], rho[j][2] * 0.5 + (rho[j - 1][2] + rho[j + 1][2]) * 0.25) for j in range(1, m)] + [rho[m]]
+            q = j / m; a = aX - sg * 2 * math.pi * turns * (1 - q); h = max(WATER_Y + Wd['overWaterM'], X.y - rise * turns * (1 - q)); rho.append((a, h, skin_at(h, a) + girth * Wd['onBarkOfGirth']))
+        for _ in range(Hd['even'] if Hd else Wd['trunkEven']): rho = [rho[0]] + [(rho[j][0], rho[j][1], rho[j][2] * 0.5 + (rho[j - 1][2] + rho[j + 1][2]) * 0.25) for j in range(1, m)] + [rho[m]]
         helix = []
         for j, (a, h, d) in enumerate(rho):
             q = j / m; w = clamp((q - (1 - Wd['blend'])) / Wd['blend']); w = w * w * (3 - 2 * w); g = clamp(q / Wd['blend']); d = (d * (1 - w) + dX * w) - Wd['trunkSinkM'] * (1 - g * g * (3 - 2 * g))
@@ -819,7 +846,7 @@ def winds(sw, side, hold, s):
         for _ in range(Wd['joinPasses']):  # where it leaves the bark it turns in a curve, not at a point
             line = line[:lo] + [line[i] * 0.5 + (line[i - 1] + line[i + 1]) * 0.25 for i in range(lo, hi + 1)] + line[hi + 1:]
         first_free = j0
-        print('WINDS', json.dumps({'side': side, 'trunk': t['name'], 'turns': round(turns, 2), 'riseM': round(rise, 2), 'leavesAtM': round(X.y - WATER_Y, 2), 'fromM': round(helix[0].y - WATER_Y, 2), 'atRadiusM': [round(min(r_[2] for r_ in rho), 3), round(max(r_[2] for r_ in rho), 3)]}))
+        print('WINDS', json.dumps({'side': side, 'trunk': t['name'], 'turns': round(turns, 2), 'riseM': round(rise, 2), 'leavesAtM': round(X.y - WATER_Y, 2), 'fromM': round(helix[0].y - WATER_Y, 2), 'atRadiusM': [round(min(r_[2] for r_ in rho), 3), round(max(r_[2] for r_ in rho), 3)], 'insideTheWidestReachM': [round(min(bark(r_[1], r_[0]) + girth * Wd['onBarkOfGirth'] - r_[2] for r_ in rho), 3), round(max(bark(r_[1], r_[0]) + girth * Wd['onBarkOfGirth'] - r_[2] for r_ in rho), 3)]}))
     else: first_free = 0
     runs = [0.0]
     for i in range(1, len(line)): runs.append(runs[-1] + (line[i] - line[i - 1]).length)

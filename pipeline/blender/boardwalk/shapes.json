@@ -397,7 +397,7 @@
    0.2,
    2.2
   ],
-  "hungShape": {"strands": 1, "radiusOf": 1.1, "tipOfBase": 0.55},
+  "hungShape": {"strands": 3, "radiusOf": 0.62, "tipOfBase": 0.55, "twist": {"turnsPerM": 0.8, "outOfGirth": 1.05}, "wave": {"m": 0.4, "perM": 1.1}, "bowM": [0.15, 0.4], "bowClearM": 0.9}, "hungShapeTake170Note": "Take 170 (Dec 11, 2026, 9:40 PM MT; the deputy's note n4263, point 4b, major: the reviewers of `alligator.test` saw `a dead-straight pale pole` across the trunk right of the break: a hung liana, one strand from its limb straight to the bed). hungShape now: strands 3 (1 before), each radiusOf 0.62 of the drawn girth (1.1 before, so the rope is about as wide as the one stem was); twist: the strands stand evenly round the middle line, turnsPerM turns a metre, outOfGirth of a strand's girth out of it; wave: the line wanders m metres (liana.waveM 0.22 before) perM times a metre (0.8 before, a number of the code); bowM: how far the middle hangs aside of the straight line, by a draw of its own stream per liana, turned away from the walker's way where that side is in it within bowClearM. Working numbers of the bake. Without the keys: as before.",
   "skin": {"moss": [0.0, 0.0], "upGain": 0.0, "northGain": 0.0, "wet": [0.4, 0.8], "mossGain": 0.3},
   "take128Note": "Take 128 (Dec 7, 2026; the lead's note n3045 and the lead's mail of 10:07 PM MT, Dec 6: the boardwalk beside LOOK and beside its own picture of the break). hungShape: a liana that hangs from a limb's end of this unit's own trunks: strands, how many (before: one or two, by a draw that is still made); radiusOf, its girth as a part of what it was; tipOfBase, its girth at its lower end as a part of its girth at the limb. skin: the masks of the lianas of this unit's own trunks, the wound ones and the hung ones: mossGain, the share of the moss they keep of what the swamp gives a thing by its facing; wet, along the whole stem. The trunks of other units read neither key (trunksOfOtherUnitsBuild.liana names both as null) and keep every byte. Working numbers of the bake, by eye beside the two pictures."
  },
@@ -1343,7 +1343,7 @@
     ],
     "trunkSinkM": 0.03,
     "trunkWithinOfWidth": 1.6,
-    "trunkEven": 6,
+    "trunkEven": 6, "held": {"even": 3}, "heldTake170Note": "Take 170 (Dec 11, 2026, 9:40 PM MT; the deputy's note n4263, point 4b, major: `wire loop floats off the bark`: the still sweep round the near trunk right of the break stood off the built bark between its ribs: MEASURED by the take's line WINDS, insideTheWidestReachM: the held line runs 0.03 to 0.83 m inside the line the widest reach gave). held: the trunk's skin is met by a ray toward its middle at each step's own height and way round, from trunkWithinOfWidth of its width out, never further out than the widest reach of the patch (the reading before); even: the passes that ease the line round the trunk while this key stands (trunkEven is not read then). Without the key: as before.",
     "overWaterM": 0.25,
     "onBarkOfGirth": 0.85,
     "clearM": 0.01,
