@@ -1,0 +1,43 @@
+WHO: hero_second_builder
+HEAD: 13767c9c23b972231e8baeab2f16a6e06af99ab8 (local branch hero-heart-waters2; tree 0 file(s) not committed)
+COMMAND: npm run build
+started: 7:10:34 PM MT, Dec 11, 2026
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 212 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (558 out of the store): 419230432 bytes before, 244857468 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-g6kQLq6N.js                       11.92 kB │ gzip:   5.19 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DOt2_Elu.js                   61.78 kB │ gzip:  22.51 kB
+dist/assets/walked-_528TbeB.js                     226.81 kB │ gzip:  72.41 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-C7RKugDV.js  1,421.79 kB │ gzip: 216.27 kB
+dist/assets/world-C5ljRh2w.js                    1,493.76 kB │ gzip: 395.10 kB
+
+✓ built in 6.66s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 6.2s of the 6.7s build (93%).
+
+  total  %build  calls    avg   max  callback
+   2.8s     41%      1   2.8s  2.8s  plugin vite:prepare-out-dir · renderStart
+   1.9s     29%      1   1.9s  1.9s  plugin showcase-packed-models · writeBundle
+   1.0s     15%    208  4.9ms  1.0s  plugin showcase-facts · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+RC: 0
+ended: 7:10:42 PM MT, Dec 11, 2026

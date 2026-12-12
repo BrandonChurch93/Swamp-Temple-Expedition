@@ -1,0 +1,11 @@
+PROBE
+ground.ceilings: 19 entries, sha256 83ffabdd75a17ad41f3b4bf7ad3a533f3ee8fa2bafb08424582af38c4be7590b
+ground.floors: 155 entries, sha256 fcfe0c9b301df35fb0f87c869d0fe571c40dd47e464f4964b37369c9f7746a1d
+ground.places: 57 entries, sha256 0fc8eb941d12a3ec0c2bf04fe318fd05be7b16107421c6cc2a1fbf7649f1c9f3
+ground.solids: 143 entries, sha256 3d59e917b132bd6dcede01f65ac225433a473f9cccfb12d4cff3c06fd298bbfc
+ground.waters: 11 entries, sha256 da09965ddc05a5eaa796aef9c377dc82e4969cae3d193ad7cefa0653e794eae1
+ground whole: sha256 3f9c5a15f1298b88f891cfb68838e7bcbc22680c79cac1cb8d55704bb309e3d6
+heart drawn: 46 things; without its waters sha256 2364ebe2cc6d8f0c55325e6f849511c8a486045ee0822d9138e6b462781b773f
+heart.water-at-the-foot-of-the-steps: pose [0,-1.2,-40.25], depthM 0.02, 4 points, x -0.7..0.7, z -0.75..0.75, area 2.1000 m2, whole sha256 9f57a67afbb3621c7292e3a61e11560206fed011a8e1e2428fea28f62c56a8b4
+heart.puddle-in-front-of-the-altar: pose [0.05,-0.99,-43.9], depthM 0.02, 78 points, x -1.15..1.15, z -0.3..0.3, area 0.9406 m2, whole sha256 ca81d7dc4309766db43c82d3852f3721430955de001c3be4c6569d6c98ded312
+PROBE END

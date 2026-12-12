@@ -1,0 +1,12 @@
+PROBE
+the rectangle of the stand-in sheet (before)
+sheet y -0.99; box x -1.100..1.200 z -44.200..-43.600; 4 points; files of the heart drawn: 44; with triangles over the box: public/models/heart/stone/chamber-paving.glb (637), public/models/heart/stone/ferns-on-the-paving.glb (96), public/models/heart/stone/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb (348)
+points in the outline 13800 (1.3800 m2); open water 11784 (1.1784 m2, 85.4 percent); under stone 2016 (0.2016 m2)
+under which file: public/models/heart/stone/chamber-paving.glb 0.0364 m2; public/models/heart/stone/ferns-on-the-paving.glb 0.0282 m2; public/models/heart/stone/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb 0.1370 m2
+highest top over the sheet: least -1.060, middle -1.033, most -0.354; points with no made top under them 0
+the outline the branch hands in (after)
+sheet y -0.99; box x -1.100..1.200 z -44.200..-43.600; 78 points; files of the heart drawn: 44; with triangles over the box: public/models/heart/stone/chamber-paving.glb (637), public/models/heart/stone/ferns-on-the-paving.glb (96), public/models/heart/stone/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb (348)
+points in the outline 9413 (0.9413 m2); open water 8308 (0.8308 m2, 88.3 percent); under stone 1105 (0.1105 m2)
+under which file: public/models/heart/stone/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb 0.0862 m2; public/models/heart/stone/ferns-on-the-paving.glb 0.0242 m2; public/models/heart/stone/chamber-paving.glb 0.0001 m2
+highest top over the sheet: least -1.060, middle -1.033, most -0.437; points with no made top under them 0
+PROBE END
