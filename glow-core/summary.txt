@@ -1,0 +1,2 @@
+01:45:47 glow check BEFORE (counted: a dev server's cache under out/work/glow/.vite, under 30 MB; no build, no still) work-MB 1569 shm-MB 2965
+01:46:38 glow check AFTER work-MB 1563 shm-MB 2965; out/work/glow holds 6 MB; the dev server stopped

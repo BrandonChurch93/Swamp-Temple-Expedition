@@ -1,0 +1,23 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:53:54 MST 2026
+HEAD: c43e3780f7bec094f7e1e69a815ffabba67acf81 (branch agent/look-glow-core; 0 lines of git status)
+FREE-MB-BEFORE: 1558
+COMMAND: npm test -- tests/world/thrown.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/thrown.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/thrown.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 994[2mms[22m[39m
+     [33m[2m✓[22m[39m is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown [33m 406[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 08:53:55
+[2m   Duration [22m 1.81s[2m (transform 366ms, setup 0ms, import 580ms, tests 994ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1559

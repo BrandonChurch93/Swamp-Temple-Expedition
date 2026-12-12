@@ -1,0 +1,48 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:52:17 MST 2026
+HEAD: c43e3780f7bec094f7e1e69a815ffabba67acf81 (branch agent/look-glow-core; 0 lines of git status)
+FREE-MB-BEFORE: 1559
+COMMAND: npm test -- tests/world/judged-wakes.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/judged-wakes.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+[90mstdout[2m | tests/world/judged-wakes.test.ts[2m > [22m[2mthe judged views and the wakes on the water at their ticks[2m > [22m[2mnames, for each view that has a state, the wakes the waters draw at its tick, with how far each lies from the flame and from the eyes
+[22m[39mJUDGED-WAKES landing.test (start at tick 600): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x -3.07, z 56.30: 1.20 m/s, strength 1.00, arms 4.80 m, 10.39 m from the flame in plan, 12.88 m from the eyes in plan
+JUDGED-WAKES boardwalk.test (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES boardwalk.look (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES crossing.test (crossing at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES crossing.walker (crossing at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES causeway.test (causeway at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES causeway.head (causeway at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES gate.test (gate at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES logrun.test (logrun at tick 135): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.test (roots at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.walker (roots at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.murals (setback.roots.cutWebs at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES flooded.test (flooded at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES flooded.under (flooded at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES sideroom.test (sideroom at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES heart.test (heart at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES escape.test (escape at tick 900): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES escape.walker (escape at tick 900): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES alligator.test (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES spider.test (roots.rears at tick 60): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES spider.walker (roots.rears at tick 60): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES hands.test (boardwalk at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES the lantern reaches 5.5 m; views with a wake: landing.test, boardwalk.test, boardwalk.look, alligator.test; views with a wake nearer the flame than its reach: boardwalk.test, boardwalk.look, alligator.test
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/judged-wakes.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1393[2mms[22m[39m
+     [33m[2m✓[22m[39m names, for each view that has a state, the wakes the waters draw at its tick, with how far each lies from the flame and from the eyes [33m 1391[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 08:52:18
+[2m   Duration [22m 9.54s[2m (transform 1.24s, setup 0ms, import 7.97s, tests 1.39s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 10
+FREE-MB-AFTER: 1559

@@ -1,0 +1,23 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:52:05 MST 2026
+HEAD: c43e3780f7bec094f7e1e69a815ffabba67acf81 (branch agent/look-glow-core; 0 lines of git status)
+FREE-MB-BEFORE: 1559
+COMMAND: npm test -- tests/world/index.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/index.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/index.test.ts [2m([22m[2m37 tests[22m[2m)[22m[33m 3323[2mms[22m[39m
+     [33m[2m✓[22m[39m reads of the config the keys its list names and no other, and says which key a cut lacks [33m 1471[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m37 passed[39m[22m[90m (37)[39m
+[2m   Start at [22m 08:52:06
+[2m   Duration [22m 4.16s[2m (transform 431ms, setup 0ms, import 660ms, tests 3.32s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 5
+FREE-MB-AFTER: 1559

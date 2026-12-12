@@ -1,0 +1,22 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:53:50 MST 2026
+HEAD: c43e3780f7bec094f7e1e69a815ffabba67acf81 (branch agent/look-glow-core; 0 lines of git status)
+FREE-MB-BEFORE: 1558
+COMMAND: npm test -- tests/world/surfaces.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/surfaces.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/surfaces.test.ts [2m([22m[2m71 tests[22m[2m)[22m[33m 519[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m71 passed[39m[22m[90m (71)[39m
+[2m   Start at [22m 08:53:51
+[2m   Duration [22m 1.43s[2m (transform 484ms, setup 0ms, import 728ms, tests 519ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1558
