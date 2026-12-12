@@ -1,0 +1,6 @@
+LEAST-FREE page5-build-1b9ffa497.txt seconds 12 work 1101 MB memory 2608 MB; now work 1087 memory 2684
+LEAST-FREE page5-1-reading-places.txt seconds 390 work 573 MB memory 2684 MB; now work 1066 memory 2684
+LEAST-FREE page5-2-desk-run.txt seconds 150 work 683 MB memory 2684 MB; now work 1066 memory 2684
+LEAST-FREE page5-3-hands-page.txt seconds 160 work 600 MB memory 2684 MB; now work 1066 memory 2684
+LEAST-FREE page5-4-dropped-emulator.txt seconds 126 work 617 MB memory 2684 MB; now work 1066 memory 2684
+LEAST-FREE page5-5-emulator.txt seconds 114 work 584 MB memory 2684 MB; now work 1063 memory 2684

@@ -1,0 +1,24 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 8:34:21 AM MT, Dec 12; ended 8:36:25 AM MT, Dec 12
+what: n4533 file 4 of 5 on main 1b9ffa497
+command: npm test -- tests/hands/dropped-emulator.test.mjs
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/dropped-emulator.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/hands/dropped-emulator.test.mjs (1 test) 120928ms
+     ✓ show above a thing let go near once it has lain for messages.dropSeconds, and once more at reading distance toward it for a walker gone further than messages.dropFarM, and the drawer draws both lines  110208ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:34:22
+   Duration  123.04s (transform 330ms, setup 0ms, import 1.85s, tests 120.93s, environment 0ms)
+
+--- end of output ---

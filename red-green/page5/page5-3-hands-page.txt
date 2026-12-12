@@ -1,0 +1,26 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 8:31:37 AM MT, Dec 12; ended 8:34:16 AM MT, Dec 12
+what: n4533 file 3 of 5 on main 1b9ffa497
+command: npm test -- tests/hands/page.test.mjs
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/page.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/hands/page.test.mjs (3 tests) 156131ms
+     ✓ take the machete and the lantern at the dock and put them where they ride, in the state the page gives  58238ms
+     ✓ are taken and put away by the mouse and the keys of a desktop alone: W walks to the dock, the mouse turns to the post, E and Q aim a hand, the wheel reaches, a press closes and opens  5680ms
+     ✓ are taken and put away in the headset emulator: the stick walks to the dock, each controller is held at its tool, a squeeze takes it, and let go where it rides it is put away  80482ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:31:38
+   Duration  158.29s (transform 342ms, setup 0ms, import 1.91s, tests 156.13s, environment 0ms)
+
+--- end of output ---

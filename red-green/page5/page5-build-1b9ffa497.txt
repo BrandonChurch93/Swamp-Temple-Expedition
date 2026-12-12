@@ -1,0 +1,44 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 8:21:58 AM MT, Dec 12; ended 8:22:09 AM MT, Dec 12
+what: n4533: the build once, mode working, on main 1b9ffa497
+command: npm run build -- --mode working
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (547 out of the store): 425167992 bytes before, 247770712 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-BQCBTBTv.js                       24.17 kB │ gzip:   9.66 kB
+dist/assets/testscene-DFCXnMNQ.js                   28.53 kB │ gzip:  10.91 kB
+dist/assets/interface-Cuu8m5m4.js                   61.70 kB │ gzip:  22.51 kB
+dist/assets/walked-DMd_d9NQ.js                     243.38 kB │ gzip:  77.53 kB
+dist/assets/random-yIZoK0Vk.js                     605.22 kB │ gzip: 155.28 kB
+dist/assets/world-nMbptxv4.js                    1,493.82 kB │ gzip: 395.43 kB
+dist/assets/_virtual_showcase-world-BzzeXErj.js  1,537.26 kB │ gzip: 228.80 kB
+
+✓ built in 9.98s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 9.4s of the 9.9s build (95%).
+
+  total  %build  calls    avg   max  callback
+   5.2s     53%      1   5.2s  5.2s  plugin vite:prepare-out-dir · renderStart
+   2.1s     22%      1   2.1s  2.1s  plugin showcase-packed-models · writeBundle
+   1.4s     14%      1   1.4s  1.4s  plugin vite:build-html · transform
+   1.2s     12%    209  5.9ms  1.2s  plugin showcase-facts · load
+
+Some callbacks overlapped, so the rows add up to more than 9.4s.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+--- end of output ---
