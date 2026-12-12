@@ -1,0 +1,355 @@
+{
+ "head": null,
+ "tick": 479,
+ "preset": "setback.boardwalk.end",
+ "size": "2720x1530",
+ "camera": {
+  "p": [
+   0,
+   0.95,
+   40.6
+  ],
+  "viewHeightDegrees": 42.99566141876367
+ },
+ "walkerFeet": [
+  0,
+  -0.7,
+  40.6
+ ],
+ "animals": [
+  {
+   "part": "alligator.big",
+   "line": 0,
+   "alongM": 26.166,
+   "deepM": 0,
+   "shows": true,
+   "lineLengthM": 34.256,
+   "nose": {
+    "p": [
+     2.866,
+     -1.35,
+     35.983
+    ],
+    "at": {
+     "x": 1732,
+     "y": 492,
+     "awayM": 5.901,
+     "ahead": true
+    },
+    "fromLightM": 5.488
+   },
+   "pieces": [
+    {
+     "k": 0,
+     "p": [
+      2.671,
+      -1.35,
+      36.118
+     ],
+     "at": {
+      "x": 1695,
+      "y": 519,
+      "awayM": 5.702,
+      "ahead": true
+     }
+    },
+    {
+     "k": 1,
+     "p": [
+      2.281,
+      -1.35,
+      36.39
+     ],
+     "at": {
+      "x": 1616,
+      "y": 578,
+      "awayM": 5.312,
+      "ahead": true
+     }
+    },
+    {
+     "k": 2,
+     "p": [
+      1.911,
+      -1.35,
+      36.69
+     ],
+     "at": {
+      "x": 1537,
+      "y": 650,
+      "awayM": 4.923,
+      "ahead": true
+     }
+    },
+    {
+     "k": 3,
+     "p": [
+      1.53,
+      -1.35,
+      36.974
+     ],
+     "at": {
+      "x": 1440,
+      "y": 730,
+      "awayM": 4.558,
+      "ahead": true
+     }
+    },
+    {
+     "k": 4,
+     "p": [
+      1.11,
+      -1.35,
+      37.203
+     ],
+     "at": {
+      "x": 1301,
+      "y": 812,
+      "awayM": 4.25,
+      "ahead": true
+     }
+    },
+    {
+     "k": 5,
+     "p": [
+      0.668,
+      -1.35,
+      37.397
+     ],
+     "at": {
+      "x": 1126,
+      "y": 902,
+      "awayM": 3.999,
+      "ahead": true
+     }
+    },
+    {
+     "k": 6,
+     "p": [
+      0.258,
+      -1.35,
+      37.639
+     ],
+     "at": {
+      "x": 945,
+      "y": 1016,
+      "awayM": 3.758,
+      "ahead": true
+     }
+    },
+    {
+     "k": 7,
+     "p": [
+      -0.083,
+      -1.35,
+      37.982
+     ],
+     "at": {
+      "x": 778,
+      "y": 1180,
+      "awayM": 3.486,
+      "ahead": true
+     }
+    }
+   ],
+   "eyes": [
+    {
+     "p": [
+      2.179,
+      -1.105,
+      36.242
+     ],
+     "at": {
+      "x": 1563,
+      "y": 479,
+      "awayM": 5.288,
+      "ahead": true
+     },
+     "fromLightM": 4.854
+    },
+    {
+     "p": [
+      2.383,
+      -1.105,
+      36.538
+     ],
+     "at": {
+      "x": 1683,
+      "y": 510,
+      "awayM": 5.138,
+      "ahead": true
+     },
+     "fromLightM": 4.718
+    }
+   ]
+  }
+ ],
+ "hands": [
+  {
+   "part": "hands.main",
+   "is": "model",
+   "file": "public/models/hands/hand-right.glb",
+   "p": [
+    0.333,
+    0.713,
+    40.419
+   ],
+   "at": {
+    "x": 2689,
+    "y": 1054,
+    "awayM": 0.447,
+    "ahead": true
+   }
+  },
+  {
+   "part": "hands.other",
+   "is": "model",
+   "file": "public/models/hands/hand-left.glb",
+   "p": [
+    -0.166,
+    0.724,
+    40.302
+   ],
+   "at": {
+    "x": -271,
+    "y": 1250,
+    "awayM": 0.409,
+    "ahead": true
+   }
+  },
+  {
+   "part": "hands.sheath",
+   "is": "model",
+   "file": "public/models/hands/sheath.glb",
+   "p": [
+    0.188,
+    0.25,
+    40.669
+   ],
+   "at": {
+    "x": 2426,
+    "y": 3950,
+    "awayM": 0.728,
+    "ahead": true
+   }
+  },
+  {
+   "part": "hands.machete",
+   "is": "model",
+   "file": "public/models/hands/machete.glb",
+   "p": [
+    0.31,
+    0.65,
+    40.394
+   ],
+   "at": {
+    "x": 2396,
+    "y": 1236,
+    "awayM": 0.478,
+    "ahead": true
+   }
+  },
+  {
+   "part": "hands.beltHook",
+   "is": "model",
+   "file": "public/models/hands/belt-hook.glb",
+   "p": [
+    -0.188,
+    0.334,
+    40.531
+   ],
+   "at": {
+    "x": 149,
+    "y": 3950,
+    "awayM": 0.648,
+    "ahead": true
+   }
+  },
+  {
+   "part": "hands.postHook",
+   "is": "model",
+   "file": "public/models/hands/post-hook.glb",
+   "p": [
+    3.631,
+    0.16,
+    64.307
+   ],
+   "at": {
+    "x": 76,
+    "y": -522,
+    "awayM": 23.996,
+    "ahead": false
+   }
+  },
+  {
+   "part": "hands.lantern",
+   "is": "model",
+   "file": "public/models/hands/lantern.glb",
+   "p": [
+    -0.103,
+    0.625,
+    40.243
+   ],
+   "at": {
+    "x": 355,
+    "y": 1319,
+    "awayM": 0.494,
+    "ahead": true
+   }
+  },
+  {
+   "part": "hands.disc",
+   "is": "model",
+   "file": "public/models/hands/disc.glb",
+   "p": [
+    1.3,
+    -1.54,
+    23
+   ],
+   "at": {
+    "x": 764,
+    "y": -61,
+    "awayM": 17.823,
+    "ahead": true
+   }
+  },
+  {
+   "part": "hands.idol",
+   "is": "model",
+   "file": "public/models/hands/idol.glb",
+   "p": [
+    -0.1,
+    0.25,
+    -46.9
+   ],
+   "at": {
+    "x": 526,
+    "y": -397,
+    "awayM": 87.503,
+    "ahead": true
+   }
+  }
+ ],
+ "light": {
+  "p": [
+   -0.103,
+   0.429,
+   40.243
+  ],
+  "at": {
+   "x": 550,
+   "y": 1828,
+   "awayM": 0.64,
+   "ahead": true
+  }
+ },
+ "passAtM": 21.183343058470925,
+ "underAfterPassM": 5.5,
+ "sizeM": [
+  0.9,
+  0.4,
+  3.8
+ ],
+ "liftM": -0.15000000000000013,
+ "restUpM": 0.04
+}

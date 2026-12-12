@@ -1,0 +1,29 @@
+file out/work/stills/view-alligator.test-ids-film-2720x1530.png 2720 x 1530 colours 17
+  alligator.big colour [220, 184, 179] (as given) pixels 28505 across 1375 to 1785 down 429 to 702 share of frame 0.0068
+  alligator.second colour {'as given': [107, 136, 254], 'srgb': [174, 193, 254]} NOT IN THE PICTURE
+  hands.main colour [214, 83, 214] (as given) pixels 181188 across 2171 to 2719 down 904 to 1441 share of frame 0.0435
+  hands.other colour [200, 70, 207] (as given) pixels 145654 across 0 to 347 down 715 to 1298 share of frame 0.0350
+  hands.machete colour [229, 255, 143] (as given) pixels 180910 across 1864 to 2651 down 328 to 1529 share of frame 0.0435
+  hands.lantern colour [243, 237, 104] (as given) pixels 129141 across 0 to 865 down 1015 to 1529 share of frame 0.0310
+  hands.sheath colour {'as given': [133, 240, 223], 'srgb': [191, 248, 240]} NOT IN THE PICTURE
+  hands.beltHook colour {'as given': [75, 230, 212], 'srgb': [148, 243, 235]} NOT IN THE PICTURE
+  at nose point of the rig (1732, 492) -> another part (colour (168, 91, 89))
+  at eye bump 1 of the rig (1563, 479) -> another part (colour (168, 91, 89))
+  at eye bump 2 of the rig (1683, 510) -> alligator.big
+  at piece 0 (1695, 519) -> alligator.big
+  at piece 1 (1616, 578) -> alligator.big
+  at piece 2 (1537, 650) -> alligator.big
+  at piece 3 (1440, 730) -> another part (colour (168, 91, 89))
+  at piece 4 (1301, 812) -> another part (colour (168, 91, 89))
+  at piece 5 (1126, 902) -> another part (colour (168, 91, 89))
+  at piece 6 (945, 1016) -> another part (colour (168, 91, 89))
+  at piece 7 (778, 1180) -> another part (colour (168, 91, 89))
+  at skin's nose joint (1744, 393) -> another part (colour (168, 91, 89))
+  at skin's eye -x, highest (1586, 470) -> alligator.big
+  at skin's eye +x, highest (1733, 506) -> alligator.big
+  at skin's eye -x, mean (1586, 485) -> alligator.big
+  at skin's eye +x, mean (1730, 520) -> alligator.big
+  at tail root top (1265, 750) -> another part (colour (168, 91, 89))
+  at tail tip joint (770, 1414) -> another part (colour (168, 91, 89))
+  alligator.big pixels by tenth of the width: [0, 0, 0, 0, 0, 18316, 10189, 0, 0, 0]
+  alligator.big pixels by tenth of the height: [0, 0, 2707, 16321, 9477, 0, 0, 0, 0, 0]

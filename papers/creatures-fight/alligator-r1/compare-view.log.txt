@@ -1,0 +1,13 @@
+WHO creatures_builder
+WHEN 7:24:08 PM Dec 11 MT
+HEAD 13767c9c23b972231e8baeab2f16a6e06af99ab8 (agent/creatures-alligator-r1)
+TREE 0 changed paths
+COMMAND npm run compare -- --view alligator.test --still out/work/stills/view-alligator.test-film-2720x1530.png
+
+> swamp-temple-expedition@0.0.0 compare
+> node tools/compare.mjs --view alligator.test --still out/work/stills/view-alligator.test-film-2720x1530.png
+
+compare: still (2720x1530 shown at 490x276) beside S02 (2720x1530 shown at 490x276) beside T-F (2720x1530 shown at 490x276), its look targets: what it was made from, not a camera match
+compare: 1566x380, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-alligator.test.png
+RC 0
+

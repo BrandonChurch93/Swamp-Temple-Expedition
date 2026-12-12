@@ -1,0 +1,17 @@
+WHO creatures_builder
+WHEN 7:20:56 PM Dec 11 MT
+HEAD 13767c9c23b972231e8baeab2f16a6e06af99ab8 (agent/creatures-alligator-r1)
+TREE 0 changed paths
+COMMAND npm run still -- --scene world --view alligator.test --diagnostic ids
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view alligator.test --diagnostic ids
+
+still: out/work/stills/view-alligator.test-ids-film-2720x1530.png
+  the world, the view alligator.test in the state it names: the preset setback.boardwalk.end at tick 479; from the eyes of a walker who stands at the place the view names (x 0, z 40.6, facing -20.16 degrees), looking at the point [1.3,-1.35,37.06]; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (1 sample), diagnostic ids, 4.03 s to draw, 2.84 s to load
+  of the 4.029 s to draw: 3.163 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.865 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 cdba464e41fe5f2b46e1589b75f5b65a299833c341d8d2b8128bc59114fc1b6f
+  No stand-in piece is in the list the picture is drawn from: it names 329 built models of 324 parts and 11 built sheets of water of 11 parts.
+RC 0
+

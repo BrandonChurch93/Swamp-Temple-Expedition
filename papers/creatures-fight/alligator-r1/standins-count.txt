@@ -1,0 +1,7 @@
+file out/work/stills/view-alligator.test-standins-film-2720x1530.png size 2720 x 1530 pixels 4161600
+pixels of the stand-in tint (strict): 0
+pixels of any red-violet cast (loose: r>g+30, b>g+15, r>b): 0
+different colours in the picture: 3
+  colour (15, 15, 15) pixels 2991230
+  colour (77, 77, 77) pixels 1169968
+  colour (0, 0, 0) pixels 402
