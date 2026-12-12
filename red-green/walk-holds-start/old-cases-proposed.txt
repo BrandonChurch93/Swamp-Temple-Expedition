@@ -1,0 +1,19 @@
+PROPOSED, NOT APPLIED: it waits for the lead's ruling (an old case is never edited but by his word).
+
+Three old cases of tests/core/page.test.mjs (two of the part `window`, one of the part `faults`) open a live page, hold its frames and count a tick
+at once, while the world of that page is still coming and its loading line stands. They prove a thing about what
+a page gathers and about a context taken away; that the ticks run under the line is what they lean on, not what they prove. With the mend the
+walk holds its start there, so each counts no tick until the line is gone. STATED from the reds' own numbers
+(ticks [0, 0, 0, 4, 8] where [0, 4, 8, 12, 16] were expected); the edit below is NOT RUN.
+
+The edit proposed, one added line in each, nothing else touched: after `await holdFrames(page);`
+
+    // The walk holds its start under the loading line (src/capture/loading.ts, StartHold): frames until it is gone.
+    await framesUntil(page, () => document.getElementById('loading').hidden);
+
+1. 'a turn of the head leaves no trail in what a page gathers: ...' (line 648 on main 27ce076aa)
+2. 'what moves by itself leaves no second outline in what a page gathers: ...' (line 713)
+3. 'holds the world and says so, and the drawing goes on when it is given back: ...' (line 4489, part `faults`)
+
+`framesUntil` is the file's own helper (line 189). The two frames each case hands out next, without counting them,
+take up the frame that finds the cover gone.
