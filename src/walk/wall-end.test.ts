@@ -38,6 +38,9 @@ const T = {
   /** A jamb: how far it stands out from the passage's wall, and how deep its doorway is. */
   jambProudM: 0.05,
   jambDeepM: 0.4,
+  /** A wall that stands behind the end of another, across his way: set back by less than his body is wide, and by more. */
+  setBackM: 0.25,
+  setBackWideM: 0.45,
   /** How hard he leans on the passage's wall as he walks along it: the share of D beside W. */
   leanRight: 0.3,
   /** How long he walks, and how far on he is then where the way round was taken. */
@@ -109,6 +112,39 @@ describe('the end of a wall, met at its corner', () => {
     // He slid along the wall before the jamb and is against it again beyond it.
     expect(went.places.some((p) => p.forwardM < T.wallForwardM - half && p.rightM > T.passageGapM - stepM)).toBe(true);
     expect(last.rightM).toBeGreaterThan(T.passageGapM - stepM);
+  });
+});
+
+describe('a wall set back behind the end of a wall', () => {
+  // A wall stands across his way and ends a little to his right: he meets its end's corner. From that end on, to his
+  // left, a second wall stands across his way, set back behind the first. Before the round door of the site a wall's
+  // end and a jamb stand so, 0.25 m apart, and a walker who turned into that step stood in a new place.
+  const front = wall(T.wallForwardM, T.wallForwardM + T.thickM, T.cornerInsideM, 4);
+  const behind = (setBackM: number): Shape => wall(T.wallForwardM + setBackM, T.wallForwardM + setBackM + T.thickM, -4, T.cornerInsideM);
+  /** Where the corner stops him on the line he walks. */
+  const stopsAtM = T.wallForwardM - Math.sqrt(half * half - T.cornerInsideM * T.cornerInsideM);
+
+  it('does not turn him where the step is narrower than his body: he stands before the corner on his line, as he did', () => {
+    const went = walk([front, behind(T.setBackM)], W);
+    const last = went.places.at(-1)!;
+    expect(T.setBackM).toBeLessThan(2 * half);
+    expect(Math.abs(last.rightM)).toBeLessThan(1e-9);
+    expect(last.forwardM).toBeLessThanOrEqual(stopsAtM + 1e-9);
+    expect(last.forwardM).toBeGreaterThan(stopsAtM - stepM);
+    expect(went.places.at(-2)).toEqual(last);
+    expect(went.nearestM).toBeGreaterThanOrEqual(half - 1e-9);
+  });
+
+  it('takes him round the end where a body can stand behind it: he stands before the wall behind', () => {
+    const went = walk([front, behind(T.setBackWideM)], W);
+    const last = went.places.at(-1)!;
+    expect(T.setBackWideM).toBeGreaterThanOrEqual(2 * half);
+    expect(last.rightM).toBeLessThan(0);
+    expect(last.rightM).toBeGreaterThanOrEqual(T.cornerInsideM - half - stepM);
+    expect(last.forwardM).toBeGreaterThan(T.wallForwardM);
+    expect(last.forwardM).toBeLessThanOrEqual(T.wallForwardM + T.setBackWideM - half + 1e-9);
+    expect(went.places.at(-2)).toEqual(last);
+    expect(went.nearestM).toBeGreaterThanOrEqual(half - 1e-9);
   });
 });
 
