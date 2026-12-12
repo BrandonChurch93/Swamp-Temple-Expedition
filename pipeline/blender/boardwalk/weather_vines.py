@@ -28,6 +28,13 @@ With `--table <models.json>` it sets the file's row (`triangles`, `bytes`, `mate
 names for the file's one surface the sheets the numbers' file names: sheets that lie in the folder already. It
 makes no sheet.
 
+The numbers' `among` names files in which the vines are one shape among others (a trunk with its moss, its vines
+and its fungi; the deputy's note n4637). Of such a file only the vines' shape is written anew: every other shape
+keeps its bytes. Its vines are single stems that climb the bark or hang from a limb; each keeps its line and its
+girth along the length, made uneven and knotted as a stem's is, and wears the bark of its own trunk (the same
+surface and so the same sheets as the trunk beside it). With `--table` the row of each such file is set in the
+table its own row of `among` names, beside the first table.
+
 Nothing here is drawn from a clock or from a generator of the machine: every draw is a hash of whole numbers
 with the seed of the numbers' file. A file that this step has written says so in `asset.extras`, and the step
 will not read such a file again. It prints the file's triangles, bytes and sha256.
@@ -246,11 +253,19 @@ def three(group, g, N, seed, water_y):
     return out
 
 
-def single(strand, N):
-    """A single thick vine keeps its line and its girth: one skin, normals round it."""
+def single(strand, N, uneven=None, seed=0, lane=0):
+    """A single thick vine keeps its line and its girth: one skin, normals round it. Where `uneven` is given
+    (the numbers of a file under `among`), the line is drawn finer and the girth swells, ripples and knots."""
     line = strand['centres']
     r = strand['radii'].copy()
-    return tube(line, r, strand['k'] - 1, N['vPerM'])
+    if uneven is None:
+        return tube(line, r, strand['k'] - 1, N['vPerM'])
+    s0 = lengths_of(line)
+    fine = finer_line(line, uneven['finer'])
+    s = lengths_of(fine)
+    laid = np.interp(s / s[-1], s0 / s0[-1], r)
+    G = dict(N['girth'], closeM=1e-9)  # the laid girth closes its own ends
+    return tube(fine, np.maximum(laid, 0.0) * girth(s, uneven['thick'], dict(N, girth=G), seed, lane), uneven['sides'], N['vPerM'])
 
 
 def dress(t, own, lane, N, seed, water_y):
@@ -322,6 +337,139 @@ def write_glb(path, doc, p, take, wears=None):
     return out
 
 
+def write_among(path, doc, blob, mesh_i, p, take, wears):
+    """Writes the file again with one shape made anew: every other shape keeps its bytes."""
+    doc = json.loads(json.dumps(doc))
+    prim = doc['meshes'][mesh_i]['primitives'][0]
+    gone = set(prim['attributes'].values()) | {prim['indices']}
+    for mi, mesh in enumerate(doc['meshes']):
+        for pr in mesh['primitives']:
+            if pr is prim:
+                continue
+            if gone & (set(pr['attributes'].values()) | {pr.get('indices')}):
+                raise SystemExit(f'{path}: another shape shares the numbers of the vines')
+    old_acc, old_views = doc['accessors'], doc['bufferViews']
+    keep_acc = [i for i in range(len(old_acc)) if i not in gone]
+    keep_views = sorted({old_acc[i]['bufferView'] for i in keep_acc})
+    if {old_acc[i]['bufferView'] for i in gone} & set(keep_views):
+        raise SystemExit(f'{path}: the vines share a run of bytes with another shape')
+    views, accs, chunks = [], [], []
+    at = 0
+    view_at = {}
+    for vi in keep_views:
+        v = old_views[vi]
+        raw = blob[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]
+        pad = (-len(raw)) % 4
+        view_at[vi] = len(views)
+        views.append(dict(v, byteOffset=at))
+        chunks.append(raw + b'\0' * pad)
+        at += len(raw) + pad
+    acc_at = {}
+    for i in keep_acc:
+        acc_at[i] = len(accs)
+        accs.append(dict(old_acc[i], bufferView=view_at[old_acc[i]['bufferView']]))
+    for mesh in doc['meshes']:
+        for pr in mesh['primitives']:
+            if pr is prim:
+                continue
+            pr['attributes'] = {k: acc_at[v] for k, v in pr['attributes'].items()}
+            if 'indices' in pr:
+                pr['indices'] = acc_at[pr['indices']]
+
+    def put(data, kind, count_type, target, normalized=False, bounds=False):
+        nonlocal at
+        raw = np.ascontiguousarray(data).tobytes()
+        pad = (-len(raw)) % 4
+        views.append({'buffer': 0, 'byteLength': len(raw), 'byteOffset': at, 'target': target})
+        acc = {'bufferView': len(views) - 1, 'componentType': kind, 'count': int(data.shape[0]), 'type': count_type}
+        if normalized:
+            acc['normalized'] = True
+        if bounds:
+            acc['max'] = [float(v) for v in data.max(0)]
+            acc['min'] = [float(v) for v in data.min(0)]
+        accs.append(acc)
+        chunks.append(raw + b'\0' * pad)
+        at += len(raw) + pad
+        return len(accs) - 1
+
+    prim['attributes'] = {
+        'POSITION': put(p['pos'].astype('<f4'), 5126, 'VEC3', 34962, bounds=True),
+        'NORMAL': put(p['nor'].astype('<f4'), 5126, 'VEC3', 34962),
+        'TEXCOORD_0': put(p['uv'].astype('<f4'), 5126, 'VEC2', 34962),
+        'TANGENT': put(p['tan'].astype('<f4'), 5126, 'VEC4', 34962),
+        'COLOR_0': put(np.round(np.clip(p['col'], 0, 1) * 65535).astype('<u2'), 5123, 'VEC4', 34962, normalized=True),
+        '_TONE': put(p['tone'].astype('<f4').reshape(-1), 5126, 'SCALAR', 34962),
+    }
+    prim['indices'] = put(p['idx'].astype('<u4').reshape(-1), 5125, 'SCALAR', 34963)
+    doc['accessors'] = accs
+    doc['bufferViews'] = views
+    doc['buffers'] = [{'byteLength': at}]
+    doc.setdefault('asset', {}).setdefault('extras', {})[MARK] = take
+    if wears:
+        # The vines take the surface of that name where the file has one (the trunk's own bark); their old
+        # surface, worn by nothing now, leaves the file.
+        was_i = prim['material']
+        was = doc['materials'][was_i]['name']
+        has = [i for i, m in enumerate(doc['materials']) if m['name'] == wears]
+        others = [pr for mesh in doc['meshes'] for pr in mesh['primitives'] if pr is not prim and pr.get('material') == was_i]
+        if has and not others:
+            prim['material'] = has[0]
+            del doc['materials'][was_i]
+            for mesh in doc['meshes']:
+                for pr in mesh['primitives']:
+                    if pr.get('material', -1) > was_i:
+                        pr['material'] -= 1
+            label = '.vines:' + wears
+        elif has:
+            prim['material'] = has[0]
+            label = '.vines:' + wears
+        else:
+            doc['materials'][was_i]['name'] = wears
+            label = ':' + wears
+        for thing in [doc['meshes'][mesh_i]] + [n for n in doc['nodes'] if n.get('mesh') == mesh_i]:
+            if thing.get('name', '').endswith(':' + was):
+                thing['name'] = thing['name'][:-len(was) - 1] + label
+    text = json.dumps(doc, separators=(',', ':')).encode('utf-8')
+    text += b' ' * ((-len(text)) % 4)
+    body = b''.join(chunks)
+    out = b'glTF' + struct.pack('<II', 2, 12 + 8 + len(text) + 8 + len(body)) + struct.pack('<I', len(text)) + b'JSON' + text + struct.pack('<I', len(body)) + b'BIN\0' + body
+    with open(path, 'wb') as f:
+        f.write(out)
+    return out, sorted({m['name'] for m in doc['materials']}), sum(doc['accessors'][pr['indices']]['count'] // 3 for mesh in doc['meshes'] for pr in mesh['primitives'])
+
+
+def do_among(src, dst, N, row, nth):
+    """A file in which the vines are one shape among others: that shape anew, the others as they lay."""
+    doc, blob = read_glb(src)
+    if MARK in doc.get('asset', {}).get('extras', {}):
+        raise SystemExit(f'{src}: this step has written the file already; give it the file as the bake laid it')
+    found = [mi for mi, mesh in enumerate(doc['meshes']) if any(doc['materials'][pr['material']]['name'] == N['material'] for pr in mesh['primitives'])]
+    if len(found) != 1 or len(doc['meshes'][found[0]]['primitives']) != 1:
+        raise SystemExit(f"{src}: the step knows the file's vines as one mesh of one surface, {N['material']}")
+    prim = doc['meshes'][found[0]]['primitives'][0]
+    pos = accessor(doc, blob, prim['attributes']['POSITION'])
+    idx = accessor(doc, blob, prim['indices']).reshape(-1)
+    strands = strands_of(pos, idx)
+    seed, water_y = int(N['seed']), float(N['waterY'])
+    U = N['amongStem']
+    tubes = []
+    for g, st in enumerate(strands):
+        lane = 100000 * (nth + 1) + 100 * (g + 1)
+        tubes.append(dress(single(st, N, U, seed, lane + 20), draw(seed, lane, 19), lane + 90, dict(N, tone=dict(N['tone'], own=U['tone'])), seed, water_y))
+    p = {}
+    base = 0
+    parts = {k: [] for k in ('pos', 'nor', 'tan', 'uv', 'col', 'tone', 'idx')}
+    for t in tubes:
+        for k in ('pos', 'nor', 'tan', 'uv', 'col', 'tone'):
+            parts[k].append(t[k])
+        parts['idx'].append(t['idx'] + base)
+        base += len(t['pos'])
+    for k, v in parts.items():
+        p[k] = np.concatenate(v)
+    out, materials, tris = write_among(dst, doc, blob, found[0], p, N['take'], N.get('wears'))
+    return tris, len(out), hashlib.sha256(out).hexdigest(), len(strands), materials
+
+
 def do_file(src, dst, N):
     doc, blob = read_glb(src)
     if MARK in doc.get('asset', {}).get('extras', {}):
@@ -389,6 +537,18 @@ def main():
         with open(args.table, 'w') as f:
             f.write(json.dumps(table, indent=1))
         print(f'{args.table}: rows set')
+    for nth, row in enumerate(N.get('among', [])):
+        tris, size, sha, groups, materials = do_among(os.path.join(args.src, row['file']), os.path.join(args.out, row['file']), N, row, nth)
+        print(f"{row['file']}: {groups} vines, {tris} triangles, {size} bytes, sha256 {sha}")
+        if args.table:
+            path = os.path.join(os.path.dirname(os.path.abspath(args.table)), row['table'])
+            table = json.load(open(path))
+            for part in table['parts']:
+                if part['file'] == row['file']:
+                    part['triangles'], part['bytes'], part['materials'] = tris, size, materials
+            with open(path, 'w') as f:
+                f.write(json.dumps(table, indent=1))
+            print(f"{row['table']}: row set")
 
 
 if __name__ == '__main__':

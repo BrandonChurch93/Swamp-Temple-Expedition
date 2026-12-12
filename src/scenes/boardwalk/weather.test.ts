@@ -160,3 +160,40 @@ describe('the weathering of the boardwalk\'s hanging vines', () => {
     expect(vines.sheets.height).toBe(table.maps[vines.wears].height);
   });
 });
+
+// The same step on files where the vines are one shape among a trunk's others (the numbers' `among`; the deputy's
+// note n4637): the vines there wear the bark of their own trunk, by the trunk's own surface in the file, and the
+// file's row in the table that holds it says what the file has.
+interface AmongNumbers { among?: { file: string; table: string }[] }
+const among = json<AmongNumbers>('pipeline/blender/boardwalk/weather_vines.json').among ?? [];
+
+describe('the weathering of the vines on the trunks the step names', () => {
+  it('names files of a table of the unit\'s folder, each once', () => {
+    expect(among.length).toBeGreaterThan(0);
+    expect(new Set(among.map((row) => row.file)).size).toBe(among.length);
+    for (const row of among) {
+      const other = json<ModelTable>(folder, row.table);
+      expect(other.parts.filter((p) => p.file === row.file).length, row.file).toBe(1);
+    }
+  });
+
+  it('leaves no shape in the vines\' old surface: the vines are one shape more in the trunk\'s bark, toned, and the row agrees', () => {
+    for (const row of among) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const names = (glb.json.materials ?? []).map((m) => m.name);
+      expect(names, row.file).not.toContain(vines.material);
+      expect(names.filter((n) => n === vines.wears).length, row.file).toBe(1);
+      const bark = names.indexOf(vines.wears);
+      const inBark = glb.json.meshes.flatMap((mesh) => mesh.primitives).filter((prim) => prim.material === bark);
+      expect(inBark.length, `${row.file}: the trunk and its vines`).toBe(2);
+      expect(inBark.filter((prim) => prim.attributes._TONE !== undefined).length, `${row.file}: the toned shape`).toBe(1);
+      expect((glb.json as unknown as { asset: { extras?: { weatherVines?: number } } }).asset.extras?.weatherVines, row.file).toBe(vines.take);
+      const part = json<ModelTable>(folder, row.table).parts.filter((p) => p.file === row.file)[0];
+      expect([...part.materials].sort(), row.file).toEqual([...new Set(names)].sort());
+      let triangles = 0;
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) triangles += glb.json.accessors[prim.indices ?? 0].count / 3;
+      expect(triangles, row.file).toBe(part.triangles);
+      expect(statSync(resolve(ROOT, folder, row.file)).size, row.file).toBe(part.bytes);
+    }
+  });
+});

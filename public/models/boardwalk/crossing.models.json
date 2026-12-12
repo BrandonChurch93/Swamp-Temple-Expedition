@@ -58,11 +58,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 25480,
-   "bytes": 1746208
+   "triangles": 27592,
+   "bytes": 1795892
   },
   {
    "part": "crossing.trunk-crossing-right-2",
@@ -70,11 +69,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 26160,
-   "bytes": 1740384
+   "triangles": 29232,
+   "bytes": 1812748
   },
   {
    "part": "crossing.trunk-crossing-right-far",
