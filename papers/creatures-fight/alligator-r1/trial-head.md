@@ -113,3 +113,36 @@ My reading, for what it is worth (the reading that counts is the deputy's): the 
 **What a table row's numbers mean.** "7+19": of the 130 points of each eye's ball, how many of the far eye's (7) and of the near eye's (19) lie over the water, turned to the walker's eye, with nothing of the animal's own skin between. "15x16": the box round those seen points of the near eye in the frame, across by down, in pixels of 2720x1530, the camera turned to the eyes.
 
 Not done in this turn: `node tools/parts.mjs --check` (the register is turned at the landing), `tests/core/page.test.mjs`, the performer's whole take (by reading it does not move; STATED). In the raw logs beside this paper a `~` stands where the repo's own text holds a word my texts do not use.
+
+## 8. The hand-in (n4290), written 9:36 PM MT, Dec 11
+
+Nothing here bends a kit sentence or changes what a test proves: no test file is touched and no line of a test is changed.
+
+- Branch `agent/creatures-alligator-r1`, head `62b36d0df9d64ffaeaa1e3c4857debd9694ff9cd`. Its three commits over main: `62f15569a6e6621099332c63901d00569c798238` (the trial body), `58938b283f62d3981e1c4743853283207bbfba24` (main `203507b3da21120fb38cf3571ecc0c24191355c6` merged in, no fast-forward, never rebased; no file of main's 23 is one of mine), `62b36d0d` (the register).
+- The bake the sums come from: `agent/creatures-bake-r1` at `9f87c0a4889c56c446aa5d97448eca59601002d0`; the file baked twice from it, the same bytes.
+
+Files against main's head, lines in and out:
+
+| file | in | out |
+|---|---|---|
+| `public/models/alligator/alligator.glb` | 1,510,828 bytes, sha256 `e54c72fb...` | 1,432,368 bytes, sha256 `58ea0bb6...` |
+| `src/creatures/alligator/body.json` | 4 | 4 (bytes, sha256, the hide's moss share 0.0047 to 0.0052, the eye's wet most 0.8 to 0.3) |
+| `src/creatures/alligator/model.json` | 4 | 4 (the bake's branch and commit, the two commands' folder) |
+| `src/creatures/alligator/parts.json` | 4 | 4 (the bake's branch and commit, in two rows) |
+| `parts/PARTS.json` | 10 | 10 (by `node tools/parts.mjs` alone: branch, commit and three sums in each of two rows) |
+
+Run on the head `62b36d0d`, tree clean (raw log `handin-a8.log.txt`):
+
+- the seven alligator files: "Test Files  7 passed (7)", "Tests  49 passed (49)", RC 0; the bar's line: 2263 of 15339 points over the water (head 1178, back 876, tail 209), 0.1475.
+- `npx tsc --noEmit -p .`: RC 0.
+- `node tools/parts.mjs --check`: RC 1 before the register was written (on `58938b28`), RC 0 after.
+- `npm run build`: RC 0 on `62f15569` (before the merge); not run again after it.
+
+Not run here: the quick list whole and `tests/core/page.test.mjs` (the page loads the body's file, so it belongs beside this; my machine can run it, 1181 s by the slow list, and it builds two sites under `out/work/`: 520 MB free, the stop is 500); the performer's whole take (by reading it does not move: the points, the tone and the wet of the skin change, no bone, pose or solid; STATED).
+
+Outside my label, not written, named for the landing: `ASSETS.md` holds a dated line for each body laid (the last for this file is the take of Dec 6); `pipeline/blender/alligator/RECIPE.md`, line 9, names the bake `ac7c31de`. No test read either as red in the seven files.
+
+**Where the eyes stand, by code** (`table-t6.log.txt`; the walker's eye at [0, 0.95, 40.6], the view's camera turned -20.2 degrees, its frame 35 degrees to each side):
+
+- tick 479: the middle between the two eye bumps at [2.28, -1.1, 36.39]; the near eye 5.32 m from his eye, the far one 5.49 m; the head turned 153.3 degrees away from him; in the frame (the far eye's seen points at 0.58 across, 0.31 down).
+- tick 365: the middle between the eye bumps at [-1.15, -1.1, 38.77]; the near eye 2.91 m, the far one 3.22 m; the head turned 93.3 degrees away (side on); to look at it the camera turns to +32.1 degrees, 52.3 degrees left of the view's line: outside the frame.
