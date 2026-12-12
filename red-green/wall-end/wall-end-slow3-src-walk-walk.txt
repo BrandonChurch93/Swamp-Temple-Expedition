@@ -1,0 +1,25 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 03fd4764727a04d9386470aadcd0f5c5bbf41a03
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:23:41 AM MT, Dec 12; ended 6:24:40 AM MT, Dec 12
+what: walk's slow files on the wall end's head after the mend of the set-back wall and the merge of main 71d40e9cc
+command: npx vitest run src/walk/walk.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/walk.test.ts (12 tests) 57441ms
+     ✓ the narrowed copy, from which the broken copies of the next proofs are made, passes every proof itself  8079ms
+     ✓ the walk of every state follows the fight as the table moves it: its number changes at a creature's own set-back and at no other step  371ms
+     ✓ no state is a dead end  2191ms
+     ✓ the way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides  12906ms
+     ✓ a tool that cannot be reached comes back (messages.returnSeconds)  32877ms
+     ✓ lets a walker without the disc walk back to where it lies, and pulls a ring out of its turn with no flash, no set-back and no message  470ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  13:23:42
+   Duration  58.01s (transform 321ms, setup 0ms, import 385ms, tests 57.44s, environment 0ms)
+
+--- end of output ---

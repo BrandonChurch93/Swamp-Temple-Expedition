@@ -1,0 +1,26 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 03fd4764727a04d9386470aadcd0f5c5bbf41a03
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:11:41 AM MT, Dec 12; ended 6:12:24 AM MT, Dec 12
+what: walk's slow files on the wall end's head after the mend of the set-back wall and the merge of main 71d40e9cc
+command: npx vitest run src/walk/behind.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/behind.test.ts (10 tests) 30665ms
+     ✓ sets him back once he has been down the way, in the water and back up: one set-back, from a later state of the water, onto its point  393ms
+     ✓ hold him at the edge of his floor: while he presses he is in the water and does not move, and at no tick do his feet stand on a bed that is off the walk  14094ms
+     ✓ fail on the broken copy with the bed behind the broken end as his floor: there the lists of the end, of the strips and under the deck stand on it  5974ms
+     ✓ fail on the broken copy with the bed beside the causeway as his floor: there the lists beyond the water stand on it  3527ms
+     ✓ is no floor of the walk, and the walk still begins on the boat over it: he stands on the floor that moves, tick by tick, and is never set back  801ms
+     ✓ hold a list each that presses into it for the press of rule 4: he is in the water at every tick, comes nearer, stands still at its edge, and at no tick are his feet in the corner  3043ms
+     ✓ fail on the broken copy with no box in the key: there each list stands in its corner  2795ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  13:11:42
+   Duration  41.69s (transform 655ms, setup 0ms, import 10.84s, tests 30.67s, environment 0ms)
+
+--- end of output ---

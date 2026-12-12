@@ -168,3 +168,39 @@ ON THE MERGED HEAD (MEASURED):
 
 NOT RUN on 03fd47647: walk's other slow files, the other slow files named above, the page file, the 720-walk
 comparison. The branch joins no trial until the lead rules on the three lines.
+
+## Added 6:46 AM MT, Dec 12: ask 72, the line the broken copy fails, named and a second one added; walk's slow files
+
+By the lead's word in the deputy's note n4489: "a broken copy that fails no line guards nothing; engine names or
+adds the line that fails, and I read that commit before any trial."
+
+Head 6d2f08b4270f37c5878aa9dbcef5f60c1c20f465 (pushed), one commit by itself on 03fd47647, a test file alone:
+src/scenes/flooded/throat.test.ts, three lines added (150 to 152), none edited.
+
+THE LINE NAMED: line 146 of the whole room's case, "the keys that free him are A, A, A exactly", added by
+dc643ec1c. The room without the side gives D, A, A and fails it. It rests on one heading of three (275), where A
+moves him 6 mm and D frees him.
+
+THE LINE ADDED (152): in the whole room he does not stand in the throat: at each heading one of the throat's two
+corners is further from him than half a body and 0.01 m (0.21 m). MEASURED: with the side the further corner is
+0.33 to 0.39 m off; without the side 0.203 m at each heading, within reach of both, so the room without the side
+fails the line at all three headings. It rests on no key. It holds with main's walk too (MEASURED with
+src/walk/state.ts of main 71d40e9cc in the working tree: the whole room's case green, he stands in the same
+places with the side and without it), so it guards the side whether or not the wall end lands.
+
+SHOWN RED ON PURPOSE by scratch copies never committed (the whole room's case walked in the room without the
+side): red-green/wall-end/wall-end-throat2-red-on-purpose.txt fails line 146; with line 146 left out,
+wall-end-throat2-red-on-purpose-b.txt fails line 152 ("expected 0.2032 to be greater than 0.21"). Green:
+wall-end-throat2-green.txt, 5 passed.
+
+ON THE HEAD 6d2f08b42 (MEASURED): the quick list whole, rc 0, 331 files, 3,318 passed, 1 expected fail, 2 skipped
+(wall-end-quick-6d2f08b42.txt). Person-coarse was run alone on 03fd47647 (above); the commit after it changes one
+test file of the flooded room and nothing the follower reads.
+
+WALK'S 14 SLOW FILES ON 03fd47647 (MEASURED, each alone, all rc 0, 243 passed together; logs
+red-green/wall-end/wall-end-slow3-*.txt): src/walk behind 10, boats 14, escapelists 11, loglists 9, pass 7,
+person-route-keys 5, person 8, rings 8, scatter 11, setbacklists 4, walk 12; src/scenes/logrun/walk 5;
+src/perform person 5, whole 134.
+
+STILL RED, the lead's to rule, not the engine's to change: gap.test.ts 161 and 212, boat-way.test.ts 112.
+NOT RUN on this head: the other slow files, the page file, the 720-walk comparison.

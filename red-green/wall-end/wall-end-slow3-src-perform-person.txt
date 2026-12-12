@@ -1,0 +1,42 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 03fd4764727a04d9386470aadcd0f5c5bbf41a03
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:25:25 AM MT, Dec 12; ended 6:28:28 AM MT, Dec 12
+what: walk's slow files on the wall end's head after the mend of the set-back wall and the merge of main 71d40e9cc
+command: npx vitest run src/perform/person.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > names the numbers it takes and where each is read
+a person's limits, the numbers (config/showcase.json): eyes standing 1.650 m (walk.eyeHeightM); the lowered head of a desktop 0.600 m (engine.desktopLoweredHeadM); a duck 0.750 m (performer.build.duckM), so a head that ducks and goes no lower stands at 0.900 m; an arm 0.700 m from the shoulder to the hand (units.logrun.build.armStepLengths x walk.stepLengthM); a shoulder 0.190 m to the side, 0.050 m behind and 0.200 m under the eyes (hands.build.arm); so a hand is at the most 0.896 m from the point between the shoulders; a hand is never under the floor he stands on (0 m in the rig's frame).
+a person's limits, the take as it is (41158 ticks, 189 acts of the table): the head 0.596 to 1.674 m over his floor; a hand -0.031 m over it at the least; a hand 1.280 m from the point between the shoulders at the most.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing
+a person's limits, none: 0 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who crouches which acts the three limits together take
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m), at the last play: 601 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who ducks and goes no lower which acts the three limits together take
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m), at the last play: 1020 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who stands upright all the way which acts the three limits together take
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m), at the last play: 15637 ticks moved by the limit; 46 of the take's 189 acts come in their turn; the first lost: `gate.socket:fit:disc` (the take has it at tick 13257, in `gate.fitted`); the play ends in `gate.backShallows` with 0 set-backs and 0 refused.
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m): 1 act(s) lost, each with its own ticks then left free: `gate.socket:fit:disc` (tick 13257, in `gate.fitted`); the search ended: an act stays lost with its own ticks free.
+
+ ✓ |others| src/perform/person.test.ts (5 tests) 180007ms
+     ✓ is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing  25352ms
+     ✓ says for a person who crouches which acts the three limits together take  24891ms
+     ✓ says for a person who ducks and goes no lower which acts the three limits together take  24241ms
+     ✓ says for a person who stands upright all the way which acts the three limits together take  65922ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:25:26
+   Duration  181.74s (transform 860ms, setup 0ms, import 1.53s, tests 180.01s, environment 0ms)
+
+--- end of output ---

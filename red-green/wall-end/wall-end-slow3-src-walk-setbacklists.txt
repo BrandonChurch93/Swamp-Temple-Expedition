@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 03fd4764727a04d9386470aadcd0f5c5bbf41a03
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:23:13 AM MT, Dec 12; ended 6:23:41 AM MT, Dec 12
+what: walk's slow files on the wall end's head after the mend of the set-back wall and the merge of main 71d40e9cc
+command: npx vitest run src/walk/setbacklists.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/setbacklists.test.ts (4 tests) 25702ms
+     ✓ a broken copy fails: with no step he is not set back; a tick short he is still in the obstacle; a tick long is not the tick it came  5746ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:23:14
+   Duration  27.09s (transform 651ms, setup 0ms, import 1.21s, tests 25.70s, environment 0ms)
+
+--- end of output ---
