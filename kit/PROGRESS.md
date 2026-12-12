@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch137 is on `main`; batch138 is not cut.
+- Open step: batches: batch138 is on `main`; batch139 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3225,6 +3225,7 @@ none
 - Dec 11, 2026, 7:42 PM MT: The alligator is recorded 5, the lowest reading in hand (walk's), on the lead's word of 7:37 PM; its ceiling is 6: no stand-in by code, two severe faults open; no clip judged.
 - Dec 11, 2026, 7:42 PM MT: Walk's look sample, a reading and no score: heart 3; landing, boardwalk, crossing, gate, logrun, roots, spider 4; causeway, alligator 5; flooded, sideroom set aside, walk built on them; escape, hands not made.
 - Dec 11, 2026, 7:42 PM MT: Rule 9 is departed from by Brandon's words of Dec 6: the lead gives no build finished word, sound is not made and stand-ins remain; rounds go on; the clock runs as started.
+- Dec 11, 2026, 8:07 PM MT: Landed, by addendum 019: batch 138, agent/tools-sound-words 163e23c75 merged into main: the pack index of S2, the page case turned, the sound tool's stop on unknown words, two new sound test files
 
 ## From planning (Dec 1, 2026)
 
