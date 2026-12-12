@@ -1,0 +1,94 @@
+{
+  "tool": "compare",
+  "when": "Dec 11, 2026, 10:03 PM MT",
+  "code": {
+    "commit": "2446b776e749fc17e4056631264e1f0a666f11e8",
+    "short": "2446b77",
+    "branch": "agent/scenes-near-mends",
+    "changed": false,
+    "hashes": {
+      "tools": {
+        "files": 80,
+        "sha256": "5b3942a91484a0cb8f77108e22dd91bdefe67f876c8fea95388a31cc4acdca71"
+      },
+      "src": {
+        "files": 444,
+        "sha256": "a5a6dd3c9caa1354add502d058f367e32580d0dcfbe3e50486f05c9b169f053b"
+      }
+    }
+  },
+  "machine": {
+    "platform": "linux 6.1.155 x64",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryMb": 7957,
+    "node": "v20.20.2"
+  },
+  "file": "out/work/compare/compare-S02.png",
+  "sha256": "9d318a3a0356435eb475d58359d88e526b96f2fd7dff062e73918fd93e755a2d",
+  "width": 1568,
+  "height": 525,
+  "standIn": false,
+  "standInSays": "the still is no stand-in, by its own record",
+  "still": {
+    "view": "alligator.test",
+    "state": {
+      "preset": "setback.boardwalk.end",
+      "tick": 479
+    },
+    "tick": 479,
+    "tickAsked": null,
+    "ofState": true
+  },
+  "view": null,
+  "unit": null,
+  "besideLookTargets": false,
+  "fitted": true,
+  "pictures": [
+    {
+      "what": "still",
+      "file": "out/work/near/mends/reeds-before-alligator.test.png",
+      "sha256": "68eb0603f8cdda3d6bdbe401d1f28ed49e2f4a3a100cd5f7ff808cdee89ca53e",
+      "ownSize": "2720x1530",
+      "shownAt": "748x421",
+      "place": {
+        "x": 24,
+        "y": 24,
+        "width": 748,
+        "height": 421
+      },
+      "name": "the build",
+      "nameIn": {
+        "x": 24,
+        "y": 445,
+        "width": 748,
+        "height": 56
+      }
+    },
+    {
+      "what": "S02",
+      "file": "references/approved/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png",
+      "sha256": "aa1aa17e559c585ab64b10060fd165e6026714ba617013be7f2b19020e583925",
+      "ownSize": "2720x1530",
+      "shownAt": "748x421",
+      "place": {
+        "x": 796,
+        "y": 24,
+        "width": 748,
+        "height": 421
+      },
+      "name": "the picture: S02",
+      "nameIn": {
+        "x": 796,
+        "y": 445,
+        "width": 748,
+        "height": 56
+      }
+    }
+  ],
+  "unmarked": "checked by code: each picture stands in the sheet byte for byte as it was fitted; names stand in the bands under them",
+  "font": {
+    "family": "Linux Libertine O",
+    "file": "/usr/share/fonts/opentype/linux-libertine/LinLibertine_R.otf"
+  }
+}

@@ -1,0 +1,21 @@
+WHO scenes_near_builder
+HEAD 1d92cb6990ce6c7aafde7c5b4488446d7b83b88c + take 169 laid, uncommitted
+COMMAND npm test -- src/scenes/boardwalk/models.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/boardwalk/models.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/models.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 5420[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks [33m 2958[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each model where world/layout.json has its thing [33m 655[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 04:37:05
+[2m   Duration [22m 8.18s[2m (transform 1.23s, setup 0ms, import 2.52s, tests 5.42s, environment 0ms)[22m
+
+RC 0
+SECONDS 10

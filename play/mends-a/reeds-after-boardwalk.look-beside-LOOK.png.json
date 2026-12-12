@@ -1,0 +1,94 @@
+{
+  "tool": "compare",
+  "when": "Dec 11, 2026, 10:03 PM MT",
+  "code": {
+    "commit": "2446b776e749fc17e4056631264e1f0a666f11e8",
+    "short": "2446b77",
+    "branch": "agent/scenes-near-mends",
+    "changed": false,
+    "hashes": {
+      "tools": {
+        "files": 80,
+        "sha256": "5b3942a91484a0cb8f77108e22dd91bdefe67f876c8fea95388a31cc4acdca71"
+      },
+      "src": {
+        "files": 444,
+        "sha256": "a5a6dd3c9caa1354add502d058f367e32580d0dcfbe3e50486f05c9b169f053b"
+      }
+    }
+  },
+  "machine": {
+    "platform": "linux 6.1.155 x64",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryMb": 7957,
+    "node": "v20.20.2"
+  },
+  "file": "out/work/compare/compare-boardwalk.look.png",
+  "sha256": "2fe66da292da9e84f65c12340408bd8de54b35094db7011d2a955189ea16c2da",
+  "width": 1568,
+  "height": 525,
+  "standIn": false,
+  "standInSays": "the still is no stand-in, by its own record",
+  "still": {
+    "view": "boardwalk.look",
+    "state": {
+      "preset": "setback.boardwalk.end",
+      "tick": 479
+    },
+    "tick": 479,
+    "tickAsked": null,
+    "ofState": true
+  },
+  "view": "boardwalk.look",
+  "unit": "boardwalk",
+  "besideLookTargets": false,
+  "fitted": true,
+  "pictures": [
+    {
+      "what": "still",
+      "file": "out/work/near/mends/reeds-after-boardwalk.look.png",
+      "sha256": "b27130a52020a5b2657ab03b3929ecc797ce90bbb78f979477f60841e7b3613e",
+      "ownSize": "2720x1530",
+      "shownAt": "748x421",
+      "place": {
+        "x": 24,
+        "y": 24,
+        "width": 748,
+        "height": 421
+      },
+      "name": "the build: boardwalk.look",
+      "nameIn": {
+        "x": 24,
+        "y": 445,
+        "width": 748,
+        "height": 56
+      }
+    },
+    {
+      "what": "LOOK",
+      "file": "references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png",
+      "sha256": "cf5e2a6bbf6d6eed758d03e5a0a7de0807174f9883d74aaec4c2d1fc52a2b0a6",
+      "ownSize": "2720x1530",
+      "shownAt": "748x421",
+      "place": {
+        "x": 796,
+        "y": 24,
+        "width": 748,
+        "height": 421
+      },
+      "name": "the picture: LOOK",
+      "nameIn": {
+        "x": 796,
+        "y": 445,
+        "width": 748,
+        "height": 56
+      }
+    }
+  ],
+  "unmarked": "checked by code: each picture stands in the sheet byte for byte as it was fitted; names stand in the bands under them",
+  "font": {
+    "family": "Linux Libertine O",
+    "file": "/usr/share/fonts/opentype/linux-libertine/LinLibertine_R.otf"
+  }
+}
