@@ -1,0 +1,21 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 333d2cf6214bceed0eb3557c5cce5cefe885f320
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 5:11:31 PM MT, Dec 11; ended 5:11:34 PM MT, Dec 11
+what: n4212/n4214: the branch's head, the node files that read the page's start and its papers
+command: npx vitest run tests/core/loading.test.ts tests/core/lines-readable.test.ts tests/core/papers.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/loading.test.ts (4 tests) 6ms
+ ✓ |others| tests/core/lines-readable.test.ts (11 tests) 23ms
+ ✓ |others| tests/core/papers.test.ts (7 tests) 104ms
+
+ Test Files  3 passed (3)
+      Tests  22 passed (22)
+   Start at  00:11:33
+   Duration  568ms (transform 427ms, setup 0ms, import 547ms, tests 134ms, environment 0ms)
+
+--- end of output ---

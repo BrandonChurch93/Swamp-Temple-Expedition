@@ -1,0 +1,110 @@
+// The deputy's notes n4212 and n4214: one measure, the same on main and on the branch, frame by frame. A built
+// site at its plain address in a window of 1280 by 835. The display's frames are handed out by this script and
+// every file the page fetches waits until the script lets the load go (after HELD frames): a slowed load, by code.
+// After each frame the canvas is read in the page and the window is captured (decoded in memory, written nowhere:
+// only numbers are kept, no picture is opened). A row is pale where over half its pixels have every channel 200 or
+// more. Of the window the rows that cross the line's own box are left out while the line stands.
+// Use, inside a tree (for tools/lib): node ../scratch/cover-steps.mjs <label> <dist dir> [width height]
+import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+const lib = (name) => import(pathToFileURL(resolve(process.cwd(), 'tools', 'lib', name)).href);
+const { launchBrowser, openPage } = await lib('browser.mjs');
+const { serveDist } = await lib('serve.mjs');
+const { decodePng } = await lib('png.mjs');
+const [label, dir, w = '1280', h = '835'] = process.argv.slice(2);
+const size = { width: Number(w), height: Number(h) };
+const [PALE, HELD, AFTER, LIMIT_MS] = [200, 6, 10, 14 * 60 * 1000];
+const out = resolve(process.cwd(), '..', 'cover', `${label}.json`);
+const server = await serveDist({ dir: resolve(dir) });
+const { browser } = await launchBrowser();
+const { context, page } = await openPage(browser, size);
+context.setDefaultTimeout(600000);
+const said = [];
+page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
+await context.addInitScript(() => {
+  const waiting = new Map();
+  let handle = Number.MAX_SAFE_INTEGER;
+  window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
+  window.cancelAnimationFrame = (which) => { waiting.delete(which); };
+  window.frame = () => { const asked = [...waiting.values()]; waiting.clear(); const now = performance.now(); for (const each of asked) each(now); return asked.length; };
+  window.framesWaiting = () => waiting.size;
+  const ask = window.fetch.bind(window);
+  let go = () => {};
+  const gate = new Promise((done) => { go = done; });
+  window.loadWaits = 0;
+  window.fetch = async (...all) => { window.loadWaits += 1; await gate; return ask(...all); };
+  window.letLoad = () => go();
+});
+const began = Date.now();
+await page.goto(server.url, { waitUntil: 'load' });
+// The page's interface and a frame that waits; no wait for a held file: MEASURED 5:17 to 5:27 PM MT, Dec 11, 2026, at the
+// plain address no file was asked for before a frame was handed out (this line then waited for one, 600 s, and faulted).
+await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready) && window.framesWaiting() > 0, null, { timeout: 120000 });
+await page.evaluate(() => { window.showcase.ready.then(() => { window.worldCame = true; }, () => { window.worldCame = 'failed'; }); });
+const state = () => page.evaluate((pale) => {
+  const [line, stage, view] = ['loading', 'stage', 'view'].map((id) => document.getElementById(id));
+  const box = line && !line.hidden ? line.getBoundingClientRect() : null;
+  const flat = document.createElement('canvas');
+  [flat.width, flat.height] = [view.width, view.height];
+  const pen = flat.getContext('2d');
+  pen.drawImage(view, 0, 0);
+  const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+  let rows = 0;
+  for (let y = 0; y < flat.height; y += 1) {
+    let n = 0;
+    for (let i = 4 * y * flat.width; i < 4 * (y + 1) * flat.width; i += 4) if (px[i] >= pale && px[i + 1] >= pale && px[i + 2] >= pale) n += 1;
+    if (2 * n > flat.width) rows += 1;
+  }
+  return { lineStands: Boolean(box), lineBox: box ? [Math.floor(box.top), Math.ceil(box.bottom)] : null, covered: stage.classList.contains('covered'), frames: window.showcase.info().shown.frames, worldCame: window.worldCame ?? null, waited: window.loadWaits, canvasPaleRows: rows };
+}, PALE);
+const windowNow = async (box) => {
+  const png = decodePng(await page.screenshot({ type: 'png' }));
+  const pale = []; const rowMeans = []; const colours = new Map();
+  let [outside, notBlack, lineLit] = [0, 0, 0];
+  for (let y = 0; y < png.height; y += 1) {
+    const inLine = Boolean(box) && y >= box[0] && y < box[1];
+    let n = 0; let sum = 0;
+    for (let x = 0; x < png.width; x += 1) {
+      const i = (y * png.width + x) * png.channels;
+      const [r, g, b] = [png.data[i], png.data[i + 1], png.data[i + 2]];
+      sum += r + g + b;
+      if (r >= PALE && g >= PALE && b >= PALE) n += 1;
+      if (inLine) { if (r >= 128 || g >= 128 || b >= 128) lineLit += 1; continue; }
+      outside += 1;
+      if (r > 0 || g > 0 || b > 0) notBlack += 1;
+      const key = (r << 16) | (g << 8) | b;
+      colours.set(key, (colours.get(key) ?? 0) + 1);
+    }
+    rowMeans.push(Math.round((10 * sum) / (3 * png.width)) / 10);
+    if (!inLine && 2 * n > png.width) pale.push(y);
+  }
+  const ranges = [];
+  for (const y of pale) { const last = ranges[ranges.length - 1]; if (last && last[1] === y - 1) last[1] = y; else ranges.push([y, y]); }
+  const [most, count] = [...colours.entries()].sort((a, b) => b[1] - a[1])[0];
+  return { size: [png.width, png.height], paleRows: pale.length, ranges: ranges.slice(0, 8), outside, notBlackShare: Math.round((1e6 * notBlack) / outside) / 1e6, ground: [most >> 16, (most >> 8) & 255, most & 255], groundShare: Math.round((1e6 * count) / outside) / 1e6, differFromGroundShare: Math.round((1e6 * (outside - count)) / outside) / 1e6, lineLit, rowMeans };
+};
+const frames = [];
+let after = 0; let let_ = false; let settled = null;
+for (let n = 1; after < AFTER && Date.now() - began < LIMIT_MS; n += 1) {
+  if (n === HELD + 1) { await page.evaluate(() => window.letLoad()); let_ = true; }
+  const ran = await page.evaluate(() => window.frame());
+  const s = await state();
+  const win = await windowNow(s.lineBox);
+  const s2 = await state();
+  if (!s.lineStands) { after += 1; settled = win.rowMeans; }
+  const { rowMeans, ...kept } = win;
+  frames.push({ n, ran, seconds: Math.round((Date.now() - began) / 100) / 10, load: let_ ? 'let go' : 'held', lineStands: [s.lineStands, s2.lineStands], covered: s.covered, worldCame: s.worldCame, pageFrames: s.frames, canvasPaleRows: s.canvasPaleRows, window: kept });
+}
+const stands = frames.filter((f) => f.lineStands[0] && f.lineStands[1]);
+const gone = frames.filter((f) => !f.lineStands[0]);
+const sum = {
+  label, size, pale: PALE, heldFrames: HELD, seconds: Math.round((Date.now() - began) / 100) / 10, said, framesInAll: frames.length,
+  a_whileTheLineStands: { frames: stands.length, framesWithAPaleWindowRow: stands.filter((f) => f.window.paleRows > 0).length, windowPaleRowsMost: Math.max(0, ...stands.map((f) => f.window.paleRows)), framesWithAPaleCanvasRow: stands.filter((f) => f.canvasPaleRows > 0).length, canvasPaleRowsMost: Math.max(0, ...stands.map((f) => f.canvasPaleRows)) },
+  b_groundBehindTheLine: { grounds: [...new Set(stands.map((f) => f.window.ground.join(',')))], differFromGroundShareMost: Math.max(0, ...stands.map((f) => f.window.differFromGroundShare)), differFromGroundShareLeast: Math.min(...stands.map((f) => f.window.differFromGroundShare)), notBlackShareMost: Math.max(0, ...stands.map((f) => f.window.notBlackShare)), lineLitLeast: Math.min(...stands.map((f) => f.window.lineLit)), coveredInAll: stands.every((f) => f.covered) },
+  c_afterTheLineIsGone: { frames: gone.length, framesWithAPaleWindowRow: gone.filter((f) => f.window.paleRows > 0).length, coveredInAny: gone.some((f) => f.covered), notBlackShareLeast: Math.min(...gone.map((f) => f.window.notBlackShare)) },
+  lineWentAtFrame: gone.length ? gone[0].n : null,
+};
+writeFileSync(out, `${JSON.stringify({ sum, frames, settledRowMeans: settled }, null, 1)}\n`);
+console.log(JSON.stringify(sum, null, 1));
+await context.close(); await browser.close(); await server.close();

@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 333d2cf6214bceed0eb3557c5cce5cefe885f320
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 5:07:52 PM MT, Dec 11; ended 5:11:00 PM MT, Dec 11
+what: n4212/n4214, GREEN wanted: the branch agent/core-loading-cover at its head, the one new case alone
+command: env PAGE_PART=window npx vitest run tests/core/page.test.mjs -t while the loading line stands nothing of the scene shows
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/core/page.test.mjs (24 tests | 23 skipped) 180286ms
+     ✓ while the loading line stands nothing of the scene shows, in a window of 1280 by 835 through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on black, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas  107818ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 23 skipped (24)
+   Start at  00:07:56
+   Duration  183.87s (transform 1.76s, setup 0ms, import 3.13s, tests 180.29s, environment 0ms)
+
+--- end of output ---

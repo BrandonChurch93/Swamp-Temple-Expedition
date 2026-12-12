@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 333d2cf6214bceed0eb3557c5cce5cefe885f320
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 5:27:31 PM MT, Dec 11; ended 5:37:38 PM MT, Dec 11
+what: n4212/n4214, before: the same measure on the build of main b111ee8da (made 4:52 PM in this tree at that head, log C-cover-main-build.txt, and copied whole to /dev/shm/cover-main-dist); the tree here is the branch's, read only for tools/lib
+command: node ../scratch/cover-steps.mjs main-b111ee8da-steps-1280x835 /dev/shm/cover-main-dist
+rc 1
+--- output, raw ---
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 600000ms exceeded.
+    at /home/user/workspace/Swamp-Temple-Expedition/out/work/scratch/cover-steps.mjs:41:12 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2
+--- end of output ---

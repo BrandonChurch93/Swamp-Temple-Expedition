@@ -1,0 +1,62 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD b111ee8daf150655d84ff3c2fb594f09a445c375
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/page.test.mjs;?? dist;?? node_modules;?? references;
+when: started 5:06:02 PM MT, Dec 11; ended 5:07:24 PM MT, Dec 11
+what: n4212/n4214, RED wanted: main b111ee8da with only tests/core/page.test.mjs of the branch laid over it (the one new case), the case alone
+command: env PAGE_PART=window npx vitest run tests/core/page.test.mjs -t while the loading line stands nothing of the scene shows
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (24 tests | 1 failed | 23 skipped) 76847ms
+     ↓ fills a window of 1356x848 in live mode, at the size it is shown, and again after a resize
+     ↓ fills a window of 800x600 in live mode, at the size it is shown, and again after a resize
+     ↓ fills the window when the page is opened with no parameters
+     ↓ a page whose seam is given no drawing, opened with no word on the scene, fills its window with the test scene, and again after a resize
+     ↓ a page whose seam is given one drawing, opened with no word on the scene, fills its window with the world, and again after a resize
+     ↓ the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize
+     ↓ keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels
+     ↓ a page that draws by itself gathers its frames in the flat view: each frame is laid into the frames before it, over the samples of the film tier; the gathered picture is smoother than a frame alone; a still asked through the interface is drawn alone and what was gathered is forgotten; a capture gathers nothing
+     ↓ a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does
+     ↓ what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place
+     ↓ a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does
+     ↓ in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too
+     ↓ a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still
+     ↓ where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark
+     ↓ the light scene of these tests is in their own build only: the site as it ships does not hold it
+     ↓ no headset offered: in a window of 1280 by 745 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 768, and when a frame stands in the new buffers
+     ↓ no headset offered: in a window of 1280 by 768 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 800, and when a frame stands in the new buffers
+     ↓ no headset offered: in a window of 1280 by 800 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 745, and when a frame stands in the new buffers
+     ↓ a headset offered by a stub: in a window of 1280 by 745 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 768, and when a frame stands in the new buffers
+     ↓ a headset offered by a stub: in a window of 1280 by 768 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 800, and when a frame stands in the new buffers
+     ↓ a headset offered by a stub: in a window of 1280 by 800 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 745, and when a frame stands in the new buffers
+     ↓ a headset offered by a stub: at 1280 by 745, 768, 800 the start panel is shown and lies inside the window on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page's style says, not as the browser paints a bare button
+     ↓ every row of the list of the keys begins what its key does in the second column, the P row of the pause among them; a line that goes on begins there too, and no line is blank
+     × while the loading line stands nothing of the scene shows, in a window of 1280 by 835 through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on black, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas 8619ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the page in a window > while the loading line stands nothing of the scene shows, in a window of 1280 by 835 through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on black, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas
+AssertionError: the load held, frame 1 handed out: rows of the window over half pale (each channel 200 or more) outside the line's own box, of 835: the first 0, the last 394: expected 339 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 339
+
+ ❯ nothingShows tests/core/page.test.mjs:5115:242
+
+ ❯ tests/core/page.test.mjs:5130:20
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  00:06:04
+   Duration  79.71s (transform 1.57s, setup 0ms, import 2.62s, tests 76.85s, environment 0ms)
+
+--- end of output ---
