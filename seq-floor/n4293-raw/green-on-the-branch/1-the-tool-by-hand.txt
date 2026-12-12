@@ -1,0 +1,33 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-lines)
+HEAD: 925ef04ede33ab3bd2e09a1dfcd406b60a5104fc
+TREE: 266302d3f6c0412a750130f358fd5e50dc41d164
+FREE MB AT START: 842
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:43:25 PM MT, Dec 11, 2026
+COMMAND: sh -c B="--scene world --from 300 --name n4293-by-hand"; for w in "--tier preview --seconds 8 --unit alligator --disk-floor-mb 929" "--tier film --seconds 8 --unit alligator --disk-floor-mb 930" "--tier preview --seconds 8 --unit alligator,spider --disk-floor-mb 930" "--tier preview --seconds 8 --unit alligator --disk-floor-mb 999999999999" "--tier nonesuch"; do echo "== node tools/seq.mjs $B $w"; node tools/seq.mjs $B $w; echo "== exit code $?"; done; echo "== the lines of the name n4293-by-hand in out/work/seq/lower-floor-lines.jsonl:"; grep n4293-by-hand out/work/seq/lower-floor-lines.jsonl; echo "== lines of that name: $(grep -c n4293-by-hand out/work/seq/lower-floor-lines.jsonl); the folder out/work/seq/n4293-by-hand: $(ls -d out/work/seq/n4293-by-hand 2>/dev/null || echo none)"
+---- output
+== node tools/seq.mjs --scene world --from 300 --name n4293-by-hand --tier preview --seconds 8 --unit alligator --disk-floor-mb 929
+seq: --disk-floor-mb is never under 930 MB: the 500 MB stop line and the largest clip, 430 MB (the lead, Dec 11, 2026, 8:22 PM MT). 929 MB was given. Nothing was drawn.
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4293-by-hand --tier film --seconds 8 --unit alligator --disk-floor-mb 930
+seq: --disk-floor-mb is taken at the preview tier only (tools.judged.clipTiers.working), for a clip of one unit: a clip of the film tier stays refused
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4293-by-hand --tier preview --seconds 8 --unit alligator,spider --disk-floor-mb 930
+seq: --disk-floor-mb is taken for a clip of one unit, one clip at a time: --unit names 2 (alligator, spider)
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4293-by-hand --tier preview --seconds 8 --unit alligator --disk-floor-mb 999999999999
+seq: Free disk is 841 MB and this run needs 999999999999 MB (--disk-floor-mb, in the place of work.freeDiskGb for this one run). Nothing was drawn.
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4293-by-hand --tier nonesuch
+seq: --tier nonesuch is not a tier of tiers
+== exit code 1
+== the lines of the name n4293-by-hand in out/work/seq/lower-floor-lines.jsonl:
+{"line":"refusal","at":"2026-12-12T04:43:26.073Z","pid":28763,"flag":"--disk-floor-mb","figure":"929","unit":"alligator","name":"n4293-by-hand","tier":"preview","freeMb":841,"memory":false,"words":"--disk-floor-mb is never under 930 MB: the 500 MB stop line and the largest clip, 430 MB (the lead, Dec 11, 2026, 8:22 PM MT). 929 MB was given. Nothing was drawn.","drawn":"nothing","argv":["--scene","world","--from","300","--name","n4293-by-hand","--tier","preview","--seconds","8","--unit","alligator","--disk-floor-mb","929"]}
+{"line":"refusal","at":"2026-12-12T04:43:26.656Z","pid":28786,"flag":"--disk-floor-mb","figure":"930","unit":"alligator","name":"n4293-by-hand","tier":"film","freeMb":841,"memory":false,"words":"--disk-floor-mb is taken at the preview tier only (tools.judged.clipTiers.working), for a clip of one unit: a clip of the film tier stays refused","drawn":"nothing","argv":["--scene","world","--from","300","--name","n4293-by-hand","--tier","film","--seconds","8","--unit","alligator","--disk-floor-mb","930"]}
+{"line":"refusal","at":"2026-12-12T04:43:27.217Z","pid":28809,"flag":"--disk-floor-mb","figure":"930","unit":"alligator,spider","name":"n4293-by-hand","tier":"preview","freeMb":841,"memory":false,"words":"--disk-floor-mb is taken for a clip of one unit, one clip at a time: --unit names 2 (alligator, spider)","drawn":"nothing","argv":["--scene","world","--from","300","--name","n4293-by-hand","--tier","preview","--seconds","8","--unit","alligator,spider","--disk-floor-mb","930"]}
+{"line":"refusal","at":"2026-12-12T04:43:27.768Z","pid":28832,"flag":"--disk-floor-mb","figure":"999999999999","unit":"alligator","name":"n4293-by-hand","tier":"preview","freeMb":841,"memory":false,"words":"Free disk is 841 MB and this run needs 999999999999 MB (--disk-floor-mb, in the place of work.freeDiskGb for this one run). Nothing was drawn.","drawn":"nothing","argv":["--scene","world","--from","300","--name","n4293-by-hand","--tier","preview","--seconds","8","--unit","alligator","--disk-floor-mb","999999999999"]}
+== lines of that name: 4; the folder out/work/seq/n4293-by-hand: none
+---- end of output
+WALL SECONDS: 3
+RC: 0

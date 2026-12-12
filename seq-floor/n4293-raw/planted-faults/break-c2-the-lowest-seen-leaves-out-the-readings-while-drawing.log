@@ -1,0 +1,118 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor-lines.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/seq-floor-lines.test.mjs (25 tests | 3 failed) 2540ms
+     ✓ one file of lines in the folder of the runs; 430 and 930 stay as they are 2ms
+     ✓ one line, with the words of the refusal, what was asked, the free disk that was read, the time and the process 2ms
+     ✓ a refusal before the disk was read, with nothing asked by name, still writes its line 1ms
+     ✓ one line and no more: a second refusal writes nothing, and so does a start after a refusal 0ms
+     ✓ a run that has its start line is no refusal: its fault goes to its end line 0ms
+     ✓ a line that cannot be written says why and throws nothing, so the refusal itself is still said 1ms
+     ✓ the start line: the floor, the count, the stop line, the free disk at the start, the unit, the frames, the folder 1ms
+     × the end line answers the start line by its run, and holds the free disk at the start, the lowest seen and at the end 13ms
+     × the lowest seen is the least of the start, every reading while drawing and the end: a reading while drawing 2ms
+     ✓ the lowest seen is the least of the start, every reading while drawing and the end: the reading at the end 0ms
+     ✓ the lowest seen is the least of the start, every reading while drawing and the end: the reading at the start 0ms
+     ✓ the lowest seen is the least of the start, every reading while drawing and the end: the start, where the end could not be read 0ms
+     ✓ a run that ended without its record, or with a fault, is no pass in its end line, and the line says what stopped it 4ms
+     ✓ no end line without a start line 0ms
+     ✓ a start line with its end line is a run that ended; a start line with no end line is named 1ms
+     ✓ an end line answers one start line only, and only its own 1ms
+     ✓ a line that is none of the three is named, never dropped in silence 1ms
+     ✓ says a run was killed where its start line has no end line and its process is gone; a run that still draws, or this one, is not named 1ms
+     ✓ a run that is killed leaves its start line and no end line, and the file says so 84ms
+     × a run that ends by itself, and one a hand stops, each leave a start line and its end line 167ms
+     ✓ each start of the command that is refused under the flag adds one line to the file, with the words it said; without the flag none  2252ms
+     ✓ the lines are made only under the flag, in one file of the folder of the runs, by a write that is done before it returns; the file is never removed or written over 1ms
+     ✓ a refusal: the fault of any ending before the start line goes to the file, and is still said aloud 0ms
+     ✓ the start line is written after the last refusal and before any work: the note of the run, its folder, the page, a frame 1ms
+     ✓ the end line is written at every ending the run can speak of: first in the hook of the end, before the record is asked for; with the free disk read then 0ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 22 passed (25)
+   Start at  04:42:48
+   Duration  2.81s (transform 74ms, setup 0ms, import 107ms, tests 2.54s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > the end line answers the start line by its run, and holds the free disk at the start, the lowest seen and at the end
+AssertionError: expected { line: 'end', …(11) } to deeply equal { line: 'end', …(11) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+    "exitCode": 0,
+    "framesWritten": 240,
+    "freeMb": {
+      "atEnd": 780,
+      "atStart": 1000,
+-     "lowest": 720,
++     "lowest": 780,
+    },
+    "line": "end",
+    "ok": true,
+    "pid": 4242,
+    "readingsWhileDrawing": 3,
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:132:24
+    130|     const said = log.end({ exitCode: 0, recorded: true, fault: 'not sa…
+    131|     expect(lines()).toHaveLength(2);
+    132|     expect(lines()[1]).toEqual({
+       |                        ^
+    133|       line: 'end', run: lines()[0].run, at: '2026-12-11T00:00:01.000Z'…
+    134|       freeMb: { atStart: 1000, lowest: 720, atEnd: 780 }, readingsWhil…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > the lowest seen is the least of the start, every reading while drawing and the end: a reading while drawing
+AssertionError: expected { atStart: 1000, lowest: 800, …(1) } to deeply equal { atStart: 1000, lowest: 600, …(1) }
+
+- Expected
++ Received
+
+  {
+    "atEnd": 800,
+    "atStart": 1000,
+-   "lowest": 600,
++   "lowest": 800,
+  }
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:150:31
+    148|     log.start({ floor, folder: 'a-folder' });
+    149|     log.end({ exitCode: 0, recorded: true, watch: watched(...readings)…
+    150|     expect(lines()[1].freeMb).toEqual({ atStart: 1000, lowest, atEnd }…
+       |                               ^
+    151|   });
+    152|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a real process, a real file, a real kill > a run that ends by itself, and one a hand stops, each leave a start line and its end line
+AssertionError: expected { atStart: 1000, lowest: 800, …(1) } to deeply equal { atStart: 1000, lowest: 700, …(1) }
+
+- Expected
++ Received
+
+  {
+    "atEnd": 800,
+    "atStart": 1000,
+-   "lowest": 700,
++   "lowest": 800,
+  }
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:275:37
+    273|       [stopped.pid, stopped.pid, false, 'departure.json', 'the run was…
+    274|     ]);
+    275|     expect(read.runs[0].end.freeMb).toEqual({ atStart: 1000, lowest: 7…
+       |                                     ^
+    276|     expect(floorKilled({ text: readFileSync(file, 'utf8'), self: proce…
+    277|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

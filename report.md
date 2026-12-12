@@ -1,5 +1,13 @@
 # tools_builder: report
 
+Time: 9:45 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4293, n4298. The lines of the
+lower floor: branch agent/tools-seq-lines, head 925ef04ede33ab3bd2e09a1dfcd406b60a5104fc, main
+6cadd4c7a76e9b3879ea4dcbb221fa0369e6d7f1 merged in. Under --disk-floor-mb a refusal writes one line, a run a start
+line before any work and an end line after with the free disk at the start, the lowest seen and at the end, all in
+out/work/seq/lower-floor-lines.jsonl; a killed run shows as a start with no end. New file
+tests/tools/seq-floor-lines.test.mjs: 25 of 25 green on the branch, 25 of 25 red on main as it stands; 30 planted
+faults, each red. No clip was run. Paper: seq-floor/n4293-the-lines.md, raws in seq-floor/n4293-raw/.
+
 Time: 9:10 PM MT, Dec 11, 2026 (read from the clock before this line was written). The score line of npm run clock
 (n4280 B, n4285): branch agent/tools-clock-readings, head da82f932aabbad5c9f73e2fc522f5cce2fd8012e, one commit on
 main 2e155f0f80c0b3861084a20cb2ad3e1e62cbb4a6. On main's own kit/PROGRESS.md the code now says: "Project score: none

@@ -1,0 +1,33 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-lines)
+HEAD: 925ef04ede33ab3bd2e09a1dfcd406b60a5104fc
+TREE: 266302d3f6c0412a750130f358fd5e50dc41d164
+FREE MB AT START: 841
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:43:39 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- tests/tools/frame-list.test.mjs tests/tools/record.test.mjs tests/tools/animatic-label.test.mjs tests/tools/preset.test.mjs tests/tools/record-list.test.mjs tests/tools/page-door.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/frame-list.test.mjs tests/tools/record.test.mjs tests/tools/animatic-label.test.mjs tests/tools/preset.test.mjs tests/tools/record-list.test.mjs tests/tools/page-door.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/animatic-label.test.mjs (8 tests) 604ms
+ ✓  others  tests/tools/page-door.test.mjs (4 tests) 82ms
+ ✓  others  tests/tools/record.test.mjs (5 tests) 1120ms
+     ✓ says which working copy a tool ran from: its commit, whether it differs from it, and the hash over tools/ alone  857ms
+ ✓  others  tests/tools/frame-list.test.mjs (11 tests) 1527ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  1049ms
+ ✓  others  tests/tools/record-list.test.mjs (8 tests) 30ms
+ ✓  pages  tests/tools/preset.test.mjs (19 tests | 4 skipped) 21ms
+
+ Test Files  6 passed (6)
+      Tests  51 passed | 4 skipped (55)
+   Start at  04:43:40
+   Duration  2.44s (transform 407ms, setup 0ms, import 1.05s, tests 3.38s, environment 1ms)
+
+---- end of output
+WALL SECONDS: 3
+RC: 0

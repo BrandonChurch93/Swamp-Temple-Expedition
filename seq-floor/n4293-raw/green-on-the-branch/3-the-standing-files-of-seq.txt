@@ -1,0 +1,39 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-lines)
+HEAD: 925ef04ede33ab3bd2e09a1dfcd406b60a5104fc
+TREE: 266302d3f6c0412a750130f358fd5e50dc41d164
+FREE MB AT START: 841
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:43:31 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/tools/seq-floor.test.mjs tests/tools/seq.test.mjs tests/tools/seq-take.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor.test.mjs tests/tools/seq.test.mjs tests/tools/seq-take.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/seq-floor.test.mjs (41 tests) 3865ms
+     ✓ the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened  668ms
+     ✓ the command refuses the film tier, before a folder is touched, a note written or a page opened  667ms
+     ✓ the command refuses more than one unit, before a folder is touched, a note written or a page opened  666ms
+     ✓ the command refuses a longer run, before a folder is touched, a note written or a page opened  568ms
+     ✓ the command refuses a handed figure beside it, before a folder is touched, a note written or a page opened  573ms
+     ✓ the command refuses the machine's own free disk under the figure, before a folder is touched, a note written or a page opened  684ms
+ ✓  others  tests/tools/seq-take.test.mjs (9 tests) 5691ms
+     ✓ reads the take of the performer's file: its preset, its seed, the count of its inputs and of its frames are named  1208ms
+     ✓ holds a run to the length of the performer's take: a run past its last frame is refused in words  951ms
+     ✓ refuses in words a file of another format, and a performer's file whose take the frame interface would not read  1733ms
+     ✓ reads a take itself as before: held to its own length, its faults named, and no line of a walk's file printed  1786ms
+ ✓  pages  tests/tools/seq.test.mjs (32 tests | 4 skipped) 604ms
+     ✓ the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened  558ms
+
+ Test Files  3 passed (3)
+      Tests  78 passed | 4 skipped (82)
+   Start at  04:43:32
+   Duration  6.85s (transform 409ms, setup 0ms, import 307ms, tests 10.16s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 8
+RC: 0

@@ -1,0 +1,27 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-lines)
+HEAD: 925ef04ede33ab3bd2e09a1dfcd406b60a5104fc
+TREE: 266302d3f6c0412a750130f358fd5e50dc41d164
+FREE MB AT START: 842
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:43:28 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/tools/seq-floor-lines.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor-lines.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/seq-floor-lines.test.mjs (25 tests) 2556ms
+     ✓ each start of the command that is refused under the flag adds one line to the file, with the words it said; without the flag none  2287ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  04:43:29
+   Duration  2.82s (transform 67ms, setup 0ms, import 98ms, tests 2.56s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 3
+RC: 0

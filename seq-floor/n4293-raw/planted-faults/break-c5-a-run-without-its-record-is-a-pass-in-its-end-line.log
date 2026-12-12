@@ -1,0 +1,98 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor-lines.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/seq-floor-lines.test.mjs (25 tests | 2 failed) 2602ms
+     ✓ one file of lines in the folder of the runs; 430 and 930 stay as they are 2ms
+     ✓ one line, with the words of the refusal, what was asked, the free disk that was read, the time and the process 2ms
+     ✓ a refusal before the disk was read, with nothing asked by name, still writes its line 1ms
+     ✓ one line and no more: a second refusal writes nothing, and so does a start after a refusal 0ms
+     ✓ a run that has its start line is no refusal: its fault goes to its end line 0ms
+     ✓ a line that cannot be written says why and throws nothing, so the refusal itself is still said 1ms
+     ✓ the start line: the floor, the count, the stop line, the free disk at the start, the unit, the frames, the folder 1ms
+     ✓ the end line answers the start line by its run, and holds the free disk at the start, the lowest seen and at the end 1ms
+     ✓ the lowest seen is the least of the start, every reading while drawing and the end: a reading while drawing 0ms
+     ✓ the lowest seen is the least of the start, every reading while drawing and the end: the reading at the end 0ms
+     ✓ the lowest seen is the least of the start, every reading while drawing and the end: the reading at the start 0ms
+     ✓ the lowest seen is the least of the start, every reading while drawing and the end: the start, where the end could not be read 0ms
+     × a run that ended without its record, or with a fault, is no pass in its end line, and the line says what stopped it 12ms
+     ✓ no end line without a start line 1ms
+     ✓ a start line with its end line is a run that ended; a start line with no end line is named 4ms
+     ✓ an end line answers one start line only, and only its own 1ms
+     ✓ a line that is none of the three is named, never dropped in silence 0ms
+     ✓ says a run was killed where its start line has no end line and its process is gone; a run that still draws, or this one, is not named 1ms
+     ✓ a run that is killed leaves its start line and no end line, and the file says so 86ms
+     × a run that ends by itself, and one a hand stops, each leave a start line and its end line 165ms
+     ✓ each start of the command that is refused under the flag adds one line to the file, with the words it said; without the flag none  2315ms
+     ✓ the lines are made only under the flag, in one file of the folder of the runs, by a write that is done before it returns; the file is never removed or written over 1ms
+     ✓ a refusal: the fault of any ending before the start line goes to the file, and is still said aloud 0ms
+     ✓ the start line is written after the last refusal and before any work: the note of the run, its folder, the page, a frame 1ms
+     ✓ the end line is written at every ending the run can speak of: first in the hook of the end, before the record is asked for; with the free disk read then 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 passed (25)
+   Start at  04:42:59
+   Duration  2.86s (transform 60ms, setup 0ms, import 92ms, tests 2.60s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > a run that ended without its record, or with a fault, is no pass in its end line, and the line says what stopped it
+AssertionError: expected { line: 'end', …(12) } to match object { line: 'end', ok: false, …(4) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "exitCode": 1,
+    "fault": "the run was stopped by SIGTERM",
+    "framesWritten": 1,
+    "line": "end",
+-   "ok": false,
++   "ok": true,
+    "record": "departure.json",
+  }
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:157:30
+    155|     fault.log.start({ floor, folder: 'a-folder' });
+    156|     fault.log.end({ exitCode: 1, recorded: false, fault: 'the run was …
+    157|     expect(fault.lines()[1]).toMatchObject({ line: 'end', ok: false, e…
+       |                              ^
+    158|     const stopped = writer();
+    159|     stopped.log.start({ floor, folder: 'a-folder' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a real process, a real file, a real kill > a run that ends by itself, and one a hand stops, each leave a start line and its end line
+AssertionError: expected [ [ 28245, 28245, true, …(2) ], …(1) ] to deeply equal [ [ 28245, 28245, true, …(2) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -7,10 +7,10 @@
+      undefined,
+    ],
+    [
+      28256,
+      28256,
+-     false,
++     true,
+      "departure.json",
+      "the run was stopped by SIGTERM",
+    ],
+  ]
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:271:97
+    269|     expect(read.noEnd).toEqual([]);
+    270|     expect(read.unread).toEqual([]);
+    271|     expect(read.runs.map((r) => [r.start.pid, r.end.pid, r.end.ok, r.e…
+       |                                                                                                 ^
+    272|       [whole.pid, whole.pid, true, 'record.json', undefined],
+    273|       [stopped.pid, stopped.pid, false, 'departure.json', 'the run was…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

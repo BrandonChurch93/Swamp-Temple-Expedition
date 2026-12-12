@@ -1,0 +1,16 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 6cadd4c7a76e9b3879ea4dcbb221fa0369e6d7f1
+TREE: 2d3c1241873319874aa5ea3b979906152257ad16
+FREE MB AT START: 841
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:44:05 PM MT, Dec 11, 2026
+COMMAND: sh -c echo "head $(git rev-parse HEAD); origin/main $(git rev-parse origin/main)"; echo "git status:"; git status --short; echo "tracked files changed: $(git diff --name-only HEAD | wc -l)"
+---- output
+head 6cadd4c7a76e9b3879ea4dcbb221fa0369e6d7f1; origin/main 6cadd4c7a76e9b3879ea4dcbb221fa0369e6d7f1
+git status:
+?? tests/tools/seq-floor-lines.test.mjs
+tracked files changed: 0
+---- end of output
+WALL SECONDS: 3
+RC: 0

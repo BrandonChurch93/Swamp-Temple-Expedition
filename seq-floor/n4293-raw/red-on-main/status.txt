@@ -1,0 +1,5 @@
+0-the-tree-is-mains RC 0 seconds 3 free 841
+1-the-new-file-on-main-as-it-stands RC 1 seconds 2 free 841
+FREE LEAST: 841
+FREE AT END: 841
+DONE

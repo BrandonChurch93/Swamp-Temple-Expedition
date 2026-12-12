@@ -1,0 +1,951 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 6cadd4c7a76e9b3879ea4dcbb221fa0369e6d7f1
+TREE: 2d3c1241873319874aa5ea3b979906152257ad16
+FREE MB AT START: 841
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:44:08 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/tools/seq-floor-lines.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor-lines.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+file:///dev/shm/s1-scratch/tmp/floor-lines-qdm5YB/a-run.mjs:2
+import { floorLines } from "file:///home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt/tools/lib/seq-core.mjs";
+         ^^^^^^^^^^
+SyntaxError: The requested module 'file:///home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt/tools/lib/seq-core.mjs' does not provide an export named 'floorLines'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:213:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:320:5)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+file:///dev/shm/s1-scratch/tmp/floor-lines-qdm5YB/a-run.mjs:2
+import { floorLines } from "file:///home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt/tools/lib/seq-core.mjs";
+         ^^^^^^^^^^
+SyntaxError: The requested module 'file:///home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt/tools/lib/seq-core.mjs' does not provide an export named 'floorLines'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:213:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:320:5)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+file:///dev/shm/s1-scratch/tmp/floor-lines-qdm5YB/a-run.mjs:2
+import { floorLines } from "file:///home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt/tools/lib/seq-core.mjs";
+         ^^^^^^^^^^
+SyntaxError: The requested module 'file:///home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt/tools/lib/seq-core.mjs' does not provide an export named 'floorLines'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:213:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:320:5)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+ ❯  others  tests/tools/seq-floor-lines.test.mjs (25 tests | 25 failed) 909ms
+     × one file of lines in the folder of the runs; 430 and 930 stay as they are 13ms
+     × one line, with the words of the refusal, what was asked, the free disk that was read, the time and the process 1ms
+     × a refusal before the disk was read, with nothing asked by name, still writes its line 1ms
+     × one line and no more: a second refusal writes nothing, and so does a start after a refusal 1ms
+     × a run that has its start line is no refusal: its fault goes to its end line 1ms
+     × a line that cannot be written says why and throws nothing, so the refusal itself is still said 1ms
+     × the start line: the floor, the count, the stop line, the free disk at the start, the unit, the frames, the folder 1ms
+     × the end line answers the start line by its run, and holds the free disk at the start, the lowest seen and at the end 0ms
+     × the lowest seen is the least of the start, every reading while drawing and the end: a reading while drawing 1ms
+     × the lowest seen is the least of the start, every reading while drawing and the end: the reading at the end 0ms
+     × the lowest seen is the least of the start, every reading while drawing and the end: the reading at the start 0ms
+     × the lowest seen is the least of the start, every reading while drawing and the end: the start, where the end could not be read 0ms
+     × a run that ended without its record, or with a fault, is no pass in its end line, and the line says what stopped it 0ms
+     × no end line without a start line 0ms
+     × a start line with its end line is a run that ended; a start line with no end line is named 3ms
+     × an end line answers one start line only, and only its own 0ms
+     × a line that is none of the three is named, never dropped in silence 0ms
+     × says a run was killed where its start line has no end line and its process is gone; a run that still draws, or this one, is not named 0ms
+     × a run that is killed leaves its start line and no end line, and the file says so 96ms
+     × a run that ends by itself, and one a hand stops, each leave a start line and its end line 167ms
+     × each start of the command that is refused under the flag adds one line to the file, with the words it said; without the flag none 612ms
+     × the lines are made only under the flag, in one file of the folder of the runs, by a write that is done before it returns; the file is never removed or written over 2ms
+     × a refusal: the fault of any ending before the start line goes to the file, and is still said aloud 1ms
+     × the start line is written after the last refusal and before any work: the note of the run, its folder, the page, a frame 1ms
+     × the end line is written at every ending the run can speak of: first in the hook of the end, before the record is asked for; with the free disk read then 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: the lead's words and numbers > one file of lines in the folder of the runs; 430 and 930 stay as they are
+AssertionError: expected undefined to deeply equal { …(2) }
+
+- Expected:
+{
+  "by": "the lead, Dec 11, 2026, 9:17 PM MT",
+  "file": "lower-floor-lines.jsonl",
+}
+
++ Received:
+undefined
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:53:30
+     51| describe('the lines of the lower floor: the lead\'s words and numbers'…
+     52|   it('one file of lines in the folder of the runs; 430 and 930 stay as…
+     53|     expect(core.FLOOR_LINES).toEqual({ file: 'lower-floor-lines.jsonl'…
+       |                              ^
+     54|     expect(Object.isFrozen(core.FLOOR_LINES)).toBe(true);
+     55|     expect(LOWER_FLOOR.leastMb).toBe(930);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a refusal writes a line > one line, with the words of the refusal, what was asked, the free disk that was read, the time and the process
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:63:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a refusal writes a line > a refusal before the disk was read, with nothing asked by name, still writes its line
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:78:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a refusal writes a line > one line and no more: a second refusal writes nothing, and so does a start after a refusal
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:85:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a refusal writes a line > a run that has its start line is no refusal: its fault goes to its end line
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:93:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a refusal writes a line > a line that cannot be written says why and throws nothing, so the refusal itself is still said
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:100:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > the start line: the floor, the count, the stop line, the free disk at the start, the unit, the frames, the folder
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:113:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > the end line answers the start line by its run, and holds the free disk at the start, the lowest seen and at the end
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:128:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > the lowest seen is the least of the start, every reading while drawing and the end: a reading while drawing
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > the lowest seen is the least of the start, every reading while drawing and the end: the reading at the end
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > the lowest seen is the least of the start, every reading while drawing and the end: the reading at the start
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > the lowest seen is the least of the start, every reading while drawing and the end: the start, where the end could not be read
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:147:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > a run that ended without its record, or with a fault, is no pass in its end line, and the line says what stopped it
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:154:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a run writes a start line and an end line > no end line without a start line
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ tests/tools/seq-floor-lines.test.mjs:167:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: read again, so a kill shows > a start line with its end line is a run that ended; a start line with no end line is named
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ sample tests/tools/seq-floor-lines.test.mjs:176:19
+ ❯ tests/tools/seq-floor-lines.test.mjs:187:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: read again, so a kill shows > an end line answers one start line only, and only its own
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ sample tests/tools/seq-floor-lines.test.mjs:176:19
+ ❯ tests/tools/seq-floor-lines.test.mjs:197:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: read again, so a kill shows > a line that is none of the three is named, never dropped in silence
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ sample tests/tools/seq-floor-lines.test.mjs:176:19
+ ❯ tests/tools/seq-floor-lines.test.mjs:205:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: read again, so a kill shows > says a run was killed where its start line has no end line and its process is gone; a run that still draws, or this one, is not named
+TypeError: floorLines is not a function
+ ❯ floorLines tests/tools/seq-floor-lines.test.mjs:25:36
+     23| const { LOWER_FLOOR, floorWatch } = core;
+     24| const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jso…
+     25| const floorLines = (given) => core.floorLines(given);
+       |                                    ^
+     26| const floorLinesRead = (text) => core.floorLinesRead(text);
+     27| const floorKilled = (given) => core.floorKilled(given);
+ ❯ writer tests/tools/seq-floor-lines.test.mjs:40:15
+ ❯ sample tests/tools/seq-floor-lines.test.mjs:176:19
+ ❯ tests/tools/seq-floor-lines.test.mjs:211:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a real process, a real file, a real kill > a run that is killed leaves its start line and no end line, and the file says so
+AssertionError: expected null to be 'SIGKILL' // Object.is equality
+
+- Expected:
+"SIGKILL"
+
++ Received:
+null
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:254:22
+    252|     const file = join(dir, 'killed.jsonl');
+    253|     const ended = await run(file, 'killed', 'SIGKILL');
+    254|     expect(ended.by).toBe('SIGKILL');
+       |                      ^
+    255|     const read = floorLinesRead(readFileSync(file, 'utf8'));
+    256|     expect(read.runs).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: a real process, a real file, a real kill > a run that ends by itself, and one a hand stops, each leave a start line and its end line
+AssertionError: expected [ 1, 1 ] to deeply equal [ +0, 1 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    1,
+  ]
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:267:40
+    265|     const whole = await run(file, 'whole', null);
+    266|     const stopped = await run(file, 'stopped', 'SIGTERM');
+    267|     expect([whole.code, stopped.code]).toEqual([0, 1]);
+       |                                        ^
+    268|     const read = floorLinesRead(readFileSync(file, 'utf8'));
+    269|     expect(read.noEnd).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: in the command > each start of the command that is refused under the flag adds one line to the file, with the words it said; without the flag none
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:305:19
+    303|     expect(under.status).not.toBe(0);
+    304|     let lines = ofMine(mine().refusals);
+    305|     expect(lines).toHaveLength(1);
+       |                   ^
+    306|     expect(lines[0]).toMatchObject({ line: 'refusal', pid: under.pid, …
+    307|     expect(lines[0].words).toMatch(/is never under 930 MB/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: in the command > the lines are made only under the flag, in one file of the folder of the runs, by a write that is done before it returns; the file is never removed or written over
+AssertionError: expected 'import { execFileSync } from \'node:c…' to contain 'let floorLog = null;'
+
+- Expected
++ Received
+
+- let floorLog = null;
++ import { execFileSync } from 'node:child_process';
++ import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
++ import { existsSync, readdirSync } from 'node:fs';
++ import { relative, resolve } from 'node:path';
++ import { runnerImport } from 'vite';
++ import { readConfig, readFlags, rootPath } from './lib/config.mjs';
++ import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase as openSite, recordOf, standInTake, writeOut } from './lib/capture.mjs';
++ import { framesOfStandIns } from './lib/record-list.mjs';
++ import { HandsAtHead, WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
++ import { roughCutNumbers } from './lib/animatic-core.mjs';
++ import { measureFilm } from './lib/animatic-page.mjs';
++ import { previewName } from './lib/cut-core.mjs';
++ import { readToolState, sha256OfFile } from './lib/record.mjs';
++ import { ofHead } from './lib/site-head.mjs';
++ import { blockoutPlan, diskFigure, encodeArgs, frameName, holdsWalkTake, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, takeGiven, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
++ import { LOWER_FLOOR, floorBusy, floorDeparture, floorFolderFault, floorWatch, lowerFloor } from './lib/seq-core.mjs';
++ import { clipSum, isMemoryDisk } from './lib/seq-core.mjs';
++ import { statfsSync } from 'node:fs';
++ import { dirname } from 'node:path';
++
++ const WORLD = WORLD_ADDRESS;
++ const openShowcase = ofHead(openSite);
++
++ /** The name of the format of the walk's take file, from the walk's own module (TypeScript, so through Vite's runner). */
++ async function walkTakeFormat() {
++   const { module } = await runnerImport(rootPath('src', 'walk', 'play.ts'), { root: rootPath(), configFile: false });
++   return takeFormatOf(module);
++ }
++
++ async function main() {
++   const { flags } = readFlags();
++   const config = readConfig();
++   const settings = seqSettings(config);
++   const tier = typeof flags.tier === 'string' ? flags.tier : settings.tier;
++   if (typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier of tiers`);
++   if (flags.blockout && tier !== settings.tier) throw new Error(`the preview of the blockout walk is drawn at the ${settings.tier} tier (tools.seq.tier)`);
++
++   let take; let runs; let plan = null; let walkFile = null; let walkList = null;
++   const check = Boolean(flags.check);
++   const trial = Boolean(flags.trial);
++   const motion = Boolean(flags.motion);
++   if (motion && flags.blockout) throw new Error('--motion and --blockout are two clips: give one of them');
++   if (motion && (check || typeof flags.walk !== 'string')) throw new Error('--motion goes with --walk <file> and without --check: the take file `npm run perform` writes. Example: npm run seq -- --motion --walk out/work/takes/landing.take.json --number 03');
++   if (motion && tier !== settings.tier) throw new Error(`a motion clip is drawn at the ${settings.tier} tier (tools.seq.tier)`);
++   if (trial && (check || !((flags.blockout || motion) && typeof flags.walk === 'string'))) throw new Error('--trial goes with --blockout --walk <file> or --motion --walk <file>, and without --check: it tries the way from a take file to the encoder');
++   if (trial && flags.number !== undefined) throw new Error(`a trial takes no number: it is no preview (its file is named by tools.seq.${motion ? 'motion' : 'blockout'}.trialFile)`);
++   const secondsPerArea = flags['seconds-per-area'] !== undefined ? Number(flags['seconds-per-area']) : settings.secondsPerArea;
++   const readWalk = async () => {
++     walkFile = resolve(flags.walk);
++     const format = await walkTakeFormat();
++     if (format === null) throw new Error('the walk on this branch names no format for its take file (src/walk/play.ts has no TAKE_FORMAT): --walk waits for the walk that writes <list>.take.json');
++     let file;
++     try { file = JSON.parse(readFileSync(walkFile, 'utf8')); } catch (error) { throw new Error(`${flags.walk} cannot be read as JSON: ${error.message}`); }
++     const read = walkTakeOf(file, { format, name: flags.walk });
++     take = read.take; walkList = read.list;
++     console.log(`seq: read ${flags.walk} (${format}): preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames; first ticks: ${read.entries.map((e) => `${e.unit} ${e.tick}`).join(', ')}.`);
++     return read;
++   };
++   if (check && !(flags.blockout && typeof flags.walk === 'string')) throw new Error('--check goes with --blockout --walk <file>: it proves that the file is read and that the page plays its take');
++   if (flags.blockout) {
++     if (!check && !trial && typeof flags.number !== 'string') throw new Error('give the number of the preview, as in: npm run seq -- --blockout --number 03');
++     const areas = routeAreas(config);
++     if (typeof flags.walk === 'string') {
++       const read = await readWalk();
++       plan = blockoutPlan({ settings, areas, entries: read.entries, takeFrames: take.frames, secondsPerArea, whole: !check && !trial });
++       if (plan.shared.length) throw new Error(`the plan holds frames of the take twice (${plan.shared.map((s) => `${s.frames} of ${s.unit} and ${s.next}`).join('; ')}): a frame of the preview is drawn once`);
++       for (const s of plan.short) console.log(`seq: NOTE: ${s.unit} is given ${s.seconds} s, not ${s.askedSeconds}: ${s.takeEnds ? 'the take ends then, and nothing is padded' : `the walker enters ${s.next} then, and no frame of the take is drawn twice`}${s.frames === 0 ? '; no frame of it is left to draw' : ''}.`);
++       if (plan.notEntered.length) console.log(`seq: the take enters ${plan.runs.length} of the ${areas.length} areas of the route. Not entered: ${plan.notEntered.join(', ')}.`);
++     } else {
++       plan = blockoutPlan({ settings, areas, secondsPerArea });
++       take = standInTake(config, plan.frames);
++     }
++     runs = check ? plan.runs.map((run) => ({ ...run, count: 1 })) : plan.runs;
++   } else if (motion) {
++     if (!trial && typeof flags.number !== 'string') throw new Error('give the number of the preview, as in: npm run seq -- --motion --walk <file> --number 03');
++     const read = await readWalk();
++     plan = motionPlan({ settings, entries: read.entries, takeFrames: take.frames });
++     runs = plan.runs;
++   } else {
++     if (typeof flags.take === 'string') {
++       const file = JSON.parse(readFileSync(resolve(flags.take), 'utf8'));
++       const format = holdsWalkTake(file) ? await walkTakeFormat() : null;
++       const given = takeGiven(file, { format, name: flags.take });
++       take = given.take;
++       if (given.walk) console.log(`seq: read ${flags.take} (${format}), the take under \`take\`: preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames.`);
++     } else take = standInTake(config);
++     const from = flags.from !== undefined ? Number(flags.from) : 0;
++     const count = flags.seconds !== undefined ? Math.round(Number(flags.seconds) * settings.fps) : Number(flags.count);
++     if (flags.count === undefined && flags.seconds === undefined) throw new Error('give --count <frames> or --seconds <s>. Example: npm run seq -- --from 0 --count 60');
++     runs = [{ unit: null, ...runOf({ from, count, takeFrames: take.frames ?? null }) }];
++   }
++   const faults = takeFaults(take);
++   if (faults.length) throw new Error(`the take is not one the frame interface reads: ${faults.join('; ')}`);
++
++   if (flags.scene !== undefined && flags.scene !== WORLD.scene) throw new Error(`--scene takes ${WORLD.scene}: the scene a take is played in. Without it the page draws the heavy test scene. Example: npm run seq -- --scene ${WORLD.scene} --take <file> --from 0 --count 60`);
++
++   const own = typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : null;
++   if (own !== null && (check || ((flags.blockout || motion) && !trial))) throw new Error('--name names the folder of a run of frames or of a trial; a preview and a check have their own');
++
++   const diskAt = (path) => {
++     let at = path;
++     while (!existsSync(at) && dirname(at) !== at) at = dirname(at);
++     try { const s = statfsSync(at); return { dev: statSync(at).dev, freeMb: Math.floor((Number(s.bavail) * Number(s.bsize)) / 1048576), memory: isMemoryDisk(s.type) }; } catch { return { dev: null, freeMb: null, memory: false }; }
++   };
++   const floorDisk = flags[LOWER_FLOOR.flag] === undefined ? null : diskAt(rootPath(settings.folder, own ?? '.'));
++   const floor = lowerFloor({
++     flag: flags[LOWER_FLOOR.flag], handed: flags['free-disk-gb'], tier, clipTier: config.tools?.judged?.clipTiers?.working, recordTier: config.tools?.judged?.clipTiers?.record,
++     blockout: Boolean(flags.blockout), motion, unit: flags.unit, units: Object.keys(config.units ?? {}),
++     frames: runs.reduce((sum, run) => sum + run.count, 0), fps: settings.fps, clipSeconds: config.quality?.clipSeconds, freeMb: () => floorDisk.freeMb, memory: floorDisk?.memory,
++   });
++   const disk = diskFigure({ flag: flags['free-disk-gb'], need: config.work.freeDiskGb, preview: Boolean(flags.blockout || motion) && !check && !trial, tier, testTier: settings.tier });
++   if (disk.handed) console.log(`seq: NOTE: the disk rule was given ${disk.free} GB by --free-disk-gb, in the place of the machine's own figure; it needs ${disk.need} GB (work.freeDiskGb).`);
++   else if (floor) {
++     disk.free = +freeDiskGb().toFixed(1);
++     console.log(`seq: DEPARTURE: this one run is held to ${floor.figureMb} MB of free disk (${floor.flag}) in the place of ${disk.need} GB (work.freeDiskGb, which is not edited): a clip of one unit, ${floor.unit}, ${floor.frames} frames at the ${tier} tier. The machine's own free disk${floor.memory ? ', of the memory disk the frames go to,' : ''} is ${floor.freeMbAtStart} MB. The clip is counted at ${floor.countMb} MB: ${floor.freeMbAtStart - floor.countMb} MB stay free after it. Under ${floor.stopMb} MB the run stops. Nothing is removed. (${LOWER_FLOOR.by}; ${LOWER_FLOOR.again}.)`);
++   }
++   else { checkFreeDisk(config); disk.free = +freeDiskGb().toFixed(1); }
++
++   const name = check ? 'blockout-check' : trial ? own ?? (motion ? 'motion-trial' : 'blockout-trial') : motion ? 'motion' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
++   const outDir = rootPath(settings.folder, name);
++   const framesDir = `${outDir}/frames`;
++   const inWorld = Boolean(walkFile) || flags.scene === WORLD.scene;
++   const query = inWorld ? WORLD : {};
++   let watch = null; let floorEnd = null;
++   if (floor) {
++     const held = existsSync(outDir) ? readdirSync(outDir, { recursive: true }).map(String).filter((entry) => entry !== 'frames') : [];
++     const fault = floorFolderFault({ folder: relative(rootPath(), outDir), entries: held });
++     if (fault) throw new Error(fault);
++     const noteFile = rootPath(settings.folder, 'lower-floor-run.json');
++     let note = null;
++     try { note = JSON.parse(readFileSync(noteFile, 'utf8')); } catch { note = null; }
++     const busy = floorBusy({ note, self: process.pid, alive: (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } } });
++     if (busy) throw new Error(busy);
++     const started = new Date().toISOString();
++     const sayNote = (ended) => writeOut(noteFile, `${JSON.stringify({ pid: process.pid, unit: floor.unit, folder: relative(rootPath(), outDir), started, ended }, null, 1)}\n`);
++     if (diskAt(outDir).dev !== floorDisk.dev) throw new Error(`${floor.flag}: ${relative(rootPath(), outDir)} stands on another disk than the one whose free MB were read. Nothing was drawn.`);
++     sayNote(null);
++     watch = floorWatch({ floor, freeMb: () => diskAt(outDir).freeMb });
++     const clipNow = () => clipSum(existsSync(framesDir) ? readdirSync(framesDir).map((name) => ({ name, bytes: statSync(`${framesDir}/${name}`).size, sha256: sha256OfFile(`${framesDir}/${name}`) })) : []);
++     const departureNow = (fault) => { const clip = clipNow(); return floorDeparture({ floor, watch, settingGb: disk.need, framesDrawn: clip.frames, folder: relative(rootPath(), framesDir), clip, freeMbAfter: diskAt(outDir).freeMb, fault }); };
++     floorEnd = { recorded: false, fault: null, departureNow };
++     process.on('exit', (code) => {
++       sayNote(new Date().toISOString());
++       if (floorEnd.recorded) return;
++       const fault = floorEnd.fault ?? `the run ended with exit code ${code} before its record was written; what stopped it is in what the run printed`;
++       writeOut(`${outDir}/departure.json`, `${JSON.stringify({ is: 'the record of a run under the lower floor that ended without its record.json: it is no clip', ok: false, diskDeparture: departureNow(fault) }, null, 1)}\n`);
++       console.log(`seq: DEPARTURE RECORDED, the run ended without its record: -> ${relative(rootPath(), outDir)}/departure.json`);
++     });
++     for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { floorEnd.fault = `the run was stopped by ${signal}`; process.exit(1); });
++   }
++   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
++   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
++   const standInsSeen = framesOfStandIns();
++   try {
++     if (!floor) rmSync(framesDir, { recursive: true, force: true });
++     mkdirSync(framesDir, { recursive: true });
++     if (inWorld) {
++       world = session.info.world ?? null;
++       const before = worldFaults({ world, query });
++       if (before.length) throw new Error(`the page was opened at ${new URL(session.url).search} and cannot play the take: ${before.join('; ')}${session.messages.length ? `. The page said: ${session.messages.join(' / ')}` : ''}`);
++     }
++     try { loaded = await loadTake(session, take); } catch (error) {
++       if (!inWorld) throw error;
++       const said = String(error.message).split('\n')[0].replace(/^page\.evaluate:\s*(Error:\s*)?/, '');
++       throw new Error(`the page at ${new URL(session.url).search} refused the take: ${said}`);
++     }
++     const given = Boolean(walkFile) || typeof flags.take === 'string';
++     await mayRecord(session, loaded, { given });
++     if (inWorld) {
++       const after = worldFaults({ world, query, loaded, take });
++       if (after.length) throw new Error(`the page did not play the take: ${after.join('; ')}`);
++       console.log(`seq: the page at ${new URL(session.url).search} took the take: ${loaded.inputsHandled} of ${loaded.inputs} inputs handled, ${loaded.frames} frames, scene "${loaded.scene}", preset ${loaded.preset}, built; the world hands in ${world.drawings?.length ?? 0} drawings.`);
++     }
++     let place = 0;
++     for (const run of runs) {
++       for (let index = run.from; index < run.from + run.count; index += 1) {
++         if (watch && watch.before(place, index)) break;
++         const drawn = await drawFrame(session, index);
++         await mayKeep(session, loaded, index, { given });
++         if (drawn.width !== settings.width || drawn.height !== settings.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${settings.width}x${settings.height}`);
++         if (!check) writeOut(`${framesDir}/${frameName(place)}`, drawn.png);
++         const row = { place, frame: index, unit: run.unit, sha256: drawn.sha256, pixelSha256: drawn.pixelSha256 };
++         if (check) {
++           const state = await session.page.evaluate(() => window.showcase.state());
++           row.page = { tick: state.tick ?? null, inputsHeld: state.inputsRun ?? null, scene: state.scene ?? null, tableAt: state.walker?.table?.at ?? null };
++           if (state.tick !== index * settings.ticksPerFrame) throw new Error(`frame ${index} of the take is tick ${index * settings.ticksPerFrame}; the page stands at tick ${state.tick}`);
++         }
++         frames.push(row);
++         standInsSeen.see(index, drawn.record);
++         drawSeconds += drawn.seconds; place += 1;
++       }
++       if (watch && watch.said().stopped) break;
++     }
++     record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
++   } catch (error) {
++     if (floor) {
++       if (frames.length > 0) error.message = `${error.message}. Under ${floor.flag} nothing is removed: the ${frames.length} frames written before it are kept in ${relative(rootPath(), framesDir)}; they are no clip`;
++       floorEnd.fault = error.message;
++       throw error;
++     }
++     if (frames.length === 0 || error instanceof HandsAtHead) rmSync(framesDir, { recursive: true, force: true });
++     throw error;
++   } finally { await session.close(); }
++
++   const out = {
++     ...record, take: loaded, takeFile: typeof flags.take === 'string' ? flags.take : walkFile ? flags.walk : null,
++     standInTake: !flags.take && !walkFile, worldAsked: inWorld ? { address: query } : null, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
++     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
++     disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
++     ...(floor ? { diskDeparture: floorEnd.departureNow() } : {}),
++     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
++     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
++     standInsOfFrames: standInsSeen.said(),
++     frames,
++   };
++   console.log(`seq: ${frames.length} frames at the ${tier} tier, ${settings.width}x${settings.height}, drawn in ${out.drawSeconds} s${check ? '' : ` -> ${relative(rootPath(), framesDir)}/`}`);
++   if (loaded?.standIn) console.log(`seq: the take was drawn on the stand-in scene (${loaded.scene}); of its ${loaded.inputs} inputs the page handled ${loaded.inputsHandled}.`);
++
++   let ok = true;
++   if (check) {
++     rmSync(framesDir, { recursive: true, force: true });
++     console.log(`seq: CHECK: the file is read and the page plays its take; the first frame of ${frames.length} areas was drawn (${frames.map((f) => `${f.unit} at frame ${f.frame}: the page at tick ${f.page.tick}, its walker in the table's row ${f.page.tableAt ?? 'that the page does not name'}`).join(', ')}). No frame and no preview is written.`);
++   } else if (flags.blockout || motion) {
++     const numbers = roughCutNumbers(config);
++     const names = motion ? motionSettings(config) : settings;
++     const file = `${outDir}/${trial ? names.trialFile : previewName(names.pattern, flags.number)}`;
++     execFileSync('ffmpeg', encodeArgs({ numbers, fps: settings.fps, frames: `${framesDir}/frame-%06d.png`, to: file }), { stdio: ['ignore', 'inherit', 'inherit'] });
++     const measured = measureFilm(file);
++     ok = measured.frames === frames.length && measured.width === settings.width && measured.height === settings.height;
++     out.preview = {
++       file: relative(rootPath(), file), bytes: statSync(file).size, sha256: sha256OfFile(file), measured,
++       plan: motion
++         ? { seconds: plan.seconds, whole: 'every frame of the take, from its first to its last, each drawn once', areasEntered: plan.runs[0].areas }
++         : { seconds: plan.seconds, secondsPerArea: plan.askedSeconds, areas: plan.runs.map((r) => r.unit), parts: plan.runs.map((r) => ({ unit: r.unit, frames: r.count, seconds: r.count / settings.fps })), shorter: plan.short, standIn: plan.standIn },
++       encoder: { quality: numbers.quality, ...numbers.encoder, from: 'film.roughCut', file: numbers.file, fileFrom: 'tools.animatic.file' },
++     };
++     if (motion) {
++       if (trial) out.trial = { is: 'a trial of the way from a take of the performer to the encoder; it is no preview and takes no number' };
++       console.log(`seq: ${trial ? 'TRIAL, no preview' : 'the motion clip'}: the whole take, ${plan.frames} frames, ${plan.seconds} s; it enters ${plan.runs[0].areas.join(', ')}.`);
++     } else if (trial) {
++       out.trial = { is: 'a trial of the way from a take file to the encoder; it is no preview of the blockout walk and takes no number', areasDrawn: plan.runs.map((r) => r.unit), areasNotEntered: plan.notEntered };
++       console.log(`seq: TRIAL, no preview: the take enters ${plan.runs.length} areas of the route (${plan.runs.map((r) => r.unit).join(', ')})${plan.notEntered.length ? `; not entered: ${plan.notEntered.join(', ')}` : ''}.`);
++     }
++     if (!motion) console.log(`seq: ${trial ? 'the trial' : 'the preview of the blockout walk'}: ${plan.runs.length} areas, ${plan.askedSeconds} s each${plan.short.length ? ` but ${plan.short.map((s) => `${s.unit} (${s.seconds} s)`).join(', ')}` : ''}, ${plan.seconds} s in all${plan.standIn ? ', from the stand-in take: no walk and no area is in it yet' : ''}.`);
++     console.log(`seq: MEASURED with ffprobe: ${measured.frames} frames, ${measured.seconds} s, ${measured.width}x${measured.height} at ${measured.frameRate}; ${out.preview.bytes} bytes -> ${out.preview.file}`);
++     if (!ok) console.log(`FAIL  the file does not hold the ${frames.length} frames drawn at ${settings.width}x${settings.height}`);
++   }
++   if (watch && watch.said().stopped) {
++     ok = false;
++     console.log(`seq: STOPPED: ${watch.said().stopped.words} in ${relative(rootPath(), framesDir)}/. Nothing was removed. This is no whole clip.`);
++   }
++   writeOut(`${outDir}/record.json`, `${JSON.stringify(out, null, 1)}\n`);
++   if (floorEnd) {
++     floorEnd.recorded = true;
++     const d = out.diskDeparture;
++     console.log(`seq: DEPARTURE RECORDED: floor ${d.floorMb} MB, count ${d.countMb} MB, free before ${d.freeMbBefore} MB and after ${d.freeMbAfter} MB, clip sum ${d.clipSum} (${d.clip.frames} frames, ${d.clip.bytes} bytes).`);
++   }
++   console.log(`seq: record -> ${relative(rootPath(), outDir)}/record.json`);
++   process.exit(ok ? 0 : 1);
++ }
++
++ main().catch((error) => { console.error(`seq: ${error.message}`); process.exit(1); });
++
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:334:18
+    332|
+    333|   it('the lines are made only under the flag, in one file of the folde…
+    334|     expect(code).toContain('let floorLog = null;');
+       |                  ^
+    335|     expect(code).toContain('const linesFile = rootPath(settings.folder…
+    336|     const made = code.indexOf('if (flags[LOWER_FLOOR.flag] !== undefin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: in the command > a refusal: the fault of any ending before the start line goes to the file, and is still said aloud
+AssertionError: expected 'import { execFileSync } from \'node:c…' to contain 'function floorRefused(error) {\n  con…'
+
+- Expected
++ Received
+
+- function floorRefused(error) {
+-   const refused = floorLog ? floorLog.refusal(error.message) : null;
++ import { execFileSync } from 'node:child_process';
++ import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
++ import { existsSync, readdirSync } from 'node:fs';
++ import { relative, resolve } from 'node:path';
++ import { runnerImport } from 'vite';
++ import { readConfig, readFlags, rootPath } from './lib/config.mjs';
++ import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase as openSite, recordOf, standInTake, writeOut } from './lib/capture.mjs';
++ import { framesOfStandIns } from './lib/record-list.mjs';
++ import { HandsAtHead, WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
++ import { roughCutNumbers } from './lib/animatic-core.mjs';
++ import { measureFilm } from './lib/animatic-page.mjs';
++ import { previewName } from './lib/cut-core.mjs';
++ import { readToolState, sha256OfFile } from './lib/record.mjs';
++ import { ofHead } from './lib/site-head.mjs';
++ import { blockoutPlan, diskFigure, encodeArgs, frameName, holdsWalkTake, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, takeGiven, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
++ import { LOWER_FLOOR, floorBusy, floorDeparture, floorFolderFault, floorWatch, lowerFloor } from './lib/seq-core.mjs';
++ import { clipSum, isMemoryDisk } from './lib/seq-core.mjs';
++ import { statfsSync } from 'node:fs';
++ import { dirname } from 'node:path';
++
++ const WORLD = WORLD_ADDRESS;
++ const openShowcase = ofHead(openSite);
++
++ /** The name of the format of the walk's take file, from the walk's own module (TypeScript, so through Vite's runner). */
++ async function walkTakeFormat() {
++   const { module } = await runnerImport(rootPath('src', 'walk', 'play.ts'), { root: rootPath(), configFile: false });
++   return takeFormatOf(module);
++ }
++
++ async function main() {
++   const { flags } = readFlags();
++   const config = readConfig();
++   const settings = seqSettings(config);
++   const tier = typeof flags.tier === 'string' ? flags.tier : settings.tier;
++   if (typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier of tiers`);
++   if (flags.blockout && tier !== settings.tier) throw new Error(`the preview of the blockout walk is drawn at the ${settings.tier} tier (tools.seq.tier)`);
++
++   let take; let runs; let plan = null; let walkFile = null; let walkList = null;
++   const check = Boolean(flags.check);
++   const trial = Boolean(flags.trial);
++   const motion = Boolean(flags.motion);
++   if (motion && flags.blockout) throw new Error('--motion and --blockout are two clips: give one of them');
++   if (motion && (check || typeof flags.walk !== 'string')) throw new Error('--motion goes with --walk <file> and without --check: the take file `npm run perform` writes. Example: npm run seq -- --motion --walk out/work/takes/landing.take.json --number 03');
++   if (motion && tier !== settings.tier) throw new Error(`a motion clip is drawn at the ${settings.tier} tier (tools.seq.tier)`);
++   if (trial && (check || !((flags.blockout || motion) && typeof flags.walk === 'string'))) throw new Error('--trial goes with --blockout --walk <file> or --motion --walk <file>, and without --check: it tries the way from a take file to the encoder');
++   if (trial && flags.number !== undefined) throw new Error(`a trial takes no number: it is no preview (its file is named by tools.seq.${motion ? 'motion' : 'blockout'}.trialFile)`);
++   const secondsPerArea = flags['seconds-per-area'] !== undefined ? Number(flags['seconds-per-area']) : settings.secondsPerArea;
++   const readWalk = async () => {
++     walkFile = resolve(flags.walk);
++     const format = await walkTakeFormat();
++     if (format === null) throw new Error('the walk on this branch names no format for its take file (src/walk/play.ts has no TAKE_FORMAT): --walk waits for the walk that writes <list>.take.json');
++     let file;
++     try { file = JSON.parse(readFileSync(walkFile, 'utf8')); } catch (error) { throw new Error(`${flags.walk} cannot be read as JSON: ${error.message}`); }
++     const read = walkTakeOf(file, { format, name: flags.walk });
++     take = read.take; walkList = read.list;
++     console.log(`seq: read ${flags.walk} (${format}): preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames; first ticks: ${read.entries.map((e) => `${e.unit} ${e.tick}`).join(', ')}.`);
++     return read;
++   };
++   if (check && !(flags.blockout && typeof flags.walk === 'string')) throw new Error('--check goes with --blockout --walk <file>: it proves that the file is read and that the page plays its take');
++   if (flags.blockout) {
++     if (!check && !trial && typeof flags.number !== 'string') throw new Error('give the number of the preview, as in: npm run seq -- --blockout --number 03');
++     const areas = routeAreas(config);
++     if (typeof flags.walk === 'string') {
++       const read = await readWalk();
++       plan = blockoutPlan({ settings, areas, entries: read.entries, takeFrames: take.frames, secondsPerArea, whole: !check && !trial });
++       if (plan.shared.length) throw new Error(`the plan holds frames of the take twice (${plan.shared.map((s) => `${s.frames} of ${s.unit} and ${s.next}`).join('; ')}): a frame of the preview is drawn once`);
++       for (const s of plan.short) console.log(`seq: NOTE: ${s.unit} is given ${s.seconds} s, not ${s.askedSeconds}: ${s.takeEnds ? 'the take ends then, and nothing is padded' : `the walker enters ${s.next} then, and no frame of the take is drawn twice`}${s.frames === 0 ? '; no frame of it is left to draw' : ''}.`);
++       if (plan.notEntered.length) console.log(`seq: the take enters ${plan.runs.length} of the ${areas.length} areas of the route. Not entered: ${plan.notEntered.join(', ')}.`);
++     } else {
++       plan = blockoutPlan({ settings, areas, secondsPerArea });
++       take = standInTake(config, plan.frames);
++     }
++     runs = check ? plan.runs.map((run) => ({ ...run, count: 1 })) : plan.runs;
++   } else if (motion) {
++     if (!trial && typeof flags.number !== 'string') throw new Error('give the number of the preview, as in: npm run seq -- --motion --walk <file> --number 03');
++     const read = await readWalk();
++     plan = motionPlan({ settings, entries: read.entries, takeFrames: take.frames });
++     runs = plan.runs;
++   } else {
++     if (typeof flags.take === 'string') {
++       const file = JSON.parse(readFileSync(resolve(flags.take), 'utf8'));
++       const format = holdsWalkTake(file) ? await walkTakeFormat() : null;
++       const given = takeGiven(file, { format, name: flags.take });
++       take = given.take;
++       if (given.walk) console.log(`seq: read ${flags.take} (${format}), the take under \`take\`: preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames.`);
++     } else take = standInTake(config);
++     const from = flags.from !== undefined ? Number(flags.from) : 0;
++     const count = flags.seconds !== undefined ? Math.round(Number(flags.seconds) * settings.fps) : Number(flags.count);
++     if (flags.count === undefined && flags.seconds === undefined) throw new Error('give --count <frames> or --seconds <s>. Example: npm run seq -- --from 0 --count 60');
++     runs = [{ unit: null, ...runOf({ from, count, takeFrames: take.frames ?? null }) }];
++   }
++   const faults = takeFaults(take);
++   if (faults.length) throw new Error(`the take is not one the frame interface reads: ${faults.join('; ')}`);
++
++   if (flags.scene !== undefined && flags.scene !== WORLD.scene) throw new Error(`--scene takes ${WORLD.scene}: the scene a take is played in. Without it the page draws the heavy test scene. Example: npm run seq -- --scene ${WORLD.scene} --take <file> --from 0 --count 60`);
++
++   const own = typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : null;
++   if (own !== null && (check || ((flags.blockout || motion) && !trial))) throw new Error('--name names the folder of a run of frames or of a trial; a preview and a check have their own');
++
++   const diskAt = (path) => {
++     let at = path;
++     while (!existsSync(at) && dirname(at) !== at) at = dirname(at);
++     try { const s = statfsSync(at); return { dev: statSync(at).dev, freeMb: Math.floor((Number(s.bavail) * Number(s.bsize)) / 1048576), memory: isMemoryDisk(s.type) }; } catch { return { dev: null, freeMb: null, memory: false }; }
++   };
++   const floorDisk = flags[LOWER_FLOOR.flag] === undefined ? null : diskAt(rootPath(settings.folder, own ?? '.'));
++   const floor = lowerFloor({
++     flag: flags[LOWER_FLOOR.flag], handed: flags['free-disk-gb'], tier, clipTier: config.tools?.judged?.clipTiers?.working, recordTier: config.tools?.judged?.clipTiers?.record,
++     blockout: Boolean(flags.blockout), motion, unit: flags.unit, units: Object.keys(config.units ?? {}),
++     frames: runs.reduce((sum, run) => sum + run.count, 0), fps: settings.fps, clipSeconds: config.quality?.clipSeconds, freeMb: () => floorDisk.freeMb, memory: floorDisk?.memory,
++   });
++   const disk = diskFigure({ flag: flags['free-disk-gb'], need: config.work.freeDiskGb, preview: Boolean(flags.blockout || motion) && !check && !trial, tier, testTier: settings.tier });
++   if (disk.handed) console.log(`seq: NOTE: the disk rule was given ${disk.free} GB by --free-disk-gb, in the place of the machine's own figure; it needs ${disk.need} GB (work.freeDiskGb).`);
++   else if (floor) {
++     disk.free = +freeDiskGb().toFixed(1);
++     console.log(`seq: DEPARTURE: this one run is held to ${floor.figureMb} MB of free disk (${floor.flag}) in the place of ${disk.need} GB (work.freeDiskGb, which is not edited): a clip of one unit, ${floor.unit}, ${floor.frames} frames at the ${tier} tier. The machine's own free disk${floor.memory ? ', of the memory disk the frames go to,' : ''} is ${floor.freeMbAtStart} MB. The clip is counted at ${floor.countMb} MB: ${floor.freeMbAtStart - floor.countMb} MB stay free after it. Under ${floor.stopMb} MB the run stops. Nothing is removed. (${LOWER_FLOOR.by}; ${LOWER_FLOOR.again}.)`);
++   }
++   else { checkFreeDisk(config); disk.free = +freeDiskGb().toFixed(1); }
++
++   const name = check ? 'blockout-check' : trial ? own ?? (motion ? 'motion-trial' : 'blockout-trial') : motion ? 'motion' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
++   const outDir = rootPath(settings.folder, name);
++   const framesDir = `${outDir}/frames`;
++   const inWorld = Boolean(walkFile) || flags.scene === WORLD.scene;
++   const query = inWorld ? WORLD : {};
++   let watch = null; let floorEnd = null;
++   if (floor) {
++     const held = existsSync(outDir) ? readdirSync(outDir, { recursive: true }).map(String).filter((entry) => entry !== 'frames') : [];
++     const fault = floorFolderFault({ folder: relative(rootPath(), outDir), entries: held });
++     if (fault) throw new Error(fault);
++     const noteFile = rootPath(settings.folder, 'lower-floor-run.json');
++     let note = null;
++     try { note = JSON.parse(readFileSync(noteFile, 'utf8')); } catch { note = null; }
++     const busy = floorBusy({ note, self: process.pid, alive: (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } } });
++     if (busy) throw new Error(busy);
++     const started = new Date().toISOString();
++     const sayNote = (ended) => writeOut(noteFile, `${JSON.stringify({ pid: process.pid, unit: floor.unit, folder: relative(rootPath(), outDir), started, ended }, null, 1)}\n`);
++     if (diskAt(outDir).dev !== floorDisk.dev) throw new Error(`${floor.flag}: ${relative(rootPath(), outDir)} stands on another disk than the one whose free MB were read. Nothing was drawn.`);
++     sayNote(null);
++     watch = floorWatch({ floor, freeMb: () => diskAt(outDir).freeMb });
++     const clipNow = () => clipSum(existsSync(framesDir) ? readdirSync(framesDir).map((name) => ({ name, bytes: statSync(`${framesDir}/${name}`).size, sha256: sha256OfFile(`${framesDir}/${name}`) })) : []);
++     const departureNow = (fault) => { const clip = clipNow(); return floorDeparture({ floor, watch, settingGb: disk.need, framesDrawn: clip.frames, folder: relative(rootPath(), framesDir), clip, freeMbAfter: diskAt(outDir).freeMb, fault }); };
++     floorEnd = { recorded: false, fault: null, departureNow };
++     process.on('exit', (code) => {
++       sayNote(new Date().toISOString());
++       if (floorEnd.recorded) return;
++       const fault = floorEnd.fault ?? `the run ended with exit code ${code} before its record was written; what stopped it is in what the run printed`;
++       writeOut(`${outDir}/departure.json`, `${JSON.stringify({ is: 'the record of a run under the lower floor that ended without its record.json: it is no clip', ok: false, diskDeparture: departureNow(fault) }, null, 1)}\n`);
++       console.log(`seq: DEPARTURE RECORDED, the run ended without its record: -> ${relative(rootPath(), outDir)}/departure.json`);
++     });
++     for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { floorEnd.fault = `the run was stopped by ${signal}`; process.exit(1); });
++   }
++   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
++   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
++   const standInsSeen = framesOfStandIns();
++   try {
++     if (!floor) rmSync(framesDir, { recursive: true, force: true });
++     mkdirSync(framesDir, { recursive: true });
++     if (inWorld) {
++       world = session.info.world ?? null;
++       const before = worldFaults({ world, query });
++       if (before.length) throw new Error(`the page was opened at ${new URL(session.url).search} and cannot play the take: ${before.join('; ')}${session.messages.length ? `. The page said: ${session.messages.join(' / ')}` : ''}`);
++     }
++     try { loaded = await loadTake(session, take); } catch (error) {
++       if (!inWorld) throw error;
++       const said = String(error.message).split('\n')[0].replace(/^page\.evaluate:\s*(Error:\s*)?/, '');
++       throw new Error(`the page at ${new URL(session.url).search} refused the take: ${said}`);
++     }
++     const given = Boolean(walkFile) || typeof flags.take === 'string';
++     await mayRecord(session, loaded, { given });
++     if (inWorld) {
++       const after = worldFaults({ world, query, loaded, take });
++       if (after.length) throw new Error(`the page did not play the take: ${after.join('; ')}`);
++       console.log(`seq: the page at ${new URL(session.url).search} took the take: ${loaded.inputsHandled} of ${loaded.inputs} inputs handled, ${loaded.frames} frames, scene "${loaded.scene}", preset ${loaded.preset}, built; the world hands in ${world.drawings?.length ?? 0} drawings.`);
++     }
++     let place = 0;
++     for (const run of runs) {
++       for (let index = run.from; index < run.from + run.count; index += 1) {
++         if (watch && watch.before(place, index)) break;
++         const drawn = await drawFrame(session, index);
++         await mayKeep(session, loaded, index, { given });
++         if (drawn.width !== settings.width || drawn.height !== settings.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${settings.width}x${settings.height}`);
++         if (!check) writeOut(`${framesDir}/${frameName(place)}`, drawn.png);
++         const row = { place, frame: index, unit: run.unit, sha256: drawn.sha256, pixelSha256: drawn.pixelSha256 };
++         if (check) {
++           const state = await session.page.evaluate(() => window.showcase.state());
++           row.page = { tick: state.tick ?? null, inputsHeld: state.inputsRun ?? null, scene: state.scene ?? null, tableAt: state.walker?.table?.at ?? null };
++           if (state.tick !== index * settings.ticksPerFrame) throw new Error(`frame ${index} of the take is tick ${index * settings.ticksPerFrame}; the page stands at tick ${state.tick}`);
++         }
++         frames.push(row);
++         standInsSeen.see(index, drawn.record);
++         drawSeconds += drawn.seconds; place += 1;
++       }
++       if (watch && watch.said().stopped) break;
++     }
++     record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
++   } catch (error) {
++     if (floor) {
++       if (frames.length > 0) error.message = `${error.message}. Under ${floor.flag} nothing is removed: the ${frames.length} frames written before it are kept in ${relative(rootPath(), framesDir)}; they are no clip`;
++       floorEnd.fault = error.message;
++       throw error;
++     }
++     if (frames.length === 0 || error instanceof HandsAtHead) rmSync(framesDir, { recursive: true, force: true });
++     throw error;
++   } finally { await session.close(); }
++
++   const out = {
++     ...record, take: loaded, takeFile: typeof flags.take === 'string' ? flags.take : walkFile ? flags.walk : null,
++     standInTake: !flags.take && !walkFile, worldAsked: inWorld ? { address: query } : null, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
++     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
++     disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
++     ...(floor ? { diskDeparture: floorEnd.departureNow() } : {}),
++     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
++     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
++     standInsOfFrames: standInsSeen.said(),
++     frames,
++   };
++   console.log(`seq: ${frames.length} frames at the ${tier} tier, ${settings.width}x${settings.height}, drawn in ${out.drawSeconds} s${check ? '' : ` -> ${relative(rootPath(), framesDir)}/`}`);
++   if (loaded?.standIn) console.log(`seq: the take was drawn on the stand-in scene (${loaded.scene}); of its ${loaded.inputs} inputs the page handled ${loaded.inputsHandled}.`);
++
++   let ok = true;
++   if (check) {
++     rmSync(framesDir, { recursive: true, force: true });
++     console.log(`seq: CHECK: the file is read and the page plays its take; the first frame of ${frames.length} areas was drawn (${frames.map((f) => `${f.unit} at frame ${f.frame}: the page at tick ${f.page.tick}, its walker in the table's row ${f.page.tableAt ?? 'that the page does not name'}`).join(', ')}). No frame and no preview is written.`);
++   } else if (flags.blockout || motion) {
++     const numbers = roughCutNumbers(config);
++     const names = motion ? motionSettings(config) : settings;
++     const file = `${outDir}/${trial ? names.trialFile : previewName(names.pattern, flags.number)}`;
++     execFileSync('ffmpeg', encodeArgs({ numbers, fps: settings.fps, frames: `${framesDir}/frame-%06d.png`, to: file }), { stdio: ['ignore', 'inherit', 'inherit'] });
++     const measured = measureFilm(file);
++     ok = measured.frames === frames.length && measured.width === settings.width && measured.height === settings.height;
++     out.preview = {
++       file: relative(rootPath(), file), bytes: statSync(file).size, sha256: sha256OfFile(file), measured,
++       plan: motion
++         ? { seconds: plan.seconds, whole: 'every frame of the take, from its first to its last, each drawn once', areasEntered: plan.runs[0].areas }
++         : { seconds: plan.seconds, secondsPerArea: plan.askedSeconds, areas: plan.runs.map((r) => r.unit), parts: plan.runs.map((r) => ({ unit: r.unit, frames: r.count, seconds: r.count / settings.fps })), shorter: plan.short, standIn: plan.standIn },
++       encoder: { quality: numbers.quality, ...numbers.encoder, from: 'film.roughCut', file: numbers.file, fileFrom: 'tools.animatic.file' },
++     };
++     if (motion) {
++       if (trial) out.trial = { is: 'a trial of the way from a take of the performer to the encoder; it is no preview and takes no number' };
++       console.log(`seq: ${trial ? 'TRIAL, no preview' : 'the motion clip'}: the whole take, ${plan.frames} frames, ${plan.seconds} s; it enters ${plan.runs[0].areas.join(', ')}.`);
++     } else if (trial) {
++       out.trial = { is: 'a trial of the way from a take file to the encoder; it is no preview of the blockout walk and takes no number', areasDrawn: plan.runs.map((r) => r.unit), areasNotEntered: plan.notEntered };
++       console.log(`seq: TRIAL, no preview: the take enters ${plan.runs.length} areas of the route (${plan.runs.map((r) => r.unit).join(', ')})${plan.notEntered.length ? `; not entered: ${plan.notEntered.join(', ')}` : ''}.`);
++     }
++     if (!motion) console.log(`seq: ${trial ? 'the trial' : 'the preview of the blockout walk'}: ${plan.runs.length} areas, ${plan.askedSeconds} s each${plan.short.length ? ` but ${plan.short.map((s) => `${s.unit} (${s.seconds} s)`).join(', ')}` : ''}, ${plan.seconds} s in all${plan.standIn ? ', from the stand-in take: no walk and no area is in it yet' : ''}.`);
++     console.log(`seq: MEASURED with ffprobe: ${measured.frames} frames, ${measured.seconds} s, ${measured.width}x${measured.height} at ${measured.frameRate}; ${out.preview.bytes} bytes -> ${out.preview.file}`);
++     if (!ok) console.log(`FAIL  the file does not hold the ${frames.length} frames drawn at ${settings.width}x${settings.height}`);
++   }
++   if (watch && watch.said().stopped) {
++     ok = false;
++     console.log(`seq: STOPPED: ${watch.said().stopped.words} in ${relative(rootPath(), framesDir)}/. Nothing was removed. This is no whole clip.`);
++   }
++   writeOut(`${outDir}/record.json`, `${JSON.stringify(out, null, 1)}\n`);
++   if (floorEnd) {
++     floorEnd.recorded = true;
++     const d = out.diskDeparture;
++     console.log(`seq: DEPARTURE RECORDED: floor ${d.floorMb} MB, count ${d.countMb} MB, free before ${d.freeMbBefore} MB and after ${d.freeMbAfter} MB, clip sum ${d.clipSum} (${d.clip.frames} frames, ${d.clip.bytes} bytes).`);
++   }
++   console.log(`seq: record -> ${relative(rootPath(), outDir)}/record.json`);
++   process.exit(ok ? 0 : 1);
++ }
++
++ main().catch((error) => { console.error(`seq: ${error.message}`); process.exit(1); });
++
+
+ ❯ tests/tools/seq-floor-lines.test.mjs:347:18
+    345|
+    346|   it('a refusal: the fault of any ending before the start line goes to…
+    347|     expect(code).toContain('function floorRefused(error) {\n  const re…
+       |                  ^
+    348|     expect(code).toContain('main().catch((error) => { floorRefused(err…
+    349|     // The free disk that was read for the floor is handed to the line…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: in the command > the start line is written after the last refusal and before any work: the note of the run, its folder, the page, a frame
+AssertionError: expected -1 to be greater than -1
+ ❯ tests/tools/seq-floor-lines.test.mjs:359:19
+    357|   it('the start line is written after the last refusal and before any …
+    358|     const start = code.indexOf('const begun = floorLog.start({ floor, …
+    359|     expect(start).toBeGreaterThan(-1);
+       |                   ^
+    360|     expect(code.match(/floorLog\.start\(/g)).toHaveLength(1);
+    361|     for (const refusal of ['if (fault) throw new Error(fault);', 'if (…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL   others  tests/tools/seq-floor-lines.test.mjs > the lines of the lower floor: in the command > the end line is written at every ending the run can speak of: first in the hook of the end, before the record is asked for; with the free disk read then
+AssertionError: expected -1 to be greater than -1
+ ❯ tests/tools/seq-floor-lines.test.mjs:384:17
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  25 failed (25)
+   Start at  04:44:08
+   Duration  1.24s (transform 66ms, setup 0ms, import 99ms, tests 909ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 2
+RC: 1
