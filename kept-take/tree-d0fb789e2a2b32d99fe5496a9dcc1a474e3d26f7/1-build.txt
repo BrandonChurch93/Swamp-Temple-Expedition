@@ -1,0 +1,53 @@
+WHO: /root/tools_builder (the main clone, a whole tree; branch )
+HEAD: d8275c99205ed87537e7d452236290b5787b2c80
+MAIN: d8275c99205ed87537e7d452236290b5787b2c80 (HEAD, detached), with three heads merged on it without commit, in this order:
+  agent/scenes-near-wisps f7766083e1c7f3910128a7fd7c46c4379e6fc8b3
+  agent/hands-ring 0f7ac82d285d45255a53a33111b139944b858b5f
+  agent/scenes-far-heart-walls c09510374ee1b8a30aa29d0a0c1bb153e7165b4f
+MERGE_HEAD: f7766083e1c7f3910128a7fd7c46c4379e6fc8b3 0f7ac82d285d45255a53a33111b139944b858b5f c09510374ee1b8a30aa29d0a0c1bb153e7165b4f 
+TREE ID (git write-tree, after node tools/parts.mjs and git add parts/PARTS.json): d0fb789e2a2b32d99fe5496a9dcc1a474e3d26f7
+CHANGED AGAINST HEAD: 39 files, not staged: 0
+FREE MB AT START: work 1007, memory 3082
+TIME: 7:28:13 AM MT, Dec 12, 2026
+COMMAND: npm run build
+---- output
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (537 out of the store): 425167992 bytes before, 247770712 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-DzVCLUhr.js                       24.17 kB │ gzip:   9.67 kB
+dist/assets/testscene-DFCXnMNQ.js                   28.53 kB │ gzip:  10.91 kB
+dist/assets/interface-BozCZ1Ef.js                   61.88 kB │ gzip:  22.57 kB
+dist/assets/walked-bkwJahAd.js                     243.38 kB │ gzip:  77.53 kB
+dist/assets/random-yIZoK0Vk.js                     605.22 kB │ gzip: 155.28 kB
+dist/assets/world-nMbptxv4.js                    1,493.82 kB │ gzip: 395.43 kB
+dist/assets/_virtual_showcase-world-BzzeXErj.js  1,537.26 kB │ gzip: 228.80 kB
+
+✓ built in 24.72s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 23.6s of the 24.7s build (96%).
+
+  total  %build  calls   avg   max  callback
+   8.6s     35%      1  8.6s  8.6s  plugin vite:prepare-out-dir · renderStart
+   7.0s     28%      1  7.0s  7.0s  plugin vite:css-post · transform
+   6.3s     25%    208  30ms  6.2s  plugin showcase-world · load
+   5.3s     21%    209  25ms  5.3s  plugin showcase-facts · load
+   2.1s      8%      1  2.1s  2.1s  plugin showcase-packed-models · writeBundle
+
+Some callbacks overlapped, so the rows add up to more than 23.6s.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+---- end of output
+WALL SECONDS: 28
+FREE WHILE IT RAN, each second from outside: least work 913 MB, least memory 3082 MB
+RC: 0

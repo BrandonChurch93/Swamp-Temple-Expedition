@@ -1,0 +1,22 @@
+WHO: /root/tools_builder (the main clone, a whole tree; branch )
+HEAD: d8275c99205ed87537e7d452236290b5787b2c80
+MAIN: d8275c99205ed87537e7d452236290b5787b2c80 (HEAD, detached), with three heads merged on it without commit, in this order:
+  agent/scenes-near-wisps f7766083e1c7f3910128a7fd7c46c4379e6fc8b3
+  agent/hands-ring 0f7ac82d285d45255a53a33111b139944b858b5f
+  agent/scenes-far-heart-walls c09510374ee1b8a30aa29d0a0c1bb153e7165b4f
+MERGE_HEAD: f7766083e1c7f3910128a7fd7c46c4379e6fc8b3 0f7ac82d285d45255a53a33111b139944b858b5f c09510374ee1b8a30aa29d0a0c1bb153e7165b4f 
+TREE ID (git write-tree, after node tools/parts.mjs and git add parts/PARTS.json): d0fb789e2a2b32d99fe5496a9dcc1a474e3d26f7
+CHANGED AGAINST HEAD: 39 files, not staged: 0
+FREE MB AT START: work 1056, memory 3082
+TIME: 7:30:05 AM MT, Dec 12, 2026
+COMMAND: npm run -s walk -- --inputs out/work/takes/whole.inputs.json
+---- output
+walk: out/work/takes/whole.inputs.json: preset `start`, seed 1936, 1 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.away` at [6.229, -1.100, 50.263] after 41158 ticks: 685.97 s (11.43 min) at 60 ticks a second.
+walk: 0 set-backs, 519 cues, 209 steps of the table, 0 refused.
+walk: take of 41158 inputs and 20580 frames; first entered: `landing` at tick 0, `boardwalk` at tick 2913, `crossing` at tick 5365, `causeway` at tick 8605, `gate` at tick 11217, `logrun` at tick 14095, `roots` at tick 16018, `flooded` at tick 24766, `sideroom` at tick 28275, `heart` at tick 31594, `escape` at tick 34276.
+walk: report in out/work/walk/whole.inputs.report.json; take and areas in out/work/walk/whole.inputs.take.json.
+---- end of output
+WALL SECONDS: 39
+FREE WHILE IT RAN, each second from outside: least work 1056 MB, least memory 3082 MB
+RC: 0

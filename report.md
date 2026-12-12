@@ -1,5 +1,9 @@
 # tools_builder: report
 
+Time: 7:55 AM MT, Dec 12, 2026 (read from the clock before this line was written). n4521: the world's line of the five
+on trial g170's tree d0fb789e2 (main d8275c992 with three heads merged without commit): five rc 0, 12 draws PASS,
+the take THE SAME (41158 ticks). Logs: kept-take/tree-d0fb789e2a2b32d99fe5496a9dcc1a474e3d26f7/.
+
 Time: 7:26 AM MT, Dec 12, 2026 (read from the clock before this line was written). n4509 point 2 handed in: a listed
 test holding the tree's take to the kept file, agent/tools-take-held 96446b15e (merge of main d8275c992): 4 of 4
 green in 44 to 48 s, 3 red of 4 on each of two broken copies; its line in the quick set, for the lead's ruling.
