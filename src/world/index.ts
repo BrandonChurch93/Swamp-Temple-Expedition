@@ -376,6 +376,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // taken before anything below returns early. A picture without the field is one where no light is carried.
       outside.setLantern(carriedPlaceOf(picture));
       air.setLantern(carriedPlaceOf(picture));
+      // A room's water takes the flame as the drawer of models is handed it (`lights` above: the same place, light,
+      // reach and least distance), for its shine on a wake; a look without `water.wakeLampShine01` keeps none of it.
+      const flame = carriedPlaceOf(picture);
+      roomWater.setLantern(flame ? carriedLightOf(look, flame, flameAreaAt(areas, flame)?.outside === false, flameAreaAt(areas, flame)?.id ?? null) as { at: Triple; colour: Triple; strength: number; reachM: number; leastM?: number } : null);
       // The wakes: what moves through the water leaves its mark in the tick's picture (the drawing contract's
       // `marks`), and the water's own surface draws the V behind each. A picture without the field has none.
       outside.setWakes(wakesOf(picture.waterMarks));
@@ -422,6 +426,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           }
         });
         inside.showAlone(ctx.diagnostic === LIGHT_VIEW ? ((ctx as { lightGroup?: string | null }).lightGroup ?? null) : null);
+        // The flame's shine on a wake in a room's water belongs to the carried light's group: in the view of the light it shows with that group alone, or with all.
+        roomWater.showLantern(ctx.diagnostic !== LIGHT_VIEW || ((ctx as { lightGroup?: string | null }).lightGroup ?? lantern) === lantern);
         // The stand-ins take the inside's light on the look file's one plain grey, as they do outside: the drawer's
         // own fixed pale greys stood unlit in the dark of a room.
         const asTheyWere = inside.lightStandIns(scene.group, ctx.diagnostic === LIGHT_VIEW);

@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch159 is on `main`; batch160 is not cut.
+- Open step: batches: batch162 is on `main`; batch163 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3303,6 +3303,9 @@ none
 - Dec 12, 2026, 1:23 AM MT: Landed, by addendum 019: batch 157, agent/look-flooded-walls 6ea79dbb5 merged into main: the flooded room's walls: a stone row of their own, darker, worn; one new test file; unreviewed, stays 4.
 - Dec 12, 2026, 1:26 AM MT: Landed, by addendum 019: batch 158, agent/roomwater-foam-trail 8138088b5 merged into main: foam trail 2.5; unreviewed.
 - Dec 12, 2026, 1:26 AM MT: Landed, by addendum 019: batch 159, agent/creatures-spider-r1 ba5259964 merged into main: knees, blunt feet; unreviewed.
+- Dec 12, 2026, 1:45 AM MT: Landed, by addendum 019: batch 160, agent/hands-tin bb1aa3035 merged into main: tin grey; unreviewed.
+- Dec 12, 2026, 1:46 AM MT: Landed, by addendum 019: batch 161, agent/scenes-far-murals-dots 21a62235c merged into main: dots whole; unreviewed.
+- Dec 12, 2026, 1:47 AM MT: Landed, by addendum 019: batch 162, agent/look-alligator-trial 341ca9b8a merged into main: eye dull; unreviewed.
 
 ## From planning (Dec 1, 2026)
 
