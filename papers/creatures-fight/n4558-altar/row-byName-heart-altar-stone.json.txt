@@ -1,0 +1,64 @@
+      "heart-altar-stone": {
+        "note": "The altar's stone under the tree, a row of its own for the one file heart.altar-under-the-tree, by the lead's ruling on ask 97 (the deputy's notes n4553 and n4558 of Dec 12, 2026). A full copy of wet-wall-block-stone as it stood on Dec 12, 2026, with the two colours changed and nothing else. It carries only the half: on main 1b9ffa497 the altar's picture over its light view, set over the pier's, read 0.47 0.56 0.66 (red, green, blue), and the cause of that half was not found (a tenth of it is the wall stone's joints, worn edges and stains; the rest is unknown). With this row that reading is to stand between 0.9 and 1.1 a channel, never over. What is left after it, the altar's front over the pier's front: <three numbers measured on the take> beside S12's 1.18 1.19 1.31. THIS ROW COMES OUT when the cause is mended: the altar's file then names wet-wall-block-stone again.",
+        "colour": [
+          0.3375,
+          0.305,
+          0.2568
+        ],
+        "colourNote": "LOG <time> MT, Dec 12, 2026: wet-wall-block-stone's [0.22, 0.235, 0.24] times 1.534 1.298 1.070, a first number reckoned on paper (the reading taken as plain shares); it is tuned by measuring the reading on a drawn still, and every change is logged here.",
+        "darkColour": [
+          0.0384,
+          0.0337,
+          0.0268
+        ],
+        "darkColourNote": "The colour of the surface where it is darkest: the dark colour of wet-wall-block-stone as it stood on Dec 12, 2026, times the same three numbers as the light one (colourNote), so the grain between the two keeps its share.",
+        "roughness01": 0.8,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "grainM": [
+          0.07,
+          0.07
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres. LOG 7:05 AM MT, Dec 6, 2026: [0.5, 0.5] to [0.07, 0.07]: beside S06, S08, S09, S12 the shared stone read as pale smooth plates (by out/work/~.py the fine grain of the walls a third of the approved pictures': flooded left wall 3.28 against 9.86); rough trials fl-R5 to fl-R8, ht-R8: a finer grain, a darker dark, more furrow, the maker's moss mask twice; flooded left wall fine 5.43, the heart's near pier 58.8 (S12 63.1)",
+        "furrow01": 0.1,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0). LOG 7:05 AM MT, Dec 6, 2026: 0.35 to 0.5: beside S06, S08, S09, S12 the shared stone read as pale smooth plates (by out/work/~.py the fine grain of the walls a third of the approved pictures': flooded left wall 3.28 against 9.86); rough trials fl-R5 to fl-R8, ht-R8: a finer grain, a darker dark, more furrow, the maker's moss mask twice; flooded left wall fine 5.43, the heart's near pier 58.8 (S12 63.1) LOG 9:07 AM MT, Dec 7, 2026: 0.5 to 0.1: n3060: the light marks as strong as veins of marble on the flooded walls are this furrow term (rough trials: gone at 0, faint at 0.15; not the thrown light, the wet glow or the ripples)",
+        "reliefM": 0.008,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0.3,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
+        "mossMaskTimes": 2,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface. LOG 7:05 AM MT, Dec 6, 2026: 1 to 2: beside S06, S08, S09, S12 the shared stone read as pale smooth plates (by out/work/~.py the fine grain of the walls a third of the approved pictures': flooded left wall 3.28 against 9.86); rough trials fl-R5 to fl-R8, ht-R8: a finer grain, a darker dark, more furrow, the maker's moss mask twice; flooded left wall fine 5.43, the heart's near pier 58.8 (S12 63.1)",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
+        "wetGloss01": 0.5,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte. LOG 7:05 AM MT, Dec 6, 2026: 1 to 0.5: beside S06, S08, S09, S12 the shared stone read as pale smooth plates (by out/work/~.py the fine grain of the walls a third of the approved pictures': flooded left wall 3.28 against 9.86); rough trials fl-R5 to fl-R8, ht-R8: a finer grain, a darker dark, more furrow, the maker's moss mask twice; flooded left wall fine 5.43, the heart's near pier 58.8 (S12 63.1): the wet's sheen on the walls read as plastic",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },

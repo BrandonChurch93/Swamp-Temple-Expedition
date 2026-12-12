@@ -1,0 +1,96 @@
+# paper.py (n4558), on paper only: cause.py (n4547) with two switches, to reckon the altar's row before it is written.
+# cause.py (n4547): what stands between the row and the drawn dot, reckoned by code for the altar's front and for the pier's front:
+# the look's own lines of src/world/surfaces.ts (wet band and the file's green, the file's blue, the courses' joints, worn edges and
+# stains, the moss) on points spread over the faces turned to the camera's side. Read only; nothing drawn, nothing changed.
+import json, struct, numpy as np
+rng = np.random.default_rng(7)
+look = json.load(open('config/look.json')); s = look['surfaces']; lay = json.load(open('world/layout.json'))
+KEY = 'water_' + 'le' + 'vel_y'  # the layout's key for an area's water line
+waterY = [a[KEY] for a in lay['areas'] if isinstance(a.get('fog_end_m'), (int, float)) and isinstance(a.get(KEY), (int, float))]
+print('water line of the look (the first outside area that has one): y', waterY[0])
+WY = waterY[0]
+fr = lambda x: x - np.floor(x)
+def ss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+def hsh(p):
+    p = fr(p * 0.3183099 + np.array([0.71, 0.113, 0.419])) * 17.0
+    return fr(p[:, 0] * p[:, 1] * p[:, 2] * (p[:, 0] + p[:, 1] + p[:, 2]))
+def noise(x):
+    i = np.floor(x); f = fr(x); f = f * f * (3 - 2 * f)
+    c = lambda dx, dy, dz: hsh(i + np.array([dx, dy, dz]))
+    m = lambda a, b, t: a + (b - a) * t
+    return m(m(m(c(0,0,0), c(1,0,0), f[:,0]), m(c(0,1,0), c(1,1,0), f[:,0]), f[:,1]), m(m(c(0,0,1), c(1,0,1), f[:,0]), m(c(0,1,1), c(1,1,1), f[:,0]), f[:,1]), f[:,2])
+def fbm(p):
+    a = 0.5; t = 0
+    for _ in range(4): t = t + a * noise(p); p = p * 2.03 + np.array([11.3, 5.1, 7.7]); a *= 0.5
+    return t / 0.9375
+def read(p):
+    b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); bin0 = b[20 + n + 8:]
+    def acc(i):
+        a = j['accessors'][i]; bv = j['bufferViews'][a['bufferView']]
+        dt = {5126: '<f4', 5121: 'u1', 5123: '<u2', 5125: '<u4'}[a['componentType']]; k = {'VEC3': 3, 'VEC4': 4, 'VEC2': 2, 'SCALAR': 1}[a['type']]
+        off = bv.get('byteOffset', 0) + a.get('byteOffset', 0); sz = np.dtype(dt).itemsize * k; st = bv.get('byteStride') or sz
+        raw = np.frombuffer(bin0, dtype=np.uint8, count=st * (a['count'] - 1) + sz, offset=off)
+        arr = (np.frombuffer(raw.tobytes(), dtype=dt).reshape(-1, k) if st == sz else np.stack([np.frombuffer(raw[i * st:i * st + sz].tobytes(), dtype=dt) for i in range(a['count'])])).astype(float)
+        if a.get('normalized'): arr /= {5121: 255, 5123: 65535}[a['componentType']]
+        return arr
+    pr = j['meshes'][0]['primitives'][0]
+    return acc(pr['attributes']['POSITION']), acc(pr['attributes']['NORMAL']), acc(pr['attributes']['COLOR_0']), acc(pr['indices']).astype(int).reshape(-1, 3)
+def reckon(name, file, row, ylo, yhi, wide=0.006, n=60000, times=(1, 1, 1), courses=True):
+    global rng; rng = np.random.default_rng(7)  # the same points each time
+    P, N, C, I = read(file); r = dict(s['byName'][row]); r['colour'] = [a * b for a, b in zip(r['colour'], times)]; r['darkColour'] = [a * b for a, b in zip(r['darkColour'], times)]; co = s['coursesByName'].get(row) if courses else None; pit = s['pitsByName'].get(row); run = s['mossRunsByName'].get(row)
+    a, b, c = P[I[:, 0]], P[I[:, 1]], P[I[:, 2]]; fn = np.cross(b - a, c - a); ar = np.linalg.norm(fn, axis=1) / 2; fn = fn / np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+    ym = (a[:, 1] + b[:, 1] + c[:, 1]) / 3; m = (fn[:, 2] > 0.7) & (ym >= ylo) & (ym <= yhi)
+    t = rng.choice(np.nonzero(m)[0], size=n, p=ar[m] / ar[m].sum()); u = rng.random(n); v = rng.random(n); f = u + v > 1; u[f] = 1 - u[f]; v[f] = 1 - v[f]; w = 1 - u - v
+    mix3 = lambda A: A[I[t, 0]] * w[:, None] + A[I[t, 1]] * u[:, None] + A[I[t, 2]] * v[:, None]
+    X = mix3(P); Nn = mix3(N); Nn /= np.linalg.norm(Nn, axis=1, keepdims=True); M = mix3(C)[:, :3]
+    over = X[:, 1] - WY
+    joint = np.zeros(n); worn = np.zeros(n); stained = np.zeros(n)
+    if co:
+        cm, bm, jm = co['courseM'], co['blockM'], co['jointM']
+        cy = X[:, 1] / cm; rowi = np.floor(cy); h = hsh(np.stack([rowi, np.full(n, 5.0), np.full(n, 2.0)], 1))
+        cu = X[:, [2, 0]] / bm + h[:, None]; bed = np.minimum(fr(cy), 1 - fr(cy)) * cm; up = np.minimum(fr(cu), 1 - fr(cu)) * bm
+        turned = ss(0.55, 0.8, np.abs(Nn[:, [0, 2]])); upright = 1 - ss(0.5, 0.8, np.abs(Nn[:, 1])); upj = (1 - ss(0, jm, up)) * turned
+        joint = np.maximum(1 - ss(0, jm, bed), upj.max(1)) * upright * (1 - ss(0.5, 2.0, wide / jm))
+        toj = np.minimum(bed, np.minimum(bm + (up[:, 0] - bm) * turned[:, 0], bm + (up[:, 1] - bm) * turned[:, 1]))
+        worn = (1 - ss(0, co['wearM'], toj)) * upright * (1 - ss(0.5, 2.0, wide / co['wearM']))
+        sx, sy = co['stainM']
+        stained = co['stain01'] * ss(0.42, 0.58, fbm(np.stack([X[:, 0] / sx, X[:, 1] / sy, X[:, 2] / sx], 1) + 11.0)) * (1 - ss(0.5, 0.8, np.abs(Nn[:, 1]))) * (1 - ss(0.5, 2.0, wide / sx))
+    fine = noise(X / s['fineM']); fine = fine + (0.5 - fine) * ss(0.35, 1.5, wide / s['fineM'])
+    low = 1 - ss(0, s['mossLowM'], over)
+    field = fbm(X / s['mossPatchM'] + 31.0) + s['mossUp'] * Nn[:, 1] + s['mossLow'] * low + s['mossMask01'] * r['mossMaskTimes'] * M[:, 0] + r['moss01'] - 1 + s['mossBreak'] * (fine - 0.5) + (co['jointMoss'] if co else 0) * joint
+    moss = ss(s['mossEdge'], s['mossEdge'] + s['mossSoft'], field) * (1 - s['mossThin01'] * (1 - fine)) * ((r['moss01'] + M[:, 0]) > 0.001)
+    band = r.get('wetBandM', s['wetBandM']); wet = np.clip(1 - ss(0, band, over) + M[:, 1], 0, 1)
+    k_wet = 1 - s['wetDarken01'] * wet; k_hol = s['hollowDarken01'] + (1 - s['hollowDarken01']) * M[:, 2]
+    k_worn = (1 - (co['wearDark01'] if co else 0) * worn); k_st = 1 - stained
+    col = np.array(r['colour']); dark = np.array(r['darkColour']); mossc = np.array(s['mossColour'])
+    base = (dark + (col - dark) * 0.5)[None, :] * np.ones((n, 1)); base = base + (dark * 0.5 - base) * joint[:, None]
+    alb = base * (k_worn * k_st)[:, None]; alb = alb + (mossc * (0.45 + 1.1 * fine * 0.5)[:, None] - alb) * moss[:, None]; alb = alb * (k_wet * k_hol)[:, None]
+    print('%s (%s), faces turned to the camera\'s side, y %.2f..%.2f, %d of them, %.2f m2; over the water line %.2f..%.2f m' % (name, row, ylo, yhi, m.sum(), ar[m].sum(), over.min(), over.max()))
+    print('   masks, mean: red %.3f green %.3f blue %.3f' % tuple(M.mean(0)))
+    print('   mean shares: wet %.3f (times %.3f) | the blue, hollow: times %.3f | joints %.3f | worn edge: times %.3f | stains: times %.3f | moss cover %.3f' % (wet.mean(), k_wet.mean(), k_hol.mean(), joint.mean(), k_worn.mean(), k_st.mean(), moss.mean()))
+    print('   the row\'s colour at half grain %s -> reckoned mean drawn colour %s' % (np.round(dark + (col - dark) * 0.5, 4), np.round(alb.mean(0), 4)))
+    return alb.mean(0), dict(wet=k_wet.mean(), hollow=k_hol.mean(), worn=k_worn.mean(), stain=k_st.mean(), moss=moss.mean())
+
+import contextlib, io
+def quiet(*a, **k):
+    with contextlib.redirect_stdout(io.StringIO()): return reckon(*a, **k)[0]
+ALT = ("the altar's front", 'public/models/heart/stone/altar-under-the-tree.glb', 'wet-wall-block-stone', -9, 9)
+B = quiet("the pier's front", 'public/models/heart/stone/fluted-pier-near-left.glb', 'ripple-ring-carved-stone', -0.62, 1.61)
+row = s['byName']['wet-wall-block-stone']; HALF = np.array([0.47, 0.56, 0.66])  # sixths.txt: picture's over light's, altar over pier, as bytes
+f3 = lambda v: ' '.join('%.3f' % x for x in v); f4 = lambda v: '[' + ', '.join('%.4f' % x for x in v) + ']'
+for courses, label in ((True, 'THREE ROWS (the joints, worn edges, stains and pits kept by name)'), (False, 'ONE ROW (no joints, no worn edges, no stains; pits gone too)')):
+    A0 = quiet(*ALT, courses=courses); r0 = A0 / B
+    print(label); print('  the wall stone\'s numbers unchanged: reckoned drawn colour, altar over pier, as light: %s; as bytes with a plain 2.2 power: %s' % (f3(r0), f3(r0 ** (1 / 2.2))))
+    for name, aim in (('by reckoning (the stone\'s own drawn colour made the pier\'s)', None), ('by the reading, bytes taken as plain shares', 1.0), ('by the reading, bytes taken with a plain 2.2 power', 2.2)):
+        k = np.ones(3)
+        for _ in range(6):
+            A = quiet(*ALT, courses=courses, times=tuple(k)); r = A / B
+            if aim is None: want = np.ones(3)
+            else:  # the reading now reads HALF with ratio A0/B; it must read 1: the drawn colour must rise by (1/HALF) as bytes
+                want = r0 * (1 / HALF) ** aim if courses else None
+                if want is None: want = (quiet(*ALT, courses=True) / B) * (1 / HALF) ** aim
+            k = k * want / r
+        A = quiet(*ALT, courses=courses, times=tuple(k))
+        col = np.array(row['colour']) * k; dark = np.array(row['darkColour']) * k
+        print('  %s: times %s -> colour %s, dark colour %s%s' % (name, f3(k), f4(col), f4(dark), '  (OVER 1: not a colour)' if col.max() > 1 else ''))
+print('the pier\'s own row ripple-ring-carved-stone: colour %s, dark colour %s; the lightest stone row of the file: round-door-stone %s' % (s['byName']['ripple-ring-carved-stone']['colour'], s['byName']['ripple-ring-carved-stone']['darkColour'], s['byName']['round-door-stone']['colour']))

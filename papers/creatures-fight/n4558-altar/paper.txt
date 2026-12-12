@@ -1,0 +1,12 @@
+water line of the look (the first outside area that has one): y -1.2
+THREE ROWS (the joints, worn edges, stains and pits kept by name)
+  the wall stone's numbers unchanged: reckoned drawn colour, altar over pier, as light: 0.782 0.872 0.937; as bytes with a plain 2.2 power: 0.894 0.940 0.971
+  by reckoning (the stone's own drawn colour made the pier's): times 1.292 1.157 1.068 -> colour [0.2843, 0.2719, 0.2563], dark colour [0.0323, 0.0301, 0.0267]
+  by the reading, bytes taken as plain shares: times 2.181 1.840 1.525 -> colour [0.4797, 0.4324, 0.3659], dark colour [0.0545, 0.0478, 0.0381]
+  by the reading, bytes taken with a plain 2.2 power: times 5.465 3.760 2.522 -> colour [1.2024, 0.8835, 0.6054], dark colour [0.1366, 0.0978, 0.0631]  (OVER 1: not a colour)
+ONE ROW (no joints, no worn edges, no stains; pits gone too)
+  the wall stone's numbers unchanged: reckoned drawn colour, altar over pier, as light: 1.094 1.210 1.328; as bytes with a plain 2.2 power: 1.042 1.090 1.138
+  by reckoning (the stone's own drawn colour made the pier's): times 0.911 0.820 0.750 -> colour [0.2005, 0.1927, 0.1801], dark colour [0.0228, 0.0213, 0.0188]
+  by the reading, bytes taken as plain shares: times 1.534 1.298 1.070 -> colour [0.3375, 0.3051, 0.2569], dark colour [0.0383, 0.0338, 0.0268]
+  by the reading, bytes taken with a plain 2.2 power: times 3.834 2.643 1.769 -> colour [0.8436, 0.6211, 0.4245], dark colour [0.0959, 0.0687, 0.0442]
+the pier's own row ripple-ring-carved-stone: colour [0.2, 0.195, 0.175], dark colour [0.045, 0.044, 0.04]; the lightest stone row of the file: round-door-stone [0.36, 0.31, 0.256]
