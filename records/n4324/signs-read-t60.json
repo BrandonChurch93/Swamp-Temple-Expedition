@@ -1,0 +1,137 @@
+{
+ "folder": "/dev/shm/far-n4291/t60",
+ "eye": [
+  0.8,
+  1.65,
+  -16.0
+ ],
+ "lookAt": [
+  2.475,
+  1.7,
+  -16.1
+ ],
+ "wide": 640,
+ "stone": {
+  "middle": [
+   2.455,
+   1.7,
+   -15.795
+  ],
+  "right": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "acrossM": 0.78,
+  "highM": 1.06,
+  "signM": 0.33,
+  "cutM": 0.028
+ },
+ "faults": [
+  "turn 1: the sign is 92 by 90 px at 640 wide, under 90",
+  "turn 4: the sign is 88 by 87 px at 640 wide, under 90"
+ ],
+ "signs": [
+  {
+   "ring": "Ring under the surface",
+   "turn": 1,
+   "signPx": [
+    92.2,
+    89.9
+   ],
+   "marks": 1,
+   "markPx": [
+    [
+     15.8,
+     17.9
+    ]
+   ]
+  },
+  {
+   "ring": "Ring, right wall far head (half in the water)",
+   "turn": 2,
+   "signPx": [
+    97.2,
+    93.8
+   ],
+   "marks": 2,
+   "markPx": [
+    [
+     15.8,
+     17.9
+    ],
+    [
+     18.1,
+     17.9
+    ]
+   ]
+  },
+  {
+   "ring": "Ring, back wall right head",
+   "turn": 3,
+   "signPx": [
+    94.2,
+    92.3
+   ],
+   "marks": 3,
+   "markPx": [
+    [
+     17.9,
+     17.6
+    ],
+    [
+     18.0,
+     17.6
+    ],
+    [
+     18.0,
+     15.4
+    ]
+   ]
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "signPx": [
+    88.1,
+    87.3
+   ],
+   "marks": 4,
+   "markPx": [
+    [
+     15.4,
+     15.3
+    ],
+    [
+     15.5,
+     15.3
+    ],
+    [
+     15.4,
+     15.3
+    ],
+    [
+     15.5,
+     15.3
+    ]
+   ]
+  }
+ ],
+ "brokenCopies": {
+  "the eye 3 m further back": [
+   "turn 1: the sign is 32 by 32 px at 640 wide, under 90",
+   "turn 1: a counting mark is under 14 px at 640 wide: [[5.5, 6.3]]",
+   "turn 2: the sign is 34 by 33 px at 640 wide, under 90",
+   "turn 2: a counting mark is under 14 px at 640 wide: [[5.5, 6.3], [6.3, 6.3]]",
+   "turn 3: the sign is 33 by 33 px at 640 wide, under 90",
+   "turn 3: a counting mark is under 14 px at 640 wide: [[6.3, 6.3], [6.3, 6.2], [6.3, 5.5]]",
+   "turn 4: the sign is 31 by 31 px at 640 wide, under 90",
+   "turn 4: a counting mark is under 14 px at 640 wide: [[5.5, 5.5], [5.5, 5.5], [5.5, 5.5], [5.5, 5.5]]"
+  ],
+  "the upper cup of turn 3 filled": [
+   "turn 1: the sign is 92 by 90 px at 640 wide, under 90",
+   "turn 3: 2 counting marks are cut in its sign",
+   "turn 4: the sign is 88 by 87 px at 640 wide, under 90"
+  ]
+ }
+}

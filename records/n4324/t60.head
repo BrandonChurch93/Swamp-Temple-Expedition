@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 4a7337ccddd6bcc30ed75aaea199cf1cb887e41e on agent/scenes-far-bake; git status --short:  M pipeline/blender/heart/stone-shapes.json;
+COMMAND: /home/user/tools-far/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/roots/build.py -- --out /dev/shm/far-n4291/t60 --order /home/user/workspace/ste/out/work/roots/ring-order.json (in out/work/wt-bake)
+order: ["Ring under the surface","Ring, right wall far head (half in the water)","Ring, back wall right head","Ring, back wall left head"]
+processes of earlier starts alive (pgrep count): 0
+free before: work disk 522 MB, memory disk 3686 MB
+START: 10:40:55 PM MT, Dec 11, 2026

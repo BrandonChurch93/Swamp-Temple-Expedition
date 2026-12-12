@@ -1,0 +1,132 @@
+{
+ "folder": "/dev/shm/far-n4291/t60b",
+ "eye": [
+  0.8,
+  1.65,
+  -16.0
+ ],
+ "lookAt": [
+  2.475,
+  1.7,
+  -16.1
+ ],
+ "wide": 640,
+ "stone": {
+  "middle": [
+   2.455,
+   1.7,
+   -15.7925
+  ],
+  "right": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "acrossM": 0.785,
+  "highM": 1.15,
+  "signM": 0.35,
+  "cutM": 0.028
+ },
+ "faults": [],
+ "signs": [
+  {
+   "ring": "Ring under the surface",
+   "turn": 1,
+   "signPx": [
+    96.4,
+    96.5
+   ],
+   "marks": 1,
+   "markPx": [
+    [
+     17.9,
+     15.7
+    ]
+   ]
+  },
+  {
+   "ring": "Ring, right wall far head (half in the water)",
+   "turn": 2,
+   "signPx": [
+    96.7,
+    95.9
+   ],
+   "marks": 2,
+   "markPx": [
+    [
+     15.7,
+     15.7
+    ],
+    [
+     15.8,
+     15.6
+    ]
+   ]
+  },
+  {
+   "ring": "Ring, back wall right head",
+   "turn": 3,
+   "signPx": [
+    100.7,
+    94.4
+   ],
+   "marks": 3,
+   "markPx": [
+    [
+     15.7,
+     15.4
+    ],
+    [
+     15.8,
+     15.4
+    ],
+    [
+     15.7,
+     15.3
+    ]
+   ]
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "signPx": [
+    94.4,
+    93.7
+   ],
+   "marks": 4,
+   "markPx": [
+    [
+     17.5,
+     17.5
+    ],
+    [
+     17.6,
+     17.5
+    ],
+    [
+     17.5,
+     17.4
+    ],
+    [
+     17.6,
+     17.4
+    ]
+   ]
+  }
+ ],
+ "brokenCopies": {
+  "the eye 3 m further back": [
+   "turn 1: the sign is 34 by 34 px at 640 wide, under 90",
+   "turn 1: a counting mark is under 14 px at 640 wide: [[6.3, 5.5]]",
+   "turn 2: the sign is 34 by 34 px at 640 wide, under 90",
+   "turn 2: a counting mark is under 14 px at 640 wide: [[5.5, 5.5], [5.5, 5.5]]",
+   "turn 3: the sign is 35 by 34 px at 640 wide, under 90",
+   "turn 3: a counting mark is under 14 px at 640 wide: [[5.5, 5.5], [5.5, 5.5], [5.5, 5.5]]",
+   "turn 4: the sign is 34 by 34 px at 640 wide, under 90",
+   "turn 4: a counting mark is under 14 px at 640 wide: [[6.2, 6.2], [6.2, 6.2], [6.2, 6.2], [6.2, 6.2]]"
+  ],
+  "the upper cup of turn 3 filled": [
+   "turn 3: 2 counting marks are cut in its sign"
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+
+  // No sign behind a solid of the hall, seen from the stop (the deputy's note n4324 of Dec 11, 2026, 10:38 PM MT).
+  // Take 59's stone of the order ran 0.30 m into the layout's pier beside it, and the pier hid two signs from the
+  // stop: the reading above counts the cut alone and passed. Held here by code from world/layout.json and the
+  // bake's table, with no picture: from the eye of the view `roots.murals`, the straight line to the middle of each
+  // sign and to 24 places on its edge (the table's `paint.stone`: signM across, on the carved face) meets no solid
+  // of the hall that stands still: the layout's boxes of kind wall, pillar, floor, ceiling, step, platform, statue,
+  // plinth and rock that do not move (a box that is turned is taken by the square that holds it turned any way). Not
+  // read: the murals' own box (a prop: the stones stand in it), a void, and the roots, which move and hang thin in a
+  // box many times their size; whether a root hangs before a sign is seen in a still, not here.
+  const STILL_KINDS: readonly string[] = [KIND.wall, KIND.pillar, KIND.floor, KIND.ceiling, KIND.step, KIND.platform, KIND.statue, KIND.plinth, KIND.rock];
+  const SIGN_EDGE_PLACES = 24;
+  /** The signs that lie behind a solid of the hall from the eye, in words: none where all four are seen whole. */
+  const hiddenFaults = (of: OrderPaint, eye: V3 = EYE): string[] => {
+    const stone = of.stone;
+    if (!stone) return ['the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)'];
+    const boxes = areaOf(sources, UNIT).solids.filter((s) => !s.moves && STILL_KINDS.includes(s.kind) && s.size).map((s) => {
+      const size = s.size!;
+      const flat = s.turn_y_deg ? Math.hypot(size[0], size[2]) : 0;
+      const half = [(flat || size[0]) / 2, size[1] / 2, (flat || size[2]) / 2];
+      return { name: s.name, min: s.centre.map((v, k) => v - half[k]), max: s.centre.map((v, k) => v + half[k]) };
+    });
+    /** Whether the straight line from the eye to a place passes through a box, or the place lies in it. */
+    const meets = (to: readonly number[], box: { min: number[]; max: number[] }): boolean => {
+      let [t0, t1] = [0, 1];
+      for (let k = 0; k < 3; k += 1) {
+        const d = to[k] - eye[k];
+        if (Math.abs(d) < 1e-9) { if (eye[k] < box.min[k] || eye[k] > box.max[k]) return false; continue; }
+        const [a, b] = [(box.min[k] - eye[k]) / d, (box.max[k] - eye[k]) / d];
+        t0 = Math.max(t0, Math.min(a, b));
+        t1 = Math.min(t1, Math.max(a, b));
+      }
+      return t0 <= t1;
+    };
+    const faults: string[] = [];
+    for (const sign of of.signs) {
+      const places: [number, number][] = [[sign.rightM, sign.upM]];
+      for (let k = 0; k < SIGN_EDGE_PLACES; k += 1) places.push([sign.rightM + (stone.signM / 2) * Math.cos((2 * Math.PI * k) / SIGN_EDGE_PLACES), sign.upM + (stone.signM / 2) * Math.sin((2 * Math.PI * k) / SIGN_EDGE_PLACES)]);
+      for (const box of boxes) {
+        const behind = places.filter(([a, b]) => meets(stone.middle.map((v, i) => v + a * stone.right[i] + b * UP[i]), box)).length;
+        if (behind) faults.push(`turn ${sign.turn}: ${behind} of ${places.length} places of the sign lie behind ${box.name}`);
+      }
+    }
+    return faults;
+  };
+  it('no ring sign lies behind a solid of the hall that stands still, seen from the stop', () => {
+    expect(paint.signs.length).toBe(4);
+    expect(hiddenFaults(paint)).toEqual([]);
+  });
+  it('fails on a broken copy: the stone of the order 0.3 m nearer the pier, the eye beyond the pier, a table that does not place the stone', () => {
+    const stone = paint.stone!;
+    const nearer = hiddenFaults({ signs: paint.signs, stone: { ...stone, middle: stone.middle.map((v, i) => v + 0.3 * stone.right[i]) } });
+    expect(nearer.length).toBeGreaterThan(0);
+    for (const fault of nearer) expect(fault).toMatch(/^turn [1-4]: \d+ of 25 places of the sign lie behind Square pier, right 1$/);
+    // The eye 2 m further along the hall, beyond the pier that stands beside the stone: the pier is between it and the signs.
+    const beyond = hiddenFaults(paint, [EYE[0] + 1.2, EYE[1], EYE[2] + 2 * stone.right[2]]);
+    expect(beyond.join('\n')).toContain('lie behind Square pier, right 1');
+    expect(hiddenFaults({ signs: paint.signs })).toEqual(['the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)']);
+  });

@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 0ab83cf1eb7adfa017ce57d45741220d9c7a24f8 on agent/scenes-far-murals-read (origin/main: 03d3dd3984f18080666de7a357da98402ec693e2)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4291 N3848_OUT=/home/user/workspace/ste/out/work/n4291 npx vitest run src/scenes/roots/dressing.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4291/red-t60.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 522 MB
+git status --short before:  M src/scenes/roots/dressing.test.ts;?? node_modules;
+START: 10:46:18 PM MT, Dec 11, 2026

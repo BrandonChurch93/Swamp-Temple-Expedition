@@ -1,0 +1,50 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/roots/dressing.test.ts [2m([22m[2m15 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1146[2mms[22m[39m
+     [32m✓[39m is drawn as the made file of each part where the bake built it, against the solid it names or in the opening it names, and clear of the walker's way[32m 16[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a part left out, one drawn twice, one drawn elsewhere than built, one from another file, one drawn grey, one off its wall, one in the wall, one in the walker's way, one outside the hall that does not meet what it names, one against a solid the layout has not[32m 45[2mms[22m[39m
+     [32m✓[39m lets a part of the dressing wait for a surface the look does not hold yet, and no other part: the table names the surface, its made file wears it, the file is handed in only where the look holds it, and a part that stands in groups stands on its floor, clear of the walker's way[32m 21[2mms[22m[39m
+     [32m✓[39m shows on the murals the order of the rings as the walk pulls them: each ring of the walk once, in its turn, its sign counting that turn; another order, a ring left out, a sign that miscounts and a paint no file wears are caught[32m 2[2mms[22m[39m
+     [32m✓[39m is no solid, no floor and nothing a hand reaches: nothing of the walk is named for it, at rest or at any state, and it is drawn the same at every state[32m 41[2mms[22m[39m
+     [32m✓[39m hands in no made file that the look does not dress: every material of a handed-in file is a surface of the look, and a made file with a material that is none keeps its stand-in[32m 4[2mms[22m[39m
+     [33m[2m✓[22m[39m has every made file of the full set beside its table as the table names it, byte for byte, and no file beside it that neither the table nor a smaller set names [33m 365[2mms[22m[39m
+     [32m✓[39m has for each tier that the config names a smaller set of the same things in the same places, its files beside its table byte for byte, inside that tier's budget[32m 272[2mms[22m[39m
+     [32m✓[39m carries a cover on the gauze of the webs and on nothing else, in every set: nothing at the torn edge, whole along a strand; one value everywhere, or a second material thinned, is caught[32m 60[2mms[22m[39m
+     [32m✓[39m fails on a broken copy of a smaller set: a tier the config has not, the budget passed, a thing left out, one added, another file, another material, a heavier row, a part of the dressing left out or set elsewhere, and bytes that are not the table's[32m 149[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught[32m 4[2mms[22m[39m
+     [32m✓[39m each ring sign is cut at least 90 px wide and whole in the frame, with as many counting marks as its turn, each at least 14 px[32m 57[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a table that does not place the stone, the eye 3 m further back, a counting mark filled up[32m 86[2mms[22m[39m
+[31m     [31m×[31m no ring sign lies behind a solid of the hall that stands still, seen from the stop[39m[32m 13[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: the stone of the order 0.3 m nearer the pier, the eye beyond the pier, a table that does not place the stone[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/dressing.test.ts[2m > [22mthe order of the rings reads from the stone of the murals at phone size[2m > [22mno ring sign lies behind a solid of the hall that stands still, seen from the stop
+[31m[1mAssertionError[22m: expected [ …(2) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "turn 2: 18 of 25 places of the sign lie behind Square pier, right 1",[39m
+[31m+   "turn 3: 14 of 25 places of the sign lie behind Square pier, right 1",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/roots/dressing.test.ts:[2m534:33[22m[39m
+    [90m532|[39m   it('no ring sign lies behind a solid of the hall that stands still, …
+    [90m533|[39m     [34mexpect[39m(paint[33m.[39msigns[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m4[39m)[33m;[39m
+    [90m534|[39m     [34mexpect[39m([34mhiddenFaults[39m(paint))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m535|[39m   })[33m;[39m
+    [90m536|[39m   it('fails on a broken copy: the stone of the order 0.3 m nearer the …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m14 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 05:46:19
+[2m   Duration [22m 2.42s[2m (transform 345ms, setup 0ms, import 1.10s, tests 1.15s, environment 0ms)[22m
+
