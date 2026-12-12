@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch152 is on `main`; batch153 is not cut.
+- Open step: batches: batch154 is on `main`; batch155 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1076,7 +1076,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 
 - Dec 9, 2026: the same notice, cause UNKNOWN: 3:26 PM MT, `scenes_near_builder`, reading four sheets (withdrawn); between 7:25 and 7:31 PM MT, `tools_builder`, step UNKNOWN (stopped); 9:12 PM MT, `look_builder`, the water's step 2 (stopped). The first two work on; look_builder is idle on the lead's order.
 - Dec 10, 2026: `look_builder`. The same notice, before note n3785; the step it held is UNKNOWN to it (last state line Dec 9, 9:07 PM MT: step 2 on `agent/look-water-drawn`). That step stays stopped; no second way.
-- Dec 11, 2026: `look_builder`, 9:59 PM MT, the same notice (the lead's mail, 10:17 PM MT); its fifth here and in the archive. The step: the heart's light, the deputy's note n4301; the heart's lit air was blocked at it on Dec 7. Stopped; no other way before the lead's answer.
+- Dec 11, 2026: `look_builder`, 9:59 PM MT, the same notice (the lead's mail, 10:17 PM MT); its fifth here and in the archive. The step: the heart's light, the deputy's note n4301; the heart's lit air was blocked at it on Dec 7. Stopped for every builder until Brandon rules (the lead, 10:41 PM MT); the list: `kit/STOPPED-STEPS.md`.
 
 ## Probe results
 
@@ -1092,7 +1092,7 @@ Six old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1088 MB free (MEASURED Dec 9), under `work.freeDiskGb`. Page tests: builders' machines.
+- Disk: 747 MB free (MEASURED Dec 11), under `work.freeDiskGb`. Page tests: builders' machines.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1101,7 +1101,7 @@ Six old lines lie whole in `kit/PROGRESS-archive.md`.
 - The sound test: 1,937 of 3,000 credits charged (MEASURED, the ledger on `main`). Row 1's 60 takes (the sound repo's `c8d73c4`) are test material, none approved; three loops fail one machine check.
 - M19 is held until Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
-- Stand-ins on `main` (the register, MEASURED Dec 9): 27 rows of 347: 14 waters, one bed, the round door, ten of the flooded and side rooms, the hands' messages.
+- Stand-ins on `main` (the register, MEASURED Dec 11): 2 rows of 348: the murals' order in words, the escape's torrents.
 - Fault, open: the parts check does not read two things of `kit/05-ARCHITECTURE.md`, line 142; tools owes a paper.
 - The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
@@ -1141,11 +1141,11 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | `scenes_near_builder` | Dec 3 | `agent/scenes-near` | landing, boardwalk, crossing, causeway, gate, logrun |
 | `scenes_far_builder` | Dec 3 | `agent/scenes-far` | roots, flooded, sideroom, heart, escape |
 | `hands_builder` | Dec 3 | `agent/hands` | `src/hands` |
-| `creatures_builder` | Dec 3 | `agent/creatures` | alligator, spider; waits |
+| `creatures_builder` | Dec 3 | `agent/creatures` | alligator, spider |
 | `perform_builder` | Dec 3 | `agent/perform` | the takes and the slow runs |
-| `look_builder` | Dec 3 | `agent/look-roof` | the waters' surface, `src/world`; waits |
-| `hero_second_builder` | Dec 5 | `agent/hero` | the heart's two waters, the causeway bed; holds |
-| `room_waters_builder` | Dec 9 | `agent/roomwater` | the rising water, the torrents, the door list, the escape record |
+| `look_builder` | Dec 3 | `agent/look-roof` | the waters' surface, `src/world` |
+| `hero_second_builder` | Dec 5 | `agent/hero` | the heart's two waters, the causeway bed, the escape's torrents |
+| `room_waters_builder` | Dec 9 | `agent/roomwater` | the rising water, the foam, the door list, the escape record |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -3296,6 +3296,8 @@ none
 - Dec 11, 2026, 11:36 PM MT: Landed, by addendum 019: batch 150, agent/scenes-near-mends e761ca24b merged into main: the boardwalk's lianas, take 171: wound ropes in a slack curve where poles stood; no test touched; reading 4 and 4, unreviewed.
 - Dec 11, 2026, 11:52 PM MT: Landed, by addendum 019: batch 151, agent/roomwater-feet-foam 1ed938643 merged into main: the escape's near sheet shows water again; one test case added; unreviewed.
 - Dec 11, 2026, 11:52 PM MT: Landed, by addendum 019: batch 152, agent/scenes-far-murals-order 1b4302e5e merged into main: the murals' order stone, take 60: four signs readable at phone size; tests by additions; still a stand-in, 4.
+- Dec 12, 2026, 12:08 AM MT: Landed, by addendum 019: batch 153, agent/hands-fingers 4613a59ba merged into main: the fingers of a shut hand part by the config's degrees; one case reworded, one line changed, one case added, as ruled.
+- Dec 12, 2026, 12:08 AM MT: Landed, by addendum 019: batch 154, agent/scenes-near-liana-case bc64b690d merged into main: a case holds the lianas' sweep within 0.05 m of the bark; one test file, additions only.
 
 ## From planning (Dec 1, 2026)
 
