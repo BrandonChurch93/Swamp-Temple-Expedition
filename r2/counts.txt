@@ -1,0 +1,33 @@
+Pixels differing from main 8f77a8ff6e78 in the fourteen test views and boardwalk.look, rough tier, 640x360 (230400 pixels a view).
+Every view drawn by: npm run still -- --scene world --view <view> --tier rough --width 640 --height 360 --out <path>
+Main drawn before any change (hands.test and spider.test from a second tree of main at the same commit); the build's pixels are those of 182ea805 (the head differs from it in test files only).
+A pixel differs where any channel differs. The four numbers are the box of the differing pixels (left, top, right, bottom). "over 8" = pixels where a channel differs by more than 8 of 255. All MEASURED, 3:23 PM MST, Dec 12, 2026.
+
+causeway.test: 5169 of 230400 differ (0, 198, 588, 270)
+crossing.test: 31849 of 230400 differ (0, 149, 639, 359)
+gate.test: 10337 of 230400 differ (0, 322, 639, 359)
+landing.test: 0 of 230400 differ 
+boardwalk.test: 6031 of 230400 differ (124, 80, 457, 155)
+boardwalk.look: 6755 of 230400 differ (124, 123, 497, 207)
+hands.test: 1731 of 230400 differ (394, 190, 639, 257)
+alligator.test: 859 of 230400 differ (237, 0, 313, 29)
+logrun.test: 0 of 230400 differ 
+roots.test: 0 of 230400 differ 
+flooded.test: 0 of 230400 differ 
+heart.test: 0 of 230400 differ 
+escape.test: 0 of 230400 differ 
+sideroom.test: 0 of 230400 differ 
+spider.test: 0 of 230400 differ 
+
+over 8: crossing.test 20475, boardwalk.test 4217, boardwalk.look 5212, hands.test 1233, alligator.test 12, gate.test 8960, causeway.test 4039.
+Rows: crossing.test one band, rows 149 to 359; boardwalk.test rows 80 to 155; boardwalk.look rows 123 to 207; hands.test rows 190 to 257;
+alligator.test rows 0 to 29, columns 237 to 313; gate.test rows 322 to 359; causeway.test rows 198 to 233 (4639), 237 to 239 (7), 246 to 256 (220), 262 to 270 (303).
+
+0 in eight: landing.test (7 in round 1: the weir now stands before the place where they lay, row 105, columns 271 to 279), logrun.test, roots.test, flooded.test, heart.test, escape.test, sideroom.test, spider.test.
+Not 0 in five views of other units:
+ crossing.test 31849: the weirs each side of the flight, the water over them, and their picture in the swamp's water down to the foot of the frame.
+ boardwalk.test 6031, boardwalk.look 6755, hands.test 1731: the same seen from far: the weirs and their picture in the swamp's water under them.
+ alligator.test 859 (12 over 8): the head of the frame, where the swamp's water mirrors the far weir. It was 0 in round 1.
+ gate.test 10337: the water beside the way at the foot of the picture.
+The unit's own view, causeway.test: 5169 (10248 in round 1, when the water lay over the wings).
+Each has its unmarked pair, build left, main right, under for-ruling/. The lead rules these view by view.

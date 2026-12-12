@@ -1,0 +1,14 @@
+The frame's cost, preview tier (4 samples), 1280x720, one still each, by the still's own record (pageDrawSeconds).
+Machine: 4 cores, SwiftShader (no graphics card). Main's own two draws differ by 2 to 5 s: read the rows to about that. All MEASURED.
+
+view            main (two draws)     round 1 (cd58f0eb)   mirror cut to the water's box (7109c643)   round 2 (pixels of 182ea805)
+causeway.test   111.8 / 117.0 s      133.1 s              126.9 s                                    124.8 s
+crossing.test   111.6 / 114.0 s      136.2 s              121.7 s                                    123.1 s
+gate.test       120.4 / 123.6 s      145.5 s              134.7 s                                    134.1 s
+
+Over main's second draw: causeway +7 %, crossing +8 %, gate +8 % (round 1: +14, +20, +18 %).
+The cut of the mirror changed no pixel (0 of 921600 in each of the three, against round 1).
+Rough tier (1 sample): 640x360 stills took 51 to 59 s whole in the seven views that see the water, 15 to 43 s in the others; main's rough seconds were not kept side by side: UNKNOWN as a pair.
+Film tier (16 samples): not drawn (no film render): UNKNOWN. The live page's frame by the walker: not measured: UNKNOWN.
+Whether a budget check moves: UNKNOWN. npm run budget was not run (the helper's word, 2:33 PM); it draws the Phase 0 heavy test scene, which has no higher water in it.
+No budget, tier or size was touched.
