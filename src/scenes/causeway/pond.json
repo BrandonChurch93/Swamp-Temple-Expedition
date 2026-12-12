@@ -13,5 +13,29 @@
     { "of": "Head platform, right wing", "byM": [3.6, 0, 0] }
   ],
   "weirsNote": "What holds the water at its front, beyond the wings (x 5 to 8.6 at z 17 to 20): each wing of the head platform runs on outward as a second length of its own stone, its own made file drawn once more, moved by its own width along x (3.6 m: world/layout.json, the wing's size), at the wing's own height: its top stands dry over the water as the wing's does. A piece of the wing's own part; no thing of the layout, no floor and no solid of the walk (the walker is held on the wing at x 4.98). The approved picture S03 shows a stone wall at the paving's height running out from the flight to the trunks. A try, by the lead's ruling of Dec 12, 2026, 2:56 PM MT, point 1.",
+  "rimPiece": "rim",
+  "rims": [
+    { "of": "Flight side wall, left", "x": -8.8, "z": 18.95, "topY": 0, "turnDeg": 0, "what": "front slot" },
+    { "of": "Flight side wall, right", "x": -8.79, "z": 16.85, "topY": -0.07, "turnDeg": 180, "what": "side" },
+    { "of": "Flight side wall, left", "x": -8.8, "z": 14.75, "topY": -0.06, "turnDeg": 0, "what": "side" },
+    { "of": "Flight side wall, right", "x": -8.79, "z": 12.65, "topY": -0.07, "turnDeg": 180, "what": "side" },
+    { "of": "Flight side wall, left", "x": -8.8, "z": 10.55, "topY": -0.06, "turnDeg": 0, "what": "side" },
+    { "of": "Flight side wall, right", "x": -8.79, "z": 8.45, "topY": -0.07, "turnDeg": 180, "what": "side" },
+    { "of": "Flight side wall, left", "x": -8.8, "z": 6.35, "topY": -0.06, "turnDeg": 0, "what": "side" },
+    { "of": "Flight side wall, right", "x": -8.79, "z": 5.46, "topY": -0.07, "turnDeg": 180, "what": "side" },
+    { "of": "Flight side wall, left", "x": -6.55, "z": 4.2, "topY": -0.06, "turnDeg": -90, "what": "back" },
+    { "of": "Flight side wall, right", "x": -7.95, "z": 4.21, "topY": -0.07, "turnDeg": 90, "what": "back" },
+    { "of": "Flight side wall, right", "x": 8.8, "z": 18.95, "topY": 0, "turnDeg": 0, "what": "front slot" },
+    { "of": "Flight side wall, left", "x": 8.79, "z": 16.85, "topY": -0.07, "turnDeg": 180, "what": "side" },
+    { "of": "Flight side wall, right", "x": 8.8, "z": 14.75, "topY": -0.06, "turnDeg": 0, "what": "side" },
+    { "of": "Flight side wall, left", "x": 8.79, "z": 12.65, "topY": -0.07, "turnDeg": 180, "what": "side" },
+    { "of": "Flight side wall, right", "x": 8.8, "z": 10.55, "topY": -0.06, "turnDeg": 0, "what": "side" },
+    { "of": "Flight side wall, left", "x": 8.79, "z": 8.45, "topY": -0.07, "turnDeg": 180, "what": "side" },
+    { "of": "Flight side wall, right", "x": 8.8, "z": 6.35, "topY": -0.06, "turnDeg": 0, "what": "side" },
+    { "of": "Flight side wall, left", "x": 8.79, "z": 5.46, "topY": -0.07, "turnDeg": 180, "what": "side" },
+    { "of": "Flight side wall, right", "x": 6.55, "z": 4.2, "topY": -0.06, "turnDeg": 90, "what": "back" },
+    { "of": "Flight side wall, left", "x": 7.95, "z": 4.21, "topY": -0.07, "turnDeg": -90, "what": "back" }
+  ],
+  "rimsNote": "What holds the water at its sides and at its back, and in the two slots the weirs leave at the front: the flight's side walls run on as lengths of their own stone, each wall's own made file drawn once more (0.4 m thick, 2.1 m long, 2.3 m tall: world/layout.json, the walls' sizes), never scaled, a piece of that wall's own part; no thing of the layout, no floor and no solid of the walk. Each row: the wall whose file it is, the middle of the length in plan (x, z), the height of its top, and its turn about the upright. Along each side (x 8.6 to 9, z 4.4 to 17.9) and across the back outside the forecourt (z 4 to 4.4, x 5.5 to 9) the tops lie 2 and 3 cm under the water's top: seen from the paved way the water runs out over them as S04 shows it run out, with no rim; seen from outside and below, from the crossing's water and from the gate's forecourt, the stone stands under the water's edge from the bed up, so that the edge nowhere hangs in the air (the lead's condition of Dec 12, 2026, 2:56 PM MT: no straight bare edge may show from any place the walker can stand). The two front lengths (x 8.6 to 9, z 17.9 to 20) have the weirs' top, 0.00, and stand dry. Each second length is the other wall's file turned half round, 1 cm further in and 1 cm lower, and the last of a run laps the one before it: no two faces lie in one plane, and no pattern comes twice running. Each wall's cut face (the face away from the steps) looks outward.",
   "sidesNote": "From the kerbs' outer face (x 1.4) to the area's side (x 9), from the temple's front (z 4) to the front of the wings (z 20): under the wings and the weirs the sheet is hidden by their stone, which stands over it. Beside the flight (z 20 to 21.75) the site's water stands alone, as before."
 }

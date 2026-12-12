@@ -15,11 +15,11 @@
 // ticks of the slot and come to rest where the file has them (the lead's ruling of Dec 9, 2026, 2:28 PM MT; these
 // lines are scenes_near_builder's, by leave of hero_builder, the deputy's note n3545).
 // Nothing here knows where a stem or a leaf lies: that is the file's.
-import { builtWaterOf, type BuiltModel, type BuiltWater, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+import { builtWaterOf, turnAboutY, type BuiltModel, type BuiltWater, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
-import { buildOf, partOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, partOf, solidOf, type UnitBuild } from '../area.ts';
 import { builtModels, fallingModels, PIECES, type ModelTable } from '../boardwalk/models.ts';
 import { fallTicks, type CutSlot } from '../cut.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
@@ -59,6 +59,9 @@ export interface Pond {
   /** The label of a weir beside its part, and each weir: the stone of the layout it is a second length of, and by how far that stone's file is moved, in metres. */
   weirPiece: string;
   weirs: readonly { of: string; byM: readonly number[] }[];
+  /** The label of a length of the rim beside its part, and each length: the wall of the layout whose made file it is, the middle of the length in plan, the height of its top and its turn about the upright, in metres and degrees. */
+  rimPiece: string;
+  rims: readonly { of: string; x: number; z: number; topY: number; turnDeg: number; what: string }[];
 }
 
 /**
@@ -85,10 +88,29 @@ export function upperWaters(file: Pond = pond): BuiltWater[] {
  * own part. It is no thing of the layout: the walk has no floor and no solid of it, it carries no state and stops nobody.
  */
 export function weirs(sources: WalkSources, file: Pond = pond): BuiltModel[] {
-  return file.weirs.map((weir) => {
+  const front = file.weirs.map((weir): BuiltModel => {
     const wing = stone(sources, weir.of);
     const [x, y, z] = wing.pose.p;
     return { ...wing, piece: file.weirPiece, pose: { p: [x + weir.byM[0], y + weir.byM[1], z + weir.byM[2]], q: wing.pose.q } };
+  });
+  return [...front, ...rims(sources, file)];
+}
+
+/**
+ * What holds the causeway's own water at its sides and at its back, and in the two slots the weirs leave at the front
+ * (./pond.json, `rims`): lengths of the flight's side walls' own stone. Each is that wall's own made file drawn once
+ * more (./sample/head.ts, stone: its files by tier), set with the middle of its foot under the row's place, its top at
+ * the row's height, turned about the upright by the row's turn, and never scaled: a piece of that wall's own part.
+ * Like the weirs it is no thing of the layout: no floor, no solid, no state, and it stops nobody. Handed in by `weirs`,
+ * after the two weirs.
+ */
+export function rims(sources: WalkSources, file: Pond = pond): BuiltModel[] {
+  return file.rims.map((rim) => {
+    const wall = stone(sources, rim.of);
+    const solid = solidOf(areaOf(sources, UNIT), rim.of);
+    const tall = solid.size?.[1];
+    if (tall === undefined) throw new Error(`causeway: "${rim.of}" of world/layout.json has no size.`);
+    return { ...wall, piece: file.rimPiece, pose: { p: [rim.x, rim.topY - tall, rim.z], q: turnAboutY((solid.turn_y_deg ?? 0) + rim.turnDeg) } };
   });
 }
 
