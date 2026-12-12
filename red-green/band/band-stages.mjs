@@ -15,7 +15,7 @@ const [label, dir, query, ...kinds] = process.argv.slice(2);
 const size = { width: Number(process.env.BAND_W ?? 1280), height: Number(process.env.BAND_H ?? 835) };
 const [FRAMES_MOST, QUIET, LIMIT_MS] = [Number(process.env.BAND_FRAMES ?? 14), 3, 20 * 60 * 1000];
 const server = await serveDist({ dir: resolve(dir) });
-const { browser } = await launchBrowser();
+const { browser } = await launchBrowser({ args: (process.env.BAND_FLAGS ?? '').split(' ').filter(Boolean) });
 const { context, page } = await openPage(browser, size);
 context.setDefaultTimeout(600000);
 const said = [];

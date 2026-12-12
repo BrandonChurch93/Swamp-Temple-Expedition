@@ -17,7 +17,7 @@ const [label, dir, query, ...acts] = process.argv.slice(2);
 const size = { width: Number(process.env.BAND_W ?? 1280), height: Number(process.env.BAND_H ?? 835) };
 const [FRAMES_MOST, QUIET, LIMIT_MS] = [Number(process.env.BAND_FRAMES ?? 14), 3, 20 * 60 * 1000];
 const server = await serveDist({ dir: resolve(dir) });
-const { browser } = await launchBrowser();
+const { browser } = await launchBrowser({ args: (process.env.BAND_FLAGS ?? '').split(' ').filter(Boolean) });
 const { context, page } = await openPage(browser, size);
 context.setDefaultTimeout(600000);
 const said = [];
@@ -58,6 +58,7 @@ const began = Date.now();
 await page.goto(`${server.url}${query && query !== '-' ? `?${query}` : ''}`, { waitUntil: 'load' });
 await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready) && window.framesWaiting() > 0 && window.load.asked > 0, null, { polling: 100, timeout: 120000 });
 await page.evaluate(() => { window.showcase.ready.then(() => { window.worldCame = true; }, () => { window.worldCame = 'failed'; }); });
+console.log('drawn by', await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2'); const ext = gl && gl.getExtension('WEBGL_debug_renderer_info'); return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unknown'; }));
 const read = () => page.evaluate(() => {
   const view = document.getElementById('view');
   const line = document.getElementById('loading');
@@ -91,6 +92,7 @@ const read = () => page.evaluate(() => {
     buffer: [view.width, view.height], box: [Math.round(box.left), Math.round(box.top), Math.round(box.width), Math.round(box.height)],
     load: { asked: window.load.asked, gone: window.load.gone, back: window.load.back, held: window.heldNow().length },
     paleLow: runs(pale).filter((run) => run[1] >= 560), solidRuns: runs(solid).slice(0, 10), paleRuns: runs(pale).slice(0, 10), whiteRuns: runs(white).slice(0, 10), flatBrightRuns: runs(flatRows).filter((run) => run[1] - run[0] >= 3).slice(0, 10),
+    band: (() => { let [m, lo, hi, n] = [0, 255, 0, 0]; for (let y = 694; y <= 746 && y < means.length; y += 1) { m += means[y][0]; lo = Math.min(lo, means[y][1]); hi = Math.max(hi, means[y][2]); n += 1; } return n ? [Math.round(m / n), lo, hi] : null; })(),
     rows: { 600: at(600), 680: at(680), 700: at(700), 720: at(720), 740: at(740), 760: at(760), 800: at(800) },
   };
 });
@@ -103,6 +105,10 @@ const frameAndRead = async (stage, quiet = false) => {
   const got = await read();
   steps.push({ stage, n: steps.length + 1, ran, seconds: Math.round((Date.now() - began) / 100) / 10, ...got });
   say(steps[steps.length - 1]);
+  // Where the walker stands and looks, as the page's own state says it (numbers only).
+  const pose = await page.evaluate(() => { try { const s = window.showcase && window.showcase.state ? window.showcase.state() : null; return s ? { tick: s.tick, scene: s.scene, standIn: s.standIn, walker: s.walker ?? null, fault: s.fault ? String(s.fault.code ?? s.fault).slice(0, 60) : null } : null; } catch (e) { return { threw: String(e).slice(0, 120) }; } });
+  steps[steps.length - 1].pose = pose;
+  console.log('   pose', JSON.stringify(pose && pose.walker ? { tick: pose.tick, rig: pose.walker.rig, headQ: pose.walker.head && pose.walker.head.q.map((v) => Math.round(v * 1000) / 1000), fault: pose.fault } : pose).slice(0, 300), 'band694-746', JSON.stringify(got.band), 'paleLow', JSON.stringify(got.paleLow));
   return got;
 };
 let at = [0, 0];
