@@ -216,6 +216,16 @@ export interface SurfaceNumbers {
    * by the same lines as before the key stood (./surfaces.ts, glowCoreLines).
    */
   glowCore01?: number;
+  /**
+   * `tear`, four keys a surface of running water may leave out, all four or none (`tear01`, `tearM`, `tearOverM`,
+   * `tearFoam01`): the water is cut away in gaps that run along its flow (./surfaces.ts, tornLines). `tear01` is the
+   * number of the made grain under which the water is gone, 0 to 1 (the grain lies mostly between 0.3 and 0.7: at 0.5
+   * about half is gone); `tearM` is how long and how wide a gap is, in metres, along the flow and across it;
+   * `tearOverM` is how far down from the lip the tearing grows from none to whole; `tearFoam01` is how far the water at
+   * a gap's edge goes to its foam (the row's colour times its second tint), 0 to 1. A surface that leaves the keys out,
+   * or holds `tear01` at 0, is drawn by the same lines as before the keys stood.
+   */
+  tear?: { tear01: number; tearM: readonly [number, number]; overM: number; foam01: number };
   /** What a maker's colour sheet is multiplied by on this surface. */
   sheetTint: Triple;
   /** How much of the light on the far face of a thin surface comes through to the near one. */
@@ -757,6 +767,20 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!(core >= 0) || !(core <= 1)) throw new Error(`\`surfaces.byName.${name}.glowCore01\` of the look file is ${core}: it is a share, 0 to 1 (leave the key out for none).`);
     return { ...numbers, glowCore01: core };
   };
+  // Torn water (`tear01`, `tearM`, `tearOverM`, `tearFoam01`): keys a row may leave out, all four or none; a row without them carries no field of them.
+  const TEAR_KEYS = ['tear01', 'tearM', 'tearOverM', 'tearFoam01'] as const;
+  const withTear = (name: string, numbers: SurfaceNumbers): SurfaceNumbers => {
+    const s = byName.child(name);
+    const held = TEAR_KEYS.filter((key) => s.has(key));
+    if (held.length === 0) return numbers;
+    if (held.length !== TEAR_KEYS.length) throw new Error(`\`surfaces.byName.${name}\` of the look file holds ${held.join(', ')} and not ${TEAR_KEYS.filter((key) => !s.has(key)).join(', ')}: torn water is all four keys or none.`);
+    const [tear01, tearM, overM, foam01] = [s.number('tear01'), s.pair('tearM'), s.number('tearOverM'), s.number('tearFoam01')];
+    if (!(tear01 >= 0) || !(tear01 <= 1)) throw new Error(`\`surfaces.byName.${name}.tear01\` of the look file is ${tear01}: it is a number of the grain, 0 to 1 (leave the keys out for none).`);
+    if (!(tearM[0] > 0) || !(tearM[1] > 0)) throw new Error(`\`surfaces.byName.${name}.tearM\` of the look file is ${tearM.join(', ')}: a gap's length and its width are over 0.`);
+    if (!(overM > 0)) throw new Error(`\`surfaces.byName.${name}.tearOverM\` of the look file is ${overM}: the way over which the tearing grows is over 0.`);
+    if (!(foam01 >= 0) || !(foam01 <= 1)) throw new Error(`\`surfaces.byName.${name}.tearFoam01\` of the look file is ${foam01}: it is a share, 0 to 1.`);
+    return { ...numbers, tear: { tear01, tearM, overM, foam01 } };
+  };
   // The light a room's water throws up: a share, and two lengths that must be over nothing.
   const share = (r: Reader, key: string): number => {
     const n = r.number(key);
@@ -868,7 +892,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       wearByUnit: Object.fromEntries(wears.names().map((unit) => [unit, wearRow(unit)])),
       pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
       mossRunsByName: Object.fromEntries(runs.names().map((name) => [name, runRow(runs.child(name))])),
-      byName: Object.fromEntries(byName.names().map((name) => [name, withGlowCore(name, surface(name))])),
+      byName: Object.fromEntries(byName.names().map((name) => [name, withTear(name, withGlowCore(name, surface(name)))])),
     },
   };
 }
