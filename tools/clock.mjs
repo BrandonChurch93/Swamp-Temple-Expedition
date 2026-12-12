@@ -1,5 +1,7 @@
 // npm run clock: keeps the quality clock in kit/CLOCK.json and prints, in plain words, the quality
 // hours used and left, the project's score and the lowest scene.
+// The score line reads two lists of kit/PROGRESS.md and keeps them apart: the Score column of the Units table, and the
+// list of readings under "### Readings". A reading is never printed as a score (the lead, Dec 11, 2026, 8:37 PM MT).
 // kit/05-ARCHITECTURE.md, The quality clock; kit/shared/quality-bar.md, rules 6 to 10 and 24 to 25.
 //
 //   npm run clock                         a tick: adds the time since the last tick
@@ -54,4 +56,4 @@ const scores = existsSync(PROGRESS_FILE) ? readScores(readFileSync(PROGRESS_FILE
 const lines = plainLines(state, scores);
 console.log(`Clock tick, ${mountainTime(new Date(now))}. ${ticked.why === 'counted' ? `${Math.round(ticked.addedSeconds / 60)} minutes added to the build time of Phase ${state.build.phase}${ticked.qualitySeconds ? ', and to the quality clock' : ''}.` : `No time added: ${ticked.why}.`}`);
 for (const line of lines) console.log(line);
-if (flags.json) console.log(JSON.stringify({ summary: summary(state), lowest: scores ? scores.lowest : null }, null, 2));
+if (flags.json) console.log(JSON.stringify({ summary: summary(state), lowest: scores ? scores.lowest : null, projectScore: scores && scores.units.length > 0 && scores.judged.length === scores.units.length ? scores.lowest.score : null, lowestInHand: scores ? scores.readings.lowest : [] }, null, 2));
