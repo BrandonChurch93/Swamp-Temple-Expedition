@@ -13,7 +13,9 @@ The spider's two views, at their own size, 2720x1530 (pixels-spider.txt, counted
 The pairs, nothing drawn on them, THE MEND LEFT, MAIN RIGHT (n4634-pair.py; JPEG, quality 92):
 spider.test-rough-2720x1530-mend-left-main-right.jpg, spider.walker-rough-2720x1530-mend-left-main-right.jpg.
 
-## The 20 other judged views (n4665 points 1, 2 and 4), added 4:12 PM MT, Dec 12, 2026
+## The 20 other judged views (n4665 points 1, 2 and 4), added 4:10 PM MT, Dec 12, 2026
+
+(First pushed with 4:12 PM written, two minutes ahead of the clock: a slip, mended here.)
 
 MEASURED. Each drawn at rough, 1280x720 (921,600 pixels): node tools/still.mjs --scene world --view <view> --tier
 rough --width 1280 --height 720, main 8f77a8ff6 against the mend b7de51dae, from dist/ built from that head. Not at
@@ -28,4 +30,6 @@ escape.test, escape.walker, alligator.test, hands.test. The pixel sums in the tw
 All 40 stills ended rc 0 (status.txt, one line a step with the seconds and the free space; start-lines.txt). Each
 record names its head with a clean tree: main's 20 name 8f77a8ff6, the mend's 20 name b7de51dae.
 Least free on the work disk: 732 MB, at the mend's build (from 897 MB); memory disk 2,737 MB throughout.
-The 40 PNG files are not pushed (55 MB); they stand on the builder's work disk under out/work/n4634-stills/.
+The records still.mjs wrote beside each still stand under records/main and records/mend (22 each: the 20 views and
+the spider's two), as written, n4678 point 1. The 40 PNG files are not pushed (55 MB); they stand on the
+builder's work disk under out/work/n4634-stills/.
