@@ -282,6 +282,7 @@ tests/tools/working-review.test.mjs
 tests/tools/world.test.mjs
 tests/world/afloat.test.ts
 tests/world/air.test.ts
+tests/world/alligator-trial.test.ts
 tests/world/built-rooms.test.ts
 tests/world/by-place.test.ts
 tests/world/coat-mirror.test.ts
@@ -294,6 +295,7 @@ tests/world/heart-way.test.ts
 tests/world/hollow.test.ts
 tests/world/index.test.ts
 tests/world/inside.test.ts
+tests/world/judged-wakes.test.ts
 tests/world/laid.test.ts
 tests/world/lamp-follow.test.ts
 tests/world/look.test.ts
