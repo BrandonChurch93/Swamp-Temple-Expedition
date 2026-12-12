@@ -1,0 +1,75 @@
+WHO: hero_second_builder
+HEAD: 1d21c46276fa9730b28290583c8b569abfce5ecf (local branch hero-escape-torrents; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/scenes/escape/torrents.test.ts --reporter=default
+started: 11:31:12 PM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the left lip from -2.7000, 2.4802, -19.0500 to -2.7000, 2.9928, -17.5460; the config has -2.7, 2.48, -19.05 to -2.7, 2.993, -17.546.
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the right lip from 2.7000, 2.4826, -18.5620 to 2.7000, 2.9924, -17.5500; the config has 2.7, 2.483, -18.562 to 2.7, 2.992, -17.55.
+
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract
+The torrents' sources, RECKONED from the config: left.fall 512, left.spray 510, right.fall 512, right.spray 510; 2044 in the air at once of the 2048 a list may have.
+
+ ❯  others  src/scenes/escape/torrents.test.ts (8 tests | 2 failed) 1224ms
+     × is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught 63ms
+     ✓ is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught 132ms
+     ✓ goes down with the room as the made file does: with the temple settled every source stands lower by what the file is lower, and so does every particle; a source left up is caught 179ms
+     ✓ flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught  690ms
+     ✓ falls into the rising water where its sheet stands over the hall's floor and onto the floor where it does not, and the spray is born there, under where the middle of the lip's water comes down; a side whose lip the water has reached hands nothing 105ms
+     ✓ stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract 33ms
+     ✓ reckons the seconds of a fall by halving, with no root, and comes to the root's number: within a millionth of a millionth of a second, never over the most, 0 where there is no drop or no pull 1ms
+     × wears one name of surface the look answers for, the fall and the spray alike: the look's row of the torrents, and no source the look's white of foam (S13: the foam at the foot of a fall is the fall's own tan); a source of a name the look has no line for is not answered for 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught
+AssertionError: expected [ 'torrent-water', 'foam', …(2) ] to deeply equal [ 'torrent-water', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "torrent-water",
+-   "torrent-water",
+-   "torrent-water",
++   "foam",
+    "torrent-water",
++   "foam",
+  ]
+
+ ❯ src/scenes/escape/torrents.test.ts:172:55
+    170|     expect(handedFaults(drawOf)).toEqual([]);
+    171|     expect(mine(drawOf(first)).map((p) => p.piece)).toEqual(['left.fal…
+    172|     expect(mine(drawOf(first)).map((p) => p.surface)).toEqual(['torren…
+       |                                                       ^
+    173|     // Red on broken copies.
+    174|     const one = mine(drawOf(first))[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   others  src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > wears one name of surface the look answers for, the fall and the spray alike: the look's row of the torrents, and no source the look's white of foam (S13: the foam at the foot of a fall is the fall's own tan); a source of a name the look has no line for is not answered for
+AssertionError: expected 'foam' to be 'torrent-water' // Object.is equality
+
+Expected: "torrent-water"
+Received: "foam"
+
+ ❯ src/scenes/escape/torrents.test.ts:378:29
+    376|     for (const source of all) expect(sourceDrawn(source, look), `${sou…
+    377|     expect(t.fall.surface in (lookFile as unknown as { surfaces: { byN…
+    378|     expect(t.spray.surface).toBe('torrent-water');
+       |                             ^
+    379|     expect(t.spray.surface).toBe(t.fall.surface);
+    380|     expect(all.some((source) => source.surface === FOAM), 'a source in…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:31:12
+   Duration  3.26s (transform 932ms, setup 0ms, import 1.77s, tests 1.22s, environment 0ms)
+
+RC: 1
+ended: 11:31:16 PM MT, Dec 11, 2026

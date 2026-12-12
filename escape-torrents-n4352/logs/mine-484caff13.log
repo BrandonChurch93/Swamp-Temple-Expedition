@@ -1,0 +1,36 @@
+WHO: hero_second_builder
+HEAD: 484caff1340dfd4a18c866c191c0f1e8c747873a (local branch hero-escape-torrents; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-escape-torrents.test.ts src/scenes/escape/torrents.test.ts src/scenes/escape/made.test.ts tests/world/flying-water.test.ts --reporter=default
+started: 12:00:38 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | tests/scenes/hero-escape-torrents.test.ts > the escape's torrents: each wall's one fall is a few along the lip > stays under what a source and a list may have in the air, counted at a tick in full flow
+MEASURED at tick 600: left.fall 240, left.spray 255, right.fall 242, right.spray 255, left.fall.2 239, left.fall.3 241, right.fall.2 243, right.fall.3 242; together 1957 of the 2048 a list may have.
+
+ ✓  others  tests/scenes/hero-escape-torrents.test.ts (4 tests) 580ms
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the left lip from -2.7000, 2.4802, -19.0500 to -2.7000, 2.9928, -17.5460; the config has -2.7, 2.48, -19.05 to -2.7, 2.993, -17.546.
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the right lip from 2.7000, 2.4826, -18.5620 to 2.7000, 2.9924, -17.5500; the config has 2.7, 2.483, -18.562 to 2.7, 2.992, -17.55.
+
+ ✓  others  tests/world/flying-water.test.ts (6 tests) 471ms
+     ✓ says, on the source alone and the look file, that it draws a source whose surface the look has a line for; and the hook of the look says the same  317ms
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract
+The torrents' sources, RECKONED from the config: left.fall 256, left.spray 255, right.fall 256, right.spray 255, left.fall.2 256, left.fall.3 256, right.fall.2 256, right.fall.3 256; 2046 in the air at once of the 2048 a list may have.
+
+ ✓  others  src/scenes/escape/torrents.test.ts (8 tests) 1528ms
+     ✓ is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, and after these four each lip's further falls, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught  436ms
+     ✓ flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught  626ms
+ ✓  others  src/scenes/escape/made.test.ts (9 tests) 39811ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in  400ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  671ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  37554ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  782ms
+
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+   Start at  07:00:38
+   Duration  42.24s (transform 2.80s, setup 0ms, import 5.52s, tests 42.39s, environment 2ms)
+
+RC: 0
+ended: 12:01:20 AM MT, Dec 12, 2026

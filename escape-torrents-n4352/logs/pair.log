@@ -1,0 +1,7 @@
+out/work/escape-torrents/pair-hand-in/escape-test.before-beside-after.640.jpg  1292 x 360 px, 155060 bytes  (left: before; right: after)
+out/work/escape-torrents/pair-hand-in/escape-test.after-beside-S13.640.jpg  1292 x 360 px, 153352 bytes  (left: after; right: S13)
+after against before, at the size drawn (1280 by 720): 41806 of 921600 pixels differ by more than 8 of 255 in a channel (4.54%)
+  all inside x 177..1200, y 0..719
+  before mean colour over those pixels 136.8 115.2 85.5
+  after  mean colour over those pixels 150.0 121.9 85.8
+  S13    mean colour over those pixels 137.9 115.6 95.6

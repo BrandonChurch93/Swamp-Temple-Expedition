@@ -1,0 +1,35 @@
+WHO: hero_second_builder
+HEAD: 8544a3101dc56d76c1ffdec489287733a68bff68 (local branch hero-escape-torrents; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-escape-torrents.test.ts src/scenes/escape/torrents.test.ts tests/world/risen-water.test.ts tests/world/flying-water.test.ts --reporter=default
+started: 12:14:57 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | tests/scenes/hero-escape-torrents.test.ts > the escape's torrents: each wall's one fall is a few along the lip > stays under what a source and a list may have in the air, counted at a tick in full flow
+MEASURED at tick 600: left.fall 240, left.spray 255, right.fall 242, right.spray 255, left.fall.2 239, left.fall.3 241, right.fall.2 243, right.fall.3 242; together 1957 of the 2048 a list may have.
+
+ ✓  others  tests/scenes/hero-escape-torrents.test.ts (4 tests) 705ms
+     ✓ each side has the config's further falls after the four first sources, born in its lip, slower than the first fall, with the config's numbers; one left out, one moved among the first, one faster, one of another lip are caught  307ms
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the left lip from -2.7000, 2.4802, -19.0500 to -2.7000, 2.9928, -17.5460; the config has -2.7, 2.48, -19.05 to -2.7, 2.993, -17.546.
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the right lip from 2.7000, 2.4826, -18.5620 to 2.7000, 2.9924, -17.5500; the config has 2.7, 2.483, -18.562 to 2.7, 2.992, -17.55.
+
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract
+The torrents' sources, RECKONED from the config: left.fall 256, left.spray 255, right.fall 256, right.spray 255, left.fall.2 256, left.fall.3 256, right.fall.2 256, right.fall.3 256; 2046 in the air at once of the 2048 a list may have.
+
+ ✓  others  src/scenes/escape/torrents.test.ts (8 tests) 1534ms
+     ✓ is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, and after these four each lip's further falls, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught  414ms
+     ✓ flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught  609ms
+ ✓  others  tests/world/flying-water.test.ts (6 tests) 610ms
+     ✓ says, on the source alone and the look file, that it draws a source whose surface the look has a line for; and the hook of the look says the same  370ms
+ ✓  others  tests/world/risen-water.test.ts (11 tests) 2722ms
+     ✓ in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of  1760ms
+     ✓ is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area  393ms
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  07:14:58
+   Duration  4.65s (transform 2.46s, setup 0ms, import 5.32s, tests 5.57s, environment 0ms)
+
+RC: 0
+ended: 12:15:02 AM MT, Dec 12, 2026

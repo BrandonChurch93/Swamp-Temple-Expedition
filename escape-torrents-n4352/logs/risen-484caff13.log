@@ -1,0 +1,18 @@
+WHO: hero_second_builder
+HEAD: 484caff1340dfd4a18c866c191c0f1e8c747873a (local branch hero-escape-torrents; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/world/risen-water.test.ts --reporter=default
+started: 12:00:27 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+ ✓  others  tests/world/risen-water.test.ts (11 tests) 2304ms
+     ✓ in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of  1459ms
+     ✓ is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area  313ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  07:00:27
+   Duration  4.22s (transform 985ms, setup 0ms, import 1.72s, tests 2.30s, environment 0ms)
+
+RC: 0
+ended: 12:00:31 AM MT, Dec 12, 2026

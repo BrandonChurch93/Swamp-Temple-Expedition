@@ -1,0 +1,25 @@
+WHO: hero_second_builder
+HEAD: 1d21c46276fa9730b28290583c8b569abfce5ecf (local branch hero-escape-torrents; tree 2 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/scenes/escape/torrents.test.ts --reporter=default
+started: 11:31:24 PM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the left lip from -2.7000, 2.4802, -19.0500 to -2.7000, 2.9928, -17.5460; the config has -2.7, 2.48, -19.05 to -2.7, 2.993, -17.546.
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the right lip from 2.7000, 2.4826, -18.5620 to 2.7000, 2.9924, -17.5500; the config has 2.7, 2.483, -18.562 to 2.7, 2.992, -17.55.
+
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract
+The torrents' sources, RECKONED from the config: left.fall 512, left.spray 510, right.fall 512, right.spray 510; 2044 in the air at once of the 2048 a list may have.
+
+ ✓  others  src/scenes/escape/torrents.test.ts (8 tests) 1784ms
+     ✓ is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught  510ms
+     ✓ flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught  703ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:31:25
+   Duration  4.03s (transform 1.05s, setup 0ms, import 1.96s, tests 1.78s, environment 0ms)
+
+RC: 0
+ended: 11:31:29 PM MT, Dec 11, 2026

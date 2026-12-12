@@ -1,0 +1,17 @@
+WHO: hero_second_builder
+HEAD: 8544a3101dc56d76c1ffdec489287733a68bff68 (local branch hero-escape-torrents; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run $(rg -v '^#' tests/QUICK-SET.txt | awk '{print $1}' | tr '\n' ' ') --reporter=default
+started: 12:15:21 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before
+Never, a walker set back in roots.rears: set-backs at 585, 1171, 1757, 2343, 2929; a visit: webs 89, drop 54, land 24, come 321, rear 90, strike 7, webs 1
+Never, a walker set back in roots.opening: set-backs at 798, 1597, 2396, 3195, 3994; a visit: webs 89, drop 54, land 24, come 321, rear 33, strike 30, standOff 150, rear 90, strike 7, webs 1
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them
+Count: at the rear set-backs at 585, 1171 of 4172 ticks; out of the opening at 798, 1597 of 4598 ticks
+
+RC: 143
+ended: 12:16:01 AM MT, Dec 12, 2026
+RC: none (stopped by me at 12:16 AM MT on the deputy's note n4377: "you do not run it whole again"; not a result)
