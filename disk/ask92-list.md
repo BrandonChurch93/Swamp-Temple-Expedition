@@ -45,9 +45,10 @@ nothing beyond what main and the branches not landed need.
 The wall end (agent/core-wall-end) and the particles' key (agent/core-particles-key) are among the branches not
 landed: what they need stays.
 
-Against my mail of 7:02 AM: I said 1,220 MB in 1,761 entries that no model of main uses. That count stands (500 and
-1,267, less the six that main has taken since), but by the ruling 1,267 of them stay, because an older branch at the
-host still carries the model. What goes is 553.7 MB, not 1,220.
+Against my mail of 7:02 AM: I said 1,220 MB in 1,761 entries that no model of main uses, counted in my tree on
+main 71d40e9cc. Against main d8275c992 today it is 1,767 entries (500 and 1,267), 1,226 MB; why six more, UNKNOWN,
+not looked into (main has moved 20 and more commits). By the ruling 1,267 of them stay, because a branch at the host
+that has not landed still carries the model. What goes is 553.7 MB, not 1,220.
 
 The 1,267, by the day of the newest head that needs each (disk/ask92-branches-not-landed.txt has every branch, its
 head, its day and what it pins):
