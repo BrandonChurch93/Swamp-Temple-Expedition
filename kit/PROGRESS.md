@@ -3201,6 +3201,8 @@ none
 - Dec 11, 2026, 3:55 PM MT: Publish try of f4be589b9 blocked about 3:42 PM by the platform's visual check, the white band at rows 694 to 746; no second try; folders restored 3:43 PM; c7636729f stays published.
 - Dec 11, 2026, 3:55 PM MT: Fault 92: the deputy's: the light gate was named as 26 files and sent as 23; a search by code found 30; the seven missing were sent at once and ran green.
 - Dec 11, 2026, 5:02 PM MT: Landed, by addendum 019: batch 135, agent/tools-sound-placing eebfb21aa merged into main: S1, sound placing code and its tests: allow list, fail-closed build step, no pack and no piece placed; quick set 311
+- Dec 11, 2026, 5:03 PM MT: Batch 135, S1: L01 Bullfrog accepted as stated, L01.1 off, its check and open row stay; pack.test.mjs line 464 turned by ASK 29a; build step fail closed, one line a build.
+- Dec 11, 2026, 5:03 PM MT: Record copy of group2.sh renewed: after the quick set it runs the sound files once more with no network and the credential unset (lead-1324, ASK 32 answer 5).
 
 ## From planning (Dec 1, 2026)
 
