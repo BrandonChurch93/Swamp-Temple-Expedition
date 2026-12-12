@@ -1,14 +1,15 @@
 // The torrents through the side walls of the hall as water that flies (./torrents.ts; the deputy's note n4127 of
 // Dec 11, 2026, 7:08 AM MT: a first pass, unjudged). What is held here, each line with a broken copy that is caught:
 // the escape's list has no fault of the contract at any state (src/core/draw.ts, `faultsOf`); from the escape's
-// first state on it has four sources under the torrents' part, a fall and a spray at each side wall, beside the
+// first state on it has four sources under the torrents' part, a fall and a spray at each side wall (and after
+// these four each lip's further falls, held by tests/scenes/hero-escape-torrents.test.ts), beside the
 // made file, which stays, and before that none; every number of a source is the config's
 // (`units.escape.build.torrents`) and its seed the bake's table's; the lips the falls are born in are the made
 // file's own, read from the file; the sources go down with the room as the file does; no particle of them leaves
 // the hall, stands higher over its floor than the layout's words have the water burst in, sinks under what it
 // falls into or comes within half the walker's body of his way out; the spray is born where the fall comes down;
 // a side whose lip the water has reached hands nothing; the sources stay under what a source and a list may have
-// in the air; the same tick gives the same numbers; and both names of surface are names the look answers for
+// in the air; the same tick gives the same numbers; and the one name of surface is a name the look answers for
 // (src/world/flying.ts). Nothing here judges how the water looks, and nothing here says the part is built: its
 // row reads what `npm run parts` writes.
 //
@@ -28,7 +29,7 @@ import { drawing } from './draw.ts';
 import { bake, handedIn } from './made.ts';
 import { goesDown, sinkingOf } from './sinking.ts';
 import { begun, mechanism, rising, UNIT, type EscapeSlot } from './system.ts';
-import { fallPiece, fallSeconds, sheetOver, sprayPiece, torrentSources, torrentsOf } from './torrents.ts';
+import { fallPiece, fallSeconds, morePiece, sheetOver, sprayPiece, torrentSources, torrentsOf } from './torrents.ts';
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
 const config = json<{ clock: { tickHz: number }; walk: { bodyWidthM: number }; look: { file: string; lightGroups: string[] }; units: Record<string, { build: { stone: { models: string } } }> }>('config', 'showcase.json');
@@ -86,7 +87,7 @@ function handedFaults(draw: (slot: EscapeSlot) => DrawList): string[] {
       continue;
     }
     shown += 1;
-    if (all.length !== bake.dressing.length * sides.length * 2) faults.push(`${slot.at}: ${all.length} sources of the torrents where ${bake.dressing.length * sides.length * 2} are owed`);
+    if (all.length !== bake.dressing.length * sides.length * (2 + t.more.length)) faults.push(`${slot.at}: ${all.length} sources of the torrents where ${bake.dressing.length * sides.length * (2 + t.more.length)} are owed`);
     for (const d of bake.dressing) {
       if (modelsOf(list).filter((m) => m.part === d.part).length !== 1) faults.push(`${slot.at}: the made file of ${d.part} is not drawn once beside its sources`);
       for (const side of sides) {
@@ -162,14 +163,15 @@ describe('the torrents through the side walls of the hall, their water that flie
   const first = slots().find((slot) => begun(slot, world))!;
   const early = slots().find((slot) => !begun(slot, world))!;
 
-  it('is handed from the escape\'s first state on as four sources under the torrents\' part, a fall and a spray at each side wall, beside the made file, with the config\'s numbers and the bake\'s seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught', () => {
+  it('is handed from the escape\'s first state on as four sources under the torrents\' part, a fall and a spray at each side wall, and after these four each lip\'s further falls, beside the made file, with the config\'s numbers and the bake\'s seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught', () => {
     expect(bake.dressing.length).toBeGreaterThan(0);
     expect(sides).toEqual(['left', 'right']);
     expect(first, 'a state of the escape').toBeDefined();
     expect(early, 'a state before the escape').toBeDefined();
     expect(handedFaults(drawOf)).toEqual([]);
-    expect(mine(drawOf(first)).map((p) => p.piece)).toEqual(['left.fall', 'left.spray', 'right.fall', 'right.spray']);
-    expect(mine(drawOf(first)).map((p) => p.surface)).toEqual(['torrent-water', FOAM, 'torrent-water', FOAM]);
+    // Since the deputy's note n4352 of Dec 11, 2026, 11:28 PM MT (point a) the further falls of each lip stand after the four (tests/scenes/hero-escape-torrents.test.ts holds them).
+    expect(mine(drawOf(first)).map((p) => p.piece)).toEqual(['left.fall', 'left.spray', 'right.fall', 'right.spray', ...sides.flatMap((side) => t.more.map((m) => morePiece(side, m.name)))]);
+    expect(mine(drawOf(first)).map((p) => p.surface)).toEqual(mine(drawOf(first)).map(() => 'torrent-water'));
     // Red on broken copies.
     const one = mine(drawOf(first))[0];
     expect(handedFaults((slot) => drawOf(slot).filter((thing) => thing !== mine(drawOf(slot))[0] && !(thing.is === 'particles' && thing.piece === one.piece))), 'a source left out').not.toEqual([]);
@@ -316,7 +318,7 @@ describe('the torrents through the side walls of the hall, their water that flie
     const things = drawOf(wet).filter((thing) => thing.is !== 'particles');
     const raised = (toY: number): DrawList => things.map((thing) => ((thing.is === 'standin' || thing.is === 'water') && thing.part === rising.part ? { ...thing, pose: { ...thing.pose, p: [thing.pose.p[0], toY, thing.pose.p[2]] } } : thing)) as DrawList;
     expect(t.lips.right.min[1]).toBeGreaterThan(t.lips.left.min[1]);
-    expect(torrentSources(sources, things, () => 0).map((p) => p.piece)).toEqual(['left.fall', 'left.spray', 'right.fall', 'right.spray']);
+    expect(torrentSources(sources, things, () => 0).map((p) => p.piece)).toEqual(['left.fall', 'left.spray', 'right.fall', 'right.spray', ...sides.flatMap((side) => t.more.map((m) => morePiece(side, m.name)))]);
     const atLip = torrentSources(sources, raised(t.lips.left.min[1]), () => 0);
     expect(atLip.map((p) => p.piece)).toEqual(['right.fall', 'right.spray']);
     expect(atLip.map((p) => p.floorYM)).toEqual([t.lips.left.min[1], t.lips.left.min[1]]);
@@ -368,14 +370,16 @@ describe('the torrents through the side walls of the hall, their water that flie
     expect(Math.abs(fallSeconds(1, t.pullMps2, 10) + 0.001 - Math.sqrt(2 / t.pullMps2))).toBeGreaterThan(1e-12);
   });
 
-  it('wears two names of surface the look answers for: the look\'s row of the torrents and its own name for foam; a source of a name the look has no line for is not answered for', () => {
+  it('wears one name of surface the look answers for, the fall and the spray alike: the look\'s row of the torrents, and no source the look\'s white of foam (S13: the foam at the foot of a fall is the fall\'s own tan); a source of a name the look has no line for is not answered for', () => {
     const lookFile = json<Parameters<typeof readLook>[0]>(config.look.file);
     const look = readLook(lookFile, config.look.lightGroups, sources.layout.areas.map((a) => String(a.id)));
     const all = mine(drawOf(first));
     expect(all.length).toBeGreaterThan(0);
     for (const source of all) expect(sourceDrawn(source, look), `${source.piece}, ${source.surface}`).toBe(true);
     expect(t.fall.surface in (lookFile as unknown as { surfaces: { byName: Record<string, unknown> } }).surfaces.byName).toBe(true);
-    expect(t.spray.surface).toBe(FOAM);
+    expect(t.spray.surface).toBe('torrent-water');
+    expect(t.spray.surface).toBe(t.fall.surface);
+    expect(all.some((source) => source.surface === FOAM), 'a source in the look\'s white').toBe(false);
     // Red on broken copies: a name of no row; a thing that is no source (the made file of the part).
     expect(sourceDrawn({ ...all[0], surface: `${all[0].surface}-of-no-row` }, look)).toBe(false);
     expect(sourceDrawn(modelsOf(drawOf(first)).find((m) => m.part === all[0].part), look)).toBe(false);
