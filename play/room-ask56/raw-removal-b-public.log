@@ -1,0 +1,20 @@
+WHO: scenes_near_builder, by n4375 point 1 (the lead's word of 11:58 PM MT Dec 11, the deputy's GO of 12:12 AM MT Dec 12)
+CLOCK: Sat Dec 12 00:14:18 MST 2026
+CHECK BEFORE: files in /dev/shm/near-gate-scratch/public: 688; links: 0; by ending:  569 glb; 24 json; 95 png;
+CHECK BEFORE: git blob name of each file against the tree of bbb1be7b530e931f8348a5b980d21d32af86e72c (a branch head on GitHub by ls-remote, and inside origin/main 8f8401fcaea2771cb01a05ff733f0ceb6f70ecc3): 688 in the tree under public, 688 on the disk, differing lines 0
+CHECK BEFORE: jobs running (vitest, vite, tsc, node, blender, playwright, chrome, npm): 1
+CHECK BEFORE: b has a .git: no (so no commit can record the deletion)
+LINKS BEFORE: references -> /home/user/workspace/ste-pairs/references; node_modules -> /home/user/workspace/ste/node_modules; 
+REST BEFORE (files outside public): 1459
+FREE BEFORE (MB): work disk 1546, memory disk 1512
+COMMAND: rm -r --one-file-system /dev/shm/near-gate-scratch/public
+RC: 0
+AFTER: /dev/shm/near-gate-scratch/public exists: no
+LINKS AFTER: references -> /home/user/workspace/ste-pairs/references; node_modules -> /home/user/workspace/ste/node_modules; 
+find: '/dev/shm/near-gate-scratch/looks': No such file or directory
+REST AFTER (files): 1459; comparison pictures and stills under looks: 0
+FREE AFTER (MB): work disk 1546, memory disk 2014
+CLOCK: Sat Dec 12 00:14:18 MST 2026
+NOTE (written 12:17 AM MT, after the fact, plainly): the line "jobs running ... 1" was read inside the same command as the removal and did not hold it; that was my slip, the check should have stood alone before the command. Read alone at 12:13 AM MT before it: 0. Read alone straight after it: 0. No test, build, bake or still of mine was started between the two. What the 1 was: UNKNOWN (RECKONED: the check's own shell, whose command line carries the words it looks for).
+NOTE: "looks: No such file" is my wrong path in the after-line; the rest of b reads 1,459 files before and 1,459 after (2,147 less the 688 of public), and files under a path with looks or stills read 420 straight after.
+NOTE: a first try of the blob comparison failed on my own wrong path (git -C with a path relative to another folder) and touched nothing; it was run again with full paths: 688 in the tree, 688 on the disk, 0 differing (public-blobs-in-tree-bbb1be7b5.txt, public-b-blobs-on-disk-before-removal.txt).
