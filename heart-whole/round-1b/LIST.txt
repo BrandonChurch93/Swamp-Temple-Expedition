@@ -1,0 +1,20 @@
+The whole Heart, round 1b: the air's polish (the deputy's note n4638 of 2:43 PM MST, Dec 12, 2026). Times in Mountain Time.
+Head: branch agent/heart-whole, commit 295e89621101f9bb12ede839c15eff3dba2a72c5 (one commit on round 1's 2067f8ccf; config/look.json alone).
+
+What changed: the heart's rows only. The air's way (airAlong 53 degrees under the level, airAt: the air's light starts at 3.54, 3.25, -47.5),
+the air's light 18 times (9), the mist between the rays holds the whole of their light (haze01 1.0; 0.6). The shaft's gaps, its way on
+the stone, the sky and every other row stand as in round 1.
+
+three.png   three pictures side by side, whole, unmarked: p1, p2, p3. Which is which: told to the deputy alone.
+pair.png    two pictures side by side, whole, unmarked: p1, p2. Which is which: told to the deputy alone.
+build-295e89621-heart.test.png  the build at the judged copy's own command, drawn 3:01 PM from the built head, tree clean:
+  npm run still -- --scene world --view heart.test --tier preview --width 1280 --height 720 --out out/work/round/r1b-preview-1280.png
+  Its .json beside it is the still tool's own record.
+
+The eight other views at rough (1360x765, 1 sample), drawn 3:03 to 3:09 PM from the same build, each against main's still of the same view
+(drawn this morning from main 8b1ba72c3), pixels differing at all, of 1,040,400:
+  escape.test 0, escape.walker 0, flooded.test 0, sideroom.test 0, roots.test 0, logrun.test 0, gate.test 0, crossing.test 0.
+
+Tests: 56 files, one at a time, green (every test file that reads the look file, the air or the insides, and the heart's five); tsc; build.
+Measured, preview, mean of the frame of 255: round 1b 70.4 (as trial a4p), round 1 65.7, judged copy 78.9, S12 87.6.
+No score is given here: a reader's.
