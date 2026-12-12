@@ -1,0 +1,15 @@
+RULE 10 for n4579, written before the run starts. Dec 12, 2026, 9:41 AM MT.
+The step, once, alone, from /home/user/workspace/n4579-scratch (outside the clone, in no git tree):
+  env -u SOUND_CREDENTIAL timeout 480 node node_modules/vitest/vitest.mjs run --config vitest.config.mjs live-page-case1.scratch.test.mjs
+(node_modules there is a link to the clone's; vitest is run without the tests' reporter that removes test builds; the scratch builds nothing and serves
+the built site that stands at out/work/test-creatures-live/dist.)
+It writes, in the scratch folder: result.txt, console-raw.txt, run.log (text, reckoned under 1 MB), .vite-cache (reckoned under 5 MB); the browser's own
+scratch in /tmp, reckoned 50 MB at most. THE RUN'S PEAK, reckoned: 60 MB at most on the work disk; memory disk 0 in every run so far. Nothing in the clone.
+Free before: work disk 8682 MB, memory disk 3979 MB. Would leave about 8,620 MB (floor 500); memory disk floor 2,000.
+Load before: 0.15 0.38 0.64 1/155 27196, on 4 cores. Clone: HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b, status lines 0.
+Before it, named: a trial of the scratch's harness alone (harness-trial.test.mjs: the file's imports resolve from outside the clone; no page, no server,
+no browser started), RC 0, 5.8 s. It is no run of the case.
+What the scratch changes against the tracked file (scratch-against-tracked.diff): imports by whole path; no build (the standing site served); console
+and errors raw into a file; after the page's first frame, frames handed out 0 ms apart with 200 ms of the wall between, until the loading line is hidden
+(bound: 300 s after the file began); the tick after each frame of case 1's loop printed; the loop also ends 420 s after the file began; case 2 skipped.
+Case 1's own expectations and bars stand word for word.

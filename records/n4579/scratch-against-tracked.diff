@@ -1,0 +1,99 @@
+33c33
+< import { readFileSync } from 'node:fs';
+---
+> import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+36,48c36,58
+< import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
+< import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+< import { serveDist } from '../../tools/lib/serve.mjs';
+< import { CATCH_UP_WORD } from '../../src/capture/catch-up.ts';
+< import { ALLIGATOR_PARTS } from '../../src/creatures/alligator/draw.ts';
+< import { ALLIGATOR, alligatorNumbers } from '../../src/creatures/alligator/rig.ts';
+< import spiderRecord from '../../src/creatures/spider/body.json';
+< import { SPIDER_PART, lighterFiles, modelFile } from '../../src/creatures/spider/draw.ts';
+< import { SPIDER, spiderNumbers } from '../../src/creatures/spider/rig.ts';
+< import { makeWorld, setBackPresets } from '../../src/walk/state.ts';
+< import { gatherSystems } from '../../src/walk/systems.ts';
+< import { allStates } from '../../src/walk/table.ts';
+< import { sources } from './hall.ts';
+---
+> import { launchBrowser, openPage } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/browser.mjs';
+> import { readConfig, rootPath } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/config.mjs';
+> import { serveDist } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/serve.mjs';
+> import { CATCH_UP_WORD } from '/home/user/workspace/Swamp-Temple-Expedition/src/capture/catch-up.ts';
+> import { ALLIGATOR_PARTS } from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/alligator/draw.ts';
+> import { ALLIGATOR, alligatorNumbers } from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/alligator/rig.ts';
+> import spiderRecord from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/spider/body.json';
+> import { SPIDER_PART, lighterFiles, modelFile } from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/spider/draw.ts';
+> import { SPIDER, spiderNumbers } from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/spider/rig.ts';
+> import { makeWorld, setBackPresets } from '/home/user/workspace/Swamp-Temple-Expedition/src/walk/state.ts';
+> import { gatherSystems } from '/home/user/workspace/Swamp-Temple-Expedition/src/walk/systems.ts';
+> import { allStates } from '/home/user/workspace/Swamp-Temple-Expedition/src/walk/table.ts';
+> import { sources } from '/home/user/workspace/Swamp-Temple-Expedition/tests/creatures/hall.ts';
+> 
+> // ---- SCRATCH (n4579): what this copy adds. Nothing of the page, the hold or the tracked file is changed.
+> const SCRATCH = '/home/user/workspace/n4579-scratch';
+> const STARTED = Date.now();
+> /** The bounds of the 8 minutes: the wait for the line gives up 300 s after the file began, the case's loop 420 s after; `timeout 480` ends the run whatever stands. */
+> const LINE_BY = STARTED + 300000;
+> const LOOP_BY = STARTED + 420000;
+> const tell = (line) => { appendFileSync(`${SCRATCH}/result.txt`, `${line}\n`); console.log(line); };
+> const keepRaw = (line) => appendFileSync(`${SCRATCH}/console-raw.txt`, `${((Date.now() - STARTED) / 1000).toFixed(1)} s  ${line}\n`);
+> // ---- end of the scratch's own head.
+81c91,94
+<   execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '-l', 'error', '--bypass-lock'], { cwd: rootPath(), stdio: 'pipe' });
+---
+>   // SCRATCH: no build. The built site of 1b9ffa497 that stands at out/work/test-creatures-live/dist is served as it stands.
+>   if (!existsSync(resolve(dir, 'index.html'))) throw new Error(`no built site stands at ${dir}`);
+>   void execFileSync;
+>   tell(`scratch of case 1, started; the built site served as it stands: ${dir}`);
+122a136,140
+>   // SCRATCH: console and errors kept raw.
+>   page.on('console', (m) => keepRaw(`console.${m.type()}: ${m.text()}`));
+>   page.on('pageerror', (e) => keepRaw(`pageerror: ${e.stack || e.message}`));
+>   page.on('requestfailed', (r) => keepRaw(`requestfailed: ${r.url()} ${r.failure()?.errorText ?? ''}`));
+>   page.on('crash', () => keepRaw('the page crashed'));
+124a143,144
+>   const asked = Date.now();
+>   tell(`address asked ${((asked - STARTED) / 1000).toFixed(1)} s after the file began: ?${query.toString()}`);
+130a151,165
+>   // SCRATCH: wait for the loading line to go before the case counts. Frames are handed out 0 ms after the one before, so no time
+>   // of the walk passes in them; between two the scratch waits 200 ms of the wall, for the drawing side to come through.
+>   const readyAt = Date.now();
+>   const lineOf = () => page.evaluate(() => { const l = document.getElementById('loading'); const st = document.getElementById('stage'); return { stands: Boolean(l) && !l.hidden, covered: Boolean(st) && st.classList.contains('covered'), tick: window.showcase.state().tick }; });
+>   let handed = 1;
+>   let line = await lineOf();
+>   tell(`world ready ${((readyAt - asked) / 1000).toFixed(1)} s after the address was asked; after the page's first frame: the line stands ${line.stands ? 'YES' : 'NO'}, tick ${line.tick}`);
+>   while (line.stands && Date.now() < LINE_BY) {
+>     await new Promise((r) => setTimeout(r, 200));
+>     const ran = await page.evaluate(() => (window.framesWaiting() > 0 ? window.frame(0) : -1));
+>     if (ran > 0) handed += 1;
+>     line = await lineOf();
+>   }
+>   if (line.stands) tell(`THE LINE DID NOT GO: it stands after ${handed} frames handed out since the world was ready, ${((Date.now() - asked) / 1000).toFixed(1)} s after the address was asked (${((Date.now() - readyAt) / 1000).toFixed(1)} s after ready); the scratch's bound for the wait was reached; tick ${line.tick}`);
+>   else tell(`THE LINE WENT: at frame ${handed} handed out since the world was ready, ${((Date.now() - asked) / 1000).toFixed(1)} s after the address was asked (${((Date.now() - readyAt) / 1000).toFixed(1)} s after ready); cover gone: ${line.covered ? 'NO' : 'YES'}; tick then ${line.tick}`);
+226c261,270
+<     while (leg < legs.length && frames < MOST_FRAMES) {
+---
+>     // SCRATCH: the tick after each frame, and the bound of the 8 minutes.
+>     const perFrame = [];
+>     const ticksAfter = [];
+>     const tellFrames = (why) => {
+>       const first = perFrame.slice(0, 100);
+>       tell(`TICKS OF THE FIRST ${first.length} FRAMES after the wait (${why}): sum ${first.reduce((a, b) => a + b, 0)}, least ${first.length ? Math.min(...first) : 'none'}, most ${first.length ? Math.max(...first) : 'none'} a frame; ${((Date.now() - STARTED) / 1000).toFixed(1)} s after the file began`);
+>       tell(`  the tick after each: ${ticksAfter.slice(0, 100).join(' ')}`);
+>       tell(`  the ticks of each: ${first.join(' ')}`);
+>     };
+>     while (leg < legs.length && frames < MOST_FRAMES && Date.now() < LOOP_BY) {
+239a284,285
+>       perFrame.push(s.tick - was); ticksAfter.push(s.tick);
+>       if (perFrame.length === 100) tellFrames('100 frames fitted');
+246a293,294
+>     if (perFrame.length < 100) tellFrames(`only ${perFrame.length} frames fitted`);
+>     tell(`the loop of case 1 ended ${((Date.now() - STARTED) / 1000).toFixed(1)} s after the file began: ${leg >= legs.length ? 'every point reached' : frames >= MOST_FRAMES ? 'the file\'s own most frames reached' : 'STOPPED BY THE SCRATCH\'S BOUND of the 8 minutes'}; all ${perFrame.length} frames: sum ${perFrame.reduce((a, b) => a + b, 0)} ticks, least ${perFrame.length ? Math.min(...perFrame) : 'none'}, most ${perFrame.length ? Math.max(...perFrame) : 'none'} a frame`);
+247a296
+>     tell(`the case's own words: ${how}`);
+265c314
+<   it('a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back', async () => {
+---
+>   it.skip('a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back', async () => {

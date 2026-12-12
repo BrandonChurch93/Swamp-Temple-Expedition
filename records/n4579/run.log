@@ -1,0 +1,32 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/n4579-scratch[39m
+
+[90mstdout[2m | live-page-case1.scratch.test.mjs
+[22m[39mscratch of case 1, started; the built site served as it stands: /home/user/workspace/Swamp-Temple-Expedition/out/work/test-creatures-live/dist
+
+[90mstdout[2m | live-page-case1.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back
+[22m[39maddress asked 1.5 s after the file began: ?mode=live&tier=rough&scene=world&device=desktop&preset=setback.boardwalk.end&catchup=12
+
+[90mstdout[2m | live-page-case1.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back
+[22m[39mworld ready 19.4 s after the address was asked; after the page's first frame: the line stands YES, tick 0
+
+[90mstdout[2m | live-page-case1.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back
+[22m[39mTHE LINE WENT: at frame 168 handed out since the world was ready, 60.2 s after the address was asked (40.8 s after ready); cover gone: YES; tick then 0
+
+[90mstdout[2m | live-page-case1.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back
+[22m[39mTICKS OF THE FIRST 100 FRAMES after the wait (100 frames fitted): sum 1188, least 0, most 12 a frame; 66.9 s after the file began
+  the tick after each: 0 12 24 36 48 60 72 84 96 108 120 132 144 156 168 180 192 204 216 228 240 252 264 276 288 300 312 324 336 348 360 372 384 396 408 420 432 444 456 468 480 492 504 516 528 540 552 564 576 588 600 612 624 636 648 660 672 684 696 708 720 732 744 756 768 780 792 804 816 828 840 852 864 876 888 900 912 924 936 948 960 972 984 996 1008 1020 1032 1044 1056 1068 1080 1092 1104 1116 1128 1140 1152 1164 1176 1188
+  the ticks of each: 0 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12
+
+[90mstdout[2m | live-page-case1.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back
+[22m[39mthe loop of case 1 ended 69.9 s after the file began: every point reached; all 147 frames: sum 1752 ticks, least 0, most 12 a frame
+the case's own words: after 147 frames and 1752 ticks he stands in causeway.flight at 0.10, 20.17, 6 of 6 points reached, through boardwalk.end > crossing.climb > crossing.water > crossing.shallows > causeway.flight
+
+ [32m✓[39m live-page-case1.scratch.test.mjs [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 100165[2mms[22m[39m
+     [33m[2m✓[22m[39m a walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back [33m 68915[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (2)[39m
+[2m   Start at [22m 16:41:43
+[2m   Duration [22m 105.45s[2m (transform 1.32s, setup 0ms, import 3.94s, tests 100.17s, environment 0ms)[22m
+

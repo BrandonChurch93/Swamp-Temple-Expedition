@@ -1,0 +1,7 @@
+// n4579: the scratch's own config. Nothing of the clone's is changed; the tests' reporter that removes test builds is not named here.
+import { defineConfig } from 'vitest/config';
+export default defineConfig({
+  root: '/home/user/workspace/n4579-scratch',
+  cacheDir: '/home/user/workspace/n4579-scratch/.vite-cache',
+  test: { include: ['*.test.mjs'], environment: 'node', testTimeout: 120000, passWithNoTests: false },
+});

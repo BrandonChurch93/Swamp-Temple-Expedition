@@ -1,0 +1,32 @@
+// n4579: a trial of the scratch's harness only: the imports of the file resolve from here. No page, no server, no browser is started.
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { launchBrowser, openPage } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/browser.mjs';
+import { readConfig, rootPath } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/config.mjs';
+import { serveDist } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/serve.mjs';
+import { CATCH_UP_WORD } from '/home/user/workspace/Swamp-Temple-Expedition/src/capture/catch-up.ts';
+import { ALLIGATOR_PARTS } from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/alligator/draw.ts';
+import { ALLIGATOR, alligatorNumbers } from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/alligator/rig.ts';
+import spiderRecord from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/spider/body.json';
+import { SPIDER_PART, lighterFiles, modelFile } from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/spider/draw.ts';
+import { SPIDER, spiderNumbers } from '/home/user/workspace/Swamp-Temple-Expedition/src/creatures/spider/rig.ts';
+import { makeWorld, setBackPresets } from '/home/user/workspace/Swamp-Temple-Expedition/src/walk/state.ts';
+import { gatherSystems } from '/home/user/workspace/Swamp-Temple-Expedition/src/walk/systems.ts';
+import { allStates } from '/home/user/workspace/Swamp-Temple-Expedition/src/walk/table.ts';
+import { sources } from '/home/user/workspace/Swamp-Temple-Expedition/tests/creatures/hall.ts';
+describe('the harness of the scratch', () => {
+  it('reads the imports of the file from outside the clone', () => {
+    const world = makeWorld(sources, gatherSystems());
+    const n = alligatorNumbers(world);
+    expect(typeof launchBrowser).toBe('function');
+    expect(typeof openPage).toBe('function');
+    expect(typeof serveDist).toBe('function');
+    expect(readConfig().clock.tickHz).toBeGreaterThan(0);
+    expect(setBackPresets(world).find((x) => x.row.to === n.states.pass)?.name).toBeDefined();
+    expect(allStates(world.table).length).toBeGreaterThan(0);
+    expect(rootPath()).toBe('/home/user/workspace/Swamp-Temple-Expedition');
+    console.log('harness: ok; pass state', n.states.pass, '; tickHz', readConfig().clock.tickHz, '; maxCatchUpTicks', readConfig().clock.maxCatchUpTicks, '; CATCH_UP_WORD', CATCH_UP_WORD, [ALLIGATOR, SPIDER, SPIDER_PART, typeof lighterFiles, typeof modelFile, typeof spiderNumbers, ALLIGATOR_PARTS.length, typeof spiderRecord, typeof afterAll, typeof afterEach, typeof beforeAll, typeof execFileSync, typeof readFileSync, typeof resolve, typeof appendFileSync, typeof existsSync].join(' '));
+  });
+});

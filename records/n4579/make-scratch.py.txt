@@ -1,0 +1,119 @@
+# n4579: makes the scratch copy of tests/creatures/live-page.test.mjs outside the clone. Reads the tracked file; writes only beside itself.
+C="/home/user/workspace/Swamp-Temple-Expedition"
+S="/home/user/workspace/n4579-scratch"
+s=open(C+"/tests/creatures/live-page.test.mjs").read()
+def rep(old,new,n=1):
+    global s
+    assert s.count(old)==n,(old,s.count(old))
+    s=s.replace(old,new)
+def rep_first(old,new,of):
+    # the first of `of` places only: case 1's; case 2's stands as it is
+    global s
+    assert s.count(old)==of,(old,s.count(old))
+    s=s.replace(old,new,1)
+# A. imports
+k=s.count("from '../../"); assert k==12,k
+s=s.replace("from '../../","from '"+C+"/")
+rep("from './hall.ts'","from '"+C+"/tests/creatures/hall.ts'")
+rep("import { readFileSync } from 'node:fs';","import { appendFileSync, existsSync, readFileSync } from 'node:fs';")
+# header + scratch helpers
+rep("const config = readConfig();","""// ---- SCRATCH (n4579): what this copy adds. Nothing of the page, the hold or the tracked file is changed.
+const SCRATCH = '"""+S+"""';
+const STARTED = Date.now();
+/** The bounds of the 8 minutes: the wait for the line gives up 300 s after the file began, the case's loop 420 s after; `timeout 480` ends the run whatever stands. */
+const LINE_BY = STARTED + 300000;
+const LOOP_BY = STARTED + 420000;
+const tell = (line) => { appendFileSync(`${SCRATCH}/result.txt`, `${line}\\n`); console.log(line); };
+const keepRaw = (line) => appendFileSync(`${SCRATCH}/console-raw.txt`, `${((Date.now() - STARTED) / 1000).toFixed(1)} s  ${line}\\n`);
+// ---- end of the scratch's own head.
+
+const config = readConfig();""")
+# B. no build: the standing built site is served
+rep("  execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '-l', 'error', '--bypass-lock'], { cwd: rootPath(), stdio: 'pipe' });",
+"  // SCRATCH: no build. The built site of 1b9ffa497 that stands at out/work/test-creatures-live/dist is served as it stands.\n  if (!existsSync(resolve(dir, 'index.html'))) throw new Error(`no built site stands at ${dir}`);\n  void execFileSync;\n  tell(`scratch of case 1, started; the built site served as it stands: ${dir}`);")
+# D. raw console
+rep("  page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));",
+"  page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));\n  // SCRATCH: console and errors kept raw.\n  page.on('console', (m) => keepRaw(`console.${m.type()}: ${m.text()}`));\n  page.on('pageerror', (e) => keepRaw(`pageerror: ${e.stack || e.message}`));\n  page.on('requestfailed', (r) => keepRaw(`requestfailed: ${r.url()} ${r.failure()?.errorText ?? ''}`));\n  page.on('crash', () => keepRaw('the page crashed'));")
+rep("  await page.goto(`${server.url}?${query.toString()}`, { waitUntil: 'load' });",
+"  const asked = Date.now();\n  tell(`address asked ${((asked - STARTED) / 1000).toFixed(1)} s after the file began: ?${query.toString()}`);\n  await page.goto(`${server.url}?${query.toString()}`, { waitUntil: 'load' });")
+# E. wait for the line
+rep("""  await page.evaluate(() => window.frame(0));
+  return { page, said };""","""  await page.evaluate(() => window.frame(0));
+  // SCRATCH: wait for the loading line to go before the case counts. Frames are handed out 0 ms after the one before, so no time
+  // of the walk passes in them; between two the scratch waits 200 ms of the wall, for the drawing side to come through.
+  const readyAt = Date.now();
+  const lineOf = () => page.evaluate(() => { const l = document.getElementById('loading'); const st = document.getElementById('stage'); return { stands: Boolean(l) && !l.hidden, covered: Boolean(st) && st.classList.contains('covered'), tick: window.showcase.state().tick }; });
+  let handed = 1;
+  let line = await lineOf();
+  tell(`world ready ${((readyAt - asked) / 1000).toFixed(1)} s after the address was asked; after the page's first frame: the line stands ${line.stands ? 'YES' : 'NO'}, tick ${line.tick}`);
+  while (line.stands && Date.now() < LINE_BY) {
+    await new Promise((r) => setTimeout(r, 200));
+    const ran = await page.evaluate(() => (window.framesWaiting() > 0 ? window.frame(0) : -1));
+    if (ran > 0) handed += 1;
+    line = await lineOf();
+  }
+  if (line.stands) tell(`THE LINE DID NOT GO: it stands after ${handed} frames handed out since the world was ready, ${((Date.now() - asked) / 1000).toFixed(1)} s after the address was asked (${((Date.now() - readyAt) / 1000).toFixed(1)} s after ready); the scratch's bound for the wait was reached; tick ${line.tick}`);
+  else tell(`THE LINE WENT: at frame ${handed} handed out since the world was ready, ${((Date.now() - asked) / 1000).toFixed(1)} s after the address was asked (${((Date.now() - readyAt) / 1000).toFixed(1)} s after ready); cover gone: ${line.covered ? 'NO' : 'YES'}; tick then ${line.tick}`);
+  return { page, said };""")
+# F. the loop of case 1
+rep("""    let leg = 0, frames = 0, mostAnimals = s.animals, mostTicks = 0;
+    while (leg < legs.length && frames < MOST_FRAMES) {""","""    let leg = 0, frames = 0, mostAnimals = s.animals, mostTicks = 0;
+    // SCRATCH: the tick after each frame, and the bound of the 8 minutes.
+    const perFrame = [];
+    const ticksAfter = [];
+    const tellFrames = (why) => {
+      const first = perFrame.slice(0, 100);
+      tell(`TICKS OF THE FIRST ${first.length} FRAMES after the wait (${why}): sum ${first.reduce((a, b) => a + b, 0)}, least ${first.length ? Math.min(...first) : 'none'}, most ${first.length ? Math.max(...first) : 'none'} a frame; ${((Date.now() - STARTED) / 1000).toFixed(1)} s after the file began`);
+      tell(`  the tick after each: ${ticksAfter.slice(0, 100).join(' ')}`);
+      tell(`  the ticks of each: ${first.join(' ')}`);
+    };
+    while (leg < legs.length && frames < MOST_FRAMES && Date.now() < LOOP_BY) {""")
+rep("""      mostTicks = Math.max(mostTicks, s.tick - was);
+      mostAnimals = Math.max(mostAnimals, s.animals);
+      if (states.at(-1) !== s.at) states.push(s.at);
+      // Held where its eyes are up beside him.""","""      mostTicks = Math.max(mostTicks, s.tick - was);
+      perFrame.push(s.tick - was); ticksAfter.push(s.tick);
+      if (perFrame.length === 100) tellFrames('100 frames fitted');
+      mostAnimals = Math.max(mostAnimals, s.animals);
+      if (states.at(-1) !== s.at) states.push(s.at);
+      // Held where its eyes are up beside him.""")
+rep_first("""    const how = `after ${frames} frames and ${s.tick - from} ticks he stands in""","""    if (perFrame.length < 100) tellFrames(`only ${perFrame.length} frames fitted`);
+    tell(`the loop of case 1 ended ${((Date.now() - STARTED) / 1000).toFixed(1)} s after the file began: ${leg >= legs.length ? 'every point reached' : frames >= MOST_FRAMES ? 'the file\\'s own most frames reached' : 'STOPPED BY THE SCRATCH\\'S BOUND of the 8 minutes'}; all ${perFrame.length} frames: sum ${perFrame.reduce((a, b) => a + b, 0)} ticks, least ${perFrame.length ? Math.min(...perFrame) : 'none'}, most ${perFrame.length ? Math.max(...perFrame) : 'none'} a frame`);
+    const how = `after ${frames} frames and ${s.tick - from} ticks he stands in""",2)
+rep("""    expect(said, 'the page said no error').toEqual([]);
+    expect(s.fault, how).toBeNull();
+    // The page's own frame ran the ticks""","""    tell(`the case's own words: ${how}`);
+    expect(said, 'the page said no error').toEqual([]);
+    expect(s.fault, how).toBeNull();
+    // The page's own frame ran the ticks""")
+# C. case 2 not run in the scratch
+rep("  it('a walker by the keys and the mouse alone fells the spider","  it.skip('a walker by the keys and the mouse alone fells the spider")
+open(S+"/live-page-case1.scratch.test.mjs","w").write(s)
+open(S+"/vitest.config.mjs","w").write("""// n4579: the scratch's own config. Nothing of the clone's is changed; the tests' reporter that removes test builds is not named here.
+import { defineConfig } from 'vitest/config';
+export default defineConfig({
+  root: '"""+S+"""',
+  cacheDir: '"""+S+"""/.vite-cache',
+  test: { include: ['*.test.mjs'], environment: 'node', testTimeout: 120000, passWithNoTests: false },
+});
+""")
+# the trial of the harness: the same imports, no page, no server, no browser started
+head=s.split("// ---- SCRATCH (n4579)")[0]
+imports="\n".join(l for l in head.split("\n") if l.startswith("import "))
+open(S+"/harness-trial.test.mjs","w").write("// n4579: a trial of the scratch's harness only: the imports of the file resolve from here. No page, no server, no browser is started.\n"+imports+"""
+describe('the harness of the scratch', () => {
+  it('reads the imports of the file from outside the clone', () => {
+    const world = makeWorld(sources, gatherSystems());
+    const n = alligatorNumbers(world);
+    expect(typeof launchBrowser).toBe('function');
+    expect(typeof openPage).toBe('function');
+    expect(typeof serveDist).toBe('function');
+    expect(readConfig().clock.tickHz).toBeGreaterThan(0);
+    expect(setBackPresets(world).find((x) => x.row.to === n.states.pass)?.name).toBeDefined();
+    expect(allStates(world.table).length).toBeGreaterThan(0);
+    expect(rootPath()).toBe('"""+C+"""');
+    console.log('harness: ok; pass state', n.states.pass, '; tickHz', readConfig().clock.tickHz, '; maxCatchUpTicks', readConfig().clock.maxCatchUpTicks, '; CATCH_UP_WORD', CATCH_UP_WORD, [ALLIGATOR, SPIDER, SPIDER_PART, typeof lighterFiles, typeof modelFile, typeof spiderNumbers, ALLIGATOR_PARTS.length, typeof spiderRecord, typeof afterAll, typeof afterEach, typeof beforeAll, typeof execFileSync, typeof readFileSync, typeof resolve, typeof appendFileSync, typeof existsSync].join(' '));
+  });
+});
+""")
+print("written")

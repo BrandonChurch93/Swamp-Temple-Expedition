@@ -1,0 +1,2 @@
+1.7 s  console.warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+2.2 s  console.warning: showcase: catchup="12" lifts the most ticks of one drawn frame from 4 to 12 for this load. It is for proofs only: people get 4.
