@@ -1,0 +1,45 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 23:50:37 MST 2026
+HEAD: 8cc8c51d1aa01d8c2d0ac5ddf2823df98a214090 (0 lines of git status; branch agent/look-flooded-walls)
+FREE-MB-BEFORE: 1631 memory available 6020
+COMMAND: npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 422918268 bytes before, 247126012 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-J0KBWepi.js                       23.93 kB │ gzip:   9.58 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DgjVyMkp.js                   61.78 kB │ gzip:  22.51 kB
+dist/assets/walked-B2VQncb3.js                     233.59 kB │ gzip:  74.83 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-CyN4h8px.js  1,484.06 kB │ gzip: 220.98 kB
+dist/assets/world-k0H88YYR.js                    1,494.07 kB │ gzip: 395.20 kB
+
+✓ built in 48.35s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 47.6s of the 48.3s build (98%).
+
+  total  %build  calls    avg    max  callback
+  24.0s     50%      1  24.0s  24.0s  plugin vite:prepare-out-dir · renderStart
+  10.8s     22%      1  10.8s  10.8s  plugin showcase-packed-models · writeBundle
+   6.4s     13%      1   6.4s   6.4s  plugin vite:css-post · transform
+   6.2s     13%    209   30ms   6.2s  plugin showcase-facts · load
+   5.9s     12%    208   29ms   5.9s  plugin showcase-world · load
+
+Some callbacks overlapped, so the rows add up to more than 47.6s.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+SECONDS: 49
+FREE-MB-LEAST: 1465
+FREE-MB-AFTER: 1626
+RC: 0

@@ -1,0 +1,24 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 23:57:26 MST 2026
+HEAD: 6688d57fbf796202af61cd07f9d6eba3d3d99c84 (branch agent/look-flooded-walls; 0 lines of git status)
+FREE-MB-BEFORE: 1620
+COMMAND: npm test -- tests/world/index.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/index.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/index.test.ts [2m([22m[2m37 tests[22m[2m)[22m[33m 5351[2mms[22m[39m
+     [33m[2m✓[22m[39m reads of the config the keys its list names and no other, and says which key a cut lacks [33m 2405[2mms[22m[39m
+     [33m[2m✓[22m[39m burns the carried light by a room's own number where the look file has a row for that room, and by the one number of the inside in every room that has none, as before the key stood [33m 353[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m37 passed[39m[22m[90m (37)[39m
+[2m   Start at [22m 06:57:27
+[2m   Duration [22m 6.70s[2m (transform 669ms, setup 0ms, import 1.01s, tests 5.35s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 8
+FREE-MB-AFTER: 1620

@@ -1,0 +1,26 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 23:58:45 MST 2026
+HEAD: 6688d57fbf796202af61cd07f9d6eba3d3d99c84 (branch agent/look-flooded-walls; 0 lines of git status)
+FREE-MB-BEFORE: 1620
+COMMAND: npm test -- tests/world/pool.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/pool.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/pool.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 2600[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn twice for an eye over the water: first the room turned over at the water's line into the mirror, cut a little under that line, then the room with the look's sheets where the drawer's sheet lay; afterwards the group stands as it stood [33m 386[2mms[22m[39m
+     [33m[2m✓[22m[39m stands as it stood also where the draw breaks [33m 797[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays [33m 392[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room [33m 388[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 06:58:48
+[2m   Duration [22m 4.02s[2m (transform 789ms, setup 0ms, import 1.12s, tests 2.60s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 6
+FREE-MB-AFTER: 1620

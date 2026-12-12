@@ -1,0 +1,20 @@
+22:56:16 before START head 27ce076aac256070383bd6f2df939072be15b339 free-MB 1680
+22:56:24 before build SECONDS: 8 FREE-MB-LEAST: 1534 
+23:16:52 de: stopped by me before any still or build of it began (the helper's note n4341, point 2)
+23:26:15 before still SECONDS: 1791 RC: 0  39c7975c78b2b976ebefd18adeb204fd49ab89cb037952095a811159bdd7481e free-MB 1672
+23:27:25 try2-preview BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1671 shm-MB 2965; head 27ce076aa with 2 lines of git status
+23:28:18 try2-preview build SECONDS: 53 FREE-MB-LEAST: 1511 
+23:28:18 try2-preview BEFORE STILL at preview (counted: under 10 MB) work-MB 1671 shm-MB 2965
+23:35:06 try2-preview still at preview SECONDS 408 RC 0 9f0bdf0ef5c1da6f23ee01e7f37510b9c46807da0d45e297adef1f5d0ae3159b work-MB 1667 shm-MB 2965
+23:35:37 try3-preview BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1666 shm-MB 2965; head 27ce076aa with 2 lines of git status
+23:36:26 try3-preview build SECONDS: 48 FREE-MB-LEAST: 1504 
+23:36:26 try3-preview BEFORE STILL at preview (counted: under 10 MB) work-MB 1666 shm-MB 2965
+23:43:09 try3-preview still at preview SECONDS 402 RC 0 0d04ae5ac87307ae93801c5702f12772e1149814cf5dd6aff3bddec0a7a61c91 work-MB 1662 shm-MB 2965
+23:44:56 after BEFORE BUILD AND FILM STILL (counted: the build dips about 165 MB, net 0; the still about 5 MB) work-MB 1644 shm-MB 2965
+23:44:56 after START head 7dbeda801dfa6d666287b3b5f48c6554c9c50bce free-MB 1644
+23:45:50 after build SECONDS: 53 FREE-MB-LEAST: 1479 
+23:50:07 after: the film still stopped by me while it drew (no picture written): a standing test (tests/world/surfaces.test.ts, wearDark01 at most 0.7) failed on the row's 0.75; the number is mended and the still drawn anew
+23:50:37 after BEFORE BUILD AND FILM STILL (counted: the build dips about 165 MB, net 0; the still about 5 MB) work-MB 1631 shm-MB 2965
+23:50:37 after START head 8cc8c51d1aa01d8c2d0ac5ddf2823df98a214090 free-MB 1631
+23:51:26 after build SECONDS: 49 FREE-MB-LEAST: 1465 
+00:22:45 after still SECONDS: 1879 RC: 0  2c11d37911d71b226e73f814047812d013107df533d0421b773c31bd74f93cfa free-MB 1618
