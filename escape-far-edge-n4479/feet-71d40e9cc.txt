@@ -1,0 +1,19 @@
+the water at 0.197 m (tick 900); the flood runs to (x, z) [0, 1]; a foot adds 0.60 to the cover 0.40 of the foam; it reaches 0.15 m past the foot and 2.5 times as far down the run
+  left, fall first: 2.95 m/s for 0.720 s: comes down at x -0.58, z -18.30: 3.12 m before the eye, row 539, col 531
+  left, fall 2: 2.60 m/s for 0.720 s: comes down at x -0.83, z -18.30: 3.12 m before the eye, row 539, col 480
+  left, fall 3: 2.25 m/s for 0.720 s: comes down at x -1.08, z -18.30: 3.13 m before the eye, row 539, col 429
+  left, the foot the sheet takes (the spray's box of birth): x -0.58, z -18.30, half 0.752 m; its foam from z -19.20 (row 535) to z -16.04 (row 577), x -1.48..0.32
+  right, fall first: 2.95 m/s for 0.720 s: comes down at x 0.58, z -18.06: 2.84 m before the eye, row 540, col 778
+  right, fall 2: 2.60 m/s for 0.720 s: comes down at x 0.83, z -18.06: 2.83 m before the eye, row 540, col 835
+  right, fall 3: 2.25 m/s for 0.720 s: comes down at x 1.08, z -18.06: 2.82 m before the eye, row 540, col 893
+  right, the foot the sheet takes (the spray's box of birth): x 0.58, z -18.06, half 0.506 m; its foam from z -18.71 (row 537) to z -16.42 (row 563), x -0.08..1.23
+the spray: 425 a second a side, 0.6 s of life, thrown up at 3.6 m/s (0.66 m high at most), specks of 0.012 m, born over 0.40 m across
+  the sheet at x 0, z -20.5: row 532.0
+  the sheet at x 0, z -20.8: row 531.5
+  the sheet at x 0, z -21.0: row 531.2
+  the sheet at x 0, z -22.4: row 529.5
+  the sheet at x 0, z -23.5: row 528.5
+  the sheet at x 0, z -24.0: row 528.1
+  the sheet at x 0, z -28.0: row 526.3
+  the far door's jamb at x -1.2, z -28: col 600
+  the far door's jamb at x 1.2, z -28: col 723

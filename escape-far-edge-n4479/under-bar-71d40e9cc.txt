@@ -1,0 +1,28 @@
+the file: z -20.15..-16.31; triangles that reach past z -20.0: 153, their heights y 0.00..0.33, x -2.49..2.02
+left end, cols 60..330
+  rows 495..504: the file covers  46% (its parts under 0.7 m:  46%); colour where its low parts lie [150 124  88], where the file is not [36 27 15]
+  rows 505..513: the file covers  46% (its parts under 0.7 m:  46%); colour where its low parts lie [151 125  89], where the file is not [37 28 18]
+  rows 514..521: the file covers  57% (its parts under 0.7 m:  57%); colour where its low parts lie [143 118  85], where the file is not [32 27 19]
+  rows 522..528: the file covers  66% (its parts under 0.7 m:  66%); colour where its low parts lie [133 109  77], where the file is not [27 24 18]
+  rows 529..531: the file covers  83% (its parts under 0.7 m:  83%); colour where its low parts lie [119  96  66], where the file is not [27 24 20]
+  rows 532..535: the file covers  88% (its parts under 0.7 m:  88%); colour where its low parts lie [109  85  55], where the file is not [25 22 18]
+  rows 536..545: the file covers 100% (its parts under 0.7 m: 100%); colour where its low parts lie [112  84  53], where the file is not [46 37 26]
+  rows 546..560: the file covers 100% (its parts under 0.7 m: 100%); colour where its low parts lie [113  91  61], where the file is not -
+centre, cols 585..732
+  rows 495..504: the file covers   2% (its parts under 0.7 m:   2%); colour where its low parts lie [151 140 121], where the file is not [145 138 125]
+  rows 505..513: the file covers   2% (its parts under 0.7 m:   2%); colour where its low parts lie [154 145 129], where the file is not [148 141 127]
+  rows 514..521: the file covers   3% (its parts under 0.7 m:   3%); colour where its low parts lie [147 139 123], where the file is not [148 142 128]
+  rows 522..528: the file covers   4% (its parts under 0.7 m:   4%); colour where its low parts lie [152 142 125], where the file is not [163 156 141]
+  rows 529..531: the file covers   2% (its parts under 0.7 m:   2%); colour where its low parts lie [191 184 173], where the file is not [207 202 195]
+  rows 532..535: the file covers   2% (its parts under 0.7 m:   2%); colour where its low parts lie [121 107  84], where the file is not [108  96  74]
+  rows 536..545: the file covers   3% (its parts under 0.7 m:   3%); colour where its low parts lie [120 105  78], where the file is not [132 116  88]
+  rows 546..560: the file covers   2% (its parts under 0.7 m:   2%); colour where its low parts lie [131 111  79], where the file is not [131 110  78]
+right end, cols 1000..1250
+  rows 495..504: the file covers  47% (its parts under 0.7 m:  47%); colour where its low parts lie [141 116  82], where the file is not [31 25 15]
+  rows 505..513: the file covers  55% (its parts under 0.7 m:  55%); colour where its low parts lie [136 112  80], where the file is not [32 26 17]
+  rows 514..521: the file covers 100% (its parts under 0.7 m: 100%); colour where its low parts lie [137 111  77], where the file is not [25 24 20]
+  rows 522..528: the file covers 100% (its parts under 0.7 m: 100%); colour where its low parts lie [134 108  74], where the file is not -
+  rows 529..531: the file covers 100% (its parts under 0.7 m: 100%); colour where its low parts lie [134 107  73], where the file is not -
+  rows 532..535: the file covers 100% (its parts under 0.7 m: 100%); colour where its low parts lie [133 105  71], where the file is not -
+  rows 536..545: the file covers 100% (its parts under 0.7 m: 100%); colour where its low parts lie [130 101  67], where the file is not -
+  rows 546..560: the file covers 100% (its parts under 0.7 m: 100%); colour where its low parts lie [154 124  86], where the file is not -

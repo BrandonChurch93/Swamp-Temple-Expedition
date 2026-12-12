@@ -1,0 +1,20 @@
+the sheet at 0.197 m under an eye at 0.275 m: the row of its place by its distance along z (x 0):
+  z -16 (0.5 m): row 628.6, z -16 (1.0 m): row 575.2, z -17 (2.0 m): row 548.7, z -18 (3.0 m): row 539.8, z -19 (4.0 m): row 535.4, z -20 (5.0 m): row 532.8, z -22 (7.0 m): row 529.7, z -25 (10.0 m): row 527.5, z -35 (20.0 m): row 524.8, z -65 (50.0 m): row 523.2
+lighter than 215 in rows 500..545: 344 px
+  cols 430..849: 194 px, rows 516..545, cols 658..849
+  cols 850..1279: 150 px, rows 501..545, cols 850..943
+  col  100: largest step of light between rows 514 and 515 (16 to 124); rows 524..540 mean colour [67 56 40]
+  col  250: largest step of light between rows 527 and 528 (101 to 90); rows 524..540 mean colour [116  88  57]
+  col  400: largest step of light between rows 511 and 512 (142 to 75); rows 524..540 mean colour [135 109  76]
+  col  500: largest step of light between rows 518 and 519 (167 to 91); rows 524..540 mean colour [112  91  61]
+  col  560: largest step of light between rows 528 and 529 (140 to 110); rows 524..540 mean colour [116 100  74]
+  col  640: largest step of light between rows 531 and 532 (205 to 122); rows 524..540 mean colour [160 150 129]
+  col  700: largest step of light between rows 531 and 532 (200 to 111); rows 524..540 mean colour [146 134 115]
+  col  800: largest step of light between rows 542 and 543 (143 to 239); rows 524..540 mean colour [172 149 114]
+  col  950: largest step of light between rows 529 and 530 (139 to 124); rows 524..540 mean colour [164 140 105]
+  col 1100: largest step of light between rows 535 and 536 (103 to 86); rows 524..540 mean colour [122  95  63]
+  col 1250: largest step of light between rows 513 and 514 (32 to 94); rows 524..540 mean colour [124  98  66]
+  band rows 532..539, cols 40..399: mean [105  81  53], spread (standard deviation of light) 22.0
+  band rows 532..539, cols 440..839: mean [134 115  85], spread (standard deviation of light) 24.0
+area 9 keys: ['id', 'name', 'bounds', 'note', 'solids', 'openings', 'path', 'boat_from_index', 'water', 'boat', 'changes', 'light', 'fires', 'cameras', 'unit', 'floor_y', 'floor_note', 'water_level_y', 'water_note', 'doors', 'obstacles']
+  bounds {"min": [-18, -2.5, -52.2], "max": [24, 22, 72]}

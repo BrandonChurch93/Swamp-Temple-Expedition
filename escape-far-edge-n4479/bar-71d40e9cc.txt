@@ -1,0 +1,26 @@
+not read (a node is moved: length-05:cut-vine-wood): causeway-thick-vines-that-close-the-way.cut.glb
+not read (a node is moved: fall-02:cut-vine-wood): vine-curtain-across-the-boardwalk.cut.glb
+root-mass-down-the-left-wall-at-the-far-end.glb | hanging-root-curtain | 7 triangles (7 of any height) | from the eye 10.96..11.12 m | y 0.05..0.16 | z -26.57..-26.39
+roots-from-the-vault-to-the-floor-before-the-webs-le | hanging-root-curtain | 6 triangles (6 of any height) | from the eye 11.04..11.15 m | y 0.01..0.23 | z -26.56..-26.50
+webs-across-the-far-end.glb | spider-web | 154 triangles (154 of any height) | from the eye 11.47..11.73 m | y 0.05..0.22 | z -27.16..-27.02
+far-wall-right-of-the-way-on.glb | wet-wall-block-stone | 8 triangles (14 of any height) | from the eye 12.41..13.04 m | y 0.05..0.30 | z -28.59..-28.00
+far-wall-left-of-the-way-on.glb | wet-wall-block-stone | 8 triangles (14 of any height) | from the eye 12.51..13.14 m | y 0.05..0.37 | z -28.58..-28.00
+broken-left-jamb-way-on-behind-the-webs.glb | wet-wall-block-stone | 28 triangles (28 of any height) | from the eye 12.53..13.16 m | y 0.03..0.34 | z -28.66..-27.96
+stair-side-wall-right.glb | wet-wall-block-stone | 80 triangles (87 of any height) | from the eye 12.96..16.18 m | y -0.05..0.36 | z -31.88..-28.62
+stair-side-wall-left.glb | wet-wall-block-stone | 127 triangles (135 of any height) | from the eye 13.10..16.27 m | y -0.16..0.39 | z -31.87..-28.62
+entry-wall-right-of-the-stair-mouth.glb | wet-wall-block-stone | 11 triangles (17 of any height) | from the eye 15.67..16.24 m | y 0.01..0.43 | z -31.87..-31.34
+entry-wall-left-of-the-stair-mouth.glb | wet-wall-block-stone | 22 triangles (28 of any height) | from the eye 15.69..16.33 m | y -0.12..0.22 | z -31.90..-31.32
+left-wall-near-part.glb | wet-wall-block-stone | 593 triangles (597 of any height) | from the eye 17.35..20.39 m | y -0.06..0.12 | z -36.10..-33.00
+left-wall-near-part.glb | pale-root-bark-of-the-temple | 279 triangles (279 of any height) | from the eye 18.27..20.06 m | y -0.08..0.17 | z -35.75..-33.92
+right-wall.glb | pale-root-bark-of-the-temple | 82 triangles (82 of any height) | from the eye 18.51..22.07 m | y -0.09..0.17 | z -38.02..-34.32
+right-wall.glb | wet-wall-block-stone | 578 triangles (582 of any height) | from the eye 19.11..22.93 m | y -0.07..0.11 | z -38.90..-34.93
+carved-head-on-the-right-wall-near-no-ring.glb | causeway-head-stone-pitted-w | 9100 triangles (9100 of any height) | from the eye 19.85..20.30 m | y -0.02..0.10 | z -36.17..-35.71
+side-passage-wall-south.glb | wet-wall-block-stone | 6 triangles (6 of any height) | from the eye 21.45..21.94 m | y -0.04..0.05 | z -37.70..-37.21
+left-wall-beyond-the-doorway.glb | wet-wall-block-stone | 500 triangles (508 of any height) | from the eye 21.51..23.11 m | y -0.06..0.09 | z -38.89..-37.30
+left-wall-beyond-the-doorway.glb | pale-root-bark-of-the-temple | 10 triangles (10 of any height) | from the eye 21.56..21.58 m | y 0.03..0.11 | z -37.35..-37.31
+carved-head-on-the-back-wall-right-ring.glb | causeway-head-stone-pitted-w | 7463 triangles (7463 of any height) | from the eye 22.75..22.97 m | y -0.04..0.04 | z -38.90..-38.70
+carved-head-on-the-back-wall-middle-no-ring.glb | causeway-head-stone-pitted-w | 7600 triangles (7600 of any height) | from the eye 22.80..23.01 m | y -0.04..0.04 | z -38.90..-38.70
+carved-head-on-the-back-wall-left-ring.glb | pale-root-bark-of-the-temple | 730 triangles (730 of any height) | from the eye 22.82..23.00 m | y -0.05..0.06 | z -38.84..-38.67
+carved-head-on-the-back-wall-left-ring.glb | causeway-head-stone-pitted-w | 8129 triangles (8129 of any height) | from the eye 22.84..23.05 m | y -0.04..0.05 | z -38.90..-38.70
+back-wall-right-of-the-far-door.glb | wet-wall-block-stone | 32 triangles (40 of any height) | from the eye 22.89..23.61 m | y -0.17..0.27 | z -39.49..-38.90
+back-wall-left-of-the-far-door.glb | wet-wall-block-stone | 87 triangles (95 of any height) | from the eye 22.98..23.65 m | y -0.33..0.05 | z -39.49..-38.90

@@ -1,0 +1,29 @@
+eye 0.275 m; flat things at the height of the eye meet the row 522.2
+left, y 0.00..0.10:  11377 points, |x| 0.45..2.48 (the wall at 2.70), z -20.11..-16.38
+left, y 0.10..0.20:   7818 points, |x| 0.45..2.46 (the wall at 2.70), z -20.09..-16.42
+left, y 0.20..0.30:   7523 points, |x| 0.45..2.49 (the wall at 2.70), z -20.12..-16.67
+left, y 0.30..0.45:   4704 points, |x| 0.45..2.48 (the wall at 2.70), z -20.12..-16.74
+left, y 0.45..0.70:   3973 points, |x| 0.45..2.48 (the wall at 2.70), z -19.99..-16.63
+left, y 0.70..1.20:   3207 points, |x| 0.45..2.43 (the wall at 2.70), z -19.91..-16.84
+left, y 1.20..3.00:  18150 points, |x| 0.72..2.70 (the wall at 2.70), z -19.47..-17.13
+right, y 0.00..0.10:  11371 points, |x| 0.45..2.50 (the wall at 2.70), z -20.15..-16.31
+right, y 0.10..0.20:   7604 points, |x| 0.45..2.47 (the wall at 2.70), z -20.01..-16.37
+right, y 0.20..0.30:   8361 points, |x| 0.45..2.46 (the wall at 2.70), z -19.85..-16.56
+right, y 0.30..0.45:   4108 points, |x| 0.45..2.47 (the wall at 2.70), z -19.62..-16.66
+right, y 0.45..0.70:   3750 points, |x| 0.45..2.46 (the wall at 2.70), z -19.39..-16.65
+right, y 0.70..1.20:   3111 points, |x| 0.45..2.43 (the wall at 2.70), z -19.23..-16.54
+right, y 1.20..3.00:  18479 points, |x| 0.70..2.70 (the wall at 2.70), z -18.94..-17.14
+triangles wholly under 0.6 m with a corner over the water: 40147; cast: 101387 px, rows 402..597, cols 0..1279
+  cols 0..429: 33910 px, rows 402..586
+  cols 430..849: 23691 px, rows 412..580
+  cols 850..1279: 43786 px, rows 412..597
+left, 0.0..0.5 m from the wall:    605 points under 1 m, y 0.00..0.79, nine tenths under 0.60
+left, 0.5..1.0 m from the wall:   6577 points under 1 m, y 0.00..1.00, nine tenths under 0.48
+left, 1.0..1.5 m from the wall:  12143 points under 1 m, y 0.00..1.00, nine tenths under 0.57
+left, 1.5..2.0 m from the wall:  11600 points under 1 m, y 0.00..1.00, nine tenths under 0.65
+left, 2.0..2.7 m from the wall:   6548 points under 1 m, y 0.00..1.00, nine tenths under 0.57
+right, 0.0..0.5 m from the wall:    892 points under 1 m, y 0.00..0.78, nine tenths under 0.53
+right, 0.5..1.0 m from the wall:   8071 points under 1 m, y 0.00..1.00, nine tenths under 0.40
+right, 1.0..1.5 m from the wall:  12602 points under 1 m, y 0.00..1.00, nine tenths under 0.61
+right, 1.5..2.0 m from the wall:   9463 points under 1 m, y 0.00..1.00, nine tenths under 0.64
+right, 2.0..2.7 m from the wall:   6169 points under 1 m, y 0.00..0.98, nine tenths under 0.58
