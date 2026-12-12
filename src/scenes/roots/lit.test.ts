@@ -162,6 +162,10 @@ describe('the murals lit: a mark in the hall\'s slot, and one line of words at t
     expect(px).toBeGreaterThan(21);
   });
 
+  // The lead's ruling of Dec 11, 2026, 9:43 PM MT, on ask 48 (the deputy's note n4304): the case below stays as it
+  // is. Since the line is drawn only in the state the murals are lit in (the cases at the end of this file), it
+  // proves a draw no walk of the table today reaches: the hall on its way down while the walker is still in the
+  // state of the lighting. So it proves nothing about the walk.
   it('goes down with the hall, as its things do', () => {
     const { state } = lighting();
     const slot = slotOf<Lit>(state, UNIT);
@@ -193,5 +197,40 @@ describe('the murals lit: a mark in the hall\'s slot, and one line of words at t
     expect(words(drawing.draw(slotOf<Lit>(state, UNIT), state.tick, world)).map((w) => w.id)).toEqual([orderPart.part]);
     // At rest nothing draws the part: the folder's list holds its row as a part of the unit's own (roots.test.ts).
     expect(words(drawing.draw(undefined, 0, world))).toEqual([]);
+  });
+});
+
+// The deputy's note n4271 of Dec 11, 2026, point 1: "a stand-in never shows in another unit's picture". The mark
+// `lit` is kept for the rest of the walk, and the line was drawn wherever the mark was: its start stood in the
+// stills of the spider and of the escape, whose camera stands in this hall, 1 m from the stop at the murals.
+// From here the line is drawn only in the state of the table the act that lights is done in; the mark is as it was.
+describe('the line of the order is drawn only in the state the murals are lit in (note n4271)', () => {
+  it('with the mark, of every state of the table the line is drawn in one: the state the lighting is done in', () => {
+    const { state } = lighting();
+    const lit = slotOf<Lit>(state, UNIT);
+    expect(lit.at).toBe(row.from);
+    expect(words(drawing.draw(lit, state.tick, world)).map((w) => w.id)).toEqual([orderPart.part]);
+    const states = [...new Set(allActs(world.table).flatMap((r) => [r.from, r.to]))];
+    expect(states.length).toBeGreaterThan(1);
+    expect(states.filter((at) => words(drawing.draw({ ...lit, at }, state.tick, world)).length > 0)).toEqual([row.from]);
+  });
+
+  it('the stills of other units whose worlds are made past the lighting (spider.test, escape.test): the mark is there and no line is drawn', () => {
+    const views = (JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { views: Record<string, { unit: string; state: { preset: string } }> }).views;
+    for (const id of ['spider.test', 'escape.test']) {
+      expect(views[id].unit, id).not.toBe(UNIT);
+      const made = makeState(world, seed, views[id].state.preset);
+      const slot = slotOf<Lit>(made, UNIT);
+      expect(slot.lit, id).toBe(true);
+      expect(slot.at, id).not.toBe(row.from);
+      expect(words(drawing.draw(slot, made.tick, world)), id).toEqual([]);
+    }
+  });
+
+  it('fails on a broken copy: without the mark the state of the lighting has no line either', () => {
+    const { state } = lighting();
+    const { lit: _lit, ...unlit } = slotOf<Lit>(state, UNIT);
+    expect(unlit.at).toBe(row.from);
+    expect(words(drawing.draw(unlit, state.tick, world))).toEqual([]);
   });
 });
