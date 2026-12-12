@@ -1,5 +1,5 @@
 The outputs of the old check's runs 14 and 19, where they now stand
-Written Dec 11, 2026, 6:55 PM MT, for note n4227 (deputy to sound), point 1. It adds to records/n4215/old-check-runs-2026-12-11.txt,
+Written Dec 11, 2026, 6:53 PM MT (by the clock; a first form of this line said 6:55 PM, which was not read from it), for note n4227 (deputy to sound), point 1. It adds to records/n4215/old-check-runs-2026-12-11.txt,
 which says "none" for the copy of these two; that file is not changed.
 
 The lead, Dec 11, 6:49 PM MT, as note n4227 carries it: "YES, runs 14 and 19 go into the private sound repo with names and hashes,
