@@ -1,6 +1,6 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
- "branch": "agent/hands-bake",
+ "branch": "agent/hands-quality-bake",
  "commit": "89076570",
  "scripts": [
   "pipeline/blender/hands/build.py",
@@ -205,23 +205,23 @@
  },
  "tools": {
   "branch": "agent/hands-quality-bake",
-  "commit": "4c0a7133",
+  "commit": "87cf192d",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1062748,
-    "sha256": "65be597fb2b34bb89a700602a4918b6758aa9597acca7fe7d0099c09b8816cf9"
+    "bytes": 1062916,
+    "sha256": "8851c588f214bdb07bef1f954bcd3a8bcac138ad3d0be0e63243cf03e7bc067c"
    },
    "sheath": {
     "bytes": 605784,
-    "sha256": "5f1ef6816265cb202c616e6967469f933edb620c5d64002341c19d1838cdf7da"
+    "sha256": "eb056edabad820a7671367f97fbbcd3881cb4f83a126994e2dfaa2154587bbef"
    },
    "light": {
-    "bytes": 3488136,
-    "sha256": "5ea7e415700d714f13e1f91df845780e79acf9ab9ca7bf478822d30c269f1b93"
+    "bytes": 3462936,
+    "sha256": "961e9531493147d399ae7066a992361e6e36b44fc412ba808e8535450ea8c6cf"
    },
    "beltHook": {
     "bytes": 90172,
@@ -242,32 +242,32 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 309481,
-    "sha256": "c238815e216d68ff22aa7391c64decc1eac79660962be6202911377aba598f47"
+    "bytes": 311141,
+    "sha256": "2c073a8cc3080962efa98445fa5a6dfcedb5d8ba6601aa11d0a8672797192df6"
    },
    "tool-grip-wood.colour.png": {
-    "bytes": 698400,
-    "sha256": "e23fb2662348adf60581240eef4fd69e13f2f30c423b99a07e5edb7480c48628"
+    "bytes": 696361,
+    "sha256": "cb8866c998516cf3987de50c3760a8ae397d3a9502b558b25496746114c9780d"
    },
    "tool-brass.colour.png": {
-    "bytes": 48096,
-    "sha256": "1f17b5a2d8ce5228082b506cb43b7bc788963462ff9beeef1586d8a9ee8a58cf"
+    "bytes": 47850,
+    "sha256": "46ac8cb2a8319fce9d7643eb889f0164852c0ceae5c325e2d75cd2ae01fa4788"
    },
    "tool-copper.colour.png": {
-    "bytes": 248198,
-    "sha256": "70b50a8e90801de16e4760b073338bb72fd3b4fa77a55aacedd41743fea183b1"
+    "bytes": 245498,
+    "sha256": "cce4d357ac971d282a6cecad3f3eef2dd60b6ae94341989a2b2c6328ee9a3c3d"
    },
    "sheath-leather.colour.png": {
-    "bytes": 200981,
-    "sha256": "0bc31b175ecdf901f160b15bcd4500f95a40e184c9aece1db5a9b5ea4d505f56"
+    "bytes": 201270,
+    "sha256": "86efe95b235bb2d54b4f2bb00fe488f9485a7050c9975df1dc0b439c6717ba46"
    },
    "lantern-tin.colour.png": {
-    "bytes": 776917,
-    "sha256": "c4c2c5f687a93b2c24cf13b14bd625efecd43a08a3da846c6ee39f930739d2c0"
+    "bytes": 792068,
+    "sha256": "2f2411ae1a8cd7398f67f2f08440c0071fc2f531d2afa4f0553e72c7e38857f8"
    },
    "rusted-tin.colour.png": {
-    "bytes": 202118,
-    "sha256": "28fa4b5db71ed6b222d2bb18a1a15c89fbb1a9a68384a462306c5fc2de32f0e1"
+    "bytes": 255399,
+    "sha256": "a6fd07360cadfae780b54a2f76be564af6d440129b6b4a01b67cc3d1c601dbc6"
    },
    "post-hook-iron.colour.png": {
     "bytes": 35698,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8652,
-   "sha256": "6260c9f07007f83e3a996b1ccdcf6c0401d27533a94cab2a5bca1674a8d10a7d",
+   "sha256": "740bdf941bc47f9e0b03a81f99409f5f7bf5e3b1957b1533bec67d8060b9d99c",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -310,7 +310,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1062748
+    "bytes": 1062916
    },
    "sheath": {
     "triangles": 8432,
@@ -326,7 +326,7 @@
     "bytes": 605784
    },
    "lantern": {
-    "triangles": 64436,
+    "triangles": 63876,
     "boxM": [
      0.1945,
      0.1368,
@@ -358,14 +358,14 @@
      "crownM": 0.0102,
      "highM": 0.007587
     },
-    "bytes": 3488136
+    "bytes": 3462936
    },
    "lantern-flame": {
     "triangles": 192,
     "boxM": [
-     0.0148,
-     0.0148,
-     0.0178
+     0.0177,
+     0.0177,
+     0.0259
     ],
     "materials": [
      "lantern-flame"
@@ -376,7 +376,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 375123
+      "colour": 376753
      },
      "wornBy": [
       "machete"
@@ -387,7 +387,7 @@
      "colour": "tool-grip-wood.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 824378
+      "colour": 823028
      },
      "wornBy": [
       "machete"
@@ -398,7 +398,7 @@
      "colour": "tool-brass.colour.png",
      "sizePx": 256,
      "bytes": {
-      "colour": 57537
+      "colour": 56937
      },
      "wornBy": [
       "machete",
@@ -411,7 +411,7 @@
      "colour": "tool-copper.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 273493
+      "colour": 270768
      },
      "wornBy": [
       "machete",
@@ -423,7 +423,7 @@
      "colour": "sheath-leather.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 243185
+      "colour": 243379
      },
      "wornBy": [
       "machete",
@@ -435,7 +435,7 @@
      "colour": "lantern-tin.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 878519
+      "colour": 895475
      },
      "wornBy": [
       "lantern"
@@ -446,7 +446,7 @@
      "colour": "rusted-tin.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 199094
+      "colour": 228609
      },
      "wornBy": [
       "lantern"
@@ -552,7 +552,7 @@
    }
   },
   "more": {
-   "branch": "agent/hands-bake",
+   "branch": "agent/hands-quality-bake",
    "commit": "06c2db59",
    "things": [
     "beltHook",
