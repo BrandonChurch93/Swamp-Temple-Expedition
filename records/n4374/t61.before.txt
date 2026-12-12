@@ -1,0 +1,1 @@
+before the bake t61 (writes about 38 MB to the memory disk under /dev/shm/far-n4291/t61, logs to the work disk): work disk 853 MB, memory disk 3198 MB

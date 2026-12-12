@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 21a62235c8763cc695cb2460a641e257142f63b1 on agent/scenes-far-murals-dots (origin/main: 1dff1468c3ff0fdc7e7c3bcdbecab2e05b65cac9)
+COMMAND: timeout 5400 npm run still -- --scene world --view roots.murals --out out/work/n4291/murals-trial-t61.png
+processes of earlier starts alive (pgrep count): 0
+free before: 835 MB
+git status --short before: ?? node_modules;
+START: 12:47:09 AM MT, Dec 12, 2026

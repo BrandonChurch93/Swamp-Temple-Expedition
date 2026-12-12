@@ -1,0 +1,4 @@
+RC: 0
+END: 12:33:53 AM MT, Dec 12, 2026
+free after: 854 MB
+git status --short after:  M ASSETS.md; M parts/PARTS.json; M pipeline/blender/roots/RECIPE.md; M public/models/roots/models.json; M public/models/roots/murals-on-the-right-wall.glb; M src/scenes/roots/dressing.test.ts; M src/scenes/roots/parts.json;?? node_modules;

@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 8f8401fcaea2771cb01a05ff733f0ceb6f70ecc3 on agent/scenes-far-murals-dots (origin/main: 8f8401fcaea2771cb01a05ff733f0ceb6f70ecc3)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4291 N3848_OUT=/home/user/workspace/ste/out/work/n4291 npx vitest run src/scenes/roots --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4291/dots-green.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 854 MB
+git status --short before:  M ASSETS.md; M parts/PARTS.json; M pipeline/blender/roots/RECIPE.md; M public/models/roots/models.json; M public/models/roots/murals-on-the-right-wall.glb; M src/scenes/roots/dressing.test.ts; M src/scenes/roots/parts.json;?? node_modules;
+START: 12:33:41 AM MT, Dec 12, 2026

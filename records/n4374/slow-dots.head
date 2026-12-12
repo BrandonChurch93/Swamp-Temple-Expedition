@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 21a62235c8763cc695cb2460a641e257142f63b1 on agent/scenes-far-murals-dots (origin/main: 1dff1468c3ff0fdc7e7c3bcdbecab2e05b65cac9)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4291 N3848_OUT=/home/user/workspace/ste/out/work/n4291 npx vitest run tests/core/whole-take-draws.test.ts src/scenes/escape/escape.test.ts tests/creatures/spider.test.ts src/scenes/logrun/walk.test.ts tests/hands/route-hands.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4291/slow-dots.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 850 MB
+git status --short before: ?? node_modules;
+START: 12:41:39 AM MT, Dec 12, 2026

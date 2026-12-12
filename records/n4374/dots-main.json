@@ -1,0 +1,115 @@
+{
+ "folder": "/home/user/workspace/ste/out/work/wt-far2/public/models/roots",
+ "eye": [
+  0.8,
+  1.65,
+  -16.0
+ ],
+ "discRadiusM": 0.03,
+ "aWholeDiscOf20SidesLaid01": 0.9836,
+ "places": 600,
+ "dots": [
+  {
+   "ring": "Ring under the surface",
+   "turn": 1,
+   "rightM": -0.0006,
+   "upM": -0.36,
+   "pieces": 6,
+   "laid01": 0.295,
+   "seen01": 0.2533,
+   "tone": 0.447
+  },
+  {
+   "ring": "Ring, right wall far head (half in the water)",
+   "turn": 2,
+   "rightM": 0.125,
+   "upM": 0.0,
+   "pieces": 20,
+   "laid01": 0.9835,
+   "seen01": 0.9067,
+   "tone": 0.494
+  },
+  {
+   "ring": "Ring, right wall far head (half in the water)",
+   "turn": 2,
+   "rightM": 0.235,
+   "upM": 0.0,
+   "pieces": 18,
+   "laid01": 0.8851,
+   "seen01": 0.8433,
+   "tone": 0.406
+  },
+  {
+   "ring": "Ring, back wall right head",
+   "turn": 3,
+   "rightM": 0.125,
+   "upM": 0.3215,
+   "pieces": 13,
+   "laid01": 0.6392,
+   "seen01": 0.6217,
+   "tone": 0.348
+  },
+  {
+   "ring": "Ring, back wall right head",
+   "turn": 3,
+   "rightM": 0.235,
+   "upM": 0.3215,
+   "pieces": 20,
+   "laid01": 0.9835,
+   "seen01": 0.9483,
+   "tone": 0.447
+  },
+  {
+   "ring": "Ring, back wall right head",
+   "turn": 3,
+   "rightM": 0.18,
+   "upM": 0.415,
+   "pieces": 11,
+   "laid01": 0.5409,
+   "seen01": 0.5083,
+   "tone": 0.427
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "rightM": -0.224,
+   "upM": 0.316,
+   "pieces": 17,
+   "laid01": 0.8359,
+   "seen01": 0.7583,
+   "tone": 0.488
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "rightM": -0.136,
+   "upM": 0.316,
+   "pieces": 8,
+   "laid01": 0.3934,
+   "seen01": 0.3633,
+   "tone": 0.427
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "rightM": -0.224,
+   "upM": 0.404,
+   "pieces": 6,
+   "laid01": 0.295,
+   "seen01": 0.2867,
+   "tone": 0.443
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "rightM": -0.136,
+   "upM": 0.404,
+   "pieces": 19,
+   "laid01": 0.9343,
+   "seen01": 0.885,
+   "tone": 0.395
+  }
+ ],
+ "leastLaid01": 0.295,
+ "leastSeen01": 0.2533
+}

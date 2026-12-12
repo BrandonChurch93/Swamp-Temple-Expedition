@@ -1,0 +1,115 @@
+{
+ "folder": "/dev/shm/far-n4291/t61",
+ "eye": [
+  0.8,
+  1.65,
+  -16.0
+ ],
+ "discRadiusM": 0.03,
+ "aWholeDiscOf20SidesLaid01": 0.9836,
+ "places": 600,
+ "dots": [
+  {
+   "ring": "Ring under the surface",
+   "turn": 1,
+   "rightM": -0.0006,
+   "upM": -0.36,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.9783,
+   "tone": 0.418
+  },
+  {
+   "ring": "Ring, right wall far head (half in the water)",
+   "turn": 2,
+   "rightM": 0.125,
+   "upM": 0.0,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.9733,
+   "tone": 0.494
+  },
+  {
+   "ring": "Ring, right wall far head (half in the water)",
+   "turn": 2,
+   "rightM": 0.235,
+   "upM": 0.0,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.9817,
+   "tone": 0.395
+  },
+  {
+   "ring": "Ring, back wall right head",
+   "turn": 3,
+   "rightM": 0.125,
+   "upM": 0.3215,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.985,
+   "tone": 0.348
+  },
+  {
+   "ring": "Ring, back wall right head",
+   "turn": 3,
+   "rightM": 0.235,
+   "upM": 0.3215,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.985,
+   "tone": 0.447
+  },
+  {
+   "ring": "Ring, back wall right head",
+   "turn": 3,
+   "rightM": 0.18,
+   "upM": 0.415,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.985,
+   "tone": 0.414
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "rightM": -0.224,
+   "upM": 0.316,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.9817,
+   "tone": 0.493
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "rightM": -0.136,
+   "upM": 0.316,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.9817,
+   "tone": 0.425
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "rightM": -0.224,
+   "upM": 0.404,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.9833,
+   "tone": 0.476
+  },
+  {
+   "ring": "Ring, back wall left head",
+   "turn": 4,
+   "rightM": -0.136,
+   "upM": 0.404,
+   "pieces": 20,
+   "laid01": 0.9833,
+   "seen01": 0.9833,
+   "tone": 0.399
+  }
+ ],
+ "leastLaid01": 0.9833,
+ "leastSeen01": 0.9733
+}

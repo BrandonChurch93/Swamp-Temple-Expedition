@@ -1,0 +1,2 @@
+before the build (dist replaced in place, 343 MB for about 343 MB) and the still (about 4.5 MB): work disk 850 MB, memory disk 3161 MB
+before the still (about 4.5 MB): work disk 835 MB, memory disk 3161 MB

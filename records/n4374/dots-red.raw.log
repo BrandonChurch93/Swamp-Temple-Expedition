@@ -1,0 +1,103 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/roots/dressing.test.ts [2m([22m[2m17 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 2654[2mms[22m[39m
+     [32m✓[39m is drawn as the made file of each part where the bake built it, against the solid it names or in the opening it names, and clear of the walker's way[32m 14[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a part left out, one drawn twice, one drawn elsewhere than built, one from another file, one drawn grey, one off its wall, one in the wall, one in the walker's way, one outside the hall that does not meet what it names, one against a solid the layout has not[32m 33[2mms[22m[39m
+     [32m✓[39m lets a part of the dressing wait for a surface the look does not hold yet, and no other part: the table names the surface, its made file wears it, the file is handed in only where the look holds it, and a part that stands in groups stands on its floor, clear of the walker's way[32m 16[2mms[22m[39m
+     [32m✓[39m shows on the murals the order of the rings as the walk pulls them: each ring of the walk once, in its turn, its sign counting that turn; another order, a ring left out, a sign that miscounts and a paint no file wears are caught[32m 1[2mms[22m[39m
+     [32m✓[39m is no solid, no floor and nothing a hand reaches: nothing of the walk is named for it, at rest or at any state, and it is drawn the same at every state[32m 31[2mms[22m[39m
+     [32m✓[39m hands in no made file that the look does not dress: every material of a handed-in file is a surface of the look, and a made file with a material that is none keeps its stand-in[32m 4[2mms[22m[39m
+     [33m[2m✓[22m[39m has every made file of the full set beside its table as the table names it, byte for byte, and no file beside it that neither the table nor a smaller set names [33m 868[2mms[22m[39m
+     [33m[2m✓[22m[39m has for each tier that the config names a smaller set of the same things in the same places, its files beside its table byte for byte, inside that tier's budget [33m 423[2mms[22m[39m
+     [32m✓[39m carries a cover on the gauze of the webs and on nothing else, in every set: nothing at the torn edge, whole along a strand; one value everywhere, or a second material thinned, is caught[32m 59[2mms[22m[39m
+     [32m✓[39m fails on a broken copy of a smaller set: a tier the config has not, the budget passed, a thing left out, one added, another file, another material, a heavier row, a part of the dressing left out or set elsewhere, and bytes that are not the table's[32m 94[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught[32m 5[2mms[22m[39m
+     [32m✓[39m each ring sign is cut at least 90 px wide and whole in the frame, with as many counting marks as its turn, each at least 14 px[32m 94[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a table that does not place the stone, the eye 3 m further back, a counting mark filled up[32m 86[2mms[22m[39m
+     [32m✓[39m no ring sign lies behind a solid of the hall that stands still, seen from the stop[32m 4[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: the stone of the order 0.3 m nearer the pier, the eye beyond the pier, a table that does not place the stone[32m 5[2mms[22m[39m
+[31m     [31m×[31m ten dots, one to four a sign; of each dot's disc at least 0.95 is pale as laid and as seen from the stop[39m[33m 482[2mms[22m[39m
+[31m     [31m×[31m fails on a broken copy: every fourth piece of the lowest dot gone, the eye far along the hall, a table that does not place the stone[39m[33m 430[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/dressing.test.ts[2m > [22mthe counting dots of the order are whole and round, the lowest as the top[2m > [22mten dots, one to four a sign; of each dot's disc at least 0.95 is pale as laid and as seen from the stop
+[31m[1mAssertionError[22m: expected [ …(18) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "turn 1: of the dot -0.001 m right and -0.360 m up, 0.295 of the disc is pale as laid, under 0.95",[39m
+[31m+   "turn 1: of the dot -0.001 m right and -0.360 m up, 0.260 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 2: of the dot 0.125 m right and 0.000 m up, 0.905 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 2: of the dot 0.235 m right and 0.000 m up, 0.885 of the disc is pale as laid, under 0.95",[39m
+[31m+   "turn 2: of the dot 0.235 m right and 0.000 m up, 0.850 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 3: of the dot 0.180 m right and 0.415 m up, 0.541 of the disc is pale as laid, under 0.95",[39m
+[31m+   "turn 3: of the dot 0.180 m right and 0.415 m up, 0.505 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 3: of the dot 0.125 m right and 0.322 m up, 0.639 of the disc is pale as laid, under 0.95",[39m
+[31m+   "turn 3: of the dot 0.125 m right and 0.322 m up, 0.630 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 3: of the dot 0.235 m right and 0.322 m up, 0.935 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 4: of the dot -0.224 m right and 0.404 m up, 0.295 of the disc is pale as laid, under 0.95",[39m
+[31m+   "turn 4: of the dot -0.224 m right and 0.404 m up, 0.285 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 4: of the dot -0.136 m right and 0.404 m up, 0.934 of the disc is pale as laid, under 0.95",[39m
+[31m+   "turn 4: of the dot -0.136 m right and 0.404 m up, 0.880 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 4: of the dot -0.224 m right and 0.316 m up, 0.836 of the disc is pale as laid, under 0.95",[39m
+[31m+   "turn 4: of the dot -0.224 m right and 0.316 m up, 0.750 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+   "turn 4: of the dot -0.136 m right and 0.316 m up, 0.393 of the disc is pale as laid, under 0.95",[39m
+[31m+   "turn 4: of the dot -0.136 m right and 0.316 m up, 0.370 of the disc is seen pale from the stop, under 0.95",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/roots/dressing.test.ts:[2m660:20[22m[39m
+    [90m658|[39m   it('ten dots, one to four a sign; of each dot\'s disc at least 0.95 …
+    [90m659|[39m     [35mconst[39m { dots[33m,[39m faults } [33m=[39m [34mdotsOf[39m(pale[33m,[39m cutStone[33m,[39m paint)[33m;[39m
+    [90m660|[39m     [34mexpect[39m(faults)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m661|[39m     expect(dots.map((d) => d.turn)).toEqual([1, 2, 2, 3, 3, 3, 4, 4, 4…
+    [90m662|[39m     expect(Math.min(...dots.map((d) => d.laid01)), 'the least share la…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/dressing.test.ts[2m > [22mthe counting dots of the order are whole and round, the lowest as the top[2m > [22mfails on a broken copy: every fourth piece of the lowest dot gone, the eye far along the hall, a table that does not place the stone
+[31m[1mAssertionError[22m: expected 'turn 1: 0 dots are laid in its sign\n…' to match /^turn 1: of the dot .* of the disc i…/m[39m
+
+[32m- Expected:[39m
+/^turn 1: of the dot .* of the disc is pale as laid, under 0\.95$/m
+
+[31m+ Received:[39m
+"turn 1: 0 dots are laid in its sign
+turn 2: of the dot 0.125 m right and 0.000 m up, 0.905 of the disc is seen pale from the stop, under 0.95
+turn 2: of the dot 0.235 m right and 0.000 m up, 0.885 of the disc is pale as laid, under 0.95
+turn 2: of the dot 0.235 m right and 0.000 m up, 0.850 of the disc is seen pale from the stop, under 0.95
+turn 3: of the dot 0.180 m right and 0.415 m up, 0.541 of the disc is pale as laid, under 0.95
+turn 3: of the dot 0.180 m right and 0.415 m up, 0.505 of the disc is seen pale from the stop, under 0.95
+turn 3: of the dot 0.125 m right and 0.322 m up, 0.639 of the disc is pale as laid, under 0.95
+turn 3: of the dot 0.125 m right and 0.322 m up, 0.630 of the disc is seen pale from the stop, under 0.95
+turn 3: of the dot 0.235 m right and 0.322 m up, 0.935 of the disc is seen pale from the stop, under 0.95
+turn 4: of the dot -0.224 m right and 0.404 m up, 0.295 of the disc is pale as laid, under 0.95
+turn 4: of the dot -0.224 m right and 0.404 m up, 0.285 of the disc is seen pale from the stop, under 0.95
+turn 4: of the dot -0.136 m right and 0.404 m up, 0.934 of the disc is pale as laid, under 0.95
+turn 4: of the dot -0.136 m right and 0.404 m up, 0.880 of the disc is seen pale from the stop, under 0.95
+turn 4: of the dot -0.224 m right and 0.316 m up, 0.836 of the disc is pale as laid, under 0.95
+turn 4: of the dot -0.224 m right and 0.316 m up, 0.750 of the disc is seen pale from the stop, under 0.95
+turn 4: of the dot -0.136 m right and 0.316 m up, 0.393 of the disc is pale as laid, under 0.95
+turn 4: of the dot -0.136 m right and 0.316 m up, 0.370 of the disc is seen pale from the stop, under 0.95"
+
+[36m [2m❯[22m src/scenes/roots/dressing.test.ts:[2m675:63[22m[39m
+    [90m673|[39m     const flaked = pale.filter((piece) => !lowest.includes(piece) || l…
+    [90m674|[39m     [34mexpect[39m(lowest[33m.[39mlength)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33mMIDDLE_SHARES[39m)[33m;[39m
+    [90m675|[39m     expect(dotsOf(flaked, cutStone, paint).faults.join('\n')).toMatch(…
+    [90m   |[39m                                                               [31m^[39m
+    [90m676|[39m     // From 4 m further along the hall the cups are seen aslant, and e…
+    [90m677|[39m     const aslant = dotsOf(pale, cutStone, paint, [EYE[0], EYE[1], EYE[…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m15 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 07:31:50
+[2m   Duration [22m 4.83s[2m (transform 379ms, setup 0ms, import 1.99s, tests 2.65s, environment 0ms)[22m
+
