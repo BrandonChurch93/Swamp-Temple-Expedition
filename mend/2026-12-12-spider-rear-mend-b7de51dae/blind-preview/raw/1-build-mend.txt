@@ -1,0 +1,51 @@
+WHO: /root/tools_builder (the main clone, a whole tree; branch agent/creatures-spider-rear-mend), note n4683
+HEAD: b7de51daef72358b6b54e184644e9bf720306aaf
+TREE: 9d3f5d35ebe14c38158921d26db8957f2d811864
+SIDE: the mend, agent/creatures-spider-rear-mend (main 8f77a8ff6 and the one row [1.8, 1.85])
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 971, memory 2623
+TIME: 4:27:32 PM MT, Dec 12, 2026
+COMMAND: npm run build
+---- output
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 425167996 bytes before, 248587244 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-SqKbMYg5.js                       24.17 kB │ gzip:   9.67 kB
+dist/assets/testscene-DFCXnMNQ.js                   28.53 kB │ gzip:  10.91 kB
+dist/assets/interface-B1Mfnd36.js                   61.88 kB │ gzip:  22.57 kB
+dist/assets/walked-DKabOZ6B.js                     243.39 kB │ gzip:  77.53 kB
+dist/assets/random-yIZoK0Vk.js                     605.22 kB │ gzip: 155.28 kB
+dist/assets/world-Tk1eB_9R.js                    1,494.36 kB │ gzip: 395.60 kB
+dist/assets/_virtual_showcase-world-D8maMphR.js  1,541.44 kB │ gzip: 229.92 kB
+
+✓ built in 1m 34s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 93.1s of the 93.8s build (99%).
+
+  total  %build  calls    avg    max  callback
+  44.3s     47%      1  44.3s  44.3s  plugin vite:prepare-out-dir · renderStart
+  17.3s     18%      1  17.3s  17.3s  plugin showcase-packed-models · writeBundle
+  16.4s     18%      1  16.4s  16.4s  plugin vite:build-html · transform
+  16.3s     17%    209   78ms  16.2s  plugin showcase-facts · load
+  14.9s     16%      1  14.9s  14.9s  plugin vite:css-post · transform
+  14.4s     15%    208   69ms  14.4s  plugin showcase-world · load
+
+Some callbacks overlapped, so the rows add up to more than 93.1s.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+---- end of output
+WALL SECONDS: 97
+FREE WHILE IT RAN, each second from outside: least work 807 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

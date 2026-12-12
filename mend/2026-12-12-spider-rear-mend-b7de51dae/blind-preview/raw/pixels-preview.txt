@@ -1,0 +1,6 @@
+spider.test      1280x720: 40873 of 921600 pixels differ (4.435%), the largest step in a channel 124 of 255; they lie from x 339 to 985, y 298 to 572; the records' pixel sums differ
+    main record: commit 8f77a8ff6 dirty False tier preview 1280x720 state {"preset": "roots.rears", "tick": 60} ofState True seed 1936
+    mend record: commit b7de51dae dirty False tier preview 1280x720 state {"preset": "roots.rears", "tick": 60} ofState True seed 1936
+spider.walker    1280x720: 78616 of 921600 pixels differ (8.530%), the largest step in a channel 144 of 255; they lie from x 219 to 1108, y 388 to 719; the records' pixel sums differ
+    main record: commit 8f77a8ff6 dirty False tier preview 1280x720 state {"preset": "roots.rears", "tick": 60} ofState True seed 1936
+    mend record: commit b7de51dae dirty False tier preview 1280x720 state {"preset": "roots.rears", "tick": 60} ofState True seed 1936

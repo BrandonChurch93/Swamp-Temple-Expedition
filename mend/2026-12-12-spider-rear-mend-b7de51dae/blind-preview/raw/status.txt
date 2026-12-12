@@ -1,0 +1,17 @@
+BUILD START LINE (main, head 8f77a8ff6): work disk: free 974 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 164 to 168 four times today) and the difference is 810 MB, by the largest measured dip 806 MB; memory disk: free 2623 MB, the build's peak 0 MB, difference 2623 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+1-build-main RC 0 seconds 105 free now 974/2623; least work 809 MB, least memory 2623 MB
+3-spider-rear-main RC 0 seconds 32 free now 971/2623; least work 967 MB, least memory 2623 MB
+2-still-main-spider.test-preview RC 0 seconds 230 free now 967/2623; least work 961 MB, least memory 2623 MB
+2-still-main-spider.walker-preview RC 0 seconds 235 free now 971/2623; least work 961 MB, least memory 2623 MB
+DONE main
+BUILD START LINE (mend, head b7de51dae): work disk: free 971 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 164 to 168 four times today) and the difference is 807 MB, by the largest measured dip 803 MB; memory disk: free 2623 MB, the build's peak 0 MB, difference 2623 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+1-build-mend RC 0 seconds 97 free now 971/2623; least work 807 MB, least memory 2623 MB
+3-spider-rear-mend RC 0 seconds 31 free now 968/2623; least work 965 MB, least memory 2623 MB
+2-still-mend-spider.test-preview RC 0 seconds 224 free now 964/2623; least work 959 MB, least memory 2623 MB
+2-still-mend-spider.walker-preview RC 0 seconds 233 free now 969/2623; least work 960 MB, least memory 2623 MB
+DONE mend
+COUNT rc 0
+ALL DONE
+4-still-alone-mend-spider.test-preview RC 0 seconds 120 free now 967/2623; least work 963 MB, least memory 2623 MB
+4-still-alone-mend-spider.walker-preview RC 0 seconds 128 free now 966/2623; least work 962 MB, least memory 2623 MB
+ONE AT A TIME DONE
