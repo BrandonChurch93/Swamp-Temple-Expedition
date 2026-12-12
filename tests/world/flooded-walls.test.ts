@@ -29,7 +29,7 @@ const sum = (c: readonly number[]) => c[0] + c[1] + c[2];
 describe('the flooded room\'s own stone for its walls', () => {
   it('is worn by the room\'s unit in place of the shared wall stone, and by no other unit', () => {
     expect(Object.keys(config.units)).toContain(UNIT);
-    expect(look.surfaces.wearByUnit[UNIT]).toEqual({ [SHARED]: OWN });
+    expect(look.surfaces.wearByUnit[UNIT]).toEqual({ [SHARED]: OWN, 'causeway-head-stone-pitted-with-lichen': 'flooded-head-stone' });
     expect(wornName(look.surfaces.wearByUnit[UNIT], SHARED)).toBe(OWN);
     for (const [unit, row] of Object.entries(look.surfaces.wearByUnit)) {
       if (unit !== UNIT) expect(Object.values(row), unit).not.toContain(OWN);
