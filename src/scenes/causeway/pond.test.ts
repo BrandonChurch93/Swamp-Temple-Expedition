@@ -2,7 +2,7 @@
 // site's one water. Held here by node, with no picture: the two sheets stand where the file has them, in the unit's
 // drawing once each beside the layout's own two waters, which stand as the layout has them; the layout's one water
 // level is untouched; the walk knows nothing of the upper water; and the body lies between the kerbs and the area's
-// sides, over the wings and under the kerbs' tops.
+// sides, under the tops of the wings and of the paving, by less than 0.1 m.
 import { describe, expect, it } from 'vitest';
 import { builtWaterOf, type BuiltWater, type DrawList } from '../../core/draw.ts';
 import { makeState } from '../../walk/state.ts';
@@ -70,7 +70,7 @@ describe("the causeway's own water", () => {
     expect(file.topY).toBeGreaterThan(area.water_level_y);
   });
 
-  it('lies beside the paved way: from the outer face of the kerbs to the side of the area, from the back of the area to the front of the wings, over the wings and the paving and under the tops of the kerbs', () => {
+  it('lies beside the paved way: from the outer face of the kerbs to the side of the area, from the back of the area to the front of the wings, under the tops of the wings and of the paving, by less than 0.1 m', () => {
     const area = areaOf(sources, UNIT);
     const kerbs = ['Kerb, left', 'Kerb, right'].map((name) => thingOf(sources, UNIT, name));
     const wings = ['Head platform, left wing', 'Head platform, right wing'].map((name) => thingOf(sources, UNIT, name));
@@ -86,9 +86,9 @@ describe("the causeway's own water", () => {
       expect(reach.z[0]).toBeCloseTo(area.bounds!.min[2], 9);
       expect(reach.z[1]).toBeCloseTo(wingsFront, 9);
     });
-    for (const wing of wings) expect(file.topY).toBeGreaterThanOrEqual(wing.centre[1] + (wing.size as number[])[1] / 2);
-    expect(file.topY).toBeGreaterThanOrEqual(deck.centre[1] + (deck.size as number[])[1] / 2);
-    for (const kerb of kerbs) expect(file.topY).toBeLessThan(kerb.centre[1] + (kerb.size as number[])[1] / 2);
+    for (const wing of wings) expect(file.topY).toBeLessThan(wing.centre[1] + (wing.size as number[])[1] / 2);
+    expect(file.topY).toBeLessThan(deck.centre[1] + (deck.size as number[])[1] / 2);
+    expect(file.topY).toBeGreaterThan(deck.centre[1] + (deck.size as number[])[1] / 2 - 0.1);
   });
 
   it('is drawn and never walked: the walk has the layout waters alone over the place, at the site level', () => {

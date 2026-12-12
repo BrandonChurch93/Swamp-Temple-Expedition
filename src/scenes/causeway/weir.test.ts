@@ -1,7 +1,7 @@
 // The weirs of the causeway's own water (./pond.json `weirs`, ./draw.ts weirs): what holds that water at its front,
 // beyond the wings of the head platform. Held here by node, with no picture: each is the wing's own made file drawn
 // once more, a piece of the wing's own part, moved outward by the wing's own width and by nothing else; it joins the
-// wing face to face, has the wing's top, lies under the water's top and inside the water's reach; it stands in the
+// wing face to face, has the wing's top, dry over the water's top, and lies inside the water's reach; it stands in the
 // drawing once in every state of the way, beside the wing itself; and the walk knows nothing of it.
 import { describe, expect, it } from 'vitest';
 import type { BuiltModel, DrawList } from '../../core/draw.ts';
@@ -41,7 +41,7 @@ describe("the weirs of the causeway's own water", () => {
     });
   });
 
-  it('join the wings face to face, have the wings\' top under the water\'s top, and lie inside the water\'s own reach: no further out than its side, and to its front', () => {
+  it('join the wings face to face, have the wings\' top, dry over the water\'s top, and lie inside the water\'s own reach: no further out than its side, and to its front', () => {
     const sheets = upperWaters();
     const area = areaOf(sources, UNIT);
     weirs(sources).forEach((weir, i) => {
@@ -53,7 +53,7 @@ describe("the weirs of the causeway's own water", () => {
       expect(outer).toBeLessThanOrEqual(area.bounds!.max[0]);
       const top = weir.pose.p[1] + solid.size[1];
       expect(top).toBeCloseTo(solid.centre[1] + solid.size[1] / 2, 9);
-      expect(top).toBeLessThanOrEqual(file.topY);
+      expect(top).toBeGreaterThan(file.topY);
       const sheet = sheets[i];
       const xs = sheet.shape.outline.map((p) => Math.abs(p[0] + sheet.pose.p[0]));
       const front = Math.max(...sheet.shape.outline.map((p) => p[1] + sheet.pose.p[2]));

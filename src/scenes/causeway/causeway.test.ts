@@ -48,7 +48,7 @@ describe('the causeway', () => {
     const sheets = list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin');
     expect(sheets.length).toBe(4);
     expect(sheets.slice(0, 2)).toEqual(waters.map(builtWaterOf));
-    const upper = [{ x: [-9, -1.4], z: [4, 20], top: 0.03 }, { x: [1.4, 9], z: [4, 20], top: 0.03 }];
+    const upper = [{ x: [-9, -1.4], z: [4, 20], top: -0.04 }, { x: [1.4, 9], z: [4, 20], top: -0.04 }];
     for (const [i, own] of upper.entries()) {
       const sheet = sheets[2 + i] as unknown as { is: string; pose: { p: number[] }; shape: { kind: string; outline: number[][] } };
       expect([sheet.is, sheet.shape.kind]).toEqual(['water', 'water']);
