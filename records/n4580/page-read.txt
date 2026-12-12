@@ -1,0 +1,45 @@
+n4580, the second page. Start 9:45:02 AM MT. Free MB (work disk / memory disk): 8681 / 3979. Load: 0.75 0.96 0.84 3/167 27997.
+HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b; credential set: no
+machine: 4 cores, Intel(R) Xeon(R) Processor @ 2.90GHz, 7957 MB of memory, node v20.20.2
+address asked at 9:45:05 AM MT: http://127.0.0.1:39249/ , nothing after it (browser build 1255, shell)
+asking at 5 s: second 7.2 (asked 5.0); the loading line stands: YES; tick 0; the display's frame 6; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":7095,"counter":{"frames":6,"readyAtMs":null,"readyAtFrame":null,"readyFailed":null,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 10 s: second 19.6 (asked 10.0); the loading line stands: YES; tick 0; the display's frame 7; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":19516,"counter":{"frames":7,"readyAtMs":null,"readyAtFrame":null,"readyFailed":null,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 20 s: second 55.7 (asked 20.0); the loading line stands: YES; tick 0; the display's frame 8; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":55606,"counter":{"frames":8,"readyAtMs":null,"readyAtFrame":null,"readyFailed":null,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 60 s: second 63.0 (asked 60.0); the loading line stands: YES; tick 0; the display's frame 9; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":62822,"counter":{"frames":9,"readyAtMs":null,"readyAtFrame":null,"readyFailed":null,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 65 s: second 75.0 (asked 65.0); the loading line stands: YES; tick 0; the display's frame 10; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":74828,"counter":{"frames":10,"readyAtMs":null,"readyAtFrame":null,"readyFailed":null,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 75 s: second 75.2 (asked 75.0); the loading line stands: YES; tick 0; the display's frame 11; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":75016,"counter":{"frames":11,"readyAtMs":null,"readyAtFrame":null,"readyFailed":null,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 80 s: second 117.6 (asked 80.0); the loading line stands: YES; tick 0; the display's frame 12; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":117491,"counter":{"frames":12,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 120 s: second 132.6 (asked 120.0); the loading line stands: YES; tick 0; the display's frame 13; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":132501,"counter":{"frames":13,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 135 s: second 147.6 (asked 135.0); the loading line stands: YES; tick 0; the display's frame 14; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":147466,"counter":{"frames":14,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 150 s: second 150.0 (asked 150.0); the loading line stands: YES; tick 0; the display's frame 15; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":149900,"counter":{"frames":15,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 155 s: second 155.0 (asked 155.0); the loading line stands: YES; tick 0; the display's frame 15; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":154904,"counter":{"frames":15,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 160 s: second 160.0 (asked 160.0); the loading line stands: YES; tick 0; the display's frame 15; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":159906,"counter":{"frames":15,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 165 s: second 165.0 (asked 165.0); the loading line stands: YES; tick 0; the display's frame 15; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":164906,"counter":{"frames":15,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 170 s: second 170.0 (asked 170.0); the loading line stands: YES; tick 0; the display's frame 15; the walker's state landing.boat
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":169903,"counter":{"frames":15,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+asking at 175 s: second 175.0 (asked 175.0); the loading line stands: NO; tick 0; the display's frame 17; the walker's state landing.boat
+  all of it: {"lineStands":false,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":false,"visible":"visible","focus":true,"pageMs":174911,"counter":{"frames":17,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":172029.39999997616,"wentAtFrame":16,"tickAtGoing":0}}
+THE LINE IS GONE, first said by the reading answered at second 175. By the counter the line was hidden at page time 172.0 s, at the display's frame 16 (the world said ready at 111.1 s, frame 11); tick at the hiding 0
+READING 10 s AFTER the reading that said the line gone: second 185.0 (asked 185.0); the loading line stands: NO; tick 0; the display's frame 17; the walker's state landing.boat
+  all of it: {"lineStands":false,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":false,"visible":"visible","focus":true,"pageMs":184924,"counter":{"frames":17,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":172029.39999997616,"wentAtFrame":16,"tickAtGoing":0}}
+READING 30 s AFTER the reading that said the line gone: second 205.0 (asked 205.0); the loading line stands: NO; tick 4; the display's frame 18; the walker's state landing.boat
+  all of it: {"lineStands":false,"tick":4,"at":"landing.boat","fault":null,"noState":null,"stageCovered":false,"visible":"visible","focus":true,"pageMs":204936,"counter":{"frames":18,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":172029.39999997616,"wentAtFrame":16,"tickAtGoing":0}}
+READING 60 s AFTER the reading that said the line gone: second 235.0 (asked 235.0); the loading line stands: NO; tick 16; the display's frame 21; the walker's state landing.boat
+  all of it: {"lineStands":false,"tick":16,"at":"landing.boat","fault":null,"noState":null,"stageCovered":false,"visible":"visible","focus":true,"pageMs":234929,"counter":{"frames":21,"readyAtMs":111128.20000004768,"readyAtFrame":11,"readyFailed":false,"wentAtMs":172029.39999997616,"wentAtFrame":16,"tickAtGoing":0}}
+VERDICT by the terms of n4580: TRUE: a tick above 0 was read after the line (ticks read from the line's going on: 0, 0, 4, 16)
+addresses asked outside this machine: none
+console and errors, raw: 1 lines in page-read-console.txt
+End 9:49:12 AM MT, 246.8 s after the address was asked. Free MB: 8681 / 3979. Load: 3.77 2.34 1.43 1/168 28723.

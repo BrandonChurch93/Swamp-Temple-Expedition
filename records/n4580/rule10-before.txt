@@ -1,0 +1,6 @@
+RULE 10 for n4580, written before the second page starts. Dec 12, 2026, 9:44 AM MT.
+The step: env -u SOUND_CREDENTIAL timeout 420 node out/work/sound_builder/n4580/page-read.mjs , once, alone, from the clone's root (detached at 1b9ffa497).
+It writes: page-read.txt and page-read-console.txt beside itself (text, under 1 MB together); the browser's own scratch in /tmp, reckoned 50 MB at most
+(0 MB of difference MEASURED after the read of n4576 and the run of n4579). No build. Nothing in a tracked tree. Peak reckoned: 51 MB at most.
+Free before: work disk 8681 MB, memory disk 3979 MB (floors 500 and 2,000).
+Load before: 0.81 0.97 0.85 1/156 27905, on 4 cores. Tree status lines: 0. HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b.
