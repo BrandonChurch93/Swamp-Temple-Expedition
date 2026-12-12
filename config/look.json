@@ -1719,6 +1719,10 @@
         "lantern-glass": {
           "wears": "hands-lantern-glass",
           "wearsNote": "The build's starting number (here a name: the surface worn), set by the hands builder at 8:33 PM MT, Dec 11, 2026 (the deputy's note n4262 of that day: a shared row is not changed, the hands' thing gets a row of its own): a trial on agent/hands-look-r1, where it can be taken back."
+        },
+        "lantern-flame": {
+          "wears": "hands-lantern-flame",
+          "wearsNote": "The build's starting number (here a name: the surface worn), set by the hands builder at 1:18 AM MT, Dec 12, 2026 (the deputy's note n4395 of that day: a row of the hands' own for the flame, the shared row unchanged)."
         }
       },
       "flooded": {
@@ -5967,6 +5971,72 @@
         "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
         "wetGloss01": 0.5,
         "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte. LOG 7:05 AM MT, Dec 6, 2026: 1 to 0.5: beside S06, S08, S09, S12 the shared stone read as pale smooth plates (by out/work/flat.py the fine grain of the walls a third of the approved pictures': flooded left wall 3.28 against 9.86); rough trials fl-R5 to fl-R8, ht-R8: a finer grain, a darker dark, more furrow, the maker's moss mask twice; flooded left wall fine 5.43, the heart's near pier 58.8 (S12 63.1): the wet's sheen on the walls read as plastic",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
+      "hands-lantern-flame": {
+        "note": "The hands' own row of the surface \"lantern-flame\", which is a shared row: a copy of that row as it stood on main 1dff1468c, with `colour`, `darkColour` and `glow` changed on Dec 12, 2026 (the deputy's note n4395: a row of the hands' own, the shared row unchanged). Worn through surfaces.wearByUnit.hands. The light the lantern throws on the world is not this row's: it is the light group of the carried light (lightGroups.lantern) and the numbers of inside that go with it.",
+        "colour": [
+          1,
+          0.33,
+          0.17
+        ],
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 1:14 AM MT, Dec 6, 2026: [1, 0.55, 0.18] to [1, 0.5, 0.12]: the flame stays orange-yellow; by the hands builder's measure of 1:05 AM MT, Dec 6 (STATED by it: three scratch trials of the lantern held at eye height beside its thing picture, film tier; not measured by the quality team); what it does to the lantern on the post at the landing is UNKNOWN. LOG 1:18 AM MT, Dec 12, 2026: [1, 0.5, 0.12] to [1, 0.33, 0.17]: the flame the hands hold stood a pale yellow drop beside the picture's orange flame (the bright points of the flame on the film still of hands.test: mean 250, 241, 178, hue 52; T-B's: 239, 201, 155, hue 33): its light (colour times glow) stood far over what the frame holds in red and in green alike, so less glow and less green in the colour; in this row only, the shared row \"lantern-flame\" stays as it is (the deputy's note n4395 of Dec 12, 2026); by the hands builder's measure of that hour on stills of hands.test beside T-B (STATED by it; not measured by the quality team); what it does in another light than the landing's is UNKNOWN.",
+        "darkColour": [
+          1,
+          0.26,
+          0.14
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 1:18 AM MT, Dec 12, 2026: [1, 0.4, 0.1] to [1, 0.26, 0.14]: the flame the hands hold stood a pale yellow drop beside the picture's orange flame (the bright points of the flame on the film still of hands.test: mean 250, 241, 178, hue 52; T-B's: 239, 201, 155, hue 33): its light (colour times glow) stood far over what the frame holds in red and in green alike, so less glow and less green in the colour; in this row only, the shared row \"lantern-flame\" stays as it is (the deputy's note n4395 of Dec 12, 2026); by the hands builder's measure of that hour on stills of hands.test beside T-B (STATED by it; not measured by the quality team); what it does in another light than the landing's is UNKNOWN.",
+        "roughness01": 1,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "grainM": [
+          0.05,
+          0.3
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
+        "furrow01": 0,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
+        "reliefM": 0.0005,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 2.5,
+        "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly. LOG 1:14 AM MT, Dec 6, 2026: 3 to 2: the flame burnt out to pale yellow; by the hands builder's measure of 1:05 AM MT, Dec 6 (STATED by it: three scratch trials of the lantern held at eye height beside its thing picture, film tier; not measured by the quality team); what it does to the lantern on the post at the landing is UNKNOWN. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"dark dome on pale loops, not a lamp\"); was 2. LOG 1:18 AM MT, Dec 12, 2026: 6 to 2.5: the flame the hands hold stood a pale yellow drop beside the picture's orange flame (the bright points of the flame on the film still of hands.test: mean 250, 241, 178, hue 52; T-B's: 239, 201, 155, hue 33): its light (colour times glow) stood far over what the frame holds in red and in green alike, so less glow and less green in the colour; in this row only, the shared row \"lantern-flame\" stays as it is (the deputy's note n4395 of Dec 12, 2026); by the hands builder's measure of that hour on stills of hands.test beside T-B (STATED by it; not measured by the quality team); what it does in another light than the landing's is UNKNOWN.",
+        "glowCore01": 0.12,
+        "glowCore01Note": "The build's starting number, set by the hands builder at 2:44 AM MT, Dec 12, 2026 (the deputy's note n4421 of that day: the key in the lantern flame's row alone). How far the flame's own glow goes pale where its face looks at the eye; at its edge it keeps the row's colour. Why this number: in the picture of the thing the flame has a pale middle in an orange edge, and without the key the flame the hands hold stood one flat peach shape (the deputy's look of Dec 12, 2026). MEASURED by code among the flame's points (red at 225 or more) in the phone's preview still of hands.test, the share of pale points (blue over red at 0.75 or more): T-B 0.372, without the key 0, with it 0.444. The row's colour and glow are unchanged, so the edge is no deeper than before. What it does in another light than the landing's is UNKNOWN.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 1,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
+        "mossMaskTimes": 1,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
         "secondTint": [
           1,
           1,
