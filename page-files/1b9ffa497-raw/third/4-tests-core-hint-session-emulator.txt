@@ -1,0 +1,30 @@
+WHO: /root/tools_builder (the main clone, a whole tree, detached)
+HEAD: 1b9ffa497ae222e081f311b3d978131ecf45120b
+TREE: ff3b1c62f1e0e6707cfe13e1b15cfb2ade164b0e
+CHANGED FILES: 0
+BUILD MODE: the file builds its own site (vite build --outDir out/work/test-core-hint-session/dist --emptyOutDir); the working build of dist/ (rc 0, 8:55 AM) lies moved under /dev/shm/tools-moved/dist-working-1b9ffa497 (n4568) and is not read by this file
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+BUILD START LINE: free 1016 MB on the work disk; the build's peak 510 MB (counted: the size of public/; measured near 494 at 8:55 AM); difference 506 MB; the file empties its own old folder of 345 MB first, so the lowest is forecast about 851 MB
+FREE MB AT START: work 1016, memory 2737
+TIME: 8:59:59 AM MT, Dec 12, 2026
+COMMAND: npm test -- tests/core/hint-session-emulator.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/hint-session-emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/hint-session-emulator.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 59686[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn as words in the world from hints.afterSeconds after he came to the dock, before his rig at reading distance, and not before; on the boat a session is told of no keys; a session left, it is drawn no more [33m 50804[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 16:00:02
+[2m   Duration [22m 60.99s[2m (transform 76ms, setup 0ms, import 845ms, tests 59.69s, environment 0ms)[22m
+
+---- end of output
+WALL SECONDS: 64
+LEAST FREE WHILE IT RAN, each second from outside: work 850 MB, memory 2737 MB
+RC: 0

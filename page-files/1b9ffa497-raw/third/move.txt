@@ -1,0 +1,17 @@
+WHO: /root/tools_builder; n4568: dist/ moved to /dev/shm/tools-moved/dist-working-1b9ffa497
+TIME: 8:59:21 AM MT, Dec 12, 2026
+HEAD: 1b9ffa497ae222e081f311b3d978131ecf45120b; changed files: 0
+TARGET: does not exist (test -e, rc 1)
+SOURCE: dist/ 703 files, 345 MB by du
+FREE BEFORE: work 672 MB, memory 3082 MB
+COMMAND: cp -a dist /dev/shm/tools-moved/dist-working-1b9ffa497
+COPY RC: 0
+SUMS (sha256 of every file, sorted by path): source 703 lines, target 703 lines; cmp of the two lists RC: 0
+SUM OF THE LIST: 9224b381c30f3fd0ce3a3d32e384423eaad15ccc6613a1cbbdf2864ff4804345
+LISTS KEPT: out/work/play/n4568-raw/dist-sums-source.txt, out/work/play/n4568-raw/dist-sums-target.txt
+FREE AFTER COPY, BEFORE THE SOURCE GOES: work 671 MB, memory 2737 MB
+COMMAND: rm -r dist (the source, after the sums were equal); RC: 0
+SOURCE NOW: ls: cannot access 'dist': No such file or directory
+TARGET NOW: 703 files, 345 MB by du
+FREE AFTER: work 1016 MB, memory 2737 MB
+TREE: changed files 0, HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b

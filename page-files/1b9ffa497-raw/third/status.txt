@@ -1,0 +1,3 @@
+BUILD START LINE: free 1016 MB on the work disk; the build's peak 510 MB (counted: the size of public/; measured near 494 at 8:55 AM); difference 506 MB; the file empties its own old folder of 345 MB first, so the lowest is forecast about 851 MB
+4-tests-core-hint-session-emulator RC 0 seconds 64 least work 850 MB, memory 2737 MB; free now 1361/2737; own folder now:  MB
+DONE
