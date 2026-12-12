@@ -1,0 +1,20 @@
+WHO: hero_second_builder
+HEAD: 8d7f6ddc9a3724193e8d2f5117199d12e7839788 (local branch hero-escape-crown; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/walk/person-coarse.test.ts --reporter=default
+started: 6:28:19 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+ ✓  others  src/walk/person-coarse.test.ts (5 tests) 304878ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  61407ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  100096ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  54523ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  12042ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:28:19
+   Duration  306.51s (transform 917ms, setup 0ms, import 1.46s, tests 304.88s, environment 0ms)
+
+RC: 0
+ended: 6:33:26 AM MT, Dec 12, 2026

@@ -1,0 +1,22 @@
+bed-beside-the-causeway.bed.glb
+  bed-1-silt | silt-floor | x -9.00..9.00 y -2.40..-2.20 z 4.00..20.00
+    all:  4761 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %
+    z 19..20.5:   373 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %; y -2.40..-2.20
+    z 20..22:    81 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %; y -2.40..-2.20
+    x 8..9, z 4..20:   333 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %; y -2.40..-2.20
+    x 5..9, z 17..20:   225 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %; y -2.40..-2.20
+    x 5..10, z 20..23:    21 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %; y -2.40..-2.20
+  bed-2-broken-stone | fallen-causeway-head-stone-pale-with-lichen | x -7.46..7.74 y -2.35..-2.21 z 9.50..18.56
+    all:   631 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %
+    x 5..9, z 17..20:    50 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %; y -2.29..-2.21
+crossing-bed-under-the-crossing.glb
+  crossing.bed-under-the-crossing:silt-floor | silt-floor | x -10.00..10.00 y -2.32..-1.97 z 20.00..40.00
+    all:  1681 points; red 1.00..1.00 (mean 1.00), green 1.00..1.00 (mean 1.00), blue 0.00..0.00 (mean 0.00), blue under 0.99 at 100 %
+    z 19..20.5:    82 points; red 1.00..1.00 (mean 1.00), green 1.00..1.00 (mean 1.00), blue 0.00..0.00 (mean 0.00), blue under 0.99 at 100 %; y -2.28..-2.12
+    z 20..22:   205 points; red 1.00..1.00 (mean 1.00), green 1.00..1.00 (mean 1.00), blue 0.00..0.00 (mean 0.00), blue under 0.99 at 100 %; y -2.29..-2.12
+    x 8..9, z 4..20:     5 points; red 1.00..1.00 (mean 1.00), green 1.00..1.00 (mean 1.00), blue 0.00..0.00 (mean 0.00), blue under 0.99 at 100 %; y -2.20..-2.20
+    x 5..9, z 17..20:     9 points; red 1.00..1.00 (mean 1.00), green 1.00..1.00 (mean 1.00), blue 0.00..0.00 (mean 0.00), blue under 0.99 at 100 %; y -2.20..-2.20
+    x 5..10, z 20..23:    77 points; red 1.00..1.00 (mean 1.00), green 1.00..1.00 (mean 1.00), blue 0.00..0.00 (mean 0.00), blue under 0.99 at 100 %; y -2.29..-2.13
+bed-under-the-boardwalk.glb
+  boardwalk.bed-under-the-boardwalk:silt-floor | silt-floor | x -12.00..14.00 y -2.32..-1.67 z 38.00..56.00
+    all:  1961 points; red 0.00..0.00 (mean 0.00), green 1.00..1.00 (mean 1.00), blue 1.00..1.00 (mean 1.00), blue under 0.99 at 0 %
