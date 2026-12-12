@@ -44,7 +44,17 @@ describe('the causeway', () => {
     // sheet its stand-in was, at the same place, and nowhere as a stand-in. Nothing else is neither a model nor a stand-in.
     const waters = stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water');
     expect(waters.length).toBe(2);
-    expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual(waters.map(builtWaterOf));
+    // Brandon's yes, Dec 12, 2026, 1:02 PM MT (the lead's ruling, 1:45 PM MT), this unit only: exactly four sheets, nothing dropped.
+    const sheets = list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin');
+    expect(sheets.length).toBe(4);
+    expect(sheets.slice(0, 2)).toEqual(waters.map(builtWaterOf));
+    const upper = [{ x: [-9, -1.4], z: [4, 20], top: 0.03 }, { x: [1.4, 9], z: [4, 20], top: 0.03 }];
+    for (const [i, own] of upper.entries()) {
+      const sheet = sheets[2 + i] as unknown as { is: string; pose: { p: number[] }; shape: { kind: string; outline: number[][] } };
+      expect([sheet.is, sheet.shape.kind]).toEqual(['water', 'water']);
+      const [xs, zs] = [0, 1].map((k) => sheet.shape.outline.map((corner) => corner[k] + sheet.pose.p[k * 2]));
+      for (const [got, want] of [[Math.min(...xs), own.x[0]], [Math.max(...xs), own.x[1]], [Math.min(...zs), own.z[0]], [Math.max(...zs), own.z[1]], [sheet.pose.p[1], own.top]]) expect(got).toBeCloseTo(want, 9);
+    }
     expect(standInsOf(list).filter((s) => s.shape.kind === 'water')).toEqual([]);
     expect(standInsOf(list).filter((s) => models.some((model) => model.part === s.part))).toEqual([]);
     // Each is held to its solid in ./sample/head.test.ts, ./sample/others.test.ts, ./sample/plinth.test.ts, ./sample/fallen.test.ts and ./sample/stone.test.ts (the stone floors and walls: the lead's notes n2550 and n2570). Here the layout's own stand-in
