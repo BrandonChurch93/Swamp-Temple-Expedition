@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch134 is on `main`; batch135 is not cut.
+- Open step: batches: batch135 is on `main`; batch136 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3200,6 +3200,7 @@ none
 - Dec 11, 2026, 3:55 PM MT: Linked, lead's word 3:07 PM: the build's models' cache to the memory disk; after a restart the dead link ends a build with ENOENT; then make the folder again or remove the link.
 - Dec 11, 2026, 3:55 PM MT: Publish try of f4be589b9 blocked about 3:42 PM by the platform's visual check, the white band at rows 694 to 746; no second try; folders restored 3:43 PM; c7636729f stays published.
 - Dec 11, 2026, 3:55 PM MT: Fault 92: the deputy's: the light gate was named as 26 files and sent as 23; a search by code found 30; the seven missing were sent at once and ran green.
+- Dec 11, 2026, 5:02 PM MT: Landed, by addendum 019: batch 135, agent/tools-sound-placing eebfb21aa merged into main: S1, sound placing code and its tests: allow list, fail-closed build step, no pack and no piece placed; quick set 311
 
 ## From planning (Dec 1, 2026)
 
