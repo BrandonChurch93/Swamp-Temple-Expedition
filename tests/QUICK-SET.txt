@@ -258,6 +258,7 @@ tests/tools/gate-phase4.test.mjs
 tests/tools/gate.test.mjs
 tests/tools/hostcheck.test.mjs
 tests/tools/judged.test.mjs
+tests/tools/kept-take-held.test.mjs
 tests/tools/kept-take.test.mjs
 tests/tools/lockcheck.test.mjs
 tests/tools/look.test.mjs
