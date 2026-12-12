@@ -59,7 +59,7 @@ export interface Pond {
   /** The label of a weir beside its part, and each weir: the stone of the layout it is a second length of, and by how far that stone's file is moved, in metres. */
   weirPiece: string;
   weirs: readonly { of: string; byM: readonly number[] }[];
-  /** The label of a length of the rim beside its part, and each length: the wall of the layout whose made file it is, the middle of the length in plan, the height of its top and its turn about the upright, in metres and degrees. */
+  /** The label of a length of the rim beside its part (with its number in the list, from 1: no two things of a list have one part and piece), and each length: the wall of the layout whose made file it is, the middle of the length in plan, the height of its top and its turn about the upright, in metres and degrees. */
   rimPiece: string;
   rims: readonly { of: string; x: number; z: number; topY: number; turnDeg: number; what: string }[];
 }
@@ -105,12 +105,12 @@ export function weirs(sources: WalkSources, file: Pond = pond): BuiltModel[] {
  * after the two weirs.
  */
 export function rims(sources: WalkSources, file: Pond = pond): BuiltModel[] {
-  return file.rims.map((rim) => {
+  return file.rims.map((rim, i) => {
     const wall = stone(sources, rim.of);
     const solid = solidOf(areaOf(sources, UNIT), rim.of);
     const tall = solid.size?.[1];
     if (tall === undefined) throw new Error(`causeway: "${rim.of}" of world/layout.json has no size.`);
-    return { ...wall, piece: file.rimPiece, pose: { p: [rim.x, rim.topY - tall, rim.z], q: turnAboutY((solid.turn_y_deg ?? 0) + rim.turnDeg) } };
+    return { ...wall, piece: `${file.rimPiece} ${i + 1}`, pose: { p: [rim.x, rim.topY - tall, rim.z], q: turnAboutY((solid.turn_y_deg ?? 0) + rim.turnDeg) } };
   });
 }
 
