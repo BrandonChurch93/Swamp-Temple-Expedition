@@ -1,6 +1,6 @@
 # The Escape, round 3: things before light. The torrents torn, the spray round, the far shaft back, the paving through the flood
 
-Builder: escape_light_builder. Round: 3:15 PM to 4:20 PM MT, Dec 12, 2026. Code: branch `agent/escape-build`, head `b1ed019d6`, six commits on round 2's `f729370aa`, cut from main `8f77a8ff6`. Nothing here is a score: a reader scores. Nothing here is landed: three of the commits wait for the lead's ruling.
+Builder: escape_light_builder. Round: 3:15 PM to 4:13 PM MT, Dec 12, 2026. Code: branch `agent/escape-build`, head `b1ed019d6`, six commits on round 2's `f729370aa`, cut from main `8f77a8ff6`. Nothing here is a score: a reader scores. Nothing here is landed: three of the commits wait for the lead's ruling.
 
 ## Why
 
