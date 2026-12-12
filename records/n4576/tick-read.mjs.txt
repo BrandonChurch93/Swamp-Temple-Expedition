@@ -1,0 +1,117 @@
+// n4576: THE ONE READ, as prepared in n4573 (out/work/sound_builder/n4573/tick-read.mjs) and made to the terms of the word n4576:
+// readings at 10 s, 30 s and one last before 115 s (asked at 112 s); where the loading line still stands then, the same page stays open and
+// is read once more at 300 s, then closed. One page, one start. Console and errors are kept raw in tick-read-console.txt.
+// It serves the built site at out/work/test-creatures-live/dist on 127.0.0.1 (tools/lib/serve.mjs), opens its plain address in the browser
+// of the tests (tools/lib/browser.mjs): no word in the address, no frame held, no key, no click. It builds nothing and changes no file of a tree.
+// Beside the page's own scripts it lays a counter (below, `counter`): it counts the display's frames by a callback of its own, marks the
+// frame and the time at which the world said ready and at which the loading line was hidden, and reads the tick once at that moment. It
+// sets nothing of the page's and holds no frame.
+// Run once from the root of the public clone:  env -u SOUND_CREDENTIAL timeout 345 node out/work/sound_builder/n4576/tick-read.mjs
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, '..', '..', '..', '..');
+const out = join(here, 'tick-read.txt');
+const raw = join(here, 'tick-read-console.txt');
+if (existsSync(out)) { console.log('tick-read.txt stands already: the read was made; nothing is run twice'); process.exit(99); }
+const say = (line) => { appendFileSync(out, `${line}\n`); console.log(line); };
+const free = () => execFileSync('df', ['-m', '--output=avail', '/', '/dev/shm']).toString().split('\n').slice(1).map((s) => s.trim()).filter(Boolean).join(' / ');
+const load = () => readFileSync('/proc/loadavg', 'utf8').trim();
+const clock = () => execFileSync('date', ['+%-I:%M:%S %p MT'], { env: { ...process.env, TZ: 'America/Boise' } }).toString().trim();
+
+// The end, whatever happens: 330 s after the start, the process goes.
+setTimeout(() => { say(`ENDED BY THE BOUND of 330 s at ${clock()}; free ${free()} MB; load ${load()}`); process.exit(3); }, 330000).unref();
+
+say(`n4576, the one read. Start ${clock()}. Free MB (work disk / memory disk): ${free()}. Load: ${load()}.`);
+say(`HEAD ${execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()}; credential set: ${process.env.SOUND_CREDENTIAL === undefined ? 'no' : 'YES'}`);
+if (process.env.SOUND_CREDENTIAL !== undefined) { say('the credential is set: nothing is started'); process.exit(4); }
+const cpu = (readFileSync('/proc/cpuinfo', 'utf8').match(/model name\s*:\s*(.*)/) ?? [])[1] ?? 'unknown';
+const mem = (readFileSync('/proc/meminfo', 'utf8').match(/MemTotal:\s*(\d+)/) ?? [])[1];
+say(`machine: ${execFileSync('nproc').toString().trim()} cores, ${cpu}, ${mem ? Math.round(Number(mem) / 1024) : '?'} MB of memory, node ${process.version}`);
+
+const { launchBrowser, openPage, readWebgl2 } = await import(join(root, 'tools', 'lib', 'browser.mjs'));
+const { serveDist } = await import(join(root, 'tools', 'lib', 'serve.mjs'));
+const server = await serveDist({ dir: join(root, 'out', 'work', 'test-creatures-live', 'dist') });
+const launched = await launchBrowser();
+const { context, page } = await openPage(launched.browser, { width: 1280, height: 720 });
+let t0 = Date.now();
+const since = () => ((Date.now() - t0) / 1000).toFixed(1);
+const keep = (line) => appendFileSync(raw, `${since()} s  ${line}\n`);
+const outside = [];
+page.on('console', (m) => keep(`console.${m.type()}: ${m.text()}`));
+page.on('pageerror', (e) => keep(`pageerror: ${e.stack || e.message}`));
+page.on('requestfailed', (r) => keep(`requestfailed: ${r.url()} ${r.failure()?.errorText ?? ''}`));
+page.on('crash', () => keep('the page crashed'));
+page.on('request', (r) => { if (!r.url().startsWith(server.url) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) outside.push(r.url()); });
+
+/** Laid before the page's scripts: counts frames, marks ready and the hiding of the line. It sets nothing of the page's. */
+const counter = () => {
+  const rec = { frames: 0, readyAtMs: null, readyAtFrame: null, readyFailed: null, wentAtMs: null, wentAtFrame: null, tickAtGoing: null };
+  window.__n4576 = rec;
+  let hooked = false;
+  const each = () => {
+    rec.frames += 1;
+    if (!hooked && window.showcase && window.showcase.ready) {
+      hooked = true;
+      const mark = (failed) => () => { rec.readyAtMs = performance.now(); rec.readyAtFrame = rec.frames; rec.readyFailed = failed; };
+      Promise.resolve(window.showcase.ready).then(mark(false), mark(true));
+    }
+    requestAnimationFrame(each);
+  };
+  requestAnimationFrame(each);
+  new MutationObserver(() => {
+    const line = document.getElementById('loading');
+    if (rec.wentAtMs === null && line && line.hidden) {
+      rec.wentAtMs = performance.now(); rec.wentAtFrame = rec.frames;
+      try { rec.tickAtGoing = window.showcase.state().tick; } catch { rec.tickAtGoing = 'no state'; }
+    }
+  }).observe(document, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+};
+await context.addInitScript(counter);
+
+/** What the page says of itself now; every word of it read, nothing set. */
+const read = () => page.evaluate(() => {
+  const line = document.getElementById('loading');
+  const stage = document.getElementById('stage');
+  let state = null, why = null;
+  try { state = window.showcase.state(); } catch (e) { why = String(e && e.message ? e.message : e); }
+  return {
+    lineStands: line ? !(line.hidden || getComputedStyle(line).display === 'none') : 'no such element',
+    tick: state ? state.tick : null, at: state?.walker?.table?.at ?? null, fault: state?.fault ?? null, noState: why,
+    stageCovered: stage ? stage.classList.contains('covered') : 'no such element', visible: document.visibilityState, focus: document.hasFocus(),
+    pageMs: Math.round(performance.now()), counter: window.__n4576 ?? null,
+  };
+});
+const at = async (seconds) => {
+  await new Promise((r) => setTimeout(r, Math.max(0, t0 + seconds * 1000 - Date.now())));
+  const asked = since();
+  let got;
+  try { got = await read(); } catch (e) { got = { failed: String(e.message).split('\n')[0] }; }
+  say(`READ at ${seconds} s (asked ${asked} s, answered ${since()} s after the address was asked): the loading line stands: ${got.lineStands === undefined ? 'NOT READ' : got.lineStands === true ? 'YES' : got.lineStands === false ? 'NO' : got.lineStands}; tick: ${got.tick === undefined ? 'NOT READ' : got.tick}`);
+  say(`  all of it: ${JSON.stringify(got)}`);
+  return got;
+};
+
+t0 = Date.now();
+say(`address asked at ${clock()}: ${server.url} , nothing after it (browser build ${launched.build}, ${launched.kind})`);
+page.goto(server.url, { waitUntil: 'commit', timeout: 320000 }).catch((e) => say(`goto: ${String(e.message).split('\n')[0]}`));
+await at(10);
+await at(30);
+const last = await at(112);
+if (last.lineStands !== false) {
+  say('the line stands, or was not read, at the last reading before 115 s: the same page stays open and is read once more at 300 s');
+  await at(300);
+}
+let gl = null;
+try { gl = await Promise.race([readWebgl2(page), new Promise((r) => setTimeout(() => r({ failed: 'no answer in 10 s' }), 10000))]); } catch (e) { gl = { failed: String(e.message).split('\n')[0] }; }
+say(`the drawing side, asked after the last reading: ${JSON.stringify(gl && !gl.failed ? { renderer: gl.renderer, vendor: gl.vendor, version: gl.version, userAgent: gl.userAgent, hardwareConcurrency: gl.hardwareConcurrency } : gl)}`);
+say(`addresses asked outside this machine: ${outside.length ? outside.slice(0, 5).join(' | ') : 'none'}`);
+say(`console and errors, raw: ${existsSync(raw) ? readFileSync(raw, 'utf8').split('\n').filter(Boolean).length : 0} lines in tick-read-console.txt`);
+await context.close().catch(() => undefined);
+await launched.browser.close().catch(() => undefined);
+await server.close();
+say(`End ${clock()}, ${since()} s after the address was asked. Free MB: ${free()}. Load: ${load()}.`);
+process.exit(0);

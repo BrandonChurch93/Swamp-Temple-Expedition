@@ -1,0 +1,9 @@
+RULE 10 for n4576, written before the read starts. Dec 12, 2026, 9:33 AM MT.
+The step: env -u SOUND_CREDENTIAL timeout 345 node out/work/sound_builder/n4576/tick-read.mjs , once, alone, from the clone's root (detached at 1b9ffa497).
+It writes: tick-read.txt and tick-read-console.txt beside itself (text, reckoned under 1 MB together); the browser's own scratch in /tmp, reckoned
+50 MB at most (the page file's run took 32 MB beside its two builds), taken away by the browser when it closes. No build. Nothing in a tracked tree.
+Free before: work disk 8682 MB, memory disk 3979 MB. Would leave on the work disk about 8,630 MB (floor 500); memory disk watched (floor 2,000).
+Load before: 0.00 0.01 0.61 1/153 25897, on 4 cores. Tree status lines: 0. HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b.
+Changed against the paper of n4573 (named): the terms of n4576 ask a last reading before 115 s and one at 300 s where the line stands, so the bound is 330 s and the
+timeout 345 s, not 100 and 115; console and errors go raw into a file; a counter is laid beside the page's scripts to count the display's frames and to mark
+the frame and time at which the line is hidden (the word asks "after how many frames and seconds the line went"). It sets nothing of the page's.

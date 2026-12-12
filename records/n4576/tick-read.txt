@@ -1,0 +1,14 @@
+n4576, the one read. Start 9:33:26 AM MT. Free MB (work disk / memory disk): 8682 / 3979. Load: 0.48 0.11 0.64 2/166 25993.
+HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b; credential set: no
+machine: 4 cores, Intel(R) Xeon(R) Processor @ 2.90GHz, 7957 MB of memory, node v20.20.2
+address asked at 9:33:30 AM MT: http://127.0.0.1:39913/ , nothing after it (browser build 1255, shell)
+READ at 10 s (asked 10.0 s, answered 18.6 s after the address was asked): the loading line stands: YES; tick: 0
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":18473,"counter":{"frames":14,"readyAtMs":null,"readyAtFrame":null,"readyFailed":null,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+READ at 30 s (asked 30.0 s, answered 67.6 s after the address was asked): the loading line stands: YES; tick: 0
+  all of it: {"lineStands":true,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":true,"visible":"visible","focus":true,"pageMs":67434,"counter":{"frames":15,"readyAtMs":56035.5,"readyAtFrame":14,"readyFailed":false,"wentAtMs":null,"wentAtFrame":null,"tickAtGoing":null}}
+READ at 112 s (asked 112.0 s, answered 119.0 s after the address was asked): the loading line stands: NO; tick: 0
+  all of it: {"lineStands":false,"tick":0,"at":"landing.boat","fault":null,"noState":null,"stageCovered":false,"visible":"visible","focus":true,"pageMs":118854,"counter":{"frames":18,"readyAtMs":56035.5,"readyAtFrame":14,"readyFailed":false,"wentAtMs":118729.90000009537,"wentAtFrame":18,"tickAtGoing":0}}
+the drawing side, asked after the last reading: {"failed":"no answer in 10 s"}
+addresses asked outside this machine: none
+console and errors, raw: 1 lines in tick-read-console.txt
+End 9:35:51 AM MT, 140.8 s after the address was asked. Free MB: 8682 / 3979. Load: 2.66 1.05 0.92 2/166 26469.
