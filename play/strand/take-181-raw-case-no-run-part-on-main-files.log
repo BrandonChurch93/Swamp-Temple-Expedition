@@ -1,0 +1,61 @@
+WHO scenes_near_builder
+HEAD 01ec53fd2ff98e1b3d217d2263ba7c4c8e5fb326 (agent/scenes-near-strand) + the same case; public/models/boardwalk/models.json as main 1b9ffa497 has it (main's files)
+DATE Sat Dec 12 09:17:10 MST 2026
+COMMAND npx vitest run src/scenes/crossing/models.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/crossing/models.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1036[2mms[22m[39m
+     [32m✓[39m hands to the page the table the config names: every way of steps of the unit and the built things of its area as files, and no stand-in of them[32m 158[2mms[22m[39m
+     [32m✓[39m lays no point of a board over the walk's footing and none beside the steps, and a copy that is lifted by one rise or pushed aside is found[32m 4[2mms[22m[39m
+     [32m✓[39m slants the boards from under the upper floor into the water and down to the bed[32m 1[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid's width is found [33m 317[2mms[22m[39m
+     [32m✓[39m lets the top of each thing the layout sinks break the water, its sides under it, dark at the waterline and not all the way down, and a copy left on the bed, raised a hand or marked dark to its foot is found[32m 12[2mms[22m[39m
+     [32m✓[39m lays the built bed where the layout has its floor: over the whole of the floor's box and nowhere beside it, its rim at the box's top, no point of it under the box or out of the water, and a copy raised, sunk, shrunk or shifted is found[32m 36[2mms[22m[39m
+     [32m✓[39m names for its own files a colour sheet in the place of the folder's, with the folder's own relief, and a copy with a row lost, a sheet that is not there or another relief is found[32m 7[2mms[22m[39m
+     [32m✓[39m ends the hung moss at uneven heights in the frame of the crossing's picture, and a copy whose tresses all end at one height is found[32m 43[2mms[22m[39m
+     [32m✓[39m narrows each tress of the hung moss to a point at its foot in the frame of the crossing's picture, and a copy whose tresses keep one width down to the foot is found[32m 98[2mms[22m[39m
+[31m     [31m×[31m hangs the moss of the crossing's and the landing's trunks in a sheet of its own, of lighter strands than the folder's, and a copy that wears the folder's sheet is found[39m[33m 355[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/crossing/models.test.ts[2m > [22mthe built way down off the broken end[2m > [22mhangs the moss of the crossing's and the landing's trunks in a sheet of its own, of lighter strands than the folder's, and a copy that wears the folder's sheet is found
+[31m[1mAssertionError[22m: expected [ …(13) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "crossing-trunk-behind-the-platform-left.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "crossing-trunk-crossing-left.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "crossing-trunk-crossing-left-far.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "crossing-trunk-crossing-right-1.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "crossing-trunk-crossing-right-2.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "crossing-trunk-crossing-right-far.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "landing-trunk-far-left.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "landing-trunk-far-right.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "landing-trunk-left.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "landing-trunk-left-far.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "landing-trunk-right-near.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+   "landing-trunk-right-of-the-boardwalk.glb: the strand of hanging-moss.colour.png is 1.00 times as light as the folder's (its middle level run: 7 texels)",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/crossing/models.test.ts:[2m585:28[22m[39m
+    [90m583|[39m       [35mreturn[39m out[33m;[39m
+    [90m584|[39m     }[33m;[39m
+    [90m585|[39m     [34mexpect[39m([34mfaults[39m(folder))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m586|[39m     // The broken copies: one file's row for the moss lost (it wears t…
+    [90m587|[39m     const copy = (): FolderTable => JSON.parse(JSON.stringify(folder))…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m9 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 16:17:11
+[2m   Duration [22m 2.54s[2m (transform 773ms, setup 0ms, import 1.32s, tests 1.04s, environment 0ms)[22m
+
+RC 1

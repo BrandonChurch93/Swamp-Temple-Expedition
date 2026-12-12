@@ -1,0 +1,19 @@
+WHO scenes_near_builder
+HEAD f266cbd41722d5e3951dde3549eb6710b928593c (branch agent/scenes-near-strand)
+COMMAND npx vitest run src/walk/person-coarse.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 302150[2mms[22m[39m
+     [33m[2m✓[22m[39m at 12 ticks a look he comes to the last state of the take, and no obstacle stops him [33m 59079[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: at 20 ticks a look he does not come to the last state of the take [33m 98962[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the same inputs, the same calls at the device and stands in the same places as before the number was there [33m 55769[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums [33m 12197[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 16:35:49
+[2m   Duration [22m 303.87s[2m (transform 916ms, setup 0ms, import 1.54s, tests 302.15s, environment 0ms)[22m
+
+RC 0
+SECONDS 305

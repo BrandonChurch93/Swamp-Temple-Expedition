@@ -1,0 +1,15 @@
+WHO scenes_near_builder
+HEAD f266cbd41722d5e3951dde3549eb6710b928593c (branch agent/scenes-near-strand), clean; take 181's files
+COMMAND npx vitest run src/scenes/crossing/models.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/models.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1276[2mms[22m[39m
+     [33m[2m✓[22m[39m hangs the moss of the crossing's and the landing's trunks in a sheet of its own, of lighter strands than the folder's, and a copy that wears the folder's sheet is found [33m 629[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 16:41:38
+[2m   Duration [22m 3.04s[2m (transform 902ms, setup 0ms, import 1.59s, tests 1.28s, environment 0ms)[22m
+
+RC 0
