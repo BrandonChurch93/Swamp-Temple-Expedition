@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 3bde2323815285c12d60cc0f21a8b800e4bf2474 on agent/scenes-far-heart-walls (origin/main: 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd)
+COMMAND: timeout 5400 npm run still -- --scene world --view heart.test --out out/work/trunk/heart.test.t73.png
+processes of earlier starts alive (pgrep count): 0
+free before: 734 MB
+git status --short before: ?? node_modules;
+START: 4:29:58 AM MT, Dec 12, 2026

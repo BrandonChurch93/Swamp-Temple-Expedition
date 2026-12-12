@@ -1,0 +1,110 @@
+{
+ "mainRightA": {
+  "png": "/home/user/workspace/ste/out/work/wt-far2/out/work/trunk/walls-main-pv2.png",
+  "box": [
+   1750,
+   610,
+   1800,
+   660
+  ],
+  "centrePx": [
+   1774,
+   634
+  ],
+  "swing01": 0.7544,
+  "turnShare01": 0.6875,
+  "pitchPx": 31.0,
+  "ringShareOfSwing01": 0.878,
+  "meanLight": 0.0237,
+  "followByPart": [
+   0.364,
+   0.467,
+   0.626,
+   0.717,
+   0.769,
+   0.677,
+   0.473,
+   0.387,
+   0.465,
+   0.534,
+   0.504,
+   0.701,
+   0.776,
+   0.619,
+   0.623,
+   0.714
+  ]
+ },
+ "mainRightB": {
+  "png": "/home/user/workspace/ste/out/work/wt-far2/out/work/trunk/walls-main-pv2.png",
+  "box": [
+   2180,
+   630,
+   2240,
+   690
+  ],
+  "centrePx": [
+   2204,
+   642
+  ],
+  "swing01": 0.4316,
+  "turnShare01": 0.25,
+  "pitchPx": 34.0,
+  "ringShareOfSwing01": 0.565,
+  "meanLight": 0.0182,
+  "followByPart": [
+   -0.268,
+   0.154,
+   0.556,
+   0.747,
+   0.794,
+   0.682,
+   0.082,
+   0.424,
+   -0.024,
+   0.053,
+   -0.015,
+   0.39,
+   0.498,
+   0.489,
+   0.324,
+   -0.009
+  ]
+ },
+ "mainLeft": {
+  "png": "/home/user/workspace/ste/out/work/wt-far2/out/work/trunk/walls-main-pv2.png",
+  "box": [
+   920,
+   610,
+   970,
+   660
+  ],
+  "centrePx": [
+   944,
+   634
+  ],
+  "swing01": 0.1036,
+  "turnShare01": 0.625,
+  "pitchPx": 31.0,
+  "ringShareOfSwing01": 0.749,
+  "meanLight": 0.1953,
+  "followByPart": [
+   0.154,
+   0.143,
+   0.641,
+   0.83,
+   0.879,
+   0.829,
+   0.561,
+   0.443,
+   0.579,
+   0.541,
+   0.472,
+   0.45,
+   0.717,
+   0.696,
+   0.759,
+   0.101
+  ]
+ }
+}

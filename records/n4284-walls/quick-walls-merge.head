@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: c09510374ee1b8a30aa29d0a0c1bb153e7165b4f on agent/scenes-far-heart-walls (origin/main: 71d40e9ccf1daebe74eea698f433e5c6baa55e41)
+COMMAND: npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | awk 'NF {print $1}') < /dev/null > /home/user/workspace/ste/out/work/n4291/quick-walls-merge.raw.log 2>&1   (329 files of the list; sha256 of the list 13b79a566d9fdaef)
+processes of earlier starts alive (pgrep count): 0
+free before: 711 MB
+git status --short before: ?? node_modules;
+START: 5:27:01 AM MT, Dec 12, 2026

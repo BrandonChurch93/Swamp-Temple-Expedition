@@ -1,0 +1,32 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/heart/stone.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 2294[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.heart.build.stone.models`), and a table read from another place is caught[32m 3[2mms[22m[39m
+     [33m[2m✓[22m[39m names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught [33m 823[2mms[22m[39m
+     [32m✓[39m lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a block stand proud; a file moved or under another thing's id is caught[32m 180[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box [33m 535[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught [33m 658[2mms[22m[39m
+     [32m✓[39m names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set's; a set that lacks a thing is caught[32m 4[2mms[22m[39m
+[31m     [31m×[31m cuts no ring deeper than a worn one, keeps at most half of the carving over the seven runs, and leaves rings to be found on every run; rings cut whole and a face with none are caught[39m[32m 88[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/heart/stone.test.ts[2m > [22mthe wall's rings are worn and half lost, as its made files have them[2m > [22mcuts no ring deeper than a worn one, keeps at most half of the carving over the seven runs, and leaves rings to be found on every run; rings cut whole and a face with none are caught
+[31m[1mAssertionError[22m: expected 0.0807602478826259 to be less than or equal to 0.065[39m
+[36m [2m❯[22m src/scenes/heart/stone.test.ts:[2m346:25[22m[39m
+    [90m344|[39m     [35mconst[39m got [33m=[39m [34mread[39m(fields)[33m;[39m
+    [90m345|[39m     [34mexpect[39m(got[33m.[39mcellsLeast)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33mCELLS[39m)[33m;[39m
+    [90m346|[39m     [34mexpect[39m(got[33m.[39mdeepest)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mDEEP_M[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m347|[39m     [34mexpect[39m(got[33m.[39mmean [33m/[39m got[33m.[39mdeepest)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mLOST_01[39m)[33m;[39m
+    [90m348|[39m     [34mexpect[39m(got[33m.[39mkeptLeast)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33mKEPT_01[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 11:12:31
+[2m   Duration [22m 4.22s[2m (transform 789ms, setup 0ms, import 1.74s, tests 2.29s, environment 0ms)[22m
+

@@ -1,0 +1,110 @@
+{
+ "RightA": {
+  "png": "/home/user/workspace/ste/out/work/wt-far2/out/work/trunk/look-t73b.png",
+  "box": [
+   1750,
+   610,
+   1800,
+   660
+  ],
+  "centrePx": [
+   1774,
+   637
+  ],
+  "swing01": 0.2556,
+  "turnShare01": 0.3125,
+  "pitchPx": 34.0,
+  "ringShareOfSwing01": 0.72,
+  "meanLight": 0.0272,
+  "followByPart": [
+   0.297,
+   0.262,
+   0.031,
+   0.63,
+   0.568,
+   0.358,
+   -0.44,
+   0.248,
+   0.292,
+   0.177,
+   0.291,
+   0.608,
+   0.734,
+   -0.337,
+   0.192,
+   0.629
+  ]
+ },
+ "RightB": {
+  "png": "/home/user/workspace/ste/out/work/wt-far2/out/work/trunk/look-t73b.png",
+  "box": [
+   2180,
+   630,
+   2240,
+   690
+  ],
+  "centrePx": [
+   2222,
+   639
+  ],
+  "swing01": 0.1529,
+  "turnShare01": 0.25,
+  "pitchPx": 35.0,
+  "ringShareOfSwing01": 0.433,
+  "meanLight": 0.0207,
+  "followByPart": [
+   0.394,
+   0.329,
+   -0.192,
+   0.54,
+   0.416,
+   -0.059,
+   0.576,
+   0.269,
+   0.345,
+   0.28,
+   0.134,
+   0.655,
+   0.639,
+   0.001,
+   -0.097,
+   0.13
+  ]
+ },
+ "Left": {
+  "png": "/home/user/workspace/ste/out/work/wt-far2/out/work/trunk/look-t73b.png",
+  "box": [
+   920,
+   610,
+   970,
+   660
+  ],
+  "centrePx": [
+   929,
+   631
+  ],
+  "swing01": 0.0391,
+  "turnShare01": 0.0625,
+  "pitchPx": 32.0,
+  "ringShareOfSwing01": 0.639,
+  "meanLight": 0.2092,
+  "followByPart": [
+   0.011,
+   0.057,
+   0.212,
+   0.399,
+   0.696,
+   0.112,
+   -0.008,
+   0.159,
+   0.178,
+   0.08,
+   -0.378,
+   0.162,
+   0.084,
+   0.467,
+   0.288,
+   -0.02
+  ]
+ }
+}

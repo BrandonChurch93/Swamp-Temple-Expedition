@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 measure
+> node tools/measure.mjs --view heart.test --still /home/user/workspace/ste/out/work/wt-far2/out/work/trunk/heart.test.t73.png
+
+measure: 15 patches of /home/user/workspace/ste/out/work/wt-far2/out/work/trunk/heart.test.t73.png against S12, read by code; nothing is drawn on either.
+measure: light (0 to 1): mean difference -0.04452, mean unsigned 0.11163; from darkest to brightest patch 0.24601 in the still, 0.49253 in the picture.
+measure: colour (sRGB bytes): mean distance 69.69, largest 230.99.
+measure: against the last record (Dec 12, 2026, 3:47 AM MT): the unsigned light difference fell from 0.11333 to 0.11163.
+measure: no pass line. record -> out/work/measure/patches-heart.test.json
