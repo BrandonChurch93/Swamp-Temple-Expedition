@@ -18,8 +18,8 @@
           "public/models/spider/spider.rough.glb"
         ],
         "script": {
-          "branch": "agent/creatures-bake-spider-r1",
-          "commit": "07eddffd877c6806a6550aa25fc8c37037746e6f",
+          "branch": "agent/creatures-bake-spider-legs",
+          "commit": "cfcaff6abf2ae9b6790385f38526bb109f7793e1",
           "path": "pipeline/blender/spider/build.py"
         }
       }
@@ -41,8 +41,8 @@
           "public/models/spider/spider.rough.glb"
         ],
         "script": {
-          "branch": "agent/creatures-bake-spider-r1",
-          "commit": "07eddffd877c6806a6550aa25fc8c37037746e6f",
+          "branch": "agent/creatures-bake-spider-legs",
+          "commit": "cfcaff6abf2ae9b6790385f38526bb109f7793e1",
           "path": "pipeline/blender/spider/build.py"
         }
       }
@@ -64,8 +64,8 @@
           "public/models/spider/spider.rough.glb"
         ],
         "script": {
-          "branch": "agent/creatures-bake-spider-r1",
-          "commit": "07eddffd877c6806a6550aa25fc8c37037746e6f",
+          "branch": "agent/creatures-bake-spider-legs",
+          "commit": "cfcaff6abf2ae9b6790385f38526bb109f7793e1",
           "path": "pipeline/blender/spider/build.py"
         }
       }
