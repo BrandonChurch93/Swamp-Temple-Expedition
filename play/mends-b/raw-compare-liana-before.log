@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD e761ca24b1b697f8370bcaee38b06393a6b1984c
+COMMAND npm run compare -- --key S02 --still out/work/near/mends/liana-before-alligator.test.png
+
+> swamp-temple-expedition@0.0.0 compare
+> node tools/compare.mjs --key S02 --still out/work/near/mends/liana-before-alligator.test.png
+
+compare: still (2720x1530 shown at 748x421) beside S02 (2720x1530 shown at 748x421)
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S02.png
+RC 0

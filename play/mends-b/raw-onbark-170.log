@@ -1,0 +1,18 @@
+WHO scenes_near_builder
+HEAD 51fb2721f989b30cf8a68ce6036fb58e9bb9391b
+COMMAND python3 out/work/near/mends/onbark.py /home/user/workspace/ste/out/work/near/bake/bw-170/vine-curtain-across-the-boardwalk.whole.glb /home/user/workspace/ste/out/work/near/bake/bw-170/near-trunk-right-of-the-break.glb 4.7 38.0 -0.6 0.6 2.2
+corners near the trunk 14202 sampled 1500 with skin under them 1500
+out of the skin (m): least -0.417, median 0.008, most 1.148; share under the skin by more than 0.01 m: 0.16; share out of it by more than 0.05 m: 0.21
+  way round   0.. 30 deg:   91 corners, out of the skin least -0.005 most 0.021 m
+  way round  30.. 60 deg:   94 corners, out of the skin least -0.042 most 0.034 m
+  way round  60.. 90 deg:   79 corners, out of the skin least -0.008 most 0.013 m
+  way round  90..120 deg:   80 corners, out of the skin least -0.017 most 0.016 m
+  way round 120..150 deg:  374 corners, out of the skin least -0.369 most 1.148 m
+  way round 150..180 deg:  163 corners, out of the skin least -0.417 most 0.255 m
+  way round 180..210 deg:  162 corners, out of the skin least -0.057 most 0.129 m
+  way round 210..240 deg:  104 corners, out of the skin least -0.036 most 0.063 m
+  way round 240..270 deg:   82 corners, out of the skin least -0.020 most 0.031 m
+  way round 270..300 deg:   94 corners, out of the skin least -0.027 most 0.026 m
+  way round 300..330 deg:   83 corners, out of the skin least -0.029 most 0.024 m
+  way round 330..360 deg:   94 corners, out of the skin least -0.035 most 0.044 m
+RC 0

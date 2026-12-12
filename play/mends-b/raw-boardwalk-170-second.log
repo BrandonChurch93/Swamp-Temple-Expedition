@@ -1,0 +1,35 @@
+WHO scenes_near_builder
+HEAD 54661511c04bc1dd1c267f6d7e0ddebde6d040a2 (branch agent/scenes-near-mends) with take 170 laid, uncommitted
+DATE Fri Dec 11 22:26:49 MST 2026
+COMMAND npm test -- the five boardwalk files, gate/vines, causeway-vines
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/boardwalk/boardwalk.test.ts src/scenes/boardwalk/far-end.test.ts src/scenes/boardwalk/models.test.ts src/scenes/boardwalk/moves.test.ts src/scenes/boardwalk/swings.test.ts src/scenes/gate/vines.test.ts tests/scenes/causeway-vines.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/boardwalk.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1790[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins [33m 311[2mms[22m[39m
+     [33m[2m✓[22m[39m stops the walker at the curtain while it is whole [33m 528[2mms[22m[39m
+     [33m[2m✓[22m[39m has the curtain whole before the cut and cut from it on, at every state the route stands in, and draws the piece of it that the state names [33m 346[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/moves.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 842[2mms[22m[39m
+     [33m[2m✓[22m[39m moves no piece by a jump: from one step of the time to the next a place changes little and a turn changes little [33m 660[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/causeway-vines.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3562[2mms[22m[39m
+     [33m[2m✓[22m[39m have their row and the cut piece's row in the table the config names, and each file is what its row says [33m 1617[2mms[22m[39m
+     [33m[2m✓[22m[39m fall by the table (kit/02-SUBJECT.md, line 97: the cut pieces fall): every cut length is a node of the cut file that hangs, at the tick of the cut, where it hung in the whole vines, drops on its lowest point, never under the floor, and comes to rest where the file has it; what still hangs does not move [33m 1672[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/models.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 4083[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks [33m 2351[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each model where world/layout.json has its thing [33m 536[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/swings.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 523[2mms[22m[39m
+     [33m[2m✓[22m[39m cuts more with every swing, opens the way with the last, and draws the same on every run [33m 342[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/vines.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 346[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/far-end.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m49 passed[39m[22m[90m (49)[39m
+[2m   Start at [22m 05:26:49
+[2m   Duration [22m 6.42s[2m (transform 2.36s, setup 0ms, import 6.24s, tests 11.17s, environment 1ms)[22m
+
+RC 0
+SECONDS 7

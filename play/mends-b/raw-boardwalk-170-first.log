@@ -1,0 +1,63 @@
+WHO scenes_near_builder
+HEAD 54661511c04bc1dd1c267f6d7e0ddebde6d040a2 (branch agent/scenes-near-mends) with take 170 laid, uncommitted
+DATE Fri Dec 11 22:25:52 MST 2026
+COMMAND npm test -- src/scenes/boardwalk/boardwalk.test.ts src/scenes/boardwalk/far-end.test.ts src/scenes/boardwalk/models.test.ts src/scenes/boardwalk/moves.test.ts src/scenes/boardwalk/swings.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/boardwalk/boardwalk.test.ts src/scenes/boardwalk/far-end.test.ts src/scenes/boardwalk/models.test.ts src/scenes/boardwalk/moves.test.ts src/scenes/boardwalk/swings.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/moves.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 961[2mms[22m[39m
+     [33m[2m✓[22m[39m moves no piece by a jump: from one step of the time to the next a place changes little and a turn changes little [33m 779[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/boardwalk.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1882[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins [33m 359[2mms[22m[39m
+     [33m[2m✓[22m[39m stops the walker at the curtain while it is whole [33m 521[2mms[22m[39m
+     [33m[2m✓[22m[39m has the curtain whole before the cut and cut from it on, at every state the route stands in, and draws the piece of it that the state names [33m 318[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/swings.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 631[2mms[22m[39m
+     [33m[2m✓[22m[39m cuts more with every swing, opens the way with the last, and draws the same on every run [33m 355[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/far-end.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/boardwalk/models.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 3663[2mms[22m[39m
+     [32m✓[39m hands to the page the table the config names, and of a part in pieces the one piece its state says[32m 3[2mms[22m[39m
+     [32m✓[39m names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size[32m 57[2mms[22m[39m
+     [32m✓[39m hands in each node of the cut file as a model of its own while the pieces fall, each where the share of the fall has it[32m 27[2mms[22m[39m
+[31m     [31m×[31m holds each node of a file in pieces once, at the rest the table gives, and each length that fell lies on the planks or in the water[39m[32m 79[2mms[22m[39m
+     [32m✓[39m lays the thickest length that fell onto the planks wholly on a floor of the layout and beside the walker, clear of the middle line of the path by more than half his body[32m 41[2mms[22m[39m
+     [32m✓[39m lays the wood of every length that fell onto the planks over a floor of the layout: no point of it lies past the planks' edge[32m 65[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks [33m 2201[2mms[22m[39m
+     [32m✓[39m puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names[32m 90[2mms[22m[39m
+     [32m✓[39m lays the bare wood of a break face or a cut end on a surface of its own, which wears the sheets of the wood it belongs to[32m 12[2mms[22m[39m
+     [32m✓[39m hangs the wood of every stub of the cut curtain clear of the walker: no point of it lower than his eyes comes nearer to the middle line of the path than half his body[32m 40[2mms[22m[39m
+     [32m✓[39m keeps the wood of every stub clear of the walker through its whole swing: at no angle up to the one the table gives it does a point lower than his eyes come nearer to the middle line of the path than half his body[32m 194[2mms[22m[39m
+     [32m✓[39m ends the stubs that hang lower than his eyes at unlike heights: no row of cuts at one height, and their ends spread over more than half the width of his body[32m 33[2mms[22m[39m
+     [32m✓[39m shows the two thick cut stubs in a view of the unit, one at each side of the way: the bark of both hangs whole inside the frame of the layout's camera of one picture the unit is judged beside[32m 24[2mms[22m[39m
+     [32m✓[39m cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours[32m 36[2mms[22m[39m
+     [32m✓[39m lays the masks of the look on the top of the deck: moss in patches on a part of the boards and never evenly, wet over most of them[32m 45[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each model where world/layout.json has its thing [33m 506[2mms[22m[39m
+     [32m✓[39m carries the foot of a thing that lies across the planks and stops no body down into the water beside the deck, and none of it under the planks[32m 5[2mms[22m[39m
+     [32m✓[39m opens the canopy where the axis of each shaft, followed towards the sun of the layout, leaves it, and nowhere beside it[32m 91[2mms[22m[39m
+     [32m✓[39m stands every reed as a stem with a girth: a ring of three points round an area at its foot, no sheet whose foot is a line (take 169; the deputy's note n4263, point 4a)[32m 110[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/boardwalk/models.test.ts[2m > [22mthe built models of the boardwalk[2m > [22mholds each node of a file in pieces once, at the rest the table gives, and each length that fell lies on the planks or in the water
+[31m[1mAssertionError[22m: fall-17-single place 0: expected 0.004876279860734939 to be less than 0.001[39m
+[36m [2m❯[22m src/scenes/boardwalk/models.test.ts:[2m124:105[22m[39m
+    [90m122|[39m         [34mexpect[39m(found[33m.[39mlength[33m,[39m [32m`[39m[36m${[39mrow[33m.[39mfile[36m}[39m[32m: [39m[36m${[39mnode[33m.[39mnode[36m}[39m[32m`[39m)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m123|[39m         const p = found[0].translation ?? [0, 0, 0]; const q = found[0…
+    [90m124|[39m         for (let i = 0; i < 3; i += 1) expect(Math.abs(p[i] - node.at.…
+    [90m   |[39m                                                                                                         [31m^[39m
+    [90m125|[39m         [90m// A turn and its negative are one turn.[39m
+    [90m126|[39m         expect(Math.abs(q[0] * node.at.q[0] + q[1] * node.at.q[1] + q[…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m39 passed[39m[22m[90m (40)[39m
+[2m   Start at [22m 05:25:53
+[2m   Duration [22m 5.35s[2m (transform 2.32s, setup 0ms, import 5.48s, tests 7.16s, environment 0ms)[22m
+
+RC 1
+SECONDS 6

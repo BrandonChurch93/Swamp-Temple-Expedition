@@ -1,0 +1,40 @@
+WHO scenes_near_builder
+HEAD e761ca24b1b697f8370bcaee38b06393a6b1984c (branch agent/scenes-near-mends)
+TREE 0 changed files
+DATE Fri Dec 11 23:05:45 MST 2026
+FREE DISK BEFORE 1586 MB
+COMMAND npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 422918268 bytes before, 247126012 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-i2nFzTqx.js                       23.93 kB │ gzip:   9.58 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-QmG9qn5W.js                   61.60 kB │ gzip:  22.46 kB
+dist/assets/walked-BddASTk9.js                     233.59 kB │ gzip:  74.83 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-CIaxqFS8.js  1,453.93 kB │ gzip: 219.40 kB
+dist/assets/world-k0H88YYR.js                    1,494.07 kB │ gzip: 395.20 kB
+
+✓ built in 3.54s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.3s of the 3.5s build (92%).
+
+  total  %build  calls   avg   max  callback
+   1.4s     39%      1  1.4s  1.4s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 4
+FREE DISK AFTER 1586 MB
+ENDED Fri Dec 11 23:05:49 MST 2026
