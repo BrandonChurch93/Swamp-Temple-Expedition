@@ -3226,6 +3226,7 @@ none
 - Dec 11, 2026, 7:42 PM MT: Walk's look sample, a reading and no score: heart 3; landing, boardwalk, crossing, gate, logrun, roots, spider 4; causeway, alligator 5; flooded, sideroom set aside, walk built on them; escape, hands not made.
 - Dec 11, 2026, 7:42 PM MT: Rule 9 is departed from by Brandon's words of Dec 6: the lead gives no build finished word, sound is not made and stand-ins remain; rounds go on; the clock runs as started.
 - Dec 11, 2026, 8:07 PM MT: Landed, by addendum 019: batch 138, agent/tools-sound-words 163e23c75 merged into main: the pack index of S2, the page case turned, the sound tool's stop on unknown words, two new sound test files
+- Dec 11, 2026, 8:07 PM MT: Recorded: the quick list grown by tools' new test files tests/sound/words.test.mjs and tests/sound/promises.test.mjs; 313 quick files, 61 slow.
 
 ## From planning (Dec 1, 2026)
 
