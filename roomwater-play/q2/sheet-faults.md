@@ -25,7 +25,7 @@ much that direction differs from place to place (0 is all one way).
 
 | still | numbers changed from 72fc91fd3 | near lined / turn | blotch slope, dark<40, dark<25 | feet lined / turn | pale>140, luma, step down/across |
 |---|---|---|---|---|---|
-| main 7913246f1 | (foam patch 0.6, cover 0.25) | 0.66 / 0.39 | 7.73, 18.2%, - | 0.92 / 0.01 | 6.7%, 76.5, 6.63/4.36 |
+| main 7913246f1 | (main's foam: patch 0.6 m, cover 0.12, soft 0.3, colour 0.66, 0.56, 0.42) | 0.66 / 0.39 | 7.73, 18.2%, - | 0.92 / 0.01 | 6.7%, 76.5, 6.63/4.36 |
 | 72fc91fd3 | none | 0.70 / 0.30 | 11.76, 18.9%, 7.1% | 0.93 / 0.01 | 4.1%, 83.3, 9.12/5.14 |
 | t1 af8e83b56 | siltSoft01 0.6, rippleSlope 0.15, foamFoot01 1 | 0.65 / 0.44 | 9.97, 9.8%, 0.3% | 0.90 / 0.02 | 3.3%, 85.9, 7.98/5.34 |
 | t2 703c0d7dc | siltSoft01 0.6, rippleSlope 0.55, foamFoot01 1 | 0.76 / 0.20 | 11.61, 17.6%, 9.8% | 0.94 / 0.01 | 4.1%, 83.7, 9.59/4.66 |
