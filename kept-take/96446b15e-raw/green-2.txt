@@ -1,0 +1,15 @@
+WHO: tools_builder
+HEAD: 96446b15e3009fdf56c685c3645754f9c7258286
+COMMAND: npx vitest run tests/tools/kept-take-held.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/tools/kept-take-held.test.mjs (4 tests) 42195ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:24:28
+   Duration  43.67s (transform 1.03s, setup 0ms, import 1.23s, tests 42.20s, environment 0ms)
+
+WALL SECONDS: 46.580478703
+RC: 0

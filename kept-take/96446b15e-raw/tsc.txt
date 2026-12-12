@@ -1,0 +1,5 @@
+WHO: tools_builder
+HEAD: 933f4a81cbeb170594bad310a0af7f2070541d5a
+COMMAND: npx tsc --noEmit
+WALL SECONDS: 8.011962789
+RC: 0

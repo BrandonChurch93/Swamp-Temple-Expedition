@@ -1,0 +1,18 @@
+WHO: tools_builder
+HEAD: 96446b15e3009fdf56c685c3645754f9c7258286
+COMMAND: npx vitest run tests/tools/kept-take.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/tools/kept-take.test.mjs (10 tests) 1998ms
+     ✓ writes a kept file from a whole take, finds the same take the same, and fails on a broken copy with both sides named  420ms
+     ✓ neither writes nor compares a take that is not the whole take, and says what to run where no file is named or none is kept  360ms
+     ✓ fails on a broken copy of the whole take before a page is opened: it names both sides, draws nothing and writes no record  1196ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  14:25:16
+   Duration  2.33s (transform 99ms, setup 0ms, import 127ms, tests 2.00s, environment 0ms)
+
+WALL SECONDS: 6.332081345
+RC: 0

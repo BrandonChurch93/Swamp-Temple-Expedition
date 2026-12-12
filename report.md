@@ -1,5 +1,10 @@
 # tools_builder: report
 
+Time: 7:26 AM MT, Dec 12, 2026 (read from the clock before this line was written). n4509 point 2 handed in: a listed
+test holding the tree's take to the kept file, agent/tools-take-held 96446b15e (merge of main d8275c992): 4 of 4
+green in 44 to 48 s, 3 red of 4 on each of two broken copies; its line in the quick set, for the lead's ruling.
+Paper: kept-take/n4509-the-take-held.md; raw: kept-take/96446b15e-raw/.
+
 Time: 7:18 AM MT, Dec 12, 2026 (read from the clock before this line was written). Saved: n4499, n4509. ASK 88 done on
 the lead's word: the kit's reading; four old builds shown as builds of pushed commits holding nothing else, removed;
 26 old takes moved to the memory disk; work disk 552 to 1,036 MB, memory disk 2,223 to 3,105 MB. What the 12 draws

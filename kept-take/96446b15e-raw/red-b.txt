@@ -1,0 +1,78 @@
+WHO: tools_builder
+HEAD: 65dcc1e818acd4134660fbf96c06d6f190257d37 + the new file, in a COPY of the tree (/dev/shm/s1-scratch/n4509-copy-b): config/showcase.json seed 1936 -> 1937: a take that moved, the kept file untouched
+COMMAND: (in the copy) npx vitest run tests/tools/kept-take-held.test.mjs
+
+ RUN  v4.1.12 /dev/shm/s1-scratch/n4509-copy-b
+
+ ❯  others  tests/tools/kept-take-held.test.mjs (4 tests | 3 failed) 44258ms
+     ✓ is the performer's whole take, the one the kept file is of 28ms
+     × has the count of ticks the kept file keeps 87ms
+     × has the sum the kept file keeps 3ms
+     × is told THE SAME by the words the world's line and npm run take print 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/kept-take-held.test.mjs > the take this tree makes, held to the kept file > has the count of ticks the kept file keeps
+AssertionError: expected '41030 ticks made by this tree' to be '41158 ticks made by this tree' // Object.is equality
+
+Expected: "41158 ticks made by this tree"
+Received: "41030 ticks made by this tree"
+
+ ❯ tests/tools/kept-take-held.test.mjs:45:52
+     43|   it('has the count of ticks the kept file keeps', () => {
+     44|     const kept = readKept(readFileSync(rootPath(...KEPT_TAKE_FILE), 'u…
+     45|     expect(`${sum.ticks} ticks made by this tree`).toBe(`${kept.ticks}…
+       |                                                    ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   others  tests/tools/kept-take-held.test.mjs > the take this tree makes, held to the kept file > has the sum the kept file keeps
+AssertionError: expected 'sum d3cc34c36c72c75474186f9644b0ff715…' to be 'sum d38c3ac0fc85b9528ef8a1f5bd880befa…' // Object.is equality
+
+Expected: "sum d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4 made by this tree"
+Received: "sum d3cc34c36c72c75474186f9644b0ff71555bcbca37709875ac79b544392dcab4 made by this tree"
+
+ ❯ tests/tools/kept-take-held.test.mjs:50:51
+     48|   it('has the sum the kept file keeps', () => {
+     49|     const kept = readKept(readFileSync(rootPath(...KEPT_TAKE_FILE), 'u…
+     50|     expect(`sum ${sum.sha256} made by this tree`).toBe(`sum ${kept.sha…
+       |                                                   ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   others  tests/tools/kept-take-held.test.mjs > the take this tree makes, held to the kept file > is told THE SAME by the words the world's line and npm run take print
+AssertionError: expected [ …(4) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "kept take: THE SAME: 41158 ticks, sum d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4, as tools/kept-take.json keeps it",
++   "kept take: DIFFERS: the performer's whole take in out/work/takes/whole.take.json is not the one tools/kept-take.json keeps",
++   "  ticks: 41030 made, 41158 kept",
++   "  sum: d3cc34c36c72c75474186f9644b0ff71555bcbca37709875ac79b544392dcab4 made, d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4 kept",
++   "  A head that means to move the take writes the kept file again in its own commit and says why in the message: npm run take -- --file out/work/takes/whole.take.json --write",
+  ]
+
+ ❯ tests/tools/kept-take-held.test.mjs:56:19
+     54|     const kept = readKept(readFileSync(rootPath(...KEPT_TAKE_FILE), 'u…
+     55|     const { same, lines } = compareKept({ sum, kept, file: run.takeFil…
+     56|     expect(lines).toEqual([`kept take: THE SAME: ${kept.ticks} ticks, …
+       |                   ^
+     57|     expect(same).toBe(true);
+     58|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  14:23:00
+   Duration  45.76s (transform 1.03s, setup 0ms, import 1.22s, tests 44.26s, environment 0ms)
+
+WALL SECONDS: 48.995462098
+RC: 1
