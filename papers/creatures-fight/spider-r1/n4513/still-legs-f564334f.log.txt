@@ -1,0 +1,10 @@
+WHO creatures_builder
+WHEN 7:19:17 AM Dec 12 MT
+HEAD f564334f07b8372d306eda8619a0e1fd23b2728c (HEAD)
+TREE 0 changed paths
+COMMAND node src/creatures/show.mjs --take out/work/creatures/n4513/fight-legs-f564334f.json --tick 512 --tier preview
+show: /home/user/workspace/ste/out/work/creatures/fight-legs-f564334f-tick-512.png
+  preset setback.roots.cutWebs, 25 inputs, scene "world", tick 512, 1280x720, tier preview, 11304966 triangles, sha256 8ee32ab32465168d68640f2247fa135a18815f08bee025e5d40375b0f6235215
+  at the load: head (0.000, 1.650, -25.600), hand "main" (0.220, 1.350, -25.900), hand "other" (-0.220, 1.350, -25.900)
+RC 0
+

@@ -1,0 +1,21 @@
+WHO creatures_builder
+WHEN 7:24:49 AM Dec 12 MT
+HEAD 50240365ece130bb7cb9b46c7a910fe494568011 (agent/creatures-spider-rear-legs)
+TREE 0 changed paths
+COMMAND npx vitest run src/walk/person-coarse.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  src/walk/person-coarse.test.ts (5 tests) 310285ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  61255ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  102596ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  56826ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  11952ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:24:50
+   Duration  312.06s (transform 852ms, setup 0ms, import 1.59s, tests 310.29s, environment 0ms)
+
+RC 0
+

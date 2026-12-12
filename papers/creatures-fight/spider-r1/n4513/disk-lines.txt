@@ -1,0 +1,3 @@
+7:14:50 AM Dec 12 | git fetch origin main (n4513) | writes 20 MB work, 0 MB memory | free before: work 644 MB, memory 2523 MB | start: yes
+7:16:16 AM Dec 12 | n4513: three builds (dist on the memory disk, replaced), two fight takes and two preview stills at tick 512, two merges, the lists on the one head | writes 40 MB work, 10 MB memory | free before: work 628 MB, memory 2523 MB | start: yes
+7:36:39 AM Dec 12 | SLIP 423: git fetch origin main (n4513, after the push) was started with no line here first; written after the fact | wrote about 4 MB work, 0 MB memory | free after: work 606 MB, memory 2523 MB

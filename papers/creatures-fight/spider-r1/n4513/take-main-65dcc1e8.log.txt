@@ -1,0 +1,18 @@
+WHO creatures_builder
+WHEN 7:16:31 AM Dec 12 MT
+HEAD 65dcc1e818acd4134660fbf96c06d6f190257d37 (HEAD)
+TREE 0 changed paths
+COMMAND env CREATURES_FIGHT_TAKE=out/work/creatures/n4513/fight-main-65dcc1e8.json npx vitest run tests/creatures/world.test.ts -t fight
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/creatures/world.test.ts (5 tests | 4 skipped) 7544ms
+     ✓ fight on the floors the scenes hand in: the walker backs to his place, the spider comes to its own and is fought down there  7542ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 4 skipped (5)
+   Start at  14:16:32
+   Duration  9.11s (transform 699ms, setup 0ms, import 1.38s, tests 7.54s, environment 0ms)
+
+RC 0
+

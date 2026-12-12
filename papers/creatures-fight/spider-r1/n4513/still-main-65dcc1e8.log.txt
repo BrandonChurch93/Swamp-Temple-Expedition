@@ -1,0 +1,10 @@
+WHO creatures_builder
+WHEN 7:16:41 AM Dec 12 MT
+HEAD 65dcc1e818acd4134660fbf96c06d6f190257d37 (HEAD)
+TREE 0 changed paths
+COMMAND node src/creatures/show.mjs --take out/work/creatures/n4513/fight-main-65dcc1e8.json --tick 512 --tier preview
+show: /home/user/workspace/ste/out/work/creatures/fight-main-65dcc1e8-tick-512.png
+  preset setback.roots.cutWebs, 25 inputs, scene "world", tick 512, 1280x720, tier preview, 11303550 triangles, sha256 cd484f9baaa501ae8eb8c40acd2e6d78fcde3ad0f5a3f22214cb8d3af1c549d9
+  at the load: head (0.000, 1.650, -25.600), hand "main" (0.220, 1.350, -25.900), hand "other" (-0.220, 1.350, -25.900)
+RC 0
+

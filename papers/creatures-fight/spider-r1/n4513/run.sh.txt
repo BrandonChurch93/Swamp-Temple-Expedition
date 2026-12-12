@@ -1,0 +1,33 @@
+#!/bin/bash
+# run.sh (n4513): part 1, the fight's view at tick 512, preview tier, unmarked, on main 65dcc1e81 and on the legs f564334f0
+# (each from its pushed head with a clean tree: build, the fight's take made anew by tests/creatures/world.test.ts, one still
+# by src/creatures/show.mjs). Part 2, the one head: the rear place 0e6ba948b with the legs and main merged in (merges, no rebase),
+# then build, tsc, the parts check, the rear-feet file, the spider's three slow files, person-coarse alone, the quick list whole.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; L=$W/n4513/log; K=/dev/shm/sp1/n4513; cd $S
+MAIN=65dcc1e818acd4134660fbf96c06d6f190257d37; LEGS=f564334f07b8372d306eda8619a0e1fd23b2728c; REAR=0e6ba948be8b9a71cff27903faccea37bcaec362
+step() { echo "$1" > $K.step; }
+fail() { echo "failed at $(cat $K.step)" > $K.rc; exit 1; }
+ok() { grep -q "^RC 0" "$1" || fail; }
+echo running > $K.rc; : > $K.secs; : > $K.stills; step clean
+[ -z "$(git status --porcelain)" ] || fail
+AN="$(git log -1 --format=%an 4c970e2)"; AE="$(git log -1 --format=%ae 4c970e2)"
+shot() { # <ref> <tag>
+  step "switch $2"; git switch -q --detach $1 || fail; [ -z "$(git status --porcelain)" ] || fail
+  step "build $2"; bash $R $L/build-$2.log npm run build; ok $L/build-$2.log
+  step "take $2"; bash $R $L/take-$2.log env CREATURES_FIGHT_TAKE=out/work/creatures/n4513/fight-$2.json npx vitest run tests/creatures/world.test.ts -t fight; ok $L/take-$2.log
+  step "still $2"; bash $R $L/still-$2.log node src/creatures/show.mjs --take out/work/creatures/n4513/fight-$2.json --tick 512 --tier preview; ok $L/still-$2.log
+  [ -s $W/fight-$2-tick-512.png ] || fail; echo "$2" >> $K.stills
+}
+T0=$SECONDS; shot $MAIN main-65dcc1e8; shot $LEGS legs-f564334f; echo "stills $((SECONDS-T0)) s" >> $K.secs
+step merge; git switch -q -c agent/creatures-spider-rear-legs $REAR || fail
+git -c gc.auto=0 -c maintenance.auto=false -c user.name="$AN" -c user.email="$AE" merge --no-ff -q -F $W/n4513/msg-legs.txt $LEGS > $L/merge-legs.log 2>&1 || fail
+git -c gc.auto=0 -c maintenance.auto=false -c user.name="$AN" -c user.email="$AE" merge --no-ff -q -F $W/n4513/msg-main.txt $MAIN > $L/merge-main.log 2>&1 || fail
+[ -z "$(git status --porcelain)" ] || fail; git rev-parse HEAD > $K.head
+step build-head; bash $R $L/head-build.log npm run build; ok $L/head-build.log
+step tsc; bash $R $L/head-tsc.log npx tsc --noEmit
+step parts; bash $R $L/head-parts.log node tools/parts.mjs --check
+step rear-feet; bash $R $L/head-rear-feet.log npx vitest run tests/creatures/spider-rear-feet.test.ts
+step slow; T0=$SECONDS; bash $R $L/head-slow.log npx vitest run tests/creatures/spider.test.ts tests/creatures/spider-late.test.ts tests/creatures/spider-mercy-person.test.ts; echo "slow $((SECONDS-T0)) s" >> $K.secs
+step coarse; T0=$SECONDS; bash $R $L/head-coarse.log npx vitest run src/walk/person-coarse.test.ts; echo "coarse $((SECONDS-T0)) s" >> $K.secs
+step quick; T0=$SECONDS; bash $R $L/head-quick.log npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | grep .); echo "quick $((SECONDS-T0)) s" >> $K.secs
+step end; echo done > $K.rc
