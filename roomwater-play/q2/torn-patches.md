@@ -73,3 +73,20 @@ mine for it (n4418 point 4: "foamFoot01 stays"):
   torn-patches/band-trial-take-ba13e7b2c-beside-foamStretch-1-6261c1502.png.
 
 Free MB: work 2,757, memory 3,593.
+
+## After the merge of main fb5b11846 (n4463 point 3), 4:52 AM MT
+
+- Head now: agent/roomwater-torn-patches 58c7a9b1a544952d1b12167f8cf75ec383ced6ef = the merge of main
+  fb5b1184659c51fa93558040646e75b254ef434a (batches 168 to 175) into ba13e7b2c; merged, not rebased; no joining line
+  was mine to settle (no conflict); the head differs from main in config/look.json alone, the two numbers and their notes.
+- npm run parts: rc 0, "2 stand-in, 344 built, 0 fallback, 2 ended ... Written: parts/PARTS.json (unchanged)".
+  npm run parts -- --check: rc 0, "The register on disk reads as the lists give it."
+- The list at 58c7a9b1a: 80 of 80 files, 710 of 710 cases; tsc 0 (4:42 to 4:46 AM; torn-patches/list-58c7a9b1a.txt).
+  src/walk/person-coarse.test.ts not run: the head touches config/look.json alone (water.risen's foam).
+- Stills drawn anew at fb5b11846 and at 58c7a9b1a: every measure of the table above is the same to the last figure
+  (main's still differs from the one at 0b1baf1ec in 0.00% of its places by over 2 luma; the take's likewise).
+- Pairs at these heads, unmarked, 640 each half: torn-patches/escape.test-main-fb5b11846-beside-take-58c7a9b1a.png and
+  torn-patches/escape.test-take-58c7a9b1a-beside-S13.png. The two pairs at ba13e7b2c stay; the band's two trial pairs
+  were drawn atop ba13e7b2c, before the merge.
+
+Free MB: work 2,731, memory 3,593.
