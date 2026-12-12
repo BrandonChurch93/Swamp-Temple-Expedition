@@ -843,6 +843,7 @@
     },
     {
      "note": "rust in patches; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): fewer patches, a duller and darker brown",
+     "note406": "Dec 12, 2026, 1:57 AM MT, beside T-B (the deputy's n4406, point 3): the broad patches leave the tank and stay on the rest: in T-B the tank is grey steel with a few small flakes and thin lines at its seams; measured orange share of the tank 0.423 against 0.122 (before: band01 none)",
      "colour": [
       0.11,
       0.058,
@@ -857,7 +858,34 @@
      "notOn": "worn",
      "note3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the tin stood cleaner than the picture's, which is blotched with rust on every part; the patches are more now (from 0.555 to 0.7, were 0.58 to 0.72).",
      "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin, a little redder (before: colour [0.11, 0.058, 0.034], from 0.555, to 0.7)",
-     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: colour [0.125, 0.06, 0.03], from 0.5, to 0.66). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: colour [0.125, 0.06, 0.03], from 0.5, to 0.66). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye",
+     "band01": [
+      0.2,
+      0.24,
+      1.5,
+      1.6
+     ]
+    },
+    {
+     "note": "small crisp flakes of rust on the tank: in place of the broad patches there, as T-B has them (Dec 12, 2026, 1:57 AM MT, the deputy's n4406, point 3)",
+     "colour": [
+      0.11,
+      0.058,
+      0.034
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 60.0,
+     "detail": 9.0,
+     "from": 0.66,
+     "to": 0.69,
+     "band01": [
+      -0.02,
+      -0.01,
+      0.19,
+      0.23
+     ],
+     "notOn": "worn"
     },
     {
      "note": "specks of rust; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): darker; after the view of the lantern held near beside T-B on Dec 6, 2026 (the built tin stood dotted dark all over, the picture's tin has stains and streaks and few dots): fewer",
@@ -875,6 +903,7 @@
     },
     {
      "note": "rust along the seam at the foot; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown",
+     "note406": "Dec 12, 2026, 2:02 AM MT, beside T-B (the deputy's n4406, point 3): thinner again after the first take (before: from 0.42, to 0.62)",
      "colour": [
       0.2,
       0.09,
@@ -884,8 +913,8 @@
      "metal": 0.05,
      "perMetre": 34.0,
      "detail": 8.0,
-     "from": 0.42,
-     "to": 0.62,
+     "from": 0.6,
+     "to": 0.72,
      "band01": [
       -0.01,
       0.0,
@@ -895,6 +924,7 @@
     },
     {
      "note": "rust along the tank's shoulder; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown; after the view of the lantern held near beside T-B on Dec 6, 2026 (the tank's top stood orange nearly whole, the picture's is grey with a few stains of rust): less",
+     "note406": "Dec 12, 2026, 2:02 AM MT, beside T-B (the deputy's n4406, point 3): thinner again after the first take (before: from 0.56, to 0.72)",
      "colour": [
       0.2,
       0.09,
@@ -904,8 +934,8 @@
      "metal": 0.05,
      "perMetre": 34.0,
      "detail": 8.0,
-     "from": 0.56,
-     "to": 0.72,
+     "from": 0.68,
+     "to": 0.76,
      "band01": [
       0.13,
       0.16,
@@ -935,6 +965,7 @@
     },
     {
      "note": "rust in the creases; after the view of the lantern held near beside T-B on Dec 5, 2026 (the lead's note n3045: the worst fault of my part beside its picture; the built tin stood clean with small specks, the picture's steel carries orange-brown rust where its parts meet: round the tubes' feet and heads, under the hood, round the plate): gathered in the hollows of the lantern's own shape, not on its open planes; from Dec 6, 2026 held off the wires marked bare (the ring, the guard), which lie in such a hollow whole and stood rust-orange from end to end; after the same view (Dec 6, 2026) darker and less of it: the plate's rim and the tank's top read bright orange, the picture's rust is a dark red-brown and thin at those places",
+     "note406": "Dec 12, 2026, 2:02 AM MT, beside T-B (the deputy's n4406, point 3): leaves the tank, where a thinner copy follows it; the rest as it stood (before: band01 none)",
      "colour": [
       0.17,
       0.075,
@@ -950,10 +981,42 @@
       0.012,
       0.5
      ],
-     "notOn": "worn"
+     "notOn": "worn",
+     "band01": [
+      0.2,
+      0.24,
+      1.5,
+      1.6
+     ]
+    },
+    {
+     "note": "rust in the tank's creases: a thinner copy of the layer before it, which leaves the tank (Dec 12, 2026, 2:02 AM MT, the deputy's n4406, point 3; the tank's orange share stood at 0.286 against 0.122 after the first take)",
+     "colour": [
+      0.17,
+      0.075,
+      0.035
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 48.0,
+     "detail": 8.0,
+     "from": 0.72,
+     "to": 0.9,
+     "hollow": [
+      0.012,
+      0.5
+     ],
+     "notOn": "worn",
+     "band01": [
+      -0.02,
+      -0.01,
+      0.19,
+      0.23
+     ]
     },
     {
      "note": "rust along the pressed edges (the tubes' rims, the hood's beads and lip, the tank's beads); After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the picture's tubes carry ragged orange-brown rust along their raised rims and the hood's lip a rusted line, where ours stood clean and pale; the layer is drawn in by how pointed the skin is, broken by its own noise, and held off the wires the hand rubs",
+     "note406": "Dec 12, 2026, 2:02 AM MT, beside T-B (the deputy's n4406, point 3): leaves the tank, where a thinner copy follows it; the rest as it stood (before: band01 none)",
      "colour": [
       0.2,
       0.09,
@@ -972,7 +1035,39 @@
      ],
      "notOn": "worn",
      "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the edges (before: from 0.62, to 0.8)",
-     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: from 0.52, to 0.72). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: from 0.52, to 0.72). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye",
+     "band01": [
+      0.2,
+      0.24,
+      1.5,
+      1.6
+     ]
+    },
+    {
+     "note": "rust along the tank's pressed edges: a thinner copy of the layer before it, which leaves the tank (Dec 12, 2026, 2:02 AM MT, the deputy's n4406, point 3; the tank's orange share stood at 0.286 against 0.122 after the first take)",
+     "colour": [
+      0.2,
+      0.09,
+      0.04
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 45.0,
+     "detail": 8.0,
+     "from": 0.7,
+     "to": 0.84,
+     "edge": [
+      0.51,
+      0.58,
+      0.22
+     ],
+     "notOn": "worn",
+     "band01": [
+      -0.02,
+      -0.01,
+      0.19,
+      0.23
+     ]
     },
     {
      "note": "thin streaks of rust that run down the tin; after the same view: the picture's tubes carry rust in runs down their length",
