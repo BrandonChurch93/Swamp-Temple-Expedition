@@ -68,7 +68,7 @@ water.risen on the head: siltColour 0.22, 0.15, 0.09; siltSun01 0.6; siltSoft01 
 
 ### After the merge
 - npm run parts: exit 0, "Written: parts/PARTS.json (unchanged)". npm run parts -- --check: exit 0, "The register on disk reads as the lists give it."
-- tests/world/risen-water.test.ts on the head: 11 of 11 (raw: foam-trail/trail-merged-case.txt). 2.5 clears it with the sheet's numbers: the widened lines measure what the feet add over the sheet's own cover and where their foam ends, and neither reads a number the sheet changed.
+- tests/world/risen-water.test.ts on the head: 11 of 11 (raw: foam-trail/trail-merged-case.txt). 2.5 clears it with the sheet's numbers: the widened lines measure what the feet add over the sheet's own cover and where their foam ends, and neither turns on a number the sheet changed (foamCover01, which the sheet changed, is read and taken off again).
 - The list: 74 of 74 files, 677 of 677, 12:37 to 12:42 AM MT; tsc exit 0.
 
 ### The test file and its cases, before (main 1dff1468c) and after (the head)
