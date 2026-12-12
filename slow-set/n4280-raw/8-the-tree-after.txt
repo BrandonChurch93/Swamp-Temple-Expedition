@@ -1,0 +1,13 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118
+TREE: 4983f710e79b36d742082fb50ac3c5b3a747f067
+FREE MB AT START: 846
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:07:25 PM MT, Dec 11, 2026
+COMMAND: sh -c echo "git status --porcelain: $(git status --porcelain | wc -l) lines"; git status --porcelain | head -20
+---- output
+git status --porcelain: 0 lines
+---- end of output
+WALL SECONDS: 0
+RC: 0

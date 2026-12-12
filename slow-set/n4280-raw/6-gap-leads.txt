@@ -1,0 +1,31 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118
+TREE: 4983f710e79b36d742082fb50ac3c5b3a747f067
+FREE MB AT START: 846
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:01:25 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- src/scenes/escape/gap-leads.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/escape/gap-leads.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+stdout | src/scenes/escape/gap-leads.test.ts > the round door's last gap for a walker who comes at the door's side of straight (the deputy's note n4058) > takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight
+N4058 GAP the door's side: 27 places, 19 headings to 45 degrees on both sides, 513 walks, not through: 0; past 45 to 85 degrees, 432 walks, not through: 0 (counted, not held)
+
+ ✓  others  src/scenes/escape/gap-leads.test.ts (4 tests) 50909ms
+     ✓ takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight  44145ms
+     ✓ fails on a broken copy: the side with no point named  6719ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  04:01:25
+   Duration  52.53s (transform 444ms, setup 0ms, import 1.44s, tests 50.91s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 53
+RC: 0

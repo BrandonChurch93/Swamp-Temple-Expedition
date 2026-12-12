@@ -1,0 +1,31 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118
+TREE: 4983f710e79b36d742082fb50ac3c5b3a747f067
+FREE MB AT START: 846
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 8:56:57 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- tests/scenes/near-held.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/scenes/near-held.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+stdout | tests/scenes/near-held.test.ts > a person who walks wrong in the near half > is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back
+near-held: 26 take-overs by 8 turns: {"on the way":36,"back on the way":160,"set back":12,"HELD":0}; the most steps aside or back in one: 3
+
+ ✓  others  tests/scenes/near-held.test.ts (3 tests) 122280ms
+     ✓ is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back  95452ms
+     ✓ the check can fail: with no W on the way back, the same person is held wherever he stood off the way  26822ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  03:56:57
+   Duration  137.10s (transform 775ms, setup 0ms, import 14.64s, tests 122.28s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 138
+RC: 0

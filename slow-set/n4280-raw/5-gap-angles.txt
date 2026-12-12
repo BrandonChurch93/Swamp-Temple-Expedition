@@ -1,0 +1,36 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118
+TREE: 4983f710e79b36d742082fb50ac3c5b3a747f067
+FREE MB AT START: 846
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:00:50 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- src/scenes/escape/gap-angles.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/escape/gap-angles.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+N4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+N4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ ✓  others  src/scenes/escape/gap-angles.test.ts (5 tests) 32176ms
+     ✓ takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap  11725ms
+     ✓ takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line  2136ms
+     ✓ takes one who walks straight at the door from the hall through, as before  415ms
+     ✓ fails on a broken copy: the round end asked first everywhere; the side alone everywhere  17892ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:00:51
+   Duration  34.00s (transform 406ms, setup 0ms, import 1.65s, tests 32.18s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 35
+RC: 0

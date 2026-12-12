@@ -1,0 +1,30 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118
+TREE: 4983f710e79b36d742082fb50ac3c5b3a747f067
+FREE MB AT START: 846
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:02:18 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- src/walk/person-coarse.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/person-coarse.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  src/walk/person-coarse.test.ts (5 tests) 304372ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  59844ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  100092ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  55750ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  11923ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:02:19
+   Duration  306.06s (transform 873ms, setup 0ms, import 1.50s, tests 304.37s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 307
+RC: 0

@@ -1,0 +1,10 @@
+2-near-held RC 0 seconds 138 free 846
+3-heart-held RC 0 seconds 49 free 846
+4-route-hands RC 0 seconds 46 free 846
+5-gap-angles RC 0 seconds 35 free 846
+6-gap-leads RC 0 seconds 53 free 846
+7-person-coarse RC 0 seconds 307 free 846
+8-the-tree-after RC 0 seconds 0 free 846
+FREE LEAST: 846
+FREE AT END: 846
+DONE

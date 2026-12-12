@@ -1,5 +1,10 @@
 # tools_builder: report
 
+Time: 9:07 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4286. My six files of the
+slow set on main 1b125ef1ca804380a289b3843fae7ceb5c48f118: all rc 0, 34 cases passed, none failed or skipped,
+nothing written to the work disk (846 MB free throughout). Paper slow-set/n4280-my-six-of-the-slow-set.md, raws
+slow-set/n4280-raw/. site-config.test.ts is perform's (n4286): NOT RUN by me.
+
 Time: 8:55 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4280, n4285. Part A of
 n4280: the lower floor of seq counts the clip first, knows a memory disk (2,000 MB), records five things. Branch
 agent/tools-seq-floor, head 54c262885446065a64158784ebc6bbb450662ffd, main 1b125ef1c merged in. Paper

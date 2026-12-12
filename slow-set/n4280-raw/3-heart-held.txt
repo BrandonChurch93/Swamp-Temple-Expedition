@@ -1,0 +1,31 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118
+TREE: 4983f710e79b36d742082fb50ac3c5b3a747f067
+FREE MB AT START: 846
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 8:59:15 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- src/scenes/heart/held.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/heart/held.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+stdout | src/scenes/heart/held.test.ts > the far half for a person who holds W: held nowhere (notes n3920, n3937) > W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S
+HELD-FAR 144 walks from 6 starts (roots, flooded, sideroom, heart, roots.rears, setback.roots.cutWebs): 142 come to stand, 2 are set back, 0 still walk after 3000 ticks; 0 held where no sidestep frees him
+
+ ✓  others  src/scenes/heart/held.test.ts (4 tests) 47531ms
+     ✓ W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S  46101ms
+     ✓ fails on a broken copy: with sides on three sides of a start he is held at the one heading that faces them, S freeing him; with sides all round, at every heading, for good  1247ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  03:59:15
+   Duration  48.87s (transform 604ms, setup 0ms, import 1.16s, tests 47.53s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 49
+RC: 0
