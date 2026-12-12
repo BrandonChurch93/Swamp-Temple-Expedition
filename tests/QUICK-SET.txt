@@ -290,6 +290,7 @@ tests/world/exposure-blend.test.ts
 tests/world/flood.test.ts
 tests/world/flooded-walls.test.ts
 tests/world/flying-water.test.ts
+tests/world/glow-core.test.ts
 tests/world/glow.test.ts
 tests/world/heart-way.test.ts
 tests/world/hollow.test.ts
