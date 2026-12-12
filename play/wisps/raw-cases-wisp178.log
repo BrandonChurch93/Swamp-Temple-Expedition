@@ -1,0 +1,25 @@
+WHO scenes_near_builder
+HEAD f0261cefb603442bada6e07e6d6b2847bd9c69d0 (branch agent/scenes-near-wisp-trial) + five laid files of the trial take 178, not committed
+DATE Sat Dec 12 04:14:33 MST 2026
+FREE work disk 1261 MB, memory disk 3139 MB; writes logs only
+COMMAND node tools/parts.mjs --check
+hash  passes        hands.messages: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  of 344 part(s) that read built, by the sums the register keeps: 243 passes; 59 relabel (0 with every file at its kept sum, 59 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 2 stand-in, 344 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk does NOT read as the lists give it. Run: npm run parts.
+RC 1
+COMMAND npx vitest run src/scenes/crossing
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/models.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 639[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid's width is found [33m 318[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/crossing.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2077[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker down the steps off the broken end and along the wade of the layout, from its entry to its exit [33m 974[2mms[22m[39m
+     [33m[2m✓[22m[39m sets the walker back when he falls off the broken end, in the states of the fall, and reports no act of its own [33m 457[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 11:14:35
+[2m   Duration [22m 3.47s[2m (transform 1.22s, setup 0ms, import 2.60s, tests 2.72s, environment 0ms)[22m
+
+RC 0

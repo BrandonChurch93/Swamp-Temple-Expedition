@@ -1,0 +1,1 @@
+RULE 10, Sat Dec 12 03:54:20 MST 2026: before the trial take 178 (wisp_moss.py on the crossing's six trunk files, twice; no Blender). Free now: work disk 1297 MB, memory disk 3139 MB. It writes on the work disk: six glbs twice, 10 MB a run, in ste/out/work/near/bake/wisp-178; logs under 1 MB. On the memory disk: nothing.

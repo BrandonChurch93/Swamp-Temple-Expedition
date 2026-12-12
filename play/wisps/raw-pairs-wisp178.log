@@ -1,0 +1,24 @@
+WHO scenes_near_builder
+HEAD f0261cefb603442bada6e07e6d6b2847bd9c69d0 (branch agent/scenes-near-wisp-trial) + five laid files of the trial take 178, not committed
+DATE Sat Dec 12 04:14:08 MST 2026
+FREE work disk 1269 MB, memory disk 3139 MB; these steps write pictures of about 15 MB together
+COMMAND python3 out/work/near/mends/crop_pair.py out/work/near/mends/feet-176-after-crossing.test.png out/work/near/mends/wisp-178-after-crossing.test.png 0 0 1360 1000 out/work/near/mends/wisp-178-take-176-and-178-left-cut.png
+/home/user/workspace/ste-pairs/out/work/near/mends/crop_pair.py:9: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diff = sum(1 for p, q in zip(ca.getdata(), cb.getdata()) if p != q)
+wrote out/work/near/mends/wisp-178-take-176-and-178-left-cut.png (2792, 1048) pixels of the cut that differ 436742 of 1360000
+RC 0
+COMMAND python3 out/work/near/mends/crop_pair.py out/work/near/mends/feet-176-after-crossing.test.png out/work/near/mends/wisp-178-after-crossing.test.png 1360 0 2720 1000 out/work/near/mends/wisp-178-take-176-and-178-right-cut.png
+/home/user/workspace/ste-pairs/out/work/near/mends/crop_pair.py:9: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diff = sum(1 for p, q in zip(ca.getdata(), cb.getdata()) if p != q)
+wrote out/work/near/mends/wisp-178-take-176-and-178-right-cut.png (2792, 1048) pixels of the cut that differ 950998 of 1360000
+RC 0
+COMMAND npm run compare -- --key S03 --still out/work/near/mends/wisp-178-after-crossing.test.png
+
+compare: still (2720x1530 shown at 748x421) beside S03 (2720x1530 shown at 748x421)
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S03.png
+RC 0
+COMMAND python3 out/work/near/mends/phone.py (the three)
+out/work/near/mends/wisp-178-take-176-and-178-left-cut-phone-844.png 844 317
+out/work/near/mends/wisp-178-take-176-and-178-right-cut-phone-844.png 844 317
+out/work/near/mends/wisp-178-after-crossing.test-beside-S03-phone-844.png 844 283
+RC 0

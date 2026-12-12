@@ -1,6 +1,6 @@
 # The hung moss by code: why it reads "denser and straighter than its wisps" (the deputy's note n4431, point 1)
 
-Written Dec 12, 2026, 3:53 AM MT (clock). By scenes_near_builder, while mails are held (n4452). Nothing is changed by this; no head is touched. It is a measure and a proposal that waits for an order.
+Written Dec 12, 2026, 3:52 AM MT (clock). By scenes_near_builder, while mails are held (n4452). Nothing is changed by this; no head is touched. It is a measure and a proposal that waits for an order.
 
 MEASURED (`raw-wisp-measure.log`, `wisp_measure.py`; no picture opened): every hung tress that the view's camera sees.
 

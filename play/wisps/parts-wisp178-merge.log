@@ -1,0 +1,8 @@
+WHO scenes_near_builder
+HEAD 2534a2f4b7dadcbb87f61152e21721b126f4adb8 with the merge of main 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd open
+DATE Sat Dec 12 04:15:10 MST 2026
+COMMAND npm run parts
+hash  passes        hands.messages: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  of 344 part(s) that read built, by the sums the register keeps: 244 passes; 58 relabel (0 with every file at its kept sum, 58 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 2 stand-in, 344 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. Written: parts/PARTS.json
+RC 0

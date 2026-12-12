@@ -1,0 +1,41 @@
+WHO scenes_near_builder
+HEAD 5cc91c49ffcf0daf67da65c40e32929025818627 (branch agent/scenes-near-wisp-trial)
+TREE 0 changed files
+DATE Sat Dec 12 04:15:24 MST 2026
+FREE DISK BEFORE 1255 MB
+COMMAND npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 424744472 bytes before, 247750188 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-C-XyBrhr.js                       24.17 kB │ gzip:   9.67 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-CmnAiDf-.js                   61.70 kB │ gzip:  22.51 kB
+dist/assets/walked-D6Vwi7Gi.js                     241.51 kB │ gzip:  77.00 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/world-DUm08yVi.js                    1,491.69 kB │ gzip: 394.61 kB
+dist/assets/_virtual_showcase-world-BlEiWsgj.js  1,497.83 kB │ gzip: 224.47 kB
+
+✓ built in 3.43s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.2s of the 3.4s build (94%).
+
+  total  %build  calls   avg   max  callback
+   1.3s     37%      1  1.3s  1.3s  plugin showcase-packed-models · writeBundle
+   1.0s     30%      1  1.0s  1.0s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 4
+FREE DISK AFTER 1254 MB
+ENDED Sat Dec 12 04:15:28 MST 2026
