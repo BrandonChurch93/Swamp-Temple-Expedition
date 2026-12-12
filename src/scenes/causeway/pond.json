@@ -1,7 +1,7 @@
 {
   "note": "The causeway's own water: a body that stands beside the paved way at the height the approved picture S04 shows, over the site's one water (world/layout.json, water_level_y, which stays as it is under it and everywhere else). Brandon's yes of Dec 12, 2026, 1:02 PM MT, as the lead's mail of that day has it: a water body for the Causeway alone, at the height its picture shows, with the rest of the site left exactly as it is. The numbers are this unit's, in metres, in the layout's frame. Each side is a piece of the layout's water of that side, by the layout's name: its part is that water's.",
   "piece": "upper",
-  "topY": 0.05,
+  "topY": 0.00,
   "topYNote": "The top of the paving and of the wings of the head platform is 0.00 and the kerbs' is 0.25 (world/layout.json, area 3): at 0.03 the water lies as a skin over the wings, pours over their front at z 20 and is held off the paved way by the kerbs. A trial number: 0.00, 0.03 and 0.05 are drawn beside S04 and the nearest is kept.",
   "sides": [
     { "of": "Swamp water, causeway left", "x": [-9, -1.4], "z": [4, 20] },
