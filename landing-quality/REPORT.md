@@ -110,3 +110,43 @@ MEASURED:
 - The frame's cost, preview, 1280x720, by the still's own line, drawn alone: main 111.20 s to draw; this head 111.08 s to draw, 1.28 s to load.
 - Hosted: the sum of the bytes under `public/` by git's trees: main `8f77a8ff6` 533,085,252; this head 533,402,585; added 317,333 (round 1 added 84,425 of them; this round 232,908).
 - Free disk at the hand-in: 9,416 MB.
+
+## A try on a line of its own: the landing's air by the side looked to (round 5), handed in Dec 12, 2026, 4:49 PM MT
+
+A try from which nothing lands (the deputy's notes n4659, n4684, n4690). Branch `agent/landing-quality-sky`, head `6cec4f61883aeed7aeb07093e2a8ffa640e9be3d`, cut from round 4's head `3cba142f`: so its boat is round 4's, and against round 1 it differs by the boat as well as by the air. Shared files of the world are changed on it, by the deputy's yes for the try alone; whether it may ever land is the lead's ruling.
+
+The fault taken: the air of the landing has one colour to all sides, a pale warm wall; S01 has the gold glow toward the sun at the upper right and cool grey mist at the left. Round 2 moved the whole air toward gold and two readers split on it.
+
+Pictures (JPG 92, unmarked; every panel preview, 1280x720, tick 600, seed 1936, `landing.test`; S01 scaled to 1280x720):
+
+- `try-sky-6cec4f61-landing.test-preview-1280x720-pair.jpg`: p1 left, p2 right: main `8f77a8ff6` and this head. Which is which went to the deputy alone.
+- `try-sky-6cec4f61-landing.test-preview-1280x720-three.jpg`: round 1 (`95d9b0e0`), this head and S01, in an order that went to the deputy alone.
+
+What changed, in ten lines:
+
+1. `config/look.json`, row "1" of `fog.byArea`, four numbers, a LOG line in each note: `skyScatter` 0.52 to 0.4; `sunScatter` 0.8 to 0.42 (the ask named 0.5: trial draws at 0.5 and 0.42, 0.42 kept, the glow burns out less); `sunPale01` 0.1 to 0; `ambientTint` [1.5, 1.1, 0.7] to [1.85, 1.02, 0.55] (the ask named [1.75, 1.06, 0.6]).
+2. A new table `fog.bySide`, one row, "1": `ambientTintAway` [1.75, 1.6, 1.45], `awayFromSunDeg` [12, 38], `fromEdgeM` [12, 20], each with its note and its trial draws. No key is added to `fog.byArea`.
+3. `src/world/look.ts`: a reader of the table (type `AirBySide`); a file without the table reads as before, with `fog.bySide` empty.
+4. `src/world/outside.ts`: `airSideAtOf` beside `outsideAtOf` (which gives what it gave), `airSideNumbers`, `airAwayShare`, `setAirSide`; two new uniforms of the mist pass.
+5. In the mist pass the air's own light is mixed once per pixel, before the march, between the place's tint and the away tint, by the bearing looked along against the sun's on the ground (a smooth step of the cosine between the row's two bearings, alike to either side of the sun), behind the guard `if (uAmbientAway.w > 0.0)`: where no row holds, the share is 0 and no line of it is taken.
+6. `src/world/index.ts`: one line beside `outside.setPlace(...)`.
+7. `tests/world/air-by-side.test.ts`, new, 9 tests, and its line in `tests/QUICK-SET.txt`. No existing test changed; `tests/world/by-place.test.ts` untouched and green.
+8. The sun's light in the mist (the shafts), the sky's dome, the sun's disc, the water, the trunks, the posts, the moss, the lantern and the blade: no row and no line of theirs changed.
+9. Kit: `kit/04-LOOK.md` line 47 says of the outside's soft light "pale grey-gold and cooler away from the sun"; the try goes with that sentence and bends none that I found (READ, lines 16 to 125 of that file for fog, mist and haze).
+10. Seen beside S01: the left of the frame now stands in grey mist and the right in gold with soft shafts, where main and round 1 stand in one pale cream all over. Not closed: the gold lies broad over the whole right of the frame and is not gathered behind the main post; no sun's disc (the sky try's, not this one's); the trunks stay red-brown where S01's are grey-brown (not mine to touch; the grey air takes only the far ones toward grey); the upper middle is darker than S01's.
+
+MEASURED:
+
+- Tests, one at a time, no draw running beside them, all green: `npx tsc --noEmit -p .` (exit 0); `tests/world/air-by-side.test.ts` 9; `tests/world/by-place.test.ts` 10; `tests/world/look.test.ts` 8; `tests/world/outside.test.ts` 22; `tests/world/tables.test.ts` 2; `tests/world/glow.test.ts` 9; `tests/world/low-mist.test.ts` 5; `tests/world/open-sky.test.ts` 11; `tests/world/spread.test.ts` 4; `tests/world/air.test.ts` 27; `tests/world/over-air.test.ts` 2; `tests/world/index.test.ts` 37; `tests/world/alligator-trial.test.ts` 15; `tests/world/exposure-blend.test.ts` 3; `tests/world/wear.test.ts` 4; `src/scenes/landing/landing.test.ts` 12.
+- The new test against broken copies of the code, nine tried, the test red on each: the guard taken out of the pass; the two bearings swapped in the pass; the march taking the old light; the row holding everywhere; the away share the wrong way round; a share where there is no row; the bearings not checked by the reader; a row for an area the layout has not let through; the table not read.
+- Other places, rough tier, 1280x720, main `8f77a8ff6` against this head, pixels differing: `boardwalk.test` 0, `boardwalk.look` 0, `crossing.test` 0, `causeway.test` 0, `gate.test` 0, `escape.test` 0, `hands.test` 0, `logrun.test` 0, `roots.test` 0, `flooded.test` 0, `flooded.under` 0, `sideroom.test` 0, `heart.test` 0, `spider.test` 0 (fourteen views, each 0 of 921,600).
+- The judged view: against main at rough 917,254 of 921,600 pixels differ, over the whole frame (x 0 to 1279, y 0 to 719); at preview 917,497, the whole frame; against round 4 at preview 912,791, the whole frame. The air lies before everything in the view.
+- Means of the upper third of the frame, preview, right, middle, left: main, round 1 and round 4 alike (215,204,183), (127,110,88), (118,101,80); this head (203,181,148), (123,96,70), (112,105,100); S01 (210,175,132), (155,130,101), (129,121,112). Blue over red at the left: main 0.68, this head 0.89, S01 0.87; at the right: main 0.85, this head 0.73, S01 0.63.
+- Trial draws (rough, then one preview), in the notes of the row as LOG lines: `ambientTintAway` [0.9, 1.0, 1.12] with `awayFromSunDeg` [8, 40]; [1.3, 1.42, 1.55] with [12, 48]; [1.5, 1.58, 1.68] with [12, 48] and with [12, 38] (too blue at the left); [1.75, 1.6, 1.45] with [12, 38], kept.
+- The frame's cost, preview, 1280x720, by the still's own line, drawn alone: main 111.20 s to draw; round 4 111.08 s; this head 108.11 s to draw, 1.29 s to load.
+- Hosted: the sum of the bytes under `public/` by git's trees: main 533,085,252; this head 533,402,585; added against main 317,333, all of it rounds 1 and 4; this try adds 0.
+- Free disk at the hand-in: 9,383 MB.
+
+READ, on the walker's legs in the boat (the deputy's note n4684): `kit/02-SUBJECT.md` line 369: "The walker's body is not drawn. Only the hands are drawn, and the things that ride on the walker, in their places". `src/hands/parts.json` is the one list of the walker's drawn parts (unit `hands`). So no legs are drawn in any judged view or film shot, and none can be seen through the deck or the thwart. UNKNOWN: whether a thing that rides on the walker (the lantern on its hook, the machete in its sheath) comes as low as 0.24 m over the boat's floor on the way to the bow; not measured.
+
+Owned: at the start of this round `tsc` ran once beside a trial draw, before the lead's rule of one draw job at a time reached me (n4690); no build and no test has run beside a draw since. The trial was a look at colours, not a count or a cost.
