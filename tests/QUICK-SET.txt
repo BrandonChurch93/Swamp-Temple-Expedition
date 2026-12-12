@@ -263,6 +263,7 @@ tests/tools/record-list.test.mjs
 tests/tools/record.test.mjs
 tests/tools/redraw-core.test.mjs
 tests/tools/runner.test.mjs
+tests/tools/seq-floor-lines.test.mjs
 tests/tools/seq-floor.test.mjs
 tests/tools/seq-take.test.mjs
 tests/tools/site-head.test.mjs
