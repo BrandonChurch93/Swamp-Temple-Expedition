@@ -12,8 +12,16 @@
 // temple as it is. What a fall falls into is the rising water's sheet where it stands over the hall, or the
 // hall's floor where it stands under it: under that height no particle is drawn (`floorYM`), and a side whose
 // lip the water has reached hands no source. Every number is the config's (`units.escape.build.torrents`,
-// addendum 005, rule 23); the names of the two surfaces are the look's (src/world/flying.ts). The row of the
+// addendum 005, rule 23); the one name of surface, the fall's and the spray's alike, is a row of the look's (src/world/flying.ts). The row of the
 // part reads what `npm run parts` writes: nothing here says built or stand-in.
+//
+// The arc filled (the deputy's note n4352 of Dec 11, 2026, 11:28 PM MT, point a): at each lip the one fall has
+// further falls beside it (`more` of the config), born in the same lip, of other sizes and slower, so that what
+// flies fills the arc between the wall and where the first fall lands and is seen to run. They are handed after
+// the four first sources of a part, in the config's order, so the first four of the list are what they were; no
+// further fall leaves faster than the first, so none lands further in than it; no source is added at the
+// water's line; and once the water stands within `moreLeastDropM` under a lip its further falls are held back,
+// so that none of them is ever born at the water's height. A first pass, unjudged: the row stays as the command reads it.
 import { NO_TURN, type DrawList, type Particles } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
@@ -32,6 +40,10 @@ export interface TorrentsBuild {
   pullMps2: number;
   fall: { surface: string; speedMps: number; scatterMps: number; perSecond: number; lifeS: number; sizeM: number };
   spray: { surface: string; upMps: number; scatterMps: number; perSecond: number; lifeS: number; sizeM: number; halfWidthM: number };
+  /** The further falls of each lip, beside the first: each by the name its piece ends with, and its own numbers as the first fall has them. */
+  more: { name: string; surface: string; speedMps: number; scatterMps: number; perSecond: number; lifeS: number; sizeM: number }[];
+  /** The least height, in metres, between a lip's foot and the water under it at which the further falls of that lip are handed. */
+  moreLeastDropM: number;
 }
 
 /** The numbers of the torrents' sources as the config has them. */
@@ -40,6 +52,8 @@ export const torrentsOf = (sources: WalkSources): TorrentsBuild => buildOf<UnitB
 /** The name of a side's fall and of its spray as pieces of the torrents' part. */
 export const fallPiece = (side: string): string => `${side}.fall`;
 export const sprayPiece = (side: string): string => `${side}.spray`;
+/** The name of a side's further fall as a piece of the torrents' part: the first fall's, and the name the config gives it. */
+export const morePiece = (side: string, name: string): string => `${fallPiece(side)}.${name}`;
 
 /**
  * The seconds water takes to fall `dropM` metres from rest under a pull, and never more than `mostS`: found by
@@ -74,6 +88,8 @@ export function sheetOver(things: DrawList, x: number, z: number): number | null
  * stands; `downM` says by how many metres a part of the dressing is down with its room. The fall is born in its
  * lip, lower by that; it leaves toward the middle of the hall at the config's speed. The spray is born on what
  * the fall falls into, under where the middle of the lip's water comes down, over the lip's length along the wall.
+ * After the first fall and the spray of every side come the further falls of every side (`more`), each born in
+ * its side's lip as the first is and leaving the same way at its own speed.
  */
 export function torrentSources(sources: WalkSources, things: DrawList, downM: (d: Dressed) => number): Particles[] {
   const t = torrentsOf(sources);
@@ -83,7 +99,8 @@ export function torrentSources(sources: WalkSources, things: DrawList, downM: (d
     if (!area || typeof floorYM !== 'number') throw new Error(`The escape: the torrents' area ${d.area} of world/layout.json has no floor_y.`);
     const bounds = boundsOf(area);
     const by = downM(d);
-    return Object.entries(t.lips).flatMap(([side, lip]): Particles[] => {
+    const further: Particles[] = [];
+    const first = Object.entries(t.lips).flatMap(([side, lip]): Particles[] => {
       const mid = lip.min.map((v, i) => (v + lip.max[i]) / 2);
       const into = mid[0] < (bounds.min[0] + bounds.max[0]) / 2 ? 1 : -1;
       const water = Math.max(floorYM - by, sheetOver(things, mid[0], mid[2]) ?? -Infinity);
@@ -100,7 +117,12 @@ export function torrentSources(sources: WalkSources, things: DrawList, downM: (d
         box: { min: [0 - t.spray.halfWidthM, 0, lip.min[2] - mid[2]], max: [t.spray.halfWidthM, 0, lip.max[2] - mid[2]] },
         speed: [0, t.spray.upMps, 0], scatter: t.spray.scatterMps, perSecond: t.spray.perSecond, lifeS: t.spray.lifeS, sizeM: t.spray.sizeM, surface: t.spray.surface,
       };
+      // A further fall is handed only while the water it falls into stands well under its lip.
+      for (const m of lip.min[1] - by - water >= t.moreLeastDropM ? t.more : []) {
+        further.push({ ...fall, piece: morePiece(side, m.name), pose: { p: [0, 0 - by, 0], q: [...NO_TURN] }, box: { min: [lip.min[0], lip.min[1], lip.min[2]], max: [lip.max[0], lip.max[1], lip.max[2]] }, speed: [into * m.speedMps, 0, 0], scatter: m.scatterMps, perSecond: m.perSecond, lifeS: m.lifeS, sizeM: m.sizeM, surface: m.surface });
+      }
       return [fall, spray];
     });
+    return [...first, ...further];
   });
 }
