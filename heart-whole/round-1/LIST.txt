@@ -1,0 +1,18 @@
+The whole Heart, round 1 (the lead's mail of 1:26 PM MST, Dec 12, 2026; the deputy's note n4605). Times in Mountain Time.
+Head: branch agent/heart-whole, commit 2067f8ccfd74671bca9929ec7eca7ce922d0fb7b (main 8f77a8ff6 merged in, fast-forward).
+
+three.png   three pictures side by side, whole, unmarked; the names p1, p2, p3 stand in the plain band under them. Which is which: told to the deputy alone.
+pair.png    two pictures side by side, whole, unmarked: p1, p2. Which is which: told to the deputy alone.
+build-2067f8ccf-heart.test.png  the build at the judged copy's own command, drawn 2:23 PM from the built head, tree clean:
+  npm run still -- --scene world --view heart.test --tier preview --width 1280 --height 720 --out out/work/round/r1-preview-1280.png
+  1280x720, tier preview (4 samples), 119.68 s to draw. Its .json beside it is the still tool's own record.
+
+The eight other views at rough (1360x765, 1 sample), drawn 2:25 to 2:31 PM from the same build, each against main's still of the same view
+(drawn this morning from main 8b1ba72c3; main at 8f77a8ff6 not drawn again), pixels differing at all, of 1,040,400:
+  escape.test 0, escape.walker 0, flooded.test 0, sideroom.test 0, roots.test 0, logrun.test 0, gate.test 0, crossing.test 0.
+With the key (airAlong, airAt) absent and main's rows, drawn 1:34 to 1:41 PM: all nine views 0.
+The commit before (6bec5434e: the split's everyM, passM, softM at 2.0, 0.6, 0.5 for three narrower rays) is not the hand-in: at rough
+  escape.test 87, escape.walker 217, flooded.test 217, roots.test 27, logrun.test 40; sideroom.test, gate.test, crossing.test 0.
+  Those three numbers alone are the cause (with them at main's values and the rest as in that commit: roots.test, logrun.test, flooded.test 0).
+
+Cost: rough still 20 to 58 s a view, preview still 107 to 120 s, build 6 s. Not drawn: film tier. No score is given here: a reader's.
