@@ -1,0 +1,23 @@
+alligator.test-rough-1280x720.png        1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+boardwalk.look-rough-1280x720.png        1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+boardwalk.test-rough-1280x720.png        1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+causeway.head-rough-1280x720.png         1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+causeway.test-rough-1280x720.png         1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+crossing.test-rough-1280x720.png         1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+crossing.walker-rough-1280x720.png       1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+escape.test-rough-1280x720.png           1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+escape.walker-rough-1280x720.png         1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+flooded.test-rough-1280x720.png          1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+flooded.under-rough-1280x720.png         1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+gate.test-rough-1280x720.png             1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+hands.test-rough-1280x720.png            1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+heart.test-rough-1280x720.png            1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+landing.test-rough-1280x720.png          1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+logrun.test-rough-1280x720.png           1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+roots.murals-rough-1280x720.png          1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+roots.test-rough-1280x720.png            1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+roots.walker-rough-1280x720.png          1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+sideroom.test-rough-1280x720.png         1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+spider.test-rough.png                    2720x1530: 179770 of 4161600 pixels differ (4.320%), the largest step in a channel 180 of 255; they lie from x 720 to 2094, y 634 to 1217; the records' pixel sums differ
+spider.walker-rough.png                  2720x1530: 349543 of 4161600 pixels differ (8.399%), the largest step in a channel 171 of 255; they lie from x 468 to 2358, y 821 to 1529; the records' pixel sums differ
+22 view(s) compared

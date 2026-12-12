@@ -1,0 +1,78 @@
+0a-perform RC 0 seconds 56 free now 998/2737; least work 997 MB, least memory 2737 MB
+0b-walk RC 0 seconds 29 free now 998/2737; least work 998 MB, least memory 2737 MB
+0c-take RC 0 seconds 2 free now 998/2737; least work 998 MB, least memory 2737 MB
+BUILD START LINE (mend, head b7de51dae): work disk: free 998 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 166 at 1:37 PM on such a build) and the difference is 834 MB; taken without the emptying, free less 510 is 488 MB; memory disk: free 2737 MB, the build's peak 0 MB, difference 2737 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+1-build-mend RC 0 seconds 8 free now 998/2737; least work 853 MB, least memory 2737 MB
+panel-mend-frame11335 RC 0 seconds 158 free now 997/2737; least work 991 MB, least memory 2737 MB
+still-mend-spider.test RC 0 seconds 118 free now 990/2737; least work 985 MB, least memory 2737 MB
+still-mend-spider.walker RC 0 seconds 116 free now 984/2737; least work 978 MB, least memory 2737 MB
+DONE mend: frame:11335 spider.test spider.walker
+PART A DONE
+BUILD START LINE (b193, head e2691123f): work disk: free 984 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 166 at 1:37 PM on such a build) and the difference is 820 MB; taken without the emptying, free less 510 is 474 MB; memory disk: free 2737 MB, the build's peak 0 MB, difference 2737 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+1-build-b193 RC 0 seconds 105 free now 984/2737; least work 816 MB, least memory 2737 MB
+panel-b193-frame11335 RC 0 seconds 156 free now 957/2737; least work 952 MB, least memory 2737 MB
+DONE b193: frame:11335
+THE CHAIN FROM HERE: n4634-draw-C.sh
+BUILD START LINE (b193, head e2691123f): work disk: free 957 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 166 at 1:37 PM on such a build) and the difference is 793 MB; taken without the emptying, free less 510 is 447 MB; memory disk: free 2737 MB, the build's peak 0 MB, difference 2737 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+NO BUILD: dist/ is the build of this head (b193), made by the step before
+panel-of-the-take-b193-frame11335 RC 0 seconds 153 free now 956/2737; least work 951 MB, least memory 2737 MB
+DONE b193: frame:11335
+PART B DONE
+BUILD START LINE (main, head 8f77a8ff6): work disk: free 956 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 166 at 1:37 PM on such a build) and the difference is 792 MB; taken without the emptying, free less 510 is 446 MB; memory disk: free 2737 MB, the build's peak 0 MB, difference 2737 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+1-build-main RC 0 seconds 92 free now 956/2737; least work 789 MB, least memory 2737 MB
+panel-of-the-take-main-frame11335 RC 0 seconds 155 free now 955/2737; least work 949 MB, least memory 2737 MB
+still-main-spider.test RC 0 seconds 101 free now 948/2737; least work 943 MB, least memory 2737 MB
+still-main-spider.walker RC 0 seconds 107 free now 942/2737; least work 936 MB, least memory 2737 MB
+still-main-landing.test-1280x720 RC 0 seconds 77 free now 925/2737; least work 924 MB, least memory 2737 MB
+still-main-boardwalk.test-1280x720 RC 0 seconds 68 free now 924/2737; least work 922 MB, least memory 2737 MB
+THE CHAIN FROM HERE: n4634-draw-E.sh, two lanes (n4665, point 4)
+still-main-boardwalk.look-1280x720 RC 0 seconds 79 free now 922/2737; least work 920 MB, least memory 2737 MB
+still-main-crossing.test-1280x720 RC 0 seconds 87 free now 919/2737; least work 917 MB, least memory 2737 MB
+still-main-hands.test-1280x720 RC 0 seconds 94 free now 918/2737; least work 916 MB, least memory 2737 MB
+still-main-crossing.walker-1280x720 RC 0 seconds 52 free now 916/2737; least work 914 MB, least memory 2737 MB
+still-main-alligator.test-1280x720 RC 0 seconds 65 free now 915/2737; least work 913 MB, least memory 2737 MB
+still-main-causeway.test-1280x720 RC 0 seconds 96 free now 912/2737; least work 908 MB, least memory 2737 MB
+still-main-escape.walker-1280x720 RC 0 seconds 78 free now 913/2737; least work 908 MB, least memory 2737 MB
+still-main-causeway.head-1280x720 RC 0 seconds 75 free now 910/2737; least work 909 MB, least memory 2737 MB
+still-main-escape.test-1280x720 RC 0 seconds 82 free now 909/2737; least work 907 MB, least memory 2737 MB
+still-main-heart.test-1280x720 RC 0 seconds 51 free now 907/2737; least work 907 MB, least memory 2737 MB
+still-main-gate.test-1280x720 RC 0 seconds 93 free now 906/2737; least work 904 MB, least memory 2737 MB
+still-main-sideroom.test-1280x720 RC 0 seconds 39 free now 905/2737; least work 904 MB, least memory 2737 MB
+still-main-flooded.under-1280x720 RC 0 seconds 45 free now 904/2737; least work 902 MB, least memory 2737 MB
+still-main-logrun.test-1280x720 RC 0 seconds 64 free now 902/2737; least work 901 MB, least memory 2737 MB
+still-main-flooded.test-1280x720 RC 0 seconds 95 free now 898/2737; least work 894 MB, least memory 2737 MB
+still-main-roots.test-1280x720 RC 0 seconds 84 free now 900/2737; least work 894 MB, least memory 2737 MB
+still-main-roots.murals-1280x720 RC 0 seconds 49 free now 893/2737; least work 891 MB, least memory 2737 MB
+LANE b DONE (main)
+still-main-roots.walker-1280x720 RC 0 seconds 84 free now 893/2737; least work 891 MB, least memory 2737 MB
+LANE a DONE (main)
+n4668-main-heart.test-preview-1280x720 RC 0 seconds 203 free now 897/2737; least work 891 MB, least memory 2737 MB
+MAIN'S 20 DONE
+BUILD START LINE (mend, head b7de51dae): work disk: free 897 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 166 at 1:37 PM on such a build) and the difference is 733 MB; taken without the emptying, free less 510 is 387 MB; memory disk: free 2737 MB, the build's peak 0 MB, difference 2737 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+2-build-mend RC 0 seconds 111 free now 897/2737; least work 732 MB, least memory 2737 MB
+DONE mend: 
+still-mend-hands.test-1280x720 RC 0 seconds 90 free now 893/2737; least work 892 MB, least memory 2737 MB
+still-mend-landing.test-1280x720 RC 0 seconds 91 free now 894/2737; least work 892 MB, least memory 2737 MB
+still-mend-alligator.test-1280x720 RC 0 seconds 62 free now 891/2737; least work 891 MB, least memory 2737 MB
+still-mend-boardwalk.test-1280x720 RC 0 seconds 79 free now 890/2737; least work 888 MB, least memory 2737 MB
+still-mend-escape.walker-1280x720 RC 0 seconds 77 free now 888/2737; least work 887 MB, least memory 2737 MB
+still-mend-boardwalk.look-1280x720 RC 0 seconds 98 free now 886/2737; least work 881 MB, least memory 2737 MB
+still-mend-escape.test-1280x720 RC 0 seconds 83 free now 885/2737; least work 881 MB, least memory 2737 MB
+still-mend-heart.test-1280x720 RC 0 seconds 54 free now 879/2737; least work 878 MB, least memory 2737 MB
+still-mend-crossing.test-1280x720 RC 0 seconds 100 free now 883/2737; least work 878 MB, least memory 2737 MB
+still-mend-sideroom.test-1280x720 RC 0 seconds 31 free now 881/2737; least work 879 MB, least memory 2737 MB
+still-mend-crossing.walker-1280x720 RC 0 seconds 57 free now 879/2737; least work 878 MB, least memory 2737 MB
+still-mend-flooded.under-1280x720 RC 0 seconds 44 free now 878/2737; least work 877 MB, least memory 2737 MB
+still-mend-flooded.test-1280x720 RC 0 seconds 54 free now 877/2737; least work 876 MB, least memory 2737 MB
+still-mend-causeway.test-1280x720 RC 0 seconds 94 free now 876/2737; least work 874 MB, least memory 2737 MB
+still-mend-roots.murals-1280x720 RC 0 seconds 33 free now 875/2737; least work 874 MB, least memory 2737 MB
+still-mend-roots.walker-1280x720 RC 0 seconds 60 free now 873/2737; least work 872 MB, least memory 2737 MB
+still-mend-causeway.head-1280x720 RC 0 seconds 75 free now 872/2737; least work 871 MB, least memory 2737 MB
+still-mend-roots.test-1280x720 RC 0 seconds 49 free now 870/2737; least work 870 MB, least memory 2737 MB
+still-mend-gate.test-1280x720 RC 0 seconds 94 free now 868/2737; least work 863 MB, least memory 2737 MB
+LANE a DONE (mend)
+still-mend-logrun.test-1280x720 RC 0 seconds 59 free now 869/2737; least work 863 MB, least memory 2737 MB
+LANE b DONE (mend)
+VIEWS DONE
+BUILD START LINE (mend, head b7de51dae): work disk: free 869 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 166 at 1:37 PM on such a build) and the difference is 705 MB; taken without the emptying, free less 510 is 359 MB; memory disk: free 2737 MB, the build's peak 0 MB, difference 2737 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+NO BUILD: dist/ is the build of this head (mend), made by the step before
