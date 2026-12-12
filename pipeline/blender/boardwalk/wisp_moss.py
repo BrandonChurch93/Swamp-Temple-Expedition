@@ -13,7 +13,7 @@ uneven_feet.py ended it; no point is added or taken; the bytes of every other pa
 - each tress narrows toward its foot to `footWidth` of its width, about its own middle line;
 - a tress that would then stand before a stone head stays as it lay.
 
-  python3 wisp_moss.py <trunk.glb in> <trunk.glb out> <tree whose config and layout are read>
+  python3 wisp_moss.py <trunk.glb in> <trunk.glb out> <tree whose config and layout are read> [<the row of shapes.json read, wispMoss if none>]
 """
 import json, math, os, random, struct, sys
 import numpy as np
@@ -87,4 +87,5 @@ def main(src, out, root):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 4: STEP = SHAPES[sys.argv[4]]
     main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
