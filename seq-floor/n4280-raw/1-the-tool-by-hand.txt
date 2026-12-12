@@ -1,0 +1,35 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-floor)
+HEAD: 54c262885446065a64158784ebc6bbb450662ffd
+TREE: 504ab144a4b5592645bb7cf416adc41d27571553
+FREE MB AT START: 847
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 8:53:48 PM MT, Dec 11, 2026
+COMMAND: sh -c B="--scene world --from 300 --name n4280-by-hand"; for w in "--tier preview --seconds 8 --unit alligator --disk-floor-mb 930" "--tier film --seconds 8 --unit alligator --disk-floor-mb 930" "--tier preview --seconds 8 --unit alligator --disk-floor-mb 929" "--tier preview --seconds 8 --unit alligator,spider --disk-floor-mb 930" "--tier preview --seconds 9 --unit alligator --disk-floor-mb 930" "--tier preview --seconds 8 --unit alligator --disk-floor-mb 930 --free-disk-gb 20"; do echo "== node tools/seq.mjs $B $w"; node tools/seq.mjs $B $w 2>&1 | grep -a "^seq:" | cut -c1-400; echo "== exit code $(node tools/seq.mjs $B $w >/dev/null 2>&1; echo $?)"; done; echo "== what statfs says of the two disks here, and whether the tool knows each as a memory disk:"; node --input-type=module -e "import { statfsSync } from \"node:fs\"; import { isMemoryDisk } from \"./tools/lib/seq-core.mjs\"; for (const at of [\"/dev/shm\", \"out/work\"]) { const s = statfsSync(at); console.log(at, \"type 0x\" + Number(s.type).toString(16), \"memory disk:\", isMemoryDisk(s.type), \"free MB:\", Math.floor(Number(s.bavail) * Number(s.bsize) / 1048576)); }"; echo "== out/work/seq holds: $(ls out/work/seq | tr "\n" " ")"; echo "== git status: $(git status --porcelain | wc -l) lines"
+---- output
+== node tools/seq.mjs --scene world --from 300 --name n4280-by-hand --tier preview --seconds 8 --unit alligator --disk-floor-mb 930
+seq: Free disk is 846 MB and this run needs 930 MB (--disk-floor-mb, in the place of work.freeDiskGb for this one run). Nothing was drawn.
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4280-by-hand --tier film --seconds 8 --unit alligator --disk-floor-mb 930
+seq: --disk-floor-mb is taken at the preview tier only (tools.judged.clipTiers.working), for a clip of one unit: a clip of the film tier stays refused
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4280-by-hand --tier preview --seconds 8 --unit alligator --disk-floor-mb 929
+seq: --disk-floor-mb is never under 930 MB: the 500 MB stop line and the largest clip, 430 MB (the lead, Dec 11, 2026, 8:22 PM MT). 929 MB was given. Nothing was drawn.
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4280-by-hand --tier preview --seconds 8 --unit alligator,spider --disk-floor-mb 930
+seq: --disk-floor-mb is taken for a clip of one unit, one clip at a time: --unit names 2 (alligator, spider)
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4280-by-hand --tier preview --seconds 9 --unit alligator --disk-floor-mb 930
+seq: --disk-floor-mb is taken for a run no longer than a clip: 8 s (quality.clipSeconds) at 30 frames a second is 240 frames, and this run holds 270
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4280-by-hand --tier preview --seconds 8 --unit alligator --disk-floor-mb 930 --free-disk-gb 20
+seq: --disk-floor-mb and --free-disk-gb are not given together: under --disk-floor-mb the free disk is the machine's own, read at the start, never a handed figure
+== exit code 1
+== what statfs says of the two disks here, and whether the tool knows each as a memory disk:
+/dev/shm type 0x1021994 memory disk: true free MB: 2226
+out/work type 0xef53 memory disk: false free MB: 846
+== out/work/seq holds: lower-floor-run.json 
+== git status: 0 lines
+---- end of output
+WALL SECONDS: 7
+RC: 0

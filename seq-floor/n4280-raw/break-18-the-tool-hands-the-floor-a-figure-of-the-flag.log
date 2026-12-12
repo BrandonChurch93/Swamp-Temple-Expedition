@@ -1,0 +1,339 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/seq-floor.test.mjs (41 tests | 1 failed) 3784ms
+     ✓ are 930, 500 and 430, and 930 is the stop line and the largest clip; the flag is --disk-floor-mb; the setting of 10 GB stands unedited 2ms
+     ✓ without the flag is nothing: the run is held to work.freeDiskGb as it was, and no disk is read for it 0ms
+     ✓ is taken for a clip of one unit at the tier of a working clip, no longer than a clip, at 930 MB or more, on the machine's own free disk read once at the start 1ms
+     ✓ is refused in words, before the disk is read: a handed figure of free disk beside it 1ms
+     ✓ is refused in words, before the disk is read: the film tier: a film clip stays refused 0ms
+     ✓ is refused in words, before the disk is read: another tier than the tier of a working clip 0ms
+     ✓ is refused in words, before the disk is read: the preview of the blockout walk: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: a motion clip: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: no unit named 0ms
+     ✓ is refused in words, before the disk is read: a unit flag with no name 0ms
+     ✓ is refused in words, before the disk is read: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: a name that is no unit 0ms
+     ✓ is refused in words, before the disk is read: a run one frame longer than a clip 0ms
+     ✓ is refused in words, before the disk is read: a figure under 930 MB 0ms
+     ✓ is refused in words, before the disk is read: a figure of nothing 0ms
+     ✓ is refused in words, before the disk is read: a figure that is no whole number of MB 0ms
+     ✓ is refused in words, before the disk is read: a figure in other words 0ms
+     ✓ is refused in words, before the disk is read: the flag with no figure 0ms
+     ✓ is refused where the machine's own free disk is under the figure, or cannot be read: nothing is drawn 1ms
+     ✓ names what the config does not hold 0ms
+     ✓ reads the free disk again before every frame, goes on at 500 MB and over, and stops under 500 MB and says so 1ms
+     ✓ stops where the free disk cannot be read, and keeps the least it saw where it goes on 0ms
+     ✓ refuses a folder that holds anything, in words that name it; an empty one is taken 0ms
+     ✓ refuses a run while another run under the lower floor is alive, and no other 0ms
+     ✓ writes the departure for the record: the flag, its figure, the free MB read, the setting it stands in the place of, and where the run stopped 1ms
+     ✓ the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened  619ms
+     ✓ the command refuses the film tier, before a folder is touched, a note written or a page opened  663ms
+     ✓ the command refuses more than one unit, before a folder is touched, a note written or a page opened  626ms
+     ✓ the command refuses a longer run, before a folder is touched, a note written or a page opened  643ms
+     ✓ the command refuses a handed figure beside it, before a folder is touched, a note written or a page opened  575ms
+     ✓ the command refuses the machine's own free disk under the figure, before a folder is touched, a note written or a page opened  613ms
+     × asks the lower floor first: before the disk rule, a folder, the note of the run and the page; and the free disk it is given is the machine's own, by no flag 12ms
+     ✓ reads the free disk again before each frame is drawn, and stops the run of frames where the watch says stop 0ms
+     ✓ removes nothing under the lower floor: each of the command's three removals stands behind a line that keeps a run under the floor from it 1ms
+     ✓ counts the clip before a frame is drawn: its share of the largest clip, 430 MB, rounded up 0ms
+     ✓ refuses unless the stop line stays free after the counted clip: 2,000 MB where the frames go to a memory disk 1ms
+     ✓ while it draws on a memory disk, stops under 2,000 MB and says which disk 0ms
+     ✓ knows a memory disk by what statfs says of it: tmpfs and ramfs, and no other 0ms
+     ✓ sums a clip of frames as a hand would: the sha256 of the lines sha256sum prints of them, in order of name 1ms
+     ✓ records the five things of a run: the floor, the count, the free disk before and after, the sum of the clip 1ms
+     ✓ in the command every ending of a run records them: in record.json, or in departure.json where the run ends without its record 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 40 passed (41)
+   Start at  03:51:27
+   Duration  4.08s (transform 70ms, setup 0ms, import 108ms, tests 3.78s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/seq-floor.test.mjs > the lower floor of one run: in the command > asks the lower floor first: before the disk rule, a folder, the note of the run and the page; and the free disk it is given is the machine's own, by no flag
+AssertionError: expected 'import { execFileSync } from \'node:c…' to contain 'freeMb: () => floorDisk.freeMb, memor…'
+
+- Expected
++ Received
+
+- freeMb: () => floorDisk.freeMb, memory: floorDisk?.memory,
++ import { execFileSync } from 'node:child_process';
++ import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
++ import { existsSync, readdirSync } from 'node:fs';
++ import { relative, resolve } from 'node:path';
++ import { runnerImport } from 'vite';
++ import { readConfig, readFlags, rootPath } from './lib/config.mjs';
++ import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase as openSite, recordOf, standInTake, writeOut } from './lib/capture.mjs';
++ import { framesOfStandIns } from './lib/record-list.mjs';
++ import { HandsAtHead, WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
++ import { roughCutNumbers } from './lib/animatic-core.mjs';
++ import { measureFilm } from './lib/animatic-page.mjs';
++ import { previewName } from './lib/cut-core.mjs';
++ import { readToolState, sha256OfFile } from './lib/record.mjs';
++ import { ofHead } from './lib/site-head.mjs';
++ import { blockoutPlan, diskFigure, encodeArgs, frameName, holdsWalkTake, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, takeGiven, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
++ import { LOWER_FLOOR, floorBusy, floorDeparture, floorFolderFault, floorWatch, lowerFloor } from './lib/seq-core.mjs';
++ import { clipSum, isMemoryDisk } from './lib/seq-core.mjs';
++ import { statfsSync } from 'node:fs';
++ import { dirname } from 'node:path';
++
++ const WORLD = WORLD_ADDRESS;
++ const openShowcase = ofHead(openSite);
++
++ /** The name of the format of the walk's take file, from the walk's own module (TypeScript, so through Vite's runner). */
++ async function walkTakeFormat() {
++   const { module } = await runnerImport(rootPath('src', 'walk', 'play.ts'), { root: rootPath(), configFile: false });
++   return takeFormatOf(module);
++ }
++
++ async function main() {
++   const { flags } = readFlags();
++   const config = readConfig();
++   const settings = seqSettings(config);
++   const tier = typeof flags.tier === 'string' ? flags.tier : settings.tier;
++   if (typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier of tiers`);
++   if (flags.blockout && tier !== settings.tier) throw new Error(`the preview of the blockout walk is drawn at the ${settings.tier} tier (tools.seq.tier)`);
++
++   let take; let runs; let plan = null; let walkFile = null; let walkList = null;
++   const check = Boolean(flags.check);
++   const trial = Boolean(flags.trial);
++   const motion = Boolean(flags.motion);
++   if (motion && flags.blockout) throw new Error('--motion and --blockout are two clips: give one of them');
++   if (motion && (check || typeof flags.walk !== 'string')) throw new Error('--motion goes with --walk <file> and without --check: the take file `npm run perform` writes. Example: npm run seq -- --motion --walk out/work/takes/landing.take.json --number 03');
++   if (motion && tier !== settings.tier) throw new Error(`a motion clip is drawn at the ${settings.tier} tier (tools.seq.tier)`);
++   if (trial && (check || !((flags.blockout || motion) && typeof flags.walk === 'string'))) throw new Error('--trial goes with --blockout --walk <file> or --motion --walk <file>, and without --check: it tries the way from a take file to the encoder');
++   if (trial && flags.number !== undefined) throw new Error(`a trial takes no number: it is no preview (its file is named by tools.seq.${motion ? 'motion' : 'blockout'}.trialFile)`);
++   const secondsPerArea = flags['seconds-per-area'] !== undefined ? Number(flags['seconds-per-area']) : settings.secondsPerArea;
++   const readWalk = async () => {
++     walkFile = resolve(flags.walk);
++     const format = await walkTakeFormat();
++     if (format === null) throw new Error('the walk on this branch names no format for its take file (src/walk/play.ts has no TAKE_FORMAT): --walk waits for the walk that writes <list>.take.json');
++     let file;
++     try { file = JSON.parse(readFileSync(walkFile, 'utf8')); } catch (error) { throw new Error(`${flags.walk} cannot be read as JSON: ${error.message}`); }
++     const read = walkTakeOf(file, { format, name: flags.walk });
++     take = read.take; walkList = read.list;
++     console.log(`seq: read ${flags.walk} (${format}): preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames; first ticks: ${read.entries.map((e) => `${e.unit} ${e.tick}`).join(', ')}.`);
++     return read;
++   };
++   if (check && !(flags.blockout && typeof flags.walk === 'string')) throw new Error('--check goes with --blockout --walk <file>: it proves that the file is read and that the page plays its take');
++   if (flags.blockout) {
++     if (!check && !trial && typeof flags.number !== 'string') throw new Error('give the number of the preview, as in: npm run seq -- --blockout --number 03');
++     const areas = routeAreas(config);
++     if (typeof flags.walk === 'string') {
++       const read = await readWalk();
++       plan = blockoutPlan({ settings, areas, entries: read.entries, takeFrames: take.frames, secondsPerArea, whole: !check && !trial });
++       if (plan.shared.length) throw new Error(`the plan holds frames of the take twice (${plan.shared.map((s) => `${s.frames} of ${s.unit} and ${s.next}`).join('; ')}): a frame of the preview is drawn once`);
++       for (const s of plan.short) console.log(`seq: NOTE: ${s.unit} is given ${s.seconds} s, not ${s.askedSeconds}: ${s.takeEnds ? 'the take ends then, and nothing is padded' : `the walker enters ${s.next} then, and no frame of the take is drawn twice`}${s.frames === 0 ? '; no frame of it is left to draw' : ''}.`);
++       if (plan.notEntered.length) console.log(`seq: the take enters ${plan.runs.length} of the ${areas.length} areas of the route. Not entered: ${plan.notEntered.join(', ')}.`);
++     } else {
++       plan = blockoutPlan({ settings, areas, secondsPerArea });
++       take = standInTake(config, plan.frames);
++     }
++     runs = check ? plan.runs.map((run) => ({ ...run, count: 1 })) : plan.runs;
++   } else if (motion) {
++     if (!trial && typeof flags.number !== 'string') throw new Error('give the number of the preview, as in: npm run seq -- --motion --walk <file> --number 03');
++     const read = await readWalk();
++     plan = motionPlan({ settings, entries: read.entries, takeFrames: take.frames });
++     runs = plan.runs;
++   } else {
++     if (typeof flags.take === 'string') {
++       const file = JSON.parse(readFileSync(resolve(flags.take), 'utf8'));
++       const format = holdsWalkTake(file) ? await walkTakeFormat() : null;
++       const given = takeGiven(file, { format, name: flags.take });
++       take = given.take;
++       if (given.walk) console.log(`seq: read ${flags.take} (${format}), the take under \`take\`: preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames.`);
++     } else take = standInTake(config);
++     const from = flags.from !== undefined ? Number(flags.from) : 0;
++     const count = flags.seconds !== undefined ? Math.round(Number(flags.seconds) * settings.fps) : Number(flags.count);
++     if (flags.count === undefined && flags.seconds === undefined) throw new Error('give --count <frames> or --seconds <s>. Example: npm run seq -- --from 0 --count 60');
++     runs = [{ unit: null, ...runOf({ from, count, takeFrames: take.frames ?? null }) }];
++   }
++   const faults = takeFaults(take);
++   if (faults.length) throw new Error(`the take is not one the frame interface reads: ${faults.join('; ')}`);
++
++   if (flags.scene !== undefined && flags.scene !== WORLD.scene) throw new Error(`--scene takes ${WORLD.scene}: the scene a take is played in. Without it the page draws the heavy test scene. Example: npm run seq -- --scene ${WORLD.scene} --take <file> --from 0 --count 60`);
++
++   const own = typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : null;
++   if (own !== null && (check || ((flags.blockout || motion) && !trial))) throw new Error('--name names the folder of a run of frames or of a trial; a preview and a check have their own');
++
++   const diskAt = (path) => {
++     let at = path;
++     while (!existsSync(at) && dirname(at) !== at) at = dirname(at);
++     try { const s = statfsSync(at); return { dev: statSync(at).dev, freeMb: Math.floor((Number(s.bavail) * Number(s.bsize)) / 1048576), memory: isMemoryDisk(s.type) }; } catch { return { dev: null, freeMb: null, memory: false }; }
++   };
++   const floorDisk = flags[LOWER_FLOOR.flag] === undefined ? null : diskAt(rootPath(settings.folder, own ?? '.'));
++   const floor = lowerFloor({
++     flag: flags[LOWER_FLOOR.flag], handed: flags['free-disk-gb'], tier, clipTier: config.tools?.judged?.clipTiers?.working, recordTier: config.tools?.judged?.clipTiers?.record,
++     blockout: Boolean(flags.blockout), motion, unit: flags.unit, units: Object.keys(config.units ?? {}),
++     frames: runs.reduce((sum, run) => sum + run.count, 0), fps: settings.fps, clipSeconds: config.quality?.clipSeconds, freeMb: () => Number(flags['free-disk-gb'] ?? 1) * 1000, memory: floorDisk?.memory,
++   });
++   const disk = diskFigure({ flag: flags['free-disk-gb'], need: config.work.freeDiskGb, preview: Boolean(flags.blockout || motion) && !check && !trial, tier, testTier: settings.tier });
++   if (disk.handed) console.log(`seq: NOTE: the disk rule was given ${disk.free} GB by --free-disk-gb, in the place of the machine's own figure; it needs ${disk.need} GB (work.freeDiskGb).`);
++   else if (floor) {
++     disk.free = +freeDiskGb().toFixed(1);
++     console.log(`seq: DEPARTURE: this one run is held to ${floor.figureMb} MB of free disk (${floor.flag}) in the place of ${disk.need} GB (work.freeDiskGb, which is not edited): a clip of one unit, ${floor.unit}, ${floor.frames} frames at the ${tier} tier. The machine's own free disk${floor.memory ? ', of the memory disk the frames go to,' : ''} is ${floor.freeMbAtStart} MB. The clip is counted at ${floor.countMb} MB: ${floor.freeMbAtStart - floor.countMb} MB stay free after it. Under ${floor.stopMb} MB the run stops. Nothing is removed. (${LOWER_FLOOR.by}; ${LOWER_FLOOR.again}.)`);
++   }
++   else { checkFreeDisk(config); disk.free = +freeDiskGb().toFixed(1); }
++
++   const name = check ? 'blockout-check' : trial ? own ?? (motion ? 'motion-trial' : 'blockout-trial') : motion ? 'motion' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
++   const outDir = rootPath(settings.folder, name);
++   const framesDir = `${outDir}/frames`;
++   const inWorld = Boolean(walkFile) || flags.scene === WORLD.scene;
++   const query = inWorld ? WORLD : {};
++   let watch = null; let floorEnd = null;
++   if (floor) {
++     const held = existsSync(outDir) ? readdirSync(outDir, { recursive: true }).map(String).filter((entry) => entry !== 'frames') : [];
++     const fault = floorFolderFault({ folder: relative(rootPath(), outDir), entries: held });
++     if (fault) throw new Error(fault);
++     const noteFile = rootPath(settings.folder, 'lower-floor-run.json');
++     let note = null;
++     try { note = JSON.parse(readFileSync(noteFile, 'utf8')); } catch { note = null; }
++     const busy = floorBusy({ note, self: process.pid, alive: (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } } });
++     if (busy) throw new Error(busy);
++     const started = new Date().toISOString();
++     const sayNote = (ended) => writeOut(noteFile, `${JSON.stringify({ pid: process.pid, unit: floor.unit, folder: relative(rootPath(), outDir), started, ended }, null, 1)}\n`);
++     if (diskAt(outDir).dev !== floorDisk.dev) throw new Error(`${floor.flag}: ${relative(rootPath(), outDir)} stands on another disk than the one whose free MB were read. Nothing was drawn.`);
++     sayNote(null);
++     watch = floorWatch({ floor, freeMb: () => diskAt(outDir).freeMb });
++     const clipNow = () => clipSum(existsSync(framesDir) ? readdirSync(framesDir).map((name) => ({ name, bytes: statSync(`${framesDir}/${name}`).size, sha256: sha256OfFile(`${framesDir}/${name}`) })) : []);
++     const departureNow = (fault) => { const clip = clipNow(); return floorDeparture({ floor, watch, settingGb: disk.need, framesDrawn: clip.frames, folder: relative(rootPath(), framesDir), clip, freeMbAfter: diskAt(outDir).freeMb, fault }); };
++     floorEnd = { recorded: false, fault: null, departureNow };
++     process.on('exit', (code) => {
++       sayNote(new Date().toISOString());
++       if (floorEnd.recorded) return;
++       const fault = floorEnd.fault ?? `the run ended with exit code ${code} before its record was written; what stopped it is in what the run printed`;
++       writeOut(`${outDir}/departure.json`, `${JSON.stringify({ is: 'the record of a run under the lower floor that ended without its record.json: it is no clip', ok: false, diskDeparture: departureNow(fault) }, null, 1)}\n`);
++       console.log(`seq: DEPARTURE RECORDED, the run ended without its record: -> ${relative(rootPath(), outDir)}/departure.json`);
++     });
++     for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { floorEnd.fault = `the run was stopped by ${signal}`; process.exit(1); });
++   }
++   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
++   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
++   const standInsSeen = framesOfStandIns();
++   try {
++     if (!floor) rmSync(framesDir, { recursive: true, force: true });
++     mkdirSync(framesDir, { recursive: true });
++     if (inWorld) {
++       world = session.info.world ?? null;
++       const before = worldFaults({ world, query });
++       if (before.length) throw new Error(`the page was opened at ${new URL(session.url).search} and cannot play the take: ${before.join('; ')}${session.messages.length ? `. The page said: ${session.messages.join(' / ')}` : ''}`);
++     }
++     try { loaded = await loadTake(session, take); } catch (error) {
++       if (!inWorld) throw error;
++       const said = String(error.message).split('\n')[0].replace(/^page\.evaluate:\s*(Error:\s*)?/, '');
++       throw new Error(`the page at ${new URL(session.url).search} refused the take: ${said}`);
++     }
++     const given = Boolean(walkFile) || typeof flags.take === 'string';
++     await mayRecord(session, loaded, { given });
++     if (inWorld) {
++       const after = worldFaults({ world, query, loaded, take });
++       if (after.length) throw new Error(`the page did not play the take: ${after.join('; ')}`);
++       console.log(`seq: the page at ${new URL(session.url).search} took the take: ${loaded.inputsHandled} of ${loaded.inputs} inputs handled, ${loaded.frames} frames, scene "${loaded.scene}", preset ${loaded.preset}, built; the world hands in ${world.drawings?.length ?? 0} drawings.`);
++     }
++     let place = 0;
++     for (const run of runs) {
++       for (let index = run.from; index < run.from + run.count; index += 1) {
++         if (watch && watch.before(place, index)) break;
++         const drawn = await drawFrame(session, index);
++         await mayKeep(session, loaded, index, { given });
++         if (drawn.width !== settings.width || drawn.height !== settings.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${settings.width}x${settings.height}`);
++         if (!check) writeOut(`${framesDir}/${frameName(place)}`, drawn.png);
++         const row = { place, frame: index, unit: run.unit, sha256: drawn.sha256, pixelSha256: drawn.pixelSha256 };
++         if (check) {
++           const state = await session.page.evaluate(() => window.showcase.state());
++           row.page = { tick: state.tick ?? null, inputsHeld: state.inputsRun ?? null, scene: state.scene ?? null, tableAt: state.walker?.table?.at ?? null };
++           if (state.tick !== index * settings.ticksPerFrame) throw new Error(`frame ${index} of the take is tick ${index * settings.ticksPerFrame}; the page stands at tick ${state.tick}`);
++         }
++         frames.push(row);
++         standInsSeen.see(index, drawn.record);
++         drawSeconds += drawn.seconds; place += 1;
++       }
++       if (watch && watch.said().stopped) break;
++     }
++     record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
++   } catch (error) {
++     if (floor) {
++       if (frames.length > 0) error.message = `${error.message}. Under ${floor.flag} nothing is removed: the ${frames.length} frames written before it are kept in ${relative(rootPath(), framesDir)}; they are no clip`;
++       floorEnd.fault = error.message;
++       throw error;
++     }
++     if (frames.length === 0 || error instanceof HandsAtHead) rmSync(framesDir, { recursive: true, force: true });
++     throw error;
++   } finally { await session.close(); }
++
++   const out = {
++     ...record, take: loaded, takeFile: typeof flags.take === 'string' ? flags.take : walkFile ? flags.walk : null,
++     standInTake: !flags.take && !walkFile, worldAsked: inWorld ? { address: query } : null, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
++     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
++     disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
++     ...(floor ? { diskDeparture: floorEnd.departureNow() } : {}),
++     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
++     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
++     standInsOfFrames: standInsSeen.said(),
++     frames,
++   };
++   console.log(`seq: ${frames.length} frames at the ${tier} tier, ${settings.width}x${settings.height}, drawn in ${out.drawSeconds} s${check ? '' : ` -> ${relative(rootPath(), framesDir)}/`}`);
++   if (loaded?.standIn) console.log(`seq: the take was drawn on the stand-in scene (${loaded.scene}); of its ${loaded.inputs} inputs the page handled ${loaded.inputsHandled}.`);
++
++   let ok = true;
++   if (check) {
++     rmSync(framesDir, { recursive: true, force: true });
++     console.log(`seq: CHECK: the file is read and the page plays its take; the first frame of ${frames.length} areas was drawn (${frames.map((f) => `${f.unit} at frame ${f.frame}: the page at tick ${f.page.tick}, its walker in the table's row ${f.page.tableAt ?? 'that the page does not name'}`).join(', ')}). No frame and no preview is written.`);
++   } else if (flags.blockout || motion) {
++     const numbers = roughCutNumbers(config);
++     const names = motion ? motionSettings(config) : settings;
++     const file = `${outDir}/${trial ? names.trialFile : previewName(names.pattern, flags.number)}`;
++     execFileSync('ffmpeg', encodeArgs({ numbers, fps: settings.fps, frames: `${framesDir}/frame-%06d.png`, to: file }), { stdio: ['ignore', 'inherit', 'inherit'] });
++     const measured = measureFilm(file);
++     ok = measured.frames === frames.length && measured.width === settings.width && measured.height === settings.height;
++     out.preview = {
++       file: relative(rootPath(), file), bytes: statSync(file).size, sha256: sha256OfFile(file), measured,
++       plan: motion
++         ? { seconds: plan.seconds, whole: 'every frame of the take, from its first to its last, each drawn once', areasEntered: plan.runs[0].areas }
++         : { seconds: plan.seconds, secondsPerArea: plan.askedSeconds, areas: plan.runs.map((r) => r.unit), parts: plan.runs.map((r) => ({ unit: r.unit, frames: r.count, seconds: r.count / settings.fps })), shorter: plan.short, standIn: plan.standIn },
++       encoder: { quality: numbers.quality, ...numbers.encoder, from: 'film.roughCut', file: numbers.file, fileFrom: 'tools.animatic.file' },
++     };
++     if (motion) {
++       if (trial) out.trial = { is: 'a trial of the way from a take of the performer to the encoder; it is no preview and takes no number' };
++       console.log(`seq: ${trial ? 'TRIAL, no preview' : 'the motion clip'}: the whole take, ${plan.frames} frames, ${plan.seconds} s; it enters ${plan.runs[0].areas.join(', ')}.`);
++     } else if (trial) {
++       out.trial = { is: 'a trial of the way from a take file to the encoder; it is no preview of the blockout walk and takes no number', areasDrawn: plan.runs.map((r) => r.unit), areasNotEntered: plan.notEntered };
++       console.log(`seq: TRIAL, no preview: the take enters ${plan.runs.length} areas of the route (${plan.runs.map((r) => r.unit).join(', ')})${plan.notEntered.length ? `; not entered: ${plan.notEntered.join(', ')}` : ''}.`);
++     }
++     if (!motion) console.log(`seq: ${trial ? 'the trial' : 'the preview of the blockout walk'}: ${plan.runs.length} areas, ${plan.askedSeconds} s each${plan.short.length ? ` but ${plan.short.map((s) => `${s.unit} (${s.seconds} s)`).join(', ')}` : ''}, ${plan.seconds} s in all${plan.standIn ? ', from the stand-in take: no walk and no area is in it yet' : ''}.`);
++     console.log(`seq: MEASURED with ffprobe: ${measured.frames} frames, ${measured.seconds} s, ${measured.width}x${measured.height} at ${measured.frameRate}; ${out.preview.bytes} bytes -> ${out.preview.file}`);
++     if (!ok) console.log(`FAIL  the file does not hold the ${frames.length} frames drawn at ${settings.width}x${settings.height}`);
++   }
++   if (watch && watch.said().stopped) {
++     ok = false;
++     console.log(`seq: STOPPED: ${watch.said().stopped.words} in ${relative(rootPath(), framesDir)}/. Nothing was removed. This is no whole clip.`);
++   }
++   writeOut(`${outDir}/record.json`, `${JSON.stringify(out, null, 1)}\n`);
++   if (floorEnd) {
++     floorEnd.recorded = true;
++     const d = out.diskDeparture;
++     console.log(`seq: DEPARTURE RECORDED: floor ${d.floorMb} MB, count ${d.countMb} MB, free before ${d.freeMbBefore} MB and after ${d.freeMbAfter} MB, clip sum ${d.clipSum} (${d.clip.frames} frames, ${d.clip.bytes} bytes).`);
++   }
++   console.log(`seq: record -> ${relative(rootPath(), outDir)}/record.json`);
++   process.exit(ok ? 0 : 1);
++ }
++
++ main().catch((error) => { console.error(`seq: ${error.message}`); process.exit(1); });
++
+
+ ❯ tests/tools/seq-floor.test.mjs:225:18
+    223|     expect(reader).not.toMatch(/flags|free-disk-gb|process\.env/);
+    224|     expect(code).toContain("const floorDisk = flags[LOWER_FLOOR.flag] …
+    225|     expect(code).toContain('freeMb: () => floorDisk.freeMb, memory: fl…
+       |                  ^
+    226|     // While it draws the same reader is asked, at the folder of the r…
+    227|     expect(code).toContain('watch = floorWatch({ floor, freeMb: () => …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

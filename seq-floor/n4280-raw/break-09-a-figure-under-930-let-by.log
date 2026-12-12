@@ -1,0 +1,117 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/seq-floor.test.mjs (41 tests | 4 failed) 3670ms
+     ✓ are 930, 500 and 430, and 930 is the stop line and the largest clip; the flag is --disk-floor-mb; the setting of 10 GB stands unedited 2ms
+     ✓ without the flag is nothing: the run is held to work.freeDiskGb as it was, and no disk is read for it 0ms
+     ✓ is taken for a clip of one unit at the tier of a working clip, no longer than a clip, at 930 MB or more, on the machine's own free disk read once at the start 1ms
+     ✓ is refused in words, before the disk is read: a handed figure of free disk beside it 1ms
+     ✓ is refused in words, before the disk is read: the film tier: a film clip stays refused 0ms
+     ✓ is refused in words, before the disk is read: another tier than the tier of a working clip 0ms
+     ✓ is refused in words, before the disk is read: the preview of the blockout walk: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: a motion clip: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: no unit named 0ms
+     ✓ is refused in words, before the disk is read: a unit flag with no name 0ms
+     ✓ is refused in words, before the disk is read: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: a name that is no unit 0ms
+     ✓ is refused in words, before the disk is read: a run one frame longer than a clip 0ms
+     × is refused in words, before the disk is read: a figure under 930 MB 11ms
+     × is refused in words, before the disk is read: a figure of nothing 5ms
+     ✓ is refused in words, before the disk is read: a figure that is no whole number of MB 0ms
+     ✓ is refused in words, before the disk is read: a figure in other words 0ms
+     ✓ is refused in words, before the disk is read: the flag with no figure 0ms
+     ✓ is refused where the machine's own free disk is under the figure, or cannot be read: nothing is drawn 1ms
+     ✓ names what the config does not hold 1ms
+     ✓ reads the free disk again before every frame, goes on at 500 MB and over, and stops under 500 MB and says so 1ms
+     ✓ stops where the free disk cannot be read, and keeps the least it saw where it goes on 0ms
+     ✓ refuses a folder that holds anything, in words that name it; an empty one is taken 0ms
+     ✓ refuses a run while another run under the lower floor is alive, and no other 0ms
+     ✓ writes the departure for the record: the flag, its figure, the free MB read, the setting it stands in the place of, and where the run stopped 1ms
+     × the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened 673ms
+     ✓ the command refuses the film tier, before a folder is touched, a note written or a page opened  580ms
+     ✓ the command refuses more than one unit, before a folder is touched, a note written or a page opened  580ms
+     ✓ the command refuses a longer run, before a folder is touched, a note written or a page opened  611ms
+     ✓ the command refuses a handed figure beside it, before a folder is touched, a note written or a page opened  584ms
+     ✓ the command refuses the machine's own free disk under the figure, before a folder is touched, a note written or a page opened  598ms
+     ✓ asks the lower floor first: before the disk rule, a folder, the note of the run and the page; and the free disk it is given is the machine's own, by no flag 1ms
+     ✓ reads the free disk again before each frame is drawn, and stops the run of frames where the watch says stop 0ms
+     ✓ removes nothing under the lower floor: each of the command's three removals stands behind a line that keeps a run under the floor from it 1ms
+     ✓ counts the clip before a frame is drawn: its share of the largest clip, 430 MB, rounded up 0ms
+     × refuses unless the stop line stays free after the counted clip: 2,000 MB where the frames go to a memory disk 1ms
+     ✓ while it draws on a memory disk, stops under 2,000 MB and says which disk 0ms
+     ✓ knows a memory disk by what statfs says of it: tmpfs and ramfs, and no other 0ms
+     ✓ sums a clip of frames as a hand would: the sha256 of the lines sha256sum prints of them, in order of name 1ms
+     ✓ records the five things of a run: the floor, the count, the free disk before and after, the sum of the clip 1ms
+     ✓ in the command every ending of a run records them: in record.json, or in departure.json where the run ends without its record 1ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 37 passed (41)
+   Start at  03:50:46
+   Duration  3.96s (transform 74ms, setup 0ms, import 111ms, tests 3.67s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/seq-floor.test.mjs > the lower floor of one run: what it is taken for > is refused in words, before the disk is read: a figure under 930 MB
+ FAIL   others  tests/tools/seq-floor.test.mjs > the lower floor of one run: what it is taken for > is refused in words, before the disk is read: a figure of nothing
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/tools/seq-floor.test.mjs:89:67
+     87|   ])('is refused in words, before the disk is read: %s', (_, over, wor…
+     88|     const disk = reader(100000);
+     89|     expect(() => lowerFloor(ask({ ...over, freeMb: disk.read }))).toTh…
+       |                                                                   ^
+     90|     expect(disk.state.asked).toBe(0);
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   others  tests/tools/seq-floor.test.mjs > the lower floor of one run: in the command > the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened
+AssertionError: expected 'seq: Free disk is 847 MB and this run…' to match /never under 930 MB/
+
+- Expected:
+/never under 930 MB/
+
++ Received:
+"seq: Free disk is 847 MB and this run needs 929 MB (--disk-floor-mb, in the place of work.freeDiskGb for this one run). Nothing was drawn.
+"
+
+ ❯ tests/tools/seq-floor.test.mjs:201:24
+    199|     const run = seq(flags);
+    200|     expect(run.status).not.toBe(0);
+    201|     expect(run.stderr).toMatch(words);
+       |                        ^
+    202|     expect(run.stderr).not.toContain('removes nothing');
+    203|     expect(run.stdout).not.toContain('DEPARTURE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   others  tests/tools/seq-floor.test.mjs > the lower floor of one run: the count first, the memory disk, the five things recorded > refuses unless the stop line stays free after the counted clip: 2,000 MB where the frames go to a memory disk
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/tools/seq-floor.test.mjs:303:86
+    301|     expect(lowerFloor(ask({ memory: false, freeMb: () => 2429 }))).toM…
+    302|     // The refusals of the figure come first on a memory disk too.
+    303|     expect(() => lowerFloor(ask({ memory: true, flag: '929', freeMb: (…
+       |                                                                                      ^
+    304|     expect(() => lowerFloor(ask({ memory: true, freeMb: () => 929 })))…
+    305|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+

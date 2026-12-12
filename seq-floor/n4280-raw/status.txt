@@ -1,0 +1,8 @@
+1-the-tool-by-hand RC 0 seconds 7 free 847
+2-the-new-file RC 0 seconds 5 free 847
+3-the-standing-files-of-seq RC 0 seconds 7 free 847
+4-the-other-tools-files RC 0 seconds 3 free 847
+5-tsc RC 0 seconds 3 free 847
+FREE LEAST: 847
+FREE AT END: 847
+DONE
