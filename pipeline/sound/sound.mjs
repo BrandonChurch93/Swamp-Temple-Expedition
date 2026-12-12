@@ -19,6 +19,16 @@
 //                                 Dry unless --write. While lib/pack.mjs holds PLACING_HOLD it lists, from the
 //                                 ledger and the records of this repo alone, which takes may go in a pack, and
 //                                 stops: no file of the private sound repo is read and nothing is written
+//   npm run sound -- --place [--write]         PLACEHOLDERS (lib/place.mjs): copies into ship the takes whose sums
+//                                 are on audio/ALLOW-LIST.csv, from a private tree at the head the list names, and
+//                                 stamps each a placeholder. It moves nothing and writes over nothing. Dry unless
+//                                 --write. No call, no credit, no address opened: it does not fetch
+//   npm run sound -- --pack --placeholders [--write]   the one way past PLACING_HOLD: packs what --place stamped,
+//                                 each file only with the sum it was stamped with; the other cues stay silent
+//                                 and are listed. No call, no credit, no address opened: it does not fetch
+//   npm run sound -- --pack --placeholders --weigh     a dry run that WEIGHS: the packs are encoded and proven in
+//                                 a scratch folder that goes with the run, and their bytes and sums are said;
+//                                 nothing is kept. Before the placing it weighs what --place would place
 //
 // A paid run is refused while a refusal of the kit stands. The test list is bought by the manager's
 // mail of Dec 3, 2026, 1:19 PM MT, as row 1 has it and no wider (FACTS.testListRelease in
@@ -37,9 +47,11 @@ import { checkFile } from './lib/checks.mjs';
 import { addAssetsRow, addTake, promptRecord, recordPath, takeSection, writePromptRecord } from './lib/records.mjs';
 import { liveService, handleGiven, NO_HANDLE } from './lib/service.mjs';
 import { codeOnBranch } from './lib/code.mjs';
-import { MB, PLACING_HOLD, runPack, takesToPack } from './lib/pack.mjs';
+// The place line and the pack line stand in a file of their own, which loads no file that fetches (./placing.mjs).
+import { LEDGER_PATH, packCommand, placeCommand, placingOnMain } from './placing.mjs';
 
-export const LEDGER_PATH = 'audio/LEDGER.csv';
+export { LEDGER_PATH, packCommand, placeCommand, placingOnMain };
+
 export const FORMAT_RECORD = 'audio/records/FORMAT.md';
 const KINDS = ['price', 'model', 'bracket', 'list'];
 
@@ -295,46 +307,6 @@ export function partLines(calls, rows) {
   return out;
 }
 
-// `--pack`: the packs the world loads and their index (lib/pack.mjs). What may go in a pack is read from the
-// ledger and the records of this repo; while the hold on placing stands the command stops there. `ports` are
-// for the tests: where the ledger's rows and a cue's record come from, where the lines go, and the hold.
-export function packCommand(flags, config, cues, ports = {}) {
-  const say = ports.say ?? ((line) => console.log(line));
-  const hold = ports.hold === undefined ? PLACING_HOLD : ports.hold;
-  const rows = ports.rows ?? fileLedger(rootPath(LEDGER_PATH)).read();
-  const recordOf = ports.recordOf ?? ((id) => (existsSync(rootPath(recordPath(id))) ? readFileSync(rootPath(recordPath(id)), 'utf8') : null));
-  const src = config.elevenlabs.sourceRepo;
-  const privateDir = ports.privateDir ?? rootPath(src.path);
-  const write = flags.write === true;
-  say('npm run sound -- --pack: no call is made and no credit is spent.');
-  const { takes, leftOut } = takesToPack({ rows, cues, recordOf });
-  say(`By the ledger and the records of this repo: ${takes.length} takes may go in a pack${takes.length > 0 ? `: ${takes.map((t) => t.id).join(', ')}` : ''}.`);
-  say(`Left out: ${leftOut.length}.`);
-  for (const o of leftOut) say(`  ${o.name}: ${o.why}`);
-  if (hold) {
-    say(`HELD: ${hold}`);
-    say('No file of the private sound repo was read and nothing was written.');
-    return { exitCode: write ? 2 : 0, held: true, takes, leftOut };
-  }
-  if (write) {
-    const code = ports.code ?? codeOnMain(config);
-    if (!code.ok) { say(`STOPPED: ${code.why}`); say('Nothing was written.'); return { exitCode: 2, held: false, takes, leftOut }; }
-  }
-  const res = runPack({
-    config, cues, rows, recordOf, write,
-    shipDir: `${privateDir}/${src.folders.ship}`, packsDir: `${privateDir}/${src.folders.packs}`, indexPath: ports.indexPath ?? rootPath(src.packIndex),
-  });
-  if (!res.ok) { say(`STOPPED: ${res.refusal}`); say('Nothing was written.'); return { exitCode: 1, held: false, takes, leftOut, res }; }
-  for (const p of res.plan) say(`${p.file}: ${p.sounds.length} sounds, ${p.frames} frames at ${res.sampleRate} Hz in one channel, at most ${(p.upperBytes / MB).toFixed(2)} MB of ${config.repo.hostedFileMaxMb}: ${p.sounds.map((s) => s.id).join(', ')}`);
-  if (res.written) {
-    for (const p of res.index.packs) say(`kept: ${src.folders.packs}/${p.file}, ${p.bytes} bytes, SHA-256 ${p.sha256}`);
-    say(`The index is written: ${src.packIndex}.`);
-  } else {
-    say('A dry run: nothing was encoded and nothing was written. Add --write to keep the packs and the index.');
-  }
-  return { exitCode: 0, held: false, takes, leftOut, res };
-}
-
 function printDryRun(kind, config, cues, prompts) {
   const ledger = fileLedger(rootPath(LEDGER_PATH)).read();
   const start = runningTotal(ledger);
@@ -446,6 +418,8 @@ async function main() {
   if (flags.fix) return fixCommand(flags, config, cues, prompts);
 
   if (flags.cause) return causeCommand(flags, config, cues, prompts);
+
+  if (flags.place) { process.exitCode = placeCommand(flags, config, cues).exitCode; return undefined; }
 
   if (flags.pack) { process.exitCode = packCommand(flags, config, cues).exitCode; return undefined; }
 

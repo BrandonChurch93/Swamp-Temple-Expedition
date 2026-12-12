@@ -461,7 +461,7 @@ describe('the command, npm run sound -- --pack', () => {
   const said = () => { const lines = []; return { lines, say: (l) => lines.push(l) }; };
 
   it('holds: on this repo\'s own ledger and records it lists the takes and stops, and --write is refused', () => {
-    expect(PLACING_HOLD).toContain('Until his yes: nothing fetched or cloned from the private sound repo, nothing placed, no bought take touched, no call.');
+    expect(PLACING_HOLD).toContain('Nothing is packed but a placeholder the allow list lets through; nothing about sound is marked approved, passed or complete; no call.');
     const indexFile = rootPath(config.elevenlabs.sourceRepo.packIndex);
     const indexWas = existsSync(indexFile) ? readFileSync(indexFile, 'utf8') : null;
     const ledgerRows = fileLedger(rootPath(LEDGER_PATH)).read();

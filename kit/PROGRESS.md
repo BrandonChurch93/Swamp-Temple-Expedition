@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch134 is on `main`; batch135 is not cut.
+- Open step: batches: batch135 is on `main`; batch136 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3193,6 +3193,16 @@ none
 - Dec 11, 2026, 2:44 PM MT: Fault 90: tools': a test's deliberate break started a real git fetch of the public repository, a 126.7 MB pack, as STATED; disk fell to 528 MB; pack and refs kept, no prune.
 - Dec 11, 2026, 2:44 PM MT: Removed, lead's word 1:43 PM: seven old candidates' folders on the memory disk (pub-src-4ff7a64e6, six swamp-site), 3,038 MB freed there; the lead unlinked five dead links in the lead measures folder, freed nothing.
 - Dec 11, 2026, 2:44 PM MT: Moved, lead's word 2:01 PM: the browsers' cache /home/user/.cache/ms-playwright to the memory disk behind a link, 419 MB freed; after a restart remove the dead link and run npx playwright-core install chromium.
+- Dec 11, 2026, 3:55 PM MT: Fault 91: the deputy's: disk fell to 475 MB, under the 500 line, at the eighth build: the models' cache a build makes, 236 MB, was not counted; every cache is counted first.
+- Dec 11, 2026, 3:55 PM MT: The record commit f4be589b9 says three Session log lines in its message; four went in. The lead, 3:07 PM: the short message stays.
+- Dec 11, 2026, 3:55 PM MT: Removed, lead's word 3:07 PM: the old staged folder site-609b3e776-w, 342 MB freed; its five files that differ from the eighth build's kept beside its lists and checked; every record of it stays.
+- Dec 11, 2026, 3:55 PM MT: Removed, lead's word 3:07 PM: the older copy of the models' cache on the memory disk, 593 files, 239 MB; the newer copy's 575 files were all in it by name and size.
+- Dec 11, 2026, 3:55 PM MT: Linked, lead's word 3:07 PM: the build's models' cache to the memory disk; after a restart the dead link ends a build with ENOENT; then make the folder again or remove the link.
+- Dec 11, 2026, 3:55 PM MT: Publish try of f4be589b9 blocked about 3:42 PM by the platform's visual check, the white band at rows 694 to 746; no second try; folders restored 3:43 PM; c7636729f stays published.
+- Dec 11, 2026, 3:55 PM MT: Fault 92: the deputy's: the light gate was named as 26 files and sent as 23; a search by code found 30; the seven missing were sent at once and ran green.
+- Dec 11, 2026, 5:02 PM MT: Landed, by addendum 019: batch 135, agent/tools-sound-placing eebfb21aa merged into main: S1, sound placing code and its tests: allow list, fail-closed build step, no pack and no piece placed; quick set 311
+- Dec 11, 2026, 5:03 PM MT: Batch 135, S1: L01 Bullfrog accepted as stated, L01.1 off, its check and open row stay; pack.test.mjs line 464 turned by ASK 29a; build step fail closed, one line a build.
+- Dec 11, 2026, 5:03 PM MT: Record copy of group2.sh renewed: after the quick set it runs the sound files once more with no network and the credential unset (lead-1324, ASK 32 answer 5).
 
 ## From planning (Dec 1, 2026)
 

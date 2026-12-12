@@ -61,6 +61,17 @@ timeout 2400 npx vitest run $QS --maxWorkers=2 --reporter=default > $O/raw-quick
 sed 's/\x1b\[[0-9;]*m//g' $O/raw-quick.txt | grep -aE "^ +(Test Files|Tests|Duration) " | tr -s ' ' | tr '\n' ';' >> $L; echo " | quick rc $qrc | $(now); free $(free) MB" >> $L
 sed 's/\x1b\[[0-9;]*m//g' $O/raw-quick.txt | grep -aE "^ FAIL " | sort -u > $O/quick-failing.txt; cut -c1-300 $O/quick-failing.txt >> $L
 [ $qrc = 0 ] || { red=$((red+1)); REDS="$REDS quick-set"; }
+# lead-1324, ASK 32 answer 5: after the quick set whole, the sound tests once more with no network and the sound credential unset. NONETPAT names them by a pattern over the quick list.
+if [ -n "${NONETPAT:-}" ]; then
+  NS=$(grep -v '^#' tests/QUICK-SET.txt | awk '{print $1}' | grep -iE "$NONETPAT" | while read f; do [ -f "$f" ] && echo "$f"; done)
+  [ -n "$NS" ] || stop "no quick file matches $NONETPAT"
+  echo "no network, credential unset (env -u SOUND_CREDENTIAL unshare -rn): $(echo $NS | wc -w) quick files matching '$NONETPAT' | $(now)" >> $L
+  echo $NS | tr ' ' '\n' > $O/nonet-files.txt
+  timeout 1800 env -u SOUND_CREDENTIAL unshare -rn npx vitest run $NS --maxWorkers=2 --reporter=default > $O/raw-nonet.txt 2>&1; nrc=$?
+  sed 's/\x1b\[[0-9;]*m//g' $O/raw-nonet.txt | grep -aE "^ +(Test Files|Tests|Duration) " | tr -s ' ' | tr '\n' ';' >> $L; echo " | no-network rc $nrc | $(now)" >> $L
+  sed 's/\x1b\[[0-9;]*m//g' $O/raw-nonet.txt | grep -aE "^ FAIL " | sort -u | cut -c1-300 >> $L
+  [ $nrc = 0 ] || { red=$((red+1)); REDS="$REDS no-network-sound"; }
+fi
 timeout 900 npx vitest run src/walk/person.test.ts --reporter=verbose > $O/raw-person.txt 2>&1; prc=$?
 sed 's/\x1b\[[0-9;]*m//g' $O/raw-person.txt | grep -aE "^ +(✓|×|↓) " | grep -av "src/walk/person.test.ts (" | sed -E 's/ +[0-9]+ms$//; s/^ +//' > $O/person-cases.txt
 grep -a "^ *× " $O/raw-person.txt | sed -E 's/^ *× //; s/ +[0-9]+ms$//' | sort > $O/person-failing.txt
