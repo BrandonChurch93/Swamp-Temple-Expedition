@@ -107,6 +107,13 @@ export interface LookNumbers {
      * Dec 6, 2026: warm light in the gate's far air).
      */
     byArea: Record<string, { densityPerM: number; skyScatter: number; sunScatter: number; sunPale01: number; ambientTint: Triple; fromEdgeM: readonly [number, number] }>;
+    /**
+     * The air's own light by the side looked to (`fog.bySide` of the look file): a row by an area's id in
+     * world/layout.json holds where the eyes stand well inside that area's box, and comes in over `fromEdgeM` as a row
+     * of `fog.byArea` does (../world/outside.ts, airSideAtOf). Empty where the file leaves the table out, and then the
+     * air's own light has one colour to all sides, as it had before the table stood.
+     */
+    bySide: Record<string, AirBySide>;
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
@@ -293,6 +300,15 @@ const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.l
  * The look of water that has risen in a room, where it parts from the water that stands in one (./pool.ts): what
  * the silt in it gives back and how far the eye sees into it, how it runs, and the foam it carries.
  */
+/**
+ * The air's own light of one place by the side looked to (a row of `fog.bySide` of the look file). Toward the sun the
+ * place's mist has the tint of its row of `fog.byArea` (`ambientTint`); `ambientTintAway` is what the sky's light is
+ * multiplied by where one looks away from the sun; `awayFromSunDeg` is the pair of bearings off the sun's, in degrees
+ * on the ground to either side of it, between which the one tint goes over into the other: none of the away tint at
+ * the first, all of it at the second. `fromEdgeM`: the two depths inside the area's box between which the row comes in.
+ */
+export interface AirBySide { ambientTintAway: Triple; awayFromSunDeg: readonly [number, number]; fromEdgeM: readonly [number, number] }
+
 export interface RisenWater {
   /** The colour of the silt it carries, and the shares of a shaft's light and of the room's even light that it gives back. */
   siltColour: Triple; siltSun01: number; siltSoft01: number;
@@ -450,6 +466,16 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!(row.densityPerM >= 0) || !(row.skyScatter >= 0) || !(row.sunScatter >= 0) || row.ambientTint.some((n) => !(n >= 0))) throw new Error('A row of `fog.byArea` of the look file has a number under 0.');
     if (!(row.sunPale01 >= 0 && row.sunPale01 <= 1)) throw new Error('`sunPale01` of a row of `fog.byArea` of the look file is not a share from 0 to 1.');
     if (!(row.fromEdgeM[0] >= 0 && row.fromEdgeM[1] > row.fromEdgeM[0])) throw new Error('`fromEdgeM` of a row of `fog.byArea` of the look file is not two depths, the second the larger.');
+    return row;
+  };
+  // The air's own light by the side looked to: a table the file may leave out; a row names an area of the layout, as a row of `fog.byArea` does.
+  const fogBySide = top.child('fog').has('bySide') ? top.child('fog').child('bySide') : null;
+  for (const id of fogBySide?.names() ?? []) if (!areaIds.includes(id)) throw new Error(`\`fog.bySide\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+  const sideRow = (r: Reader): AirBySide => {
+    const row: AirBySide = { ambientTintAway: r.triple('ambientTintAway'), awayFromSunDeg: r.pair('awayFromSunDeg'), fromEdgeM: r.pair('fromEdgeM') };
+    if (row.ambientTintAway.some((n) => !(n >= 0))) throw new Error('A row of `fog.bySide` of the look file has a number under 0.');
+    if (!(row.awayFromSunDeg[0] >= 0 && row.awayFromSunDeg[1] > row.awayFromSunDeg[0] && row.awayFromSunDeg[1] <= 180)) throw new Error('`awayFromSunDeg` of a row of `fog.bySide` of the look file is not two bearings from 0 to 180 degrees, the second the larger.');
+    if (!(row.fromEdgeM[0] >= 0 && row.fromEdgeM[1] > row.fromEdgeM[0])) throw new Error('`fromEdgeM` of a row of `fog.bySide` of the look file is not two depths, the second the larger.');
     return row;
   };
   const skyRow = (r: Reader) => {
@@ -745,6 +771,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       nearClearM: fog.number('nearClearM'), nearFullM: fog.number('nearFullM'), nearShare01: fog.number('nearShare01'),
       sunPale01: fog.number('sunPale01'),
       byArea: Object.fromEntries(fogByArea.names().map((id) => [id, fogRow(fogByArea.child(id))])),
+      bySide: Object.fromEntries((fogBySide?.names() ?? []).map((id) => [id, sideRow(fogBySide!.child(id))])),
     },
     shadow: { mapSize: whole(shadow, 'mapSize', 16), bias: shadow.number('bias'), normalBias: shadow.number('normalBias'), marginM: shadow.number('marginM'), fogBias: shadow.number('fogBias'), sunDistanceM: shadow.number('sunDistanceM') },
     surround: {

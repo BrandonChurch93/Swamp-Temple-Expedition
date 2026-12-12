@@ -511,6 +511,8 @@ uniform vec2 uResolution;
 uniform vec3 uSunDir;
 uniform vec3 uSunColor;
 uniform vec3 uAmbient;
+uniform vec4 uAmbientAway;
+uniform vec2 uAwayCos;
 uniform float uDensity;
 uniform float uFalloff;
 uniform float uHigh;
@@ -576,6 +578,14 @@ void main() {
   float cosS = dot(dir, uSunDir);
   // How much of the sun's light the fog turns toward the eye: a narrow forward share, a wide one, and the rest to all sides alike.
   float phase = uPhase.y * phaseHG(cosS, uPhase.x) + uPhase.w * phaseHG(cosS, uPhase.z) + (1.0 - uPhase.y - uPhase.w) * 0.0795775;
+  // The air's own light by the side looked to (\`fog.bySide\`): toward the sun the place's tint, away from it the
+  // row's other one, by the bearing looked along against the sun's on the ground. Where no row holds, no line of it is taken.
+  vec3 ambient = uAmbient;
+  if (uAmbientAway.w > 0.0) {
+    float flat2 = length(dir.xz) * length(uSunDir.xz);
+    float cosBearing = flat2 > 0.000001 ? dot(dir.xz, uSunDir.xz) / flat2 : 1.0;
+    ambient = mix(uAmbient, uAmbientAway.rgb, uAmbientAway.w * (1.0 - smoothstep(uAwayCos.y, uAwayCos.x, cosBearing)));
+  }
   float T = 1.0;
   vec3 L = vec3(0.0);
   for (int i = 0; i < STEPS; i++) {
@@ -590,7 +600,7 @@ void main() {
     vec4 sc = uShadowMatrix * vec4(p, 1.0);
     float lit = 1.0;
     if (sc.x > 0.0 && sc.x < 1.0 && sc.y > 0.0 && sc.y < 1.0 && sc.z < 1.0) lit = texture(tShadow, vec3(sc.xy, sc.z - uShadowBias));
-    vec3 S = uSunColor * (phase * lit) + uAmbient;
+    vec3 S = uSunColor * (phase * lit) + ambient;
     float a = exp(-dens * stepLen);
     L += T * S * (1.0 - a);
     T *= a;
@@ -988,6 +998,52 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
   }
   return at;
 }
+
+/** The air's own light by the side looked to, where the eyes stand: the share of a row of `fog.bySide` that holds there, its tint and its two bearings. */
+export interface AirSideAt { share: number; ambientTintAway: Triple; awayFromSunDeg: readonly [number, number] }
+
+/**
+ * The row of `fog.bySide` that holds where the eyes stand, with its share there (`placeShare`, as a row of
+ * `fog.byArea` comes in): of the rows that hold at all, the one with the greatest share. Null where none holds, and
+ * then the air's own light has one colour to all sides.
+ */
+export function airSideAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[]): AirSideAt | null {
+  let at: AirSideAt | null = null;
+  for (const id of Object.keys(look.fog.bySide)) {
+    const area = areas.find((a) => a.id === id);
+    if (!area) continue;
+    const row = look.fog.bySide[id];
+    const share = placeShare(area.bounds, row.fromEdgeM, p);
+    if (share > (at?.share ?? 0)) at = { share, ambientTintAway: row.ambientTintAway, awayFromSunDeg: row.awayFromSunDeg };
+  }
+  return at;
+}
+
+/**
+ * What the outside's mist pass is given of the air's side: `away`, the sky's light under the row's other tint (the
+ * sky's colour by `skyShare`, the same share of it as toward the sun) with the row's share where the eyes stand as its
+ * fourth number; `cos`, the cosines of the row's two bearings. No row or no share: four noughts, and the pass takes
+ * no line of the side (the guard of `fogFrag`).
+ */
+export function airSideNumbers(side: AirSideAt | null, skyColour: Triple, skyShare: number): { away: [number, number, number, number]; cos: [number, number] } {
+  if (!side || !(side.share > 0)) return { away: [0, 0, 0, 0], cos: [1, -1] };
+  const t = side.ambientTintAway;
+  return {
+    away: [skyColour[0] * skyShare * t[0], skyColour[1] * skyShare * t[1], skyColour[2] * skyShare * t[2], side.share],
+    cos: [Math.cos((side.awayFromSunDeg[0] * Math.PI) / 180), Math.cos((side.awayFromSunDeg[1] * Math.PI) / 180)],
+  };
+}
+
+/**
+ * The share of the away tint along one bearing, as the mist pass takes it (the line of `fogFrag` that mixes): none
+ * within the first bearing off the sun's, all of the row's share beyond the second, a smooth step between, the same
+ * to either side of the sun. `cosBearing` is the cosine of the angle on the ground between the way looked and the sun's.
+ */
+export function airAwayShare(cosBearing: number, numbers: { away: readonly number[]; cos: readonly [number, number] }): number {
+  const [near, far] = numbers.cos;
+  const x = Math.min(1, Math.max(0, (cosBearing - far) / (near - far)));
+  return numbers.away[3] * (1 - x * x * (3 - 2 * x));
+}
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
 /** The lines of the swamp's water as its material takes them, by the look's numbers for the water: with the carried light on a wake where the look file holds its keys, and without it the lines of before the keys stood. */
@@ -1037,6 +1093,8 @@ export class OutsideLook implements DrawableScene {
   private readonly skyMaterial: THREE.ShaderMaterial;
   /** The outside's air and sky where the eyes stand; the look file's own until a place is said. */
   private at: OutsideAt | null = null;
+  /** The air's own light by the side looked to where the eyes stand; none until a place with a row of `fog.bySide` is said. */
+  private side: AirSideAt | null = null;
   private readonly solid: THREE.Mesh;
   private readonly water: THREE.Mesh;
   private readonly waterMaterial: THREE.ShaderMaterial;
@@ -1218,7 +1276,7 @@ export class OutsideLook implements DrawableScene {
       tColor: { value: null }, tDepth: { value: null }, tShadow: { value: null }, tNoise: { value: noise },
       uShadowMatrix: { value: new THREE.Matrix4() }, uInvViewProj: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() },
       uResolution: { value: new THREE.Vector2(1, 1) }, uSunDir: { value: this.sunDir.clone() },
-      uSunColor: { value: vec(fogSunLight(sun, fog)) }, uAmbient: { value: vec(sky.colour, sky.strength * fog.skyScatter) },
+      uSunColor: { value: vec(fogSunLight(sun, fog)) }, uAmbient: { value: vec(sky.colour, sky.strength * fog.skyScatter) }, uAmbientAway: { value: new THREE.Vector4(0, 0, 0, 0) }, uAwayCos: { value: new THREE.Vector2(1, -1) },
       uDensity: { value: fog.densityPerM }, uFalloff: { value: fog.lowFalloffM }, uHigh: { value: fog.highShare01 }, uWaterY: { value: facts.waterY },
       uTime: { value: 0 }, uDither: { value: 0 }, uMaxDist: { value: fog.maxDistanceM }, uShadowBias: { value: look.shadow.fogBias },
       uNoiseScale: { value: vec(fog.noiseScalePerM) }, uDrift: { value: vec(fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(fog.noiseFloor01, fog.noiseGain) },
@@ -1352,6 +1410,11 @@ export class OutsideLook implements DrawableScene {
     this.at = at;
   }
 
+  /** Says what the air's own light is by the side looked to where the eyes stand now (`airSideAtOf`); null: one colour to all sides. */
+  setAirSide(side: AirSideAt | null): void {
+    this.side = side;
+  }
+
   /** Says where the carried light is now, or that nobody carries one (null). */
   setLantern(at: Triple | null): void {
     this.lampAt = at;
@@ -1427,6 +1490,10 @@ export class OutsideLook implements DrawableScene {
     // The sun's share in the mist and its paleness are the place's: the file's own numbers where no row moves them, to the last bit.
     fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter && at.sunPale01 === look.fog.sunPale01 ? look.fog : { ...look.fog, sunScatter: at.sunScatter, sunPale01: at.sunPale01 }), on(sun)));
     fu.uAmbient.value.copy(vec(k.colour, k.strength * at.skyScatter * on(sky))).multiply(vec(at.ambientTint));
+    // Away from the sun the same light of the sky, the same share of it, under the row's other tint; no row, no share, and the pass takes no line of it.
+    const side = airSideNumbers(this.side, k.colour, k.strength * at.skyScatter * on(sky));
+    (fu.uAmbientAway.value as THREE.Vector4).set(...side.away);
+    (fu.uAwayCos.value as THREE.Vector2).set(...side.cos);
     fu.uDensity.value = at.densityPerM;
     const du = this.skyMaterial.uniforms;
     du.uHorizon.value.copy(vec(at.horizonColour, at.skyStrength));
