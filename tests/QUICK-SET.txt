@@ -307,6 +307,7 @@ tests/world/lamp-follow.test.ts
 tests/world/look.test.ts
 tests/world/low-mist.test.ts
 tests/world/maps.test.ts
+tests/world/mirror-mist.test.ts
 tests/world/open-sky.test.ts
 tests/world/outside.test.ts
 tests/world/over-air.test.ts
