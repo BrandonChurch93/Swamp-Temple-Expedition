@@ -1,0 +1,5 @@
+n4596, the ONE run of case 2 alone, started 11:33:48 AM MT Dec 12, 2026: free before the start, work disk 6734 MB, memory disk 3979 MB (the lead's condition: over 500 and 2,000); processes of the browser standing before: 0; load 0.00 0.00 0.29; the worktree's head a787f0b03fa35f968f11201ccb5579efde10d9e6
+end 11:35:10 AM MT, free 6388 3979 MB, load 2.98 0.95 0.60
+RC 0
+seconds 82
+least free while it ran: work 6265 MB, memory 3979 MB

@@ -1,0 +1,5 @@
+RULE 10 before the ONE run of case 2 alone on the scratch copy (n4596), written 11:33:42 AM MT Dec 12, 2026.
+- it writes, all on the work disk under /home/user/workspace/n4596-scratch: the file's own build into dist there, up to 510 MB while it builds, 345 MB standing
+  (MEASURED at n4536/n4554/n4590 for these sources); the raw print, under 2 MB; the transform cache, under 20 MB; the browser's scratch 50 MB at most. In all 582 MB at most.
+- free before: work disk 6734 MB, memory disk 3979 MB. The lead's condition: over 500 and 2,000. It would leave over 6,100 and 3,900.
+- no process of the browser stands before the start (MEASURED: pgrep counts 0); load 0.00 0.00 0.29; machine memory available 7229 MB.

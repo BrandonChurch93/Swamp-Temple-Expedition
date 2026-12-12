@@ -1,0 +1,9 @@
+n4596, the ONE run of case 2 alone on a scratch copy, in a browser launched fresh. Written 11:35 AM MT, Dec 12, 2026. Nothing lands from it.
+- raw-print.txt: the raw print, whole (1,687 lines): its first line carries the free space before the start; then every print before a wait with the browser's memory,
+  what the page said, and a line every 15 s. run.log: what the test runner printed. run.meta: start, end, RC, seconds, least free.
+- live-page-case2.scratch.test.mjs: the scratch copy of tests/creatures/live-page.test.mjs at a787f0b03, made by make-scratch.py; scratch-against-tracked.diff: all it differs in.
+  It adds prints only. Two things in it are no prints: the imports go to the worktree by their whole path (the copy stands outside any tree), and the build goes to a
+  folder of the scratch's own (so the built site kept in the worktree was not emptied). No limit, no expected value, no count and no wait is changed.
+- case 2 was run alone by its name (the runner's -t "fells the spider"); case 1 stands in the copy and was passed over by the runner, not by a mark in the file.
+- the memory is read from the machine (/proc), never from the page: every process named as the browser's, resident memory, shared pages counted in each.
+- the scratch stands at /home/user/workspace/n4596-scratch, in no tree; its built site (345 MB) stands there too.

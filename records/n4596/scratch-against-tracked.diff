@@ -1,0 +1,150 @@
+47c47
+< import { readFileSync } from 'node:fs';
+---
+> import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
+50,62c50,99
+< import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
+< import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+< import { serveDist } from '../../tools/lib/serve.mjs';
+< import { CATCH_UP_WORD } from '../../src/capture/catch-up.ts';
+< import { ALLIGATOR_PARTS } from '../../src/creatures/alligator/draw.ts';
+< import { ALLIGATOR, alligatorNumbers } from '../../src/creatures/alligator/rig.ts';
+< import spiderRecord from '../../src/creatures/spider/body.json';
+< import { SPIDER_PART, lighterFiles, modelFile } from '../../src/creatures/spider/draw.ts';
+< import { SPIDER, spiderNumbers } from '../../src/creatures/spider/rig.ts';
+< import { makeWorld, setBackPresets } from '../../src/walk/state.ts';
+< import { gatherSystems } from '../../src/walk/systems.ts';
+< import { allStates } from '../../src/walk/table.ts';
+< import { sources } from './hall.ts';
+---
+> import { launchBrowser, openPage } from '/home/user/workspace/ste-live-page-mend/tools/lib/browser.mjs';
+> import { readConfig, rootPath } from '/home/user/workspace/ste-live-page-mend/tools/lib/config.mjs';
+> import { serveDist } from '/home/user/workspace/ste-live-page-mend/tools/lib/serve.mjs';
+> import { CATCH_UP_WORD } from '/home/user/workspace/ste-live-page-mend/src/capture/catch-up.ts';
+> import { ALLIGATOR_PARTS } from '/home/user/workspace/ste-live-page-mend/src/creatures/alligator/draw.ts';
+> import { ALLIGATOR, alligatorNumbers } from '/home/user/workspace/ste-live-page-mend/src/creatures/alligator/rig.ts';
+> import spiderRecord from '/home/user/workspace/ste-live-page-mend/src/creatures/spider/body.json';
+> import { SPIDER_PART, lighterFiles, modelFile } from '/home/user/workspace/ste-live-page-mend/src/creatures/spider/draw.ts';
+> import { SPIDER, spiderNumbers } from '/home/user/workspace/ste-live-page-mend/src/creatures/spider/rig.ts';
+> import { makeWorld, setBackPresets } from '/home/user/workspace/ste-live-page-mend/src/walk/state.ts';
+> import { gatherSystems } from '/home/user/workspace/ste-live-page-mend/src/walk/systems.ts';
+> import { allStates } from '/home/user/workspace/ste-live-page-mend/src/walk/table.ts';
+> import { sources } from '/home/user/workspace/ste-live-page-mend/tests/creatures/hall.ts';
+> 
+> // ---- SCRATCH (n4596): what this copy adds: prints. No limit, no expected value, no count and no wait is changed.
+> const SCRATCH = '/home/user/workspace/n4596-scratch';
+> const RAW = `${SCRATCH}/raw-print.txt`;
+> const STARTED = Date.now();
+> const since = () => `${((Date.now() - STARTED) / 1000).toFixed(1)} s`;
+> /** The browser's memory, read from the machine and never from the page: every process whose name is the browser's (none stood
+>  * before the start), their count, their resident memory in all (shared pages counted in each) and the largest; and what the machine says is available. */
+> const browserMemory = () => {
+>   let n = 0, sum = 0, most = 0;
+>   for (const pid of readdirSync('/proc')) {
+>     if (!/^[0-9]+$/.test(pid)) continue;
+>     try {
+>       if (!/chrom|headless/i.test(readFileSync(`/proc/${pid}/comm`, 'utf8'))) continue;
+>       const m = /VmRSS:\s+([0-9]+) kB/.exec(readFileSync(`/proc/${pid}/status`, 'utf8'));
+>       if (!m) continue;
+>       const mb = Number(m[1]) / 1024;
+>       n += 1; sum += mb; most = Math.max(most, mb);
+>     } catch { /* the process went between the two reads */ }
+>   }
+>   const free = Number(/MemAvailable:\s+([0-9]+) kB/.exec(readFileSync('/proc/meminfo', 'utf8'))[1]) / 1024;
+>   return `browser ${n} proc, ${sum.toFixed(0)} MB in all, largest ${most.toFixed(0)} MB; machine available ${free.toFixed(0)} MB`;
+> };
+> let prints = 0;
+> let standsAt = 'the file began';
+> /** A print before a wait: its number, the seconds since the file began, what is waited for next, the browser's memory. */
+> const at = (step, loud = false) => {
+>   prints += 1; standsAt = step;
+>   const line = `${prints} | ${since()} | before: ${step} | ${browserMemory()}`;
+>   appendFileSync(RAW, `${line}\n`);
+>   if (loud) console.log(line);
+> };
+> const keepRaw = (line) => appendFileSync(RAW, `      page | ${since()} | ${line}\n`);
+> /** Every 15 s, beside the waits and touching none: where the file stands, and the memory. */
+> const beat = setInterval(() => appendFileSync(RAW, `   beat | ${since()} | stands at print ${prints}: ${standsAt} | ${browserMemory()}\n`), 15000);
+> beat.unref();
+> // ---- end of the scratch's own head.
+65c102
+< const dir = rootPath('out', 'work', 'test-creatures-live', 'dist');
+---
+> const dir = `${SCRATCH}/dist`; // SCRATCH: the tracked file builds into rootPath('out', 'work', 'test-creatures-live', 'dist'); that built site is kept as it stands
+100a138
+>   at('the build of the site (vite build), in one go', true);
+101a140
+>   at('the server of the built site', true);
+102a142
+>   at('the launch of the browser', true);
+103a144
+>   at('the end of the build hook (the browser is launched; nothing waited for)', true);
+106a148
+>   at('afterEach: the contexts are closed', true);
+110a153
+>   at('afterAll: the contexts, the browser and the server are closed', true);
+136a180
+>   at('openLive: openPage, a context and a page of their own', true);
+142a187,193
+>   // SCRATCH: what the page says, kept raw.
+>   page.on('console', (m) => keepRaw(`console.${m.type()}: ${m.text()}`));
+>   page.on('pageerror', (e) => keepRaw(`pageerror: ${e.stack || e.message}`));
+>   page.on('requestfailed', (r) => keepRaw(`requestfailed: ${r.url()} ${r.failure()?.errorText ?? ''}`));
+>   page.on('crash', () => keepRaw('THE PAGE CRASHED'));
+>   page.on('close', () => keepRaw('the page closed'));
+>   at('openLive: addInitScript(framesHeld)', true);
+144a196
+>   at(`openLive: goto ?${query.toString()} until its load`, true);
+145a198
+>   at('openLive: waitForFunction, window.showcase.ready is there', true);
+146a200
+>   at('openLive: evaluate, await window.showcase.ready (the world ready)', true);
+147a202
+>   at('openLive: waitForFunction, framesWaiting() > 0', true);
+149a205
+>   at('openLive: evaluate window.frame(0), the page\'s first frame', true);
+156a213
+>   at('openLive: evaluate, does the line stand, after the first frame', true);
+158a216
+>     at(`line loop, ${stood} frames handed out, ${((Date.now() - readyAt) / 1000).toFixed(1)} s after ready: evaluate window.frame(0)`);
+159a218
+>     at(`line loop, ${stood} frames handed out: evaluate, does the line stand`);
+161a221
+>   at(`openLive: the line ${stands ? 'STANDS YET' : 'is gone'} after ${stood} frames; evaluate, the tick`, true);
+163a224
+>   at(`openLive ends (nothing waited for): ${line}`, true);
+180a242
+>   at(`frame: evaluate window.frame(${(FRAME_TICKS * 1000) / config.clock.tickHz})`);
+181a244
+>   at(`frame: ${ran} ran; evaluate, read the state`);
+191,192c254,255
+<       if (want.includes(k) && !down.has(k)) { await page.keyboard.down(k); down.add(k); }
+<       if (!want.includes(k) && down.has(k)) { await page.keyboard.up(k); down.delete(k); }
+---
+>       if (want.includes(k) && !down.has(k)) { at(`keys: ${k} down`); await page.keyboard.down(k); down.add(k); }
+>       if (!want.includes(k) && down.has(k)) { at(`keys: ${k} up`); await page.keyboard.up(k); down.delete(k); }
+218a282
+>       at(`count: evaluate, what the list holds of ${part} (tick ${s.tick}, ${s.at})`);
+304a369
+>     at(`case 2: openLive(${preset})`, true);
+305a371
+>     at('case 2: evaluate, what the switch took (info().catchUp)', true);
+311c377,378
+<     await page.keyboard.down('KeyE'); await page.mouse.move(middle[0], middle[1]); await page.keyboard.up('KeyE');
+---
+>     at('case 2: KeyE down', true); await page.keyboard.down('KeyE'); at('case 2: the mouse to the middle', true); await page.mouse.move(middle[0], middle[1]); at('case 2: KeyE up', true); await page.keyboard.up('KeyE');
+>     at('case 2: KeyR pressed', true);
+312a380
+>     at('case 2: the first frame of the fight', true);
+313a382
+>     at(`case 2: he stands in ${s.at} at tick ${s.tick}; the loop of the fight begins`, true);
+330a400
+>           at(`fight, frame ${frames}: the mouse to ${x.toFixed(1)}`);
+340a411
+>       if (frames % 25 === 0) at(`fight: ${frames} frames handed out, tick ${s.tick}, ${s.tick - from} since the start, in ${s.at}, the spider's action ${s.action}`, true);
+341a413
+>     at(`case 2: the loop ended after ${frames} frames in ${s.at}; the keys up`, true);
+342a415
+>     at('case 2: evaluate, what the events tell', true);
+343a417
+>     at('case 2: all waits done; the bars follow', true);

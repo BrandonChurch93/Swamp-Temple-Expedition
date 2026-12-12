@@ -1,0 +1,99 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/n4596-scratch[39m
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs
+[22m[39m1 | 0.1 s | before: the build of the site (vite build), in one go | browser 0 proc, 0 MB in all, largest 0 MB; machine available 6956 MB
+2 | 10.6 s | before: the server of the built site | browser 0 proc, 0 MB in all, largest 0 MB; machine available 6923 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs
+[22m[39m3 | 10.6 s | before: the launch of the browser | browser 0 proc, 0 MB in all, largest 0 MB; machine available 6935 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs
+[22m[39m4 | 11.8 s | before: the end of the build hook (the browser is launched; nothing waited for) | browser 8 proc, 482 MB in all, largest 132 MB; machine available 6902 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m5 | 11.8 s | before: case 2: openLive(setback.roots.cutWebs) | browser 8 proc, 483 MB in all, largest 133 MB; machine available 6901 MB
+6 | 11.8 s | before: openLive: openPage, a context and a page of their own | browser 8 proc, 483 MB in all, largest 133 MB; machine available 6901 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m7 | 12.2 s | before: openLive: addInitScript(framesHeld) | browser 11 proc, 775 MB in all, largest 168 MB; machine available 6864 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m8 | 12.2 s | before: openLive: goto ?mode=live&tier=rough&scene=world&device=desktop&preset=setback.roots.cutWebs&catchup=12 until its load | browser 11 proc, 780 MB in all, largest 168 MB; machine available 6863 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m9 | 12.4 s | before: openLive: waitForFunction, window.showcase.ready is there | browser 11 proc, 833 MB in all, largest 170 MB; machine available 6847 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m10 | 13.4 s | before: openLive: evaluate, await window.showcase.ready (the world ready) | browser 11 proc, 950 MB in all, largest 173 MB; machine available 6749 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m11 | 16.7 s | before: openLive: waitForFunction, framesWaiting() > 0 | browser 11 proc, 1558 MB in all, largest 766 MB; machine available 6120 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m12 | 16.7 s | before: openLive: evaluate window.frame(0), the page's first frame | browser 11 proc, 1562 MB in all, largest 766 MB; machine available 6119 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m13 | 24.4 s | before: openLive: evaluate, does the line stand, after the first frame | browser 11 proc, 1730 MB in all, largest 761 MB; machine available 6018 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1332 | 38.4 s | before: openLive: the line is gone after 660 frames; evaluate, the tick | browser 11 proc, 3273 MB in all, largest 1822 MB; machine available 4452 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39mat setback.roots.cutWebs the loading line went: it stood 660 frames handed out and 14.0 s after the world was ready; the tick then 0
+1333 | 38.6 s | before: openLive ends (nothing waited for): at setback.roots.cutWebs the loading line went: it stood 660 frames handed out and 14.0 s after the world was ready; the tick then 0 | browser 11 proc, 3273 MB in all, largest 1822 MB; machine available 4451 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1334 | 38.6 s | before: case 2: evaluate, what the switch took (info().catchUp) | browser 11 proc, 3273 MB in all, largest 1822 MB; machine available 4451 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1335 | 39.0 s | before: case 2: KeyE down | browser 11 proc, 3274 MB in all, largest 1823 MB; machine available 4440 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1336 | 39.2 s | before: case 2: the mouse to the middle | browser 11 proc, 3274 MB in all, largest 1823 MB; machine available 4440 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1337 | 39.6 s | before: case 2: KeyE up | browser 11 proc, 3274 MB in all, largest 1822 MB; machine available 4440 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1338 | 39.6 s | before: case 2: KeyR pressed | browser 11 proc, 3274 MB in all, largest 1822 MB; machine available 4440 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1339 | 39.6 s | before: case 2: the first frame of the fight | browser 11 proc, 3274 MB in all, largest 1822 MB; machine available 4440 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1342 | 39.7 s | before: case 2: he stands in roots.cutWebs at tick 0; the loop of the fight begins | browser 11 proc, 3277 MB in all, largest 1825 MB; machine available 4440 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1419 | 41.4 s | before: fight: 25 frames handed out, tick 300, 300 since the start, in roots.cutWebs, the spider's action land | browser 11 proc, 3357 MB in all, largest 1898 MB; machine available 4367 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1499 | 42.7 s | before: fight: 50 frames handed out, tick 600, 600 since the start, in roots.opening, the spider's action standOff | browser 11 proc, 3429 MB in all, largest 1962 MB; machine available 4305 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1590 | 46.2 s | before: fight: 75 frames handed out, tick 900, 900 since the start, in roots.opening, the spider's action rear | browser 11 proc, 3494 MB in all, largest 2025 MB; machine available 4240 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1673 | 47.8 s | before: case 2: the loop ended after 98 frames in roots.fallen; the keys up | browser 11 proc, 3552 MB in all, largest 2082 MB; machine available 4181 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1675 | 47.8 s | before: case 2: evaluate, what the events tell | browser 11 proc, 3552 MB in all, largest 2082 MB; machine available 4181 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1676 | 47.9 s | before: case 2: all waits done; the bars follow | browser 11 proc, 3552 MB in all, largest 2082 MB; machine available 4181 MB
+after 98 frames and 1176 ticks he stands in roots.fallen, the spider's action fall, hits [{"tick":602,"hits":1,"of":4},{"tick":782,"hits":2,"of":4},{"tick":974,"hits":3,"of":4},{"tick":1166,"hits":4,"of":4}]; the most ticks of one frame 12
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs[2m > [22m[2mboth creatures on a live page, the display's frames handed out by the test[2m > [22m[2ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[22m[39m1677 | 48.0 s | before: afterEach: the contexts are closed | browser 11 proc, 3552 MB in all, largest 2082 MB; machine available 4181 MB
+
+[90mstdout[2m | live-page-case2.scratch.test.mjs
+[22m[39m1678 | 48.5 s | before: afterAll: the contexts, the browser and the server are closed | browser 10 proc, 2726 MB in all, largest 2056 MB; machine available 4831 MB
+
+ [32m✓[39m live-page-case2.scratch.test.mjs [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 78808[2mms[22m[39m
+     [33m[2m✓[22m[39m a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back [33m 36727[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (2)[39m
+[2m   Start at [22m 18:33:48
+[2m   Duration [22m 81.42s[2m (transform 884ms, setup 0ms, import 2.37s, tests 78.81s, environment 0ms)[22m
+
