@@ -191,6 +191,7 @@ tests/creatures/spider-legs.test.ts
 tests/creatures/spider-mercy.test.ts
 tests/creatures/spider-model.test.ts
 tests/creatures/spider-person.test.ts
+tests/creatures/spider-rear-limbs.test.ts
 tests/creatures/spider-rear.test.ts
 tests/creatures/spider-rows.test.ts
 tests/creatures/spider-skin.test.ts
@@ -291,6 +292,7 @@ tests/world/by-place.test.ts
 tests/world/coat-mirror.test.ts
 tests/world/exposure-blend.test.ts
 tests/world/flood.test.ts
+tests/world/flooded-heads.test.ts
 tests/world/flooded-walls.test.ts
 tests/world/flying-water.test.ts
 tests/world/glow-core.test.ts
