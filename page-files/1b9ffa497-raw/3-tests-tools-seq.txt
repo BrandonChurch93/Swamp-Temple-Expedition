@@ -1,0 +1,33 @@
+WHO: /root/tools_builder (the main clone, a whole tree, detached)
+HEAD: 1b9ffa497ae222e081f311b3d978131ecf45120b
+TREE: ff3b1c62f1e0e6707cfe13e1b15cfb2ade164b0e
+CHANGED FILES: 0
+BUILD MODE: working (npm run build -- --mode working, once, RC 0)
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+FREE MB AT START: work 1054, memory 3082
+TIME: 8:26:04 AM MT, Dec 12, 2026
+COMMAND: npm test -- tests/tools/seq.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/seq.test.mjs [2m([22m[2m32 tests[22m[2m)[22m[33m 381768[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened [33m 936[2mms[22m[39m
+     [33m[2m✓[22m[39m reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame [33m 90645[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0 [33m 5854[2mms[22m[39m
+     [33m[2m✓[22m[39m the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them [33m 139496[2mms[22m[39m
+     [33m[2m✓[22m[39m the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused [33m 144673[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 15:26:07
+[2m   Duration [22m 382.25s[2m (transform 304ms, setup 0ms, import 177ms, tests 381.77s, environment 0ms)[22m
+
+---- end of output
+WALL SECONDS: 386
+LEAST FREE WHILE IT RAN, each second from outside: work 1039 MB, memory 3082 MB
+RC: 0

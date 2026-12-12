@@ -1,0 +1,7 @@
+FREE BEFORE BUILD: work 1016, memory 3082
+0-build-working RC 0 seconds 8 least work 884 MB, memory 3082 MB; free now 1017/3082
+FREE AFTER BUILD: work 1017, memory 3082; dist: 703 files, 345 MB
+WATCH: work 523 MB, memory 3082 MB: the run is stopped
+1-tests-core-hint-session-emulator RC 143 seconds 4 least work 523 MB, memory 3082 MB; free now 539/3082
+FREE AT END: work 539, memory 3082
+DONE

@@ -1,0 +1,10 @@
+FREE BEFORE BUILD: work 1054, memory 3082
+0-build-working RC 0 seconds 9 least work 921 MB, memory 3082 MB; free now 1054/3082
+FREE AFTER BUILD: work 1054, memory 3082; dist: 703 files, 345 MB
+1-tests-tools-determinism RC 0 seconds 623 least work 1029 MB, memory 3082 MB; free now 1054/3082
+2-tests-tools-preset RC 0 seconds 409 least work 1046 MB, memory 3082 MB; free now 1054/3082
+NOTE by tools_builder, 8:31:15 AM MT: the STOP file was laid by hand on the deputy's note n4550 (the world's line on g171's tree comes before the fourth page file), not by the watch; both disks stand far over their floors.
+3-tests-tools-seq RC 0 seconds 386 least work 1039 MB, memory 3082 MB; free now 1054/3082
+4 NOT RUN: the watch stopped the run: tests/core/hint-session-emulator.test.mjs
+FREE AT END: work 1054, memory 3082
+DONE

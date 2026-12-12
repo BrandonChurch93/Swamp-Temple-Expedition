@@ -1,0 +1,21 @@
+WHO: /root/tools_builder (the main clone, a whole tree, detached)
+HEAD: 1b9ffa497ae222e081f311b3d978131ecf45120b
+TREE: ff3b1c62f1e0e6707cfe13e1b15cfb2ade164b0e
+CHANGED FILES: 0
+BUILD MODE: working (npm run build -- --mode working, once, RC 0)
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+FREE MB AT START: work 1017, memory 3082
+TIME: 8:55:10 AM MT, Dec 12, 2026
+COMMAND: npm test -- tests/core/hint-session-emulator.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/hint-session-emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+---- end of output
+WALL SECONDS: 4
+LEAST FREE WHILE IT RAN, each second from outside: work 523 MB, memory 3082 MB
+RC: 143

@@ -1,0 +1,31 @@
+WHO: /root/tools_builder (the main clone, a whole tree, detached)
+HEAD: 1b9ffa497ae222e081f311b3d978131ecf45120b
+TREE: ff3b1c62f1e0e6707cfe13e1b15cfb2ade164b0e
+CHANGED FILES: 0
+BUILD MODE: working (npm run build -- --mode working, once, RC 0)
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+FREE MB AT START: work 1054, memory 3082
+TIME: 8:08:52 AM MT, Dec 12, 2026
+COMMAND: npm test -- tests/tools/determinism.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/determinism.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/determinism.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 620676[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was [33m 526794[2mms[22m[39m
+     [33m[2m✓[22m[39m makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record [33m 86514[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses in words, before a page is opened: another scene, the world without a take, a name without the world [33m 7298[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 15:08:53
+[2m   Duration [22m 621.01s[2m (transform 56ms, setup 0ms, import 82ms, tests 620.68s, environment 0ms)[22m
+
+---- end of output
+WALL SECONDS: 623
+LEAST FREE WHILE IT RAN, each second from outside: work 1029 MB, memory 3082 MB
+RC: 0
