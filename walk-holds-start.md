@@ -83,6 +83,44 @@ gone, by the file's own helper framesUntil. It is written out in red-green/walk-
 and is NOT APPLIED and NOT RUN. The other way is to rule the mend out; I know of no mend that holds the walk
 under the line and leaves these three green.
 
+## The three old cases, for the ask (the deputy's note n4356): lines, the line each would gain, before and after
+
+Lines are those of tests/core/page.test.mjs on the branch's head 6986114d8; they are main's own, since the new
+case stands after them. The line each would gain, word for word, the same in all three, set directly under the
+case's own line `await holdFrames(page);`:
+
+    await framesUntil(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
+
+`framesUntil` is the file's own helper (line 189): it hands the page one frame after another until the page
+answers true, within the file's one limit. No other line of the three changes: no expect is touched, added or
+taken out. NOT APPLIED and NOT RUN.
+
+| Case | Its test line | `await holdFrames(page);` at | The line goes in as |
+|---|---|---|---|
+| 1. part window: 'a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does' | 648 | 651 | 652 |
+| 2. part window: 'what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place' | 713 | 717 | 718 |
+| 3. part faults: 'holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one' | 4489 | 4491 | 4492 |
+
+What each proves, before and after:
+
+1. Before: on a live page of the tests' light site (the world, a desktop device) held to its ticks, a frame
+   runs one tick, and the picture gathered through a turn of the head there and back stands nearer to the
+   picture gathered at rest than a frame drawn alone does. It begins counting at the first frames it hands out,
+   while the loading line still stands. After: the same, to the letter of its expects, on the same page, with
+   the counting begun at the first frame after the line is gone. What it no longer shows by the way: that ticks
+   run under the line. The new case of this branch proves the opposite of that on purpose.
+2. Before: on a live page of the light site (the tests' scene, twice the size) held to its ticks, five frames
+   run their ticks at even steps ([0, 4, 8, 12, 16]) and what moves by itself leaves no second outline in what
+   the page gathers. After: the same expects, begun after the line is gone. The same by-the-way is lost.
+3. Before: on a live page of the light site (the tests' scene) held to its ticks, a graphics context taken
+   away holds the world (no tick, no frame counted, the page says so), and given back the ticks go on from
+   where they stood, the gathering starts anew and the picture stands near the one before. After: the same
+   expects, begun after the line is gone, so that "the ticks go on from where they stood" is asked of a walk
+   that had begun. A context lost while the loading line stands is proved by no case, before or after.
+
+Why they are red (STATED from their own numbers, not measured apart): in each the light site's world comes and
+its line goes some frames after the case begins to count, so with the mend the first frames run no tick.
+
 ## The kit's sentence
 
 "In `live` the ticks follow real time in whole ticks." My view, STATED: not bent. The ticks still follow real

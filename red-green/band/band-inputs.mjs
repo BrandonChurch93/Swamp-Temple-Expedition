@@ -5,6 +5,13 @@
 // out by this script; every file the page fetches waits until this script lets its kind go, kind by kind, in the
 // order given. After each frame the canvas is read in the page: which rows are pale over the whole width, and
 // which are near white. Numbers only: no picture is written, kept or opened.
+// BAND_RATIO (added Dec 11, 2026, 11:33 PM MT, by the deputy's note n4357; NOT RUN yet): the device pixels a CSS
+// pixel of the window, 1 where it is not given (as every probe so far, by tools/lib/browser.mjs). At another
+// ratio the canvas may hold more rows than the window; the rows named in the window (560, 694 to 746, 600 to
+// 800) are then read at their own rows of the canvas, each times (the canvas' rows over its box's height), and
+// every step's second line says so: `scale` and `bandRows`. The runs (pale, solid, paleLow) are rows of the
+// canvas. At ratio 1, the canvas as high as its box, the lines printed are to the letter what they were; the
+// file written gains three numbers a step (scale, ratio, bandRows).
 // Use, inside a tree (for tools/lib): node ../scratch/band-stages.mjs <label> <dist dir> <query or -> <kind> [<kind> ...]
 // A kind is a regular expression on the address; `rest` lets everything go.
 import { writeFileSync } from 'node:fs';
@@ -18,7 +25,13 @@ const size = { width: Number(process.env.BAND_W ?? 1280), height: Number(process
 const [FRAMES_MOST, QUIET, LIMIT_MS] = [Number(process.env.BAND_FRAMES ?? 14), 3, 20 * 60 * 1000];
 const server = await serveDist({ dir: resolve(dir) });
 const { browser } = await launchBrowser({ args: (process.env.BAND_FLAGS ?? '').split(' ').filter(Boolean) });
-const { context, page } = await openPage(browser, size);
+const RATIO = Number(process.env.BAND_RATIO ?? 1);
+if (!(RATIO > 0)) throw new Error(`BAND_RATIO is ${process.env.BAND_RATIO}: a number over 0`);
+const opened = RATIO === 1 ? await openPage(browser, size) : await (async () => {
+  const context = await browser.newContext({ viewport: size, deviceScaleFactor: RATIO, colorScheme: 'dark', reducedMotion: 'no-preference' });
+  return { context, page: await context.newPage() };
+})();
+const { context, page } = opened;
 context.setDefaultTimeout(600000);
 const said = [];
 page.on('pageerror', (e) => said.push(`pageerror: ${e.message.slice(0, 200)}`));
@@ -86,13 +99,17 @@ const read = () => page.evaluate(() => {
   // Runs of rows that are flat (most minus least 12 or under across the whole width) and whose mean is 150 or more: a band of one tone.
   const flatRows = []; for (let y = 0; y < means.length; y += 1) if (means[y][2] - means[y][1] <= 12 && means[y][0] >= 150) flatRows.push(y);
   const box = view.getBoundingClientRect();
-  const at = (y) => (y < means.length ? means[y] : null);
+  // The canvas' rows to one row of the window: 1 at ratio 1, where the canvas is as high as its box.
+  const scale = box.height > 0 ? view.height / box.height : 1;
+  const row = (y) => Math.round(y * scale);
+  const at = (y) => (row(y) < means.length ? means[row(y)] : null);
   return {
     pageFrames: window.showcase.info().shown.frames, worldCame: window.worldCame ?? null, lineStands: Boolean(line && !line.hidden),
     buffer: [view.width, view.height], box: [Math.round(box.left), Math.round(box.top), Math.round(box.width), Math.round(box.height)],
     load: { asked: window.load.asked, gone: window.load.gone, back: window.load.back, held: window.heldNow().length },
-    paleLow: runs(pale).filter((run) => run[1] >= 560), solidRuns: runs(solid).slice(0, 10), paleRuns: runs(pale).slice(0, 10), whiteRuns: runs(white).slice(0, 10), flatBrightRuns: runs(flatRows).filter((run) => run[1] - run[0] >= 3).slice(0, 10),
-    band: (() => { let [m, lo, hi, n] = [0, 255, 0, 0]; for (let y = 694; y <= 746 && y < means.length; y += 1) { m += means[y][0]; lo = Math.min(lo, means[y][1]); hi = Math.max(hi, means[y][2]); n += 1; } return n ? [Math.round(m / n), lo, hi] : null; })(),
+    scale, ratio: window.devicePixelRatio, bandRows: [row(694), row(747) - 1],
+    paleLow: runs(pale).filter((run) => run[1] >= row(560)), solidRuns: runs(solid).slice(0, 10), paleRuns: runs(pale).slice(0, 10), whiteRuns: runs(white).slice(0, 10), flatBrightRuns: runs(flatRows).filter((run) => run[1] - run[0] >= 3).slice(0, 10),
+    band: (() => { let [m, lo, hi, n] = [0, 255, 0, 0]; for (let y = row(694); y <= row(747) - 1 && y < means.length; y += 1) { m += means[y][0]; lo = Math.min(lo, means[y][1]); hi = Math.max(hi, means[y][2]); n += 1; } return n ? [Math.round(m / n), lo, hi] : null; })(),
     rows: { 600: at(600), 680: at(680), 700: at(700), 720: at(720), 740: at(740), 760: at(760), 800: at(800) },
   };
 });
@@ -108,7 +125,7 @@ const frameAndRead = async (stage, quiet = false) => {
   // Where the walker stands and looks, as the page's own state says it (numbers only).
   const pose = await page.evaluate(() => { try { const s = window.showcase && window.showcase.state ? window.showcase.state() : null; return s ? { tick: s.tick, scene: s.scene, standIn: s.standIn, walker: s.walker ?? null, fault: s.fault ? String(s.fault.code ?? s.fault).slice(0, 60) : null } : null; } catch (e) { return { threw: String(e).slice(0, 120) }; } });
   steps[steps.length - 1].pose = pose;
-  console.log('   pose', JSON.stringify(pose && pose.walker ? { tick: pose.tick, rig: pose.walker.rig, headQ: pose.walker.head && pose.walker.head.q.map((v) => Math.round(v * 1000) / 1000), fault: pose.fault } : pose).slice(0, 300), 'band694-746', JSON.stringify(got.band), 'paleLow', JSON.stringify(got.paleLow));
+  console.log('   pose', JSON.stringify(pose && pose.walker ? { tick: pose.tick, rig: pose.walker.rig, headQ: pose.walker.head && pose.walker.head.q.map((v) => Math.round(v * 1000) / 1000), fault: pose.fault } : pose).slice(0, 300), 'band694-746', JSON.stringify(got.band), 'paleLow', JSON.stringify(got.paleLow), ...(got.scale === 1 && got.ratio === 1 ? [] : ['ratio', got.ratio, 'scale', got.scale, 'bandRows', JSON.stringify(got.bandRows)]));
   return got;
 };
 let at = [0, 0];

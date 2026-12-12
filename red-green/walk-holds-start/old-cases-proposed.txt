@@ -8,12 +8,13 @@ walk holds its start there, so each counts no tick until the line is gone. STATE
 
 The edit proposed, one added line in each, nothing else touched: after `await holdFrames(page);`
 
-    // The walk holds its start under the loading line (src/capture/loading.ts, StartHold): frames until it is gone.
-    await framesUntil(page, () => document.getElementById('loading').hidden);
+    await framesUntil(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
 
-1. 'a turn of the head leaves no trail in what a page gathers: ...' (line 648 on main 27ce076aa)
-2. 'what moves by itself leaves no second outline in what a page gathers: ...' (line 713)
-3. 'holds the world and says so, and the drawing goes on when it is given back: ...' (line 4489, part `faults`)
+1. 'a turn of the head leaves no trail in what a page gathers: ...' (line 648; its holdFrames line 651)
+2. 'what moves by itself leaves no second outline in what a page gathers: ...' (line 713; its holdFrames line 717)
+3. 'holds the world and says so, and the drawing goes on when it is given back: ...' (line 4489, part `faults`; its holdFrames line 4491)
 
 `framesUntil` is the file's own helper (line 189). The two frames each case hands out next, without counting them,
 take up the frame that finds the cover gone.
+
+What each proves before and after: walk-holds-start.md, the section of the three old cases.
