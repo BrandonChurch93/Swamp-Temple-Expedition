@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch141 is on `main`; batch142 is not cut.
+- Open step: batches: batch147 is on `main`; batch148 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -311,13 +311,13 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 11, 2026, 8:25 PM MT. 15 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 72.2 of 108.0 hours used, 35.8 left (running).
+- Clock tick, Dec 11, 2026, 10:26 PM MT. 57 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 74.2 of 108.0 hours used, 33.8 left (running).
 - Kept for the finished film: 54.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 72.0 (2 times).
-- Project score: 5 so far (1 of 14 units judged). Lowest scene: alligator (5 (the lowest reading in hand, that of walk; the ceiling is 6: no stand-in, 4 severe faults open; never a pass; `kit/FAULTS.md`)).
+- Project score: none yet, 1 of 14 units judged, alligator 5. Lowest in hand: heart 3, escape 3, readings, not scores.
 - Quality check: answered.
-- Build time so far, measured only (build work has no hour cap): 106.1 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 100.5).
+- Build time so far, measured only (build work has no hour cap): 108.2 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 102.5).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -1075,6 +1075,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 
 - Dec 9, 2026: the same notice, cause UNKNOWN: 3:26 PM MT, `scenes_near_builder`, reading four sheets (withdrawn); between 7:25 and 7:31 PM MT, `tools_builder`, step UNKNOWN (stopped); 9:12 PM MT, `look_builder`, the water's step 2 (stopped). The first two work on; look_builder is idle on the lead's order.
 - Dec 10, 2026: `look_builder`. The same notice, before note n3785; the step it held is UNKNOWN to it (last state line Dec 9, 9:07 PM MT: step 2 on `agent/look-water-drawn`). That step stays stopped; no second way.
+- Dec 11, 2026: `look_builder`, 9:59 PM MT, the same notice (the lead's mail, 10:17 PM MT); its fifth here and in the archive. The step: the heart's light, the deputy's note n4301; the heart's lit air was blocked at it on Dec 7. Stopped; no other way before the lead's answer.
 
 ## Probe results
 
@@ -3263,6 +3264,23 @@ none
 - Dec 11, 2026, 8:58 PM MT: kit/FAULTS.md: landing-1, by engine's measure on a local page: the walk begins under the loading line. Alligator-8 and -9 carry near's and creatures' words on the slabs and polygons.
 - Dec 11, 2026, 8:58 PM MT: Batch 140's look, the deputy alone: the escape reads 3 before and after the flood's sheet, the heart 3 before and after the puddle's rim. Nothing closed, nothing marked finished.
 - Dec 11, 2026, 9:14 PM MT: Landed, by addendum 019: batch 141, agent/tools-seq-floor 54c262885 merged into main: flag --disk-floor-mb for one preview clip of one unit, a departure from the disk rule (ASK 45; Brandon, Dec 10, 5:21 PM).
+- Dec 11, 2026, 9:28 PM MT: Landed, by addendum 019: batch 142, agent/tools-clock-readings da82f932a merged into main: the clock reads the list of readings and prints the project score and the lowest in hand apart; one new test file.
+- Dec 11, 2026, 9:29 PM MT: The clock's print reads the list of readings (batch 142, lead 8:37 PM): no project score yet, one of fourteen units judged; the lowest in hand are readings, not scores.
+- Dec 11, 2026, 9:29 PM MT: Batch 141's departure, ASK 45: a lower disk floor for one preview clip of one unit, never under 930 MB; its ground Brandon's words of Dec 10, 5:21 PM, on rules and speed.
+- Dec 11, 2026, 9:29 PM MT: Near, MEASURED: while its last slow file built a site the free disk fell to 482 MB, under the 500 line, for a passing moment; its runner now watches every two seconds.
+- Dec 11, 2026, 9:36 PM MT: The slow set whole on 1b125ef1c, seven builders, one file at a time: 61 of 61 files green, 788 cases passed, none failed, none skipped; the page file 110 of 110. STATED.
+- Dec 11, 2026, 9:36 PM MT: kit/FAULTS.md, landing-1: marked unreviewed (lead, 9:17 PM): minor is the deputy's word alone; its mend comes before any publish try.
+- Dec 11, 2026, 9:36 PM MT: The lead, 9:17 PM (ASK 47): room waters may remove five built folders on its machine, list first, one command a folder; its uncounted 7:36 PM run stands as a rule 10 miss.
+- Dec 11, 2026, 9:52 PM MT: Landed, by addendum 019: batch 143, agent/creatures-alligator-r1 62b36d0df merged into main: the alligator's head: fewer, larger plates on skull and brows; 0.1475 of its points over water, the test unchanged; score stays 5.
+- Dec 11, 2026, 10:06 PM MT: Landed, by addendum 019: batch 144, agent/tools-seq-lines 925ef04ed merged into main: the flag writes refusal, start and end lines, so a kill shows; one new test file.
+- Dec 11, 2026, 10:24 PM MT: Landed, by addendum 019: batch 145, agent/roomwater-torrents-spray 5bb09fc38 merged into main: the escape's torrents by numbers alone: a faster fall beside the arch's foot, fine spray at each foot; reading 3 and 3.
+- Dec 11, 2026, 10:25 PM MT: Landed, by addendum 019: batch 146, agent/hands-look-r1 0af1f8381 merged into main: the hands' things, look numbers: a darker blue-grey blade nearer T-A, a sooted lantern nearer T-B; look's yes; reading 4 and 4.
+- Dec 11, 2026, 10:25 PM MT: Landed, by addendum 019: batch 147, agent/scenes-far-order-state f7dc99b80 merged into main: order line drawn in lighting state alone; lit.test's going-down case proves a draw no walk reaches, nothing about the walk; murals stand-in.
+- Dec 11, 2026, 10:26 PM MT: The lead, 9:43 PM: near's 482 MB free is a rule 10 miss; that file writes about 485 MB, so near starts it again only with 985 MB or more free.
+- Dec 11, 2026, 10:26 PM MT: route-hands holds 13 cases, read in the file: 1361bf894 added one, the disc lifted, 83 lines in, none out; the slow list's 12 is of 78a027a12. No case dropped.
+- Dec 11, 2026, 10:26 PM MT: The deputy moved 17 test cache folders (ssr alone, 105 MB) from /tmp to /dev/shm at 9:37 PM, before the lead's word on ASK 50; its count of 30 was wrong: 17.
+- Dec 11, 2026, 10:26 PM MT: Trial g147: the 1 expected fail is src/walk/edges.test.ts line 163, the kerbs; the 2 skipped are tests/tools/audiomap.test.mjs lines 349 and 408; 315 of 316 ran together: the own file ran first, apart.
+- Dec 11, 2026, 10:26 PM MT: The lead, 10:17 PM: look_builder's turn failed at 9:59 PM, the filter's notice; its step, the heart's light (note n4301), is stopped; no other way before the lead's answer; hero's pool waits.
 
 ## From planning (Dec 1, 2026)
 

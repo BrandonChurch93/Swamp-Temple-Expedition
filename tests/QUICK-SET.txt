@@ -237,6 +237,7 @@ tests/tools/animatic.test.mjs
 tests/tools/audiomap.test.mjs
 tests/tools/budget.test.mjs
 tests/tools/caps.test.mjs
+tests/tools/clock-score.test.mjs
 tests/tools/cut.test.mjs
 tests/tools/determinism-core.test.mjs
 tests/tools/draw-seconds.test.mjs
@@ -262,6 +263,7 @@ tests/tools/record-list.test.mjs
 tests/tools/record.test.mjs
 tests/tools/redraw-core.test.mjs
 tests/tools/runner.test.mjs
+tests/tools/seq-floor-lines.test.mjs
 tests/tools/seq-floor.test.mjs
 tests/tools/seq-take.test.mjs
 tests/tools/site-head.test.mjs
