@@ -1,0 +1,14 @@
+WHO scenes_near_builder
+WHEN Dec 11, 2026, 11:48:36 PM MT (clock)
+WORD the lead's ruling of 11:43 PM MT in n4364; the deputy's GO in n4367, point 1
+RUNNING (tests, builds, stills): 0
+IS /dev/shm/near-moved/test-site: directory; files 416; links 0; folders 15; MB 373
+IS /dev/shm/near-moved/test-hands-desk: directory; files 697; links 0; folders 24; MB 340
+FREE BEFORE: work disk 1552 MB; memory disk 801 MB
+COMMAND rm -r --one-file-system /dev/shm/near-moved/test-site
+RC 0
+COMMAND rm -r --one-file-system /dev/shm/near-moved/test-hands-desk
+RC 0
+FREE AFTER: work disk 1552 MB; memory disk 1512 MB
+LEFT under /dev/shm/near-moved: band-dist-before-d67d85690 ; files 703; MB 342
+LEFT under /dev/shm: 641 /dev/shm/near-gate-scratch;342 /dev/shm/near-moved;1485 /dev/shm/near-tools-n4190;

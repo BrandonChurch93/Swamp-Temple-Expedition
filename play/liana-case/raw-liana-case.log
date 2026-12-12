@@ -1,0 +1,18 @@
+WHO scenes_near_builder
+HEAD bc64b690d2487e8d97c8c277da2062d9ef031661
+COMMAND npx vitest run src/scenes/boardwalk/models.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  others  src/scenes/boardwalk/models.test.ts (20 tests) 4199ms
+     ✓ lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks  2031ms
+     ✓ stands each model where world/layout.json has its thing  474ms
+     ✓ holds the curtain's still sweep to the bark of the trunk right of the break: of its corners round that trunk the middle one stands under 0.05 m out of the trunk's skin and fewer than half stand further out than that (take 170; the deputy's notes n4263, point 4b, and n4351, point 1)  595ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  06:47:55
+   Duration  5.76s (transform 676ms, setup 0ms, import 1.39s, tests 4.20s, environment 0ms)
+
+RC 0
+SECONDS 7

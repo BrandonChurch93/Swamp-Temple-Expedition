@@ -1,0 +1,14 @@
+WHO scenes_near_builder
+HEAD c7f5891cd2a7ac47b3e60a4d519f61fbe70a80ab
+COMMAND python3 /home/user/workspace/ste/out/work/near/scratch/onbark_case.py public/models/boardwalk/vine-curtain-across-the-boardwalk.whole.glb public/models/boardwalk/near-trunk-right-of-the-break.glb
+nodes moved or turned: trunk 0 curtain 0
+trunk middle line in the band 4.730 37.808 trunk triangles 36400
+corners near 34425 every 57 taken 604 with skin under them 604
+out of the skin: median 0.0075 m; share further out than 0.05 m 0.199; least -0.420 most 0.955
+RC 0
+COMMAND python3 /home/user/workspace/ste/out/work/near/scratch/onbark_case.py /home/user/workspace/ste/out/work/near/bake/bw-169/vine-curtain-across-the-boardwalk.whole.glb /home/user/workspace/ste/out/work/near/bake/bw-169/near-trunk-right-of-the-break.glb
+nodes moved or turned: trunk 0 curtain 0
+trunk middle line in the band 4.730 37.808 trunk triangles 36400
+corners near 34605 every 57 taken 608 with skin under them 608
+out of the skin: median 0.2446 m; share further out than 0.05 m 0.888; least -0.401 most 0.969
+RC 0
