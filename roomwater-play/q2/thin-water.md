@@ -53,7 +53,8 @@ through.
 
 Three stills drawn alone, one after the other, same machine, nothing else running (8:20 to 8:29 AM): the page's own
 call (to tick 900, the models, the draw, the read of the pixels) took 164.7 s on t1, 162.9 s on t2 and 163.6 s on the
-build before (63780517d, which draws main's picture of this view). Draw calls 2,034 and triangles 22,339,806 on all
+build before (63780517d). Main's own still of this view (d8275c992, drawn at 7:2x AM; whether alone, I did not
+note) took 163.3 s. Draw calls 2,034 and triangles 22,339,806 on all
 three. No line of code changes: two numbers handed to the same lines of the sheet. No frame-by-frame timing tool was
 run; the still's time is the measure I have.
 
