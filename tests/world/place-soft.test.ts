@@ -42,6 +42,28 @@ const solid = (name: string) => {
 const RIGHT_HEADS = ['Carved head on the right wall, far (ring half in the water)', 'Carved head on the right wall, near (no ring)'];
 const BACK_HEADS = ['Carved head on the back wall, left (ring)', 'Carved head on the back wall, middle (no ring)', 'Carved head on the back wall, right (ring)'];
 const HEADS_ROW = 'Right wall heads of the flooded room';
+/**
+ * The box a built model of the flooded room fills, read from the file itself: the least and the greatest of its
+ * meshes' points. A node that moves, turns or sizes its mesh is a loud failure here, for then the points are not
+ * the world's.
+ */
+const builtBox = (file: string): { lo: Triple; hi: Triple } => {
+  const bytes = readFileSync(resolve(root, 'public', 'models', flooded.unit, file));
+  const json = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8')) as {
+    nodes: Record<string, unknown>[]; meshes: { primitives: { attributes: { POSITION: number } }[] }[]; accessors: { min: number[]; max: number[] }[];
+  };
+  for (const node of json.nodes) for (const key of ['translation', 'rotation', 'scale', 'matrix']) if (key in node) throw new Error(`${file}: a node has a ${key}; its points are not the world's.`);
+  const lo = [Infinity, Infinity, Infinity];
+  const hi = [-Infinity, -Infinity, -Infinity];
+  for (const mesh of json.meshes) for (const part of mesh.primitives) {
+    const { min, max } = json.accessors[part.attributes.POSITION];
+    for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], min[i]); hi[i] = Math.max(hi[i], max[i]); }
+  }
+  return { lo: lo as unknown as Triple, hi: hi as unknown as Triple };
+};
+const RIGHT_WALL_FILE = 'right-wall.glb';
+const RIGHT_HEAD_FILES = ['carved-head-on-the-right-wall-far-ring-half-in-the-water.glb', 'carved-head-on-the-right-wall-near-no-ring.glb'];
+const BACK_HEAD_FILES = ['carved-head-on-the-back-wall-left-ring.glb', 'carved-head-on-the-back-wall-middle-no-ring.glb', 'carved-head-on-the-back-wall-right-ring.glb'];
 const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
 const broken = (change: (t: Record<string, Row>) => void) => {
   const o = read(config.look.file);
@@ -184,6 +206,43 @@ describe('a room\'s soft light at one place in the room', () => {
     // The room's middle, where the walker wades in, and the other rooms.
     expect(roomSoftAt(all, room.at)).toBeCloseTo(room.times, 12);
     for (const r of rooms.filter((q) => q !== room)) expect(roomSoftAt(all, r.at), r.id).toBeCloseTo(roomSoftAt(rooms, r.at), 12);
+  });
+
+  it('goes by the built models, not the layout\'s boxes alone: no point of the right wall\'s model is darkened, each right head\'s model is held from its foremost point over the water\'s line, and no point of a back wall\'s head is', () => {
+    const row = look.inside.bounceTimesByPlace[HEADS_ROW];
+    const room = rooms.find((r) => r.id === String(flooded.id))!;
+    const water = flooded.water_level_y as number;
+    const wall = builtBox(RIGHT_WALL_FILE);
+    // The wall's carving stands nearer than its face in the layout, and the place has eased out before it.
+    expect(wall.lo[0]).toBeLessThan(solid('Right wall').centre[0] - solid('Right wall').size[0] / 2);
+    expect(row.max[0] + row.easeM).toBeLessThanOrEqual(wall.lo[0]);
+    for (const y of [water, row.min[1], -0.3, 0, row.max[1], wall.hi[1]]) for (const z of [row.min[2], -37.8, -36.9, -35.95, row.max[2], wall.hi[2]]) {
+      expect(roomSoftAt(all, [wall.lo[0], y, z]), `the wall's nearest point at ${y}, ${z}`).toBeCloseTo(room.times, 12);
+    }
+    for (const file of RIGHT_HEAD_FILES) {
+      const { lo, hi } = builtBox(file);
+      // The model lies in the box from its foremost point, between its two ends and up to its top; under the water's line it is not the place's.
+      expect(row.min[0], file).toBeLessThanOrEqual(lo[0]);
+      expect(row.min[2], file).toBeLessThanOrEqual(lo[2]);
+      expect(row.max[2], file).toBeGreaterThanOrEqual(hi[2]);
+      expect(row.max[1], file).toBeGreaterThanOrEqual(hi[1]);
+      const yLo = Math.max(lo[1], water);
+      for (const y of [yLo, (yLo + hi[1]) / 2, hi[1]]) for (const z of [lo[2], (lo[2] + hi[2]) / 2, hi[2]]) for (const x of [lo[0], (lo[0] + row.max[0]) / 2, row.max[0]]) {
+        expect(roomSoftAt(all, [x, y, z]), `${file} at ${x}, ${y}, ${z}`).toBeCloseTo(room.times * row.times, 12);
+      }
+      // Its back, at the wall, has the room's light whole again: the ease lies in the head's last stretch, not in the wall.
+      expect(roomSoftAt(all, [hi[0], (yLo + hi[1]) / 2, (lo[2] + hi[2]) / 2]), file).toBeCloseTo(room.times, 12);
+      expect(hi[0] - row.max[0], file).toBeLessThan(0.1);
+    }
+    for (const file of BACK_HEAD_FILES) {
+      const { lo, hi } = builtBox(file);
+      for (const x of [lo[0], hi[0]]) for (const y of [lo[1], hi[1]]) for (const z of [lo[2], hi[2]]) {
+        expect(roomSoftAt(all, [x, y, z]), `${file} at ${x}, ${y}, ${z}`).toBeCloseTo(room.times, 12);
+      }
+    }
+    // A broken copy fails: the box as it first stood, to 2.02, reaches the wall's carving.
+    const first = placeSoftOf(layout, { [HEADS_ROW]: { ...row, max: [2.02, row.max[1], row.max[2]] } });
+    expect(roomSoftAt([...rooms, ...first], [wall.lo[0], -0.3, -36.9])).toBeLessThan(room.times * 0.99);
   });
 
   it('moves no number of any water, of any other table of the rooms or of any surface: the file read without its rows is the same but for the table', () => {
