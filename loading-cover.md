@@ -137,3 +137,12 @@ nothing was removed. The rule is that I type no rm. Told to the deputy.
 
 A merge of main 22d75d15b into the branch stands in my worktree alone (b40f81fb6), made before n4220 came. It is
 not pushed: the branch landed as 333d2cf62.
+
+## Removed, on the lead's word (ASK 39, the deputy's note n4226)
+
+- Dec 11, 2026, 6:53 PM MT: removed from the memory disk of engine_builder: /dev/shm/cover-main-dist, 342 MB by
+  du -sm, 703 files, the copy of the build of main b111ee8da (made 4:52 PM MT in out/work/wt-play at that head by
+  npm run build -- --mode working, log C-cover-main-build.txt) that the before measure above read. No link pointed
+  at it and no step used it. A build of that commit makes it again. Read whole before it went: addendum 002,
+  Part A, rule 5; addendum 004, rule 10. Memory disk free before 995 MB, after 1,336 MB (MEASURED); disk 712 MB,
+  unchanged. Nothing else was removed or moved.
