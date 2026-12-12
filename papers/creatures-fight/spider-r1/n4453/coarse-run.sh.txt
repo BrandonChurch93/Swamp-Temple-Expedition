@@ -1,0 +1,14 @@
+#!/bin/bash
+# coarse-run.sh: src/walk/person-coarse.test.ts alone, on three heads one after another, each from a clean tree, no test edited:
+# agent/creatures-spider-rear2, agent/creatures-spider-slim, and main's head the two stand on. A raw log each; the tree ends on the slim branch.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; cd $S
+echo running > /dev/shm/sp1/coarse.rc; : > /dev/shm/sp1/coarse.secs
+for P in "rear2 agent/creatures-spider-rear2" "slim agent/creatures-spider-slim" "main origin/main"; do
+  set -- $P; echo $1 > /dev/shm/sp1/coarse.step
+  [ -z "$(git status --porcelain)" ] || { echo "failed: tree not clean at $1" > /dev/shm/sp1/coarse.rc; exit 1; }
+  if [ $1 = main ]; then git checkout -q --detach $2; else git checkout -q $2; fi || { echo "failed: checkout $1" > /dev/shm/sp1/coarse.rc; exit 1; }
+  T0=$SECONDS; echo "HEAD $(git rev-parse HEAD)" > $W/sp1/log/coarse-$1.head
+  bash $R $W/sp1/log/coarse-$1.log npx vitest run src/walk/person-coarse.test.ts
+  echo "$1 $(git rev-parse --short=9 HEAD) $((SECONDS-T0)) s" >> /dev/shm/sp1/coarse.secs
+done
+git checkout -q agent/creatures-spider-slim; echo end > /dev/shm/sp1/coarse.step; echo done > /dev/shm/sp1/coarse.rc

@@ -1,0 +1,1 @@
+inside/shaftAlongByFire/Near hole in the roof of the hall/along: [0.0,-0.894,0.447] -> [0.0,-0.944,0.331]

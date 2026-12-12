@@ -1,0 +1,52 @@
+WHO creatures_builder
+WHEN 3:47:06 AM Dec 12 MT
+HEAD 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd (HEAD)
+TREE 0 changed paths
+COMMAND npx vitest run src/walk/person-coarse.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  src/walk/person-coarse.test.ts (5 tests | 1 failed) 309177ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  60338ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  102316ms
+     ✓ refuses a number that is no count of ticks, and a pace that is no share 2ms
+     × gives the same inputs, the same calls at the device and stands in the same places as before the number was there 56883ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  12129ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/person-coarse.test.ts > the follower as he was, beside the whole take, with no number given > gives the same inputs, the same calls at the device and stands in the same places as before the number was there
+AssertionError: expected { ticks: 41158, …(3) } to deeply equal { ticks: 41152, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "calls": "6ac4797456e78e7138e7017143a31f1e86965897f332d082b4f22a04129ed93b",
+-   "inputs": "2d71ecc4400f57817cc75667459c737b6fb6bfcef353185d85e4c736855cb781",
+-   "stood": "ea1d86963d4cd64c70359cca1a35eab6b3b86affbf37a5b0d5a745c1aa61a3ff",
+-   "ticks": 41152,
++   "calls": "f60dd14efed2ae956ef66439e82135b13cd6b75184270f5f9c44e395bd82051f",
++   "inputs": "b8a368bc4328c5fa91ca1eb94732bf3aa644f7f171390689cdde8a17a6529a42",
++   "stood": "13e9fa01ad4788db60fca01fce39446834854593a62778272126e78599e1110f",
++   "ticks": 41158,
+  }
+
+ ❯ src/walk/person-coarse.test.ts:99:40
+     97|
+     98|   it('gives the same inputs, the same calls at the device and stands i…
+     99|     expect(sumsOf(inputs, preset, {})).toEqual(AS_HE_WAS);
+       |                                        ^
+    100|   });
+    101|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  10:47:07
+   Duration  310.87s (transform 891ms, setup 0ms, import 1.51s, tests 309.18s, environment 0ms)
+
+RC 1
+

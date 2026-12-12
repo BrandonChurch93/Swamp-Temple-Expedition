@@ -1,0 +1,6 @@
+3:36:51 AM Dec 12 | person-coarse alone on three heads (rear2, slim, main): logs alone; no build, dist untouched | writes 2 MB work, 0 MB memory | free before: work 706 MB, memory 2552 MB | start: yes
+3:52:52 AM Dec 12 | warm trial e: build + 2 rough stills, ~5 MB work | writes 5 MB work, 0 MB memory | free before: work 707 MB, memory 2551 MB | start: yes
+3:55:14 AM Dec 12 | warm trial f: build + 2 rough stills, ~5 MB work | writes 5 MB work, 0 MB memory | free before: work 703 MB, memory 2551 MB | start: yes
+3:58:21 AM Dec 12 | warm trial g: build + 2 rough stills, ~5 MB work | writes 5 MB work, 0 MB memory | free before: work 699 MB, memory 2551 MB | start: yes
+4:01:47 AM Dec 12 | warm take 394aad68: build + 2 rough stills + lists logs, ~8 MB work | writes 8 MB work, 0 MB memory | free before: work 695 MB, memory 2551 MB | start: yes
+4:14:31 AM Dec 12 | ASK 71 first run: 4 spider test files, logs ~1 MB work | writes 1 MB work, 0 MB memory | free before: work 690 MB, memory 2551 MB | start: yes

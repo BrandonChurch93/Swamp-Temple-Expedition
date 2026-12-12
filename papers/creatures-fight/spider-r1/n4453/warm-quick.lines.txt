@@ -1,0 +1,9 @@
+259:     ✓ leaves a take of a FAILED line and the clips of a test out of the pack  443ms
+889:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+891: FAIL   others  tests/world/inside.test.ts > the lights of the inside > holds the daylight of the hall's roof holes under the sun's own beam, cool and dim, the far one the dimmest (the lead's note n2720, point 2, beside S07), and gives the cell one warm soft beam that falls steeply from its roof (the deputy's note n3050, line 3, beside S11)
+892:AssertionError: expected 1.25 to be greater than 2.4
+893: ❯ tests/world/inside.test.ts:384:23
+904: Test Files  1 failed | 324 passed (325)
+905:      Tests  1 failed | 3228 passed | 1 expected fail | 2 skipped (3232)
+907:   Duration  326.58s (transform 11.79s, setup 0ms, import 164.08s, tests 747.06s, environment 31ms)
+909:RC 1

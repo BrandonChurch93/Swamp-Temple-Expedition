@@ -1,0 +1,7 @@
+WHO creatures_builder
+WHEN 4:03:28 AM Dec 12 MT
+HEAD 394aad68212e67cc7829963da85e6ecb5526543b (agent/creatures-spider-warm)
+TREE 0 changed paths
+COMMAND npx tsc --noEmit
+RC 0
+

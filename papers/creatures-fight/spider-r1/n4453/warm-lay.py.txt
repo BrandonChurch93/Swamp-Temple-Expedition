@@ -1,0 +1,31 @@
+# warm-lay.py <look file> <stamp>: the notes of the warm take, by text, every other byte left as it stands.
+# The new row's note is written; a dated line is added to the end of the two notes that stood (none rewritten).
+import sys
+path, T = sys.argv[1], sys.argv[2]
+L = open(path, encoding='utf8').read().split('\n')
+def one(pred, a=0, b=None):
+    hit = [i for i in range(a, b if b is not None else len(L)) if pred(L[i])]
+    if len(hit) != 1: sys.exit('lines found: %d' % len(hit))
+    return hit[0]
+def add(i, text):
+    tail = '",' if L[i].endswith('",') else '"'
+    if not L[i].endswith(tail): sys.exit('not a note line: %d' % i)
+    L[i] = L[i][:-len(tail)] + text.replace('"', '\\"') + tail
+NAME = '      "Near hole in the roof of the hall": {'
+# 1. the new row's note
+a = one(lambda s: s.startswith('    "shaftAlongByFire": {'))
+r = one(lambda s: s == NAME, a, a + 12)
+n = one(lambda s: s.startswith('        "alongNote": "A trial of the builder of the creatures'), r, r + 8)
+L[n] = '        "alongNote": "' + ("The build's starting number, set by the builder of the creatures at " + T + ", as a take that lands only by the lead's word (the deputy's note n4446, point 5; the lead's note n4383: the warm light of S08); it is tuned by measuring, and every change is logged. The near hole's light slanted from behind the spider toward the walker: from the middle of the hole, (0.3, 6.7, -21.95), to the floor at (0.3, 0, -19.6), so that it stands behind and over the spider in view spider.test as the bright opening does in S08, and its patch on the floor ends short of the nearest paving. MEASURED by the builder on view spider.test, rough tier, 1360 by 765, tick 60, the middle third of the width: the bottom sixth of the frame [112 97 75] on main and [114 99 76] with this row and the two laid with it (this hole's tint, the cone01 of spider-hair-and-fangs); the bottom third [106 94 76] to [119 105 82], the patch under the spider. Steeper than the trial the deputy saw, (0, -0.825, 0.565), which washed the nearest paving to [183 169 134]; at this slant the light holds less of the spider, and the gold edge of that trial is mostly gone. NOT seen by the quality team.") + '"'
+# 2. the tint's note
+a = one(lambda s: s.startswith('    "shaftTintByFire": {'))
+r = one(lambda s: s == NAME, a, a + 400)
+n = one(lambda s: s.startswith('        "tintNote": "'), r, r + 8)
+add(n, " LOG " + T + ": [0.85, 0.98, 1.4] to [2.4, 1.95, 1.25], by the builder of the creatures, as a take that lands only by the lead's word (the deputy's note n4446, point 5; the lead's note n4383: the warm light of S08, view spider.test): the warm light of S08's opening behind the spider, with this hole's row of `shaftAlongByFire`. It reads against the cool of this row beside S07 above. MEASURED by the builder, rough tier, 1360 by 765, whole frame, light and red over blue: spider.test 60.5 and 1.50 to 64.1 and 1.55 (S08 76.2 and 1.55); roots.test 70.1 and 1.50 to 74.9 and 1.56 (S07 83.2 and 1.47). NOT seen by the quality team.")
+# 3. the rim's note
+a = one(lambda s: s.startswith('    "rimConeByName": {'))
+r = one(lambda s: s == '      "spider-hair-and-fangs": {', a, a + 40)
+n = one(lambda s: s.startswith('        "cone01Note": "'), r, r + 4)
+add(n, " LOG " + T + ": 0.6 to 1.0, by the builder of the creatures, as a take that lands only by the lead's word (the deputy's note n4446, point 5): the whole of the rim from the near hole's cone, now warm (`inside.shaftTintByFire`) and slanted (`inside.shaftAlongByFire`). MEASURED in the stills of those rows' notes; at that slant the cone holds little of the spider and the edge is faint. NOT seen by the quality team.")
+open(path, 'w', encoding='utf8').write('\n'.join(L))
+print('laid')
