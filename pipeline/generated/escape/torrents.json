@@ -1,0 +1,49 @@
+{
+  "note": "The recipe of the torrents through the side walls of the hall as a made file (the deputy's note n4379 of Dec 12, 2026, 12:31 AM MT, point 2: \"A new made file for the stand-in's, by your plain script: against S13 a thick torn mass of brown-tan water from each wall, layered and streaked, on the three arcs\"). Read by pipeline/generated/escape/torrents.py, which makes the file, and by tests/scenes/hero-escape-torrent-file.test.ts, which holds the file to it. Every number is the build's starting number (addendum 005, rule 23), set by the builder and judged by nobody yet. Metres, seconds, the frame of world/layout.json. The lips, the pull and the first arc's speed are not here: they are read from config/showcase.json, units.escape.build.torrents.",
+  "file": "torrents-through-the-side-walls-of-the-hall.glb",
+  "part": "escape.torrents-through-the-side-walls-of-the-hall",
+  "surface": "torrent-water",
+  "sets": {
+    "full": { "table": "public/models/escape/made/models.json", "across": 72, "down": 52, "moundRings": 5, "moundSides": 14, "tongueSteps": 8 },
+    "rough": { "table": "public/models/escape/made/rough/models.json", "across": 36, "down": 26, "moundRings": 3, "moundSides": 10, "tongueSteps": 5 },
+    "note": "The two sets the escape hands in (config/showcase.json, units.escape.build.stone). across and down: the squares of one sheet across its lip and down its fall before it is torn. moundRings and moundSides: the rings and the sides of one mound of churn. tongueSteps: the steps along one thrown tongue. Both sets hold the same sheets, tongues and mounds."
+  },
+  "arcs": {
+    "speedsMps": [2.95, 2.6, 2.25],
+    "speedWithinMps": 0.12,
+    "note": "The three arcs each wall's water falls on: the speed it leaves the wall with, flat, toward the middle of the hall, then the pull. The first is the fall of the particles (units.escape.build.torrents.fall.speedMps); the second and the third are the further falls of the branch agent/hero-escape-torrents (more[2] and more[3] there), so the made water and the water in the air run on the same arcs. speedWithinMps: how near the speed measured from a sheet's own points (the middle one of them) must be to its arc's."
+  },
+  "sheets": {
+    "aWall": 9,
+    "fan01": [0.35, 0.65],
+    "strayMps01": 0.04,
+    "tossM": 0.11,
+    "tornFrom01": 0.16,
+    "tornAtFoot01": [0.28, 0.5],
+    "raggedEnd01": 0.22,
+    "wrapFrom01": 0.72,
+    "wrap01": 0.9,
+    "note": "The layers of one wall's water: aWall sheets, three on each arc, each leaving the lip at a height of its own (the lip's height in aWall - 1 equal steps, the slowest arc lowest in each three), so that the fastest water from the top of the lip is the outside of the mass and the slowest from its foot the inside. fan01: how much wider than its lip a sheet is at the floor, least (the inmost) and most (the outmost), as a share. strayMps01: how far a streak's own speed strays from its arc's, as a share. tossM: how far a sheet's face is thrown in and out of its arc at the floor, in streaks along the flow, nothing at the lip. tornFrom01: the share of the fall after which a sheet is torn; tornAtFoot01: the share of a sheet torn away at the floor, least (the inmost sheet) and most (the outmost). raggedEnd01: the most a streak ends short of the floor, as a share of the fall. wrapFrom01 and wrap01: from that share of its half width outward a sheet bends in toward the inmost arc, by wrap01 of the way at its very edge, nothing at the wall, so the layers close into one round body seen from the hall's end. A torn piece that hangs on nothing is left out: each sheet is one piece from its lip."
+  },
+  "tongues": {
+    "aWall": 40,
+    "kickMps": [0.6, 1.8],
+    "sideMps": 0.8,
+    "lastS": [0.12, 0.3],
+    "widthM": [0.05, 0.12],
+    "from01": [0.2, 0.75],
+    "note": "Water thrown off the mass: aWall narrow tongues a wall, each leaving a sheet somewhere between from01 of its fall with the sheet's own speed and a kick outward (kickMps) and sideways (sideMps at most), drawn over lastS seconds of its own flight, widthM wide where it leaves and narrow at its end."
+  },
+  "mounds": {
+    "aWall": 10,
+    "radiusM": [0.16, 0.34],
+    "heightM": [0.07, 0.2],
+    "note": "The churn where a wall's water lands: aWall low rough mounds a wall on the hall's floor, under the feet of the three arcs."
+  },
+  "tint": { "atLip": 0.06, "downFall": 0.5, "crest": 0.55, "tornEdge": 0.35, "tongue": [0.6, 1.0], "mound": [0.75, 1.0], "note": "How far a point wears the look's second tint (_TINT, 0 the water's own brown, 1 its foam): atLip at the wall, downFall more by the floor, crest more on the crests of the streaks, tornEdge more along a torn edge; a tongue from its root to its tip; a mound from its rim to its top." },
+  "open": { "inmost": 0.4, "furrow": 0.25, "note": "The look's open mask (the blue of COLOR_0; red and green, moss and wet, stand at 0 as in the stand-in's file): the outmost sheet 1, the inmost this, and less by furrow in the furrows between the streaks." },
+  "wayClearM": 0.46,
+  "thickM": 0.45,
+  "footGapM": 0.5,
+  "limitsNote": "wayClearM: no point of the file comes nearer the middle line of the hall, the walker's way out; the stand-in's file kept 0.45 (public/models/escape/made/models.json, stone.torrents.nearestToTheWayM) and src/scenes/escape/made.test.ts asks half his body, 0.2. thickM: at half the lip's height over the floor a wall's sheets stand at least this far apart from the inmost to the outmost, measured flat across the hall: the mass is thick. footGapM: every sheet comes down to within this of the floor."
+}
