@@ -1,0 +1,34 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch )
+HEAD: 8cc32a9a7c2bd789eafc9a369f3dabd669279bc3
+TREE: beac7d7a54c34a202f416e9216205cadf75ca2b8
+FREE MB AT START: 837
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 10:22:59 PM MT, Dec 11, 2026
+COMMAND: bash ../play/n4316-proof.sh
+---- output
+== free MB before, by code (statfs at out/work/seq, bavail x bsize / 1048576, rounded down): 836
+== the floor asked: 930 MB (the least the flag takes is 930)
+== before: lines of the name n4316-stop-proof in out/work/seq/lower-floor-lines.jsonl: 0; lines in all: 60; the run's folder: none
+== the command: npm run seq -- --tier preview --scene world --from 300 --seconds 8 --unit alligator --name n4316-stop-proof --disk-floor-mb 930
+== what it printed:
+
+> swamp-temple-expedition@0.0.0 seq
+> node tools/seq.mjs --tier preview --scene world --from 300 --seconds 8 --unit alligator --name n4316-stop-proof --disk-floor-mb 930
+
+seq: Free disk is 836 MB and this run needs 930 MB (--disk-floor-mb, in the place of work.freeDiskGb for this one run). Nothing was drawn.
+== its exit code: 1; killed by the watch: no
+== free MB after, by code: 836
+== after: lines of the name n4316-stop-proof in out/work/seq/lower-floor-lines.jsonl: 1; lines in all: 61
+== the line(s) of the name:
+{"line":"refusal","at":"2026-12-12T05:23:01.226Z","pid":1279,"flag":"--disk-floor-mb","figure":"930","unit":"alligator","name":"n4316-stop-proof","tier":"preview","freeMb":836,"memory":false,"words":"Free disk is 836 MB and this run needs 930 MB (--disk-floor-mb, in the place of work.freeDiskGb for this one run). Nothing was drawn.","drawn":"nothing","argv":["--tier","preview","--scene","world","--from","300","--seconds","8","--unit","alligator","--name","n4316-stop-proof","--disk-floor-mb","930"]}
+== find out/work/seq/n4316-stop-proof (the run's folder):
+find: 'out/work/seq/n4316-stop-proof': No such file or directory
+== find out/work/seq/n4316-stop-proof -type f | wc -l: 0
+== find out/work/seq -newer the stamp laid before the run (every file or folder written under the folder of the runs since):
+out/work/seq/lower-floor-lines.jsonl
+== find out -newer the stamp -name 'frame-*' | wc -l: 0
+== a page or a browser left running: 0
+---- end of output
+WALL SECONDS: 2
+RC: 0

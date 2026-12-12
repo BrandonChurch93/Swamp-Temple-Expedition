@@ -1,5 +1,12 @@
 # tools_builder: report
 
+Time: 10:24 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4316. The stop proved once
+on main 8cc32a9a7c2bd789eafc9a369f3dabd669279bc3: free space by code 836 MB, the floor asked 930 MB; the preview of
+one unit under the flag ended with exit code 1 and "Free disk is 836 MB and this run needs 930 MB ... Nothing was
+drawn."; one refusal line was added to out/work/seq/lower-floor-lines.jsonl; the run's folder was never made and no
+frame file was written; free space after 836 MB. Paper: seq-floor/n4316-the-stop-proved-once.md, raw in
+seq-floor/n4316-raw/.
+
 Time: 9:45 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4293, n4298. The lines of the
 lower floor: branch agent/tools-seq-lines, head 925ef04ede33ab3bd2e09a1dfcd406b60a5104fc, main
 6cadd4c7a76e9b3879ea4dcbb221fa0369e6d7f1 merged in. Under --disk-floor-mb a refusal writes one line, a run a start
