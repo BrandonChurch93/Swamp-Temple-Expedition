@@ -108,6 +108,9 @@ or more), whose middle is `flank.fromM` or more high and is seen in the row's `b
 `flank.outM` out of the bark along the triangle's own normal. Everything else of such a row is as for any other row
 with `own` (its everyM, longM, lowestM, perPlace, asideM, wideM, bare01, raggedCut, skin). Without the key in a row
 no draw changes and no place moves.
+Take 177 (Dec 12, 2026; SEEN in take 175's frame beside S01: a bunch before the middle of the great trunk reads as a
+dark stain on the bark, not as hung moss): `flank.facingMost`, where a row says it, keeps the places to bark that
+faces the camera no more than that, the trunk's two edges as the camera sees it.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -192,7 +195,10 @@ def main(src, out, root):
         flank = row.get('flank'); hold = limb
         if flank:
             to_cam = cam[0] - mid_t; to_cam /= np.linalg.norm(to_cam, axis=1)[:, None]
-            hold = (ln > 0) & (np.abs(nrm[:, 1]) <= flank['level']) & ((nrm * to_cam).sum(axis=1) >= flank['facing']) & (mid_t[:, 1] >= flank['fromM'])
+            toward = (nrm * to_cam).sum(axis=1)
+            hold = (ln > 0) & (np.abs(nrm[:, 1]) <= flank['level']) & (toward >= flank['facing']) & (mid_t[:, 1] >= flank['fromM'])
+            # (take 177) `flank.facingMost`, where a row says it: no place on bark that faces the camera more than this, so the bunches hang at the trunk's two edges as the camera sees it, against the mist behind, not flat before the bark's middle.
+            if 'facingMost' in flank: hold = hold & (toward <= flank['facingMost'])
         ok = hold & (depth > 0.1) & (fx >= left) & (fx <= right) & (fy >= lo) & (fy <= hi); idx = np.nonzero(ok)[0]; in_band[row['view'] + (':' + own if own else '')] = int(len(idx))
         for t in gen.permutation(idx):
             at = mid_t[t] + nrm[t] * flank['outM'] if flank else mid_t[t]
