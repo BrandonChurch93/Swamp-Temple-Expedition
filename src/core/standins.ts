@@ -7,7 +7,7 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { flaggedOf, PARTICLES_MOST, particlesOf, standInsOf, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type Particles, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
+import { flaggedOf, PARTICLES_MOST, PARTICLES_ROUND, particlesOf, standInsOf, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type Particles, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
 import { Moved, ballOfShape, boxOfShape, isBall, roundHolds, type Ball, type Box, type Stood } from './moved.ts';
 import { PARTICLE_NUMBERS, countOf, particlesAt } from './particles.ts';
@@ -48,6 +48,11 @@ export interface StandInNumbers {
    * reckoned by it (./particles.ts). Left out, the sources of a list are counted and none of their particles is drawn.
    */
   tickHz?: number;
+  /**
+   * Whether a particle is laid as a round patch of eight sides and not as a square. Left out, the key decides
+   * (./draw.ts, `PARTICLES_ROUND`: off). A test hands it in to draw with the key on while the key is off.
+   */
+  roundParticles?: boolean;
 }
 
 /** A shape that stops the walker or a thing, as the `colliders` view is handed it. */
@@ -360,6 +365,42 @@ export function particleTriangles(numbers: Float32Array, sizeM: number, eyesQ: P
     for (let c = 0; c < 6; c += 1) {
       for (let axis = 0; axis < 3; axis += 1) {
         out[i * PARTICLE_TRIANGLE_NUMBERS + c * 3 + axis] = numbers[i * PARTICLE_NUMBERS + axis] + corners[c][0] * right[axis] + corners[c][1] * up[axis];
+      }
+    }
+  }
+  return count;
+}
+
+/** How many numbers the triangles of one round particle are: six triangles, three corners each, three numbers a corner. */
+export const PARTICLE_ROUND_TRIANGLE_NUMBERS = 54;
+
+/** How far along a side of the square a corner of the round patch stands from the side's middle, in halves of the size: the tangent of a sixteenth of a turn. */
+const ROUND_CUT = Math.SQRT2 - 1;
+/** The eight corners of the round patch, in halves of its size across the eyes' right and up, wound as the square is. */
+const ROUND_CORNERS: readonly (readonly [number, number])[] = [
+  [1, -ROUND_CUT], [1, ROUND_CUT], [ROUND_CUT, 1], [-ROUND_CUT, 1], [-1, ROUND_CUT], [-1, -ROUND_CUT], [-ROUND_CUT, -1], [ROUND_CUT, -1],
+];
+/** Its six triangles, as a fan from the first corner. */
+const ROUND_FAN: readonly number[] = [0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5, 0, 5, 6, 0, 6, 7];
+
+/**
+ * The triangles of the particles of a source into `out`, each as a round patch: the square of `particleTriangles`
+ * with its four corners cut, so that it has eight sides of one length and is as wide and as high as the square.
+ * Six triangles a particle, wound as the square's. Answers how many particles it wrote: no more than `out` has
+ * room for. It adds, takes away and multiplies, and nothing else, so the same numbers and the same eyes are the
+ * same triangles on any machine.
+ */
+export function particleRoundTriangles(numbers: Float32Array, sizeM: number, eyesQ: Pose['q'], out: Float32Array): number {
+  const [x, y, z, w] = eyesQ;
+  const h = sizeM / 2;
+  const right = [(1 - 2 * (y * y + z * z)) * h, 2 * (x * y + w * z) * h, 2 * (x * z - w * y) * h];
+  const up = [2 * (x * y - w * z) * h, (1 - 2 * (x * x + z * z)) * h, 2 * (y * z + w * x) * h];
+  const count = Math.min(countOf(numbers), Math.floor(out.length / PARTICLE_ROUND_TRIANGLE_NUMBERS));
+  for (let i = 0; i < count; i += 1) {
+    for (let c = 0; c < ROUND_FAN.length; c += 1) {
+      const corner = ROUND_CORNERS[ROUND_FAN[c]];
+      for (let axis = 0; axis < 3; axis += 1) {
+        out[i * PARTICLE_ROUND_TRIANGLE_NUMBERS + c * 3 + axis] = numbers[i * PARTICLE_NUMBERS + axis] + corner[0] * right[axis] + corner[1] * up[axis];
       }
     }
   }
@@ -701,6 +742,9 @@ export class StandInWorld implements DrawableScene {
     const seen = new Set<string>();
     const hz = this.numbers.tickHz;
     const undrawn = new Set(this.undrawnSources());
+    // The key of the round particle (./draw.ts): off, each particle is the square it was, in the same bytes.
+    const round = this.numbers.roundParticles ?? PARTICLES_ROUND;
+    const each = round ? PARTICLE_ROUND_TRIANGLE_NUMBERS : PARTICLE_TRIANGLE_NUMBERS;
     for (const source of particlesOf(picture.things)) {
       const key = `${source.part}\u0000${source.piece ?? ''}`;
       seen.add(key);
@@ -712,11 +756,11 @@ export class StandInWorld implements DrawableScene {
       }
       if (!kept) {
         const geometry = new THREE.BufferGeometry();
-        const position = new THREE.BufferAttribute(new Float32Array(room * PARTICLE_TRIANGLE_NUMBERS), 3);
+        const position = new THREE.BufferAttribute(new Float32Array(room * each), 3);
         position.setUsage(THREE.DynamicDrawUsage);
         geometry.setAttribute('position', position);
         // The drawer's one shader reads a normal; a particle is flat in every view, so each corner looks up.
-        const normal = new Float32Array(room * PARTICLE_TRIANGLE_NUMBERS);
+        const normal = new Float32Array(room * each);
         for (let i = 1; i < normal.length; i += 3) normal[i] = 1;
         geometry.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
         geometry.setDrawRange(0, 0);
@@ -738,9 +782,9 @@ export class StandInWorld implements DrawableScene {
       const numbers = hz !== undefined && picture.tick !== undefined ? particlesAt(source, picture.tick, hz) : new Float32Array(0);
       const position = kept.mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
       const before = kept.drawn;
-      kept.drawn = particleTriangles(numbers, source.sizeM, picture.eyes.q, position.array as Float32Array);
+      kept.drawn = (round ? particleRoundTriangles : particleTriangles)(numbers, source.sizeM, picture.eyes.q, position.array as Float32Array);
       position.needsUpdate = true;
-      kept.mesh.geometry.setDrawRange(0, kept.drawn * 6);
+      kept.mesh.geometry.setDrawRange(0, (kept.drawn * each) / 3);
       kept.box = null;
       const half = source.sizeM / 2;
       for (let i = 0; i < kept.drawn; i += 1) {
@@ -1146,6 +1190,24 @@ export class StandInWorld implements DrawableScene {
   /** Where the drawer's camera stands with the picture it holds, how it is turned, and the height of its view as the last frame had it. */
   cameraNow(): { p: number[]; q: number[]; viewHeightDegrees: number } {
     return { p: this.camera.position.toArray(), q: this.camera.quaternion.toArray(), viewHeightDegrees: this.camera.fov };
+  }
+
+  /**
+   * The corners the drawer laid for the sources of a part in the picture shown last, three numbers a corner, three
+   * corners a triangle, source after source in the order they were built: a copy. Empty where the part has no
+   * source or none of its particles is in the air.
+   */
+  cornersOfSources(part: string): Float32Array {
+    const parts: Float32Array[] = [];
+    for (const kept of this.sources.values()) {
+      if (kept.source.part !== part) continue;
+      const range = kept.mesh.geometry.drawRange;
+      parts.push((kept.mesh.geometry.getAttribute('position').array as Float32Array).slice(range.start * 3, (range.start + range.count) * 3));
+    }
+    const out = new Float32Array(parts.reduce((sum, p) => sum + p.length, 0));
+    let at = 0;
+    for (const p of parts) { out.set(p, at); at += p.length; }
+    return out;
   }
 
   /**

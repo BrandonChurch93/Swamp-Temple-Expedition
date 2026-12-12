@@ -337,6 +337,14 @@ export const PARTICLES_MOST = 512;
 export const PARTICLES_MOST_LIST = 2048;
 
 /**
+ * The key of the round particle: off. Off, the drawer lays each particle as a square of two triangles, as it did
+ * before the key was there. On, it lays each as a flat patch of eight sides, as wide and as high as that square
+ * (./standins.ts, `particleRoundTriangles`): round by its shape alone, with no blend, no sheet and no sort. It is
+ * turned on by the lead's word alone, after a probe of the page with it on (the deputy's note n4327, Dec 11, 2026).
+ */
+export const PARTICLES_ROUND: boolean = false;
+
+/**
  * A source of particles (the lead's word of Dec 11, 2026, 3:20 AM MT, on the plan of n4070): water that flies,
  * as a torrent out of a wall or spray where fast water meets standing water. It is plain data and holds no
  * particle: the engine reckons each particle's place from these fields and the tick (./particles.ts,

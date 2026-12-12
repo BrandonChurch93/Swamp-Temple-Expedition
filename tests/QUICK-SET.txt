@@ -163,6 +163,7 @@ tests/core/pack-model.test.mjs
 tests/core/packed-model.test.mjs
 tests/core/page-lines.test.ts
 tests/core/papers.test.ts
+tests/core/particles-round.test.ts
 tests/core/pause.test.ts
 tests/core/record-list.test.ts
 tests/core/session-rig.test.ts
