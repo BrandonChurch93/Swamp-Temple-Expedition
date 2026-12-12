@@ -1,0 +1,12 @@
+meshes 1, primitives 1; points 113536 (106793 places), triangles 157504; pieces joined by shared places: 13306
+triangles wholly under 0.70 m: 89283; wholly over: 66555; across 0.70 m (one skin there): 1666
+pieces holding a triangle under 0.70: 10591; holding one over: 2736; holding both: 30
+points first at 0.18..0.70 m: 34947; lifted by mean -0.033, tenth -0.109, nine tenths 0.018, most 0.369 m; along z most 0.421 m
+points first at 0.70..0.95 m: 3459; lifted by mean -0.108, tenth -0.268, nine tenths 0.050, most 0.441 m; along z most 0.112 m
+points first at 0.95..1.20 m: 2859; lifted by mean -0.028, tenth -0.094, nine tenths 0.011, most 0.261 m; along z most 0.031 m
+points first at 1.20..9.00 m: 36629; lifted by mean 0.000, tenth 0.000, nine tenths 0.000, most 0.000 m; along z most 0.000 m
+pieces wholly under 0.70 m (heaps, crumbs): 10528, triangles 83900, points 66557 (moved by the take 66557); the largest holds 2304 triangles; tops 0.01..0.70 m; x -2.49..2.50, z -20.15..-16.31
+pieces reaching from under 0.70 m to over it (sheets of the fall): 86, triangles 50988, points 28121 (moved by the take 7632); the largest holds 21700 triangles; tops 0.70..2.99 m; x -2.70..2.70, z -19.50..-17.03
+pieces wholly over 0.70 m: 2692, triangles 22616, points 18858 (moved by the take 2714); the largest holds 480 triangles; tops 0.71..2.99 m; x -2.70..2.70, z -19.91..-16.54
+of the sheets, points first at 0.18..1.20 m: 6581; lifted by tenth -0.166, nine tenths 0.033, most 0.441 m
+six largest pieces: 21700 triangles, y 0.00..2.97; 21616 triangles, y 0.00..2.98; 2304 triangles, y 0.00..0.35; 2304 triangles, y 0.00..0.32; 2304 triangles, y 0.00..0.34; 2304 triangles, y 0.00..0.24

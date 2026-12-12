@@ -70,3 +70,11 @@ All MEASURED, raw logs in `logs/`, each with WHO, HEAD, COMMAND, RC.
 ## Files here
 
 `foot-boil.py` (the take), `foot-boil-take2a.py` (the first try), `glb.py`, `froth.py`, `line.py`, `cast.py`, `chain4.sh`; `foot-boil2.out`, `foot-boil.out` (first try); `froth-*.txt`, `line-*.txt`; `pair/` (main beside take, take beside S13, 640 px each, unmarked); `stills/` (960 px copies, unmarked); `logs/` (raw, with WHO, HEAD, COMMAND, RC).
+
+## Added after note n4546: where the crease is made (nothing built)
+
+My words "foot and fall are one skin" were wrong about the file. `skin.py` on main's fine file (`skin.out`), MEASURED: 13,306 pieces joined by shared places. 10,528 of them lie wholly under 0.70 m (heaps and crumbs, 83,900 triangles); 86 reach from under 0.70 m to over it, and two of those are the falls' sheets (21,700 and 21,616 triangles, 0.00 to 2.97 m); 2,692 lie wholly over.
+
+The crease is made by my script, not by the file: `foot-boil.py` lines 26 to 31 choose and weigh points by height alone, so 6,581 points of the sheets between 0.18 and 1.20 m are scaled, lumped and eased with the heaps (lifted by -0.166 at the tenth to +0.033 at nine tenths, at most 0.441 m), and line 56 gives them the new faces' normals.
+
+The smallest mend: in `foot-boil.py` give weight 0 to every point of a piece that reaches over 0.70 m (the piece ids as `skin.py` finds them), so heights, plan and normals of the sheets and of the pieces above stay as main has them; tint and the mask's blue can stay by height as now. It would move: 10,346 points back to main's places (7,632 of the sheets, 2,714 of the pieces above); the 66,557 points of the heaps as in the take; the two files, their sums in the two `models.json`, `parts/PARTS.json`. x untouched; the box's z as the take's or narrower (the sheets lie within -19.50..-17.03); no code, no case, no collider. UNKNOWN until drawn: whether the heaps then hide the straight hem behind them.
