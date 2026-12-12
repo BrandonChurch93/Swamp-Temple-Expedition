@@ -1,0 +1,22 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:36:09 MST 2026
+HEAD: 341ca9b8a09e1769905108cbea12fb823ef288c5 (branch agent/look-alligator-trial; 0 lines of git status)
+FREE-MB-BEFORE: 1569
+COMMAND: npm test -- tests/world/water-drawn.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/water-drawn.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/water-drawn.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 316[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 08:36:10
+[2m   Duration [22m 8.09s[2m (transform 685ms, setup 0ms, import 7.60s, tests 316ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 8
+FREE-MB-AFTER: 1569

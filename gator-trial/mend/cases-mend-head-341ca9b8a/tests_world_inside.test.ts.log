@@ -1,0 +1,24 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 01:34:21 MST 2026
+HEAD: 341ca9b8a09e1769905108cbea12fb823ef288c5 (branch agent/look-alligator-trial; 0 lines of git status)
+FREE-MB-BEFORE: 1569
+COMMAND: npm test -- tests/world/inside.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/inside.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/inside.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 5557[2mms[22m[39m
+     [33m[2m✓[22m[39m cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4) [33m 3837[2mms[22m[39m
+     [33m[2m✓[22m[39m lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06) [33m 743[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 08:34:21
+[2m   Duration [22m 6.34s[2m (transform 356ms, setup 0ms, import 550ms, tests 5.56s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 7
+FREE-MB-AFTER: 1569
