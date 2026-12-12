@@ -3240,6 +3240,7 @@ none
 - Dec 11, 2026, 8:25 PM MT: Engine, MEASURED: the walk begins under the loading line, the walker going from z 75.611 at tick 0 to 67.611 at tick 604 while files are held. Not mended; told to the lead.
 - Dec 11, 2026, 8:41 PM MT: Landed, by addendum 019: batch 139, agent/scenes-near-band-cases 3e0edb91f merged into main: page test cases by near: the canvas fills the window at load and after a resize; the start panel shown or away.
 - Dec 11, 2026, 8:57 PM MT: Landed, by addendum 019: batch 140, agent/roomwater-flood-sheet c76e85993 merged into main: the escape's risen water draws by its own look block (brown, flowing, foam); one new test file; a working round, nothing finished.
+- Dec 11, 2026, 8:58 PM MT: Recorded: the quick list grown by room waters' new test file tests/world/risen-water.test.ts; 314 quick files, 61 slow.
 
 ## From planning (Dec 1, 2026)
 
