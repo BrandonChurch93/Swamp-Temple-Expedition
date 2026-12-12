@@ -1,0 +1,12 @@
+view spider.test, preset roots.rears, tick 60, action rear since 0; camera {"key":"S08","area":"6","p":[0.075,0.275,-15.086],"lookAt":[-0.107,1.506,-19.928],"vfovDeg":58.84}; frame 2720 by 1530
+body p [0,0.896,-18.5] in the frame [0.508,0.561]; pitch 35 deg, up 0.444 m
+left-1: hip [0.54,0.508] knee [0.595,0.359] ankle [0.71,0.132] foot [0.733,0.077]; knee bend 116.156 deg, ankle 165.75 deg; foot 2.94 m over the floor, in the air; the rig's leg misses by 0 m
+left-2: hip [0.556,0.541] knee [0.548,0.265] ankle [0.588,0.295] foot [0.6,0.335]; knee bend 115.079 deg, ankle 122.903 deg; foot 2.456 m over the floor, in the air; the rig's leg misses by 0 m
+left-3: hip [0.555,0.58] knee [0.693,0.424] ankle [0.679,0.728] foot [0.693,0.795]; knee bend 52.621 deg, ankle 154.394 deg; foot 0 m over the floor, stands on it; the rig's leg misses by 0 m
+left-4: hip [0.547,0.599] knee [0.678,0.457] ankle [0.637,0.728] foot [0.647,0.788]; knee bend 51.932 deg, ankle 150.461 deg; foot 0 m over the floor, stands on it; the rig's leg misses by 0 m
+right-1: hip [0.474,0.508] knee [0.425,0.362] ankle [0.312,0.146] foot [0.29,0.095]; knee bend 116.91 deg, ankle 166.031 deg; foot 2.965 m over the floor, in the air; the rig's leg misses by 0 m
+right-2: hip [0.459,0.541] knee [0.466,0.268] ankle [0.432,0.299] foot [0.421,0.339]; knee bend 115.462 deg, ankle 122.759 deg; foot 2.462 m over the floor, in the air; the rig's leg misses by 0 m
+right-3: hip [0.461,0.581] knee [0.327,0.432] ankle [0.344,0.728] foot [0.33,0.793]; knee bend 52.672 deg, ankle 154.305 deg; foot 0 m over the floor, stands on it; the rig's leg misses by 0 m
+right-4: hip [0.47,0.599] knee [0.343,0.463] ankle [0.386,0.728] foot [0.377,0.786]; knee bend 51.94 deg, ankle 150.411 deg; foot 0 m over the floor, stands on it; the rig's leg misses by 0 m
+the feet across the frame: from 0.29 to 0.733, a spread of 0.443 of its width; the feet on the floor from 0.33 to 0.693, a spread of 0.363; 4 legs stand on the floor
+the body: face [0.505,0.376] at 1.385 m; joint [0.507,0.529] at 0.994 m; the far end of the abdomen [0.51,0.695] at 0.406 m; the abdomen is turned 0.07 deg on its joint, its lowest corner 0.076 m over the floor; the front box's lowest corner 0.796 m

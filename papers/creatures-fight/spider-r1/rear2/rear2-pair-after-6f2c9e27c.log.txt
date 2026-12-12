@@ -1,0 +1,55 @@
+WHO creatures_builder
+WHEN 2:51:24 AM Dec 12 MT
+HEAD 6f2c9e27c3de2bcdf8728c453a47df43c95d6ab0 (agent/creatures-spider-rear2)
+TREE 0 changed paths
+COMMAND npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 424744472 bytes before, 247750188 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-CQsxMViz.js                       24.17 kB │ gzip:   9.67 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-rW7SZiSt.js                   61.88 kB │ gzip:  22.57 kB
+dist/assets/walked-Cw70k8xm.js                     241.51 kB │ gzip:  77.00 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/world-D8NKnwuH.js                    1,493.79 kB │ gzip: 395.41 kB
+dist/assets/_virtual_showcase-world-BlEiWsgj.js  1,497.83 kB │ gzip: 224.47 kB
+
+✓ built in 19.10s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 18.7s of the 19.1s build (98%).
+
+  total  %build  calls    avg    max  callback
+  16.0s     84%      1  16.0s  16.0s  plugin vite:prepare-out-dir · renderStart
+   1.2s      7%      1   1.2s   1.2s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+
+WHO creatures_builder
+WHEN 2:51:46 AM Dec 12 MT
+HEAD 6f2c9e27c3de2bcdf8728c453a47df43c95d6ab0 (agent/creatures-spider-rear2)
+TREE 0 changed paths
+COMMAND npm run still -- --scene world --view spider.test --tier rough --width 1360 --height 765 --out out/work/creatures/sp1/draw/spider-test-rough-after-6f2c9e27.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view spider.test --tier rough --width 1360 --height 765 --out out/work/creatures/sp1/draw/spider-test-rough-after-6f2c9e27.png
+
+still: out/work/creatures/sp1/draw/spider-test-rough-after-6f2c9e27.png
+  the world, the view spider.test in the state it names: the preset roots.rears at tick 60; from the camera of S08 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1360x765, tier rough (1 sample), 39.82 s to draw, 9.44 s to load
+  of the 39.820 s to draw: 39.492 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.328 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 68ea4570c19899ae703f77619c43834e9cd0213759b89642dec9e98b378fc564
+  No stand-in piece is in the list the picture is drawn from: it names 319 built models of 315 parts and 11 built sheets of water of 11 parts.
+RC 0
+

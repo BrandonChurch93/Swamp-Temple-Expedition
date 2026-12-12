@@ -1,0 +1,21 @@
+#!/bin/bash
+# rear-pair.sh: the still of the spider from S08's camera (view spider.test, its own tick), rough tier, 1360 by 765, twice, each from a pushed head
+# with a clean tree: main's head the take stands on (before), then the take (after). With each, the pose measured by code in that tree. Unmarked.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; D=out/work/creatures/sp1/draw; cd $S
+BASE=0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd; TAKE=agent/creatures-spider-rear2
+step() { echo "$1" > /dev/shm/sp1/rear2-pair.step; }
+fail() { echo "failed at $(cat /dev/shm/sp1/rear2-pair.step)" > /dev/shm/sp1/rear2-pair.rc; git checkout -q $TAKE; exit 1; }
+echo running > /dev/shm/sp1/rear2-pair.rc
+[ -z "$(git status --porcelain)" ] || fail
+[ "$(git rev-parse $TAKE)" = "$(git rev-parse origin/$TAKE)" ] || fail
+step before-build; git checkout -q --detach $BASE || fail; [ -z "$(git status --porcelain)" ] || fail
+bash $R $W/sp1/log/rear2-pair-before.log npm run build; grep -q "^RC 0" $W/sp1/log/rear2-pair-before.log || fail
+step before-measure; node out/work/creatures/sp1/code/rear-measure.mjs > $W/sp1/log/rear2-measure-before.txt 2>&1 || fail
+step before-still; bash $R $W/sp1/log/rear2-pair-before.log npm run still -- --scene world --view spider.test --tier rough --width 1360 --height 765 --out $D/spider-test-rough-before-0b1baf1e.png
+[ -s $D/spider-test-rough-before-0b1baf1e.png ] || fail
+step after-build; git checkout -q $TAKE || fail; [ -z "$(git status --porcelain)" ] || fail
+bash $R $W/sp1/log/rear2-pair-after.log npm run build; grep -q "^RC 0" $W/sp1/log/rear2-pair-after.log || fail
+step after-measure; node out/work/creatures/sp1/code/rear-measure.mjs > $W/sp1/log/rear2-measure-after.txt 2>&1 || fail
+step after-still; bash $R $W/sp1/log/rear2-pair-after.log npm run still -- --scene world --view spider.test --tier rough --width 1360 --height 765 --out $D/spider-test-rough-after-$(git rev-parse --short=8 HEAD).png
+[ -s $D/spider-test-rough-after-$(git rev-parse --short=8 HEAD).png ] || fail
+step end; echo done > /dev/shm/sp1/rear2-pair.rc
