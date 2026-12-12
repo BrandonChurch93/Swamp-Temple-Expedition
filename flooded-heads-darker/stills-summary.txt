@@ -1,0 +1,12 @@
+03:17:13 heads-d1 BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1503 shm-MB 2965; head 470129d69 with 1 lines of git status
+03:18:32 heads-d1 build SECONDS: 79 FREE-MB-LEAST: 1337 
+03:18:32 heads-d1 BEFORE STILL at preview (counted: under 10 MB) work-MB 1503 shm-MB 2965
+03:25:13 heads-d1 still at preview SECONDS 401 RC 0 a7a1e3583d517c761ea486fff20a892d801db087b28c2bca31545323510452a6 work-MB 1499 shm-MB 2965
+03:25:28 heads-d1 BEFORE PAIRS (counted: two pictures under 3 MB) work-MB 1499 shm-MB 2965
+03:26:10 heads-d2 BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1497 shm-MB 2965; head 470129d69 with 1 lines of git status
+03:27:27 heads-d2 build SECONDS: 77 FREE-MB-LEAST: 1329 
+03:27:27 heads-d2 BEFORE STILL at preview (counted: under 10 MB) work-MB 1497 shm-MB 2965
+03:34:08 heads-d2 still at preview SECONDS 401 RC 0 a57b3fd3c752682b11cf5e446e0ac5d81d3635877eb836da8147d9b37eb103b0 work-MB 1493 shm-MB 2965
+03:34:18 heads-d2 BEFORE PAIRS (counted: two pictures under 3 MB) work-MB 1493 shm-MB 2965
+03:35:24 heads-darker RUNS BEFORE (tsc, parts, 45 files one by one; counted: logs under 2 MB) work-MB 1490 shm-MB 2965
+03:35:50 heads-d2 BEFORE PAIR main beside take (counted: one picture under 1 MB) work-MB 1490 shm-MB 2965

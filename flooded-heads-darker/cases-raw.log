@@ -1,0 +1,1078 @@
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_afloat.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:02 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/afloat.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/afloat.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/afloat.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1101[2mms[22m[39m
+     [33m[2m✓[22m[39m cover the water where a leaf lies and nowhere else, with a leaf's outline [33m 928[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 10:36:03
+[2m   Duration [22m 1.86s[2m (transform 324ms, setup 0ms, import 590ms, tests 1.10s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_air.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:05 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/air.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/air.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/air.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 1416[2mms[22m[39m
+     [33m[2m✓[22m[39m gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`) [33m 330[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m   Start at [22m 10:36:06
+[2m   Duration [22m 2.40s[2m (transform 385ms, setup 0ms, import 783ms, tests 1.42s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_alligator-trial.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:08 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/alligator-trial.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/alligator-trial.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/alligator-trial.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 209[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 10:36:09
+[2m   Duration [22m 975ms[2m (transform 372ms, setup 0ms, import 596ms, tests 209ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_built-rooms.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:10 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/built-rooms.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/built-rooms.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/built-rooms.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 506[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 10:36:11
+[2m   Duration [22m 6.07s[2m (transform 690ms, setup 0ms, import 5.36s, tests 506ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 7
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_by-place.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:17 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/by-place.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/by-place.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/by-place.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 162[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 10:36:18
+[2m   Duration [22m 911ms[2m (transform 337ms, setup 0ms, import 538ms, tests 162ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_coat-mirror.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:18 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/coat-mirror.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/coat-mirror.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/coat-mirror.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 10:36:19
+[2m   Duration [22m 459ms[2m (transform 135ms, setup 0ms, import 225ms, tests 75ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_exposure-blend.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:20 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/exposure-blend.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/exposure-blend.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/exposure-blend.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 10:36:20
+[2m   Duration [22m 772ms[2m (transform 319ms, setup 0ms, import 500ms, tests 74ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_flood.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:21 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/flood.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flood.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/flood.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 227[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 10:36:22
+[2m   Duration [22m 5.52s[2m (transform 661ms, setup 0ms, import 5.12s, tests 227ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 6
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_flooded-heads.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:27 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/flooded-heads.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flooded-heads.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/flooded-heads.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 268[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:36:28
+[2m   Duration [22m 1.09s[2m (transform 427ms, setup 0ms, import 657ms, tests 268ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_flooded-walls.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:29 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/flooded-walls.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flooded-walls.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/flooded-walls.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 259[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 10:36:30
+[2m   Duration [22m 1.03s[2m (transform 356ms, setup 0ms, import 562ms, tests 259ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_flying-water.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:31 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/flying-water.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flying-water.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/flying-water.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 440[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 10:36:32
+[2m   Duration [22m 1.12s[2m (transform 334ms, setup 0ms, import 524ms, tests 440ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_glow-core.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:33 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/glow-core.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/glow-core.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/glow-core.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:36:34
+[2m   Duration [22m 510ms[2m (transform 155ms, setup 0ms, import 253ms, tests 88ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_glow.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:34 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/glow.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/glow.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/glow.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 10:36:35
+[2m   Duration [22m 532ms[2m (transform 179ms, setup 0ms, import 284ms, tests 89ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_heart-way.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:35 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/heart-way.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/heart-way.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/heart-way.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 10:36:36
+[2m   Duration [22m 411ms[2m (transform 144ms, setup 0ms, import 241ms, tests 10ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_hollow.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:36 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/hollow.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/hollow.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/hollow.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 144[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 10:36:37
+[2m   Duration [22m 523ms[2m (transform 128ms, setup 0ms, import 213ms, tests 144ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_index.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:38 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/index.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/index.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/index.test.ts [2m([22m[2m37 tests[22m[2m)[22m[33m 3143[2mms[22m[39m
+     [33m[2m✓[22m[39m reads of the config the keys its list names and no other, and says which key a cut lacks [33m 1355[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m37 passed[39m[22m[90m (37)[39m
+[2m   Start at [22m 10:36:38
+[2m   Duration [22m 3.90s[2m (transform 377ms, setup 0ms, import 598ms, tests 3.14s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 4
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_inside.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:42 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/inside.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/inside.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/inside.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 5525[2mms[22m[39m
+     [33m[2m✓[22m[39m cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4) [33m 3810[2mms[22m[39m
+     [33m[2m✓[22m[39m lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06) [33m 707[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 10:36:43
+[2m   Duration [22m 6.31s[2m (transform 406ms, setup 0ms, import 614ms, tests 5.53s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 7
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_judged-wakes.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:49 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/judged-wakes.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/judged-wakes.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+[90mstdout[2m | tests/world/judged-wakes.test.ts[2m > [22m[2mthe judged views and the wakes on the water at their ticks[2m > [22m[2mnames, for each view that has a state, the wakes the waters draw at its tick, with how far each lies from the flame and from the eyes
+[22m[39mJUDGED-WAKES landing.test (start at tick 600): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x -3.07, z 56.30: 1.20 m/s, strength 1.00, arms 4.80 m, 10.39 m from the flame in plan, 12.88 m from the eyes in plan
+JUDGED-WAKES boardwalk.test (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES boardwalk.look (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES crossing.test (crossing at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES crossing.walker (crossing at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES causeway.test (causeway at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES causeway.head (causeway at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES gate.test (gate at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES logrun.test (logrun at tick 135): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.test (roots at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.walker (roots at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.murals (setback.roots.cutWebs at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES flooded.test (flooded at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES flooded.under (flooded at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES sideroom.test (sideroom at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES heart.test (heart at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES escape.test (escape at tick 900): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES escape.walker (escape at tick 900): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES alligator.test (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES spider.test (roots.rears at tick 60): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES spider.walker (roots.rears at tick 60): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES hands.test (boardwalk at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES the lantern reaches 5.5 m; views with a wake: landing.test, boardwalk.test, boardwalk.look, alligator.test; views with a wake nearer the flame than its reach: boardwalk.test, boardwalk.look, alligator.test
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/judged-wakes.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1382[2mms[22m[39m
+     [33m[2m✓[22m[39m names, for each view that has a state, the wakes the waters draw at its tick, with how far each lies from the flame and from the eyes [33m 1380[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 10:36:50
+[2m   Duration [22m 7.45s[2m (transform 1.18s, setup 0ms, import 5.89s, tests 1.38s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 9
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_laid.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:58 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/laid.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/laid.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/laid.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 10:36:58
+[2m   Duration [22m 503ms[2m (transform 159ms, setup 0ms, import 302ms, tests 26ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_lamp-follow.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:36:59 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/lamp-follow.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/lamp-follow.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/lamp-follow.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 8855[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box [33m 1489[2mms[22m[39m
+     [33m[2m✓[22m[39m burns, tick by tick of a walk from every stand, by the numbers of the walker's own area or, at an opening, by those of the area the flame has reached [33m 6298[2mms[22m[39m
+     [33m[2m✓[22m[39m steps at the side room's doorway from the room's own number to the flooded room's, and nowhere else on the way through [33m 868[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 10:37:00
+[2m   Duration [22m 14.73s[2m (transform 831ms, setup 0ms, import 5.70s, tests 8.86s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 15
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_look.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:14 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/look.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/look.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/look.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 10:37:15
+[2m   Duration [22m 417ms[2m (transform 62ms, setup 0ms, import 88ms, tests 141ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_low-mist.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:16 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/low-mist.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/low-mist.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/low-mist.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:37:16
+[2m   Duration [22m 812ms[2m (transform 338ms, setup 0ms, import 614ms, tests 32ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_maps.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:17 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/maps.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/maps.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/maps.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 429[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 10:37:18
+[2m   Duration [22m 1.20s[2m (transform 357ms, setup 0ms, import 545ms, tests 429ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_open-sky.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:19 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/open-sky.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/open-sky.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/open-sky.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1609[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the dome into the clean picture of that room alone, and takes it out again [33m 584[2mms[22m[39m
+     [33m[2m✓[22m[39m lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp's sheet, in the air and on the specks alike; a light through an opening takes none [33m 669[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 10:37:20
+[2m   Duration [22m 2.30s[2m (transform 339ms, setup 0ms, import 526ms, tests 1.61s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_outside.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:22 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/outside.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/outside.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/outside.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 739[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 10:37:23
+[2m   Duration [22m 1.49s[2m (transform 385ms, setup 0ms, import 589ms, tests 739ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_over-air.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:25 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/over-air.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/over-air.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/over-air.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 10:37:25
+[2m   Duration [22m 678ms[2m (transform 325ms, setup 0ms, import 511ms, tests 5ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_pits.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:26 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/pits.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/pits.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/pits.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 150[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:37:27
+[2m   Duration [22m 506ms[2m (transform 109ms, setup 0ms, import 199ms, tests 150ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_plain-water.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:27 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/plain-water.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/plain-water.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/plain-water.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 240[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 10:37:28
+[2m   Duration [22m 5.78s[2m (transform 722ms, setup 0ms, import 5.37s, tests 240ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 7
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_pool.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:34 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/pool.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/pool.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/pool.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1934[2mms[22m[39m
+     [33m[2m✓[22m[39m stands as it stood also where the draw breaks [33m 411[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays [33m 398[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room [33m 395[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 10:37:35
+[2m   Duration [22m 2.74s[2m (transform 386ms, setup 0ms, import 612ms, tests 1.93s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_rim-cone.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:37 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/rim-cone.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/rim-cone.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/rim-cone.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:37:38
+[2m   Duration [22m 458ms[2m (transform 118ms, setup 0ms, import 208ms, tests 86ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_risen-water.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:39 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/risen-water.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/risen-water.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/risen-water.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2569[2mms[22m[39m
+     [33m[2m✓[22m[39m in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of [33m 1393[2mms[22m[39m
+     [33m[2m✓[22m[39m is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area [33m 335[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 10:37:39
+[2m   Duration [22m 8.87s[2m (transform 1.13s, setup 0ms, import 6.13s, tests 2.57s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 9
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_roofed-waters.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:37:48 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/roofed-waters.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/roofed-waters.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/roofed-waters.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 10:37:49
+[2m   Duration [22m 10.37s[2m (transform 1.14s, setup 0ms, import 10.13s, tests 50ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 12
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_room-roof.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:00 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/room-roof.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/room-roof.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/room-roof.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 118[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:38:01
+[2m   Duration [22m 542ms[2m (transform 130ms, setup 0ms, import 260ms, tests 118ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_room-tint.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:01 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/room-tint.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/room-tint.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/room-tint.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:38:02
+[2m   Duration [22m 460ms[2m (transform 137ms, setup 0ms, import 244ms, tests 53ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_runs.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:02 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/runs.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/runs.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/runs.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 10:38:03
+[2m   Duration [22m 534ms[2m (transform 144ms, setup 0ms, import 234ms, tests 130ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_shafts.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:04 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1490
+COMMAND: npm test -- tests/world/shafts.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/shafts.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/shafts.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 10:38:04
+[2m   Duration [22m 249ms[2m (transform 18ms, setup 0ms, import 28ms, tests 55ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1490
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_shore.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:05 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/shore.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/shore.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/shore.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 832[2mms[22m[39m
+     [33m[2m✓[22m[39m is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach [33m 825[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 10:38:05
+[2m   Duration [22m 1.16s[2m (transform 57ms, setup 0ms, import 111ms, tests 832ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_silt-soft.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:06 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/silt-soft.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/silt-soft.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/silt-soft.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 10:38:07
+[2m   Duration [22m 696ms[2m (transform 314ms, setup 0ms, import 502ms, tests 32ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_spread.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:08 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/spread.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/spread.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/spread.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 384[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 10:38:08
+[2m   Duration [22m 1.10s[2m (transform 350ms, setup 0ms, import 544ms, tests 384ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_surfaces.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:10 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/surfaces.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/surfaces.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/surfaces.test.ts [2m([22m[2m71 tests[22m[2m)[22m[33m 440[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m71 passed[39m[22m[90m (71)[39m
+[2m   Start at [22m 10:38:10
+[2m   Duration [22m 1.27s[2m (transform 428ms, setup 0ms, import 658ms, tests 440ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_tables.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:12 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/tables.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/tables.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/tables.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 231[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 10:38:12
+[2m   Duration [22m 959ms[2m (transform 374ms, setup 0ms, import 563ms, tests 231ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_thrown.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:13 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/thrown.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/thrown.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/thrown.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 954[2mms[22m[39m
+     [33m[2m✓[22m[39m is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown [33m 381[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 10:38:14
+[2m   Duration [22m 1.67s[2m (transform 352ms, setup 0ms, import 548ms, tests 954ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_water-drawn.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:16 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/water-drawn.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/water-drawn.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/water-drawn.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 311[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 10:38:16
+[2m   Duration [22m 5.52s[2m (transform 611ms, setup 0ms, import 5.03s, tests 311ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 6
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_wear.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:22 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/wear.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/wear.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/wear.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 10:38:23
+[2m   Duration [22m 1.08s[2m (transform 390ms, setup 0ms, import 605ms, tests 315ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1489
+===== out/work/gator/cases-headsd-head-45b0a024a/tests_world_wet-floor.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 03:38:24 MST 2026
+HEAD: 45b0a024aad9331664a4cdaa75af503f664b1962 (branch agent/look-flooded-heads-darker; 0 lines of git status)
+FREE-MB-BEFORE: 1489
+COMMAND: npm test -- tests/world/wet-floor.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/wet-floor.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/wet-floor.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:38:25
+[2m   Duration [22m 445ms[2m (transform 115ms, setup 0ms, import 203ms, tests 50ms, environment 0ms)[22m
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1489
