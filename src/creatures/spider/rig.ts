@@ -163,6 +163,8 @@ export interface SpiderNumbers {
   rearPitchDeg: number;
   rearLiftM: number;
   rearFeet: Vec3[];
+  /** Where each foot's place under the body is while the spider rears, as `homes`: the feet of the hind pairs stand spread out, each at its own angle; a raised pair's place is the stand's. */
+  rearHomes: Vec3[];
   strikeTicks: number;
   strikeOutTicks: number;
   strikeHoldTicks: number;
@@ -279,6 +281,14 @@ export function spiderNumbers(world: World): SpiderNumbers {
     return out;
   };
   const homes = around(spanM / 2, -standM);
+  // While it rears the hind pairs stand spread out: each foot at its own angle, as far from the body's middle as the config says for its pair.
+  const rearStand = numbersOf(b, SPIDER, 'rearStandRadiusM', PAIRS - RAISED_PAIRS);
+  const rearHomes = homes.map((home, leg): Vec3 => {
+    const pair = leg % PAIRS;
+    if (pair < RAISED_PAIRS) return home;
+    const k = rearStand[pair - RAISED_PAIRS] / (spanM / 2);
+    return [home[0] * k, home[1], home[2] * k];
+  });
   const curlIn = n('fallCurlIn01');
   const strikes = beatOf(world, SPIDER, SPIDER_DOES.strikes);
   const flinches = beatOf(world, SPIDER, SPIDER_DOES.flinches);
@@ -332,6 +342,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
     rearPitchDeg: n('rearPitchDegrees'),
     rearLiftM: n('rearLiftM'),
     rearFeet: pointsOf(b, SPIDER, 'rearFeetM', RAISED_PAIRS),
+    rearHomes,
     strikeTicks: ticks('strikeSeconds'),
     strikeOutTicks: ticks('strikeOutSeconds'),
     strikeHoldTicks: ticks('strikeHoldSeconds'),
@@ -570,15 +581,31 @@ export function holdTicks(action: SpiderAction, n: SpiderNumbers): number | null
  * stand for as long as a step lasts, and the next one goes, in the order of the legs' lags, so that no two go
  * together and the two sides are no mirror. None begins that would not be down again as the hold runs out, and
  * none while another foot is in the air. It is told from the tick the action began, and from no clock of its own.
+ *
+ * The place of a hold is its own (`holdHomes`): while the spider rears the hind feet stand spread out. A foot the
+ * hold keeps on the floor that stands farther from its place than a step of the gait is triggered at goes before
+ * the others, the farthest first, one step after the other from the tick the hold began: so the hind feet step out
+ * as the body rises, one at a time, and step home again in the stand-off after; no planted foot is moved.
  */
 export function plantsAgain(slot: SpiderSlot, feet: readonly Foot[], tick: number, n: SpiderNumbers): number {
   const lasts = holdTicks(slot.action, n);
   const t = tick - slot.since;
-  if (lasts === null || t < n.rearRiseTicks || t + n.stepTicks > lasts || feet.some((f) => f.began >= 0)) return -1;
-  const turn = (t - n.rearRiseTicks) / (n.stepTicks + n.stepTicks);
-  if (!Number.isInteger(turn)) return -1;
+  if (lasts === null || t + n.stepTicks > lasts || feet.some((f) => f.began >= 0)) return -1;
   const lift = carryAt(slot, tick, n).lift;
   const down = lift.map((_, leg) => leg).filter((leg) => lift[leg] <= 0).sort((a, b) => n.legLagTicks[a] - n.legLagTicks[b] || a - b);
+  // A foot that stands off its place in this hold goes first: one the pose come to keeps on the floor, the farthest first, a step after a step.
+  const kept = carryAt(slot, slot.since + n.rearRiseTicks, n).lift;
+  const places = holdHomes(slot.action, n);
+  const turnOf = bodyTurn(slot.body.yawDeg, 0, 0);
+  const off = (leg: number): number => {
+    const h = turned(turnOf, places[leg]);
+    return Math.hypot(feet[leg].p[0] - slot.body.p[0] - h[0], feet[leg].p[2] - slot.body.p[2] - h[2]);
+  };
+  const astray = down.filter((leg) => kept[leg] <= 0 && off(leg) > n.stepTriggerM).sort((a, b) => off(b) - off(a) || n.legLagTicks[a] - n.legLagTicks[b] || a - b);
+  if (astray.length > 0) return t % n.stepTicks === 0 ? astray[0] : -1;
+  if (t < n.rearRiseTicks) return -1;
+  const turn = (t - n.rearRiseTicks) / (n.stepTicks + n.stepTicks);
+  if (!Number.isInteger(turn)) return -1;
   return down.length > 0 ? down[turn % down.length] : -1;
 }
 
@@ -587,9 +614,14 @@ export function floorUnder(world: World, n: SpiderNumbers, x: number, z: number)
   return floorAt(world.ground, x, z) ?? n.floorY;
 }
 
-/** Where a foot's place under the body is, on the floor, for a body that stands at `p` with a heading. */
-export function homeOf(world: World, n: SpiderNumbers, body: { p: Vec3; yawDeg: number }, leg: number): Vec3 {
-  const h = turned(bodyTurn(body.yawDeg, 0, 0), n.homes[leg]);
+/** The places of the feet in a hold, in the body's own frame: the reared ones while the spider rears, the stand's in every other. */
+export function holdHomes(action: SpiderAction, n: SpiderNumbers): readonly Vec3[] {
+  return action === 'rear' ? n.rearHomes : n.homes;
+}
+
+/** Where a foot's place under the body is, on the floor, for a body that stands at `p` with a heading; `reared` gives the place it has while the spider rears (`rearHomes`). */
+export function homeOf(world: World, n: SpiderNumbers, body: { p: Vec3; yawDeg: number }, leg: number, reared = false): Vec3 {
+  const h = turned(bodyTurn(body.yawDeg, 0, 0), (reared ? n.rearHomes : n.homes)[leg]);
   const x = body.p[0] + h[0];
   const z = body.p[2] + h[2];
   return [x, floorUnder(world, n, x, z), z];

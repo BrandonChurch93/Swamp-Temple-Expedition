@@ -39,6 +39,7 @@ export const configPaths: readonly string[] = [
   'creatures.spider.build.rearPitchDegrees',
   'creatures.spider.build.rearLiftM',
   'creatures.spider.build.rearFeetM',
+  'creatures.spider.build.rearStandRadiusM',
   'creatures.spider.build.strikeSeconds',
   'creatures.spider.build.strikeOutSeconds',
   'creatures.spider.build.strikeHoldSeconds',

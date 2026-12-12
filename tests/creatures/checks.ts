@@ -499,8 +499,10 @@ export function stumbleFaults(world: World, ticks: readonly SpiderTick[]): { fau
 /**
  * Feet plant again in a hold (kit/03-METHOD.md, The creatures, point 2 of the list). In every held pose that lasts
  * long enough for it (the pose come to, then one step), a foot leaves the floor and is set down again. A foot that
- * lifts in a hold is one the pose has on the floor, and it is set down at its place under the body. In a hold that
- * is no gait, one goes at a time. `plants` counts the feet that lifted in a hold.
+ * lifts in a hold is one the pose has on the floor, and it is set down at its place under the body: while the
+ * spider rears, the reared place, the rig's own number as `homes` is (the lead's word on ASK 71, Dec 12, 2026); in
+ * every other hold the stand's. In a hold that is no gait, one goes at a time. `plants` counts the feet that lifted
+ * in a hold.
  */
 export function plantAgainFaults(world: World, ticks: readonly SpiderTick[]): { faults: string[]; plants: number } {
   const n = spiderNumbers(world);
@@ -520,7 +522,7 @@ export function plantAgainFaults(world: World, ticks: readonly SpiderTick[]): { 
         if (f.began !== t.tick) return;
         plants += 1;
         if (carryAt(t.spider, t.tick, n).lift[leg] > 0) faults.push(`tick ${t.tick} (${action}): leg ${leg} steps on the floor, and the pose holds its foot in the air`);
-        const off = dist(f.to, homeOf(world, n, t.spider.body, leg));
+        const off = dist(f.to, homeOf(world, n, t.spider.body, leg, action === 'rear'));
         if (off > PLACE_M) faults.push(`tick ${t.tick} (${action}): the foot of leg ${leg} is set down ${off.toFixed(3)} m from its place under the body`);
         if (!GAITS.includes(action) && t.spider.feet.some((other, at) => at !== leg && other.began >= 0)) faults.push(`tick ${t.tick} (${action}): the foot of leg ${leg} lifts while another is in the air`);
       });
