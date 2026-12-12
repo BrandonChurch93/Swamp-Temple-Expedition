@@ -65,7 +65,6 @@ def eased(pairs, at01):
 
 def leg_name(side, pair): return f"{SK['leg']}{LG['sideNames'][SIDES.index(side)]}-{pair + 1}"
 def fang_name(side): return f"{SK['fang']}{LG['sideNames'][SIDES.index(side)]}"
-def feeler_name(side): return f"{SK['feeler']}{LG['sideNames'][SIDES.index(side)]}"
 
 class Shell:
     """The faces of the one skin, gathered in the layout's frame, each face turned away from a point inside; each point with the bones that hold it."""
@@ -551,12 +550,7 @@ def build():
         sh.tag = 'palp'
         # A feeler of three parts is jointed as a short leg is (its thigh, its shin and its foot's part, with the legs' own outlines); one of two parts as before.
         reach = [Vector((side * j[0] * WIDE, j[1] * TALL, j[2] * LONG)) for j in PL['joints01']]
-        # A feeler hangs on a bone of its own where the skeleton names one (skeleton.feeler): one bone for all its parts, from its root to its
-        # first joint, on the body's bone, so that the rig can work the feeler on its root in a hold (kit/03-METHOD.md, The creatures, point 2).
-        # Its shape is as before: the same joints, rings and hairs; what changes is the bone that holds them.
-        holds = feeler_name(side) if SK.get('feeler') else BODY
-        if holds != BODY: bones.append((holds, reach[0], reach[1], BODY))
-        limb(sh, reach, [holds] * (len(reach) - 1), thick * PL['thick01'], row, (LG['upper01'], LG['shin01'], LG['foot01']) if len(reach) == 4 else (LG['upper01'], LG['lower01']), hairy=bool(PL.get('hairy')), hair=PL.get('hair'), round_all=bool(PL.get('roundJoints'))); row += 1
+        limb(sh, reach, [BODY] * (len(reach) - 1), thick * PL['thick01'], row, (LG['upper01'], LG['shin01'], LG['foot01']) if len(reach) == 4 else (LG['upper01'], LG['lower01']), hairy=bool(PL.get('hairy')), hair=PL.get('hair'), round_all=bool(PL.get('roundJoints'))); row += 1
     for side in SIDES:
         sh.tag = 'jaw'
         middle = Vector((side * JW['atWide01'] * WIDE, JW['atTall01'] * TALL, JW['atLong01'] * LONG))
@@ -715,7 +709,6 @@ def bend_pose():
     pose = {BODY: Matrix.Identity(4), ABDOMEN: about(at[ABDOMEN][0], Vector((1, 0, 0)), BEND['abdomenDeg'])}
     for side in SIDES:
         pose[fang_name(side)] = about(at[fang_name(side)][0], Vector((0, 0, 1)), side * BEND['fangDeg'])
-        if SK.get('feeler'): pose[feeler_name(side)] = about(at[feeler_name(side)][0], Vector((1, 0, 0)), BEND['feelerDeg'])
         for pair in range(PAIRS):
             upper, lower, foot = (leg_name(side, pair) + SK[part] for part in ('upper', 'lower', 'foot'))
             hip, knee, _ = at[upper]
@@ -816,6 +809,5 @@ if out:
     print(f"{UNIT}: hairs in the skin: {SKIN.t.count('hair') // 4} (each a spike of four points and three triangles)")
     print(f"{UNIT}: the coat, read back from the file: {COAT['attribute']}, one float a point on the file's {COAT['count']} points, {COAT['least']} to {COAT['most']}, over nought on {COAT['over0']}")
     print(f"{UNIT}: read back from the file: {HELD['skins']} skin on {HELD['meshes']} mesh, material {', '.join(HELD['materials'])}, {len(HELD['bones'])} joints, each named as built and hung on the bone built for it: {all(HELD['bones'][name]['on'] == parent for name, _, _, parent in BONES)}; each bone's rest place in the file lies within {off * 1000:.3f} mm of the head the script built")
-    feelers_bent = f" feelers {BEND['feelerDeg']}," if SK.get('feeler') else ''
-    print(f"{UNIT}: bent (abdomen {BEND['abdomenDeg']}, fangs {BEND['fangDeg']},{feelers_bent} hips {BEND['hipDeg']}, knees {BEND['kneeDeg']}, ankles {BEND['ankleDeg']} degrees): the skin as Blender bends it lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
+    print(f"{UNIT}: bent (abdomen {BEND['abdomenDeg']}, fangs {BEND['fangDeg']}, hips {BEND['hipDeg']}, knees {BEND['kneeDeg']}, ankles {BEND['ankleDeg']} degrees): the skin as Blender bends it lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
 if flag('render'): render(flag('render')); print(f'{UNIT}: render {flag("render")}')
