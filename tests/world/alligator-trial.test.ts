@@ -352,3 +352,23 @@ describe('the lantern\'s shine on a wake', () => {
     expect(Object.keys(dry.over.uniforms).sort()).toEqual(names);
   });
 });
+
+// The mend of Dec 12, 2026 (the helper's note n4341): the eye's shine lowered to dull, the wake's shine left out,
+// the wet line kept. This case alone reads the look file as it stands.
+describe('the look file as it stands after the mend', () => {
+  const held = readLook(read(config.look.file), config.look.lightGroups, areaIds);
+  it('leaves the lantern\'s shine on a wake out: both waters are drawn by the lines of before the keys stood', () => {
+    expect(wakeLampOn(held.water)).toBe(false);
+    expect(swampWaterLines(held.water)).toBe(swampWaterLines(bare.water));
+    expect(Object.keys(new RoomWater(held, sides, 2).over.uniforms).sort()).toEqual(Object.keys(new RoomWater(bare, sides, 2).over.uniforms).sort());
+  });
+  it('keeps the eye\'s shine, dull (kit/04-LOOK.md, point 10: dull eyeshine only where the lantern catches it), and keeps the wet line', () => {
+    const eye = lampBackOf(held, EYE);
+    expect(eye).not.toBeNull();
+    // No more than the light that falls on it: the eye gives light back, it never gathers it.
+    expect(eye!.back).toBeGreaterThan(0);
+    expect(eye!.back).toBeLessThanOrEqual(1);
+    const line = wetLineOf(held, HIDE);
+    expect(line).not.toBeNull();
+  });
+});
