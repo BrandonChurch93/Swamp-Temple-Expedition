@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 /home/user/workspace/escape-record
+
+ ✓ |others| tests/world/look.test.ts (8 tests) 133ms
+ ✓ |others| tests/world/risen-water.test.ts (11 tests) 2192ms
+     ✓ in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of  1262ms
+     ✓ is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area  316ms
+     ✓ at the judged state of the escape are two in the hall, one at the foot of each torrent, and none in any other room  330ms
+
+ Test Files  2 passed (2)
+      Tests  19 passed (19)
+   Start at  06:12:25
+   Duration  4.11s (transform 1.09s, setup 0ms, import 1.86s, tests 2.33s, environment 0ms)
+

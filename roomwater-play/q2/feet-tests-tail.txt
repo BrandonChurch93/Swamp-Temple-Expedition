@@ -1,0 +1,8 @@
+ ✓ |others| tests/world/heart-way.test.ts (4 tests) 9ms
+ ✓ |others| tests/world/over-air.test.ts (2 tests) 4ms
+
+ Test Files  74 passed (74)
+      Tests  677 passed (677)
+   Start at  06:12:41
+   Duration  204.61s (transform 4.71s, setup 0ms, import 55.77s, tests 543.37s, environment 8ms)
+
