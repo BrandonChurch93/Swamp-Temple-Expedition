@@ -1,0 +1,33 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-words)
+HEAD: 163e23c7536fa89b3bbacd55a6d39d8aed748f51
+TREE: de9f2200cfbb3a3620be351d2f259e37cb2f7299
+FREE MB AT START: 853
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 7:49:24 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/sound/words.test.mjs tests/sound/promises.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/sound/words.test.mjs tests/sound/promises.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/sound/words.test.mjs (49 tests) 3252ms
+     ✓ an unknown flag: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line  525ms
+     ✓ an unknown plain word: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line  670ms
+     ✓ the control: behind the same trap and watch, a line the tool knows reads the ledger and prints its plan  332ms
+ ✓  others  tests/sound/promises.test.mjs (8 tests) 5625ms
+     ✓ originals untouched: the weighing, the place line with --write and the pack line with --write leave every take as bought where it lay, with the bytes it had  2627ms
+     ✓ edits on copies only: the fold and the encoding are in the pack alone; each copy in ship is still the take as bought, and the mended copy is as it was  876ms
+     ✓ and with the head let by, the list still holds each take: other bytes for a take it names stop the run, and a take it does not name, in the ledger or not, goes nowhere  1771ms
+
+ Test Files  2 passed (2)
+      Tests  57 passed (57)
+   Start at  02:49:24
+   Duration  6.05s (transform 311ms, setup 0ms, import 474ms, tests 8.88s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 7
+RC: 0

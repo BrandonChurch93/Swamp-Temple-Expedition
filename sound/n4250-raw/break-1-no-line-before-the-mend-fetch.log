@@ -1,0 +1,59 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/sound/words.test.mjs tests/sound/promises.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/words.test.mjs [2m([22m[2m49 tests[22m[2m)[22m[33m 3263[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown flag: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line [33m 535[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown plain word: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line [33m 604[2mms[22m[39m
+     [33m[2m✓[22m[39m the control: behind the same trap and watch, a line the tool knows reads the ledger and prints its plan [33m 324[2mms[22m[39m
+ [31m❯[39m [30m[43m others [49m[39m tests/sound/promises.test.mjs [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 6030[2mms[22m[39m
+     [33m[2m✓[22m[39m originals untouched: the weighing, the place line with --write and the pack line with --write leave every take as bought where it lay, with the bytes it had [33m 2675[2mms[22m[39m
+     [33m[2m✓[22m[39m edits on copies only: the fold and the encoding are in the pack alone; each copy in ship is still the take as bought, and the mended copy is as it was [33m 888[2mms[22m[39m
+     [33m[2m✓[22m[39m a take that came into the private tree after the list was made, as a fetch and a merge bring one, is not placed, not weighed and not packed: the tree is not at the head the list names [33m 317[2mms[22m[39m
+     [33m[2m✓[22m[39m and with the head let by, the list still holds each take: other bytes for a take it names stop the run, and a take it does not name, in the ledger or not, goes nowhere [33m 1951[2mms[22m[39m
+     [32m✓[39m fetched: what reaches out in the sound code stands in three files that neither line of the placing loads, counted here; no other file fetches, clones, pulls or names an address[32m 16[2mms[22m[39m
+[31m     [31m×[31m no line of the sound code fetches without the line said on the line before it: three of the private sound repo in sound.mjs, one of this repo in lib/code.mjs[39m[32m 41[2mms[22m[39m
+     [32m✓[39m the line, word for word: what the fetch brings is not bound to the allow list; that promise is not held; what is fetched is never placed or packed unless the list names it[32m 2[2mms[22m[39m
+     [32m✓[39m the question whether the sound code is the branch's says the line each time it is asked, and before git is asked for the fetch[32m 132[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/sound/promises.test.mjs[2m > [22mfetched is not held to the allow list, and the tool says so wherever it fetches[2m > [22mno line of the sound code fetches without the line said on the line before it: three of the private sound repo in sound.mjs, one of this repo in lib/code.mjs
+[31m[1mAssertionError[22m: expected [ { file: 'sound.mjs', …(1) }, …(3) ] to deeply equal [ { file: 'sound.mjs', …(1) }, …(3) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -6,11 +6,11 @@[39m
+[2m    {[22m
+[2m      "before": "sayFetch('the private sound repo');",[22m
+[2m      "file": "sound.mjs",[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "before": "sayFetch('the private sound repo');",[39m
+[31m+     "before": "if (!c.ok) return { ok: false, why: `the commit in the private sound repo failed: ${c.err.split('\\n').pop()}` };",[39m
+[2m      "file": "sound.mjs",[22m
+[2m    },[22m
+[2m    {[22m
+[2m      "before": "sayFetch('this repo');",[22m
+[2m      "file": "lib/code.mjs",[22m
+
+[36m [2m❯[22m tests/sound/promises.test.mjs:[2m276:19[22m[39m
+    [90m274|[39m       })[33m;[39m
+    [90m275|[39m     }
+    [90m276|[39m     [34mexpect[39m(sites)[33m.[39m[34mtoEqual[39m([
+    [90m   |[39m                   [31m^[39m
+    [90m277|[39m       { file: 'sound.mjs', before: "sayFetch('the private sound repo')…
+    [90m278|[39m       { file: 'sound.mjs', before: "sayFetch('the private sound repo')…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m56 passed[39m[22m[90m (57)[39m
+[2m   Start at [22m 02:44:03
+[2m   Duration [22m 6.49s[2m (transform 367ms, setup 0ms, import 559ms, tests 9.29s, environment 0ms)[22m
+

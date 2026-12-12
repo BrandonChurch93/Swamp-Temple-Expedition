@@ -1,0 +1,30 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-words)
+HEAD: 163e23c7536fa89b3bbacd55a6d39d8aed748f51
+TREE: de9f2200cfbb3a3620be351d2f259e37cb2f7299
+FREE MB AT START: 853
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 7:49:21 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn sh -c L=/dev/shm/s1-scratch/n4250/hand.jsonl; for w in "--fix model-test/C14.1.eleven_text_to_sound_v3 --do trim" "--place" "--pack --placeholders --weigh"; do rm -f $L; echo "== node --require ./tests/sound/no-network-trap.cjs pipeline/sound/sound.mjs $w"; NO_NETWORK_LOG=$L node --require ./tests/sound/no-network-trap.cjs pipeline/sound/sound.mjs $w | cut -c1-300 | grep -a -E "FETCHING|STOPPED|no call" ; echo "== the trap wrote down:"; grep -a -c . $L; grep -a fetch $L; done; echo "== git status: $(git status --porcelain | wc -l) lines"
+---- output
+== node --require ./tests/sound/no-network-trap.cjs pipeline/sound/sound.mjs --fix model-test/C14.1.eleven_text_to_sound_v3 --do trim
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+no call was made; nothing was charged
+STOPPED: the code under pipeline/sound/ on this machine cannot be set against origin/main, the fetch of this repo failed: a paid call is made, and a kept file is mended, only from code that is on it and has a test (addendum 005, rule 26)
+== the trap wrote down:
+2
+{"kind":"spawn","by":"spawnSync","command":"git","args":["fetch","origin"],"started":false}
+== node --require ./tests/sound/no-network-trap.cjs pipeline/sound/sound.mjs --place
+npm run sound -- --place: no call is made, no credit is spent and no address is opened. It copies: it moves nothing and writes over nothing.
+STOPPED: the private sound repo is not at its path (/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt/audio/private)
+== the trap wrote down:
+1
+== node --require ./tests/sound/no-network-trap.cjs pipeline/sound/sound.mjs --pack --placeholders --weigh
+npm run sound -- --pack: no call is made and no credit is spent.
+STOPPED: the private sound repo is not at its path (/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt/audio/private)
+== the trap wrote down:
+1
+== git status: 0 lines
+---- end of output
+WALL SECONDS: 2
+RC: 0

@@ -1,0 +1,7 @@
+1-the-tool-by-hand RC 0 seconds 2 free 853
+2-the-two-files RC 0 seconds 7 free 853
+3-sound-tests RC 0 seconds 53 free 850
+4-tsc RC 0 seconds 3 free 850
+FREE LEAST: 850
+FREE AT END: 850
+DONE

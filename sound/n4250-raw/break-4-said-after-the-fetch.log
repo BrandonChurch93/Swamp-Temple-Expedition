@@ -1,0 +1,141 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/sound/words.test.mjs tests/sound/promises.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [31m❯[39m [30m[43m others [49m[39m tests/sound/words.test.mjs [2m([22m[2m49 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 3137[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown flag: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line [33m 534[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown plain word: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line [33m 578[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --plcae: it exits with a code that is not 0, says the word, and makes no plan line[32m 109[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --place --wirte: it exits with a code that is not 0, says the word, and makes no plan line[32m 106[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --pack --placeholder: it exits with a code that is not 0, says the word, and makes no plan line[32m 104[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --pack --placeholders --wiegh: it exits with a code that is not 0, says the word, and makes no plan line[32m 166[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --dryrun all: it exits with a code that is not 0, says the word, and makes no plan line[32m 143[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --dry-run alll: it exits with a code that is not 0, says the word, and makes no plan line[32m 130[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --dry-run=modle: it exits with a code that is not 0, says the word, and makes no plan line[32m 104[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --buy prise: it exits with a code that is not 0, says the word, and makes no plan line[32m 130[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --fix T01.1 --do up,dwon: it exits with a code that is not 0, says the word, and makes no plan line[32m 126[2mms[22m[39m
+     [32m✓[39m a known word misspelt, --check a.wav --type lop: it exits with a code that is not 0, says the word, and makes no plan line[32m 125[2mms[22m[39m
+     [32m✓[39m the control: behind the same trap and watch, a line the tool knows reads the ledger and prints its plan[32m 294[2mms[22m[39m
+     [32m✓[39m npm run sound -- (no word): every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --dry-run: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --dry-run price: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --dry-run model: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --dry-run bracket: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --dry-run list: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --dry-run all: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --dry-run=all: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --prompts: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --format: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --account: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --check out/work/sound/a.wav --type shot: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --check out/work/sound/a.wav --type loop --seconds 12 --clip: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --buy price: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --buy model: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --buy bracket: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --buy list: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --fix T01.1 --do up: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --fix T01.1 --do down,trim --from 0.5 --to 2 --try: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --fix T01.1 --do join --crossfade 0.25 --with T02.1: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --fix T01.1 --do up, down: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --cause T01.1 --words one line of the cause, with words such as all and help in it --try: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --pack: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --pack --write: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --place: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --place --write: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --pack --placeholders: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --pack --placeholders --write: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m npm run sound -- --pack --placeholders --weigh: every word of it is known, and the tool goes on as before[32m 0[2mms[22m[39m
+     [32m✓[39m names every stranger of a line once, in the order the line is read: plain words, then flags and their words[32m 1[2mms[22m[39m
+     [32m✓[39m are the flags the code reads and no other, and the words of a list are the words the code takes[32m 3[2mms[22m[39m
+     [32m✓[39m are asked first: main stops on a stranger before it reads the config, and hands the two lines of the placing on as it did[32m 1[2mms[22m[39m
+[31m     [31m×[31m a mend that is no trial says, where it fetches this repo, that what the fetch brings is not bound to the allow list: that promise is not held[39m[32m 120[2mms[22m[39m
+     [32m✓[39m a line that fetches nothing does not say it: --place[32m 116[2mms[22m[39m
+     [32m✓[39m a line that fetches nothing does not say it: --pack --placeholders --weigh[32m 116[2mms[22m[39m
+     [32m✓[39m a line that fetches nothing does not say it: --dry-run price[32m 125[2mms[22m[39m
+ [31m❯[39m [30m[43m others [49m[39m tests/sound/promises.test.mjs [2m([22m[2m8 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 5538[2mms[22m[39m
+     [33m[2m✓[22m[39m originals untouched: the weighing, the place line with --write and the pack line with --write leave every take as bought where it lay, with the bytes it had [33m 2417[2mms[22m[39m
+     [33m[2m✓[22m[39m edits on copies only: the fold and the encoding are in the pack alone; each copy in ship is still the take as bought, and the mended copy is as it was [33m 805[2mms[22m[39m
+     [32m✓[39m a take that came into the private tree after the list was made, as a fetch and a merge bring one, is not placed, not weighed and not packed: the tree is not at the head the list names[32m 267[2mms[22m[39m
+     [33m[2m✓[22m[39m and with the head let by, the list still holds each take: other bytes for a take it names stop the run, and a take it does not name, in the ledger or not, goes nowhere [33m 1901[2mms[22m[39m
+     [32m✓[39m fetched: what reaches out in the sound code stands in three files that neither line of the placing loads, counted here; no other file fetches, clones, pulls or names an address[32m 4[2mms[22m[39m
+[31m     [31m×[31m no line of the sound code fetches without the line said on the line before it: three of the private sound repo in sound.mjs, one of this repo in lib/code.mjs[39m[32m 13[2mms[22m[39m
+     [32m✓[39m the line, word for word: what the fetch brings is not bound to the allow list; that promise is not held; what is fetched is never placed or packed unless the list names it[32m 1[2mms[22m[39m
+[31m     [31m×[31m the question whether the sound code is the branch's says the line each time it is asked, and before git is asked for the fetch[39m[32m 124[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/sound/promises.test.mjs[2m > [22mfetched is not held to the allow list, and the tool says so wherever it fetches[2m > [22mno line of the sound code fetches without the line said on the line before it: three of the private sound repo in sound.mjs, one of this repo in lib/code.mjs
+[31m[1mAssertionError[22m: expected [ { file: 'sound.mjs', …(1) }, …(3) ] to deeply equal [ { file: 'sound.mjs', …(1) }, …(3) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -10,9 +10,9 @@[39m
+[2m    {[22m
+[2m      "before": "sayFetch('the private sound repo');",[22m
+[2m      "file": "sound.mjs",[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "before": "sayFetch('this repo');",[39m
+[31m+     "before": "if (typeof branch !== 'string' || branch.trim() === '') return no('cannot be set against a branch, repo.branch names none');",[39m
+[2m      "file": "lib/code.mjs",[22m
+[2m    },[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/sound/promises.test.mjs:[2m276:19[22m[39m
+    [90m274|[39m       })[33m;[39m
+    [90m275|[39m     }
+    [90m276|[39m     [34mexpect[39m(sites)[33m.[39m[34mtoEqual[39m([
+    [90m   |[39m                   [31m^[39m
+    [90m277|[39m       { file: 'sound.mjs', before: "sayFetch('the private sound repo')…
+    [90m278|[39m       { file: 'sound.mjs', before: "sayFetch('the private sound repo')…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/sound/promises.test.mjs[2m > [22mfetched is not held to the allow list, and the tool says so wherever it fetches[2m > [22mthe question whether the sound code is the branch's says the line each time it is asked, and before git is asked for the fetch
+[31m[1mAssertionError[22m: expected [] to deeply equal [ …(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it",[39m
+[32m-   "FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m tests/sound/promises.test.mjs:[2m309:18[22m[39m
+    [90m307|[39m       spy[33m.[39m[34mmockRestore[39m()[33m;[39m
+    [90m308|[39m     }
+    [90m309|[39m     expect(said).toEqual([fetchLine('this repo'), fetchLine('this repo…
+    [90m   |[39m                  [31m^[39m
+    [90m310|[39m     [34mexpect[39m(first[33m.[39mok)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m311|[39m     [34mexpect[39m(first[33m.[39mwhy)[33m.[39m[34mtoContain[39m([32m'the fetch of this repo failed'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/sound/words.test.mjs[2m > [22mnpm run sound, where it fetches[2m > [22ma mend that is no trial says, where it fetches this repo, that what the fetch brings is not bound to the allow list: that promise is not held
+[31m[1mAssertionError[22m: expected 'no call was made; nothing was charged' to be 'FETCHING from this repo: what this fe…' // Object.is equality[39m
+
+Expected: [32m"FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it"[39m
+Received: [31m"no call was made; nothing was charged"[39m
+
+[36m [2m❯[22m tests/sound/words.test.mjs:[2m247:22[22m[39m
+    [90m245|[39m     [35mconst[39m lines [33m=[39m run[33m.[39mstdout[33m.[39m[34mtrimEnd[39m()[33m.[39m[34msplit[39m([32m'\n'[39m)[33m;[39m
+    [90m246|[39m     [90m// The first line said, once, in these words.[39m
+    [90m247|[39m     [34mexpect[39m(lines[[34m0[39m])[33m.[39m[34mtoBe[39m([34mfetchLine[39m([32m'this repo'[39m))[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m248|[39m     expect(lines[0]).toBe(`FETCHING from this repo: ${FETCH_NOT_HELD}`…
+    [90m249|[39m     expect(lines[0]).toContain('is not bound to the allow list: that p…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m54 passed[39m[22m[90m (57)[39m
+[2m   Start at [22m 02:44:23
+[2m   Duration [22m 6.00s[2m (transform 261ms, setup 0ms, import 446ms, tests 8.67s, environment 0ms)[22m
+

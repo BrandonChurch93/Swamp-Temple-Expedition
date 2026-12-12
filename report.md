@@ -1,5 +1,12 @@
 # tools_builder: report
 
+Time: 7:51 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4243, n4250.
+BATCH 138, MY PART, ONE HEAD (n4250): agent/tools-sound-words 163e23c7536fa89b3bbacd55a6d39d8aed748f51, which
+holds engine's 92502091d (with main 592a510f8) merged in. The tool says before each of its four fetches that what
+the fetch brings is not bound to the allow list: that promise is not held. Seven new cases, additions only.
+No network: the two files 57 of 57; the sound files of the quick list with the two, 21 files, 386 of 386; tsc 0.
+Paper: sound/n4250-the-line-where-it-fetches.md; raws: sound/n4250-raw/.
+
 Time: 7:12 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4225.
 BATCH 138, MY PART (n4225): branch agent/tools-sound-words, head f1a2bcb1fb6f8242bf3f2bb64f7a77d92569e099, on
 engine's 966f09e80. The tool stops on a word it does not know (exit 2, two lines, nothing read); two new test
