@@ -27,6 +27,7 @@ import { listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
+import { StartHold } from './loading.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -82,6 +83,12 @@ export interface StartOptions {
   happened?(events: readonly unknown[]): void;
   /** The set-back's flash: how strongly the page covers the whole picture, from 0 (not at all) to 1. Where the page gives none, nothing flashes. */
   flash?(strength: number): void;
+  /**
+   * Whether the page still covers the scene (../main.ts: the loading line stands, and the cover with it). While it
+   * answers true the visitor's walk holds its start (./loading.ts, StartHold): no tick runs and the device hears no
+   * mouse. Where the page gives none, the walk begins with the display's first frame, as it did.
+   */
+  covered?(): boolean;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
@@ -1367,6 +1374,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // as in new buffers, and the ticks go on from where they stood (`info().shown.lost` counts the times).
   let pictureLost = false;
   let backsSeen = renderer!.givenBacks;
+  const startHold = new StartHold(o.covered);
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
     if (session) return;
@@ -1391,6 +1399,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       o.tell?.(null);
     }
     shownTimer.passed(elapsed);
+    // The walk holds its start while the page covers the scene (the loading line stands; ./loading.ts, StartHold):
+    // nothing happens to a walker who sees nothing. No tick runs and the device hears no mouse, as under a pause
+    // (./pause.ts); the frames are drawn as before, at the tick the walk stands at, so that the line can go by a
+    // frame drawn through. Let go, the device hears again unless a pause holds the clock meanwhile.
+    const waits = startHold.frame();
+    if (waits && desktop) desktop.held = startHold.held || !clock.followsRealTime;
+    // The page's own frame follows in its one line, as it stood. While the walk waits the time handed to it is
+    // nought: the clock then runs no tick and carries nothing over (../core/clock.ts, follow).
+    if (waits) elapsed = 0;
     const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
       try {

@@ -192,9 +192,9 @@
     "mural-paint",
     "wet-wall-block-stone"
    ],
-   "triangles": 78565,
-   "bytes": 3666676,
-   "sha256": "7890204914d2bc6df66194aaee324b8a0e0b99478f90a550fba19de992351a75"
+   "triangles": 78627,
+   "bytes": 3678952,
+   "sha256": "1e88640d8480c61e26c94e687d33c3b93190ca6b4dafabf6ea50530fb018c6bb"
   },
   {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 565751,
+ "triangles": 565813,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -1014,7 +1014,7 @@
    "stones": 3,
    "paint": {
     "surface": "mural-paint",
-    "triangles": 4431,
+    "triangles": 4493,
     "order": [
      "Ring under the surface",
      "Ring, right wall far head (half in the water)",
