@@ -39,6 +39,15 @@
 //                   so that no test rests on the disk of the machine it runs on. The rule and its number stay; a preview
 //                   never takes it, nor a run of frames at a tier other than tools.seq.tier, and the record says where
 //                   the figure came from.
+//   --disk-floor-mb <MB> --unit <unit>   THE LOWER FLOOR OF ONE RUN, a departure from the disk rule (the lead, Dec 11, 2026,
+//                   8:22 PM MT; tools/lib/seq-core.mjs, LOWER_FLOOR, holds his words). For a clip of one unit at the tier of
+//                   a working clip (tools.judged.clipTiers.working), no longer than quality.clipSeconds, this one run is
+//                   held to <MB> of free disk in the place of work.freeDiskGb, which stays as it is. Never under 930 MB.
+//                   The free disk is the machine's own, read at the start and again before every frame: under 500 MB the
+//                   run stops and says so. It removes nothing: a folder that holds anything is refused, never cleared, and
+//                   the frames are kept. The record names the departure (diskDeparture). One such run at a time.
+//                   Example: npm run seq -- --tier preview --scene world --take <file> --from 300 --seconds 8 \
+//                            --unit alligator --name alligator-clip-r2 --disk-floor-mb 930
 //
 // The site is drawn only where dist/ was built from the tree's head: where the page names another commit than git
 // does, nothing is drawn and the two commits are named (tools/lib/site-head.mjs).
@@ -47,6 +56,7 @@
 // A frame is written as the drawing buffer gave it. Nothing is drawn on or across a frame: no label, no mark.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
@@ -59,6 +69,7 @@ import { previewName } from './lib/cut-core.mjs';
 import { readToolState, sha256OfFile } from './lib/record.mjs';
 import { ofHead } from './lib/site-head.mjs';
 import { blockoutPlan, diskFigure, encodeArgs, frameName, holdsWalkTake, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, takeGiven, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
+import { LOWER_FLOOR, floorBusy, floorDeparture, floorFolderFault, floorWatch, lowerFloor } from './lib/seq-core.mjs';
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
@@ -150,8 +161,21 @@ async function main() {
 
   // The disk rule (work.freeDiskGb), asked once the flags and the take are read and nothing of them is refused, and
   // before a folder is cleared, a page opened or a frame drawn. The figure is the machine's own unless a test hands one in.
+  // The lower floor of one run (--disk-floor-mb), asked first: where it is given, every refusal of it comes before the
+  // disk rule, a folder or a page. The free disk it is held to is the machine's own, in MB of 1,048,576 bytes, rounded
+  // down; no flag hands it a figure.
+  const freeMbNow = () => Math.floor((freeDiskGb() * 1e9) / 1048576);
+  const floor = lowerFloor({
+    flag: flags[LOWER_FLOOR.flag], handed: flags['free-disk-gb'], tier, clipTier: config.tools?.judged?.clipTiers?.working, recordTier: config.tools?.judged?.clipTiers?.record,
+    blockout: Boolean(flags.blockout), motion, unit: flags.unit, units: Object.keys(config.units ?? {}),
+    frames: runs.reduce((sum, run) => sum + run.count, 0), fps: settings.fps, clipSeconds: config.quality?.clipSeconds, freeMb: freeMbNow,
+  });
   const disk = diskFigure({ flag: flags['free-disk-gb'], need: config.work.freeDiskGb, preview: Boolean(flags.blockout || motion) && !check && !trial, tier, testTier: settings.tier });
   if (disk.handed) console.log(`seq: NOTE: the disk rule was given ${disk.free} GB by --free-disk-gb, in the place of the machine's own figure; it needs ${disk.need} GB (work.freeDiskGb).`);
+  else if (floor) {
+    disk.free = +freeDiskGb().toFixed(1);
+    console.log(`seq: DEPARTURE: this one run is held to ${floor.figureMb} MB of free disk (${floor.flag}) in the place of ${disk.need} GB (work.freeDiskGb, which is not edited): a clip of one unit, ${floor.unit}, ${floor.frames} frames at the ${tier} tier. The machine's own free disk is ${floor.freeMbAtStart} MB. Under ${floor.stopMb} MB the run stops. Nothing is removed. (${LOWER_FLOOR.by}.)`);
+  }
   else { checkFreeDisk(config); disk.free = +freeDiskGb().toFixed(1); }
 
   const name = check ? 'blockout-check' : trial ? own ?? (motion ? 'motion-trial' : 'blockout-trial') : motion ? 'motion' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
@@ -159,13 +183,32 @@ async function main() {
   const framesDir = `${outDir}/frames`;
   const inWorld = Boolean(walkFile) || flags.scene === WORLD.scene;
   const query = inWorld ? WORLD : {};
+  // Under the lower floor nothing is removed and one clip is drawn at a time: a folder that holds anything is refused,
+  // and so is a run while another such run is alive. Both before the page is opened.
+  let watch = null;
+  if (floor) {
+    const held = existsSync(outDir) ? readdirSync(outDir, { recursive: true }).map(String).filter((entry) => entry !== 'frames') : [];
+    const fault = floorFolderFault({ folder: relative(rootPath(), outDir), entries: held });
+    if (fault) throw new Error(fault);
+    const noteFile = rootPath(settings.folder, 'lower-floor-run.json');
+    let note = null;
+    try { note = JSON.parse(readFileSync(noteFile, 'utf8')); } catch { note = null; }
+    const busy = floorBusy({ note, self: process.pid, alive: (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } } });
+    if (busy) throw new Error(busy);
+    const started = new Date().toISOString();
+    const sayNote = (ended) => writeOut(noteFile, `${JSON.stringify({ pid: process.pid, unit: floor.unit, folder: relative(rootPath(), outDir), started, ended }, null, 1)}\n`);
+    sayNote(null);
+    process.on('exit', () => sayNote(new Date().toISOString()));
+    watch = floorWatch({ floor, freeMb: freeMbNow });
+  }
   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
   // What each frame's record tells of the stand-in parts of its own draw (the page's object standInsOfDraw): kept
   // for the record at the frames where its sum changes, never for every frame (tools/lib/record-list.mjs).
   const standInsSeen = framesOfStandIns();
   try {
-    rmSync(framesDir, { recursive: true, force: true });
+    // A run under the lower floor clears nothing: its folder was held to hold nothing, above.
+    if (!floor) rmSync(framesDir, { recursive: true, force: true });
     mkdirSync(framesDir, { recursive: true });
     if (inWorld) {
       // The take of a walk is played only where the page draws the world. What the page says of itself is read first.
@@ -190,6 +233,8 @@ async function main() {
     let place = 0;
     for (const run of runs) {
       for (let index = run.from; index < run.from + run.count; index += 1) {
+        // Under the lower floor the machine's own free disk is read again before every frame: under the stop line the run stops.
+        if (watch && watch.before(place, index)) break;
         const drawn = await drawFrame(session, index);
         // The hands are read again at this frame's tick, before the frame is written.
         await mayKeep(session, loaded, index, { given });
@@ -207,11 +252,17 @@ async function main() {
         standInsSeen.see(index, drawn.record);
         drawSeconds += drawn.seconds; place += 1;
       }
+      if (watch && watch.said().stopped) break;
     }
     record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
   } catch (error) {
     // A take that was refused, by the page or at the door, leaves no folder of frames behind it, not even an empty one.
     // A take that brings a hand to the head at a later frame leaves none of the frames written before it.
+    // Under the lower floor this run removes nothing, whatever stopped it: the frames written before are kept and named.
+    if (floor) {
+      if (frames.length > 0) error.message = `${error.message}. Under ${floor.flag} nothing is removed: the ${frames.length} frames written before it are kept in ${relative(rootPath(), framesDir)}; they are no clip`;
+      throw error;
+    }
     if (frames.length === 0 || error instanceof HandsAtHead) rmSync(framesDir, { recursive: true, force: true });
     throw error;
   } finally { await session.close(); }
@@ -221,6 +272,8 @@ async function main() {
     standInTake: !flags.take && !walkFile, worldAsked: inWorld ? { address: query } : null, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
     disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
+    // The departure, named in the record of the run it was taken for: the flag, its figure, the free MB read.
+    ...(floor ? { diskDeparture: floorDeparture({ floor, watch, settingGb: disk.need, framesDrawn: frames.length, folder: relative(rootPath(), framesDir) }) } : {}),
     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
     // The frames at which the stand-in parts of the draw change, each with the page's object; null where no frame told one.
@@ -258,6 +311,10 @@ async function main() {
     if (!motion) console.log(`seq: ${trial ? 'the trial' : 'the preview of the blockout walk'}: ${plan.runs.length} areas, ${plan.askedSeconds} s each${plan.short.length ? ` but ${plan.short.map((s) => `${s.unit} (${s.seconds} s)`).join(', ')}` : ''}, ${plan.seconds} s in all${plan.standIn ? ', from the stand-in take: no walk and no area is in it yet' : ''}.`);
     console.log(`seq: MEASURED with ffprobe: ${measured.frames} frames, ${measured.seconds} s, ${measured.width}x${measured.height} at ${measured.frameRate}; ${out.preview.bytes} bytes -> ${out.preview.file}`);
     if (!ok) console.log(`FAIL  the file does not hold the ${frames.length} frames drawn at ${settings.width}x${settings.height}`);
+  }
+  if (watch && watch.said().stopped) {
+    ok = false;
+    console.log(`seq: STOPPED: ${watch.said().stopped.words} in ${relative(rootPath(), framesDir)}/. Nothing was removed. This is no whole clip.`);
   }
   writeOut(`${outDir}/record.json`, `${JSON.stringify(out, null, 1)}\n`);
   console.log(`seq: record -> ${relative(rootPath(), outDir)}/record.json`);
