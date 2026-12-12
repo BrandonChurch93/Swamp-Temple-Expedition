@@ -1,0 +1,10 @@
+RULE 10 for n4590, written before the fetch and the new worktree. Dec 12, 2026, 10:28 AM MT.
+- fetch of main 8b1ba72c31efe30036ff50287d7ea91304e948f3 (tree 11ca51419b9a84ea2dca53c1afe7de17cb88949f, 22 commits over 1b9ffa497): 24 blobs not held,
+  21,344,960 bytes (20 MB); at three times 61 MB at most (MEASURED through the host's tree listing).
+- a worktree of its own for the branch agent/sound-live-page-mend at /home/user/workspace/ste-live-page-mend: the whole tree written, 1570 MB of files
+  (MEASURED: the sum of the listing). So the clone stays detached at 1b9ffa497 and the built site out/work/test-creatures-live of the reads stays as it is:
+  nothing moved, nothing removed (n4588), where a run in the clone would let the file's own build empty that folder. node_modules there: a link to the clone's.
+- ONE run of the file there: its own build, up to 510 MB, ending at 345 MB (kept where the file ends red, taken away by the tests' reporter where green);
+  the packed models' store is the clone's (238 MB, stands); the browser's scratch 50 MB at most.
+- in all: 2191 MB at most.
+Free before: work disk 8681 MB, memory disk 3979 MB. Floors 500 and 2,000.

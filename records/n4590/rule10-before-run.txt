@@ -1,0 +1,5 @@
+RULE 10 before the ONE run of tests/creatures/live-page.test.mjs alone on a787f0b03fa35f968f11201ccb5579efde10d9e6, written 10:34:13 AM MT Dec 12, 2026.
+- it writes: the file's own build into /home/user/workspace/ste-live-page-mend/out/work/test-creatures-live/dist, up to 510 MB while it builds, 345 MB standing
+  (MEASURED at n4536/n4554 for the same sources); the browser's scratch 50 MB at most; the log, under 1 MB. In all 560 MB at most.
+- free before: work disk 7088 MB, memory disk 3979 MB. Floors 500 and 2,000: it would leave over 6,400 and 3,900.
+- load before: 0.12 0.12 0.13

@@ -1,0 +1,6 @@
+the run: npm test -- tests/creatures/live-page.test.mjs, in /home/user/workspace/ste-live-page-mend at a787f0b03fa35f968f11201ccb5579efde10d9e6, branch agent/sound-live-page-mend, tree clean: YES
+start 10:34:17 AM MT, free 7088 3979 MB (work, memory), load 0.11 0.12 0.13
+end 10:56:47 AM MT, free 6734 3979 MB, load 4.20 4.24 3.35
+RC 1
+seconds 1349
+least free while it ran: work 6583 MB, memory 3979 MB
