@@ -1,0 +1,17 @@
+WHO scenes_near_builder
+HEAD 3fbff962b20598a611287067a78201c5e965eeed
+COMMAND npm run compare -- --key S01 --still out/work/near/mends/strand-180-landing.test.png
+compare: still (2720x1530 shown at 748x421) beside S01 (2720x1530 shown at 748x421)
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S01.png
+RC 0
+COMMAND python3 out/work/near/mends/phone.py ...
+out/work/near/mends/strand-180-landing.test-beside-S01-phone-844.png 844 283
+out/work/near/mends/strand-180-landing.test-phone-844.png 844 475
+RC 0
+COMMAND python3 out/work/near/mends/crop_pair.py out/work/near/mends/hang-177-after-landing.test.png out/work/near/mends/strand-180-landing.test.png 0 0 1700 620 out/work/near/mends/strand-180-landing-177-and-take-180-top-cut.png (left: take 177 drawn on the hang branch 5ea65d3ca's tree before the wisps; right: this take on 3fbff962b)
+/home/user/workspace/ste-pairs/out/work/near/mends/crop_pair.py:9: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diff = sum(1 for p, q in zip(ca.getdata(), cb.getdata()) if p != q)
+wrote out/work/near/mends/strand-180-landing-177-and-take-180-top-cut.png (3472, 668) pixels of the cut that differ 472878 of 1054000
+RC 0
+out/work/near/mends/strand-180-landing-177-and-take-180-top-cut-phone-844.png 844 162
+RC 0

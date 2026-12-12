@@ -1,0 +1,1 @@
+RULE 10, Sat Dec 12 07:09:13 MST 2026: before src/walk/person-coarse.test.ts alone on 3fbff962b: work disk free 1083 MB, memory disk free 3139 MB (nothing written there). RECKONED to write under 60 MB (the last run dipped by less), leaving about 1023 MB, over the stop of 500. A watch stops under 520.

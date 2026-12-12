@@ -1,0 +1,25 @@
+WHO scenes_near_builder
+HEAD 3fbff962b20598a611287067a78201c5e965eeed (branch agent/scenes-near-strand); the still strand-180-crossing.test.png was drawn on d2e67473a + the sheet, the rows and the case, before the merge of main c16473725
+COMMAND python3 out/work/near/mends/crop_pair.py out/work/near/mends/wisps-179-head-crossing.test.png out/work/near/mends/strand-180-crossing.test.png 0 0 1360 1000 out/work/near/mends/strand-180-wisps-head-and-take-180-left-cut.png
+/home/user/workspace/ste-pairs/out/work/near/mends/crop_pair.py:9: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diff = sum(1 for p, q in zip(ca.getdata(), cb.getdata()) if p != q)
+wrote out/work/near/mends/strand-180-wisps-head-and-take-180-left-cut.png (2792, 1048) pixels of the cut that differ 691856 of 1360000
+RC 0
+COMMAND python3 out/work/near/mends/crop_pair.py out/work/near/mends/wisps-179-head-crossing.test.png out/work/near/mends/strand-180-crossing.test.png 1360 0 2720 1000 out/work/near/mends/strand-180-wisps-head-and-take-180-right-cut.png
+/home/user/workspace/ste-pairs/out/work/near/mends/crop_pair.py:9: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diff = sum(1 for p, q in zip(ca.getdata(), cb.getdata()) if p != q)
+wrote out/work/near/mends/strand-180-wisps-head-and-take-180-right-cut.png (2792, 1048) pixels of the cut that differ 1083500 of 1360000
+RC 0
+COMMAND npm run compare -- --key S03 --still out/work/near/mends/strand-180-crossing.test.png
+
+> swamp-temple-expedition@0.0.0 compare
+> node tools/compare.mjs --key S03 --still out/work/near/mends/strand-180-crossing.test.png
+
+compare: still (2720x1530 shown at 748x421) beside S03 (2720x1530 shown at 748x421)
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S03.png
+RC 0
+COMMAND python3 out/work/near/mends/phone.py out/work/near/mends/strand-180-wisps-head-and-take-180-left-cut.png out/work/near/mends/strand-180-wisps-head-and-take-180-right-cut.png out/work/near/mends/strand-180-crossing.test-beside-S03.png
+out/work/near/mends/strand-180-wisps-head-and-take-180-left-cut-phone-844.png 844 317
+out/work/near/mends/strand-180-wisps-head-and-take-180-right-cut-phone-844.png 844 317
+out/work/near/mends/strand-180-crossing.test-beside-S03-phone-844.png 844 283
+RC 0

@@ -1,0 +1,2 @@
+RULE 10, Sat Dec 12 06:35:46 MST 2026: before the fetch of main c16473725 (four batches, 180 to 183: my own landing's moss, whose objects lie here already, and three of the hands). Free now: work 1123 MB, memory 3139 MB. It writes git objects on the work disk: size unknown before the fetch, reckoned under 100 MB (lowest about 1,020, stop 500); a still runs beside it and is past its build. Nothing on the memory disk.
+FREE before 1123 after 1110

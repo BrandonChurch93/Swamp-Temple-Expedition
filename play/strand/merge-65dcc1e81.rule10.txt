@@ -1,0 +1,1 @@
+RULE 10, Sat Dec 12 07:15:33 MST 2026: before the fetch of main 65dcc1e81 (batch 184, tools/kept-take.json alone) and its merge into agent/scenes-near-strand: work disk free 1084 MB, memory disk free 3139 MB (nothing written there). RECKONED to write under 15 MB, leaving about 1069 MB, over the stop of 500.

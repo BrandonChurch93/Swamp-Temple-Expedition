@@ -1,0 +1,1 @@
+RULE 10, Sat Dec 12 07:02:14 MST 2026: before the gates of 3fbff962b (tsc, parts --check, one working build over the standing dist, the quick list whole): work disk free 1084 MB, memory disk free 3139 MB (nothing written there). RECKONED to write about 170 MB at the lowest (the last gates dipped by that), leaving about 914 MB, over the stop of 500. A watch stops under 520.

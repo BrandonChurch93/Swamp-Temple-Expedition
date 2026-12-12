@@ -1,0 +1,20 @@
+hang-177-after-landing.test.png box (1240, 20, 1540, 240) size 300 x 220
+  ground luma (90th) 150.7 strand share of the box 0.446 strand middle colour [74.0, 64.0, 48.0] ground middle colour [157.0, 139.0, 113.0]
+  strand luma over ground: quarter 0.38 middle 0.43 three quarters 0.54
+  level runs of strand, px: quarter 2.0 middle 6.0 three quarters 17.0 ninth of ten 27.0 runs 2699
+  strand colour spread (max-min over max), middle 0.35
+strand-180-landing.test.png box (1240, 20, 1540, 240) size 300 x 220
+  ground luma (90th) 153.7 strand share of the box 0.264 strand middle colour [114.0, 100.0, 77.0] ground middle colour [156.0, 139.0, 113.0]
+  strand luma over ground: quarter 0.59 middle 0.66 three quarters 0.71
+  level runs of strand, px: quarter 1.0 middle 2.0 three quarters 4.0 ninth of ten 7.0 runs 5130
+  strand colour spread (max-min over max), middle 0.32
+Traceback (most recent call last):
+  File "/home/user/workspace/ste/out/work/near/scratch/strand_measure.py", line 8, in <module>
+    im = np.asarray(Image.open(p).convert('RGB').crop((x0, y0, x1, y1))).astype(float)
+                    ~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.14/site-packages/PIL/Image.py", line 3654, in open
+S01 (references/approved, SR1 01 Landing) box (380, 60, 740, 420) size 360 x 360
+  ground luma (90th) 152.8 strand share of the box 0.612 strand middle colour [84.0, 76.0, 65.0] ground middle colour [148.0, 137.0, 126.0]
+  strand luma over ground: quarter 0.44 middle 0.5 three quarters 0.62
+  level runs of strand, px: quarter 3.0 middle 10.0 three quarters 26.0 ninth of ten 94.0 runs 3219
+  strand colour spread (max-min over max), middle 0.21

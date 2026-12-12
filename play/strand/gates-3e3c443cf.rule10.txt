@@ -1,0 +1,1 @@
+RULE 10, Sat Dec 12 07:15:58 MST 2026: before the gates of 3e3c443cf (tsc, parts --check, one working build over the standing dist, the quick list whole): work disk free 1083 MB, memory disk free 3139 MB (nothing written there). RECKONED to dip by about 140 MB (the last gates: 1,084 to 944), leaving about 943 MB, over the stop of 500. A watch stops under 520.
