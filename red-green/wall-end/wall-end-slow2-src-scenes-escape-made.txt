@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:05:35 AM MT, Dec 12; ended 4:06:22 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/escape/made.test.ts
+command: npx vitest run src/scenes/escape/made.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/scenes/escape/made.test.ts (9 tests) 41399ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in  306ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  707ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  39249ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  745ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  11:05:37
+   Duration  45.28s (transform 1.15s, setup 0ms, import 3.70s, tests 41.40s, environment 0ms)
+
+--- end of output ---

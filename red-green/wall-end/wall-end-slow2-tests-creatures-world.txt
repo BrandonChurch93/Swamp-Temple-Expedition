@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:26:58 AM MT, Dec 12; ended 4:27:22 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: tests/creatures/world.test.ts
+command: npx vitest run tests/creatures/world.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/creatures/world.test.ts (5 tests) 21238ms
+     ✓ are made, step and are drawn at every preset, the walker standing still (and backing away from the cut webs, where the spider waits for that), and keep the drawing contract  3266ms
+     ✓ fight on the floors the scenes hand in: the walker backs to his place, the spider comes to its own and is fought down there  7831ms
+     ✓ the alligator never goes into the bed the scenes hand in: where it slides under, it stops short of it  1310ms
+     ✓ the alligator goes into no solid the scenes hand in, at any place of its three lines (addendum 008, rules 3 and 6) or of its swim in to its rest  8826ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:26:59
+   Duration  22.56s (transform 615ms, setup 0ms, import 1.09s, tests 21.24s, environment 0ms)
+
+--- end of output ---

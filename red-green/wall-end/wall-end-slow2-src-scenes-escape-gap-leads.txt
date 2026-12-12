@@ -1,0 +1,24 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:08:33 AM MT, Dec 12; ended 4:09:27 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/escape/gap-leads.test.ts
+command: npx vitest run src/scenes/escape/gap-leads.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/scenes/escape/gap-leads.test.ts > the round door's last gap for a walker who comes at the door's side of straight (the deputy's note n4058) > takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight
+N4058 GAP the door's side: 27 places, 19 headings to 45 degrees on both sides, 513 walks, not through: 0; past 45 to 85 degrees, 432 walks, not through: 0 (counted, not held)
+
+ ✓ |others| src/scenes/escape/gap-leads.test.ts (4 tests) 51288ms
+     ✓ takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight  44688ms
+     ✓ fails on a broken copy: the side with no point named  6560ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:08:34
+   Duration  52.90s (transform 446ms, setup 0ms, import 1.41s, tests 51.29s, environment 0ms)
+
+--- end of output ---

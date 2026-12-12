@@ -1,0 +1,22 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:12:36 AM MT, Dec 12; ended 4:15:00 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: tests/core/whole-take-draws.test.ts
+command: npx vitest run tests/core/whole-take-draws.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41158 ticks; 41159 pictures asked (ticks 0 to 41158); 140.7 s in all, 98.9 s of it the asking
+
+ ✓ |others| tests/core/whole-take-draws.test.ts (3 tests) 140693ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  11:12:37
+   Duration  142.98s (transform 1.33s, setup 0ms, import 2.12s, tests 140.69s, environment 0ms)
+
+--- end of output ---

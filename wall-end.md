@@ -66,3 +66,30 @@ The commit dc643ec1c, a test file alone:
   the file whose whole room's case is handed the room without the side fails at that line, D for A at heading
   275, rc 1 (wall-end-throat-red-on-purpose.txt). The scratch copy is not in git.
 - The two titles and the file's head say what is so now.
+
+## Added 4:39 AM MT, Dec 12, 2026: the other slow files, and five standing lines the wall end moves (AN ASK, the lead's to rule)
+
+Twenty-eight more slow files, node only, each alone on dc643ec1c (logs wall-end-slow2-*.txt): 24 green, 4 red.
+Each red file was run again on the same tree with src/walk/state.ts as main 0b1baf1ec has it (the one file put
+back for the run, never committed; logs wall-end-slow2-mainwalk-*.txt): all four green. So these are the wall
+end's. I edit none of them.
+
+| file and line | what the line holds | what the wall end gives |
+|---|---|---|
+| src/scenes/escape/gap.test.ts 161 | without the round door's steering side, from 0.08 m beside the gap's line, he stands (`through` false) | he goes through |
+| src/scenes/escape/gap.test.ts 212 | term 3, `units.escape.build.gapSteerInM` at 0: "a person who holds W stands where he stood" (`through` false) | he goes through |
+| src/scenes/escape/gap-angles.test.ts 252 | the broken copy "the side alone everywhere": off straight toward the door's side he stands beside the gap | he goes through |
+| src/scenes/landing/boat-way.test.ts 112 | the broken copy with the glide's floor as wide as the way: a person who holds W stays on the boat | he comes to the dock |
+| src/scenes/escape/gap-sideways.test.ts 180 | at 90 degrees to the way each walk that stands is of kind A, B or C | eleven walks at -90 degrees, from 0.20 to 2.20 m beside and 0.75 m inside, stand at -0.03 to -0.05 m beside, 0.65 m inside, of none of the three kinds |
+
+Four of the five are lines that say he stands where a mend of the scene is taken away: the wall end frees him
+there as well, so those broken copies no longer break. The fifth is a place of standing the case does not know.
+NOT MEASURED: where those eleven ended on main (through, or one of the three kinds).
+
+Green on dc643ec1c: src/scenes/escape made, escape, slow, gap-leads, site-config; src/scenes/heart/held;
+tests/core ending, whole-take-draws; tests/scenes near-held, hands-on; src/scenes/causeway/sample fallen, head;
+src/hands arm, messages, far-words, order; tests/hands/route-hands; tests/creatures spider, alligator-judged,
+world, alligator-gives-way, spider-late, spider-mercy-person, whole-take.
+
+NOT RUN on this branch: the slow files that draw a page (tests/core page, site, hint-session-emulator;
+tests/hands *.mjs; tests/tools *.mjs; tests/creatures/live-page).

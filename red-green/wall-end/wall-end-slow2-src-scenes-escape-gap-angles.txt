@@ -1,0 +1,52 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:08:14 AM MT, Dec 12; ended 4:08:33 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/escape/gap-angles.test.ts
+command: npx vitest run src/scenes/escape/gap-angles.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+N4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+N4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ ❯ |others| src/scenes/escape/gap-angles.test.ts (5 tests | 1 failed) 16577ms
+     ✓ takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap  12512ms
+     ✓ takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line  2214ms
+     ✓ takes one who walks straight at the door from the hall through, as before  422ms
+     ✓ hands the side alone, as it was, short of its near end; at the end and past it the round first, within the side's own footprint, and the side behind it 3ms
+     × fails on a broken copy: the round end asked first everywhere; the side alone everywhere 1424ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > fails on a broken copy: the round end asked first everywhere; the side alone everywhere
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/scenes/escape/gap-angles.test.ts:252:74
+    250|     // The side alone everywhere, as it was: off straight toward the d…
+    251|     const lane = gapPoint(sources, HALL_IN_M[2]);
+    252|     expect(walk(lane, () => yawOfOff(2 * HANDS_DEG), sideAlone).throug…
+       |                                                                          ^
+    253|     expect(facingFaults(pocket, sideAlone).faults.join('\n')).toMatch(…
+    254|   }, 600_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  11:08:15
+   Duration  18.43s (transform 428ms, setup 0ms, import 1.67s, tests 16.58s, environment 0ms)
+
+--- end of output ---

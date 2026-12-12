@@ -1,0 +1,35 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:26:00 AM MT, Dec 12; ended 4:26:27 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: tests/creatures/spider.test.ts
+command: npx vitest run tests/creatures/spider.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/creatures/spider.test.ts (31 tests) 24764ms
+     ✓ no foot slides, at every tick of every action  680ms
+     ✓ no leg fails to reach its foot, and none goes into the floor, at every tick of every action  1112ms
+     ✓ no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself  419ms
+     ✓ no leg goes into the spider's own body, at every tick of every action  824ms
+     ✓ the same tick draws the same frame, and the same run played again gives the same frames  3369ms
+     ✓ hands in things that keep the drawing contract, under the ids of its parts.json  821ms
+     ✓ rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared  6088ms
+     ✓ is alive in every hold: reared, standing off and cowering, the body shakes and the fangs work, and neither stands still  532ms
+     ✓ breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it  838ms
+     ✓ follows through: in a rear that runs its length each raised leg swings past its place after the body has risen, and comes back to rest  466ms
+     ✓ the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor  1850ms
+     ✓ never comes onto the walker: not in the drop, not on its way, not in a strike  475ms
+     ✓ stops short of its place, the fight's distance from a walker who stands short of his own, and rears at him from there  784ms
+     ✓ sets off the cues of the stand-off itself, once, at the tick each stand-off begins, however it began: the walker's step back brings none, with the rear, midway in a strike or after its end  3165ms
+     ✓ counts a swing and not a hand that rests near: a blade held out still, within reach, hits nothing  451ms
+     ✓ exports the body that can be hit or lit: a ball round the spider's body, with the table's own words for the two acts  675ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  11:26:00
+   Duration  25.98s (transform 534ms, setup 0ms, import 1.03s, tests 24.76s, environment 0ms)
+
+--- end of output ---

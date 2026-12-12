@@ -1,0 +1,24 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:11:01 AM MT, Dec 12; ended 4:11:52 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/heart/held.test.ts
+command: npx vitest run src/scenes/heart/held.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/scenes/heart/held.test.ts > the far half for a person who holds W: held nowhere (notes n3920, n3937) > W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S
+HELD-FAR 144 walks from 6 starts (roots, flooded, sideroom, heart, roots.rears, setback.roots.cutWebs): 142 come to stand, 2 are set back, 0 still walk after 3000 ticks; 0 held where no sidestep frees him
+
+ ✓ |others| src/scenes/heart/held.test.ts (4 tests) 49372ms
+     ✓ W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S  47860ms
+     ✓ fails on a broken copy: with sides on three sides of a start he is held at the one heading that faces them, S freeing him; with sides all round, at every heading, for good  1312ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:11:01
+   Duration  50.78s (transform 663ms, setup 0ms, import 1.24s, tests 49.37s, environment 0ms)
+
+--- end of output ---

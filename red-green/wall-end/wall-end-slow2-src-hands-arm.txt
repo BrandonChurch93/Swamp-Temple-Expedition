@@ -1,0 +1,19 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:21:57 AM MT, Dec 12; ended 4:22:42 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/hands/arm.test.ts
+command: npx vitest run src/hands/arm.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/hands/arm.test.ts (3 tests) 43101ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  11:21:57
+   Duration  44.80s (transform 913ms, setup 0ms, import 1.52s, tests 43.10s, environment 0ms)
+
+--- end of output ---

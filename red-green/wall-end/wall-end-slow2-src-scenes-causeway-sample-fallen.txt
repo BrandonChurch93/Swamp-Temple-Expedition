@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:21:11 AM MT, Dec 12; ended 4:21:38 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/causeway/sample/fallen.test.ts
+command: npx vitest run src/scenes/causeway/sample/fallen.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/scenes/causeway/sample/fallen.test.ts (18 tests) 24932ms
+     ✓ has each file as its record has it, in the agreed form, the stone alone or the stone in its roots as the data says, inside the head's own measures, its stone under the count of points; told from a copy of another length, from a lower box, from the other kind of fallen head and from a standing head  1163ms
+     ✓ wears the look's own row for a fallen head and not the standing heads' stone, in every tier's file and in its height sheet's line (the lead's note n2940, point 3); told from the standing heads' name in its place  377ms
+     ✓ lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed or on the silt over it, half out of the water and clear of the walker's path, its crown away from the walker's way, under the unit's part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker's way and a head in another head's box  1994ms
+     ✓ keeps the data's fallenApartM from the box of every other thing, stands within fallenReachM of its box's middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by whole steps of the scan inside the data's most, asked for a gap wider than the one the turn leaves it (take 7, take 19), from a shorter reach, from a turn past the scan's and from a turn between its steps  20809ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  11:21:11
+   Duration  26.57s (transform 790ms, setup 0ms, import 1.47s, tests 24.93s, environment 0ms)
+
+--- end of output ---

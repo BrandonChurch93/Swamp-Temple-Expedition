@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:20:39 AM MT, Dec 12; ended 4:21:10 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: tests/scenes/hands-on.test.ts
+command: npx vitest run tests/scenes/hands-on.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/scenes/hands-on.test.ts (4 tests) 28853ms
+     ✓ is walked from the boat through the round door: every act that names a thing is reported once, by its owner, and none is refused  3547ms
+     ✓ hands over no shape for a thing the hands take in the near half: the hands have it lying, and their own measure takes it  464ms
+     ✓ does not cut the curtain for a walker who took no tool: his swings cut nothing and the vines stop him  23855ms
+     ✓ counts the swings of the hand that holds the machete, whichever hand it is  984ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:20:40
+   Duration  30.69s (transform 837ms, setup 0ms, import 1.63s, tests 28.85s, environment 0ms)
+
+--- end of output ---

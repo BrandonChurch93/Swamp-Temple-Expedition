@@ -1,0 +1,29 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): M  src/walk/state.ts;?? dist;?? node_modules;?? references;
+when: started 4:15:42 AM MT, Dec 12; ended 4:16:18 AM MT, Dec 12
+what: the same file on the tree of agent/core-wall-end dc643ec1c with src/walk/state.ts as main 0b1baf1ec has it (the one file put back for this run, not committed): src/scenes/escape/gap-angles.test.ts
+command: npx vitest run src/scenes/escape/gap-angles.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+N4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+N4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ ✓ |others| src/scenes/escape/gap-angles.test.ts (5 tests) 33216ms
+     ✓ takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap  12425ms
+     ✓ takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line  2195ms
+     ✓ takes one who walks straight at the door from the hall through, as before  423ms
+     ✓ fails on a broken copy: the round end asked first everywhere; the side alone everywhere  18167ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:15:43
+   Duration  35.11s (transform 458ms, setup 0ms, import 1.72s, tests 33.22s, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,44 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:24:34 AM MT, Dec 12; ended 4:25:15 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/hands/order.test.ts
+command: npx vitest run src/hands/order.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/hands/order.test.ts > every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind
+The order of the take (41158 ticks, 53 states of the table passed, the last is escape.away):
+tick 1766, landing.dock: the machete goes from found to hand (held by main; grips closed: main)
+tick 2017, landing.dock: the lantern goes from found to hand (held by other; grips closed: other)
+tick 7506, crossing.shallows: the machete goes from hand to rides
+tick 7578, crossing.shallows: the lantern goes from hand to rides
+tick 8410, crossing.shallows: the disc goes from found to hand (held by main and other; grips closed: main and other)
+tick 9312, causeway.vines: the disc goes from hand to down
+tick 9409, causeway.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 9751, causeway.open: the machete goes from hand to rides
+tick 10172, causeway.open: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 11593, gate.vines: the disc goes from hand to down
+tick 11713, gate.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 12073, gate.socket: the machete goes from hand to rides
+tick 12923, gate.socket: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 13257, gate.fitted: the disc goes from hand to done
+tick 14182, logrun.sill: the machete goes from rides to hand (held by main; grips closed: main)
+tick 14248, logrun.sill: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 24852, flooded.foot: the lantern goes from hand to rides
+tick 32706, heart.freed: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 34020, heart.freed: the lantern goes from hand to rides
+tick 34106, heart.freed: the machete goes from hand to rides
+tick 34276, escape.altar: the idol goes from found to hand (held by main; grips closed: main)
+
+ ✓ |others| src/hands/order.test.ts (1 test) 38566ms
+   ✓ every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind  38565ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:24:34
+   Duration  40.27s (transform 910ms, setup 0ms, import 1.53s, tests 38.57s, environment 0ms)
+
+--- end of output ---

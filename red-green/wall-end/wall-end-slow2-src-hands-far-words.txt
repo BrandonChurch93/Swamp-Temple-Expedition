@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:23:04 AM MT, Dec 12; ended 4:24:33 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/hands/far-words.test.ts
+command: npx vitest run src/hands/far-words.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/hands/far-words.test.ts (1 test) 87403ms
+   ✓ the far words of a thing that was let go do not lie across the thing, from where he stands and from further back  87401ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:23:04
+   Duration  88.90s (transform 819ms, setup 0ms, import 1.32s, tests 87.40s, environment 0ms)
+
+--- end of output ---

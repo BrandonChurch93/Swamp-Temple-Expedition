@@ -1,0 +1,35 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:34:12 AM MT, Dec 12; ended 4:38:49 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: tests/creatures/whole-take.test.ts
+command: npx vitest run tests/creatures/whole-take.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/creatures/whole-take.test.ts > the alligator's giving way and the performer's whole walk > Landing: the animal of the arrival lies afloat at its rest, its swim in ended, by the tick the performer stands on the landing platform
+LANDING the animal lies at its rest from tick 775; the performer stands on the platform from tick 1214
+
+stdout | tests/creatures/whole-take.test.ts > the escape's two hand the water their marks (kit/addenda/009, rule 9; the lead's note n2590, point 3) > Marks: each of the two hands one mark at every tick the walk's timetable has it draw a wake, and none at its rest before or once it is under
+Escape: the beat of the two runs from tick 39918 to 41158. alligator.big: a mark at each of 180 ticks, 40403 to 40582, strength 1.000 falling to 0.011, top speed 2.848 m/s; alligator.second: a mark at each of 180 ticks, 40403 to 40582, strength 1.000 falling to 0.011, top speed 2.672 m/s.
+
+stdout | tests/creatures/whole-take.test.ts > the alligator drawn higher at its rest and the performer's whole take > Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place
+REST UP AND THE TAKE: with restUpM 0.04 and escapeDrawnDownM 0.02: 41158 ticks, sum b34b9a9127a5dcee3786c31b2730b9d5b2eefdddb123dde003ceca8f8cf81c0a; with 0: 41158 ticks, sum b34b9a9127a5dcee3786c31b2730b9d5b2eefdddb123dde003ceca8f8cf81c0a
+
+ ✓ |others| tests/creatures/whole-take.test.ts (24 tests) 274524ms
+     ✓ Beside: no part of the fallen spider is nearer to the performer's middle line than half his body and the lead's 0.1 m  9953ms
+     ✓ Beside, broken: a spider that falls where it stood lies on his way  9865ms
+     ✓ Clear: no part of it is inside a solid as it falls and as it lies  39453ms
+     ✓ Reach: no leg is short of its foot as it falls and as it lies  6880ms
+     ✓ Still: once settled it lies the same to the end of the take  7219ms
+     ✓ Still, broken: a run in which it is back on its feet at one later tick  3620ms
+     ✓ Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place  40077ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  11:34:13
+   Duration  276.38s (transform 962ms, setup 0ms, import 1.69s, tests 274.52s, environment 0ms)
+
+--- end of output ---

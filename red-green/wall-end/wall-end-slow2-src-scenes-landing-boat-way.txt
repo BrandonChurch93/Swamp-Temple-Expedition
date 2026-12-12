@@ -1,0 +1,37 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:10:18 AM MT, Dec 12; ended 4:11:00 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/landing/boat-way.test.ts
+command: npx vitest run src/scenes/landing/boat-way.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| src/scenes/landing/boat-way.test.ts (4 tests | 1 failed) 39886ms
+     ✓ brings a person who only holds W to the dock: from the first tick, from tick 22 and from the middle of the glide, with the view untouched and turned up to 30 degrees to either side, and never off the boat before its rest  21486ms
+     ✓ brings a person who holds W only from the boat's rest to the dock: with the view untouched, to 10 degrees to the right and to 30 to the left  17637ms
+     ✓ has the boat's floor as wide as the way through it about the hull's middle, and while it rides in a seam's width to either side of the middle, with the walker's place on it 4ms
+     × finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock 757ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/scenes/landing/boat-way.test.ts > the way off the boat > finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock
+AssertionError: expected 'landing.dock' to be 'landing.boat' // Object.is equality
+
+Expected: "landing.boat"
+Received: "landing.dock"
+
+ ❯ src/scenes/landing/boat-way.test.ts:112:42
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  11:10:19
+   Duration  41.22s (transform 639ms, setup 0ms, import 1.15s, tests 39.89s, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:27:22 AM MT, Dec 12; ended 4:29:15 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: tests/creatures/alligator-gives-way.test.ts
+command: npx vitest run tests/creatures/alligator-gives-way.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/creatures/alligator-gives-way.test.ts (5 tests) 111742ms
+     ✓ the shared standing: a list that begins by standing is handed the state and the watch of a walker stepped alone from the preset; broken: a standing one tick short is another  3945ms
+     ✓ First: in no list does a shown alligator meet the walker; it goes under tick by tick and keeps along its line  2560ms
+     ✓ Second: with the alligator left out of the world the same inputs move the walker the same way, tick for tick  4735ms
+     ✓ Fifth: at the tick an alligator comes to be shown, no walker in the water is nearer to it than its number  11440ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:27:22
+   Duration  113.02s (transform 560ms, setup 0ms, import 1.10s, tests 111.74s, environment 0ms)
+
+--- end of output ---

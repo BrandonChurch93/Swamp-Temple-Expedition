@@ -1,0 +1,27 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:26:27 AM MT, Dec 12; ended 4:26:58 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: tests/creatures/alligator-judged.test.ts
+command: npx vitest run tests/creatures/alligator-judged.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+alligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.75122 show from S02 and 0.64020 show from LOOK.
+
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+alligator, judged: dry points 1300; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 84.0 and 77.5 percent show at the last of them.
+
+ ✓ |others| tests/creatures/alligator-judged.test.ts (2 tests) 29551ms
+     ✓ is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look  13704ms
+     ✓ lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under  15844ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:26:27
+   Duration  30.66s (transform 475ms, setup 0ms, import 939ms, tests 29.55s, environment 0ms)
+
+--- end of output ---

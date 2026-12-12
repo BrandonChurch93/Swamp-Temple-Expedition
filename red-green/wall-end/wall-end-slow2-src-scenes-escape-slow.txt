@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:07:00 AM MT, Dec 12; ended 4:07:50 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/escape/slow.test.ts
+command: npx vitest run src/scenes/escape/slow.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/scenes/escape/slow.test.ts (6 tests) 47917ms
+     ✓ rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise  29632ms
+     ✓ sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third  9402ms
+     ✓ has a person who holds his keys a third of the time through every room by his third try  3295ms
+     ✓ fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note  5521ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  11:07:01
+   Duration  49.31s (transform 558ms, setup 0ms, import 1.20s, tests 47.92s, environment 0ms)
+
+--- end of output ---

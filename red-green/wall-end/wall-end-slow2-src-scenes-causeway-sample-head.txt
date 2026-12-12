@@ -1,0 +1,30 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:21:38 AM MT, Dec 12; ended 4:21:56 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/causeway/sample/head.test.ts
+command: npx vitest run src/scenes/causeway/sample/head.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/scenes/causeway/sample/head.test.ts (48 tests) 15698ms
+     ✓ is the file of its record, in the agreed form, inside the layout's box, face to +z, skin outward  330ms
+     ✓ is told from a copy with another length, another sha256, or over the size the site ships  1085ms
+     ✓ is told from a copy that uses what the page does not read  1765ms
+     ✓ is told from a copy with a wrong material name, a missing mesh, a missing attribute or no normal map  2534ms
+     ✓ has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without  2076ms
+     ✓ is told from a copy that is too large, too small, inside out, turned away or of one flat colour  2829ms
+     ✓ keeps the trunk and the roots off it, and is told from a copy whose roots lie over the way  515ms
+     ✓ gives every other head, upright or fallen, a nose that stands out and is narrow as the sample head's (take 34; the lead's note n2620: a fallen head is the same carving as a standing one, lying): on the points of each file of every other upright head, every fallen head and the fallen head before the steps the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, in the measure of the head's own size; told from a copy whose nose is pressed back and from one whose nose is spread  324ms
+     ✓ keeps the face of every standing head clear of moss (take 36; S04 and the sheet T-G have bare carved faces, their moss on the crown, the band and the sides, where the far heads of take 35 bore green patches at the root of the nose, under the nose and on the lips): in every tier's file of the sample head and of every other standing head the moss inside the face's window, by area, is no more than the data's kept share of the moss on the rest of the stone; told from a face with the rest's moss, from a head with no moss at all, from a window that holds no triangle and from a share that is none  573ms
+     ✓ darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone made uneven by its rootToneVary (take 38: bark darker at the stone, in patches along a root and in streaks with the wood, where one tone at every point read as painted tubes), no point outside the data's bounds, some darker and some paler than the whole bark's tone, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a bark of one tone and from one with no point paler than the whole bark, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none  1379ms
+     ✓ bears the pale spots of the sample head, and of every other upright head the data frees for them, as flakes: the same found at every tier, a point of a flake's whole tone for each laid and no sliver among their triangles; told from a record that names more, from one with more laid than found, from a file with none and from a higher bound for a sliver  421ms
+
+ Test Files  1 passed (1)
+      Tests  48 passed (48)
+   Start at  11:21:39
+   Duration  17.57s (transform 849ms, setup 0ms, import 1.70s, tests 15.70s, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,24 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:18:18 AM MT, Dec 12; ended 4:20:39 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: tests/scenes/near-held.test.ts
+command: npx vitest run tests/scenes/near-held.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/scenes/near-held.test.ts > a person who walks wrong in the near half > is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back
+near-held: 26 take-overs by 8 turns: {"on the way":34,"back on the way":161,"set back":13,"HELD":0}; the most steps aside or back in one: 2
+
+ ✓ |others| tests/scenes/near-held.test.ts (3 tests) 124595ms
+     ✓ is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back  97517ms
+     ✓ the check can fail: with no W on the way back, the same person is held wherever he stood off the way  27068ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  11:18:19
+   Duration  139.46s (transform 813ms, setup 0ms, import 14.68s, tests 124.59s, environment 0ms)
+
+--- end of output ---

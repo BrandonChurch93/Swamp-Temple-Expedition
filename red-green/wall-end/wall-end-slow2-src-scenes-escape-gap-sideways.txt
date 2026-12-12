@@ -1,0 +1,66 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:09:27 AM MT, Dec 12; ended 4:10:16 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/scenes/escape/gap-sideways.test.ts
+command: npx vitest run src/scenes/escape/gap-sideways.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > at 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured
+GAP-SIDEWAYS 54 walks from 27 places: 0 through, 0 set back, 54 stand: A 16, B 22, C 5, none of the three 11
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides
+GAP-SIDEWAYS 13 places where one stands, 455 walks from them: 0 not through
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing
+GAP-SIDEWAYS in the copy whose side names no point: 139 not through of 455
+
+ ❯ |others| src/scenes/escape/gap-sideways.test.ts (4 tests | 1 failed) 43559ms
+     × at 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured 12ms
+     ✓ by the keys a visitor has: facing the gap, a sidestep key held alone ends where W ends at 90 degrees  2345ms
+     ✓ nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides  17314ms
+     ✓ fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing  23885ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > at 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured
+AssertionError: expected [ …(11) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "from 0.20 m beside, 0.75 m inside, at -90 degrees: stands at -0.04 m beside, 0.65 m inside, kind none",
++   "from 0.40 m beside, 0.75 m inside, at -90 degrees: stands at -0.03 m beside, 0.65 m inside, kind none",
++   "from 0.60 m beside, 0.75 m inside, at -90 degrees: stands at -0.03 m beside, 0.65 m inside, kind none",
++   "from 0.80 m beside, 0.75 m inside, at -90 degrees: stands at -0.05 m beside, 0.65 m inside, kind none",
++   "from 1.00 m beside, 0.75 m inside, at -90 degrees: stands at -0.05 m beside, 0.65 m inside, kind none",
++   "from 1.20 m beside, 0.75 m inside, at -90 degrees: stands at -0.04 m beside, 0.65 m inside, kind none",
++   "from 1.40 m beside, 0.75 m inside, at -90 degrees: stands at -0.03 m beside, 0.65 m inside, kind none",
++   "from 1.60 m beside, 0.75 m inside, at -90 degrees: stands at -0.05 m beside, 0.65 m inside, kind none",
++   "from 1.80 m beside, 0.75 m inside, at -90 degrees: stands at -0.05 m beside, 0.65 m inside, kind none",
++   "from 2.00 m beside, 0.75 m inside, at -90 degrees: stands at -0.04 m beside, 0.65 m inside, kind none",
++   "from 2.20 m beside, 0.75 m inside, at -90 degrees: stands at -0.03 m beside, 0.65 m inside, kind none",
++ ]
+
+ ❯ src/scenes/escape/gap-sideways.test.ts:180:81
+    178|     expect(square.length).toBe(2 * PLACES);
+    179|     expect(square.filter((x) => x.end.setBack).map(told)).toEqual([]);
+    180|     expect(square.filter((x) => !x.end.through && x.kind === 'none').m…
+       |                                                                                 ^
+    181|     expect(count('A')).toBeLessThanOrEqual(MOST.A);
+    182|     expect(count('B')).toBeLessThanOrEqual(MOST.B);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  11:09:28
+   Duration  47.89s (transform 508ms, setup 0ms, import 4.13s, tests 43.56s, environment 0ms)
+
+--- end of output ---

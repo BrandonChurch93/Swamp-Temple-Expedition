@@ -1,0 +1,27 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD dc643ec1c7d406b164586a7c4115c86e056eacee
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 4:22:42 AM MT, Dec 12; ended 4:23:04 AM MT, Dec 12
+what: slow file on agent/core-wall-end dc643ec1c: src/hands/messages.test.ts
+command: npx vitest run src/hands/messages.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/hands/messages.test.ts (24 tests) 19138ms
+     ✓ stand a line's step apart where one would lie over the other: the line of the thing farther from his eyes is lifted straight up, and no line lies across a thing he must take  683ms
+     ✓ are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it  882ms
+     ✓ name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker  1404ms
+     ✓ stand one over the other in every pair, a line's step between, also where they would stand side by side: dropped with left behind, dropped with dropped, and clear of every solid  827ms
+     ✓ nearer than messages.readDistanceM keep their size in his view, move with no jump, stand no nearer than hands.build.wordsNearLeastM in open air, and before the solid's face, drawn and whole in his view, where he comes nearer to it than that  11162ms
+     ✓ go to a place that moved at hands.build.wordsMoveMps and no faster: a line that stood behind the solid comes before it tick by tick, with no jump, and then stands  1359ms
+     ✓ are brought before a solid: a line whose end would stand in the solid that shuts the way is nearer to him than reading distance, on his way to the thing, and clear  1564ms
+     ✓ are not made while the walker stands, are made as he walks, and are at every tick of a walk with a thing let down what making them at that tick gives  349ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  11:22:43
+   Duration  20.41s (transform 529ms, setup 0ms, import 1.10s, tests 19.14s, environment 0ms)
+
+--- end of output ---
