@@ -1,0 +1,3 @@
+step 5 START 6:42:21 AM free work  1170 MB, memory disk  3593 MB: npm run -s determinism -- --scene world --take out/work/walk/whole.inputs.take.json --frames 0,45,90 --name ask77
+step 5 END rc 0 seconds 1243 7:03:04 AM head 762b56eeaaf1505a46fee576dfe18667d3c15b82 changed 0
+ALLDONE

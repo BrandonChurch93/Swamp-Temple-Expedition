@@ -1,0 +1,4 @@
+step 1 START 6:39:33 AM free work  1809 MB, memory disk  3593 MB: npm run build
+step 1 END rc 1 seconds 2 6:39:35 AM head 762b56eeaaf1505a46fee576dfe18667d3c15b82 changed 0
+STOPPED at step 1
+ALLDONE

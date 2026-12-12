@@ -1,0 +1,10 @@
+BEFORE 6:39:07 AM
+/dev/root          25189 22262      2657  90% /
+tmpfs               3979   387      3593  10% /dev/shm
+               total        used        free      shared  buff/cache   available
+Mem:            7957        1155        3023         387        4474        6801
+AFTER 7:03:18 AM
+/dev/root          25189 23749      1170  96% /
+tmpfs               3979   387      3593  10% /dev/shm
+               total        used        free      shared  buff/cache   available
+Mem:            7957        1147        4875         387        2631        6809

@@ -1,0 +1,9 @@
+step 1 START 6:40:05 AM free work  1628 MB, memory disk  3593 MB: npm run build
+step 1 END rc 0 seconds 10 6:40:15 AM head 762b56eeaaf1505a46fee576dfe18667d3c15b82 changed 0
+step 2 START 6:40:15 AM free work  1254 MB, memory disk  3593 MB: npm run -s perform -- --take whole
+step 2 END rc 0 seconds 55 6:41:10 AM head 762b56eeaaf1505a46fee576dfe18667d3c15b82 changed 0
+step 3 START 6:41:10 AM free work  1215 MB, memory disk  3593 MB: npm run -s walk -- --inputs out/work/takes/whole.inputs.json
+step 3 END rc 0 seconds 31 6:41:41 AM head 762b56eeaaf1505a46fee576dfe18667d3c15b82 changed 0
+step 4 START 6:41:41 AM free work  1170 MB, memory disk  3593 MB: npm run -s take -- --file out/work/walk/whole.inputs.take.json
+step 4 END rc 0 seconds 3 6:41:44 AM head 762b56eeaaf1505a46fee576dfe18667d3c15b82 changed 0
+ALLDONE
