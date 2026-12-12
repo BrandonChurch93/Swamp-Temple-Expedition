@@ -1,0 +1,36 @@
+/home/user/workspace/Swamp-Temple-Expedition/out/work/heart-next/gaps.py:38: RuntimeWarning: Mean of empty slice
+  line += '; pixels of the box under no top and no leaf: %.1f percent, their mean light %.1f (the tops\' %.1f)' % (100 * cover.sum() / box.sum(), light(im)[cover].mean(), light(im)[box & T & ~Lf].mean())
+/usr/local/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/usr/local/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+the take, rows 480..719, the whole width: light under 20 on 7.3 percent (22465 px); of those: on a stone's top 83.8 percent, on a leaf 16.2, on a stone's side and no top 0.0, on none of the floor's triangles 0.0; pixels of the box under no top and no leaf: 2.8 percent, their mean light 99.3 (the tops' 62.9)
+the take, rows 480..719, columns 480..959: light under 20 on 12.7 percent (14674 px); of those: on a stone's top 92.9 percent, on a leaf 7.1, on a stone's side and no top 0.0, on none of the floor's triangles 0.0; pixels of the box under no top and no leaf: 0.0 percent, their mean light nan (the tops' 49.1)
+S12, rows 480..719, the whole width: light under 20 on 13.7 percent (42177 px)
+S12, rows 480..719, columns 480..959: light under 20 on 3.3 percent (3844 px)
+in plan, x -2.63..3.01, z -47.04..-42.93 (the stepping slabs and 1.5 m round them, 23.2 square m): under no stone's top 0.0 percent
+Traceback (most recent call last):
+  File "/home/user/workspace/Swamp-Temple-Expedition/out/work/heart-next/gaps.py", line 57, in <module>
+    print('gaps between two stones along x: %d runs; width in cm: median %.0f, three quarters under %.0f, nine tenths under %.0f, widest %d' % (len(runs), np.median(runs), np.percentile(runs, 75), np.percentile(runs, 90), runs.max()))
+                                                                                                                                                                            ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4259, in percentile
+    return _quantile_unchecked(
+        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
+  File "/usr/local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4523, in _quantile_unchecked
+    return _ureduce(a,
+                    func=_quantile_ureduce_func,
+    ...<6 lines>...
+                    method=method,
+                    weak_q=weak_q)
+  File "/usr/local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 3893, in _ureduce
+    r = func(a, **kwargs)
+  File "/usr/local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4682, in _quantile_ureduce_func
+    result = _quantile(arr,
+                       quantiles=q,
+    ...<3 lines>...
+                       weights=wgt,
+                       weak_q=weak_q)
+  File "/usr/local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4806, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0

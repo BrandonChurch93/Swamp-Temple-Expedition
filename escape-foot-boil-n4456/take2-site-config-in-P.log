@@ -1,0 +1,17 @@
+WHO: hero_second_builder
+HEAD: e69649671b62a67ef9f4a3d39cdf734c7a21691e (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/scenes/escape/site-config.test.ts --reporter=default
+started: 4:13:13 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/scenes/escape/site-config.test.ts (4 tests) 387ms
+     ✓ is in the site as it is built, and a copy of that site's config without the key is caught  337ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:13:13
+   Duration  2.64s (transform 572ms, setup 0ms, import 2.07s, tests 387ms, environment 0ms)
+
+RC: 0
+ended: 4:13:16 AM MT, Dec 12, 2026

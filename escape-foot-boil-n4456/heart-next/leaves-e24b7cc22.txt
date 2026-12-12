@@ -1,0 +1,8 @@
+leaf triangles cast: 18041
+the take, the leaves by their triangles (cast): 37.6 percent of rows 480..719; 199 patches of 4 px or more; median 71 px, largest 36655 px; patches of 400 px or more: 35, holding 87.2 percent of the mask
+the take, by colour (red over 90, red over 1.25 green, green over 1.25 blue): 0.7 percent of rows 480..719; 99 patches of 4 px or more; median 7 px, largest 294 px; patches of 400 px or more: 0, holding 0.0 percent of the mask
+S12, by the same colour rule: 6.1 percent of rows 480..719; 241 patches of 4 px or more; median 8 px, largest 7172 px; patches of 400 px or more: 4, holding 60.2 percent of the mask
+the take, on its leaves (cast): mean colour 78 73 46
+the take, by colour: mean colour 112 86 51
+S12, by colour: mean colour 143 108 57
+the take, the floor off its leaves (rows 480..719): mean colour 75 70 49

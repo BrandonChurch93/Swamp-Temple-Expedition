@@ -1,0 +1,7 @@
+/home/user/workspace/hero-report/escape-foot-boil-n4456/escape-test.before-beside-after.640.jpg  1292 x 360 px, 162197 bytes  (left: before; right: after)
+/home/user/workspace/hero-report/escape-foot-boil-n4456/escape-test.after-beside-S13.640.jpg  1292 x 360 px, 157505 bytes  (left: after; right: S13)
+after against before, at the size drawn (1280 by 720): 12050 of 921600 pixels differ by more than 8 of 255 in a channel (1.31%)
+  all inside x 369..914, y 362..719
+  before mean colour over those pixels 120.7 97.3 69.0
+  after  mean colour over those pixels 121.5 98.3 70.2
+  S13    mean colour over those pixels 147.9 123.1 101.2

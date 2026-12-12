@@ -1,0 +1,14 @@
+take e24b7cc22: rows 480..719, mean light 64.9
+  light under 12: 6617 px (2.2 percent); joined patches of 200 px or more: 8, holding 4092 px; the largest 974 px
+  light under 20: 22465 px (7.3 percent); joined patches of 200 px or more: 21, holding 19273 px; the largest 3533 px
+  light under 30: 40514 px (13.2 percent); joined patches of 200 px or more: 24, holding 36489 px; the largest 13518 px
+  rows 480..599: light under 20: 2.7 percent; mean colour of those [17.0, 16.0, 9.0]
+  rows 600..719: light under 20: 11.9 percent; mean colour of those [17.0, 17.0, 9.0]
+  across the width in eighths, percent under 20: [np.float64(11.7), np.float64(2.6), np.float64(0.6), np.float64(13.6), np.float64(14.1), np.float64(10.5), np.float64(5.1), np.float64(0.2)]
+S12: rows 480..719, mean light 65.4
+  light under 12: 19129 px (6.2 percent); joined patches of 200 px or more: 20, holding 12586 px; the largest 2528 px
+  light under 20: 42177 px (13.7 percent); joined patches of 200 px or more: 27, holding 31978 px; the largest 6185 px
+  light under 30: 71306 px (23.2 percent); joined patches of 200 px or more: 34, holding 62373 px; the largest 19345 px
+  rows 480..599: light under 20: 8.8 percent; mean colour of those [17.0, 17.0, 9.0]
+  rows 600..719: light under 20: 18.6 percent; mean colour of those [14.0, 14.0, 5.0]
+  across the width in eighths, percent under 20: [np.float64(30.4), np.float64(12.7), np.float64(4.1), np.float64(2.0), np.float64(2.8), np.float64(5.2), np.float64(12.7), np.float64(39.9)]
