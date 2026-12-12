@@ -1097,10 +1097,48 @@
      ],
      "rough": 0.92,
      "metal": 0.05,
-     "perMetre": 100.0,
-     "detail": 8.0,
-     "from": 0.53,
-     "to": 0.58,
+     "perMetre": 240.0,
+     "detail": 9.0,
+     "from": 0.6,
+     "to": 0.63,
+     "band01": [
+      0.26,
+      0.3,
+      0.7,
+      0.74
+     ],
+     "notOn": "worn",
+     "was463": {
+      "perMetre": 100.0,
+      "detail": 8.0,
+      "from": 0.53,
+      "to": 0.58
+     },
+     "note463": "Dec 12, 2026, 5:00 AM MT, beside T-B (the deputy's look at the tube: blotches of one size; T-B's are finer): smaller and fewer, ragged by more detail in the noise (before: was463)"
+    },
+    {
+     "note": "thin runs of rust along the tubes' pressed edges: T-B's tubes carry their rust in thin lines along the raised rims, not in patches on the face (written Dec 12, 2026, 5:00 AM MT). Drawn out along the length, gathered on the ridges, in the tubes' band alone.",
+     "colour": [
+      0.24,
+      0.1,
+      0.04
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 320.0,
+     "detail": 7.0,
+     "stretch": [
+      1.0,
+      1.0,
+      0.04
+     ],
+     "from": 0.61,
+     "to": 0.64,
+     "edge": [
+      0.56,
+      0.62,
+      0.16
+     ],
      "band01": [
       0.26,
       0.3,
