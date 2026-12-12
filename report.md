@@ -1,5 +1,10 @@
 # tools_builder: report
 
+Time: 11:21 AM MT, Dec 12, 2026 (read from the clock before this line was written). n4592: the world's line of the five
+on trial g173's tree 897cd390f (main 8b1ba72c3 with two heads merged without commit): five rc 0, 12 draws PASS,
+the take THE SAME, 41158 ticks; 20 min 3 s. Paper and raw logs:
+kept-take/tree-897cd390f8d605e722613c325f9f9bf8f68058e9/.
+
 Time: 9:55 AM MT, Dec 12, 2026 (read from the clock before this line was written). n4577: the world's line of the five
 on trial g172's tree c9a464a50 (main e2691123f with three heads merged without commit): five rc 0, 12 draws PASS,
 the take THE SAME, 41158 ticks; 18 min 32 s. Paper and raw logs:
