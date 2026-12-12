@@ -1,0 +1,12 @@
+left of the way (x < 0): the sheet's points 11462, x -2.70..-0.88, z -19.44..-17.16; its points under 0.30 m: 587, |x| 0.88..1.77 (middle 1.24), z -19.44..-17.16
+  |x| 0.45..1.00: heap points  11351, heights middle 0.14, nine tenths 0.49, highest 0.70 m; z -20.09..-16.42; sheet points under 0.30 m there: 32
+  |x| 1.00..1.50: heap points  10802, heights middle 0.21, nine tenths 0.39, highest 0.70 m; z -20.07..-16.38; sheet points under 0.30 m there: 492
+  |x| 1.50..2.00: heap points   8397, heights middle 0.16, nine tenths 0.40, highest 0.70 m; z -20.11..-16.41; sheet points under 0.30 m there: 63
+  |x| 2.00..2.50: heap points   2424, heights middle 0.13, nine tenths 0.48, highest 0.70 m; z -20.12..-16.67; sheet points under 0.30 m there: 0
+  |x| 2.50..2.71: heap points      0, heights middle 0.00, nine tenths 0.00, highest 0.00 m; z 0.00..0.00; sheet points under 0.30 m there: 0
+right (x > 0): the sheet's points 11447, x 0.94..2.70, z -19.15..-17.03; its points under 0.30 m: 543, |x| 0.94..1.68 (middle 1.27), z -19.15..-17.03
+  |x| 0.45..1.00: heap points  10071, heights middle 0.15, nine tenths 0.49, highest 0.70 m; z -19.63..-16.47; sheet points under 0.30 m there: 20
+  |x| 1.00..1.50: heap points   9855, heights middle 0.21, nine tenths 0.41, highest 0.70 m; z -19.95..-16.31; sheet points under 0.30 m there: 450
+  |x| 1.50..2.00: heap points   9703, heights middle 0.18, nine tenths 0.36, highest 0.70 m; z -20.15..-16.33; sheet points under 0.30 m there: 73
+  |x| 2.00..2.50: heap points   3114, heights middle 0.13, nine tenths 0.43, highest 0.69 m; z -20.00..-16.52; sheet points under 0.30 m there: 0
+  |x| 2.50..2.71: heap points      0, heights middle 0.00, nine tenths 0.00, highest 0.00 m; z 0.00..0.00; sheet points under 0.30 m there: 0
