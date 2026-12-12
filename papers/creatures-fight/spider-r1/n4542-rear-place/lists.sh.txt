@@ -1,0 +1,13 @@
+#!/bin/bash
+# lists.sh (n4542, task 2): the lists on the head that stands in the tree, one after another; one line a step into the marker file.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; L=$W/n4542/log; K=/dev/shm/sp1/n4542-lists.txt; H=$(git -C $S rev-parse --short=8 HEAD)
+: > $K; cd $S
+step() { n=$1; shift; t0=$(date +%s); r=$(bash $W/flood/runlog.sh $L/$n-$H.log "$@" | cut -c1-8); echo "$n $r $(( $(date +%s) - t0 )) s" >> $K; }
+step build npm run build
+step tsc npx tsc --noEmit
+step parts node tools/parts.mjs --check
+step rear-feet npx vitest run tests/creatures/spider-rear-feet.test.ts
+step slow npx vitest run tests/creatures/spider.test.ts tests/creatures/spider-late.test.ts tests/creatures/spider-mercy-person.test.ts
+step coarse npx vitest run src/walk/person-coarse.test.ts
+step quick npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | grep .)
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $K
