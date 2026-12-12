@@ -90,12 +90,11 @@
    "piece": "dressing",
    "file": "landing-flat-boat.dressing.glb",
    "materials": [
-    "broken-plank-wood",
-    "cracked-grey-root-bark",
-    "dock-and-boardwalk-wood"
+    "boat-wood",
+    "hemp-rope"
    ],
-   "triangles": 1200,
-   "bytes": 88464
+   "triangles": 2696,
+   "bytes": 178360
   },
   {
    "part": "landing.giant-trunk-beside-the-dock-left-of-the-boardwalk",
@@ -202,8 +201,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 560,
-   "bytes": 34052
+   "triangles": 440,
+   "bytes": 28632
   },
   {
    "part": "landing.sunken-plank-beside-the-dock",
