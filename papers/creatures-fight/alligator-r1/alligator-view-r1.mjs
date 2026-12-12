@@ -268,9 +268,11 @@ const intoThing = (thing, p) => turned(backOf(thing.pose.q), sub(p, thing.pose.p
 
 // ---- The run: the preset, the config's seed, no inputs.
 const cm = (v) => Math.round(v * 100) / 100 + 0;
-const wanted = [...new Set([...asked, view.state.tick])];
+const everyTick = args.includes('--headings');
+const wanted = everyTick ? Array.from({ length: Math.max(...asked, view.state.tick) + 1 }, (_, i) => i) : [...new Set([...asked, view.state.tick])];
 const states = new Map();
 let state = walk.makeState(world, config.seed, view.state.preset);
+if (wanted.includes(state.tick)) states.set(state.tick, state);
 while (state.tick < Math.max(...wanted)) { state = walk.stepState(world, state, walk.stillInputs(world)).state; if (wanted.includes(state.tick)) states.set(state.tick, state); }
 
 const skin = readSkin(new Uint8Array(readFileSync(resolve(root, modelFile(world)))));
@@ -503,6 +505,7 @@ const report = {
 mkdirSync(out, { recursive: true });
 writeFileSync(resolve(out, 'alligator-view.json'), `${JSON.stringify(report, null, 1)}\n`);
 const f = (v) => v.toFixed(3);
+const deg = (v) => (v === null ? 'none' : v.toFixed(1));
 console.log(`alligator-view: view ${viewId}, preset ${view.state.preset}; the view's tick today ${viewTick}; tried ${asked.join(', ')}; frame ${format.width} x ${format.height}, ${fovWideDeg} wide, ${fovHighDeg.toFixed(3)} high.`);
 for (const t of [today, ...tries]) {
   console.log(`tick ${t.tick}: feet ${JSON.stringify(t.walker.feet)} eyes ${JSON.stringify(t.walker.eyes)}; lookAt used ${JSON.stringify(t.lookAt.used)} (fitted ${JSON.stringify(t.lookAt.fittedByTheRule)}); clear of the scene ${t.clearScene} ${JSON.stringify(t.clearOfScene)}; of the scene and the carried things ${t.clearSceneAndCarried} ${JSON.stringify(t.clearOfSceneAndCarried)}`);
@@ -513,8 +516,30 @@ for (const t of [today, ...tries]) {
 }
 console.log(`the ray straight down at tick ${today.tick}: ${today.rayStraightDownThroughTheDeck.cuts.map((c) => `[${c.kind}] ${c.name} at ${f(c.atM)} m`).join('; ')}`);
 console.log(`rule ${rule}; first clear of the ticks tried, in their order: of the scene ${report.firstClearOfTheScene}; of the scene and the carried things ${report.firstClearOfTheSceneAndTheCarriedThings}`);
+// Round 1 (n4246): with --headings, for every tick up to the view's own: whether his feet and eyes equal those of the view's tick, and how the animal heads to him.
+if (everyTick) {
+  const last = states.get(viewTick);
+  const rows = [];
+  for (let tick = 0; tick <= viewTick; tick += 1) {
+    const st = states.get(tick); const a = walk.slotOf(st, rig.ALLIGATOR).animals[0];
+    const pieces = rig.piecesOf(a, n); const nose = rig.noseOf(a, n); const eye = st.walker.head.p;
+    const ahead2 = sub(nose, pieces[1].p); const toEye2 = sub(eye, pieces[1].p);
+    const awayDeg = (Math.acos((ahead2[0] * toEye2[0] + ahead2[2] * toEye2[2]) / (Math.hypot(ahead2[0], ahead2[2]) * Math.hypot(toEye2[0], toEye2[2]))) * 180) / Math.PI;
+    rows.push({ tick, same: same(st.walker.feet, last.walker.feet) && same(st.walker.head.p, last.walker.head.p), awayDeg, alongM: a.alongM, deepM: a.deepM, beat: rig.BEATS[walk.slotOf(st, rig.ALLIGATOR).beat], shows: rig.shows(a, n), wentM: a.wentM ?? null });
+  }
+  writeFileSync(resolve(out, 'headings.json'), `${JSON.stringify(rows)}\n`);
+  const firstSame = rows.find((r) => r.same); const under = rows.filter((r) => r.same && r.awayDeg < 90);
+  console.log(`HEADINGS his feet and eyes equal those of tick ${viewTick} from tick ${firstSame ? firstSame.tick : 'none'} on${rows.every((r) => r.tick < (firstSame?.tick ?? 0) || r.same) ? ', at every tick after it' : ', NOT at every tick after it'}; heads under 90 deg away at ${under.length} of those ticks: ${under.length ? `${under[0].tick} to ${under[under.length - 1].tick}` : 'none'}`);
+  for (const r of rows.filter((r) => r.tick % 20 === 0 || r.tick === viewTick || (under.length && Math.abs(r.tick - under[under.length - 1].tick) <= 1))) console.log(`HEADINGS tick ${r.tick}: same ${r.same}; nose ${f(r.alongM)} m along, deep ${f(r.deepM)}, beat ${r.beat}, shows ${r.shows}; heads ${r.awayDeg.toFixed(1)} deg away`);
+}
+const px = (span, size) => (span ? Math.round((span[1] - span[0]) * size) + 1 : 0);
+for (const t of [today, ...tries]) {
+  const o = t.skin.overTheWater; const w = t.skin.whole; const e = t.eyesSeen;
+  const inside = (group) => t.rays.filter((r) => r.group === group).every((r) => r.inFrame);
+  const headPart = t.skin.overTheWaterByPart.head;
+  console.log(`TABLE tick ${t.tick} | look ${JSON.stringify(t.lookAt.used)} | heads ${t.headsAwayDeg.toFixed(1)} deg away | eye far: ${e[0].seenPastItsOwnSkin}/130 seen, ${px(e[0].seenAcross01, format.width)}x${px(e[0].seenDown01, format.height)} px, mirror ${deg(e[0].mirrorOffSeenDeg)} deg off | eye near: ${e[1].seenPastItsOwnSkin}/130 seen, ${px(e[1].seenAcross01, format.width)}x${px(e[1].seenDown01, format.height)} px, mirror ${deg(e[1].mirrorOffSeenDeg)} deg off | eyes from the flame ${f(e[0].fromLightM)}, ${f(e[1].fromLightM)} m | in frame: eyes ${inside('eyes')}, nose ${inside('nose')}, head over the water ${headPart.inFrameAndCutByNeither}/${headPart.points} clear | body: ${w.inFrame}/${w.points} of all its points in the frame; over the water ${o.inFrameAndCutByNeither}/${o.points} in the frame and clear, cut by carried ${JSON.stringify(o.carriedBy)}, by the scene ${JSON.stringify(o.sceneBy)}`);
+}
 // Round 1: one line more for each try, by tick and by place on the line.
-const deg = (v) => (v === null ? 'none' : v.toFixed(1));
 for (const t of [today, ...tries, ...alongTries]) {
   const o = t.skin.overTheWater;
   console.log(`R1 tick ${t.tick}${t.alongGiven !== null ? ` nose put at ${t.alongGiven} m` : ''}: nose ${f(t.animal.alongM)} m along, deep ${f(t.animal.deepM)}; heads ${deg(t.headsAwayDeg)} deg off the way to his eye (0 at him, 180 away); skin over the water ${o.inFrameAndCutByNeither}/${o.points} in the frame and cut by neither, carried ${JSON.stringify(o.carriedBy)}, scene ${JSON.stringify(o.sceneBy)}`);
