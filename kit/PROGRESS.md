@@ -1076,7 +1076,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 
 - Dec 9, 2026: the same notice, cause UNKNOWN: 3:26 PM MT, `scenes_near_builder`, reading four sheets (withdrawn); between 7:25 and 7:31 PM MT, `tools_builder`, step UNKNOWN (stopped); 9:12 PM MT, `look_builder`, the water's step 2 (stopped). The first two work on; look_builder is idle on the lead's order.
 - Dec 10, 2026: `look_builder`. The same notice, before note n3785; the step it held is UNKNOWN to it (last state line Dec 9, 9:07 PM MT: step 2 on `agent/look-water-drawn`). That step stays stopped; no second way.
-- Dec 11, 2026: `look_builder`, 9:59 PM MT, the same notice (the lead's mail, 10:17 PM MT); its fifth here and in the archive. The step: the heart's light, the deputy's note n4301; the heart's lit air was blocked at it on Dec 7. Stopped; no other way before the lead's answer.
+- Dec 11, 2026: `look_builder`, 9:59 PM MT, the same notice (the lead's mail, 10:17 PM MT); its fifth here and in the archive. The step: the heart's light, the deputy's note n4301; the heart's lit air was blocked at it on Dec 7. Stopped for every builder until Brandon rules (the lead, 10:41 PM MT); the list: `kit/STOPPED-STEPS.md`.
 
 ## Probe results
 
