@@ -1,0 +1,47 @@
+Probe 19, the output as the script printed it (the whole file of numbers stays in out/work/band/probe19-world-key-off-ee0e71b6d.json).
+WHO engine_builder. HEAD agent/core-particles-key ee0e71b6dd70301e0700fd3953350d12092d00b9 as it is (the key off), the working build of 8:59 AM MT, in out/work/wt-play. RC 0. 9:11 to 9:17 AM MT, Dec 12. Start: work disk 1,062 MB free, memory disk 2,684; no build; the probe wrote under 1 MB.
+COMMAND (inside out/work/wt-play): BAND_AIR=1 BAND_FLAGS=--use-angle=gl xvfb-run -a node ../wt-report/red-green/band/band-inputs.mjs probe19-world-key-off-ee0e71b6d dist - let:rest ready (frames:15, ten times)
+drawn by ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL 4.5)
+1 start t=2 frames=2 came=null line=true load=22/0/22 buffer [1280,835] box [0,0,1280,835] solid [] pale [[0,460],[462,465]] r700 [77,46,101] r720 [73,54,90] r740 [69,50,89]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":0,"rig":{"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [73,45,108] paleLow []
+2 let:rest t=2.9 frames=3 came=null line=true load=35/33/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [[0,444]] r700 [76,46,101] r720 [73,54,90] r740 [68,49,89]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":0,"rig":{"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [73,45,108] paleLow []
+3 ready t=19.8 frames=10 came=true line=true load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [42,24,94] r720 [40,20,80] r740 [37,18,74]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":0,"rig":{"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [39,17,95] paleLow []
+4 ready t=22.2 frames=11 came=true line=true load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [42,24,94] r720 [40,20,80] r740 [37,18,73]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":0,"rig":{"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [40,17,95] paleLow []
+5 frames:15 t=55.4 frames=26 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [41,20,97] r720 [38,21,103] r740 [38,19,65]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":52,"rig":{"p":[3.1,-1.1,74.28442222222223],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [39,17,105] paleLow []
+6 frames:15 t=88.9 frames=41 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [41,21,125] r720 [40,21,113] r740 [40,20,81]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":112,"rig":{"p":[3.1,-1.1,72.90308888888889],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [41,19,129] paleLow []
+7 frames:15 t=122.5 frames=56 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [43,24,173] r720 [41,23,126] r740 [38,21,106]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":172,"rig":{"p":[3.1,-1.1,71.68175555555555],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [41,19,183] paleLow []
+8 frames:15 t=156.4 frames=71 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [42,25,134] r720 [40,26,124] r740 [39,23,114]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":232,"rig":{"p":[3.1,-1.1,70.62042222222223],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [41,21,141] paleLow []
+9 frames:15 t=189.8 frames=86 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [49,20,150] r720 [39,24,119] r740 [36,24,111]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":292,"rig":{"p":[3.1,-1.1,69.71908888888889],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [42,16,151] paleLow []
+10 frames:15 t=223.6 frames=101 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [45,24,135] r720 [44,23,121] r740 [41,20,95]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":352,"rig":{"p":[3.1,-1.1,68.97775555555556],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [43,20,148] paleLow []
+11 frames:15 t=257 frames=116 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [39,24,119] r720 [41,25,146] r740 [40,23,100]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":412,"rig":{"p":[3.1,-1.1,68.39642222222223],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [42,22,253] paleLow []
+12 frames:15 t=289.8 frames=131 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [60,26,249] r720 [61,24,252] r740 [38,25,117]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":472,"rig":{"p":[3.1,-1.1,67.97508888888889],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [51,20,254] paleLow []
+13 frames:15 t=324.1 frames=146 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [58,26,242] r720 [57,23,244] r740 [58,23,245]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":532,"rig":{"p":[3.1,-1.1,67.71375555555557],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [57,21,253] paleLow []
+14 frames:15 t=358.1 frames=161 came=true line=false load=375/375/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [63,26,245] r720 [59,23,232] r740 [48,23,231]
+   air {"inTheAir":0,"parts":[],"sourcesWithout":0}
+   pose {"tick":592,"rig":{"p":[3.1,-1.1,67.61242222222222],"yawDeg":-5.026273299318888},"headQ":[0,-0.044,0,0.999],"fault":null} band694-746 [57,19,251] paleLow []
+buffer [1280,835] box [0,0,1280,835] said ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent."]

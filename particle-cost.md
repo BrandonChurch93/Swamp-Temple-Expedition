@@ -215,3 +215,77 @@ and running would show the particles. Both wait on a word.
 
 Lines: red-green/band/probe17.txt. Builds: red-green/particles/particles-key-on-build-ee0e71b6d.txt and
 particles-key-off-build-ee0e71b6d.txt.
+
+## The twin with the key off, and the whole world in with the key off and on (probes 18, 19, 20; written 9:25 AM MT, Dec 12)
+
+All three on agent/core-particles-key ee0e71b6dd70301e0700fd3953350d12092d00b9, the plain address, one device pixel
+a CSS pixel, the canvas 1,280 by 835, drawn by ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL 4.5), each RC 0.
+The branch stayed at ee0e71b6d: the key was on in the working tree only for probe 20, never committed, set back at
+once after the probe (line 345 of src/core/draw.ts read false again, the tree clean), and the working build made
+again with the key off (rc 0), so no build with the key on lies in dist.
+
+### (a) Probe 18: probe 17's twin with the key off
+
+MEASURED, 9:03 to 9:10 AM MT. The same build steps, the same state (every file in but boardwalk/canopy.glb, then 450
+frames with no input), the same ratio: the two columns differ in the key alone.
+
+| | key on, probe 17 | key off, probe 18 |
+|---|---|---|
+| pale runs in the first two readings | rows 0 to 460 and 462 to 465, twice | rows 0 to 460 and 462 to 465, twice |
+| readings after them with any pale run | 0 of 30 | 0 of 30 |
+| readings with a pale run low in the window | 0 of 32 | 0 of 32 |
+| rows 694 to 746, mean of 255, over the 30 | 51 to 52 | 51 |
+| the same, least | 17 to 18 | 17 to 19 |
+| the same, most | 112 to 127 | 112 to 127 |
+| solid, white or flat bright runs after the first two | none | none |
+| the loading line | stands in all 32 | stands in all 32 |
+| the world's tick | 0 in all 32 | 0 in all 32 |
+| frames, seconds | 453, 407.6 | 453, 432.3 |
+
+What it shows: in this state the key changes nothing that the probe reads, within one or two of 255. It says no
+more of the particles than probe 17 did: the world does not tick here.
+
+### (b) Probes 19 and 20: the whole world in and running, the key off and the key on
+
+MEASURED, 9:11 to 9:17 (key off) and 9:18 to 9:24 AM MT (key on). Steps: every file let in (let:rest), frames until
+the world came, then 150 frames with no input in ten readings. The world came in both (375 files asked, 375 back),
+the loading line went, the tick ran from 0 to 592 (key off) and 596 (key on): the run with the key on took one frame
+more to come, so its readings stand four ticks later than the other's.
+
+The particles in the air were counted by the page's own code after each reading (window.showcase.info().scene:
+particlesInTheAir, the sum of what the drawer draws of every source in the picture, and particleParts, the parts
+that stand in the picture as sources). The switch is BAND_AIR=1 of red-green/band/band-inputs.mjs; without it the
+script runs as before.
+
+| reading | tick, off / on | rows 694 to 746 mean, least, most: key off | key on | pale runs, off / on | particles in the air, off / on | sources in the picture, off / on |
+|---|---|---|---|---|---|---|
+| 3 (came) | 0 / 0 | 39, 17, 95 | 39, 17, 95 | none / none | 0 / 0 | 0 / 0 |
+| 4 | 0 / 0 | 40, 17, 95 | 39, 17, 95 | none / none | 0 / 0 | 0 / 0 |
+| 5 | 52 / 56 | 39, 17, 105 | 39, 17, 105 | none / none | 0 / 0 | 0 / 0 |
+| 6 | 112 / 116 | 41, 19, 129 | 41, 19, 127 | none / none | 0 / 0 | 0 / 0 |
+| 7 | 172 / 176 | 41, 19, 183 | 41, 19, 186 | none / none | 0 / 0 | 0 / 0 |
+| 8 | 232 / 236 | 41, 21, 141 | 40, 22, 140 | none / none | 0 / 0 | 0 / 0 |
+| 9 | 292 / 296 | 42, 16, 151 | 42, 16, 150 | none / none | 0 / 0 | 0 / 0 |
+| 10 | 352 / 356 | 43, 20, 148 | 43, 20, 153 | none / none | 0 / 0 | 0 / 0 |
+| 11 | 412 / 416 | 42, 22, 253 | 43, 22, 254 | none / none | 0 / 0 | 0 / 0 |
+| 12 | 472 / 476 | 51, 20, 254 | 52, 20, 254 | none / none | 0 / 0 | 0 / 0 |
+| 13 | 532 / 536 | 57, 21, 253 | 57, 21, 252 | none / none | 0 / 0 | 0 / 0 |
+| 14 | 592 / 596 | 57, 19, 251 | 58, 20, 251 | none / none | 0 / 0 | 0 / 0 |
+
+Readings 1 and 2 are before the world came (the first frame and the frame after the files were let in): pale runs
+stand in both columns, as in every probe before; 0 particles, 0 sources. No solid, white or flat bright run in any
+reading after them, in either column. 161 frames in 358.1 seconds (key off), 162 in 357.4 (key on).
+
+What it shows: with the whole world in and running, rows 694 to 746 are pale in no reading with the key on, and
+their numbers follow the key off's within 1 in the mean and the least and within 5 in the most, four ticks apart.
+
+What it does not show, said plainly: **no particle was in the air in any reading, with either key: 0 of 28.** No
+source of particles stands in the picture at the landing at all. STATED from the code, not probed: the only code
+outside the tests that makes a source of particles is src/scenes/escape/torrents.ts (the escape's falls and
+sprays), so the key can change what is drawn only where the escape's hall is in the picture. For the landing this
+settles the question (the key has nothing to draw there); of what the round particle looks like or costs in the
+page it says nothing. The one reading that would is the same pair started in the escape (the address with
+preset=escape, where the sources stand): NOT RUN, it waits on a word.
+
+Lines: red-green/band/probe18.txt, probe19.txt, probe20.txt and probe19-20-side-by-side.txt. Builds:
+red-green/particles/particles-key-on-build2-ee0e71b6d.txt and particles-key-off-build2-ee0e71b6d.txt.

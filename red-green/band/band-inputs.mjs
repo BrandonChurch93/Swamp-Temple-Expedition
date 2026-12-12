@@ -125,6 +125,12 @@ const frameAndRead = async (stage, quiet = false) => {
   // Where the walker stands and looks, as the page's own state says it (numbers only).
   const pose = await page.evaluate(() => { try { const s = window.showcase && window.showcase.state ? window.showcase.state() : null; return s ? { tick: s.tick, scene: s.scene, standIn: s.standIn, walker: s.walker ?? null, fault: s.fault ? String(s.fault.code ?? s.fault).slice(0, 60) : null } : null; } catch (e) { return { threw: String(e).slice(0, 120) }; } });
   steps[steps.length - 1].pose = pose;
+  // BAND_AIR set: the particles the drawer draws in this picture, counted by the page's own code (info().scene), read after the canvas. Not set: nothing changes.
+  if (process.env.BAND_AIR) {
+    const air = await page.evaluate(() => { try { const d = window.showcase.info().scene; return { inTheAir: d.particlesInTheAir, parts: d.particleParts, sourcesWithout: (d.sourcesWithout ?? []).length }; } catch (e) { return { threw: String(e).slice(0, 120) }; } });
+    steps[steps.length - 1].air = air;
+    console.log('   air', JSON.stringify(air));
+  }
   console.log('   pose', JSON.stringify(pose && pose.walker ? { tick: pose.tick, rig: pose.walker.rig, headQ: pose.walker.head && pose.walker.head.q.map((v) => Math.round(v * 1000) / 1000), fault: pose.fault } : pose).slice(0, 300), 'band694-746', JSON.stringify(got.band), 'paleLow', JSON.stringify(got.paleLow), ...(got.scale === 1 && got.ratio === 1 ? [] : ['ratio', got.ratio, 'scale', got.scale, 'bandRows', JSON.stringify(got.bandRows)]));
   return got;
 };

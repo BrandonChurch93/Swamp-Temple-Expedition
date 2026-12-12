@@ -1,0 +1,17 @@
+Probes 19 (a, key off) and 20 (b, key on) reading for reading, made by out/work/scratch/band-pair.mjs from the two files of numbers.
+labels probe19-world-key-off-ee0e71b6d | probe20-world-key-on-ee0e71b6d seconds 358.1 | 357.4 steps 14 | 14
+n  stage      | frames a b | came a b | line a b | tick a b | band694-746 a | b | pale a | b | in the air a b | parts a b
+ 1 start      | 2 2 | null null | true true | 0 0 | [73,45,108] | [73,45,108] | [[0,460],[462,465]] | [[0,460],[462,465]] | 0 0 | 0 0
+ 2 let:rest   | 3 3 | null null | true true | 0 0 | [73,45,108] | [63,19,104] | [[0,444]] | [[0,129],[163,189],[340,430]] | 0 0 | 0 0
+ 3 ready      | 10 11 | true true | true true | 0 0 | [39,17,95] | [39,17,95] | [] | [] | 0 0 | 0 0
+ 4 ready      | 11 12 | true true | true false | 0 0 | [40,17,95] | [39,17,95] | [] | [] | 0 0 | 0 0
+ 5 frames:15  | 26 27 | true true | false false | 52 56 | [39,17,105] | [39,17,105] | [] | [] | 0 0 | 0 0
+ 6 frames:15  | 41 42 | true true | false false | 112 116 | [41,19,129] | [41,19,127] | [] | [] | 0 0 | 0 0
+ 7 frames:15  | 56 57 | true true | false false | 172 176 | [41,19,183] | [41,19,186] | [] | [] | 0 0 | 0 0
+ 8 frames:15  | 71 72 | true true | false false | 232 236 | [41,21,141] | [40,22,140] | [] | [] | 0 0 | 0 0
+ 9 frames:15  | 86 87 | true true | false false | 292 296 | [42,16,151] | [42,16,150] | [] | [] | 0 0 | 0 0
+10 frames:15  | 101 102 | true true | false false | 352 356 | [43,20,148] | [43,20,153] | [] | [] | 0 0 | 0 0
+11 frames:15  | 116 117 | true true | false false | 412 416 | [42,22,253] | [43,22,254] | [] | [] | 0 0 | 0 0
+12 frames:15  | 131 132 | true true | false false | 472 476 | [51,20,254] | [52,20,254] | [] | [] | 0 0 | 0 0
+13 frames:15  | 146 147 | true true | false false | 532 536 | [57,21,253] | [57,21,252] | [] | [] | 0 0 | 0 0
+14 frames:15  | 161 162 | true true | false false | 592 596 | [57,19,251] | [58,20,251] | [] | [] | 0 0 | 0 0
