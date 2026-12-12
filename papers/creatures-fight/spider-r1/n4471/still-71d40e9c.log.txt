@@ -1,0 +1,17 @@
+WHO creatures_builder
+WHEN 5:12:50 AM Dec 12 MT
+HEAD 71d40e9ccf1daebe74eea698f433e5c6baa55e41 (HEAD)
+TREE 0 changed paths
+COMMAND npm run still -- --scene world --view spider.test --tier rough --width 1360 --height 765 --out out/work/creatures/sp1/draw/spider-test-rough-main-71d40e9c.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view spider.test --tier rough --width 1360 --height 765 --out out/work/creatures/sp1/draw/spider-test-rough-main-71d40e9c.png
+
+still: out/work/creatures/sp1/draw/spider-test-rough-main-71d40e9c.png
+  the world, the view spider.test in the state it names: the preset roots.rears at tick 60; from the camera of S08 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1360x765, tier rough (1 sample), 36.35 s to draw, 5.96 s to load
+  of the 36.352 s to draw: 36.097 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.255 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 d93dbf28c13522788bc1664e25e726213af939ac5d2b2a125d3333d0a3df54de
+  No stand-in piece is in the list the picture is drawn from: it names 319 built models of 315 parts and 11 built sheets of water of 11 parts.
+RC 0
+
