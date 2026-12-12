@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch149 is on `main`; batch150 is not cut.
+- Open step: batches: batch150 is on `main`; batch151 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3293,6 +3293,7 @@ none
 - Dec 11, 2026, 11:01 PM MT: Brandon's words of 10:28 PM recorded whole under Notes from Brandon; sound unchanged; quality 12 hours from them.
 - Dec 11, 2026, 11:01 PM MT: Band, probe 15, once, staged copy of 2f62d0b37, local: 453 frames, rows 694 to 746 pale in none; mean 47 to 73 of 255.
 - Dec 11, 2026, 11:01 PM MT: The kerbs' expected fail names the manager's ruling; this log has it Dec 4, 1:31 AM: kerbs stay, the walk is right.
+- Dec 11, 2026, 11:36 PM MT: Landed, by addendum 019: batch 150, agent/scenes-near-mends e761ca24b merged into main: the boardwalk's lianas, take 171: wound ropes in a slack curve where poles stood; no test touched; reading 4 and 4, unreviewed.
 
 ## From planning (Dec 1, 2026)
 
