@@ -1,0 +1,11 @@
+The frame's cost before and after, preview tier (4 samples), 1280x720, one still each, by the still's own record
+(pageDrawSeconds of the .json beside the picture: the page's own call, to the tick, the models, the draw and the read of the pixels).
+Machine: 4 cores, SwiftShader (no graphics card). Main's second draw and the build's were drawn one after the other with only light commands beside them; main's own two draws differ by 2 to 5 s, so read the rows to about that. All MEASURED.
+
+causeway.test   main, first draw 111.8 s   main, second draw 117.0 s   the build (aa83348a, same code as the head but for a test file) 133.1 s   over main's second draw +14 %   main's two pictures the same to the pixel: True
+crossing.test   main, first draw 111.6 s   main, second draw 114.0 s   the build (aa83348a, same code as the head but for a test file) 136.2 s   over main's second draw +20 %   main's two pictures the same to the pixel: True
+gate.test   main, first draw 120.4 s   main, second draw 123.6 s   the build (aa83348a, same code as the head but for a test file) 145.5 s   over main's second draw +18 %   main's two pictures the same to the pixel: True
+
+What costs: one more mirror pass (the scene over the higher water, at the mirror's own scale) in a frame where the higher water is in the frustum.
+In a frame where it is not, no pass is added (the code: OutsideLook.upperSeen; the seven views at 0 pixels drew it so).
+No budget, tier or size was touched. npm run budget (the heavy test scene) was not run: UNKNOWN there.

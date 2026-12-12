@@ -1,0 +1,26 @@
+Pixels differing from main 8f77a8ff6e78 in the fourteen test views and boardwalk.look, rough tier, 640x360 (230400 pixels a view).
+Every view drawn by: npm run still -- --scene world --view <view> --tier rough --width 640 --height 360 --out <path>
+Main drawn before any change (hands.test and spider.test from a second tree of main at the same commit); the build at cd58f0ebad873b85e1a5df59f230ce3fb1c3bf9e.
+A pixel differs where any channel differs. The four numbers are the box of the differing pixels (left, top, right, bottom). All MEASURED, 2:26 PM MST, Dec 12, 2026.
+
+landing.test: 7 of 230400 differ (271, 105, 279, 105)
+boardwalk.test: 600 of 230400 differ (129, 79, 457, 83)
+boardwalk.look: 721 of 230400 differ (123, 122, 497, 126)
+alligator.test: 0 of 230400 differ 
+logrun.test: 0 of 230400 differ 
+roots.test: 0 of 230400 differ 
+flooded.test: 0 of 230400 differ 
+heart.test: 0 of 230400 differ 
+escape.test: 0 of 230400 differ 
+sideroom.test: 0 of 230400 differ 
+causeway.test: 10248 of 230400 differ (0, 196, 639, 264)
+crossing.test: 5945 of 230400 differ (0, 147, 639, 169)
+gate.test: 12407 of 230400 differ (0, 316, 639, 359)
+hands.test: 431 of 230400 differ (394, 189, 639, 197)
+spider.test: 0 of 230400 differ 
+
+0 in eight: alligator.test, logrun.test, roots.test, flooded.test, heart.test, escape.test, sideroom.test, spider.test.
+Not 0 in six views of other units: landing.test 7, boardwalk.test 600, boardwalk.look 721, hands.test 431 (each a thin band where
+the causeway's water is seen from far, standing above the swamp with no wall under its edge), crossing.test 5945 (the same, near),
+gate.test 12407 (the water beside the way, at the foot of the picture). The unit's own view, causeway.test: 10248.
+The lead rules these view by view (note n4622).
