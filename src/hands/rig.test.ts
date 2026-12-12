@@ -137,6 +137,22 @@ describe('the built hands', () => {
     expect(Math.abs(dot(between(a, b, 1 / 2), a))).toBeCloseTo(1, 12);
   });
 
+  it('part the fingers of a shut hand by hands.build.fingerPartDeg of the config: degrees above 0, which the rig reads and never replaces, and without which the build stops by the key\'s name', () => {
+    // The lead's ruling of Dec 11, 2026, 11:43 PM MT (ASK 51, the one more line): "The number in the config is held
+    // by a case of its own". No degree is written in this file: the number is read from the config, and a test's own
+    // number put in its place is the number the rig reads.
+    const build = (sources.config as unknown as { hands: { build: Record<string, unknown> } }).hands.build;
+    const deg = build.fingerPartDeg as number;
+    const withPart = (v: unknown): WalkSources => ({ ...sources, config: { ...sources.config, hands: { ...(sources.config as unknown as { hands: object }).hands, build: { ...build, fingerPartDeg: v } } } as unknown as WalkSources['config'] });
+    expect(typeof deg).toBe('number');
+    expect(Number.isFinite(deg)).toBe(true);
+    expect(deg).toBeGreaterThan(0);
+    expect(buildOf(new Walk().world).fingerPartDeg).toBe(deg);
+    expect(buildOf(new Walk({ sources: withPart(deg / 2) }).world).fingerPartDeg).toBe(deg / 2);
+    // Missing, null, zero, below zero, a string or no number: the build stops, and its message names the key.
+    for (const none of [undefined, null, 0, -deg, `${deg}`, Number.NaN]) expect(() => buildOf(new Walk({ sources: withPart(none) }).world), String(none)).toThrow(/fingerPartDeg/);
+  });
+
   it('are shut as far as the grip of the held thing asks, from the config: open while free, shut whole on nothing, and by the share of its kind on a thing', () => {
     const w = new Walk();
     const [first, second] = carried(w);
