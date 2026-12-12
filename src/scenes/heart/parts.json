@@ -249,6 +249,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-1.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -269,6 +271,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-2.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -289,6 +293,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-3.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -309,6 +315,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-4.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -329,6 +337,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-5.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -349,6 +359,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-6.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -369,6 +381,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-7.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -389,6 +403,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-8.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -409,6 +425,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-9.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -429,6 +447,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-10.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -449,6 +469,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-11.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -469,6 +491,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-12.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -489,6 +513,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-13.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -509,6 +535,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-14.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -529,6 +557,8 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py",
           "public/models/heart/stone/chamber-wall-run-15.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
@@ -893,7 +923,9 @@
           "public/models/heart/stone/moss-on-the-chamber-wall-and-roots-down-it.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
-          "src/scenes/heart/stone.ts"
+          "src/scenes/heart/stone.ts",
+          "pipeline/generated/heart/wall.params.json",
+          "pipeline/generated/heart/wall.py"
         ],
         "script": {
           "branch": "agent/scenes-far-bake",

@@ -29,151 +29,151 @@
    "part": "heart.chamber-wall-run-1",
    "file": "chamber-wall-run-1.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 2048,
-   "bytes": 121056,
-   "sha256": "604737b1e656e6e8a6fae7d1ed8cadd3b17bc31fcf83f83d32702d3a2e4d2081"
+   "bytes": 121060,
+   "sha256": "f1d9fc5727ac3f8c7f8f373f97c09c0813dde1941eedc6b7ce052c0f7c4dea79"
   },
   {
    "part": "heart.chamber-wall-run-10",
    "file": "chamber-wall-run-10.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 21885,
-   "bytes": 917420,
-   "sha256": "40a6081d294b77b1d409c15335433d8f4bb4b5630e8cca2842b2727f6d7aaab1"
+   "bytes": 917424,
+   "sha256": "296f0483ed2410a0a1fe9869486c5ebdbb973ef9d9f576fa4769e7c5fe582d42"
   },
   {
    "part": "heart.chamber-wall-run-11",
    "file": "chamber-wall-run-11.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 21200,
-   "bytes": 887156,
-   "sha256": "5eccacbaf3f92d13769d1c31f777e6d51bcce69df65c193627fc351124f88926"
+   "bytes": 887160,
+   "sha256": "c91a7c7bd7f5424ef7c796dbc5bea113cd9f627d99420ae8e0c6272982ab5fe6"
   },
   {
    "part": "heart.chamber-wall-run-12",
    "file": "chamber-wall-run-12.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 2445,
-   "bytes": 146460,
-   "sha256": "c5405843b644fc382e3cc689781fcd1316dbb26054a45a7c7ad221611e95637d"
+   "bytes": 146464,
+   "sha256": "7bc63dae899601b0890a30a710b547a8b7c73b3a13e676a729aca78933ddd7b7"
   },
   {
    "part": "heart.chamber-wall-run-13",
    "file": "chamber-wall-run-13.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 2072,
-   "bytes": 121484,
-   "sha256": "8c6b05b85b5d7b4477b194f826d3e180e8fc048a17d9b431bc6035b938447130"
+   "bytes": 121488,
+   "sha256": "35b231a2f91fd8a1aaed6da72049e2713a539f572895ed05b32b56c265ce58c3"
   },
   {
    "part": "heart.chamber-wall-run-14",
    "file": "chamber-wall-run-14.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 2010,
-   "bytes": 117976,
-   "sha256": "089f60137021f68ee03482b54f901ffe30e106e1aaa86c0cb332259550a6ce97"
+   "bytes": 117980,
+   "sha256": "d36e593857f197f0a5487c78265ff543c63e9ee847193953c7b18e162b25fcf6"
   },
   {
    "part": "heart.chamber-wall-run-15",
    "file": "chamber-wall-run-15.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 13279,
-   "bytes": 563992,
-   "sha256": "66c702b2816ecb9ff25553e5cdb21d598f5b662ee6cfb5cf69233a85a8785713"
+   "bytes": 563996,
+   "sha256": "86e7a805e4cacfbae854ea456e9268419b96adf59b560f6fdc22e4d1ebc389e6"
   },
   {
    "part": "heart.chamber-wall-run-2",
    "file": "chamber-wall-run-2.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 2211,
-   "bytes": 132844,
-   "sha256": "b4213ffa48dcb0ebd4eb95352f301862be7404d7a1b2563900e47bd5d6a5e8db"
+   "bytes": 132848,
+   "sha256": "367e9a3cfdc600c16aae13396f54dd529efddc794979ca60828096f715a26847"
   },
   {
    "part": "heart.chamber-wall-run-3",
    "file": "chamber-wall-run-3.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 1779,
-   "bytes": 105612,
-   "sha256": "ae5b8a8717a42d1d598e1c1f8d7f957f25b8e7f286a10c5bddfa9d5a9a8fc6ee"
+   "bytes": 105616,
+   "sha256": "9fc5e3eb0b3765472e53b35042a2201c935ce8a97d8914f519ed8ae83d5663a5"
   },
   {
    "part": "heart.chamber-wall-run-4",
    "file": "chamber-wall-run-4.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 2282,
-   "bytes": 136740,
-   "sha256": "e897b33282a0396df56be3585cddce71a0de8f63296916895185133e9727ba95"
+   "bytes": 136744,
+   "sha256": "a95288803011f7de36406109a8cd901e2ce1a02781446051623ab58ce06a59ef"
   },
   {
    "part": "heart.chamber-wall-run-5",
    "file": "chamber-wall-run-5.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 22671,
-   "bytes": 957188,
-   "sha256": "cc1ac3b5bd8f3d2b4435039ace9cd8c7aecc2214de2d6b0b12d22fc88dc97bde"
+   "bytes": 957192,
+   "sha256": "ac984458a5cdba28d90dfd4e68ae918c10017ed3760f90ae6464fbd88180aeec"
   },
   {
    "part": "heart.chamber-wall-run-6",
    "file": "chamber-wall-run-6.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 19819,
-   "bytes": 820740,
-   "sha256": "4ec67df9916bacf2ef738dbbca399aae9be39160f1051dc2469930384ff941fe"
+   "bytes": 820744,
+   "sha256": "7f850c5ee9971e74e821eed2b5d6349a2e954c4a17377cd0e12d46b6bff367e7"
   },
   {
    "part": "heart.chamber-wall-run-7",
    "file": "chamber-wall-run-7.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 22939,
-   "bytes": 968144,
-   "sha256": "f339d2bbe995c3fb81ca771185eba46cc98f7eb48344d03e3a3cb4c2ad945862"
+   "bytes": 968148,
+   "sha256": "781c863e5b289719335983c31136f027824a69224e4f330079a28bddc9e7acf9"
   },
   {
    "part": "heart.chamber-wall-run-8",
    "file": "chamber-wall-run-8.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 21902,
-   "bytes": 910404,
-   "sha256": "8b5836b9dea9169c07c2efd4bb91d60021dfd043e4c123921135d421445e6b50"
+   "bytes": 910408,
+   "sha256": "9702b43477287631740225c833761c932cc5b274edf5c21086e06a9f22588308"
   },
   {
    "part": "heart.chamber-wall-run-9",
    "file": "chamber-wall-run-9.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 22798,
-   "bytes": 954812,
-   "sha256": "c01e2da83a900affe319b711d543658504be325d0fd02635e6eb9c246bad7a6c"
+   "bytes": 954816,
+   "sha256": "6da7c60198ca68c4aef74ef844e9dcb0403bb8a2d934ec3bef3bfd26d7eba64e"
   },
   {
    "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
@@ -250,11 +250,11 @@
    "file": "moss-on-the-chamber-wall-and-roots-down-it.glb",
    "materials": [
     "hanging-root-curtain",
-    "wet-wall-block-stone"
+    "heart-chamber-wall-stone"
    ],
    "triangles": 33498,
-   "bytes": 1544760,
-   "sha256": "e1cd0b722703fe1163a563180f5f30f690f52ca4dbbc3f08d8f2757726d94424"
+   "bytes": 1544764,
+   "sha256": "670aef17c4ba58143c0e22c6039fe7a771c198799e32beef0173ea5d04894681"
   },
   {
    "part": "heart.orchids-at-the-foot-of-the-tree",

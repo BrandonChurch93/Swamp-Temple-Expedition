@@ -1,0 +1,49 @@
+{
+  "note": "The numbers of wall.py (RECIPE.md beside it): the chamber wall of the heart, written by code from its made files. Each is the build's starting number, set by the heart's builder on Dec 12, 2026 (round 2 of the whole Heart: the lead's ruling of 2:56 PM MT, Dec 12, 2026, point 3: 'make the wall's shapes by code first, in your own draw or by a script that writes the model file'); it is tuned by measuring, and every change is logged.",
+  "sets": [
+    "public/models/heart/stone/models.json",
+    "public/models/heart/stone/rough/models.json"
+  ],
+  "setsNote": "The tables of the two sets of the heart's made stone, from the root of the repo; the files a table names lie beside it.",
+  "from": "wet-wall-block-stone",
+  "surface": "heart-chamber-wall-stone",
+  "surfaceNote": "The name the wall's files give their stone after this script: a row of the heart wall's own in config/look.json (the lead's ruling of 2:56 PM MT, Dec 12, 2026, point 2), so that the wall alone wears it; the passage, the steps, the altar and the paving keep the shared name.",
+  "wall": "^Chamber wall, run ([0-9]+)$",
+  "wallNote": "The things of world/layout.json whose files are written, by name.",
+  "dressing": [
+    "Moss on the chamber wall and roots down it"
+  ],
+  "dressingNote": "Dressing whose piece of the wall's stone (the moss on the wall's top and face) wears the wall's row with it.",
+  "rings": {
+    "runs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "centreOverFloorM": 1.75,
+    "rings": 7,
+    "pitchM": 0.14,
+    "skinM": [
+      -0.03,
+      0.12
+    ],
+    "note": "Where the reliefs lie, as the bake cut them (pipeline/blender/heart/RECIPE.md, take 73; src/scenes/heart/stone.test.ts reads the same numbers): the seven runs behind the tree, each relief's middle over the paving, its rings and their pitch, and how far before and behind the solid's face a point counts as the face's skin.",
+    "nearM": 0.1,
+    "nearMNote": "How far round a point of the skin the script looks for the face's own level (the least depth found): more than half a ring's pitch, so a crest is always in reach.",
+    "cutM": [
+      0.008,
+      0.03
+    ],
+    "cutMNote": "How deep under the face's own level a point lies where the cut begins to count and where it counts whole. Set at 4:08 PM MT, Dec 12, 2026: 0.008 to 0.03, so that the worn half of a ring (the bake's patches wear a cut to under half its depth) fades out and a whole cut of 0.05 counts whole.",
+    "moss01": 0.0,
+    "moss01Note": "The look's mask of moss (COLOR_0, red) in a whole cut; never under what the file had. LOG 4:08 PM MT, Dec 12, 2026: 1.0, 0.75 and 0.55 were tried (rough stills w1 to w12 and x1 to x9 and previews w2p, w4p and w5p of heart.test beside S12 and the judged copy, unmarked): with the look's moss colour, which is near black green, the rings stood as heavy dark drawn targets on the wall (previews w2p and w4p), the fault the deputy's note n4284 names ('dark drawn rings'); at 0 the script adds no moss to a cut and the file's own mask stands.",
+    "open01": 0.15,
+    "open01Note": "The look's mask of how open the skin is (COLOR_0, blue) in a whole cut; never over what the file had: the cut is a hollow, and the look darkens a hollow (surfaces.hollowDarken01). LOG 4:08 PM MT, Dec 12, 2026: 0.25 and 0.4 were tried with moss in the cut, 0.6 alone (rough w3: the rings were lost at the picture's distance), 0.15 alone (preview w5p, rough w7): the rings read as worn grey rings, darker than the face, and are found at the picture's distance.",
+    "wet01": 0.0,
+    "wet01Note": "The look's mask of wet (COLOR_0, green) in a whole cut; never under what the file had. LOG 4:08 PM MT, Dec 12, 2026: 1.0 was tried with the moss (preview w2p) and darkened the rings further; at 0 the script adds no wet and the file's own mask stands."
+  }
+}
