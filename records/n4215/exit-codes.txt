@@ -1,0 +1,4 @@
+run-1-unset: exit 0 (env -u SOUND_CREDENTIAL unshare -rn bash out/work/sound/no-call-check-2026-12-11.sh <the checkout>)
+run-2-set-empty: exit 1 (env SOUND_CREDENTIAL= unshare -rn bash ... <the checkout>; the variable set and empty for that one process)
+run-3-clean-folder: exit 0 (env -u SOUND_CREDENTIAL unshare -rn bash ... <a folder with nothing in it>)
+net-inside: /proc/net/dev read inside env -u SOUND_CREDENTIAL unshare -rn: lo alone

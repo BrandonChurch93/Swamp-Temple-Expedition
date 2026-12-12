@@ -1,0 +1,5 @@
+no-call-check-2026-12-11, Dec 11, 2026, 5:00:50 PM MT, in /home/user/workspace/Swamp-Temple-Expedition/out/work/sound_builder/n4215/clean-folder
+SOUND_CREDENTIAL unset: yes
+calls folder: none at out/work/sound/calls in this checkout (no request was ever started from it)
+ledger: none at audio/LEDGER.csv in this checkout
+exit 0

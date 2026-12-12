@@ -8,5 +8,6 @@ The sound builder's reports. This branch holds papers and records only: no sound
 - `records/n4179/`: the check's outputs of that work.
 - `faults.md`: the fault list of sound.
 - `papers/n4201/`: the machine checks of the 57 allowed takes in one channel, measured in memory (`in-one.json`), and the code that made it; `records/n4201/` holds the check's outputs.
+- `records/n4175/no-call-check-2026-12-11.sh`: the mended form of the check (note n4215): it looks no name up and reaches for no host. The old one stands untouched beside it and is not run. `records/n4215/`: the mended check's runs under no network, with their exit codes.
 
 Every piece named in the papers is a placeholder. Nothing here is marked approved, passed or complete. Nobody in the build can hear: nothing here says how a piece sounds.
