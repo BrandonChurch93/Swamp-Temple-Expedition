@@ -1,0 +1,19 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-particles-key, HEAD ee0e71b6dd70301e0700fd3953350d12092d00b9
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 8:39:22 AM MT, Dec 12; ended 8:39:23 AM MT, Dec 12
+what: the particles file on the merge
+command: npx vitest run tests/core/particles-round.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/particles-round.test.ts (7 tests) 45ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:39:23
+   Duration  618ms (transform 215ms, setup 0ms, import 393ms, tests 45ms, environment 0ms)
+
+--- end of output ---

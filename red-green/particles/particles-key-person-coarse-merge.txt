@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-particles-key, HEAD ee0e71b6dd70301e0700fd3953350d12092d00b9
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 8:39:30 AM MT, Dec 12; ended 8:44:22 AM MT, Dec 12
+what: person-coarse alone on the merge of main 1b9ffa497 into the particles key
+command: npx vitest run src/walk/person-coarse.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/person-coarse.test.ts (5 tests) 288913ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  57224ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  94023ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  53181ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  11308ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:39:31
+   Duration  291.13s (transform 887ms, setup 0ms, import 2.04s, tests 288.91s, environment 0ms)
+
+--- end of output ---

@@ -166,3 +166,18 @@ its floor of 500 MB: asked of the deputy first. NOT RUN: the slow files, the pag
 FOR THE LOOK, not touched here: the head of src/world/flying.ts says the drawer fills "a square for every
 particle"; with the key on that word is a round patch. A SOFT edge is still the look's (blend on, no depth write,
 a round sheet for the alpha in that file's material); at today's size it cost nothing measurable (above).
+
+## The key on main 1b9ffa497 (written 8:50 AM MT, Dec 12)
+
+MEASURED. agent/core-particles-key, head ee0e71b6dd70301e0700fd3953350d12092d00b9: main
+1b9ffa497ae222e081f311b3d978131ecf45120b merged (no rebase) on c17197892; nothing else changed; the key is off
+(src/core/draw.ts line 345). Against main four files differ: src/core/draw.ts, src/core/standins.ts,
+tests/core/particles-round.test.ts, tests/QUICK-SET.txt.
+
+- tsc: rc 0.
+- tests/core/particles-round.test.ts: rc 0, 7 passed.
+- src/walk/person-coarse.test.ts alone: rc 0, 5 passed; pins untouched (41,158 ticks, the three sums of lines 37 to 40).
+- The quick list whole: rc 0, 333 files, 3,282 passed, 1 expected fail, 2 skipped.
+
+NOT RUN on this head: the slow files, the page file, the probe with the key on.
+Logs: red-green/particles/particles-key-*-merge.txt.
