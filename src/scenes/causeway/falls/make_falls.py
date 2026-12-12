@@ -34,6 +34,8 @@ LOWER_WATER = -1.2
 # The wings of the head platform end at z 20.0 with their top at 0.0; the flight's walls are 0.4 m thick (outer
 # faces at x -2.4 and 2.4); the near plinths stand on the wings from z 17.6 to 19.6.
 WING_FRONT, WING_TOP, WALL_OUT, PLINTH_FRONT = 20.0, 0.0, 2.4, 19.6
+# The front of the causeway's own area (world/layout.json, area 3): beyond it the water is the crossing's.
+AREA_FRONT = 21.75
 G = 9.81
 
 
@@ -114,56 +116,78 @@ def blob(mesh, centre, radius, draw, spokes=9, tint=1.0):
         mesh.i += [c, rim[(k + 1) % spokes], rim[k]]
 
 
-def thread(mesh, draw, x, lip_z, top, foot, wide, out_mps, run_m, tint0, tint1, steps=10, lift=0.008, proud=0.012):
-    """Water that runs `run_m` over a flat top to its lip, leaves it at `out_mps` and falls to `foot`."""
+def thread(mesh, draw, x, lip_z, top, foot, wide, out_mps, run_m, tint0, tint1, steps=10, lift=0.008, proud=0.012, share=1.0, sway_m=0.012):
+    """Water that runs `run_m` over a flat top to its lip, leaves it at `out_mps` and falls toward `foot`: the whole way
+    down where `share` is 1, else that share of the way, thinning to nothing as a thread that breaks into drops does."""
     path, widths, tints = [], [], []
     y0 = top + lift
     for k in range(3):
         path.append((x, y0, lip_z - run_m + (run_m + proud) * k / 2.0))
         widths.append(wide * (0.55 + 0.225 * k)); tints.append(tint0 * 0.5)
-    fall_s = math.sqrt(2 * (y0 - (foot + lift)) / G)
-    sway = draw.between(-0.012, 0.012)
+    fall_s = math.sqrt(2 * (y0 - (foot + lift)) / G) * math.sqrt(share)
+    sway = draw.between(-sway_m, sway_m)
+    thin = 0.45 if share >= 1.0 else 0.92
     for k in range(1, steps + 1):
         t = fall_s * k / steps
         path.append((x + sway * (k / steps) ** 2, y0 - 0.5 * G * t * t, lip_z + proud + out_mps * t))
-        widths.append(wide * (1.0 - 0.45 * k / steps))
+        widths.append(wide * (1.0 - thin * k / steps))
         tints.append(tint0 + (tint1 - tint0) * k / steps)
     ribbon(mesh, path, widths, tints)
     return path[-1]
 
 
+def stream(mesh, draw, x, lip_z, top, foot, strong):
+    """One place where water comes over a riser: a few thin threads side by side, of their own widths and ways out,
+    some of them breaking before the tread; where they land, small foam."""
+    threads = 2 + int(draw.between(0, 3.999 if strong else 2.0))
+    spread = draw.between(0.03, 0.1 if strong else 0.06)
+    for k in range(threads):
+        at = x + spread * (k / max(threads - 1, 1) - 0.5) + draw.between(-0.006, 0.006)
+        whole = draw.one() < (0.8 if strong else 0.6)
+        wide = draw.between(0.006, 0.018 if strong else 0.012)
+        end = thread(mesh, draw, at, lip_z, top, foot, wide, draw.between(0.08, 0.24), draw.between(0.03, 0.14), draw.between(0.6, 0.85), 1.0, share=1.0 if whole else draw.between(0.45, 0.85), sway_m=0.02)
+        if whole:
+            for _ in range(2):
+                blob(mesh, (end[0] + draw.between(-0.025, 0.025), foot + 0.005 + draw.between(0, 0.002), end[2] + draw.between(-0.005, 0.04)), draw.between(0.008, 0.022), draw, 6)
+
+
 def side_of(sign, draw):
     mesh = Mesh()
-    # The threads over each riser: a cluster where the tread meets the flight's wall, as S04 has at both corners of
-    # every step, and one or two apart from it on the way to the middle, at other places on each riser.
+    # The water over each riser: a strong place where the tread meets the flight's wall, as S04 has at both corners of
+    # every step, and two or three weaker ones apart from it on the way to the middle, at other places on each riser.
     for r in range(RISERS):
         lip_z = RISER_Z0 + TREAD_M * r
         top, foot = -RISER_M * r, -RISER_M * (r + 1)
-        places = [HALF_FLIGHT - draw.between(0.05, 0.12) - 0.085 * k - draw.between(0, 0.03) for k in range(3 + (r + (sign > 0)) % 2)]
-        for _ in range(1 + (r + (sign < 0)) % 2):
-            mid = draw.between(0.12, 1.45)
-            places += [mid, mid + draw.between(0.05, 0.09)]
-        for x in places:
-            wide = draw.between(0.018, 0.05)
-            end = thread(mesh, draw, sign * x, lip_z, top, foot, wide, draw.between(0.1, 0.22), draw.between(0.05, 0.16), draw.between(0.55, 0.8), 1.0)
-            for _ in range(3):
-                blob(mesh, (end[0] + draw.between(-0.05, 0.05), foot + 0.006 + draw.between(0, 0.002), end[2] + draw.between(0.0, 0.07)), draw.between(0.02, 0.05), draw, 7)
-    # The fall beside the flight: from under the front of the near plinth over the wing's lip, down to the site's water.
+        stream(mesh, draw, sign * (HALF_FLIGHT - draw.between(0.1, 0.2)), lip_z, top, foot, True)
+        stream(mesh, draw, sign * (HALF_FLIGHT - draw.between(0.28, 0.5)), lip_z, top, foot, False)
+        for k in range(2 + (r + (sign < 0)) % 2):
+            stream(mesh, draw, sign * draw.between(0.1, 1.4), lip_z, top, foot, draw.one() < 0.35)
+    # The fall beside the flight: from under the front of the near plinth over the wing's lip, down to the site's water:
+    # many threads of their own widths, a few broad, with gaps between them.
     foot_y = LOWER_WATER + 0.008
-    for k in range(16):
-        x = WALL_OUT + 0.06 + 0.055 * k + draw.between(-0.02, 0.02)
-        wide = draw.between(0.05, 0.1)
-        end = thread(mesh, draw, sign * x, WING_FRONT, WING_TOP, LOWER_WATER, wide, draw.between(0.45, 0.85), WING_FRONT - PLINTH_FRONT - 0.02, draw.between(0.35, 0.7), 1.0, steps=18, lift=0.006 + 0.0004 * k, proud=0.02)
-        for _ in range(4):
-            blob(mesh, (end[0] + draw.between(-0.12, 0.12), foot_y + draw.between(0, 0.004), end[2] + draw.between(-0.1, 0.22)), draw.between(0.05, 0.13), draw)
-    # The foam it throws out over the water at its foot, thinner the further from it.
-    for _ in range(70):
+    x = WALL_OUT + 0.05
+    k = 0
+    while x < WALL_OUT + 1.0:
+        broad = draw.one() < 0.22
+        wide = draw.between(0.035, 0.07) if broad else draw.between(0.008, 0.028)
+        whole = broad or draw.one() < 0.8
+        end = thread(mesh, draw, sign * (x + wide / 2), WING_FRONT, WING_TOP, LOWER_WATER, wide, draw.between(0.4, 0.9), WING_FRONT - PLINTH_FRONT - 0.02, draw.between(0.55, 0.75) if broad else draw.between(0.7, 0.95), 1.0,
+                     steps=18, lift=0.006 + 0.0004 * (k % 9), proud=0.02, share=1.0 if whole else draw.between(0.5, 0.9), sway_m=0.03)
+        if whole:
+            for _ in range(3):
+                blob(mesh, (end[0] + draw.between(-0.08, 0.08), foot_y + draw.between(0, 0.004), end[2] + draw.between(-0.08, 0.14)), draw.between(0.02, 0.06), draw, 7)
+        x += wide + draw.between(0.004, 0.05)
+        k += 1
+    # The foam it throws out over the water at its foot, smaller and thinner the further from it; none past the
+    # front of the causeway's own area (z 21.75) and none in the flight's wall.
+    for _ in range(90):
         far = draw.between(0.0, 1.0) ** 1.6
         a = draw.between(-0.15 * math.pi, 1.15 * math.pi)
-        c = (sign * (WALL_OUT + 0.5 + math.cos(a) * (0.35 + 1.1 * far) * 0.9), foot_y + draw.between(0.004, 0.008), WING_FRONT + 0.35 + abs(math.sin(a)) * (0.25 + 1.2 * far))
-        if abs(c[0]) < WALL_OUT + 0.03:
+        radius = draw.between(0.015, 0.06) * (1.0 - 0.6 * far)
+        c = (sign * (WALL_OUT + 0.5 + math.cos(a) * (0.3 + 0.9 * far)), foot_y + draw.between(0.004, 0.008), WING_FRONT + 0.3 + abs(math.sin(a)) * (0.2 + 1.0 * far))
+        if abs(c[0]) < WALL_OUT + 0.12 or c[2] > AREA_FRONT - 0.12:
             continue
-        blob(mesh, c, draw.between(0.03, 0.11) * (1.0 - 0.6 * far), draw, 8, 1.0 - 0.3 * far)
+        blob(mesh, c, radius, draw, 7, 1.0 - 0.3 * far)
     return mesh
 
 
