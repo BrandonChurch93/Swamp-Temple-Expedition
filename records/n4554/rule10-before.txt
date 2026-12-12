@@ -1,0 +1,6 @@
+RULE 10 for n4554, written before the step starts. Dec 12, 2026, 8:48 AM MT.
+The step: npm test -- tests/creatures/live-page.test.mjs, once, alone, on 1b9ffa497 (detached, clean), no pack in public/, no credential set.
+Counted: the file builds the site once of its own into out/work/test-creatures-live/dist (line 81): a build writes up to 510 MB and ends at 345 MB
+(MEASURED here at 8:12 AM: 345 MB in dist; the packed models' store under node_modules/.cache stands already, 238 MB). Reckoned: 510 MB at most.
+Free before: work disk 9027 MB, memory disk 3979 MB. Would leave on the work disk about 8,500 MB (floor 500); memory disk watched (floor 2,000).
+out/work/test-creatures-live does not stand before the run. Load average before the count: 1.80 2.53 2.43 4/162 16095, on 4 cores.

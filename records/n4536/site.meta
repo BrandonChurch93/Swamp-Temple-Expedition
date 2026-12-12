@@ -1,0 +1,6 @@
+step site: npm test -- tests/core/site.test.mjs
+start 8:46:23 AM MT, free 9027 3979 MB (work, memory)
+end 8:47:51 AM MT, free 9027 3979 MB
+RC 0
+seconds 88
+least free while it ran: work 7868 MB, memory 3979 MB

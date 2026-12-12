@@ -1,0 +1,15 @@
+RULE 10, written before the steps start. Dec 12, 2026, 8:10 AM MT.
+The steps (n4536): fetch main 1b9ffa497ae222e081f311b3d978131ecf45120b; check it out detached in the public clone; npm run build -- --mode working once;
+npm test -- tests/core/page.test.mjs; npm test -- tests/core/site.test.mjs.
+Counted:
+- fetch: 47 blobs of that head not held here, 26,371,753 bytes unpacked (25 MB), 15 commits; at three times: 75 MB at most (MEASURED through the host's tree listing).
+- checkout from fb5b118: 72 files written, 62,287,571 bytes (59 MB); no tracked file leaves the tree; no new path stands here untracked (MEASURED).
+- the build and the two files: 1,600 MB over what stands (the deputy's figure, STATED by note n4536: a build up to 510 MB, ending at 345 MB;
+  page builds twice more, site three times).
+- in all: 1,734 MB at most on the work disk. The memory disk: the browser of the tests may write there; not counted, watched.
+Free before: work disk 9,624 MB, memory disk 3,979 MB. Would leave: work disk 7,890 MB or more (floor 500); memory disk watched (floor 2,000).
+On the machine (MEASURED): node v20.20.2; node_modules 320 MB, every package of the lock there at the lock's version (113 of 113; package.json and
+package-lock.json at 1b9ffa497 are the same blobs as at fb5b118); playwright-core 1.65.1 wants chromium 1255 and chromium-headless-shell 1255,
+both stand in ~/.cache/ms-playwright with INSTALLATION_COMPLETE. No public/audio folder in the tree.
+Standing before the run and moved aside first, not removed (leftovers of Dec 3): dist (2 MB), out/work/test-page (4 MB), out/work/test-site (3 MB)
+-> out/work/sound_builder/n4536/kept-before-run/.

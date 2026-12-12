@@ -1,0 +1,45 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/live-page.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [31m❯[39m [30m[43m others [49m[39m tests/creatures/live-page.test.mjs [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 1092935[2mms[22m[39m
+[31m     [31m×[31m a walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back[39m[33m 150227[2mms[22m[39m
+[31m     [31m×[31m a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back[39m[33m 900066[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/creatures/live-page.test.mjs[2m > [22mboth creatures on a live page, the display's frames handed out by the test[2m > [22ma walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back
+[31m[1mAssertionError[22m: after 500 frames and 0 ticks he stands in boardwalk.end at 0.00, 40.60, 0 of 6 points reached, through boardwalk.end: expected 0 to be greater than 2000[39m
+[36m [2m❯[22m tests/creatures/live-page.test.mjs:[2m252:32[22m[39m
+    [90m250|[39m     // The page's own frame ran the ticks: the switch's most at the mo…
+    [90m251|[39m     [34mexpect[39m(mostTicks[33m,[39m how)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mFRAME_TICKS[39m)[33m;[39m
+    [90m252|[39m     expect(s.tick - from, how).toBeGreaterThan(frames * config.clock.m…
+    [90m   |[39m                                [31m^[39m
+    [90m253|[39m     expect(mostAnimals, 'an alligator was in the water he waded').toBe…
+    [90m254|[39m     [34mexpect[39m(events[33m.[39msetBacks[33m,[39m how)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/creatures/live-page.test.mjs[2m > [22mboth creatures on a live page, the display's frames handed out by the test[2m > [22ma walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+[31m[1mError[22m: Test timed out in 900000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m tests/creatures/live-page.test.mjs:[2m265:3[22m[39m
+    [90m263|[39m   }[33m,[39m [33mTEST_MS[39m)[33m;[39m
+    [90m264|[39m
+    [90m265|[39m   it('a walker by the keys and the mouse alone fells the spider from t…
+    [90m   |[39m   [31m^[39m
+    [90m266|[39m     [35mconst[39m n [33m=[39m [34mspiderNumbers[39m(world)[33m;[39m
+    [90m267|[39m     [35mconst[39m preset [33m=[39m [34mpresetTo[39m(n[33m.[39mstates[33m.[39mwebs)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 15:48:10
+[2m   Duration [22m 1097.22s[2m (transform 786ms, setup 0ms, import 3.99s, tests 1092.94s, environment 0ms)[22m
+
+test builds: left for its builder, the file ended red: out/work/test-creatures-live (tests/creatures/live-page.test.mjs)

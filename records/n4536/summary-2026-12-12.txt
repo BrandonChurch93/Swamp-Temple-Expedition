@@ -1,0 +1,38 @@
+n4536 and n4554: three page files run once each on main 1b9ffa497ae222e081f311b3d978131ecf45120b (tree ff3b1c62f1e0e6707cfe13e1b15cfb2ade164b0e),
+detached and clean, on the sound builder's machine (4 cores, node v20.20.2, chromium headless shell 1255 of playwright-core 1.65.1). All MEASURED
+unless marked. Written Dec 12, 2026, 9:07 AM MT. vitest prints UTC; Mountain Time is 7 hours less.
+
+step                                         RC  seconds  count line                         least free work disk
+npm run build -- --mode working               0       11  built in 11.00s, dist 345 MB       9,028 MB
+npm test -- tests/core/page.test.mjs          0    2,017  Tests 111 passed (111)             8,305 MB
+npm test -- tests/core/site.test.mjs          0       88  Tests 15 passed (15)               7,868 MB
+npm test -- tests/creatures/live-page.test.mjs 1   1,100  Tests 2 failed (2)                 8,516 MB
+Memory disk: 3,979 MB free at every reading. Fetch and checkout took 15 MB of the 134 counted.
+
+Times (MT, Dec 12): build 8:12:20-8:12:31 AM; page 8:12:40-8:46:17 AM; site 8:46:23-8:47:51 AM; live-page 8:48:08-9:06:28 AM.
+Load average: before live-page 1.65 2.48 2.42; after 4.19 4.20 3.65. Nothing else ran beside it (a reader of the free space every 2 s).
+
+THE RED, tests/creatures/live-page.test.mjs, first fault line of each case, word for word:
+1. "a walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back" (150,227 ms):
+   AssertionError: after 500 frames and 0 ticks he stands in boardwalk.end at 0.00, 40.60, 0 of 6 points reached, through boardwalk.end: expected 0 to be greater than 2000
+   (tests/creatures/live-page.test.mjs:252:32)
+2. "a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back" (900,066 ms):
+   Error: Test timed out in 900000ms.
+   (tests/creatures/live-page.test.mjs:265:3)
+The test file has one commit in its history, 74aaef07c: it is as it landed. Why the page ran no tick: UNKNOWN; nothing was mended or changed.
+vitest ran the file under its project "others": vitest.config.ts does not name it in pageFiles. Run alone, so nothing ran beside it either way.
+
+How they ran: plain, with the network up (the pages are served on this machine); SOUND_CREDENTIAL unset; no public/audio folder before or after;
+the build said "sound: NO PACK, 0 pieces, 0 bytes ... the world of this build is silent". The private sound clone stands at audio/private with
+packs/ empty (.gitkeep only): "as the tree is when fetched" has no such folder; with no pack in it the build is silent the same way.
+The mended no-call check before each step: exit 0 five times (start, build, page, site, live-page); ledger 69 rows, same sum.
+
+Named:
+- MY SLIP before the build: slip-before-build.txt. The first command line did not start npm; the build ran once.
+- Removed by the tests' own reporter (tools/lib/test-builds.mjs) after a green file, not by me: out/work/test-page, out/work/test-site as they built
+  them. The reporter kept out/work/test-creatures-live (345 MB): "left for its builder, the file ended red".
+- Moved aside before the run, not removed: the leftovers of Dec 3, dist (2 MB), out/work/test-page (4 MB), out/work/test-site (3 MB), now under
+  out/work/sound_builder/n4536/kept-before-run/.
+- Standing after: dist 345 MB (the working build), node_modules/.cache 238 MB (the packed models' store), out/work/test-creatures-live 345 MB.
+- The clone stays detached at 1b9ffa497, clean; agent/sound is untouched at fb5b118.
+- An older line of my own notes said not to run npm test for the sound tests or whole; this order named three single files, and only those ran.

@@ -1,0 +1,4 @@
+MY SLIP, written Dec 12, 2026, 8:12 AM MT. The first command I wrote for the build put its own first words (the change of folder and
+the name of the log folder) into the background with the disk reader, so the shell could not open the log file ("/build.log: Permission denied") and
+did not start npm at all. MEASURED: no dist folder; no new log in ~/.npm/_logs (newest is of Dec 11); tree still clean at 1b9ffa497; one line in
+df-samples.txt (9,609 / 3,979 MB). So the build was not run; the run that follows is the one run of it.

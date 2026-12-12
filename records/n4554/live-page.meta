@@ -1,0 +1,6 @@
+step live-page: npm test -- tests/creatures/live-page.test.mjs
+start 8:48:08 AM MT, free 9027 3979 MB (work, memory)
+end 9:06:28 AM MT, free 8682 3979 MB
+RC 1
+seconds 1100
+least free while it ran: work 8516 MB, memory 3979 MB
