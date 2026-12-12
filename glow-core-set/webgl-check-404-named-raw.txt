@@ -1,0 +1,14 @@
+ERRORS OF THE CHECK: [] programs 2
+CONSOLE: ["error: Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5199/favicon.ico"]
+ANSWERS OF 400 OR MORE, AND FAILED REQUESTS: []
+REQUESTS: 17
+http://127.0.0.1:5199/out/work/glow/check.html
+http://127.0.0.1:5199/@vite/client
+http://127.0.0.1:5199/out/work/glow/check.ts
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three.js?v=4de82ef4
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three.module-CMu24Vqm.js?v=4de82ef4
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js?v=4de82ef4
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three_examples_jsm_libs_meshopt___decoder__module__js.js?v=4de82ef4
+http://127.0.0.1:5199/out/work/glow/.vite/deps/three_examples_jsm_utils_SkeletonUtils__js.js?v=4de82ef4
+http://127.0.0.1:5199/config/look.json
+http://127.0.0.1:5199/world/layout.json

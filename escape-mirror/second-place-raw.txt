@@ -1,0 +1,2 @@
+main-71d40e9cc size 2720x1530; box x 1632..1714, y 1454..1530; 6232 pixels; mean as stored [40.2, 27.3, 15.3]; pixels with every value under 25: 2878; under 40: 3732; darkest [0, 0, 0]; 5th/50th/95th share of the greatest value [0.0, 28.0, 118.0]
+take-66278f11b size 2720x1530; box x 1632..1714, y 1454..1530; 6232 pixels; mean as stored [111.5, 95.1, 74.0]; pixels with every value under 25: 0; under 40: 0; darkest [87, 70, 50]; 5th/50th/95th share of the greatest value [92.0, 108.0, 148.0]
