@@ -1,0 +1,9 @@
+8f8401fca: camera p [0.075, 0.275, -15.086], look_at [-0.107, 1.506, -19.928], vfov 58.84; focal length 319.2 px at 640 by 360
+  water 0.0 m over the floor: the left fall's foot at -0.497, 0.000, -18.298; 3.06 m before the camera; 104.2 px a metre; side of a piece: fall 0.015 m = 1.56 px; spray 0.012 m = 1.25 px
+  water 0.5 m over the floor: the left fall's foot at -0.708, 0.500, -18.298; 3.19 m before the camera; 99.9 px a metre; side of a piece: fall 0.015 m = 1.50 px; spray 0.012 m = 1.20 px
+8544a3101: camera p [0.075, 0.275, -15.086], look_at [-0.107, 1.506, -19.928], vfov 58.84; focal length 319.2 px at 640 by 360
+  water 0.0 m over the floor: the left fall's foot at -0.497, 0.000, -18.298; 3.06 m before the camera; 104.2 px a metre; side of a piece: fall 0.040 m = 4.17 px; fall.2 0.030 m = 3.13 px; fall.3 0.022 m = 2.29 px; spray 0.028 m = 2.92 px
+  water 0.5 m over the floor: the left fall's foot at -0.708, 0.500, -18.298; 3.19 m before the camera; 99.9 px a metre; side of a piece: fall 0.040 m = 4.00 px; fall.2 0.030 m = 3.00 px; fall.3 0.022 m = 2.20 px; spray 0.028 m = 2.80 px
+./: camera p [0.075, 0.275, -15.086], look_at [-0.107, 1.506, -19.928], vfov 58.84; focal length 319.2 px at 640 by 360
+  water 0.0 m over the floor: the left fall's foot at -0.497, 0.000, -18.298; 3.06 m before the camera; 104.2 px a metre; side of a piece: fall 0.015 m = 1.56 px; fall.2 0.013 m = 1.35 px; fall.3 0.011 m = 1.15 px; spray 0.012 m = 1.25 px
+  water 0.5 m over the floor: the left fall's foot at -0.708, 0.500, -18.298; 3.19 m before the camera; 99.9 px a metre; side of a piece: fall 0.015 m = 1.50 px; fall.2 0.013 m = 1.30 px; fall.3 0.011 m = 1.10 px; spray 0.012 m = 1.20 px
