@@ -24,6 +24,7 @@
 // (`builtOf` below says what that is); the whole file builds both anew, always.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { gzipSync } from 'node:zlib';
@@ -5110,6 +5111,219 @@ part('window', 'the page in a window', () => {
     }
     await page.context().close();
   });
+
+  // The phone and the wide window, and the states of the headset question that no case held (the deputy's note n4207
+  // of Dec 11, 2026; the lead: "CASES, phone, wide and any state found missing: additions only, none red as the page
+  // stands"). At the phone's width the start panel lies over the foot of the list of the keys (MEASURED Dec 11, 2026
+  // at 390 by 844: the panel x 76.67 to 390, y 764 to 820, the list x 0 to 390, y 80 to 820). That stands on the end
+  // list and is not mended here: the phone's panel case holds only that the panel lies inside the window.
+  const MORE = [{ name: 'a phone', width: 390, height: 844, clearOfTheList: false }, { name: 'a wide window', width: 1920, height: 1080, clearOfTheList: true }];
+  for (const state of STATES) {
+    MORE.forEach((more, i) => {
+      const size = { width: more.width, height: more.height };
+      const other = MORE[(i + 1) % MORE.length];
+      const next = { width: other.width, height: other.height };
+      test(`${state.name}: in ${more.name}, a window of ${size.width} by ${size.height}, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to ${next.width} by ${next.height}, and when a frame stands in the new buffers`, async () => {
+        const { page } = await openAt(WORLD, state.init, size, 'light');
+        await frameShownAt(page, size, 0);
+        await panelSettled(page, state.offered);
+        const atLoad = await edges(page);
+        expect(atLoad.mode).toBe('live');
+        expect(atLoad.panelHidden, 'the start panel is away where no headset is offered, and shown where one is').toBe(!state.offered);
+        expect(atLoad.window).toEqual([size.width, size.height]);
+        expect(atLoad.canvasInBox, 'the canvas in its box, at load').toEqual(NO_GAP);
+        expect(atLoad.boxInWindow, 'the box in the window, at load').toEqual(NO_GAP);
+        expect(atLoad.buffer).toEqual([size.width, size.height]);
+        await page.setViewportSize(next);
+        const atOnce = await edges(page);
+        expect(atOnce.window).toEqual([next.width, next.height]);
+        expect(atOnce.canvasInBox, 'the canvas in its box, at once after the resize').toEqual(NO_GAP);
+        expect(atOnce.boxInWindow, 'the box in the window, at once after the resize').toEqual(NO_GAP);
+        await frameShownAt(page, next, atOnce.frames);
+        const after = await edges(page);
+        expect(after.window).toEqual([next.width, next.height]);
+        expect(after.canvasInBox, 'the canvas in its box, with a frame in the new buffers').toEqual(NO_GAP);
+        expect(after.boxInWindow, 'the box in the window, with a frame in the new buffers').toEqual(NO_GAP);
+        expect(after.buffer).toEqual([next.width, next.height]);
+        expect(after.panelHidden).toBe(!state.offered);
+        await page.context().close();
+      });
+    });
+  }
+
+  for (const more of MORE) {
+    const size = { width: more.width, height: more.height };
+    const at = `at ${size.width} by ${size.height}`;
+    test(`a headset offered by a stub: in ${more.name}, a window of ${size.width} by ${size.height}, the start panel is shown and lies inside the window${more.clearOfTheList ? ' on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page\'s style says' : ' (that it lies clear of the list of the keys is not held at this width: it does not, and that stands on the end list)'}`, async () => {
+      const { page } = await openAt(WORLD, OFFERED, size, 'light');
+      await panelSettled(page, true);
+      const got = await panelOf(page);
+      expect(got.window, at).toEqual([size.width, size.height]);
+      expect(got.hidden, at).toBe(false);
+      expect(got.shown, at).toBe(true);
+      // Inside the window.
+      expect(got.panel.left, at).toBeGreaterThanOrEqual(0);
+      expect(got.panel.top, at).toBeGreaterThanOrEqual(0);
+      expect(got.panel.right, at).toBeLessThanOrEqual(size.width);
+      expect(got.panel.bottom, at).toBeLessThanOrEqual(size.height);
+      expect(got.panel.width, at).toBeGreaterThan(0);
+      expect(got.panel.height, at).toBeGreaterThan(0);
+      if (more.clearOfTheList) {
+        // As at 1280 wide: on its foot and at the right edge, bounded, beside the list, its button inside it, painted by the page's style.
+        expect(got.panel.right, at).toBe(size.width);
+        expect(got.panel.bottom, at).toBe(size.height - PANEL.foot);
+        expect(got.panel.height, at).toBe(PANEL.height);
+        expect(got.panel.width, at).toBeLessThanOrEqual(PANEL.widest);
+        expect(got.list, at).not.toBe(null);
+        expect(got.panel.left, at).toBeGreaterThanOrEqual(got.list.right);
+        expect(got.button.height, at).toBe(BUTTON.height);
+        expect(got.button.width, at).toBeLessThanOrEqual(BUTTON.widest);
+        expect(got.within.length, at).toBeGreaterThanOrEqual(2);
+        for (const box of got.within) {
+          expect(box.left, at).toBeGreaterThanOrEqual(got.panel.left);
+          expect(box.top, at).toBeGreaterThanOrEqual(got.panel.top);
+          expect(box.right, at).toBeLessThanOrEqual(got.panel.right);
+          expect(box.bottom, at).toBeLessThanOrEqual(got.panel.bottom);
+        }
+        expect(got.paint.panel.background, at).toBe(PANEL.background);
+        expect(got.paint.panel.colour, at).toBe(PANEL.colour);
+        expect({ background: got.paint.button.background, colour: got.paint.button.colour, border: got.paint.button.border, appearance: got.paint.button.appearance }, at).toEqual({ background: BUTTON.background, colour: BUTTON.colour, border: BUTTON.border, appearance: BUTTON.appearance });
+      }
+      await page.context().close();
+    });
+
+    test(`no headset offered: in ${more.name}, a window of ${size.width} by ${size.height}, the start panel is away: hidden by the page's own word, and it takes no room in the window`, async () => {
+      const { page } = await openAt(WORLD, undefined, size, 'light');
+      await panelSettled(page, false);
+      const got = await panelOf(page);
+      expect(got.window, at).toEqual([size.width, size.height]);
+      expect(got.hidden, at).toBe(true);
+      expect(got.shown, at).toBe(false);
+      expect([got.panel.width, got.panel.height], at).toEqual([0, 0]);
+      await page.context().close();
+    });
+  }
+
+  // The states of the headset question in which the panel must stay away (the lead's pointer of Dec 11, 2026: "the
+  // headset question pending, refused, thrown inside a frame, and no WebXR object"), at 1280 by 768, where the panel
+  // would fill rows 688 to 744. Each is set by a stub before any script of the page runs, and the stub counts the
+  // questions the page asks of it: the page's own code leaves the panel away, the test takes nothing off by hand.
+  const ASKED_STUB = (answer) => `(() => { window.xrAsked = 0; const xr = { isSessionSupported: () => { window.xrAsked += 1; return ${answer}; }, requestSession: async () => { throw new Error('the stub gives no session'); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
+  const AWAY = [
+    { name: 'pending: the browser never answers', init: ASKED_STUB('new Promise(() => {})'), asked: 1 },
+    { name: 'refused: the browser answers no', init: ASKED_STUB('Promise.resolve(false)'), asked: 1 },
+    { name: 'thrown: the browser\'s answer is a fault', init: ASKED_STUB('Promise.reject(new DOMException(\'the stub throws\', \'SecurityError\'))'), asked: 1 },
+    { name: 'no WebXR object: navigator.xr is undefined', init: `(() => { window.xrAsked = 0; Object.defineProperty(Navigator.prototype, 'xr', { get: () => undefined, configurable: true }); })();`, asked: 0 },
+  ];
+  const AT_768 = { width: WIDE, height: 768 };
+  for (const away of AWAY) {
+    test(`the headset question ${away.name}: at ${AT_768.width} by ${AT_768.height} the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it`, async () => {
+      const { page, said } = await openAt(WORLD, away.init, AT_768, 'light');
+      await frameShownAt(page, AT_768, 0);
+      await panelSettled(page, false);
+      // Frames more, so that a late answer would have landed.
+      const frames = (await edges(page)).frames;
+      await waitOnPage(page, (n) => window.showcase.info().shown.frames >= n + 3, frames);
+      expect(await page.evaluate(() => [typeof navigator.xr, window.xrAsked])).toEqual([away.asked === 0 ? 'undefined' : 'object', away.asked]);
+      const got = await panelOf(page);
+      expect(got.window).toEqual([AT_768.width, AT_768.height]);
+      expect(got.hidden).toBe(true);
+      expect(got.shown).toBe(false);
+      expect([got.panel.width, got.panel.height]).toEqual([0, 0]);
+      const lies = await edges(page);
+      expect(lies.canvasInBox).toEqual(NO_GAP);
+      expect(lies.boxInWindow).toEqual(NO_GAP);
+      expect(lies.buffer).toEqual([AT_768.width, AT_768.height]);
+      // The page's own word of a silent world is no fault (as in the part of the sound); nothing else is said.
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await page.context().close();
+    });
+  }
+
+  /**
+   * The page inside a frame that fills the window of an outer page of another origin: the outer page is made here, on
+   * another port of 127.0.0.1, with the leave it gives the frame (`allow`), and the page itself is not changed. A stub
+   * handed in is set in the frame before any script of the page runs. Answers the frame and the way to close both.
+   */
+  const openInFrame = async (query, init, size, allow) => {
+    const inner = `${servers.light.url}?${new URLSearchParams(query).toString()}`;
+    const outer = createServer((request, response) => {
+      response.writeHead(200, { 'content-type': 'text/html' });
+      response.end(`<!doctype html><html><head><style>html, body { margin: 0; height: 100%; overflow: hidden; background: #000; } iframe { position: fixed; left: 0; top: 0; width: 100%; height: 100%; border: 0; }</style></head><body><iframe src="${inner.replace(/&/g, '&amp;')}"${allow ? ` allow="${allow}"` : ''}></iframe></body></html>`);
+    });
+    await new Promise((listening) => outer.listen(0, '127.0.0.1', listening));
+    const close = async (context) => {
+      await context?.close().catch(() => undefined);
+      await new Promise((closed) => outer.close(closed));
+    };
+    let context;
+    try {
+      const opened = await openPage(await theBrowser(), size);
+      context = opened.context;
+      open.push(context);
+      opened.page.on('crash', () => {
+        ended += 1;
+      });
+      context.setDefaultTimeout(PAGE_WAIT_MS);
+      const said = [];
+      opened.page.on('console', (m) => {
+        if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text()}`);
+      });
+      opened.page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
+      if (init) await context.addInitScript(init);
+      await opened.page.goto(`http://127.0.0.1:${outer.address().port}/`, { waitUntil: 'load' });
+      const frame = opened.page.frames().find((one) => one !== opened.page.mainFrame());
+      await waitOnPage(frame, () => Boolean(window.showcase && window.showcase.ready));
+      return { frame, said, close: () => close(context) };
+    } catch (error) {
+      await close(context);
+      throw error;
+    }
+  };
+  /** Where the page stands, by its own reading (src/capture/host.ts), and the questions the stub was asked. */
+  const hostOf = (frame) => frame.evaluate(() => { const host = window.showcase.info().host; return { topPage: host.topPage, allowed: host.xr.allowed, asked: window.xrAsked }; });
+  const LEAVE = CONFIG.host.xrCheck;
+  const FRAMES = [
+    { name: 'given no leave for a headset, where a headset would be offered: the page does not ask the browser', allow: '', init: ASKED_STUB('Promise.resolve(true)'), allowed: false, asked: 0, shown: false },
+    { name: `given the leave (allow="${LEAVE}"), the headset question thrown: the browser's answer is a fault`, allow: LEAVE, init: ASKED_STUB('Promise.reject(new DOMException(\'the stub throws\', \'SecurityError\'))'), allowed: true, asked: 1, shown: false },
+    { name: `given the leave (allow="${LEAVE}"), a headset offered by a stub`, allow: LEAVE, init: ASKED_STUB('Promise.resolve(true)'), allowed: true, asked: 1, shown: true },
+  ];
+  for (const inFrame of FRAMES) {
+    test(`inside a frame of another origin, ${inFrame.name}: at ${AT_768.width} by ${AT_768.height} the start panel ${inFrame.shown ? 'is shown and lies inside the frame on its foot, bounded, clear of the list of the keys' : 'stays away and takes no room'}, and the canvas fills its box and its box fills the frame`, async () => {
+      const { frame, close } = await openInFrame(WORLD, inFrame.init, AT_768, inFrame.allow);
+      try {
+        await frameShownAt(frame, AT_768, 0);
+        await panelSettled(frame, inFrame.shown);
+        const frames = (await edges(frame)).frames;
+        await waitOnPage(frame, (n) => window.showcase.info().shown.frames >= n + 3, frames);
+        expect(await hostOf(frame)).toEqual({ topPage: false, allowed: inFrame.allowed, asked: inFrame.asked });
+        const got = await panelOf(frame);
+        expect(got.window).toEqual([AT_768.width, AT_768.height]);
+        expect(got.hidden).toBe(!inFrame.shown);
+        expect(got.shown).toBe(inFrame.shown);
+        if (inFrame.shown) {
+          expect(got.panel.right).toBe(AT_768.width);
+          expect(got.panel.bottom).toBe(AT_768.height - PANEL.foot);
+          expect(got.panel.height).toBe(PANEL.height);
+          expect(got.panel.width).toBeLessThanOrEqual(PANEL.widest);
+          expect(got.panel.left).toBeGreaterThanOrEqual(0);
+          expect(got.panel.top).toBeGreaterThanOrEqual(0);
+          expect(got.list).not.toBe(null);
+          expect(got.panel.left).toBeGreaterThanOrEqual(got.list.right);
+          expect(got.paint.panel.background).toBe(PANEL.background);
+          expect({ background: got.paint.button.background, colour: got.paint.button.colour, border: got.paint.button.border, appearance: got.paint.button.appearance }).toEqual({ background: BUTTON.background, colour: BUTTON.colour, border: BUTTON.border, appearance: BUTTON.appearance });
+        } else {
+          expect([got.panel.width, got.panel.height]).toEqual([0, 0]);
+        }
+        const lies = await edges(frame);
+        expect(lies.canvasInBox).toEqual(NO_GAP);
+        expect(lies.boxInWindow).toEqual(NO_GAP);
+        expect(lies.buffer).toEqual([AT_768.width, AT_768.height]);
+      } finally {
+        await close();
+      }
+    });
+  }
 });
 
 // The cover of the scene while the loading line stands (the deputy's notes n4212 and n4214 of Dec 11, 2026; the
