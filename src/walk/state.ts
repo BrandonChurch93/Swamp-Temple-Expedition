@@ -16,6 +16,8 @@ import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepRe
 
 /** A hair of a metre, so that a rise of exactly a step is a step whatever the sums of the floats give. */
 const EPS_M = 1e-9;
+/** A body stands clear of a stop where the gap is half his body, less this much for the sum's own error. */
+const CLEAR_M = 1e-6;
 
 /** Whether an act is a going by place alone: the walker's, with no thing, no step, no head and no line to tell it (goingOf). */
 function goesByPlace(act: ActRow): boolean {
@@ -294,17 +296,33 @@ function along(shape: Shape, from: readonly [number, number], dx: number, dz: nu
  * The part of a move round the end of a box, for a body that stands beyond one of its corners (outside both pairs
  * of its sides, seen from above): the part across the line from that corner to him, as `along` gives for a round
  * shape about its centre. The body is round, so that part brings him no nearer the box. None for a round shape,
- * for a body that stands before a side, or in the box.
+ * for a body that stands before a side, or in the box. And none where the way round leads nowhere: `clear` says
+ * whether a body has room at a point of the plan, and it is asked where he would come before the box's next side,
+ * and half a body on along that side. Where either is not free (a recess behind the end that is narrower than his
+ * body) he does not turn into it, and stands where he stood before the way round an end was added.
  */
-function roundEnd(shape: Shape, from: readonly [number, number], dx: number, dz: number): [number, number][] {
+function roundEnd(shape: Shape, from: readonly [number, number], dx: number, dz: number, halfM: number, clear: (x: number, z: number) => boolean): [number, number][] {
   if (shape.kind !== 'box') return [];
   const [lx, lz] = turned(from[0] - shape.centre[0], from[1] - shape.centre[2], -shape.turnYDeg);
   const ox = Math.abs(lx) - shape.size[0] / 2;
   const oz = Math.abs(lz) - shape.size[2] / 2;
   if (!(ox > 0 && oz > 0)) return [];
-  const [nx, nz] = turned(Math.sign(lx) * ox, Math.sign(lz) * oz, shape.turnYDeg);
+  const [sx, sz] = [Math.sign(lx), Math.sign(lz)];
+  const [nx, nz] = turned(sx * ox, sz * oz, shape.turnYDeg);
   const t = (dx * -nz + dz * nx) / (nx * nx + nz * nz);
-  return [[-nz * t, nx * t]];
+  const part: [number, number] = [-nz * t, nx * t];
+  // The side he comes before: the one the part takes him toward. There he stands as far from the corner as he is
+  // now, and no nearer than half his body; from there the side runs on away from the corner.
+  const [px] = turned(part[0], part[1], -shape.turnYDeg);
+  const r = Math.max(Math.hypot(ox, oz), halfM);
+  const acrossZ = px * sx < 0;
+  const end = acrossZ ? [sx * (shape.size[0] / 2), sz * (shape.size[2] / 2 + r)] : [sx * (shape.size[0] / 2 + r), sz * (shape.size[2] / 2)];
+  const on = acrossZ ? [-sx * halfM, 0] : [0, -sz * halfM];
+  for (const [ex, ez] of [end, [end[0] + on[0], end[1] + on[1]]]) {
+    const [wx, wz] = turned(ex, ez, shape.turnYDeg);
+    if (!clear(shape.centre[0] + wx, shape.centre[2] + wz)) return [];
+  }
+  return [part];
 }
 
 /**
@@ -326,7 +344,7 @@ function alongLed(shape: Shape, lead: readonly [number, number], from: readonly 
  * along the thing that stopped it or along the sides of the floor he stands on, so that he slides along a
  * wall and along an edge. Where none of those is free, and only there, one more is tried: the part round the end of
  * a box that stopped the move or one of its parts (`roundEnd`), so that he comes round the end of a wall he meets at
- * its corner; a box that leads is left out. Null where no part of it is free. `leads`: the stops that name where
+ * its corner, where a body can stand behind that end; a box that leads is left out. Null where no part of it is free. `leads`: the stops that name where
  * they lead (`alongLed`); they are asked before the rest, so that where two stop a move the slide is laid along the
  * one that leads.
  */
@@ -361,7 +379,18 @@ function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly
     }
   };
   longest(parts);
-  if (best === null) longest([...new Set(refused)].flatMap((s) => (leads.has(s) ? [] : roundEnd(s, from, dx, dz))));
+  if (best === null) {
+    // Whether a body has room at a point of the plan: no stop at his height nearer than half his body. The floor is
+    // not asked: the way round an end may climb or fall by steps, and each step of it is judged as he takes it.
+    const clear = (x: number, z: number): boolean => {
+      for (const s of [...leads.keys(), ...stops]) {
+        if (topOf(s) <= y0 + body.riseM + EPS_M || bottomOf(s) >= y0 + body.headM) continue;
+        if (gapOrDepth(s, x, z) < body.halfM - CLEAR_M) return false;
+      }
+      return true;
+    };
+    longest([...new Set(refused)].flatMap((s) => (leads.has(s) ? [] : roundEnd(s, from, dx, dz, body.halfM, clear))));
+  }
   return best;
 }
 
