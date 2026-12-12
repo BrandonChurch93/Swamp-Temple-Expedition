@@ -106,8 +106,8 @@
    "height": "walker-skin.height.png",
    "sizePx": 2048,
    "bytes": {
-    "colour": 3255315,
-    "height": 2211955
+    "colour": 3298143,
+    "height": 2211260
    },
    "wornBy": [
     "hand"
@@ -178,7 +178,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 823984
+    "colour": 827215
    },
    "wornBy": [
     "lantern"
@@ -189,7 +189,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 8287
+    "colour": 177209
    },
    "wornBy": [
     "lantern"
@@ -232,8 +232,8 @@
     "height": "walker-skin.height.rough.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1044089,
-     "height": 615346
+     "colour": 1060232,
+     "height": 615365
     },
     "of": "hand"
    }
@@ -244,8 +244,8 @@
     "height": "walker-skin.height.rough.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1044089,
-     "height": 615346
+     "colour": 1060232,
+     "height": 615365
     },
     "of": "hand"
    }
