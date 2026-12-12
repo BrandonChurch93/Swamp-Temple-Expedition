@@ -193,13 +193,16 @@ describe("the rims of the causeway's own water", () => {
   });
 });
 
+/** The look's surface for running water built as made files (config/look.json, surfaces.byName): named by the files' material alone, and here. */
+const SURFACE = 'torrent-water';
+
 describe("the causeway's running water", () => {
   it('is two made files, one a side, each as the record has it byte for byte, of one surface, the look\'s for running water, with the marks that surface reads', () => {
     const made = falls();
     expect(made.length).toBe(2);
     expect(fallsRecord.files.map((row) => row.side)).toEqual(['left', 'right']);
     const look = JSON.parse(readFileSync(resolve(ROOT, 'config', 'look.json'), 'utf8')) as { surfaces: { byName: Record<string, unknown> } };
-    expect(Object.keys(look.surfaces.byName)).toContain(fallsRecord.material);
+    expect(Object.keys(look.surfaces.byName)).toContain(SURFACE);
     made.forEach((model, i) => {
       const row = fallsRecord.files[i];
       expect(model).toEqual({ is: 'model', part: partOf(UNIT, row.of), unit: UNIT, standIn: false, piece: fallsRecord.piece, file: row.file, pose: { p: [0, 0, 0], q: [0, 0, 0, 1] } });
@@ -208,7 +211,7 @@ describe("the causeway's running water", () => {
       expect(bytes.length).toBe(row.bytes);
       expect(createHash('sha256').update(bytes).digest('hex')).toBe(row.sha256);
       const json = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8')) as { materials: { name: string }[]; meshes: { primitives: { attributes: Record<string, number>; indices: number }[] }[]; accessors: { count: number; min?: number[]; max?: number[] }[]; buffers: { uri?: string }[]; images?: unknown[] };
-      expect(json.materials.map((m) => m.name)).toEqual([fallsRecord.material]);
+      expect(json.materials.map((m) => m.name)).toEqual([SURFACE]);
       expect(json.buffers.every((b) => b.uri === undefined)).toBe(true);
       expect(json.images).toBeUndefined();
       const [mesh] = json.meshes;

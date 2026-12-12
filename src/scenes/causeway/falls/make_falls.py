@@ -223,9 +223,11 @@ def glb_of(mesh, name):
 
 
 def main():
+    # The surface's name stands in the made files alone, as the name of their material: a surface of the look is found
+    # by that name and by no other way (tests/world/surfaces.test.ts), so the record does not repeat it.
     record = {
         'note': 'Written by src/scenes/causeway/falls/make_falls.py; not edited by hand. The causeway\'s running water as made files: the threads over each riser of the flight and the fall beside it on each side, in the frame of world/layout.json, drawn with no pose (./draw.ts, falls). `of` is the thing of the layout whose part a file is drawn as a piece of: the flight\'s wall on its side, since src/scenes/causeway/causeway.test.ts holds the parts of the causeway\'s models to the vines\' and the built stone\'s; a part of the water\'s own is the lead\'s to rule.',
-        'seed': SEED, 'piece': 'falls', 'material': MATERIAL, 'files': [],
+        'seed': SEED, 'piece': 'falls', 'files': [],
     }
     for side, sign, of in (('left', -1, 'Flight side wall, left'), ('right', 1, 'Flight side wall, right')):
         mesh = side_of(sign, Draw(SEED + (0 if sign < 0 else 7919)))
