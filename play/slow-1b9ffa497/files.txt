@@ -1,0 +1,4 @@
+tests/hands/lost-emulator.test.mjs
+tests/hands/disc-emulator.test.mjs
+tests/hands/arrive-emulator.test.mjs
+tests/creatures/live-page.test.mjs

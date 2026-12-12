@@ -1,0 +1,26 @@
+WHO scenes_near_builder
+HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b (detached at main), tree ff3b1c62f1e0e6707cfe13e1b15cfb2ade164b0e
+TREE 0 changed files
+DATE Sat Dec 12 08:08:29 MST 2026
+FREE DISK BEFORE 1037 MB
+COMMAND npm test -- tests/hands/lost-emulator.test.mjs
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/lost-emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/lost-emulator.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 121582[2mms[22m[39m
+     [33m[2m✓[22m[39m has no place, is not drawn and gets no words, and is back where its returnsTo says after messages.returnSeconds, drawn again, where a hand takes it [33m 111210[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 15:08:30
+[2m   Duration [22m 123.97s[2m (transform 657ms, setup 0ms, import 2.11s, tests 121.58s, environment 0ms)[22m
+
+RC 0
+SECONDS 125
+LEAST FREE 524 MB
+FREE DISK AFTER 1037 MB
+ENDED Sat Dec 12 08:10:34 MST 2026

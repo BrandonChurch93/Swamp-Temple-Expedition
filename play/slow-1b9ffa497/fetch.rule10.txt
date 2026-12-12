@@ -1,0 +1,1 @@
+RULE 10, Sat Dec 12 08:07:23 MST 2026: before the fetch of main 1b9ffa497 and the switch of ste-pairs to it (detached): work disk free 1053 MB, memory disk free 3139 MB (nothing written there). RECKONED to write under 30 MB.
