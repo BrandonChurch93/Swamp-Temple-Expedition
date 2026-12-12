@@ -42,14 +42,14 @@
    "materials": [
     "torrent-water"
    ],
-   "triangles": 157504,
-   "bytes": 9612468,
-   "sha256": "c14bb75c7c39d37156b061750cadcef2e126c6636eee7feae3cd4b04bcb60cfc"
+   "triangles": 108748,
+   "bytes": 5518060,
+   "sha256": "bec4748e2e84b135468a7a80284012dc9758606d87b1987c1e3670b2a96ebb6b"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 207010,
+ "triangles": 158254,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -61,13 +61,13 @@
    ],
    "min": [
     -2.7,
-    0,
-    -20.149
+    0.0,
+    -19.4918
    ],
    "max": [
     2.7,
-    2.9928,
-    -16.313
+    2.993,
+    -16.815
    ]
   }
  ],
@@ -76,51 +76,67 @@
   "blocks": 1,
   "leftOpen": [],
   "torrents": {
-   "torrents": 2,
-   "jets": 0,
-   "foam": 56,
+   "madeBy": "pipeline/generated/escape/torrents.py, a plain script without Blender, from pipeline/generated/escape/torrents.json",
+   "sheets": 18,
+   "tongues": 80,
+   "mounds": 20,
    "each": [
     {
-     "wall": "Left wall",
-     "through": null,
-     "into": 1,
-     "atZ": -18.3,
-     "fromY": [
-      2.5,
-      3.0
+     "wall": "left",
+     "lip": {
+      "min": [
+       -2.7,
+       2.48,
+       -19.05
+      ],
+      "max": [
+       -2.7,
+       2.993,
+       -17.546
+      ]
+     },
+     "arcsMps": [
+      2.95,
+      2.6,
+      2.25
      ],
-     "widthM": 1.5,
-     "outMps": 2.066,
-     "fallS": 0.749,
-     "footX": -1.153,
-     "footHalfM": 1.15
+     "feetFromWallM": [
+      2.203,
+      1.942,
+      1.681
+     ]
     },
     {
-     "wall": "Right wall, lower",
-     "through": "Gap high in the right wall",
-     "into": -1,
-     "atZ": -18.05,
-     "fromY": [
-      2.5,
-      3.0
+     "wall": "right",
+     "lip": {
+      "min": [
+       2.7,
+       2.483,
+       -18.562
+      ],
+      "max": [
+       2.7,
+       2.992,
+       -17.55
+      ]
+     },
+     "arcsMps": [
+      2.95,
+      2.6,
+      2.25
      ],
-     "widthM": 1.0,
-     "outMps": 2.015,
-     "fallS": 0.749,
-     "footX": 1.192,
-     "footHalfM": 0.9
+     "feetFromWallM": [
+      2.204,
+      1.942,
+      1.681
+     ]
     }
    ],
-   "ribbons": 40,
-   "drops": 13159,
    "top": {
-    "wasM": 3.203,
     "isM": 2.993,
-    "pointsBroughtDown": 2966,
     "floorY": 0
    },
-   "nearestToTheWayM": 0.45,
-   "clearOfTheBodyM": 0.25
+   "nearestToTheWayM": 0.469
   },
   "boards": {
    "things": 1,

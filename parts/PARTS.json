@@ -216,7 +216,7 @@
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
+              "sha256": "f660352d6cee5657b3d7b15c116e8467d5d4b4a6202cf396e9d1361a59e44577"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13799,7 +13799,7 @@
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
+              "sha256": "f660352d6cee5657b3d7b15c116e8467d5d4b4a6202cf396e9d1361a59e44577"
             },
             {
               "path": "src/scenes/escape/draw.ts",
@@ -13841,7 +13841,7 @@
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
+              "sha256": "f660352d6cee5657b3d7b15c116e8467d5d4b4a6202cf396e9d1361a59e44577"
             },
             {
               "path": "src/scenes/escape/draw.ts",
@@ -13883,7 +13883,7 @@
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
+              "sha256": "f660352d6cee5657b3d7b15c116e8467d5d4b4a6202cf396e9d1361a59e44577"
             },
             {
               "path": "src/scenes/escape/draw.ts",
@@ -13993,11 +13993,11 @@
           "files": [
             {
               "path": "public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb",
-              "sha256": "c14bb75c7c39d37156b061750cadcef2e126c6636eee7feae3cd4b04bcb60cfc"
+              "sha256": "bec4748e2e84b135468a7a80284012dc9758606d87b1987c1e3670b2a96ebb6b"
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
+              "sha256": "f660352d6cee5657b3d7b15c116e8467d5d4b4a6202cf396e9d1361a59e44577"
             },
             {
               "path": "src/scenes/escape/draw.ts",
