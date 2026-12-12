@@ -57,3 +57,52 @@ describe('a loading line', () => {
     expect(LOADING_WORDS).not.toMatch(/[<>&]/);
   });
 });
+
+// The walk's start under the cover (the lead's word of Dec 11, 2026, 8:37 PM MT: "the walk holding its start until
+// the loading line is gone"): `StartHold` of src/capture/loading.ts, asked once at each frame of the display. No
+// page, nothing drawn; the page itself is proved on a built site (tests/core/page.test.mjs, the part `window`).
+import { StartHold } from '../../src/capture/loading.ts';
+
+describe('the walk\'s start under the cover', () => {
+  it('runs no tick at any frame while the cover stands, nor at the frame that first finds it gone, and every tick from the frame after', () => {
+    let covered = true;
+    const hold = new StartHold(() => covered);
+    expect(hold.held).toBe(true);
+    expect([hold.frame(), hold.frame(), hold.frame()]).toEqual([true, true, true]);
+    expect(hold.held).toBe(true);
+    covered = false;
+    // The frame that finds the cover gone still holds: the first picture seen is the walk's start.
+    expect(hold.frame()).toBe(true);
+    expect(hold.held).toBe(false);
+    expect([hold.frame(), hold.frame()]).toEqual([false, false]);
+  });
+
+  it('is never held again once it was let go, whatever the page answers later', () => {
+    let covered = false;
+    const hold = new StartHold(() => covered);
+    expect(hold.frame()).toBe(true);
+    covered = true;
+    expect([hold.frame(), hold.frame()]).toEqual([false, false]);
+    expect(hold.held).toBe(false);
+  });
+
+  it('holds the display\'s first frame alone where the page gives no cover: a page without a line begins as it did', () => {
+    const hold = new StartHold();
+    expect([hold.frame(), hold.frame(), hold.frame()]).toEqual([true, false, false]);
+    expect(hold.held).toBe(false);
+  });
+
+  it('asks the page once a frame while it holds and never after', () => {
+    let asked = 0;
+    let covered = true;
+    const hold = new StartHold(() => { asked += 1; return covered; });
+    hold.frame();
+    hold.frame();
+    expect(asked).toBe(2);
+    covered = false;
+    hold.frame();
+    hold.frame();
+    hold.frame();
+    expect(asked).toBe(3);
+  });
+});
