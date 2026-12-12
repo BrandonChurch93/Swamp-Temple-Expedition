@@ -1021,7 +1021,7 @@
      "deepM": 0.028,
      "edgeM": 0.006,
      "moss01": 0.9,
-     "cellM": 0.008, "marginM": 0.02, "paintDepth01": 0.75, "dull": 0.65, "dots": {"roundM": 0.033, "edgeM": 0.005, "flake01": 0.8}, "water": {"halfM": 0.02, "edgeM": 0.006, "flake01": 1.0, "pieces": 4}
+     "cellM": 0.008, "marginM": 0.02, "paintDepth01": 0.75, "dull": 0.65, "dots": {"roundM": 0.036, "edgeM": 0.005, "flake01": 0.0}, "water": {"halfM": 0.02, "edgeM": 0.006, "flake01": 1.0, "pieces": 4}
     }
    },
    "grooves": {
