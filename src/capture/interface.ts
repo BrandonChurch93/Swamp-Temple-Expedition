@@ -1405,7 +1405,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // frame drawn through. Let go, the device hears again unless a pause holds the clock meanwhile.
     const waits = startHold.frame();
     if (waits && desktop) desktop.held = startHold.held || !clock.followsRealTime;
-    const ran = waits ? 0 : clock.follow(elapsed, catchUp.most);
+    // The page's own frame follows in its one line, as it stood. While the walk waits the time handed to it is
+    // nought: the clock then runs no tick and carries nothing over (../core/clock.ts, follow).
+    if (waits) elapsed = 0;
+    const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
       try {
         drawAt(secondsNow(), { kind: mode }, visitorMode);
