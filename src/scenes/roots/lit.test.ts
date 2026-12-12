@@ -162,6 +162,10 @@ describe('the murals lit: a mark in the hall\'s slot, and one line of words at t
     expect(px).toBeGreaterThan(21);
   });
 
+  // The lead's ruling of Dec 11, 2026, 9:43 PM MT, on ask 48 (the deputy's note n4304): the case below stays as it
+  // is. Since the line is drawn only in the state the murals are lit in (the cases at the end of this file), it
+  // proves a draw no walk of the table today reaches: the hall on its way down while the walker is still in the
+  // state of the lighting. So it proves nothing about the walk.
   it('goes down with the hall, as its things do', () => {
     const { state } = lighting();
     const slot = slotOf<Lit>(state, UNIT);
