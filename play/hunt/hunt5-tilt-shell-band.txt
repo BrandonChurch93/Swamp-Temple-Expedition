@@ -1,0 +1,74 @@
+picture	seconds	answers come	asked as it arrived	pale share above|694-746|under	white share above|694-746|under	least channel above|694-746|under	rows of 694-746 over half pale	BAND
+0	0.4	3	level	0.00|0.00|0.00	0.00|0.00|0.00	0|0|0	0	no
+1	1.0	5	level	0.00|0.00|0.00	0.00|0.00|0.00	0|0|0	0	no
+2	6.7	13	level	0.00|0.00|0.00	0.00|0.00|0.00	69|58|48	0	no
+3	8.5	25	first frames: level (pointer laid at the foot)	0.00|0.00|0.00	0.00|0.00|0.00	69|59|48	0	no
+4	10.1	29	first frames: pointer up 7.2 degrees	0.00|0.00|0.00	0.00|0.00|0.00	69|60|49	0	no
+5	14.4	29	first frames: pointer up 14.4 degrees	0.00|0.00|0.00	0.00|0.00|0.00	121|93|70	0	no
+6	18.4	29	first frames: pointer up 21.6 degrees	0.41|0.10|0.00	0.00|0.00|0.00	165|128|88	0	no
+7	21.9	29	first frames: pointer up 28.8 degrees	0.31|0.36|0.45	0.01|0.00|0.00	145|157|169	0	no
+8	25.2	29	first frames: pointer up 36 degrees	0.31|0.36|0.46	0.01|0.00|0.00	145|157|168	0	no
+9	27.1	29	first frames: pointer up 43.2 degrees	0.55|0.43|0.42	0.19|0.19|0.16	189|167|163	3	no
+10	28.4	29	first frames: pointer up 50.4 degrees	0.54|0.55|0.56	0.01|0.07|0.15	188|191|192	53	no
+11	29.5	29	first frames: pointer up 57.6 degrees	0.57|0.55|0.52	0.00|0.00|0.00	192|191|185	53	no
+12	30.5	29	first frames: pointer up 64.8 degrees	0.55|0.54|0.54	0.00|0.00|0.00	192|190|190	53	no
+13	31.4	29	first frames: pointer up 72 degrees	0.54|0.52|0.52	0.00|0.00|0.00	197|194|190	53	no
+14	32.2	29	first frames: pointer up 79.2 degrees	0.54|0.53|0.52	0.00|0.00|0.00	198|195|190	53	no
+15	33.5	29	first frames: pointer up 85 degrees	0.54|0.53|0.52	0.00|0.00|0.00	198|195|191	53	no
+16	34.4	29	first frames: pointer up 85 degrees	0.21|0.33|0.32	0.00|0.00|0.00	195|195|194	0	no
+17	35.2	29	first frames: pointer up to the stop (85)	0.00|0.00|0.02	0.00|0.00|0.00	193|193|192	0	no
+18	36.0	29	first frames: pointer up to the stop (85)	0.00|0.03|0.06	0.00|0.00|0.00	194|194|193	0	no
+19	37.4	29	first frames: pointer up to the stop (85)	0.01|0.11|0.14	0.00|0.00|0.00	194|194|194	0	no
+20	38.2	29	first frames: level again (pointer down 708)	0.02|0.14|0.16	0.00|0.00|0.00	195|195|194	0	no
+21	38.2	29	first frames: level again	0.12|0.21|0.20	0.00|0.00|0.00	195|195|195	0	no
+22	42.8	29	first frames: level again	0.00|0.00|0.00	0.00|0.00|0.00	44|40|37	0	no
+23	47.2	29	first frames: key I held	0.00|0.00|0.00	0.00|0.00|0.00	44|39|37	0	no
+24	51.6	29	first frames: key I held	0.00|0.00|0.00	0.00|0.00|0.00	74|52|42	0	no
+25	55.9	29	first frames: key I held	0.25|0.02|0.00	0.00|0.00|0.00	145|102|70	0	no
+26	59.6	29	first frames: key I held	0.42|0.48|0.24	0.00|0.00|0.00	170|173|141	10	no
+27	63.0	29	first frames: key I let go (at its stop)	0.32|0.30|0.40	0.06|0.01|0.00	146|150|166	0	no
+28	66.1	29	first frames: key I let go (at its stop)	0.32|0.30|0.39	0.06|0.01|0.00	145|150|166	0	no
+29	69.3	29	first frames: at the stop	0.32|0.30|0.39	0.06|0.01|0.00	146|150|166	0	no
+30	70.0	29	first frames: level after the key	0.79|0.75|0.71	0.00|0.00|0.00	202|202|202	53	no
+31	74.6	29	first frames: level after the key	0.00|0.00|0.00	0.00|0.00|0.00	44|40|38	0	no
+32	83.6	29	first frames: level after the key	0.00|0.00|0.00	0.00|0.00|0.00	44|40|38	0	no
+33	83.7	29	level	0.00|0.00|0.00	0.00|0.00|0.00	44|40|37	0	no
+34	88.2	31	level	0.00|0.00|0.00	0.00|0.00|0.00	44|41|37	0	no
+35	92.8	37	level	0.00|0.00|0.00	0.00|0.00|0.00	43|41|37	0	no
+36	97.6	41	level	0.00|0.00|0.00	0.00|0.00|0.00	43|41|36	0	no
+37	102.5	44	level	0.00|0.00|0.00	0.00|0.00|0.00	43|41|36	0	no
+38	110.4	45	level	0.00|0.00|0.00	0.00|0.00|0.00	43|42|36	0	no
+39	116.4	49	level	0.00|0.00|0.00	0.00|0.00|0.00	46|46|42	0	no
+40	121.2	61	level	0.00|0.00|0.00	0.00|0.00|0.00	48|47|44	0	no
+41	127.1	61	middle: level (pointer laid at the foot)	0.00|0.00|0.00	0.00|0.00|0.00	48|47|44	0	no
+42	133.5	61	middle: pointer up 7.2 degrees	0.01|0.00|0.01	0.00|0.00|0.00	45|44|51	0	no
+43	141.6	61	middle: pointer up 14.4 degrees	0.00|0.00|0.01	0.00|0.00|0.00	46|45|48	0	no
+44	146.7	61	middle: pointer up 21.6 degrees	0.00|0.00|0.00	0.00|0.00|0.00	49|63|57	0	no
+45	152.4	61	middle: pointer up 28.8 degrees	0.02|0.00|0.00	0.00|0.00|0.00	92|68|52	0	no
+46	157.5	61	middle: pointer up 36 degrees	0.53|0.20|0.01	0.00|0.00|0.00	174|124|80	0	no
+47	161.5	61	middle: pointer up 43.2 degrees	0.50|0.39|0.37	0.09|0.03|0.01	174|149|138	0	no
+48	165.2	61	middle: pointer up 50.4 degrees	0.47|0.34|0.35	0.12|0.16|0.11	162|139|135	0	no
+49	167.7	61	middle: pointer up 57.6 degrees	0.53|0.33|0.36	0.20|0.11|0.12	165|125|130	0	no
+50	169.5	61	middle: pointer up 64.8 degrees	0.47|0.56|0.48	0.16|0.21|0.21	154|165|153	51	YES
+51	171.2	61	middle: pointer up 72 degrees	0.55|0.59|0.48	0.00|0.01|0.11	160|166|149	53	no
+52	172.7	61	middle: pointer up 79.2 degrees	0.67|0.57|0.67	0.00|0.00|0.00	172|157|183	53	no
+53	173.9	61	middle: pointer up 85 degrees	0.68|0.78|0.83	0.00|0.00|0.00	170|192|198	53	no
+54	175.1	61	middle: pointer up 85 degrees	0.84|0.91|0.90	0.00|0.00|0.00	202|207|203	53	no
+55	176.2	61	middle: pointer up to the stop (85)	0.99|0.95|0.90	0.00|0.00|0.00	211|210|209	53	no
+56	177.3	61	middle: pointer up to the stop (85)	0.98|0.97|0.95	0.00|0.00|0.00	209|209|208	53	no
+57	178.5	61	middle: pointer up to the stop (85)	0.99|0.98|0.96	0.00|0.00|0.00	209|209|209	53	no
+58	179.5	61	middle: level again (pointer down 708)	0.99|0.98|0.96	0.00|0.00|0.00	210|209|209	53	no
+59	184.9	61	middle: level again	0.00|0.00|0.00	0.00|0.00|0.00	50|56|61	0	no
+60	190.4	61	middle: level again	0.00|0.00|0.00	0.00|0.00|0.00	50|53|58	0	no
+61	195.7	61	middle: key I held	0.00|0.00|0.00	0.00|0.00|0.00	51|51|56	0	no
+62	200.9	61	middle: key I held	0.03|0.00|0.00	0.01|0.00|0.00	80|61|52	0	no
+63	205.9	61	middle: key I held	0.34|0.05|0.03	0.00|0.00|0.01	142|101|71	0	no
+64	210.2	61	middle: key I held	0.58|0.44|0.22	0.05|0.01|0.00	178|151|112	16	no
+65	214.2	61	middle: key I let go (at its stop)	0.51|0.36|0.40	0.15|0.09|0.04	170|142|144	0	no
+66	218.1	61	middle: key I let go (at its stop)	0.51|0.36|0.40	0.15|0.08|0.04	170|141|144	0	no
+67	222.1	61	middle: at the stop	0.50|0.35|0.40	0.15|0.08|0.04	169|141|144	0	no
+68	223.2	61	middle: level after the key	0.99|0.99|0.97	0.00|0.00|0.00	210|210|209	53	no
+69	224.3	61	middle: level after the key	1.00|0.99|0.99	0.00|0.00|0.00	210|210|210	53	no
+70	225.4	61	middle: level after the key	1.00|0.99|0.99	0.00|0.00|0.00	210|210|210	53	no
+71	231.1	61	middle: level after the key	0.00|0.00|0.00	0.00|0.00|0.00	51|44|46	0	no
+pictures 72 with a band by that measure: 1 ; most pale share of the named rows where both neighbours are under a half: 0.56

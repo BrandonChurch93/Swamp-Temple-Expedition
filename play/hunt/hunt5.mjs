@@ -68,7 +68,7 @@ const read = (buffer) => {
 };
 
 // The plan of the tilt.
-let phase = PLAN === 'tilt' ? 'to the first frames' : 'level'; let todo = []; let mouseY = null; let label = 'level'; let done = false;
+let phase = PLAN === 'tilt' || PLAN === 'fine' ? 'to the first frames' : 'level'; let todo = []; let mouseY = null; let label = 'level'; let done = false;
 const event = (what) => out.events.push({ atMs: Date.now() - started, picture: out.pictures.length, finished, what });
 const pointer = (y) => { mouseY = y; cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: Math.round(W / 2), y, button: 'none', buttons: 0 }).catch((e) => said.push(`mouse: ${e.message}`.slice(0, 120))); };
 const key = (type) => cdp.send('Input.dispatchKeyEvent', { type, code: 'KeyI', key: 'i', windowsVirtualKeyCode: 73, nativeVirtualKeyCode: 73 }).catch((e) => said.push(`key: ${e.message}`.slice(0, 120)));
@@ -99,7 +99,23 @@ const hold = (name) => {
   list.push({ do: () => undefined, label: `${name}: level after the key` });
   return list;
 };
+// The plan "fine" (n4213): the load held after the first frames; NEAR_WAIT_S seconds later (the state with the pale strip
+// at the horizon) the pointer is laid at the foot, goes up 130 pixels, and then 5 pixels (0.6 degrees) a picture to 190.
+const WAIT_MS = Number(process.env.NEAR_WAIT_S ?? 45) * 1000; let heldAt = 0;
+const fine = () => {
+  const list = [{ do: () => pointer(BOTTOM), label: 'fine: level (pointer laid at the foot)' }, { do: () => undefined, label: 'fine: level' }];
+  for (let d = 130; d <= 190; d += 5) list.push({ do: () => pointer(BOTTOM - d), label: `fine: pointer up ${d} pixels (${Math.round(d * 0.12 * 10) / 10} degrees)` });
+  for (let i = 0; i < 3; i += 1) list.push({ do: () => undefined, label: 'fine: pointer up 190 pixels (22.8 degrees)' });
+  return list;
+};
+const onFine = () => {
+  if (done) return;
+  if (phase === 'to the first frames' && out.pictures.length >= 3) { speed(HELD); event('held: the first frames'); phase = 'wait'; heldAt = Date.now(); label = 'level'; return; }
+  if (phase === 'wait' && Date.now() - heldAt >= WAIT_MS) { phase = 'fine'; todo = fine(); event('the fine tilt begins'); }
+  if (phase === 'fine') { const next = todo.shift(); if (next) { next.do(); label = next.label; event(label); } else { event('the plan is through'); done = true; } }
+};
 const onPicture = () => {
+  if (PLAN === 'fine') { onFine(); return; }
   if (PLAN !== 'tilt' || done) return;
   if (phase === 'to the first frames' && out.pictures.length >= 3) { speed(HELD); event('held: the first frames'); phase = 'hold 1'; todo = hold('first frames'); }
   else if (phase === 'to the middle' && finished >= MIDDLE) { speed(HELD); event(`held: the middle state (${finished} answers)`); phase = 'hold 2'; todo = hold('middle'); }

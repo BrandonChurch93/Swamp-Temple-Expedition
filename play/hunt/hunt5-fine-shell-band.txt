@@ -1,0 +1,36 @@
+picture	seconds	answers come	asked as it arrived	pale share above|694-746|under	white share above|694-746|under	least channel above|694-746|under	rows of 694-746 over half pale	BAND
+0	0.4	3	level	0.00|0.00|0.00	0.00|0.00|0.00	0|0|0	0	no
+1	1.0	5	level	0.00|0.00|0.00	0.00|0.00|0.00	0|0|0	0	no
+2	6.5	13	level	0.00|0.00|0.00	0.00|0.00|0.00	69|58|48	0	no
+3	8.2	24	level	0.00|0.00|0.00	0.00|0.00|0.00	69|59|48	0	no
+4	9.8	29	level	0.00|0.00|0.00	0.00|0.00|0.00	69|60|49	0	no
+5	13.8	29	level	0.00|0.00|0.00	0.00|0.00|0.00	69|60|50	0	no
+6	18.3	29	level	0.00|0.00|0.00	0.00|0.00|0.00	47|43|34	0	no
+7	22.7	29	level	0.00|0.00|0.00	0.00|0.00|0.00	45|42|34	0	no
+8	27.2	29	level	0.00|0.00|0.00	0.00|0.00|0.00	44|41|34	0	no
+9	31.6	29	level	0.00|0.00|0.00	0.00|0.00|0.00	43|41|34	0	no
+10	36.1	29	level	0.00|0.00|0.00	0.00|0.00|0.00	43|41|35	0	no
+11	40.6	29	level	0.00|0.00|0.00	0.00|0.00|0.00	43|41|35	0	no
+12	45.0	29	level	0.00|0.00|0.00	0.00|0.00|0.00	43|41|36	0	no
+13	49.4	29	level	0.00|0.00|0.00	0.00|0.00|0.00	42|41|37	0	no
+14	53.9	29	level	0.00|0.00|0.00	0.00|0.00|0.00	42|41|37	0	no
+15	58.3	29	fine: level (pointer laid at the foot)	0.00|0.00|0.00	0.00|0.00|0.00	43|41|37	0	no
+16	62.8	29	fine: level	0.00|0.00|0.00	0.00|0.00|0.00	42|40|37	0	no
+17	67.3	29	fine: pointer up 130 pixels (15.6 degrees)	0.00|0.00|0.00	0.00|0.00|0.00	42|40|38	0	no
+18	71.3	29	fine: pointer up 135 pixels (16.2 degrees)	0.48|0.27|0.01	0.00|0.00|0.00	175|146|106	0	no
+19	75.0	29	fine: pointer up 140 pixels (16.8 degrees)	0.48|0.34|0.04	0.00|0.00|0.00	175|154|114	0	no
+20	78.8	29	fine: pointer up 145 pixels (17.4 degrees)	0.47|0.39|0.08	0.00|0.00|0.00	175|161|123	0	no
+21	82.4	29	fine: pointer up 150 pixels (18 degrees)	0.44|0.43|0.15	0.00|0.00|0.00	172|167|132	3	no
+22	86.2	29	fine: pointer up 155 pixels (18.6 degrees)	0.41|0.46|0.22	0.00|0.00|0.00	169|172|139	3	no
+23	89.7	29	fine: pointer up 160 pixels (19.2 degrees)	0.37|0.48|0.29	0.00|0.00|0.00	165|175|147	2	no
+24	93.2	29	fine: pointer up 165 pixels (19.8 degrees)	0.35|0.48|0.35	0.00|0.00|0.00	161|175|154	1	no
+25	96.8	29	fine: pointer up 170 pixels (20.4 degrees)	0.33|0.47|0.40	0.00|0.00|0.00	157|175|161	1	no
+26	100.3	29	fine: pointer up 175 pixels (21 degrees)	0.31|0.44|0.44	0.00|0.00|0.00	154|172|167	0	no
+27	103.8	29	fine: pointer up 180 pixels (21.6 degrees)	0.31|0.41|0.46	0.01|0.00|0.00	152|169|171	0	no
+28	107.3	29	fine: pointer up 185 pixels (22.2 degrees)	0.31|0.38|0.47	0.02|0.00|0.00	150|165|174	0	no
+29	110.9	29	fine: pointer up 190 pixels (22.8 degrees)	0.31|0.35|0.47	0.04|0.00|0.00	148|160|174	0	no
+30	114.2	29	fine: pointer up 190 pixels (22.8 degrees)	0.31|0.33|0.46	0.05|0.00|0.00	147|157|173	0	no
+31	117.4	29	fine: pointer up 190 pixels (22.8 degrees)	0.32|0.33|0.45	0.05|0.00|0.00	147|157|173	0	no
+32	121.2	29	fine: pointer up 190 pixels (22.8 degrees)	0.32|0.33|0.45	0.05|0.00|0.00	147|157|173	0	no
+33	124.6	29	fine: pointer up 190 pixels (22.8 degrees)	0.31|0.33|0.45	0.05|0.01|0.00	147|157|173	0	no
+pictures 34 with a band by that measure: 0 ; most pale share of the named rows where both neighbours are under a half: 0.48
