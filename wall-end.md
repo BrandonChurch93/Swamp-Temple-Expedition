@@ -93,3 +93,15 @@ world, alligator-gives-way, spider-late, spider-mercy-person, whole-take.
 
 NOT RUN on this branch: the slow files that draw a page (tests/core page, site, hint-session-emulator;
 tests/hands *.mjs; tests/tools *.mjs; tests/creatures/live-page).
+
+## Added 5:06 AM MT, Dec 12: main fb5b11846 merged in; the follower's take on the merged head (MEASURED)
+
+Head 649a6f9282de087679669a0568e6f34cf6935307 (a merge, not a rebase; pushed). src/walk/person-coarse.test.ts
+alone on it, 4:40 to 4:45 AM MT, Dec 12: rc 0, 1 file, 5 passed. Line 99 holds as main pins it (batch 175, lines
+37 to 40 of the file): 41,158 ticks; inputs b8a368bc4328c5fa91ca1eb94732bf3aa644f7f171390689cdde8a17a6529a42;
+calls f60dd14efed2ae956ef66439e82135b13cd6b75184270f5f9c44e395bd82051f; stood
+13e9fa01ad4788db60fca01fce39446834854593a62778272126e78599e1110f. The wall end leaves the follower's take as
+pinned. Raw: red-green/wall-end/wall-end-person-coarse-649a6f928.txt.
+
+NOT RUN on 649a6f928: the quick list whole, the other slow files, the page file. The five standing lines above
+still wait on the lead's ruling; no hand-in before it.

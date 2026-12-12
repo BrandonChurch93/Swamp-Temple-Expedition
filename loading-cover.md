@@ -128,6 +128,32 @@ frames to count and is not used.
 /dev/shm/cover-main-dist (342 MB, the copy of main b111ee8da's build on the memory disk) still stands; it can be
 made again. I move nothing without a word.
 
+## The same measure again on main fb5b11846 (MEASURED, added 5:06 AM MT, Dec 12; the deputy's notes n4278 and n4409)
+
+The same script, window and slowed load, on the working build of main fb5b1184659c51fa93558040646e75b254ef434a
+(through batch 175; wt-play detached there), 4:46 to 4:51 AM MT, Dec 12, rc 0, 275.8 s, 24 frames; the page
+said nothing.
+
+| What | main fb5b11846 |
+| --- | --- |
+| Frames with the line standing | 14 |
+| a. Of them, frames with a row of the window over half pale | 0 |
+| a. Most pale rows of the window in one frame | 0 |
+| Frames with a pale row of the canvas itself, most rows | 8, 465 |
+| b. The ground: the window's most frequent colour outside the line | 0,0,0, covered in all 14 |
+| b. Share of pixels outside the line that are not black | 2.857 percent (the page's own words, as above) |
+| b. The line seen: its lit pixels, least | 3,393 |
+| The line went at frame | 15 |
+| c. Ten frames after: frames with a row over half pale | 0 |
+
+The lead's words for this measure were "42 frames" and "against 19"; this script hands out 23 or 24 frames and
+counted 7 of 13 before the mend. The want is the same: 0 frames with a pale row of the window while the line
+stands, and that is what stands on main. The canvas under the cover still holds pale rows (the part-loaded sky)
+in 8 frames; the cover hides every one.
+
+Raw: red-green/loading-cover/main-fb5b11846-steps-sum.json.txt (the sums); every frame's numbers stay in
+out/work/cover/main-fb5b11846-steps-1280x835.json (19 KB, local).
+
 ## A slip of mine
 
 At about 5:05 PM MT I typed a line that began with "rm -f /dev/null". It was refused (Permission denied);

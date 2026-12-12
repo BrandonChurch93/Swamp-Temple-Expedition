@@ -74,6 +74,11 @@ but for that one name, which is STATED for runs 1 to 7.
 | 12 | the same state left 453 frames, no input | M | rows 694 to 746 at a mean of 47 to 73 of 255 throughout; the walker stands from tick 604 | a band that comes with the walker's travel, view straight |
 | 13 | files one by one, 90 of them | M | 183 readings, the lowest pale row 497 | as probe 2, on a second way of drawing |
 | 14 | the whole world in; the mouse up 320 px, down 720 px; the wheel | M | no pale row | as probes 4 and 6, on a second way of drawing |
+| 16 | on main fb5b11846 (the landing mended), at two device pixels a CSS pixel, the canvas 2,377 by 1,550: all in but the canopy, then 450 frames with no input (added 5:05 AM MT, Dec 12; no probe 15 was run) | M | pale only in the first two readings (canvas rows 0 to 865, then 0 to 239, 303 to 350, 611 to 801: the window's rows 0 to 466, then up to 432); in the thirty readings after, no pale, solid, white or flat bright row; the window's rows 694 to 746 (canvas rows 1,288 to 1,386) at a mean of 51, least 16, most 225 in all thirty; the page's tick 0 at every reading, the walker standing where it began | a band at ratio 2 in that state, view straight, on this way of drawing |
+
+Probe 16 is the one probe at ratio 2 the lead allowed (the deputy's notes n4362 and n4409). Its lines: red-green/band/probe16.txt.
+It differs from probe 12 in three things at once: the head (main fb5b11846, where the walker no longer travels
+under the line), the ratio (2) and the canvas' size. It does not show the band; it does not show why a checker saw one.
 
 Not ruled out by any of them: a state between those drawn (other files in, another tick of the walker's travel,
 a pointer path with a turn in it), and a graphics card's drawing.
