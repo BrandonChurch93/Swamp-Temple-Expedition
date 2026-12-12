@@ -14319,7 +14319,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "8dafc321",
+              "commit": "e64c7e15",
               "path": "pipeline/blender/hands/build.py"
             },
             "planned": null,
@@ -14369,7 +14369,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "8dafc321",
+              "commit": "e64c7e15",
               "path": "pipeline/blender/hands/build.py"
             },
             "planned": null,
