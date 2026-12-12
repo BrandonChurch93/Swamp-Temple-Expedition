@@ -1,0 +1,52 @@
+Probe 21, the output as the script printed it (the whole file of numbers stays in out/work/band/probe21-escape-key-off-ee0e71b6d.json).
+WHO engine_builder. HEAD agent/core-particles-key ee0e71b6dd70301e0700fd3953350d12092d00b9 as it is (the key off), the working build of 9:24 AM MT, in out/work/wt-play. RC 0. 9:28 to 9:36 AM MT, Dec 12. Start: work disk 1,062 MB free, memory disk 2,684; no build; the probe wrote its numbers and five stills (under 16 MB).
+COMMAND (inside out/work/wt-play): BAND_AIR=1 BAND_FLAGS=--use-angle=gl xvfb-run -a node ../wt-report/red-green/band/band-inputs.mjs probe21-escape-key-off-ee0e71b6d dist preset=escape let:rest ready till:60 till:120 still:t120 till:180 till:240 still:t240 till:300 till:360 still:t360 till:420 till:480 still:t480 till:540 till:600 still:t600
+drawn by ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL 4.5)
+1 start t=3.7 frames=2 came=null line=true load=3/0/3 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [28,26,38] r720 [28,26,38] r740 [28,26,37]
+   air {"inTheAir":8,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":0,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [28,26,38] paleLow []
+2 let:rest t=4.2 frames=3 came=null line=true load=57/47/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [28,26,38] r720 [28,26,38] r740 [27,26,37]
+   air {"inTheAir":8,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":0,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [28,26,38] paleLow []
+3 ready t=126.9 frames=11 came=true line=true load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [26,3,92] r720 [25,4,72] r740 [35,6,81]
+   air {"inTheAir":8,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":0,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [28,2,95] paleLow []
+4 ready t=129.4 frames=12 came=true line=true load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [26,3,92] r720 [26,4,72] r740 [35,6,81]
+   air {"inTheAir":8,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":0,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [29,2,94] paleLow []
+5 till:60 t=169.9 frames=29 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [25,3,92] r720 [25,4,71] r740 [35,6,81]
+   air {"inTheAir":1943,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":60,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [28,2,94] paleLow []
+6 till:120 t=203.9 frames=44 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [25,2,92] r720 [25,3,71] r740 [35,6,80]
+   air {"inTheAir":1939,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":120,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [28,2,94] paleLow []
+   still probe21-escape-key-off-ee0e71b6d-t120.png [1280,835] 1718934 bytes, at tick 120 in the air 1939
+7 till:180 t=238.1 frames=59 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [28,3,92] r720 [30,4,93] r740 [40,7,81]
+   air {"inTheAir":1945,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":180,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [33,2,96] paleLow []
+8 till:240 t=275.7 frames=74 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [30,3,86] r720 [33,4,90] r740 [47,7,93]
+   air {"inTheAir":1947,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":240,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [36,2,93] paleLow []
+   still probe21-escape-key-off-ee0e71b6d-t240.png [1280,835] 1763533 bytes, at tick 240 in the air 1947
+9 till:300 t=311 frames=89 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [32,3,88] r720 [42,3,92] r740 [62,7,110]
+   air {"inTheAir":1941,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":300,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [45,2,118] paleLow []
+10 till:360 t=346.2 frames=104 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [43,3,91] r720 [59,3,113] r740 [83,22,123]
+   air {"inTheAir":1949,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":360,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [62,2,123] paleLow []
+   still probe21-escape-key-off-ee0e71b6d-t360.png [1280,835] 1800789 bytes, at tick 360 in the air 1949
+11 till:420 t=382.5 frames=119 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [66,4,113] r720 [82,15,123] r740 [94,28,124]
+   air {"inTheAir":1942,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":420,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [81,3,125] paleLow []
+12 till:480 t=417.1 frames=134 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [88,31,124] r720 [92,9,124] r740 [97,22,125]
+   air {"inTheAir":1945,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":480,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [91,4,125] paleLow []
+   still probe21-escape-key-off-ee0e71b6d-t480.png [1280,835] 1817922 bytes, at tick 480 in the air 1945
+13 till:540 t=454 frames=149 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [87,12,123] r720 [102,31,125] r740 [99,14,125]
+   air {"inTheAir":1954,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":540,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [97,2,125] paleLow []
+14 till:600 t=489.6 frames=164 came=true line=false load=369/369/0 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [98,25,125] r720 [105,51,125] r740 [110,47,126]
+   air {"inTheAir":1957,"parts":["escape.torrents-through-the-side-walls-of-the-hall"],"sourcesWithout":0}
+   pose {"tick":600,"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"headQ":[0,-1,0,0.012],"fault":null} band694-746 [104,18,128] paleLow []
+   still probe21-escape-key-off-ee0e71b6d-t600.png [1280,835] 1838722 bytes, at tick 600 in the air 1957
+buffer [1280,835] box [0,0,1280,835] said ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent."]

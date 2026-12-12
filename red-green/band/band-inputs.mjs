@@ -4,7 +4,10 @@
 // A built site at its plain address (or with a query) in a window of 1280 by 835. The display's frames are handed
 // out by this script; every file the page fetches waits until this script lets its kind go, kind by kind, in the
 // order given. After each frame the canvas is read in the page: which rows are pale over the whole width, and
-// which are near white. Numbers only: no picture is written, kept or opened.
+// which are near white. Numbers only: no picture is written, kept or opened, save by the step `still` below.
+// Steps added Dec 12, 2026 (the deputy's note n4575): till:<tick> hands out frames until the world's tick is at
+// least that, then reads the canvas as it stands (no frame more), so two runs read at the same tick; still:<name>
+// writes the canvas as it stands, pixel for pixel and nothing drawn on it, to ../band/<label>-<name>.png.
 // BAND_RATIO (added Dec 11, 2026, 11:33 PM MT, by the deputy's note n4357; NOT RUN yet): the device pixels a CSS
 // pixel of the window, 1 where it is not given (as every probe so far, by tools/lib/browser.mjs). At another
 // ratio the canvas may hold more rows than the window; the rows named in the window (560, 694 to 746, 600 to
@@ -115,9 +118,9 @@ const read = () => page.evaluate(() => {
 });
 const steps = [];
 const say = (s) => console.log(s.n, s.stage, `t=${s.seconds}`, `frames=${s.pageFrames}`, `came=${s.worldCame}`, `line=${s.lineStands}`, `load=${s.load.asked}/${s.load.back}/${s.load.held}`, 'buffer', JSON.stringify(s.buffer), 'box', JSON.stringify(s.box), 'solid', JSON.stringify(s.solidRuns), 'pale', JSON.stringify(s.paleRuns), 'r700', JSON.stringify(s.rows[700]), 'r720', JSON.stringify(s.rows[720]), 'r740', JSON.stringify(s.rows[740]));
-const frameAndRead = async (stage, quiet = false) => {
-  const ran = await page.evaluate(() => window.frame());
-  await new Promise((done) => setTimeout(done, 250));
+const frameAndRead = async (stage, quiet = false, noFrame = false) => {
+  const ran = noFrame ? 0 : await page.evaluate(() => window.frame());
+  if (!noFrame) await new Promise((done) => setTimeout(done, 250));
   if (quiet) return null;
   const got = await read();
   steps.push({ stage, n: steps.length + 1, ran, seconds: Math.round((Date.now() - began) / 100) / 10, ...got });
@@ -146,6 +149,23 @@ for (const act of acts) {
     const got = await read();
     steps.push({ stage: `${act} (no frame)`, n: steps.length + 1, ran: 0, seconds: Math.round((Date.now() - began) / 100) / 10, ...got });
     say(steps[steps.length - 1]);
+    continue;
+  }
+  if (what === 'till') {
+    const tickNow = () => page.evaluate(() => { try { return window.showcase.state().tick; } catch (e) { return null; } });
+    let handed = 0;
+    while (handed < 400 && Date.now() - began < LIMIT_MS && !((await tickNow()) >= Number(rest_))) { await frameAndRead(act, true); handed += 1; }
+    await frameAndRead(act, false, true);
+    continue;
+  }
+  if (what === 'still') {
+    const png = await page.evaluate(() => { const view = document.getElementById('view'); const flat = document.createElement('canvas'); [flat.width, flat.height] = [view.width, view.height]; flat.getContext('2d').drawImage(view, 0, 0); return { url: flat.toDataURL('image/png'), size: [flat.width, flat.height] }; });
+    const to = resolve(process.cwd(), '..', 'band', `${label}-${rest_}.png`);
+    const bytes = Buffer.from(png.url.slice(png.url.indexOf(',') + 1), 'base64');
+    writeFileSync(to, bytes);
+    const last = steps[steps.length - 1];
+    (last.stills ??= []).push({ name: rest_, size: png.size, bytes: bytes.length });
+    console.log('   still', `${label}-${rest_}.png`, JSON.stringify(png.size), bytes.length, 'bytes, at tick', last.pose ? last.pose.tick : null, 'in the air', last.air ? last.air.inTheAir : null);
     continue;
   }
   if (what === 'frames') { for (let n = 0; n < Number(rest_); n += 1) await frameAndRead(act, n < Number(rest_) - 1); continue; }

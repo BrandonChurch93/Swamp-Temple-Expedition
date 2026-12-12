@@ -1,0 +1,6 @@
+tick | size | mean of 255, off, on | pixels that differ at all, of all | by more than 8 of 255 | greatest difference | in rows 694 to 746: differ, by more than 8
+120 | 1280 by 835 | 37.39 37.39 | 5529 of 1068800 | 0 | 3 | 40 0
+240 | 1280 by 835 | 43.19 43.19 | 330 of 1068800 | 0 | 5 | 3 0
+360 | 1280 by 835 | 47.22 47.22 | 70 of 1068800 | 0 | 7 | 0 0
+480 | 1280 by 835 | 52.36 52.36 | 42 of 1068800 | 0 | 2 | 0 0
+600 | 1280 by 835 | 56.34 56.34 | 32 of 1068800 | 0 | 2 | 0 0

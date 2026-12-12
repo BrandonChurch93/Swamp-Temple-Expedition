@@ -1,0 +1,17 @@
+Probes 21 (a, key off) and 22 (b, key on) reading for reading, made by out/work/scratch/band-pair2.mjs from the two files of numbers.
+labels probe21-escape-key-off-ee0e71b6d | probe22-escape-key-on-ee0e71b6d ; query preset=escape | preset=escape ; seconds 489.7 | 371.5 ; steps 14 | 14
+n  stage     | tick a b | frames a b | seconds a frame since the reading before a b | in the air a b | band694-746 mean,least,most a | b | pale a b | line a b | stills
+ 1 start     | 0 0 | 2 2 | - - | 8 8 | [28,26,38] | [28,26,38] | [] [] | true true |  
+ 2 let:rest  | 0 0 | 3 3 | 0.5 0.5 | 8 8 | [28,26,38] | [28,26,38] | [] [] | true true |  
+ 3 ready     | 0 0 | 11 11 | 15.34 2.43 | 8 8 | [28,2,95] | [28,2,95] | [] [] | true true |  
+ 4 ready     | 0 0 | 12 12 | 2.5 2.3 | 8 8 | [29,2,94] | [29,2,94] | [] [] | true true |  
+ 5 till:60   | 60 60 | 29 29 | 2.38 2.22 | 1943 1943 | [28,2,94] | [28,2,94] | [] [] | false false |  
+ 6 till:120  | 120 120 | 44 44 | 2.27 2.25 | 1939 1939 | [28,2,94] | [28,2,94] | [] [] | false false | t120 t120
+ 7 till:180  | 180 180 | 59 59 | 2.28 2.29 | 1945 1945 | [33,2,96] | [33,2,96] | [] [] | false false |  
+ 8 till:240  | 240 240 | 74 74 | 2.51 2.26 | 1947 1947 | [36,2,93] | [36,2,93] | [] [] | false false | t240 t240
+ 9 till:300  | 300 300 | 89 89 | 2.35 2.27 | 1941 1941 | [45,2,118] | [45,2,118] | [] [] | false false |  
+10 till:360  | 360 360 | 104 104 | 2.35 2.33 | 1949 1949 | [62,2,123] | [62,2,123] | [] [] | false false | t360 t360
+11 till:420  | 420 420 | 119 119 | 2.42 2.31 | 1942 1942 | [81,3,125] | [81,3,125] | [] [] | false false |  
+12 till:480  | 480 480 | 134 134 | 2.31 2.33 | 1945 1945 | [91,4,125] | [91,4,125] | [] [] | false false | t480 t480
+13 till:540  | 540 540 | 149 149 | 2.46 2.31 | 1954 1954 | [97,2,125] | [97,2,125] | [] [] | false false |  
+14 till:600  | 600 600 | 164 164 | 2.37 2.29 | 1957 1957 | [104,18,128] | [104,18,128] | [] [] | false false | t600 t600

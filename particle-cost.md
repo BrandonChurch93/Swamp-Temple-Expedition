@@ -289,3 +289,71 @@ preset=escape, where the sources stand): NOT RUN, it waits on a word.
 
 Lines: red-green/band/probe18.txt, probe19.txt, probe20.txt and probe19-20-side-by-side.txt. Builds:
 red-green/particles/particles-key-on-build2-ee0e71b6d.txt and particles-key-off-build2-ee0e71b6d.txt.
+
+## The pair started in the escape (probes 21 and 22; written 9:45 AM MT, Dec 12; the deputy's note n4575)
+
+MEASURED, each RC 0, once each: 9:28 to 9:36 AM MT (key off) and 9:37 to 9:43 AM MT (key on). On
+agent/core-particles-key ee0e71b6dd70301e0700fd3953350d12092d00b9, the address with preset=escape, every file let
+in, frames until the world came, then frames until the world's tick was 60, 120 and so on to 600, each read at
+that tick (the new step till:<tick> of red-green/band/band-inputs.mjs), so the two columns read at the same ticks.
+One device pixel a CSS pixel, the canvas 1,280 by 835, drawn by ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits),
+OpenGL 4.5). The key was on in the working tree only, never committed, set back at once after probe 22 (line 345
+read false again, the tree clean), and the working build made again with the key off (rc 0). The branch stayed at
+ee0e71b6d. Reading only: nothing of the torrents, the roof light, the shaft or the mist was touched.
+
+| reading | tick, off / on | particles in the air, off / on | rows 694 to 746 mean, least, most: key off | key on | seconds a frame since the reading before, off / on |
+|---|---|---|---|---|---|
+| 3 (came) | 0 / 0 | 8 / 8 | 28, 2, 95 | 28, 2, 95 | 15.34 / 2.43 |
+| 4 | 0 / 0 | 8 / 8 | 29, 2, 94 | 29, 2, 94 | 2.50 / 2.30 |
+| 5 | 60 / 60 | 1,943 / 1,943 | 28, 2, 94 | 28, 2, 94 | 2.38 / 2.22 |
+| 6 | 120 / 120 | 1,939 / 1,939 | 28, 2, 94 | 28, 2, 94 | 2.27 / 2.25 |
+| 7 | 180 / 180 | 1,945 / 1,945 | 33, 2, 96 | 33, 2, 96 | 2.28 / 2.29 |
+| 8 | 240 / 240 | 1,947 / 1,947 | 36, 2, 93 | 36, 2, 93 | 2.51 / 2.26 |
+| 9 | 300 / 300 | 1,941 / 1,941 | 45, 2, 118 | 45, 2, 118 | 2.35 / 2.27 |
+| 10 | 360 / 360 | 1,949 / 1,949 | 62, 2, 123 | 62, 2, 123 | 2.35 / 2.33 |
+| 11 | 420 / 420 | 1,942 / 1,942 | 81, 3, 125 | 81, 3, 125 | 2.42 / 2.31 |
+| 12 | 480 / 480 | 1,945 / 1,945 | 91, 4, 125 | 91, 4, 125 | 2.31 / 2.33 |
+| 13 | 540 / 540 | 1,954 / 1,954 | 97, 2, 125 | 97, 2, 125 | 2.46 / 2.31 |
+| 14 | 600 / 600 | 1,957 / 1,957 | 104, 18, 128 | 104, 18, 128 | 2.37 / 2.29 |
+
+Readings 1 and 2 are before the world came: 8 particles in the air in both, rows 694 to 746 at 28, 26, 38 in both.
+No pale, solid, white or flat bright run in any of the 28 readings. One part holds the sources in every reading:
+escape.torrents-through-the-side-walls-of-the-hall. 164 frames each; 489.7 seconds with the key off, 371.5 with
+the key on; the difference lies in the eight frames while the files came (15.34 seconds a frame against 2.43;
+cause UNKNOWN, the first run of the two came first to these files).
+
+The seconds a frame are the script's own clock around each frame, with its pause of a quarter second and the
+software drawer of this machine: a coarse reading, good for one column against the other, not for a frame's cost
+in a visitor's browser. Over readings 5 to 14 the key on is at 2.22 to 2.33, the key off at 2.27 to 2.51: no cost
+of the key shows in it. The measured cost of the round patch stands where it stood, in the section of 7:01 AM MT.
+
+### The stills
+
+Five stills a run were written (ticks 120, 240, 360, 480, 600), the canvas as it stood, pixel for pixel, nothing
+drawn on them; they stay in out/work/band. One pair is on this branch, tick 120, 1,939 particles in the air in each:
+
+- red-green/band/stills/escape-tick120-key-off.png, 1,280 by 835, 1,718,934 bytes
+- red-green/band/stills/escape-tick120-key-on.png, 1,280 by 835, 1,719,307 bytes
+
+Compared by code, pixel for pixel (red-green/band/stills/compare.txt, made by out/work/scratch/stills-compare.py):
+
+| tick | pixels that differ at all, of 1,068,800 | by more than 8 of 255 | greatest difference |
+|---|---|---|---|
+| 120 | 5,529 | 0 | 3 |
+| 240 | 330 | 0 | 5 |
+| 360 | 70 | 0 | 7 |
+| 480 | 42 | 0 | 2 |
+| 600 | 32 | 0 | 2 |
+
+What it shows: with 1,939 to 1,957 particles in the air, the key changes no number of rows 694 to 746 at any of
+the ten ticks, brings no pale run, and changes no pixel of the five stills by more than 7 of 255.
+
+What it does not show, said plainly: what a round particle looks like near by. Where preset=escape sets the walker
+(the page's state: x -0.1, y -1.0, z -45.9) the lips the water leaves stand some 27 metres off (config/showcase.json,
+units.escape.build.torrents.lips: z -19.05 to -17.546, x -2.7 and 2.7), and a particle is 0.011 to 0.013 metres
+across: under a pixel of this window at that distance (STATED, by arithmetic; whether the lips lie in the view from
+there was not measured). I looked at the tick 120 pair side by side, unmarked: I see no falling water in either and
+no difference between them. That is a builder's look, not a score.
+
+Lines: red-green/band/probe21.txt, probe22.txt and probe21-22-side-by-side.txt. Builds:
+red-green/particles/particles-key-on-build3-ee0e71b6d.txt and particles-key-off-build3-ee0e71b6d.txt.
