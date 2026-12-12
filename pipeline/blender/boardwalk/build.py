@@ -2287,7 +2287,7 @@ def to_blender():
         nd = NODES.get(part); base = part.split('@')[0]; pv = nd['pivot'] if nd else Vector((0, 0, 0)); holder = None
         if nd:
             # A node of a file: an empty at its rest, and its shapes about its pivot.
-            holder = bpy.data.objects.new(nd['node'], None); holder['part'] = base; bpy.context.scene.collection.objects.link(holder); made.append(holder)
+            holder = bpy.data.objects.new(nd['node'], None); holder['part'] = base; holder['wanted'] = nd['node']; bpy.context.scene.collection.objects.link(holder); made.append(holder)
             holder.location = (nd['p'].x, -nd['p'].z, nd['p'].y); holder.rotation_mode = 'QUATERNION'; holder.rotation_quaternion = Quaternion((nd['q'].w, nd['q'].x, -nd['q'].z, nd['q'].y))
         for mat, sh in by_mat.items():
             if not sh.f: continue
@@ -2300,7 +2300,7 @@ def to_blender():
             if mat not in mats:
                 mats[mat] = bpy.data.materials.new(mat); mats[mat].use_backface_culling = mat != 'hanging-moss' and mat not in SHEETS['cards']
             me.materials.append(mats[mat]); me.update()
-            ob = bpy.data.objects.new(f"{nd['node']}:{mat}" if nd else f'{part}:{mat}', me); ob['part'] = base
+            ob = bpy.data.objects.new(f"{nd['node']}:{mat}" if nd else f'{part}:{mat}', me); ob['part'] = base; ob['wanted'] = f"{nd['node']}:{mat}" if nd else f'{part}:{mat}'
             bpy.context.scene.collection.objects.link(ob); made.append(ob)
             if holder: ob.parent = holder
     bpy.context.view_layer.update()
@@ -2317,6 +2317,17 @@ def export(objects, out):
     for part in sorted({o['part'] for o in objects}):
         bpy.ops.object.select_all(action='DESELECT')
         mine = [o for o in objects if o['part'] == part]
+        # Take 170: a node bears in its file the name its row gives it. Two files of one run may each hold a node of one name (`still`: the boardwalk's cut curtain and the
+        # causeway's cut vines, since take 167), and Blender names the second `still.001`: the table then named a node its file did not hold (MEASURED on takes 167 to 169:
+        # the curtain's cut file, never laid from them). Before a file is written each of its objects takes its wanted name; whatever else bears it stands aside until its own turn.
+        for o in mine:
+            w = o.get('wanted') or ''
+            if len(w) > 63: continue  # Blender keeps 63 characters of a name: a longer one stays as Blender cut it, as in every take before
+            if w and o.name != w:
+                other = bpy.data.objects.get(w)
+                if other is not None and other != o: other.name = '~' + w
+                o.name = w
+            assert not w or o.name == w, (o.name, w)
         for o in mine: o.select_set(True)
         bpy.context.view_layer.objects.active = mine[0]
         own = part.split('.', 1)[0] == UNIT  # a part of another unit that this bake makes (the way down off the broken end) goes into a table of that unit's, beside this one
