@@ -656,4 +656,33 @@ describe('the built models of the boardwalk', () => {
     }
     expect(besides).toBeGreaterThan(0);
   });
+
+  it('stands every reed as a stem with a girth: a ring of three points round an area at its foot, no sheet whose foot is a line (take 169; the deputy\'s note n4263, point 4a)', () => {
+    // A blade was one flat sheet (its foot two points) and a spot's blades fanned out of one point: flat cards in a fan to the eye at the broken end.
+    const row = table.parts.filter((part) => part.file === 'reeds.glb')[0];
+    const tris = trianglesOf(readGlb(resolve(ROOT, folder, row.file)));
+    // The pieces of the file: triangles joined through a point they share. A stem is one piece; so was a sheet with its second face.
+    const keyAt = (i: number): string => `${tris[i]},${tris[i + 1]},${tris[i + 2]}`;
+    const above = new Map<string, string>();
+    const top = (key: string): string => { let k = key; while (above.get(k) !== k) k = above.get(k) as string; above.set(key, k); return k; };
+    for (let t = 0; t < tris.length; t += 9) {
+      const keys = [keyAt(t), keyAt(t + 3), keyAt(t + 6)];
+      for (const key of keys) if (!above.has(key)) above.set(key, key);
+      above.set(top(keys[1]), top(keys[0])); above.set(top(keys[2]), top(keys[0]));
+    }
+    const pieces = new Map<string, number[][]>();
+    for (const key of above.keys()) { const k = top(key); pieces.set(k, [...(pieces.get(k) ?? []), key.split(',').map(Number)]); }
+    expect(pieces.size, 'stems').toBeGreaterThan(400);
+    const flat: string[] = [];
+    for (const [name, points] of pieces) {
+      const low = Math.min(...points.map((point) => point[1]));
+      const foot = points.filter((point) => point[1] - low < 1e-4);
+      if (foot.length < 3) { flat.push(`${name}: ${foot.length} points at its foot`); continue; }
+      const [a, b, c] = foot; const u = b.map((v, i) => v - a[i]); const w = c.map((v, i) => v - a[i]);
+      const area = 0.5 * Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]);
+      // A square millimetre: a ring a pin's width across is still a line to the eye.
+      if (!(area > 1e-6)) flat.push(`${name}: ${area} m2 within its foot`);
+    }
+    expect(flat.slice(0, 5)).toEqual([]);
+  });
 });
