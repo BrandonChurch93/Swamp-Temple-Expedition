@@ -53,6 +53,10 @@
 //                   folder where the run ends without its record (the lead, Dec 11, 2026, 8:37 PM MT).
 //                   Example: npm run seq -- --tier preview --scene world --take <file> --from 300 --seconds 8 \
 //                            --unit alligator --name alligator-clip-r2 --disk-floor-mb 930
+//                   THE LINES (the lead, Dec 11, 2026, 9:17 PM MT): under this flag every start of the command adds to
+//                   out/work/seq/lower-floor-lines.jsonl: a refusal one line; a run a start line before any work and an
+//                   end line after, with the free disk at the start, the lowest seen and at the end. A run that was
+//                   killed shows as a start line with no end line.
 //
 // The site is drawn only where dist/ was built from the tree's head: where the page names another commit than git
 // does, nothing is drawn and the two commits are named (tools/lib/site-head.mjs).
@@ -78,6 +82,11 @@ import { LOWER_FLOOR, floorBusy, floorDeparture, floorFolderFault, floorWatch, l
 import { clipSum, isMemoryDisk } from './lib/seq-core.mjs';
 import { statfsSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { appendFileSync } from 'node:fs';
+import { FLOOR_LINES, floorKilled, floorLines } from './lib/seq-core.mjs';
+
+// The lines of a run under the lower floor (tools/lib/seq-core.mjs, FLOOR_LINES): null where --disk-floor-mb is not given.
+let floorLog = null;
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
@@ -95,6 +104,16 @@ async function main() {
   const { flags } = readFlags();
   const config = readConfig();
   const settings = seqSettings(config);
+  // Under --disk-floor-mb every start of the command leaves a line in one file of the folder of the runs: a refusal one
+  // line; a run a start line before any work and an end line after, so a run that was killed shows as a start with no
+  // end. Each line is on the disk before the write returns.
+  const linesFile = rootPath(settings.folder, FLOOR_LINES.file);
+  if (flags[LOWER_FLOOR.flag] !== undefined) {
+    floorLog = floorLines({
+      append: (text) => { mkdirSync(dirname(linesFile), { recursive: true }); appendFileSync(linesFile, text); }, pid: process.pid, argv: process.argv.slice(2),
+      asked: { figure: flags[LOWER_FLOOR.flag], unit: flags.unit, name: flags.name, tier: flags.tier }, now: () => new Date().toISOString(),
+    });
+  }
   const tier = typeof flags.tier === 'string' ? flags.tier : settings.tier;
   if (typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier of tiers`);
   if (flags.blockout && tier !== settings.tier) throw new Error(`the preview of the blockout walk is drawn at the ${settings.tier} tier (tools.seq.tier)`);
@@ -179,6 +198,7 @@ async function main() {
     try { const s = statfsSync(at); return { dev: statSync(at).dev, freeMb: Math.floor((Number(s.bavail) * Number(s.bsize)) / 1048576), memory: isMemoryDisk(s.type) }; } catch { return { dev: null, freeMb: null, memory: false }; }
   };
   const floorDisk = flags[LOWER_FLOOR.flag] === undefined ? null : diskAt(rootPath(settings.folder, own ?? '.'));
+  if (floorLog) floorLog.read(floorDisk.freeMb, floorDisk.memory);
   const floor = lowerFloor({
     flag: flags[LOWER_FLOOR.flag], handed: flags['free-disk-gb'], tier, clipTier: config.tools?.judged?.clipTiers?.working, recordTier: config.tools?.judged?.clipTiers?.record,
     blockout: Boolean(flags.blockout), motion, unit: flags.unit, units: Object.keys(config.units ?? {}),
@@ -213,6 +233,11 @@ async function main() {
     const sayNote = (ended) => writeOut(noteFile, `${JSON.stringify({ pid: process.pid, unit: floor.unit, folder: relative(rootPath(), outDir), started, ended }, null, 1)}\n`);
     // The disk that was read is the disk this folder stands on, or the run is refused.
     if (diskAt(outDir).dev !== floorDisk.dev) throw new Error(`${floor.flag}: ${relative(rootPath(), outDir)} stands on another disk than the one whose free MB were read. Nothing was drawn.`);
+    // A run that was killed before this one shows here: a start line with no end line, of a process that is gone.
+    for (const words of floorKilled({ text: existsSync(linesFile) ? readFileSync(linesFile, 'utf8') : '', self: process.pid, alive: (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } } })) console.log(`seq: NOTE: ${words}`);
+    // The start line: after the last refusal and before any work of the run (its note, its folder, the page, a frame).
+    const begun = floorLog.start({ floor, folder: relative(rootPath(), outDir) });
+    console.log(begun.written ? `seq: START LINE -> ${relative(rootPath(), linesFile)}` : `seq: NOTE: the start line could not be written to ${relative(rootPath(), linesFile)}: ${begun.why}`);
     sayNote(null);
     watch = floorWatch({ floor, freeMb: () => diskAt(outDir).freeMb });
     // Each run records the floor, the count, the free disk before and after and the sum of the clip: in record.json where
@@ -222,6 +247,10 @@ async function main() {
     floorEnd = { recorded: false, fault: null, departureNow };
     process.on('exit', (code) => {
       sayNote(new Date().toISOString());
+      // The end line, at every ending the run can speak of: the free disk at the start, the lowest seen and at the end.
+      const sizes = existsSync(framesDir) ? readdirSync(framesDir).map((name) => statSync(`${framesDir}/${name}`).size) : [];
+      const ended = floorLog.end({ exitCode: code, recorded: floorEnd.recorded, fault: floorEnd.fault ?? `the run ended with exit code ${code} before its record was written`, watch, freeMbAtEnd: diskAt(outDir).freeMb, framesWritten: sizes.length, clipBytes: sizes.reduce((sum, bytes) => sum + bytes, 0) });
+      if (ended) console.log(ended.written ? `seq: END LINE: free disk at the start ${ended.line.freeMb.atStart} MB, lowest seen ${ended.line.freeMb.lowest} MB, at the end ${ended.line.freeMb.atEnd} MB; ${ended.line.framesWritten} frames, ${ended.line.clipBytes} bytes -> ${relative(rootPath(), linesFile)}` : `seq: NOTE: the end line could not be written to ${relative(rootPath(), linesFile)}: ${ended.why}`);
       if (floorEnd.recorded) return;
       const fault = floorEnd.fault ?? `the run ended with exit code ${code} before its record was written; what stopped it is in what the run printed`;
       writeOut(`${outDir}/departure.json`, `${JSON.stringify({ is: 'the record of a run under the lower floor that ended without its record.json: it is no clip', ok: false, diskDeparture: departureNow(fault) }, null, 1)}\n`);
@@ -355,4 +384,10 @@ async function main() {
   process.exit(ok ? 0 : 1);
 }
 
-main().catch((error) => { console.error(`seq: ${error.message}`); process.exit(1); });
+// A refusal under the lower floor writes its one line: any ending by a fault before the start line of a run.
+function floorRefused(error) {
+  const refused = floorLog ? floorLog.refusal(error.message) : null;
+  if (refused && !refused.written) console.error(`seq: NOTE: the refusal could not be written to the lines of the lower floor: ${refused.why}`);
+}
+
+main().catch((error) => { floorRefused(error); console.error(`seq: ${error.message}`); process.exit(1); });
