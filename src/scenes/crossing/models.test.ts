@@ -529,7 +529,13 @@ describe('the built way down off the broken end', () => {
     // fit the first), its strand's middle light is at least STRAND_LIGHTER times the folder's, and the middle of its level runs of strand is at most
     // STRAND_RUN_TEXELS. MEASURED: the folder's sheet (hanging-moss.colour.png) against itself 1.0 and 7 texels; the made sheet (take 180,
     // pipeline/generated/boardwalk/thread_sheet.py) 1.59 and 4 texels.
-    const STRAND_LIGHTER = 1.5; const STRAND_RUN_TEXELS = 4; const MOSS = 'hanging-moss';
+    // Take 181 (the deputy's note n4540, Dec 12, 2026, 8:11 AM MT: "trial 181 is the one"; "set STRAND_RUN_TEXELS to what S03 itself shows (you measured
+    // S03's level runs at 2 and 6)"): from the crossing's camera take 180's threads were about one pixel wide and read as a haze, so the row keeps five of
+    // every seven strand texels in wider threads, and the made sheet measures 1.59 and 6 texels. The number was set before this case ever landed on main.
+    // Plainly: 6 is the three-quarter level run of S03's strand in pixels of the picture, and this case counts texels of the sheet; they are not one unit.
+    // Seen at the crossing's size (4 by 4 texels averaged and cut at the look's cut, which gives the folder's sheet the 4 and 11 px its stills measured)
+    // the made sheet's level runs are 2 and 4 against S03's 2 and 6, and the still of take 181 measured 2 and 4.
+    const STRAND_LIGHTER = 1.5; const STRAND_RUN_TEXELS = 6; const MOSS = 'hanging-moss';
     const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
     const folder = json<FolderTable>(beside[0]);
     const landing = config.units.landing; if (typeof landing !== 'object' || !landing.build?.models) throw new Error('the landing names no table of models');

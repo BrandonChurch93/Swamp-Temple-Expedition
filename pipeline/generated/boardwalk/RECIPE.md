@@ -100,6 +100,7 @@ python3 pipeline/generated/boardwalk/thread_sheet.py --out <a folder git ignores
 - Two runs on this machine give the same bytes (sha256 `4a492b5bceb6b9b27dfcb2dc9d8ff43b6df639ea0956cb72718fecd808e66591`; numpy 2.5.5, scipy 1.18.1, Pillow 13.0.0). UNKNOWN: whether another machine gives them.
 - It is worn only by the files that name it under their own name in `mapsByFile` of `public/models/boardwalk/models.json`: the trunks of the crossing and of the landing. The first sheet, the boardwalk's own tress and the gate's sheet are as they were.
 - Two rules were tried on the sheet alone and not kept: each level run narrowed about its middle (level bars where a hank has holes) and each hank narrowed by a share of its own thickness (round holes).
+- Take 181 (Dec 12, 2026, 8:30 AM MT, clock; the deputy's note n4540): the row keeps five of every seven strand texels in threads 2.4 wide, because take 180's threads read as a haze from the crossing's camera. MEASURED: middle level run of strand 7 to 6 texels, three quarters under 26 to 12, strand's share of the sheet 0.264 to 0.193; the colour as in take 180. The figures and the sum of the bullets above are take 180's; take 181's file has sha256 `c79e27674365ea64bc0a7b825d29c9f7b54fe91d6c6b3ed5f5e3fa4e0284861a` (two runs on this machine give these bytes).
 
 ## What is not known
 
