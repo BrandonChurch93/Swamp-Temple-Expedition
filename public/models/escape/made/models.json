@@ -43,8 +43,8 @@
     "torrent-water"
    ],
    "triangles": 157504,
-   "bytes": 9612468,
-   "sha256": "c14bb75c7c39d37156b061750cadcef2e126c6636eee7feae3cd4b04bcb60cfc"
+   "bytes": 9612472,
+   "sha256": "3ed582af3bf140d4c6e73be9ebcda83fec282527725530616612bebcd78c8327"
   }
  ],
  "held": [],
@@ -62,12 +62,12 @@
    "min": [
     -2.7,
     0,
-    -20.149
+    -20.5718
    ],
    "max": [
     2.7,
     2.9928,
-    -16.313
+    -15.8583
    ]
   }
  ],
