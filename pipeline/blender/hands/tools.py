@@ -30,6 +30,7 @@ def lerp(table, x):
         if x <= x1: return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
     return table[-1][1]
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+MADE = {}       # what a maker writes down of what it made, for main's record (the lantern's lid ring)
 
 # ---- makers of shapes ----------------------------------------------------------------------------------------
 
@@ -407,6 +408,22 @@ def lantern():
     Hk = N['hook']
     sh.tube(smooth_path([base + Vector((r * R, 0, z * H)) for r, z in Hk['path']], Hk['smooth']), 'tin', Hk['thick01'] * R, Hk['wide01'] * R, 8, up=Y, square=5.0)
     fl.lathe(prof('flame'), 'flame', 16, base)
+    Lr = N.get('lidRing')
+    if Lr:       # the wire ring that lies down on the lid's crown, the loop a finger lifts the lid by, held at one end by a tab of the lid's metal folded over it; its numbers are shares of the lid's width; made last, so that no face made before it changes its number
+        top = prof('top'); k0 = max(range(len(top)), key=lambda k: top[k][0]); W = 2 * top[k0][0]; side = sorted(top[k0:])       # the lid's upper side, from the axis out: (radius, height over the foot)
+        def crown(d): return lerp(side, min(abs(d), side[-1][0]))
+        wr = Lr['wire01'] * W / 2; a = Lr['across01'] * W / 2 - wr; cx = -Lr['left01'] * W; lift = math.tan(rad(Lr['liftDeg']))
+        z0, z1 = crown(cx + a), crown(cx - a)                               # the crown under its two ends: it lies along the crown's slope from one to the other
+        loop = [Vector((cx + a * math.cos(t), a * math.sin(t), z1 + (z0 - z1) * (math.cos(t) + 1) / 2 + (math.sin(t) + 1) * a * lift)) for t in [k / Lr['around'] * 2 * math.pi for k in range(Lr['around'])]]       # liftDeg: its far side lifted off the lid, hinged on its near side
+        rise = max(crown(math.hypot(q.x, q.y)) + wr - q.z for q in loop)       # raised until the wire lies on the crown and nowhere in it
+        turn = Matrix.Rotation(rad(Lr.get('turnDeg', 0)), 3, 'Z')       # turnDeg: which way round the lantern its left is: made with its left at -x and its far side at +y, then turned about the lantern's axis
+        loop = [q + Z * rise for q in loop]
+        sh.tube([base + turn @ q for q in loop], Lr['kind'], wr, wr, Lr['sides'], up=Z, closed_path=True, plain=bool(Lr.get('plain')))
+        Tb = Lr['tab']; e = loop[0]; th = Tb['thick01'] * W / 2; d = wr + th; hi = e.z + d       # the tab at its right end, the end nearest the lid's middle: up from the lid, over the wire where the wire is, down again
+        strap = smooth_path([Vector((e.x - d, 0, crown(e.x - d) - th)), Vector((e.x - d, 0, hi)), Vector((e.x + d, 0, hi)), Vector((e.x + d, 0, crown(e.x + d) - th))], Tb['smooth'])
+        sh.tube([base + turn @ q for q in strap], Lr['kind'], th, Tb['wide01'] * W / 2, Tb['sides'], up=turn @ Y, square=Tb['square'], plain=bool(Lr.get('plain')))
+        high = max(max(q.z for q in loop) + wr, hi + th) - crown(0); mid = turn @ Vector((cx, 0, 0))
+        MADE['lidRing'] = {'material': T['materials'][Lr['kind']], 'wireM': round(2 * wr, 6), 'outerM': round(2 * (a + wr), 6), 'leftM': round(-cx, 6), 'middleM': [round(mid.x, 6) + 0.0, round(-mid.y, 6) + 0.0], 'lidM': round(W, 6), 'crownM': round(-(base.z + crown(0)), 6), 'highM': round(high, 6)}       # as it was made, for the record: the lid's width, the crown's top under the place the lantern hangs by, the ring's highest point over that top; middleM: its middle off the lantern's axis, in the built file's frame (x, z)
     return sh.mesh('lantern'), fl.mesh('lantern-flame')
 
 # ---- the hooks -----------------------------------------------------------------------------------------------
@@ -785,6 +802,7 @@ def main():
     record['lantern']['ring'] = {'wireM': round(2 * Rg['wire01'] * Rl, 6), 'outerM': round(2 * (Rg['radius01'] + Rg['wire01']) * Rl, 6), 'innerM': round(2 * (Rg['radius01'] - Rg['wire01']) * Rl, 6)}
     rise = (T['lantern'].get('bail') or {}).get('rise01', 0) * at(T['config']['lantern'])[1]
     if rise: record['lantern']['ring']['riseM'] = round(rise, 6)       # a tall bail: how far the place the lantern hangs by stands over where the ring had it, on the cap
+    if 'lidRing' in MADE: record['lantern']['lidRing'] = MADE['lidRing']       # the wire ring on the lid's crown, as lantern() made it (tests/hands/lid-ring.test.mjs holds the file to it)
     out = flag('out'); sheet = flag('sheets')       # --sheets <folder>: the wear as one colour sheet for each material, beside the model files
     if sheet: unwrap([mach, she, lan])
     if out:

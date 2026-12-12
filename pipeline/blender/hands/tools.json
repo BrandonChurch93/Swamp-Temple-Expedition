@@ -2439,6 +2439,25 @@
    "handled": 1.0,
    "note": "The ring of wire the lantern hangs by, standing up from the cap, as shares of the lantern's radius: the radius of the wire's middle line and the radius of the wire. On a lantern 0.16 m across that is a ring 35 mm across outside and 28 mm inside, as the lantern's picture has it against its cap (about 0.41 of the cap's width), so that one finger passes through it (the lead's note n2390 of Dec 4, 2026, 5:20 AM MT, point 2a). Before it stood 20.8 mm outside and 14.4 mm inside, and no finger passed it. handled: how far the wire is marked for the layers of wear as a thing the hand rubs (0 to 1; swatches.tin.notOnNote)."
   },
+  "lidRing": {
+   "note": "The wire ring on the lid: one loop of round wire lying down flat on the crown of the lid over the chimney, the loop a finger lifts the lid by, held at its end nearest the lid's middle by a short tab of the lid's metal folded over it. Not the eye of the bail (ring, above). By T-B, read by eye from its lid seen close (the deputy's notes n4445, point 4, and n4484, point 2; written Dec 12, 2026, 6:21 AM MT): about four tenths of the lid's width across, the wire about a sixtieth of that width thick, its middle a tenth of the width to the left of the lid's middle, its far side lifted off the lid, so that from the walker's eye it shows as a flat oval over the lid's top and not as a line along it (liftDeg, by a trial still). Every number is a share of the lid's width (the widest point of top), but liftDeg, turnDeg, around, sides, square and smooth. turnDeg: it is made with its left at the lantern's -x and its far side at +y, then turned about the lantern's axis; 90 puts its left at the side of the filler cap, which is the left from the walker's eye with the lantern in the hand (by a trial still). The tab stands as high as the wire it holds. plain: too thin a wire for a place of its own on the sheet; it takes the swatch's plain colour, the lid's dark metal.",
+   "kind": "rust",
+   "across01": 0.41,
+   "wire01": 0.02,
+   "left01": 0.1,
+   "turnDeg": 90.0,
+   "liftDeg": 14.0,
+   "around": 32,
+   "sides": 6,
+   "plain": true,
+   "tab": {
+    "wide01": 0.085,
+    "thick01": 0.02,
+    "sides": 8,
+    "square": 6.0,
+    "smooth": 2
+   }
+  },
   "tubes": {
    "wide01": 0.07,
    "deep01": 0.15,
