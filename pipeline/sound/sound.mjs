@@ -30,6 +30,9 @@
 //                                 a scratch folder that goes with the run, and their bytes and sums are said;
 //                                 nothing is kept. Before the placing it weighs what --place would place
 //
+// These are the words it knows (WORDS below). Given any other flag or word it says which, lists the words it knows,
+// exits with code 2 and does nothing else: no dry run, no plan, no file read for one, no call, no address.
+//
 // A paid run is refused while a refusal of the kit stands. The test list is bought by the manager's
 // mail of Dec 3, 2026, 1:19 PM MT, as row 1 has it and no wider (FACTS.testListRelease in
 // lib/plan.mjs): one take of file 1 of each cue of elevenlabs.soundTest.cues, on
@@ -54,6 +57,68 @@ export { LEDGER_PATH, packCommand, placeCommand, placingOnMain };
 
 export const FORMAT_RECORD = 'audio/records/FORMAT.md';
 const KINDS = ['price', 'model', 'bracket', 'list'];
+
+// The words the tool knows, and no other (the lead, Dec 11, 2026, 6:49 PM MT; the deputy's note n4225). Each flag
+// with what may follow it: `null`, the flag stands alone; a list, one of these words (`--dry-run` may also stand
+// alone, which is `all`; `--do` takes several with commas between); a text, one word of the caller's own, and the
+// text says what it is. The tool takes no plain word. Until this stood, a flag it did not know was passed over:
+// `--help` ran the plain dry run of `all`, and a misspelt `--place` would have.
+export const WORDS = Object.freeze({
+  'dry-run': Object.freeze([...KINDS, 'all']),
+  prompts: null,
+  format: null,
+  account: null,
+  check: '<file>',
+  type: Object.freeze(['shot', 'loop']),
+  seconds: '<n>',
+  clip: null,
+  buy: Object.freeze([...KINDS]),
+  fix: '<take>',
+  do: Object.freeze(['up', 'down', 'trim', 'join']),
+  from: '<s>',
+  to: '<s>',
+  crossfade: '<s>',
+  with: '<take>',
+  try: null,
+  cause: '<take>',
+  words: '"<one line>"',
+  pack: null,
+  write: null,
+  place: null,
+  placeholders: null,
+  weigh: null,
+});
+
+// Every word of a command line that the tool does not know, in the order the line is read, each once: a flag that
+// is not in WORDS, a plain word that belongs to no flag, a word after a flag that stands alone, and a word after a
+// flag of a list that is not on its list. The line is read as `main` reads it, by `readFlags`. It reads no file.
+export function wordsNotKnown(argv) {
+  const { flags, rest } = readFlags(argv.map(String));
+  const strangers = [...rest];
+  for (const [name, value] of Object.entries(flags)) {
+    if (!Object.hasOwn(WORDS, name)) { strangers.push(`--${name}`); continue; }
+    const takes = WORDS[name];
+    if (value === true || typeof takes === 'string') continue;
+    if (takes === null) { strangers.push(value === '' ? `--${name}=` : value); continue; }
+    const said = name === 'do' ? value.split(',').map((w) => w.trim()).filter(Boolean) : [value];
+    for (const word of said) if (!takes.includes(word)) strangers.push(word);
+  }
+  return [...new Set(strangers)];
+}
+
+// What the tool says of words it does not know, and all it says: which they are, and the words it knows.
+export function notKnownLines(strangers) {
+  const known = Object.entries(WORDS).map(([name, takes]) => {
+    if (takes === null) return `--${name}`;
+    if (typeof takes === 'string') return `--${name} ${takes}`;
+    if (name === 'dry-run') return `--${name} [${takes.join('|')}]`;
+    return `--${name} ${takes.join('|')}${name === 'do' ? '[,...]' : ''}`;
+  });
+  return [
+    'no call was made; nothing was charged; no plan was made and nothing was read for one',
+    `STOPPED: npm run sound does not know ${strangers.map((w) => `"${w}"`).join(', ')}. It did nothing. The words it knows: ${known.join(', ')}. With no word at all it is the dry run of all.`,
+  ];
+}
 
 // The calls of one kind, in the order they are bought.
 export function callsOf(kind, config, cues, prompts) {
@@ -373,6 +438,13 @@ function writePromptRecords(config, cues, prompts) {
 }
 
 async function main() {
+  // A word the tool does not know stops it here, before the config, the ledger or anything else is read.
+  const strangers = wordsNotKnown(process.argv.slice(2));
+  if (strangers.length) {
+    for (const line of notKnownLines(strangers)) console.log(line);
+    process.exitCode = 2;
+    return undefined;
+  }
   const { flags } = readFlags();
   const config = readConfig();
   const cues = readCues();
