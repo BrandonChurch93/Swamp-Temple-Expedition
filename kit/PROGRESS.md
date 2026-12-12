@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch144 is on `main`; batch145 is not cut.
+- Open step: batches: batch145 is on `main`; batch146 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3272,6 +3272,7 @@ none
 - Dec 11, 2026, 9:36 PM MT: The lead, 9:17 PM (ASK 47): room waters may remove five built folders on its machine, list first, one command a folder; its uncounted 7:36 PM run stands as a rule 10 miss.
 - Dec 11, 2026, 9:52 PM MT: Landed, by addendum 019: batch 143, agent/creatures-alligator-r1 62b36d0df merged into main: the alligator's head: fewer, larger plates on skull and brows; 0.1475 of its points over water, the test unchanged; score stays 5.
 - Dec 11, 2026, 10:06 PM MT: Landed, by addendum 019: batch 144, agent/tools-seq-lines 925ef04ed merged into main: the flag writes refusal, start and end lines, so a kill shows; one new test file.
+- Dec 11, 2026, 10:24 PM MT: Landed, by addendum 019: batch 145, agent/roomwater-torrents-spray 5bb09fc38 merged into main: the escape's torrents by numbers alone: a faster fall beside the arch's foot, fine spray at each foot; reading 3 and 3.
 
 ## From planning (Dec 1, 2026)
 
