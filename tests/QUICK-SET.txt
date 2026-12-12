@@ -131,6 +131,8 @@ src/walk/timing.test.ts
 src/walk/unread.test.ts
 src/walk/wading.test.ts
 src/walk/waiting.test.ts
+src/walk/wall-end-scan.test.ts
+src/walk/wall-end.test.ts
 src/walk/wet.test.ts
 src/walk/wordswait.test.ts
 tests/core/capture-lib.test.mjs
