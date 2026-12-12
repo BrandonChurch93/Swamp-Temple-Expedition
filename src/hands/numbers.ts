@@ -31,6 +31,8 @@ export interface HandsBuild {
   swingMinSpeedMps: number;
   lanternUpBelowEyesM: number;
   lanternHoldTurnDeg: number;
+  /** How far, in degrees, the first bones of the fore and ring fingers are turned sideways from the middle finger in a hand shut whole, the little finger's twice as far (./rig.ts, bonesOf). */
+  fingerPartDeg: number;
   wordsAboveM: number;
   wordsBesideM: number;
   wordsLineGapM: number;
@@ -54,7 +56,7 @@ export interface HandsBuild {
   toolModels: { blade: string; sheath: string; light: string; beltHook: string; postHook: string } & Record<string, string>;
 }
 
-const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'lanternHoldTurnDeg', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds', 'wordsFarAboveEyesM', 'wordsNearLeastM', 'wordsMoveMps'] as const;
+const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'lanternHoldTurnDeg', 'fingerPartDeg', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds', 'wordsFarAboveEyesM', 'wordsNearLeastM', 'wordsMoveMps'] as const;
 const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM', 'postHookM'] as const;
 const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
 const THINGS = ['bladeThing', 'lightThing'] as const;
