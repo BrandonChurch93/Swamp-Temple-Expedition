@@ -75,18 +75,38 @@ export function hooksRing(world: World, slot: HandsSlot, hand: HandName): boolea
 }
 
 /**
+ * The fingers that are parted in a shut hand, and how many times `hands.build.fingerPartDeg` each first bone is
+ * turned: the fore and the ring finger once, the little finger twice. The middle finger is the one they part from.
+ */
+const PARTED: Record<string, number> = { index_1: 1, ring_1: 1, little_1: 2 };
+const PARTED_FROM = 'middle_1';
+
+/**
  * Every bone of a hand's skin at a curl: each turned from its open turn to its shut one by that share, in its
  * parent's frame as the file holds it. A hand that carries a ring of wire (`hooked`) is shut as the others are but
  * for the bones ./skin.json names under `hook`: the forefinger's, bent to a hook that stands clear of the next finger,
  * and the thumb's, laid beside it and out from under the fist, where it would stand in the cap of the light.
+ *
+ * `partDeg` (hands.build.fingerPartDeg, which the caller reads; 0 parts nothing): the fingers of the file are shut
+ * straight beside each other, and a fist of them reads as one mass. So the first bones of the fore, ring and little
+ * fingers are turned sideways after their bend, about the bone's own third axis (the one the open hand's fan turns
+ * about), away from the middle finger: to the side on which the open hand of the file has each of them. By the share
+ * the hand is shut: an open hand is as the file has it. A bone the hook holds is not parted.
  */
-export function bonesOf(side: Side, curl01: number, hooked = false): Record<string, BoneSet> {
+export function bonesOf(side: Side, curl01: number, hooked = false, partDeg = 0): Record<string, BoneSet> {
   const of = SKINS[side];
   const share = Math.min(1, Math.max(0, curl01));
   const bones: Record<string, BoneSet> = {};
   for (const name of Object.keys(of.open)) {
-    const shut = hooked && of.hook[name] !== undefined ? of.hook[name] : of.closed[name];
-    bones[name] = { q: between(of.open[name] as unknown as Quat, shut as unknown as Quat, share) };
+    const held = hooked && of.hook[name] !== undefined;
+    const shut = held ? of.hook[name] : of.closed[name];
+    const q = between(of.open[name] as unknown as Quat, shut as unknown as Quat, share);
+    const times = PARTED[name];
+    if (times === undefined || held || partDeg === 0 || share === 0) { bones[name] = { q }; continue; }
+    // The side of the middle finger this one stands on in the open hand: the sign of its fan against the middle one's.
+    const fan = (of.open[name] as unknown as Quat)[2] - (of.open[PARTED_FROM] as unknown as Quat)[2];
+    const half = (Math.sign(fan) * times * partDeg * share * Math.PI) / 360;
+    bones[name] = { q: unit(quatTimes(q, [0, 0, Math.sin(half), Math.cos(half)])) };
   }
   return bones;
 }
@@ -444,7 +464,7 @@ function armTurns(world: World, slot: HandsSlot, hand: HandName, pose: Pose): { 
 export function bonesAt(world: World, slot: HandsSlot, hand: HandName, pose: Pose = skinPose(world, slot, hand)): Record<string, BoneSet> {
   const side = sideOfHand(hand);
   const arm = SKINS[side].arm;
-  const bones = bonesOf(side, curlOf(world, slot, hand), hooksRing(world, slot, hand));
+  const bones = bonesOf(side, curlOf(world, slot, hand), hooksRing(world, slot, hand), buildOf(world).fingerPartDeg);
   const turns = armTurns(world, slot, hand, pose);
   if (turns === null) return bones;
   const last = arm.bones[arm.bones.length - 1];
