@@ -1,0 +1,22 @@
+01:56:35 heads-main BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1558 shm-MB 2965; head 927cb45db with 0 lines of git status
+01:58:03 heads-main build SECONDS: 87 FREE-MB-LEAST: 1393 
+01:58:03 heads-main BEFORE STILL at preview (counted: under 10 MB) work-MB 1551 shm-MB 2965
+02:04:48 heads-main still at preview SECONDS 405 RC 0 95fedb3875e7f072fbeb6d713524a9fbb98b9599320b32e72a47ac9c393f3c4e work-MB 1547 shm-MB 2965
+02:04:57 heads-t1 BEFORE (counted: build dip about 165 MB, still under 10 MB; least expected about 1,380 MB work) work-MB 1547 shm-MB 2965
+02:05:06 heads-t1 BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1547 shm-MB 2965; head 927cb45db with 2 lines of git status
+02:06:46 heads-t1 build SECONDS: 99 FREE-MB-LEAST: 1380 
+02:06:46 heads-t1 BEFORE STILL at preview (counted: under 10 MB) work-MB 1547 shm-MB 2965
+02:13:24 heads-t1 still at preview SECONDS 398 RC 0 3eefa233499d15a3e6dc0feca38a80f8bec44eac175388d9b789db59aeb2c3f5 work-MB 1543 shm-MB 2965
+02:14:20 heads-t2 BEFORE (counted: build dip about 170 MB, still under 10 MB; least expected about 1,375 MB work) work-MB 1541 shm-MB 2965
+02:14:20 heads-t2 BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1541 shm-MB 2965; head 927cb45db with 3 lines of git status
+02:15:55 heads-t2 NOTE: the first start at 02:14:20 ran on main's look file (the edit had stopped on an unchanged number); its try.sh was stopped by me, its build ran to its end, no still was taken. Started again. BEFORE (counted: build dip about 170 MB, still under 10 MB) work-MB 1541 shm-MB 2965
+02:15:55 heads-t2 BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1541 shm-MB 2965; head 927cb45db with 4 lines of git status
+02:17:21 heads-t2 build SECONDS: 86 FREE-MB-LEAST: 1374 
+02:17:21 heads-t2 BEFORE STILL at preview (counted: under 10 MB) work-MB 1541 shm-MB 2965
+02:24:01 heads-t2 still at preview SECONDS 399 RC 0 fcbeda75c8ee82fa9a61cd57d271f8898ad0e953b066bf94d75f40e1339fd5fa work-MB 1537 shm-MB 2965
+02:24:34 heads-t3 BEFORE (counted: build dip about 170 MB, still under 10 MB; least expected about 1,370 MB work) work-MB 1534 shm-MB 2965
+02:24:46 heads-t3 BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1534 shm-MB 2965; head 927cb45db with 4 lines of git status
+02:26:17 heads-t3 build SECONDS: 90 FREE-MB-LEAST: 1370 
+02:26:17 heads-t3 BEFORE STILL at preview (counted: under 10 MB) work-MB 1534 shm-MB 2965
+02:32:57 heads-t3 still at preview SECONDS 399 RC 0 5bffea17a1c4aa9eac41ec809bf107d9ebdb35eb7e7577e5a13728ecebface90 work-MB 1530 shm-MB 2965
+02:33:52 heads RUNS BEFORE (tsc, parts, 45 files of tests/world one by one; counted: logs under 2 MB) work-MB 1523 shm-MB 2965
