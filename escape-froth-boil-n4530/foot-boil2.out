@@ -1,0 +1,10 @@
+== fine
+points 113536, moved 76903; first normals on the faces' side: 99.7 %
+the foot (0.18..0.70 m, 34947 points): height mean 0.342 -> 0.309, tenth 0.195, nine tenths 0.489, highest 0.700 -> 0.876; tint mean 0.452 -> 0.857
+plan: z -20.149..-16.313 -> -20.572..-15.858 (x as it was, -2.700..2.700); farthest a point went along z 0.496 m; nearest to the walker's way out 0.450 -> 0.450 m; points held back for the way: 0
+box: min [-2.7, 0.0, -20.5718] max [2.7, 2.9928, -15.8583]
+== rough
+points 43665, moved 31592; first normals on the faces' side: 99.6 %
+the foot (0.18..0.70 m, 14219 points): height mean 0.354 -> 0.319, tenth 0.197, nine tenths 0.503, highest 0.700 -> 0.830; tint mean 0.482 -> 0.887
+plan: z -20.136..-16.334 -> -20.492..-15.881 (x as it was, -2.700..2.700); farthest a point went along z 0.455 m; nearest to the walker's way out 0.450 -> 0.450 m; points held back for the way: 0
+box: min [-2.7, 0.0, -20.4922] max [2.7, 2.9923, -15.881]

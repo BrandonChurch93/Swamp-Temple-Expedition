@@ -1,0 +1,29 @@
+WHO: hero_second_builder
+HEAD: 3c68086737a0e9791dfef2fe9cf3c7a8a38a0c32 (local branch hero-escape-froth; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/tools/parts.test.mjs tests/tools/parts-hash.test.mjs tests/tools/parts-planned.test.mjs tests/scenes/checks-parts.test.ts tests/scenes/hero-waters.test.ts tests/core/page-lines.test.ts --reporter=default
+started: 8:15:42 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+ ✓  others  tests/tools/parts-planned.test.mjs (11 tests) 26ms
+ ✓  others  tests/scenes/checks-parts.test.ts (11 tests) 30ms
+ ✓  others  tests/tools/parts-hash.test.mjs (11 tests) 42ms
+stdout | tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+The register's stand-in rows with a made file under public/ as it lies: 1 (1 with a view of their unit): escape.torrents-through-the-side-walls-of-the-hall.
+
+ ✓  others  tests/core/page-lines.test.ts (9 tests) 33ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 2131ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  443ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  355ms
+     ✓ stands in the drawing once, the made file as a recorded stand-in at the base of the layout box  450ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  612ms
+ ✓  others  tests/tools/parts.test.mjs (38 tests) 620ms
+     ✓ reads the still's own written record of a frame at a preset by the word that lies beside its list: with the word draw the rows come out as themselves; with the word draw and a proof that does not agree the refusal says that the opening's sum tells nothing of that list; with the word opening it says by the opening's sum which side is off  427ms
+
+ Test Files  6 passed (6)
+      Tests  90 passed (90)
+   Start at  15:15:43
+   Duration  6.14s (transform 1.80s, setup 0ms, import 8.22s, tests 2.88s, environment 1ms)
+
+RC: 0
+ended: 8:15:49 AM MT, Dec 12, 2026

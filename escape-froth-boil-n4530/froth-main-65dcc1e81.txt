@@ -1,0 +1,17 @@
+the file's foot: 43269 triangles wholly under 0.7 m with a corner over the water at 0.197 m; its cast place 115616 px, 12.55 percent of the frame (nothing nearer reckoned)
+the still
+  in the foot's cast place, left: 54123 px, 5.87 percent of the frame; mean colour [136, 112, 78]; luma mean 114; pale (luma over 150) 18.3 percent of them
+  in the foot's cast place, right: 61493 px, 6.67 percent of the frame; mean colour [158, 135, 102]; luma mean 137; pale (luma over 150) 40.4 percent of them
+  pale in rows 480..719, whole width: 29877 px, 3.24 percent of the frame; mean colour [191, 171, 139]; luma mean 173; pale (luma over 150) 100.0 percent of them
+  pale, columns 0..479: 8359 px, 0.91 percent of the frame; mean colour [184, 158, 118]; luma mean 160; pale (luma over 150) 100.0 percent of them
+  pale, columns 480..799: 5249 px, 0.57 percent of the frame; mean colour [182, 171, 150]; luma mean 172; pale (luma over 150) 100.0 percent of them
+  pale, columns 800..1279: 16269 px, 1.77 percent of the frame; mean colour [197, 178, 147]; luma mean 180; pale (luma over 150) 100.0 percent of them
+  pale lies in rows 480..719; half of it between rows 499 and 546
+S13
+  in the foot's cast place, left: 54123 px, 5.87 percent of the frame; mean colour [134, 108, 85]; luma mean 112; pale (luma over 150) 20.2 percent of them
+  in the foot's cast place, right: 61493 px, 6.67 percent of the frame; mean colour [127, 104, 84]; luma mean 108; pale (luma over 150) 17.5 percent of them
+  pale in rows 480..719, whole width: 33751 px, 3.66 percent of the frame; mean colour [201, 168, 137]; luma mean 172; pale (luma over 150) 100.0 percent of them
+  pale, columns 0..479: 6211 px, 0.67 percent of the frame; mean colour [195, 160, 130]; luma mean 165; pale (luma over 150) 100.0 percent of them
+  pale, columns 480..799: 16031 px, 1.74 percent of the frame; mean colour [200, 167, 136]; luma mean 172; pale (luma over 150) 100.0 percent of them
+  pale, columns 800..1279: 11509 px, 1.25 percent of the frame; mean colour [206, 172, 142]; luma mean 177; pale (luma over 150) 100.0 percent of them
+  pale lies in rows 480..717; half of it between rows 520 and 629

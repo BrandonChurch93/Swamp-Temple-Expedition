@@ -1,0 +1,17 @@
+columns with the foot cast into them: 1159 of 1280
+  columns    0..  79: upper outline rows 392..543, middle 488, spread (tenth to nine tenths) 122 px, mean step column to column 16.92 px
+  columns   80.. 159: upper outline rows 391..526, middle 479, spread (tenth to nine tenths) 85 px, mean step column to column 13.44 px
+  columns  160.. 239: upper outline rows 383..510, middle 411, spread (tenth to nine tenths) 81 px, mean step column to column 8.03 px
+  columns  240.. 319: upper outline rows 381..452, middle 416, spread (tenth to nine tenths) 57 px, mean step column to column 5.34 px
+  columns  320.. 399: upper outline rows 417..443, middle 428, spread (tenth to nine tenths) 17 px, mean step column to column 2.03 px
+  columns  400.. 479: upper outline rows 414..456, middle 431, spread (tenth to nine tenths) 30 px, mean step column to column 3.91 px
+  columns  480.. 559: upper outline rows 408..473, middle 442, spread (tenth to nine tenths) 46 px, mean step column to column 8.34 px
+  columns  560.. 639: upper outline rows 439..524, middle 475, spread (tenth to nine tenths) 33 px, mean step column to column 12.22 px
+  columns  640.. 719: none
+  columns  720.. 799: upper outline rows 406..508, middle 466, spread (tenth to nine tenths) 47 px, mean step column to column 9.34 px
+  columns  800.. 879: upper outline rows 430..487, middle 459, spread (tenth to nine tenths) 42 px, mean step column to column 5.67 px
+  columns  880.. 959: upper outline rows 401..462, middle 423, spread (tenth to nine tenths) 50 px, mean step column to column 3.89 px
+  columns  960..1039: upper outline rows 366..417, middle 398, spread (tenth to nine tenths) 30 px, mean step column to column 2.76 px
+  columns 1040..1119: upper outline rows 386..449, middle 419, spread (tenth to nine tenths) 30 px, mean step column to column 2.82 px
+  columns 1120..1199: upper outline rows 405..506, middle 445, spread (tenth to nine tenths) 52 px, mean step column to column 11.06 px
+  columns 1200..1279: upper outline rows 397..502, middle 464, spread (tenth to nine tenths) 93 px, mean step column to column 10.27 px
