@@ -1,0 +1,236 @@
+{
+ "before blade": {
+  "n": 130213,
+  "mean": [
+   127.1,
+   118.8,
+   114.8
+  ],
+  "sd": [
+   35.4,
+   35.2,
+   36.3
+  ],
+  "lum": 120.2,
+  "lumsd": 35.3,
+  "p10_50_90": [
+   88,
+   108,
+   197
+  ]
+ },
+ "before behind": {
+  "n": 80804,
+  "mean": [
+   60.4,
+   46.4,
+   29.1
+  ],
+  "sd": [
+   29.6,
+   27.8,
+   24.7
+  ],
+  "lum": 48.1,
+  "lumsd": 27.7,
+  "p10_50_90": [
+   19,
+   43,
+   88
+  ]
+ },
+ "after1 blade": {
+  "n": 130213,
+  "mean": [
+   81.4,
+   92.4,
+   60.5
+  ],
+  "sd": [
+   35.0,
+   36.1,
+   29.4
+  ],
+  "lum": 87.8,
+  "lumsd": 35.3,
+  "p10_50_90": [
+   59,
+   74,
+   169
+  ]
+ },
+ "after1 behind": {
+  "n": 80804,
+  "mean": [
+   60.1,
+   46.4,
+   28.7
+  ],
+  "sd": [
+   29.5,
+   27.6,
+   24.1
+  ],
+  "lum": 48.0,
+  "lumsd": 27.5,
+  "p10_50_90": [
+   19,
+   43,
+   86
+  ]
+ },
+ "after2 blade": {
+  "n": 130213,
+  "mean": [
+   79.2,
+   76.7,
+   85.1
+  ],
+  "sd": [
+   32.2,
+   31.6,
+   34.0
+  ],
+  "lum": 77.8,
+  "lumsd": 31.8,
+  "p10_50_90": [
+   52,
+   65,
+   150
+  ]
+ },
+ "after2 behind": {
+  "n": 80804,
+  "mean": [
+   59.8,
+   45.9,
+   28.7
+  ],
+  "sd": [
+   29.1,
+   27.2,
+   24.1
+  ],
+  "lum": 47.6,
+  "lumsd": 27.2,
+  "p10_50_90": [
+   19,
+   43,
+   85
+  ]
+ },
+ "before glass": {
+  "mean": [
+   96.2,
+   83.1,
+   65.3
+  ],
+  "lum": 84.6,
+  "lumsd": 14.5
+ },
+ "before beside the glass": {
+  "mean": [
+   95.3,
+   84.4,
+   71.9
+  ],
+  "lum": 85.8,
+  "lumsd": 17.3
+ },
+ "before dome": {
+  "mean": [
+   42.8,
+   36.0,
+   26.7
+  ],
+  "lum": 36.8,
+  "lumsd": 19.2
+ },
+ "before frame post": {
+  "mean": [
+   101.7,
+   86.5,
+   74.0
+  ],
+  "lum": 88.8,
+  "lumsd": 23.8
+ },
+ "before right fist": {
+  "mean": [
+   77.3,
+   54.2,
+   36.5
+  ],
+  "lum": 57.8,
+  "lumsd": 13.3
+ },
+ "before left fist": {
+  "mean": [
+   82.0,
+   58.8,
+   41.9
+  ],
+  "lum": 62.5,
+  "lumsd": 16.3
+ },
+ "after2 glass": {
+  "mean": [
+   60.6,
+   50.7,
+   38.6
+  ],
+  "lum": 51.9,
+  "lumsd": 14.0
+ },
+ "after2 beside the glass": {
+  "mean": [
+   95.3,
+   84.4,
+   71.9
+  ],
+  "lum": 85.8,
+  "lumsd": 17.3
+ },
+ "after2 dome": {
+  "mean": [
+   75.0,
+   57.3,
+   36.5
+  ],
+  "lum": 59.6,
+  "lumsd": 14.7
+ },
+ "after2 frame post": {
+  "mean": [
+   72.8,
+   64.8,
+   52.7
+  ],
+  "lum": 65.6,
+  "lumsd": 23.5
+ },
+ "after2 right fist": {
+  "mean": [
+   76.8,
+   53.9,
+   36.4
+  ],
+  "lum": 57.5,
+  "lumsd": 13.2
+ },
+ "after2 left fist": {
+  "mean": [
+   81.3,
+   58.4,
+   41.5
+  ],
+  "lum": 62.0,
+  "lumsd": 16.3
+ },
+ "sha256 n4272/hands.test.after2.png": "ee702ee1589ac9c9b7eb5c6f5af1c39f9be808bf8cc705f3570b9fddf6500a99",
+ "bytes n4272/hands.test.after2.png": 5498892,
+ "sha256 n4272/hands.test.after2.json": "e29e30b481bbfaaa09b5c743f4763f8e7b569a48b3e9c6f7f2794b4f0422f1ac",
+ "bytes n4272/hands.test.after2.json": 57009,
+ "sha256 n4272/hands.test.pair2.png": "61090c19bc76a2e8b401bfd30c950355a2f271aa15d96956689498de1f3ac8f9",
+ "bytes n4272/hands.test.pair2.png": 6143970
+}

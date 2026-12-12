@@ -1,0 +1,23 @@
+from PIL import Image
+import numpy as np, json, hashlib, os
+W=np.array([0.2126,0.7152,0.0722]); D='out/work/hands/'
+B=Image.open(D+'n4259/hands.test.before.png').convert('RGB'); A2=Image.open(D+'n4272/hands.test.after2.png').convert('RGB')
+pair=Image.new('RGB',(B.width*2,B.height)); pair.paste(B,(0,0)); pair.paste(A2,(B.width,0)); pair.save(D+'n4272/hands.test.pair2.png')
+pair.resize((1700,478),Image.LANCZOS).save('/tmp/next/pair2-small.png')
+b=np.asarray(B).astype(float); a=np.asarray(A2).astype(float)
+M=np.load('/tmp/next/my-blade-mask2.npy'); R=np.load('/tmp/next/my-ring2.npy')
+out=json.load(open('/tmp/next/blade-meas.json'))
+def stats(n,px):
+    l=px@W
+    out[n]=dict(n=int(len(px)),mean=px.mean(0).round(1).tolist(),sd=px.std(0).round(1).tolist(),lum=round(float(l.mean()),1),lumsd=round(float(l.std()),1),p10_50_90=[round(float(x)) for x in np.percentile(l,[10,50,90])])
+    print(n,out[n])
+stats('after2 blade',a[M]); stats('after2 behind',a[R])
+def box(n,A,bx):
+    p=A[bx[1]:bx[3],bx[0]:bx[2]].reshape(-1,3); out[n]=dict(mean=p.mean(0).round(1).tolist(),lum=round(float((p@W).mean()),1),lumsd=round(float((p@W).std()),1)); print(n,out[n])
+for nm,A in (('before',b),('after2',a)):
+    box(nm+' glass',A,(640,930,820,1090)); box(nm+' beside the glass',A,(400,930,560,1090)); box(nm+' dome',A,(640,575,820,640)); box(nm+' frame post',A,(560,700,640,1100)); box(nm+' right fist',A,(1870,1130,2100,1400)); box(nm+' left fist',A,(480,120,760,330))
+for f in ('n4272/hands.test.after2.png','n4272/hands.test.after2.json','n4272/hands.test.pair2.png'):
+    if os.path.exists(D+f): out['sha256 '+f]=hashlib.sha256(open(D+f,'rb').read()).hexdigest(); out['bytes '+f]=os.path.getsize(D+f); print(f,out['sha256 '+f],out['bytes '+f])
+json.dump(out,open(D+'n4272/measures.json','w'),indent=1)
+a2=A2.crop((1100,560,2140,1420)); l2=A2.crop((380,480,1020,1240)).resize((728,860)); h=A2.crop((380,60,900,420)).resize((1040,720))
+c=Image.new('RGB',(1040+728,860)); c.paste(a2,(0,0)); c.paste(l2,(1040,0)); c.save('/tmp/next/after2-crops.png'); h.save('/tmp/next/after2-left.png')

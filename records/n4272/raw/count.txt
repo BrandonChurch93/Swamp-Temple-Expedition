@@ -1,0 +1,1 @@
+COUNT before the draw, 8:42 PM MT: writes about 5.5 MB (the still) + 0.06 MB (its record) + the build over dist in place; the dip was 150 to 170 MB at the last two; about 950 s; free 1256 MB, floor 500.
