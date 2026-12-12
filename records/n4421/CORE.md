@@ -1,6 +1,6 @@
 # The held flame's pale middle (the deputy's n4421, point 2)
 
-Written 2:50 AM MT, Dec 12, 2026. Nothing here is called finished; the deputy looks and scores.
+Written 2:48 AM MT, Dec 12, 2026 (the time from the clock). Nothing here is called finished; the deputy looks and scores.
 
 **It waits on its branch: with the key set in a row, three cases of look's own tests go red (below). They are not the hands' files; the hands did not touch them.**
 
