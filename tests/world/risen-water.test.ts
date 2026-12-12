@@ -422,3 +422,44 @@ describe('the sheet\'s own foam before the camera of the view escape.test', () =
     expect(r.foamPatchM / wide).toBeLessThan(0.25);
   });
 });
+
+// Added Dec 12, 2026 (the deputy's notes n4417, point 2 (a), and n4418, point 2). At the bottom edge of the still
+// of the view escape.test, right of the middle, stood a dark mottled blotch of small cells: the mirror of the
+// right fall's spray, thrown about by the ripples onto dark places far from its own. The darkest places of that
+// corner fell with the ripples' slope alone (MEASURED on trial stills at 640 across, the share under a luma of 25
+// in the box 0.55 to 0.68 of the width, 0.9 to 0.99 of the height: 9.8% at a slope of 0.55, 7.1% at 0.3, 4.4% at
+// 0.2, 2.4% at 0.15). The case holds the sheet's own lines of the mirror's bend and makes the sum at the view's
+// state: at the picture's bottom edge a ripple as steep as the block's number shifts the mirror by less than a
+// fiftieth of the picture.
+describe('the mirror on the risen water at the bottom edge of the view escape.test', () => {
+  it('is not thrown far by the ripples: where the water stands at the picture\'s bottom edge, a ripple of the block\'s slope along the line of sight shifts the mirror by under a fiftieth of the picture', () => {
+    const shader = new RoomWater(look, sides, 2).over.fragmentShader;
+    for (const line of [
+      'float dist = length(toEye);',
+      'vec2 top = uTop.x * wave;',
+      'vec3 n = normalize(vec3(-g.x - top.x, 1.0, -g.y - top.y));',
+      'vec2 uv = gl_FragCoord.xy / uResolution + n.xz * (uBend.x / (1.0 + dist * uBend.y));',
+    ]) expect(shader, line).toContain(line);
+    const r = look.water.risen!;
+    const state = config.views['escape.test'].state!;
+    const picture = worldAt(state.preset!, state.tick!);
+    const pool = wetRoomOf(picture, sides, hall, nearM)!;
+    expect(risenOf(picture, sides, pool, hall, areas, nearM)).toBe(true);
+    const camera = viewCameras(readRawConfig(root), read(config.world.layout.path)).cameras['escape.test'];
+    const over = camera.p[1] - pool.waterY;
+    expect(over).toBeGreaterThan(0);
+    // How far under the level the picture's bottom edge looks, at its middle: half the view's angle less the
+    // camera's own tilt up; and from that the way from the eye to the water there.
+    const tilt = Math.atan2(camera.lookAt[1] - camera.p[1], Math.hypot(camera.lookAt[0] - camera.p[0], camera.lookAt[2] - camera.p[2]));
+    const under = (camera.vfovDeg * Math.PI) / 360 - tilt;
+    expect(under).toBeGreaterThan(0);
+    const dist = over / Math.sin(under);
+    expect(dist).toBeLessThan(1);
+    // The level part of the sheet's normal on a ripple of the block's slope, and the mirror's shift by it, in
+    // shares of the picture.
+    const level = r.rippleSlope / Math.hypot(1, r.rippleSlope);
+    const shift = level * (look.water.rippleBend / (1 + dist * look.water.bendFadePerM));
+    expect(shift).toBeGreaterThan(0);
+    expect(shift).toBeLessThan(1 / 50);
+  });
+});
