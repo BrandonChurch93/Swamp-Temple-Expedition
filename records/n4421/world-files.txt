@@ -1,0 +1,16 @@
+tests/world/alligator-trial.test.ts
+tests/world/coat-mirror.test.ts
+tests/world/glow-core.test.ts
+tests/world/glow.test.ts
+tests/world/hollow.test.ts
+tests/world/index.test.ts
+tests/world/laid.test.ts
+tests/world/maps.test.ts
+tests/world/pits.test.ts
+tests/world/rim-cone.test.ts
+tests/world/room-roof.test.ts
+tests/world/room-tint.test.ts
+tests/world/runs.test.ts
+tests/world/surfaces.test.ts
+tests/world/thrown.test.ts
+tests/world/wet-floor.test.ts

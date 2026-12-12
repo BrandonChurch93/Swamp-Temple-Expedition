@@ -1,0 +1,7 @@
+THE COUNT (n4421, point 2), free now: work 608 MB, memory 2450 MB.
+Work disk: the merge's objects and files, about 12 MB, already in; preview draws, four at most at 1.6 MB and about 3 MB of build each = 20 MB; test logs 1 MB; the record's pair and objects 5 MB. Sum about 26 MB: leaves over 570 (line 500). Nothing on the memory disk. It fits.
+rule 10, draw 1 (before: merged head, key unset): free work 608 MB; vitest 0
+rule 10, draw 2 (trial, key 0.15): free work 605 MB; vitest 0
+rule 10, draw 3 (after, key 0.12): free work 603 MB; vitest 0
+rule 10, the tests: logs about 1 MB; free work 601 MB; vitest 0
+rule 10, the world's 16 files that compile a surface's shader: logs about 1 MB; free work 598 MB

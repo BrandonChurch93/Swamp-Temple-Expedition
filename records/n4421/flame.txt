@@ -1,0 +1,5 @@
+T-B flame points 4765 of 25500 mean [249, 212, 154] green/red 10,50,90: [0.67, 0.85, 1.0] blue/red 10,50,90: [0.24, 0.55, 1.0] pale share 0.372
+after n4395 flame points 333 of 3300 mean [241, 204, 158] green/red 10,50,90: [0.81, 0.86, 0.86] blue/red 10,50,90: [0.6, 0.67, 0.68] pale share 0.0
+before (merged, key unset) flame points 333 of 3300 mean [241, 204, 159] green/red 10,50,90: [0.81, 0.86, 0.86] blue/red 10,50,90: [0.6, 0.67, 0.68] pale share 0.0
+trial, key 0.15 flame points 333 of 3300 mean [241, 210, 178] green/red 10,50,90: [0.82, 0.88, 0.9] blue/red 10,50,90: [0.63, 0.76, 0.8] pale share 0.532
+after, key 0.12 flame points 333 of 3300 mean [241, 209, 175] green/red 10,50,90: [0.82, 0.88, 0.89] blue/red 10,50,90: [0.63, 0.74, 0.78] pale share 0.444

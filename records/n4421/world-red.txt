@@ -1,0 +1,38 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/world/index.test.ts > the masks of a surface > lay the grain of a carried or bent shape in the shape's own space at rest, and of a standing shape in the world
+AssertionError: expected 'look-surface-tangent-own-glowcore' to be 'look-surface-tangent-own' // Object.is equality
+
+Expected: "look-surface-tangent-own"
+Received: "look-surface-tangent-own-glowcore"
+
+ ❯ tests/world/index.test.ts:743:41
+    741|       expect(got.vertexShader, n).toMatch(/vLookGrain = normalize\(tan…
+    742|       expect(got.fragmentShader, n).toMatch(/#define LOOK_OWN_SPACE/);
+    743|       expect(m.customProgramCacheKey()).toBe(`look-surface-tangent-own…
+       |                                         ^
+    744|     }
+    745|     // A standing shape: by the world. The same surface on a mesh that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   others  tests/world/maps.test.ts > the colour of a surface under a height sheet > is handed to every surface by its own furrows, and both sets of sheets read it
+Error: The pale middle of a glow (glowCore01 of the look file) finds the line "#include <emissivemap_fragment>" 0 times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.
+ ❯ material.onBeforeCompile src/world/surfaces.ts:1867:63
+
+ ❯ shaderOf tests/world/maps.test.ts:229:19
+ ❯ tests/world/maps.test.ts:265:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   others  tests/world/surfaces.test.ts > the rim of sunlight > is the sun's light in the surface's shader, by the look file's numbers: the sun's own share goes out under the sun's shadow, the lit air's share stands, and each surface takes its own share
+Error: The pale middle of a glow (glowCore01 of the look file) finds the line "#include <emissivemap_fragment>" 0 times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.
+ ❯ material.onBeforeCompile src/world/surfaces.ts:1867:63
+
+ ❯ tests/world/surfaces.test.ts:110:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 13 passed (16)
+      Tests  3 failed | 205 passed (208)

@@ -1,0 +1,18 @@
+# t421-key.py <look file> <share>: sets glowCore01 (the pale middle of the glow) in the hands' own row of the lantern's flame alone, after its glow; the rest of the file byte for byte.
+import sys, json, re, subprocess
+path, share = sys.argv[1], float(sys.argv[2]); OWN = 'hands-lantern-flame'
+text = open(path).read(); before = json.loads(text)
+when = subprocess.run(['date', '+%-I:%M %p MT, %b %-d, %Y'], env={'TZ': 'America/Boise'}, capture_output=True, text=True).stdout.strip()
+i = text.index('"%s": {' % OWN); assert text.count('"%s": {' % OWN) == 1
+was = re.compile(r'\n        "glowCore01": [^\n]*\n        "glowCore01Note": [^\n]*').search(text, i)
+if was and was.start() < text.index('"sheetTint"', i): text = text[:was.start()] + text[was.end():]
+k = text.index('"glowNote"', i); e = text.index('\n', k); assert text[e - 1] == ','
+note = ("The build's starting number, set by the hands builder at %s (the deputy's note n4421 of that day: the key in the lantern flame's row alone). How far the flame's own glow goes pale where its face looks at the eye; at its edge it keeps the row's colour. "
+        "Why this number: in the picture of the thing the flame has a pale middle in an orange edge, and without the key the flame the hands hold stood one flat peach shape (the deputy's look of Dec 12, 2026). MEASURED by code among the flame's points "
+        "(red at 225 or more) in the phone's preview still of hands.test, the share of pale points (blue over red at 0.75 or more): T-B 0.372, without the key 0, with it %s. The row's colour and glow are unchanged, so the edge is no deeper than before. "
+        "What it does in another light than the landing's is UNKNOWN.") % (when, sys.argv[3] if len(sys.argv) > 3 else 'PALE_AFTER')
+text = text[:e] + '\n        "glowCore01": %s,\n        "glowCore01Note": %s,' % (json.dumps(share), json.dumps(note, ensure_ascii=False)) + text[e:]
+after = json.loads(text); row = after['surfaces']['byName'][OWN]; assert row.pop('glowCore01') == share; row.pop('glowCore01Note')
+b = json.loads(json.dumps(before)); b['surfaces']['byName'][OWN].pop('glowCore01', None); b['surfaces']['byName'][OWN].pop('glowCore01Note', None)
+assert after == b, 'the rest of the file changed'
+open(path, 'w').write(text); print('set', share)
