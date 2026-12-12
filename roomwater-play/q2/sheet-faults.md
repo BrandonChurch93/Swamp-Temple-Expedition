@@ -37,7 +37,8 @@ much that direction differs from place to place (0 is all one way).
 
 ## What the trials say
 
-- The blotch's dark places fall with both numbers together and with neither alone: rippleSlope 0.3 to 0.15 takes
+- The blotch's dark places fall with both numbers together (the silt's light alone, at the ripple of 0.3, was not
+  drawn; with a steeper ripple of 0.55 it left 17.6% dark): rippleSlope 0.3 to 0.15 takes
   the darkest (under 25) from 7.1% to 2.4%; the silt's light 0.35 to 0.6 on top of it takes the dark (under 40) from
   17.2% to 9.8% and the darkest to 0.3%. The cells themselves (the mirror of the drops) stay: they are not the
   sheet's.
