@@ -259,7 +259,14 @@ export function spiderNumbers(world: World): SpiderNumbers {
   const standLowerM = n('standLowerM');
   const model = typeof b.model === 'string' && b.model !== '' ? b.model : fail('creatures.spider.build.model is not a path in the config.');
   const landed: Vec3 = [webs[0], webs[1] + travel[1] - standLowerM, webs[2]];
-  const fight: Vec3 = [webs[0] + travel[0], landed[1], webs[2] + travel[2]];
+  // A trial (the deputy's note n4358 of Dec 11, 2026, 11:32 PM MT; branch agent/walk-spider-stand, waits for the lead's ruling):
+  // the place of the fight stands `fightBackM` short of the layout's, back down the hall along the flat of its travel.
+  // At 0 it is the layout's own place, by the same sum as before. Any other number reads against world/layout.json.
+  const fightBackM = n('fightBackM');
+  const travelFlatM = Math.hypot(travel[0], travel[2]);
+  const fight: Vec3 = fightBackM === 0 || travelFlatM === 0
+    ? [webs[0] + travel[0], landed[1], webs[2] + travel[2]]
+    : [webs[0] + travel[0] - (fightBackM * travel[0]) / travelFlatM, landed[1], webs[2] + travel[2] - (fightBackM * travel[2]) / travelFlatM];
   const floorY = (area as unknown as { floor_y?: number }).floor_y;
   if (typeof floorY !== 'number') fail(`area ${area.id} of world/layout.json has no floor_y.`);
   const row = world.table.areas.flatMap((a) => a.setBacks).find((r) => r.area === area.id) ?? fail(`the table has no set-back in area ${area.id}.`);

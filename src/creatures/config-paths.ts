@@ -17,6 +17,7 @@ export const configPaths: readonly string[] = [
   'creatures.spider.build.upperLegM',
   'creatures.spider.build.lowerLegM',
   'creatures.spider.build.standLowerM',
+  'creatures.spider.build.fightBackM',
   'creatures.spider.build.legThickM',
   'creatures.spider.build.kneeMinDegrees',
   'creatures.spider.build.kneeMaxDegrees',
