@@ -1,4 +1,4 @@
-MEASURED. The test-view frames of n4491/n4498/n4520, drawn once each by the tool, frame alone, preview tier, 1280x720, in my scratch tree at the head each row names (built there by npm run build, RC 0, NO PACK: the build is silent). Not opened by me. Each record says STAND-IN in part (1 stand-in piece of 1 part beside 316 built models).
+MEASURED. The test-view frames of n4491/n4498/n4520, drawn once each by the tool, frame alone, preview tier, 1280x720, in my scratch tree at the head each row names (built there by npm run build, RC 0, NO PACK: the build is silent). Not opened by me. SET RIGHT 8:41 AM MT, Dec 12: only escape.test's record says STAND-IN in part (1 stand-in piece of 1 part beside 316 built models); the records of flooded.test, roots.test and spider.test say no stand-in piece is in the list (the flag is in each row). The first writing of this line said each record did: my slip, I had read one log.
 view escape.test
   file views-d8275c992/escape.test.png
   size 1280x720 pixels (read from the PNG header by code); 1336916 bytes

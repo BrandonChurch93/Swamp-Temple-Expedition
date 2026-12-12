@@ -1,0 +1,78 @@
+MEASURED. n4537: two page files of the slow list on the first publish head 1b9ffa497ae222e081f311b3d978131ecf45120b, in my scratch tree, clean, with its working build; each once by npm test -- <file>, no switch, no variable set by me, nothing beside, nothing run twice. The free space of the work disk read each second from outside (df of /). The raw logs beside this file: n4537-route-emulator.log, n4537-reading.log.
+
+===== the script's own lines (gates/n4537/run.out)
+== 08:44:05 tests/hands/route-emulator.test.mjs; RULE 10 before: work disk 1483 MB, memory disk 2163 MB; counted 550 MB at most, leaving 933; HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b; status lines 0; processes of earlier starts 0
+ROW tests/hands/route-emulator.test.mjs RC 0 seconds 1152 least free 969 MB of 1088 readings; free after 1483 MB; ended 09:03:17
+ Test Files 1 passed (1); Tests 2 passed (2);
+== 09:03:17 tests/hands/reading.test.mjs; RULE 10 before: work disk 1483 MB, memory disk 2163 MB; counted 550 MB at most, leaving 933; HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b; status lines 0; processes of earlier starts 0
+ROW tests/hands/reading.test.mjs RC 0 seconds 568 least free 971 MB of 546 readings; free after 1483 MB; ended 09:12:45
+ Test Files 1 passed (1); Tests 1 passed (1);
+== 09:12:45 END; free 1483 MB; status lines 0
+
+===== before: the move of the plain build and the working build (gates/n4537/prep.log, colour codes out)
+== Dec 12 08:41:41 MT n4537 prep. RULE 10 written before: free work disk  1483 MB, memory disk  2507 MB. Counted: the plain build of 1b9ffa497 (345 MB) goes whole to the memory disk, which stays over 2,000 (2,162); the working build writes 345 MB to the work disk (back at about 1,483); each page file 550 MB at most while it runs, its own build taken away again by the repo's reporter when green, left (345 MB) when red: least reckoned 933, or 588 if the first ends red.
+mv RC 0; files there 703; free work  1828 memory  2163
+== 08:41:42 $ npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 425167992 bytes before, 247770712 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-BQCBTBTv.js                       24.17 kB │ gzip:   9.66 kB
+dist/assets/testscene-DFCXnMNQ.js                   28.53 kB │ gzip:  10.91 kB
+dist/assets/interface-Cuu8m5m4.js                   61.70 kB │ gzip:  22.51 kB
+dist/assets/walked-DMd_d9NQ.js                     243.38 kB │ gzip:  77.53 kB
+dist/assets/random-yIZoK0Vk.js                     605.22 kB │ gzip: 155.28 kB
+dist/assets/world-nMbptxv4.js                    1,493.82 kB │ gzip: 395.43 kB
+dist/assets/_virtual_showcase-world-BzzeXErj.js  1,537.26 kB │ gzip: 228.80 kB
+
+✓ built in 2m 11s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 130.4s of the 131.0s build (100%).
+
+  total  %build  calls    avg    max  callback
+  41.4s     32%      1  41.4s  41.4s  plugin vite:prepare-out-dir · renderStart
+  32.1s     24%    209  154ms  32.0s  plugin showcase-facts · load
+  31.3s     24%      1  31.3s  31.3s  plugin vite:css-post · transform
+  31.1s     24%    208  150ms  31.1s  plugin showcase-world · load
+  24.9s     19%      1  24.9s  24.9s  plugin showcase-packed-models · writeBundle
+
+Some callbacks overlapped, so the rows add up to more than 130.4s.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC=0
+== 08:43:55 build ended 133 s; du -sm dist 345; files 703; free work  1483; status lines 0 at 1b9ffa497ae222e081f311b3d978131ecf45120b
+
+===== the script (probe/two-pages.sh)
+#!/bin/bash
+# n4537: two page files of the slow list, in the order given, each once by `npm test -- <file>`: no switch, no variable,
+# its exit code caught, nothing beside. The free space of the work disk is read each second from outside into a file.
+# Before each file: counted 550 MB (hands measured 431 to 506 lower; the route file not measured); not started if that leaves under 500.
+P=/home/user/workspace/ste/out/work/perform; W=$P/wt; G=$P/gates/n4537
+fr() { df -m --output=avail / | tail -1 | tr -d ' '; }
+cd "$W" || exit 9
+for f in "$@"; do
+  n=$(basename $f .test.mjs); L=$G/$n.log; D=$G/$n.free
+  [ -e "$L" ] && { echo "STANDS already, not run again: $L"; continue; }
+  F0=$(fr); M0=$(df -m --output=avail /dev/shm | tail -1 | tr -d ' ')
+  echo "== $(TZ=America/Boise date '+%H:%M:%S') $f; RULE 10 before: work disk $F0 MB, memory disk $M0 MB; counted 550 MB at most, leaving $((F0-550)); HEAD $(git rev-parse HEAD); status lines $(git status --porcelain | wc -l); processes of earlier starts $(ps aux | grep -c -E 'chrom[e]|vites[t]|ffmpe[g]')"
+  [ $((F0-550)) -lt 500 ] && { echo "NOT STARTED: the count leaves under 500 MB"; exit 5; }
+  ( while :; do echo "$(date +%s) $(fr)"; sleep 1; done ) > "$D" & WP=$!
+  S=$(date +%s)
+  { echo "HEAD $(git rev-parse HEAD); the build in dist: npm run build -- --mode working; \$ npm test -- $f"; } > "$L"
+  npm test -- $f >> "$L" 2>&1
+  RC=$?
+  kill $WP 2>/dev/null; wait $WP 2>/dev/null
+  echo "ROW $f RC $RC seconds $(( $(date +%s)-S )) least free $(awk 'NR==1{m=$2} $2<m{m=$2} END{print m}' "$D") MB of $(wc -l < "$D") readings; free after $(fr) MB; ended $(TZ=America/Boise date '+%H:%M:%S')"
+  sed 's/\x1b\[[0-9;]*m//g' "$L" | grep -E "^ *(Test Files|Tests) " | tr -s ' ' | tr '\n' ';'; echo
+done
+echo "== $(TZ=America/Boise date '+%H:%M:%S') END; free $(fr) MB; status lines $(git status --porcelain | wc -l)"
