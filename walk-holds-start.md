@@ -1,10 +1,48 @@
 # Hand-in: the walk holds its start until the loading line is gone (landing-1)
 
-FIRST LINE, for the lead's ruling: three OLD cases of tests/core/page.test.mjs go red with this mend and wait
-on the branch; and the mend touches the kit's sentence "In `live` the ticks follow real time in whole ticks."
-(kit/05-ARCHITECTURE.md, line 132), by the lead's own word of Dec 11, 8:37 PM MT.
+FIRST LINE: this hand-in changes what three OLD cases of tests/core/page.test.mjs prove, by the lead's ruling
+of Dec 11, 11:43 PM MT (ask 61): "yes, that one line in each of the three, nothing else. The wait must fail the
+case within a fixed time if the line never goes." And the mend touches the kit's sentence "In `live` the ticks
+follow real time in whole ticks." (kit/05-ARCHITECTURE.md, line 132), by the lead's word of Dec 11, 8:37 PM MT.
 
-Engine builder, written 11:28 PM MT, Dec 11. Nothing is marked built or complete. Nothing lands but on the lead's word.
+Engine builder, written 12:43 AM MT, Dec 12; first written 11:28 PM MT, Dec 11. Nothing is marked built or complete. Nothing
+lands but on the lead's word.
+
+## Where it stands now (the sections below this one are the first hand-in, kept as they were)
+
+The branch agent/core-walk-holds-start, head 6a44a9decc3b86a060676764d7abd274f5fc96bf. Its commits: 2c8a3adef
+(the new cases alone, red), cadfd4223 (the mend), ee24a19f4 (the ruled line in the three old cases, the three
+named in its message), and four merges of main, the last of 1dff1468c.
+
+The ruled line, at lines 652, 719 and 4494 of the file as it stands, each directly under its case's own
+`await holdFrames(page);`; no expect touched, nothing else changed:
+
+    await framesUntil(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
+
+The fixed time, by the file's own code: framesUntil (line 189) sets `until = Date.now() + PAGE_WAIT_MS` and,
+before each frame it hands out, expects `Date.now()` to be less than `until`. PAGE_WAIT_MS is
+Math.ceil(3.03 * 10 * 6) * 1000, 182 seconds (lines 49 to 55). Where the line never goes that expect fails the
+case. Behind it stands the case's own limit, TWO_RUNS times TEST_MS, 728 seconds (lines 57, 61 and the `test`
+of the file). STATED from reading; a line that never goes was not staged.
+
+MEASURED, raw in red-green/walk-holds-start/ (walk-holds-start-ruled.txt, walk-holds-start-head.txt):
+
+| Head | What ran | rc | Count |
+|---|---|---|---|
+| ee24a19f4 | the page file's part faults | 0 | 6 passed |
+| ee24a19f4 | the page file's part window | 0 | 40 passed: the three old cases and the new case green |
+| 41d3e97c7 (main 06aac2f4f merged in) | tests/core/page.test.mjs whole, its 12 parts one after the other | 0 in each | 111 cases, 111 passed, 0 failed, 0 skipped |
+| 41384e57d (main 8f8401fca merged in) | the parts faults and window again; the three node files | 0 | 6, 40 and 16 passed |
+| 6a44a9dec (main 1dff1468c merged in) | npx tsc --noEmit; the three node files | 0 | 16 passed |
+
+The whole page file by parts on 41d3e97c7: window 40, faults 6, world.state 17, world.hook 7, capture 4,
+world.models 9, world.particles 1, world.sound 1, world.autopilot 4, emulator 15, world.ships 3, world.look 4.
+
+What the head was NOT RUN on: the page file after the last merge (main brought config/look.json's numbers of
+the flood sheet and a record file); ten of its parts after the merge before it (main brought the hands' fingers,
+a case of the boardwalk, records). No file of the engine and no file of tests/core came with either.
+
+Still NOT RUN: the 42 frames again; the probe at ratio 2 (the lead: once, after landing-1 is on main).
 
 ## The branch
 

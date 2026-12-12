@@ -77,3 +77,16 @@ above the folders hold only models, their sheets, json, built code and one wasm 
   "The PNGs moved to the memory disk stay there until the same word", the word being "until I say the join
   stands"; and n4203 (1:46 PM MT), "Keep your mp4, your keep files and the moved PNGs where they are until I say
   the join stands. Nothing removed."
+
+## Done (added 12:43 AM MT, Dec 12)
+
+By the lead's word of Dec 11, 11:43 PM MT (ask 62, the deputy's note n4362: "go, on your terms and listing"),
+after addendum 002 Part A rule 5 and addendum 004 rule 10 were read whole, with no test and no build running,
+at 11:47 PM MT, Dec 11, one command each by its full path:
+
+    rm -r --one-file-system /dev/shm/light-dist     (rc 0)
+    rm -r --one-file-system /dev/shm/test-site      (rc 0)
+
+MEASURED: files gone 2,800 (696 and 2,104). Memory disk free 1,316 MB before, 2,674 MB after. Work disk free
+682 MB before, 682 MB after. Nothing else went: test-page (682 MB), play-dist (361 MB) and prev06-moved (261 MB,
+its 436 files counted after) stand.

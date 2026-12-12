@@ -1,0 +1,107 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-walk-holds-start, HEAD ee24a19f4d183bf180ea5606021266b14f7001f4
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 11:48:43 PM MT, Dec 11; ended 11:51:47 PM MT, Dec 11
+what: the ruled line in the three old cases (commit ee24a19f4): the page file's part faults
+command: env PAGE_PART=faults npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs > a graphics context that is taken from the page for a while > holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one
+a context lost and given back: the picture after it stands 16.70 of 255 from the one before, an empty one 96.07
+
+stdout | tests/core/page.test.mjs > a graphics context that is taken from the page for a while > holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one
+a context lost and given back, then a resize: the graphics side refused nothing of the old buffers' dropping
+
+ ✓ |pages| tests/core/page.test.mjs (6 tests) 129975ms
+     ✓ is thrown by the frame in capture, as before  9114ms
+     ✓ stops the drawing in a window and says so on the page, after a resize too  1005ms
+     ✓ holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one  30378ms
+     ✓ counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault  2069ms
+     ✓ after a context was given back, a thing made before the loss may be dropped in any frame, the first one too: the graphics side refuses that delete, which says nothing about the frame, and the page draws on; a call of a frame itself that is refused still stops the drawing, and is told with its own number  2603ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  06:48:56
+   Duration  171.08s (transform 22.03s, setup 0ms, import 35.46s, tests 129.98s, environment 2ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-walk-holds-start, HEAD ee24a19f4d183bf180ea5606021266b14f7001f4
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 11:51:47 PM MT, Dec 11; ended 12:00:17 AM MT, Dec 12
+what: the ruled line in the three old cases (commit ee24a19f4): the page file's part window
+command: env PAGE_PART=window npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs
+tests/core/page.test.mjs, part window: the two sites under out/work/test-page are used as they stand; nothing they were built of has changed.
+
+stdout | tests/core/page.test.mjs > the page in a window > what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place
+What moves by itself: 16311 places; the picture stands 0.34 from a frame alone and 16.85 from the past held within nine pixels (mean colour, 0 to 255).
+
+stdout | tests/core/page.test.mjs > the page in a window > a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does
+A thing thinner than a pixel: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 0.03 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too
+Half a round kept (960 x 2185): 263 places; a frame alone stands 28.33 from the film frame there, the picture at its worst frame 4.38.
+A card of less than a whole cover (960 x 2185, 8 frames kept): 3066 places; a frame alone stands 143.49 from the film frame there, the picture at its worst frame of a round 12.34 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still
+A card of less than a whole cover (640 x 360, 16 frames kept): 1372 places; a frame alone stands 145.33 from the film frame there, the picture at its worst frame of a round 9.55 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark
+The kept frames refused: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 14.35.
+
+ ✓ |pages| tests/core/page.test.mjs (40 tests) 506348ms
+     ✓ fills a window of 1356x848 in live mode, at the size it is shown, and again after a resize  5905ms
+     ✓ fills a window of 800x600 in live mode, at the size it is shown, and again after a resize  3609ms
+     ✓ fills the window when the page is opened with no parameters  1184ms
+     ✓ a page whose seam is given no drawing, opened with no word on the scene, fills its window with the test scene, and again after a resize  3384ms
+     ✓ a page whose seam is given one drawing, opened with no word on the scene, fills its window with the world, and again after a resize  2742ms
+     ✓ the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize  72561ms
+     ✓ keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels  769ms
+     ✓ a page that draws by itself gathers its frames in the flat view: each frame is laid into the frames before it, over the samples of the film tier; the gathered picture is smoother than a frame alone; a still asked through the interface is drawn alone and what was gathered is forgotten; a capture gathers nothing  1872ms
+     ✓ a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does  2589ms
+     ✓ what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place  12884ms
+     ✓ a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does  5998ms
+     ✓ in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too  34302ms
+     ✓ a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still  5887ms
+     ✓ where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark  5116ms
+     ✓ no headset offered: in a window of 1280 by 745 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 768, and when a frame stands in the new buffers  3778ms
+     ✓ no headset offered: in a window of 1280 by 768 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 800, and when a frame stands in the new buffers  4647ms
+     ✓ no headset offered: in a window of 1280 by 800 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 745, and when a frame stands in the new buffers  4214ms
+     ✓ a headset offered by a stub: in a window of 1280 by 745 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 768, and when a frame stands in the new buffers  4530ms
+     ✓ a headset offered by a stub: in a window of 1280 by 768 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 800, and when a frame stands in the new buffers  4392ms
+     ✓ a headset offered by a stub: in a window of 1280 by 800 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 745, and when a frame stands in the new buffers  4551ms
+     ✓ a headset offered by a stub: at 1280 by 745, 768, 800 the start panel is shown and lies inside the window on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page's style says, not as the browser paints a bare button  1835ms
+     ✓ every row of the list of the keys begins what its key does in the second column, the P row of the pause among them; a line that goes on begins there too, and no line is blank  715ms
+     ✓ no headset offered: in a phone, a window of 390 by 844, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1920 by 1080, and when a frame stands in the new buffers  4038ms
+     ✓ no headset offered: in a wide window, a window of 1920 by 1080, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 390 by 844, and when a frame stands in the new buffers  7362ms
+     ✓ a headset offered by a stub: in a phone, a window of 390 by 844, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1920 by 1080, and when a frame stands in the new buffers  4326ms
+     ✓ a headset offered by a stub: in a wide window, a window of 1920 by 1080, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 390 by 844, and when a frame stands in the new buffers  8022ms
+     ✓ a headset offered by a stub: in a phone, a window of 390 by 844, the start panel is shown and lies inside the window (that it lies clear of the list of the keys is not held at this width: it does not, and that stands on the end list)  1019ms
+     ✓ no headset offered: in a phone, a window of 390 by 844, the start panel is away: hidden by the page's own word, and it takes no room in the window  830ms
+     ✓ a headset offered by a stub: in a wide window, a window of 1920 by 1080, the start panel is shown and lies inside the window on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page's style says  2567ms
+     ✓ no headset offered: in a wide window, a window of 1920 by 1080, the start panel is away: hidden by the page's own word, and it takes no room in the window  3040ms
+     ✓ the headset question pending: the browser never answers: at 1280 by 768 the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it  4070ms
+     ✓ the headset question refused: the browser answers no: at 1280 by 768 the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it  4073ms
+     ✓ the headset question thrown: the browser's answer is a fault: at 1280 by 768 the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it  4435ms
+     ✓ the headset question no WebXR object: navigator.xr is undefined: at 1280 by 768 the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it  4124ms
+     ✓ inside a frame of another origin, given no leave for a headset, where a headset would be offered: the page does not ask the browser: at 1280 by 768 the start panel stays away and takes no room, and the canvas fills its box and its box fills the frame  4425ms
+     ✓ inside a frame of another origin, given the leave (allow="xr-spatial-tracking"), the headset question thrown: the browser's answer is a fault: at 1280 by 768 the start panel stays away and takes no room, and the canvas fills its box and its box fills the frame  4500ms
+     ✓ inside a frame of another origin, given the leave (allow="xr-spatial-tracking"), a headset offered by a stub: at 1280 by 768 the start panel is shown and lies inside the frame on its foot, bounded, clear of the list of the keys, and the canvas fills its box and its box fills the frame  4082ms
+     ✓ while the loading line stands nothing of the scene shows, in a window of 1280 by 835 through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on black, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas  104599ms
+     ✓ while the loading line stands the walk holds its start, in a window of 1280 by 835 through a load held by code, each frame handed out 100 ms after the one before: with the world's files waiting and with the world ready the walk is at tick 0 and the walker where the page was opened; when the line is gone the walk is still at that start, and the frames after it run their ticks  140076ms
+
+ Test Files  1 passed (1)
+      Tests  40 passed (40)
+   Start at  06:51:48
+   Duration  508.90s (transform 1.49s, setup 0ms, import 2.35s, tests 506.35s, environment 0ms)
+
+--- end of output ---
