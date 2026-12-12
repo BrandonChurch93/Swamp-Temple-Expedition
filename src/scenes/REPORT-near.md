@@ -2,6 +2,17 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-wisps: the crossing's hung moss, its tresses narrowed to points (the deputy's notes n4431, point 1, and n4477, point 2)
+
+Written Dec 12, 2026, 5:25 AM MT (clock). Cut from `main` `71d40e9ccf1daebe74eea698f433e5c6baa55e41`. It waits for the deputy's look. Nothing here is scored by me.
+
+- The fault, in the deputy's words of n4431: "Against S03 the tresses are still denser and straighter than its wisps."
+- Take 179 of the boardwalk's bake, a step on the laid files, no bake run: `pipeline/blender/boardwalk/wisp_moss.py` with the row `wispMoss179` (`agent/scenes-near-bake` `d1565f3ba`). Each tress of the surface `hanging-moss` in the frame of `crossing.test` narrows toward its foot to 0.35 of its width; each bunch of half a metre leans (0.02 to 0.06 of a tress's length) and bulges (0.02 to 0.05) together. Only x and z move; no height, so the feet end where take 176 ended them.
+- MEASURED through the layout's camera of S03: the middle tress's foot row over its widest row 0.20 (take 176, every tress) to 0.07; its mean width 0.15 m to 0.11 m; 1,920 tresses with the foot in the frame (1,919 before); moss within 0.6 m of the way 0.
+- Five files laid with their rows, bytes and triangles as before: `crossing-trunk-behind-the-platform-left.glb`, `crossing-trunk-crossing-left-far.glb`, `crossing-trunk-crossing-left.glb`, `crossing-trunk-crossing-right-1.glb`, `crossing-trunk-crossing-right-2.glb`.
+- The case: `src/scenes/crossing/models.test.ts`, "narrows each tress of the hung moss to a point at its foot in the frame of the crossing's picture, and a copy whose tresses keep one width down to the foot is found" (FOOT_OVER_WIDEST 0.12, a number of the case; the config holds no key for it). Red on `main`'s files, green now.
+- What it does not mend: the moss is as many tresses as before and wears the same sheet, so it is still darker and thicker in the strand than S03's grey threads (MEASURED in a box before the fog: our strand's luma 0.42 of the fog's, S03's 0.65; level runs of strand 4 px at the middle, S03's 2). Take 178 (a stronger lean) stays a trial on `agent/scenes-near-wisp-trial`.
+
 ## agent/scenes-near-landing-hang: the landing's moss hung down the trunks' flanks (the deputy's notes n4375 and n4396, point 4)
 
 Written Dec 12, 2026, 2:08 AM MT (clock). Cut from `main` `7913246f1db215b079e4a1b4225a0048c141bd84`. It waits for the deputy's look. Nothing here is scored by me.

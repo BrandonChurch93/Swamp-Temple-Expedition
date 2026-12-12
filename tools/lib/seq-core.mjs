@@ -332,7 +332,7 @@ export function lowerFloor({ flag, handed, tier, clipTier, recordTier = null, bl
  * it saw, and answers null to go on or { place, frame, freeMb, words } to stop. Once it has said stop it says stop.
  */
 export function floorWatch({ floor, freeMb }) {
-  const seen = { least: floor.freeMbAtStart, readings: 0, stopped: null };
+  const seen = { least: floor.freeMbAtStart, readings: 0, stopped: null, between: 0 };
   return {
     before(place, frame) {
       if (seen.stopped) return seen.stopped;
@@ -350,7 +350,44 @@ export function floorWatch({ floor, freeMb }) {
       return seen.stopped;
     },
     said: () => ({ leastFreeMb: seen.least, readings: seen.readings, stopped: seen.stopped }),
+    // The reading each second (FLOOR_SECOND; the deputy's note n4478 of Dec 12, 2026, 5:17 AM MT): asked by a clock
+    // while the run draws, between the readings `before` takes. It reads the same free disk, keeps the least in the
+    // same place and counts apart (`saidBetween`). Under the stop line, or where the disk cannot be read, it says
+    // the same stop in the same words: `frame` is the frame in drawing, which is then not written, and `place` the
+    // frames written. With `frame` null no frame is left to draw: it reads and keeps the least, and never stops.
+    between(place, frame) {
+      if (seen.stopped) return seen.stopped;
+      // A clock has no one to throw to: a reading that throws is a disk that could not be read.
+      let free = null;
+      try { free = freeMb(); } catch { free = null; }
+      seen.between += 1;
+      const readable = typeof free === 'number' && Number.isFinite(free);
+      if (readable && free < seen.least) seen.least = free;
+      if (frame === null || (readable && free >= floor.stopMb)) return null;
+      seen.stopped = {
+        place, frame, freeMb: readable ? free : null,
+        words: readable
+          ? `free disk is ${free} MB, under the ${floor.stopMb} MB stop line${floor.memory ? ' of the memory disk' : ''}: the run stops before frame ${frame}; ${place} frames were written and are kept`
+          : `the free disk could not be read: the run stops before frame ${frame}; ${place} frames were written and are kept`,
+      };
+      return seen.stopped;
+    },
+    saidBetween: () => ({ readings: seen.between }),
   };
+}
+
+/**
+ * The reading each second of a run under the lower floor: how often the clock of the command asks `between` of the
+ * watch, and the key its count is written under in the end line and in the departure. The key is written only
+ * where such readings were taken. A reading before each frame is one in as long as a frame takes to draw (78 s
+ * MEASURED on Dec 11, 2026, where a watcher outside saw 5 MB less than the run's own lowest).
+ */
+export const FLOOR_SECOND = Object.freeze({ everyMs: 1000, key: 'readingsEachSecond', by: 'the deputy\'s note n4478 of Dec 12, 2026, 5:17 AM MT' });
+
+/** The count of the readings each second of a watch, under its key, or nothing where none was taken (or the watch takes none). */
+export function floorSecondSaid(watch) {
+  const readings = typeof watch?.saidBetween === 'function' ? watch.saidBetween().readings : 0;
+  return readings > 0 ? { [FLOOR_SECOND.key]: readings } : {};
 }
 
 /** A folder that already holds something is never cleared by a run under the lower floor: the fault in words, or null. */
@@ -402,7 +439,7 @@ export function floorDeparture({ floor, watch, settingGb, framesDrawn, folder, c
     flag: floor.flag, figureMb: floor.figureMb,
     inThePlaceOf: { setting: 'work.freeDiskGb', gb: settingGb, edited: false },
     freeMbAtStart: floor.freeMbAtStart, freeFigure: 'the machine\'s own, read at the start and again before every frame; never handed in',
-    neverUnderMb: LOWER_FLOOR.leastMb, stopUnderMb: floor.stopMb, again: LOWER_FLOOR.again, leastFreeMbSeen: said.leastFreeMb, readingsWhileDrawing: said.readings,
+    neverUnderMb: LOWER_FLOOR.leastMb, stopUnderMb: floor.stopMb, again: LOWER_FLOOR.again, leastFreeMbSeen: said.leastFreeMb, readingsWhileDrawing: said.readings, ...floorSecondSaid(watch),
     stopped: said.stopped,
     unit: floor.unit, frames: floor.frames, mostFrames: floor.mostFrames, framesDrawn,
     framesKept: `this run removed nothing: its frames are kept in ${folder} and go under the removal rules once the clip is checked and its sum recorded`,
@@ -467,7 +504,7 @@ export function floorLines({ append, pid, argv = [], asked = {}, now }) {
       return write({
         line: 'end', run: state.run, at: now(), pid, ok: Boolean(recorded) && exitCode === 0, exitCode, record: recorded ? 'record.json' : 'departure.json',
         ...(recorded ? {} : { fault }), stopped: said.stopped,
-        freeMb: { atStart: state.floor.freeMbAtStart, lowest: Math.min(...seen), atEnd: freeMbAtEnd }, readingsWhileDrawing: said.readings,
+        freeMb: { atStart: state.floor.freeMbAtStart, lowest: Math.min(...seen), atEnd: freeMbAtEnd }, readingsWhileDrawing: said.readings, ...floorSecondSaid(watch),
         framesWritten, clipBytes,
       });
     },
