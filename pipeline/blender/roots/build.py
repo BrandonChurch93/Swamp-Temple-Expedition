@@ -1506,6 +1506,8 @@ def build_murals():
                         tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2)], 1.0, P['proudM']); tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2), (x0, y0 + Wl['widthM'] / 2)], 1.0, P['proudM'])
                 facts['paint']['order'] = names; facts['paint']['waterLineUpM'] = round(wb, 4)
                 facts['paint']['signs'] = [{'ring': names[k], 'turn': k + 1, 'dots': k + 1, 'rightM': round(at[k][0], 4), 'upM': round(at[k][1], 4)} for k in range(len(at))]
+                rv = [0.0, 0.0, 0.0]; rv[run] = float(rs); mv = [0.0, 0.0, 0.0]; mv[run] = round(centre[run], 4); mv[1] = round(centre[1], 4); mv[thin] = round(face, 4)
+                facts['paint']['stone'] = {'middle': mv, 'right': rv, 'acrossM': round(h2[run] - l2[run], 4), 'highM': round(h2[1] - l2[1], 4), 'signM': round(2 * r1, 4), 'cutM': round(PF['sunk']['deepM'], 4) if SG else 0.0}   # the hall's take 59: where the stone of the order stands (the middle of its carved face, the right hand of one who faces it), so that a reader of the table can find each sign in the made file: a sign's middle is `middle` + rightM * `right` + upM up
             facts['paint']['triangles'] += len(psh.f) - n0
     return facts
 
