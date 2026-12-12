@@ -1,0 +1,10 @@
+02:40:24 rings-main BEFORE (main 0b1baf1ec, clean; counted: build dip about 170 MB, still under 10 MB; least expected about 1,350 MB work) work-MB 1522 shm-MB 2965
+02:40:24 rings-main BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1522 shm-MB 2965; head 0b1baf1ec with 0 lines of git status
+02:41:46 rings-main build SECONDS: 82 FREE-MB-LEAST: 1353 
+02:41:46 rings-main BEFORE STILL at preview (counted: under 10 MB) work-MB 1520 shm-MB 2965
+02:48:32 rings-main still at preview SECONDS 406 RC 0 95fedb3875e7f072fbeb6d713524a9fbb98b9599320b32e72a47ac9c393f3c4e work-MB 1516 shm-MB 2965
+02:53:53 rings-t1 BEFORE (counted: build dip about 170 MB, still under 10 MB; least expected about 1,340 MB work) work-MB 1511 shm-MB 2965
+02:53:53 rings-t1 BEFORE BUILD (counted: dips about 165 MB while it writes, net 0) work-MB 1511 shm-MB 2965; head 0b1baf1ec with 1 lines of git status
+02:55:15 rings-t1 build SECONDS: 82 FREE-MB-LEAST: 1343 
+02:55:15 rings-t1 BEFORE STILL at preview (counted: under 10 MB) work-MB 1511 shm-MB 2965
+03:02:02 rings-t1 still at preview SECONDS 407 RC 0 5a2035a2e785e85eacab0855fc34ab76c223552554d45b839e1dfe3595b01b33 work-MB 1507 shm-MB 2965
