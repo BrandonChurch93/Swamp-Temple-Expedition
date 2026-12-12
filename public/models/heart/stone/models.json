@@ -21,9 +21,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 44075,
-   "bytes": 3125504,
-   "sha256": "980aeb4b8028fb324a6c69acc577d49665ab4b663b61889812e87482653bd384"
+   "triangles": 25219,
+   "bytes": 1459812,
+   "sha256": "2832570f40aaa88c7550f846aa0cfb06caeffefdea84ec1374a4550e29f16411"
   },
   {
    "part": "heart.chamber-wall-run-1",
@@ -274,9 +274,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 532,
-   "bytes": 31700,
-   "sha256": "95a9335b6ac3458a55d8a00b797352db0a84ea08ea70bf9187e516805ebf0649"
+   "triangles": 508,
+   "bytes": 29536,
+   "sha256": "93df071af95d1ec4985b995b639e17fbc32d818817b49ed99adcb8ba1444239b"
   },
   {
    "part": "heart.passage-roof",
@@ -720,9 +720,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 1251,
-   "bytes": 90712,
-   "sha256": "07598b51b7b13b37bd358feb662ba58d97250dd4e68cc028cd0072c82213a455"
+   "triangles": 783,
+   "bytes": 50932,
+   "sha256": "2d319700155eb3027fdd6db511fba01a0ce76b0384f9b97772567214c31d7c59"
   },
   {
    "part": "heart.thick-root-across-the-altar-front",
@@ -737,7 +737,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 558840,
+ "triangles": 539492,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -862,11 +862,11 @@
   "endCut": 4,
   "ruinGone": 21,
   "litter": {
-   "pieces": 5162,
+   "pieces": 555,
    "leavesAtTheFeet": 0,
-   "twigs": 141,
-   "heaps": 23,
-   "leavesInHeaps": 3428,
+   "twigs": 114,
+   "heaps": 0,
+   "leavesInHeaps": 0,
    "feet": []
   },
   "ferns": {

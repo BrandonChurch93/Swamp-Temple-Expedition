@@ -83,6 +83,104 @@ function dressingFaults(points: number[][], clear: Solid[], way: number[][], bod
     ...(points.some((p) => offWay(p) < bodyWidthM / 2) ? ['a point in the walker\'s way'] : []),
   ];
 }
+// The fallen leaves of the heart are a strewn few (the deputy's notes n4518, point 2, and n4539 of Dec 12, 2026, the
+// lead's ruling of 7:21 AM MT that day: "the picture rules, read by code: scatter and no drift ... so the heaps come
+// down to that"; "a strewn few, single leaves, no sheets, no drift"). Held here by code from the made files of the
+// full set that wear the leaf litter, with no picture. A leaf is a piece of that surface of four triangles on six
+// points (a twig has more). It is STREWN when it lies flat: its two rim points at each side stand at one height and
+// its tip stands half as high over its stalk end as its rim; a leaf of a heap leans on the leaves under it. No leaf
+// leans and the table counts no heap; seen from above, no leaf's outline meets another's; the chamber's paving has
+// leaves, and no more than 6 to the square metre of its box; every leaf is as long as the leaves were (0.1 to
+// 0.24 m). The share of the floor that reads orange beside S12 is measured on the still, not here.
+describe('the fallen leaves of the heart are a strewn few, as the made files have them', () => {
+  const LITTER = 'leaf-litter';
+  const MOST_PER_M2 = 6;
+  const LENGTH_M = [0.1, 0.24];
+  type Flat = [number, number];
+  interface Leaf { strewn: boolean; outline: Flat[]; lengthM: number }
+  const folder = dirname(stone.models);
+  const heaped = json<{ stone: { litter: { leavesInHeaps: number; heaps: number } } }>(stone.models).stone.litter;
+  /** The leaves of one made file: every piece of the litter of four triangles on six points, its outline seen from above. */
+  const leavesOf = (file: string): Leaf[] => {
+    const glb = readGlb(resolve(ROOT, folder, file));
+    const leaves: Leaf[] = [];
+    for (const node of glb.json.nodes ?? []) {
+      if (node.mesh === undefined) continue;
+      expect(node.rotation, `${file}: the file turns no node`).toBeUndefined();
+      const moved = node.translation ?? [0, 0, 0];
+      for (const prim of glb.json.meshes[node.mesh].primitives) {
+        if ((glb.json.materials ?? [])[prim.material ?? -1]?.name !== LITTER) continue;
+        const pa = glb.json.accessors[prim.attributes.POSITION]; const pv = glb.json.bufferViews[pa.bufferView];
+        const stride = pv.byteStride ?? 12; const p0 = (pv.byteOffset ?? 0) + (pa.byteOffset ?? 0);
+        const points = Array.from({ length: pa.count }, (_n, n) => [0, 4, 8].map((o, i) => glb.bin.readFloatLE(p0 + n * stride + o) + moved[i]));
+        const ia = glb.json.accessors[prim.indices!]; const iv = glb.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (i: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + i * 4) : ia.componentType === 5123 ? glb.bin.readUInt16LE(i0 + i * 2) : glb.bin.readUInt8(i0 + i));
+        // Points at one place are one point; triangles that share a point are one piece.
+        const places = new Map<string, number>();
+        const id = points.map((p) => { const key = p.map((v) => v.toFixed(5)).join(','); if (!places.has(key)) places.set(key, places.size); return places.get(key)!; });
+        const head = Array.from({ length: places.size }, (_v, k) => k);
+        const find = (a: number): number => { let r = a; while (head[r] !== r) { head[r] = head[head[r]]; r = head[r]; } return r; };
+        const tris: number[][] = [];
+        for (let i = 0; i + 2 < ia.count; i += 3) { const t = [index(i), index(i + 1), index(i + 2)]; tris.push(t); head[find(id[t[1]])] = find(id[t[0]]); head[find(id[t[2]])] = find(id[t[0]]); }
+        const piecesBy = new Map<number, number[][]>();
+        for (const t of tris) { const r = find(id[t[0]]); piecesBy.set(r, [...(piecesBy.get(r) ?? []), t]); }
+        for (const piece of piecesBy.values()) {
+          const at = new Map<number, number[]>(); const shares = new Map<number, number>();
+          for (const t of piece) for (const i of t) { at.set(id[i], points[i]); shares.set(id[i], (shares.get(id[i]) ?? 0) + 1); }
+          if (piece.length !== 4 || at.size !== 6) continue;
+          const stalks = [...shares].filter(([, n]) => n === 4).map(([k]) => k);
+          expect(stalks.length, `${file}: a leaf is a fan about its stalk end`).toBe(1);
+          const s = at.get(stalks[0])!; const rest = [...at.keys()].filter((k) => k !== stalks[0]);
+          const far = (k: number): number => Math.hypot(at.get(k)![0] - s[0], at.get(k)![2] - s[2]);
+          const tipKey = rest.reduce((best, k) => (far(k) > far(best) ? k : best)); const tip = at.get(tipKey)!;
+          const lengthM = far(tipKey); const [ux, uz] = [(tip[0] - s[0]) / lengthM, (tip[2] - s[2]) / lengthM];
+          const along = (k: number): number => (at.get(k)![0] - s[0]) * ux + (at.get(k)![2] - s[2]) * uz;
+          const side = (k: number): number => (at.get(k)![0] - s[0]) * -uz + (at.get(k)![2] - s[2]) * ux;
+          const rim = rest.filter((k) => k !== tipKey).sort((a, b) => along(a) - along(b));
+          const [a, b] = rim.slice(0, 2).sort((p, q) => side(p) - side(q)).map((k) => at.get(k)!);
+          const [c, d] = rim.slice(2).sort((p, q) => side(p) - side(q)).map((k) => at.get(k)!);
+          const strewn = Math.abs(a[1] - b[1]) < 2e-5 && Math.abs(c[1] - d[1]) < 2e-5 && Math.abs((a[1] - s[1]) - 2 * (tip[1] - s[1])) < 4e-5;
+          leaves.push({ strewn, lengthM, outline: [s, a, c, tip, d, b].map((p): Flat => [p[0], p[2]]) });
+        }
+      }
+    }
+    return leaves;
+  };
+  /** Whether two outlines meet, seen from above: no line along a side of either parts them. */
+  const meet = (p: Flat[], q: Flat[]): boolean => {
+    for (const poly of [p, q]) for (let i = 0; i < poly.length; i += 1) {
+      const [n0, n1] = [-(poly[(i + 1) % poly.length][1] - poly[i][1]), poly[(i + 1) % poly.length][0] - poly[i][0]];
+      const [pa, qa] = [p.map(([x, z]) => x * n0 + z * n1), q.map(([x, z]) => x * n0 + z * n1)];
+      if (Math.max(...pa) < Math.min(...qa) || Math.max(...qa) < Math.min(...pa)) return false;
+    }
+    return true;
+  };
+  /** How many of the strewn leaves meet another strewn leaf. */
+  const meeting = (strewn: Leaf[]): number => strewn.filter((leaf, i) => strewn.some((other, k) => k !== i && Math.hypot(other.outline[0][0] - leaf.outline[0][0], other.outline[0][1] - leaf.outline[0][1]) < 2 * LENGTH_M[1] && meet(leaf.outline, other.outline))).length;
+  const littered = bake.parts.filter((row) => row.materials.includes(LITTER));
+  const all = littered.map((row) => ({ row, leaves: leavesOf(row.file) }));
+
+  it('no leaf leans and the table counts no heap; no leaf meets another; the paving of the chamber has no more than 6 to the square metre; every leaf is 0.1 to 0.24 m long', () => {
+    expect(littered.map((row) => row.part)).toContain(`${UNIT}.chamber-paving`);
+    for (const { row, leaves } of all) {
+      const strewn = leaves.filter((leaf) => leaf.strewn);
+      expect(meeting(strewn), `${row.file}: strewn leaves that meet another, of ${strewn.length}`).toBe(0);
+      for (const leaf of leaves) { expect(leaf.lengthM, row.file).toBeGreaterThanOrEqual(LENGTH_M[0] - 1e-3); expect(leaf.lengthM, row.file).toBeLessThanOrEqual(LENGTH_M[1] + 1e-3); }
+    }
+    const paving = all.find(({ row }) => row.part === `${UNIT}.chamber-paving`)!.leaves;
+    expect(paving.filter((leaf) => leaf.strewn).length, 'strewn leaves on the paving of the chamber').toBeGreaterThan(0);
+    const box = solidOfPart(`${UNIT}.chamber-paving`)!.size!;
+    expect(paving.filter((leaf) => leaf.strewn).length / (box[0] * box[2]), 'strewn leaves to the square metre of the paving of the chamber').toBeLessThanOrEqual(MOST_PER_M2);
+    expect(heaped.heaps, 'the heaps the table counts').toBe(0);
+    expect(heaped.leavesInHeaps, 'the leaves the table counts in heaps').toBe(0);
+    expect(all.flatMap(({ leaves }) => leaves).filter((leaf) => !leaf.strewn).length, 'the leaves that lean, as in a heap').toBe(0);
+  });
+  it('fails on a broken copy: a strewn leaf laid again a finger\'s width aside meets the first', () => {
+    const strewn = all.find(({ row }) => row.part === `${UNIT}.chamber-paving`)!.leaves.filter((leaf) => leaf.strewn);
+    const again: Leaf = { ...strewn[0], outline: strewn[0].outline.map(([x, z]): Flat => [x + 0.02, z]) };
+    expect(meeting([...strewn, again])).toBeGreaterThanOrEqual(2);
+  });
+});
 
 describe('the made stone of the heart', () => {
   it('reads the table the config names (`units.heart.build.stone.models`), and a table read from another place is caught', () => {
