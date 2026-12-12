@@ -408,6 +408,10 @@ def lantern():
     Hk = N['hook']
     sh.tube(smooth_path([base + Vector((r * R, 0, z * H)) for r, z in Hk['path']], Hk['smooth']), 'tin', Hk['thick01'] * R, Hk['wide01'] * R, 8, up=Y, square=5.0)
     fl.lathe(prof('flame'), 'flame', 16, base)
+    Lc = N.get('lidCap')
+    if Lc:       # the cap's form as it was made, for main's record: its width, its height from the rim's under edge to the crown's top, its rim (the points at or beyond rimFrom01 of the widest radius) and the aim it was given
+        tp = prof('top'); wide = max(r for r, z in tp); low = min(z for r, z in tp); high = max(z for r, z in tp)
+        MADE['lid'] = {'material': T['materials'][N.get('topKind', 'tin')], 'wideM': round(2 * wide, 6), 'highM': round(high - low, 6), 'rimM': round(max(z for r, z in tp if r >= Lc['rimFrom01'] * wide) - low, 6), 'rimFrom01': Lc['rimFrom01'], 'crownM': round(-(base.z + high), 6), 'aimHighOfWide': Lc['highOfWide']}
     Lr = N.get('lidRing')
     if Lr:       # the wire ring that lies down on the lid's crown, the loop a finger lifts the lid by, held at one end by a tab of the lid's metal folded over it; its numbers are shares of the lid's width; made last, so that no face made before it changes its number
         top = prof('top'); k0 = max(range(len(top)), key=lambda k: top[k][0]); W = 2 * top[k0][0]; side = sorted(top[k0:])       # the lid's upper side, from the axis out: (radius, height over the foot)
@@ -802,7 +806,7 @@ def main():
     record['lantern']['ring'] = {'wireM': round(2 * Rg['wire01'] * Rl, 6), 'outerM': round(2 * (Rg['radius01'] + Rg['wire01']) * Rl, 6), 'innerM': round(2 * (Rg['radius01'] - Rg['wire01']) * Rl, 6)}
     rise = (T['lantern'].get('bail') or {}).get('rise01', 0) * at(T['config']['lantern'])[1]
     if rise: record['lantern']['ring']['riseM'] = round(rise, 6)       # a tall bail: how far the place the lantern hangs by stands over where the ring had it, on the cap
-    if 'lidRing' in MADE: record['lantern']['lidRing'] = MADE['lidRing']       # the wire ring on the lid's crown, as lantern() made it (tests/hands/lid-ring.test.mjs holds the file to it)
+    if 'lid' in MADE: record['lantern']['lid'] = MADE['lid']       # the cap's form, as lantern() made it (tests/hands/lid-ring.test.mjs holds the file to it)\n    if 'lidRing' in MADE: record['lantern']['lidRing'] = MADE['lidRing']       # the wire ring on the lid's crown, as lantern() made it (tests/hands/lid-ring.test.mjs holds the file to it)
     out = flag('out'); sheet = flag('sheets')       # --sheets <folder>: the wear as one colour sheet for each material, beside the model files
     if sheet: unwrap([mach, she, lan])
     if out:
