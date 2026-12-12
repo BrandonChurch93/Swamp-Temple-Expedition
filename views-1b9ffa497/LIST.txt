@@ -71,6 +71,42 @@ view logrun.test
   light, read by code and not by eye: mean 60.8 of 255; 6.7 % of the pixels under 8
   seconds: 112.18 to draw, 9.63 to load (the tool's own line)
   command: npm run still -- --scene world --view logrun.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/logrun.test.png
+view gate.test
+  file views-1b9ffa497/gate.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1374559 bytes
+  tick 0 (preset gate); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 9a02616b519e3945899fa7ead451906126e75adadda274501a5f23af33b5dfbf (the same as the record's)
+  light, read by code and not by eye: mean 71.7 of 255; 0.1 % of the pixels under 8
+  seconds: 130.71 to draw, 8.56 to load (the tool's own line)
+  command: npm run still -- --scene world --view gate.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/gate.test.png
+view crossing.test
+  file views-1b9ffa497/crossing.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1326414 bytes
+  tick 0 (preset crossing); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 dde620c2b1eab4758b3445a62e5dcc521b0e7597b21ecafc5fcb072ed0bc4168 (the same as the record's)
+  light, read by code and not by eye: mean 99.3 of 255; 0.0 % of the pixels under 8
+  seconds: 145.64 to draw, 8.81 to load (the tool's own line)
+  command: npm run still -- --scene world --view crossing.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/crossing.test.png
+view boardwalk.test
+  file views-1b9ffa497/boardwalk.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1338771 bytes
+  tick 479 (preset setback.boardwalk.end); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 d3aab00df93a85dc5e380157707385ce242eb6821f238fbf7c7012190536717d (the same as the record's)
+  light, read by code and not by eye: mean 61.3 of 255; 0.0 % of the pixels under 8
+  seconds: 124.99 to draw, 8.15 to load (the tool's own line)
+  command: npm run still -- --scene world --view boardwalk.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/boardwalk.test.png
+view landing.test
+  file views-1b9ffa497/landing.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1181606 bytes
+  tick 600 (preset start); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 f564f2d664feef3b96fd6117102d87bb9d14562088da1fd10cd8c3aa8c3b68a5 (the same as the record's)
+  light, read by code and not by eye: mean 88.5 of 255; 0.0 % of the pixels under 8
+  seconds: 119.79 to draw, 8.53 to load (the tool's own line)
+  command: npm run still -- --scene world --view landing.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/landing.test.png
 
 The rows of the script (seconds by the clock, the tool's start and end with it):
 ROW heart.test RC 0 seconds 124 bytes 1361421 ended 08:09:55
@@ -81,3 +117,7 @@ ROW roots.test RC 0 seconds 144 bytes 1490197 ended 08:21:00
 ROW spider.test RC 0 seconds 137 bytes 1371655 ended 08:23:17
 ROW sideroom.test RC 0 seconds 85 bytes 997758 ended 08:24:42
 ROW logrun.test RC 0 seconds 128 bytes 1237435 ended 08:26:50
+ROW gate.test RC 0 seconds 144 bytes 1374559 ended 08:29:14
+ROW crossing.test RC 0 seconds 160 bytes 1326414 ended 08:31:54
+ROW boardwalk.test RC 0 seconds 139 bytes 1338771 ended 08:34:13
+ROW landing.test RC 0 seconds 134 bytes 1181606 ended 08:36:27
