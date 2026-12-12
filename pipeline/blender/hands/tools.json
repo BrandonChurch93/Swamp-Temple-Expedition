@@ -710,6 +710,25 @@
      "note2": "Darker after the same view: the tin read as one pale chalky tone; the picture's has patches of dark grime."
     },
     {
+     "note": "the hood's drum, lighter: pale bare tin over the dull grey and the mottle there, in the colour of the bright bare metal on the pressed edges, mottled by its own noise; the streaks, the stains and the rust lie over it as before (Dec 12, 2026, 3:20 AM MT, the deputy's n4439, point 3). MEASURED in the phone's still beside T-B the hood stood at 0.61 of the picture's light (57, 54, 53 of 255 against 94, 91, 87) where the tubes, the cap and the tank stand at 0.72 to 0.77; the hood is lifted to them and no further",
+     "colour": [
+      0.7,
+      0.63,
+      0.756
+     ],
+     "rough": 0.5,
+     "perMetre": 70.0,
+     "detail": 7.0,
+     "from": 0.25,
+     "to": 0.55,
+     "band01": [
+      0.765,
+      0.786,
+      0.868,
+      0.879
+     ]
+    },
+    {
      "note": "pale streaks that run down the tin",
      "colour": [
       0.62,
