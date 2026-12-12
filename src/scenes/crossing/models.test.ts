@@ -14,6 +14,8 @@ import { ownParts, stairPart, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
 import { MAPS_BY_FILE, sheetsOf } from '../../world/maps.ts';
 import { builtBefore } from '../causeway/sample/head.ts';
+// @ts-expect-error a plain module of the tools' kind, with no types of its own
+import { decodePng } from '../../../tools/lib/png.mjs';
 
 /** The table of the folder as this file reads it: the sheets of the folder by material, and the rows for one file alone. */
 type SheetRow = { colour?: string | null; normal?: string | null; height?: string | null };
@@ -516,5 +518,67 @@ describe('the built way down off the broken end', () => {
     const broken = footOverWidest(strips);
     expect(broken.tresses).toBe(now.tresses);
     expect(broken.middle).toBeGreaterThan(FOOT_OVER_WIDEST);
+  });
+
+  it('hangs the moss of the crossing\'s and the landing\'s trunks in a sheet of its own, of lighter and thinner strands than the folder\'s, and a copy that wears the folder\'s sheet is found', () => {
+    // The deputy's note n4485 (Dec 12, 2026, 6:16 AM MT), point 2: "an own moss sheet for your trunk files, colour times 1.6, the cut-out thinned from 7 to 4 texels,
+    // no look number". The fault it mends (n4477, point 4): "the moss darker and thicker than S01's and S03's grey threads". MEASURED before it on stills of
+    // crossing.test at film beside S03, unmarked, in a box of moss before bright fog: our strand's middle colour 117, 98, 71 against the picture's 186, 155, 104;
+    // level runs of strand with a middle of 4 px against 2. The figure: a texel of a sheet is strand where its alpha is at or over the look's cut; the sheet
+    // these files name under their own names is as large as the folder's, has strand only where the folder's has it (the cards of the meshes fit it as they
+    // fit the first), its strand's middle light is at least STRAND_LIGHTER times the folder's, and the middle of its level runs of strand is at most
+    // STRAND_RUN_TEXELS. MEASURED: the folder's sheet (hanging-moss.colour.png) against itself 1.0 and 7 texels; the made sheet (take 180,
+    // pipeline/generated/boardwalk/thread_sheet.py) 1.59 and 4 texels.
+    const STRAND_LIGHTER = 1.5; const STRAND_RUN_TEXELS = 4; const MOSS = 'hanging-moss';
+    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
+    const folder = json<FolderTable>(beside[0]);
+    const landing = config.units.landing; if (typeof landing !== 'object' || !landing.build?.models) throw new Error('the landing names no table of models');
+    const files = [...table.parts, ...json<ModelTable>(landing.build.models).parts].filter((part) => part.materials.includes(MOSS)).map((part) => part.file);
+    expect(files.length).toBe(13);
+    const cut = Math.ceil(json<{ surfaces: { sheets: { alphaCut01: number } } }>(config.look.file).surfaces.sheets.alphaCut01 * 255);
+    type Strand = { width: number; height: number; is: Uint8Array; light: number; run: number };
+    const read = new Map<string, Strand>();
+    const strandOf = (name: string): Strand => {
+      const had = read.get(name); if (had) return had;
+      const png = decodePng(readFileSync(resolve(ROOT, modelsFolder(tablePath), name))) as { width: number; height: number; channels: number; data: Uint8Array };
+      if (png.channels !== 4) throw new Error(`${name} has no alpha`);
+      const is = new Uint8Array(png.width * png.height); const lights = new Uint32Array(256); const runs = new Uint32Array(png.width + 1); let texels = 0; let count = 0;
+      for (let y = 0; y < png.height; y += 1) {
+        let run = 0;
+        for (let x = 0; x <= png.width; x += 1) {
+          const at = (y * png.width + x) * 4;
+          if (x < png.width && png.data[at + 3] >= cut) {
+            is[y * png.width + x] = 1; run += 1; texels += 1;
+            lights[Math.round(0.2126 * png.data[at] + 0.7152 * png.data[at + 1] + 0.0722 * png.data[at + 2])] += 1;
+          } else if (run > 0) { runs[run] += 1; count += 1; run = 0; }
+        }
+      }
+      const middle = (bins: Uint32Array, of: number): number => { let seen = 0; for (let i = 0; i < bins.length; i += 1) { seen += bins[i]; if (seen * 2 >= of) return i; } return bins.length; };
+      const got = { width: png.width, height: png.height, is, light: middle(lights, texels), run: middle(runs, count) };
+      read.set(name, got); return got;
+    };
+    const faults = (of: FolderTable): string[] => {
+      const out: string[] = []; const common = sheetsOf(of, MOSS);
+      if (common === null || common.colour === null) return ['the folder names no sheet for the hung moss'];
+      const first = strandOf(common.colour);
+      for (const file of files) {
+        const own = sheetsOf(of, MOSS, file);
+        if (own === null || own.colour === null || !own.alpha) { out.push(`${file}: names no cut-out sheet for the hung moss`); continue; }
+        if (!existsSync(resolve(ROOT, modelsFolder(tablePath), own.colour))) { out.push(`${file}: the sheet ${own.colour} is not in the folder`); continue; }
+        const sheet = strandOf(own.colour);
+        if (sheet.width !== first.width || sheet.height !== first.height) { out.push(`${file}: ${own.colour} is not of the size of the folder's sheet`); continue; }
+        if (sheet.is.some((strand, i) => strand === 1 && first.is[i] === 0)) out.push(`${file}: ${own.colour} has strand where the folder's sheet has none`);
+        if (sheet.light < STRAND_LIGHTER * first.light) out.push(`${file}: the strand of ${own.colour} is ${(sheet.light / first.light).toFixed(2)} times as light as the folder's`);
+        if (sheet.run > STRAND_RUN_TEXELS) out.push(`${file}: the strand of ${own.colour} runs ${sheet.run} texels across at the middle`);
+      }
+      return out;
+    };
+    expect(faults(folder)).toEqual([]);
+    // The broken copies: one file's row for the moss lost (it wears the folder's sheet again), and a row that names the folder's own sheet.
+    const copy = (): FolderTable => JSON.parse(JSON.stringify(folder)) as FolderTable;
+    const lost = copy(); delete (lost[MAPS_BY_FILE]?.[files[0]] as Record<string, unknown> | undefined)?.[MOSS];
+    expect(faults(lost).length).toBe(2);
+    const same = copy(); for (const file of files) { const rows = (same[MAPS_BY_FILE] ??= {}); (rows[file] ??= {})[MOSS] = { colour: folder.maps[MOSS].colour, alpha: true } as SheetRow; }
+    expect(faults(same).length).toBe(2 * files.length);
   });
 });

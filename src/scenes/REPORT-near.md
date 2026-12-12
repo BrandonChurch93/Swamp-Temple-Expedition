@@ -2,6 +2,18 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-strand: the hung moss of the crossing's and the landing's trunks in a sheet of its own, lighter and thinner (the deputy's notes n4477, point 4, and n4485, point 2)
+
+Written Dec 12, 2026, 6:26 AM MT (clock). On top of `agent/scenes-near-wisps` `d2e67473af8643b7b1579332f5ad18e448a2d62d`. It waits for the deputy's look. Nothing here is scored by me.
+
+- The fault, in the deputy's words of n4477: "the moss darker and thicker than S01's and S03's grey threads".
+- MEASURED before it, in a box of moss before bright fog on stills at film, unmarked: the picture S03's strand has a middle colour of 186, 155, 104 and level runs with a middle of 2 px; ours 117, 98, 71 and 4 px.
+- The mend, as ordered in n4485: "an own moss sheet for your trunk files, colour times 1.6, the cut-out thinned from 7 to 4 texels, no look number". `public/models/boardwalk/hanging-moss-thread.colour.png` is made by `pipeline/generated/boardwalk/thread_sheet.py` (row `threads` of `sheets.params.json`) out of the folder's own moss sheet. Thirteen files name it under their own names (`mapsByFile` in `public/models/boardwalk/models.json`): the six trunks of the crossing and the seven of the landing that carry hung moss.
+- MEASURED on the sheet: strand's middle colour 82, 82, 77 to 131, 130, 123 (its middle light 1.59 times the first's); middle level run of strand 7 to 4 texels; strand's share of the sheet 0.264 to 0.157.
+- No look number, no mesh, no point moved. The folder's sheet, the boardwalk's own tress and the gate's moss are untouched.
+- It undoes for these files a part of takes 153 (the sheet's gain 0.88 to 0.6) and 157 (a body for each sprig), which had made the hung moss dark clumps at the lead's word of Dec 7.
+- The case: "hangs the moss of the crossing's and the landing's trunks in a sheet of its own, of lighter and thinner strands than the folder's, and a copy that wears the folder's sheet is found" (`src/scenes/crossing/models.test.ts`): red on the wisps' head (the files wore the folder's sheet: 1.00 times as light, runs of 7 texels), green with the sheet and the rows.
+
 ## agent/scenes-near-wisps: the crossing's hung moss, its tresses narrowed to points (the deputy's notes n4431, point 1, and n4477, point 2)
 
 Written Dec 12, 2026, 5:25 AM MT (clock). Cut from `main` `71d40e9ccf1daebe74eea698f433e5c6baa55e41`. It waits for the deputy's look. Nothing here is scored by me.

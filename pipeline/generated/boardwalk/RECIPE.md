@@ -86,6 +86,21 @@ MEASURED on the maker's machine: Python 3.14.8, Pillow 13.0.0, NumPy 2.5.5, SciP
 
 `log-cut-end.colour.png` (Dec 5, 2026; the lead's note n2940 of 6:01 AM MT, point 6: "the log run's logs toward S06") is drawn by `sheets.py` alone (`face`), from no picture and by no service: nothing is generated, nothing paid for, nothing downloaded. The machine has a picture generator; a script was taken because the sheet is plain (rings round a heart) and a script's take is the same every time. It is the cut end of a felled trunk seen flat on: year rings round a dark heart, a few cracks out from the heart, fine grain, darker toward the rim. Every number of it is a row of `faces` in `sheets.params.json`, with a note. Made by `python3 pipeline/generated/boardwalk/sheets.py --out <folder> --only log-cut-end`. It wears no relief of its own: a file that wears it names the relief beside it in its row of `mapsByFile`. Takes: counted in `ASSETS.md` (at most `work.takesPerAsset`).
 
+## A sheet made from a made sheet
+
+`hanging-moss-thread.colour.png` (take 180, Dec 12, 2026; the deputy's note n4485 of 6:16 AM MT, point 2: "an own moss sheet for your trunk files, colour times 1.6, the cut-out thinned from 7 to 4 texels, no look number") is made by `thread_sheet.py` out of the made sheet `public/models/boardwalk/hanging-moss.colour.png`, which is read and never written. Nothing is generated, nothing paid for, nothing downloaded. Its numbers are the row `threads` of `sheets.params.json`; the seed is the config's, the cut the look's (read only).
+
+```
+python3 pipeline/generated/boardwalk/thread_sheet.py --out <a folder git ignores>
+```
+
+- The sheet has the size and the boxes of the first, so the cards of the meshes fit it; it has strand only where the first has it.
+- Colour: every texel 1.6 times as large (8 bits, sRGB). MEASURED: the strand's middle colour 82, 82, 77 to 131, 130, 123.
+- Cut-out: a hank is combed into threads, four of every seven strand texels kept; a loose thread of the sprig is kept whole. MEASURED: middle level run of strand 7 to 4 texels, three quarters under 26 to 7, strand's share of the sheet 0.264 to 0.157.
+- Two runs on this machine give the same bytes (sha256 `4a492b5bceb6b9b27dfcb2dc9d8ff43b6df639ea0956cb72718fecd808e66591`; numpy 2.5.5, scipy 1.18.1, Pillow 13.0.0). UNKNOWN: whether another machine gives them.
+- It is worn only by the files that name it under their own name in `mapsByFile` of `public/models/boardwalk/models.json`: the trunks of the crossing and of the landing. The first sheet, the boardwalk's own tress and the gate's sheet are as they were.
+- Two rules were tried on the sheet alone and not kept: each level run narrowed about its middle (level bars where a hank has holes) and each hank narrowed by a share of its own thickness (round holes).
+
 ## What is not known
 
 - UNKNOWN: whether a second run of `sheets.py` on another machine gives the same bytes (the resampling and the blur are those of the libraries named above).

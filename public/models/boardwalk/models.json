@@ -4287,6 +4287,10 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
    }
   },
   "crossing-trunk-crossing-left.glb": {
@@ -4294,6 +4298,10 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
    }
   },
   "crossing-trunk-crossing-left-far.glb": {
@@ -4301,6 +4309,10 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
    }
   },
   "crossing-trunk-crossing-right-1.glb": {
@@ -4308,6 +4320,10 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
    }
   },
   "crossing-trunk-crossing-right-2.glb": {
@@ -4315,6 +4331,10 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
    }
   },
   "crossing-trunk-crossing-right-far.glb": {
@@ -4322,6 +4342,10 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
    }
   },
   "logrun-spiked-log-1.log.glb": {
@@ -4358,6 +4382,48 @@
     "colour": "log-cut-end.colour.png",
     "normal": "dock-and-boardwalk-wood.normal.png",
     "height": "dock-and-boardwalk-wood.height.png"
+   }
+  },
+  "landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb": {
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
+   }
+  },
+  "landing-trunk-far-left.glb": {
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
+   }
+  },
+  "landing-trunk-far-right.glb": {
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
+   }
+  },
+  "landing-trunk-left.glb": {
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
+   }
+  },
+  "landing-trunk-left-far.glb": {
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
+   }
+  },
+  "landing-trunk-right-near.glb": {
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
+   }
+  },
+  "landing-trunk-right-of-the-boardwalk.glb": {
+   "hanging-moss": {
+    "colour": "hanging-moss-thread.colour.png",
+    "alpha": true
    }
   }
  }
