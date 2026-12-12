@@ -15,7 +15,7 @@
   },
   "sheets": {
     "aWall": 6,
-    "fan01": [0.7, 1.1],
+    "fan01": [0.9, 1.45],
     "strayMps01": 0.04,
     "tossM": 0.14,
     "strands": 24,
@@ -43,9 +43,9 @@
     "inner01": 0.1,
     "radiusM": [0.012, 0.035],
     "wobbleM": 0.05,
-    "offArcMps": 0.25,
+    "offArcMps": 0.5,
     "innerMps": [0.9, 2.2],
-    "sideMps": 1.0,
+    "sideMps": 1.4,
     "from01": [0.03, 0.75],
     "length01": [0.18, 0.45],
     "splashOutMps": [0.4, 1.4],
@@ -56,10 +56,10 @@
   "mounds": {
     "aWall": 40,
     "radiusM": [0.3, 0.7],
-    "heightM": [0.22, 0.45],
+    "heightM": [0.3, 0.55],
     "longMost": 1.8,
     "outM": 0.5,
-    "thrownLow01": 0.6,
+    "thrownLow01": 0.75,
     "note": "The boil where a wall's water lands: aWall round humps of churn a wall on the hall's floor, high enough to stand out of the room's risen water: under the feet of the three arcs heightM high, and thrown outward over the floor, as far as outM past the feet toward the middle of the hall and to both sides, lower by thrownLow01 and up to longMost times longer away from the wall than along it."
   },
   "tint": { "atLip": 0.0, "downFall": 0.04, "crest": 0.15, "fine": 0.05, "tornEdge": 0.08, "tongue": [0.02, 0.25], "splash": [0.2, 0.6], "mound": [0.05, 0.3], "note": "How far a point wears the look's second tint (_TINT, 0 the water's own brown, 1 its foam): atLip at the wall, downFall more by the floor, crest more on the crest of a strand (each strand by a share of its own), fine more or less by the fine streaks, tornEdge more along the edge of an open slit; a shred from its head to its tail and more on its upper side, a splash more; a mound from its rim to its top. Kept low so that the body is brown-tan and only crests and torn edges are pale." },
