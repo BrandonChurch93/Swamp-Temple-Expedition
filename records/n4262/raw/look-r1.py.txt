@@ -1,0 +1,37 @@
+# n4262: the trial of the hands' three sets of numbers in config/look.json, on agent/hands-look-r1 alone.
+# Rows of the hands' own names are changed in place; a row other units wear too is left as it is and the hands'
+# unit gets a row of its own, worn through surfaces.wearByUnit.hands. The file is written as it is read (indent 2).
+import json, copy, sys
+P = 'config/look.json'
+raw = open(P, encoding='utf-8').read()
+L = json.loads(raw)
+assert json.dumps(L, indent=2, ensure_ascii=False) + '\n' == raw, 'the file does not come back as it was read'
+S = L['surfaces']; B = S['byName']
+WHY = " Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: %s); was %s."
+def put(row, key, value, said):
+    was = row[key]
+    row[key] = value
+    row[key + 'Note'] = row.get(key + 'Note', '') + WHY % (said, json.dumps(was))
+blade = '"pale lilac, no steel shine"'
+put(B['machete-steel'], 'sheetTint', [2.4, 2.55, 1.95], blade)
+put(B['machete-steel'], 'metal01', 1, blade)
+put(B['machete-steel'], 'roughness01', 0.3, blade)
+skin = '"waxy even skin"'
+put(B['walker-skin'], 'reliefM', 0.002, skin)
+put(B['walker-skin'], 'roughness01', 0.6, skin)
+put(S['lanternThroughByName']['walker-skin'], 'share01', 0.1, skin)
+lamp = '"dark dome on pale loops, not a lamp"'
+put(B['lantern-flame'], 'glow', 6, lamp)
+OWN = [('lantern-tin', 'hands-lantern-tin', 'sheetTint', [0.45, 0.55, 0.5]), ('rusted-tin', 'hands-rusted-tin', 'sheetTint', [4, 3, 2.2]), ('lantern-glass', 'hands-lantern-glass', 'clear01', 0.8)]
+assert 'hands' not in S['wearByUnit']
+wear = {}
+for shared, own, key, value in OWN:
+    assert own not in B
+    row = copy.deepcopy(B[shared])
+    row['note'] = "The hands' own row of the surface \"%s\", which other units wear too: a copy of that row as it stood on main 592a510f8, with `%s` changed for the trial of Dec 11, 2026 (the deputy's note n4262: a shared row is not changed, the hands' thing gets a row of its own). Worn through surfaces.wearByUnit.hands." % (shared, key)
+    put(row, key, value, lamp)
+    B[own] = row
+    wear[shared] = {'wears': own, 'wearsNote': "The hands' own row in place of the shared one (the deputy's note n4262 of Dec 11, 2026): a trial on agent/hands-look-r1."}
+S['wearByUnit']['hands'] = wear
+open(P, 'w', encoding='utf-8').write(json.dumps(L, indent=2, ensure_ascii=False) + '\n')
+print('written', len(B), 'rows')

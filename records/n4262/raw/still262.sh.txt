@@ -1,0 +1,16 @@
+#!/bin/bash
+# n4262: one build of the head, then one film still of hands.test; the free disk sampled every 5 s; nothing removed.
+D=out/work/hands/n4262
+free() { df -m --output=avail . | tail -1 | tr -d ' '; }
+echo "head $(git rev-parse HEAD) tree $(git rev-parse 'HEAD^{tree}') free before MB $(free) memory disk MB $(df -m --output=avail /dev/shm | tail -1 | tr -d ' ') at $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/disk.log
+( while [ ! -e $D/still.done ]; do free >> $D/disk-samples.txt; sleep 5; done ) &
+S=$(date +%s)
+npm run build -- --mode working > $D/build.raw 2>&1; BRC=$?
+echo "build rc $BRC seconds $(( $(date +%s) - S )) free MB $(free)" >> $D/disk.log
+if [ $BRC -eq 0 ]; then
+  S=$(date +%s)
+  npm run still -- --scene world --view hands.test --out out/work/hands/n4262/hands.test.after.png > $D/still.raw 2>&1; SRC=$?
+  echo "still rc $SRC seconds $(( $(date +%s) - S )) free MB $(free) at $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/disk.log
+fi
+echo "least MB $(sort -n $D/disk-samples.txt | head -1)" >> $D/disk.log
+echo done > $D/still.done

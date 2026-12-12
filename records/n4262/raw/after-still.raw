@@ -1,0 +1,10 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view hands.test --out out/work/hands/n4262/hands.test.after.png
+
+still: out/work/hands/n4262/hands.test.after.png
+  the world, the view hands.test in the state it names: the preset boardwalk at tick 0; from the walker's eyes (the page has no camera for this view); 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 943.18 s to draw, 6.80 s to load
+  of the 943.180 s to draw: 942.392 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.789 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 e34a2ed2b24d459670b5f2bd588be8ca30075e05990784c5bc8f42802a410027
+  No stand-in piece is in the list the picture is drawn from: it names 329 built models of 324 parts and 11 built sheets of water of 11 parts.
