@@ -589,7 +589,8 @@ def trunk(s, part, rng):
             rb = rng_for(f'{part}:hung bow:{li}:{hv}'); ba = rb.uniform(0, 2 * math.pi); h_bow = Vector((math.cos(ba), 0, math.sin(ba))) * rb.uniform(*Hs['bowM']); mid = A.lerp(h_b, 0.5)
             if in_the_way(mid.x + h_bow.x, mid.z + h_bow.z, Hs['bowClearM']) and not in_the_way(mid.x - h_bow.x, mid.z - h_bow.z, Hs['bowClearM']): h_bow = -h_bow
             print('HUNG', json.dumps({'part': part, 'from': [round(v, 2) for v in A], 'to': [round(v, 2) for v in h_b], 'bow': [round(v, 2) for v in h_bow], 'strands': h_n}))
-        vine_run(vsh, A, h_b, h_sag, h_r, rng, strands=h_n, n=Lz.get('hungRings', 48), at_trunk=h_at, skin=Lz.get('skin'), tip=Hs.get('tipOfBase'), twist=Hs.get('twist'), wave=Hs.get('wave'), bow=h_bow)
+        vine_run(vsh, A, h_b, h_sag, h_r, rng, strands=h_n, n=Hs.get('rings') or Lz.get('hungRings', 48), at_trunk=h_at, skin=Lz.get('skin'), tip=Hs.get('tipOfBase'), twist=Hs.get('twist'), wave=Hs.get('wave'), bow=h_bow,
+                 segs=Hs.get('segs', 8), lumps_of=Lz.get('hungRings', 48) if Hs.get('rings') else None)
     del LIMB_ENDS[:]
     # Knees round the foot, out of the walker's way.
     for ki in range(rng.randint(*T['knees'])):
@@ -739,10 +740,12 @@ def in_the_way(x, z, clear=1.3):
             if abs(d.dot(ax)) < s_['size'][0] / 2 + 0.45 and abs(d.dot(az)) < s_['size'][2] / 2 + 0.45: return True
     return False
 
-def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=(False, False), skin=None, tip=None, twist=None, wave=None, bow=None):
+def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=(False, False), skin=None, tip=None, twist=None, wave=None, bow=None, segs=8, lumps_of=None):
     """A vine from A to B, sagging; two strands wind round each other. skin: the masks of a hanging stem (take 128); tip: its girth at B as a part of its girth at A.
     Take 170 (the deputy's note n4263, point 4b): twist: the strands stand evenly round the middle line and turn turnsPerM times a metre, outOfGirth of a strand's girth out of it;
-    wave: how far the line wanders (m, metres) and how often (perM); bow: how far its middle hangs aside of the straight line, a slack rope's belly. Without them: as before."""
+    wave: how far the line wanders (m, metres) and how often (perM); bow: how far its middle hangs aside of the straight line, a slack rope's belly. Without them: as before.
+    Take 171 (the first pair of take 170 at `alligator.test`: the rope bends in straight runs with corners between them, 48 rings on 6 to 9 m): segs: corners round a strand;
+    lumps_of: the count of rings the girth's lumps were laid by, so that more rings (n) make the line rounder and leave the lumps as long as they were."""
     kk = rng.random() * 77; d = (B - A); ln = d.length; d = d.normalized()
     e1 = d.cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = d.cross(e1)
     wob = (wave['m'] if wave else SH['liana']['waveM']) * min(1.0, ln / 4); every = wave['perM'] if wave else 0.8
@@ -757,9 +760,9 @@ def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=
             pts.append(p)
         # Moss gathers on a vine where it meets its trunk.
         Cu = SH['curtain']; near = [min((q_ * ln) if at_trunk[0] else 1e9, ((1 - q_) * ln) if at_trunk[1] else 1e9) for q_ in (i / n for i in range(n + 1))]
-        girths = [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3, sidx))) for i in range(n + 1)]
+        girths = [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3 * ((lumps_of / n) if lumps_of else 1.0), sidx))) for i in range(n + 1)]
         if tip is not None: girths = [g_ * (1 - (1 - tip) * i / n) for i, g_ in enumerate(girths)]
-        tube(vsh, pts, girths, segs=8, tile=0.5, broken_end=broken_end, moss=[Cu['mossAtTrunk'] * clamp(1 - d_ / Cu['mossAtTrunkM']) for d_ in near], skin=skin)
+        tube(vsh, pts, girths, segs=segs, tile=0.5, broken_end=broken_end, moss=[Cu['mossAtTrunk'] * clamp(1 - d_ / Cu['mossAtTrunkM']) for d_ in near], skin=skin)
 
 def sweep_line(s, side, trees):
     """The middle line of one heavy liana that sweeps from a trunk beside the walk up across the walker's way to the far top corner of the curtain
