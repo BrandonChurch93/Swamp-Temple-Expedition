@@ -1347,14 +1347,20 @@ def build_murals():
         am, bm = (min(across) + max(across)) / 2, (min(high) + max(high)) / 2
         sa = 2 * O['fieldHalfM'][0] / (max(across) - min(across)); sb = 2 * O['fieldHalfM'][1] / (max(high) - min(high))
         at = [((across[k] - am) * sa, (rings[k][1]['centre'][1] - bm) * sb) for k in range(len(rings))]; r0, r1 = O['markM'][1], O['markM'][0]
+        wb = (room['water_level_y'] - bm) * sb
+        if O.get('waterAt01') is not None:   # the hall's take 59 (the murals): the water's line lies at waterAt01 of the field's height, from its foot, and the heights are stretched each way from it: what is under the water over the field under the line, what is over it over the field above. So signs as wide as a phone shows them find room one over the other. An absent key: one stretch for all heights, as before
+            fb = O['fieldHalfM'][1]; wy = room['water_level_y']; wb = -fb + 2 * fb * O['waterAt01']
+            if not (min(high) < wy < max(high)): raise SystemExit('the mural\'s waterAt01 asks for rings over and under the water, and the layout has them on one side of it')
+            up_of = lambda y: wb + (y - wy) / (max(high) - wy) * (fb - wb) if y >= wy else wb - (wy - y) / (wy - min(high)) * (wb + fb)
+            at = [(a_, up_of(rings[k][1]['centre'][1])) for k, (a_, _) in enumerate(at)]
         near = min(math.hypot(at[x][0] - at[y][0], at[x][1] - at[y][1]) for x in range(len(at)) for y in range(x))
         if near < 2 * r1 + O['clearM']: raise SystemExit(f'two ring signs of the mural would lie {near:.3f} m apart, nearer than they are wide')
         d = O['dotOffM']; DOTS = {1: [(0, 0)], 2: [(-d, 0), (d, 0)], 3: [(0, d), (-d, -0.7 * d), (d, -0.7 * d)], 4: [(-0.8 * d, 0.8 * d), (0.8 * d, 0.8 * d), (-0.8 * d, -0.8 * d), (0.8 * d, -0.8 * d)]}
         if len(rings) not in DOTS: raise SystemExit(f'the mural counts a ring\'s turn in 1 to {len(DOTS)} dots; the walk has {len(rings)} rings')
-        return {'names': names, 'at': at, 'r0': r0, 'r1': r1, 'DOTS': DOTS, 'room': room, 'bm': bm, 'sb': sb}
+        return {'names': names, 'at': at, 'r0': r0, 'r1': r1, 'DOTS': DOTS, 'room': room, 'bm': bm, 'sb': sb, 'wb': wb}
     def water_line(G2):
         """The hall's take 57: the strokes of the water's wavy line on the stone of the order, (from across, from up, to across, to up) each, none where a ring's sign lies on the line: the numbers the paint's own lines draw."""
-        O = P['order']; Wl = O['water']; wb = (G2['room']['water_level_y'] - G2['bm']) * G2['sb']; half = O['fieldHalfM'][0] + G2['r1']; n = max(2, round(2 * half / (Wl['lengthM'] / 2))); got = []
+        O = P['order']; Wl = O['water']; wb = G2['wb']; half = O['fieldHalfM'][0] + G2['r1']; n = max(2, round(2 * half / (Wl['lengthM'] / 2))); got = []
         for k in range(n):
             x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + Wl['waveM'] * (-1 if k % 2 else 1) / 2
             if any(math.hypot((x0 + x1) / 2 - ca, wb - cb) < G2['r1'] + O['clearM'] for ca, cb in G2['at']): continue
@@ -1381,7 +1387,7 @@ def build_murals():
             SG = None
             if K['figure'] == 'patches' and painted and PF.get('sunk'):   # the hall's take 54: in the full set the ring signs of the order are cut into the stone, and their paint lies in the cuts
                 SG = order_signs(); S2 = PF['sunk']
-                carve = {'signs': {'rings': [(ca, cb, (SG['r0'] + SG['r1']) / 2, abs(SG['r1'] - SG['r0']) / 2) for ca, cb in SG['at']], 'edgeM': S2['edgeM'], 'rs': (-inner if thin == 0 else inner)}, 'rings': 1, 'pitchM': P['order']['fieldHalfM'][0] + max(SG['r0'], SG['r1']) + S2['marginM'], 'deepM': S2['deepM'], 'moss01': S2['moss01'], 'cellM': S2['cellM'], 'axis': thin, 'sgn': inner, 'centre': centre}
+                carve = {'signs': {'rings': [(ca, cb, (SG['r0'] + SG['r1']) / 2, abs(SG['r1'] - SG['r0']) / 2) for ca, cb in SG['at']], 'edgeM': S2['edgeM'], 'rs': (-inner if thin == 0 else inner)}, 'rings': 1, 'pitchM': max(P['order']['fieldHalfM']) + max(SG['r0'], SG['r1']) + S2['marginM'], 'deepM': S2['deepM'], 'moss01': S2['moss01'], 'cellM': S2['cellM'], 'axis': thin, 'sgn': inner, 'centre': centre}
                 if S2.get('dots'): carve['signs']['dots'] = [(ca + da, cb + db, S2['dots']['roundM'], S2['dots']['edgeM']) for turn, (ca, cb) in enumerate(SG['at'], 1) for da, db in SG['DOTS'][turn]]   # the hall's take 57: each dot of a ring's turn is a cup cut into the stone, and the water's line a cut (paintOn.film.sunk.dots, .water); absent keys: as before
                 if S2.get('water'): carve['signs']['lines'] = [(x0, y0, x1, y1, S2['water']['halfM'], S2['water']['edgeM']) for x0, y0, x1, y1 in water_line(SG)]
             if carve and FM.get('pit'): carve['pit'] = FM['pit']   # the hall's take 54b: the full set's carved faces are pitted (murals.film.pit)
@@ -1485,7 +1491,7 @@ def build_murals():
                     for da, db in DOTS[turn]:
                         if SG and PF['sunk'].get('dots'): disc(ca + da, cb + db, O['dotM'], O['dotSides'], 1.0, -PF['sunk']['deepM'] + PF['liftM'], PF['sunk']['dots']['flake01'])   # the hall's take 57: the dot's white lies in its cup, just over the cup's floor
                         else: disc(ca + da, cb + db, O['dotM'], O['dotSides'], 1.0, P['proudM'])
-                Wl = O['water']; wb = (room['water_level_y'] - bm) * sb; half = O['fieldHalfM'][0] + r1; n = max(2, round(2 * half / (Wl['lengthM'] / 2)))
+                Wl = O['water']; wb = G2['wb']; half = O['fieldHalfM'][0] + r1; n = max(2, round(2 * half / (Wl['lengthM'] / 2)))
                 if SG and PF['sunk'].get('water'):   # the hall's take 57: the water's line lies in its cut, just over the cut's floor, each stroke in `pieces` pieces that flake for themselves
                     WS = PF['sunk']['water']; dep = -PF['sunk']['deepM'] + PF['liftM']; hw_ = Wl['widthM'] / 2
                     for x0, y0, x1, y1 in water_line(SG):
