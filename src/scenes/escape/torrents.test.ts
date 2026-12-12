@@ -8,7 +8,7 @@
 // the hall, stands higher over its floor than the layout's words have the water burst in, sinks under what it
 // falls into or comes within half the walker's body of his way out; the spray is born where the fall comes down;
 // a side whose lip the water has reached hands nothing; the sources stay under what a source and a list may have
-// in the air; the same tick gives the same numbers; and both names of surface are names the look answers for
+// in the air; the same tick gives the same numbers; and the one name of surface is a name the look answers for
 // (src/world/flying.ts). Nothing here judges how the water looks, and nothing here says the part is built: its
 // row reads what `npm run parts` writes.
 //
@@ -169,7 +169,7 @@ describe('the torrents through the side walls of the hall, their water that flie
     expect(early, 'a state before the escape').toBeDefined();
     expect(handedFaults(drawOf)).toEqual([]);
     expect(mine(drawOf(first)).map((p) => p.piece)).toEqual(['left.fall', 'left.spray', 'right.fall', 'right.spray']);
-    expect(mine(drawOf(first)).map((p) => p.surface)).toEqual(['torrent-water', FOAM, 'torrent-water', FOAM]);
+    expect(mine(drawOf(first)).map((p) => p.surface)).toEqual(['torrent-water', 'torrent-water', 'torrent-water', 'torrent-water']);
     // Red on broken copies.
     const one = mine(drawOf(first))[0];
     expect(handedFaults((slot) => drawOf(slot).filter((thing) => thing !== mine(drawOf(slot))[0] && !(thing.is === 'particles' && thing.piece === one.piece))), 'a source left out').not.toEqual([]);
@@ -368,14 +368,16 @@ describe('the torrents through the side walls of the hall, their water that flie
     expect(Math.abs(fallSeconds(1, t.pullMps2, 10) + 0.001 - Math.sqrt(2 / t.pullMps2))).toBeGreaterThan(1e-12);
   });
 
-  it('wears two names of surface the look answers for: the look\'s row of the torrents and its own name for foam; a source of a name the look has no line for is not answered for', () => {
+  it('wears one name of surface the look answers for, the fall and the spray alike: the look\'s row of the torrents, and no source the look\'s white of foam (S13: the foam at the foot of a fall is the fall\'s own tan); a source of a name the look has no line for is not answered for', () => {
     const lookFile = json<Parameters<typeof readLook>[0]>(config.look.file);
     const look = readLook(lookFile, config.look.lightGroups, sources.layout.areas.map((a) => String(a.id)));
     const all = mine(drawOf(first));
     expect(all.length).toBeGreaterThan(0);
     for (const source of all) expect(sourceDrawn(source, look), `${source.piece}, ${source.surface}`).toBe(true);
     expect(t.fall.surface in (lookFile as unknown as { surfaces: { byName: Record<string, unknown> } }).surfaces.byName).toBe(true);
-    expect(t.spray.surface).toBe(FOAM);
+    expect(t.spray.surface).toBe('torrent-water');
+    expect(t.spray.surface).toBe(t.fall.surface);
+    expect(all.some((source) => source.surface === FOAM), 'a source in the look\'s white').toBe(false);
     // Red on broken copies: a name of no row; a thing that is no source (the made file of the part).
     expect(sourceDrawn({ ...all[0], surface: `${all[0].surface}-of-no-row` }, look)).toBe(false);
     expect(sourceDrawn(modelsOf(drawOf(first)).find((m) => m.part === all[0].part), look)).toBe(false);
