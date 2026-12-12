@@ -1,0 +1,6 @@
+WHO scenes_near_builder
+HEAD 399a02e9f9192d9602d77f44167dd46d311584ff (branch agent/scenes-near-bake); the file read: ste-pairs at e761ca24b1b697f8370bcaee38b06393a6b1984c, public/models/boardwalk/canopy.glb sha256 7a9a5504727347dc21e548b5322300a664d8effd058b74bc8c5f60f3438759a6
+DATE Fri Dec 11 23:16:25 MST 2026
+COMMAND python3 pipeline/blender/boardwalk/ragged_gap.py /home/user/workspace/ste-pairs/public/models/boardwalk/canopy.glb /home/user/workspace/ste/out/work/near/bake/gap-172/canopy.glb /home/user/workspace/ste-pairs
+RAGGED {"shaft": "crossing-right", "gap": [16.3, 9.55, -8.2], "cellsLaidAgain": 15, "ofThemLeftOutByTheBake": 3, "otherGapsNearLeftAsTheyAre": 9, "piecesACell": 64, "pieces": 960, "piecesOpen": 192, "openAreaBeforeM2": 3.939, "openAreaNowM2": 3.929, "outlineM": 0.953, "openFurthestFromTheAxisM": 1.712, "trianglesBefore": 49318, "trianglesNow": 50830, "pointsBefore": 48621, "points": 51645, "bytes": 3198696, "seed": 173866105}
+RC 0

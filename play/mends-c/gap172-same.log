@@ -1,0 +1,9 @@
+WHO scenes_near_builder
+HEAD e761ca24b1b697f8370bcaee38b06393a6b1984c
+COMMAND python3 ste/out/work/near/scratch/gap_same.py ste-pairs/public/models/boardwalk/canopy.glb ste/out/work/near/bake/gap-172/canopy.glb
+what a point bears ['COLOR_0', 'NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0'] the same names
+the rest of the file's table (nodes, meshes, materials, scene) the same: True
+triangles before 49318 after 50830
+of before, not in after: 24 box [14.33, 7.23, -8.33] [18.67, 11.64, -8.06]
+of after, not in before: 1536 box of their middles [14.04, 6.76, -8.4] [18.96, 12.03, -7.99]
+RC 0
