@@ -664,7 +664,11 @@ export class InsideAir {
     const row = n.risenAirByArea?.[id];
     let risen: AirWear | null = null;
     if (row) {
-      const worn = risenShaftsOf(this.facts.shafts, id, row).filter((s) => s.area === id);
+      // The air wears the row on the shafts it was handed (`facts.shafts`); a name of the row that is none of them
+      // has nothing of this air to wear. That a name is a shaft of the room at all is proven loudly where the
+      // layout's own shafts wear the row (./inside.ts, InsideLook and risenShaftsOf), not here.
+      const carried = { ...row, shafts: Object.fromEntries(Object.entries(row.shafts).filter(([name]) => this.facts.shafts.some((s) => s.area === id && s.name === name))) };
+      const worn = risenShaftsOf(this.facts.shafts, id, carried).filter((s) => s.area === id);
       const wornBeams = worn.map((s) => beamOf(s, n.shaftSoft01));
       const each = <T>(of: (b: Beam, i: number) => T, empty: T): T[] => (wornBeams.length > 0 ? wornBeams.map(of) : [empty]);
       risen = {

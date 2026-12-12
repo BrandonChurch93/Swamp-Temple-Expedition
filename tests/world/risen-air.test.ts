@@ -182,4 +182,18 @@ describe('the roof light, the shafts and the mist of a room while water has rise
     const worn = risenShaftsOf(shafts, hall, row);
     shafts.forEach((s, i) => { if (s.area !== hall || !(s.name in row.shafts)) expect(worn[i]).toBe(s); });
   });
+
+  it('lays the row\'s mist on an air that was handed none of the room\'s shafts, and fails on no name of the row', () => {
+    // An air made with no shafts (tests/world/low-mist.test.ts makes one) has no shaft to wear the row's names on:
+    // its pass is made, on the way in it holds the room's own mist, and with risen water the row's.
+    const air = new InsideAir({ look, seed: config.seed, shafts: [], floors: floorsOf(layout as never), noise: noise(), openings, steps: marchStepsOf(look.fog) });
+    const room = areasOf(layout as never).find((a) => String(a.id) === hall)!;
+    const mistOf = () => (air.passOf(room.id, room.bounds, ctx).uniforms.uMist.value as THREE.Vector4).toArray().slice(0, 3);
+    const close = (got: number[], want: readonly number[]) => got.forEach((v, i) => expect(v).toBeCloseTo(want[i], 6));
+    close(mistOf(), roomMistOf(look, hall));
+    air.wearRisen(room.id, room.bounds, true);
+    close(mistOf(), risenMistOf(look, hall));
+    air.wearRisen(room.id, room.bounds, false);
+    close(mistOf(), roomMistOf(look, hall));
+  });
 });
