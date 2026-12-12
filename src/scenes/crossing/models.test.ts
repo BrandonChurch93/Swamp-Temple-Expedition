@@ -389,7 +389,7 @@ describe('the built way down off the broken end', () => {
     // the moss left of the left head hung as a comb whose feet ended on one level line, where the picture's moss ends at many heights. The figure: a tress is a
     // piece of triangles of the surface hanging-moss joined by a shared point; its foot is its lowest point; through the layout's camera of the picture the view
     // crossing.test is judged beside, of the feet that lie in the left half of the frame the middle half spread over at least FEET_SPREAD of the frame's height.
-    // MEASURED on the files as they lay on main 8f8401fca: 0.0707 (108.1 px of 1530); with take 174 of the bake (uneven_feet.py): 0.1140 (174.5 px). The right
+    // MEASURED on the files as they lay on main 8f8401fca: 0.0707 (108.1 px of 1530); with take 174 of the bake (uneven_feet.py): 0.1140 (174.5 px); with take 176 (the near tresses of the left limb kept as on main): 0.1138 (174.2 px). The right
     // half stood at 0.1475 before and is held to the same least share. The config holds no key for it.
     const FEET_SPREAD = 0.095;
     const cfg = json<{ world: { layout: { path: string } }; views: Record<string, { unit: string; beside: string }>; keys: Record<string, { now: string }> }>('config', 'showcase.json');
