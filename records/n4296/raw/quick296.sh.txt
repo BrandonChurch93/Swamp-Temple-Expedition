@@ -1,0 +1,12 @@
+#!/bin/bash
+# n4296: the hands' quick files of tests/QUICK-SET.txt and tests/world/look.test.ts, once, in one call, on the hand-in head.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+D=out/work/hands/n4296
+free() { df -m . | tail -1 | awk '{print $4}'; }
+echo "head $(git rev-parse HEAD) tree $(git rev-parse 'HEAD^{tree}') status lines $(git status --short | wc -l) free MB $(free) at $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/disk.log
+( while [ ! -e $D/quick.done ]; do free >> $D/disk-samples.txt; sleep 5; done ) &
+FILES="$(grep -E '^(src|tests)/hands' tests/QUICK-SET.txt | tr '\n' ' ') tests/world/look.test.ts"
+echo "$FILES" | tr ' ' '\n' | grep . > $D/files.txt
+S=$(date +%s); npm test -- $FILES > $D/quick.raw 2>&1; RC=$?
+echo "rc $RC seconds $(( $(date +%s) - S )) free MB $(free) least MB $(sort -n $D/disk-samples.txt | head -1) at $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/disk.log
+echo done > $D/quick.done

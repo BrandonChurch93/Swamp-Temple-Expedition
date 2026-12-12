@@ -1,0 +1,17 @@
+src/hands/built.test.ts
+src/hands/config-paths.test.ts
+src/hands/draw.test.ts
+src/hands/duck.test.ts
+src/hands/found.test.ts
+src/hands/held-up.test.ts
+src/hands/light.test.ts
+src/hands/reach.test.ts
+src/hands/rig.test.ts
+src/hands/standing.test.ts
+src/hands/take-within.test.ts
+src/hands/tools.test.ts
+tests/hands/all-drawn.test.ts
+tests/hands/lines.test.mjs
+tests/hands/once-more.test.mjs
+tests/hands/sheets.test.mjs
+tests/world/look.test.ts
