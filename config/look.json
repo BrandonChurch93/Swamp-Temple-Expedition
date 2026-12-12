@@ -5551,17 +5551,17 @@
       "green-bronze-ring": {
         "note": "Green bronze ring: the pull rings in the mouths of the flooded room's carved heads (the kit's material of that name, kit/02-SUBJECT.md, Metal; S09): old bronze gone green, pale blue-green where the crust is thick, dark brown-green in the hollows, dull. Added on walk_builder's line of 1:27 AM MT, Dec 5, 2026: a made ring without a row is held.",
         "colour": [
-          0.2,
           0.42,
-          0.33
+          0.55,
+          0.5
         ],
-        "colourNote": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 2:53 AM MT, Dec 12, 2026: [0.2, 0.42, 0.33] to [0.42, 0.55, 0.5]: the helper's note n4414 of Dec 12, 2026, point 3 (the flooded room against S09, the rings' bright green): the rings stood a dark, full green where S09's are a pale grey-green crust on old bronze; a trial on the branch agent/look-flooded-rings, where it can be taken back; the helper looks and scores.",
         "darkColour": [
-          0.06,
-          0.07,
-          0.04
+          0.1,
+          0.12,
+          0.09
         ],
-        "darkColourNote": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
+        "darkColourNote": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 2:53 AM MT, Dec 12, 2026: [0.06, 0.07, 0.04] to [0.1, 0.12, 0.09]: the helper's note n4414 of Dec 12, 2026, point 3 (the flooded room against S09, the rings' bright green): the rings stood a dark, full green where S09's are a pale grey-green crust on old bronze; a trial on the branch agent/look-flooded-rings, where it can be taken back; the helper looks and scores.",
         "roughness01": 0.7,
         "roughness01Note": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
@@ -5579,8 +5579,8 @@
         "moss01Note": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. How readily moss takes it.",
         "lichen01": 0,
         "lichen01Note": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. How much lichen specks it.",
-        "metal01": 0.3,
-        "metal01Note": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal. A third of a metal, as the machete's steel has it: a whole one reads flat black where the look has no surroundings for it to mirror.",
+        "metal01": 0.15,
+        "metal01Note": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal. A third of a metal, as the machete's steel has it: a whole one reads flat black where the look has no surroundings for it to mirror. LOG 2:53 AM MT, Dec 12, 2026: 0.3 to 0.15: the helper's note n4414 of Dec 12, 2026, point 3 (the flooded room against S09, the rings' bright green): the rings stood a dark, full green where S09's are a pale grey-green crust on old bronze; a trial on the branch agent/look-flooded-rings, where it can be taken back; the helper looks and scores.",
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team at 1:45 AM MT, Dec 5, 2026, beside S09 (the rings in the mouths of the flooded room's heads), from the row of the tools' brass but for what is named; not yet measured on a made ring; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
