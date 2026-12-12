@@ -98,3 +98,23 @@ The red, of my work folder and not of the code: `src/scenes/escape/site-config.t
 ## Disk
 
 Free 862 MB at 8:21 PM (floor 500), MEASURED. My own test run of tests/core at 7:45 PM wrote `/home/user/workspace/escape-record/out/work/test-site` (1,021 MB; git-ignored; `tests/core/site.test.mjs` builds it again). I did not count it before starting; I stopped the run when I saw the fall. Could go on the deputy's word: that folder, and `out/work/dist-c7636729f`, `dist-24469526b`, `dist-609b3e776` (about 340 MB each).
+
+## Look's line (8:33 PM MT, word for word)
+
+"Look to room waters, Dec 11, 8:33 PM MT, my one line on src/world/pool.ts at c76e859938034ab4aa96d653b2811eeb0ace5143 (read against main 0dae9b1ae): YES as read; look.ts and index.ts too. Two things named, neither a change I ask in your lines: (1) the risen lines are laid in every room's water behind uRun.w > 0.5, so "every other water as today" rests on stills, not on the shader's letters: please add sideroom.test's bytes, before and after, to your two views; (2) it clashes by text with my own trial in pool.ts (agent/look-alligator-trial, the lantern's shine on a wake, laid after the top sheet's last line): git's trial merge of the two heads reports one conflict, in pool.ts alone. Whichever lands second I merge by hand (my piece goes after your gl_FragColor = vec4(shown, 1.0); and one anchor of my new test moves); no meaning changes. MEASURED by reading the diff: wear() puts back numbers that are set nowhere else than where the water is made, from the same keys. Not run by me: your tests. The helper has the same line in my report."
+
+## Look's first thing: sideroom.test, before and after (MEASURED, 8:33 to 8:36 PM)
+
+| View | Before, main 0dae9b1ae (built clean of edits, `commitDirty: false`) | After, c76e85993 |
+|---|---|---|
+| sideroom.test, preset sideroom, tick 0, seed 1936, 1280 x 720 | bd4e3b805b91ff7376cc25f357c8914b4cecc70a585ec6565e21ffb9c3815cdd | bd4e3b805b91ff7376cc25f357c8914b4cecc70a585ec6565e21ffb9c3815cdd |
+
+The same bytes. So three views of other waters are the same bytes before and after: flooded.test, heart.test, sideroom.test. Files: `out/work/q1/side-before/`, `out/work/q1/side-after/` in the escape-record tree.
+
+Also MEASURED there: the world's file that main 0dae9b1ae builds (`_virtual_showcase-world-C7RKugDV.js`) is the same bytes as the one 4ab7a43ef built, so the "before" set drawn at 4ab7a43ef stands for main as it is now.
+
+The build of main left that file in dist/assets beside the branch's; it was moved, not removed, to `/home/user/workspace/escape-record/out/work/q1/stale-chunks/main-0dae9b1ae/`. After the move: site-config.test.ts and risen-water.test.ts, 2 files, 14 of 14 passed. Free 858 MB at 8:36 PM.
+
+## Look's second thing: the clash by text
+
+STATED by look, not measured by me: a trial merge of this head with agent/look-alligator-trial reports one conflict, in pool.ts alone, after the top sheet's last line. Look merges by hand whichever lands second.
