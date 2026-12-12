@@ -1,0 +1,10 @@
+1 start t=5.3 frames=2 came=null line=true load=22/0/22 buffer [1280,720] box [0,0,1280,720] solid [] pale [[0,403],[405,408],[410,410]] r700 [63,44,80] r720 null r740 null
+2 let:landing-|rough/ t=10.6 frames=3 came=null line=true load=32/22/10 buffer [1280,720] box [0,0,1280,720] solid [] pale [[0,68],[109,129],[341,375]] r700 [46,17,78] r720 null r740 null
+3 frames:3 t=22.9 frames=6 came=null line=true load=32/22/10 buffer [1280,720] box [0,0,1280,720] solid [] pale [[0,12]] r700 [44,18,90] r720 null r740 null
+4 size:1280,835 (no frame) t=23.4 frames=6 came=null line=true load=32/22/10 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [0,0,0] r720 [0,0,0] r740 [0,0,0]
+5 read (no frame) t=23.5 frames=6 came=null line=true load=32/22/10 buffer [1280,835] box [0,0,1280,835] solid [] pale [] r700 [0,0,0] r720 [0,0,0] r740 [0,0,0]
+6 frames:1 t=27.8 frames=7 came=null line=true load=32/22/10 buffer [1280,835] box [0,0,1280,835] solid [] pale [[0,92]] r700 [55,21,105] r720 [53,26,180] r740 [51,20,105]
+7 frames:1 t=32.3 frames=8 came=null line=true load=32/22/10 buffer [1280,835] box [0,0,1280,835] solid [] pale [[0,92]] r700 [56,21,118] r720 [54,27,161] r740 [51,26,153]
+8 frames:2 t=41.3 frames=10 came=null line=true load=32/22/10 buffer [1280,835] box [0,0,1280,835] solid [] pale [[0,86],[89,90]] r700 [55,23,103] r720 [53,24,147] r740 [52,26,117]
+buffer [1280,720] box [0,0,1280,720] said ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent."]
+rc 0

@@ -1,0 +1,24 @@
+STAGE {"stage":"all held","held":{"rough/*.glb":1,"boardwalk/*.glb":21}}
+STAGE {"stage":"\\.json","letGoAtOnce":0,"held":{"rough/*.glb":1,"boardwalk/*.glb":21}}
+STAGE {"stage":"rest","letGoAtOnce":22,"held":{}}
+1 all held t=5.7 frames=2 came=null line=true load=22/0/22 pale [[0,460],[462,465]] white [] flat [] r700 [77,47,101] r720 [73,53,90] r740 [69,50,89]
+2 all held t=7.4 frames=3 came=null line=true load=22/0/22 pale [[0,466]] white [] flat [] r700 [78,49,104] r720 [73,53,92] r740 [70,48,90]
+3 all held t=9.1 frames=4 came=null line=true load=22/0/22 pale [[0,468]] white [] flat [] r700 [80,49,110] r720 [74,50,98] r740 [70,51,88]
+4 \.json t=10.6 frames=5 came=null line=true load=22/0/22 pale [[0,468]] white [] flat [] r700 [81,50,106] r720 [75,44,95] r740 [71,48,87]
+5 \.json t=12.2 frames=6 came=null line=true load=22/0/22 pale [[0,468]] white [] flat [] r700 [81,54,107] r720 [76,45,101] r740 [71,48,89]
+6 \.json t=14 frames=7 came=null line=true load=22/0/22 pale [[0,469]] white [] flat [] r700 [81,54,108] r720 [78,45,100] r740 [72,44,92]
+7 \.json t=15.7 frames=8 came=null line=true load=22/0/22 pale [[0,469],[473,475]] white [] flat [] r700 [80,51,106] r720 [78,45,106] r740 [72,43,93]
+8 rest t=17.8 frames=9 came=null line=true load=35/33/0 pale [[0,470],[473,475]] white [] flat [] r700 [81,50,110] r720 [79,47,102] r740 [73,44,94]
+9 rest t=26.1 frames=10 came=null line=true load=55/36/0 pale [[0,109],[395,425],[427,428]] white [] flat [] r700 [55,22,106] r720 [53,25,191] r740 [53,27,185]
+10 rest t=40.4 frames=11 came=null line=true load=74/73/0 pale [[0,111],[133,179],[183,186],[188,190],[293,303],[381,389],[391,408],[411,417]] white [] flat [] r700 [62,22,109] r720 [60,22,98] r740 [60,26,96]
+11 rest t=54.5 frames=12 came=null line=true load=136/103/0 pale [] white [] flat [] r700 [44,22,110] r720 [41,22,74] r740 [41,22,77]
+12 rest t=66.6 frames=13 came=null line=true load=136/136/0 pale [] white [] flat [] r700 [42,21,108] r720 [40,21,80] r740 [40,20,73]
+13 rest t=83.9 frames=14 came=null line=true load=190/165/0 pale [] white [] flat [] r700 [41,20,102] r720 [39,21,76] r740 [39,17,78]
+14 rest t=106.5 frames=15 came=null line=true load=303/245/0 pale [] white [] flat [] r700 [40,17,101] r720 [38,18,83] r740 [38,21,81]
+15 rest t=130.2 frames=16 came=null line=true load=375/373/0 pale [] white [] flat [] r700 [41,20,102] r720 [39,17,90] r740 [37,19,56]
+16 rest t=150.1 frames=17 came=true line=true load=375/375/0 pale [] white [] flat [] r700 [41,20,100] r720 [39,21,88] r740 [37,19,84]
+17 rest t=166.4 frames=18 came=true line=true load=375/375/0 pale [] white [] flat [] r700 [41,19,104] r720 [40,19,94] r740 [37,20,77]
+18 rest t=179.4 frames=19 came=true line=true load=375/375/0 pale [] white [] flat [] r700 [40,18,105] r720 [41,19,84] r740 [37,19,72]
+19 rest t=192.8 frames=20 came=true line=false load=375/375/0 pale [] white [] flat [] r700 [40,18,112] r720 [42,16,86] r740 [37,17,64]
+buffer [1280,835] box [0,0,1280,835] said ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent."]
+rc 0

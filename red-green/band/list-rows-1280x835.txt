@@ -1,0 +1,23 @@
+{"window":[1280,835],"box":[0,395,721.5625,811],"lineHeight":"18px"}
+    407 to     421  right 686  Mouse
+    425 to     439  right 686  
+    443 to     457  right 368  
+    461 to     475  right 671  W A S D, or the Up and Down arrows
+    479 to     493  right 534  
+    497 to     511  right 693  Left and Right arrows, held
+    515 to     529  right 614  
+    533 to     547  right 686  I and K, held
+    551 to     565  right 346  
+    569 to     583  right 296  Shift, held
+    587 to     601  right 635  C, held
+    605 to     619  right 693  Left mouse button
+    623 to     637  right 578  
+    641 to     655  right 469  Right mouse button
+    659 to     673  right 679  E, held, and the mouse
+    677 to     691  right 484  
+    695 to     709  right 570  Q, held, and the mouse
+    713 to     727  right 708  Mouse wheel
+    731 to     745  right 317  
+    749 to     763  right 570  R
+    767 to     781  right 447  H
+    785 to     799  right 686  P
