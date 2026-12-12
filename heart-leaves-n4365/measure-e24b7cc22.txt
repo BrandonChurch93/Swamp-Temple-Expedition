@@ -1,0 +1,20 @@
+WHO hero_second_builder HEAD e24b7cc226c03498a44d889001da1cdbc84054e8 CLOCK 2026-12-12 02:52:44 MST
+COMMAND python3 -B out/work/heart-leaf-row/changed.py <main 0b1baf1ec still> <take e24b7cc22 still>
+rows 430..719 of 720: changed pixels 37163 (10.0%); above them changed 0
+  main: changed (leaf) mean  59.1  48.1  26.6; the rest  78.5  74.1  49.9; leaf over rest in linear light 0.53 0.39 0.25
+  take: changed (leaf) mean  90.4  74.8  43.6; the rest  78.5  74.1  49.9; leaf over rest in linear light 1.36 1.02 0.74
+RC 0
+COMMAND python3 -B out/work/heart-leaves/s12-leaves.py <S12> <main still> <take still>
+Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png (made to 1280 by 720; rows 600..719; warm: red over 1.25 green and light over 20):
+  all                  warm (leaf) pixels  25508 (16.6%), mean 116.7  87.0  45.4; the rest 128092, mean  68.7  63.6  37.9; leaf over rest, in linear light: 3.21 2.00 1.49
+  out of the sun       warm (leaf) pixels   2003 (2.6%), mean  76.0  53.8  28.2; the rest  74797, mean  40.2  40.6  21.9; leaf over rest, in linear light: 4.06 1.86 1.74
+  in the lighter half  warm (leaf) pixels  23505 (30.6%), mean 120.2  89.9  46.9; the rest  53295, mean 108.7  95.8  60.4; leaf over rest, in linear light: 1.25 0.87 0.57
+main-0b1baf1ec.heart.test.preview.png (made to 1280 by 720; rows 600..719; warm: red over 1.25 green and light over 20):
+  all                  warm (leaf) pixels  24830 (16.2%), mean  43.3  33.0  17.2; the rest 128770, mean  51.9  52.3  35.3; leaf over rest, in linear light: 0.67 0.36 0.20
+  out of the sun       warm (leaf) pixels  20687 (26.9%), mean  40.3  30.6  15.7; the rest  56113, mean  34.4  36.1  23.6; leaf over rest, in linear light: 1.42 0.69 0.41
+  in the lighter half  warm (leaf) pixels   4143 (5.4%), mean  58.7  45.1  24.7; the rest  72657, mean  65.4  64.7  44.4; leaf over rest, in linear light: 0.79 0.45 0.28
+after-e24b7cc22.heart.test.preview.png (made to 1280 by 720; rows 600..719; warm: red over 1.25 green and light over 20):
+  all                  warm (leaf) pixels  15663 (10.2%), mean  64.9  50.7  28.5; the rest 137937, mean  54.8  54.0  35.9; leaf over rest, in linear light: 1.45 0.87 0.60
+  out of the sun       warm (leaf) pixels   6829 (8.9%), mean  54.9  42.5  24.2; the rest  69971, mean  40.2  40.5  26.5; leaf over rest, in linear light: 1.99 1.11 0.82
+  in the lighter half  warm (leaf) pixels   8834 (11.5%), mean  72.6  57.1  31.8; the rest  67966, mean  69.9  67.8  45.6; leaf over rest, in linear light: 1.09 0.69 0.45
+RC 0

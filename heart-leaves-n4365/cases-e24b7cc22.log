@@ -1,0 +1,20 @@
+WHO: hero_second_builder
+HEAD: e24b7cc226c03498a44d889001da1cdbc84054e8 (local branch hero-heart-leaf-row; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/world/wear.test.ts tests/world/surfaces.test.ts tests/world/maps.test.ts tests/world/flooded-walls.test.ts --reporter=default
+started: 2:50:04 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+ ✓  others  tests/world/wear.test.ts (4 tests) 481ms
+     ✓ dresses the gate's roots, which their files name as the pale bark of the temple's roots, in a bark that is darker and warmer; the same name in another unit stays pale  424ms
+ ✓  others  tests/world/maps.test.ts (21 tests) 543ms
+ ✓  others  tests/world/surfaces.test.ts (71 tests) 570ms
+ ✓  others  tests/world/flooded-walls.test.ts (3 tests) 268ms
+
+ Test Files  4 passed (4)
+      Tests  99 passed (99)
+   Start at  09:50:04
+   Duration  2.01s (transform 1.15s, setup 0ms, import 2.23s, tests 1.86s, environment 0ms)
+
+RC: 0
+ended: 2:50:06 AM MT, Dec 12, 2026
