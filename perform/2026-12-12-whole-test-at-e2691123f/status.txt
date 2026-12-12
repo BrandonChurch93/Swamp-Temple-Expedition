@@ -1,0 +1,2 @@
+whole.test RC 0 seconds 613 least work 997 MB, memory 2737 MB; free now 1003/2737
+DONE

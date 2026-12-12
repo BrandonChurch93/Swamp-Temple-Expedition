@@ -1,5 +1,9 @@
 # tools_builder: report
 
+Time: 2:38 PM MT, Dec 12, 2026 (read from the clock before this line was written). n4628: src/perform/whole.test.ts
+alone at e2691123f (batch 193): RC 0, 134 passed (134), 613 s; the rear takes 0.81 of his frame's width at ticks
+22581, 22912, 23242 (0.91 on main, STATED by the deputy). Raw log: perform/2026-12-12-whole-test-at-e2691123f/.
+
 Time: 1:57 PM MT, Dec 12, 2026 (read from the clock before this line was written). n4613: the world's line of the five
 on trial g174's tree 510c4c98d (main 8f77a8ff6 with agent/walk-heart-cut merged without commit): five rc 0, 12
 draws PASS, the take THE SAME as the cut's kept file, 41394 ticks; 19 min 31 s. Paper and raw logs:
