@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch197 is on `main`; batch198 is not cut.
+- Open step: batches: batch198 is on `main`; batch199 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3339,6 +3339,7 @@ none
 - Dec 12, 2026, 9:58 AM MT: Landed, by addendum 019: batch 195, agent/hands-lidform 79203ac47 merged into main: the lantern's cap lower and flatter, nearer its picture; the deputy's look alone; unreviewed.
 - Dec 12, 2026, 10:00 AM MT: Landed, by addendum 019: batch 196, agent/roomwater-thin-water 2b21255fb merged into main: escape's floor water thinner; a reader: nearer, half sure; no froth.
 - Dec 12, 2026, 11:22 AM MT: Landed, by addendum 019: batch 197, agent/deputy-paper-trim f8976154e merged into main: paper trimmed; three lines archived.
+- Dec 12, 2026, 11:23 AM MT: Landed, by addendum 019: batch 198, agent/deputy-revert-195 a7a6ad236 merged into main: lid form 195 taken back; a reader's line.
 
 ## From planning (Dec 1, 2026)
 
