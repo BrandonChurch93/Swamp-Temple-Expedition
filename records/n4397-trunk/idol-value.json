@@ -1,0 +1,97 @@
+{
+ "box01": [
+  0.4836,
+  0.44482,
+  0.5228,
+  0.5141
+ ],
+ "grow": 1.0,
+ "main-1b125ef1c": {
+  "sizePx": [
+   2720,
+   1530
+  ],
+  "boxPx": [
+   1315,
+   681,
+   1422,
+   787
+  ],
+  "figureMean": 61.8,
+  "bandMean": 57.1,
+  "figureOverBand": 4.7,
+  "bandP10_50_90": [
+   28.7,
+   56.0,
+   88.2
+  ],
+  "overTheHeadMean": 53.9,
+  "figureOverWhatIsOverItsHead": 7.8
+ },
+ "take71": {
+  "sizePx": [
+   2720,
+   1530
+  ],
+  "boxPx": [
+   1315,
+   681,
+   1422,
+   787
+  ],
+  "figureMean": 53.3,
+  "bandMean": 51.2,
+  "figureOverBand": 2.1,
+  "bandP10_50_90": [
+   27.0,
+   47.5,
+   83.5
+  ],
+  "overTheHeadMean": 44.5,
+  "figureOverWhatIsOverItsHead": 8.8
+ },
+ "take72-first-form": {
+  "sizePx": [
+   2720,
+   1530
+  ],
+  "boxPx": [
+   1315,
+   681,
+   1422,
+   787
+  ],
+  "figureMean": 65.4,
+  "bandMean": 61.1,
+  "figureOverBand": 4.4,
+  "bandP10_50_90": [
+   34.8,
+   59.8,
+   90.0
+  ],
+  "overTheHeadMean": 61.9,
+  "figureOverWhatIsOverItsHead": 3.5
+ },
+ "take72": {
+  "sizePx": [
+   2720,
+   1530
+  ],
+  "boxPx": [
+   1315,
+   681,
+   1422,
+   787
+  ],
+  "figureMean": 49.6,
+  "bandMean": 50.2,
+  "figureOverBand": -0.7,
+  "bandP10_50_90": [
+   17.5,
+   48.8,
+   86.8
+  ],
+  "overTheHeadMean": 29.8,
+  "figureOverWhatIsOverItsHead": 19.7
+ }
+}

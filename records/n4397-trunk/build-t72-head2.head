@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 661c86bc81f4a4d36a8cfa45fc00c154de78d96c on agent/scenes-far-heart-trunk (origin/main: 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd)
+COMMAND: timeout 1500 npm run build
+processes of earlier starts alive (pgrep count): 0
+free before: 767 MB; dist before: 345 MB
+git status --short before: ?? node_modules;
+START: 3:17:14 AM MT, Dec 12, 2026

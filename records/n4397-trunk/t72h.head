@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: a237fe509ab11e7d5ab3ad5d6c35b1e0ac2a4032 on agent/scenes-far-bake; git status --short: 
+COMMAND: /home/user/tools-far/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/heart/stone.py -- --out /dev/shm/far-n4284/t72h (in out/work/wt-bake)
+shapes sha256: de4c4bef49bd3cefaf61f2d684bd09ae4876c525d2a9095cfd04ce2d04fe1654
+processes of earlier starts alive (pgrep count): 0
+free before: 2823 MB where it writes; work disk 770 MB
+START: 3:02:43 AM MT, Dec 12, 2026

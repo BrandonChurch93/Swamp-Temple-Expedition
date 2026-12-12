@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 661c86bc81f4a4d36a8cfa45fc00c154de78d96c on agent/scenes-far-heart-trunk (origin/main: 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4291 N3848_OUT=/home/user/workspace/ste/out/work/n4291 npx vitest run tests/core/whole-take-draws.test.ts src/scenes/escape/escape.test.ts tests/creatures/spider.test.ts src/scenes/logrun/walk.test.ts tests/hands/route-hands.test.ts src/scenes/heart/held.test.ts src/scenes/heart/roots.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4291/slow-hollow.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 767 MB
+git status --short before: ?? node_modules;
+START: 3:11:33 AM MT, Dec 12, 2026

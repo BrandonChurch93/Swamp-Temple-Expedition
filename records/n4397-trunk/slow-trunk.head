@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: a4576cd0e0a01ea1158f104b261d87427918e34b on agent/scenes-far-heart-trunk (origin/main: 927cb45db57b86b549375a270a13b819ef56d738)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4291 N3848_OUT=/home/user/workspace/ste/out/work/n4291 npx vitest run tests/core/whole-take-draws.test.ts src/scenes/escape/escape.test.ts tests/creatures/spider.test.ts src/scenes/logrun/walk.test.ts tests/hands/route-hands.test.ts src/scenes/heart/held.test.ts src/scenes/heart/roots.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4291/slow-trunk.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 793 MB
+git status --short before: ?? node_modules;
+START: 2:10:55 AM MT, Dec 12, 2026

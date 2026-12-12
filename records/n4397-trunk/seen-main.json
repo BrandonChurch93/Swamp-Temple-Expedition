@@ -1,0 +1,20 @@
+{
+ "what": "the trunk's region in the camera of S12: the made file seen first, an even net of rays",
+ "stone": "/home/user/workspace/ste/out/work/wt-far2/public/models/heart/stone",
+ "rays": 2160,
+ "net": [
+  36,
+  60
+ ],
+ "boxPx": {
+  "left": 1212,
+  "top": 62,
+  "right": 1521,
+  "bottom": 580
+ },
+ "seenFirstShare": {
+  "giant-tree-of-the-heart-trunk.glb": 0.8773,
+  "roots-of-the-tree-down-its-trunk-and-over-the-altar.glb": 0.1227,
+  "nothing of the heart's stone folder": 0.0
+ }
+}

@@ -1,0 +1,3 @@
+A slip of mine, told plainly: the low mail of the trunk's fault AS SENT carries "1:44 AM MT" in its first line; the clock read 1:37 AM MT
+when it was sent (the file mail/N4397-trunk-fault.md carries the clock's time). The time in the sent text was typed by me, not read
+from the clock. Nothing else in the mail differs from the file. To be told in the next mail to the deputy.

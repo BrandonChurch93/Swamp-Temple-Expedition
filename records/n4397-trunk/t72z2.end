@@ -1,0 +1,7 @@
+RC: 0
+END: 1:57:56 AM MT, Dec 12, 2026
+free after: 2938 MB where it wrote; work disk 800 MB
+written: 88 files, 37 MB
+2810236 7ca0c6304249a4d89ee471e9a4e8678521632604642025cff9e3664b0225e81c giant-tree-of-the-heart-trunk.glb
+255728 0b957f30b27eeebfda77d789079e3a1ba0ff5fdc761866fbcbb2de230883a69b rough/giant-tree-of-the-heart-trunk.glb
+git status --short of the bake tree after:  M pipeline/blender/heart/stone-shapes.json; M pipeline/blender/roots/build.py;

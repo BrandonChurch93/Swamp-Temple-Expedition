@@ -1,0 +1,32 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/heart/stone.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 2581[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.heart.build.stone.models`), and a table read from another place is caught[32m 3[2mms[22m[39m
+     [33m[2m✓[22m[39m names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught [33m 1097[2mms[22m[39m
+     [32m✓[39m lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a block stand proud; a file moved or under another thing's id is caught[32m 184[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box [33m 535[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught [33m 708[2mms[22m[39m
+     [32m✓[39m names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set's; a set that lacks a thing is caught[32m 4[2mms[22m[39m
+[31m     [31m×[31m has a relief that is no more like itself a hand's width lower than a bark of short plates is; a skin whose ridges run on unbroken is caught[39m[32m 47[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/heart/stone.test.ts[2m > [22mthe trunk's bark is broken into short plates, as its made file has it[2m > [22mhas a relief that is no more like itself a hand's width lower than a bark of short plates is; a skin whose ridges run on unbroken is caught
+[31m[1mAssertionError[22m: expected 0.6222986402509088 to be less than or equal to 0.4[39m
+[36m [2m❯[22m src/scenes/heart/stone.test.ts:[2m352:22[22m[39m
+    [90m350|[39m     [35mconst[39m got [33m=[39m [34mlikeness[39m(rings)[33m;[39m
+    [90m351|[39m     [34mexpect[39m(got[33m.[39mplaces)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33mPLACES[39m)[33m;[39m
+    [90m352|[39m     [34mexpect[39m(got[33m.[39mlike)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mLIKE_01[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m353|[39m     [35mconst[39m middle [33m=[39m rings[[33mMath[39m[33m.[39m[34mfloor[39m(rings[33m.[39mlength [33m/[39m [34m2[39m)][33m;[39m
+    [90m354|[39m     const unbroken = likeness(rings.map((ring) => ({ y: ring.y, angle:…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 09:00:09
+[2m   Duration [22m 4.88s[2m (transform 801ms, setup 0ms, import 2.12s, tests 2.58s, environment 0ms)[22m
+

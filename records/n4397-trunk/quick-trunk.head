@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: a4576cd0e0a01ea1158f104b261d87427918e34b on agent/scenes-far-heart-trunk (origin/main: 927cb45db57b86b549375a270a13b819ef56d738)
+COMMAND: npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | awk 'NF {print $1}') < /dev/null > /home/user/workspace/ste/out/work/n4291/quick-trunk.raw.log 2>&1   (323 files of the list; sha256 of the list 75c1f79264672d26)
+processes of earlier starts alive (pgrep count): 0
+free before: 794 MB
+git status --short before: ?? node_modules;
+START: 2:04:40 AM MT, Dec 12, 2026

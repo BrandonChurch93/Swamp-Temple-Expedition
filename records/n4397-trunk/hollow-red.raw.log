@@ -1,0 +1,33 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/heart/stone.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 2651[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.heart.build.stone.models`), and a table read from another place is caught[32m 3[2mms[22m[39m
+     [33m[2m✓[22m[39m names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught [33m 1046[2mms[22m[39m
+     [32m✓[39m lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a block stand proud; a file moved or under another thing's id is caught[32m 191[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box [33m 575[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught [33m 711[2mms[22m[39m
+     [32m✓[39m names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set's; a set that lacks a thing is caught[32m 4[2mms[22m[39m
+     [32m✓[39m has a relief that is no more like itself a hand's width lower than a bark of short plates is; a skin whose ridges run on unbroken is caught[32m 73[2mms[22m[39m
+[31m     [31m×[31m lies nearer the trunk's middle line behind the figure than beside it, and behind the figure's back; a skin that runs on round the trunk is caught[39m[32m 45[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/heart/stone.test.ts[2m > [22mthe trunk's skin stands back in a hollow behind the figure, as its made file has it[2m > [22mlies nearer the trunk's middle line behind the figure than beside it, and behind the figure's back; a skin that runs on round the trunk is caught
+[31m[1mAssertionError[22m: expected -0.030784407871407016 to be greater than or equal to 0.15[39m
+[36m [2m❯[22m src/scenes/heart/stone.test.ts:[2m410:49[22m[39m
+    [90m408|[39m     [34mexpect[39m(got[33m.[39mbehind[33m.[39mlength)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33mPOINTS[39m)[33m;[39m
+    [90m409|[39m     [34mexpect[39m(got[33m.[39mbeside[33m.[39mlength)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33mPOINTS[39m)[33m;[39m
+    [90m410|[39m     expect(mean(got.beside) - mean(got.behind)).toBeGreaterThanOrEqual…
+    [90m   |[39m                                                 [31m^[39m
+    [90m411|[39m     [34mexpect[39m(got[33m.[39mback)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33mBACK_M[39m)[33m;[39m
+    [90m412|[39m     [35mconst[39m runsOn [33m=[39m [34mhollow[39m(points[33m.[39m[34mmap[39m((p) [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 10:01:27
+[2m   Duration [22m 4.73s[2m (transform 794ms, setup 0ms, import 1.90s, tests 2.65s, environment 0ms)[22m
+

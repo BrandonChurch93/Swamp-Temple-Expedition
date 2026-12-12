@@ -1,0 +1,63 @@
+{
+ "region": {
+  "boxPx": {
+   "left": 1212,
+   "top": 62,
+   "right": 1521,
+   "bottom": 580
+  },
+  "heightsM": [
+   0.7,
+   2.2
+  ],
+  "halfWidthM": 0.45
+ },
+ "still": {
+  "file": "out/work/wt-far2/out/work/trunk/heart.test.t72b.png",
+  "meanLight": 0.0935,
+  "meanColourBytes": [
+   92.4,
+   81.7,
+   53.6
+  ],
+  "reliefFine": 0.2392,
+  "reliefBroad": 0.2526,
+  "p10OverP50": 0.379,
+  "p90OverP50": 1.68,
+  "likenessLower": {
+   "10 px": 0.824,
+   "20 px": 0.586,
+   "40 px": 0.345,
+   "80 px": 0.174,
+   "160 px": 0.099
+  },
+  "sizePx": [
+   2720,
+   1530
+  ]
+ },
+ "picture": {
+  "file": "out/work/wt-far2/references/approved/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png",
+  "meanLight": 0.1289,
+  "meanColourBytes": [
+   99.8,
+   88.7,
+   59.9
+  ],
+  "reliefFine": 0.3288,
+  "reliefBroad": 0.2542,
+  "p10OverP50": 0.349,
+  "p90OverP50": 3.084,
+  "likenessLower": {
+   "10 px": 0.751,
+   "20 px": 0.501,
+   "40 px": 0.211,
+   "80 px": 0.036,
+   "160 px": 0.034
+  },
+  "sizePx": [
+   2720,
+   1530
+  ]
+ }
+}

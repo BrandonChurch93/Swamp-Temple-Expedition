@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 7913246f1db215b079e4a1b4225a0048c141bd84 on agent/scenes-far-heart-trunk (origin/main: 7913246f1db215b079e4a1b4225a0048c141bd84)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4291 N3848_OUT=/home/user/workspace/ste/out/work/n4291 npx vitest run src/scenes/heart/stone.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4291/trunk-green.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 800 MB
+git status --short before:  M public/models/heart/stone/giant-tree-of-the-heart-root-flare.glb; M public/models/heart/stone/giant-tree-of-the-heart-trunk.glb; M public/models/heart/stone/models.json; M src/scenes/heart/stone.test.ts;?? node_modules;
+START: 2:00:19 AM MT, Dec 12, 2026
