@@ -13,6 +13,18 @@
    {"view": "landing.test", "nearerThanM": 50.0}
   ]
  },
+ "raggedGap": {
+  "note": "ragged_gap.py beside this file (take 172, written Dec 11, 2026, 11:13 PM MT; the deputy's note n4263, point 4c: the straight-edged sun patch on the water in `crossing.test`). MEASURED on the laid canopy file: the gap of the shaft `crossing-right` is two whole cells of the far wall's sheet (1 m wide, about 1.3 m high) that meet at one corner. shaft: the shaft of canopy-gaps.json whose gap is made ragged; cut: each cell of the sheet near it is laid again in cut by cut pieces; workM: the cells whose middle stands nearer the shaft's axis than this are laid again; ragged: how far the outline's reach swings round its middle, as a part of it; everyM: the lengths of the outline's two swings (m); mix: their weights; coreM: round the axis this far the sheet is always open; flecks: small openings beyond the outline: reachM how far beyond, everyM their length, from: the least of the fleck number (-1 to 1) that opens a piece at the outline itself (at reachM none opens); areaOf: the open area as a part of the open area the bake left (the outline's size is solved for it). The seed is the config's.",
+  "shaft": "crossing-right",
+  "cut": 8,
+  "workM": 2.6,
+  "ragged": 0.55,
+  "everyM": [0.6, 0.22],
+  "mix": [0.55, 0.45],
+  "coreM": 0.35,
+  "flecks": {"reachM": 0.8, "everyM": 0.2, "from": 0.2},
+  "areaOf": 1.0
+ },
  "peelBranch": {
   "note": "peel_branch.py beside this file (take 133, written Dec 7, 2026, 9:10 AM MT beside a four, NOT RUN when written; the builder's ask G and the deputy's note n3062 of 8:58 AM MT: 'Ask G: as you recommend'): beside S02 the length that lies over the planks at the deck's end is pale, dry and peeled; ours is mossed and wet. LOOK shows it mossy: a half step. Where the bark's skin looks up (the normal's y over upFrom; fading to none at downTo) its moss mask is taken times mossTimes, its wet mask times wetTimes, and its third mask (how open the place is) raised to openLeast at the least. No point moves. Working numbers, set by eye beside S02 and LOOK.",
   "file": "fallen-branch-across-the-planks.glb",
