@@ -1,0 +1,66 @@
+WHO scenes_near_builder
+HEAD f266cbd41722d5e3951dde3549eb6710b928593c (branch agent/scenes-near-strand), clean
+COMMAND python3 out/work/near/mends/strand-view/view_measure.py <area> <prefix> [box], six times
+
+== 2 crossing-trunk
+view: layout.areas[2] camera of 03 The crossing, picture 2720 x 1530, p [-0.006, 1.171, 37.0], look_at [-0.002, 0.765, 32.017], vfov 28.86; 2973.0 px per unit of tan; whole picture
+file | sheet | size | moss triangles | in the picture | pixels they cover | texels per pixel ACROSS (level): quarter, middle, three quarters | DOWN: middle | sqrt(area): middle | nodes with a pose
+crossing-trunk-behind-the-platform-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 12200 | 12184 | 4399269 | 6.33, 9.72, 16.64 | 3.55 | 5.89 | 0
+crossing-trunk-crossing-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 5280 | 64 | 38993 | 9.97, 12.38, 22.76 | 2.49 | 5.35 | 0
+crossing-trunk-crossing-left-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2520 | 18 | 17822 | 5.67, 5.89, 9.88 | 2.22 | 3.28 | 0
+crossing-trunk-crossing-right-1.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 6584 | 1914 | 1159561 | 4.34, 6.98, 12.68 | 3.03 | 4.61 | 0
+crossing-trunk-crossing-right-2.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 3992 | 44 | 58066 | 6.30, 8.66, 14.67 | 1.72 | 3.14 | 0
+crossing-trunk-crossing-right-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2304 | 0 | 0 | none in the picture | - | - | 0
+
+== 2 crossing-trunk 1820 10 2180 290
+view: layout.areas[2] camera of 03 The crossing, picture 2720 x 1530, p [-0.006, 1.171, 37.0], look_at [-0.002, 0.765, 32.017], vfov 28.86; 2973.0 px per unit of tan; box [1820.0, 10.0, 2180.0, 290.0]
+file | sheet | size | moss triangles | in the picture | pixels they cover | texels per pixel ACROSS (level): quarter, middle, three quarters | DOWN: middle | sqrt(area): middle | nodes with a pose
+crossing-trunk-behind-the-platform-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 12200 | 0 | 0 | none in the picture | - | - | 0
+crossing-trunk-crossing-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 5280 | 0 | 0 | none in the picture | - | - | 0
+crossing-trunk-crossing-left-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2520 | 0 | 0 | none in the picture | - | - | 0
+crossing-trunk-crossing-right-1.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 6584 | 249 | 59122 | 4.37, 10.90, 22.57 | 7.48 | 7.06 | 0
+crossing-trunk-crossing-right-2.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 3992 | 0 | 0 | none in the picture | - | - | 0
+crossing-trunk-crossing-right-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2304 | 0 | 0 | none in the picture | - | - | 0
+
+== 2 crossing-trunk 2200 60 2700 430
+view: layout.areas[2] camera of 03 The crossing, picture 2720 x 1530, p [-0.006, 1.171, 37.0], look_at [-0.002, 0.765, 32.017], vfov 28.86; 2973.0 px per unit of tan; box [2200.0, 60.0, 2700.0, 430.0]
+file | sheet | size | moss triangles | in the picture | pixels they cover | texels per pixel ACROSS (level): quarter, middle, three quarters | DOWN: middle | sqrt(area): middle | nodes with a pose
+crossing-trunk-behind-the-platform-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 12200 | 0 | 0 | none in the picture | - | - | 0
+crossing-trunk-crossing-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 5280 | 0 | 0 | none in the picture | - | - | 0
+crossing-trunk-crossing-left-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2520 | 0 | 0 | none in the picture | - | - | 0
+crossing-trunk-crossing-right-1.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 6584 | 865 | 601795 | 5.26, 8.47, 13.72 | 2.51 | 4.47 | 0
+crossing-trunk-crossing-right-2.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 3992 | 32 | 37502 | 7.79, 10.90, 20.25 | 1.40 | 3.38 | 0
+crossing-trunk-crossing-right-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2304 | 0 | 0 | none in the picture | - | - | 0
+
+== 0 landing
+view: layout.areas[0] camera of 01 The landing, picture 2720 x 1530, p [2.575, 0.488, 67.611], look_at [2.951, -0.291, 62.686], vfov 39.72; 2117.9 px per unit of tan; whole picture
+file | sheet | size | moss triangles | in the picture | pixels they cover | texels per pixel ACROSS (level): quarter, middle, three quarters | DOWN: middle | sqrt(area): middle | nodes with a pose
+landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2424 | 805 | 478350 | 3.32, 5.10, 8.46 | 5.72 | 5.21 | 0
+landing-trunk-far-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 4152 | 332 | 222604 | 4.66, 6.64, 10.49 | 4.15 | 5.16 | 0
+landing-trunk-far-right.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 8432 | 7053 | 1509932 | 7.92, 11.97, 19.35 | 5.94 | 8.60 | 0
+landing-trunk-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 7960 | 5912 | 1992276 | 5.49, 8.59, 14.23 | 4.73 | 6.25 | 0
+landing-trunk-left-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 4056 | 148 | 124812 | 4.16, 6.70, 11.07 | 3.56 | 4.22 | 0
+landing-trunk-right-near.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 4008 | 0 | 0 | none in the picture | - | - | 0
+landing-trunk-right-of-the-boardwalk.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2984 | 1137 | 477489 | 4.21, 6.25, 10.48 | 5.94 | 6.30 | 0
+
+== 0 landing 1240 20 1540 240
+view: layout.areas[0] camera of 01 The landing, picture 2720 x 1530, p [2.575, 0.488, 67.611], look_at [2.951, -0.291, 62.686], vfov 39.72; 2117.9 px per unit of tan; box [1240.0, 20.0, 1540.0, 240.0]
+file | sheet | size | moss triangles | in the picture | pixels they cover | texels per pixel ACROSS (level): quarter, middle, three quarters | DOWN: middle | sqrt(area): middle | nodes with a pose
+landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2424 | 66 | 48183 | 5.85, 8.56, 11.63 | 3.35 | 4.61 | 0
+landing-trunk-far-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 4152 | 0 | 0 | none in the picture | - | - | 0
+landing-trunk-far-right.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 8432 | 0 | 0 | none in the picture | - | - | 0
+landing-trunk-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 7960 | 0 | 0 | none in the picture | - | - | 0
+landing-trunk-left-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 4056 | 0 | 0 | none in the picture | - | - | 0
+landing-trunk-right-near.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 4008 | 0 | 0 | none in the picture | - | - | 0
+landing-trunk-right-of-the-boardwalk.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2984 | 143 | 73363 | 4.57, 6.82, 13.85 | 3.95 | 5.05 | 0
+
+== 0 crossing-trunk
+view: layout.areas[0] camera of 01 The landing, picture 2720 x 1530, p [2.575, 0.488, 67.611], look_at [2.951, -0.291, 62.686], vfov 39.72; 2117.9 px per unit of tan; whole picture
+file | sheet | size | moss triangles | in the picture | pixels they cover | texels per pixel ACROSS (level): quarter, middle, three quarters | DOWN: middle | sqrt(area): middle | nodes with a pose
+crossing-trunk-behind-the-platform-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 12200 | 12200 | 344315 | 23.23, 35.48, 61.08 | 12.68 | 21.17 | 0
+crossing-trunk-crossing-left.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 5280 | 5280 | 235983 | 13.63, 21.50, 38.82 | 16.46 | 18.41 | 0
+crossing-trunk-crossing-left-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2520 | 2520 | 131550 | 13.20, 22.00, 45.40 | 13.12 | 17.18 | 0
+crossing-trunk-crossing-right-1.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 6584 | 6584 | 200368 | 16.61, 29.01, 59.93 | 14.37 | 20.77 | 0
+crossing-trunk-crossing-right-2.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 3992 | 3992 | 166118 | 13.90, 25.63, 51.83 | 13.13 | 18.74 | 0
+crossing-trunk-crossing-right-far.glb | hanging-moss-thread.colour.png | 1254 x 1254 | 2304 | 2304 | 86929 | 35.27, 52.97, 84.82 | 7.45 | 19.17 | 0
+RC 0

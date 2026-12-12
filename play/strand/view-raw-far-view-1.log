@@ -1,0 +1,14 @@
+WHO scenes_near_builder
+HEAD f266cbd41722d5e3951dde3549eb6710b928593c (branch agent/scenes-near-strand), clean; take 180's sheet from 3e3c443cf under out/work
+COMMAND python3 out/work/near/mends/strand-view/far_view.py
+the look's cut: alpha 128 of 255
+1 across by 1 down (the sheet itself) | folder's sheet (main): share 0.264, runs 7/26 px (18745) | take 180: share 0.157, runs 4/7 px (48665) | take 181: share 0.193, runs 6/12 px (32070)
+4 across by 4 down (the view I had PICKED) | folder's sheet (main): share 0.269, runs 4/11 px (2885) | take 180: share 0.129, runs 1/3 px (6348) | take 181: share 0.174, runs 2/4 px (5075)
+7 across by 3 down (crossing-right-1, whole picture: 6.98 x 3.03) | folder's sheet (main): share 0.266, runs 4/8 px (2910) | take 180: share 0.138, runs 1/3 px (5105) | take 181: share 0.178, runs 2/4 px (4711)
+8 across by 3 down (crossing-right-1, my stills' box: 8.47 x 2.51) | folder's sheet (main): share 0.269, runs 3/8 px (2778) | take 180: share 0.126, runs 1/2 px (4430) | take 181: share 0.171, runs 2/3 px (4364)
+11 across by 1 down (crossing-right-2, my stills' box: 10.90 x 1.40) | folder's sheet (main): share 0.266, runs 3/8 px (6961) | take 180: share 0.135, runs 1/2 px (10254) | take 181: share 0.178, runs 2/3 px (9816)
+11 across by 7 down (crossing-right-1, S03's moss box: 10.90 x 7.48) | folder's sheet (main): share 0.268, runs 3/8 px (971) | take 180: share 0.133, runs 1/2 px (1444) | take 181: share 0.177, runs 2/3 px (1399)
+10 across by 4 down (crossing-behind-the-platform-left: 9.72 x 3.55) | folder's sheet (main): share 0.269, runs 3/7 px (1849) | take 180: share 0.128, runs 1/2 px (2710) | take 181: share 0.175, runs 2/3 px (2733)
+7 across by 4 down (landing-right-of-the-boardwalk, the landing box: 6.82 x 3.95) | folder's sheet (main): share 0.267, runs 4/8 px (2173) | take 180: share 0.137, runs 1/3 px (3812) | take 181: share 0.177, runs 2/3 px (3539)
+9 across by 3 down (landing-giant-trunk, the landing box: 8.56 x 3.35) | folder's sheet (main): share 0.265, runs 3/8 px (2570) | take 180: share 0.137, runs 1/2 px (3975) | take 181: share 0.175, runs 2/3 px (3955)
+RC 0
