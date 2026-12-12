@@ -1,0 +1,14 @@
+# t476-grain.py <grain perMetre> <pit perMetre> [<grain from> <grain to> <pit from> <pit to>]: the lid's grain finer and its pits small (the deputy's n4476, point 3:
+# close, lumps a twelfth of the lid's width where T-B's is fine as sand). The two layers of the swatch rust in tools.json alone; whole round trip.
+import json, subprocess, sys
+p = '/dev/shm/hands-bake-wt/pipeline/blender/hands/tools.json'; t = json.load(open(p)); wear = t['swatches']['rust']['wear']
+when = subprocess.run('TZ=America/Boise date "+%b %-d, %Y, %-I:%M %p MT"', shell=True, text=True, capture_output=True).stdout.strip()
+a = [float(x) for x in sys.argv[1:]]
+g = [w for w in wear if w['note'].startswith("the lid's grain, lighter")]; q = [w for w in wear if w['note'].startswith("the lid's pits, darker")]; assert len(g) == 1 and len(q) == 1
+for w, pm, ft in ((g[0], a[0], a[2:4]), (q[0], a[1], a[4:6])):
+    was = w.get('was476') or {k: w[k] for k in ('perMetre', 'from', 'to')}
+    w['perMetre'] = pm; w['was476'] = was
+    if ft: w['from'], w['to'] = ft
+    w['note476'] = when + ", beside T-B (the deputy's n4476, point 3: close, the grain is coarse, lumps a twelfth of the lid's width where T-B's is fine as sand): finer (before: was476)"
+open(p, 'w').write(json.dumps(t, indent=1, ensure_ascii=False) + '\n')
+print([{k: v for k, v in w.items() if not k.startswith('note')} for w in wear])

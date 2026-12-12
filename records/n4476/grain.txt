@@ -1,0 +1,9 @@
+dots of the still changed by more than 6, before (flakes 03cc0b92a, trial-f476) to after (trial-g188): 1295 box 306 290 420 314
+how far the lid's light agrees with itself along a row, 1 to 11 dots apart (1 = the same, 0 = no tie); the lid's box 330,296,395,309, 65 dots wide; T-B's 1260,100,1460,135, 200 dots wide:
+before [0.83, 0.53, 0.25, 0.05, -0.08, -0.14, -0.16, -0.16, -0.14, -0.11, -0.06]
+after  [0.55, 0.17, 0.1, 0.07, 0.06, 0.08, 0.1, 0.09, 0.04, -0.01, 0.04]
+T-B    [0.69, 0.48, 0.47, 0.46, 0.45, 0.44, 0.4, 0.38, 0.34, 0.31, 0.3]
+before lid [49, 48, 46] step 7.8 light 10/50/90 [25, 48, 68]
+before hood [71, 68, 68] step 4.8 light 10/50/90 [39, 70, 95]
+after lid [50, 49, 46] step 6.1 light 10/50/90 [37, 48, 60]
+after hood [71, 68, 68] step 4.8 light 10/50/90 [39, 70, 95]
