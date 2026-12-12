@@ -1,0 +1,24 @@
+head 2f62d0b374dfc52ef0f1772267e70fc49360b036
+tree 719fb5a91f3d231f3dfd6d544cd1e9a5d0e812a9
+build: npm run build -- --mode working, rc 0
+proof switch (the address word catchup): set by the runner: no; named in the file's own text 0 time(s). No switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/hands/page.test.mjs, by: npm test -- tests/hands/page.test.mjs
+start 5:37:55 PM MT, free disk MB 1304
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/page.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/hands/page.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 154688[2mms[22m[39m
+     [33m[2m✓[22m[39m take the machete and the lantern at the dock and put them where they ride, in the state the page gives [33m 62804[2mms[22m[39m
+     [33m[2m✓[22m[39m are taken and put away by the mouse and the keys of a desktop alone: W walks to the dock, the mouse turns to the post, E and Q aim a hand, the wheel reaches, a press closes and opens [33m 4966[2mms[22m[39m
+     [33m[2m✓[22m[39m are taken and put away in the headset emulator: the stick walks to the dock, each controller is held at its tool, a squeeze takes it, and let go where it rides it is put away [33m 76590[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 00:37:56
+[2m   Duration [22m 156.84s[2m (transform 471ms, setup 0ms, import 1.85s, tests 154.69s, environment 0ms)[22m
+
