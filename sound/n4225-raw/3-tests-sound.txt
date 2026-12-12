@@ -1,0 +1,100 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-words)
+HEAD: f1a2bcb1fb6f8242bf3f2bb64f7a77d92569e099
+TREE: da3da279c5f6d4066f16d9893e315ce6dd38efee
+FREE MB AT START: 855
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 7:04:25 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/sound/allow-list.test.mjs tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/place.test.mjs tests/sound/promises.test.mjs tests/sound/ruled.test.mjs tests/sound/texts.test.mjs tests/sound/tracked.test.mjs tests/sound/weigh.test.mjs tests/sound/words.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/sound/allow-list.test.mjs tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/place.test.mjs tests/sound/promises.test.mjs tests/sound/ruled.test.mjs tests/sound/texts.test.mjs tests/sound/tracked.test.mjs tests/sound/weigh.test.mjs tests/sound/words.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/sound/pack.test.mjs (49 tests) 6907ms
+     ✓ keeps one pack and an index in which each sound is its source folded, sample for sample  818ms
+     ✓ writes the form the reader takes: these keys, in this order, and no other  445ms
+     ✓ gives the same index text and the same packs, byte for byte, from the same input twice  1362ms
+     ✓ a loop between two shots still passes the checks of a loop on its slice of the decoded pack  607ms
+     ✓ splits over several packs where one would be over the limit: none over it and none of one sound  697ms
+     ✓ leaves a take of a FAILED line and the clips of a test out of the pack  422ms
+     ✓ a loop that does not join, and a sound the fold empties, are found on the decoded pack  889ms
+     ✓ passes a good index and one a run wrote  474ms
+     ✓ with the hold lifted, on tones: dry by default, written with --write, stopped where the code is not on main  513ms
+ ✓  others  tests/sound/place.test.mjs (51 tests) 7745ms
+     ✓ a private tree whose head is not the head the list names  319ms
+     ✓ packs the placed takes and no other: the index traces each to its row and its sum, calls each a placeholder, and lists what stays silent  585ms
+     ✓ an index of placeholders that says approved or final of itself or of a sound is no index  525ms
+     ✓ two worlds laid out alike are two repos apart with one head and the same files, and a change in one is in no other  446ms
+     ✓ a world of another list of sounds is another tree, with its own head and its own list  402ms
+ ✓  others  tests/sound/no-network.test.mjs (7 tests) 8336ms
+     ✓ by running: both commands, dry and with --write, ask nothing of the network and start only git, ffmpeg and ffprobe on files  4720ms
+     ✓ where no network is (unshare -rn), both commands give the same result, byte for byte  2848ms
+ ✓  others  tests/sound/code.test.mjs (7 tests) 6393ms
+     ✓ a clean clone of the branch is the code on it  829ms
+     ✓ a changed file of the sound code, not committed, is not the code on the branch  744ms
+     ✓ a commit that the branch does not hold is not the code on the branch  1008ms
+     ✓ a new file that git does not know yet is counted  747ms
+     ✓ a newer commit on the branch is seen: the question fetches first  1320ms
+     ✓ a change outside the sound code does not count  944ms
+     ✓ where the branch cannot be read, the answer is no  796ms
+ ✓  others  tests/sound/onmain.test.mjs (12 tests) 6517ms
+     ✓ a clean clone of the branch is the code and the list on it, and nothing was fetched to say so  990ms
+     ✓ a changed file of the sound code, not committed, is not the code on the branch; the list is still the list  387ms
+     ✓ a changed allow list, not committed, is not the list on the branch; the code is still the code  463ms
+     ✓ a change that is staged and not committed counts as well, for the code and for the list  338ms
+     ✓ a commit that the branch does not hold is not on the branch, for the code and for the list  538ms
+     ✓ a new file that git does not know yet is counted, and a list that git does not know is no list of the branch  653ms
+     ✓ a newer commit on the remote is NOT seen: nothing is fetched, and the question of a paid call, which fetches, sees it  1269ms
+     ✓ a change outside the sound code and the list does not count  534ms
+     ✓ where the branch cannot be read, the answer is no, and where the folder is no repo  368ms
+     ✓ each test has a remote, a first repo and a clone of its own: what one pushes, no other holds (note n4208)  759ms
+ ✓  others  tests/sound/buy.test.mjs (57 tests) 7812ms
+     ✓ the command stops with a plain line when it has none, before anything is bought or read  578ms
+     ✓ a run buys each cue of the list once, in its order, each cue committed and pushed before the next call, and the ledger ends at the planned credits  1218ms
+     ✓ the buy stops before a call that would carry the running total past the limit: no call, no row for it  389ms
+     ✓ a kept take is not bought twice: not in a second run, not after a run that was cut short  1880ms
+     ✓ gets a ledger row of its own with 0 charged and uses up no retry  372ms
+     ✓ goes on where the charge is less than one credit from the counted price  514ms
+     ✓ gives one line where the clip on the model in use fails a check that the other model's clip passes, and goes on  483ms
+ ✓  others  tests/sound/fix.test.mjs (27 tests) 3587ms
+     ✓ a check compares the number as it is, not as it is written: a take a hair past a limit fails though both round to the same  301ms
+     ✓ mends a loop whose end does not meet its start, and the mended file passes the loop checks  365ms
+     ✓ joins two takes into one bed that is checked as one loop against both lengths  313ms
+     ✓ a trim refuses while its key holds no number, whatever the cut and the row, and is made when it does  411ms
+     ✓ a join refuses while its key holds no number, with a crossfade named by the caller as without, and is made when it does  897ms
+ ✓  others  tests/sound/promises.test.mjs (5 tests) 6591ms
+     ✓ originals untouched: the weighing, the place line with --write and the pack line with --write leave every take as bought where it lay, with the bytes it had  2751ms
+     ✓ edits on copies only: the fold and the encoding are in the pack alone; each copy in ship is still the take as bought, and the mended copy is as it was  913ms
+     ✓ a take that came into the private tree after the list was made, as a fetch and a merge bring one, is not placed, not weighed and not packed: the tree is not at the head the list names  384ms
+     ✓ and with the head let by, the list still holds each take: other bytes for a take it names stop the run, and a take it does not name, in the ledger or not, goes nowhere  2532ms
+ ✓  others  tests/sound/ruled.test.mjs (15 tests) 2919ms
+     ✓ with the count that was ruled, the place line places and the pack line packs  966ms
+     ✓ a ruling of another list does not hold for this one: the tree of the test is placed by its own list  471ms
+ ✓  others  tests/sound/format.test.mjs (7 tests) 4267ms
+     ✓ holds the sounds of the model test end to end, the loop between two shots, the same every time  4177ms
+ ✓  others  tests/sound/weigh.test.mjs (6 tests) 2632ms
+     ✓ before the placing: says the bytes and the sum of the pack the two lines would make, and writes nothing anywhere  1290ms
+     ✓ after the placing: weighs what stands in ship by its stamp, the same bytes and sum, and again writes nothing  991ms
+ ✓  others  tests/sound/tracked.test.mjs (3 tests) 694ms
+     ✓ the two folders a pack or a piece lies in are ignored by this repo, so a plain `git add` takes none of them  540ms
+ ✓  others  tests/sound/texts.test.mjs (19 tests) 75ms
+ ✓  others  tests/sound/files.test.mjs (20 tests) 372ms
+ ✓  others  tests/sound/allow-list.test.mjs (5 tests) 27ms
+ ✓  others  tests/sound/words.test.mjs (45 tests) 2929ms
+     ✓ an unknown flag: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line  539ms
+     ✓ an unknown plain word: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line  603ms
+ ✓  others  tests/sound/cause.test.mjs (11 tests) 13ms
+ ✓  others  tests/sound/ledger.test.mjs (3 tests) 9ms
+
+ Test Files  18 passed (18)
+      Tests  349 passed (349)
+   Start at  02:04:26
+   Duration  26.08s (transform 605ms, setup 0ms, import 6.54s, tests 67.83s, environment 2ms)
+
+---- end of output
+WALL SECONDS: 27
+RC: 0

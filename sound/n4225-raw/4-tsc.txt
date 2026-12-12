@@ -1,0 +1,12 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-words)
+HEAD: f1a2bcb1fb6f8242bf3f2bb64f7a77d92569e099
+TREE: da3da279c5f6d4066f16d9893e315ce6dd38efee
+FREE MB AT START: 853
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 7:04:52 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npx tsc --noEmit -p .
+---- output
+---- end of output
+WALL SECONDS: 3
+RC: 0

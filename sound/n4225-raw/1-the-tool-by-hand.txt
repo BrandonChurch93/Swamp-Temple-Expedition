@@ -1,0 +1,45 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-words)
+HEAD: f1a2bcb1fb6f8242bf3f2bb64f7a77d92569e099
+TREE: da3da279c5f6d4066f16d9893e315ce6dd38efee
+FREE MB AT START: 853
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 7:04:18 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn sh -c for w in "--help" "help" "--plcae" "--place --wirte" "--dry-run alll" "--place now"; do echo "== node pipeline/sound/sound.mjs $w"; node pipeline/sound/sound.mjs $w; echo "== exit code $?"; done; for w in "--place" "--pack --placeholders" "--dry-run price"; do echo "== node pipeline/sound/sound.mjs $w (a line it knows; its first line and its exit code)"; node pipeline/sound/sound.mjs $w > /dev/shm/s1-scratch/by-hand.txt; rc=$?; grep -m1 . /dev/shm/s1-scratch/by-hand.txt; echo "== exit code $rc, lines $(wc -l < /dev/shm/s1-scratch/by-hand.txt)"; done
+---- output
+== node pipeline/sound/sound.mjs --help
+no call was made; nothing was charged; no plan was made and nothing was read for one
+STOPPED: npm run sound does not know "--help". It did nothing. The words it knows: --dry-run [price|model|bracket|list|all], --prompts, --format, --account, --check <file>, --type shot|loop, --seconds <n>, --clip, --buy price|model|bracket|list, --fix <take>, --do up|down|trim|join[,...], --from <s>, --to <s>, --crossfade <s>, --with <take>, --try, --cause <take>, --words "<one line>", --pack, --write, --place, --placeholders, --weigh. With no word at all it is the dry run of all.
+== exit code 2
+== node pipeline/sound/sound.mjs help
+no call was made; nothing was charged; no plan was made and nothing was read for one
+STOPPED: npm run sound does not know "help". It did nothing. The words it knows: --dry-run [price|model|bracket|list|all], --prompts, --format, --account, --check <file>, --type shot|loop, --seconds <n>, --clip, --buy price|model|bracket|list, --fix <take>, --do up|down|trim|join[,...], --from <s>, --to <s>, --crossfade <s>, --with <take>, --try, --cause <take>, --words "<one line>", --pack, --write, --place, --placeholders, --weigh. With no word at all it is the dry run of all.
+== exit code 2
+== node pipeline/sound/sound.mjs --plcae
+no call was made; nothing was charged; no plan was made and nothing was read for one
+STOPPED: npm run sound does not know "--plcae". It did nothing. The words it knows: --dry-run [price|model|bracket|list|all], --prompts, --format, --account, --check <file>, --type shot|loop, --seconds <n>, --clip, --buy price|model|bracket|list, --fix <take>, --do up|down|trim|join[,...], --from <s>, --to <s>, --crossfade <s>, --with <take>, --try, --cause <take>, --words "<one line>", --pack, --write, --place, --placeholders, --weigh. With no word at all it is the dry run of all.
+== exit code 2
+== node pipeline/sound/sound.mjs --place --wirte
+no call was made; nothing was charged; no plan was made and nothing was read for one
+STOPPED: npm run sound does not know "--wirte". It did nothing. The words it knows: --dry-run [price|model|bracket|list|all], --prompts, --format, --account, --check <file>, --type shot|loop, --seconds <n>, --clip, --buy price|model|bracket|list, --fix <take>, --do up|down|trim|join[,...], --from <s>, --to <s>, --crossfade <s>, --with <take>, --try, --cause <take>, --words "<one line>", --pack, --write, --place, --placeholders, --weigh. With no word at all it is the dry run of all.
+== exit code 2
+== node pipeline/sound/sound.mjs --dry-run alll
+no call was made; nothing was charged; no plan was made and nothing was read for one
+STOPPED: npm run sound does not know "alll". It did nothing. The words it knows: --dry-run [price|model|bracket|list|all], --prompts, --format, --account, --check <file>, --type shot|loop, --seconds <n>, --clip, --buy price|model|bracket|list, --fix <take>, --do up|down|trim|join[,...], --from <s>, --to <s>, --crossfade <s>, --with <take>, --try, --cause <take>, --words "<one line>", --pack, --write, --place, --placeholders, --weigh. With no word at all it is the dry run of all.
+== exit code 2
+== node pipeline/sound/sound.mjs --place now
+no call was made; nothing was charged; no plan was made and nothing was read for one
+STOPPED: npm run sound does not know "now". It did nothing. The words it knows: --dry-run [price|model|bracket|list|all], --prompts, --format, --account, --check <file>, --type shot|loop, --seconds <n>, --clip, --buy price|model|bracket|list, --fix <take>, --do up|down|trim|join[,...], --from <s>, --to <s>, --crossfade <s>, --with <take>, --try, --cause <take>, --words "<one line>", --pack, --write, --place, --placeholders, --weigh. With no word at all it is the dry run of all.
+== exit code 2
+== node pipeline/sound/sound.mjs --place (a line it knows; its first line and its exit code)
+npm run sound -- --place: no call is made, no credit is spent and no address is opened. It copies: it moves nothing and writes over nothing.
+== exit code 1, lines 4
+== node pipeline/sound/sound.mjs --pack --placeholders (a line it knows; its first line and its exit code)
+npm run sound -- --pack: no call is made and no credit is spent.
+== exit code 1, lines 17
+== node pipeline/sound/sound.mjs --dry-run price (a line it knows; its first line and its exit code)
+DRY RUN of "price": no call is made, nothing is charged, no row is written. Dec 11, 2026, 7:04 PM MT.
+== exit code 0, lines 17
+---- end of output
+WALL SECONDS: 1
+RC: 0

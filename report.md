@@ -1,5 +1,12 @@
 # tools_builder: report
 
+Time: 7:12 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4225.
+BATCH 138, MY PART (n4225): branch agent/tools-sound-words, head f1a2bcb1fb6f8242bf3f2bb64f7a77d92569e099, on
+engine's 966f09e80. The tool stops on a word it does not know (exit 2, two lines, nothing read); two new test
+files, tests/sound/words.test.mjs (45) and tests/sound/promises.test.mjs (5); no standing test line changed.
+Quick set whole with the two: 307 of 313 files green here, the six red not mine (four sparse, two loopback).
+Paper: sound/n4225-words-and-promises.md; raws: sound/n4225-raw/.
+
 Time: 5:44 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4220.
 THE LIGHT GATE of main 2f62d0b37 (n4220), my five files: build RC 0, 703 files, no audio file; 5 files,
 20 of 20 cases, no red. The plain list differs from the deputy's by the notices text alone (proven).

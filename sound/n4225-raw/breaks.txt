@@ -1,0 +1,22 @@
+Breaks on purpose (n4225), each made in the code alone, the test file run once with no network
+(env -u SOUND_CREDENTIAL unshare -rn npm test -- <file>), and the code put back (its sum the same as before).
+Run on the bytes of the commit f1a2bcb1f: the breaks of words.test before the commit was made, on files not
+changed since; the breaks of promises.test at the head (4, and 5 at first, before the case's third world).
+
+tests/sound/words.test.mjs (45 cases), breaks in pipeline/sound/sound.mjs
+  1 the tool says the word and runs on (no return)                RC 1, 12 red
+  2 the word is asked after the config, the list and the prompts  RC 1, 13 red
+  3 --weigh is not among the words it knows                       RC 1,  3 red
+  4 a word after a flag that stands alone is passed over          RC 1,  2 red
+  5 the tool stops and exits 0                                    RC 1, 13 red
+
+tests/sound/promises.test.mjs (5 cases), breaks in pipeline/sound/lib/place.mjs, lib/pack.mjs, placing.mjs
+  1 the take as bought is cut short after its copy is made        RC 1, 3 red (originals; copies; the list holds)
+  2 the packer writes two bytes more into each file of ship       RC 1, 2 red (originals; copies)
+  3 the head of the private tree is not asked                     RC 1, 1 red (a take that came after the list)
+  4 the sum as bought is not asked where a take is read           RC 0, green: a second bar says the same words,
+    where the stamp is read (place.mjs, "its sum as bought is not the allow list's"). So:
+  4b the sum is asked at neither place                            RC 1, 1 red (the list holds each take)
+  5 a take of the ledger that is off the list is not passed over  RC 0, green at first: the case then had no take
+    of the ledger off the list. The third world of the case was added for it; then: RC 1, 1 red
+  6 a fetch written into the place line (placing.mjs)             RC 1, 1 red (fetched)
