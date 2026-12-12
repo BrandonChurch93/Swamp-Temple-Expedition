@@ -80,6 +80,16 @@ def measure(path):
     cell = 0.05; N = int(math.ceil(2 * inner / cell)) + 2; ix = np.floor((gx - (C[0] - inner)) / cell).astype(int); iz = np.floor((gz - (C[1] - inner)) / cell).astype(int)
     sel = floor; seen = np.zeros((N, N)); org = np.zeros((N, N)); np.add.at(seen, (iz[sel], ix[sel]), 1); np.add.at(org, (iz[sel], ix[sel]), om[sel].astype('f8'))
     have = seen > 0; oc = have & (org >= 0.5 * seen); out['fromAbove'] = {'cellM': cell, 'floorSeenM2': round(float(have.sum()) * cell * cell, 2), 'orangeM2': round(float(oc.sum()) * cell * cell, 2), 'orangeShareOfSeenFloor': round(float(oc.sum()) / max(1, int(have.sum())), 4)}
+    # the fullest square metres: windows of 1 m by 1 m of which half or more is seen, by their orange share; the three fullest that do not overlap
+    k20 = 20; so = ndi.uniform_filter(oc.astype('f8'), k20, mode='constant') * k20 * k20; sh = ndi.uniform_filter(have.astype('f8'), k20, mode='constant') * k20 * k20
+    share = np.where(sh >= 200, so / np.maximum(sh, 1), -1); full = []
+    for _ in range(3):
+        j = np.unravel_index(np.argmax(share), share.shape)
+        if share[j] <= 0: break
+        cx, cz = C[0] - inner + (j[1] + 0.5) * cell, C[1] - inner + (j[0] + 0.5) * cell
+        full.append({'middleXZ': [round(float(cx), 2), round(float(cz), 2)], 'fromTheEyeM': round(math.hypot(cx - P[0], cz - P[2]), 2), 'orangeShare': round(float(share[j]), 3), 'seenM2': round(float(sh[j]) * cell * cell, 2)})
+        share[max(0, j[0] - k20):j[0] + k20, max(0, j[1] - k20):j[1] + k20] = -1
+    out['fullestSquareMetres'] = full
     lab, k = ndi.label(ndi.binary_closing(oc, structure=np.ones((3, 3))) | oc, structure=np.ones((3, 3))); drifts = []; inDrift = 0
     for i in range(1, k + 1):
         m = (lab == i) & oc; ar = float(m.sum()) * cell * cell
@@ -95,5 +105,6 @@ for arg in sys.argv[2:]:
     name, path = arg.split('=', 1); o = measure(path); res['pictures'][name] = o
     print(name, '| floor', o['floorShareOfPicture'], 'of the picture | orange share of the floor', o['orangeShareOfFloor'], '| floor mean', o['floorMeanColourBytes'], '| orange mean', o['orangeMeanColourBytes'])
     print('   by place', json.dumps(o['byPlace'])); print('   from above', json.dumps(o['fromAbove']))
+    print('   fullest square metres', json.dumps(o['fullestSquareMetres']))
     for q in o['drifts'][:14]: print('   drift', json.dumps(q))
 json.dump(res, open(sys.argv[1], 'w'), indent=1)

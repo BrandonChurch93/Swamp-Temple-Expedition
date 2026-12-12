@@ -70,6 +70,35 @@
     "scatterM2": 0.2,
     "drifts": 0
    },
+   "fullestSquareMetres": [
+    {
+     "middleXZ": [
+      -0.87,
+      -43.67
+     ],
+     "fromTheEyeM": 3.92,
+     "orangeShare": 0.178,
+     "seenM2": 0.5
+    },
+    {
+     "middleXZ": [
+      0.18,
+      -44.77
+     ],
+     "fromTheEyeM": 5.0,
+     "orangeShare": 0.058,
+     "seenM2": 1.0
+    },
+    {
+     "middleXZ": [
+      -1.22,
+      -44.73
+     ],
+     "fromTheEyeM": 5.01,
+     "orangeShare": 0.041,
+     "seenM2": 0.68
+    }
+   ],
    "drifts": []
   },
   "mainPreview": {
@@ -123,6 +152,7 @@
     "scatterM2": 0.0,
     "drifts": 0
    },
+   "fullestSquareMetres": [],
    "drifts": []
   },
   "takePreview": {
@@ -176,6 +206,7 @@
     "scatterM2": 0.0,
     "drifts": 0
    },
+   "fullestSquareMetres": [],
    "drifts": []
   },
   "mainLeavesFilm(trunk head)": {
@@ -233,6 +264,7 @@
     "scatterM2": 0.0,
     "drifts": 0
    },
+   "fullestSquareMetres": [],
    "drifts": []
   }
  }
