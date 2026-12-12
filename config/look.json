@@ -355,7 +355,7 @@
               1.95
             ],
             "airTintNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The same light in its air.",
-            "mistTimes": 2,
+            "mistTimes": 2.8,
             "mistTimesNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. What inside.shaftMistTimes is taken times for the near roof hole's shaft in the escape: the shaft stands in thick spray.",
             "split": {
               "across": [
@@ -374,7 +374,7 @@
               "wanderMNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. How far a gap wanders from its even place, in metres.",
               "wanderEveryM": 1.1,
               "wanderEveryMNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The length the wander swings over, in metres.",
-              "haze01": 0.3,
+              "haze01": 0.4,
               "haze01Note": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The share of the whole light that the mist between the rays holds.",
               "spread01": 1,
               "spread01Note": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The shaft's glow thins by the square of the way below the hole: the glow stands at the roof hole."
