@@ -1703,6 +1703,7 @@ def build_tree(T, seed_of='tree'):
             q = Vector((math.cos(a) * R / T['bumpScaleM'], y / T['bumpScaleM'], math.sin(a) * R / T['bumpScaleM'] + seed)); r = R * (1 - A * cut) * (1 + T['bump01'] * noise.noise(q))
             ph = T['barkRibs'] * a + T['barkWander'] * noise.noise(Vector((seed + 7.7, y / T['barkScaleM'], math.sin(a) * 3))) if T.get('barkRibs') else 0.0
             bark = (0.5 + 0.5 * math.cos(ph)) ** T.get('barkPower', 1.0) if T.get('barkRibs') else 0.0   # 1 in a furrow of the bark, 0 on a plate
+            if T.get('barkRibs') and T.get('barkFade'): bark *= max(0.0, min(1.0, 0.5 + T['barkFade'] * noise.noise(Vector((round(ph / (2 * math.pi)) % T['barkRibs'] * 1.93 + seed, y / T['barkFadeScaleM'], 6.2)))))   # the heart's take 72 (the trunk's one fault: its ridges run unbroken down it): each furrow of the bark is deep in places and closes in others along itself, at its own heights, as the fine furrows do (barkFade, over barkFadeScaleM; an absent key: as before)
             if T.get('barkRibs') and T.get('barkBreakM'):                                                    # a plate of bark does not run whole up the trunk: a crack lies across it every so often, at its own heights
                 idx = math.floor(ph / (2 * math.pi)) % T['barkRibs']; ln = T['barkBreakM'] * (1 + 0.5 * noise.noise(Vector((idx * 2.11 + 0.25, 4.4, seed * 0.01))))
                 v = (y / ln + 7.0 * noise.noise(Vector((idx * 1.37 + 0.5, seed * 0.01 + 3.3, 9.1)))) % 1.0; bark = max(bark, T['barkBreak01'] * max(0.0, 1 - min(v, 1 - v) * ln / (T['barkBreakWideM'] / 2)))
@@ -1739,7 +1740,12 @@ def build_tree(T, seed_of='tree'):
         sh.add(V, F, UV, C); return len(ys)
     def heights(lo, hi, step):
         m = max(2, round((hi - lo) / step)); ys = [lerp(lo, hi, i / m) for i in range(m + 1)]; keep = sorted(set(range(0, m + 1, every)) | {m}); return [ys[i] for i in keep]
-    if fl: facts = {'sides': sides, 'flareRings': loft(f'{UNIT}.{slug(fl["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']), False), 'trunkRings': loft(f'{UNIT}.{slug(tr["name"])}', (heights(t_lo[1], t_lo[1] + T['trunkFineToM'], T['trunkFineStepM']) + heights(t_lo[1] + T['trunkFineToM'], t_hi[1], T['trunkStepM'])[1:]) if 'trunkFineToM' in T else heights(t_lo[1], t_hi[1], T['trunkStepM']), True)}
+    def trunk_heights():   # the heart's take 72 (the deputy's note n4397, point 4: the trunk's one fault, its ridges run unbroken down it): where the eye is the rings may lie closer still, so that a crack across a plate of bark has a ring of its own: `trunkFinestStepM` up to `trunkFinestToM` over the trunk's foot, then as before. A tree that names neither, and a set without bark, is made as before
+        if 'trunkFineToM' not in T: return heights(t_lo[1], t_hi[1], T['trunkStepM'])
+        if 'trunkFinestToM' in T and not TIER.get('treeNoBark'): low = heights(t_lo[1], t_lo[1] + T['trunkFinestToM'], T['trunkFinestStepM']) + heights(t_lo[1] + T['trunkFinestToM'], t_lo[1] + T['trunkFineToM'], T['trunkFineStepM'])[1:]
+        else: low = heights(t_lo[1], t_lo[1] + T['trunkFineToM'], T['trunkFineStepM'])
+        return low + heights(t_lo[1] + T['trunkFineToM'], t_hi[1], T['trunkStepM'])[1:]
+    if fl: facts = {'sides': sides, 'flareRings': loft(f'{UNIT}.{slug(fl["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']), False), 'trunkRings': loft(f'{UNIT}.{slug(tr["name"])}', trunk_heights(), True)}
     else: facts = {'sides': sides, 'rings': loft(f'{UNIT}.{slug(tr["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']) + heights(f_hi[1], t_hi[1], T['trunkStepM'])[1:], True)}
     for name, K in T.get('lying', {}).items():                                                                  # a root of the tree that lies along its own box of the layout: strands side by side, humped where the shapes say
         s = solids[name]; lo, hi = box_of(s); sh = shape(f'{UNIT}.{slug(name)}', mat); rl = rng_for('tree:' + name); zc = s['centre'][2]; half = (hi[2] - lo[2]) / 2; L = hi[0] - lo[0]
