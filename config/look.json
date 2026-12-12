@@ -5685,9 +5685,9 @@
         "sheetTint": [
           0.45,
           0.55,
-          0.5
+          0.6
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"dark dome on pale loops, not a lamp\"); was [1, 1, 1].",
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"dark dome on pale loops, not a lamp\"); was [1, 1, 1]. LOG 12:19 AM MT, Dec 12, 2026: [0.45, 0.55, 0.5] to [0.45, 0.55, 0.6]: the tin stood green in the world's warm green light beside the picture's grey steel; leaning to the blue, as the blade's row does (the deputy's note n4372: the green and the rust-orange down to grey steel); by the hands builder's measure of that hour on stills of hands.test beside T-B (STATED by it; not measured by the quality team); what it does in another light than the landing's is UNKNOWN.",
         "through01": 0,
         "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
         "carried01": 1,
@@ -5747,11 +5747,11 @@
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          4,
+          2.6,
           3,
-          2.2
+          3.9
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"dark dome on pale loops, not a lamp\"); was [1, 1, 1].",
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Trial of the hands builder on the branch agent/hands-look-r1, Dec 11, 2026 (the deputy's note n4262, after the round 1 look of that day: \"dark dome on pale loops, not a lamp\"); was [1, 1, 1]. LOG 12:19 AM MT, Dec 12, 2026: [4, 3, 2.2] to [2.6, 3, 3.9]: the cap stood rust-orange beside the picture's dark grey cap; leaning to the blue, as the blade's row does (the deputy's note n4372: the green and the rust-orange down to grey steel); by the hands builder's measure of that hour on stills of hands.test beside T-B (STATED by it; not measured by the quality team); what it does in another light than the landing's is UNKNOWN.",
         "through01": 0,
         "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
         "carried01": 1,
