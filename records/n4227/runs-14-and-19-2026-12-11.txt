@@ -1,0 +1,17 @@
+The outputs of the old check's runs 14 and 19, where they now stand
+Written Dec 11, 2026, 6:55 PM MT, for note n4227 (deputy to sound), point 1. It adds to records/n4215/old-check-runs-2026-12-11.txt,
+which says "none" for the copy of these two; that file is not changed.
+
+The lead, Dec 11, 6:49 PM MT, as note n4227 carries it: "YES, runs 14 and 19 go into the private sound repo with names and hashes,
+no ElevenLabs call."
+
+Done, all MEASURED:
+- In the private sound repo's clone on sound's machine, one commit: 8a17d66b549bb681a984de8f3eb61dff242ae70d. Its one parent is
+  c8d73c4453fb1e4f0c8ab2c2c0152dbcff73b688. Three files added, text alone; no take changed, none added. Not pushed: the clone is one
+  commit ahead of its remote.
+- Folder: records/old-check-runs-2026-12-11/
+  2026-12-11-old-no-call-check-run-14-output-12-00-46-PM-MT.txt  421 bytes  sha256 e7a728d7decead121edebef158a19a2ee625abf47c4db57417732dcb98bbef71
+  2026-12-11-old-no-call-check-run-19-output-1-34-41-PM-MT.txt   420 bytes  sha256 e23dcbcbeef17fb772b4eb7d1ae3c1e4ce820e3176135be6fd66eccd78f1525a
+  SHA256SUMS-2026-12-11.txt                                      255 bytes  (the two sums above, in the form sha256sum -c reads; it reads them OK)
+- The two sums are the same as rows 14 and 19 of records/n4215/old-check-runs-2026-12-11.txt: the copies are byte for byte.
+- No call was made and nothing was bought. The old script was not run. The mended check under no network: exit code 0 before and after.
