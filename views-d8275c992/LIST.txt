@@ -1,0 +1,33 @@
+MEASURED. The test-view frames of n4491/n4498/n4520, drawn once each by the tool, frame alone, preview tier, 1280x720, in my scratch tree at the head each row names (built there by npm run build, RC 0, NO PACK: the build is silent). Not opened by me. Each record says STAND-IN in part (1 stand-in piece of 1 part beside 316 built models).
+view escape.test
+  file views-d8275c992/escape.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1336916 bytes
+  tick 900 (preset escape); tier preview; stand-in flag of the record: True
+  head d8275c99205ed87537e7d452236290b5787b2c80 (dirty: False)
+  sha256 c85f31bdb07d94c32579095a84346cb5dee5e4b84e1250d6b61a3631e66b23a1 (the same as the record's)
+  seconds: 167.12 to draw, 8.89 to load (the tool's own line)
+  command: npm run still -- --scene world --view escape.test --tier preview --width 1280 --height 720 --out out/work/views-d8275c992/escape.test.png
+view flooded.test
+  file views-d8275c992/flooded.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1100811 bytes
+  tick 0 (preset flooded); tier preview; stand-in flag of the record: False
+  head d8275c99205ed87537e7d452236290b5787b2c80 (dirty: False)
+  sha256 2f1e4ff5503ad41ef0e9f428619a18c66308811e4066550dd2be7f933f1602e9 (the same as the record's)
+  seconds: 119.14 to draw, 7.03 to load (the tool's own line)
+  command: npm run still -- --scene world --view flooded.test --tier preview --width 1280 --height 720 --out out/work/views-d8275c992/flooded.test.png
+view roots.test
+  file views-d8275c992/roots.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1490197 bytes
+  tick 0 (preset roots); tier preview; stand-in flag of the record: False
+  head d8275c99205ed87537e7d452236290b5787b2c80 (dirty: False)
+  sha256 a67ba70aae3d2f466cab438e65e07c04e1a718f44344d5eedb20d40973df5c44 (the same as the record's)
+  seconds: 113.10 to draw, 6.71 to load (the tool's own line)
+  command: npm run still -- --scene world --view roots.test --tier preview --width 1280 --height 720 --out out/work/views-d8275c992/roots.test.png
+view spider.test
+  file views-d8275c992/spider.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1371655 bytes
+  tick 60 (preset roots.rears); tier preview; stand-in flag of the record: False
+  head d8275c99205ed87537e7d452236290b5787b2c80 (dirty: False)
+  sha256 75c03876c7961d9000e46c6a00782e675ecb5516c721bb6549b362c506694fd4 (the same as the record's)
+  seconds: 116.75 to draw, 6.44 to load (the tool's own line)
+  command: npm run still -- --scene world --view spider.test --tier preview --width 1280 --height 720 --out out/work/views-d8275c992/spider.test.png

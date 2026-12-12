@@ -1,0 +1,181 @@
+MEASURED. The first true run under --disk-floor-mb, name escape-first-true-run-r2, in my scratch tree at 27ce076aac256070383bd6f2df939072be15b339. By tools' file seq-floor/n4320-the-first-true-run.md on its report branch at f73f5eecb.
+THE PAPER'S WORD (n4474): the clip is of the OLD take, 41,152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700 (main pins the take anew at 41,158 ticks); it measures megabytes and free space, which is what it is for.
+TOLD PLAINLY: the work disk fell 473 MB while the frames took 270; the other 203 are git packs from the fetch inside my own report pushes (226 MB new in .git/objects/pack, written 11:26 PM, 1:24, 3:22, 5:23, 5:23 and 6:29 AM MT), found by find -newer after the run, not counted before.
+
+===== step A (n4320/stepA.log)
+== Dec 11 23:03:45 MT step A; load 0.11 3.25 5.93 1/170 2964; free work disk  2479 MB, memory disk  3193 MB
+$ git status --porcelain
+RC=0
+$ git rev-parse HEAD
+27ce076aac256070383bd6f2df939072be15b339
+RC=0
+$ ls out/work/seq/lower-floor-run.json out/work/seq/escape-first-true-run-r1
+ls: cannot access 'out/work/seq/lower-floor-run.json': No such file or directory
+ls: cannot access 'out/work/seq/escape-first-true-run-r1': No such file or directory
+RC=2
+ls: cannot access 'dist': No such file or directory
+== 23:03:54 $ npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (573 out of the store): 419592436 bytes before, 245291856 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-CZWzmxwC.js                       23.93 kB │ gzip:   9.58 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-CtSDegEX.js                   61.78 kB │ gzip:  22.52 kB
+dist/assets/walked-wo0A-j0Q.js                     233.59 kB │ gzip:  74.83 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-CIaxqFS8.js  1,453.93 kB │ gzip: 219.40 kB
+dist/assets/world-ENNgUExx.js                    1,494.08 kB │ gzip: 395.20 kB
+
+✓ built in 5.81s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 5.4s of the 5.8s build (93%).
+
+  total  %build  calls   avg   max  callback
+   2.7s     47%      1  2.7s  2.7s  plugin vite:prepare-out-dir · renderStart
+   1.6s     27%      1  1.6s  1.6s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC=0
+== 23:04:01 build ended, 7 s; du -sm dist: 342; files 703; free work disk  2136 MB; status lines 0
+== 23:04:07 $ npm run take -- --file out/work/takes/whole.take.json
+
+> swamp-temple-expedition@0.0.0 take
+> node tools/take.mjs --file out/work/takes/whole.take.json
+
+take: out/work/takes/whole.take.json: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+kept take: THE SAME: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700, as tools/kept-take.json keeps it
+RC=0
+== 23:04:08 take check ended; take file 20458159 bytes sha256 8c73f1fa9c81d108 (8c73f1fa9c81d108 before); status lines 0
+== 23:04:38 n4338: the ls line anew under the name r2
+$ ls out/work/seq/lower-floor-run.json out/work/seq/escape-first-true-run-r2
+ls: cannot access 'out/work/seq/lower-floor-run.json': No such file or directory
+ls: cannot access 'out/work/seq/escape-first-true-run-r2': No such file or directory
+RC=2
+
+===== the run (n4320/run.log)
+== Dec 11 23:04:43 MT START of the script; load 0.31 2.80 5.63 1/172 3309; HEAD 27ce076aac256070383bd6f2df939072be15b339; status lines 0; free work disk  2136 MB, memory disk  3193 MB
+== RC of the F line 0; F=17136
+34272 17136 20577
+== RC of the node -p line 0
+2135
+== 23:04:44 the run begins; load 0.31 2.80 5.63 1/178 3370
+
+> swamp-temple-expedition@0.0.0 seq
+> node tools/seq.mjs --tier preview --scene world --take out/work/takes/whole.take.json --from 17136 --seconds 8 --unit escape --name escape-first-true-run-r2 --disk-floor-mb 930
+
+seq: read out/work/takes/whole.take.json (walk-take/1), the take under `take`: preset start, seed 1936, 41152 inputs, 20577 frames.
+seq: DEPARTURE: this one run is held to 930 MB of free disk (--disk-floor-mb) in the place of 10 GB (work.freeDiskGb, which is not edited): a clip of one unit, escape, 240 frames at the preview tier. The machine's own free disk is 2135 MB. The clip is counted at 430 MB: 1705 MB stay free after it. Under 500 MB the run stops. Nothing is removed. (the lead, Dec 11, 2026, 8:22 PM MT; the lead, Dec 11, 2026, 8:37 PM MT.)
+seq: START LINE -> out/work/seq/lower-floor-lines.jsonl
+seq: the page at ?mode=capture&tier=preview&scene=world took the take: 41152 of 41152 inputs handled, 20577 frames, scene "world", preset start, built; the world hands in 15 drawings.
+seq: 240 frames at the preview tier, 1280x720, drawn in 29910.54 s -> out/work/seq/escape-first-true-run-r2/frames/
+seq: DEPARTURE RECORDED: floor 930 MB, count 430 MB, free before 2135 MB and after 1662 MB, clip sum be82ad3f4e4175c37eb97ef5ce8b376e9a25558d19397560b01a9a7077d1919a (240 frames, 281410413 bytes).
+seq: record -> out/work/seq/escape-first-true-run-r2/record.json
+seq: END LINE: free disk at the start 2135 MB, lowest seen 1657 MB, at the end 1662 MB; 240 frames, 281410413 bytes -> out/work/seq/lower-floor-lines.jsonl
+RC=0
+== Dec 12 07:25:14 MT the run ended; load 3.82 4.00 4.00 1/171 29292
+1662
+1656
+1:{"line":"start","run":"2026-12-12T06:04:45.750Z-3383","at":"2026-12-12T06:04:45.750Z","pid":3383,"flag":"--disk-floor-mb","floorMb":930,"countMb":430,"stopMb":500,"freeMbAtStart":2135,"memory":false,"unit":"escape","frames":240,"folder":"out/work/seq/escape-first-true-run-r2","argv":["--tier","preview","--scene","world","--take","out/work/takes/whole.take.json","--from","17136","--seconds","8","--unit","escape","--name","escape-first-true-run-r2","--disk-floor-mb","930"]}
+270	out/work/seq/escape-first-true-run-r2/frames
+240
+be82ad3f4e4175c37eb97ef5ce8b376e9a25558d19397560b01a9a7077d1919a  -
+== 07:25:15 END of the script; readings in n4320-free.txt: 29103; status lines 0; free work disk  1663 MB
+
+===== the read at the end (n4320/end-read.out)
+HEAD 27ce076aac256070383bd6f2df939072be15b339; status lines 0; du -sm dist 342
+--- run.log without colour, from the run's first line (cut 600)
+> swamp-temple-expedition@0.0.0 seq
+> node tools/seq.mjs --tier preview --scene world --take out/work/takes/whole.take.json --from 17136 --seconds 8 --unit escape --name escape-first-true-run-r2 --disk-floor-mb 930
+seq: read out/work/takes/whole.take.json (walk-take/1), the take under `take`: preset start, seed 1936, 41152 inputs, 20577 frames.
+seq: DEPARTURE: this one run is held to 930 MB of free disk (--disk-floor-mb) in the place of 10 GB (work.freeDiskGb, which is not edited): a clip of one unit, escape, 240 frames at the preview tier. The machine's own free disk is 2135 MB. The clip is counted at 430 MB: 1705 MB stay free after it. Under 500 MB the run stops. Nothing is removed. (the lead, Dec 11, 2026, 8:22 PM MT; the lead, Dec 11, 2026, 8:37 PM MT.)
+seq: START LINE -> out/work/seq/lower-floor-lines.jsonl
+seq: the page at ?mode=capture&tier=preview&scene=world took the take: 41152 of 41152 inputs handled, 20577 frames, scene "world", preset start, built; the world hands in 15 drawings.
+seq: 240 frames at the preview tier, 1280x720, drawn in 29910.54 s -> out/work/seq/escape-first-true-run-r2/frames/
+seq: DEPARTURE RECORDED: floor 930 MB, count 430 MB, free before 2135 MB and after 1662 MB, clip sum be82ad3f4e4175c37eb97ef5ce8b376e9a25558d19397560b01a9a7077d1919a (240 frames, 281410413 bytes).
+seq: record -> out/work/seq/escape-first-true-run-r2/record.json
+seq: END LINE: free disk at the start 2135 MB, lowest seen 1657 MB, at the end 1662 MB; 240 frames, 281410413 bytes -> out/work/seq/lower-floor-lines.jsonl
+RC=0
+== Dec 12 07:25:14 MT the run ended; load 3.82 4.00 4.00 1/171 29292
+1662
+1656
+1:{"line":"start","run":"2026-12-12T06:04:45.750Z-3383","at":"2026-12-12T06:04:45.750Z","pid":3383,"flag":"--disk-floor-mb","floorMb":930,"countMb":430,"stopMb":500,"freeMbAtStart":2135,"memory":false,"unit":"escape","frames":240,"folder":"out/work/seq/escape-first-true-run-r2","argv":["--tier","preview","--scene","world","--take","out/work/takes/whole.take.json","--from","17136","--seconds","8","--unit","escape","--name","escape-first-true-run-r2","--disk-floor-mb","930"]}
+270	out/work/seq/escape-first-true-run-r2/frames
+240
+be82ad3f4e4175c37eb97ef5ce8b376e9a25558d19397560b01a9a7077d1919a  -
+== 07:25:15 END of the script; readings in n4320-free.txt: 29103; status lines 0; free work disk  1663 MB
+--- jsonl lines: 2
+{"line":"start","run":"2026-12-12T06:04:45.750Z-3383","at":"2026-12-12T06:04:45.750Z","pid":3383,"flag":"--disk-floor-mb","floorMb":930,"countMb":430,"stopMb":500,"freeMbAtStart":2135,"memory":false,"unit":"escape","frames":240,"folder":"out/work/seq/escape-first-true-run-r2","argv":["--tier","preview","--scene","world","--take","out/work/takes/whole.take.json","--from","17136","--seconds","8","--unit","escape","--name","escape-first-true-run-r2","--disk-floor-mb","930"]}
+{"line":"end","run":"2026-12-12T06:04:45.750Z-3383","at":"2026-12-12T14:25:14.409Z","pid":3383,"ok":true,"exitCode":0,"record":"record.json","stopped":null,"freeMb":{"atStart":2135,"lowest":1657,"atEnd":1662},"readingsWhileDrawing":240,"framesWritten":240,"clipBytes":281410413}
+--- lower-floor-run.json
+{  "pid": 3383,  "unit": "escape",  "folder": "out/work/seq/escape-first-true-run-r2",  "started": "2026-12-12T06:04:45.749Z",  "ended": "2026-12-12T14:25:14.402Z" } 
+--- folder
+frames
+record.json
+240
+frame-000000.png
+frame-000239.png
+--- record keys
+['made', 'code', 'versions', 'browser', 'graphics', 'machine', 'seed', 'scene', 'standIns', 'listOf', 'tool', 'drawnBy', 'tier', 'width', 'height', 'fps', 'take', 'takeFile', 'standInTake', 'worldAsked', 'walk', 'check', 'disk', 'diskDeparture', 'runs', 'framesSeenTwice', 'shorterParts', 'framesDrawn', 'drawSeconds', 'nothingDrawnAcross', 'standInsOfFrames', 'frames']
+diskDeparture {"floorMb": 930, "countMb": 430, "freeMbBefore": 2135, "freeMbAfter": 1662, "clipSum": "be82ad3f4e4175c37eb97ef5ce8b376e9a25558d19397560b01a9a7077d1919a", "clip": {"frames": 240, "bytes": 281410413, "mb": 269, "sha256": "be82ad3f4e4175c37eb97ef5ce8b376e9a25558d19397560b01a9a7077d1919a", "of": "the frames as they stand in the folder, in order of name: the sha256 of the lines `sha256sum` prints of them. This run encodes no file."}, "counted": "240 of the 240 frames of the largest clip, 430 MB, rounded up: counted before a frame was drawn, never measured", "wroteOverTheCount": false, "disk": "the disk the frames go to; no memory disk", "is": "a departure from the disk rule (kit/05-ARCHITECTURE.md, Commands: every render checks free disk, work.freeDiskGb), for this one run", "by": "the lead, Dec 11, 2026, 8:22 PM MT", "flag": "--disk-floor-mb", "figureMb": 930, "inThePlaceOf": {"setting": "w
+frames [{"place": 0, "frame": 17136, "unit": null, "sha256": "8b132bc3993d43a368c872c7f055f3edbc32b13895ce4342445e2d86f9ce7a62", "pixelSha256": "7a95ffb22efc2c82c2c0b7e1bb0bf38526af017a81446f43cad6e0f904f0ef91"}, {"place": 1, "frame": 17137, "unit": null, "sha256": "f05f6dcf14b9a732eb97ee6586f401213760b7f011a1007258e19eed33ba537d", "pixelSha256": "d6d46c2b788a57631e962656680a74e6e06d8e189de6224ba224b17568249556"}, {"place": 2, "frame": 17138, "unit": null, "sha256": "e2bffbfa1423b7933dfcd51810836c03db8a12fc717789e23482dd9d81df8f5f", "pixelSha256": "9910e326bc4b42a7d97e605f24309194bb4cca8272d51003d2cc394c9db53800"}, {"place": 3, "frame": 17139, "unit": null, "sha256": "65f8042eabe9b65d040b2d542e34ed620157025099245af258519e7a563dd720", "pixelSha256": "b60e2af7a427ab971135cf9b9a2c53a0b7c3e07b17c27cadcc914ce0b26998a9"}, {"place": 4, "frame": 17140, "unit": null, "sha256": "a0cccf30b2c89c461f83d318e
+tier "preview"
+--- free file: readings 29103; first 2135; least 1656; last 1662
+--- bytes of frames: 281410413 bytes 268.37 MiB
+--- frame times: first 06:07:14 last 14:25:11 UTC
+--- now: 07:25:20; load 3.51 3.94 3.97 1/176 29445; df work  1663 memory  3193
+
+===== lower-floor-lines.jsonl, whole
+{"line":"start","run":"2026-12-12T06:04:45.750Z-3383","at":"2026-12-12T06:04:45.750Z","pid":3383,"flag":"--disk-floor-mb","floorMb":930,"countMb":430,"stopMb":500,"freeMbAtStart":2135,"memory":false,"unit":"escape","frames":240,"folder":"out/work/seq/escape-first-true-run-r2","argv":["--tier","preview","--scene","world","--take","out/work/takes/whole.take.json","--from","17136","--seconds","8","--unit","escape","--name","escape-first-true-run-r2","--disk-floor-mb","930"]}
+{"line":"end","run":"2026-12-12T06:04:45.750Z-3383","at":"2026-12-12T14:25:14.409Z","pid":3383,"ok":true,"exitCode":0,"record":"record.json","stopped":null,"freeMb":{"atStart":2135,"lowest":1657,"atEnd":1662},"readingsWhileDrawing":240,"framesWritten":240,"clipBytes":281410413}
+
+===== record.json: diskDeparture
+{
+ "floorMb": 930,
+ "countMb": 430,
+ "freeMbBefore": 2135,
+ "freeMbAfter": 1662,
+ "clipSum": "be82ad3f4e4175c37eb97ef5ce8b376e9a25558d19397560b01a9a7077d1919a",
+ "clip": {
+  "frames": 240,
+  "bytes": 281410413,
+  "mb": 269,
+  "sha256": "be82ad3f4e4175c37eb97ef5ce8b376e9a25558d19397560b01a9a7077d1919a",
+  "of": "the frames as they stand in the folder, in order of name: the sha256 of the lines `sha256sum` prints of them. This run encodes no file."
+ },
+ "counted": "240 of the 240 frames of the largest clip, 430 MB, rounded up: counted before a frame was drawn, never measured",
+ "wroteOverTheCount": false,
+ "disk": "the disk the frames go to; no memory disk",
+ "is": "a departure from the disk rule (kit/05-ARCHITECTURE.md, Commands: every render checks free disk, work.freeDiskGb), for this one run",
+ "by": "the lead, Dec 11, 2026, 8:22 PM MT",
+ "flag": "--disk-floor-mb",
+ "figureMb": 930,
+ "inThePlaceOf": {
+  "setting": "work.freeDiskGb",
+  "gb": 10,
+  "edited": false
+ },
+ "freeMbAtStart": 2135,
+ "freeFigure": "the machine's own, read at the start and again before every frame; never handed in",
+ "neverUnderMb": 930,
+ "stopUnderMb": 500,
+ "again": "the lead, Dec 11, 2026, 8:37 PM MT",
+ "leastFreeMbSeen": 1657,
+ "readingsWhileDrawing": 240,
+ "stopped": null,
+ "unit": "escape",
+ "frames": 240,
+ "mostFrames": 240,
+ "framesDrawn": 240,
+ "framesKept": "this run removed nothing: its frames are kept in out/work/seq/escape-first-true-run-r2/frames and go under the removal rules once the clip is checked and its sum recorded"
+}

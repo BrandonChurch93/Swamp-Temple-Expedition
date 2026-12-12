@@ -1,0 +1,23 @@
+The one question of n4520: do the eight views of part 1 read a file the trial changes? By git at d8275c992: YES, each of them, by the code's own path. MEASURED.
+
+$ git grep -n 'import.meta.glob' -- src/capture/world.ts
+src/capture/world.ts:79:const found = import.meta.glob<{ drawing?: FolderDrawing }>(['../scenes/*/draw.ts', '../creatures/*/draw.ts', '../hands/draw.ts', '../walk/draw.ts'], { eager: true });
+
+$ git grep -n -E "parts\.json|things\.json" -- src/scenes/heart/draw.ts src/hands/built.ts src/scenes/crossing/parts.json | cut -c1-160 | head -12
+src/hands/built.ts:3:// files are the config's (hands.build.toolModels); what this code reads of each file stands in ./things.json,
+src/hands/built.ts:25:import things from './things.json';
+src/hands/built.ts:27:/** A built thing of the hands: a key of hands.build.toolModels and of ./things.json. A plain thing of hands.items that has a file is one 
+src/hands/built.ts:33:  if (!Object.hasOwn(THINGS, thing)) throw new Error(`./things.json holds no built thing \`${thing}\`: the hand-in writes a row for each f
+src/hands/built.ts:60: * The ring of wire a built thing hangs by, as the bake made it and the hand-in wrote it (./things.json): how thick its wire is, and how w
+src/hands/built.ts:65:  if (!ring) throw new Error(`./things.json holds no ring of wire for the thing ${thing}`);
+src/scenes/heart/draw.ts:18:import rows from './parts.json';
+src/scenes/heart/draw.ts:23:/** The heart's drawing by a list of parts: the made files that list hands in for the roots round the idol are drawn (the page's lis
+src/scenes/crossing/parts.json:6
+
+The still's own log, each of the four drawn (the second line):
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  the world, the view flooded.test in the state it names: the preset flooded at tick 0; from the camera of S09 in area 7; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  the world, the view roots.test in the state it names: the preset roots at tick 0; from the camera of S07 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  the world, the view spider.test in the state it names: the preset roots.rears at tick 60; from the camera of S08 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+
+So: every view of the world page is drawn from all fifteen drawings (hands, crossing and heart among them), whatever its camera. Whether a changed file alters a pixel of a given view is UNKNOWN by git.
