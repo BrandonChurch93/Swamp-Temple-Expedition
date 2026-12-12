@@ -1,5 +1,11 @@
 # tools_builder: report
 
+Time: 10:35 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4320. The commands of the
+first true run under the flag, for room waters' machine, on main 03d3dd398: seq-floor/n4320-the-first-true-run.md.
+NOT RUN by me. The tick is the escape's first in the take (areas, unit escape), printed there by code; the run is
+preview, world, 8 seconds, unit escape, floor 930, name escape-first-true-run-r1. Room waters runs nothing of it
+before the deputy's note says so. The commit that replaces 430 waits on the run.
+
 Time: 10:24 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4316. The stop proved once
 on main 8cc32a9a7c2bd789eafc9a369f3dabd669279bc3: free space by code 836 MB, the floor asked 930 MB; the preview of
 one unit under the flag ended with exit code 1 and "Free disk is 836 MB and this run needs 930 MB ... Nothing was
