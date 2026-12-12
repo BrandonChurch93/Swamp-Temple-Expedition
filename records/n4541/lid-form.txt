@@ -1,0 +1,14 @@
+T-B: ground light 185; a dot is of the lid when its light is under 115
+widest row y 127: x 1185 to 1537: the lid's width 353 dots, its middle x 1361
+the crown's top, read right of the ring (x 1417 to 1465): y 90 at x 1428
+  at 0.16 of the width right of the middle: top y 93;  at 0.20 of the width right of the middle: top y 90;  at 0.25 of the width right of the middle: top y 96;  at 0.30 of the width right of the middle: top y 99;  at 0.35 of the width right of the middle: top y 104;  at 0.40 of the width right of the middle: top y 116;  at 0.45 of the width right of the middle: top y 118;  at 0.48 of the width right of the middle: top y 122;
+the rim's under edge at the lid's two ends: y 140 (median); the rim's thickness there 1 to 25 dots, median 19
+T-B: the lid's height (the crown's top to the rim's under edge) 51 dots over its width 353 dots = 0.144
+T-B: the rim's thickness over the lid's width 0.054; the rise of the crown over the rim's top 0.091 of the width
+T-B: the light of the lid's own dots: mean 43.7, 10th 8, middle 27, 90th 100; share under 30 of 255: 0.52
+ours, the built file: the lid's width 76.32 mm; the crown's top -10.20 mm, the rim's under edge -25.80 mm under the place it hangs by: height 15.60 mm over width = 0.204
+ours: the rim's thickness (where the radius is over 0.97 of the widest) 4.80 mm = 0.063 of the width; the rise of the crown over the rim's top 0.142 of the width
+ours, the profile of the lid in tools.json (radius, height; shares of the body): [[0.0, 0.914], [0.5, 0.914], [0.53, 0.921], [0.52, 0.93], [0.45, 0.943], [0.33, 0.956], [0.17, 0.964], [0.0, 0.966]]
+ours, the dome on the still (325, 292, 400, 304): light mean 49.9, 10th 39, middle 51, 90th 58; share under 30 of 255: 0.01
+ours, the lid with its rim (320, 295, 405, 310): light mean 50.1, 10th 38, middle 50, 90th 62; share under 30 of 255: 0.02
+T-B, every dot inside the lid's outline (from its upper edge down to y 140, x 1185 to 1537), light or dark: mean 53.9, 10th 8, middle 37, 90th 118; share under 30: 0.46; share at or over 115: 0.11
