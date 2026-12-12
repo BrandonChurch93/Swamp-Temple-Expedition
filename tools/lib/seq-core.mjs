@@ -410,6 +410,100 @@ export function floorDeparture({ floor, watch, settingGb, framesDrawn, folder, c
 }
 
 /**
+ * THE LINES OF THE LOWER FLOOR. The lead, Dec 11, 2026, 9:17 PM MT, word for word: "First a refusal writes a line, and
+ * a run writes a start line before any work and an end line after, so a kill shows; each tested red once. Once landed
+ * green the first run is the measurement: free space at start, lowest and end; its figure then replaces 430 by a
+ * tested commit. Until then the floor stays 930."
+ *
+ * One file of lines, each a JSON object and a line end, only ever added to: `file` in the folder of the runs
+ * (tools.seq.folder). `line` is "refusal", "start" or "end"; a start and its end carry the same `run`.
+ */
+export const FLOOR_LINES = Object.freeze({ file: 'lower-floor-lines.jsonl', by: 'the lead, Dec 11, 2026, 9:17 PM MT' });
+
+/**
+ * The writer of those lines for one start of the command with `--disk-floor-mb`. Nothing here touches a disk: `append`
+ * adds text to the file at once (the command hands in a write that is done before it returns), `now` gives the time,
+ * `asked` is what the line of the command asked for ({ figure, unit, name, tier }) and `argv` its words.
+ *  - `refusal(words)`: the command ends before a run began. One line, once; never after a start line.
+ *  - `start({ floor, folder })`: before any work of the run: before its note, its folder, the page and a frame.
+ *  - `end({ ... })`: when the run ends by any way it can speak of. It holds the free disk at the start, the lowest
+ *    seen (of the start, every reading while drawing, and the end) and at the end. A run that is killed writes none:
+ *    its start line stands with no end line, and `floorLinesRead` shows it.
+ * Each answers { line, written, why }: a line that could not be written never hides what the command was saying.
+ */
+export function floorLines({ append, pid, argv = [], asked = {}, now }) {
+  const state = { run: null, refused: false, ended: false, freeMb: null, memory: null };
+  const write = (line) => {
+    try { append(`${JSON.stringify(line)}\n`); return { line, written: true, why: null }; } catch (error) { return { line, written: false, why: String(error?.message ?? error) }; }
+  };
+  const given = (value) => (value === undefined ? null : value);
+  return {
+    /** The free disk the command read for the floor, kept for the line of a refusal. */
+    read(freeMb, memory) { state.freeMb = given(freeMb); state.memory = given(memory); },
+    started: () => state.run !== null,
+    refusal(words) {
+      if (state.run !== null || state.refused) return null;
+      state.refused = true;
+      return write({
+        line: 'refusal', at: now(), pid, flag: `--${LOWER_FLOOR.flag}`, figure: given(asked.figure), unit: given(asked.unit), name: given(asked.name), tier: given(asked.tier),
+        freeMb: state.freeMb, memory: state.memory, words: String(words), drawn: 'nothing', argv,
+      });
+    },
+    start({ floor, folder }) {
+      if (state.run !== null || state.refused) return null;
+      const at = now();
+      state.run = `${at}-${pid}`;
+      state.floor = floor;
+      return write({
+        line: 'start', run: state.run, at, pid, flag: floor.flag, floorMb: floor.figureMb, countMb: floor.countMb, stopMb: floor.stopMb,
+        freeMbAtStart: floor.freeMbAtStart, memory: floor.memory, unit: floor.unit, frames: floor.frames, folder, argv,
+      });
+    },
+    end({ exitCode, recorded, fault = null, watch, freeMbAtEnd = null, framesWritten = null, clipBytes = null }) {
+      if (state.run === null || state.ended) return null;
+      state.ended = true;
+      const said = watch.said();
+      const seen = [state.floor.freeMbAtStart, said.leastFreeMb, freeMbAtEnd].filter((mb) => typeof mb === 'number' && Number.isFinite(mb));
+      return write({
+        line: 'end', run: state.run, at: now(), pid, ok: Boolean(recorded) && exitCode === 0, exitCode, record: recorded ? 'record.json' : 'departure.json',
+        ...(recorded ? {} : { fault }), stopped: said.stopped,
+        freeMb: { atStart: state.floor.freeMbAtStart, lowest: Math.min(...seen), atEnd: freeMbAtEnd }, readingsWhileDrawing: said.readings,
+        framesWritten, clipBytes,
+      });
+    },
+  };
+}
+
+/**
+ * The file of lines, read: { refusals, runs: [{ start, end }], noEnd, unread }. `noEnd` are the start lines that no
+ * end line answers: runs that were killed (or are drawing now: `floorKilled` tells them apart). A line that is no
+ * line of the three kinds, or an end that answers no start, is `unread` and is never dropped in silence.
+ */
+export function floorLinesRead(text) {
+  const refusals = []; const runs = []; const unread = [];
+  for (const raw of String(text ?? '').split('\n')) {
+    if (!raw.trim()) continue;
+    let line = null;
+    try { line = JSON.parse(raw); } catch { line = null; }
+    const open = line && line.line === 'end' ? runs.find((run) => run.start.run === line.run && run.end === null) : null;
+    if (line && line.line === 'refusal') refusals.push(line);
+    else if (line && line.line === 'start' && typeof line.run === 'string') runs.push({ start: line, end: null });
+    else if (open) open.end = line;
+    else unread.push(raw);
+  }
+  return { refusals, runs, noEnd: runs.filter((run) => run.end === null).map((run) => run.start), unread };
+}
+
+/**
+ * "So a kill shows": the words for each run of the file that has a start line and no end line and whose process is no
+ * longer alive. `alive(pid)` is asked of each; `self` is this process and is never named.
+ */
+export function floorKilled({ text, alive, self }) {
+  return floorLinesRead(text).noEnd.filter((start) => start.pid !== self && !alive(start.pid))
+    .map((start) => `a run under the lower floor has a start line and no end line: it was killed, or its machine stopped (process ${start.pid}, unit ${start.unit}, ${start.folder}, started ${start.at}). What it wrote stands in that folder; its free disk at the end was never read.`);
+}
+
+/**
  * Where a run reaches into the run after it, so that frames of the take stand in both runs and would be seen
  * twice. Returns [{ unit, next, frames }]; empty where no frame is shared. The plan of the blockout preview ends
  * each part where the next begins, so its own answer here is always empty: the tool holds it to that.
