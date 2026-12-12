@@ -88,7 +88,7 @@ The case: `tests/creatures/spider-legs.test.ts`, new, 2 cases, no number of its 
 
 ### Point 4: the papers, written on the branch on the deputy's word
 
-- `ASSETS.md`: 1 line in, 0 out: the row of Dec 11, 2026, 11:24 PM MT, after the row of Dec 8, 2026, 7:59 PM MT.
+- `ASSETS.md`: 1 line in, 0 out: the row of Dec 11, 2026, 11:25 PM MT, after the row of Dec 8, 2026, 7:59 PM MT.
 - `pipeline/blender/spider/RECIPE.md`: 5 lines in, 4 out: the take it is written for (line 3), where the script lies (line 7 and a new first bullet), what it writes (the whole file's line and the thinner file's line).
 - Read against each other, named and not settled silently: main's recipe line for the whole file said the coat is over nought on 5,603 points and the tone runs to 2.58552; main's record `src/creatures/spider/body.json` said 5,329 and 2.19986. Both now stand as measured on this take (8,137; 2.19986).
 
