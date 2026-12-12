@@ -1,0 +1,41 @@
+## reviewers (log lines after 860):
+2034:- Dec 11, 2026, 8:10 PM MT: Round 1, the alligator: two reviewers of the lead, reused, each alone, looked at its still under neutral names; by rule 41 two faults rise to severe, one to major; two are new.
+## Landed lines naming spider:
+1844:- Dec 10, 2026, 6:04 PM MT: Landed, by addendum 019: batch 33, agent/creatures-flood 064551df0 merged into main: the flood takes the fallen spider: gone from the escape's first state; three register rows carry the new sums.
+1855:- Dec 10, 2026, 6:59 PM MT: Landed, by addendum 019: batch 44, agent/creatures-fight 43679153e merged into main: creatures' spider mends: it drops on one who stands, rears on one who backs little, and a slow hand's sweep hits
+1867:- Dec 10, 2026, 8:22 PM MT: Landed, by addendum 019: batch 54, agent/creatures-fight 49bc16cc3 merged into main: creatures' mend of the spider's red: the wait and the spider's own rear run only for one who gives nothing
+1875:- Dec 10, 2026, 9:20 PM MT: Landed, by addendum 019: batch 60, agent/creatures-fight 4875aa9c7 merged into main: creatures' case of a late person: he cuts 600 ticks after the take and still fells the spider
+1886:- Dec 10, 2026, 10:22 PM MT: Landed, by addendum 019: batch 68, agent/creatures-mercy 3b670df67 merged into main: creatures' mercy, a stand-in: creatures.spider.build.mercySetBacks 2; after two set-backs the spider sets nobody back, fa
+2084:- Dec 12, 2026, 1:26 AM MT: Landed, by addendum 019: batch 159, agent/creatures-spider-r1 ba5259964 merged into main: knees, blunt feet; unreviewed.
+2092:- Dec 12, 2026, 2:32 AM MT: Landed, by addendum 019: batch 167, agent/creatures-spider-rear b9a678ce6 merged into main: spider's rear pose; unreviewed.
+2097:- Dec 12, 2026, 4:19 AM MT: Landed, by addendum 019: batch 172, agent/creatures-spider-rear2 6f2c9e27c merged into main: spider's hooked pair and hanging abdomen; unreviewed.
+2104:- Dec 12, 2026, 5:07 AM MT: Landed, by addendum 019: batch 179, agent/creatures-spider-slim e447d7cd1 merged into main: spider's legs a little slimmer; unreviewed.
+2109:- Dec 12, 2026, 7:09 AM MT: Landed, by addendum 019: batch 184, agent/tools-kept-take-175 762b56eea merged into main: kept take 41,158, by its tool; batch 167's six ticks, the spider's rear numbers.
+## listening:
+1071:- Dec 4, 2026, 11:01 PM MT: compaction, the two-hundred-and-fifty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: four mails kept raw, logged, pushed; the listening file decided; side UNKNOWN.
+## ASSETS.md lines:
+287:  - MEASURED Dec 3, 2026, 6:05 AM MT, by the lead, with `npm run build` on `main` at `ef4b0b8`: the notices file of the built site (`dist/THIRD-PARTY-NOTICES.txt`, written at the build from the li
+413:- Dec 2, 2026, 10:20 PM MT: `Swamp Temple Expedition - Preview 02 - Rough Cut - 1280x720.mp4`, the rough cut of the film (`kit/08-BUILD-ORDER.md`, Phase 1, step 4). Made out of the 20 pictures of 
+## versions first in ASSETS.md:
+  5.3.0: b7bbbc00c Dec 3 6:22 AM | Merge origin/main at 70aa6cc into agent/creatures
+  2.0.0: b7bbbc00c Dec 3 6:22 AM | Merge origin/main at 70aa6cc into agent/creatures
+  2.9.2: b7bbbc00c Dec 3 6:22 AM | Merge origin/main at 70aa6cc into agent/creatures
+## audiomap in package.json:
+27:    "audiomap": "node tools/audiomap.mjs",
+## addenda 018:
+kit/addenda/002-this-chat-first-cap-compilation.md
+kit/addenda/016-the-stone-disc-in-the-layout.md
+kit/addenda/017-a-memory-cut-owes-no-reading.md
+kit/addenda/019-playable-from-landing-to-escape-quality-last.md
+## indexes after Dec 3:
+1685:- Dec 8, 2026, 8:37 PM MT: Fault 32: 8:30 PM MT, the deputy's: the 478th reading came after a saved mail, two mails to the lead and the review index. Mend: none new; the rule stands as written.
+## stills / set-back to Brandon after 1650:
+1850:- Dec 10, 2026, 6:41 PM MT: Landed, by addendum 019: batch 39, agent/scenes-far-play aaa5efc83 merged into main: far's escape mercy: after each set-back in a room the water rises at half its rise, never under an eighth
+1854:- Dec 10, 2026, 6:57 PM MT: Landed, by addendum 019: batch 43, agent/scenes-near-play b5545496b merged into main: near's log-run mercy: after two set-backs in one visit the logs hang still at the far side and hit nobody
+1873:- Dec 10, 2026, 9:18 PM MT: Landed, by addendum 019: batch 58, agent/core-flash 76c71429d merged into main: engine's flash of the whole picture on a set-back, once, never a strobe, by its own case
+1886:- Dec 10, 2026, 10:22 PM MT: Landed, by addendum 019: batch 68, agent/creatures-mercy 3b670df67 merged into main: creatures' mercy, a stand-in: creatures.spider.build.mercySetBacks 2; after two set-backs the spider sets nobody back, fa
+## E15 after 1560:
+## literals in tests of tools (git):
+987f40725 | creatures: a test holds the marks of the escape's two (n2590, point 3)
+a0b54f4a7 | Merge agent/walk at 5cab27d: the mends to the walk table
+cc5c6e9a3 | The walk check read and ruled on; the manager's calls of 9:51 PM MT logged

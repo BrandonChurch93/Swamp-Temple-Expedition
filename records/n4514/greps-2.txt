@@ -1,0 +1,65 @@
+ASSETS.md rows on main:
+  literata: 1 lines; first in ASSETS.md at: b7bbbc00c Dec 3 6:22 AM
+  opentype: 2 lines; first in ASSETS.md at: d73226b5c Dec 2 10:30 PM
+  iwer: 1 lines; first in ASSETS.md at: b7bbbc00c Dec 3 6:22 AM
+  audiomap:  lines; first in ASSETS.md at: 
+##### stone's place|rule 15
+  [git]
+##### set-back places|four more
+  [git]
+##### register's|\(b\) to \(d\)
+log:477:- Dec 3, 2026, 4:26 PM MT: the manager's mail of 4:11 PM MT: the fog's steps by tier stand; the view `causeway.head` and the register's mark `ended` come with addendum 012.
+log:536:- Dec 3, 2026, 9:00 PM MT: for batch 16, the four green, alone (MEASURED by its builder): `agent/creatures` `872fedd1`, the giving way. `agent/tools-batch15` is `da9041b`, with `main` and the register's words for addendum 014, rule 6.
+log:1956:- Dec 11, 2026, 5:55 AM MT: Landed, by addendum 019: batch 116, agent/core-particles 73e6fecd4 merged into main: engine's particle kind, tests by additions; the register's sum of draw.ts by the parts tool
+  [git]
+  557e53027 | Merge agent/hands-start-words a206dd9c2 into main as batch 132, by addendum 019: take messages show within messages.takeWithinM (3.5 m) of their thing; perform's case on the real landing
+  e51faa0dc | Merge agent/core-particles 73e6fecd4 into main as batch 116, by addendum 019: engine's particle kind, tests by additions; the register's sum of draw.ts by the parts tool
+  43a1ad942 | Merge lead/batch20 442f07f1f into main, on the lead's word of 2:28 and 2:32 AM MT: far's flag for built models (escape, flooded, sideroom, the gate's stone), engine's step 1 of the built
+##### by alpha|canopy's leaves
+  [git]
+##### page copy
+  [git]
+##### slow mover
+  [git]
+##### dome's kind|the dome
+log:594:- Dec 3, 2026, 11:06 PM MT: working takes, not handed in: the dome's fourth (`agent/scenes-near-dome` `6872a5a1`, 520 leaf masses) and the alligator's deeper head (`agent/creatures-bake` `9f84ccfe`). STATED by their builders; the lead has opened neither picture.
+  [git]
+##### five falls
+log:745:- Dec 4, 2026, 5:58 AM MT: the walk's `608211c2` (n2380 built; the escape's five falls on a mark of their own, `cuesAtEvents`) and far's `7d1be388` (take 32, the floor's litter) run their fours, for batch 23.
+  [git]
+##### addendum 009
+log:655:- Dec 4, 2026, 2:21 AM MT: notes n2260 to seven helpers, limits 4:11 AM MT. Ruled: the spider's legs a trial; near's moss and `crossing.climb` as planks, yes; the fight's lifts kept. `walk_builder`: addendum 009's rules 6, 9.
+log:667:- Dec 4, 2026, 2:54 AM MT: notes n2300 to three helpers. Ruled on addendum 009, rule 6: the alligator leaves its rest for its line's first corner when the walker leaves the landing; the pass keeps every tick.
+log:684:- Dec 4, 2026, 3:37 AM MT: notes n2310 to ten helpers, n2320 to `tools_builder`. Ruled: the arrival's animal goes under while it glides (addendum 009, rule 6); one C13 a stand-off, one C15 a rear (addendum 006).
+  [git]
+  6e781dae4 | Alligator: the legs' broken copy is measured beside the animal, not by where the performer stands
+  48997efd1 | Merge origin/main a5607b3 (addendum 010 and the log) into agent/creatures
+  2dbcaca3d | The judged tick of the broken end: 479, held by a test
+##### showing one part|one part
+log:648:- Dec 4, 2026, 1:59 AM MT: `agent/core` `dc90b21b` ended red by its own test (MEASURED by `engine_builder`): not taken; `c74a3b58` runs. Three judged views show one part or two.
+  [git]
+##### causeway.head
+log:762:- Dec 4, 2026, 6:32 AM MT: status s2250: four pictures of the causeway head's v88, none opened by the lead: film and rough tiers beside its pictures, v87 before, the eye and cheek at the frame's own size.
+log:1560:- Dec 7, 2026, 7:48 AM MT: the deputy drew `alligator.test`, `roots.murals` and `causeway.head` on `main` and opened them, unmarked; n3058 to hands, creatures, far: no alligator in its own view. Package s0800 went 7:40 AM.
+log:1937:- Dec 11, 2026, 4:19 AM MT: Landed, by addendum 019: batch 101, agent/scenes-near-floors 6a7580612 merged into main: near's mend of the red: the causeway head's ground table made again, spliced in
+log:2094:- Dec 12, 2026, 4:17 AM MT: Landed, by addendum 019: batch 169, agent/look-flooded-heads-2 470129d69 merged into main: heads' own stone row; flooded-walls.test.ts wearByUnit line, ASK 67: entry SHARED: OWN gains causeway-head-stone-pitted-with-lichen: flooded-head-stone; unreviewed.
+  [git]
+  27ecbcb20 | Merge agent/look-flooded-heads-2 470129d69 into main as batch 169, by addendum 019: heads' own stone row; flooded-walls.test.ts wearByUnit line, ASK 67: entry SHARED: OWN gains causeway-
+  24469526b | PROGRESS: the Decisions lines of the group landed as batches 100 to 105
+  252aab115 | Merge agent/scenes-near-floors 6a7580612 into main as batch 101, by addendum 019: near's mend of the red: the causeway head's ground table made again, spliced in
+##### fallen pieces
+  [git]
+##### addendum 018
+  [git]
+  45ff3d712 | Merge lead/batch24 7ba202a55 into main, by the lead's rule of 5:29 PM MT (lead-1729c, point 5): look's part, draw-seconds, walk's escape lists, parts' verdict and planned
+##### scratch trial
+log:1568:- Dec 7, 2026, 8:53 AM MT: the deputy drew eight views on batch 84 and before it, opened them, unmarked; n3061 to creatures: the fish of `S10`. Hero's and near's scratch trials read; 017 redrafted, still a draft. Clock ticked 8:52 AM. Package: `out/work/share/s0920/`.
+log:1570:- Dec 7, 2026, 9:00 AM MT: the lead (`/root`, 8:59 AM): yes to one second scratch trial by hero, the causeway's water 0.9 m up with a sill and fall at z 21.75, nothing kept; then draft 3. n3063.
+log:1580:- Dec 7, 2026, 10:18 AM MT: the lead (`/root`, 10:13 AM): batch 87 with far's `078812a1`, yes: `80651a9d` may enter history because `2c8d19ea` undoes it; the stone and the lips reach `main` only by addendum. Hero's third scratch trial, yes, one, the last.
+log:1663:- Dec 8, 2026, 3:08 PM MT: the deputy opened the room water's scratch trials 2 and 3 beside Picture 09, unmarked: paving joints show near the eye; trial 2 rides batch 102. Clock ticked 3:07 PM. Package: `out/work/share/s2521/`.
+  [git]
+  c96adef99 | creatures: report entry 488 (a scratch trial on the joints' dark band runs; slip 329)
+  62470f35b | creatures: report entry 425 (slip 297 said; the scratch trial of the fallen spider's curl seen, not kept; the rig as it is printed afresh)
+  810fd368c | creatures: report entry 424 (slip 296 said; the base still seen; a scratch trial of the fallen spider's curl begun)
+##### batch ?185
+  [git]

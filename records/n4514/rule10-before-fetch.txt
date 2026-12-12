@@ -1,0 +1,5 @@
+RULE 10, written before the step starts. Dec 12, 2026, 7:14 AM MT.
+The step: fetch main (65dcc1e818acd4134660fbf96c06d6f190257d37 by the host) into the public clone. A fetch only: no merge, no checkout.
+Counted (MEASURED through the host's tree listing and my own object store): 37 blobs of that head are not held here, 40,874,434 bytes
+unpacked (39 MB); 38 commits lie between fb5b118 and it, older forms may come too: counted at three times, 117 MB at most.
+Free before: work disk 9,647 MB, memory disk 3,979 MB. Would leave: work disk 9,530 MB or more (floor 500); memory disk 3,979 MB (floor 2,000).

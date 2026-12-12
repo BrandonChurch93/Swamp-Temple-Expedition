@@ -1,0 +1,66 @@
+##### E09|E10|E11
+log:393:- Dec 3, 2026, 12:22 PM MT: green by their builders' runs (STATED): the engine's `6b703b8`, the head's v42 `54f69f6`, and together walk's `7c6e518`, far's `956ce41`, perform's `4ce11a9`: batch 13's heads. Far's `3ea0792` and the look's `b7f3e93` run their four.
+log:736:- Dec 4, 2026, 5:27 AM MT: green by its four: `agent/scenes-far` `e1f68110` (take 30, the paving), for batch 22 in `d093116b`'s place; its line on the escape's system is in: E06, E07 have events, E09 to E11 none.
+log:1205:- Dec 5, 2026, 6:04 AM MT: `hands_builder` (5:09 AM MT): head `b18f0e64`; `32d4e098` red by one test, green with the engine's key; four pictures.
+log:1243:- Dec 5, 2026, 7:12 AM MT: `hands_builder` (7:09 AM MT): head `c21b72be`, four not run; last four on `32d4e098`; asks if the emulator's kept pair, drawn again, is taken back; three pictures.
+log:1349:- Dec 5, 2026, 5:00 PM MT: Limit mails, early (STATED): `scenes_far_builder` 4:44 PM MT, `dcea2e10`, bake `ed923a64`; `perform_builder` 4:47 PM MT, `a7dcaba9` green, tip `464339fb`; `creatures_builder` 4:51 PM MT, tip `5aac379d`, bake `e73d0209`.
+  [git]
+  fb5b11846 | Merge agent/walk-coarse-pin 41edcbfda into main as batch 175, by addendum 019: person-coarse.test.ts pin 41,152 to 41,158 and three sums, ASK 74; main stood red at line 99 from batch 167 until this landing.
+  4c4b263e6 | Spider: the sixteenth take laid (more and finer hairs in a smaller file; bake e4cf7bdf)
+  9a51b9b81 | Spider: the thirteenth take laid (the body's hair follows the skin, closer guard hairs, the feelers beside the jaws; bake a4400c8e)
+##### Blocked turns
+log:492:- Dec 3, 2026, 5:55 PM MT: `walk_builder`'s turn was blocked at 5:32 PM MT while it waited for a test run: stopped, no third way, the manager told (Blocked turns). The two older entries are shortened; whole at `a7b09b4`.
+log:645:- Dec 4, 2026, 1:49 AM MT: `walk_builder`'s turn was blocked at 1:43 AM MT in note n2250 (Blocked turns): that step is stopped; the manager is told by mail.
+log:790:- Dec 4, 2026, 10:45 AM MT: the same mail, second and third: a blocked helper's second way is a fresh helper, same brief, on another model; Blocked turns names the last three things recorded before a notice.
+log:860:- Dec 4, 2026, 2:34 PM MT: `scenes_far_builder`: its turn failed at 2:31 PM MT, "Response blocked by safety filter"; that step is stopped for it (Blocked turns). `look_builder` (2:30 PM MT): `f4d0e7d1` green by its four.
+  [git]
+  8f8401fca | The stopped steps: a tracked list, kit/STOPPED-STEPS.md, and one line under Blocked turns pointing there
+  4bf39c647 | PROGRESS and CLOCK: Brandon's words of Dec 11, 10:28 PM MT; the Clock section; nine log lines
+  03d3dd398 | PROGRESS and CLOCK: the Clock section as the tick prints it; a blocked turn; five log lines
+##### E15
+log:151:- Dec 2, 2026, 10:20 PM MT: the rough cut was made again on the lead's machine, from the tree of `agent/cut` at `365dcfc` staged on `main`: `npm run animatic -- --number 02`, from 10:12:38 to 10:20:13 PM MT on two processors. MEASURED: the sha256 of the 4,920 frames as they go to the encoder is `047ecf0653f9cea6af543f890
+log:642:- Dec 4, 2026, 1:36 AM MT: note n2250: `walk_builder` plans the hull's lift at E15 (addendum 009, rule 8), builds none of it, and reads what the take hash is taken over; its limit is 3:36 AM MT.
+log:1073:- Dec 4, 2026, 11:01 PM MT: `walk_builder` (10:50, 10:54 PM MT): head `52ce15a9` on `agent/walk-rooms` red by one test of 2129; it pushes `2c135bb6`; two asks; one picture waits.
+arch:8:- Dec 4, 2026, 1:43 AM MT: `walk_builder`. The same notice, seven minutes into note n2250 (the hull's lift at E15); nothing built; cause UNKNOWN. Stopped; no second way taken.
+  [git]
+  4bf39c647 | PROGRESS and CLOCK: Brandon's words of Dec 11, 10:28 PM MT; the Clock section; nine log lines
+  243ddf911 | Merge agent/roomwater-torrents-spray 5bb09fc38 into main as batch 145, by addendum 019: the escape's torrents by numbers alone: a faster fall beside the arch's foot, fine spray at each foot; reading 3 and 3
+  c34bbcb89 | Merge agent/tools-clock-readings da82f932a into main as batch 142, by addendum 019: the clock reads the list of readings and prints the project score and the lowest in hand apart; one new test file.
+##### helper
+log:1664:- Dec 8, 2026, 3:26 PM MT: compaction, the four-hundred-and-seventy-first; picture check pass, 26 of 26 (3:26 PM). on time: the reading went first, a helper's brief waiting unsent; no picture opened.
+log:1960:- Dec 11, 2026, 5:57 AM MT: Cut, on the lead's yes of 4:02 AM: Running agents is one table row a live builder, name, day, branch and work; start times, limits, states and the idle picture helper's row stay in this file's history.
+log:2007:- Dec 11, 2026, 5:33 PM MT: Batch 135 count squared (the lead, 5:21 PM): 16 files added, ten under tests/sound and six elsewhere, 7 modified; mail 121's twelve new test files were eleven, tests/sound/helpers.mjs being modified.
+  [git]
+  e1514d86b | Merge agent/tools-sound-placing eebfb21aa into main as batch 135, by addendum 019: S1, sound placing code and its tests: allow list, fail-closed build step, no pack and no piece placed; quick set 311
+  d7ec326d6 | Merge origin/main at d9b3dac: the manager's reading of the prompts
+##### 2dd1c44|gate of Phase 2|18 of 19|19 of 19
+log:331:- Dec 3, 2026, 7:38 AM MT: the gate of Phase 2 on `ccbd688`, MEASURED by `tools_builder`: 16 of 18 lines pass. The walk's set-back reports fail; the line of the deployed address is not there.
+log:361:- Dec 3, 2026, 9:48 AM MT: the status of this turn follows this commit, with thirty-three files (Latest pictures). The gate of Phase 2 on `cfb3317`: 17 of 18 lines pass (MEASURED by `tools_builder`); the publish is left.
+log:446:- Dec 3, 2026, 2:54 PM MT: the gate of Phase 2 on `4f7bad7`: 18 of 19 lines pass (MEASURED by `tools_builder`). Green (STATED): the hands' hand-in `813e590`, the head's v58 `4ba4d7f`. Eight pictures go with the status.
+log:493:- Dec 3, 2026, 5:55 PM MT: the manager's mail of 5:49 PM MT is in (Calls by the manager). The gate of Phase 2: 17 of 19. Notes n1740 to six builders, n1750 to two.
+log:523:- Dec 3, 2026, 8:19 PM MT: `lead/batch15` is `5b8aa37`: `main` and nine heads; `tools_builder` writes the register on it and runs the deciding five lines. The gate of Phase 2 on `a7c608f`: 17 of 19 (MEASURED by it).
+log:558:- Dec 3, 2026, 10:39 PM MT: the gate of Phase 2 on `2dd1c44`: 18 of 19 pass, 0 fail (MEASURED by `tools_builder`, 10:03 to 10:23 PM MT). Not there: the blockout from the deployed address; the publish is owed.
+  [git]
+  139757cf1 | Merge agent/tools at b32498e: the register of parts, the leftovers of the rough cut, the host check, the judged list, npm run seq, the gate of Phase 2
+##### played whole|blockout played
+log:928:- Dec 4, 2026, 6:04 PM MT: `engine_builder` (5:26 PM MT): the build of `947dc1b9` played whole on its own machine to the last tick, 38,788, no fault; not at the address; its packed take differs by 16 bytes.
+  [git]
+  e56849d44 | Spider: the cues of the stand-off have one sender, the spider's system
+  88554187e | Alligator: the two of the escape are laid by the walk's timetable, by the metres the boat has gone
+  1492411e8 | Alligator: the arrival by the walk's timetable, and the glide from its rest when the walker leaves the landing
+##### listening file|row 1's takes|one listening
+log:1071:- Dec 4, 2026, 11:01 PM MT: compaction, the two-hundred-and-fifty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: four mails kept raw, logged, pushed; the listening file decided; side UNKNOWN.
+  [git]
+##### 01-BRIEF|09-QA-GAUNTLET|kit indexes|two indexes
+log:118:- Dec 2, 2026, 9:03 PM MT: a fourteenth compaction, at about 9:00 PM MT, right after the edit of this file that logs the four briefs had been run and its tests had passed, and before that edit was committed. The reading came first: with the summary before it, the lead's first step was Part A of addendum 004 from disk, th
+log:134:- Dec 2, 2026, 9:32 PM MT: the cut check came in at 9:27 PM MT, 7 minutes after its start: `index/cutcheck.md` on `agent/index-b` (head `d43ee63`), 8,975 bytes, sha256 `b28417652d7f84f1e66a673a172534009af391d773106beb4eb2715c24a6fef0`, both MEASURED by the lead from the branch and equal to what `sandbox_tester` stated. S
+log:135:- Dec 2, 2026, 9:36 PM MT: a status was delivered with the clock tick of 9:35 PM MT: `Decision needed: None`; Phase 1 in progress; nothing attached, no new picture since 8:47 PM MT; no score yet, 0 of 14 units judged, 0.0 of 36 quality hours used; 0 renders of the world and 0 of 3,000 credits spent; the commit `bf4b1e9`.
+log:175:- Dec 2, 2026, 11:21 PM MT: between the push of 11:20 PM MT and the start of the gate, the lead read `kit/08-BUILD-ORDER.md`, lines 66 to 85, again, and the list of things logged as owed in the index of this file (`index/PROGRESS.md.index.md` on `agent/index-b`). No item of that list is a line of Phase 1's "Done when". O
+log:179:- Dec 2, 2026, 11:30 PM MT: a status was delivered with the clock tick of 11:28 PM MT, the status of the phase gate: `Decision needed: None`; Phase 1 complete, Phase 2 in progress; attached, a copy of the readable copy of the walk table as it stands at `042e7ce` (Latest pictures); no score yet, 0 of 14 units judged, 0.0 
+  [git]
+##### literata|opentype|iwer|audiomap packages
+  [git]
+##### literals
+  [git]
+  a0b54f4a7 | Merge agent/walk at 5cab27d: the mends to the walk table
+  cc5c6e9a3 | The walk check read and ruled on; the manager's calls of 9:51 PM MT logged
