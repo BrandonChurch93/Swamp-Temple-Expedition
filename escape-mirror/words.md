@@ -16,7 +16,7 @@ By the reading, yes.
   stands there, inside the room's own box. On a pixel of the water that is the way from the eye to the water and
   no further.
 - So the mirror holds no mist at all. Where the picture shows a place by its mist alone, an opening with nothing
-  standing behind it, the mirror has black, and the risen water, which shows little but its mirror, shows black.
+  behind it or with what stands behind it in the dark, the mirror has black, and the risen water, which shows little but its mirror, shows black.
   Everything else the mirror sees is darker than the picture has it by the mist of its way, too.
 - The dust and the open sky are in the group before the mirror is drawn (index.ts 439 to 441): the mirror holds
   those. The mist is the one part of the picture it cannot hold today.
@@ -66,6 +66,12 @@ is no risen water, the draws are today's two and nothing more.
 - tests/world/inside.test.ts 781; tests/world/open-sky.test.ts 160.
 - tests/world/risen-water.test.ts reads what tells risen water; it draws no sample.
 
-STATED, not run: none of these draws a sample in a room with risen water, so none changes; pool.test.ts 496 counts
-two draws in the flooded room and holds, the mirror's mist being for risen water alone. No line of them is to
-change; none of my seven roofed-water files is touched.
+The nearest of them: pool.test.ts 537 to 540, inside the case at 524. It lays a small sheet at half the height of
+a dry room, calls it risen in its own words, and counts the draws for an eye over it: two, the mirror and the
+picture. By `risenOf` (src/world/pool.ts 149 to 165) that sheet is no risen water: it lies over no room's whole
+plan and out past it. So `wear` gets false there, the mirror takes no mist, and the count of two holds.
+
+STATED by reading, not run: no standing case draws a sample over water that `risenOf` tells as risen, so none
+changes; pool.test.ts 496 counts two draws in the flooded room and holds, the mirror's mist being for risen water
+alone. No line of them is to change. If a run at the mend shows one that cannot stand as written, I stop and send
+one line for it, as n4434 has it. None of my seven roofed-water files is touched.
