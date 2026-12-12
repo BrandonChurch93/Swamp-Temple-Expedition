@@ -86,3 +86,10 @@ alligator.test in parts:
 - The blade, the grip, the cord and the skin are as on main: the next round takes the blade, the grip and the cord, then the skin.
 - The knuckle grooves on the lamp hand are the same pixels on main and in round 1 (MEASURED in round 1: the hand's pixels did not differ); they belong to the skin's round.
 - ASSETS.md carries no line yet for this round's files: a line is asked of the deputy.
+
+## Added 4:06 PM MT: the two pairs at preview, and the hosted bytes (the deputy's n4670)
+
+- landing-a-preview.jpg, landing-b-preview.jpg, alligator-a-preview.jpg, alligator-b-preview.jpg, and the four -near- crops with -preview: the same views, main 8f77a8ff and round 2 at 824a2bb9, drawn at the sheet's own tier (preview, 4 samples, 1280 by 720), each view at its own tick (landing.test 600, alligator.test 479) and seed 1936 (MEASURED: the stills' own lines). The sides keep the letters of the rough pairs.
+- The counts in the table above are at rough and stand. At preview (MEASURED): landing.test 2,644 pixels differ: 2,435 on the post's lantern (x 837 to 877, y 298 to 416, greatest 193), 209 on the machete in the post (x 930 to 943, y 119 to 243, greatest 9); nothing else. alligator.test 36,366: 28,968 on the lantern (x 0 to 407, y 477 to 719), 7,200 on the machete's grip (x 1059 to 1247, y 494 to 719), 198 on the blade's back edge (x 878 to 958, y 156 to 361); nothing else.
+- Hosted (MEASURED, by git's trees, the sum of the bytes under public/): main 533,085,252; round 2 at 824a2bb9 533,010,407: 74,845 bytes fewer than main. (Round 1 alone stood 115,209 fewer.)
+- ASSETS.md: one line added for this round's ten files, a commit of its own, cd121b2a on agent/hands-quality (the code is as at 824a2bb9).
