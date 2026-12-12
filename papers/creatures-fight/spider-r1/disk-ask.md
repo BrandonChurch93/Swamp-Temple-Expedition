@@ -1,6 +1,6 @@
 # The disk ask before any bake or still of the spider (the deputy's note n4317, point 4)
 
-Written 10:33 PM MT, Dec 11, 2026 (from the clock), by `creatures_builder`. Work disk: 512 MB free by `df -m /home/user/workspace`; the stop is 500. Sizes by `du -sm`, MEASURED at 10:33 PM MT. Nothing was moved or removed for this list, but for one slip named at the foot.
+Written 10:33 PM MT, Dec 11, 2026 (from the clock), by `creatures_builder`. Work disk: 512 MB free by `df -m /home/user/workspace`; the stop is 500. Sizes by `du -sm`, MEASURED between 10:30 and 10:33 PM MT (no stamp was taken at the measure itself). Nothing was moved or removed for this list, but for one slip named at the foot.
 
 ## Folders that a command remakes, largest first
 
@@ -30,4 +30,4 @@ Not listed because no command of mine remakes it: `/home/user/workspace/ste/.git
 
 ## A slip, said plainly
 
-At 10:33 PM MT, starting the second measure, I ran `rm -f /dev/shm/sp1/du.rc`: a marker of five bytes that my own first measure had written two minutes before, on the memory disk. The rule is move, never remove. Nothing else was touched. Slip 421.
+Between 10:30 and 10:33 PM MT (no stamp taken), starting the second measure, I ran `rm -f /dev/shm/sp1/du.rc`: a marker of five bytes that my own first measure had written two minutes before, on the memory disk. The rule is move, never remove. Nothing else was touched. Slip 421.
