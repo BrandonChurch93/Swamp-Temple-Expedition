@@ -108,8 +108,12 @@ the page's world and 342 MB by `du -sm`, as at the run's end. The first clone is
 
 - main: `Swamp-Temple-Expedition/out/work/feet/main/escape.test.png`, 11:19:03 PM.
 - the mend: `Swamp-Temple-Expedition/out/work/feet/mend/escape.test.png`, 11:21:48 PM.
-- the pair, main, the mend, S13, each 640 by 360, unmarked:
-  `escape-record/out/work/q2/handin/feet-foam-escape.test-main-4bf39c647-mend-1ed938643-S13.png`.
+- the pair as n4345 asks it, two small plain pictures beside this file, nothing drawn on them, each half 640 by
+  360 (the stills scaled by ffmpeg, set side by side); sizes read by code (PIL):
+  - `feet-foam/escape.test-before-main-4bf39c647-beside-after-1ed938643.png`: 1280 by 360, 414,204 bytes, sha256
+    begins 94cc95a38443daaf. Left: main 4bf39c647. Right: the mend 1ed938643.
+  - `feet-foam/escape.test-after-1ed938643-beside-S13.png`: 1280 by 360, 771,800 bytes, sha256 begins
+    7eb1c375d3c46f73. Left: the mend 1ed938643. Right: S13 (references/approved, the key's file).
 
 Free space: 3,035 MB before the draws, 3,019 MB after.
 
