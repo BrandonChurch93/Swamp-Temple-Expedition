@@ -938,6 +938,7 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // The wet's gloss, as far as this surface takes it: a pitted stone stays matte under a run of water, a plank shines (wetRoughness below is the same line).
   sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss) * uSfWetOwn);
   sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;
+//@WET_LINE@
   #if defined( LOOK_GLOW )
     // Water stands in patches on a wet face and the stone between them is only damp (wetStandAt below is the same line).
     sfWetStand = mix(uSfGlowPatch.y, 1.0, smoothstep(0.42, 0.58, sfFbm(sfP / uSfGlowPatch.x + 71.0)));
@@ -1017,6 +1018,85 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfLampThrough > 0.0) {
 
 /** The lines of the shader that let the carried light through the thin parts of a surface. */
 export const lampThroughLines: string = LAMP_THROUGH;
+
+// The light a surface sends back toward a point light (an eye at night in a lantern's light): of each point light
+// that lights the point, its light times the surface's number comes back along the light's own way, in the surface's colour for it, strongest
+// where the eye that sees stands on the line from the light to the surface and going out by a power as it leaves that
+// line; a face turned from the light sends none. It is light the surface is given, never light of its own: with no
+// point light, or one that does not reach, nothing is drawn. The numbers are the surface's own keys of the look file
+// (`lanternBack`, `lanternBackSharp`, `lanternBackColour` under surfaces.byName); the lines, their two uniforms and
+// their word in the program's key are laid only for a surface that holds the keys with a number over 0, so a look
+// without them draws letter for letter as before.
+const LAMP_BACK_PARS = /* glsl */ `uniform vec4 uSfLampBack;
+uniform float uSfLampBackSharp;
+`;
+const LAMP_BACK = /* glsl */ `
+#if NUM_POINT_LIGHTS > 0
+if (uSfOn > 0.5 && uLookPlain < 0.5) {
+  IncidentLight sfBack;
+  for (int sfB = 0; sfB < NUM_POINT_LIGHTS; sfB++) {
+    getPointLightInfo(pointLights[sfB], geometryPosition, sfBack);
+    if (sfBack.visible) reflectedLight.directSpecular += uSfLampBack.rgb * (uSfLampBack.a * pow(max(dot(sfBack.direction, geometryViewDir), 0.0), uSfLampBackSharp) * max(dot(geometryNormal, sfBack.direction), 0.0)) * sfBack.color;
+  }
+}
+#endif
+`;
+
+/** The lines of the shader that send a point light's light back toward it, and the uniforms they read. */
+export const lampBackLines: { pars: string; light: string } = { pars: LAMP_BACK_PARS, light: LAMP_BACK };
+
+/** What a surface sends back toward a point light: how many times the light, its sharpness and its colour by the look file's row for its name; null where the row leaves the keys out or the number is 0. */
+export const lampBackOf = (look: LookNumbers, name: string | null): { back: number; sharp: number; colour: readonly [number, number, number] } | null => {
+  const row = name !== null && Object.hasOwn(look.surfaces.byName, name) ? look.surfaces.byName[name] : null;
+  return row && row.lanternBack !== undefined && row.lanternBack > 0 && row.lanternBackSharp !== undefined && row.lanternBackColour !== undefined ? { back: row.lanternBack, sharp: row.lanternBackSharp, colour: row.lanternBackColour } : null;
+};
+
+/**
+ * How many times a point light's light comes back from a surface with the keys, as the lines above count it: the
+ * surface's number, times the cosine between the way to the light and the way to the eye to the power of the
+ * sharpness, times the cosine between the face and the way to the light (each 0 where it would be under 0).
+ */
+export function lampBackShare(back: number, sharp: number, cosLightEye: number, cosFaceLight: number): number {
+  return back * Math.max(cosLightEye, 0) ** sharp * Math.max(cosFaceLight, 0);
+}
+
+// The wet line where a surface crosses the swamp's water (`wetLine01`, `wetLineM`, `wetLineColour` under
+// surfaces.byName): within the line's half height of the water the surface's colour goes to the line's colour by
+// the share, fully at the water and not at all at the half height, and the surface is as glossy there as the wet is.
+// It is lit as the surface is lit and gives no light of its own. The water's height is the one the wet band reads
+// (uLookWaterY). Laid only for a surface that holds the keys with a share over 0.
+const WET_LINE_PARS = /* glsl */ `uniform vec4 uSfWetLine;
+uniform float uSfWetLineM;
+`;
+const WET_LINE = /* glsl */ `  {
+    float sfLine = uSfWetLine.a * (1.0 - smoothstep(0.0, uSfWetLineM, abs(sfOverWater)));
+    sfAlbedo = mix(sfAlbedo, uSfWetLine.rgb, sfLine);
+    sfRough = mix(sfRough, uSfWet.z, sfLine);
+    sfWetGloss = max(sfWetGloss, sfLine);
+  }
+`;
+const WET_LINE_PLACE = '//@WET_LINE@\n';
+
+/** The lines of the shader that draw the wet line at the water on a surface with the keys, and the uniforms they read. */
+export const wetLineLines: { pars: string; body: string } = { pars: WET_LINE_PARS, body: WET_LINE };
+
+/** A surface's wet line by the look file's row for its name: its share, its half height in metres and its colour; null where the row leaves the keys out or the share is 0. */
+export const wetLineOf = (look: LookNumbers, name: string | null): { line01: number; halfM: number; colour: readonly [number, number, number] } | null => {
+  const row = name !== null && Object.hasOwn(look.surfaces.byName, name) ? look.surfaces.byName[name] : null;
+  return row && row.wetLine01 !== undefined && row.wetLine01 > 0 && row.wetLineM !== undefined && row.wetLineColour !== undefined ? { line01: row.wetLine01, halfM: row.wetLineM, colour: row.wetLineColour } : null;
+};
+
+/** How far a surface's colour goes to its wet line's colour at a height over the water (under it: a height under 0): the lines' own sum. */
+export function wetLineShare(line01: number, halfM: number, overWaterM: number): number {
+  const t = Math.min(Math.max(Math.abs(overWaterM) / halfM, 0), 1);
+  return line01 * (1 - t * t * (3 - 2 * t));
+}
+
+/** The height of a surface's wet band over the water in metres: its own (`wetBandM` under surfaces.byName) where its row has one, and the look's one otherwise. */
+export const wetBandOf = (look: LookNumbers, name: string | null): number => {
+  const row = name !== null && Object.hasOwn(look.surfaces.byName, name) ? look.surfaces.byName[name] : null;
+  return row?.wetBandM ?? look.surfaces.wetBandM;
+};
 
 /** The share of the carried light that comes through a surface's thin parts: the look file's row for its name, and none where it has no row. */
 export const lampThroughOf = (look: LookNumbers, name: string | null): number => (name !== null && Object.hasOwn(look.surfaces.lanternThroughByName, name) ? look.surfaces.lanternThroughByName[name] : 0);
@@ -1588,7 +1668,7 @@ const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length
  * `${THIN_ATTRIBUTE}`: how thin the shape is at a point, by which the carried light comes through (LAMP_THROUGH). `coat`
  * says it has `${COAT_ATTRIBUTE}`: how long the coat of hair stands at a point (COAT_SOFT, COAT_SHEEN).
  */
-export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false, thin = false, coat = false): THREE.MeshStandardMaterial {
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false, thin = false, coat = false, rowPieces = false): THREE.MeshStandardMaterial {
   const s = look.surfaces;
   const grey = look.standIn.albedo01;
   const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
@@ -1632,7 +1712,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01 * (n ? n.mossMaskTimes : 1), s.lichenM * (n ? n.lichenSizeTimes : 1), s.fineM) },
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
     uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },
-    uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
+    uSfWet: { value: new THREE.Vector4(wetBandOf(look, name), s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
     uSfCourse: { value: new THREE.Vector4(drawnCourseM(look, name, tone), coursesOf(look, name)?.blockM ?? 1, coursesOf(look, name)?.jointM ?? 1, coursesOf(look, name)?.jointMoss ?? 0) },
     uSfWear: { value: new THREE.Vector4(coursesOf(look, name)?.wearM ?? 1, coursesOf(look, name)?.wearDeepM ?? 0, coursesOf(look, name)?.wearDark01 ?? 0, coursesOf(look, name)?.stain01 ?? 0) },
@@ -1704,6 +1784,14 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   if (glow) Object.assign(uniforms, glow, { uSfGlowPatch: { value: new THREE.Vector2(look.inside.wetGlowPatchM, look.inside.wetGlowDamp01) } });
   // The sun's mirrored part on a wet surface: its lines are laid only where the look file's share is not 1.
   const wetSun = s.wetSunMirror01 !== 1;
+  // What the surface sends back toward a point light, and its wet line at the water: each is laid only where the surface's row holds its keys.
+  // The pieces a surface's own row of the look file may ask for (the carried light from behind, the line at the
+  // water) are laid where the one who dresses asks for them (`rowPieces`: the dresser of a model does), as the thin
+  // parts and the coat are: asked without it, a surface compiles the program it shares with every other.
+  const lampBack = rowPieces ? lampBackOf(look, name) : null;
+  if (lampBack) Object.assign(uniforms, { uSfLampBack: { value: new THREE.Vector4(...lampBack.colour, lampBack.back) }, uSfLampBackSharp: { value: lampBack.sharp } });
+  const wetLine = rowPieces ? wetLineOf(look, name) : null;
+  if (wetLine) Object.assign(uniforms, { uSfWetLine: { value: new THREE.Vector4(...wetLine.colour, wetLine.line01) }, uSfWetLineM: { value: wetLine.halfM } });
   if (field) {
     // The second set of sheets: none until the table's are read and laid (./maps.ts, laySecond).
     const second: SecondSheets = { colour: { value: NO_SHEET }, normal: { value: NO_SHEET }, height: { value: NO_SHEET }, has: { value: new THREE.Vector3(0, 0, 0) } };
@@ -1719,14 +1807,20 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'flow' ? `\nattribute vec2 ${FLOW_ATTRIBUTE};\nvarying vec2 vLookFlow;` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grain === 'flow' ? `vLookFlow = ${FLOW_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${roomWetPars(wetFloor ? rooms.length : 0)}${roomTintPars(roomTint ? rooms.length : 0)}${roomRoofPars(roomRoof ? rooms.length : 0)}${sidePars(side.length)}${thrownPars(thrown !== null)}${glowPars(glow !== null)}${SURFACE_PARS}`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY.replace(FLOOR_WET_PLACE, wetFloor ? FLOOR_WET : '')}\n${COAT_SOFT}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${lampBack ? LAMP_BACK_PARS : ''}${wetLine ? WET_LINE_PARS : ''}${softPars(soft.length)}${roomPars(rooms.length)}${roomWetPars(wetFloor ? rooms.length : 0)}${roomTintPars(roomTint ? rooms.length : 0)}${roomRoofPars(roomRoof ? rooms.length : 0)}${sidePars(side.length)}${thrownPars(thrown !== null)}${glowPars(glow !== null)}${SURFACE_PARS}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY.replace(FLOOR_WET_PLACE, wetFloor ? FLOOR_WET : '').replace(WET_LINE_PLACE, wetLine ? WET_LINE : '')}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
       .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}${roomTint ? ROOM_TINT : ''}${roomRoof ? ROOM_ROOF : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}\n${COAT_MIRROR}\n${RIM_CONE}\n${HOLLOW}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
+    // The carried light from behind (the look file's lanternBack keys of this surface): laid right after the carried
+    // light through the thin parts and before the coat's sheen, and only where the keys stand; without them no line moves.
+    if (lampBack) {
+      if (shader.fragmentShader.split(LAMP_THROUGH).length !== 2) throw new Error('surfaces: the carried light from behind finds no one place after the light through the thin parts');
+      shader.fragmentShader = shader.fragmentShader.replace(LAMP_THROUGH, () => LAMP_THROUGH + LAMP_BACK);
+    }
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${wetFloor ? '-wetfloor' : ''}${roomTint ? '-roomtint' : ''}${roomRoof ? '-roomroof' : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}${thrown ? '-thrown' : ''}${glow ? '-glow' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${wetFloor ? '-wetfloor' : ''}${roomTint ? '-roomtint' : ''}${roomRoof ? '-roomroof' : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}${thrown ? '-thrown' : ''}${glow ? '-glow' : ''}${lampBack ? '-lampback' : ''}${wetLine ? '-wetline' : ''}`;
   material.name = name ?? '';
   return material;
 }
