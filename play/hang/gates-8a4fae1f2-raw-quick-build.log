@@ -1,0 +1,40 @@
+WHO scenes_near_builder
+HEAD 8a4fae1f27862d5dde1f80f5e1a79456bcec134c (branch agent/scenes-near-landing-hang)
+TREE 0 changed files
+DATE Sat Dec 12 03:40:27 MST 2026
+FREE DISK BEFORE 1303 MB
+COMMAND npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 425059432 bytes before, 247883568 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-CJAAd8di.js                       24.17 kB │ gzip:   9.67 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DdrdzlRQ.js                   61.70 kB │ gzip:  22.51 kB
+dist/assets/walked-qUk6aZbz.js                     241.51 kB │ gzip:  77.00 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/world-BwxeP3SW.js                    1,491.69 kB │ gzip: 394.60 kB
+dist/assets/_virtual_showcase-world-BlEiWsgj.js  1,497.83 kB │ gzip: 224.47 kB
+
+✓ built in 3.47s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.2s of the 3.5s build (92%).
+
+  total  %build  calls   avg   max  callback
+   1.4s     40%      1  1.4s  1.4s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 4
+FREE DISK AFTER 1303 MB
+ENDED Sat Dec 12 03:40:31 MST 2026

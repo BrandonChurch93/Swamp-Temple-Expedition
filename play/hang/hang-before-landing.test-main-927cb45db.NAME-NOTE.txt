@@ -1,0 +1,1 @@
+NOTE Sat Dec 12 02:46:47 MST 2026: the still named hang-before-landing.test-main-927cb45db is drawn on main 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd (main had moved when I fetched); to be moved to hang-before-landing.test-main-0b1baf1ec when done.

@@ -1,0 +1,52 @@
+WHO scenes_near_builder
+HEAD the files of take 177 in out/work/near/bake/hang-177; layout and config of ste-pairs at 1ea6e6d0cd8de6ca85c602624d7c8d2f17e7d0fe
+COMMAND python3 out/work/near/scratch/moss_way_clear.py ../ste-pairs hanging-moss 2.2 out/work/near/bake/hang-177/<the four changed files>
+landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb points of hanging-moss 3030 lowest y -0.4
+  area 1 : points lower than 2.2 m over the way 528 ; the nearest of them in plan 0.996 m from the way, at [2.13, 0.84, 57.91] , 1.54 m over it; within 0.6 m of the way 0
+  area 2 : points lower than 2.2 m over the way 528 ; the nearest of them in plan 8.359 m from the way, at [1.6, 1.49, 57.36] , 2.19 m over it; within 0.6 m of the way 0
+  area 2a : points lower than 2.2 m over the way 10 ; the nearest of them in plan 18.622 m from the way, at [2.03, -0.24, 57.91] , 1.96 m over it; within 0.6 m of the way 0
+  area 3 : points lower than 2.2 m over the way 296 ; the nearest of them in plan 35.722 m from the way, at [1.61, 0.97, 57.44] , 2.17 m over it; within 0.6 m of the way 0
+  area 4 : points lower than 2.2 m over the way 1032 ; the nearest of them in plan 54.224 m from the way, at [3.78, 1.6, 55.29] , 1.6 m over it; within 0.6 m of the way 0
+  area 5 : points lower than 2.2 m over the way 1032 ; the nearest of them in plan 56.02 m from the way, at [3.78, 1.6, 55.29] , 1.6 m over it; within 0.6 m of the way 0
+  area 6 : points lower than 2.2 m over the way 1032 ; the nearest of them in plan 69.994 m from the way, at [3.78, 1.6, 55.29] , 1.6 m over it; within 0.6 m of the way 0
+  area 7 : points lower than 2.2 m over the way 374 ; the nearest of them in plan 87.536 m from the way, at [1.6, 1.07, 57.42] , 2.07 m over it; within 0.6 m of the way 0
+  area 7a : points lower than 2.2 m over the way 10 ; the nearest of them in plan 94.699 m from the way, at [2.03, -0.24, 57.91] , 1.96 m over it; within 0.6 m of the way 0
+  area 8 : points lower than 2.2 m over the way 10 ; the nearest of them in plan 97.432 m from the way, at [2.03, -0.24, 57.91] , 1.96 m over it; within 0.6 m of the way 0
+  area 9 : points lower than 2.2 m over the way 336 ; the nearest of them in plan 5.878 m from the way, at [2.13, 0.84, 57.91] , 1.94 m over it; within 0.6 m of the way 0
+landing-trunk-left.glb points of hanging-moss 9950 lowest y 0.011
+  area 1 : points lower than 2.2 m over the way 918 ; the nearest of them in plan 1.336 m from the way, at [1.92, 1.42, 53.09] , 2.12 m over it; within 0.6 m of the way 0
+  area 2 : points lower than 2.2 m over the way 918 ; the nearest of them in plan 3.017 m from the way, at [-0.27, 0.82, 51.44] , 1.52 m over it; within 0.6 m of the way 0
+  area 2a : no point lower than 2.2 m over the way; nearest point in plan 8.36 m
+  area 3 : points lower than 2.2 m over the way 446 ; the nearest of them in plan 28.882 m from the way, at [-2.18, 0.95, 50.55] , 2.15 m over it; within 0.6 m of the way 0
+  area 4 : points lower than 2.2 m over the way 2740 ; the nearest of them in plan 49.362 m from the way, at [-2.17, 1.24, 50.51] , 1.24 m over it; within 0.6 m of the way 0
+  area 5 : points lower than 2.2 m over the way 2740 ; the nearest of them in plan 51.161 m from the way, at [-2.17, 1.24, 50.51] , 1.24 m over it; within 0.6 m of the way 0
+  area 6 : points lower than 2.2 m over the way 2740 ; the nearest of them in plan 65.151 m from the way, at [-2.17, 1.24, 50.51] , 1.24 m over it; within 0.6 m of the way 0
+  area 7 : points lower than 2.2 m over the way 600 ; the nearest of them in plan 80.665 m from the way, at [-2.17, 1.09, 50.54] , 2.09 m over it; within 0.6 m of the way 0
+  area 7a : points lower than 2.2 m over the way 86 ; the nearest of them in plan 87.683 m from the way, at [-3.4, 0.46, 50.98] , 2.05 m over it; within 0.6 m of the way 0
+  area 8 : no point lower than 2.2 m over the way; nearest point in plan 85.51 m
+  area 9 : points lower than 2.2 m over the way 520 ; the nearest of them in plan 4.834 m from the way, at [1.78, 1.08, 53.08] , 2.18 m over it; within 0.6 m of the way 0
+landing-trunk-right-of-the-boardwalk.glb points of hanging-moss 3730 lowest y -0.349
+  area 1 : points lower than 2.2 m over the way 576 ; the nearest of them in plan 1.43 m from the way, at [4.41, 1.0, 55.3] , 1.7 m over it; within 0.6 m of the way 0
+  area 2 : points lower than 2.2 m over the way 576 ; the nearest of them in plan 6.609 m from the way, at [4.66, 0.82, 54.81] , 1.52 m over it; within 0.6 m of the way 0
+  area 2a : points lower than 2.2 m over the way 18 ; the nearest of them in plan 16.499 m from the way, at [4.54, -0.14, 55.26] , 2.06 m over it; within 0.6 m of the way 0
+  area 3 : points lower than 2.2 m over the way 378 ; the nearest of them in plan 33.382 m from the way, at [4.66, 0.82, 54.81] , 2.02 m over it; within 0.6 m of the way 0
+  area 4 : points lower than 2.2 m over the way 968 ; the nearest of them in plan 53.274 m from the way, at [2.97, 2.13, 54.39] , 2.13 m over it; within 0.6 m of the way 0
+  area 5 : points lower than 2.2 m over the way 968 ; the nearest of them in plan 55.072 m from the way, at [2.97, 2.13, 54.39] , 2.13 m over it; within 0.6 m of the way 0
+  area 6 : points lower than 2.2 m over the way 968 ; the nearest of them in plan 69.055 m from the way, at [2.97, 2.13, 54.39] , 2.13 m over it; within 0.6 m of the way 0
+  area 7 : points lower than 2.2 m over the way 458 ; the nearest of them in plan 85.033 m from the way, at [4.66, 0.82, 54.81] , 1.82 m over it; within 0.6 m of the way 0
+  area 7a : points lower than 2.2 m over the way 18 ; the nearest of them in plan 92.195 m from the way, at [4.6, -0.14, 55.25] , 2.06 m over it; within 0.6 m of the way 0
+  area 8 : points lower than 2.2 m over the way 18 ; the nearest of them in plan 94.867 m from the way, at [4.6, -0.14, 55.25] , 2.06 m over it; within 0.6 m of the way 0
+  area 9 : points lower than 2.2 m over the way 434 ; the nearest of them in plan 1.708 m from the way, at [5.84, 1.08, 55.74] , 2.18 m over it; within 0.6 m of the way 0
+landing-trunk-far-right.glb points of hanging-moss 10540 lowest y -0.347
+  area 1 : points lower than 2.2 m over the way 826 ; the nearest of them in plan 5.751 m from the way, at [7.07, 1.34, 50.04] , 2.04 m over it; within 0.6 m of the way 0
+  area 2 : points lower than 2.2 m over the way 826 ; the nearest of them in plan 5.315 m from the way, at [6.79, 1.16, 49.54] , 1.86 m over it; within 0.6 m of the way 0
+  area 2a : points lower than 2.2 m over the way 8 ; the nearest of them in plan 16.563 m from the way, at [13.5, -0.08, 49.0] , 2.12 m over it; within 0.6 m of the way 0
+  area 3 : points lower than 2.2 m over the way 360 ; the nearest of them in plan 28.788 m from the way, at [7.05, 0.96, 49.66] , 2.16 m over it; within 0.6 m of the way 0
+  area 4 : points lower than 2.2 m over the way 2376 ; the nearest of them in plan 48.267 m from the way, at [8.59, 2.0, 48.7] , 2.0 m over it; within 0.6 m of the way 0
+  area 5 : points lower than 2.2 m over the way 2376 ; the nearest of them in plan 50.039 m from the way, at [8.59, 2.0, 48.7] , 2.0 m over it; within 0.6 m of the way 0
+  area 6 : points lower than 2.2 m over the way 2376 ; the nearest of them in plan 63.655 m from the way, at [13.15, 0.99, 47.68] , 0.99 m over it; within 0.6 m of the way 0
+  area 7 : points lower than 2.2 m over the way 498 ; the nearest of them in plan 78.885 m from the way, at [13.15, 0.99, 47.68] , 1.99 m over it; within 0.6 m of the way 0
+  area 7a : points lower than 2.2 m over the way 8 ; the nearest of them in plan 87.08 m from the way, at [13.8, -0.01, 48.93] , 2.19 m over it; within 0.6 m of the way 0
+  area 8 : points lower than 2.2 m over the way 8 ; the nearest of them in plan 89.496 m from the way, at [13.8, -0.01, 48.93] , 2.19 m over it; within 0.6 m of the way 0
+  area 9 : points lower than 2.2 m over the way 430 ; the nearest of them in plan 1.026 m from the way, at [6.91, 1.04, 49.8] , 2.14 m over it; within 0.6 m of the way 0
+RC 0

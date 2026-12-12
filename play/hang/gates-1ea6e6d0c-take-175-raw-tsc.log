@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD 1ea6e6d0cd8de6ca85c602624d7c8d2f17e7d0fe (branch agent/scenes-near-landing-hang)
+TREE 0 changed files
+DATE Sat Dec 12 03:17:53 MST 2026
+FREE DISK BEFORE 1340 MB
+COMMAND npx tsc --noEmit -p .
+RC 0
+SECONDS 3
+FREE DISK AFTER 1340 MB
+ENDED Sat Dec 12 03:17:56 MST 2026

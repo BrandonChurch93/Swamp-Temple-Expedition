@@ -1,0 +1,36 @@
+WHO scenes_near_builder
+HEAD 7913246f1db215b079e4a1b4225a0048c141bd84 + the case, with main's four trunk files put back in place (the copy the case must find)
+COMMAND npx vitest run src/scenes/landing/models.test.ts -t 'hangs moss lower'
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/landing/models.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m6 skipped[39m[2m)[22m[32m 119[2mms[22m[39m
+     [2m[90m↓[39m[22m hands to the page the table the config names, each part of it a still thing of its area once, and no stand-in of them; the boat is no part of it
+     [2m[90m↓[39m[22m holds each file to its row of the table and to the sheets of the folder it lies in, and a material of no table is found
+     [2m[90m↓[39m[22m stands each built thing on its own solid of the layout where the walker comes up to it, and a copy pushed aside by the solid's width is found
+     [2m[90m↓[39m[22m lays the boards of a way of steps under its footing and no wider than it, and a copy raised by a hand or pushed aside is found
+     [2m[90m↓[39m[22m names in the mooring post's row its four drawn faces, each where the file's skin lies and looking out of the wood, and a copy with the faces of the solid is found
+     [2m[90m↓[39m[22m shows a face of every post to every side, and a copy with one side wound inward is found
+[31m     [31m×[31m hangs moss lower than the top fifth of the frame of the landing's picture, and a copy whose moss hangs from the frame's top alone is found[39m[32m 118[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/landing/models.test.ts[2m > [22mthe landing's first built pass[2m > [22mhangs moss lower than the top fifth of the frame of the landing's picture, and a copy whose moss hangs from the frame's top alone is found
+[31m[1mAssertionError[22m: expected 0 to be greater than or equal to 60[39m
+[36m [2m❯[22m src/scenes/landing/models.test.ts:[2m309:63[22m[39m
+    [90m307|[39m     [34mexpect[39m(tresses[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m1000[39m)[33m;[39m
+    [90m308|[39m     [35mconst[39m now [33m=[39m [34mhang[39m(tresses)[33m;[39m
+    [90m309|[39m     expect(now.feet).toBeGreaterThan(1000); expect(now.lower).toBeGrea…
+    [90m   |[39m                                                               [31m^[39m
+    [90m310|[39m     // The broken copy: the same files without the tresses that hang f…
+    [90m311|[39m     const topAlone = hang(tresses.filter((tress) => { const top = seen…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m6 skipped[39m[90m (7)[39m
+[2m   Start at [22m 09:09:35
+[2m   Duration [22m 2.34s[2m (transform 1.19s, setup 0ms, import 1.89s, tests 119ms, environment 0ms)[22m
+
+RC 1

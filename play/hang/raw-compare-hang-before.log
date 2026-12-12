@@ -1,0 +1,11 @@
+WHO scenes_near_builder
+HEAD 1ea6e6d0cd8de6ca85c602624d7c8d2f17e7d0fe
+COMMAND npm run compare -- --key S01 --still out/work/near/mends/hang-before-landing.test-main-0b1baf1ec.png
+
+> swamp-temple-expedition@0.0.0 compare
+> node tools/compare.mjs --key S01 --still out/work/near/mends/hang-before-landing.test-main-0b1baf1ec.png
+
+compare: still (2720x1530 shown at 748x421) beside S01 (2720x1530 shown at 748x421)
+compare: UNKNOWN: no record of the still lies beside it. Whether the still is a stand-in is not known, and the gate takes no such comparison.
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S01.png
+RC 0

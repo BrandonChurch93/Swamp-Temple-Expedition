@@ -1,0 +1,34 @@
+WHO scenes_near_builder
+HEAD ste-pairs at 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd (main; its landing trunk files)
+COMMAND python3 ste/out/work/near/scratch/hang_measure.py /home/user/workspace/ste-pairs landing.test -
+landing.test beside S01; camera at [2.58, 0.49, 67.61]
+  landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb: tresses 212; stem at x 1.1 z 58.0, 9.8 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 3497 of 11584, across 0.18 to 0.52, down 0.00 to 0.86
+  landing-trunk-far-left.glb: tresses 519; stem at x -11.0 z 50.3, 22.0 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 31 of 13982, across 0.06 to 0.08, down 0.00 to 0.00
+  landing-trunk-far-right.glb: tresses 879; stem at x 13.9 z 48.7, 22.1 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 7326 of 13832, across 0.62 to 0.97, down 0.00 to 0.51
+  landing-trunk-left.glb: tresses 847; stem at x -2.5 z 51.5, 16.9 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 7163 of 14712, across 0.07 to 0.40, down 0.00 to 0.57
+  landing-trunk-left-far.glb: tresses 507; stem at x -8.0 z 57.9, 14.4 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 0 of 13092
+  landing-trunk-right-near.glb: tresses 501; stem at x 8.4 z 61.4, 8.6 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 1325 of 15972, across 0.38 to 1.00, down 0.02 to 0.93
+  landing-trunk-right-of-the-boardwalk.glb: tresses 269; stem at x 5.5 z 55.9, 12.1 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 4025 of 11666, across 0.48 to 0.77, down 0.01 to 0.68
+tresses 3734; with the foot in the frame 1531
+  of them hung (the top) over the top edge 314, inside the top fifth 1217, lower than the top fifth 0 (share 0.0000)
+  the feet reach down the frame: 50th 0.147, 90th 0.213, 99th 0.277, lowest 0.312 of its height
+  left third: feet 557, hung lower than the top fifth 0, feet 90th 0.230
+  middle third: feet 334, hung lower than the top fifth 0, feet 90th 0.220
+  right third: feet 640, hung lower than the top fifth 0, feet 90th 0.197
+RC 0
+COMMAND python3 ste/out/work/near/scratch/hang_measure.py /home/user/workspace/ste-pairs landing.test ste/out/work/near/bake/hang-175
+landing.test beside S01; camera at [2.58, 0.49, 67.61]
+  landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb: tresses 281; stem at x 1.1 z 58.0, 9.8 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 3497 of 11584, across 0.18 to 0.52, down 0.00 to 0.86
+  landing-trunk-far-left.glb: tresses 519; stem at x -11.0 z 50.3, 22.0 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 31 of 13982, across 0.06 to 0.08, down 0.00 to 0.00
+  landing-trunk-far-right.glb: tresses 1064; stem at x 13.9 z 48.7, 22.1 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 7326 of 13832, across 0.62 to 0.97, down 0.00 to 0.51
+  landing-trunk-left.glb: tresses 981; stem at x -2.5 z 51.5, 16.9 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 7163 of 14712, across 0.07 to 0.40, down 0.00 to 0.57
+  landing-trunk-left-far.glb: tresses 507; stem at x -8.0 z 57.9, 14.4 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 0 of 13092
+  landing-trunk-right-near.glb: tresses 501; stem at x 8.4 z 61.4, 8.6 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 1325 of 15972, across 0.38 to 1.00, down 0.02 to 0.93
+  landing-trunk-right-of-the-boardwalk.glb: tresses 330; stem at x 5.5 z 55.9, 12.1 m from the camera; bark -2.6 to 16.0 m high; bark points in the frame 4025 of 11666, across 0.48 to 0.77, down 0.01 to 0.68
+tresses 4183; with the foot in the frame 1980
+  of them hung (the top) over the top edge 317, inside the top fifth 1561, lower than the top fifth 102 (share 0.0515)
+  the feet reach down the frame: 50th 0.148, 90th 0.237, 99th 0.318, lowest 0.378 of its height
+  left third: feet 698, hung lower than the top fifth 38, feet 90th 0.256
+  middle third: feet 463, hung lower than the top fifth 19, feet 90th 0.240
+  right third: feet 819, hung lower than the top fifth 45, feet 90th 0.210
+RC 0
