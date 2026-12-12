@@ -121,12 +121,12 @@ describe('the roof light, the shafts and the mist of a room while water has rise
     expect(sum(risen.uLight, near)).toBeLessThan(sum(wayIn.uLight, near));
     expect(sum(risen.uLight, far)).toBeLessThan(sum(wayIn.uLight, far));
     // The far shaft's glow thins below its hole (on the way in it does not), and it stands in no rays: one gap, wider than its opening.
-    expect((risen.uSpread as number[][])[far][1]).toBeGreaterThan(0);
+    for (const k of ['uSpread', 'uSplit', 'uGap', 'uHaze']) expect((risen[k] as unknown[])[far], k).toEqual((wayIn[k] as unknown[])[far]);
     expect((wayIn.uSpread as number[][])[far][1]).toBe(0);
     const farSplit = row.shafts['Hole in the roof above the webs'].split!;
     const farShaft = shafts[far];
-    expect(farSplit.passM).toBe(farSplit.everyM);
-    expect(farSplit.everyM).toBeGreaterThan(Math.max(...farShaft.opening!.size));
+    expect(farSplit).toEqual(look.inside.shaftSplitByFire[farShaft.name]);
+    expect([farSplit.across, farSplit.everyM, farSplit.passM, farSplit.softM, farSplit.wanderM, farSplit.wanderEveryM, farSplit.haze01, farSplit.spread01]).toEqual([[1, 0, 0], 0.28, 0.13, 0.1, 0.08, 1.3, 0.3, undefined]);
     // A shaft's gain is the row's number in place of the way in's, and the way in's where the row names none.
     expect(risenGainOf(look, hall, 'Hole in the roof above the webs')).toBeCloseTo(look.inside.shaftMistTimes * row.shafts['Hole in the roof above the webs'].mistTimes! / (4 * Math.PI), 12);
     expect(risenGainOf(look, hall, 'Near hole in the roof of the hall')).toBe(beamGainOf(look, 'Near hole in the roof of the hall'));
