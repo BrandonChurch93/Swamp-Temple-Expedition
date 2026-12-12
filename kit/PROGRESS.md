@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch137 is on `main`; batch138 is not cut.
+- Open step: batches: batch138 is on `main`; batch139 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3225,6 +3225,16 @@ none
 - Dec 11, 2026, 7:42 PM MT: The alligator is recorded 5, the lowest reading in hand (walk's), on the lead's word of 7:37 PM; its ceiling is 6: no stand-in by code, two severe faults open; no clip judged.
 - Dec 11, 2026, 7:42 PM MT: Walk's look sample, a reading and no score: heart 3; landing, boardwalk, crossing, gate, logrun, roots, spider 4; causeway, alligator 5; flooded, sideroom set aside, walk built on them; escape, hands not made.
 - Dec 11, 2026, 7:42 PM MT: Rule 9 is departed from by Brandon's words of Dec 6: the lead gives no build finished word, sound is not made and stand-ins remain; rounds go on; the clock runs as started.
+- Dec 11, 2026, 8:07 PM MT: Landed, by addendum 019: batch 138, agent/tools-sound-words 163e23c75 merged into main: the pack index of S2, the page case turned, the sound tool's stop on unknown words, two new sound test files
+- Dec 11, 2026, 8:07 PM MT: Recorded: the quick list grown by tools' new test files tests/sound/words.test.mjs and tests/sound/promises.test.mjs; 313 quick files, 61 slow.
+- Dec 11, 2026, 8:07 PM MT: Batch 138: the pack index audio/packs.json (56 sounds placed, 110 cues silent), the page case turned on the lead's word, the sound tool's stop on unknown words, two new sound test files.
+- Dec 11, 2026, 8:07 PM MT: Fault 95: mine: at 6:37 PM I gave the sound tool --help, a word it did not know; it ran its dry run outside the no-network wrapper; mended in batch 138, exit 2.
+- Dec 11, 2026, 8:07 PM MT: Fault 94's mend, an index refresh before the trial script's merge abort, stands UNPROVEN: the stale entry was not made again; the script's record copy lands with this record.
+- Dec 11, 2026, 8:07 PM MT: On the lead's leave of 6:49 PM engine removed the b111ee8da build from its memory disk; sound's runs 14 and 19 stand in its private clone at 8a17d66b5, not pushed.
+- Dec 11, 2026, 8:07 PM MT: Not held: four git fetches of the sound line are not bound to the allow list; the tool says so before each; an end list line; placed and packed are held by tests/sound/promises.test.mjs.
+- Dec 11, 2026, 8:10 PM MT: Round 1, the alligator: two reviewers of the lead, reused, each alone, looked at its still under neutral names; by rule 41 two faults rise to severe, one to major; two are new.
+- Dec 11, 2026, 8:10 PM MT: On the same still the blade, the hands and the lantern open the list of hands: two severe, one major. The frame's light, reeds and a floating wire wait for the boardwalk's round.
+- Dec 11, 2026, 8:10 PM MT: The deputy's readings at phone size beside the approved pictures, no scores: flooded 4, sideroom 4, crossing 4, landing 4, boardwalk 4, heart 3; notes in each unit's folder under out/work/in/rounds.
 
 ## From planning (Dec 1, 2026)
 
