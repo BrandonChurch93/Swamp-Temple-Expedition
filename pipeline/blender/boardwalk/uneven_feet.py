@@ -18,6 +18,11 @@ inside its frame:
 - never makes a tress longer where the camera would then see it before a solid of the layout of one of the kinds
   `thickenMoss.leftAsItIsBeforeKinds` (the tress nearer than the solid's middle, their boxes in the frame meeting):
   the pictures have no moss before the faces of the great stone heads;
+- (take 176, Dec 12, 2026; the deputy's note n4415, point 2: "that one tress no longer and no heavier than on main
+  ... the other feet kept as they are") never makes a tress longer that hangs nearer the view's camera than
+  `notLongerNearerM.m` in a file of `notLongerNearerM.files`: SEEN in take 174's frame beside S03, the bunches of the
+  left trunk that hang 11 to 12.5 m before the camera from over the frame's top edge, drawn out, read as one dark
+  slab; no draw changes for it, so every other tress is written as take 174 wrote it;
 - stretches each tress of the place by that share down from its own top: a point keeps its place in plan and its
   share of the tress's length. A top never moves, so each tress hangs from what it hung from.
 Only the heights of the moss's points change: no point, triangle or other list of the file is added or taken away, and
@@ -33,7 +38,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thicken_moss import SHAPES, KIND, WIDE, camera, seen, boxes, pieces  # the same camera, frame and pieces as the step that thickened the moss
 
-STEP = SHAPES['unevenFeet']
+STEP = SHAPES['unevenFeet']; NEAR = STEP.get('notLongerNearerM')
 
 def main(src, out, root):
     cfg = json.load(open(os.path.join(root, 'config', 'showcase.json'), encoding='utf8'))
@@ -79,7 +84,7 @@ def main(src, out, root):
     places = {}
     for t in tresses:
         top = P[t][P[t][:, 1] >= P[t][:, 1].max() - 1e-4].mean(axis=0); places.setdefault(tuple(int(round(v / STEP['placeM'])) for v in top), []).append(t)
-    out_P = P.copy(); told = {'tresses': len(tresses), 'places': len(places), 'placesInTheFrame': 0, 'tressesInTheFrame': 0, 'longer': 0, 'shorter': 0, 'heldByTheLowest': 0, 'notLongerBeforeASolid': 0}; feet0 = []; feet1 = []; shares = []
+    out_P = P.copy(); told = {'tresses': len(tresses), 'places': len(places), 'placesInTheFrame': 0, 'tressesInTheFrame': 0, 'longer': 0, 'shorter': 0, 'heldByTheLowest': 0, 'notLongerBeforeASolid': 0, 'notLongerNear': 0}; feet0 = []; feet1 = []; shares = []
     for key in sorted(places):
         ts = places[key]
         if not any(box_of(P[t])[0] for t in ts): continue
@@ -87,6 +92,8 @@ def main(src, out, root):
         f = math.exp(Wv['ln'] * math.sin(2 * math.pi * float(mid @ al) / Wv['everyM'] + phase) + rng.uniform(-STEP['ownLn'], STEP['ownLn'])); f = max(lo, min(hi, f))
         for t in ts:
             pts = P[t]; top = pts[:, 1].max(); foot = pts[:, 1].min(); ft = f; told['tressesInTheFrame'] += 1
+            # (take 176) A tress of a file named in `notLongerNearerM` that hangs nearer the view's camera than its number is never made longer: no draw changes for it.
+            if ft > 1 and NEAR and os.path.basename(src) in NEAR['files'] and float(seen(pts, cam)[2].min()) < NEAR['m']: ft = 1.0; told['notLongerNear'] += 1
             if ft > 1:
                 most = (top - STEP['lowestYM']) / max(top - foot, 1e-6)
                 if most < ft: ft = max(1.0, most); told['heldByTheLowest'] += 1
