@@ -1,5 +1,12 @@
 # tools_builder: report
 
+Time: 3:18 PM MT, Dec 12, 2026 (read from the clock before this line was written). n4634, n4642: the measure of the
+mend, agent/creatures-spider-rear-mend b7de51dae (main 8f77a8ff6 and one row, rearStandRadiusM [1.8, 1.85]):
+tsc 0; the spider's 15 files 84 of 84; src/perform/whole.test.ts alone RC 0, 134 passed (134), 602 s, the three
+rears at 0.81 of his frame's width (limit 0.87); take THE SAME, 41158 ticks; person-coarse 5 of 5. With
+agent/walk-heart-cut c82a2f2f2 merged (tree 1e25a939e): take THE SAME as the cut's, 41394 ticks; person-coarse
+5 of 5; first differing input the 32,627th. Logs: mend/2026-12-12-spider-rear-mend-b7de51dae/.
+
 Time: 2:38 PM MT, Dec 12, 2026 (read from the clock before this line was written). n4628: src/perform/whole.test.ts
 alone at e2691123f (batch 193): RC 0, 134 passed (134), 613 s; the rear takes 0.81 of his frame's width at ticks
 22581, 22912, 23242 (0.91 on main, STATED by the deputy). Raw log: perform/2026-12-12-whole-test-at-e2691123f/.

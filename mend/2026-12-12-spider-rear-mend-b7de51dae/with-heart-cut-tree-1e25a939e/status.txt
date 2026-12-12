@@ -1,0 +1,6 @@
+1-perform RC 0 seconds 56 free now 1000/2737; least work 1000 MB, least memory 2737 MB
+2-walk RC 0 seconds 29 free now 1000/2737; least work 1000 MB, least memory 2737 MB
+3-take RC 0 seconds 2 free now 1000/2737; least work 1000 MB, least memory 2737 MB
+TAKE DONE
+4-person-coarse RC 0 seconds 308 free now 998/2737; least work 994 MB, least memory 2737 MB
+CHAIN DONE

@@ -1,0 +1,22 @@
+1-tsc RC 0 seconds 4 free now 1002/2737; least work 1002 MB, least memory 2737 MB
+2-spider-rear-feet RC 0 seconds 4 free now 1002/2737; least work 999 MB, least memory 2737 MB
+3-spider-flood RC 0 seconds 4 free now 1002/2737; least work 999 MB, least memory 2737 MB
+3-spider-late RC 0 seconds 129 free now 1002/2737; least work 997 MB, least memory 2737 MB
+3-spider-legs RC 0 seconds 3 free now 1002/2737; least work 1000 MB, least memory 2737 MB
+3-spider-mercy-person RC 0 seconds 166 free now 1002/2737; least work 997 MB, least memory 2737 MB
+3-spider-mercy RC 0 seconds 32 free now 1002/2737; least work 999 MB, least memory 2737 MB
+3-spider-model RC 0 seconds 12 free now 1002/2737; least work 1000 MB, least memory 2737 MB
+3-spider-person RC 0 seconds 6 free now 1002/2737; least work 999 MB, least memory 2737 MB
+3-spider-rear-limbs RC 0 seconds 10 free now 1002/2737; least work 999 MB, least memory 2737 MB
+3-spider-rear RC 0 seconds 7 free now 1002/2737; least work 999 MB, least memory 2737 MB
+3-spider-rows RC 0 seconds 4 free now 1002/2737; least work 1000 MB, least memory 2737 MB
+3-spider-skin RC 0 seconds 4 free now 1002/2737; least work 1000 MB, least memory 2737 MB
+3-spider-table RC 0 seconds 5 free now 1002/2737; least work 1002 MB, least memory 2737 MB
+3-spider-wait RC 0 seconds 5 free now 1002/2737; least work 999 MB, least memory 2737 MB
+3-spider RC 0 seconds 28 free now 1002/2737; least work 999 MB, least memory 2737 MB
+4-whole RC 0 seconds 602 free now 1002/2737; least work 996 MB, least memory 2737 MB
+5-perform RC 0 seconds 57 free now 1002/2737; least work 1002 MB, least memory 2737 MB
+6-walk RC 0 seconds 30 free now 1002/2737; least work 1002 MB, least memory 2737 MB
+7-take RC 0 seconds 2 free now 1002/2737; least work 1002 MB, least memory 2737 MB
+CHAIN DONE
+8-person-coarse RC 0 seconds 299 free now 1001/2737; least work 996 MB, least memory 2737 MB

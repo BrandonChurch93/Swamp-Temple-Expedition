@@ -1,0 +1,10 @@
+Auto-merging tests/QUICK-SET.txt
+Automatic merge went well; stopped before committing as requested
+merge rc 0
+parts: 2 stand-in, 344 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. Written: parts/PARTS.json
+parts rc 0
+unmerged: 0
+TREE ID: 1e25a939e18e95e535ac288b38330bcc65b0d716
+config/showcase.json row: 2173:        "rearStandRadiusM": [1.8, 1.85],
+kept-take.json:  "ticks": 41394, "sha256": "eeab9203f7c7b473936bfbb3081c34805e401ac309279fe1bd1cb00e2124ca8c",
+10

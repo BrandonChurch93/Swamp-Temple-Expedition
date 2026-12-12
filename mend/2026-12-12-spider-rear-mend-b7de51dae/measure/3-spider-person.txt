@@ -1,0 +1,29 @@
+WHO: /root/tools_builder (the main clone, a whole tree; branch agent/creatures-spider-rear-mend), note n4634
+HEAD: b7de51daef72358b6b54e184644e9bf720306aaf
+TREE: 9d3f5d35ebe14c38158921d26db8957f2d811864
+MAIN UNDER IT: 8f77a8ff6e78805de4325f560918f555af3e98d4; the one change: config/showcase.json, creatures.spider.build.rearStandRadiusM [2.0, 1.85] to [1.8, 1.85]
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 1002, memory 2737
+TIME: 2:51:12 PM MT, Dec 12, 2026
+COMMAND: npx vitest run tests/creatures/spider-person.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/creatures/spider-person.test.ts (5 tests) 3486ms
+     ✓ stands at the cut webs: the spider waits a stand-off's length after its drop falls due, then drops clear of him, never onto him, and the fight goes on where he stands  898ms
+     ✓ stands under it, nearer than its body is wide: it goes on waiting, and drops at the first tick he is clear  336ms
+     ✓ backs a little and stands: the spider comes to the fight's distance from him and the table goes to the rear there, far from his place of the fight  714ms
+     ✓ backs all the way to his place: the spider follows and reports nothing; the walk tells the going as he comes into his place, as before  597ms
+     ✓ a slow sweep hits: a blade that never moves as fast as a swing hits by its path within reach, and a blade held still hits nothing  938ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:51:13
+   Duration  4.98s (transform 742ms, setup 0ms, import 1.31s, tests 3.49s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 6
+FREE WHILE IT RAN, each second from outside: least work 999 MB, least memory 2737 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

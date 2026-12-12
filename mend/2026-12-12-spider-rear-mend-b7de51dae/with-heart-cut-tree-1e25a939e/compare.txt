@@ -1,0 +1,3 @@
+ticks: the mend 41158; the mend with the cut 41394; added 236
+the first tick whose inputs differ: 32626 (the same through tick 32625)
+the input of that tick: the mend dce4f937518e3771, the mend with the cut 5dd868d5637d437c (a sum of the tick's inputs, 16 letters)

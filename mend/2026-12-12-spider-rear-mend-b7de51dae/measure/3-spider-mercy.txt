@@ -1,0 +1,40 @@
+WHO: /root/tools_builder (the main clone, a whole tree; branch agent/creatures-spider-rear-mend), note n4634
+HEAD: b7de51daef72358b6b54e184644e9bf720306aaf
+TREE: 9d3f5d35ebe14c38158921d26db8957f2d811864
+MAIN UNDER IT: 8f77a8ff6e78805de4325f560918f555af3e98d4; the one change: config/showcase.json, creatures.spider.build.rearStandRadiusM [2.0, 1.85] to [1.8, 1.85]
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 1002, memory 2737
+TIME: 2:50:28 PM MT, Dec 12, 2026
+COMMAND: npx vitest run tests/creatures/spider-mercy.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before
+Never, a walker set back in roots.rears: set-backs at 585, 1171, 1757, 2343, 2929; a visit: webs 89, drop 54, land 24, come 321, rear 90, strike 7, webs 1
+Never, a walker set back in roots.opening: set-backs at 798, 1597, 2396, 3195, 3994; a visit: webs 89, drop 54, land 24, come 321, rear 33, strike 30, standOff 150, rear 90, strike 7, webs 1
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them
+Count: at the rear set-backs at 585, 1171 of 4172 ticks; out of the opening at 798, 1597 of 4598 ticks
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 413 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 316 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+
+ ✓  others  tests/creatures/spider-mercy.test.ts (5 tests) 27334ms
+     ✓ Before: until the count comes the fight is the kit's, tick for tick the fight of a world whose count never comes  6224ms
+     ✓ Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before  7397ms
+     ✓ Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them  3962ms
+     ✓ Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes  6953ms
+     ✓ Anew: a new visit counts anew; a walker who passes at once carries no count at any tick  2796ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:50:29
+   Duration  29.56s (transform 563ms, setup 0ms, import 2.06s, tests 27.33s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 31
+FREE WHILE IT RAN, each second from outside: least work 999 MB, least memory 2737 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

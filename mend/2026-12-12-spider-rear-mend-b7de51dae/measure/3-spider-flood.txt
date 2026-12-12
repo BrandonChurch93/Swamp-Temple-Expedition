@@ -1,0 +1,26 @@
+WHO: /root/tools_builder (the main clone, a whole tree; branch agent/creatures-spider-rear-mend), note n4634
+HEAD: b7de51daef72358b6b54e184644e9bf720306aaf
+TREE: 9d3f5d35ebe14c38158921d26db8957f2d811864
+MAIN UNDER IT: 8f77a8ff6e78805de4325f560918f555af3e98d4; the one change: config/showcase.json, creatures.spider.build.rearStandRadiusM [2.0, 1.85] to [1.8, 1.85]
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 1002, memory 2737
+TIME: 2:45:26 PM MT, Dec 12, 2026
+COMMAND: npx vitest run tests/creatures/spider-flood.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/creatures/spider-flood.test.ts (4 tests) 1472ms
+     ✓ at every preset the spider is taken from the flood on and stays so, and is whole before it  568ms
+     ✓ fought down it lies fallen and drawn; at the tick the table comes to the flood it is taken where it lay, and a blade swung at it hits nothing  894ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:45:27
+   Duration  2.75s (transform 549ms, setup 0ms, import 1.11s, tests 1.47s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 4
+FREE WHILE IT RAN, each second from outside: least work 999 MB, least memory 2737 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

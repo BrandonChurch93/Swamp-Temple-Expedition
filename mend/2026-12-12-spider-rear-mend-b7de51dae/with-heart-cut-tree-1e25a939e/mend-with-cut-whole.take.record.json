@@ -1,0 +1,58 @@
+{
+  "record": {
+    "tool": "perform",
+    "when": "Dec 12, 2026, 3:11 PM MT",
+    "code": {
+      "commit": "b7de51daef72358b6b54e184644e9bf720306aaf",
+      "short": "b7de51d",
+      "branch": "agent/creatures-spider-rear-mend",
+      "changed": true,
+      "hashes": {
+        "tools": {
+          "files": 80,
+          "sha256": "34fdc03dcc98a807d128813223039bbf2cb6c30bbf0cd37fafaa6f5acf73cd78"
+        },
+        "src": {
+          "files": 444,
+          "sha256": "60a33b693e116e25cdd8f67a49cc0d266a5831b5b29bac8ef8a6f5f5849ac596"
+        }
+      }
+    },
+    "machine": {
+      "platform": "linux 6.1.155 x64",
+      "cpus": 4,
+      "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "memoryMb": 7957,
+      "node": "v20.20.2"
+    },
+    "take": "whole"
+  },
+  "list": "out/work/takes/whole.inputs.json",
+  "take": "out/work/takes/whole.take.json",
+  "length": {
+    "ticks": 41394,
+    "seconds": 689.9,
+    "minutes": 11.498333333333333,
+    "tickHz": 60
+  },
+  "endedIn": {
+    "tableState": "escape.away",
+    "feet": [
+      6.220908101368923,
+      -1.1,
+      50.24281468701083
+    ],
+    "headingDeg": -365.8571932993175,
+    "gait": "still",
+    "waterYM": null,
+    "setBackPoint": null,
+    "flashTicks": 0
+  },
+  "counts": {
+    "cues": 519,
+    "tableSteps": 209,
+    "setBacks": 0,
+    "touches": 156,
+    "refused": 0
+  }
+}
