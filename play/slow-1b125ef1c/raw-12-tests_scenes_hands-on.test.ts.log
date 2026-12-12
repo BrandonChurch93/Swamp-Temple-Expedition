@@ -1,0 +1,28 @@
+WHO scenes_near_builder
+HEAD 1b125ef1ca804380a289b3843fae7ceb5c48f118 (detached at main)
+TREE 0 changed files
+DATE Fri Dec 11 20:57:19 MST 2026
+FREE DISK BEFORE 969 MB
+COMMAND npm test -- tests/scenes/hands-on.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/scenes/hands-on.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/hands-on.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 27828[2mms[22m[39m
+     [33m[2m✓[22m[39m is walked from the boat through the round door: every act that names a thing is reported once, by its owner, and none is refused [33m 3519[2mms[22m[39m
+     [33m[2m✓[22m[39m hands over no shape for a thing the hands take in the near half: the hands have it lying, and their own measure takes it [33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m does not cut the curtain for a walker who took no tool: his swings cut nothing and the vines stop him [33m 23085[2mms[22m[39m
+     [33m[2m✓[22m[39m counts the swings of the hand that holds the machete, whichever hand it is [33m 847[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 03:57:19
+[2m   Duration [22m 29.51s[2m (transform 752ms, setup 0ms, import 1.50s, tests 27.83s, environment 0ms)[22m
+
+RC 0
+SECONDS 30
+FREE DISK AFTER 969 MB
+ENDED Fri Dec 11 20:57:49 MST 2026

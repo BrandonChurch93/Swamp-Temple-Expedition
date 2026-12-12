@@ -1,0 +1,28 @@
+WHO scenes_near_builder
+HEAD 1b125ef1ca804380a289b3843fae7ceb5c48f118 (detached at main)
+TREE 0 changed files
+DATE Fri Dec 11 20:52:25 MST 2026
+FREE DISK BEFORE 969 MB
+COMMAND npm test -- src/walk/pass.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/pass.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/pass.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 41483[2mms[22m[39m
+     [33m[2m✓[22m[39m are their inputs: played again from the preset and the seed, each takes its first step down and comes to the water at the ticks it was made with [33m 7195[2mms[22m[39m
+     [33m[2m✓[22m[39m the Third fails on its broken copy: a way down shut during the pass [33m 488[2mms[22m[39m
+     [33m[2m✓[22m[39m go down the middle until their feet are dry, down each edge and straight at the nearest point of its line, and stand where the path crosses its line [33m 14237[2mms[22m[39m
+     [33m[2m✓[22m[39m leave the wading path after the pass: three or more onto its line from the nearest ground of the state that starts its glide, three or more onto the end of its line and back [33m 19548[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 03:52:26
+[2m   Duration [22m 44.65s[2m (transform 562ms, setup 0ms, import 2.99s, tests 41.48s, environment 0ms)[22m
+
+RC 0
+SECONDS 45
+FREE DISK AFTER 969 MB
+ENDED Fri Dec 11 20:53:10 MST 2026

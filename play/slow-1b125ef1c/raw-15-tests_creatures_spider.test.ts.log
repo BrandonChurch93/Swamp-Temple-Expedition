@@ -1,0 +1,40 @@
+WHO scenes_near_builder
+HEAD 1b125ef1ca804380a289b3843fae7ceb5c48f118 (detached at main)
+TREE 0 changed files
+DATE Fri Dec 11 20:58:57 MST 2026
+FREE DISK BEFORE 969 MB
+COMMAND npm test -- tests/creatures/spider.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/spider.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 24756[2mms[22m[39m
+     [33m[2m✓[22m[39m no foot slides, at every tick of every action [33m 765[2mms[22m[39m
+     [33m[2m✓[22m[39m no leg fails to reach its foot, and none goes into the floor, at every tick of every action [33m 1060[2mms[22m[39m
+     [33m[2m✓[22m[39m no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself [33m 422[2mms[22m[39m
+     [33m[2m✓[22m[39m no leg goes into the spider's own body, at every tick of every action [33m 868[2mms[22m[39m
+     [33m[2m✓[22m[39m the same tick draws the same frame, and the same run played again gives the same frames [33m 3251[2mms[22m[39m
+     [33m[2m✓[22m[39m hands in things that keep the drawing contract, under the ids of its parts.json [33m 808[2mms[22m[39m
+     [33m[2m✓[22m[39m rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared [33m 5807[2mms[22m[39m
+     [33m[2m✓[22m[39m is alive in every hold: reared, standing off and cowering, the body shakes and the fangs work, and neither stands still [33m 667[2mms[22m[39m
+     [33m[2m✓[22m[39m breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it [33m 875[2mms[22m[39m
+     [33m[2m✓[22m[39m follows through: in a rear that runs its length each raised leg swings past its place after the body has risen, and comes back to rest [33m 458[2mms[22m[39m
+     [33m[2m✓[22m[39m the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor [33m 1881[2mms[22m[39m
+     [33m[2m✓[22m[39m never comes onto the walker: not in the drop, not on its way, not in a strike [33m 517[2mms[22m[39m
+     [33m[2m✓[22m[39m stops short of its place, the fight's distance from a walker who stands short of his own, and rears at him from there [33m 799[2mms[22m[39m
+     [33m[2m✓[22m[39m sets off the cues of the stand-off itself, once, at the tick each stand-off begins, however it began: the walker's step back brings none, with the rear, midway in a strike or after its end [33m 3203[2mms[22m[39m
+     [33m[2m✓[22m[39m counts a swing and not a hand that rests near: a blade held out still, within reach, hits nothing [33m 410[2mms[22m[39m
+     [33m[2m✓[22m[39m exports the body that can be hit or lit: a ball round the spider's body, with the table's own words for the two acts [33m 633[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m31 passed[39m[22m[90m (31)[39m
+[2m   Start at [22m 03:58:57
+[2m   Duration [22m 26.03s[2m (transform 481ms, setup 0ms, import 1.09s, tests 24.76s, environment 0ms)[22m
+
+RC 0
+SECONDS 26
+FREE DISK AFTER 969 MB
+ENDED Fri Dec 11 20:59:23 MST 2026

@@ -1,0 +1,43 @@
+WHO scenes_near_builder
+HEAD 1b125ef1ca804380a289b3843fae7ceb5c48f118 (detached at main)
+TREE 0 changed files
+DATE Fri Dec 11 20:56:03 MST 2026
+FREE DISK BEFORE 969 MB
+COMMAND npm test -- src/walk/scatter.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/scatter.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | src/walk/scatter.test.ts[2m > [22m[2mthe two alligators of the escape, the walk's timetable (addendum 009, rule 9)[2m > [22m[2mholds against the escape's wave at every stretch of the boat's line: at their rests until the start, the wave then in the scene and short of the boat, a wake as each makes off, under before the front reaches the end of its line
+[22m[39mthe two alligators of the escape:
+  the lines: `line` 8.02 m, the wave's front at its end at boat metre 19.71; `line_2` 8.54 m, the wave's front at its end at boat metre 20.07; the boat's line 33.79 m
+  the start: at boat metre 10.5; the wave's front is then 12.00 m short of the boat's temple-side end, 11.89 m short of the rest of `line`, 11.78 m short of the rest of `line_2`
+  under: each goes under from boat metre 13.10 and is wholly under and not drawn from boat metre 14.40, at its line's end; the wave's front is then 10.37 m short of the end of `line` (5.31 boat metres to spare), 11.07 m short of the end of `line_2` (5.67 boat metres to spare)
+  to a metre of the boat's: `line` 2.06 m, `line_2` 2.19 m
+
+[90mstdout[2m | src/walk/scatter.test.ts[2m > [22m[2mthe two alligators of the escape, the walk's timetable (addendum 009, rule 9)[2m > [22m[2mlays the start at or after the first metre of the boat's at which the wave is in sight from the boat: from the eyes over the point he boards at, and from the performer's eyes at every tick of his ride
+[22m[39mthe wave in sight from the boat:
+  from the eyes over the point he boards at (0.97, 0.55, 31.32 at that metre), to the top of the wave's front at its middle (0.00, 0.05, 16.61): the wave is first in sight at boat metre 8.50
+  it stays in sight to boat metre 22.65, where the line first crosses "2: Vine curtain across the boardwalk"; the front has come to the boat by then: true
+  before that the line crosses: "3: Thick vines that close the way" (to boat metre 8.49; a solid that moves, counted where the layout lays it); with the solids that move left out it would first hold at boat metre 0.00
+  from the performer's eyes in the whole take (0.97, 0.55, 32.86 at tick 40305; 0.00, 0.00, 1.52 m from the eyes over the point he boards at): the wave is first in sight at boat metre 8.51, after 392 ticks of the ride in which the line crosses "3: Thick vines that close the way"
+  the start, boat metre 10.5, lies 2.00 boat metres after the first and 1.99 after the performer's; at the first tick of his ride at or beyond it (boat metre 10.51) the wave is in sight from his eyes: true
+
+[90mstdout[2m | src/walk/scatter.test.ts[2m > [22m[2mthe two alligators of the escape, the walk's timetable (addendum 009, rule 9)[2m > [22m[2mmakes off at the speeds the table tells, at the config's boat speed, measured tick by tick
+[22m[39mthe two alligators of the escape, at the config's boat speed of 1.3 m/s: `line` makes off at 2.67 m/s, `line_2` makes off at 2.85 m/s
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/scatter.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 38031[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the start at or after the first metre of the boat's at which the wave is in sight from the boat: from the eyes over the point he boards at, and from the performer's eyes at every tick of his ride [33m 37519[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 03:56:04
+[2m   Duration [22m 39.62s[2m (transform 793ms, setup 0ms, import 1.42s, tests 38.03s, environment 0ms)[22m
+
+RC 0
+SECONDS 41
+FREE DISK AFTER 969 MB
+ENDED Fri Dec 11 20:56:44 MST 2026

@@ -1,0 +1,31 @@
+WHO scenes_near_builder
+HEAD 1b125ef1ca804380a289b3843fae7ceb5c48f118 (detached at main)
+TREE 0 changed files
+DATE Fri Dec 11 20:57:49 MST 2026
+FREE DISK BEFORE 969 MB
+COMMAND npm test -- src/walk/behind.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/behind.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/behind.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 29173[2mms[22m[39m
+     [33m[2m✓[22m[39m sets him back once he has been down the way, in the water and back up: one set-back, from a later state of the water, onto its point [33m 386[2mms[22m[39m
+     [33m[2m✓[22m[39m hold him at the edge of his floor: while he presses he is in the water and does not move, and at no tick do his feet stand on a bed that is off the walk [33m 13292[2mms[22m[39m
+     [33m[2m✓[22m[39m fail on the broken copy with the bed behind the broken end as his floor: there the lists of the end, of the strips and under the deck stand on it [33m 5819[2mms[22m[39m
+     [33m[2m✓[22m[39m fail on the broken copy with the bed beside the causeway as his floor: there the lists beyond the water stand on it [33m 3365[2mms[22m[39m
+     [33m[2m✓[22m[39m is no floor of the walk, and the walk still begins on the boat over it: he stands on the floor that moves, tick by tick, and is never set back [33m 719[2mms[22m[39m
+     [33m[2m✓[22m[39m hold a list each that presses into it for the press of rule 4: he is in the water at every tick, comes nearer, stands still at its edge, and at no tick are his feet in the corner [33m 2816[2mms[22m[39m
+     [33m[2m✓[22m[39m fail on the broken copy with no box in the key: there each list stands in its corner [33m 2738[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 03:57:50
+[2m   Duration [22m 39.21s[2m (transform 531ms, setup 0ms, import 9.87s, tests 29.17s, environment 0ms)[22m
+
+RC 0
+SECONDS 40
+FREE DISK AFTER 969 MB
+ENDED Fri Dec 11 20:58:29 MST 2026

@@ -1,0 +1,29 @@
+WHO scenes_near_builder
+HEAD 1b125ef1ca804380a289b3843fae7ceb5c48f118 (detached at main)
+TREE 0 changed files
+DATE Fri Dec 11 20:53:10 MST 2026
+FREE DISK BEFORE 969 MB
+COMMAND npm test -- src/scenes/logrun/walk.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/logrun/walk.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/walk.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 40215[2mms[22m[39m
+     [33m[2m✓[22m[39m goes from the sill of the log run to the boat with no fault and no set-back, each act of the table in the outline's order, each act on a thing reported once by its one reporter [33m 7181[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault at once on a broken copy: a folder that reports its act twice, one that reports none, and hands that report none [33m 365[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the water: an escape whose water stands at a room's own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room's floor at once, as it stood before the ruling of 11:18 [33m 13294[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good [33m 12692[2mms[22m[39m
+     [33m[2m✓[22m[39m takes an act that changes no state, reported by another system beside the hands' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so [33m 6678[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 03:53:11
+[2m   Duration [22m 41.91s[2m (transform 837ms, setup 0ms, import 1.51s, tests 40.21s, environment 0ms)[22m
+
+RC 0
+SECONDS 43
+FREE DISK AFTER 969 MB
+ENDED Fri Dec 11 20:53:53 MST 2026

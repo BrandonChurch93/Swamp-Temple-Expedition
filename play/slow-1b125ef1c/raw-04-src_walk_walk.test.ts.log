@@ -1,0 +1,30 @@
+WHO scenes_near_builder
+HEAD 1b125ef1ca804380a289b3843fae7ceb5c48f118 (detached at main)
+TREE 0 changed files
+DATE Fri Dec 11 20:51:27 MST 2026
+FREE DISK BEFORE 969 MB
+COMMAND npm test -- src/walk/walk.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/walk.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/walk.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 56329[2mms[22m[39m
+     [33m[2m✓[22m[39m the narrowed copy, from which the broken copies of the next proofs are made, passes every proof itself [33m 7503[2mms[22m[39m
+     [33m[2m✓[22m[39m the walk of every state follows the fight as the table moves it: its number changes at a creature's own set-back and at no other step [33m 350[2mms[22m[39m
+     [33m[2m✓[22m[39m no state is a dead end [33m 2106[2mms[22m[39m
+     [33m[2m✓[22m[39m the way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides [33m 13532[2mms[22m[39m
+     [33m[2m✓[22m[39m a tool that cannot be reached comes back (messages.returnSeconds) [33m 32029[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a walker without the disc walk back to where it lies, and pulls a ring out of its turn with no flash, no set-back and no message [33m 322[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 03:51:28
+[2m   Duration [22m 56.87s[2m (transform 256ms, setup 0ms, import 326ms, tests 56.33s, environment 0ms)[22m
+
+RC 0
+SECONDS 58
+FREE DISK AFTER 969 MB
+ENDED Fri Dec 11 20:52:25 MST 2026

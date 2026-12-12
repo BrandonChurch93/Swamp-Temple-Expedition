@@ -1,0 +1,28 @@
+WHO scenes_near_builder
+HEAD 1b125ef1ca804380a289b3843fae7ceb5c48f118 (detached at main)
+TREE 0 changed files
+DATE Fri Dec 11 20:48:04 MST 2026
+FREE DISK BEFORE 969 MB
+COMMAND npm test -- tests/creatures/alligator-gives-way.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/alligator-gives-way.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-gives-way.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 112196[2mms[22m[39m
+     [33m[2m✓[22m[39m the shared standing: a list that begins by standing is handed the state and the watch of a walker stepped alone from the preset; broken: a standing one tick short is another [33m 3953[2mms[22m[39m
+     [33m[2m✓[22m[39m First: in no list does a shown alligator meet the walker; it goes under tick by tick and keeps along its line [33m 2542[2mms[22m[39m
+     [33m[2m✓[22m[39m Second: with the alligator left out of the world the same inputs move the walker the same way, tick for tick [33m 4874[2mms[22m[39m
+     [33m[2m✓[22m[39m Fifth: at the tick an alligator comes to be shown, no walker in the water is nearer to it than its number [33m 10610[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 03:48:05
+[2m   Duration [22m 113.89s[2m (transform 762ms, setup 0ms, import 1.50s, tests 112.20s, environment 0ms)[22m
+
+RC 0
+SECONDS 114
+FREE DISK AFTER 969 MB
+ENDED Fri Dec 11 20:49:58 MST 2026
