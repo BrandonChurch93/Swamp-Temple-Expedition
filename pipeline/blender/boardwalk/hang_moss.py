@@ -96,6 +96,18 @@ second run, see drapeNote): a row may say its own
 key in a row no draw changes (the draws stay two for a tress) and the step writes the laid files byte for byte (MEASURED
 in both runs: the landing's seven and the crossing's two left files came out SAME). See drapeNote in
 shapes.json.
+Take 175, the landing's hang (written Dec 12, 2026, 1:45 AM MT; the deputy's note n4375, point 4, and n4396, point 4:
+"the landing's hang"; named in src/scenes/REPORT-near.md, take 146: "ours hangs from the limbs at the frame's top
+alone", where S01's moss is "draped along side limbs at many heights and down the flank of the great left trunk").
+MEASURED before it was written (scratch/hang_measure.py, through S01's camera): of 1,531 tresses with the foot in the
+frame none is hung lower than the top fifth; 9 in 10 feet end higher than 0.213 of the frame. The camera sees no
+limb's underside lower than 0.18 of its frame (above), so a row may say `flank` (with `own`, so every tress the other
+rows hang stays byte for byte): its places are triangles of the bark that stand upright (the normal's upright part
+no more than `flank.level` either way), that face the view's camera (the normal's part toward the camera `flank.facing`
+or more), whose middle is `flank.fromM` or more high and is seen in the row's `band` and `across`; a place stands
+`flank.outM` out of the bark along the triangle's own normal. Everything else of such a row is as for any other row
+with `own` (its everyM, longM, lowestM, perPlace, asideM, wideM, bare01, raggedCut, skin). Without the key in a row
+no draw changes and no place moves.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -176,9 +188,14 @@ def main(src, out, root):
         own = row.get('own'); gen = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:hang-moss:{os.path.basename(src)}:{own}").getrandbits(32)) if own else rng
         fx, fy, depth = seen(mid_t, cam); lo, hi = row['band']
         left, right = row.get('across', [0, 1])  # (take 146) a row may keep its places to a part of the frame's width
-        ok = limb & (depth > 0.1) & (fx >= left) & (fx <= right) & (fy >= lo) & (fy <= hi); idx = np.nonzero(ok)[0]; in_band[row['view'] + (':' + own if own else '')] = int(len(idx))
+        # (take 175) A row may say `flank`: its places lie on the trunk's upright bark that faces the view's camera (see the note at the file's head), not under a limb.
+        flank = row.get('flank'); hold = limb
+        if flank:
+            to_cam = cam[0] - mid_t; to_cam /= np.linalg.norm(to_cam, axis=1)[:, None]
+            hold = (ln > 0) & (np.abs(nrm[:, 1]) <= flank['level']) & ((nrm * to_cam).sum(axis=1) >= flank['facing']) & (mid_t[:, 1] >= flank['fromM'])
+        ok = hold & (depth > 0.1) & (fx >= left) & (fx <= right) & (fy >= lo) & (fy <= hi); idx = np.nonzero(ok)[0]; in_band[row['view'] + (':' + own if own else '')] = int(len(idx))
         for t in gen.permutation(idx):
-            at = mid_t[t]
+            at = mid_t[t] + nrm[t] * flank['outM'] if flank else mid_t[t]
             # (take 146) A row with `own` keeps its places `everyM` (its own number where the row says one) from the places of that row alone: a long hank may hang where a bunch of another row hangs.
             if own:
                 if all(np.linalg.norm(at - q) >= row.get('everyM', STEP['everyM']) for q, _, _, r_ in places if r_ is row): places.append((at, cam, gen, row))
