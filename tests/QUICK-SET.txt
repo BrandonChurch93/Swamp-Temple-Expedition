@@ -185,6 +185,7 @@ tests/creatures/alligator.test.ts
 tests/creatures/fish.test.ts
 tests/creatures/passes.test.ts
 tests/creatures/spider-flood.test.ts
+tests/creatures/spider-legs.test.ts
 tests/creatures/spider-mercy.test.ts
 tests/creatures/spider-model.test.ts
 tests/creatures/spider-person.test.ts
