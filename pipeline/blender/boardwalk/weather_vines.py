@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""
+weather_vines.py: a step on the laid file of the boardwalk's hanging vines (`lianas.glb`), no bake run (no Blender, no bpy).
+
+    python3 pipeline/blender/boardwalk/weather_vines.py --from <folder of the laid file> --out <folder> [--table <models.json>]
+
+The bake laid each hanging vine as three even tubes wound nine times round one line, which a reader of
+`boardwalk.test` took for a rope ("yellow patterned cords like rope or snakes"). This step reads the file as it
+was laid and writes it again, the same vines at the same places, each as wood (kit/04-LOOK.md, point 6: "Woody
+stems with bark ... in many thicknesses"):
+
+- of each three, one becomes the stem: it follows the middle line of the three, thicker, its girth uneven along
+  its length, knotted here and there; one becomes a thinner vine that climbs round the stem in a few slow turns
+  and leaves it for a stretch; one becomes a thin creeper that hangs free beside them. Thickness, turns, the
+  side-to-side wander of each and where the knots sit are drawn for each three by itself: no two are alike.
+  Both ends of every vine stay where the bake put them (the wander is nought at the ends).
+- the single thick vines that climb the trunks keep their lines; their normals are made round the tube.
+- every tube is one skin (the bake's were cut ring by ring), with normals round it and a tangent round it;
+- the look's masks are laid anew (COLOR_0: red where moss gathers, in patches on the side that looks up and near
+  the water; green, wet, near the water; blue, open, 1) and each vine carries a tone of its own (`_TONE`,
+  src/world/surfaces.ts, TONE_ATTRIBUTE), darker where it is old and in bands along it.
+
+The written file names for its one surface the trunks' bark (`wears` of the numbers' file), as the thick vines of
+the curtain do: the look gives bark no bright rim against the sun, and the laid vines' gold edge was half of
+what read as rope. No row of the look is changed.
+
+With `--table <models.json>` it sets the file's row (`triangles`, `bytes`, `materials`) and, under `mapsByFile`,
+names for the file's one surface the sheets the numbers' file names: sheets that lie in the folder already. It
+makes no sheet.
+
+Nothing here is drawn from a clock or from a generator of the machine: every draw is a hash of whole numbers
+with the seed of the numbers' file. A file that this step has written says so in `asset.extras`, and the step
+will not read such a file again. It prints the file's triangles, bytes and sha256.
+"""
+import argparse
+import hashlib
+import json
+import os
+import struct
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True  # the step leaves nothing beside itself
+from weather_planks import accessor, hash01, read_glb, smooth  # noqa: E402  (the planks' step: no bpy)
+
+MARK = 'weatherVines'
+
+
+# ---------------------------------------------------------------- draws without a generator
+
+def draw(seed, *whole):
+    """One number from 0 to under 1 for a row of whole numbers."""
+    w = list(whole) + [0, 0, 0]
+    return float(hash01(np.array([w[0]]), np.array([w[1]]), np.array([w[2]]), seed)[0])
+
+
+def between(lo_hi, x):
+    return lo_hi[0] + (lo_hi[1] - lo_hi[0]) * x
+
+
+def wave(s, cell_m, seed, lane):
+    """A smooth line from 0 to 1 along a length in metres, its bends `cell_m` apart."""
+    q = np.asarray(s, dtype=np.float64) / cell_m
+    f = np.floor(q)
+    t = q - f
+    t = t * t * (3 - 2 * t)
+    i = f.astype(np.int64)
+    a = hash01(i, np.full_like(i, lane), np.zeros_like(i), seed)
+    b = hash01(i + 1, np.full_like(i, lane), np.zeros_like(i), seed)
+    return a + (b - a) * t
+
+
+# ---------------------------------------------------------------- reading the laid tubes
+
+def strands_of(pos, idx):
+    """The tubes of the laid file: each a run of pieces of two rings, the end ring of one lying on the start ring of the next."""
+    n = len(pos)
+    parent = np.arange(n)
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    tri = idx.reshape(-1, 3)
+    for a, b in np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]]]):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[max(ra, rb)] = min(ra, rb)
+    root = np.array([find(i) for i in range(n)])
+    cuts = np.flatnonzero(np.diff(root) != 0) + 1
+    starts = np.concatenate([[0], cuts])
+    ends = np.concatenate([cuts, [n]])
+    pieces = []
+    for s, e in zip(starts, ends):
+        k = (e - s) // 2
+        if (e - s) != 2 * k or not np.all(root[s:e] == root[s]):
+            raise SystemExit('the laid file is not made of pieces of two rings: this step does not know it')
+        a, b = pos[s:s + k], pos[s + k:e]
+        ca, cb = a[:k - 1].mean(0), b[:k - 1].mean(0)
+        pieces.append((s, e, k, ca, cb, np.linalg.norm(a[:k - 1] - ca, axis=1).mean(), np.linalg.norm(b[:k - 1] - cb, axis=1).mean()))
+    out, cur = [], [pieces[0]]
+    for a, b in zip(pieces[:-1], pieces[1:]):
+        if a[2] == b[2] and np.linalg.norm(a[4] - b[3]) < 2e-3:
+            cur.append(b)
+        else:
+            out.append(cur)
+            cur = [b]
+    out.append(cur)
+    strands = []
+    for c in out:
+        centres = np.array([p[3] for p in c] + [c[-1][4]])
+        radii = np.array([p[5] for p in c] + [c[-1][6]])
+        strands.append({'k': c[0][2], 'centres': centres, 'radii': radii})
+    return strands
+
+
+# ---------------------------------------------------------------- making a tube
+
+def frames_of(line):
+    """A frame carried along a line without a twist of its own: for each point the way along and two ways across."""
+    t = np.gradient(line, axis=0)
+    t /= np.maximum(np.linalg.norm(t, axis=1), 1e-9)[:, None]
+    first = np.array([1.0, 0.0, 0.0]) if abs(t[0][0]) < 0.9 else np.array([0.0, 0.0, 1.0])
+    n1 = np.cross(t[0], first)
+    n1 /= np.linalg.norm(n1)
+    a = [n1]
+    for i in range(1, len(line)):
+        v = a[-1] - t[i] * np.dot(a[-1], t[i])
+        a.append(v / max(np.linalg.norm(v), 1e-9))
+    a = np.array(a)
+    return t, a, np.cross(t, a)
+
+
+def finer_line(line, times):
+    """The line with `times` points for each stretch, rounded through its points (Catmull and Rom's curve)."""
+    if times <= 1:
+        return line.copy()
+    p = np.concatenate([[2 * line[0] - line[1]], line, [2 * line[-1] - line[-2]]])
+    out = []
+    for i in range(len(line) - 1):
+        p0, p1, p2, p3 = p[i], p[i + 1], p[i + 2], p[i + 3]
+        for j in range(times):
+            u = j / times
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
+    out.append(line[-1])
+    return np.array(out)
+
+
+def lengths_of(line):
+    return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+
+
+def tube(line, radius, sides, v_per_m, u_turns=1.0):
+    """One skin round a line: rings of `sides` + 1 points (the first and the last of a ring at one place, for the sheet's seam)."""
+    t, a, b = frames_of(line)
+    s = lengths_of(line)
+    ang = np.arange(sides + 1) / sides * 2 * np.pi
+    ring = np.cos(ang)[None, :, None] * a[:, None, :] + np.sin(ang)[None, :, None] * b[:, None, :]
+    pos = line[:, None, :] + radius[:, None, None] * ring
+    # The skin's normal: round the tube, leaned by the tube's taper.
+    step = np.maximum(np.gradient(s), 1e-6)
+    slope = np.gradient(radius) / step
+    nor = ring - slope[:, None, None] * t[:, None, :]
+    nor /= np.maximum(np.linalg.norm(nor, axis=2), 1e-9)[:, :, None]
+    tan_dir = -np.sin(ang)[None, :, None] * a[:, None, :] + np.cos(ang)[None, :, None] * b[:, None, :]
+    # v falls along the tube, so the sheet's other way runs against the line: the hand of the frame follows.
+    hand = np.sign(np.einsum('rsk,rk->rs', np.cross(nor, tan_dir), -t))
+    hand[hand == 0] = 1.0
+    tan = np.concatenate([tan_dir, hand[:, :, None]], axis=2)
+    uv = np.stack([np.broadcast_to(np.arange(sides + 1) / sides * u_turns, (len(line), sides + 1)), np.broadcast_to((1 - s * v_per_m)[:, None], (len(line), sides + 1))], axis=2)
+    rings, k = len(line), sides + 1
+    i = np.arange(rings - 1)[:, None] * k + np.arange(sides)[None, :]
+    idx = np.stack([i, i + 1, i + k + 1, i, i + k + 1, i + k], axis=2).reshape(-1)
+    along = np.broadcast_to(s[:, None], (rings, k)).reshape(-1)
+    return {'pos': pos.reshape(-1, 3), 'nor': nor.reshape(-1, 3), 'tan': tan.reshape(-1, 4), 'uv': uv.reshape(-1, 2), 'idx': idx, 'along': along}
+
+
+# ---------------------------------------------------------------- the vines
+
+def girth(s, base, N, seed, lane):
+    """A stem's radius along its length: uneven, with knots, closed at both ends."""
+    G = N['girth']
+    r = base * (1 + G['swell'] * (wave(s, G['swellM'], seed, lane) - 0.5) * 2 + G['ripple'] * (wave(s, G['rippleM'], seed, lane + 1) - 0.5) * 2)
+    # Knots: one place in each stretch of `knotEveryM`, where a draw says so.
+    cell = np.floor(s / G['knotEveryM']).astype(np.int64)
+    has = hash01(cell, np.full_like(cell, lane + 2), np.zeros_like(cell), seed) < G['knotShare']
+    where = (cell + 0.25 + 0.5 * hash01(cell, np.full_like(cell, lane + 3), np.zeros_like(cell), seed)) * G['knotEveryM']
+    r = r * (1 + has * G['knot'] * np.exp(-((s - where) / G['knotM']) ** 2))
+    close = smooth(0, G['closeM'], s) * smooth(0, G['closeM'], s[-1] - s)
+    return r * np.maximum(close, 0.0)
+
+
+def side_wander(s, amp, cell_m, seed, lane):
+    """Two numbers a point, metres to each side of a line: nought at both ends."""
+    env = np.clip(np.sin(np.pi * s / s[-1]), 0, 1) ** 0.7
+    return np.stack([(wave(s, cell_m, seed, lane) - 0.5) * 2 * amp * env, (wave(s, cell_m, seed, lane + 1) - 0.5) * 2 * amp * env], axis=1)
+
+
+def three(group, g, N, seed, water_y):
+    """Three laid tubes round one line, made a stem, a climber and a creeper."""
+    m0 = (group[0]['centres'] + group[1]['centres'] + group[2]['centres']) / 3
+    laid_r = float(np.median(np.concatenate([x['radii'] for x in group])))
+    lane = 100 * (g + 1)
+    S, C, K = N['stem'], N['climber'], N['creeper']
+    out = []
+
+    # The stem.
+    line = finer_line(m0, S['finer'])
+    s = lengths_of(line)
+    _, a, b = frames_of(line)
+    w = side_wander(s, between(S['wanderM'], draw(seed, lane, 1)), between(S['wanderEveryM'], draw(seed, lane, 2)), seed, lane + 10)
+    stem_line = line + w[:, :1] * a + w[:, 1:] * b
+    stem_base = max(laid_r * between(S['thick'], draw(seed, lane, 3)), S['thinnestM'])
+    stem_r = girth(lengths_of(stem_line), stem_base, N, seed, lane + 20)
+    out.append((tube(stem_line, stem_r, S['sides'], N['vPerM']), draw(seed, lane, 4)))
+
+    # The climber: round the stem in a few slow turns, off it for a stretch.
+    ss = lengths_of(stem_line)
+    _, sa, sb = frames_of(stem_line)
+    climb_base = stem_base * between(C['thick'], draw(seed, lane, 5))
+    climb_r = girth(ss, climb_base, N, seed, lane + 30)
+    turns = between(C['turns'], draw(seed, lane, 6)) * (1 if draw(seed, lane, 7) < 0.5 else -1)
+    phase = 2 * np.pi * (draw(seed, lane, 8) + turns * ss / ss[-1] + C['turnWander'] * (wave(ss, C['turnWanderM'], seed, lane + 31) - 0.5))
+    lift_at = between([0.2, 0.8], draw(seed, lane, 9)) * ss[-1]
+    lift = between(C['liftM'], draw(seed, lane, 10)) * np.exp(-((ss - lift_at) / between(C['liftLongM'], draw(seed, lane, 11))) ** 2)
+    hug = stem_r + climb_r * C['sink'] + lift
+    hug = hug * smooth(0, 0.3, ss) * smooth(0, 0.3, ss[-1] - ss)  # the ends meet the stem's
+    climb_line = stem_line + hug[:, None] * (np.cos(phase)[:, None] * sa + np.sin(phase)[:, None] * sb)
+    out.append((tube(climb_line, climb_r, C['sides'], N['vPerM']), draw(seed, lane, 12)))
+
+    # The creeper: thin, free beside them.
+    line = finer_line(m0, K['finer'])
+    s = lengths_of(line)
+    _, a, b = frames_of(line)
+    w = side_wander(s, between(K['wanderM'], draw(seed, lane, 13)), between(K['wanderEveryM'], draw(seed, lane, 14)), seed, lane + 40)
+    lean = between(K['leanM'], draw(seed, lane, 15)) * np.clip(np.sin(np.pi * s / s[-1]), 0, 1)
+    turn = 2 * np.pi * draw(seed, lane, 16)
+    creep_line = line + (w[:, :1] + lean[:, None] * np.cos(turn)) * a + (w[:, 1:] + lean[:, None] * np.sin(turn)) * b
+    creep_r = girth(lengths_of(creep_line), max(stem_base * between(K['thick'], draw(seed, lane, 17)), K['thinnestM']), N, seed, lane + 50)
+    out.append((tube(creep_line, creep_r, K['sides'], N['vPerM']), draw(seed, lane, 18) * N['tone']['creeper']))
+    return out
+
+
+def single(strand, N):
+    """A single thick vine keeps its line and its girth: one skin, normals round it."""
+    line = strand['centres']
+    r = strand['radii'].copy()
+    return tube(line, r, strand['k'] - 1, N['vPerM'])
+
+
+def dress(t, own, lane, N, seed, water_y):
+    """The masks and the tone of one tube."""
+    M, T = N['masks'], N['tone']
+    pos, nor, along = t['pos'], t['nor'], t['along']
+    over = pos[:, 1] - water_y
+    patch = wave(along, M['mossPatchM'], seed, lane + 60)
+    up = np.clip(nor[:, 1], 0, 1)
+    near = 1 - smooth(M['mossNearWaterM'][0], M['mossNearWaterM'][1], over)
+    moss = smooth(M['mossFrom'], M['mossFrom'] + 0.15, patch * (0.55 + 0.45 * up) + M['mossNearWater'] * near)
+    wet = np.clip(M['wet'] + (1 - M['wet']) * (1 - smooth(M['wetNearWaterM'][0], M['wetNearWaterM'][1], over)), 0, 1)
+    t['col'] = np.stack([moss, wet, np.ones_like(moss), np.ones_like(moss)], axis=1)
+    base = between(T['own'], own)
+    band = 1 + T['band'] * (wave(along, T['bandM'], seed, lane + 61) - 0.5) * 2
+    fine = 1 + T['fine'] * (wave(along + 3.0 * t['uv'][:, 0], T['fineM'], seed, lane + 62) - 0.5) * 2
+    t['tone'] = np.clip(base * band * fine, T['clamp'][0], T['clamp'][1])
+    return t
+
+
+def write_glb(path, doc, p, take, wears=None):
+    doc = json.loads(json.dumps(doc))
+    views, accs, chunks = [], [], []
+    at = 0
+
+    def put(data, kind, count_type, target, normalized=False, bounds=False):
+        nonlocal at
+        raw = np.ascontiguousarray(data).tobytes()
+        pad = (-len(raw)) % 4
+        views.append({'buffer': 0, 'byteLength': len(raw), 'byteOffset': at, 'target': target})
+        acc = {'bufferView': len(views) - 1, 'componentType': kind, 'count': int(data.shape[0]), 'type': count_type}
+        if normalized:
+            acc['normalized'] = True
+        if bounds:
+            acc['max'] = [float(v) for v in data.max(0)]
+            acc['min'] = [float(v) for v in data.min(0)]
+        accs.append(acc)
+        chunks.append(raw + b'\0' * pad)
+        at += len(raw) + pad
+        return len(accs) - 1
+
+    prim = doc['meshes'][0]['primitives'][0]
+    prim['attributes'] = {
+        'POSITION': put(p['pos'].astype('<f4'), 5126, 'VEC3', 34962, bounds=True),
+        'NORMAL': put(p['nor'].astype('<f4'), 5126, 'VEC3', 34962),
+        'TEXCOORD_0': put(p['uv'].astype('<f4'), 5126, 'VEC2', 34962),
+        'TANGENT': put(p['tan'].astype('<f4'), 5126, 'VEC4', 34962),
+        'COLOR_0': put(np.round(np.clip(p['col'], 0, 1) * 65535).astype('<u2'), 5123, 'VEC4', 34962, normalized=True),
+        '_TONE': put(p['tone'].astype('<f4').reshape(-1), 5126, 'SCALAR', 34962),
+    }
+    prim['indices'] = put(p['idx'].astype('<u4').reshape(-1), 5125, 'SCALAR', 34963)
+    doc['accessors'] = accs
+    doc['bufferViews'] = views
+    doc['buffers'] = [{'byteLength': at}]
+    doc.setdefault('asset', {}).setdefault('extras', {})[MARK] = take
+    if wears:
+        # The surface's name, and the names that carry it after a colon.
+        was = doc['materials'][prim['material']]['name']
+        doc['materials'][prim['material']]['name'] = wears
+        for thing in doc['meshes'] + doc['nodes']:
+            if thing.get('name', '').endswith(':' + was):
+                thing['name'] = thing['name'][:-len(was)] + wears
+    text = json.dumps(doc, separators=(',', ':')).encode('utf-8')
+    text += b' ' * ((-len(text)) % 4)
+    body = b''.join(chunks)
+    out = b'glTF' + struct.pack('<II', 2, 12 + 8 + len(text) + 8 + len(body)) + struct.pack('<I', len(text)) + b'JSON' + text + struct.pack('<I', len(body)) + b'BIN\0' + body
+    with open(path, 'wb') as f:
+        f.write(out)
+    return out
+
+
+def do_file(src, dst, N):
+    doc, blob = read_glb(src)
+    if MARK in doc.get('asset', {}).get('extras', {}):
+        raise SystemExit(f'{src}: this step has written the file already; give it the file as the bake laid it')
+    if len(doc['meshes']) != 1 or len(doc['meshes'][0]['primitives']) != 1:
+        raise SystemExit(f'{src}: the step knows the file as one mesh of one surface')
+    prim = doc['meshes'][0]['primitives'][0]
+    if doc['materials'][prim['material']]['name'] != N['material']:
+        raise SystemExit(f"{src}: its surface is not {N['material']}")
+    pos = accessor(doc, blob, prim['attributes']['POSITION'])
+    idx = accessor(doc, blob, prim['indices']).reshape(-1)
+    strands = strands_of(pos, idx)
+    seed, water_y = int(N['seed']), float(N['waterY'])
+    tubes = []
+    g = 0
+    i = 0
+    while i < len(strands):
+        st = strands[i]
+        same = i + 2 < len(strands) and all(strands[i + j]['k'] == st['k'] and len(strands[i + j]['centres']) == len(st['centres']) for j in (1, 2))
+        near = same and all(np.linalg.norm(strands[i + j]['centres'][len(st['centres']) // 2] - st['centres'][len(st['centres']) // 2]) < N['threeWithinM'] for j in (1, 2))
+        if near:
+            for j, (t, own) in enumerate(three(strands[i:i + 3], g, N, seed, water_y)):
+                tubes.append(dress(t, own, 100 * (g + 1) + 70 + 5 * j, N, seed, water_y))
+            i += 3
+        else:
+            tubes.append(dress(single(st, N), draw(seed, 100 * (g + 1), 19), 100 * (g + 1) + 90, N, seed, water_y))
+            i += 1
+        g += 1
+    p = {}
+    base = 0
+    parts = {k: [] for k in ('pos', 'nor', 'tan', 'uv', 'col', 'tone', 'idx')}
+    for t in tubes:
+        for k in ('pos', 'nor', 'tan', 'uv', 'col', 'tone'):
+            parts[k].append(t[k])
+        parts['idx'].append(t['idx'] + base)
+        base += len(t['pos'])
+    for k, v in parts.items():
+        p[k] = np.concatenate(v)
+    out = write_glb(dst, doc, p, N['take'], N.get('wears'))
+    return len(p['idx']) // 3, len(out), hashlib.sha256(out).hexdigest(), g
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--from', dest='src', required=True, help='the folder of the laid file, as the bake wrote it')
+    ap.add_argument('--out', required=True, help='the folder to write into (public/models/boardwalk of the tree)')
+    ap.add_argument('--numbers', default=os.path.join(HERE, 'weather_vines.json'))
+    ap.add_argument('--table', help='the table of the folder (models.json): its row for the written file is set')
+    args = ap.parse_args()
+    N = json.load(open(args.numbers))
+    os.makedirs(args.out, exist_ok=True)
+    if os.path.abspath(args.src) == os.path.abspath(args.out):
+        raise SystemExit('--from and --out are one folder: the step reads the file as it was laid and writes beside it, never over it')
+    tris, size, sha, groups = do_file(os.path.join(args.src, N['file']), os.path.join(args.out, N['file']), N)
+    print(f"{N['file']}: {groups} vines, {tris} triangles, {size} bytes, sha256 {sha}")
+    if args.table:
+        table = json.load(open(args.table))
+        for part in table['parts']:
+            if part['file'] == N['file']:
+                part['triangles'], part['bytes'] = tris, size
+                if N.get('wears'):
+                    part['materials'] = [N['wears']]
+        if N.get('sheets'):
+            table.setdefault('mapsByFile', {})[N['file']] = {N.get('wears', N['material']): dict(N['sheets'])}
+        with open(args.table, 'w') as f:
+            f.write(json.dumps(table, indent=1))
+        print(f'{args.table}: rows set')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

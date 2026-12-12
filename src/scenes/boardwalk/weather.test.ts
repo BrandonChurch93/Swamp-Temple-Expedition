@@ -88,3 +88,75 @@ describe('the weathering of the boardwalk\'s planks', () => {
     for (const [material, entry] of Object.entries(table.maps)) expect(entry.colour, material).not.toBe(numbers.sheet.file);
   });
 });
+
+// The weathering of the boardwalk's hanging vines (pipeline/blender/boardwalk/weather_vines.py, a step on the laid
+// file): the file the step's numbers name is one shape in the surface the numbers say it wears, bark and not the
+// yellow of the door's vines; carries a tone a point inside the step's own bounds, vine by vine unlike; carries
+// moss in places and not all over; and wears sheets that lie in the unit's folder already.
+interface VineNumbers {
+  take: number; file: string; material: string; wears: string;
+  sheets: { colour: string; normal: string; height: string };
+  tone: { clamp: [number, number] };
+}
+const vines = json<VineNumbers>('pipeline/blender/boardwalk/weather_vines.json');
+
+describe('the weathering of the boardwalk\'s hanging vines', () => {
+  const glb = readGlb(resolve(ROOT, folder, vines.file));
+
+  it('writes one shape in the surface the numbers say it wears, marked with the step\'s take, as the table\'s row has it', () => {
+    const part = table.parts.filter((p) => p.file === vines.file);
+    expect(part.length, vines.file).toBe(1);
+    expect(part[0].materials, vines.file).toEqual([vines.wears]);
+    expect((glb.json.materials ?? []).map((m) => m.name), vines.file).toEqual([vines.wears]);
+    expect(vines.wears).not.toBe(vines.material);
+    expect((glb.json as unknown as { asset: { extras?: { weatherVines?: number } } }).asset.extras?.weatherVines, vines.file).toBe(vines.take);
+    let triangles = 0;
+    for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+      expect(prim.indices, vines.file).toBeDefined();
+      triangles += glb.json.accessors[prim.indices ?? 0].count / 3;
+    }
+    expect(triangles, vines.file).toBe(part[0].triangles);
+    expect(statSync(resolve(ROOT, folder, vines.file)).size, vines.file).toBe(part[0].bytes);
+  });
+
+  it('lays a tone on every point inside the step\'s bounds, the vines unlike one another', () => {
+    const tones = tonesOf(vines.file).flat();
+    expect(tones.length).toBeGreaterThan(0);
+    let least = Infinity; let most = -Infinity;
+    for (const t of tones) { expect(Number.isFinite(t)).toBe(true); least = Math.min(least, t); most = Math.max(most, t); }
+    expect(least).toBeGreaterThanOrEqual(vines.tone.clamp[0] - 1e-6);
+    expect(most).toBeLessThanOrEqual(vines.tone.clamp[1] + 1e-6);
+    expect(least / most, 'darkest over lightest').toBeLessThan(2 / 3);
+  });
+
+  it('carries moss in places and not all over: some points bare, some mossy, by the red of the masks', () => {
+    let bare = 0; let mossy = 0; let all = 0;
+    for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+      const index = prim.attributes.COLOR_0;
+      expect(index, 'a shape without masks').toBeDefined();
+      const acc = glb.json.accessors[index]; const view = glb.json.bufferViews[acc.bufferView];
+      const parts = acc.type === 'VEC4' ? 4 : 3;
+      const size = acc.componentType === 5126 ? 4 : acc.componentType === 5123 ? 2 : 1;
+      const p0 = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0); const stride = view.byteStride || size * parts;
+      for (let i = 0; i < acc.count; i += 1) {
+        const at = p0 + i * stride;
+        const red = size === 4 ? glb.bin.readFloatLE(at) : size === 2 ? glb.bin.readUInt16LE(at) / 65535 : glb.bin.readUInt8(at) / 255;
+        all += 1; if (red < 0.1) bare += 1; if (red > 0.5) mossy += 1;
+      }
+    }
+    expect(all).toBeGreaterThan(0);
+    expect(bare / all, 'bare points').toBeGreaterThan(0.2);
+    expect(mossy / all, 'mossy points').toBeGreaterThan(0.02);
+    expect(mossy / all, 'mossy points').toBeLessThan(0.6);
+  });
+
+  it('wears sheets of the unit\'s own folder by a row of its own, and adds no sheet', () => {
+    const rows = table.mapsByFile?.[vines.file];
+    expect(rows, vines.file).toBeDefined();
+    expect(Object.keys(rows ?? {}), vines.file).toEqual([vines.wears]);
+    expect(rows?.[vines.wears], vines.file).toEqual(vines.sheets);
+    for (const sheet of Object.values(vines.sheets)) expect(existsSync(resolve(ROOT, folder, sheet)), sheet).toBe(true);
+    expect(vines.sheets.normal).toBe(table.maps[vines.wears].normal);
+    expect(vines.sheets.height).toBe(table.maps[vines.wears].height);
+  });
+});

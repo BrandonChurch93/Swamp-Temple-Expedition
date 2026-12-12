@@ -85,10 +85,10 @@
    "part": "boardwalk.lianas",
    "file": "lianas.glb",
    "materials": [
-    "leafy-door-vines"
+    "swamp-trunk-bark"
    ],
-   "triangles": 63000,
-   "bytes": 4857484
+   "triangles": 125320,
+   "bytes": 5880344
   },
   {
    "part": "boardwalk.loose-plank-standing-on-end-at-the-break",
@@ -4430,6 +4430,13 @@
     "colour": "boardwalk-plank-wood.colour.png",
     "normal": "dock-and-boardwalk-wood.normal.png",
     "height": "dock-and-boardwalk-wood.height.png"
+   }
+  },
+  "lianas.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
    }
   }
  }
