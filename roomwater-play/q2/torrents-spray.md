@@ -81,3 +81,36 @@ wet is the deputy's look.
 escape-record/out/work/q2/handin/escape.test-before-main-2e155f0f8.png
 escape-record/out/work/q2/handin/escape.test-after-spray-e697b4cf7.png
 escape-record/out/work/q2/before2/escape.walker.png, …/after/escape.walker.png
+
+## Third numbers, on the deputy's note n4297 (the particles read as white squares)
+
+Head `agent/roomwater-torrents-spray` 5bb09fc38ccec7b037914d1221db025758f262f1, pushed (one more commit on
+e697b4cf7; the same one line of config/showcase.json; no test line touched).
+
+| number | at e697b4cf7 | at 5bb09fc38 |
+|---|---|---|
+| fall.perSecond x lifeS | 600 x 0.8 (480) | 640 x 0.8 (512, all a source may have) |
+| fall.sizeM | 0.03 | 0.015 |
+| spray.perSecond x lifeS | 760 x 0.6 (456) | 850 x 0.6 (510) |
+| spray.sizeM | 0.025 | 0.012 |
+| in the air, four sources | 1,872 of 2,048 | 2,044 of 2,048 |
+
+MEASURED: `escape.test`, tick 900, 1280 by 720, clean tree, drawn at 5bb09fc38: sha256
+7a3b0f5b6d893a2a056be77b8ea335b86f9dbfbfc8c29aa8ca969e8bef082e30
+(escape-record/out/work/q2/handin/escape.test-after-spray-5bb09fc38.png); 221,919 pixels differ from the before
+at main 2e155f0f8; pixels with every channel 200 or more: 1,454 before, 1,704 at e697b4cf7, 1,701 at 5bb09fc38.
+RECKONED: a spray particle 3 m from the eye is 2.6 px across at 1280 wide and 1.3 px at 640 (it was 5.3 and
+2.7). Tests at 5bb09fc38: the same set, 74 of 74 files, 676 of 676; tsc 0; dist held one world file.
+
+What I see, no score: at 640 wide the spray is a fine pale mist at each foot and no square can be told; at
+full size each particle is still a small hard square of 3 to 4 px, and the cloud is thinner than at e697b4cf7.
+
+What no number of my key reaches (the key has speeds, scatter, counts, life, size and the two names of surface):
+- the shape of a particle: one flat square turned to the eyes, the engine's drawer (src/core/standins.ts);
+  the most in the air, 512 a source and 2,048 a list (src/core/draw.ts): the engine's.
+- its softness, its tone and how see-through it is: the look's line for what flies (src/world/flying.ts: one
+  plain opaque lit tone a name; `FOAM` is white 1, 1, 1 and needs no row; the fall's pale tan is the look's row
+  `torrent-water` of config/look.json times its secondTint): look's.
+- the spray could wear the fall's tan by its name of surface, which is in my key, but
+  src/scenes/escape/torrents.test.ts ("wears two names of surface the look answers for") holds the spray's name
+  to `FOAM`: a change of what a test proves, so the lead's to rule. Not done.
