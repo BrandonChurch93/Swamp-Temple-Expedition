@@ -2455,7 +2455,7 @@
   "lidCap": {
    "note": "The cap's form, Dec 12, 2026, 8:17 AM MT (the deputy's notes n4541 and n4543): in the picture of the thing the lid is a low iron cap with a sharp rim, its height (the crown's top over the rim's under edge) 0.144 of its width, read by code (records/n4541 on the report's branch; the very top lies under the ring there, so it may be a little more); ours was a dome 0.204 of its width high. The crown of `top` is lowered so that the cap is 0.145 of its width high: the rim's three points stand as they were, the points over the rim's top keep their radii and 0.5833 of their rise over it. `highOfWide` is the aim, least and most; `rimFrom01` says which points are the rim: those at or beyond that share of the widest radius. `was` is the profile before.",
    "highOfWide": [0.13, 0.16],
-   "rimFrom01": 0.95,
+   "rimFrom01": 0.94,
    "was": [[0.0, 0.914], [0.5, 0.914], [0.53, 0.921], [0.52, 0.93], [0.45, 0.943], [0.33, 0.956], [0.17, 0.964], [0.0, 0.966]]
   },
   "lidRing": {
