@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch147 is on `main`; batch148 is not cut.
+- Open step: batches: batch148 is on `main`; batch149 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3281,6 +3281,7 @@ none
 - Dec 11, 2026, 10:26 PM MT: The deputy moved 17 test cache folders (ssr alone, 105 MB) from /tmp to /dev/shm at 9:37 PM, before the lead's word on ASK 50; its count of 30 was wrong: 17.
 - Dec 11, 2026, 10:26 PM MT: Trial g147: the 1 expected fail is src/walk/edges.test.ts line 163, the kerbs; the 2 skipped are tests/tools/audiomap.test.mjs lines 349 and 408; 315 of 316 ran together: the own file ran first, apart.
 - Dec 11, 2026, 10:26 PM MT: The lead, 10:17 PM: look_builder's turn failed at 9:59 PM, the filter's notice; its step, the heart's light (note n4301), is stopped; no other way before the lead's answer; hero's pool waits.
+- Dec 11, 2026, 10:43 PM MT: Landed, by addendum 019: batch 148, agent/scenes-near-mends 54661511c merged into main: the boardwalk's reeds, take 169: tapered stems in tufts where flat sheets stood; one test case added; reading 4 and 4, unreviewed.
 
 ## From planning (Dec 1, 2026)
 
