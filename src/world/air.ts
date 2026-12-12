@@ -531,12 +531,26 @@ export function floorsOf(layout: unknown): Record<string, number> {
 
 interface RoomAir { pass: THREE.RawShaderMaterial; shafts: number; dust: THREE.Group; specks: THREE.ShaderMaterial[] }
 
+/** A mirror of a room's water as the mist reads it: what the mirror holds, how far each place of it lies, its size. */
+export interface MirrorOfWater { texture: THREE.Texture; depthTexture: THREE.Texture | null; width: number; height: number }
+
+/** One triangle that covers a whole target, as the drawer's own passes have it. */
+function wholeTarget(): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+  return g;
+}
+
 /** The air of the rooms: for each inside area its mist's pass and its specks, made when the eyes first stand in it. */
 export class InsideAir {
   private readonly rooms = new Map<string, RoomAir>();
   private steps: number;
   private readonly invViewProj = new THREE.Matrix4();
   private lampAt: Triple | null = null;
+  /** What draws the mist over a mirror of risen water (`onMirror`): one triangle over the whole target. */
+  private readonly whole = new THREE.Mesh(wholeTarget());
+  private readonly wholeScene = new THREE.Scene();
+  private readonly wholeCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
   constructor(private readonly facts: { look: LookNumbers; seed: number; shafts: readonly Shaft[]; floors: Readonly<Record<string, number>>; noise: THREE.Data3DTexture; openings: string; steps: number }) {
     if (!facts.look.lightGroups[facts.openings]) throw new Error(`The look file has no light group "${facts.openings}": the air of the inside has no daylight.`);
@@ -663,6 +677,55 @@ export class InsideAir {
       material.uniforms.uPxPerM.value = ctx.height * ctx.camera.projectionMatrix.elements[5] / 2;
     }
     return room.dust;
+  }
+
+  /**
+   * Lays the room's mist on a mirror of its water, into `into`: the mirror of water that has risen in the room
+   * (./pool.ts, `begin`), before the water's sheets read it. The picture takes its mist as the sample's last pass,
+   * after the sheets are drawn, so a mirror without this holds no mist: where the picture shows a place by its
+   * mist alone (a far opening with the dark behind it) such a mirror is black, and the water shows a black hole.
+   *
+   * The pass is the room's own, with its own text: the mist does not change when the world is turned over at the
+   * water's line (`turned`), so the eye is turned over in its place and the way is marched as it runs in the world
+   * as it stands, from the water's line on (the box of the room's air is cut at `waterY` for this draw alone). The
+   * way from the eye to the water is laid on the sheet's pixel by the sample's last pass, as on all else. The
+   * pass's own numbers stand as they stood when this returns, but for those `passOf` sets anew for the picture.
+   */
+  onMirror(id: string, box: AirBox, ctx: SampleContext, mirror: MirrorOfWater, into: THREE.WebGLRenderTarget, turned: THREE.Matrix4, waterY: number): void {
+    const pass = this.room(id, box).pass;
+    const u = pass.uniforms;
+    const boxMin = u.uBoxMin.value as THREE.Vector3;
+    const floor = boxMin.y;
+    const weight = u.uWeight.value as number;
+    const sunk = (u.uSunk.value as THREE.Vector4).z;
+    const r = ctx.frame.renderer;
+    try {
+      boxMin.y = Math.max(floor, waterY);
+      u.uWeight.value = 1;
+      (u.uSunk.value as THREE.Vector4).z = 0;
+      u.tColor.value = mirror.texture;
+      u.tDepth.value = mirror.depthTexture;
+      (u.uAir as ReturnType<typeof airOfTheRun>).own = mirror.depthTexture;
+      this.invViewProj.copy(ctx.camera.matrixWorld).multiply(ctx.camera.projectionMatrixInverse).premultiply(turned);
+      u.uInvViewProj.value.copy(this.invViewProj);
+      u.uCamPos.value.setFromMatrixPosition(ctx.camera.matrixWorld).applyMatrix4(turned);
+      u.uResolution.value.set(mirror.width, mirror.height);
+      u.uDither.value = ctx.sample.dither;
+      u.uTime.value = ctx.time ?? 0;
+      if (this.lampAt) u.uLampPos.value.set(...this.lampAt);
+      u.uLampColor.value.set(...lampGlowOf(this.facts.look, this.lampAt !== null, id));
+      this.whole.material = pass;
+      this.whole.frustumCulled = false;
+      if (this.whole.parent !== this.wholeScene) this.wholeScene.add(this.whole);
+      r.setRenderTarget(into);
+      r.setClearColor(0x000000, 1);
+      r.clear();
+      r.render(this.wholeScene, this.wholeCamera);
+    } finally {
+      boxMin.y = floor;
+      u.uWeight.value = weight;
+      (u.uSunk.value as THREE.Vector4).z = sunk;
+    }
   }
 
   /**

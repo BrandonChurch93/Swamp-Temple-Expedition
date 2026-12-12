@@ -484,6 +484,12 @@ export function poolThrough(water: LookNumbers['water'], depthM: number): [numbe
 /** What the surfaces know of how deep an eye sees into water: by it a thing under a water line loses its light on its own. */
 export interface UnderPass { uLookSee: { value: number } }
 
+/**
+ * What lays the room's mist on a mirror of its water (./air.ts, `onMirror`): handed the mirror as it was drawn, the
+ * target the sheets will read, and the turn of the world at the water's line.
+ */
+export type MirrorMist = (mirror: THREE.WebGLRenderTarget, into: THREE.WebGLRenderTarget, turned: THREE.Matrix4) => void;
+
 export interface PoolLights { cones: readonly THREE.SpotLight[]; soft: THREE.HemisphereLight }
 
 /** A shaft's light as the rig has it at a sample: where it starts, its way, and its light (nothing where its group is not drawn). */
@@ -538,6 +544,9 @@ export class RoomWater {
   private readonly clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
   private readonly turned = new THREE.Matrix4();
   private mirror: THREE.WebGLRenderTarget | null = null;
+  /** The mirror of water that has risen, which takes the room's mist (`begin`, `mist`): one that keeps how far each place lies, and the one the sheets read. */
+  private deep: THREE.WebGLRenderTarget | null = null;
+  private misted: THREE.WebGLRenderTarget | null = null;
   private key = '';
   private parts: ReadonlySet<string> = new Set();
   private count = 0;
@@ -741,20 +750,38 @@ export class RoomWater {
    * over at the water's line for the mirror alone, its lights with it, and stands as it stood when this returns.
    * For the picture itself the surfaces lose no light of their own under the water's line (`pass`): the first
    * sheet lays the water's hue and its loss on what stands under it, and the loss is not to be taken twice.
+   *
+   * Water that has risen in the room (`mist` is handed in for it, and for no other water): the picture takes the
+   * room's mist as its last pass, after the sheets have read the mirror, so the mirror takes the mist here, before
+   * them. It is drawn into a mirror of its own that keeps how far each place lies, `mist` lays the air on it into
+   * a second, and the sheets read that one. Every other water's mirror is drawn by the lines it was drawn by.
    */
-  begin(ctx: SampleContext, group: THREE.Object3D, room: WetRoom, lights: PoolLights, pass: UnderPass, turned: { value: number } = { value: 0 }): () => void {
+  begin(ctx: SampleContext, group: THREE.Object3D, room: WetRoom, lights: PoolLights, pass: UnderPass, turned: { value: number } = { value: 0 }, mist: MirrorMist | null = null): () => void {
     const r = ctx.frame.renderer;
     const w = this.look.water;
     const hidden = this.hide(group);
     const mw = Math.max(8, Math.round(ctx.width * w.mirrorScale01));
     const mh = Math.max(8, Math.round(ctx.height * w.mirrorScale01));
-    if (!this.mirror || this.mirror.width !== mw || this.mirror.height !== mh) {
+    const half = {
+      type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+      generateMipmaps: false, stencilBuffer: false, colorSpace: THREE.NoColorSpace,
+    } as const;
+    if (mist && (!this.deep || !this.misted || this.deep.width !== mw || this.deep.height !== mh)) {
+      this.deep?.depthTexture?.dispose();
+      this.deep?.dispose();
+      this.misted?.dispose();
+      this.deep = new THREE.WebGLRenderTarget(mw, mh, { ...half, depthBuffer: true });
+      this.deep.depthTexture = new THREE.DepthTexture(mw, mh, THREE.UnsignedIntType);
+      this.misted = new THREE.WebGLRenderTarget(mw, mh, { ...half, depthBuffer: false });
+    }
+    if (!mist && (!this.mirror || this.mirror.width !== mw || this.mirror.height !== mh)) {
       this.mirror?.dispose();
       this.mirror = new THREE.WebGLRenderTarget(mw, mh, {
         type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
         generateMipmaps: false, depthBuffer: true, stencilBuffer: false, colorSpace: THREE.NoColorSpace,
       });
     }
+    const mirror = (mist ? this.deep : this.mirror) as THREE.WebGLRenderTarget;
     // The mirror keeps what stands over the water, and a little under it, so no gap opens at a waterline.
     this.clip.constant = room.waterY + w.mirrorKeepUnderM;
     this.turned.makeScale(1, -1, 1).setPosition(0, 2 * room.waterY, 0);
@@ -768,7 +795,7 @@ export class RoomWater {
       // The surfaces are told that the world is drawn turned over at the water (the light the water throws up goes by the point's own place).
       turned.value = 1;
       r.clippingPlanes = [this.clip];
-      r.setRenderTarget(this.mirror);
+      r.setRenderTarget(mirror);
       r.setClearColor(0x000000, 1);
       r.clear();
       r.render(group, ctx.camera);
@@ -784,7 +811,18 @@ export class RoomWater {
       group.updateMatrixWorld(true);
     }
     const u = this.over.uniforms;
-    u.tMirror.value = this.mirror.texture;
+    if (mist && this.misted) {
+      // Risen water alone: the room's mist on the mirror, before the sheets that read it are drawn.
+      try {
+        mist(mirror, this.misted, this.turned);
+      } catch (e) {
+        for (const o of hidden) o.visible = true;
+        throw e;
+      }
+      u.tMirror.value = this.misted.texture;
+    } else {
+      u.tMirror.value = mirror.texture;
+    }
     (u.uResolution.value as THREE.Vector2).set(ctx.width, ctx.height);
     (u.uRipple.value as THREE.Vector4).w = ctx.time;
     (u.uSee.value as THREE.Vector4).z = room.bedY === null ? 0 : Math.max(0, room.waterY - room.bedY);
