@@ -1353,6 +1353,12 @@ def build_murals():
             if not (min(high) < wy < max(high)): raise SystemExit('the mural\'s waterAt01 asks for rings over and under the water, and the layout has them on one side of it')
             up_of = lambda y: wb + (y - wy) / (max(high) - wy) * (fb - wb) if y >= wy else wb - (wy - y) / (wy - min(high)) * (wb + fb)
             at = [(a_, up_of(rings[k][1]['centre'][1])) for k, (a_, _) in enumerate(at)]
+        if O.get('rowEnds'):   # the hall's take 60 (the murals): two signs that stand at one height stand at the two ends of the field across, the left one left, so that wide signs find room on a narrow stone. An absent key: each where its ring lies across, as before
+            rows = {}
+            for k, (_, b_) in enumerate(at): rows.setdefault(round(b_, 3), []).append(k)
+            for ks in rows.values():
+                if len(ks) == 2:
+                    left, right_ = sorted(ks, key=lambda k: at[k][0]); at[left] = (-O['fieldHalfM'][0], at[left][1]); at[right_] = (O['fieldHalfM'][0], at[right_][1])
         near = min(math.hypot(at[x][0] - at[y][0], at[x][1] - at[y][1]) for x in range(len(at)) for y in range(x))
         if near < 2 * r1 + O['clearM']: raise SystemExit(f'two ring signs of the mural would lie {near:.3f} m apart, nearer than they are wide')
         d = O['dotOffM']; DOTS = {1: [(0, 0)], 2: [(-d, 0), (d, 0)], 3: [(0, d), (-d, -0.7 * d), (d, -0.7 * d)], 4: [(-0.8 * d, 0.8 * d), (0.8 * d, 0.8 * d), (-0.8 * d, -0.8 * d), (0.8 * d, -0.8 * d)]}
