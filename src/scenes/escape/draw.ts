@@ -19,7 +19,7 @@ import type { World } from '../../walk/contract.ts';
 import { drawThings, poseOf, standIn, thingsOf } from '../logrun/blockout.ts';
 import { goesDown, lowered, swamp, swampOver } from './sinking.ts';
 import { bake, dressingOf, madeOf } from './made.ts';
-import { torrentSources } from './torrents.ts';
+import { boilSources, torrentSources } from './torrents.ts';
 import { begun, boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
@@ -84,6 +84,8 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     // Beside the made file, the torrents' water that flies (./torrents.ts): a fall and a spray at each side wall, as sources of particles, lower with the room as the file is.
     return [...things, ...dressingOf(world.sources, downM).filter((m) => bake.dressing.some((d) => d.part === m.part && down(d.min.map((v, i) => (v + d.max[i]) / 2)))),
       ...dressingOf(world.sources, 0).filter((m) => bake.dressing.some((d) => d.part === m.part && !down(d.min.map((v, i) => (v + d.max[i]) / 2)))),
-      ...torrentSources(world.sources, things, (d) => (down(d.min.map((v, i) => (v + d.max[i]) / 2)) ? downM : 0))];
+      ...torrentSources(world.sources, things, (d) => (down(d.min.map((v, i) => (v + d.max[i]) / 2)) ? downM : 0)),
+      // After them, the boil at each lip's feet (./torrents.ts, `boilSources`).
+      ...boilSources(world.sources, things, (d) => (down(d.min.map((v, i) => (v + d.max[i]) / 2)) ? downM : 0))];
   },
 };

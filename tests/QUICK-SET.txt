@@ -207,6 +207,7 @@ tests/scenes/ground-kinds.test.ts
 tests/scenes/hands-on-back.test.ts
 tests/scenes/hands-on-desk.test.ts
 tests/scenes/hands-on-strays.test.ts
+tests/scenes/hero-escape-boil.test.ts
 tests/scenes/hero-escape-torrents.test.ts
 tests/scenes/hero-fallen.test.ts
 tests/scenes/hero-files.test.ts

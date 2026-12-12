@@ -22,6 +22,15 @@
 // further fall leaves faster than the first, so none lands further in than it; no source is added at the
 // water's line; and once the water stands within `moreLeastDropM` under a lip its further falls are held back,
 // so that none of them is ever born at the water's height. A first pass, unjudged: the row stays as the command reads it.
+//
+// The boil at the feet (the deputy's notes n4432 and n4438 of Dec 12, 2026, point 3): where the falls of a lip
+// meet what they fall into, one more source a side (`boil` of the config; none where the config has none), handed
+// after every other source by `boilSources`, so the list `torrentSources` gives is what it was. It is born over
+// the strip in which that lip's falls come down, from the slowest handed fall's foot to the first fall's, along
+// the lip's length, and thrown up low and wide; it stands at the height of that water and so rises with the
+// sheet. It is born `overM` over the water, more than the look's reach of a foot (src/world/pool.ts, `feetOf`),
+// so it adds no foot and the sheet's own foam is where the sprays put it. A lip whose water stands nearer under
+// it than `overM` has no boil. A first pass, unjudged.
 import { NO_TURN, type DrawList, type Particles } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
@@ -44,6 +53,11 @@ export interface TorrentsBuild {
   more: { name: string; surface: string; speedMps: number; scatterMps: number; perSecond: number; lifeS: number; sizeM: number }[];
   /** The least height, in metres, between a lip's foot and the water under it at which the further falls of that lip are handed. */
   moreLeastDropM: number;
+  /**
+   * The boil at the feet of a lip's falls: thrown up at `upMps` from `overM` over what the falls fall into, over the
+   * strip the falls come down in, wider by `halfWidthM` at each end. Left out: no boil.
+   */
+  boil?: { surface: string; upMps: number; scatterMps: number; perSecond: number; lifeS: number; sizeM: number; halfWidthM: number; overM: number };
 }
 
 /** The numbers of the torrents' sources as the config has them. */
@@ -54,6 +68,8 @@ export const fallPiece = (side: string): string => `${side}.fall`;
 export const sprayPiece = (side: string): string => `${side}.spray`;
 /** The name of a side's further fall as a piece of the torrents' part: the first fall's, and the name the config gives it. */
 export const morePiece = (side: string, name: string): string => `${fallPiece(side)}.${name}`;
+/** The name of a side's boil as a piece of the torrents' part. */
+export const boilPiece = (side: string): string => `${side}.boil`;
 
 /**
  * The seconds water takes to fall `dropM` metres from rest under a pull, and never more than `mostS`: found by
@@ -124,5 +140,44 @@ export function torrentSources(sources: WalkSources, things: DrawList, downM: (d
       return [fall, spray];
     });
     return [...first, ...further];
+  });
+}
+
+/**
+ * The boils of the torrents: for each part of the dressing and each side of the config one source, as the head of
+ * this file says; none where the config has no `boil`. `things` and `downM` as `torrentSources` takes them. The
+ * strip runs across the hall from where the slowest fall handed at that lip comes down to where the first fall
+ * does (the same reckoning as the spray's place), wider by the config's half width at each end, and along the
+ * wall over the lip's length. A side whose water stands within `overM` under its lip's foot hands none.
+ */
+export function boilSources(sources: WalkSources, things: DrawList, downM: (d: Dressed) => number): Particles[] {
+  const t = torrentsOf(sources);
+  const boil = t.boil;
+  if (!boil) return [];
+  return bake.dressing.flatMap((d) => {
+    const area = routeAreas(sources).find((a) => a.id === d.area);
+    const floorYM = area?.floor_y;
+    if (!area || typeof floorYM !== 'number') throw new Error(`The escape: the torrents' area ${d.area} of world/layout.json has no floor_y.`);
+    const bounds = boundsOf(area);
+    const by = downM(d);
+    return Object.entries(t.lips).flatMap(([side, lip]): Particles[] => {
+      const mid = lip.min.map((v, i) => (v + lip.max[i]) / 2);
+      const into = mid[0] < (bounds.min[0] + bounds.max[0]) / 2 ? 1 : -1;
+      const water = Math.max(floorYM - by, sheetOver(things, mid[0], mid[2]) ?? -Infinity);
+      const underLipM = lip.min[1] - by - water;
+      // The water stands at the lip or too near under it: no boil.
+      if (!(underLipM > boil.overM)) return [];
+      const falls = [t.fall, ...(underLipM >= t.moreLeastDropM ? t.more : [])];
+      const reaches = falls.map((f) => f.speedMps * fallSeconds(mid[1] - by - water, t.pullMps2, f.lifeS));
+      const [nearM, farM] = [Math.min(...reaches), Math.max(...reaches)];
+      const half = (farM - nearM) / 2 + boil.halfWidthM;
+      return [{
+        is: 'particles', part: d.part, unit: UNIT, standIn: false, piece: boilPiece(side),
+        pose: { p: [mid[0] + (into * (nearM + farM)) / 2, water + boil.overM, mid[2]], q: [...NO_TURN] },
+        box: { min: [0 - half, 0, lip.min[2] - mid[2]], max: [half, 0, lip.max[2] - mid[2]] },
+        speed: [0, boil.upMps, 0], scatter: boil.scatterMps, pull: t.pullMps2, perSecond: boil.perSecond, lifeS: boil.lifeS, sizeM: boil.sizeM, surface: boil.surface,
+        seed: bake.seed, bornTick: 0, floorYM: water,
+      }];
+    });
   });
 }
