@@ -3227,6 +3227,11 @@ none
 - Dec 11, 2026, 7:42 PM MT: Rule 9 is departed from by Brandon's words of Dec 6: the lead gives no build finished word, sound is not made and stand-ins remain; rounds go on; the clock runs as started.
 - Dec 11, 2026, 8:07 PM MT: Landed, by addendum 019: batch 138, agent/tools-sound-words 163e23c75 merged into main: the pack index of S2, the page case turned, the sound tool's stop on unknown words, two new sound test files
 - Dec 11, 2026, 8:07 PM MT: Recorded: the quick list grown by tools' new test files tests/sound/words.test.mjs and tests/sound/promises.test.mjs; 313 quick files, 61 slow.
+- Dec 11, 2026, 8:07 PM MT: Batch 138: the pack index audio/packs.json (56 sounds placed, 110 cues silent), the page case turned on the lead's word, the sound tool's stop on unknown words, two new sound test files.
+- Dec 11, 2026, 8:07 PM MT: Fault 95: mine: at 6:37 PM I gave the sound tool --help, a word it did not know; it ran its dry run outside the no-network wrapper; mended in batch 138, exit 2.
+- Dec 11, 2026, 8:07 PM MT: Fault 94's mend, an index refresh before the trial script's merge abort, stands UNPROVEN: the stale entry was not made again; the script's record copy lands with this record.
+- Dec 11, 2026, 8:07 PM MT: On the lead's leave of 6:49 PM engine removed the b111ee8da build from its memory disk; sound's runs 14 and 19 stand in its private clone at 8a17d66b5, not pushed.
+- Dec 11, 2026, 8:07 PM MT: Not held: four git fetches of the sound line are not bound to the allow list; the tool says so before each; an end list line; placed and packed are held by tests/sound/promises.test.mjs.
 
 ## From planning (Dec 1, 2026)
 
