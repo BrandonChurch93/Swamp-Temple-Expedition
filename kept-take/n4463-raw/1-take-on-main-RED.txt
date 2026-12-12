@@ -1,0 +1,13 @@
+WHO: tools_builder
+HEAD: fb5b1184659c51fa93558040646e75b254ef434a
+COMMAND: npm run take -- --file out/work/takes/whole.take.json
+
+> swamp-temple-expedition@0.0.0 take
+> node tools/take.mjs --file out/work/takes/whole.take.json
+
+take: out/work/takes/whole.take.json: 41158 ticks, sum d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4
+kept take: DIFFERS: the performer's whole take in out/work/takes/whole.take.json is not the one tools/kept-take.json keeps
+  ticks: 41158 made, 41152 kept
+  sum: d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4 made, 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700 kept
+  A head that means to move the take writes the kept file again in its own commit and says why in the message: npm run take -- --file out/work/takes/whole.take.json --write
+RC: 1

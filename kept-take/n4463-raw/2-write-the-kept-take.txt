@@ -1,0 +1,16 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-kept-take-175)
+HEAD: fb5b1184659c51fa93558040646e75b254ef434a
+TREE: 0 changed files
+FREE MB AT START: 791
+TIME: 4:44:07 AM MT, Dec 12, 2026
+COMMAND: npm run take -- --file out/work/takes/whole.take.json --write
+---- output
+
+> swamp-temple-expedition@0.0.0 take
+> node tools/take.mjs --file out/work/takes/whole.take.json --write
+
+take: out/work/takes/whole.take.json: 41158 ticks, sum d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4
+take: written: tools/kept-take.json. It goes into the commit that moves the take, with the reason in its message.
+---- end of output
+WALL SECONDS: 1
+RC: 0

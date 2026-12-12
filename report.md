@@ -1,5 +1,10 @@
 # tools_builder: report
 
+Time: 4:45 AM MT, Dec 12, 2026 (read from the clock before this line was written). Saved: n4349, n4460, n4463. Found on
+main fb5b11846: tools/kept-take.json held 41,152 ticks and the performer's whole take is 41,158: npm run take exit 1.
+Handed in: agent/tools-kept-take-175 02601aee2, the kept file written anew by its tool; red on main, green on the
+branch: kept-take/n4463-the-kept-take-anew.md and kept-take/n4463-raw/. It changes what a check holds: the lead's.
+
 Time: 11:02 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4332. By code, NOT RUN: a
 run under the flag ended in the middle (SIGTERM to the node process alone), what it leaves, what the next run
 does, what to report; what changes in the six commands for perform on main 27ce076aa; seconds a frame at the preview

@@ -1,0 +1,15 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-kept-take-175)
+HEAD: 02601aee2150143dcf3e0242bf76ae0bc4367717
+TREE: 0 changed files
+FREE MB AT START: 790
+TIME: 4:44:27 AM MT, Dec 12, 2026
+COMMAND: npm run take -- --file out/work/walk/whole.inputs.take.json
+---- output
+
+> swamp-temple-expedition@0.0.0 take
+> node tools/take.mjs --file out/work/walk/whole.inputs.take.json
+
+take: out/work/walk/whole.inputs.take.json is not there. The take is made first: npm run perform -- --take whole
+---- end of output
+WALL SECONDS: 0
+RC: 1

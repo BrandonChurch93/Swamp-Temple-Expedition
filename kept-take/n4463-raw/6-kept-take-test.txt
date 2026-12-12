@@ -1,0 +1,27 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-kept-take-175)
+HEAD: 02601aee2150143dcf3e0242bf76ae0bc4367717
+TREE: 0 changed files
+FREE MB AT START: 790
+TIME: 4:44:27 AM MT, Dec 12, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/tools/kept-take.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/kept-take.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/kept-take.test.mjs (10 tests) 1246ms
+     ✓ writes a kept file from a whole take, finds the same take the same, and fails on a broken copy with both sides named  366ms
+     ✓ neither writes nor compares a take that is not the whole take, and says what to run where no file is named or none is kept  340ms
+     ✓ fails on a broken copy of the whole take before a page is opened: it names both sides, draws nothing and writes no record  523ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  11:44:28
+   Duration  1.50s (transform 46ms, setup 0ms, import 71ms, tests 1.25s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 2
+RC: 0

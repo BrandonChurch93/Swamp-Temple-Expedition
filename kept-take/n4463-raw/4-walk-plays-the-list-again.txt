@@ -1,0 +1,41 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-kept-take-175)
+HEAD: 02601aee2150143dcf3e0242bf76ae0bc4367717
+TREE: 0 changed files
+FREE MB AT START: 790
+TIME: 4:44:26 AM MT, Dec 12, 2026
+COMMAND: npm run walk -- --inputs out/work/takes/whole.inputs.json
+---- output
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --inputs out/work/takes/whole.inputs.json
+
+walk: config/showcase.json failed its startup check (26):
+- [key-picture] The picture `LOOK` is missing: references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png.
+- [key-picture] The picture `S01` is missing: references/approved/Swamp Temple Expedition - SR1 01 Landing - 2720x1530.png.
+- [key-picture] The picture `S02` is missing: references/approved/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png.
+- [key-picture] The picture `S03` is missing: references/approved/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png.
+- [key-picture] The picture `S04` is missing: references/approved/Swamp Temple Expedition - SR1 04 Causeway Steps - 2720x1530.png.
+- [key-picture] The picture `S05` is missing: references/approved/Swamp Temple Expedition - SR1 05 Gate - 2720x1530.png.
+- [key-picture] The picture `S06` is missing: references/approved/Swamp Temple Expedition - SR1 06 Log Run - 2480x1395.png.
+- [key-picture] The picture `S07` is missing: references/approved/Swamp Temple Expedition - SR1 07 Hall of Roots - 2720x1530.png.
+- [key-picture] The picture `S08` is missing: references/approved/Swamp Temple Expedition - SR1 08 Spider - 2720x1530.png.
+- [key-picture] The picture `S09` is missing: references/approved/Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.png.
+- [key-picture] The picture `S10` is missing: references/approved/Swamp Temple Expedition - SR2 10 Under the Water - 2720x1530.png.
+- [key-picture] The picture `S11` is missing: references/approved/Swamp Temple Expedition - SR1 11 Explorer Camp - 2720x1530.png.
+- [key-picture] The picture `S12` is missing: references/approved/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png.
+- [key-picture] The picture `S12b` is missing: references/approved/Swamp Temple Expedition - SR3 12b Idol Close - 2720x1530.png.
+- [key-picture] The picture `S13` is missing: references/approved/Swamp Temple Expedition - SR3 13 Escape Inside - 2720x1530.png.
+- [key-picture] The picture `S14` is missing: references/approved/Swamp Temple Expedition - SR3 14 Escape Outside - 2720x1530.png.
+- [key-picture] The picture `T-A` is missing: references/approved/Swamp Temple Expedition - DS M1 - 2720x1530.png.
+- [key-picture] The picture `T-B` is missing: references/approved/Swamp Temple Expedition - DS L1 - 2720x1530.png.
+- [key-picture] The picture `T-C` is missing: references/approved/Swamp Temple Expedition - DS K1 - 2720x1530.png.
+- [key-picture] The picture `T-D` is missing: references/approved/Swamp Temple Expedition - SR3 12 Idol Anchor - 2720x1530.png.
+- [key-picture] The picture `T-E` is missing: references/approved/Swamp Temple Expedition - DS S1 - 2720x1530.png.
+- [key-picture] The picture `T-F` is missing: references/approved/Swamp Temple Expedition - DS G2 - 2720x1530.png.
+- [key-picture] The picture `T-G` is missing: references/approved/Swamp Temple Expedition - DS H1 - 2720x1530.png.
+- [key-picture] The picture `T-H` is missing: references/approved/Swamp Temple Expedition - DS H2 - 2720x1530.png.
+- [key-picture] The picture `T-I` is missing: references/approved/Swamp Temple Expedition - DS H3 - 2720x1530.png.
+- [key-picture] The picture `T-J` is missing: references/approved/Swamp Temple Expedition - DS T1 - 2720x1530.png.
+---- end of output
+WALL SECONDS: 2
+RC: 1
