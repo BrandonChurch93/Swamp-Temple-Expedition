@@ -1,0 +1,161 @@
+{
+ "site": "/dev/shm/test-page/dist",
+ "view": "escape.test",
+ "tier": "preview",
+ "width": 1280,
+ "height": 720,
+ "boxes": {
+  "blackPlaces": [
+   596,
+   591,
+   754,
+   618
+  ],
+  "ovalBox": [
+   563,
+   569,
+   794,
+   634
+  ],
+  "overThem": [
+   602,
+   403,
+   730,
+   490
+  ]
+ },
+ "draws": {
+  "as-built": {
+   "commit": null,
+   "filesChanged": 0,
+   "width": 1280,
+   "height": 720,
+   "standIn": true,
+   "said": [],
+   "blackPlaces": {
+    "places": 4266,
+    "mean": [
+     45,
+     36.8,
+     25
+    ],
+    "lumaUnder12": 1775,
+    "lumaUnder1": 737,
+    "leastLuma": 0,
+    "mostLuma": 115.8
+   },
+   "ovalBox": {
+    "places": 15015,
+    "mean": [
+     85.3,
+     63.7,
+     38.2
+    ],
+    "lumaUnder12": 1801,
+    "lumaUnder1": 737,
+    "leastLuma": 0,
+    "mostLuma": 183.9
+   },
+   "overThem": {
+    "places": 11136,
+    "mean": [
+     130,
+     123.1,
+     111.1
+    ],
+    "lumaUnder12": 0,
+    "lumaUnder1": 0,
+    "leastLuma": 72.4,
+    "mostLuma": 225.8
+   }
+  },
+  "mirror-alone": {
+   "commit": null,
+   "filesChanged": 1,
+   "width": 1280,
+   "height": 720,
+   "standIn": true,
+   "said": [],
+   "blackPlaces": {
+    "places": 4266,
+    "mean": [
+     42,
+     35.1,
+     24.3
+    ],
+    "lumaUnder12": 1966,
+    "lumaUnder1": 793,
+    "leastLuma": 0,
+    "mostLuma": 115.8
+   },
+   "ovalBox": {
+    "places": 15015,
+    "mean": [
+     55.7,
+     45.5,
+     30.8
+    ],
+    "lumaUnder12": 3923,
+    "lumaUnder1": 816,
+    "leastLuma": 0,
+    "mostLuma": 183.9
+   },
+   "overThem": {
+    "places": 11136,
+    "mean": [
+     130,
+     123.1,
+     111.1
+    ],
+    "lumaUnder12": 0,
+    "lumaUnder1": 0,
+    "leastLuma": 72.4,
+    "mostLuma": 225.8
+   }
+  },
+  "no-air": {
+   "commit": null,
+   "filesChanged": 1,
+   "width": 1280,
+   "height": 720,
+   "standIn": true,
+   "said": [],
+   "blackPlaces": {
+    "places": 4266,
+    "mean": [
+     44.2,
+     36.3,
+     24.7
+    ],
+    "lumaUnder12": 1817,
+    "lumaUnder1": 1115,
+    "leastLuma": 0,
+    "mostLuma": 115.7
+   },
+   "ovalBox": {
+    "places": 15015,
+    "mean": [
+     84.8,
+     63.3,
+     37.9
+    ],
+    "lumaUnder12": 1855,
+    "lumaUnder1": 1115,
+    "leastLuma": 0,
+    "mostLuma": 183.9
+   },
+   "overThem": {
+    "places": 11136,
+    "mean": [
+     22.8,
+     22,
+     17.8
+    ],
+    "lumaUnder12": 5324,
+    "lumaUnder1": 219,
+    "leastLuma": 0,
+    "mostLuma": 221.6
+   }
+  }
+ }
+}

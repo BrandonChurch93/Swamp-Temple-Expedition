@@ -1,0 +1,21 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 3:14:27 AM MT, Dec 12; ended 3:15:00 AM MT, Dec 12
+what: walk's slow file on agent/core-wall-end e50ab2112: src/walk/loglists.test.ts
+command: npx vitest run src/walk/loglists.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/loglists.test.ts (9 tests) 31455ms
+     ✓ a start is untouched or hit by what its play shows, as the test of the three logs reads it  16199ms
+     ✓ a broken copy of a list fails: an untouched one a step short or held on the axis, a hit one a tick long or held to another cause  532ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  10:14:28
+   Duration  32.82s (transform 591ms, setup 0ms, import 1.19s, tests 31.46s, environment 0ms)
+
+--- end of output ---

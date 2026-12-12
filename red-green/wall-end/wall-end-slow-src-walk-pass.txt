@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 3:11:38 AM MT, Dec 12; ended 3:12:23 AM MT, Dec 12
+what: walk's slow file on agent/core-wall-end e50ab2112: src/walk/pass.test.ts
+command: npx vitest run src/walk/pass.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/pass.test.ts (7 tests) 41197ms
+     ✓ are their inputs: played again from the preset and the seed, each takes its first step down and comes to the water at the ticks it was made with  7344ms
+     ✓ the Third fails on its broken copy: a way down shut during the pass  535ms
+     ✓ go down the middle until their feet are dry, down each edge and straight at the nearest point of its line, and stand where the path crosses its line  14380ms
+     ✓ leave the wading path after the pass: three or more onto its line from the nearest ground of the state that starts its glide, three or more onto the end of its line and back  18915ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  10:11:39
+   Duration  44.48s (transform 659ms, setup 0ms, import 3.11s, tests 41.20s, environment 0ms)
+
+--- end of output ---

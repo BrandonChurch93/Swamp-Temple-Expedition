@@ -1,0 +1,64 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal):  M src/scenes/flooded/throat.test.ts;?? dist;?? node_modules;?? references;?? src/scenes/flooded/zz-scratch-throat-broken.test.ts;
+when: started 3:47:59 AM MT, Dec 12; ended 3:48:06 AM MT, Dec 12
+what: red on purpose, a scratch copy of src/scenes/flooded/throat.test.ts as edited by the lead's word on ask 72, its whole room's case handed the room WITHOUT the side (one word changed: world to bare): which line fails
+command: npx vitest run src/scenes/flooded/zz-scratch-throat-broken.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/scenes/flooded/zz-scratch-throat-broken.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+THROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+stdout | src/scenes/flooded/zz-scratch-throat-broken.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > W from the side room's start at the three headings: where he stands, a sidestep and W free him, the key A at each of the three
+THROAT with the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyD
+THROAT with the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyA
+
+stdout | src/scenes/flooded/zz-scratch-throat-broken.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > fails on a broken copy: without the side he stands in the throat at each of the three headings, and the keys that free him are D, A, A, not the whole room's A, A, A
+THROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyD
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyA
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyA
+
+ ❯ |others| src/scenes/flooded/zz-scratch-throat-broken.test.ts (5 tests | 1 failed) 4645ms
+     ✓ the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner 4ms
+     ✓ no stop of the layout's path comes within a body's width of the side 1ms
+     × W from the side room's start at the three headings: where he stands, a sidestep and W free him, the key A at each of the three 2628ms
+     ✓ fails on a broken copy: without the side he stands in the throat at each of the three headings, and the keys that free him are D, A, A, not the whole room's A, A, A  2007ms
+     ✓ nothing of it is drawn: the room's drawn list is the same with the side and without it 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/scenes/flooded/zz-scratch-throat-broken.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > W from the side room's start at the three headings: where he stands, a sidestep and W free him, the key A at each of the three
+AssertionError: expected [ 'KeyD', 'KeyA', 'KeyA' ] to deeply equal [ 'KeyA', 'KeyA', 'KeyA' ]
+
+- Expected
++ Received
+
+  [
+-   "KeyA",
++   "KeyD",
+    "KeyA",
+    "KeyA",
+  ]
+
+ ❯ src/scenes/flooded/zz-scratch-throat-broken.test.ts:146:41
+    144|     expect(walks.filter((x) => x.stands && x.freedBy !== 'KeyA' && x.f…
+    145|     // Exactly: the room without the side gives D, A, A here (the brok…
+    146|     expect(walks.map((x) => x.freedBy)).toEqual(['KeyA', 'KeyA', 'KeyA…
+       |                                         ^
+    147|     // He comes to the far corner of the flooded room as he did, and s…
+    148|     for (const x of walks) expect(x.stands && x.at.startsWith(`${UNIT}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  10:48:00
+   Duration  6.05s (transform 625ms, setup 0ms, import 1.22s, tests 4.64s, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,68 @@
+# The wall end: he comes round a wall's end as along a wall's face
+
+Engine_builder, 4:04 AM MT, Dec 12, 2026. The lead's order of 1:44 AM MT, Dec 12 (the deputy's note n4409): "he
+slides past a wall end as along a wall's face; no solid moved; the scan's cases in the quick list." Nothing here
+is marked built or complete. A change of what a test proves is in it, by the lead's word on ask 72: see The throat.
+
+Branch agent/core-wall-end, from main 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd. Three commits:
+
+| commit | what |
+|---|---|
+| 3e7dd878643df577885034ad49813faa7f1ace9a | the cases alone: src/walk/wall-end-scan.test.ts (the scan's 61 stands, by preset, heading, tick and place: one second after that tick he is further than his body's width from the place; and the start heading 320), src/walk/wall-end.test.ts (walk's five cases on a flat floor, as the file stands on agent/walk-wall-end cb6349523); their two lines in tests/QUICK-SET.txt |
+| e50ab2112bd4232c337baed434df855e53722be1 | the mend, src/walk/state.ts alone: `roundEnd()`, used in `moved()` only where no other part of the step is free. Walk's lines from cb6349523, applied as a diff; his branch is not merged |
+| dc643ec1c7d406b164586a7c4115c86e056eacee | by the lead's word on ask 72 (n4454), one commit by itself: src/scenes/flooded/throat.test.ts |
+
+No solid of world/layout.json or of any scene is moved. The walker of no test is changed.
+
+## What a visitor gains
+
+Where he walked into the end of a wall, a post or a corner and stood dead, his own walking now carries him round
+it. First met at the near mooring post of the landing.
+
+## Measured (raw logs: red-green/wall-end/, each with WHO, HEAD, COMMAND, RC)
+
+| what | head | result | log |
+|---|---|---|---|
+| the two new files | 3e7dd8786 | RED, rc 1: 64 failed, 4 passed | wall-end.txt |
+| the two new files | e50ab2112 | GREEN, rc 0: 68 passed | wall-end.txt |
+| the quick list whole | e50ab2112 | RED, rc 1: 327 files, 326 passed, 1 failed; cases 3,296 passed, 1 failed (the throat, below) | wall-end-quick.txt |
+| the quick list whole | dc643ec1c | GREEN, rc 0: 327 files passed; cases 3,297 passed, 1 expected fail, 2 skipped | wall-end-quick-2.txt |
+| the throat's file | dc643ec1c | GREEN, rc 0: 5 passed | wall-end-throat-green.txt |
+| walk's slow files, each alone | e50ab2112 | walk 12 of 12, pass 7, rings 8, scatter 11, behind 10, loglists 9, setbacklists 4, boats 14, escapelists 11, person 8, person-route-keys 5, src/scenes/logrun/walk 5, src/perform/person 5, src/perform/whole 134 of 134: all rc 0 | wall-end-slow-*.txt |
+| src/walk/person-coarse.test.ts | e50ab2112 | rc 1, 4 of 5: line 99 gives 41,158 ticks for 41,152 and three other sums. STATED by the deputy (n4443): the same red on main 0b1baf1ec alone, so not the wall end's | wall-end-slow.txt |
+
+NOT RUN on dc643ec1c: the slow files (the commit changes one test file of the quick list). NOT RUN on any head of
+this branch: the slow files of the escape, the landing's boat way, the creatures, the hands and the page.
+To do before the hand-in, by the lead's word (n4454): main merged in once the pin of person-coarse line 99 has
+landed, and person-coarse run on that head: the wall end must leave line 99 as pinned.
+
+## The scan's 720 walks, main's walk beside the mended one (MEASURED, a scratch probe, node only)
+
+Ten presets, 72 headings each, W held 12 seconds. Numbers: red-green/wall-end/wall-end-compare.txt.
+
+- 616 walks are the same to the last bit; 104 differ.
+- Stood at the end of the 12 seconds: main 433, mended 417. Of the 104: 87 stand in both, 16 stood on main and
+  walk on with the mend, 1 walks in both.
+- How far apart the two end, of the 104: 17 under 1 cm, 17 from 1 to 10 cm, 8 to 0.5 m, 7 to 1 m, 26 to 2 m, 18 to
+  5 m, 11 to 10 m; the most 9.04 m (crossing, heading 215).
+- Set back: 46 and 46. No floor under his feet: 0 samples. His body more than 2 cm in a solid: 0 samples.
+- Ticks in which he moves at under a tenth of his walking speed: main 41,940, mended 42,157 (of 518,400 each).
+- Metres walked in all: main 3,931, mended 4,129.
+
+## The throat (ask 72; the lead's word in n4454)
+
+src/scenes/flooded/throat.test.ts held that in the flooded room WITHOUT its unseen side he stands in the throat at
+the three headings and only S frees him: S, S, S. With the wall end a sidestep no longer stands dead against a
+corner there: it slides him round that solid's end and out, a body's width off. MEASURED: D at heading 275 (A
+moves him 6 mm and stands), A at 280 and at 285. He still walks into the throat and stands, 0.200 to 0.206 m from
+each corner, without the side; with it he stands outside the throat as before, and A frees him at all three.
+
+The commit dc643ec1c, a test file alone:
+
+- The broken copy's list of keys is D, A, A, exact (the line that was 146; now line 155). The line after it, that
+  he stands within reach of both corners, is as written (now line 156) and is reached and green.
+- Which line of the whole room's case the broken copy fails: none of those it had (D and A are sidesteps). So, by
+  the lead's word, that case now holds A, A, A exactly: a new line, 146. Shown red on purpose: a scratch copy of
+  the file whose whole room's case is handed the room without the side fails at that line, D for A at heading
+  275, rc 1 (wall-end-throat-red-on-purpose.txt). The scratch copy is not in git.
+- The two titles and the file's head say what is so now.

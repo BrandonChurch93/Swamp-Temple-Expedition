@@ -1,0 +1,24 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 3:12:24 AM MT, Dec 12; ended 3:13:05 AM MT, Dec 12
+what: walk's slow file on agent/core-wall-end e50ab2112: src/walk/rings.test.ts
+command: npx vitest run src/walk/rings.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/walk/rings.test.ts > the rings the walker leaves behind > over the performer's whole take: no ring where his mark has none, none older than the config keeps it, and the list's greatest length
+RINGS over the performer's whole take: 41158 ticks; 140 rings born; 17130 ticks with a ring in the list; the list's greatest length 19, first at tick 37236; kept 1080 ticks (18 s)
+
+ ✓ |others| src/walk/rings.test.ts (8 tests) 39036ms
+     ✓ a ring leaves when it is older than walk.ringKeepSeconds, wherever he is by then; when the last has left the slot is gone  369ms
+     ✓ over the performer's whole take: no ring where his mark has none, none older than the config keeps it, and the list's greatest length  38413ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  10:12:24
+   Duration  40.65s (transform 895ms, setup 0ms, import 1.44s, tests 39.04s, environment 0ms)
+
+--- end of output ---

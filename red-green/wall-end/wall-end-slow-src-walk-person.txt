@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 3:19:11 AM MT, Dec 12; ended 3:21:24 AM MT, Dec 12
+what: walk's slow file on agent/core-wall-end e50ab2112: src/walk/person.test.ts
+command: npx vitest run src/walk/person.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/person.test.ts (8 tests) 130318ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4047ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15690ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3837ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  16188ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  10:19:12
+   Duration  132.05s (transform 890ms, setup 0ms, import 1.52s, tests 130.32s, environment 0ms)
+
+--- end of output ---

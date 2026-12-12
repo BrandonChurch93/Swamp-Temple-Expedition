@@ -1,0 +1,840 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 3e7dd878643df577885034ad49813faa7f1ace9a
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 2:46:06 AM MT, Dec 12; ended 2:46:20 AM MT, Dec 12
+what: RED: the cases alone on the landed main 0b1baf1ec (no code of the walk changed)
+command: npx vitest run src/walk/wall-end-scan.test.ts src/walk/wall-end.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| src/walk/wall-end.test.ts (5 tests | 2 failed) 107ms
+     × lets a walker who walks on by W alone come round it 41ms
+     × lets a walker who slides along a passage wall come round a jamb that stands 0.05 m out of it 20ms
+     ✓ stops a walker who walks on by W, as it did 16ms
+     ✓ stops him too where the face ends a little to his side: he stands beyond no corner 15ms
+     ✓ takes him where it took him, to the last bit 11ms
+ ❯ |others| src/walk/wall-end-scan.test.ts (63 tests | 62 failed) 12337ms
+     ✓ are the scan's 61 2ms
+     × landing, heading 320: one second after tick 655 he has left the end of the wall 617ms
+     × landing, heading 325: one second after tick 656 he has left the end of the wall 549ms
+     × boardwalk, heading 165: one second after tick 470 he has left the end of the wall 353ms
+     × crossing, heading 205: one second after tick 78 he has left the end of the wall 89ms
+     × crossing, heading 210: one second after tick 77 he has left the end of the wall 83ms
+     × crossing, heading 215: one second after tick 78 he has left the end of the wall 86ms
+     × causeway, heading 30: one second after tick 118 he has left the end of the wall 104ms
+     × causeway, heading 50: one second after tick 181 he has left the end of the wall 133ms
+     × causeway, heading 55: one second after tick 197 he has left the end of the wall 151ms
+     × causeway, heading 60: one second after tick 217 he has left the end of the wall 148ms
+     × causeway, heading 65: one second after tick 248 he has left the end of the wall 164ms
+     × causeway, heading 145: one second after tick 532 he has left the end of the wall 306ms
+     × causeway, heading 150: one second after tick 719 he has left the end of the wall 449ms
+     × causeway, heading 210: one second after tick 505 he has left the end of the wall 349ms
+     × causeway, heading 220: one second after tick 279 he has left the end of the wall 169ms
+     × causeway, heading 295: one second after tick 248 he has left the end of the wall 172ms
+     × causeway, heading 300: one second after tick 217 he has left the end of the wall 152ms
+     × causeway, heading 305: one second after tick 197 he has left the end of the wall 135ms
+     × causeway, heading 310: one second after tick 181 he has left the end of the wall 106ms
+     × causeway, heading 330: one second after tick 118 he has left the end of the wall 77ms
+     × gate, heading 70: one second after tick 99 he has left the end of the wall 76ms
+     × gate, heading 290: one second after tick 99 he has left the end of the wall 79ms
+     × roots, heading 5: one second after tick 255 he has left the end of the wall 226ms
+     × roots, heading 170: one second after tick 116 he has left the end of the wall 101ms
+     × roots, heading 175: one second after tick 117 he has left the end of the wall 108ms
+     × roots, heading 200: one second after tick 345 he has left the end of the wall 231ms
+     × roots, heading 245: one second after tick 117 he has left the end of the wall 136ms
+     × roots, heading 250: one second after tick 116 he has left the end of the wall 113ms
+     × flooded, heading 10: one second after tick 668 he has left the end of the wall 464ms
+     × flooded, heading 120: one second after tick 124 he has left the end of the wall 102ms
+     × flooded, heading 125: one second after tick 120 he has left the end of the wall 102ms
+     × flooded, heading 280: one second after tick 123 he has left the end of the wall 108ms
+     × flooded, heading 285: one second after tick 127 he has left the end of the wall 110ms
+     × sideroom, heading 15: one second after tick 110 he has left the end of the wall 109ms
+     × sideroom, heading 40: one second after tick 55 he has left the end of the wall 68ms
+     × sideroom, heading 45: one second after tick 53 he has left the end of the wall 64ms
+     × sideroom, heading 50: one second after tick 53 he has left the end of the wall 67ms
+     × sideroom, heading 55: one second after tick 55 he has left the end of the wall 63ms
+     × sideroom, heading 60: one second after tick 59 he has left the end of the wall 64ms
+     × sideroom, heading 145: one second after tick 300 he has left the end of the wall 208ms
+     × sideroom, heading 150: one second after tick 280 he has left the end of the wall 208ms
+     × sideroom, heading 155: one second after tick 263 he has left the end of the wall 180ms
+     × sideroom, heading 160: one second after tick 251 he has left the end of the wall 231ms
+     × sideroom, heading 165: one second after tick 241 he has left the end of the wall 163ms
+     × sideroom, heading 170: one second after tick 234 he has left the end of the wall 159ms
+     × sideroom, heading 175: one second after tick 229 he has left the end of the wall 164ms
+     × sideroom, heading 180: one second after tick 229 he has left the end of the wall 141ms
+     × sideroom, heading 210: one second after tick 576 he has left the end of the wall 336ms
+     × sideroom, heading 225: one second after tick 549 he has left the end of the wall 317ms
+     × sideroom, heading 325: one second after tick 55 he has left the end of the wall 57ms
+     × sideroom, heading 330: one second after tick 53 he has left the end of the wall 55ms
+     × sideroom, heading 335: one second after tick 54 he has left the end of the wall 57ms
+     × heart, heading 115: one second after tick 709 he has left the end of the wall 414ms
+     × heart, heading 120: one second after tick 655 he has left the end of the wall 423ms
+     × heart, heading 125: one second after tick 624 he has left the end of the wall 352ms
+     × heart, heading 130: one second after tick 610 he has left the end of the wall 362ms
+     × heart, heading 135: one second after tick 611 he has left the end of the wall 343ms
+     × heart, heading 205: one second after tick 318 he has left the end of the wall 191ms
+     × heart, heading 315: one second after tick 348 he has left the end of the wall 207ms
+     × heart, heading 320: one second after tick 337 he has left the end of the wall 211ms
+     × heart, heading 335: one second after tick 463 he has left the end of the wall 324ms
+     × from the start, heading 320, he comes past the near mooring post and up onto the landing 443ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 64 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > landing, heading 320: one second after tick 655 he has left the end of the wall
+AssertionError: expected 0.00018093175588922587 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > landing, heading 325: one second after tick 656 he has left the end of the wall
+AssertionError: expected 0.00032259859756249374 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > boardwalk, heading 165: one second after tick 470 he has left the end of the wall
+AssertionError: expected 0.00039444264660582076 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > crossing, heading 205: one second after tick 78 he has left the end of the wall
+AssertionError: expected 0.00034932157105004155 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > crossing, heading 210: one second after tick 77 he has left the end of the wall
+AssertionError: expected 0.0005310560847811981 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > crossing, heading 215: one second after tick 78 he has left the end of the wall
+AssertionError: expected 0.00031958180338677143 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 30: one second after tick 118 he has left the end of the wall
+AssertionError: expected 0.0005663663323511216 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 50: one second after tick 181 he has left the end of the wall
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 310: one second after tick 181 he has left the end of the wall
+AssertionError: expected 0.0004884032479340705 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 55: one second after tick 197 he has left the end of the wall
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 305: one second after tick 197 he has left the end of the wall
+AssertionError: expected 0.00046466896284532095 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 60: one second after tick 217 he has left the end of the wall
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 300: one second after tick 217 he has left the end of the wall
+AssertionError: expected 0.00033395016045867365 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 65: one second after tick 248 he has left the end of the wall
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 295: one second after tick 248 he has left the end of the wall
+AssertionError: expected 0.0005116716864964589 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 145: one second after tick 532 he has left the end of the wall
+AssertionError: expected 0.0003516940359703627 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 150: one second after tick 719 he has left the end of the wall
+AssertionError: expected 0.0005243496844036107 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 210: one second after tick 505 he has left the end of the wall
+AssertionError: expected 0.00033469035257382984 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 220: one second after tick 279 he has left the end of the wall
+AssertionError: expected 0.00021258755482937838 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > causeway, heading 330: one second after tick 118 he has left the end of the wall
+AssertionError: expected 0.0005663663323502722 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > gate, heading 70: one second after tick 99 he has left the end of the wall
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > gate, heading 290: one second after tick 99 he has left the end of the wall
+AssertionError: expected 0.0004105009626964393 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > roots, heading 5: one second after tick 255 he has left the end of the wall
+AssertionError: expected 0.0005244570308736978 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > roots, heading 170: one second after tick 116 he has left the end of the wall
+AssertionError: expected 0.0003504659337916281 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > roots, heading 175: one second after tick 117 he has left the end of the wall
+AssertionError: expected 0.000106034886447943 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > roots, heading 200: one second after tick 345 he has left the end of the wall
+AssertionError: expected 0.0002217222567908168 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > roots, heading 245: one second after tick 117 he has left the end of the wall
+AssertionError: expected 0.0004228852130105943 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > roots, heading 250: one second after tick 116 he has left the end of the wall
+AssertionError: expected 0.000491605707713501 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > flooded, heading 10: one second after tick 668 he has left the end of the wall
+AssertionError: expected 0.00008327121632818209 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > flooded, heading 120: one second after tick 124 he has left the end of the wall
+AssertionError: expected 0.0004552859070212178 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > flooded, heading 125: one second after tick 120 he has left the end of the wall
+AssertionError: expected 0.00042629843924502753 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > flooded, heading 280: one second after tick 123 he has left the end of the wall
+AssertionError: expected 0.0006169307052222881 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > flooded, heading 285: one second after tick 127 he has left the end of the wall
+AssertionError: expected 0.0003637926713757201 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 15: one second after tick 110 he has left the end of the wall
+AssertionError: expected 0.0003329293673646045 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 40: one second after tick 55 he has left the end of the wall
+AssertionError: expected 0.0002413838135671922 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 45: one second after tick 53 he has left the end of the wall
+AssertionError: expected 0.00013313714874497762 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 50: one second after tick 53 he has left the end of the wall
+AssertionError: expected 0.00037510889528199706 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 55: one second after tick 55 he has left the end of the wall
+AssertionError: expected 0.0002967238912909205 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 60: one second after tick 59 he has left the end of the wall
+AssertionError: expected 0.000559462295488293 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 145: one second after tick 300 he has left the end of the wall
+AssertionError: expected 0.000468940895401537 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 150: one second after tick 280 he has left the end of the wall
+AssertionError: expected 0.0002806296593075254 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 155: one second after tick 263 he has left the end of the wall
+AssertionError: expected 0.00012580213750525273 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 160: one second after tick 251 he has left the end of the wall
+AssertionError: expected 0.0003659176331216894 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 165: one second after tick 241 he has left the end of the wall
+AssertionError: expected 0.0002607779933734252 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 170: one second after tick 234 he has left the end of the wall
+AssertionError: expected 0.0003001047913129131 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 175: one second after tick 229 he has left the end of the wall
+AssertionError: expected 0.0004584216439391118 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 180: one second after tick 229 he has left the end of the wall
+AssertionError: expected 0.0005638678856211679 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 210: one second after tick 576 he has left the end of the wall
+AssertionError: expected 0.00005465533030808746 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 225: one second after tick 549 he has left the end of the wall
+AssertionError: expected 0.0004696889194937628 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 325: one second after tick 55 he has left the end of the wall
+AssertionError: expected 0.0003712726521791866 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 330: one second after tick 53 he has left the end of the wall
+AssertionError: expected 0.00018478433423709794 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > sideroom, heading 335: one second after tick 54 he has left the end of the wall
+AssertionError: expected 0.0002987829130623743 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 115: one second after tick 709 he has left the end of the wall
+AssertionError: expected 0.0001821636911604292 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 120: one second after tick 655 he has left the end of the wall
+AssertionError: expected 0.00034315563113528226 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 125: one second after tick 624 he has left the end of the wall
+AssertionError: expected 0.00043362074873156206 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 130: one second after tick 610 he has left the end of the wall
+AssertionError: expected 0.0004559528875592994 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 135: one second after tick 611 he has left the end of the wall
+AssertionError: expected 0.00025688078310807965 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 205: one second after tick 318 he has left the end of the wall
+AssertionError: expected 0.0003611395940750078 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 315: one second after tick 348 he has left the end of the wall
+AssertionError: expected 0.00039127087015356177 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 320: one second after tick 337 he has left the end of the wall
+AssertionError: expected 0.0006022289483220586 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > heart, heading 335: one second after tick 463 he has left the end of the wall
+AssertionError: expected 0.0003697676159019545 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/64]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > from the start, heading 320, he comes past the near mooring post and up onto the landing
+AssertionError: expected 0.00018093175588922587 to be greater than 1
+ ❯ src/walk/wall-end-scan.test.ts:134:76
+    132|     const state = walkTo('start', 320, 12 * hz);
+    133|     expect(tick).toBeLessThan(12 * hz);
+    134|     expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[2] -…
+       |                                                                            ^
+    135|     expect(state.walker.table.at).not.toBe('landing.boat');
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/64]⎯
+
+ FAIL  |others| src/walk/wall-end.test.ts > the end of a wall, met at its corner > lets a walker who walks on by W alone come round it
+AssertionError: expected 1.8633333333330528 to be greater than 3.5
+ ❯ src/walk/wall-end.test.ts:92:27
+     90|     const went = walk([endOn], W);
+     91|     const last = went.places.at(-1)!;
+     92|     expect(last.forwardM).toBeGreaterThan(T.pastM);
+       |                           ^
+     93|     // He went round on the open side, no further than his body needs …
+     94|     expect(last.rightM).toBeLessThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/64]⎯
+
+ FAIL  |others| src/walk/wall-end.test.ts > the end of a wall, met at its corner > lets a walker who slides along a passage wall come round a jamb that stands 0.05 m out of it
+AssertionError: expected 1.8677612561807744 to be greater than 3.5
+ ❯ src/walk/wall-end.test.ts:107:27
+    105|     const went = walk([passage, jamb], { forward: 1, right: T.leanRigh…
+    106|     const last = went.places.at(-1)!;
+    107|     expect(last.forwardM).toBeGreaterThan(T.pastM);
+       |                           ^
+    108|     expect(went.nearestM).toBeGreaterThanOrEqual(half - 1e-9);
+    109|     // He slid along the wall before the jamb and is against it again …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/64]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  64 failed | 4 passed (68)
+   Start at  09:46:06
+   Duration  13.62s (transform 919ms, setup 0ms, import 1.96s, tests 12.44s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 2:56:08 AM MT, Dec 12; ended 2:56:25 AM MT, Dec 12
+what: GREEN: the same two files with the mend
+command: npx vitest run src/walk/wall-end-scan.test.ts src/walk/wall-end.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/wall-end.test.ts (5 tests) 109ms
+ ✓ |others| src/walk/wall-end-scan.test.ts (63 tests) 13236ms
+     ✓ landing, heading 320: one second after tick 655 he has left the end of the wall  612ms
+     ✓ landing, heading 325: one second after tick 656 he has left the end of the wall  509ms
+     ✓ boardwalk, heading 165: one second after tick 470 he has left the end of the wall  448ms
+     ✓ causeway, heading 145: one second after tick 532 he has left the end of the wall  350ms
+     ✓ causeway, heading 150: one second after tick 719 he has left the end of the wall  476ms
+     ✓ causeway, heading 210: one second after tick 505 he has left the end of the wall  324ms
+     ✓ roots, heading 200: one second after tick 345 he has left the end of the wall  306ms
+     ✓ flooded, heading 10: one second after tick 668 he has left the end of the wall  483ms
+     ✓ sideroom, heading 210: one second after tick 576 he has left the end of the wall  337ms
+     ✓ sideroom, heading 225: one second after tick 549 he has left the end of the wall  346ms
+     ✓ heart, heading 115: one second after tick 709 he has left the end of the wall  407ms
+     ✓ heart, heading 120: one second after tick 655 he has left the end of the wall  406ms
+     ✓ heart, heading 125: one second after tick 624 he has left the end of the wall  379ms
+     ✓ heart, heading 130: one second after tick 610 he has left the end of the wall  361ms
+     ✓ heart, heading 135: one second after tick 611 he has left the end of the wall  439ms
+     ✓ from the start, heading 320, he comes past the near mooring post and up onto the landing  406ms
+
+ Test Files  2 passed (2)
+      Tests  68 passed (68)
+   Start at  09:56:10
+   Duration  14.87s (transform 1.01s, setup 0ms, import 2.85s, tests 13.35s, environment 0ms)
+
+--- end of output ---

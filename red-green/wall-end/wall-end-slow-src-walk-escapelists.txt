@@ -1,0 +1,21 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 3:16:49 AM MT, Dec 12; ended 3:18:21 AM MT, Dec 12
+what: walk's slow file on agent/core-wall-end e50ab2112: src/walk/escapelists.test.ts
+command: npx vitest run src/walk/escapelists.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/escapelists.test.ts (11 tests) 89805ms
+     ✓ made twice, the lists are the same  11048ms
+     ✓ a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short  7833ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  10:16:50
+   Duration  91.25s (transform 628ms, setup 0ms, import 1.26s, tests 89.81s, environment 0ms)
+
+--- end of output ---

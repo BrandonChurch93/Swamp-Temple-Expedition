@@ -1,0 +1,24 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 3:10:41 AM MT, Dec 12; ended 3:11:38 AM MT, Dec 12
+what: walk's slow file on agent/core-wall-end e50ab2112: src/walk/walk.test.ts
+command: npx vitest run src/walk/walk.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/walk.test.ts (12 tests) 55442ms
+     ✓ the narrowed copy, from which the broken copies of the next proofs are made, passes every proof itself  7762ms
+     ✓ the walk of every state follows the fight as the table moves it: its number changes at a creature's own set-back and at no other step  357ms
+     ✓ no state is a dead end  2079ms
+     ✓ the way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides  12792ms
+     ✓ a tool that cannot be reached comes back (messages.returnSeconds)  31435ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  10:10:42
+   Duration  55.96s (transform 270ms, setup 0ms, import 331ms, tests 55.44s, environment 0ms)
+
+--- end of output ---

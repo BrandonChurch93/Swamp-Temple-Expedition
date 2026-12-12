@@ -1,0 +1,26 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD e50ab2112bd4232c337baed434df855e53722be1
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 3:15:28 AM MT, Dec 12; ended 3:16:49 AM MT, Dec 12
+what: walk's slow file on agent/core-wall-end e50ab2112: src/walk/boats.test.ts
+command: npx vitest run src/walk/boats.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/boats.test.ts (14 tests) 24299ms
+     ✓ keep his feet on its deck from the first tick to the last, through the glide and at its rest: its edge is shut to the water on every side  4606ms
+     ✓ let him off over the bow once the boat lies at its rest, and no sooner: he comes onto the platform, a floor of the ground  444ms
+     ✓ keep his feet on its deck from the tick the table takes the boarding to the end of its line and through the press after it: its edge is shut on every side for the whole ride  11065ms
+     ✓ holds the lists that press off the flight beside the boat: two on each side, down to its last step, none boards, each stands still through its press, and at no tick do his feet come onto the bed  3444ms
+     ✓ fails on the broken copy with the crossing's bed as his floor in the escape: there the lists that press on down the flight stand on it  1879ms
+     ✓ changes no list: the flight's, made again with nothing handed, are the same lists  1629ms
+     ✓ fails on the broken copies of the handing: the state he starts from not handed, the states a tick late, the last left out, one too many, and the states of another list  1100ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  10:15:28
+   Duration  80.25s (transform 910ms, setup 0ms, import 55.77s, tests 24.30s, environment 0ms)
+
+--- end of output ---
