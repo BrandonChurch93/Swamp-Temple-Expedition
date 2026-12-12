@@ -1,0 +1,8 @@
+WHO scenes_near_builder
+HEAD 1d82e3f30f12d98121a84d61bb605085000158a5 (branch agent/scenes-near-strand-trial)
+COMMAND crop_pair.py take 180 (3fbff962b) | trial 181 (1d82e3f30), landing.test 0 0 1700 620; compare S01; phone.py
+wrote out/work/near/mends/strand-trial-181-landing-take-180-and-trial-181-top-cut.png (3472, 668) pixels of the cut that differ 195093 of 1054000
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S01.png
+out/work/near/mends/strand-trial-181-landing-take-180-and-trial-181-top-cut-phone-844.png 844 162
+out/work/near/mends/strand-trial-181-landing.test-beside-S01-phone-844.png 844 283
+RC 0

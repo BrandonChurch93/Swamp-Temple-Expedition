@@ -1,0 +1,6 @@
+widePx 4 runTo 5                   k1: share 0.193 (0.73 of before) runs 7/15 | k2: share 0.177 (0.66 of before) runs 4/9 | k4: share 0.178 (0.66 of before) runs 3/5 | k8: share 0.176 (0.65 of before) runs 2/4
+widePx 6 runTo 5                   k1: share 0.193 (0.73 of before) runs 6/17 | k2: share 0.178 (0.67 of before) runs 5/11 | k4: share 0.178 (0.66 of before) runs 3/7 | k8: share 0.178 (0.66 of before) runs 2/4
+widePx 4 runTo 5.5                 k1: share 0.210 (0.80 of before) runs 7/18 | k2: share 0.195 (0.73 of before) runs 5/10 | k4: share 0.195 (0.72 of before) runs 3/6 | k8: share 0.197 (0.72 of before) runs 2/4
+widePx 6 runTo 4.5                 k1: share 0.175 (0.66 of before) runs 6/16 | k2: share 0.161 (0.60 of before) runs 4/10 | k4: share 0.160 (0.59 of before) runs 3/6 | k8: share 0.158 (0.58 of before) runs 2/4
+widePx 8 runTo 5                   k1: share 0.192 (0.73 of before) runs 6/18 | k2: share 0.179 (0.67 of before) runs 4/12 | k4: share 0.179 (0.66 of before) runs 3/7 | k8: share 0.179 (0.66 of before) runs 3/5
+widePx 3 runTo 6                   k1: share 0.228 (0.86 of before) runs 8/19 | k2: share 0.213 (0.80 of before) runs 5/11 | k4: share 0.214 (0.79 of before) runs 3/7 | k8: share 0.216 (0.79 of before) runs 3/5

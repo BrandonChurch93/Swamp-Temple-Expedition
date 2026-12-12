@@ -1,0 +1,26 @@
+WHO scenes_near_builder
+HEAD 1d82e3f30f12d98121a84d61bb605085000158a5 (branch agent/scenes-near-strand-trial); changed files: 
+DATE Sat Dec 12 07:50:25 MST 2026
+FREE DISK BEFORE 1065 MB
+COMMAND npm run build -- --mode working
+   1.0s     16%      1  1.0s  1.0s  plugin vite:build-html · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 8
+COMMAND npm run still -- --scene world --view landing.test --tier film --width 2720 --height 1530 --out out/work/near/mends/strand-trial-181-landing.test.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view landing.test --tier film --width 2720 --height 1530 --out out/work/near/mends/strand-trial-181-landing.test.png
+
+still: out/work/near/mends/strand-trial-181-landing.test.png
+  the world, the view landing.test in the state it names: the preset start at tick 600; from the camera of S01 in area 1; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 893.61 s to draw, 5.48 s to load
+  of the 893.613 s to draw: 892.663 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.951 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 0f7a0c2d41c28c816a29751bd2b1ac99a10813baa1760441a198b712c41304ba
+  No stand-in piece is in the list the picture is drawn from: it names 325 built models of 320 parts and 11 built sheets of water of 11 parts.
+RC 0
+SECONDS 903
+FREE DISK AFTER 1060 MB
+ENDED Sat Dec 12 08:05:36 MST 2026

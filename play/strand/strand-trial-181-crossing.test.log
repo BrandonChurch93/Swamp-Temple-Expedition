@@ -1,0 +1,26 @@
+WHO scenes_near_builder
+HEAD 3e3c443cf14da1b886bb0a644a3267fa28510efc (branch agent/scenes-near-strand-trial); changed files: pipeline/generated/boardwalk/sheets.params.json public/models/boardwalk/hanging-moss-thread.colour.png 
+DATE Sat Dec 12 07:31:45 MST 2026
+FREE DISK BEFORE 1077 MB
+COMMAND npm run build -- --mode working
+   1.8s     26%      1  1.8s  1.8s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 7
+COMMAND npm run still -- --scene world --view crossing.test --tier film --width 2720 --height 1530 --out out/work/near/mends/strand-trial-181-crossing.test.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view crossing.test --tier film --width 2720 --height 1530 --out out/work/near/mends/strand-trial-181-crossing.test.png
+
+still: out/work/near/mends/strand-trial-181-crossing.test.png
+  the world, the view crossing.test in the state it names: the preset crossing at tick 0; from the camera of S03 in area 2a; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 1064.43 s to draw, 5.16 s to load
+  of the 1064.431 s to draw: 1063.354 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 1.077 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 031a2a4ea7b43ab7bc54af3bd307d1aba900dc14a1a7df6e76f42773ebda8cdf
+  No stand-in piece is in the list the picture is drawn from: it names 322 built models of 317 parts and 11 built sheets of water of 11 parts.
+RC 0
+SECONDS 1073
+FREE DISK AFTER 1072 MB
+ENDED Sat Dec 12 07:49:45 MST 2026

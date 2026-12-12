@@ -1,0 +1,1 @@
+THREAD SHEET hanging-moss-thread {'colour': 1198443} before {'strandShare': 0.2642, 'strandMiddleColour': [82, 82, 77], 'runMiddle': 7.0, 'runThreeQuarters': 26.0, 'runs': 18745} after {'strandShare': 0.1927, 'strandMiddleColour': [131, 131, 123], 'runMiddle': 6.0, 'runThreeQuarters': 12.0, 'runs': 32070}

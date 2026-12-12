@@ -1,0 +1,61 @@
+WHO scenes_near_builder
+HEAD 1d82e3f30f12d98121a84d61bb605085000158a5 (branch agent/scenes-near-strand-trial)
+DATE Sat Dec 12 07:50:47 MST 2026
+COMMAND npx vitest run src/scenes/crossing/models.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ❯  others  src/scenes/crossing/models.test.ts (10 tests | 1 failed) 1478ms
+     ✓ hands to the page the table the config names: every way of steps of the unit and the built things of its area as files, and no stand-in of them  639ms
+     ✓ lays no point of a board over the walk's footing and none beside the steps, and a copy that is lifted by one rise or pushed aside is found 7ms
+     ✓ slants the boards from under the upper floor into the water and down to the bed 2ms
+     ✓ stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid's width is found 279ms
+     ✓ lets the top of each thing the layout sinks break the water, its sides under it, dark at the waterline and not all the way down, and a copy left on the bed, raised a hand or marked dark to its foot is found 12ms
+     ✓ lays the built bed where the layout has its floor: over the whole of the floor's box and nowhere beside it, its rim at the box's top, no point of it under the box or out of the water, and a copy raised, sunk, shrunk or shifted is found 34ms
+     ✓ names for its own files a colour sheet in the place of the folder's, with the folder's own relief, and a copy with a row lost, a sheet that is not there or another relief is found 9ms
+     ✓ ends the hung moss at uneven heights in the frame of the crossing's picture, and a copy whose tresses all end at one height is found 58ms
+     ✓ narrows each tress of the hung moss to a point at its foot in the frame of the crossing's picture, and a copy whose tresses keep one width down to the foot is found 98ms
+     × hangs the moss of the crossing's and the landing's trunks in a sheet of its own, of lighter and thinner strands than the folder's, and a copy that wears the folder's sheet is found 336ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/crossing/models.test.ts > the built way down off the broken end > hangs the moss of the crossing's and the landing's trunks in a sheet of its own, of lighter and thinner strands than the folder's, and a copy that wears the folder's sheet is found
+AssertionError: expected [ …(13) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "crossing-trunk-behind-the-platform-left.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "crossing-trunk-crossing-left.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "crossing-trunk-crossing-left-far.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "crossing-trunk-crossing-right-1.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "crossing-trunk-crossing-right-2.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "crossing-trunk-crossing-right-far.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "landing-trunk-far-left.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "landing-trunk-far-right.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "landing-trunk-left.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "landing-trunk-left-far.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "landing-trunk-right-near.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++   "landing-trunk-right-of-the-boardwalk.glb: the strand of hanging-moss-thread.colour.png runs 6 texels across at the middle",
++ ]
+
+ ❯ src/scenes/crossing/models.test.ts:576:28
+    574|       return out;
+    575|     };
+    576|     expect(faults(folder)).toEqual([]);
+       |                            ^
+    577|     // The broken copies: one file's row for the moss lost (it wears t…
+    578|     const copy = (): FolderTable => JSON.parse(JSON.stringify(folder))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  14:50:49
+   Duration  4.63s (transform 1.20s, setup 0ms, import 2.94s, tests 1.48s, environment 0ms)
+
+RC 1

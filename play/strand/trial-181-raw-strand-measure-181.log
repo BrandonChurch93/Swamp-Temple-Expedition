@@ -1,0 +1,5 @@
+strand-trial-181-crossing.test.png box (2200, 60, 2700, 430) size 500 x 370
+  ground luma (90th) 237.5 strand share of the box 0.156 strand middle colour [169.0, 150.0, 116.0] ground middle colour [237.0, 229.0, 214.0]
+  strand luma over ground: quarter 0.53 middle 0.64 three quarters 0.7
+  level runs of strand, px: quarter 1.0 middle 2.0 three quarters 4.0 ninth of ten 6.0 runs 9878
+  strand colour spread (max-min over max), middle 0.31

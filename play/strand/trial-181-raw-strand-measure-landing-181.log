@@ -1,0 +1,5 @@
+strand-trial-181-landing.test.png box (1240, 20, 1540, 240) size 300 x 220
+  ground luma (90th) 153.6 strand share of the box 0.331 strand middle colour [104.0, 92.0, 70.0] ground middle colour [157.0, 139.0, 113.0]
+  strand luma over ground: quarter 0.52 middle 0.61 three quarters 0.68
+  level runs of strand, px: quarter 2.0 middle 3.0 three quarters 6.0 ninth of ten 10.0 runs 4552
+  strand colour spread (max-min over max), middle 0.32

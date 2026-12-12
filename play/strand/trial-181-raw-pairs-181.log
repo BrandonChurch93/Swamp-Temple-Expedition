@@ -1,0 +1,15 @@
+WHO scenes_near_builder
+HEAD 3e3c443cf14da1b886bb0a644a3267fa28510efc (branch agent/scenes-near-strand-trial), tree changed in two files (the trial's row and sheet)
+COMMAND crop_pair.py take 180 | trial 181, right cut and left cut; compare S03; phone.py
+/home/user/workspace/ste-pairs/out/work/near/mends/crop_pair.py:9: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diff = sum(1 for p, q in zip(ca.getdata(), cb.getdata()) if p != q)
+wrote out/work/near/mends/strand-trial-181-take-180-and-trial-181-right-cut.png (2512, 813) pixels of the cut that differ 534610 of 933300
+/home/user/workspace/ste-pairs/out/work/near/mends/crop_pair.py:9: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diff = sum(1 for p, q in zip(ca.getdata(), cb.getdata()) if p != q)
+wrote out/work/near/mends/strand-trial-181-take-180-and-trial-181-left-cut.png (2512, 813) pixels of the cut that differ 333116 of 933300
+compare: still (2720x1530 shown at 748x421) beside S03 (2720x1530 shown at 748x421)
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S03.png
+out/work/near/mends/strand-trial-181-take-180-and-trial-181-right-cut-phone-844.png 844 273
+out/work/near/mends/strand-trial-181-take-180-and-trial-181-left-cut-phone-844.png 844 273
+out/work/near/mends/strand-trial-181-crossing.test-beside-S03-phone-844.png 844 283
+RC 0
