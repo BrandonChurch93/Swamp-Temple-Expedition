@@ -1,0 +1,67 @@
+{
+ "note": "The numbers of pipeline/blender/landing/build.py: the landing's own two near-edge files (the dock's low step under the bow step's footing, and what lies in the flat boat). Working numbers of the bake, read from S01 by eye and from world/layout.json by code; each take is logged in RECIPE.md beside this file.",
+ "uvTileM": 1.0,
+ "endMaterial": "broken-plank-wood",
+ "wood": "dock-and-boardwalk-wood",
+ "lowStep": {
+  "note": "The bow step (units.landing.build.stairs.step-off) as a low step of the dock: boards square to the dock's edge on two bearers, in the stretch between the dock and the boat's bow at its rest, so that no board lies over the bow. boards: each as its middle x, the z of its dock-side edge, its length along x and its width along z; topUnderFootM: their tops under the step's footing; thickM; bearers: each as its middle x, from z to z, wide, thick, its top under the boards' undersides by underM; insideM: how far inside the step's own box every point must lie (the script stops otherwise).",
+  "boards": [
+   { "x": 3.275, "z": 64.24, "lengthM": 0.66, "widthM": 0.245 },
+   { "x": 3.32, "z": 64.52, "lengthM": 0.82, "widthM": 0.245 }
+  ],
+  "topUnderFootM": 0.014,
+  "thickM": 0.04,
+  "raggedM": 0.008,
+  "rows": 8,
+  "bearers": [
+   { "x": 3.03, "z": [64.26, 64.74], "wideM": 0.07, "thickM": 0.075 },
+   { "x": 3.5, "z": [64.26, 64.74], "wideM": 0.07, "thickM": 0.075 }
+  ],
+  "bearerUnderM": 0.002,
+  "insideM": 0.002,
+  "topSkin": { "seamMoss": [0.85, 1.0], "patchMoss": [0.8, 1.0], "bareMoss": [0.08, 0.4], "patchPerM": 1.6, "patchOver": 0.82, "stain": { "deep": [0.55, 1.0], "perM": 1.1 }, "wet": [0.85, 1.0], "seamWet": 0.9, "seamDeep": 0.6, "endDeep": 0.25 },
+  "dryFace": 0.8,
+  "mossFace": 0.45
+ },
+ "boatDressing": {
+  "note": "What lies in the flat boat (the lead's note n2620 of Dec 4, 2026, point 3: the bow, the thwart and the coil of rope in the walker's first view; S01 has the thwart at the bow with the coil on and behind it). piece: the name of the file's piece in the landing's table. bowBoard: boards across the boat at its bow end, laid over the rim: material and endMaterial: the look's rows their faces and ends wear (the landing's own rows boat-wood and hemp-rope of config/look.json, the deputy's yes n4621); frontOverBowM: how far the first board's front edge stands before the bow end of the boat's box; boards: the width of each along the boat; seamM between them; overhangM: how much longer each is than the boat is wide, at each side; topOverRimM: their tops over the rim; thickM. rope: a coil on the bow board: thickM; turns of cuts each; radiusM with wobble, narrower by narrowM to its top; each turn stackOfRope of a rope higher; fromBowM: its middle from the bow end; asideM: its middle from the boat's middle line (below 0: to the left as the boat goes in); tail: the loose end, from the coil's last turn across the board: lengthM, toDeg (the way it runs, 0 along +x, 90 toward the stern), waveM and wavePerM, cuts; strands, strandDeep, strandTurnsPerM, strandDark: the rope's lay (ribs that turn round it); segs round it; tileM along it; moss and wet: the masks of its points. overRimAtMostM: nothing stands higher over the rim (boat.test.ts holds the config's proudM, 0.15).",
+  "piece": "dressing",
+  "overRimAtMostM": 0.145,
+  "bowBoard": {
+   "material": "boat-wood",
+   "endMaterial": "boat-wood",
+   "frontOverBowM": 0.12,
+   "boards": [0.25, 0.235],
+   "seamM": 0.007,
+   "overhangM": 0.035,
+   "topOverRimM": 0.055,
+   "thickM": 0.042,
+   "raggedM": 0.006,
+   "rows": 10,
+   "topSkin": { "seamMoss": [0.25, 0.55], "patchMoss": [0.35, 0.7], "bareMoss": [0.0, 0.1], "patchPerM": 2.4, "patchOver": 0.86, "stain": { "deep": [0.0, 0.45], "perM": 2.6 }, "wet": [0.1, 0.55], "seamWet": 0.8, "seamDeep": 0.6, "endDeep": 0.25 },
+   "dryFace": 0.8,
+   "mossFace": 0.2
+  },
+  "rope": {
+   "material": "hemp-rope",
+   "thickM": 0.03,
+   "turns": 3,
+   "cuts": 26,
+   "radiusM": 0.155,
+   "wobble": 0.1,
+   "narrowM": 0.035,
+   "stackOfRope": 0.55,
+   "fromBowM": 0.1,
+   "asideM": -0.1,
+   "tail": { "lengthM": 0.5, "toDeg": 200, "waveM": 0.035, "wavePerM": 5.0, "cuts": 18 },
+   "strands": 3,
+   "strandDeep": 0.16,
+   "strandTurnsPerM": 11,
+   "strandDark": 0.7,
+   "segs": 12,
+   "tileM": 0.2,
+   "moss": 0.0,
+   "wet": [0.15, 0.4]
+  }
+ }
+}
