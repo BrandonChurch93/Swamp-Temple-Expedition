@@ -1,0 +1,842 @@
+WHO creatures_builder
+WHEN 1:40:16 AM Dec 12 MT
+HEAD b9a678ce6ad45d9247d409b928ec97b43ccfe12a (agent/creatures-spider-rear)
+TREE 0 changed paths
+COMMAND npx vitest run src/build/notices.test.ts src/build/sound-packs.test.ts src/capture/frame-times.test.ts src/capture/handed.test.ts src/capture/host.test.ts src/capture/presets.test.ts src/capture/window.test.ts src/core/clock.test.ts src/core/config.test.ts src/core/draw-order.test.ts src/core/draw.test.ts src/core/hint-line.test.ts src/core/letters.test.ts src/core/models.test.ts src/core/moved.test.ts src/core/page-config.test.ts src/core/particles.test.ts src/core/random.test.ts src/core/sampler.test.ts src/core/view-angle.test.ts src/core/view-camera.test.ts src/creatures/config-paths.test.ts src/hands/built.test.ts src/hands/config-paths.test.ts src/hands/draw.test.ts src/hands/duck.test.ts src/hands/found.test.ts src/hands/held-up.test.ts src/hands/light.test.ts src/hands/reach.test.ts src/hands/rig.test.ts src/hands/standing.test.ts src/hands/take-within.test.ts src/hands/tools.test.ts src/perform/perform.test.ts src/perform/start-words-far.test.ts src/scenes/boardwalk/boardwalk.test.ts src/scenes/boardwalk/far-end.test.ts src/scenes/boardwalk/models.test.ts src/scenes/boardwalk/moves.test.ts src/scenes/boardwalk/swings.test.ts src/scenes/causeway/causeway.test.ts src/scenes/causeway/sample/bed.test.ts src/scenes/causeway/sample/before.test.ts src/scenes/causeway/sample/cover.test.ts src/scenes/causeway/sample/others.test.ts src/scenes/causeway/sample/plinth.test.ts src/scenes/causeway/sample/stone.test.ts src/scenes/crossing/crossing.test.ts src/scenes/crossing/models.test.ts src/scenes/escape/door.test.ts src/scenes/escape/gap-corner.test.ts src/scenes/escape/sinking.test.ts src/scenes/escape/torrents-top.test.ts src/scenes/escape/torrents.test.ts src/scenes/flooded/flooded.test.ts src/scenes/flooded/made-stray.test.ts src/scenes/flooded/made.test.ts src/scenes/flooded/throat.test.ts src/scenes/gate/gate.test.ts src/scenes/gate/models.test.ts src/scenes/gate/stone.test.ts src/scenes/gate/vines.test.ts src/scenes/heart/crown.test.ts src/scenes/heart/heart.test.ts src/scenes/heart/roots.test.ts src/scenes/heart/stone.test.ts src/scenes/landing/boat.test.ts src/scenes/landing/landing.test.ts src/scenes/landing/models.test.ts src/scenes/logrun/dressing.test.ts src/scenes/logrun/ground.test.ts src/scenes/logrun/hands.test.ts src/scenes/logrun/logrun.test.ts src/scenes/logrun/logs.test.ts src/scenes/logrun/mercy.test.ts src/scenes/logrun/method.test.ts src/scenes/logrun/reach.test.ts src/scenes/logrun/readings.test.ts src/scenes/logrun/ropes-desk.test.ts src/scenes/logrun/sidestep.test.ts src/scenes/logrun/stone.test.ts src/scenes/logrun/words.test.ts src/scenes/roots/dressing.test.ts src/scenes/roots/lit.test.ts src/scenes/roots/roots.test.ts src/scenes/sideroom/made.test.ts src/scenes/sideroom/sideroom.test.ts src/testscene/pieces.test.ts src/walk/actsteps.test.ts src/walk/arrival.test.ts src/walk/border.test.ts src/walk/carried.test.ts src/walk/clock.test.ts src/walk/config-paths.test.ts src/walk/contract.test.ts src/walk/copy.test.ts src/walk/cues.test.ts src/walk/cuetimes.test.ts src/walk/deck.test.ts src/walk/doorrolls.test.ts src/walk/edges.test.ts src/walk/enters.test.ts src/walk/fight.test.ts src/walk/free.test.ts src/walk/geometry.test.ts src/walk/going.test.ts src/walk/handing-in.test.ts src/walk/headunder.test.ts src/walk/ids.test.ts src/walk/kept.test.ts src/walk/logs.test.ts src/walk/lowroof.test.ts src/walk/marks.test.ts src/walk/moving.test.ts src/walk/person-keys.test.ts src/walk/picks.test.ts src/walk/play.test.ts src/walk/ride.test.ts src/walk/rowcues.test.ts src/walk/setback.test.ts src/walk/start.test.ts src/walk/stepback.test.ts src/walk/steps.test.ts src/walk/still.test.ts src/walk/stop.test.ts src/walk/takes.test.ts src/walk/timing.test.ts src/walk/unread.test.ts src/walk/wading.test.ts src/walk/waiting.test.ts src/walk/wet.test.ts src/walk/wordswait.test.ts tests/core/capture-lib.test.mjs tests/core/carried-light.test.ts tests/core/catch-up.test.ts tests/core/config-paths.test.ts tests/core/cue-sound.test.ts tests/core/desktop-focus.test.ts tests/core/desktop-return.test.ts tests/core/desktop.test.ts tests/core/eye-drawn.test.ts tests/core/flash.test.ts tests/core/font-pairs.test.mjs tests/core/frame-list.test.ts tests/core/hand-rest.test.ts tests/core/headset-quiet.test.ts tests/core/headset.test.ts tests/core/hint-again.test.ts tests/core/hint-once.test.ts tests/core/hint-session.test.ts tests/core/hint-tell-form.test.ts tests/core/hint-tell.test.ts tests/core/lines-readable.test.ts tests/core/loading-first-frame.test.ts tests/core/loading.test.ts tests/core/look-gather.test.ts tests/core/look-keys.test.ts tests/core/no-wall-clock.test.ts tests/core/pack-model.test.mjs tests/core/packed-model.test.mjs tests/core/page-lines.test.ts tests/core/papers.test.ts tests/core/pause.test.ts tests/core/record-list.test.ts tests/core/session-rig.test.ts tests/core/stand-in-stays-out.test.ts tests/core/standins.test.ts tests/core/turn-keys.test.ts tests/core/types.test.mjs tests/core/view-cameras.test.mjs tests/core/water-marks.test.ts tests/core/words-length.test.mjs tests/core/world-run.test.ts tests/creatures/all-drawn.test.ts tests/creatures/alligator-gives-way-path.test.ts tests/creatures/alligator-marks.test.ts tests/creatures/alligator-model.test.ts tests/creatures/alligator-skin.test.ts tests/creatures/alligator-touch.test.ts tests/creatures/alligator-wake.test.ts tests/creatures/alligator.test.ts tests/creatures/fish.test.ts tests/creatures/passes.test.ts tests/creatures/spider-flood.test.ts tests/creatures/spider-legs.test.ts tests/creatures/spider-mercy.test.ts tests/creatures/spider-model.test.ts tests/creatures/spider-person.test.ts tests/creatures/spider-rear.test.ts tests/creatures/spider-rows.test.ts tests/creatures/spider-skin.test.ts tests/creatures/spider-table.test.ts tests/creatures/spider-wait.test.ts tests/hands/all-drawn.test.ts tests/hands/lines.test.mjs tests/hands/once-more.test.mjs tests/hands/sheets.test.mjs tests/scenes/causeway-vines.test.ts tests/scenes/checks-parts.test.ts tests/scenes/checks.test.ts tests/scenes/escape-waters.test.ts tests/scenes/ground-kinds.test.ts tests/scenes/hands-on-back.test.ts tests/scenes/hands-on-desk.test.ts tests/scenes/hands-on-strays.test.ts tests/scenes/hero-escape-torrents.test.ts tests/scenes/hero-fallen.test.ts tests/scenes/hero-files.test.ts tests/scenes/hero-heart-water.test.ts tests/scenes/hero-waters.test.ts tests/scenes/near-waters.test.ts tests/scenes/near.test.ts tests/scenes/room-water-flooded.test.ts tests/scenes/room-water-sideroom.test.ts tests/scenes/water.test.ts tests/sound/allow-list.test.mjs tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/place.test.mjs tests/sound/promises.test.mjs tests/sound/ruled.test.mjs tests/sound/texts.test.mjs tests/sound/tracked.test.mjs tests/sound/weigh.test.mjs tests/sound/words.test.mjs tests/tools/animatic-label.test.mjs tests/tools/animatic-page.test.mjs tests/tools/animatic.test.mjs tests/tools/audiomap.test.mjs tests/tools/budget.test.mjs tests/tools/caps.test.mjs tests/tools/clock-score.test.mjs tests/tools/cut.test.mjs tests/tools/determinism-core.test.mjs tests/tools/draw-seconds.test.mjs tests/tools/film-command.test.mjs tests/tools/film-proof.test.mjs tests/tools/film.test.mjs tests/tools/frame-list.test.mjs tests/tools/gate-phase1.test.mjs tests/tools/gate-phase2.test.mjs tests/tools/gate-phase3.test.mjs tests/tools/gate-phase4.test.mjs tests/tools/gate.test.mjs tests/tools/hostcheck.test.mjs tests/tools/judged.test.mjs tests/tools/kept-take.test.mjs tests/tools/lockcheck.test.mjs tests/tools/look.test.mjs tests/tools/page-door.test.mjs tests/tools/parts-hash.test.mjs tests/tools/parts-planned.test.mjs tests/tools/parts.test.mjs tests/tools/record-list.test.mjs tests/tools/record.test.mjs tests/tools/redraw-core.test.mjs tests/tools/runner.test.mjs tests/tools/seq-floor-lines.test.mjs tests/tools/seq-floor.test.mjs tests/tools/seq-take.test.mjs tests/tools/site-head.test.mjs tests/tools/sound-scratch.test.mjs tests/tools/status-check.test.mjs tests/tools/status.test.mjs tests/tools/still-says.test.mjs tests/tools/still-sheets.test.mjs tests/tools/still.test.mjs tests/tools/test-builds.test.mjs tests/tools/unit-sheet.test.mjs tests/tools/working-review.test.mjs tests/tools/world.test.mjs tests/world/afloat.test.ts tests/world/air.test.ts tests/world/built-rooms.test.ts tests/world/by-place.test.ts tests/world/coat-mirror.test.ts tests/world/exposure-blend.test.ts tests/world/flood.test.ts tests/world/flooded-walls.test.ts tests/world/flying-water.test.ts tests/world/glow.test.ts tests/world/heart-way.test.ts tests/world/hollow.test.ts tests/world/index.test.ts tests/world/inside.test.ts tests/world/laid.test.ts tests/world/lamp-follow.test.ts tests/world/look.test.ts tests/world/low-mist.test.ts tests/world/maps.test.ts tests/world/open-sky.test.ts tests/world/outside.test.ts tests/world/over-air.test.ts tests/world/pits.test.ts tests/world/plain-water.test.ts tests/world/pool.test.ts tests/world/rim-cone.test.ts tests/world/risen-water.test.ts tests/world/roofed-waters.test.ts tests/world/room-roof.test.ts tests/world/room-tint.test.ts tests/world/runs.test.ts tests/world/shafts.test.ts tests/world/shore.test.ts tests/world/silt-soft.test.ts tests/world/spread.test.ts tests/world/surfaces.test.ts tests/world/tables.test.ts tests/world/thrown.test.ts tests/world/water-drawn.test.ts tests/world/wear.test.ts tests/world/wet-floor.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/tools/sound-scratch.test.mjs (3 tests) 44503ms
+     ✓ are gone after a run of the sound's tests  43559ms
+     ✓ are gone after a test that fails, and after one that made its folder before any test ran  936ms
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before
+Never, a walker set back in roots.rears: set-backs at 585, 1171, 1757, 2343, 2929; a visit: webs 89, drop 54, land 24, come 321, rear 90, strike 7, webs 1
+Never, a walker set back in roots.opening: set-backs at 798, 1597, 2396, 3195, 3994; a visit: webs 89, drop 54, land 24, come 321, rear 33, strike 30, standOff 150, rear 90, strike 7, webs 1
+
+stdout | tests/core/flash.test.ts > through the performer's whole take > the performer is never caught: no tick of the take flashes, and the page is handed nothing
+the whole take: 41158 ticks, 0 with a flash
+
+ ✓  others  tests/core/flash.test.ts (6 tests) 61956ms
+     ✓ is none at every preset the walk can enter by  640ms
+     ✓ is whole in a state a set-back has just made, and falls tick by tick to none as the walk counts down: one flash, never a strobe  1030ms
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them
+Count: at the rear set-backs at 585, 1171 of 4172 ticks; out of the opening at 798, 1597 of 4598 ticks
+
+ ✓  others  tests/sound/no-network.test.mjs (7 tests) 68261ms
+     ✓ by running: both commands, dry and with --write, ask nothing of the network and start only git, ffmpeg and ffprobe on files  3656ms
+     ✓ where no network is (unshare -rn), both commands give the same result, byte for byte  38908ms
+     ✓ npm run sound -- --place, as it is started in this repo with no --write, asks nothing of the network and changes no file git knows  25223ms
+stdout | src/walk/arrival.test.ts > the landing's arrival, the walk's timetable (addendum 009, rule 6) > holds on the site: the cue at its tick, the crossing behind the boat while it glides in, under at the line's end and not drawn from there, afloat at its rest before a walker stands on the platform, ahead and left of him
+the landing's arrival:
+  the cue C01 of alligator: at tick 1; on the site at [C01 1]
+  the crossing: 14.60 m in 390 ticks (6.50 s), 2.25 m/s; the boat lies at its rest at tick 600 (10.00 s)
+  behind the stern: 4.85 m at the least, at tick 0
+  under: it goes under from tick 270 (10.11 m along), is wholly under and not drawn from tick 390 (6.50 s), at the line's end (-6, 84), to tick 480 (8.00 s); 29.1 m from there to its rest (-4, 55)
+  up: it comes up at its rest from tick 480 and is afloat there from tick 600 (10.00 s); feet first on the platform: boat/off/rest/ahead at tick 749; a runner who presses for the platform from tick 0 at tick 614
+  from the path's point on the platform, facing the next: its rest 9.43 m ahead, 7.11 m to the left
+
+stdout | src/walk/arrival.test.ts > the landing's arrival, the walk's timetable (addendum 009, rule 6) > begins with the walks whose boat glides in, and with no other: the first unit's own, not another area's preset, not a set-back's
+the arrival begins with the boat's glide in: landing begins, boardwalk no, crossing no, causeway no, gate no, logrun no, roots no, flooded no, sideroom no, heart no, escape no, alligator begins, spider begins, hands begins; the set-backs setback.boardwalk.end, setback.logrun.sill, setback.logrun.cut1, setback.logrun.cut2, setback.roots.cutWebs, setback.escape.altar, setback.escape.farDoor, setback.escape.stairTop, setback.escape.hallDoor: no
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 413 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 316 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+
+ ✓  others  tests/creatures/spider-mercy.test.ts (5 tests) 32675ms
+     ✓ Before: until the count comes the fight is the kit's, tick for tick the fight of a world whose count never comes  7722ms
+     ✓ Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before  8812ms
+     ✓ Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them  4514ms
+     ✓ Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes  8413ms
+     ✓ Anew: a new visit counts anew; a walker who passes at once carries no count at any tick  3205ms
+ ✓  others  src/walk/arrival.test.ts (10 tests) 20416ms
+     ✓ holds on the site: the cue at its tick, the crossing behind the boat while it glides in, under at the line's end and not drawn from there, afloat at its rest before a walker stands on the platform, ahead and left of him  7484ms
+       ✓ the line lies beside the boat: moved the boat's own way in ahead, it is not behind the stern  6544ms
+       ✓ a site without the animal's system: the cue comes at no tick  6077ms
+ ✓  others  src/walk/doorrolls.test.ts (5 tests) 19136ms
+     ✓ played twice, what is held is the same  1983ms
+     ✓ a broken copy of the door fails: a door that never moves, a door that stands aside until he has left the log run, a door that moves back  6955ms
+     ✓ a broken copy of the walker fails as at the round door: a step short he never comes through, set back he was caught, standing a tick his feet stood  5185ms
+ ✓  others  src/walk/edges.test.ts (6 tests) 20822ms
+     ✓ hold him on the floor he pressed from, at its edge: at no tick on a bed that is off the walk, and nothing sets him back  8628ms
+     ✓ fail where the sides are open, the beds floors a fall ends on: each list leaves its floor or is set back (the broken copy)  12159ms
+ ✓  others  src/scenes/escape/gap-corner.test.ts (4 tests) 16080ms
+     ✓ every walk of the sweep past 45 degrees on the door's side is through, set back nowhere  15424ms
+     ✓ from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through  349ms
+ ✓  others  tests/tools/film.test.mjs (60 tests) 13739ms
+       ✓ draws nothing again where nothing changed, and gives the same film  543ms
+       ✓ draws only the chunk whose take changed  892ms
+       ✓ draws again a chunk whose file is no longer the one its record names, and one whose record is gone  915ms
+       ✓ draws every chunk again on another commit of the code that draws  1149ms
+       ✓ is caught where its frames were brought to BT.601 and the file is tagged BT.709  362ms
+       ✓ is caught where the chunks were joined in another order  1915ms
+       ✓ adds the sound and still copies the picture  1482ms
+       ✓ draws in no more lanes at once than the render processes of one machine  2276ms
+     ✓ gives no film and writes no record of one where the joined file is not as its chunks are  1531ms
+ ✓  others  src/scenes/logrun/hands.test.ts (5 tests) 12360ms
+     ✓ hears every act on a thing of a far folder once, from its one reporter, when the hands do it in the whole world  2209ms
+     ✓ fails on a broken copy: far scenes deaf where he stands at a stop of the path beyond the first  1815ms
+     ✓ counts a tool by the hands' own shapes: a blade that does not swing cuts nothing, and a light held low lights nothing  2652ms
+     ✓ fails on a broken copy: far scenes that are not shown the hands' slot, and so count the hand's point  2786ms
+     ✓ fails on a broken copy: scenes that report nothing, and hands that grip nothing  2894ms
+ ✓  others  src/hands/rig.test.ts (13 tests) 10441ms
+     ✓ are, for each tier the config names, the files their record names, byte for byte, and the same hand as the full file: the same bones at the same rest, bound the same way, one skin of the same material that lies on the full skin and hangs from the same bones, with fewer triangles  4387ms
+     ✓ is in every file, the full and the lighter alike, as one float a point under the name the look reads, as its record has it: darker than the surface in some places and paler in others, the same on both hands, and a lighter file holds no tone its full file does not  1101ms
+     ✓ is one sheet, its colour and its height, found by the skin's name in the table of the hands' folder as the look reads sheets; each picture is the file its record names, byte for byte, and a square; every file of the two hands, the full and the lighter, wears that one name, lies inside the square, fills it well and lies on the same places of it  3508ms
+     ✓ is in every file, the full and the lighter alike, as one float a point under the one name its record has, from 0 (thick) to 1 (thin), as the record has it: the fingers' ends are thin and the hand as a whole is not, and both hands hold the same  986ms
+ ✓  others  tests/world/lamp-follow.test.ts (7 tests) 10968ms
+     ✓ keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box  1871ms
+     ✓ burns, tick by tick of a walk from every stand, by the numbers of the walker's own area or, at an opening, by those of the area the flame has reached  7736ms
+     ✓ steps at the side room's doorway from the room's own number to the flooded room's, and nowhere else on the way through  1111ms
+ ✓  others  tests/creatures/alligator-touch.test.ts (6 tests) 12686ms
+     ✓ over the whole pass the skin as the rig poses it never meets the body of the walker who stands at the broken end; beside the gliding animal the legs at the file's rest meet a body that the legs laid back leave clear  2880ms
+stdout | src/perform/perform.test.ts > each check fails on a broken copy > hands that the rounding makes alike are carried out of step: where both creep one grain of the inputs a tick the same way, tick after tick, the other is carried a grain on at every second such tick; a broken copy that passes them on as they come is named
+hands creeping alike, passed on as they come: tick 33: the two hands move in step; tick 35: the two hands move in step; tick 37: the two hands move in step; tick 39: the two hands move in step
+hands creeping alike, through the performer's carrying on: the other hand carried a grain on at 3 of the 8 ticks; in step: 0
+
+stdout | src/perform/perform.test.ts > the ride in > he is carried in standing: no step is asked until the boat lies still, his look goes to both sides and is never frozen, and he stands at his place when it ends
+the ride in: carried 8.00 m in 449 ticks, 389 of them in the ride; 0.0000 m from his place at its end.
+
+ ✓  others  src/perform/perform.test.ts (23 tests) 13608ms
+     ✓ is the same take, byte for byte, for the same seed, and another for another seed  3757ms
+     ✓ is what the walk's own playing makes of its list  1472ms
+     ✓ speeds and turn rates change smoothly  1138ms
+     ✓ no speed is held and no line is straight  1009ms
+     ✓ the hands and the head keep clear of each other and of the world  2560ms
+ ✓  others  tests/tools/still.test.mjs (26 tests) 5972ms
+     ✓ draws at the tier asked for, the film tier where none is, and takes --frame and --seed into the take  440ms
+     ✓ still records the heavy test scene where no place is asked for: a view, and a frame of its own take  322ms
+     ✓ says of a view that names a place that the still is from a walker's eyes at that place, never that the page has no camera  307ms
+     ✓ says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record  862ms
+     ✓ names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never as built  641ms
+     ✓ puts the tick into the file's name, so a working still never lies where the judged one does  642ms
+     ✓ says of the state's own tick, asked for, that it is the state; and asks the page as before where no tick is asked  392ms
+ ✓  others  tests/scenes/hands-on-back.test.ts (2 tests) 11582ms
+     ✓ lets a walker who left the disc in the shallows walk back for it from the socket, take it there and fit it  7313ms
+     ✓ sets back a walker who falls off the broken end with the tools in his hands, once, and lets him walk on through the door  4266ms
+ ✓  others  tests/creatures/passes.test.ts (3 tests) 9071ms
+     ✓ Passes: he backs, steps back from each rear and hits as it stands off; the spider falls, nothing sets him back, and he walks on  2053ms
+     ✓ Rear: he does not step back from the rear and is struck; he stands at the cut webs again, on the row's point, the spider up in its webs, and passes from there  4240ms
+     ✓ Opening: he steps back from the first rear, steps in as it stands off and then neither hits nor steps back; he is struck out of the opening and stands at the cut webs again, on the row's point  2774ms
+ ✓  others  tests/scenes/hands-on-strays.test.ts (1 test) 8891ms
+     ✓ takes a walker who strays off the way through the door all the same: the table goes with him wherever he comes from  8888ms
+ ✓  others  tests/creatures/spider-model.test.ts (8 tests) 10839ms
+     ✓ is the file its record names: one skin of the kit's material with UVs over one skeleton of 28 bones  1203ms
+     ✓ fails on a broken copy of each thing it guards  8155ms
+     ✓ is one number a point over nought under the record's name, dark on the skin and paler toward a hair's tip, and fails on a file without it and on a record of another count  305ms
+     ✓ is the file its record names: the same skin over the same 28 bones in the same material, with fewer triangles  338ms
+     ✓ fails on a broken copy of each thing it guards  502ms
+ ✓  others  tests/creatures/alligator-gives-way-path.test.ts (1 test) 9578ms
+     ✓ as built no shown alligator meets him at any start; one that gives way to no one goes through him, the same inputs tick for tick  9576ms
+ ✓  others  tests/tools/film-proof.test.mjs (18 tests) 7879ms
+     ✓ passes a right chunk of frames whose colours balance each other, and writes its reading into the record  316ms
+     ✓ catches such a chunk brought to BT.601 and tagged BT.709, which the first proof lets through  439ms
+     ✓ holds the joined film by its parts too: chunks joined in another order whose means are alike are caught  1962ms
+     ✓ draws again a chunk that was proven by the first proof alone, once the second is named  2809ms
+     ✓ names a frame of the joined film by its place in the film, not by its place in its chunk  1270ms
+     ✓ asks every chunk for its second proof again at the join: a record that lost it while another chunk was drawn stops the join  1056ms
+stdout | tests/scenes/hero-files.test.ts > the causeway's made files on the route, from 'public' > serves every model the scenes ask for, its table and every sheet the table names for it
+public: 61 model files asked on the route; 121 addresses load, 0 stop
+
+ ✓  others  tests/scenes/hero-files.test.ts (2 tests) 9893ms
+     ✓ serves every model the scenes ask for, its table and every sheet the table names for it  9889ms
+ ✓  others  tests/tools/look.test.mjs (22 tests) 10101ms
+     ✓ draws the part at the rough tier and the preview size, keeps the still and its row  468ms
+     ✓ gives the same bytes for the same look  592ms
+     ✓ draws 12 looks of a part in a round and then nothing, and says so  2706ms
+     ✓ counts each part and each round by itself  3338ms
+     ✓ says so when the engine drew a stand-in scene in place of the view, and counts the look  480ms
+     ✓ says no, with the reason the engine gives, where nothing of the part is drawn or the camera is not turned  730ms
+     ✓ never reads silence as a yes: a record with no word of the part is UNKNOWN  529ms
+ ✓  others  src/scenes/causeway/sample/others.test.ts (14 tests) 11724ms
+     ✓ has each file as its record has it, in the agreed form, inside its own box of the layout by no more than its lean, its roots off the walked ground, its stone under the count of points; told from a copy of another length and from the box of another head  5121ms
+     ✓ has beside each file the height sheet of its stone, named by the table under the file's own name; told from a table without the row and from a sheet that is not there  549ms
+     ✓ leaves bare the head the data leaves bare: its record says so, has every root of the data taken out and names the stone alone, and its file holds no other mesh; told from a record that does not say it, from one with a root left, from a rooted head that says it, from a bare head with a rooted head's meshes, and from the files of a bare and a rooted head handed in for each other  813ms
+     ✓ leaves the far heads a share of their moss alone, the near right head all of it (take 42; the far heads of the picture are grey stone nearly bare of green): a head whose share of the data is not 1 says that share at every tier and no point of its stone carries more moss than it, and a head whose share is 1 says nothing of it; told from a record with another share, from one silent on it, from a head that says a share though the data has 1 for it, from a file whose stone carries more moss than its share, and from data short by a head  720ms
+     ✓ has a ~ disc on the head whose record says so and a crown that closes on every other; told from the file of a head without under the record of the head with, and the other way about  1989ms
+     ✓ gives the head that bears the disc numbers of its own, lets its disc and rods pass the layout's box by the data's reach alone and keeps them out of the walker's reach; told from a record without the names, from a plain head with them, from a narrower reach, from no reach and from the same stone moved within his arm  2485ms
+ ✓  others  tests/sound/buy.test.mjs (57 tests) 6752ms
+     ✓ the command stops with a plain line when it has none, before anything is bought or read  598ms
+     ✓ the command, on the ledger as it stands, prints the credits of the takes not yet kept and no more  305ms
+     ✓ a run buys each cue of the list once, in its order, each cue committed and pushed before the next call, and the ledger ends at the planned credits  858ms
+     ✓ the buy stops before a call that would carry the running total past the limit: no call, no row for it  384ms
+     ✓ a kept take is not bought twice: not in a second run, not after a run that was cut short  1632ms
+     ✓ gets a ledger row of its own with 0 charged and uses up no retry  366ms
+     ✓ goes on where the charge is less than one credit from the counted price  487ms
+     ✓ gives one line where the clip on the model in use fails a check that the other model's clip passes, and goes on  313ms
+ ✓  others  tests/sound/place.test.mjs (51 tests) 8852ms
+     ✓ with write: each take copied byte for byte, the takes as bought untouched and still there, the mended copy left as it is  368ms
+     ✓ a stamp with a key of its own that says approved is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  307ms
+     ✓ a stamp with a sum as bought that is not the list's is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  309ms
+     ✓ packs the placed takes and no other: the index traces each to its row and its sum, calls each a placeholder, and lists what stays silent  701ms
+     ✓ an index of placeholders that says approved or final of itself or of a sound is no index  482ms
+     ✓ two worlds laid out alike are two repos apart with one head and the same files, and a change in one is in no other  553ms
+     ✓ a world of another list of sounds is another tree, with its own head and its own list  538ms
+ ✓  others  src/scenes/causeway/sample/stone.test.ts (10 tests) 8732ms
+     ✓ has each file as its record has it, in the agreed form, the stone alone, inside the layout's box, its stone under the count of points; the stone of the row the data file names for it; told from a copy of another length, from a box of half the size, from a thing that should have roots, from a thing that should wear the stone of the heads and from a copy with its skin turned inside out  5849ms
+     ✓ has beside each file the height sheet of its stone, named by the table under the file's own name; told from a table without the row and from a sheet that is not there  500ms
+     ✓ has the upright faces of each less open than a face that sees half the sky may be, and the top of each thing the walker treads on bare of moss but for its joints and edges; told from a copy whose blue is full and from a wall's top read as a tread  1030ms
+     ✓ sets each upright inside its own box of the layout, under the unit's part id, with the file of every tier; told from a thing moved, a thing laid over, a pose that would scale and a thing in the box of the next  1102ms
+ ✓  others  src/walk/deck.test.ts (7 tests) 8987ms
+     ✓ a free walker who presses every edge stays on the deck through the whole glide; over the bow and its corners he runs at it too  5373ms
+     ✓ at the boat's rest he steps off onto the platform: he walks to the second point of the landing's path and stands on it  518ms
+     ✓ at the boat's rest its sides and its stern stay shut: the landing's water is no floor of the walk  2731ms
+ ✓  others  tests/sound/promises.test.mjs (8 tests) 7102ms
+     ✓ originals untouched: the weighing, the place line with --write and the pack line with --write leave every take as bought where it lay, with the bytes it had  3108ms
+     ✓ edits on copies only: the fold and the encoding are in the pack alone; each copy in ship is still the take as bought, and the mended copy is as it was  1078ms
+     ✓ a take that came into the private tree after the list was made, as a fetch and a merge bring one, is not placed, not weighed and not packed: the tree is not at the head the list names  430ms
+     ✓ and with the head let by, the list still holds each take: other bytes for a take it names stop the run, and a take it does not name, in the ledger or not, goes nowhere  2224ms
+stdout | tests/sound/code.test.mjs > the sound code against the build's own branch (addendum 005, rule 26) > a clean clone of the branch is the code on it
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+stdout | tests/sound/code.test.mjs > the sound code against the build's own branch (addendum 005, rule 26) > a changed file of the sound code, not committed, is not the code on the branch
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+stdout | tests/sound/code.test.mjs > the sound code against the build's own branch (addendum 005, rule 26) > a commit that the branch does not hold is not the code on the branch
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+stdout | tests/sound/code.test.mjs > the sound code against the build's own branch (addendum 005, rule 26) > a new file that git does not know yet is counted
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+ ✓  others  tests/sound/pack.test.mjs (49 tests) 7243ms
+     ✓ keeps one pack and an index in which each sound is its source folded, sample for sample  778ms
+     ✓ writes the form the reader takes: these keys, in this order, and no other  397ms
+     ✓ gives the same index text and the same packs, byte for byte, from the same input twice  1326ms
+     ✓ a loop between two shots still passes the checks of a loop on its slice of the decoded pack  501ms
+     ✓ splits over several packs where one would be over the limit: none over it and none of one sound  717ms
+     ✓ leaves a take of a FAILED line and the clips of a test out of the pack  424ms
+     ✓ a loop that does not join, and a sound the fold empties, are found on the decoded pack  926ms
+     ✓ passes a good index and one a run wrote  630ms
+     ✓ with the hold lifted, on tones: dry by default, written with --write, stopped where the code is not on main  649ms
+stdout | tests/sound/code.test.mjs > the sound code against the build's own branch (addendum 005, rule 26) > a newer commit on the branch is seen: the question fetches first
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+stdout | tests/sound/code.test.mjs > the sound code against the build's own branch (addendum 005, rule 26) > a change outside the sound code does not count
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+stdout | tests/sound/code.test.mjs > the sound code against the build's own branch (addendum 005, rule 26) > where the branch cannot be read, the answer is no
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+ ✓  others  tests/sound/code.test.mjs (7 tests) 5146ms
+     ✓ a clean clone of the branch is the code on it  759ms
+     ✓ a changed file of the sound code, not committed, is not the code on the branch  603ms
+     ✓ a commit that the branch does not hold is not the code on the branch  806ms
+     ✓ a new file that git does not know yet is counted  753ms
+     ✓ a newer commit on the branch is seen: the question fetches first  977ms
+     ✓ a change outside the sound code does not count  704ms
+     ✓ where the branch cannot be read, the answer is no  541ms
+ ✓  others  tests/tools/film-command.test.mjs (25 tests) 5441ms
+       ✓ draws nothing again where nothing changed, and one chunk where its take's file changed  1364ms
+       ✓ keeps the chunks of another tier in a folder of their own  1816ms
+     ✓ stops with one plain line where a flag is missing or is no flag of its own  334ms
+ ✓  others  src/scenes/logrun/mercy.test.ts (6 tests) 8077ms
+     ✓ lets a walker who walks straight down the middle through at his third try at the latest, from every start of the swing  4522ms
+     ✓ lets a walk along the wall of the logged line through at any start once the logs have given way  3461ms
+ ✓  others  tests/tools/seq-take.test.mjs (9 tests) 6582ms
+     ✓ reads the take of the performer's file: its preset, its seed, the count of its inputs and of its frames are named  1511ms
+     ✓ holds a run to the length of the performer's take: a run past its last frame is refused in words  1009ms
+     ✓ refuses in words a file of another format, and a performer's file whose take the frame interface would not read  1977ms
+     ✓ reads a take itself as before: held to its own length, its faults named, and no line of a walk's file printed  2072ms
+ ✓  others  src/scenes/flooded/made.test.ts (10 tests) 6034ms
+     ✓ has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught  2634ms
+     ✓ holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds  2324ms
+     ✓ lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout  951ms
+ ✓  others  tests/world/inside.test.ts (19 tests) 6221ms
+     ✓ cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4)  4169ms
+     ✓ lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06)  795ms
+ ✓  others  src/scenes/gate/gate.test.ts (15 tests) 5121ms
+     ✓ lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit  441ms
+     ✓ poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it  738ms
+     ✓ holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut  1949ms
+     ✓ has the disc, the socket and the door as the table says, at every state the route stands in  357ms
+     ✓ lets the walker through the last gap, reports him through once, and slams the door shut behind him for good  429ms
+     ✓ draws the same frame from the same tick  335ms
+ ✓  others  src/scenes/boardwalk/models.test.ts (20 tests) 6294ms
+     ✓ names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size  594ms
+     ✓ lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks  2439ms
+     ✓ puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names  410ms
+     ✓ stands each model where world/layout.json has its thing  649ms
+     ✓ holds the curtain's still sweep to the bark of the trunk right of the break: of its corners round that trunk the middle one stands under 0.05 m out of the trunk's skin and fewer than half stand further out than that (take 170; the deputy's notes n4263, point 4b, and n4351, point 1)  1029ms
+stdout | tests/sound/onmain.test.mjs > the code and the allow list against the build's own branch as last fetched (lib/onmain.mjs) > a newer commit on the remote is NOT seen: nothing is fetched, and the question of a paid call, which fetches, sees it
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+ ✓  others  src/scenes/escape/door.test.ts (2 tests) 6248ms
+     ✓ is walked from the far end of the log run through the last gap: the door rolls shut after the walker, the gate reports him through once, the door slams, and the escape reports nothing of it  3291ms
+     ✓ fails on a broken copy: a gate that does not step its door, so that nobody reports the walker through  2956ms
+ ✓  others  tests/sound/onmain.test.mjs (12 tests) 5384ms
+     ✓ a clean clone of the branch is the code and the list on it, and nothing was fetched to say so  934ms
+     ✓ a change that is staged and not committed counts as well, for the code and for the list  447ms
+     ✓ a commit that the branch does not hold is not on the branch, for the code and for the list  488ms
+     ✓ a new file that git does not know yet is counted, and a list that git does not know is no list of the branch  526ms
+     ✓ a newer commit on the remote is NOT seen: nothing is fetched, and the question of a paid call, which fetches, sees it  1022ms
+     ✓ a change outside the sound code and the list does not count  426ms
+     ✓ each test has a remote, a first repo and a clone of its own: what one pushes, no other holds (note n4208)  529ms
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+THROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+stdout | tests/creatures/spider-rear.test.ts > the spider reared, in the camera of its picture > stands as the picture has it: hind feet on the floor, knees bent, the fore pairs a V and an arch, the face low and toward the camera
+spider, reared: view spider.test beside S08, tick 60; pitch 35 deg; the feet 0.414 of the frame apart, those on the floor 0.363; 4 legs on the floor; face [0.505,0.376], 57.376 deg off the camera; legs 0: knee [0.579,0.334] foot [0.718,0.057] 118.138 deg; 1: knee [0.559,0.268] foot [0.603,0.408] 41.742 deg; 2: knee [0.693,0.424] foot [0.693,0.795] 52.621 deg on the floor; 3: knee [0.678,0.457] foot [0.647,0.788] 51.932 deg on the floor; 4: knee [0.439,0.339] foot [0.304,0.075] 119.158 deg; 5: knee [0.456,0.272] foot [0.403,0.411] 41.766 deg; 6: knee [0.327,0.432] foot [0.33,0.793] 52.672 deg on the floor; 7: knee [0.343,0.463] foot [0.377,0.786] 51.94 deg on the floor
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > W from the side room's start at the three headings: where he stands, a sidestep and W free him
+THROAT with the side, heading 275: stands true at [1.495, -2.200, -38.167] in flooded.open; freed by KeyA
+THROAT with the side, heading 280: stands true at [1.490, -2.200, -38.177] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.406, -2.200, -38.348] in flooded.open; freed by KeyA
+
+stdout | src/scenes/logrun/sidestep.test.ts > the dead logs on the way out, by a person's keys alone > W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back
+SIDESTEP KeyD: at the log [0.000, 0.000, -7.402] in escape.logrun at tick 509, 0 set-backs; aside [-0.898, 0.000, -7.402] in escape.logrun at tick 616, 0 set-backs; then W: [-1.220, -2.000, 23.493] in escape.flight at tick 2390, 0 set-backs
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him
+THROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+ ✓  others  src/scenes/flooded/throat.test.ts (5 tests) 5572ms
+     ✓ W from the side room's start at the three headings: where he stands, a sidestep and W free him  3220ms
+     ✓ fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him  2339ms
+stdout | src/scenes/logrun/sidestep.test.ts > the dead logs on the way out, by a person's keys alone > and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt
+SIDESTEP ON KeyD: [-1.990, -2.000, 23.493] in escape.flight at tick 2516, 0 set-backs
+
+ ✓  others  src/scenes/logrun/sidestep.test.ts (3 tests) 5783ms
+     ✓ W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back  3416ms
+     ✓ and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt  2361ms
+stdout | tests/creatures/spider-rear.test.ts > the spider reared, in the camera of its picture > plays through a rear, its strike and the stand-off after a step back, and nothing slides, misses or goes through
+spider, reared, in the hall: he stands, a rear of 90 ticks and a strike of 7; he steps back, rear 33, strike 30, standOff 150, rear 90, strike 30
+
+ ✓  others  tests/creatures/spider-rear.test.ts (3 tests) 5028ms
+     ✓ stands as the picture has it: hind feet on the floor, knees bent, the fore pairs a V and an arch, the face low and toward the camera  307ms
+     ✓ is red on broken copies: a steep pitch, a high body, held feet out of the frame, close together or low, knees carried down, a foot in its step  791ms
+     ✓ plays through a rear, its strike and the stand-off after a step back, and nothing slides, misses or goes through  3926ms
+ ✓  others  src/scenes/causeway/sample/cover.test.ts (1 test) 4016ms
+     ✓ from the camera of the unit's approved picture each covers fallenCoverMost of the far head's face behind it at most, at every tier; told from a fallen head laid before that face  4013ms
+ ✓  others  tests/creatures/spider-person.test.ts (5 tests) 4223ms
+     ✓ stands at the cut webs: the spider waits a stand-off's length after its drop falls due, then drops clear of him, never onto him, and the fight goes on where he stands  1196ms
+     ✓ stands under it, nearer than its body is wide: it goes on waiting, and drops at the first tick he is clear  485ms
+     ✓ backs a little and stands: the spider comes to the fight's distance from him and the table goes to the rear there, far from his place of the fight  751ms
+     ✓ backs all the way to his place: the spider follows and reports nothing; the walk tells the going as he comes into his place, as before  804ms
+     ✓ a slow sweep hits: a blade that never moves as fast as a swing hits by its path within reach, and a blade held still hits nothing  982ms
+ ✓  others  tests/scenes/causeway-vines.test.ts (5 tests) 3793ms
+     ✓ have their row and the cut piece's row in the table the config names, and each file is what its row says  1819ms
+     ✓ fall by the table (kit/02-SUBJECT.md, line 97: the cut pieces fall): every cut length is a node of the cut file that hangs, at the tick of the cut, where it hung in the whole vines, drops on its lowest point, never under the floor, and comes to rest where the file has it; what still hangs does not move  1696ms
+ ✓  others  tests/scenes/hands-on-desk.test.ts (1 test) 4592ms
+     ✓ can be done from a desktop: the mouse, the keys, the wheel and the buttons of the page take the walker from the boat through the round door  4589ms
+ ✓  others  tests/tools/seq-floor.test.mjs (41 tests) 4391ms
+     ✓ the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened  831ms
+     ✓ the command refuses the film tier, before a folder is touched, a note written or a page opened  631ms
+     ✓ the command refuses more than one unit, before a folder is touched, a note written or a page opened  740ms
+     ✓ the command refuses a longer run, before a folder is touched, a note written or a page opened  691ms
+     ✓ the command refuses a handed figure beside it, before a folder is touched, a note written or a page opened  735ms
+     ✓ the command refuses the machine's own free disk under the figure, before a folder is touched, a note written or a page opened  720ms
+ ✓  others  src/walk/logs.test.ts (6 tests) 5010ms
+     ✓ on the axis no start gets through: the path points of the layout mark the way and are no rail  4920ms
+ ✓  others  tests/tools/status.test.mjs (13 tests) 4029ms
+     ✓ gathers the newest 4, reduced to at most 1280 px and never enlarged  1287ms
+     ✓ takes out what the run before gathered, and nothing else  424ms
+     ✓ takes the newest finished preview and passes over one still being written  1189ms
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest in the escape it floats higher by the config's number, its back and tail ~ behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+ESCAPE REST floating 0.04 m higher: 2263 of 15339 points over the water (head 1178, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+ESCAPE REST at 0: 339 of 15339 points over the water (head 334, back 5, tail 0)
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before
+ESCAPE REST drawn 0.02 m lower than it floats (line 2): 1124 of 15339 points over the water (head 714, behind it 410), the highest 85 mm; at the float itself 2263 (head 1178, behind it 1085), the highest 164 mm
+ESCAPE REST drawn 0.02 m lower than it floats (line 1): 1124 of 15339 points over the water (head 714, behind it 410), the highest 85 mm; at the float itself 2263 (head 1178, behind it 1085), the highest 164 mm
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+LANDING REST drawn 0.04 m higher: 2263 of 15339 points over the water (head 1178, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+THE PASS drawn 0.04 m higher: 1300 of 15339 points over the water (head 1120, back 180, tail 0), the highest 72 mm
+THE PASS at 0: 339 of 15339 points over the water (head 334, back 5, tail 0), the highest 32 mm
+LANDING REST at 0: 339 of 15339 points over the water (head 334, back 5, tail 0)
+
+ ✓  others  tests/sound/words.test.mjs (49 tests) 3408ms
+     ✓ an unknown flag: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line  584ms
+     ✓ an unknown plain word: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line  758ms
+ ✓  others  tests/creatures/alligator-model.test.ts (15 tests) 3199ms
+     ✓ fails on a broken copy of each thing it guards  1073ms
+     ✓ lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none  614ms
+     ✓ at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before  407ms
+ ✓  others  src/walk/waiting.test.ts (5 tests) 3902ms
+     ✓ is set back on the site at every set-back point of the way out where he stands still: the water rises there in the state the row puts him back to  2680ms
+     ✓ a broken copy: on a world with no system no water rises, and he is set back at none of them  697ms
+     ✓ is not set back on the site; the water never falls; and his eyes stay walk.build.escapeWaterHeldBelowEyesM or more over it all the way to the next room's point  520ms
+stdout | tests/scenes/hero-escape-torrents.test.ts > the escape's torrents: each wall's one fall is a few along the lip > stays under what a source and a list may have in the air, counted at a tick in full flow
+MEASURED at tick 600: left.fall 240, left.spray 255, right.fall 242, right.spray 255, left.fall.2 239, left.fall.3 241, right.fall.2 243, right.fall.3 242; together 1957 of the 2048 a list may have.
+
+ ✓  others  tests/scenes/hero-escape-torrents.test.ts (4 tests) 492ms
+ ✓  others  src/scenes/causeway/sample/plinth.test.ts (8 tests) 3330ms
+     ✓ has every plinth darker than its row and damp on its upright faces as the data has it (take 48; the plinth under the near left head of S04 is dark wet stone, darkest at the water, where a plinth in its row's own colour stood as pale as the head on it): the record of every tier says the data's plinthTone and plinthWet and the tones its bake wrote, and every file bears them, each point's tone the data's at its height, darkest at the foot, no upright face drier than the data's wet at its height; told from a record that is silent, from one darkened or wetted by other numbers or under another name, from tones the data does not bound, from a file without the row, of one tone, with dry sides, of another material, and from data that is no tone  1082ms
+     ✓ has each file as its record has it, in the agreed form, the stone alone, inside the layout's box, its stone under the count of points; told from a copy of another length, from a lower box and from a thing that should have roots  458ms
+     ✓ has beside each file the height sheet of its stone, named by the table under the file's own name; told from a table without the row and from a sheet that is not there  1392ms
+     ✓ sets each upright inside its own box of the layout, under the unit's part id, with the file of every tier; told from a plinth moved, a plinth laid over and a plinth in another plinth's box  381ms
+ ✓  others  src/walk/config-paths.test.ts (5 tests) 3380ms
+     ✓ are each read: with any one path taken out, the walk fails or makes another world  3166ms
+ ✓  others  tests/tools/seq-floor-lines.test.mjs (25 tests) 3414ms
+     ✓ each start of the command that is refused under the flag adds one line to the file, with the words it said; without the flag none  3049ms
+ ✓  others  tests/sound/format.test.mjs (7 tests) 4004ms
+     ✓ holds the sounds of the model test end to end, the loop between two shots, the same every time  3923ms
+ ✓  others  tests/world/index.test.ts (37 tests) 3976ms
+     ✓ reads of the config the keys its list names and no other, and says which key a cut lacks  1495ms
+ ✓  others  tests/core/types.test.mjs (1 test) 3437ms
+     ✓ hold across src/, tests/ and the config files: tsc --noEmit ends 0  3435ms
+ ✓  others  src/hands/tools.test.ts (18 tests) 4061ms
+     ✓ is where the table says, at every state of the table and in every place the table can have it  1073ms
+     ✓ reports, at every state of the table, the one act a hand does there and no other: a taking only where the table has one  1839ms
+     ✓ is out of reach over every part of the pool, a floor of the walk's ground under the hand or none: it has no place, is not drawn and has no words, and is back where it rides after messages.returnSeconds; over the ledge beside the pool it lies  302ms
+ ✓  others  tests/sound/fix.test.mjs (27 tests) 3785ms
+     ✓ a check compares the number as it is, not as it is written: a take a hair past a limit fails though both round to the same  457ms
+     ✓ is a number that puts the peak at elevenlabs.soundTest.reviewPeakDb, read from the config, and changes no sample and no file  344ms
+     ✓ a trim refuses while its key holds no number, whatever the cut and the row, and is made when it does  346ms
+     ✓ a join refuses while its key holds no number, with a crossfade named by the caller as without, and is made when it does  838ms
+ ✓  others  tests/scenes/hero-fallen.test.ts (14 tests) 3299ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  1018ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  895ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  891ms
+     ✓ reaches every point of the path from the first state the route stands in  358ms
+ ✓  others  tests/tools/audiomap.test.mjs (19 tests | 2 skipped) 3074ms
+     ✓ finds a known tempo and puts every bar line where the clicks are  371ms
+     ✓ starts bar 1 after a silent lead-in, at the first click and not at the start of the file  393ms
+     ✓ maps the one file of the source folder with its own mapper where the skill cannot run, says so, and re-times the list  834ms
+     ✓ writes the marked grid where no file lies in the source folder, as before  321ms
+ ✓  others  src/scenes/landing/landing.test.ts (12 tests) 3441ms
+     ✓ draws every thing of its area of the layout at its size and place, as a stand-in under its part id or as its built file, once the boat has come in  522ms
+     ✓ stands the walker in the boat at the height the layout gives, and holds him from the boat to the first run  444ms
+     ✓ keeps no state of the tools found at the post, hands over no shape for them, and draws neither in any state the route stands in  333ms
+     ✓ sets off the cue of the start of the walk once, at the bow of the boat, in the tick that brings the bow to the dock  620ms
+     ✓ glides the boat in along the layout's line with the walker on it: at tick 0 its floor lies at the line's start under him, it slows all the way, and after the config's time it lies where the layout has it  559ms
+ ✓  others  tests/sound/ruled.test.mjs (15 tests) 3519ms
+     ✓ with the count that was ruled, the place line places and the pack line packs  1159ms
+     ✓ the place line, dry and with --write, stops where the ruling is one more placed than this tree gives, and writes nothing  318ms
+     ✓ a ruling of another list does not hold for this one: the tree of the test is placed by its own list  511ms
+ ✓  others  tests/creatures/spider-wait.test.ts (3 tests) 3529ms
+     ✓ Works: a walker who swings his blade at the cut webs is waited for, however long; he rests it, and the spider drops a wait's length after his last swing  863ms
+     ✓ Quiet: a walker who stands short of his place and still swings his blade is not met there; he rests it, and the spider tells the going a wait's length after his last swing  2121ms
+     ✓ Still: a walker who holds the blade out still at the cut webs is met after one wait's length, as one who gives nothing is  542ms
+ ✓  others  tests/sound/weigh.test.mjs (6 tests) 3026ms
+     ✓ before the placing: says the bytes and the sum of the pack the two lines would make, and writes nothing anywhere  1657ms
+     ✓ after the placing: weighs what stands in ship by its stamp, the same bytes and sum, and again writes nothing  975ms
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the left lip from -2.7000, 2.4802, -19.0500 to -2.7000, 2.9928, -17.5460; the config has -2.7, 2.48, -19.05 to -2.7, 2.993, -17.546.
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the right lip from 2.7000, 2.4826, -18.5620 to 2.7000, 2.9924, -17.5500; the config has 2.7, 2.483, -18.562 to 2.7, 2.992, -17.55.
+
+ ✓  others  tests/world/risen-water.test.ts (11 tests) 3071ms
+     ✓ in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of  1934ms
+     ✓ is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area  403ms
+     ✓ at the judged state of the escape are two in the hall, one at the foot of each torrent, and none in any other room  394ms
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract
+The torrents' sources, RECKONED from the config: left.fall 256, left.spray 255, right.fall 256, right.spray 255, left.fall.2 256, left.fall.3 256, right.fall.2 256, right.fall.3 256; 2046 in the air at once of the 2048 a list may have.
+
+ ✓  others  src/scenes/escape/torrents.test.ts (8 tests) 2746ms
+     ✓ is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, and after these four each lip's further falls, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught  438ms
+     ✓ is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught  1140ms
+     ✓ flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught  797ms
+ ✓  others  src/scenes/causeway/causeway.test.ts (7 tests) 2628ms
+     ✓ holds the walker on its floors along the path of the layout, from its entry to its exit  459ms
+     ✓ stops the walker at the vines while they are whole  828ms
+     ✓ has the vines whole before the cut and cut from it on, at every state the route stands in  717ms
+ ✓  others  src/scenes/crossing/crossing.test.ts (6 tests) 2744ms
+     ✓ lists in parts.json every part it draws under a heading of the kit: the built way of steps as made by the script of the bake, with its files; the rest as stand-ins  391ms
+     ✓ holds the walker down the steps off the broken end and along the wade of the layout, from its entry to its exit  1296ms
+     ✓ sets the walker back when he falls off the broken end, in the states of the fall, and reports no act of its own  656ms
+ ✓  others  tests/hands/sheets.test.mjs (1 test) 2669ms
+     ✓ lie the way up the look reads a sheet, row 0 of the file at v = 1: the corners of every face lie on its drawn places, and fewer of them on the sheet's empty ground than with the sheet turned over  2667ms
+ ✓  others  tests/creatures/alligator.test.ts (11 tests) 2631ms
+     ✓ its wake crosses the water at the landing: in a walk that begins with the arrival it crosses behind the boat, goes under, is not drawn, comes up behind its rest and swims in to it, tick by tick as the walk's timetable and its swim in have it; and there it stays with the table  815ms
+     ✓ leaves its rest as the walker leaves the landing for the boardwalk: by the table it glides to the first corner of its line at the speed of its glide and waits there; the pass begins from the corner, or from where it is, late  803ms
+     ✓ in the escape two alligators scatter from the wave as the boat passes: the walk's timetable lays the two by the boat's metres, each on its own line of the layout, and each is under at its end before the wave's front is there  504ms
+ ✓  others  tests/scenes/near.test.ts (5 tests) 2677ms
+     ✓ reads no key of the config that its list of paths does not name, and names none that it does not read  674ms
+     ✓ holds the walker from the boat through the open door, across every seam between the areas  1846ms
+ ✓  others  src/walk/kept.test.ts (7 tests) 3076ms
+     ✓ in the world as it is built, from each unit's start, the kept is what asking afresh gives at every tick of a stretch  2979ms
+ ✓  others  src/scenes/heart/stone.test.ts (6 tests) 1882ms
+     ✓ is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box  742ms
+     ✓ holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught  772ms
+ ✓  others  src/scenes/gate/models.test.ts (8 tests) 2028ms
+     ✓ names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size, and hands every one of them in at every state, where the file has it  523ms
+     ✓ shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, a tenth of the points of each part lie, and points of the roof tree  993ms
+ ✓  others  src/scenes/gate/stone.test.ts (10 tests) 2352ms
+     ✓ names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught  551ms
+     ✓ holds the front's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of the door that rolls and of the vines that are cut and off the walker's way, drawn with the stone at every state and with no grey box; a point in the door's box or on the way is caught  696ms
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 2071ms
+     ✓ stands while the walker is in the temple, goes down from the tick he is out by where he is on the way out with no jump, never comes back up, and is drawn by every folder of a room that goes down, lower by the same metres  411ms
+     ✓ fails on a broken copy: a folder that does not hold the metres; one that follows the walker back up; one that is down in the temple; one that is down at once  1414ms
+ ✓  others  src/walk/copy.test.ts (7 tests) 2140ms
+     ✓ is the one the data gives now: run `node src/walk/write-copy.mjs` when this fails  343ms
+     ✓ goes stale when a cue is moved to another row, whichever row and whichever cue  1738ms
+ ✓  others  src/core/letters.test.ts (26 tests) 2216ms
+     ✓ N3: lacks nothing for a line drawn large: none of the desktop readings is touched  467ms
+     ✓ N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack  596ms
+     ✓ N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message  575ms
+     ✓ N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured  399ms
+ ✓  others  src/scenes/flooded/flooded.test.ts (24 tests) 1812ms
+ ✓  others  tests/world/open-sky.test.ts (11 tests) 1988ms
+     ✓ lays the dome into the clean picture of that room alone, and takes it out again  739ms
+     ✓ cuts its light into rays by gaps that follow one another across the light's own way, on the surfaces and in the air alike, and keeps one round cone where no row stands (`inside.shaftSplitByFire`; beside S12: gold rays cut by the tree's crown)  355ms
+     ✓ lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp's sheet, in the air and on the specks alike; a light through an opening takes none  736ms
+ ✓  others  tests/world/pool.test.ts (21 tests) 2351ms
+     ✓ is drawn twice for an eye over the water: first the room turned over at the water's line into the mirror, cut a little under that line, then the room with the look's sheets where the drawer's sheet lay; afterwards the group stands as it stood  317ms
+     ✓ stands as it stood also where the draw breaks  662ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  474ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  418ms
+ ✓  others  src/walk/lowroof.test.ts (7 tests) 1979ms
+     ✓ a roof stops nobody: with the list and without it he walks the same way, tick for tick, upright and with his head lowered  1540ms
+ ✓  others  src/scenes/boardwalk/boardwalk.test.ts (9 tests) 1887ms
+     ✓ lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins  339ms
+     ✓ stops the walker at the curtain while it is whole  506ms
+     ✓ has the curtain whole before the cut and cut from it on, at every state the route stands in, and draws the piece of it that the state names  309ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 2170ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  410ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  481ms
+     ✓ stands in the drawing once, the made file as a recorded stand-in at the base of the layout box  407ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  493ms
+ ✓  others  tests/tools/lockcheck.test.mjs (29 tests) 2212ms
+     ✓ with --commit ends with 1 on a folder that names another commit and with 0 on the one asked for  478ms
+     ✓ ends with 1 and says why where --commit is given no name of a commit  654ms
+ ✓  others  tests/tools/budget.test.mjs (10 tests) 1701ms
+     ✓ names its run by the page's hashes and the code handed in, keeps a measurement for the same code and takes it again for another  470ms
+     ✓ keeps no measurement of a frame behind which a hand stands at the head: the first frame, and one frame of the three measured  341ms
+ ✓  others  tests/creatures/spider-flood.test.ts (4 tests) 2055ms
+     ✓ at every preset the spider is taken from the flood on and stays so, and is whole before it  871ms
+     ✓ fought down it lies fallen and drawn; at the tick the table comes to the flood it is taken where it lay, and a blade swung at it hits nothing  1170ms
+ ✓  others  tests/tools/gate-phase4.test.mjs (50 tests) 1864ms
+ ✓  others  tests/world/air.test.ts (27 tests) 1796ms
+     ✓ gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`)  373ms
+     ✓ holds a share of a shaft's whole light in the mist between its rays, by its row's own number, and leaves the stone and a row without the number as they stand (the lead's note n3045 of Dec 5, 2026: the log run beside S06, whose rays stand in a glow of their own light; `haze01` of `inside.shaftSplitByFire`)  330ms
+ ✓  others  tests/tools/frame-list.test.mjs (11 tests) 1600ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  1078ms
+     ✓ writes and says what it did before where the page's record of the frame tells no object  315ms
+ ✓  others  tests/tools/kept-take.test.mjs (10 tests) 1535ms
+     ✓ writes a kept file from a whole take, finds the same take the same, and fails on a broken copy with both sides named  451ms
+     ✓ neither writes nor compares a take that is not the whole take, and says what to run where no file is named or none is kept  465ms
+     ✓ fails on a broken copy of the whole take before a page is opened: it names both sides, draws nothing and writes no record  584ms
+ ✓  others  src/scenes/causeway/sample/before.test.ts (5 tests) 1573ms
+     ✓ has each file as its record has it, in the agreed form, the stone alone under the count of points, wearing the look's row for a fallen head, its height sheet beside it; told from a cut file, from a lower box, from the standing heads' stone and from a table without the sheet's row  715ms
+     ✓ lays each over its own box in that unit's area by the data's fallenBefore, resting on its mound over the bed, half out of the water, clear of the walker's path, in no other thing's box and no further out of its own than half the walker's body, under that unit's part id with the file of every tier; told from a head moved, a head left upright, a head lifted off the bed, a head on the walker's way and a head slid out of its box  531ms
+     ✓ has a mound of silt and broken stone for each head and no other, its one file as its record has it, a piece of the head's own part set ~ on the bed under the head's box, as high as the data has it, whole under the water, in the box's plan to less than half the walker's body, in no other thing's box, the head's stone resting on its ~ top at every tier; told from a cut file, a mound lifted off the bed, a mound sunk, a mound slid out of the box, a mound tipped, a head lifted off it, a head beside its ~ top, and a lower mound  316ms
+ ✓  others  tests/core/world-run.test.ts (23 tests) 1389ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  455ms
+     ✓ hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it  305ms
+ ✓  others  tests/creatures/spider-rows.test.ts (4 tests) 1445ms
+     ✓ at every tick of the fight the one built file alone is handed in, with every bone of its legs and fangs set, and no stand-in  490ms
+     ✓ the built file and each thinner file hold the legs and the fangs: every such bone is a joint of the skin and triangles hang on it  819ms
+ ✓  others  src/walk/play.test.ts (9 tests) 1397ms
+     ✓ the report holds the state it ended in, whole, and how long the take ran; the command reads a file and names the stand-in  683ms
+stdout | src/scenes/escape/torrents-top.test.ts > the torrents through the side walls of the hall, their top > stand no higher over the hall's floor than the layout's words have the water burst in, in the full set and in every smaller one; a point one millimetre over it is caught
+torrents-through-the-side-walls-of-the-hall.glb, the full set, MEASURED from the file: top 2.993 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.993 m (570 points in the wall's face); the right lip from 2.483 to 2.992 m (573 points)
+torrents-through-the-side-walls-of-the-hall.glb, the rough set, MEASURED from the file: top 2.992 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.992 m (297 points in the wall's face); the right lip from 2.483 to 2.992 m (308 points)
+
+ ✓  others  src/scenes/escape/torrents-top.test.ts (1 test) 1294ms
+     ✓ stand no higher over the hall's floor than the layout's words have the water burst in, in the full set and in every smaller one; a point one millimetre over it is caught  1292ms
+ ✓  others  tests/world/afloat.test.ts (11 tests) 1263ms
+     ✓ cover the water where a leaf lies and nowhere else, with a leaf's outline  1029ms
+ ✓  others  tests/tools/draw-seconds.test.mjs (8 tests) 5372ms
+     ✓ put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's  453ms
+     ✓ names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001  324ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed  400ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  593ms
+ ✓  others  tests/world/thrown.test.ts (11 tests) 1280ms
+     ✓ is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown  580ms
+     ✓ takes the water's colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool's light is the shaft's times the share times the colour, and the page hands the file's colour on  404ms
+stdout | tests/creatures/alligator-marks.test.ts > the alligator hands the water its marks through the drawing > prints what it saw
+MARKS swim in from tick 481; at the judged tick 600 in S01's picture 4.0% across, 49.7% down, 10.98 m ahead, 1.20 m/s, heading 39.9 degrees off the camera's look
+MARKS first tick at its rest 776; in S01's picture 2.0% across, 47.6% down, 12.19 m ahead; the crossing 13.77 to 16.52 m behind the camera
+
+ ✓  others  tests/creatures/alligator-marks.test.ts (6 tests) 1491ms
+     ✓ Picture: the whole picture of a tick of the crossing carries the alligator's mark, the picture of the judged tick the moving one of its swim in, and the picture of a tick at its rest the one of its rest  1000ms
+ ✓  others  tests/creatures/all-drawn.test.ts (10 tests) 1221ms
+ ✓  others  tests/scenes/room-water-flooded.test.ts (6 tests) 1531ms
+     ✓ is waded as the table says: out of it up the stair and down again, waist-deep from the foot of the stair, along the path to the far door  465ms
+     ✓ fails on a broken copy: a room whose walk is handed no water, water half a metre lower, water over half the room  823ms
+ ✓  others  tests/tools/status-check.test.mjs (21 tests) 1219ms
+     ✓ exits 0 on a status that keeps the rules and 1 on one that breaks them, naming each line  896ms
+ ✓  others  tests/tools/record.test.mjs (5 tests) 1123ms
+     ✓ says which working copy a tool ran from: its commit, whether it differs from it, and the hash over tools/ alone  853ms
+ ✓  others  src/walk/setback.test.ts (40 tests) 1159ms
+ ✓  others  src/scenes/logrun/ropes-desk.test.ts (3 tests) 1076ms
+     ✓ a visitor at a desktop cuts all three ropes: the first from the sill, each next one from beside the logs that lie fallen, and walks on past the piers  912ms
+ ✓  others  src/scenes/landing/boat.test.ts (5 tests) 877ms
+     ✓ draws the escape's made file under its own part where the boat is, at every tick of the glide in and at its rest, and never a stand-in  508ms
+ ✓  others  tests/world/outside.test.ts (22 tests) 966ms
+     ✓ stand by the seed alone, as many as the look file says, each beyond the box the areas fill by its foot and nearM, none past farM  359ms
+ ✓  others  tests/scenes/room-water-sideroom.test.ts (6 tests) 833ms
+     ✓ is one water with the flooded room's through the doorway: the way of the layout from the cell into the flooded room and back is waded without a dry tick under the ~, and the table follows  582ms
+ ✓  others  tests/scenes/water.test.ts (6 tests) 919ms
+     ✓ is not said for a hand that hangs in the water and is carried along as the walker wades  637ms
+ ✓  others  src/walk/person-keys.test.ts (5 tests) 932ms
+     ✓ turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced  378ms
+ ✓  others  tests/world/shore.test.ts (4 tests) 862ms
+     ✓ is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach  854ms
+ ✓  others  src/walk/stop.test.ts (9 tests) 982ms
+     ✓ on the site he is made in the place of the cell and the table stays there while he stands; a broken copy, with no stop on the row, is out of it at once  341ms
+     ✓ on the site the state a preset of a unit makes holds while the walker stands there a second, for every unit with a path  594ms
+ ✓  others  tests/sound/tracked.test.mjs (3 tests) 1071ms
+     ✓ lists every sound piece or pack git tracks here, by ending, by place, by name and by first bytes: none  638ms
+     ✓ the two folders a pack or a piece lies in are ignored by this repo, so a plain `git add` takes none of them  427ms
+ ✓  others  src/hands/built.test.ts (8 tests) 831ms
+     ✓ counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing's pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs on its face at the rim, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor  472ms
+ ✓  others  tests/tools/animatic-page.test.mjs (8 tests) 852ms
+ ✓  others  tests/core/session-rig.test.ts (6 tests) 771ms
+     ✓ a desktop's camera is unchanged: the picture's eyes are the head of the state, at the side room's start and at every preset  374ms
+ ✓  others  src/scenes/boardwalk/moves.test.ts (6 tests) 901ms
+     ✓ moves no piece by a jump: from one step of the time to the next a place changes little and a turn changes little  674ms
+ ✓  others  tests/tools/gate-phase3.test.mjs (41 tests) 789ms
+ ✓  others  src/scenes/roots/dressing.test.ts (15 tests) 750ms
+ ✓  others  src/scenes/crossing/models.test.ts (7 tests) 721ms
+     ✓ hands to the page the table the config names: every way of steps of the unit and the built things of its area as files, and no stand-in of them  336ms
+ ✓  others  src/scenes/boardwalk/swings.test.ts (4 tests) 499ms
+ ✓  others  src/scenes/landing/models.test.ts (6 tests) 764ms
+     ✓ stands each built thing on its own solid of the layout where the walker comes up to it, and a copy pushed aside by the solid's width is found  494ms
+ ✓  others  src/walk/cues.test.ts (15 tests) 631ms
+ ✓  others  tests/tools/working-review.test.mjs (13 tests) 578ms
+ ✓  others  src/scenes/heart/crown.test.ts (8 tests) 566ms
+     ✓ keeps the openings for the light clear of leaves: no point of a leaf of the crown or of the boughs stands in an opening the table names; a leaf point put on an opening's line is caught  372ms
+ ✓  others  tests/tools/animatic-label.test.mjs (8 tests) 544ms
+ ✓  others  src/scenes/roots/roots.test.ts (24 tests) 534ms
+ ✓  others  src/scenes/causeway/sample/bed.test.ts (5 tests) 581ms
+     ✓ is set at the foot of its own box, never scaled, its one file at every tier; the silt covers the whole plan under the box's top, lies at the top beside what stands in the water on it and under the laid heads, and the whole lies under the water; each broken copy is told  518ms
+ ✓  others  src/scenes/logrun/stone.test.ts (5 tests) 547ms
+     ✓ holds each file to its row of the table and to the surfaces of the look, and a material of no surface is found  337ms
+ ✓  others  tests/world/built-rooms.test.ts (7 tests) 600ms
+     ✓ keeps, as built, what it has as a stand-in: the room wet, the same parts and triangles, the same word, the ~ shape hidden  324ms
+ ✓  others  tests/tools/gate-phase2.test.mjs (35 tests) 717ms
+ ✓  others  tests/world/maps.test.ts (21 tests) 554ms
+ ✓  others  src/hands/draw.test.ts (4 tests) 536ms
+ ✓  others  src/perform/start-words-far.test.ts (1 test) 946ms
+     ✓ no message shows smaller than the smallest capital the desktop readings hold  943ms
+stdout | src/walk/steps.test.ts > the floors of the site and their ground kinds > lists every floor of the site that names no ground kind yet: on these a step has no cue
+FLOORS WITH NO GROUND KIND: 2 of 156
+boardwalk: boardwalk.fall/0/0 (a floor he falls onto)
+crossing: crossing.bed-under-the-crossing
+
+ ✓  others  src/walk/steps.test.ts (21 tests) 611ms
+stdout | src/walk/marks.test.ts > the walker's mark on the water > on the site itself: every preset that makes him standing in water hands a mark of a unit of the config, at the water he stands in
+PRESETS MADE STANDING IN WATER WITH A MARK: 3; WITH NONE (dry, or the head under): 20
+
+ ✓  others  src/walk/marks.test.ts (9 tests) 497ms
+ ✓  others  tests/world/water-drawn.test.ts (7 tests) 374ms
+     ✓ is what the hook says: a word on each built sheet, and the sheets without a surface named in what the look left out  315ms
+ ✓  others  tests/world/flying-water.test.ts (6 tests) 449ms
+ ✓  others  src/core/random.test.ts (8 tests) 536ms
+     ✓ stays in range and spreads evenly  508ms
+ ✓  others  tests/world/surfaces.test.ts (71 tests) 622ms
+ ✓  others  src/core/config.test.ts (42 tests) 672ms
+ ✓  others  tests/creatures/spider-legs.test.ts (2 tests) 355ms
+     ✓ keeps every place of the whole file's skin in the thinner file, and none of its own  350ms
+ ✓  others  tests/sound/files.test.mjs (20 tests) 435ms
+ ✓  others  src/core/models.test.ts (7 tests) 422ms
+ ✓  others  src/walk/ids.test.ts (13 tests) 471ms
+stdout | src/hands/light.test.ts > the carried light > is the flame of the lantern where the state has it: in the hand, on the belt, on the post's hook, lying; and nowhere while the state has no place for the lantern
+the carried light, by the lantern's place, walker's feet at [3.1,-1.1,67.611]: {"found":[3.586,-0.13,64.286],"hand":[2.907,0.029,67.293],"rides":[2.901,-0.376,67.593],"down":[3.131,-0.996,67.262],"lost":null,"done":null}; the flame in its file [0,-0.196,0]
+
+stdout | src/hands/light.test.ts > the carried light > rides on a walker who stands at a place in plan: in the hand that carries the lantern, at rest, at each camera of the layout that stands over a floor
+the carried light on a walker who stands at each camera of the layout (hand "other", at rest): {"01 The landing":{"camera":[2.575,0.488,67.611],"floorY":-1.1,"yawDeg":-4.4,"light":[2.378,0.029,67.295],"overTheFloorM":1.129},"02 The broken boardwalk":{"camera":[0.508,0.55,42.6],"floorY":-0.7,"yawDeg":-0.3,"light":[0.29,0.429,42.299],"overTheFloorM":1.129},"LOOK The boardwalk before the break (look pick R2 A2)":{"camera":[-0.032,0.55,46],"floorY":-0.7,"yawDeg":0,"light":[-0.252,0.429,45.7],"overTheFloorM":1.129},"03 The crossing":{"camera":[-0.006,1.171,37],"floorY":-2.2,"yawDeg":0,"light":[-0.226,-1.071,36.7],"overTheFloorM":1.129},"04 The causeway steps":{"camera":[-0.066,0.947,24.553],"floorY":-1.1,"yawDeg":-0.4,"light":[-0.284,0.029,24.251],"overTheFloorM":1.129},"05 The gate":{"camera":[-0.08,1.07,12.5],"floorY":0,"yawDeg":0,"light":[-0.3,1.129,12.2],"overTheFloorM":1.129},"06 The log run":{"camera":[-0.076,0.822,-1.15],"floorY":0,"yawDeg":-2.8,"light":[-0.281,1.129,-1.46],"overTheFloorM":1.129},"07 The hall of roots":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129},"08 The spider":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129},"09 The flooded room":{"camera":[0.028,0.066,-32.861],"floorY":-2.2,"yawDeg":0.6,"light":[-0.195,-1.071,-33.159],"overTheFloorM":1.129},"11 The explorer camp":{"camera":[-4.445,0.25,-36.677],"floorY":-1,"yawDeg":92.5,"light":[-4.735,0.129,-36.444],"overTheFloorM":1.129},"12 The heart":{"camera":[-0.301,0.225,-39.8],"floorY":-1.96,"yawDeg":-1.4,"light":[-0.513,-0.831,-40.105],"overTheFloorM":1.129},"13 The escape, inside":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129}}
+
+ ✓  others  src/hands/light.test.ts (2 tests) 489ms
+     ✓ is the flame of the lantern where the state has it: in the hand, on the belt, on the post's hook, lying; and nowhere while the state has no place for the lantern  473ms
+ ✓  others  src/walk/enters.test.ts (5 tests) 410ms
+ ✓  others  tests/tools/parts.test.mjs (38 tests) 943ms
+     ✓ reads the still's own written record of a frame at a preset by the word that lies beside its list: with the word draw the rows come out as themselves; with the word draw and a proof that does not agree the refusal says that the opening's sum tells nothing of that list; with the word opening it says by the opening's sum which side is off  660ms
+ ✓  others  src/scenes/heart/roots.test.ts (6 tests) 477ms
+     ✓ draws, by a list that names the two files, the whole file before the cut, every node of the cut file as a model of its own while the pieces move, the cut file after, the same from the same tick, lower by what the temple went down, and never the grey box; by this folder's list as it stands, what its row names  303ms
+ ✓  others  src/scenes/gate/vines.test.ts (4 tests) 489ms
+     ✓ draws the whole file before the cut, every node of the cut file as a model of its own while the pieces move, the cut file after, the same from the same tick, and never the grey slab; a row that names no made file hands none in  303ms
+ ✓  others  tests/core/water-marks.test.ts (4 tests) 435ms
+ ✓  others  tests/core/config-paths.test.ts (5 tests) 436ms
+     ✓ the repo as it stands: the cut the page carries makes the walk the same state as the whole config does  414ms
+ ✓  others  tests/world/wear.test.ts (4 tests) 337ms
+ ✓  others  src/core/hint-line.test.ts (5 tests) 334ms
+ ✓  others  tests/world/spread.test.ts (4 tests) 337ms
+ ✓  others  src/walk/picks.test.ts (2 tests) 330ms
+ ✓  others  src/scenes/heart/heart.test.ts (13 tests) 361ms
+ ✓  others  src/walk/wordswait.test.ts (5 tests) 329ms
+ ✓  others  tests/core/hint-once.test.ts (5 tests) 315ms
+ ✓  others  tests/scenes/near-waters.test.ts (16 tests) 428ms
+ ✓  others  src/walk/handing-in.test.ts (6 tests) 312ms
+ ✓  others  tests/core/hint-again.test.ts (1 test) 323ms
+ ✓  others  src/walk/moving.test.ts (7 tests) 317ms
+ ✓  others  src/scenes/sideroom/made.test.ts (9 tests) 326ms
+ ✓  others  tests/creatures/alligator-wake.test.ts (3 tests) 257ms
+ ✓  others  tests/world/flood.test.ts (1 test) 274ms
+ ✓  others  src/walk/wet.test.ts (4 tests) 184ms
+ ✓  others  src/scenes/sideroom/sideroom.test.ts (11 tests) 308ms
+ ✓  others  tests/core/look-gather.test.ts (3 tests) 325ms
+     ✓ is what the repo has now: the look that stands in src/world/, made from the repo's own facts, or none  320ms
+ ✓  others  tests/world/plain-water.test.ts (4 tests) 301ms
+ ✓  others  tests/tools/unit-sheet.test.mjs (18 tests) 318ms
+ ✓  others  src/walk/cuetimes.test.ts (7 tests) 239ms
+ ✓  others  src/walk/wading.test.ts (9 tests) 308ms
+ ✓  others  src/hands/reach.test.ts (2 tests) 217ms
+ ✓  others  src/walk/free.test.ts (8 tests) 279ms
+ ✓  others  src/hands/config-paths.test.ts (3 tests) 278ms
+stdout | src/hands/standing.test.ts > the hands on a walker who stands at a place in plan > are drawn on him: the hands at rest, what he holds in them, what rides on his belt, the sheath and the hook; what waits or lies stays in the world; and without a place the list is the state's own
+the hands on a walker who stands at each camera of the layout, both things in a hand: {"01 The landing":{"hands":{"main":[2.817,0.25,67.329],"other":[2.378,0.25,67.295]},"sheathMouth":[2.774,-0.15,67.626],"beltHook":[2.376,-0.15,67.596],"flameInHand":[2.378,0.029,67.295]},"02 The broken boardwalk":{"hands":{"main":[0.73,0.65,42.301],"other":[0.29,0.65,42.299]},"sheathMouth":[0.708,0.25,42.601],"beltHook":[0.308,0.25,42.599],"flameInHand":[0.29,0.429,42.299]},"LOOK The boardwalk before the break (look pick R2 A2)":{"hands":{"main":[0.188,0.65,45.7],"other":[-0.252,0.65,45.7]},"sheathMouth":[0.168,0.25,46],"beltHook":[-0.232,0.25,46],"flameInHand":[-0.252,0.429,45.7]},"03 The crossing":{"hands":{"main":[0.214,-0.85,36.7],"other":[-0.226,-0.85,36.7]},"sheathMouth":[0.194,-1.25,37],"beltHook":[-0.206,-1.25,37],"flameInHand":[-0.226,-1.071,36.7]},"04 The causeway steps":{"hands":{"main":[0.156,0.25,24.255],"other":[-0.284,0.25,24.251]},"sheathMouth":[0.134,-0.15,24.554],"beltHook":[-0.266,-0.15,24.552],"flameInHand":[-0.284,0.029,24.251]},"05 The gate":{"hands":{"main":[0.14,1.35,12.2],"other":[-0.3,1.35,12.2]},"sheathMouth":[0.12,0.95,12.5],"beltHook":[-0.28,0.95,12.5],"flameInHand":[-0.3,1.129,12.2]},"06 The log run":{"hands":{"main":[0.158,1.35,-1.439],"other":[-0.281,1.35,-1.46]},"sheathMouth":[0.124,0.95,-1.14],"beltHook":[-0.276,0.95,-1.16],"flameInHand":[-0.281,1.129,-1.46]},"07 The hall of roots":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]},"08 The spider":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]},"09 The flooded room":{"hands":{"main":[0.245,-0.85,-33.163],"other":[-0.195,-0.85,-33.159]},"sheathMouth":[0.228,-1.25,-32.863],"beltHook":[-0.172,-1.25,-32.859],"flameInHand":[-0.195,-1.071,-33.159]},"11 The explorer camp":{"hands":{"main":[-4.754,0.35,-36.884],"other":[-4.735,0.35,-36.444]},"sheathMouth":[-4.454,-0.05,-36.877],"beltHook":[-4.436,-0.05,-36.477],"flameInHand":[-4.735,0.129,-36.444]},"12 The heart":{"hands":{"main":[-0.074,-0.61,-40.094],"other":[-0.513,-0.61,-40.105]},"sheathMouth":[-0.101,-1.01,-39.795],"beltHook":[-0.501,-1.01,-39.805],"flameInHand":[-0.513,-0.831,-40.105]},"13 The escape, inside":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]}}
+
+stdout | src/hands/standing.test.ts > the hands on a walker who stands at a place in plan > names what is not on him: a thing that waits or lies where the state has it, and the hook on the post; never a hand, a thing in a hand, a thing that rides, the sheath or the hook on the belt
+what is not on the walker, both things that ride in the same place of the table: {"found":["hands.machete","hands.postHook","hands.lantern","hands.disc","hands.idol"],"hand":["hands.postHook","hands.disc","hands.idol"],"rides":["hands.postHook","hands.disc","hands.idol"],"down":["hands.machete","hands.postHook","hands.lantern","hands.disc","hands.idol"],"lost":["hands.postHook","hands.disc","hands.idol"],"done":["hands.postHook","hands.disc","hands.idol"]}
+
+ ✓  others  src/hands/standing.test.ts (2 tests) 251ms
+ ✓  others  src/scenes/flooded/made-stray.test.ts (4 tests) 210ms
+ ✓  others  src/creatures/config-paths.test.ts (5 tests) 253ms
+ ✓  others  tests/creatures/alligator-skin.test.ts (6 tests) 253ms
+ ✓  others  src/scenes/logrun/logrun.test.ts (14 tests) 313ms
+ ✓  others  src/walk/stepback.test.ts (10 tests) 246ms
+ ✓  others  tests/world/hollow.test.ts (3 tests) 171ms
+ ✓  others  tests/core/hint-tell.test.ts (12 tests) 220ms
+ ✓  others  tests/tools/gate-phase1.test.mjs (12 tests) 192ms
+ ✓  others  src/walk/timing.test.ts (18 tests) 226ms
+ ✓  others  src/walk/headunder.test.ts (7 tests) 191ms
+ ✓  others  tests/world/by-place.test.ts (10 tests) 188ms
+ ✓  others  tests/core/standins.test.ts (39 tests) 134ms
+ ✓  others  src/walk/going.test.ts (5 tests) 305ms
+ ✓  others  src/walk/geometry.test.ts (2 tests) 153ms
+ ✓  others  tests/world/pits.test.ts (5 tests) 188ms
+stdout | src/hands/duck.test.ts > the walker's arm while he ducks > comes into his view from below or from the side, its end outside his view and its elbow below his eyes, at every eye height from standing down to the lowered head, each hand, free and holding
+the walker's arm while he ducks: 468 hand-poses looked at, at 13 eye heights from 1.65 m down to 0.6 m over his feet; with the wrist in view 286; faults 0; the blade machete, the light lantern
+
+ ✓  others  src/hands/duck.test.ts (1 test) 244ms
+ ✓  others  src/walk/actsteps.test.ts (16 tests) 161ms
+ ✓  others  tests/world/look.test.ts (8 tests) 140ms
+ ✓  others  tests/world/runs.test.ts (4 tests) 133ms
+ ✓  others  tests/core/view-cameras.test.mjs (17 tests) 137ms
+ ✓  others  src/walk/start.test.ts (7 tests) 65ms
+ ✓  others  tests/core/capture-lib.test.mjs (7 tests) 161ms
+ ✓  others  tests/creatures/fish.test.ts (8 tests) 170ms
+ ✓  others  src/core/particles.test.ts (13 tests) 154ms
+ ✓  others  tests/creatures/spider-skin.test.ts (6 tests) 136ms
+ ✓  others  src/testscene/pieces.test.ts (3 tests) 134ms
+ ✓  others  src/walk/ride.test.ts (13 tests) 195ms
+ ✓  others  tests/core/words-length.test.mjs (7 tests) 131ms
+ ✓  others  src/scenes/logrun/reach.test.ts (2 tests) 169ms
+ ✓  others  src/hands/take-within.test.ts (3 tests) 147ms
+ ✓  others  src/scenes/logrun/logs.test.ts (4 tests) 197ms
+ ✓  others  src/capture/handed.test.ts (4 tests) 95ms
+ ✓  others  src/walk/carried.test.ts (12 tests) 106ms
+ ✓  others  tests/world/glow.test.ts (9 tests) 125ms
+ ✓  others  src/walk/border.test.ts (6 tests) 132ms
+ ✓  others  tests/tools/cut.test.mjs (30 tests) 154ms
+ ✓  others  src/scenes/logrun/readings.test.ts (12 tests) 178ms
+ ✓  others  tests/core/pack-model.test.mjs (8 tests) 106ms
+ ✓  others  tests/world/rim-cone.test.ts (5 tests) 101ms
+ ✓  others  tests/world/exposure-blend.test.ts (3 tests) 93ms
+stdout | src/scenes/roots/lit.test.ts > the murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938) > the line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height
+LIT "1 under the surface, 2 right wall far, 3 back wall right, 4 back wall left" at [2.182, 2.063, -16.413], 1.500 m from his eyes at the stop [0.8, 0, -16]: a capital 0.035 m high, 21.3 px at 1280 by 720; the line 1.648 m long of 2.101 m the view is wide there, 1004 px
+
+ ✓  others  src/scenes/roots/lit.test.ts (11 tests) 127ms
+ ✓  others  tests/core/frame-list.test.ts (16 tests) 78ms
+ ✓  others  tests/sound/texts.test.mjs (19 tests) 78ms
+ ✓  others  tests/world/coat-mirror.test.ts (4 tests) 90ms
+ ✓  others  src/walk/contract.test.ts (2 tests) 96ms
+ ✓  others  tests/scenes/escape-waters.test.ts (5 tests) 84ms
+ ✓  others  src/hands/held-up.test.ts (5 tests) 82ms
+ ✓  others  tests/world/room-roof.test.ts (5 tests) 64ms
+ ✓  others  tests/world/wet-floor.test.ts (5 tests) 65ms
+ ✓  others  src/scenes/logrun/dressing.test.ts (3 tests) 78ms
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 72ms
+ ✓  others  tests/tools/page-door.test.mjs (4 tests) 73ms
+ ✓  others  tests/core/papers.test.ts (7 tests) 92ms
+ ✓  others  src/scenes/logrun/ground.test.ts (4 tests) 86ms
+ ✓  others  src/build/sound-packs.test.ts (19 tests) 76ms
+ ✓  others  tests/world/room-tint.test.ts (5 tests) 68ms
+ ✓  others  tests/world/shafts.test.ts (2 tests) 64ms
+ ✓  others  tests/tools/judged.test.mjs (18 tests) 47ms
+ ✓  others  tests/tools/test-builds.test.mjs (6 tests) 45ms
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 56ms
+ ✓  others  tests/tools/world.test.mjs (13 tests) 59ms
+ ✓  others  tests/core/cue-sound.test.ts (8 tests) 24ms
+ ✓  others  src/walk/still.test.ts (7 tests) 47ms
+ ✓  others  tests/world/heart-way.test.ts (4 tests) 15ms
+ ✓  others  tests/scenes/ground-kinds.test.ts (4 tests) 59ms
+ ✓  others  tests/hands/lines.test.mjs (1 test) 40ms
+ ✓  others  src/scenes/logrun/method.test.ts (5 tests) 48ms
+ ✓  others  tests/tools/record-list.test.mjs (8 tests) 35ms
+ ✓  others  tests/core/stand-in-stays-out.test.ts (3 tests) 45ms
+ ✓  others  tests/tools/animatic.test.mjs (16 tests) 45ms
+ ✓  others  tests/world/roofed-waters.test.ts (8 tests) 50ms
+ ✓  others  tests/world/low-mist.test.ts (5 tests) 31ms
+ ✓  others  tests/scenes/hero-heart-water.test.ts (7 tests) 45ms
+ ✓  others  src/walk/takes.test.ts (5 tests) 36ms
+ ✓  others  tests/tools/parts-hash.test.mjs (11 tests) 21ms
+ ✓  others  tests/world/tables.test.ts (2 tests) 134ms
+ ✓  others  src/walk/clock.test.ts (5 tests) 36ms
+ ✓  others  src/build/notices.test.ts (17 tests) 34ms
+ ✓  others  tests/world/laid.test.ts (3 tests) 27ms
+ ✓  others  src/core/sampler.test.ts (11 tests) 21ms
+ ✓  others  tests/scenes/checks.test.ts (9 tests) 25ms
+ ✓  others  tests/world/silt-soft.test.ts (3 tests) 32ms
+ ✓  others  tests/tools/gate.test.mjs (16 tests) 37ms
+ ✓  others  tests/core/record-list.test.ts (3 tests) 27ms
+ ✓  others  tests/core/look-keys.test.ts (6 tests) 38ms
+ ✓  others  src/scenes/boardwalk/far-end.test.ts (2 tests) 39ms
+ ✓  others  tests/sound/allow-list.test.mjs (5 tests) 25ms
+ ✓  others  tests/scenes/checks-parts.test.ts (11 tests) 26ms
+ ✓  others  tests/core/catch-up.test.ts (7 tests) 24ms
+ ✓  others  src/walk/rowcues.test.ts (13 tests) 24ms
+ ✓  others  tests/core/turn-keys.test.ts (7 tests) 33ms
+stdout | tests/hands/all-drawn.test.ts > the hands and the tools in the list the page is handed, over the whole route > holds every built part of the hands once, unflagged, with its file, in the list after each act of the outline, from the first state of the table to the last; a thing used up, in none
+the outline: 78 lists of its own, 53 states; with the states off it 97 lists, 72 states of the table's 72; 9 built parts in each (hands.main, hands.other, hands.machete, hands.sheath, hands.lantern, hands.beltHook, hands.postHook, hands.disc, hands.idol); lacking 0; the places the things had: machete found/hand/rides, lantern found/hand/rides, disc found/hand/down/done, idol found/hand
+
+stdout | tests/hands/all-drawn.test.ts > the hands and the tools in the list the page is handed, over the whole route > holds them at every preset the page can start from: the start, each unit, each set-back point and each state entered by its name; and the page's whole list holds each once, the fitted disc from the gate
+the presets: 25 lists, 19 states of the table; lacking 0
+the presets, the page's whole list of 15 folders' drawings: lacking 0; 15 of the 25 presets stand past a thing used up
+
+ ✓  others  tests/hands/all-drawn.test.ts (3 tests) 28ms
+ ✓  others  tests/core/desktop.test.ts (9 tests) 12ms
+ ✓  others  src/core/page-config.test.ts (7 tests) 19ms
+ ✓  others  tests/tools/parts-planned.test.mjs (11 tests) 24ms
+ ✓  others  src/scenes/logrun/words.test.ts (3 tests) 18ms
+ ✓  others  src/core/draw.test.ts (14 tests) 17ms
+stdout | tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+The register's stand-in rows with a made file under public/ as it lies: 1 (1 with a view of their unit): escape.torrents-through-the-side-walls-of-the-hall.
+
+ ✓  others  tests/core/page-lines.test.ts (9 tests) 19ms
+ ✓  others  tests/tools/hostcheck.test.mjs (18 tests) 32ms
+ ✓  others  tests/creatures/spider-table.test.ts (2 tests) 7ms
+ ✓  others  tests/core/lines-readable.test.ts (11 tests) 17ms
+ ✓  others  tests/core/hint-session.test.ts (4 tests) 17ms
+ ✓  others  tests/core/desktop-return.test.ts (8 tests) 16ms
+ ✓  others  tests/core/packed-model.test.mjs (3 tests) 14ms
+ ✓  others  tests/sound/cause.test.mjs (11 tests) 28ms
+ ✓  others  tests/core/hint-tell-form.test.ts (6 tests) 16ms
+ ✓  others  tests/tools/determinism-core.test.mjs (9 tests) 14ms
+ ✓  others  tests/core/font-pairs.test.mjs (5 tests) 9ms
+ ✓  others  tests/sound/ledger.test.mjs (3 tests) 9ms
+ ✓  others  tests/tools/site-head.test.mjs (10 tests) 12ms
+ ✓  others  tests/tools/redraw-core.test.mjs (7 tests) 9ms
+ ✓  others  src/core/moved.test.ts (11 tests) 11ms
+ ✓  others  tests/tools/clock-score.test.mjs (12 tests) 12ms
+ ✓  others  tests/hands/once-more.test.mjs (6 tests) 8ms
+ ✓  others  tests/core/headset.test.ts (8 tests) 9ms
+ ✓  others  tests/core/pause.test.ts (8 tests) 12ms
+context canceled
+ ✓  others  src/walk/unread.test.ts (6 tests) 17ms
+ ✓  others  tests/tools/still-says.test.mjs (12 tests) 11ms
+ ✓  others  tests/core/loading-first-frame.test.ts (7 tests) 7ms
+ ✓  others  src/capture/host.test.ts (5 tests) 7ms
+ ✓  others  tests/tools/caps.test.mjs (5 tests) 11ms
+ ✓  others  tests/world/flooded-walls.test.ts (3 tests) 331ms
+     ✓ is worn by the room's unit in place of the shared wall stone, and by no other unit  328ms
+ ✓  others  tests/tools/runner.test.mjs (3 tests) 18ms
+ ✓  others  tests/core/desktop-focus.test.ts (5 tests) 8ms
+ ✓  others  src/walk/fight.test.ts (5 tests) 10ms
+ ✓  others  tests/world/over-air.test.ts (2 tests) 5ms
+ ✓  others  src/capture/window.test.ts (8 tests) 7ms
+ ✓  others  src/core/view-angle.test.ts (3 tests) 5ms
+ ✓  others  src/core/clock.test.ts (5 tests) 18ms
+ ✓  others  tests/core/eye-drawn.test.ts (6 tests) 5ms
+ ✓  others  tests/core/headset-quiet.test.ts (4 tests) 6ms
+ ✓  others  src/capture/frame-times.test.ts (6 tests) 6ms
+ ✓  others  tests/core/carried-light.test.ts (5 tests) 11ms
+ ✓  others  tests/core/loading.test.ts (4 tests) 5ms
+ ✓  others  src/capture/presets.test.ts (4 tests) 5ms
+ ✓  others  tests/tools/still-sheets.test.mjs (4 tests) 5ms
+ ✓  others  src/hands/found.test.ts (2 tests) 5ms
+ ✓  others  src/core/view-camera.test.ts (3 tests) 5ms
+ ✓  others  src/core/draw-order.test.ts (2 tests) 4ms
+
+ Test Files  321 passed (321)
+      Tests  3198 passed | 1 expected fail | 2 skipped (3201)
+   Start at  08:40:18
+   Duration  348.53s (transform 12.57s, setup 0ms, import 179.03s, tests 800.60s, environment 32ms)
+
+RC 0
+

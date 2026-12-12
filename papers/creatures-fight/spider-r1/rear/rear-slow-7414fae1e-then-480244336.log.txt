@@ -1,0 +1,171 @@
+WHO creatures_builder
+WHEN 1:24:26 AM Dec 12 MT
+HEAD 7414fae1e1239b609ecb1f4d1f83964d012a8b27 (agent/creatures-spider-rear)
+TREE 0 changed paths
+COMMAND npx vitest run tests/creatures/spider.test.ts tests/creatures/spider-late.test.ts tests/creatures/spider-mercy-person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  tests/creatures/spider.test.ts (31 tests | 2 failed) 27810ms
+     ✓ goes through every action in the runs of these tests, and ends fallen where the walker fights it down 5ms
+     ✓ no foot slides, at every tick of every action  882ms
+     ✓ no leg fails to reach its foot, and none goes into the floor, at every tick of every action  1280ms
+     ✓ no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself  467ms
+     ✓ no leg goes into the spider's own body, at every tick of every action  980ms
+     ✓ the same tick draws the same frame, and the same run played again gives the same frames  3842ms
+     ✓ hands in things that keep the drawing contract, under the ids of its parts.json  964ms
+     ✓ rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared  6414ms
+     ✓ is alive in every hold: reared, standing off and cowering, the body shakes and the fangs work, and neither stands still  841ms
+     × plants its feet again in every hold: reared, standing off and cowering, a foot on the floor lifts and is set down at its place, one at a time 25ms
+     ✓ buckles on a hit: every knee gives against a rigid shove, each leg in its own time, and all have caught themselves as the hurt ends 61ms
+     ✓ stumbles on a hit: one foot steps back as the body is thrown and stands at its place again as the hurt ends 9ms
+     ✓ breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it  1085ms
+     ✓ follows through: in a rear that runs its length each raised leg swings past its place after the body has risen, and comes back to rest  662ms
+     × the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor 50ms
+     ✓ comes up the hall to its place, the layout's distance from the walker's place there, and stays 103ms
+     ✓ never comes onto the walker: not in the drop, not on its way, not in a strike  667ms
+     ✓ stops short of its place, the fight's distance from a walker who stands short of his own, and rears at him from there  868ms
+     ✓ has one action for each line of `does`, found by the line's first words 3ms
+     ✓ stays up in the webs for as long as the table has not come to the cut webs: it has no clock of its own 174ms
+     ✓ drops only when the webs are cut into and the walker stands the fight's distance or more from where it lands; until then it waits in the webs, a stand-off's length at the most (addendum 008, rule 10; the deputy's notes n3787 and n3808) 79ms
+     ✓ drops a beat after the walker stands at the cut webs, and again that long after a set-back (spiderDropTicks) 2ms
+     ✓ rears only at its place and in the states of the fight; strikes on the table's step back, or when its rear has run out 21ms
+     ✓ stands off for the length the table gives the beat, then rears again by itself 1ms
+     ✓ sets off the cues of the stand-off itself, once, at the tick each stand-off begins, however it began: the walker's step back brings none, with the rear, midway in a strike or after its end  4170ms
+     ✓ sets off the cues of its beats: each of them in the runs, and none twice in one tick 8ms
+     ✓ reports `hit spider` once for each hit, in the state of the opening, until the spider has fallen 2ms
+     ✓ counts a swing and not a hand that rests near: a blade held out still, within reach, hits nothing  623ms
+     ✓ reports `light spider` once, as the lantern is held up to it while it is reared, and the spider flinches at that tick 1ms
+     ✓ reports no act that is another folder's, none twice in a tick, and is refused none 9ms
+     ✓ exports the body that can be hit or lit: a ball round the spider's body, with the table's own words for the two acts  768ms
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Usual: walk's person beside the whole take fells the spider and is set back nowhere
+Usual: {"takeCut":21291,"cut":20709,"drop":20949,"takeFell":23542,"fell":23541,"hits":13,"setBacks":[],"ticks":23572}
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on
+Slower: pace 0.5: 58234 ticks of his; set-backs in the fight [[49476,"The spider","roots.opening"],[52139,"The spider","roots.rears"]]; of all 4; states [{"state":"roots.cutWebs","tick":45255,"times":3},{"state":"roots.rears","tick":47464,"times":7},{"state":"roots.opening","tick":47533,"times":6},{"state":"roots.fallen","tick":55152,"times":1},{"state":"roots.far","tick":57992,"times":1}]; ended in roots.far; stopped by null
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his
+Usual: {"fell":23541,"hits":13,"setBacks":[],"counted":0,"ticks":23571}
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+Late: stands 1182 ticks longer from index 20064: {"takeCut":22473,"cut":21891,"drop":22131,"takeFell":24724,"fell":24723,"hits":13,"setBacks":[],"ticks":24754}
+
+ ✓  others  tests/creatures/spider-late.test.ts (2 tests) 93103ms
+     ✓ Usual: walk's person beside the whole take fells the spider and is set back nowhere  32652ms
+     ✓ Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not  60448ms
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count
+Sums: as built 41158 ticks, inputs cdef6397a44f024b71dba681ef1c0bd36d642f7e8691e1db7f0717c0e1f77fb6, last state eae4d820fde3abdb5dd99f4a884e675e6aabc4f390f45d7e24637d4193bb34f1, events d605052628a2635bdf0d35cf712706ded377b0da0b1eb552431e9442069b561f; with the count that never comes 41158 ticks, inputs cdef6397a44f024b71dba681ef1c0bd36d642f7e8691e1db7f0717c0e1f77fb6, last state eae4d820fde3abdb5dd99f4a884e675e6aabc4f390f45d7e24637d4193bb34f1, events d605052628a2635bdf0d35cf712706ded377b0da0b1eb552431e9442069b561f
+
+ ✓  others  tests/creatures/spider-mercy-person.test.ts (3 tests) 134867ms
+     ✓ Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on  58126ms
+     ✓ Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his  32083ms
+     ✓ Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count  44652ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider.test.ts > the spider: its place in the fight (world/layout.json) > plants its feet again in every hold: reared, standing off and cowering, a foot on the floor lifts and is set down at its place, one at a time
+AssertionError: lantern: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tick 585 (rear): the foot of leg 6 is set down 0.600 m from its place under the body",
++ ]
+
+ ❯ tests/creatures/spider.test.ts:241:120
+    239|     const n = spiderNumbers(runs.caught.world);
+    240|     const of = (r: Played, action: SpiderAction) => spiderTicks(r.tick…
+    241|     for (const [name, r] of Object.entries(runs)) expect(plantAgainFau…
+       |                                                                                                                        ^
+    242|     // In each of the three holds, where it runs its length: a rear th…
+    243|     const held: [string, SpiderAction][] = [['caught', 'rear'], ['noHi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   others  tests/creatures/spider.test.ts > the spider: its place in the fight (world/layout.json) > the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tick 489 (rear): the abdomen has not come back to rest by the end of the rear",
++   "tick 1075 (rear): the abdomen has not come back to rest by the end of the rear",
++ ]
+
+ ❯ tests/creatures/spider.test.ts:364:27
+    362|     const caught = abdomenFaults(runs.caught.world, spiderTicks(runs.c…
+    363|     expect(caught.rears).toBeGreaterThan(0);
+    364|     expect(caught.faults).toEqual([]);
+       |                           ^
+    365|     const fight = abdomenFaults(runs.fight.world, spiderTicks(runs.fig…
+    366|     expect(fight.hurts).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 34 passed (36)
+   Start at  08:24:28
+   Duration  180.97s (transform 2.19s, setup 0ms, import 91.80s, tests 255.78s, environment 0ms)
+
+RC 1
+
+WHO creatures_builder
+WHEN 1:36:16 AM Dec 12 MT
+HEAD 480244336a76ca7864e02939802761e5c9a48a03 (agent/creatures-spider-rear)
+TREE 0 changed paths
+COMMAND npx vitest run tests/creatures/spider.test.ts tests/creatures/spider-late.test.ts tests/creatures/spider-mercy-person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/creatures/spider.test.ts (31 tests) 28916ms
+     ✓ no foot slides, at every tick of every action  944ms
+     ✓ no leg fails to reach its foot, and none goes into the floor, at every tick of every action  1201ms
+     ✓ no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself  430ms
+     ✓ no leg goes into the spider's own body, at every tick of every action  875ms
+     ✓ the same tick draws the same frame, and the same run played again gives the same frames  3890ms
+     ✓ hands in things that keep the drawing contract, under the ids of its parts.json  950ms
+     ✓ rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared  6178ms
+     ✓ is alive in every hold: reared, standing off and cowering, the body shakes and the fangs work, and neither stands still  871ms
+     ✓ breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it  891ms
+     ✓ follows through: in a rear that runs its length each raised leg swings past its place after the body has risen, and comes back to rest  610ms
+     ✓ the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor  2234ms
+     ✓ never comes onto the walker: not in the drop, not on its way, not in a strike  479ms
+     ✓ stops short of its place, the fight's distance from a walker who stands short of his own, and rears at him from there  822ms
+     ✓ sets off the cues of the stand-off itself, once, at the tick each stand-off begins, however it began: the walker's step back brings none, with the rear, midway in a strike or after its end  3948ms
+     ✓ counts a swing and not a hand that rests near: a blade held out still, within reach, hits nothing  590ms
+     ✓ exports the body that can be hit or lit: a ball round the spider's body, with the table's own words for the two acts  665ms
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Usual: walk's person beside the whole take fells the spider and is set back nowhere
+Usual: {"takeCut":21291,"cut":20709,"drop":20949,"takeFell":23546,"fell":23545,"hits":13,"setBacks":[],"ticks":23576}
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on
+Slower: pace 0.5: 58254 ticks of his; set-backs in the fight [[49484,"The spider","roots.opening"],[52152,"The spider","roots.rears"]]; of all 4; states [{"state":"roots.cutWebs","tick":45255,"times":3},{"state":"roots.rears","tick":47464,"times":7},{"state":"roots.opening","tick":47533,"times":6},{"state":"roots.fallen","tick":55160,"times":1},{"state":"roots.far","tick":58013,"times":1}]; ended in roots.far; stopped by null
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his
+Usual: {"fell":23545,"hits":13,"setBacks":[],"counted":0,"ticks":23575}
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+Late: stands 1182 ticks longer from index 20064: {"takeCut":22473,"cut":21891,"drop":22131,"takeFell":24728,"fell":24727,"hits":13,"setBacks":[],"ticks":24758}
+
+ ✓  others  tests/creatures/spider-late.test.ts (2 tests) 92200ms
+     ✓ Usual: walk's person beside the whole take fells the spider and is set back nowhere  31715ms
+     ✓ Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not  60482ms
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count
+Sums: as built 41158 ticks, inputs 5bd5d884bd28edb48959acee33e2013b1581704a41696474469bac95d6d32f8d, last state ba1c03240edfcc422b4776bee9beab8831629f798a5c7b3c41df02d4ddc6bb35, events cf70bcb08d975a44fb6121facfb9430032a1162b71a21062cb8057c2275f99d6; with the count that never comes 41158 ticks, inputs 5bd5d884bd28edb48959acee33e2013b1581704a41696474469bac95d6d32f8d, last state ba1c03240edfcc422b4776bee9beab8831629f798a5c7b3c41df02d4ddc6bb35, events cf70bcb08d975a44fb6121facfb9430032a1162b71a21062cb8057c2275f99d6
+
+ ✓  others  tests/creatures/spider-mercy-person.test.ts (3 tests) 127862ms
+     ✓ Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on  55357ms
+     ✓ Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his  31539ms
+     ✓ Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count  40963ms
+
+ Test Files  3 passed (3)
+      Tests  36 passed (36)
+   Start at  08:36:18
+   Duration  171.47s (transform 2.17s, setup 0ms, import 87.53s, tests 248.98s, environment 0ms)
+
+RC 0
+

@@ -1,6 +1,6 @@
 # The spider's rear pose beside S08 (note n4383, Dec 12, 2026)
 
-Written 1:56 AM MT, Dec 12, 2026, by the creatures' builder. Nothing here is a score.
+Written 1:53 AM MT, Dec 12, 2026, by the creatures' builder. Nothing here is a score.
 
 ## Heads
 
@@ -55,7 +55,7 @@ The numbers 125, 0.4, 60, 1.6, 0.5, 4 and 6000 are the case's own (`OWN`).
 
 ## What was run
 
-On `b9a678ce6` (raw logs `rear/rear-quick-b9a678ce6.log`, `rear/rear-slow-b9a678ce6.log`):
+On `b9a678ce6` (raw logs `rear/rear-quick-b9a678ce6.log.txt`, `rear/rear-slow-b9a678ce6.log.txt`):
 
 - `npx tsc --noEmit -p .` rc 0. `node tools/parts.mjs --check` rc 0.
 - The quick list whole: 321 files of 321, 3198 passed, 1 expected fail, 2 skipped, rc 0, 350 s.
@@ -68,7 +68,7 @@ The performer's whole take: no input and no tick of an action changes (MEASURED:
 
 Branch `agent/creatures-spider-rear-spread`, `7414fae1e`. On it the hind feet step out as the body rises (new `creatures.spider.build.rearStandRadiusM` [2.0, 1.85]) and step home in the stand-off, and the abdomen hangs turned (`rearAbdomenDegrees` 25). MEASURED there: the feet on the floor 0.494 of the frame apart, hind knees 82 and 74 degrees.
 
-It reads against two standing checks, and `tests/creatures/spider.test.ts` is red twice on it (raw log `rear/rear-slow-7414fae1e-then-480244336.log`, its first run):
+It reads against two standing checks, and `tests/creatures/spider.test.ts` is red twice on it (raw log `rear/rear-slow-7414fae1e-then-480244336.log.txt`, its first run):
 
 1. `tests/creatures/checks.ts` line 523, `const off = dist(f.to, homeOf(world, n, t.spider.body, leg));` with `PLACE_M = 1e-9` (line 457): a foot that plants again in a hold is set down at its place under a standing body. A hind foot that stands 0.6 m out while reared is not. Case: `spider.test.ts` line 238, "plants its feet again in every hold".
 2. `tests/creatures/checks.ts` line 678: the abdomen has come back to rest by the end of the rear, rest being no turn. An abdomen held turned is not. Case: `spider.test.ts` line 359, "the abdomen follows through". This one can be dropped from the branch without loss of the spread.
