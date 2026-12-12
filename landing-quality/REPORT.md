@@ -69,3 +69,44 @@ MEASURED:
 - Means of the upper third of the frame, preview, of 255: right third, main (215,204,183), the build (205,186,156), S01 (210,175,132); middle, (127,110,88), (121,97,70), S01 (155,130,101); left, (118,101,80), (113,88,63), S01 (129,121,112). The middle and the left are darker than S01 and stay so. These are means, not a score.
 - The frame's cost, preview, 1280x720, by the still's own line: main 111.20 s to draw; the build 109.99 s to draw and 1.26 s to load. No triangle and no byte of a model changed.
 - Free disk at the hand-in: over 9,000 MB.
+
+## A try that was not handed in: the water by place (round 3)
+
+`agent/landing-quality-water` at `4c5e23a1` (a row for area 1 in `water.byArea` of `config/look.json`, read in `src/world/look.ts`, drawn in `src/world/outside.ts`, with `tests/world/water-by-place.test.ts`). The lead's ruling of 3:28 PM MT (the deputy's note n4654): an even glinting ripple laid over the whole area like a filter does not pass; ripples must have a cause the rule names and die away with distance. The try as built is that even ripple, so it was not handed in. It stays on its own branch and lands from there by nothing. Its two pictures in this folder, for the record only: `try-water-4c5e23a1-landing.test-preview-1280x720-pair.png` (left the try, right main `8f77a8ff6`) and `try-water-4c5e23a1-landing.test-preview-1280x720-beside-S01.png` (the try beside S01). The sky row of round 2 (`ada8a63d`) was split by its readers and does not land as is: `432591c9` on `agent/landing-quality` puts row 1 of `fog.byArea` back to main's four numbers.
+
+## Round 4, handed in Dec 12, 2026, 4:18 PM MT
+
+The fault taken: the boat. The readers' words (the lead's rulings of 3:28 PM and 3:32 PM MT, the deputy's notes n4654 and n4659): round 1's bow reads as "a flat grey slab with a rope coil, a floating flat board: no sides, no bow shape, no wet planks, far smaller than the picture's skiff"; "the rope a thin yellow hose".
+
+A known difference this round does not close, by the lead's ruling (the deputy's note n4669): the boat's size in the frame. The view's camera and `src/scenes/landing/boat.test.ts` stay as they are; the boat's part of the frame is its lowest rows (from row 587 down), where S01's boat fills the lower third. MEASURED by code from `world/layout.json`: S01's thwart stands at about row 504 of 720; to stand there the build's would have to lie 0.51 to 0.56 m over the boat's rim, where the test allows 0.15 m.
+
+Head. `agent/landing-quality` at `3cba142f`, four commits over `432591c9`: `68dbc4cf` (the landing's two rows of the look, their colours), `c645ad80` (the file and its row of the table), `0fea70c0` (`npm run parts`, a commit of its own), `3cba142f` (one line added at the end of `ASSETS.md`, the deputy's yes n4676; the file had 1,182 lines, not 869 as my ask said: 869 is the number of take 1's line). Bake: `agent/landing-quality-bake` at `7fc012ea` (the script at `7484b3e0`).
+
+Pictures in this folder, unmarked, each panel the judged view's own command at preview, 1280x720, tick 600, seed 1936 (`npm run still -- --scene world --view landing.test --tier preview --width 1280 --height 720`), JPG of quality 92:
+
+- `r4-landing.test-preview-1280x720-pair.jpg`: the before and after pair. The left side is p1, the right side is p2. One is main `8f77a8ff6`, the other the build at this round's head.
+- `r4-landing.test-preview-1280x720-beside-S01.jpg`: the build (left) beside the approved picture S01, scaled to 1280x720 (right).
+- `r4-landing.test-preview-1280x720-three.jpg`: three panels: round 1 (`95d9b0e0`), round 4 and S01, in an order the deputy alone has.
+
+What changed, in ten lines:
+
+1. `public/models/boardwalk/landing-flat-boat.dressing.glb` made again (take 2 of the landing's own bake): 2,696 to 6,716 triangles, 178,360 to 411,268 bytes; its row of `landing.models.json` takes the two numbers.
+2. In it, new: a top strake on each side, on its edge on the hull's rim, leaning out by about 40 degrees, the whole boat long (the boat's sides, wider at the top: 1.44 m across where the hull is 1.2 m).
+3. New: a board on its edge across the bow and one across the stern, between the strakes (the square bow).
+4. New: a thwart across the bow, 0.16 m broad, its top 0.093 m over the rim; and a short deck of five planks fore and aft under and behind it, 0.04 m over the rim, on a bearer, wetter than the thwart; between thwart and deck the thwart's rear face stands in shade, as the dark under S01's thwart does.
+5. The rope: 0.03 m to 0.042 m thick, its lay deeper; it lies from the thwart's top over the thwart's rear edge down into a loose coil of 2.75 turns on the deck; both ends frayed into six strands.
+6. `config/look.json`, the landing's own two rows only: `boat-wood` colour [0.3, 0.28, 0.25] to [0.34, 0.37, 0.47]; `hemp-rope` colour [0.42, 0.33, 0.2] to [0.3, 0.27, 0.24]; each with its LOG line and what was measured.
+7. The hull stays the escape's one made file; no test, no code, no view, no camera changed. `landing-step-off.glb` is written by the changed script with take 1's bytes.
+8. Seen beside S01: the bow now reads as the front of a grey boat with sides, a thwart, planks with seams and a rope hanging from the thwart. Not closed: it is small and low in the frame; the thwart does not shine with the sky as S01's does; the boards carry no puddles a reader would name.
+9. Said as it is, for the walk: the walker's floor in the boat is y -1.1, and the bow step's box (footing -0.9) begins at z 65.21 (MEASURED by code from the layout's path and `units.landing.build.stairs.step-off`). The deck begins at z 65.5: for some 0.3 m the walker's legs pass through planks whose top lies 0.24 m over that floor; from the step's box on, the deck, the thwart and the rope lie 0.04 to 0.14 m over the step's footing, if that footing holds from the box's start (not checked). On main the legs pass through the hull's bow wall (0.2 m over the boat's floor), in round 1 through the boards (0.255 m). Whether any view draws the walker's legs there: UNKNOWN, not looked for.
+10. Whose things were left alone, by the deputy's note n4664: the posts, the trunks and their moss, the lantern, the blade.
+
+MEASURED:
+
+- Tests, one at a time, all green: `npx tsc --noEmit -p .` (exit 0); `src/scenes/landing/boat.test.ts` 5; `src/scenes/landing/models.test.ts` 7; `src/scenes/landing/boat-way.test.ts` 4; `src/scenes/landing/landing.test.ts` 12; `tests/world/look.test.ts` 8; `tests/world/tables.test.ts` 2. No test changed.
+- The file's reach: its points lie from [2.378, -0.970, 64.819] to [3.821, -0.766, 69.476]; the boat's box is x 2.5 to 3.7, y -1.35 to -0.9, z 64.95 to 69.45; the most out of it: 0.134 m over the rim, 0.131 m past the bow end, 0.122 m aside (the test allows 0.15 m; the script stops at 0.145 m). Baked three times, the same bytes each time.
+- Other places, rough tier, 1280x720, main `8f77a8ff6` against this head, pixels differing: `boardwalk.test` 0, `boardwalk.look` 0, `crossing.test` 0, `causeway.test` 0, `gate.test` 0, `escape.test` 0, `hands.test` 0, `logrun.test` 0, `roots.test` 0, `flooded.test` 0, `flooded.under` 0, `sideroom.test` 0, `heart.test` 0, `spider.test` 0 (fourteen views, each 0 of 921,600).
+- The judged view against main: at rough 53,917 of 921,600 pixels differ, all inside x 493 to 1064, y 587 to 719; at preview 54,120 of 921,600 pixels differ, all inside x 492 to 1064, y 587 to 719 (the bow step of round 1 and the boat). Against round 1 (`95d9b0e0`), preview: 46,162 pixels, all inside x 492 to 1064, y 621 to 719. No pixel above row 587 differs from main.
+- The frame's cost, preview, 1280x720, by the still's own line, drawn alone: main 111.20 s to draw; this head 111.08 s to draw, 1.28 s to load.
+- Hosted: the sum of the bytes under `public/` by git's trees: main `8f77a8ff6` 533,085,252; this head 533,402,585; added 317,333 (round 1 added 84,425 of them; this round 232,908).
+- Free disk at the hand-in: 9,416 MB.
