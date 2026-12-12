@@ -48,6 +48,56 @@ fetches held and let go by the probe. Scripts and raw lines: red-green/band/.
    frame the world came. So what lies behind the line changes with the time the load takes as well as with the
    files that are in and with the pointer.
 
+## The table of probes (the lead's word of 8:22 PM MT, the deputy's n4268 point 1a; written 8:26 PM MT, Dec 11)
+
+Every probe: the working build's site at its plain address, a window of 1,280 by 835 at one device pixel a CSS
+pixel (probe 7 begins 1,280 by 720), the display's frames handed out by the probe, the canvas read in the page
+after each (drawn into a flat canvas, each row's pixels counted: pale is every channel 200 or more). S is the
+browser's own software drawing, "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader
+driver)", the kit's flags; its name was read by gl-which.mjs with the same flags, not inside runs 1 to 7. M is
+"ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL 4.5)", its name read inside each run. All rows MEASURED
+but for that one name, which is STATED for runs 1 to 7.
+
+| Probe | What was drawn | By | What it showed | What it rules out |
+|---|---|---|---|---|
+| 1 | every file held, then the JSON files, then all the rest at once | S | pale rows 0 to 468 while held; none from the 14th frame | a band in the plain load with no input |
+| 2 | files let go one by one in the order asked, 82 of them, two frames after each | S | pale runs between rows 347 and 453 until boardwalk/canopy.glb is in, then none; none reaching row 560 | a band at any one-file step of the load, view straight |
+| 3 | every file held; the mouse up 40 px twice; the wheel, 17 turns | S | the mouse moves the pale's lower edge (468 to 547 to 638); the wheel changes nothing | the wheel as a cause; shows the pointer as one way pale reaches low rows |
+| 4 | the whole world in; the mouse up in 16 steps of 20 px | S | no pale row at any step | the finished world, tilted up |
+| 5 | the landing's 22 files in; the mouse up in 16 steps of 20 px | S | one pale field from the top, lower edge to row 746 at 320 px; never dark above | a band, dark above, from the landing alone tilted up |
+| 6 | the landing's and the hands' files in; the mouse down in 18 steps of 20 px | S | no pale run low in the window | a tilt down |
+| 7 | the landing's files in at 1,280 by 720, then the window made 835 high | S | the canvas made anew at once, black; the next frame fills it | a stale strip left by a change of the window's size |
+| 8 | all at once | M | pale in the first three readings, then none | the plain load on a second way of drawing |
+| 9 | all in but the canopy; the mouse up in 16 steps of 20 px | M | a top field and one run of 31 to 68 rows under a thin dark line, at rows 617 to 672 at 280 px; pale above it | a band, dark above, from that state tilted up |
+| 10 | the same state left 120 frames, then the mouse up in 14 steps | M | the same; the run at rows 556 to 601 at 280 px | the same after the walker's travel has begun |
+| 11 | the same state, the page's own state read each step | M | the walker travels by itself under the line | nothing; it found point 6 |
+| 12 | the same state left 453 frames, no input | M | rows 694 to 746 at a mean of 47 to 73 of 255 throughout; the walker stands from tick 604 | a band that comes with the walker's travel, view straight |
+| 13 | files one by one, 90 of them | M | 183 readings, the lowest pale row 497 | as probe 2, on a second way of drawing |
+| 14 | the whole world in; the mouse up 320 px, down 720 px; the wheel | M | no pale row | as probes 4 and 6, on a second way of drawing |
+
+Not ruled out by any of them: a state between those drawn (other files in, another tick of the walker's travel,
+a pointer path with a turn in it), and a graphics card's drawing.
+
+## What would count as proof
+
+Of the cause: one reading in which the band is there, with the state that made it. That is, on the blocked head
+f4be589b9 (before the cover), in a window of 1,280 by 835, a frame taken while the loading line stands whose
+rows 694 to 746 (give or take ten) are pale over more than half the width while the 40 rows above and the 40
+below are not, read both ways: the canvas' rows counted in the page, and the window's own capture counted the
+same way, since a band that is in the capture and not in the canvas is the page's and not the drawing's. With
+it, written down: the machine, the renderer by its own name (WEBGL_debug_renderer_info), the device pixels a
+CSS pixel, the files that were in, the world's tick, and the pointer's path; and the same state giving the same
+rows a second time. What we lack is the checker's side of that: its window's size and ratio, its renderer, how
+many seconds after the address it took its picture, and whether its pointer moved. Any of these from the
+platform narrows the states to draw; without them the search is over states no one has named.
+
+Of a mend: the proving state above, on the same machine, renderer, size and ratio, read the same two ways,
+before and after: before, the band's rows pale; after, no row of the window's capture more than half pale
+outside the loading line's own box in any frame while the line stands, over a load slowed file by file, and
+the scene there in the first frame after the line goes. Without a proving state no mend of the cause can be
+measured. What is measured today is the guard: batch 136's cover, by which nothing of the scene shows under
+the line whatever the state (its case in tests/core/page.test.mjs).
+
 ## Ruled out
 
 - The start panel: its mend (98357acf5) is in f4be589b9, which was blocked all the same.
