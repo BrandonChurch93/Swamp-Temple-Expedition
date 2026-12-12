@@ -1,0 +1,17 @@
+WHO scenes_near_builder
+HEAD agent/scenes-near-wisps 71d40e9ccf1daebe74eea698f433e5c6baa55e41 + the five files of take 179 and the new case, not yet committed (the still of the same tree runs beside)
+DATE Sat Dec 12 05:19:49 MST 2026
+COMMAND npx vitest run src/scenes/crossing/models.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  others  src/scenes/crossing/models.test.ts (9 tests) 889ms
+     ✓ hands to the page the table the config names: every way of steps of the unit and the built things of its area as files, and no stand-in of them  329ms
+     ✓ stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid's width is found  325ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  12:19:53
+   Duration  7.87s (transform 2.84s, setup 0ms, import 6.69s, tests 889ms, environment 0ms)
+
+RC 0

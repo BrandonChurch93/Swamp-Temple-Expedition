@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD d2e67473af8643b7b1579332f5ad18e448a2d62d (branch agent/scenes-near-wisps)
+TREE 0 changed files
+DATE Sat Dec 12 05:38:17 MST 2026
+FREE DISK BEFORE 1181 MB
+COMMAND npx tsc --noEmit -p .
+RC 0
+SECONDS 3
+FREE DISK AFTER 1181 MB
+ENDED Sat Dec 12 05:38:20 MST 2026

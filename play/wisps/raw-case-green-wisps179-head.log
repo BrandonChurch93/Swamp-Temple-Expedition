@@ -1,0 +1,15 @@
+WHO scenes_near_builder
+HEAD d2e67473af8643b7b1579332f5ad18e448a2d62d (branch agent/scenes-near-wisps), tree clean but for out/work
+COMMAND npx vitest run src/scenes/crossing/models.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/models.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 735[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid's width is found [33m 301[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 12:50:13
+[2m   Duration [22m 2.55s[2m (transform 775ms, setup 0ms, import 1.65s, tests 735ms, environment 0ms)[22m
+
+RC 0

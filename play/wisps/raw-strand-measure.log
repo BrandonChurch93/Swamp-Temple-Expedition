@@ -1,0 +1,45 @@
+WHO scenes_near_builder
+HEAD the still of take 179 (drawn on agent/scenes-near-wisp-trial 5cc91c49f + take 179's files) and the picture S03 as config/showcase.json names it; read only
+DATE Sat Dec 12 05:24:41 MST 2026
+COMMAND python3 out/work/near/scratch/strand_measure.py <S03> 1820 10 2180 290
+Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png box (1820, 10, 2180, 290) size 360 x 280
+  ground luma (90th) 243.5 strand share of the box 0.248 strand middle colour [186.0, 155.0, 104.0] ground middle colour [245.0, 230.0, 205.0]
+  strand luma over ground: quarter 0.52 middle 0.65 three quarters 0.72
+  level runs of strand, px: quarter 1.0 middle 2.0 three quarters 6.0 ninth of ten 16.0 runs 4037
+  strand colour spread (max-min over max), middle 0.44
+RC 0
+COMMAND python3 out/work/near/scratch/strand_measure.py <S03> 2200 0 2600 260
+Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png box (2200, 0, 2600, 260) size 400 x 260
+  ground luma (90th) 249.8 strand share of the box 0.655 strand middle colour [105.0, 86.0, 59.0] ground middle colour [253.0, 245.0, 226.0]
+  strand luma over ground: quarter 0.28 middle 0.35 three quarters 0.55
+  level runs of strand, px: quarter 1.0 middle 3.0 three quarters 15.0 ninth of ten 51.0 runs 2781
+  strand colour spread (max-min over max), middle 0.43
+RC 0
+COMMAND python3 out/work/near/scratch/strand_measure.py <S03> 60 60 700 480
+Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png box (60, 60, 700, 480) size 640 x 420
+  ground luma (90th) 178.3 strand share of the box 0.606 strand middle colour [95.0, 80.0, 55.0] ground middle colour [182.0, 165.0, 143.0]
+  strand luma over ground: quarter 0.27 middle 0.46 three quarters 0.56
+  level runs of strand, px: quarter 2.0 middle 4.0 three quarters 13.0 ninth of ten 53.0 runs 9641
+  strand colour spread (max-min over max), middle 0.38
+RC 0
+COMMAND python3 out/work/near/scratch/strand_measure.py <take 179's still> 2200 60 2700 430
+wisp-179-after-crossing.test.png box (2200, 60, 2700, 430) size 500 x 370
+  ground luma (90th) 236.5 strand share of the box 0.377 strand middle colour [117.0, 98.0, 71.0] ground middle colour [238.0, 230.0, 216.0]
+  strand luma over ground: quarter 0.27 middle 0.42 three quarters 0.56
+  level runs of strand, px: quarter 2.0 middle 4.0 three quarters 11.0 ninth of ten 22.0 runs 8006
+  strand colour spread (max-min over max), middle 0.38
+RC 0
+COMMAND python3 out/work/near/scratch/strand_measure.py <take 179's still> 1900 30 2300 430
+wisp-179-after-crossing.test.png box (1900, 30, 2300, 430) size 400 x 400
+  ground luma (90th) 236.5 strand share of the box 0.615 strand middle colour [114.0, 99.0, 76.0] ground middle colour [238.0, 230.0, 217.0]
+  strand luma over ground: quarter 0.36 middle 0.42 three quarters 0.52
+  level runs of strand, px: quarter 2.0 middle 4.0 three quarters 15.0 ninth of ten 76.70000000000027 runs 3794
+  strand colour spread (max-min over max), middle 0.34
+RC 0
+COMMAND python3 out/work/near/scratch/strand_measure.py <take 179's still> 500 180 960 560
+wisp-179-after-crossing.test.png box (500, 180, 960, 560) size 460 x 380
+  ground luma (90th) 164.9 strand share of the box 0.77 strand middle colour [77.0, 65.0, 47.0] ground middle colour [183.0, 159.0, 125.0]
+  strand luma over ground: quarter 0.37 middle 0.4 three quarters 0.46
+  level runs of strand, px: quarter 2.0 middle 5.0 three quarters 11.0 ninth of ten 44.0 runs 5384
+  strand colour spread (max-min over max), middle 0.41
+RC 0

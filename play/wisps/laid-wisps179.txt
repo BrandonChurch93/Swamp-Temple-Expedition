@@ -1,0 +1,5 @@
+laid crossing-trunk-behind-the-platform-left.glb 36636 2506572 -> 36636 2506572 sha256 c2cd1998a6c4bba35bc75793d0ff58b70e199eb3e95db1107610daf77f908c21 ['bracket-fungus', 'han
+laid crossing-trunk-crossing-left-far.glb 19288 1278760 -> 19288 1278760 sha256 835c6aaf78a5fca8d65ef135d497ef581c4b90627b8c44a65e317366990d39dc ['bracket-fungus', 'hanging-mo
+laid crossing-trunk-crossing-left.glb 22616 1529196 -> 22616 1529196 sha256 9b17aec98d2ac11ca0879366ccfc3e1c260bf5a17f1f428a67e4fd6164b90480 ['bracket-fungus', 'hanging-moss',
+laid crossing-trunk-crossing-right-1.glb 25480 1746208 -> 25480 1746208 sha256 31f69678e5ad915507ae7b78af1ad5a0228c0b7668e0adb85eca52320269e27c ['bracket-fungus', 'hanging-mos
+laid crossing-trunk-crossing-right-2.glb 26160 1740384 -> 26160 1740384 sha256 f52ddf479f4e69164ed33ba01b8d5758dc7e60b4968cb1023859e80a7b672eeb ['bracket-fungus', 'hanging-mos
