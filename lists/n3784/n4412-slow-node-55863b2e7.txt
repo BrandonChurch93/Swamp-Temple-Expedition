@@ -1,0 +1,973 @@
+WHO walk_builder
+HEAD 55863b2e75ac89044b69fdf84ae4f768c597245f
+COMMAND npx vitest run <the .ts files of tests/SLOW-SET.txt but src/scenes/escape/site-config.test.ts, which wants a built dist: 42 files>
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+N3848 GAP places 44; through 44; stood 0; set back 0; most ticks 174 from x 1.05 z -1.35; heading 180
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+N3848 GAP close: places 35 from -0.04 m to 0.30 m beside the line; through 35; not through 0; most ticks 50 from 0.30 m
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+N3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+N4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+N4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+N3848 GAP term 5: ways 22; places looked at 107; in the corridor's width 74, S back out from 74; in the gap's lane 33, S back out from 2 with the side and 2 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.216 z -0.421: with the side stood at x -1.216 z -0.789; without it stood at x -1.216 z -0.789
+
+ ✓  others  tests/creatures/spider.test.ts (31 tests) 26894ms
+     ✓ no foot slides, at every tick of every action  857ms
+     ✓ no leg fails to reach its foot, and none goes into the floor, at every tick of every action  1054ms
+     ✓ no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself  398ms
+     ✓ no leg goes into the spider's own body, at every tick of every action  844ms
+     ✓ the same tick draws the same frame, and the same run played again gives the same frames  3278ms
+     ✓ hands in things that keep the drawing contract, under the ids of its parts.json  828ms
+     ✓ rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared  5748ms
+     ✓ is alive in every hold: reared, standing off and cowering, the body shakes and the fangs work, and neither stands still  737ms
+     ✓ breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it  1015ms
+     ✓ follows through: in a rear that runs its length each raised leg swings past its place after the body has risen, and comes back to rest  521ms
+     ✓ the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor  2068ms
+     ✓ never comes onto the walker: not in the drop, not on its way, not in a strike  593ms
+     ✓ stops short of its place, the fight's distance from a walker who stands short of his own, and rears at him from there  817ms
+     ✓ sets off the cues of the stand-off itself, once, at the tick each stand-off begins, however it began: the walker's step back brings none, with the rear, midway in a strike or after its end  3799ms
+     ✓ counts a swing and not a hand that rests near: a blade held out still, within reach, hits nothing  402ms
+     ✓ exports the body that can be hit or lit: a ball round the spider's body, with the table's own words for the two acts  643ms
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+N3848 GAP without the side: places 44; not through 44
+
+ ✓  others  src/scenes/escape/gap.test.ts (8 tests) 32758ms
+     ✓ takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere  3495ms
+     ✓ takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them  1325ms
+     ✓ term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood  3455ms
+     ✓ term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side  10369ms
+     ✓ fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line  13795ms
+ ✓  others  src/scenes/escape/gap-angles.test.ts (5 tests) 33920ms
+     ✓ takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap  12790ms
+     ✓ takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line  2159ms
+     ✓ takes one who walks straight at the door from the hall through, as before  541ms
+     ✓ fails on a broken copy: the round end asked first everywhere; the side alone everywhere  18422ms
+ ✓  others  src/scenes/causeway/sample/fallen.test.ts (18 tests) 28588ms
+     ✓ has each file as its record has it, in the agreed form, the stone alone or the stone in its roots as the data says, inside the head's own measures, its stone under the count of points; told from a copy of another length, from a lower box, from the other kind of fallen head and from a standing head  1717ms
+     ✓ wears the look's own row for a fallen head and not the standing heads' stone, in every tier's file and in its height sheet's line (the lead's note n2940, point 3); told from the standing heads' name in its place  429ms
+     ✓ lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed or on the silt over it, half out of the water and clear of the walker's path, its crown away from the walker's way, under the unit's part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker's way and a head in another head's box  2486ms
+     ✓ keeps the data's fallenApartM from the box of every other thing, stands within fallenReachM of its box's middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by whole steps of the scan inside the data's most, asked for a gap wider than the one the turn leaves it (take 7, take 19), from a shorter reach, from a turn past the scan's and from a turn between its steps  23129ms
+ ✓  others  src/scenes/logrun/walk.test.ts (5 tests) 47143ms
+     ✓ goes from the sill of the log run to the boat with no fault and no set-back, each act of the table in the outline's order, each act on a thing reported once by its one reporter  9575ms
+     ✓ finds a fault at once on a broken copy: a folder that reports its act twice, one that reports none, and hands that report none  408ms
+     ✓ finds a fault on a broken copy of the water: an escape whose water stands at a room's own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room's floor at once, as it stood before the ruling of 11:18  15314ms
+     ✓ finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good  14526ms
+     ✓ takes an act that changes no state, reported by another system beside the hands' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so  7306ms
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > at 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured
+GAP-SIDEWAYS 54 walks from 27 places: 0 through, 0 set back, 54 stand: A 27, B 22, C 5, none of the three 0
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides
+GAP-SIDEWAYS 13 places where one stands, 455 walks from them: 0 not through
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > finds the take's acts with the blade or the light past the disc, and the turn this file gives a hand is the one the hands read
+the hands along the way: the take (41390 ticks, ends escape.away) uses the disc at tick 13257; past it 9 acts with the blade or the light: logrun.sill:cut:rope@14431, roots.curtains:cut:roots@16411, roots.thin:cut:thin roots@20009, roots.webs:cut:webs@21291, roots.opening:hit:spider@22557, roots.opening:hit:spider@22888, roots.opening:hit:spider@23218, roots.opening:hit:spider@23546, heart.altar:cut:roots@32734; rows of the light that leave the table where it stands, with a scene's shape: roots.murals:light:murals; the take lit the murals: false; the arm 0.579 m, the blade's tip 0.520 m from the hand
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 1 of 9, the take's tick 14431: `cut rope` with the machete (logrun.sill): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+the hands along the way: act 1 `cut rope` (take's tick 14431): stepped 4 ticks into the swing, at tick 14845; started 2 ticks before the take's act, 416 ticks played; the table logrun.sill -> logrun.cut1 (the take: logrun.cut1); the main shoulder 0.610 m from the thing on the plan, 10 ticks of the stick, then 0.502 m from its nearest point; the hand held out 0.242 m, the farthest a hand stood 0.512 m of 0.579 m; the blade's tip 9.30 m/s in the swing, 0.80 m/s at most while carried
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 2 of 9, the take's tick 16411: `cut roots` with the machete (roots.curtains): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+the hands along the way: act 2 `cut roots` (take's tick 16411): stepped 5 ticks into the swing, at tick 16810; started 5 ticks before the take's act, 404 ticks played; the table roots.curtains -> roots.murals (the take: roots.murals); the main shoulder 0.556 m from the thing on the plan, 4 ticks of the stick, then 0.513 m from its nearest point; the hand held out 0.253 m, the farthest a hand stood 0.501 m of 0.579 m; the blade's tip 8.49 m/s in the swing, 0.80 m/s at most while carried
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 3 of 9, the take's tick 20009: `cut thin roots` with the machete (roots.thin): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+the hands along the way: act 3 `cut thin roots` (take's tick 20009): stepped 5 ticks into the swing, at tick 20412; started 2 ticks before the take's act, 405 ticks played; the table roots.thin -> roots.webs (the take: roots.webs); the main shoulder 0.558 m from the thing on the plan, 4 ticks of the stick, then 0.514 m from its nearest point; the hand held out 0.254 m, the farthest a hand stood 0.502 m of 0.579 m; the blade's tip 8.50 m/s in the swing, 0.80 m/s at most while carried
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 4 of 9, the take's tick 21291: `cut webs` with the machete (roots.webs): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+the hands along the way: act 4 `cut webs` (take's tick 21291): stepped 5 ticks into the swing, at tick 21697; started 6 ticks before the take's act, 412 ticks played; the table roots.webs -> roots.cutWebs (the take: roots.cutWebs); the main shoulder 0.557 m from the thing on the plan, 4 ticks of the stick, then 0.513 m from its nearest point; the hand held out 0.253 m, the farthest a hand stood 0.503 m of 0.579 m; the blade's tip 8.49 m/s in the swing, 0.80 m/s at most while carried
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 5 of 9, the take's tick 22557: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood
+the hands along the way: act 5 `hit spider` (take's tick 22557): stepped in swing 1, 10 ticks into the swings, at tick 22555 (-2 from the take's); started 150 ticks before the take's hit; the table roots.rears (the take: roots.rears), hits 0 -> 1 (the take: 1), fight 0 (the take: 0); the main shoulder 2.611 m from the middle of its body before the swings; the hand held out 0.521 m, the farthest a hand stood 0.523 m of 0.579 m
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 6 of 9, the take's tick 22888: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood
+the hands along the way: act 6 `hit spider` (take's tick 22888): stepped in swing 1, 14 ticks into the swings, at tick 22891 (3 from the take's); started 150 ticks before the take's hit; the table roots.rears (the take: roots.rears), hits 1 -> 2 (the take: 2), fight 0 (the take: 0); the main shoulder 2.761 m from the middle of its body before the swings; the hand held out 0.521 m, the farthest a hand stood 0.522 m of 0.579 m
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 7 of 9, the take's tick 23218: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood
+the hands along the way: act 7 `hit spider` (take's tick 23218): stepped in swing 1, 14 ticks into the swings, at tick 23221 (3 from the take's); started 150 ticks before the take's hit; the table roots.rears (the take: roots.rears), hits 2 -> 3 (the take: 3), fight 0 (the take: 0); the main shoulder 2.763 m from the middle of its body before the swings; the hand held out 0.521 m, the farthest a hand stood 0.522 m of 0.579 m
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 8 of 9, the take's tick 23546: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood
+the hands along the way: act 8 `hit spider` (take's tick 23546): stepped in swing 1, 14 ticks into the swings, at tick 23553 (7 from the take's); started 150 ticks before the take's hit; the table roots.fallen (the take: roots.fallen), hits 3 -> 0 (the take: 0), fight 0 (the take: 0); the main shoulder 2.768 m from the middle of its body before the swings; the hand held out 0.521 m, the farthest a hand stood 0.523 m of 0.579 m
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > act 9 of 9, the take's tick 32734: `cut roots` with the machete (heart.altar): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+the hands along the way: act 9 `cut roots` (take's tick 32734): stepped 4 ticks into the swing, at tick 33130; started 2 ticks before the take's act, 398 ticks played; the table heart.altar -> heart.freed (the take: heart.freed); the main shoulder 0.551 m from the thing on the plan, 4 ticks of the stick, then 0.507 m from its nearest point; the hand held out 0.247 m, the farthest a hand stood 0.500 m of 0.579 m; the blade's tip 8.43 m/s in the swing, 0.80 m/s at most while carried
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > `light murals` with the lantern (roots.murals), which the take does not do: hung where it rides, drawn, held up to the thing, and the hall has its mark
+the hands along the way: `light murals`: the hall's mark true at tick 16596, 185 ticks from where the take first stood in roots.murals; the other shoulder 1.306 m from the thing on the plan there, 0.483 m after 76 ticks of the stick; the hand held out 0.483 m and 0.000 m above its shoulder, the lantern up: true; the farthest a hand stood 0.500 m of 0.579 m
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, along the way past the round door > puts the tools away after the last cut: each one in a hand is carried to where it rides and let go there, and the table has them riding as the take has them later
+the hands along the way: after `cut roots` (take's tick 32734): put away machete in 56 ticks; the farthest a hand stood 0.500 m of 0.579 m; the take puts them away at ticks 34347
+
+stdout | tests/hands/route-hands.test.ts > the hands given as controllers give them, at the stone disc in the crossing's shallows > lifts the disc out of the shallows: the tools put away, he wades to it and bends, one hand closed on it takes nothing, both closed on it within the arm take it, and the table has it in his hands as the take has it there
+the hands at the disc: `take disc` (crossing.shallows, the take's first tick there 7434): put away machete, lantern; a shoulder stood 3.005 m from the disc, walked 448 ticks; his eyes from 1.655 m down to 1.265 m over the floor in 39 ticks; the hands 0.000 and 0.000 m from it when it was taken (the reach 0.35 m); the farthest a hand stood 0.530 m of 0.579 m; 676 ticks.
+
+ ✓  others  tests/hands/route-hands.test.ts (13 tests) 2813ms
+     ✓ lifts the disc out of the shallows: the tools put away, he wades to it and bends, one hand closed on it takes nothing, both closed on it within the arm take it, and the table has it in his hands as the take has it there  470ms
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing
+GAP-SIDEWAYS in the copy whose side names no point: 149 not through of 455
+
+ ✓  others  src/scenes/escape/gap-sideways.test.ts (4 tests) 46349ms
+     ✓ by the keys a visitor has: facing the gap, a sidestep key held alone ends where W ends at 90 degrees  2255ms
+     ✓ nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides  18060ms
+     ✓ fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing  26026ms
+stdout | src/perform/whole.test.ts > the first whole take > has its length read from its inputs, and says whether it is short of walk.minPlayMinutes
+the whole take: 41390 ticks, 11.50 min; walk.minPlayMinutes is 10: not short.
+
+stdout | src/perform/whole.test.ts > the first whole take > holds the stops the layout gives the walker on the way in: by his own count he holds each as long as the layout says, and none of the layout's is left out
+a stop of the way at [3.4, -0.7, 64.2]: 6 s in the layout, 16.3 s held.
+a stop of the way at [0, -0.7, 44.8]: 5 s in the layout, 10.3 s held.
+a stop of the way at [0, -0.7, 40.6]: 8 s in the layout, 15.2 s held.
+a stop of the way at [0, -2.2, 39.4]: 4 s in the layout, 4.0 s held.
+a stop of the way at [0.6, -2.2, 28]: 3 s in the layout, 4.1 s held.
+a stop of the way at [1.2, -2.2, 23.9]: 5 s in the layout, 12.8 s held.
+a stop of the way at [0, 0, 16.9]: 6 s in the layout, 22.5 s held.
+a stop of the way at [0, 0, 1.2]: 17 s in the layout, 36.9 s held.
+a stop of the way at [0, 0, -0.6]: 6 s in the layout, 34.5 s held.
+a stop of the way at [0, 0, -14.6]: 6 s in the layout, 31.1 s held.
+a stop of the way at [0.8, 0, -16]: 5 s in the layout, 69.1 s held.
+a stop of the way at [0, 0, -20]: 2 s in the layout, 9.8 s held.
+a stop of the way at [0, 0, -25.6]: 4 s in the layout, 13.5 s held.
+a stop of the way at [0, 0, -16]: 25 s in the layout, 75.5 s held.
+a stop of the way at [0, -2.2, -32.2]: 3 s in the layout, 30.3 s held.
+a stop of the way at [0.2, -2.2, -32.7]: 8 s in the layout, 17.4 s held.
+a stop of the way at [1.4, -2.2, -37.7]: 4 s in the layout, 16.2 s held.
+a stop of the way at [1, -2.2, -38.3]: 4 s in the layout, 22.4 s held.
+a stop of the way at [-0.9, -2.2, -38.1]: 8 s in the layout, 9.3 s held.
+a stop of the way at [-5.9, -1, -36.9]: 10 s in the layout, 40.1 s held.
+a stop of the way at [0, -1, -41.6]: 3 s in the layout, 7.7 s held.
+a stop of the way at [-0.1, -1, -45.9]: 10 s in the layout, 34.5 s held.
+
+stdout | src/perform/whole.test.ts > the first whole take > looks first at what the picture of the place frames, then up at what the words of a stop name (the lead's note n2610, point 1): where the words name the kind of the solid that stands highest in the stop's own area (the heart's tree), he first has in the middle half of his view where the area's picture looks at it (the foot of the tree and the idol), for no less than a longest look (performer.build.lookSeconds); then his head is turned up to its top, as far as a head tilts, for no less than the stop's seconds, while his feet stand by its point
+the stop of the way at [0, -1, -41.6] (3 s): first [-0.10, 0.15, -47.70] is in the middle of his view for 6.9 s; then his head is up at [-0.10, 22.00, -47.70] for 3.7 s of the 12.4 s he is by it.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer whose head goes up at once, with no tick of the first sight before it, is named at the stop; and one whose head is up for less than the stop's seconds is named
+the whole take, broken: at the stop [0, -1, -41.6] what the picture of the place frames stands in the middle of his view for 0.0 s before his head goes up: not 2.4 s (performer.build.lookSeconds, the longest look); at the stop [0, -1, -41.6] his head is up at the top for 3.0 s of 3 s
+
+stdout | src/perform/whole.test.ts > the first whole take > keeps the lantern at rest from the doorway until his look up is done, where the first look is the picture's (the lead's note n2650, point 3): at such a stop no tick of its area, up to the last tick his head is up at the stop, has the hand that holds the lantern raised
+the stop of the way at [0, -1, -41.6] in `heart`: his look up is done at tick 32306; the lantern is in a hand at 0 ticks of the area before that, raised at 0
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who has the lantern up at one tick before his look up is done is named at the stop
+the whole take, broken: at the stop [0, -1, -41.6] the lantern is raised at 1 ticks (the first 32305) before his look up is done (tick 32306): not at rest
+
+stdout | src/perform/whole.test.ts > the first whole take > looks from where the picture of the place was taken before he steps in (the lead's note n2650, point 2): by the point of the way from which the picture of an area was taken (the top of the side room's steps) he stands, in the state he came into the area in, with every thing of the note (the slab, the journal, the skeleton, the bedroll, the lying lantern) in his frame at once for no less than a longest look (performer.build.lookSeconds), his eyes inside no solid of the place
+the look from the picture's place in `sideroom`, the point [-4.7, -1, -36.7]: he stands by it at 316 ticks from tick 28492; his eyes 1.25 m over his feet, inside a solid at 0 ticks; every thing in his frame at 155 ticks (2.6 s); Raised slab: 270; Journal on the raised slab: 278; Skeleton sitting against the back wall: 190; Bedroll: 190; Rusted lantern on its side: 169
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who walks in without the look is named at the point, one who never has one of the things in his frame is named with that thing, and one who stands there at his full height (walk.eyeHeightM) is named with the solid his eyes stand in
+the whole take, broken: by the point [-4.7, -1, -36.7] of `sideroom` he stands with every thing of the picture in his frame for 0.0 s: not 2.4 s (performer.build.lookSeconds, the longest look); not in his frame that long: Raised slab, Journal on the raised slab, Skeleton sitting against the back wall, Bedroll, Rusted lantern on its side; by the point [-4.7, -1, -36.7] of `sideroom` he stands with every thing of the picture in his frame for 0.0 s: not 2.4 s (performer.build.lookSeconds, the longest look); not in his frame that long: Raised slab; by the point [-4.7, -1, -36.7] of `sideroom` his eyes stand inside the solid "Side passage roof" at 190 ticks (the first 28492): he sees nothing of the place from there; by the point [-4.7, -1, -36.7] of `sideroom` he stands with every thing of the picture in his frame for 0.0 s: not 2.4 s (performer.build.lookSeconds, the longest look); not in his frame that long: Raised slab, Journal on the raised slab, Skeleton sitting against the back wall, Bedroll, Rusted lantern on its side
+
+stdout | src/perform/whole.test.ts > the first whole take > lowers his head under a roof that stands lower than it, on his way in and on his way out: at every tick his head stands under a roof of an area with a picture's place (the roofed passage to the side room, 1.5 m over its landing), walking or standing, his eyes stand inside no solid of the area
+the roofs of `sideroom`: his head stands under one at 2917 ticks, from tick 28275 to tick 31191; his eyes 1.17 m over his feet at the least, inside a solid at 0 of them
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who goes under those roofs at his full height (walk.eyeHeightM) is named with the solid his eyes stand in
+the whole take, broken: in `sideroom` his eyes stand inside the solid "Side passage roof" at 341 of the 2917 ticks he is under a roof of the area (the first 28455): a head goes under a roof, not through it
+
+stdout | src/perform/whole.test.ts > the first whole take > rests his hands and what they carry low at every look that stands for an approved picture's view (the lead's note n3030 of Dec 5, 2026, 11:45 AM MT, point 3): at the ticks he stands where a picture was taken from, before his head is bent down as far as it goes, and at the ticks his feet stand at a stop with what the picture of the place frames in the middle of his view, no hand and no point of what the right one carries stands in his frame above the lowest tenth of its height at more than a tenth of them (the hand comes down as he comes to stand)
+the look that stands for the picture's view where the way passes the place the picture of `boardwalk` was taken from, [0, -0.7, 42.6]: 190 ticks (4275 to 4464), the right hand holds a thing; the highest point of a hand or of what it carries in his frame stands at y none in the frame (-1 is the lower edge, -0.8 the top of its lowest tenth)
+the look that stands for the picture's view where the picture of `crossing` looks, at the stop [0, -0.7, 40.6] of `boardwalk`: 182 ticks (4620 to 5287), the right hand holds a thing; the highest point of a hand or of what it carries in his frame stands at y -0.62 (-1 is the lower edge, -0.8 the top of its lowest tenth)
+the look that stands for the picture's view where the picture of `causeway` looks, at the stop [1.2, -2.2, 23.9] of `crossing`: 169 ticks (7871 to 8039), the right hand holds nothing; the highest point of a hand or of what it carries in his frame stands at y none in the frame (-1 is the lower edge, -0.8 the top of its lowest tenth)
+the look that stands for the picture's view where the picture of `roots` looks, at the stop [0, 0, -14.6] of `roots`: 159 ticks (17264 to 17422), the right hand holds a thing; the highest point of a hand or of what it carries in his frame stands at y none in the frame (-1 is the lower edge, -0.8 the top of its lowest tenth)
+the look that stands for the picture's view where the way comes down past the height the picture of `flooded` was taken at, [0, -1.58, -31.12]: 190 ticks (24453 to 24642), the right hand holds a thing; the highest point of a hand or of what it carries in his frame stands at y none in the frame (-1 is the lower edge, -0.8 the top of its lowest tenth)
+the look that stands for the picture's view under the water he stands in, until the table's next step: 464 ticks (25053 to 25516), the right hand holds a thing; the highest point of a hand or of what it carries in his frame stands at y -0.27 (-1 is the lower edge, -0.8 the top of its lowest tenth)
+the look that stands for the picture's view from the picture's place in `sideroom`: 190 ticks (28492 to 28681), the right hand holds a thing; the highest point of a hand or of what it carries in his frame stands at y none in the frame (-1 is the lower edge, -0.8 the top of its lowest tenth)
+the look that stands for the picture's view at the stop [0, -1, -41.6] of `heart`: 232 ticks (31723 to 31954), the right hand holds a thing; the highest point of a hand or of what it carries in his frame stands at y -0.67 (-1 is the lower edge, -0.8 the top of its lowest tenth)
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer whose right hand stands at the height it has without the lowering (performer.build.readCarryLowerM more) at the look from a picture's place is named, one who holds the tool before his eyes at a stop's look as he held it on his walk up to it (at the tick of that walk at which it stood highest in his frame) is named, and a take without such a look is named
+the whole take, broken: at the look that stands for the picture's view under the water he stands in, until the table's next step a hand of his, or what it carries, stands in his frame above the lowest tenth of its height at 157 of the 464 ticks, first at tick 25053: over a tenth, so it does not rest low; at the look that stands for the picture's view from the picture's place in `sideroom` a hand of his, or what it carries, stands in his frame above the lowest tenth of its height at 172 of the 190 ticks, first at tick 28510: over a tenth, so it does not rest low; at the look that stands for the picture's view under the water he stands in, until the table's next step a hand of his, or what it carries, stands in his frame above the lowest tenth of its height at 464 of the 464 ticks, first at tick 25053: over a tenth, so it does not rest low; at the look that stands for the picture's view at the stop [0, -1, -41.6] of `heart` a hand of his, or what it carries, stands in his frame above the lowest tenth of its height at 232 of the 232 ticks, first at tick 31723: over a tenth, so it does not rest low
+
+stdout | src/perform/whole.test.ts > the first whole take > makes the picture's look at a stop from where his eyes pass the height the picture's camera stood at, on his climb to it (the lead's note n3030, point 4): at the ticks of that look his eyes stand less than half as far from the camera's height as they stand at the stop itself
+the picture's look at the stop [0, -1, -41.6] of `heart`: 232 ticks (31723 to 31954); his eyes at [-0.07, 0.25, -40.49], the picture's camera at [-0.301, 0.225, -39.8]: 0.73 m apart, 0.03 m in height; at the stop itself his eyes would stand at 0.65 m
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who makes that look standing at the stop, his eyes at their standing height over it, is named, and one who makes no standing look is named
+the whole take, broken: at the stop [0, -1, -41.6] of `heart` his eyes stand 0.42 m from the height of the picture's camera (0.225 m) at the look that stands for its view: not under half of the 0.42 m they stand over it at the stop itself, though his way climbs past that height; at the stop [0, -1, -41.6] of `heart` he makes no standing look at what the picture of the place frames
+
+stdout | src/perform/whole.test.ts > the first whole take > makes no stay with the tool in his hand after a cut for which he set down the thing both of his hands carry (the lead's note n3030, point 1): the tool is out of his hands within performer.build.breathSeconds of the cut's end; then, his feet still and both hands empty, the way he opened stands in the middle half of his frame for a longest look at the least; and once both hands hold the thing again his feet are a step away within a breath
+the whole take: `disc` on the ground from tick 9312; the cut ends at tick 9655; no hand holds a thing from tick 9751 (1.60 s after it); the way he opened in the middle of his frame, feet still and hands empty, for 3.68 s; both hands hold it again at tick 10172 (8.62 s after the cut's end); his feet a step away at tick 10329 (2.62 s after that)
+the whole take: `disc` on the ground from tick 11593; the cut ends at tick 11976; no hand holds a thing from tick 12073 (1.62 s after it); the way he opened in the middle of his frame, feet still and hands empty, for 4.32 s; both hands hold it again at tick 12923 (15.78 s after the cut's end); his feet a step away at tick 13097 (2.90 s after that)
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who keeps the tool in his hand until he takes the thing up is named for his stay and for the look he lacks, and one whose feet stand where he took it up is named for standing still with it
+the whole take, broken: after the cut that ends at tick 9655, with `disc` on the ground, a hand of his still holds a thing for Infinity s: over a breath (4.3 s), so he stays with the tool in his hand; after the cut that ends at tick 9655 the way he opened stands in the middle of his frame, his feet still and both hands empty, for 0.00 s before he takes `disc` up at tick 10172: under a longest look (2.4 s); after the cut that ends at tick 11976, with `disc` on the ground, a hand of his still holds a thing for Infinity s: over a breath (4.3 s), so he stays with the tool in his hand; after the cut that ends at tick 11976 the way he opened stands in the middle of his frame, his feet still and both hands empty, for 0.00 s before he takes `disc` up at tick 12923: under a longest look (2.4 s); after the cut that ends at tick 9655 the way he opened stands in the middle of his frame, his feet still and both hands empty, for 0.00 s before he takes `disc` up at tick 10172: under a longest look (2.4 s); with `disc` in both hands again at tick 10172 his feet are not a step away within a breath (4.3 s): he stands still holding it; with `disc` in both hands again at tick 12923 his feet are not a step away within a breath (4.3 s): he stands still holding it
+
+stdout | src/perform/whole.test.ts > the first whole take > steps back from the door his way goes on through before the breath at the way he opened, so that he sees it whole (quality first, the lead's note n3040, point 3): after the tool is out of his hands and before he takes the thing up, his feet still and both hands empty, the door's whole opening, its width and its height, stands in his frame for a longest look at the least
+the whole take: `disc` lay down in `causeway` at tick 9312: no door of the layout leads on from there, no step back
+the whole take: `disc` lay down in `gate` at tick 11593: the whole opening of the door at [0, 1.5, 0] in his frame, feet still and hands empty, for 4.32 s before he takes it up at tick 12923; his eyes 4.00 m from the door's middle over the ground
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who breathes where he cut, his eyes over the last stop before the door, is named: too near to see it whole; one who holds a thing in a hand all the while it lies is named: he does not step back with empty hands; and a take in which nothing lay down before a door is named
+the whole take, broken: after `disc` lay down in `gate` (tick 11593) the whole opening of the door his way goes on through stands in his frame, his feet still and his hands empty, for 0.00 s before he takes it up: under a longest look (2.4 s), so he breathes too near the door to see it whole; after `disc` lay down in `gate` (tick 11593) the whole opening of the door his way goes on through stands in his frame, his feet still and his hands empty, for 0.00 s before he takes it up: under a longest look (2.4 s), so he breathes too near the door to see it whole; after the cut that ends at tick 11976 in `gate` his feet move at 466 ticks at which a hand of his holds a thing, before he takes `disc` up: he does not step back with empty hands; no thing of two hands lay down in a unit whose way goes on through a door
+
+stdout | src/perform/whole.test.ts > the first whole take > looks where the picture of the next place looks before he bends for what lies at the stop that picture was taken beside (the lead's note n3040: "a look up the flight before he bends for the disc"): his feet still, what that picture looks at stands in the middle half of his frame for a longest look before he takes a thing up there; not while one thing lies in both hands, nor through a solid
+the whole take: at the stop [0, -0.7, 40.6] of `boardwalk`, beside which the picture of `crossing` was taken (camera [-0.006, 1.171, 37], looking at [0.004, 0.5439999999999998, 35.617000000000004]): what the picture looks at in the middle half of his frame, feet still, for 3.03 s (ticks 4620 to 5287) before he takes a thing up; his eyes at [-0.00, 0.95, 40.60], 3.61 m from the picture's camera
+the whole take: at the stop [1.2, -2.2, 23.9] of `crossing`, beside which the picture of `causeway` was taken (camera [-0.066, 0.947, 24.553], looking at [-0.03, 0.91, 19.554]): what the picture looks at in the middle half of his frame, feet still, for 2.82 s (ticks 7871 to 8039) before he takes a thing up; his eyes at [-0.07, -0.55, 24.55], 1.50 m from the picture's camera
+the whole take: at the stop [0, 0, 16.9] of `causeway`, beside which the picture of `gate` was taken (camera [-0.08, 1.07, 12.5], looking at [-0.076, 1.43, 7.513]): one thing lies in both of his hands as he comes to it: no look
+the whole take: at the stop [0, 0, 1.2] of `gate`, beside which the picture of `logrun` was taken (camera [-0.076, 0.822, -1.15], looking at [0.169, 1.214, -6.129]): one thing lies in both of his hands as he comes to it: no look
+the whole take: at the stop [0, 0, -14.6] of `roots`, beside which the picture of `roots` was taken (camera [0.075, 0.275, -15.086], looking at [-0.3909810568381626, 3.426772972350429, -27.483144380276833]): what the picture looks at in the middle half of his frame, feet still, for 2.65 s (ticks 17264 to 17422) before he takes a thing up; his eyes at [0.00, 1.65, -14.60], 1.46 m from the picture's camera
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who never has what the next picture looks at in the middle of his frame is named, one who has it there only after he took the thing up is named, and one who comes to every such stop with both hands full is named
+the whole take, broken: at the stop [0, -0.7, 40.6] of `boardwalk`, the last stop before `crossing`, whose picture was taken over a place his eyes do not come up to: that picture's line of sight, laid through his eyes, stands in the middle half of his frame for 0 ticks on end at the most as he stands there: under the 144 of a longest look; at the stop [1.2, -2.2, 23.9] of `crossing`, beside which the picture of `causeway` was taken, what that picture looks at stands in the middle half of his frame at 0 of the ticks he stands there before he takes a thing up: under the 144 of a longest look, so he bends for it without a look ahead; at the stop [0, 0, -14.6] of `roots`, beside which the picture of its own place `roots` was taken looking up, where that picture's line of sight ends stands in the middle half of his frame at 0 of the ticks he stands on the stop: under the 144 of a longest look; at the stop [1.2, -2.2, 23.9] of `crossing`, beside which the picture of `causeway` was taken, what that picture looks at stands in the middle half of his frame at 0 of the ticks he stands there before he takes a thing up: under the 144 of a longest look, so he bends for it without a look ahead; he comes to no stop beside which the picture of the next place was taken with a hand free and the view open
+the whole take, broken: at the stop [0, 0, -14.6] of `roots`, beside which the picture of its own place `roots` was taken looking up: he never comes to stand on the stop, so that picture has no look of his; at the stop [0, 0, -14.6] of `roots`, beside which the picture of its own place `roots` was taken looking up, where that picture's line of sight ends stands in the middle half of his frame at 0 of the ticks he stands on the stop: under the 144 of a longest look
+
+stdout | src/perform/whole.test.ts > the first whole take > looks as the picture of the next place looks from the last stop before it, where that picture was taken over a place his eyes do not come up to (quality first, the lead's notes n3040, point 3, and n3045, point 1): where the camera of the next area's picture stands in that area, higher than his standing eyes are on its way, and the last stop of this area stands behind it on its line of sight with his eyes nearer its height, he stands at that stop with the camera's line of sight, laid through his eyes, in the middle half of his frame for a longest look on end (performer.build.lookSeconds)
+the whole take: at the stop [0, -0.7, 40.6] of `boardwalk`, the last stop before `crossing`, whose picture was taken at [-0.006, 1.171, 37], 0.22 m over his standing eyes here: his feet stand there at 907 ticks from tick 4620; the camera's line of sight through his eyes, at [0, 0.54, 35.62], in the middle half of his frame at 182 of them, the last at tick 5287, his eyes there at [-0.00, 0.95, 40.60]
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who climbs down without that look is named, one whose eyes come to that line only in passing, for half a longest look on end, is named, and one who never stands at the stop is named
+the whole take, broken: at the stop [0, -0.7, 40.6] of `boardwalk`, the last stop before `crossing`, whose picture was taken over a place his eyes do not come up to: that picture's line of sight, laid through his eyes, stands in the middle half of his frame for 0 ticks on end at the most as he stands there: under the 144 of a longest look; at the stop [0, -0.7, 40.6] of `boardwalk`, the last stop before `crossing`, whose picture was taken over a place his eyes do not come up to: that picture's line of sight, laid through his eyes, stands in the middle half of his frame for 71 ticks on end at the most as he stands there: under the 144 of a longest look; at the stop [0, -0.7, 40.6] of `boardwalk`, the last stop before `crossing`, whose picture was taken over a place his eyes do not come up to: he never stands there
+
+stdout | src/perform/whole.test.ts > the first whole take > stops where his way passes the place the picture of the area was taken from, and looks as that picture looks (quality first, the lead's notes n3040, point 3, and n3045, point 1): where the camera of an area's picture stands in the area itself, looks down, has no point of the way at it, and the way passes within a step of it (walk.stepLengthM) no higher than his standing eyes, he stands on that place of the way with what the picture looks at from there in the middle half of his frame for no less than a longest look (performer.build.lookSeconds), his eyes nearer the height the camera stood at than half of what they are at his full height
+the look where the way passes the place the picture of `boardwalk` was taken from, [0, -0.7, 42.6]: his feet stand there at 190 ticks from tick 4275; what the picture looks at from there, [0.03, -0.58, 37.73], in the middle half of his frame at 190 of them (3.2 s, ticks 4275 to 4464); his eyes 1.25 m over his feet, the camera 1.25 m over the place
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who walks past the place without standing on it is named, one who stands there with his eyes elsewhere is named, and one who stands there at his full height (walk.eyeHeightM) is named for his eyes
+the whole take, broken: where the way passes the place the picture of `boardwalk` was taken from, [0, -0.7, 42.6]: he stands there with what the picture looks at in the middle of his frame for 0.0 s, not for a longest look (2.4 s); where the way passes the place the picture of `boardwalk` was taken from, [0, -0.7, 42.6]: he stands there with what the picture looks at in the middle of his frame for 0.0 s, not for a longest look (2.4 s); where the way passes the place the picture of `boardwalk` was taken from, [0, -0.7, 42.6]: at his look his eyes stand 0.40 m from the height the picture's camera stood at, not less than half of what they stand from it at his full height (0.40 m)
+
+stdout | src/perform/whole.test.ts > the first whole take > stops where his way comes down past the height the picture of the area was taken at, and looks as that picture looks (quality first, the lead's notes n3040, point 3, and n3045, point 1): where the camera of an area's picture stands in the area itself, looks down and stands higher than his eyes are where he walks there, and his way comes down past its height behind it on its line, he stands there with the way the picture looks in the middle half of his frame for a longest look on end, his eyes less than half as far from the camera's height as where he walks on, his hands low (`lowFaults`)
+the look where the way comes down past the height the picture of `flooded` was taken at, [0, -1.58, -31.12]: his feet stand within a step of it at 190 ticks from tick 24453; the way the picture looks, [-0.06, -0.4, -4.98], in the middle half of his frame at 190 of them (3.2 s, ticks 24453 to 24642); his eyes then 0.020 m from the camera's height at the most (0.62 m under it where he walks on).
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who comes down past the place without standing is named, one who stands there with his eyes elsewhere is named, and one whose eyes stand as far under the camera as where he walks on is named for his eyes
+the whole take, broken: where the way comes down past the height the picture of `flooded` was taken at, [0, -1.58, -31.12]: he stands there with the way the picture looks in the middle of his frame for 0.0 s on end at the most, not for a longest look (2.4 s); where the way comes down past the height the picture of `flooded` was taken at, [0, -1.58, -31.12]: he stands there with the way the picture looks in the middle of his frame for 0.0 s on end at the most, not for a longest look (2.4 s); where the way comes down past the height the picture of `flooded` was taken at, [0, -1.58, -31.12]: at his look his eyes stand 0.62 m from the height the picture's camera stood at, not less than half of what his standing eyes stand under it where he wades (0.62 m)
+
+stdout | src/perform/whole.test.ts > the first whole take > makes the look he owes to the picture of the next place walking, as he passes where it was taken, where he came to its stop with one thing in both hands (quality first, the lead's notes n3040, point 3, and n3044: the worst place of his own area beside its approved picture; n3030, point 1: nobody stands still holding a heavy stone): the picture's line of sight in the middle tenth of his frame for a shortest look beside the way on end, his feet going
+the whole take: the place the picture of `crossing` was taken from (camera [-0.006, 1.171, 37], looking at [0.004, 0.5439999999999998, 35.617000000000004]): he never walks past it with one thing in both hands and nothing solid before what it looks at.
+the whole take: the place the picture of `causeway` was taken from (camera [-0.066, 0.947, 24.553], looking at [-0.03, 0.91, 19.554]): he walks past it with `disc` in both hands at 302 ticks (8491 to 8792); the picture's line of sight stands in the middle tenth of his frame at 86 of them (ticks 8683 to 8792, his feet from z 22.26 to z 21.44, his head between 3.8 and 7.6 degrees).
+the whole take: the place the picture of `gate` was taken from (camera [-0.08, 1.07, 12.5], looking at [-0.076, 1.43, 7.513]): he walks past it with `disc` in both hands at 467 ticks (10397 to 10863); the picture's line of sight stands in the middle tenth of his frame at 125 of them (ticks 10560 to 10684, his feet from z 12.99 to z 11.49, his head between -4.5 and -1.9 degrees).
+the whole take: the place the picture of `logrun` was taken from: at 176 of the 176 ticks he walks by it with one thing in both hands a solid stands between his eyes and what that picture looks at; those ask no look of him.
+the whole take: the place the picture of `logrun` was taken from (camera [-0.076, 0.822, -1.15], looking at [0.169, 1.214, -6.129]): he never walks past it with one thing in both hands and nothing solid before what it looks at.
+the whole take: the place the picture of `roots` was taken from (camera [0.075, 0.275, -15.086], looking at [-0.3909810568381626, 3.426772972350429, -27.483144380276833]): he never walks past it with one thing in both hands and nothing solid before what it looks at.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who walks past the place with his eyes elsewhere is named, and one who never walks past such a place with both hands full is named
+the whole take, broken: as he walks past the place the picture of `gate` was taken from with `disc` in both hands, what that picture looks at stands in the middle tenth of his frame for 0 ticks on end at the most: under the 66 of a shortest look beside the way, so he passes it without the look he owes; he walks past no place the picture of a next place was taken from with one thing in both hands after a stop he came to so
+
+stdout | src/perform/whole.test.ts > the first whole take > keeps the hand at his left out of the look from where the picture of the place was taken, where it holds nothing (the gap named beside S11, the lead's note n2810, point 1): at the ticks he stands by that point, before his head is bent down as far as it goes, the hand, its middle and the ends of its fingers, is in his frame at no more than a tenth of them
+the look from the picture's place in `sideroom`: the hand at his left holds nothing at 190 of its ticks and is in his frame at 0 of them; at the 126 ticks after it at which his head is bent down as far as it goes, by the same point, the hand is in his frame at 115 (not held by this test)
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer whose left hand is at the height it has without the lowering, at the look from the picture's place, is named
+the whole take, broken: by the point [-4.7, -1, -36.7] of `sideroom` the hand at his left, which holds nothing, stands in his frame at 171 of the 190 ticks of the look: over a tenth, so it lies over the lower left of what the picture shows
+
+stdout | src/perform/whole.test.ts > the first whole take > has the hand at his right lower while he reads, out of the way (the lead's note n2650, point 2), and the blade in it hanging down (the weakest look beside S11, note n2810, point 1): at the ticks he reads, bent over the thing with his feet still, that hand stands in his frame at no more than a tenth of them and so does the blade, the blade's tip is at none lower than his feet, and he reads for a longest look at least
+he reads in `sideroom` at 441 ticks (7.3 s) from tick 28869: the hand at his right is in his frame at 0 of them; at its lowest it stands at -1.35 of the frame's height (the lower edge at -1); the blade in it is in his frame at 0 of them, its tip 0.036 m over his feet at the least
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer whose right hand is at the height it has without the lowering is named
+the whole take, broken: in `sideroom` the hand at his right stands in his frame at 401 of the 441 ticks he reads: over a tenth, so it is not out of the way
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer whose blade points where he looks as he reads is named for the blade in his frame, and one whose blade hangs straight down from the lowered hand is named for its tip in the floor
+the whole take, broken: in `sideroom` the blade in the hand at his right stands in his frame at 441 of the 441 ticks he reads: over a tenth, so it lies over what he reads; in `sideroom` the blade's tip stands lower than his feet at 441 of the 441 ticks he reads, first at tick 28869: it hangs in the floor; in `sideroom` the blade's tip stands lower than his feet at 441 of the 441 ticks he reads, first at tick 28869: it hangs in the floor
+
+stdout | src/perform/whole.test.ts > the first whole take > takes the whole tool he carries out of his frame while he reads, and keeps the hand at his left down (the lead's note n2930, point 3 (1) and (2)): at every tick from the start of his bend (the first tick his feet stand by the thing) to the end of the reading (the last tick his head is bent down as far as it goes before his feet leave that stand) no part of the tool in the hand at his right, the grip's box and the blade's box, stands in the frame drawn from his head; and the hand at his left is at none more than a hand's length over the hand at his right
+he reads in `sideroom`: from the start of his bend (tick 28854) to the end of the reading (tick 30751), 1898 ticks, the tool in the hand at his right is in his frame at 0 (performer.build.readCarryLowerM is 0.6); the hand at his left stands 0.092 m over the hand at his right at the most
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer whose right hand is not lowered at all, at the height it has without performer.build.readCarryLowerM, is named for the tool in his frame (the lead's note n3043, Ask A: the value is held at the ruled most, 0.6 m at the time of that note, and no longer the smallest, so a tenth of it less is no longer named); and one whose left hand stands two hands' lengths over his right is named: it does not stay down
+the whole take, broken: in `sideroom` the tool in the hand at his right stands in his frame at 1298 of the 1898 ticks from the start of his bend (tick 28854) to the end of the reading (tick 30751), first at tick 28854: it is not out of the frame; in `sideroom` the hand at his left stands more than a hand's length over the hand at his right at 1898 of the 1898 ticks from the start of his bend to the end of the reading, first at tick 28854: it does not stay down while he reads
+
+stdout | src/perform/whole.test.ts > the first whole take > tilts his head further down than performer.build.headMaxPitchDeg nowhere but over a thing he reads (the lead's word of Dec 9, 2026, 3:43 AM MT; the deputy's note n3414, point 3): at every tick of the whole take outside the ticks from the start of his bend to the end of the reading of a place he reads in, his head is tilted down by no more than that key, but for the rounding of the take's numbers
+the whole take: his head is tilted further down than performer.build.headMaxPitchDeg (42) at 459 ticks (tick 28855 to tick 29313, by up to 49.50 degrees); he reads from tick 28854 to tick 30751; outside it his head tilts down by 42.0000 degrees at the most
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer whose lower look is asked where he reads nothing, the same tilts with no reading to hold them, is named for every run of them; and one whose head is tilted a tenth of a degree past performer.build.headMaxPitchDeg at one tick before he comes to the place he reads in is named for that tick
+the whole take, broken: from tick 28855 to tick 29313 (459 ticks, in `sideroom.cell`) his head tilts down by up to 49.50 degrees, further than performer.build.headMaxPitchDeg (42), outside the bend and the reading of a place he reads in; from tick 28853 to tick 28853 (1 ticks, in `before the reading`) his head tilts down by up to 42.10 degrees, further than performer.build.headMaxPitchDeg (42), outside the bend and the reading of a place he reads in
+
+stdout | src/perform/whole.test.ts > the first whole take > looks at what waits over the webs from the side, then steps back to the line of the way and cuts there (the lead's note n2930, point 3 (3)): before the webs strain he stands a body's width or more aside of the line with the spider's body in his frame, for a shortest look at the least; and at the tick they strain his feet stand within half a body's width of the line
+the whole take: the webs strain at tick 21291; before it he is in the spider's area for 5274 ticks, aside of the way's line with its body in his frame at 325 (5.4 s, ticks 16733 to 20944), the furthest 2.26 m from the line; at the strain his feet stand 0.00 m from it.
+
+stdout | src/perform/whole.test.ts > the first whole take > his looks about him rest on the things of the places where they stand in his sight (the deputy's note n3048, point 2; the look of tick 29,180 of the take of 4:03 PM MT, Dec 7, lay on the side room's wall with the skeleton at the frame's edge): one such look at the least, and each thing it goes to in the middle half of his frame, his feet still, for half a shortest look or more
+the whole take: his looks about him rest on 1 things of the places: `Loose plank standing on end at the break` (in the middle half of his frame, his feet still, 21.67 s, from tick 601)
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): looks about him that go to no thing are named; and a head that never comes round to the thing a look went to is named
+the whole take, broken: no look about him rests on a thing of a place; his look about him went to `Loose plank standing on end at the break` and its middle stands in the middle half of his frame, his feet still, for 0.00 s: under half a shortest look (0.55 s)
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who cuts from where he stood aside is named: he does not cut on the line; and one who never has the body in his frame is named: he does not look at it from the side
+the whole take, broken: at the tick the webs strain (21291) his feet stand 2.26 m from the way's line: over half a body's width (0.20 m), so he does not cut on the line; before the webs strain he stands aside of the way's line with the spider's body in his frame for 0.0 s: not a shortest look (1.1 s), so he does not look at it from the side
+
+stdout | src/perform/whole.test.ts > the first whole take > stands at the foot of a climb down for the stop's seconds, his look down at the water and then across (the lead's note n2930, point 3 (4); the crossing's first stop): by the point of each stop of the way in that lies a step's length or more below the point before it, and further below it than ahead of it (a climb, not a stair), his feet stand still, no higher over it than a step, for no less than its seconds; in that stand his head is tilted down, half as far as it goes at the least, for a shortest look; and after it the next point of the way stands in the middle half of his view for a shortest look
+the whole take: the foot of the climb down, [0, -2.2, 39.4] of `crossing` (4 s): he stands at its height for 4.0 s (ticks 5429 to 5667), and above it, by its point, for 11.1 s; his look is down for 2.0 s and across for 1.6 s of the stand.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who stands the stop out a step above the foot is named: not its seconds at its height; one whose head stays up is named: his look is not down at the water; and one who never looks along the way after it is named
+the whole take, broken: at the foot of the climb down, [0, -2.2, 39.4] of `crossing`, he stands 0.0 s with his feet at its height: not 4 s; at the foot of the climb down, [0, -2.2, 39.4] of `crossing`, his look is down at the water for 0.0 s of his stand: not a shortest look (1.1 s); at the foot of the climb down, [0, -2.2, 39.4] of `crossing`, his look is across, along the way, for 0.0 s after his look down: not a shortest look (1.1 s)
+
+stdout | src/perform/whole.test.ts > the first whole take > looks back at the last: in the last state of the table, as the boat carries him on, what the words of the last stop name (the crown of the tree, as far down as the temple has settled) stands in the frame drawn from his head for no less than the stop's seconds
+the whole take: in `escape.away` the crown at [-0.10, 12.00, -47.70] is in his frame for 9.7 s; the last stop has 6 s.
+
+stdout | src/perform/whole.test.ts > the first whole take > has each thing in view as he takes it: at the tick a hand takes a thing, its grip stands inside the frame drawn from his head
+the whole take: `machete` taken at tick 1766: in the frame at x 0.00, y 0.00 (1 is the edge).
+the whole take: `lantern` taken at tick 2017: in the frame at x -0.01, y -0.01 (1 is the edge).
+the whole take: `disc` taken at tick 8410: in the frame at x 0.00, y -0.66 (1 is the edge).
+the whole take: `disc` taken at tick 10172: in the frame at x -0.01, y -0.66 (1 is the edge).
+the whole take: `disc` taken at tick 12923: in the frame at x -0.01, y -0.66 (1 is the edge).
+the whole take: `idol` taken at tick 34498: in the frame at x 0.02, y 0.02 (1 is the edge).
+
+stdout | src/perform/whole.test.ts > the first whole take > has the spider in view as it begins to drop: at the tick the drop starts, its body stands inside the frame drawn from his head
+the whole take: the spider's drop starts at tick 21423: its body in the frame at x -0.02, y 0.29 (1 is the edge); in the frame at 54 of the 54 ticks of its fall.
+
+stdout | src/perform/whole.test.ts > the first whole take > has the spider in view while it waits over him: at every tick it waits up in the webs that have strained its body stands inside the frame drawn from his head, or, where he stands under it on the line of the way to cut (the lead's note n2930, point 3 (3)), straight over the upper edge of that frame with his head raised as far as it goes; and it is in his frame before that wait ends
+the whole take: the spider waits up in the strained webs for 132 ticks: its body in the frame at 63 of them; over the frame's upper edge, his head raised as far as it goes, at 69 (ticks 21291 to 21359); lost at 0.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer whose head stays straight ahead while the spider waits over him is named, at every tick of the wait
+the whole take, broken: while the spider waits up in the strained webs its body is out of his frame and his head is not raised to it at 132 of 132 ticks, first at tick 21291; while the spider waits up in the strained webs its body is in his frame at no tick.
+
+stdout | src/perform/whole.test.ts > the first whole take > has the spider in view through each strike: at every tick of a strike its body and its eyes stand inside the frame drawn from his head (its feet may pass the edge)
+the whole take: the spider strikes at tick 21966 for 30 ticks: its body in the frame at 30, its eyes at 30 of them.
+the whole take: the spider strikes at tick 22294 for 30 ticks: its body in the frame at 30, its eyes at 30 of them.
+the whole take: the spider strikes at tick 22737 for 30 ticks: its body in the frame at 30, its eyes at 30 of them.
+the whole take: the spider strikes at tick 23067 for 30 ticks: its body in the frame at 30, its eyes at 30 of them.
+the whole take: the spider strikes at tick 23396 for 30 ticks: its body in the frame at 30, its eyes at 30 of them.
+
+stdout | src/perform/whole.test.ts > the first whole take > looks the spider in the eyes as it comes after him, and his head goes up with it as it rears before the lantern (the cut list's line of the picture of the spider: "there it rears, and the head goes up with it"): at the last tick of each rear that ends in its shrinking from the light its eyes stand in his frame with a quarter of the half frame free about them; at the first of them, seen from his far stand, its eyes as they are drawn stand at the middle of his frame's height and the highest of its raised legs stands in his frame (the deputy's note n3055 of Dec 7, 2026); at most of the ticks of its coming they stand at the middle of his frame's height
+the whole take: the spider rears before the lantern from tick 22146 for 76 ticks: at the last its eyes stand at x 0.01, y -0.01 of his frame (1 is the edge), the highest of its legs at x 0.52, y 0.79; the lantern 4.41 m from the middle of its body.
+the whole take: the spider rears before the lantern from tick 22581 for 77 ticks: at the last its eyes stand at x 0.01, y 0.39 of his frame (1 is the edge), the highest of its legs at x -0.96, y 1.92; the lantern 2.62 m from the middle of its body.
+the whole take: the spider rears before the lantern from tick 22912 for 76 ticks: at the last its eyes stand at x -0.01, y 0.42 of his frame (1 is the edge), the highest of its legs at x 0.96, y 1.94; the lantern 2.62 m from the middle of its body.
+the whole take: the spider rears before the lantern from tick 23242 for 75 ticks: at the last its eyes stand at x 0.02, y 0.43 of his frame (1 is the edge), the highest of its legs at x 1.01, y 1.98; the lantern 2.63 m from the middle of its body.
+the whole take: as the spider comes after him its eyes stand at the middle of his frame's height at 351 of 375 ticks.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails, four times (copies of the take's record, not a second performance): a rear at whose end its eyes stand at his frame's upper edge, as the look held for a strike had them, is named; a coming at half of whose ticks its eyes stand off the middle is named; a first rear at whose end its eyes stand off the middle of his frame's height is named; and one whose raised legs stand over his frame's edge is named
+the whole take, broken: the rear from tick 22146: at its last tick its eyes stand at x 0.01, y 1.00 of his frame (1 is the edge): his head has not gone up with it | as it comes after him its eyes stand at the middle of his frame's height at 187 of 375 ticks: he does not look it in the eyes | the first rear before the lantern, from tick 22146: at its last tick its eyes stand at y 0.30 of his frame, off the middle of its height: his head does not follow its eyes as it is drawn reared | the first rear before the lantern, from tick 22146: at its last tick the highest of its raised legs stands at x 0.52, y 1.10 of his frame (1 is the edge): it does not stand whole in his frame.
+
+stdout | src/perform/whole.test.ts > the first whole take > stands back from the spider for the lantern's act, beside the picture of the spider (the deputy's note n3049 of Dec 7, 2026): at the last tick of each rear that ends in its shrinking from the light it takes no more of his frame's width than from where its strike just reaches, and neither of his hands stands in his frame; at the first of them it is as wide as the picture has it
+the whole take: the rear before the lantern from tick 22146: at its last tick it takes 0.46 of his frame's width as it is drawn; his hands stand at x 1.30, y -8.25 and x -1.02, y -1.79 of his frame (1 is the edge).
+the whole take: the rear before the lantern from tick 22581: at its last tick it takes 0.74 of his frame's width as it is drawn; his hands stand at x 0.91, y -5.59 and x -0.93, y -1.28 of his frame (1 is the edge).
+the whole take: the rear before the lantern from tick 22912: at its last tick it takes 0.74 of his frame's width as it is drawn; his hands stand at x 0.91, y -5.42 and x -0.93, y -1.29 of his frame (1 is the edge).
+the whole take: the rear before the lantern from tick 23242: at its last tick it takes 0.74 of his frame's width as it is drawn; his hands stand at x 0.91, y -5.16 and x -0.92, y -1.32 of his frame (1 is the edge).
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails, three times (copies of the take's record, not a second performance): a rear lit from within its strike is named; a hand that stands in his frame as it is lit is named; and a first rear lit from the stand of the later ones is named
+the whole take, broken: the rear from tick 22581: at its last tick it takes 0.88 of his frame's width, over 0.79: he stands within its strike, too near to read it | the rear from tick 22581: at its last tick 1 of his hands stand in his frame: they do not rest low | the first rear before the lantern, from tick 22146: it takes 0.74 of his frame's width, over the picture's 0.44, and the lantern is 2.62 m from the middle of its body, where its light reaches 4.85 m: he has not stood back.
+
+stdout | src/scenes/heart/held.test.ts > the far half for a person who holds W: held nowhere (notes n3920, n3937) > W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S
+HELD-FAR 144 walks from 6 starts (roots, flooded, sideroom, heart, roots.rears, setback.roots.cutWebs): 142 come to stand, 2 are set back, 0 still walk after 3000 ticks; 0 held where no sidestep frees him
+
+ ✓  others  src/scenes/heart/held.test.ts (4 tests) 52156ms
+     ✓ W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S  50476ms
+     ✓ fails on a broken copy: with sides on three sides of a start he is held at the one heading that faces them, S freeing him; with sides all round, at every heading, for good  1469ms
+stdout | src/perform/whole.test.ts > the first whole take > looks beside the way on the walk up to the first vines he cuts (the lead's notes n2135, point 3, and n2260, point 5): down at the water to his left and to his right, and up at a trunk
+the whole take: a look beside the way, to his right, from tick 72 for 110 ticks, in `landing.boat`: his head tilted 7 degrees at its middle.
+the whole take: a look beside the way, to his left, from tick 269 for 104 ticks, in `landing.boat`: his head tilted 6 degrees at its middle.
+the whole take: a look beside the way, to his right, from tick 462 for 103 ticks, in `landing.boat`: his head tilted 9 degrees at its middle.
+the whole take: a look beside the way, to his right, from tick 1187 for 59 ticks, in `landing.boat`: his head tilted -8 degrees at its middle.
+the whole take: a look beside the way, to his left, from tick 1904 for 43 ticks, in `landing.dock`: his head tilted -40 degrees at its middle.
+the whole take: a look beside the way, to his right, from tick 2746 for 68 ticks, in `landing.run`: his head tilted -23 degrees at its middle.
+the whole take: a look beside the way, to his right, from tick 3052 for 83 ticks, in `boardwalk.curtain`: his head tilted 8 degrees at its middle.
+the whole take: a look beside the way, to his left, from tick 3267 for 53 ticks, in `boardwalk.curtain`: his head tilted -29 degrees at its middle.
+
+stdout | src/perform/whole.test.ts > the first whole take > holds no look beside the way on a near plain face, along the whole span of the look, on the walk up to the first vines he cuts (the lead's note n2340, point 4): where one comes into his view the look ends early or he turns to the next thing
+the whole take: the look beside the way from tick 72 (110 ticks, to his right): a near plain face in his view at 0 of its ticks.
+the whole take: the look beside the way from tick 269 (104 ticks, to his left): a near plain face in his view at 0 of its ticks.
+the whole take: the look beside the way from tick 462 (103 ticks, to his right): a near plain face in his view at 0 of its ticks.
+the whole take: the look beside the way from tick 1187 (59 ticks, to his right): a near plain face in his view at 40 of its ticks.
+the whole take: the look beside the way from tick 1904 (43 ticks, to his left): a near plain face in his view at 0 of its ticks.
+the whole take: the look beside the way from tick 2746 (68 ticks, to his right): a near plain face in his view at 0 of its ticks.
+the whole take: the look beside the way from tick 3052 (83 ticks, to his right): a near plain face in his view at 0 of its ticks.
+the whole take: the look beside the way from tick 3267 (53 ticks, to his left): a near plain face in his view at 20 of its ticks.
+
+stdout | src/perform/whole.test.ts > the first whole take > holds no look aside on a near plain face that comes into it, over the whole take (the lead's note n2370, point 3): each look he began on the way at a trunk, at the water or at a carved head, by his own record, judged tick by tick from the world and the turn of his head
+the whole take: the look aside at the water, ticks 2726 to 2796: his head turned to his right for 68 ticks from tick 2746 in `landing.run`, a face come into his view at 0 of them.
+the whole take: the look aside at the trunk, ticks 3031 to 3113: his head turned to his right for 83 ticks from tick 3052 in `boardwalk.curtain`, a face come into his view at 0 of them.
+the whole take: the look aside at the water, ticks 3252 to 3293: his head turned to his left for 53 ticks from tick 3267 in `boardwalk.curtain`, a face come into his view at 12 of them.
+the whole take: the look aside at the trunk, ticks 5729 to 5746: no run of the watch (his head was not turned as long as half the shortest look).
+the whole take: the look aside at the water, ticks 7200 to 7287: his head turned to his right for 97 ticks from tick 7216 in `crossing.water`, a face come into his view at 0 of them.
+the whole take: the look aside at the picture, ticks 8645 to 8933: his head turned to his right for 104 ticks from tick 8664 in `causeway.flight`, a face come into his view at 28 of them.
+the whole take: the look aside at the held, ticks 10460 to 10509: no run of the watch (his head was not turned as long as half the shortest look).
+the whole take: the look aside at the picture, ticks 10523 to 10667: no run of the watch (his head was not turned as long as half the shortest look).
+the whole take: the look aside at the head, ticks 10721 to 10859: his head turned to his left for 145 ticks from tick 10738 in `causeway.open`, a face come into his view at 0 of them.
+the whole take: the look aside at the trunk, ticks 10927 to 10994: his head turned to his right for 76 ticks from tick 10943 in `causeway.open`, a face come into his view at 0 of them.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: where he does not know of the solid that cuts a look of the take short (the first that comes into a look aside of his), he holds that look to its end and the look is named, judged by the world as it is
+the whole take, broken: the look aside at the water from tick 3252 has a near plain face come into his view for 0.98 s of the 1.68 s his head is turned: boardwalk.trunk-boardwalk-left
+
+stdout | src/perform/whole.test.ts > the first whole take > looks at a carved head as he passes it on the causeway (the lead's note n2340, point 5): one look of his there keeps the middle of his view on a head that stands upright beside the way for as long as the shortest look beside the way lasts
+the whole take: the look at a carved head from tick 10738 (145 ticks, to his left, in `causeway.open`): the middle of his view on the head at 112 of its ticks.
+
+stdout | src/perform/whole.test.ts > the first whole take > looks down at nothing beside or below him while both of his hands carry one thing, and looks once at that thing itself, on the causeway (the lead's note n2410, points 1 and 2): no look of his record at the water or at his footing lies in a span he carries it, and at his one look at it the middle of his view lies on its face
+the whole take: both hands carry `disc` from tick 8410 to 9311; his looks on the way in that span: picture 8645 to 8933.
+the whole take: both hands carry `disc` from tick 10172 to 11592; his looks on the way in that span: held 10460 to 10509, picture 10523 to 10667, head 10721 to 10859, trunk 10927 to 10994.
+the whole take: both hands carry `disc` from tick 12923 to 13256; his looks on the way in that span: none.
+the whole take: the look at the thing he carries, ticks 10460 to 10509, in `causeway.open`: the middle of his view on its face at 31 of its ticks.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who does not know that both of his hands carry a thing looks down at the water and at his footing while he carries it and never at the thing itself, and each is named, judged by the watch of the world as it is
+the whole take, broken: he looks down at his footing from tick 10288 while both of his hands carry `disc`; he looks down at the water from tick 10648 while both of his hands carry `disc`; he looks down at his footing from tick 10919 while both of his hands carry `disc`; he looks down at his footing from tick 11058 while both of his hands carry `disc`; his record has 0 looks on the way at `disc`, which he carries in both hands: one is asked
+
+stdout | src/perform/whole.test.ts > the first whole take > sets the thing both of his hands carry down at his stand before what he cuts, and takes it up there again (walk_builder's place 2; the lead's note n2930, point 3 (5), which holds for the cut alone by the lead's note n3043, Ask B): from the tick it is out of his hands to the cut's end, the step of the table, his feet go no further than walk.stepLengthM from where they stood, and it lies no further from his feet than that step and performer.build.armReachM; and as both hands take it up again it lies no further from his feet than that: he walked back to it
+the whole take: `disc` out of his hands from tick 9312 (in `causeway.vines`), in both hands again at tick 10172 (in `causeway.open`): the cut ends at tick 9655; up to there his feet go 0.00 m from where they stood at the most, and it lies 0.56 m from his feet at the most; as he takes it up it lies 0.56 m from his feet.
+the whole take: `disc` out of his hands from tick 11593 (in `gate.vines`), in both hands again at tick 12923 (in `gate.socket`): the cut ends at tick 11976; up to there his feet go 0.00 m from where they stood at the most, and it lies 0.56 m from his feet at the most; as he takes it up it lies 0.56 m from his feet.
+the whole take: `disc` out of his hands from tick 13257 (in `gate.fitted`), not taken up again: the cut ends at tick 13627; up to there his feet go 0.00 m from where they stood at the most, and it lies 0.00 m from his feet at the most; as he takes it up it lies 0.00 m from his feet.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who walks on to his stand after he set the thing down, by performer.build.curtainStandBackM more, is named for his feet and for where it lies; one who takes it up from where he breathed, that much further off, is named: he did not walk back to it; and one who never sets it down about a step of the table is named
+the whole take, broken: he sets `disc` down at tick 9312 (in `causeway.vines`) and takes it up again at tick 10172: up to the cut's end his feet go 0.90 m from where they stood as he set it down, further than a step (0.7 m): it was not set down at his stand before what he cuts; he sets `disc` down at tick 9312 (in `causeway.vines`) and takes it up again at tick 10172: up to the cut's end it lies 1.46 m from his feet at the most, further than a step and an arm's reach (1.32 m); he sets `disc` down at tick 11593 (in `gate.vines`) and takes it up again at tick 12923: up to the cut's end his feet go 0.90 m from where they stood as he set it down, further than a step (0.7 m): it was not set down at his stand before what he cuts; he sets `disc` down at tick 11593 (in `gate.vines`) and takes it up again at tick 12923: up to the cut's end it lies 1.46 m from his feet at the most, further than a step and an arm's reach (1.32 m); he sets `disc` down at tick 9312 (in `causeway.vines`) and takes it up again at tick 10172: as he takes it up it lies 1.46 m from his feet, further than a step and an arm's reach (1.32 m): he did not walk back to it; he sets `disc` down at tick 11593 (in `gate.vines`) and takes it up again at tick 12923: as he takes it up it lies 1.46 m from his feet, further than a step and an arm's reach (1.32 m): he did not walk back to it
+
+stdout | src/perform/whole.test.ts > the first whole take > has the thing he set down at his stand well inside his frame as he takes it up again (the lead's note n2930, point 3 (5), its look): at the tick his hands take it, its grip stands in his frame no nearer the edge than a quarter of the way from the middle
+the whole take: `disc`, set down at tick 9312, taken up again at tick 10172: its grip in his frame at x -0.01, y -0.66 (1 is the edge).
+the whole take: `disc`, set down at tick 11593, taken up again at tick 12923: its grip in his frame at x -0.01, y -0.66 (1 is the edge).
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): one who takes the thing up from right before his feet, its grip at the lower edge of his frame as the take before this test had it (y -0.98), is named at each place; and one who takes up again no thing he set down is named
+the whole take, broken: `disc`, set down at tick 9312, is taken up again at tick 10172 with its grip at x -0.01, y -0.98 of his frame (1 is the edge): nearer the edge than a quarter, or outside; `disc`, set down at tick 11593, is taken up again at tick 12923 with its grip at x -0.01, y -0.98 of his frame (1 is the edge): nearer the edge than a quarter, or outside
+
+stdout | src/perform/whole.test.ts > the first whole take > carries the thing in both hands low (the lead's notes n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame's lower edge", and n3044, Ask B: "the disc carried low behind a new key", performer.build.carryLowerM): at every tick both hands carry it and his look is no lower than his look on the way (performer.build.walkLookDownDeg and the idle drift of his head below the flat), no point of it as the hands draw it stands in his frame
+the whole take: both hands carry a thing at 2657 ticks; with performer.build.carryLowerM at 0.35 m, at the ticks his look is no lower than his look on the way the thing as it is drawn could rise 0.121 m (by steps of 0.011 m; tick 9199) before a point of it entered his frame.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of the take's record, not a second performance): a performer who carries the thing where his hands had it before performer.build.carryLowerM, that much higher, before his chest, is named for the thing in his frame; and a take in which he carries nothing at such a look is named
+the whole take, broken: 3 spans named; the first: `disc`, carried in both hands, stands in his frame from tick 8552 to 9199 at a look no lower than his look on the way (-8.3 degrees): 34 of the 64 points of it as it is drawn, at the most
+
+stdout | src/perform/whole.test.ts > the first whole take > looks at the thing he carries in its own time (the lead's note n2930, point 3 (5)): the look begins no sooner than he has carried it for the longest look of a stop and the longest gap between two looks, no look in turn at what stands tall is begun between the tick it is due and the tick it begins, and it is let go no later than the shortest look beside the way before his hands let the thing go
+the whole take: the look at the thing he carries, ticks 10460 to 10509: begun 4.80 s after both hands took it up (due at 4.80 s), let go 18.05 s before his hands let it go.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails (a copy of his record, not a second performance): a look at the carried thing that waits for its turn until the last ticks before he sets the thing down is named for the turn it waited for and for its end at the brink of the setting down, and its face is not in the middle of his view for long enough; one begun as he takes it up is named too soon
+the whole take, broken: the look at `disc` from tick 11588 begins 23.60 s after both hands took it up, after a look in turn at what stands tall (from tick 10927) that began when it was due already (4.80 s): it waited for a turn; the look at `disc` from tick 11588 is let go 0.00 s before his hands let the thing go: nearer to that than the shortest look beside the way lasts (1.1 s); the look at the thing he carries from tick 11588 has the middle of his view on its face for 0.00 s only
+
+stdout | src/perform/whole.test.ts > the first whole take > rests his right hand and what it carries low while his head is under the water (the lead's notes n3040 of Dec 5, 2026, point 3, and n3030, point 3): at the ticks his eyes are under the water he stands in, until the table's next step (then a hand of his reaches into the pool), no hand and no point of what the right hand carries stands in his frame above the lowest tenth of its height at more than a tenth of them
+the whole take, under the water: his eyes are under, at the step they went under at, at 464 ticks (25053 to 25516); the right hand holds a thing; a hand or what it carries stands above the lowest tenth of his frame at 20 of them (25053 to 25516).
+
+stdout | src/perform/whole.test.ts > the first whole take > looks into the pool with his head under the water, and not long (the lead's note n2440, point 2, faults 1, 2, 4 and 5): his eyes are under for 12 s at most; each second shows a sunken thing; the furthest sunken thing stands in the middle third of his view before his hand closes; his head turns no faster than 103.5 degrees a second; and through the pull the ring stands within the middle third of his view, where it lay and where the scene has it
+the whole take, under the water: second 1 (ticks 25053 to 25112): in the middle third of his view, no sunken thing (his head is turning); else in his view, Ring under the surface | Sunken head, toppled, wrapped in roots | Sunken boulder or broken piece | Pale roots on the floor under the water | Ring head under the surface, in the pool.
+the whole take, under the water: second 2 (ticks 25113 to 25172): in the middle third of his view, no sunken thing (his head is turning); else in his view, Ring under the surface | Sunken head, toppled, wrapped in roots | Sunken boulder or broken piece.
+the whole take, under the water: second 3 (ticks 25173 to 25232): in the middle third of his view, Sunken boulder or broken piece; else in his view, Ring under the surface | Sunken head, toppled, wrapped in roots | Ring head under the surface, in the pool | Pale roots on the floor under the water | Sunken plank.
+the whole take, under the water: second 4 (ticks 25233 to 25292): in the middle third of his view, Sunken boulder or broken piece | Ring under the surface; else in his view, Ring head under the surface, in the pool | Sunken head, toppled, wrapped in roots | Sunken plank | Pale roots on the floor under the water.
+the whole take, under the water: second 5 (ticks 25293 to 25352): in the middle third of his view, Ring under the surface | Sunken boulder or broken piece; else in his view, Sunken head, toppled, wrapped in roots | Sunken plank.
+the whole take, under the water: second 6 (ticks 25353 to 25412): in the middle third of his view, Ring under the surface | Sunken boulder or broken piece; else in his view, Sunken head, toppled, wrapped in roots | Sunken plank.
+the whole take, under the water: second 7 (ticks 25413 to 25472): in the middle third of his view, Ring under the surface | Sunken boulder or broken piece; else in his view, Sunken head, toppled, wrapped in roots | Sunken plank.
+the whole take, under the water: second 8 (ticks 25473 to 25532, his hand closed on the thing): in the middle third of his view, Ring under the surface | Sunken boulder or broken piece; else in his view, Sunken head, toppled, wrapped in roots | Sunken plank.
+the whole take, under the water: second 9 (ticks 25533 to 25592, his hand closed on the thing): in the middle third of his view, Ring under the surface | Sunken boulder or broken piece; else in his view, Sunken head, toppled, wrapped in roots | Sunken plank | Ring head under the surface, in the pool.
+the whole take, under the water: second 10 (ticks 25593 to 25652, his hand closed on the thing): in the middle third of his view, Ring under the surface | Sunken boulder or broken piece; else in his view, Ring head under the surface, in the pool | Sunken head, toppled, wrapped in roots | Sunken plank.
+the whole take, under the water: second 11 (ticks 25653 to 25710): in the middle third of his view, Ring under the surface | Sunken boulder or broken piece; else in his view, Ring head under the surface, in the pool | Sunken head, toppled, wrapped in roots | Sunken plank.
+the whole take: his eyes are under the water from tick 25053 to 25710, 10.97 s; his fastest head turn there, 25.1 degrees a second at tick 25189; a hand that closed under the water is closed from tick 25517 to 25649 on `ring 1`; the furthest sunken thing, Sunken boulder or broken piece, first in the middle third at tick 25197.
+
+stdout | src/perform/whole.test.ts > the first whole take > looks back into the hall as it comes down, as the picture of the escape inside looks, going on backward and never standing (references/approved, the picture of the escape inside; the lead's notes n3040, point 3, and n3045, point 1: the part furthest from its approved picture; n3030, point 1): where a picture of the unit was taken beside his way, looking back along it, what it looks at (the end of its line of sight in its own area) stands in the middle third of his frame for a shortest look on end as he goes by where it was taken (within a step of it), and his feet go on at every tick of it; a copy of the record in which his head stays on his way fails, and so does one in which he stands for the look
+the whole take, the look back: in `escape` what the picture looks at stands in the middle third of his frame at 91 ticks on end (37223 to 37313, 1.52 s); his feet 0.09 m from where it was taken at the nearest, and they go 0.67 m a second at the least.
+the whole take's record, his head on his way: in `escape` what the picture taken beside his way, looking back along it, looks at stands in the middle third of his frame, as he goes by where it was taken, for 0.00 s on end at the most: not a shortest look (1.1 s)
+the whole take's record, his feet still: in `escape` he stands still for his look back at 91 of its 91 ticks, first at tick 37223: what catches a walker who stops there is the water
+
+stdout | src/perform/whole.test.ts > the first whole take > goes under where the picture of the pool was taken from, and looks as it looks (references/approved, the picture under the water; the lead's notes n3040 and n3045: the part furthest from its approved picture first): his eyes are within performer.build.passWithinM of the camera's place, with what the picture looks at in the middle third of his view, for a shortest look at least, and that look is his first under the water; a copy of the record in which his eyes are a step further from that place fails, and so does one in which that look comes a shortest look later
+the whole take, under the water: his eyes are within 0.3 m of where the picture was taken from, with what it looks at in the middle third of his view, at 147 ticks in one run from tick 25053 (2.45 s; 0.00 s after his eyes went under at tick 25053); nearest to it at tick 25070, 0.00 m.
+the whole take's record, his eyes a step further from the picture's place: under the water his eyes are within 0.3 m of where the picture of the place was taken from, with what it looks at in the middle third of his view, for 0.00 s: not a shortest look (1.1 s)
+the whole take's record, the picture's look a shortest look later: the look of the picture taken under the water is not his first look there: it begins 1.12 s after his eyes went under
+
+stdout | src/perform/whole.test.ts > the first whole take > holds the look of the picture taken under the water for a shortest look, his head at rest (references/approved, the picture under the water; the deputy's note n3048, point 2: the worst fault beside its picture): his eyes are within performer.build.passWithinM of the camera's place and his look rests on what the picture looks at, no further off it than performer.build.idleHeadDeg, at a shortest look's ticks on end; a copy of the record in which his look leaves it after half a shortest look fails
+the whole take, under the water: his look rests on what the picture looks at (within 1.3 degrees, his eyes within 0.3 m of its place) at 71 ticks on end from tick 25109 (1.18 s); his eyes are under the water at 658 ticks (10.97 s).
+the whole take's record, his look off the picture's after half a shortest look: under the water his look rests on what the picture of the place looks at (within 1.3 degrees of it, his eyes within 0.3 m of where it was taken from) at 33 ticks on end: not a shortest look (66 ticks)
+
+stdout | src/perform/whole.test.ts > the first whole take > bends to the thing a picture was taken close to, as near as the place lets him and no nearer than the lead allows (references/approved, the picture of the idol, close; the deputy's note n3099: "BUILD the bend, 0.33 to 0.42 of frame height, and no step past 0.42 without the lead's word"): his look rests on the idol with it the allowed share of his frame's height, to two places, for a shortest look on end, and at no tick his look rests on it does it take more; a copy of the record with the thing as small as it stood at the least while he stood by it, and a copy with it a fiftieth of the frame larger, are each named
+the whole take, the thing a picture was taken close to (`idol`): 1847 ticks with him standing by it, his look resting on it at 731 of them, it 0.4197 of his frame's height at the most there; 0.415 or more at 162 ticks on end from tick 33012 (2.70 s), his eyes 0.904 to 0.905 m from its middle.
+the whole take's record, the thing as small as it stood at the least while he stood by it (0.272): his look rests on the thing a picture was taken close to (within 1.3 degrees of its middle) with it 0.415 of his frame's height or more at 0 ticks on end: not a shortest look (66 ticks)
+the whole take's record, the thing a fiftieth of the frame larger: at 408 ticks his look rests on the thing and it takes more than 0.42 of his frame's height (the most 0.4397, at tick 33012): a step past what the lead allows
+
+ ✓  others  src/scenes/escape/slow.test.ts (6 tests) 48453ms
+     ✓ rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise  29661ms
+     ✓ sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third  9667ms
+     ✓ has a person who holds his keys a third of the time through every room by his third try  3150ms
+     ✓ fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note  5932ms
+stdout | tests/scenes/near-held.test.ts > a person who walks wrong in the near half > is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back
+near-held: 26 take-overs by 8 turns: {"on the way":36,"back on the way":160,"set back":12,"HELD":0}; the most steps aside or back in one: 3
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in looks about him as he does in the air, and each is named: the time under, the seconds that show no sunken thing, the head's turn, and the ring outside the middle third through the pull; and a copy of the kept take's record (not a second performance) in which the furthest thing never stands in the middle is named for it
+the whole take, broken: his eyes are under the water for 22.1 s from tick 25053: over 12 s; second 1 under the water (from tick 25053) shows no sunken thing at 31 of its 60 ticks; second 2 under the water (from tick 25113) shows no sunken thing at 60 of its 60 ticks; second 3 under the water (from tick 25173) shows no sunken thing at 51 of its 60 ticks; second 4 under the water (from tick 25233) shows no sunken thing at 60 of its 60 ticks; second 5 under the water (from tick 25293) shows no sunken thing at 60 of its 60 ticks; second 6 under the water (from tick 25353) shows no sunken thing at 60 of its 60 ticks; second 7 under the water (from tick 25413) shows no sunken thing at 60 of its 60 ticks; second 8 under the water (from tick 25473) shows no sunken thing at 60 of its 60 ticks; second 9 under the water (from tick 25533) shows no sunken thing at 60 of its 60 ticks; second 10 under the water (from tick 25593) shows no sunken thing at 60 of its 60 ticks; second 11 under the water (from tick 25653) shows no sunken thing at 60 of its 60 ticks; second 12 under the water (from tick 25713) shows no sunken thing at 60 of its 60 ticks; second 13 under the water (from tick 25773) shows no sunken thing at 60 of its 60 ticks; second 14 under the water (from tick 25833) shows no sunken thing at 60 of its 60 ticks; second 15 under the water (from tick 25893) shows no sunken thing at 60 of its 60 ticks; second 16 under the water (from tick 25953) shows no sunken thing at 60 of its 60 ticks; second 17 under the water (from tick 26013) shows no sunken thing at 60 of its 60 ticks; second 18 under the water (from tick 26073) shows no sunken thing at 32 of its 60 ticks; his head turns 208.9 degrees a second at tick 25699 under the water: over 103.5, at 119 ticks; through the pull (ticks 26188 to 26320) what his hand closed on (ring 1) stands outside the middle third of his view at 133 of 133 ticks, first at 26188
+the whole take's record, the furthest thing never in the middle: the furthest sunken thing (Sunken boulder or broken piece) does not stand in the middle third of his view before his hand closes at tick 25517
+
+stdout | src/perform/whole.test.ts > the first whole take > glances at the nearer of the two as they make off, from the boat (the lead's note n2450, point 3): while it makes off the middle of its body stands within the middle third of his view, with no solid of the world between, for 30 ticks at least; his head turns under 103.5 degrees a second, to it and back; and once it is under he looks back at what the last stop names. The lead's note n2485, points 1 and 2: no thing he carries lies over that middle before it begins to go under, and he does not look on as it goes under
+the whole take: the two make off from tick 40636; the nearer (animal 0 of the state) is under at tick 40816; the middle of its body within the middle third of his view and nothing between at 70 of 180 ticks, 40697 to 40766, 59 of them before it begins to go under (tick 40756); within the middle third at 81, of which behind a solid 11 (boardwalk.near-trunk-right-of-the-break); his fastest head turn from tick 40636 on, 72.8 degrees a second at tick 40814; what the last stop names is back in his view from tick 40816 on, to the last tick 41390.
+the whole take: a thing he carries lies over the middle of its body at 0 of those 59 ticks before it begins to go under, and at 48 of the 180 it makes off; as it goes under (60 ticks) that middle stands in the middle third of his view at 22, the last of them tick 40777.
+
+stdout | src/perform/whole.test.ts > the first whole take > looks where the picture of the causeway steps looks as he climbs past the height it was taken at, the disc in both hands (world/layout.json: that picture was taken 1.5 m over his eyes in the shallows; the deputy's note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it"): the picture's line of sight stands in the middle quarter of his view at more than half of the ticks of that climb
+the whole take: 1 picture(s) taken from more than a step over his eyes at the stop beside it; picture 0: his eyes pass its height, before its camera and going its way, at 308 ticks (8645 to 8963), its line of sight in the middle quarter of his view at 283 (8670 to 8963)
+
+ ✓  others  tests/scenes/near-held.test.ts (3 tests) 133820ms
+     ✓ is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back  105090ms
+     ✓ the check can fail: with no W on the way back, the same person is held wherever he stood off the way  28725ms
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who owes no picture a look on his way keeps his eyes on the steps before his feet as he climbs, and is named: the picture's line of sight stands in the middle quarter of his view at too few ticks
+the whole take, broken: picture 0 of those he climbs to: his eyes pass the height it was taken at at 180 ticks from tick 8469, and the picture's line of sight stands in the middle quarter of his view at 0 of them: not at more than half
+
+stdout | src/perform/whole.test.ts > the first whole take > a second broken copy fails: a performer who goes straight for the end of a way he is given to keep to (he cuts its corner at the foot of the flight) climbs slantwise beside the middle of the way the picture looks along, and is named: his eyes stand more than half his own width beside the picture's line of sight (the deputy's picture note of Dec 7, 2026, 11:16 PM MT: "the way runs off to the left of the frame where the picture has it centred on the door")
+the whole take: at tick 8828, his eyes 0.08 m from the height the picture was taken at, they stand 0.04 m beside its line of sight; broken: picture 0 of those he climbs to: at tick 8807, his eyes 0.09 m from the height it was taken at, they stand 0.31 m beside the picture's line of sight over the ground: more than half his own width (0.20 m), so the way it looks along runs aslant through his view
+
+stdout | src/perform/whole.test.ts > the first whole take > makes his standing look for the picture of the causeway steps from under the place it was taken from, a step and a half aside of the stop at which he finds the disc (world/layout.json: from the stop a third of the near right head is in his frame, from under the camera both near heads stand as in the picture; the deputy's note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it"), and then comes to the stop
+the whole take: 1 picture(s) taken beside a stop and off his way; picture 0 (the stop 1.42 m from its place): 159 standing ticks with what it looks at in the middle quarter of his view, from tick 7881, his feet 0.00 m from under its place at the first and 0.00 m at the last (tick 8039)
+
+ ✓  others  src/scenes/landing/boat-way.test.ts (4 tests) 44913ms
+     ✓ brings a person who only holds W to the dock: from the first tick, from tick 22 and from the middle of the glide, with the view untouched and turned up to 30 degrees to either side, and never off the boat before its rest  22630ms
+     ✓ brings a person who holds W only from the boat's rest to the dock: with the view untouched, to 10 degrees to the right and to 30 to the left  18840ms
+     ✓ finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock  3436ms
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who knows no place a picture was taken from makes that look from the stop, and is named: his feet stand too far from under the place the picture was taken from
+the whole take, broken: picture 0 of those taken beside a stop and off his way: at the nearest of his 1 standing look(s) at what it looks at (ticks 7888 to 8046) his feet stand 1.42 m from under the place it was taken from, not within 0.3 m of it: the stop is 1.42 m from that place
+
+stdout | src/perform/whole.test.ts > the first whole take > turns to the alligator that comes up on the water behind his back as he stands to put his tools away at the crossing (config/showcase.json, the big alligator: "its eyes shine once more in the crossing, off to one side"): where one glides nearer while he stands, for twice a least look or longer, its nose stands in the middle third of his view for a least look at the least
+the whole take: an alligator glides nearer on the water of the place he stands in, within the fog's reach, while he stands: `boardwalk.end` 277 ticks from 4620 to 4896, its nose in the middle third of his view at 222 (4670 to 4891); `crossing.shallows` 150 ticks from 7455 to 7604, its nose in the middle third of his view at 85 (7520 to 7604).
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who does not know of the alligators looks on at what lies before him as one comes up behind his back, and is named: its nose stands in the middle third of his view at too few ticks
+the whole take, broken: at `boardwalk.end` an alligator glides nearer on the water, within the fog's reach, at 277 ticks at which he stands, from tick 4620, and its nose stands in the middle third of his view at 0 of them: under the 66 ticks of a least look; at `crossing.shallows` an alligator glides nearer on the water, within the fog's reach, at 149 ticks at which he stands, from tick 7602, and its nose stands in the middle third of his view at 0 of them: under the 66 ticks of a least look
+
+stdout | src/perform/whole.test.ts > the first whole take > rests the hand at his right low, the blade hanging, while he stands and looks down at an alligator that shows itself on the water under him (the lead's note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame's lower edge"; the deputy's note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")
+the whole take: he stands, a thing in the hand at his right, and looks down at an alligator that shows itself, its nose in the middle third of his view, at 393 ticks: 4670 to 4891, 4942 to 5112
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer whose hand at his right never goes lower than its rest is named: at his look down at the alligator the hand, or what it carries, stands in his frame, it does not rest low
+the whole take, broken: at his look down at the alligator that shows itself, ticks 4670 to 4891 (`boardwalk.end`), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 135 of the 156 ticks judged, first at tick 4757: it does not rest low; at his look down at the alligator that shows itself, ticks 4942 to 5112 (`boardwalk.end`), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 99 of the 105 ticks judged, first at tick 5008: it does not rest low
+
+stdout | src/perform/whole.test.ts > the first whole take > rests the hand at his right low, the blade hanging, at two more of his looks down from a stand: at the water before his feet at the foot of a climb down, and at the thing he takes last on his way in, by turns with his looks about him, and there it stays down until what it holds is put away (the lead's note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame's lower edge")
+the whole take: he stands, a thing in the hand at his right, his look so far down that the flat lies over the upper edge of his frame: at the water at the foot of a climb down at 123 ticks: 5445 to 5567; at the thing he takes last on his way in (`heart.freed`, taken at tick 34498), a thing in each hand, at 469 ticks: 32901 to 32961, 33012 to 33173, 33329 to 33396, 33611 to 33664, 33869 to 33881, 34104 to 34214; and after the last of those, the hand at his left empty, until what the hand at his right holds is put away, at 73 ticks: 34274 to 34346
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer whose hand at his right never goes lower than its rest is named at his look down at the water at the foot of a climb down, the hand, or what it carries, stands in his frame, it does not rest low; and before the thing in it is put away it stands there again. At the thing he takes last on his way in he bends to it (the deputy's note n3099 of Dec 8, 2026, 9:53 AM MT) and a hand at its rest stands under his frame: there the kept take's rows with the hand held an arm before his eyes are named
+the whole take, broken: at his look down at the water at the foot of a climb down, ticks 5445 to 5567 (`the foot of the climb down to [0, -2.2, 39.4]`), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 66 of the 66 ticks judged, first at tick 5445: it does not rest low; before he puts away what the hand at his right holds, ticks 34287 to 34363 (`heart.freed`), still looking down at the thing he takes, that hand, or what it carries, stands in his frame above the lowest tenth of its height at 51 of the 77 ticks, first at tick 34287: it comes up between its low rest and where the thing rides
+the whole take, its rows at the thing he takes last, the hand held an arm before his eyes: at his look down at the thing he takes last on his way in, ticks 33012 to 33173 (`heart.freed`), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 66 of the 66 ticks judged, first at tick 33012: it does not rest low; at his look down at the thing he takes last on his way in, ticks 33329 to 33396 (`heart.freed`), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 66 of the 66 ticks judged, first at tick 33329: it does not rest low; at his look down at the thing he takes last on his way in, ticks 34104 to 34214 (`heart.freed`), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 66 of the 66 ticks judged, first at tick 34104: it does not rest low
+
+stdout | src/perform/whole.test.ts > the first whole take > takes the thing he takes last on his way in with the hand that has just put its tool away, from where the tool rides: between the two that hand does not come up to its rest and lie across the lower edge of his look down at the thing (the lead's note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame's lower edge"; the deputy's note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")
+the whole take: at `heart.freed` he stands looking down at the thing he takes last on his way in, the hand at his right empty, at 150 ticks, 34347 to 34497, and takes it at tick 34498; a point of that hand stands in his frame above the lowest tenth of its height at 33 of them, 34465 to 34497 (a least look lasts 66 ticks)
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer whose hand sets out for its rest whenever it lets go of a thing is named at the thing he takes last on his way in: the hand at his right comes up to its rest between where its tool rides and the thing it takes
+the whole take, broken: after it has put away what it held, ticks 34347 to 34484 (`heart.freed`), still looking down at the thing he takes, the hand at his right stands empty in his frame above the lowest tenth of its height at 105 of the 137 ticks (a least look lasts 66), first at tick 34380: it comes up to its rest between where the thing rides and the thing it takes
+
+stdout | src/perform/whole.test.ts > the first whole take > keeps the hand at his left low, empty as it is, while he looks down at the thing he takes last on his way in and at it in his hand: its fingers do not come up into the lower left corner of that look (the lead's note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame's lower edge"; the deputy's note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")
+the whole take: after the hand at his right has put away what it held at `heart.freed` he stands looking down, the hand at his left empty, at 266 ticks, 34347 to 34613 (he takes the thing he takes last on his way in at tick 34498); a point of the hand at his left stands in his frame above the lowest tenth of its height at 0 of them (a least look lasts 66 ticks)
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer whose hand at his left is never lowered is named at the thing he takes last on his way in: its fingers lie in the corner of his look down
+the whole take, broken: after the hand at his right has put away what it held, ticks 34360 to 34626, still looking down at the thing he takes, the hand at his left stands empty in his frame above the lowest tenth of its height at 266 of the 266 ticks (a least look lasts 66), first at tick 34360: it comes up to its rest and lies in the corner of his look
+
+stdout | src/perform/whole.test.ts > the first whole take > rests the hand at his right low, with what it carries, while he stands and the hand at his left puts away what it holds: the blade does not stand up into the look that rests on the place before him for as long (the lead's note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame's lower edge"; the deputy's note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")
+the whole take: he stands, a thing in the hand at his right, and the hand at his left puts away what it holds at 2 ticks: 24852 (`flooded.foot`, watched 24808 to 24876, that hand or what it carries above the lowest tenth of his frame at 2 ticks, 24808 to 24809); 34251 (`heart.freed`, watched 34107 to 34346, that hand or what it carries above the lowest tenth of his frame at 0 ticks) (a least look lasts 66)
+
+stdout | tests/creatures/whole-take.test.ts > the alligator's giving way and the performer's whole walk > Landing: the animal of the arrival lies afloat at its rest, its swim in ended, by the tick the performer stands on the landing platform
+LANDING the animal lies at its rest from tick 775; the performer stands on the platform from tick 1214
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer whose hand at his right is never lowered is named where he stands and puts away what the hand at his left holds: what the other hand carries stands up into his look for as long
+the whole take, broken: as he stands and the hand at his left puts away what it holds (tick 24852, `flooded.foot`; watched from tick 24808 to 24876), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 69 of the 69 ticks (a least look lasts 66), first at tick 24808: it does not rest low beside the putting away; as he stands and the hand at his left puts away what it holds (tick 34264, `heart.freed`; watched from tick 34120 to 34363), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 213 of the 244 ticks (a least look lasts 66), first at tick 34120: it does not rest low beside the putting away
+
+stdout | src/perform/whole.test.ts > the first whole take > where he stands still the walk lays his head lower for no roof, and the stand he reads from by the edge of a low roof is the floor of the place, clear of the roof by the least the lead ruled (n3386, n3389)
+the whole take: his feet stand still at 18049 ticks, at 0 of them with his head laid lower for a roof; stands through which the table goes on, by the edge of a roof lower than his standing eyes: ticks 28854 to 30896 (2043), to `sideroom.read`, 0.604 m outside `Side passage roof`, 0.000 m over the floor of the place (the least ruled: 0.6 m)
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who knows of no roof reads from the end of the raised floor, under the edge of the low roof, and is named twice: the walk lays his standing head lower, and his stand is not clear of the roof
+the whole take, broken: his feet stand still and the walk lays his head lower for a roof at 66 ticks, 29209 to 29274, by 0.351 m at the most (tick 29272, `sideroom.read`): he stands with his head in a roof's line; the stand of ticks 28750 to 29274 (525), through which the table goes to `sideroom.read`, by the edge of `Side passage roof`: his feet stand 0.007 m outside the roof's plan, less than 0.6 m; the stand of ticks 28750 to 29274 (525), through which the table goes to `sideroom.read`, by the edge of `Side passage roof`: his feet stand 0.155 m over the floor of the place, on a raised floor, 0.007 m outside the roof's plan
+
+stdout | tests/creatures/whole-take.test.ts > the escape's two hand the water their marks (kit/addenda/009, rule 9; the lead's note n2590, point 3) > Marks: each of the two hands one mark at every tick the walk's timetable has it draw a wake, and none at its rest before or once it is under
+Escape: the beat of the two runs from tick 40151 to 41390. alligator.big: a mark at each of 180 ticks, 40636 to 40815, strength 1.000 falling to 0.011, top speed 2.848 m/s; alligator.second: a mark at each of 180 ticks, 40636 to 40815, strength 1.000 falling to 0.011, top speed 2.672 m/s.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who does not know of the alligators keeps his look where it was as the two make off, and is named: the nearer of the two never stands in the middle third of his view
+the whole take, broken: the nearer of the two stands in the middle third of his view, with nothing between, at 0 of the 180 ticks it makes off (from tick 40615): under 30; in the middle third at 0, behind nothing
+
+stdout | tests/creatures/whole-take.test.ts > the alligator drawn higher at its rest and the performer's whole take > Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place
+REST UP AND THE TAKE: with restUpM 0.04 and escapeDrawnDownM 0.02: 41390 ticks, sum 28c8aa51df68ee93cfd79d5112ac78db34499fc13607320ecffff9be2a04255f; with 0: 41390 ticks, sum 28c8aa51df68ee93cfd79d5112ac78db34499fc13607320ecffff9be2a04255f
+
+ ✓  others  tests/creatures/whole-take.test.ts (24 tests) 289644ms
+     ✓ Beside: no part of the fallen spider is nearer to the performer's middle line than half his body and the lead's 0.1 m  9559ms
+     ✓ Beside, broken: a spider that falls where it stood lies on his way  9618ms
+     ✓ Clear: no part of it is inside a solid as it falls and as it lies  39341ms
+     ✓ Reach: no leg is short of its foot as it falls and as it lies  7038ms
+     ✓ Still: once settled it lies the same to the end of the take  7516ms
+     ✓ Still, broken: a run in which it is back on its feet at one later tick  3633ms
+     ✓ Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place  43692ms
+ ❯  others  src/walk/person-coarse.test.ts (5 tests | 1 failed) 327241ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  63736ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  105523ms
+     ✓ refuses a number that is no count of ticks, and a pace that is no share 6ms
+     × gives the same inputs, the same calls at the device and stands in the same places as before the number was there 60858ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  13277ms
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer whose carrying hand stays at its place, and who does not see the animal begin to go under, is named twice: the thing he carries lies over the middle of its body, and he looks on as it goes under
+the whole take, broken: a thing he carries (idol) lies over the middle of its body at 59 of the 59 ticks at which that middle stands in the middle third of his view with no solid between, before it begins to go under; he looks on as it goes under: the middle of its body stands in the middle third of his view at 60 of the 60 ticks from the one at which it begins to go under (tick 40760) until it is under: not under 30
+
+stdout | src/perform/whole.test.ts > the first whole take > looks ahead along the boat's way at the take's start, and the way the picture of the landing looks where the boat lies still (the lead's notes n2620, point 3, and n2750, ruling b): the boat's way stands in the middle quarter of his view within the ease and the settling of his head after the start, and for no less than that long; as the boat carries him the line of the first area's camera, carried from his own eyes, stands there for no look of its own (less than the shortest of performer.build.lookSeconds); where the boat lies still it stands there for no less than a longest look before his first step, and first within a longest look
+the whole take: the boat's way stands in the middle quarter of his view for 1.13 s (68 ticks) from tick 1; as the boat carries him in the way the picture of the landing looks stands there for 0.0 s at the longest (from tick -1); the boat lies still at tick 601, and it stands there for 5.5 s before his first step, first at tick 621.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who, at the landing, looks to his side at every tick until his first step is named: his look at the start is not ahead, and the look of the picture is not held where the boat lies still; and copies of the kept take's record (not second performances) are named: the picture's look held for a longest look as the boat carries him in, the look ahead a tick late, the look at the rest a tick late
+the landing take, broken: at the take's start the boat's way stands in the middle of his view for 0.10 s (6 ticks): his look ahead is not held for 0.8 s, the ease and the settling of his head (performer.build.aimEaseSeconds and headSettleSeconds); where the boat lies still the way the picture of the place looks stands in the middle of his view for 0.0 s before his first step: not 2.4 s (performer.build.lookSeconds, the longest look); the look of the picture of the place is not his first look where the boat lies still: it comes at no tick, not within 2.4 s (a longest look)
+the whole take's record, broken: as the boat carries him in, the way the picture of the place looks stands in the middle of his view for 2.4 s from tick 16: a look of its own (performer.build.lookSeconds, the shortest look, 1.1 s), and that look is owed where the boat lies still only (the lead's note n2750, b); at the take's start his look is not ahead along the boat's way: that way stands in the middle of his view at 0.8 s first, not within 0.8 s of the start (performer.build.aimEaseSeconds and headSettleSeconds); the look of the picture of the place is not his first look where the boat lies still: it comes 2.4 s after, not within 2.4 s (a longest look)
+
+stdout | src/perform/whole.test.ts > the first whole take > plays the fight's acts whatever tick he comes to it at (the lead's note n2620, point 2): in the kept take and in a second performance that stands 80 ticks more before its first step, the table has the lantern's act of the fight 3 times or more, every hit of the fight counts once, the last of them fells the spider, and no set-back takes him
+the whole take, the fight: the lantern's act 4 times, 4 hits of 4, fallen true, 0 set-backs; begun 80 ticks later: the lantern's act 4 times, 4 hits of 4, fallen true, 0 set-backs.
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer whose hand with the lantern never leaves its rest is named: the table has the lantern's act of the fight fewer than 3 times
+the whole take, the fight, broken: the table has the lantern's act of the fight 0 times: not 3 or more
+
+stdout | src/perform/whole.test.ts > the first whole take > raises the lantern into the lower left of his view where he stops to look (the lead's note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least, save where his stop to look is a reading (the lead's note n2930, point 3 (1): there the hand at his left stays down); at each raise the lantern (its top, its middle or its foot) stands inside his frame, left of the frame's middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; while it is fully up and his feet stand his look stays on what he raised it for (the lead's note n2610, point 2: the point his look went to stays in the middle half of his view); and the hand that holds it is turned no further from the flat than hands.build.lanternHoldTurnDeg
+the whole take: the lantern is in a hand at 10098 ticks of roots, heart; he raises it 4 times (in the frame, left and below are under 0 and the edges at 1):
+  from tick 16497, 228 ticks, in `roots.murals`: in the lower left of his view (its top, its middle or its foot) at 190 ticks (3.17 s), its middle at [-0.62, -0.74] of the frame at its height; across the line of his look at 0 ticks; his look away from what he raised it for at 0 of the 146 ticks it is fully up and his feet stand; the hand turned 13.8 degrees from the flat at the most.
+  from tick 17614, 209 ticks, in `roots.murals`: in the lower left of his view (its top, its middle or its foot) at 167 ticks (2.78 s), its middle at [-0.61, -0.71] of the frame at its height; across the line of his look at 0 ticks; his look away from what he raised it for at 0 of the 127 ticks it is fully up and his feet stand; the hand turned 1.6 degrees from the flat at the most.
+  from tick 20754, 209 ticks, in `roots.webs`: in the lower left of his view (its top, its middle or its foot) at 146 ticks (2.43 s), its middle at [-1.08, -1.96] of the frame at its height; across the line of his look at 0 ticks; his look away from what he raised it for at 0 of the 0 ticks it is fully up and his feet stand; the hand turned 23.7 degrees from the flat at the most.
+  from tick 32944, 228 ticks, in `heart.freed`: in the lower left of his view (its top, its middle or its foot) at 195 ticks (3.25 s), its middle at [-0.59, -0.62] of the frame at its height; across the line of his look at 0 ticks; his look away from what he raised it for at 0 of the 146 ticks it is fully up and his feet stand; the hand turned 14.9 degrees from the flat at the most.
+  apart from the raises the lantern stands in the lower left of his view at 372 ticks (the hand at its rest, his look down).
+  his stop to look is a reading in `sideroom`: no raise is asked there, and one is asked in each other area named.
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Usual: walk's person beside the whole take fells the spider and is set back nowhere
+Usual: {"takeCut":21291,"cut":20709,"drop":20949,"takeFell":23546,"fell":23545,"hits":13,"setBacks":[],"ticks":23576}
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on
+Slower: pace 0.5: 58254 ticks of his; set-backs in the fight [[49484,"The spider","roots.opening"],[52152,"The spider","roots.rears"]]; of all 4; states [{"state":"roots.cutWebs","tick":45255,"times":3},{"state":"roots.rears","tick":47464,"times":7},{"state":"roots.opening","tick":47533,"times":6},{"state":"roots.fallen","tick":55158,"times":1},{"state":"roots.far","tick":58013,"times":1}]; ended in roots.far; stopped by null
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: a performer who raises the lantern to the middle of his view (the place he is given dropped for one on the line of his look, a hand's breadth to its right) and who looks away to his side a second after it is fully up, is named three times at a raise: the lantern lies across the line of his look, it does not stand in the lower left of his view for 2 to 4 s, and his look leaves what he raised it for
+the whole take, broken: in `heart` he raises the lantern at no stop to look; at the raise from tick 16497 (`roots.murals`, 228 ticks) the lantern stands in the lower left of his view for 0.62 s: not 2 to 4 s; at the raise from tick 16497 (`roots.murals`) the lantern lies across the line of his look at 173 of its 228 ticks; at the raise from tick 16497 (`roots.murals`) his look leaves what he raised the lantern for at 75 of the 146 ticks it is fully up and his feet stand
+
+stdout | src/perform/whole.test.ts > the first whole take > does the acts he stays after at the layout's stops (found Dec 7, 2026: in the hall of roots the cut, the lighting of the murals and both stays, 40 s, were made at the hall's mouth): where one cut takes two shapes of the scene his feet stand nearest to the one that hangs over the thing of the next act; an act that leaves the table where it stands is not passed over: the light is up before his eyes, on the stop, for a shortest look or more; he stands on the stop the layout's way has for it for as many of the shortest looks as the stay has looks; and from there his looks at the thing, half the stay's looks or more, never rest twice running at one place
+the whole take: tick 16411, `cut roots` in `roots.curtains` took 2 shapes: `roots.hanging-roots-thick-near-left` 1.79 m from his feet; `roots.hanging-roots-thick-right-over-the-murals` 0.51 m from his feet, over `murals`.
+the whole take: the stay after `light murals` in `roots.murals` (12 looks): the layout's stop [0.8, 0.0, -16.0]; 3253 ticks in the state, 1971 of them on the stop (32.9 s), the light up there for 2.8 s; his look rests on the thing from there 7 times: tick 17557 for 4.4 s at [2.35, 1.70, -16.10]; tick 17823 for 2.6 s at [2.35, 1.44, -16.78]; tick 18107 for 2.8 s at [2.35, 1.86, -16.27]; tick 18372 for 2.9 s at [2.35, 1.62, -16.61]; tick 18718 for 1.7 s at [2.35, 1.79, -16.95]; tick 18984 for 1.7 s at [2.35, 1.89, -16.44]; tick 19239 for 2.3 s at [2.35, 1.90, -15.93].
+
+stdout | src/perform/whole.test.ts > the first whole take > a broken copy fails: copies of the kept take's record (not second performances) are named: his feet nearest to the roots that hang over nothing (as he stood until Dec 7, 2026); the light never up on the stop; a tick too few on the layout's stop; and every look at the thing at the one place
+the whole take's record, broken: tick 16411, `cut roots` in `roots.curtains`: his feet stood nearest to `roots.hanging-roots-thick-right-over-the-murals` (0.51 m), and `roots.hanging-roots-thick-near-left`, which hangs over `murals`, was 1.79 m off: the blade did not go into what covers the thing of the next act; the stay after `light murals` in `roots.murals`: on the layout's stop for it, [0.8, 0.0, -16.0], the light is up for 0.0 s: not 1.1 s (a shortest look) or more: he passed the act over; the stay after `light murals` in `roots.murals`: he stands on the layout's stop for it, [0.8, 0.0, -16.0], for 13.18 s: not 13.20 s (12 looks of the shortest look) or more; the stay after `light murals` in `roots.murals`: his look at the thing from tick 17823 rests where the look before it rested (0.00 m apart): not along it; the stay after `light murals` in `roots.murals`: his look at the thing from tick 18107 rests where the look before it rested (0.00 m apart): not along it; the stay after `light murals` in `roots.murals`: his look at the thing from tick 18372 rests where the look before it rested (0.00 m apart): not along it; the stay after `light murals` in `roots.murals`: his look at the thing from tick 18718 rests where the look before it rested (0.00 m apart): not along it; the stay after `light murals` in `roots.murals`: his look at the thing from tick 18984 rests where the look before it rested (0.00 m apart): not along it; the stay after `light murals` in `roots.murals`: his look at the thing from tick 19239 rests where the look before it rested (0.00 m apart): not along it
+
+stdout | src/perform/whole.test.ts > the first whole take > keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none
+the whole take: 1 touchings an act names (197 ticks); 0 touchings no act names (0 ticks).
+the whole take: `pull ring 1`: the other hand at `Deep pool, main part, with its kerb` from tick 25492 for 197 ticks, 194 of them inside it (the thing of the act lies within that solid).
+
+stdout | src/perform/whole.test.ts > the first whole take > moves without a fault of the motion watch at any tick of the whole take: the head leads the body, the feet, the turns, the head and the hands change smoothly, no pause is frozen, the hands and the head keep clear of each other and of the world; a hand at the solid that the thing of its act itself lies within (addendum 009, rule 11: ring 1 on the sunken head in the deep pool) is counted and said, not failed
+the whole take: 0 faults of the motion watch in 41390 ticks; 197 ticks of a hand at the solid that the thing of its act lies within, said and not failed (`pull ring 1`: the other hand at `Deep pool, main part, with its kerb`, ticks 25492 to 25688).
+
+stdout | src/perform/whole.test.ts > the first whole take > brings a hand back clear of the solid it reached into (addendum 009, rule 7: the hand's way up at the deep pool's kerb): once a hand that gripped a thing within a solid has left that solid by performer.build.clearHandsM, it stays that clear of it for the rest of the way in
+the whole take: after `pull ring 1` the other hand stays 0.087 m clear of `Deep pool, main part, with its kerb` at the least (tick 25701) on the rest of the way in.
+
+stdout | src/perform/whole.test.ts > the first whole take > is touched by no dressed creature: at every tick the skin of each, as its rig poses it, stands clear of his body
+the whole take: the skin of `alligator` comes within 1.580 m of the walker's body at the least, at tick 4915 (drawn at 38434 ticks).
+
+stdout | src/perform/whole.test.ts > the first whole take > says the ticks at which a hand's own point lies inside the walk's column, by run, and fails on none of them: every tick of the take is seen, and the runs hold every tick counted
+the whole take: a hand's own point inside the walk's column (round, 0.4 m across, from his feet to his head): the main hand at 1911 ticks, the other at 504, in 43 runs, of 41390 ticks; a measure, no fault.
+the whole take: inside the column: the main hand, ticks 7486 to 7528 (43): 0.181 m from the axis at the least, at tick 7491, 1.062 m over his feet, in `crossing.shallows`, `machete` in the hand.
+the whole take: inside the column: the other hand, ticks 7557 to 7605 (49): 0.176 m from the axis at the least, at tick 7563, 1.047 m over his feet, in `crossing.shallows`, `lantern` in the hand.
+the whole take: inside the column: the main hand, ticks 9390 to 9438 (49): 0.180 m from the axis at the least, at tick 9396, 0.959 m over his feet, in `causeway.vines`, the hand empty.
+the whole take: inside the column: the main hand, ticks 9734 to 9795 (62): 0.126 m from the axis at the least, at tick 9789, 1.107 m over his feet, in `causeway.open`, the hand empty.
+the whole take: inside the column: the main hand, ticks 12093 to 12093 (1): 0.200 m from the axis at the least, at tick 12093, 0.950 m over his feet, in `gate.socket`, the hand empty.
+the whole take: inside the column: the main hand, ticks 12096 to 12097 (2): 0.200 m from the axis at the least, at tick 12096, 0.950 m over his feet, in `gate.socket`, the hand empty.
+the whole take: inside the column: the main hand, ticks 12099 to 12099 (1): 0.200 m from the axis at the least, at tick 12099, 0.950 m over his feet, in `gate.socket`, the hand empty.
+the whole take: inside the column: the other hand, ticks 14272 to 14287 (16): 0.192 m from the axis at the least, at tick 14282, 0.945 m over his feet, in `logrun.sill`, `lantern` in the hand.
+the whole take: inside the column: the other hand, ticks 15660 to 15676 (17): 0.179 m from the axis at the least, at tick 15671, 1.361 m over his feet, in `logrun.past`, `lantern` in the hand.
+the whole take: inside the column: the main hand, ticks 21290 to 21290 (1): 0.191 m from the axis at the least, at tick 21290, 1.432 m over his feet, in `roots.webs`, `machete` in the hand.
+the whole take: inside the column: the main hand, ticks 22878 to 22884 (7): 0.082 m from the axis at the least, at tick 22881, 1.335 m over his feet, in `roots.opening`, `machete` in the hand.
+the whole take: inside the column: the main hand, ticks 23208 to 23213 (6): 0.083 m from the axis at the least, at tick 23210, 1.379 m over his feet, in `roots.opening`, `machete` in the hand.
+the whole take: inside the column: the main hand, ticks 23538 to 23544 (7): 0.084 m from the axis at the least, at tick 23541, 1.364 m over his feet, in `roots.opening`, `machete` in the hand.
+the whole take: inside the column: the other hand, ticks 24872 to 24872 (1): 0.200 m from the axis at the least, at tick 24872, 0.950 m over his feet, in `flooded.foot`, the hand empty.
+the whole take: inside the column: the other hand, ticks 24875 to 24875 (1): 0.200 m from the axis at the least, at tick 24875, 0.950 m over his feet, in `flooded.foot`, the hand empty.
+the whole take: inside the column: the other hand, ticks 24878 to 24892 (15): 0.195 m from the axis at the least, at tick 24889, 0.946 m over his feet, in `flooded.foot`, the hand empty.
+the whole take: inside the column: the other hand, ticks 25292 to 25485 (194): 0.164 m from the axis at the least, at tick 25310, 0.041 m over his feet, in `flooded.under`, the hand empty.
+the whole take: inside the column: the main hand, ticks 25296 to 25721 (426): 0.163 m from the axis at the least, at tick 25312, 0.042 m over his feet, in `flooded.under`, `machete` in the hand.
+the whole take: inside the column: the other hand, ticks 25695 to 25742 (48): 0.140 m from the axis at the least, at tick 25737, 0.923 m over his feet, in `flooded.catch1`, the hand empty.
+the whole take: inside the column: the other hand, ticks 29033 to 29147 (115): 0.121 m from the axis at the least, at tick 29084, 0.355 m over his feet, in `sideroom.read`, the hand empty.
+the whole take: inside the column: the main hand, ticks 32981 to 33190 (210): 0.146 m from the axis at the least, at tick 33007, 0.430 m over his feet, in `heart.freed`, `machete` in the hand.
+the whole take: inside the column: the main hand, ticks 33311 to 33614 (304): 0.147 m from the axis at the least, at tick 33406, 0.444 m over his feet, in `heart.freed`, `machete` in the hand.
+the whole take: inside the column: the main hand, ticks 33622 to 33854 (233): 0.143 m from the axis at the least, at tick 33655, 0.434 m over his feet, in `heart.freed`, `machete` in the hand.
+the whole take: inside the column: the main hand, ticks 33892 to 34225 (334): 0.142 m from the axis at the least, at tick 34152, 0.439 m over his feet, in `heart.freed`, `machete` in the hand.
+the whole take: inside the column: the other hand, ticks 34242 to 34270 (29): 0.198 m from the axis at the least, at tick 34245, 0.964 m over his feet, in `heart.freed`, `lantern` in the hand.
+the whole take: inside the column: the other hand, ticks 34273 to 34291 (19): 0.194 m from the axis at the least, at tick 34287, 0.939 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34322 to 34365 (44): 0.195 m from the axis at the least, at tick 34331, 0.909 m over his feet, in `heart.freed`, `machete` in the hand.
+the whole take: inside the column: the main hand, ticks 34369 to 34372 (4): 0.200 m from the axis at the least, at tick 34369, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34376 to 34377 (2): 0.200 m from the axis at the least, at tick 34376, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34380 to 34381 (2): 0.200 m from the axis at the least, at tick 34380, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34383 to 34383 (1): 0.200 m from the axis at the least, at tick 34383, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34386 to 34386 (1): 0.200 m from the axis at the least, at tick 34386, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34388 to 34388 (1): 0.200 m from the axis at the least, at tick 34388, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34390 to 34390 (1): 0.200 m from the axis at the least, at tick 34390, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34392 to 34392 (1): 0.200 m from the axis at the least, at tick 34392, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34395 to 34395 (1): 0.200 m from the axis at the least, at tick 34395, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34397 to 34398 (2): 0.200 m from the axis at the least, at tick 34398, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34402 to 34403 (2): 0.200 m from the axis at the least, at tick 34403, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34420 to 34422 (3): 0.200 m from the axis at the least, at tick 34420, 0.950 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 34426 to 34451 (26): 0.175 m from the axis at the least, at tick 34446, 1.018 m over his feet, in `heart.freed`, the hand empty.
+the whole take: inside the column: the main hand, ticks 38174 to 38181 (8): 0.195 m from the axis at the least, at tick 38177, 1.355 m over his feet, in `escape.logrun`, `idol` in the hand.
+the whole take: inside the column: the main hand, ticks 38618 to 38665 (48): 0.196 m from the axis at the least, at tick 38640, 1.364 m over his feet, in `escape.logrun`, `idol` in the hand.
+the whole take: inside the column: the main hand, ticks 38830 to 38907 (78): 0.138 m from the axis at the least, at tick 38851, 1.359 m over his feet, in `escape.logrun`, `idol` in the hand.
+
+stdout | src/perform/whole.test.ts > the first whole take > goes through the gap of the round door on its line: within half a body's width of the gap's middle his feet stand no further than performer.build.arriveWithinM beside the line
+the whole take: in the gap of the round door for 24 ticks, 0.001 m beside its line at the most.
+
+stdout | src/perform/whole.test.ts > the first whole take > comes to the gap of the round door clear of the end of the wall before it: over the last body's width of his way to where he stops before the gap, his feet stand no further than performer.build.arriveWithinM beside the line that comes in from a body's width back and a body's width out
+the whole take: coming to where he stops before the gap of the round door for 33 ticks, 0.013 m beside the line in at the most.
+
+stdout | src/perform/whole.test.ts > the first whole take > rides in at the start: where the floor under his feet carries him from the first tick on (the flat boat gliding in along its line), his inputs ask no step and the table stays in its first state until that floor lies still
+the whole take: carried in for 600 ticks (10.0 s), 8.00 m of the 8.00 m of the layout's line; 0 of those ticks with a step asked.
+
+stdout | src/perform/whole.test.ts > the first whole take > stands on the boat as it carries him off: he comes to a stand within performer.build.arriveWithinM of the middle of its floor, his inputs ask no step after that, and he is there at the last tick
+the whole take: on the boat's floor for 1240 ticks as it is carried off, 0.021 m from its middle at the last, 0 ticks with a step asked after he stood there.
+
+stdout | src/perform/whole.test.ts > the first whole take > rides on past the front: the take does not end while the world still owes the route a cue that its own system gives when the change comes (the wave born, at the boat, and past it), unless the boat under him has come to rest
+the whole take: at its end the world still owes no cue of the 3 it gives later; the boat moved 0.0217 m in the last tick he stood on it.
+
+stdout | src/perform/whole.test.ts > the first whole take > presses against nothing: the walk never holds his feet back, in one go, by more than performer.build.passWithinM of the way his inputs ask
+the whole take: held back by 0.001 m at the most, in one go.
+
+ ✓  others  src/perform/whole.test.ts (134 tests) 657320ms
+     ✓ is the same take, byte for byte, for the same seed  43331ms
+     ✓ a broken copy fails (a copy of the take's record, not a second performance): a performer whose right hand stands at the height it has without the lowering (performer.build.readCarryLowerM more) at the look from a picture's place is named, one who holds the tool before his eyes at a stop's look as he held it on his walk up to it (at the tick of that walk at which it stood highest in his frame) is named, and a take without such a look is named  20971ms
+     ✓ a broken copy fails (a copy of the take's record, not a second performance): a performer who keeps the tool in his hand until he takes the thing up is named for his stay and for the look he lacks, and one whose feet stand where he took it up is named for standing still with it  320ms
+     ✓ a broken copy fails: where he stands further back than performer.build.curtainStandBackM, the stand is named; and where his head cannot tilt down to the hand, the hand and the grip out of his view are named  7776ms
+     ✓ a broken copy fails: where no look may land on anything that stands beside the way (performer.build.wayLookSolidMostShare01 at 0), the looks at the water and at a trunk are named as missing  3672ms
+     ✓ a broken copy fails: where he takes no face beside the way for near and plain (performer.build.wayLookSolidMostShare01 at 1), a look that has one in his view is named, judged by the number of the config  3796ms
+     ✓ a broken copy fails: where he does not know of the solid that cuts a look of the take short (the first that comes into a look aside of his), he holds that look to its end and the look is named, judged by the world as it is  3301ms
+     ✓ a broken copy fails: where he knows of no carved head beside the causeway (a layout whose heads there are of another kind), no look of his is named as resting on one  11073ms
+     ✓ a broken copy fails: a performer who does not know that both of his hands carry a thing looks down at the water and at his footing while he carries it and never at the thing itself, and each is named, judged by the watch of the world as it is  11759ms
+     ✓ a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in looks about him as he does in the air, and each is named: the time under, the seconds that show no sunken thing, the head's turn, and the ring outside the middle third through the pull; and a copy of the kept take's record (not a second performance) in which the furthest thing never stands in the middle is named for it  31403ms
+     ✓ a broken copy fails: a performer who owes no picture a look on his way keeps his eyes on the steps before his feet as he climbs, and is named: the picture's line of sight stands in the middle quarter of his view at too few ticks  9706ms
+     ✓ a second broken copy fails: a performer who goes straight for the end of a way he is given to keep to (he cuts its corner at the foot of the flight) climbs slantwise beside the middle of the way the picture looks along, and is named: his eyes stand more than half his own width beside the picture's line of sight (the deputy's picture note of Dec 7, 2026, 11:16 PM MT: "the way runs off to the left of the frame where the picture has it centred on the door")  9364ms
+     ✓ a broken copy fails: a performer who knows no place a picture was taken from makes that look from the stop, and is named: his feet stand too far from under the place the picture was taken from  8981ms
+     ✓ a broken copy fails: a performer who does not know of the alligators looks on at what lies before him as one comes up behind his back, and is named: its nose stands in the middle third of his view at too few ticks  9184ms
+     ✓ a broken copy fails: a performer whose hand at his right never goes lower than its rest is named: at his look down at the alligator the hand, or what it carries, stands in his frame, it does not rest low  5175ms
+     ✓ a broken copy fails: a performer whose hand at his right never goes lower than its rest is named at his look down at the water at the foot of a climb down, the hand, or what it carries, stands in his frame, it does not rest low; and before the thing in it is put away it stands there again. At the thing he takes last on his way in he bends to it (the deputy's note n3099 of Dec 8, 2026, 9:53 AM MT) and a hand at its rest stands under his frame: there the kept take's rows with the hand held an arm before his eyes are named  42406ms
+     ✓ a broken copy fails: a performer whose hand sets out for its rest whenever it lets go of a thing is named at the thing he takes last on his way in: the hand at his right comes up to its rest between where its tool rides and the thing it takes  42579ms
+     ✓ a broken copy fails: a performer whose hand at his left is never lowered is named at the thing he takes last on his way in: its fingers lie in the corner of his look down  43490ms
+     ✓ a broken copy fails: a performer whose hand at his right is never lowered is named where he stands and puts away what the hand at his left holds: what the other hand carries stands up into his look for as long  40534ms
+     ✓ a broken copy fails: a performer who knows of no roof reads from the end of the raised floor, under the edge of the low roof, and is named twice: the walk lays his standing head lower, and his stand is not clear of the roof  36449ms
+     ✓ a broken copy fails: a performer who does not know of the alligators keeps his look where it was as the two make off, and is named: the nearer of the two never stands in the middle third of his view  48641ms
+     ✓ a broken copy fails: a performer whose carrying hand stays at its place, and who does not see the animal begin to go under, is named twice: the thing he carries lies over the middle of its body, and he looks on as it goes under  51013ms
+     ✓ a broken copy fails: a performer who, at the landing, looks to his side at every tick until his first step is named: his look at the start is not ahead, and the look of the picture is not held where the boat lies still; and copies of the kept take's record (not second performances) are named: the picture's look held for a longest look as the boat carries him in, the look ahead a tick late, the look at the rest a tick late  951ms
+     ✓ plays the fight's acts whatever tick he comes to it at (the lead's note n2620, point 2): in the kept take and in a second performance that stands 80 ticks more before its first step, the table has the lantern's act of the fight 3 times or more, every hit of the fight counts once, the last of them fells the spider, and no set-back takes him  31878ms
+     ✓ a broken copy fails: a performer whose hand with the lantern never leaves its rest is named: the table has the lantern's act of the fight fewer than 3 times  30804ms
+     ✓ a broken copy fails: a performer who raises the lantern to the middle of his view (the place he is given dropped for one on the line of his look, a hand's breadth to its right) and who looks away to his side a second after it is fully up, is named three times at a raise: the lantern lies across the line of his look, it does not stand in the lower left of his view for 2 to 4 s, and his look leaves what he raised it for  18043ms
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his
+Usual: {"fell":23545,"hits":13,"setBacks":[],"counted":0,"ticks":23575}
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+Late: stands 1182 ticks longer from index 20064: {"takeCut":22473,"cut":21891,"drop":22131,"takeFell":24728,"fell":24727,"hits":13,"setBacks":[],"ticks":24758}
+
+ ✓  others  tests/creatures/spider-late.test.ts (2 tests) 99586ms
+     ✓ Usual: walk's person beside the whole take fells the spider and is set back nowhere  33279ms
+     ✓ Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not  66303ms
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count
+Sums: as built 41390 ticks, inputs 064cdb6637a2afa4534ca4c30590992db79ff97b390626199f5567891e367a36, last state e69644a5ab73964181809991487d4b949877e59d8606536137814416c57ac95a, events d0e607a64d96060036c6a04d5be1af39354c982935a5c8138517aa73ba6098b6; with the count that never comes 41390 ticks, inputs 064cdb6637a2afa4534ca4c30590992db79ff97b390626199f5567891e367a36, last state e69644a5ab73964181809991487d4b949877e59d8606536137814416c57ac95a, events d0e607a64d96060036c6a04d5be1af39354c982935a5c8138517aa73ba6098b6
+
+ ✓  others  tests/creatures/spider-mercy-person.test.ts (3 tests) 135037ms
+     ✓ Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on  57585ms
+     ✓ Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his  34531ms
+     ✓ Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count  42917ms
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41390 ticks; 41391 pictures asked (ticks 0 to 41390); 141.8 s in all, 98.9 s of it the asking
+
+ ✓  others  tests/core/whole-take-draws.test.ts (3 tests) 141816ms
+ ✓  others  src/walk/escapelists.test.ts (11 tests) 95588ms
+     ✓ made twice, the lists are the same  11952ms
+     ✓ a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short  8430ms
+ ✓  others  tests/creatures/alligator-gives-way.test.ts (5 tests) 124011ms
+     ✓ the shared standing: a list that begins by standing is handed the state and the watch of a walker stepped alone from the preset; broken: a standing one tick short is another  4346ms
+     ✓ First: in no list does a shown alligator meet the walker; it goes under tick by tick and keeps along its line  2751ms
+     ✓ Second: with the alligator left out of the world the same inputs move the walker the same way, tick for tick  5440ms
+     ✓ Fifth: at the tick an alligator comes to be shown, no walker in the water is nearer to it than its number  11618ms
+ ✓  others  src/hands/messages.test.ts (24 tests) 20164ms
+     ✓ grow no larger in the view past the reading place, stay beside their thing and follow no walker who passes it  323ms
+     ✓ stand a line's step apart where one would lie over the other: the line of the thing farther from his eyes is lifted straight up, and no line lies across a thing he must take  833ms
+     ✓ are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it  860ms
+     ✓ name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker  1415ms
+     ✓ stand one over the other in every pair, a line's step between, also where they would stand side by side: dropped with left behind, dropped with dropped, and clear of every solid  953ms
+     ✓ nearer than messages.readDistanceM keep their size in his view, move with no jump, stand no nearer than hands.build.wordsNearLeastM in open air, and before the solid's face, drawn and whole in his view, where he comes nearer to it than that  11382ms
+     ✓ go to a place that moved at hands.build.wordsMoveMps and no faster: a line that stood behind the solid comes before it tick by tick, with no jump, and then stands  1563ms
+     ✓ are brought before a solid: a line whose end would stand in the solid that shuts the way is nearer to him than reading distance, on his way to the thing, and clear  1686ms
+     ✓ are not made while the walker stands, are made as he walks, and are at every tick of a walk with a thing let down what making them at that tick gives  399ms
+ ✓  others  src/walk/pass.test.ts (7 tests) 44302ms
+     ✓ are their inputs: played again from the preset and the seed, each takes its first step down and comes to the water at the ticks it was made with  7234ms
+     ✓ the Third fails on its broken copy: a way down shut during the pass  488ms
+     ✓ go down the middle until their feet are dry, down each edge and straight at the nearest point of its line, and stand where the path crosses its line  15206ms
+     ✓ leave the wading path after the pass: three or more onto its line from the nearest ground of the state that starts its glide, three or more onto the end of its line and back  21338ms
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > names the numbers it takes and where each is read
+a person's limits, the numbers (config/showcase.json): eyes standing 1.650 m (walk.eyeHeightM); the lowered head of a desktop 0.600 m (engine.desktopLoweredHeadM); a duck 0.750 m (performer.build.duckM), so a head that ducks and goes no lower stands at 0.900 m; an arm 0.700 m from the shoulder to the hand (units.logrun.build.armStepLengths x walk.stepLengthM); a shoulder 0.190 m to the side, 0.050 m behind and 0.200 m under the eyes (hands.build.arm); so a hand is at the most 0.896 m from the point between the shoulders; a hand is never under the floor he stands on (0 m in the rig's frame).
+a person's limits, the take as it is (41390 ticks, 189 acts of the table): the head 0.596 to 1.674 m over his floor; a hand -0.031 m over it at the least; a hand 1.280 m from the point between the shoulders at the most.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing
+a person's limits, none: 0 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+
+ ✓  others  src/hands/far-words.test.ts (1 test) 93598ms
+   ✓ the far words of a thing that was let go do not lie across the thing, from where he stands and from further back  93596ms
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who crouches which acts the three limits together take
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m), at the last play: 608 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who ducks and goes no lower which acts the three limits together take
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m), at the last play: 1029 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+ ✓  others  src/walk/person-route-keys.test.ts (5 tests) 158571ms
+     ✓ a broken copy fails: on a page too small to aim a hand on, he does not come to every state  57266ms
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who stands upright all the way which acts the three limits together take
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m), at the last play: 15726 ticks moved by the limit; 46 of the take's 189 acts come in their turn; the first lost: `gate.socket:fit:disc` (the take has it at tick 13257, in `gate.fitted`); the play ends in `gate.backShallows` with 0 set-backs and 0 refused.
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m): 1 act(s) lost, each with its own ticks then left free: `gate.socket:fit:disc` (tick 13257, in `gate.fitted`); the search ended: an act stays lost with its own ticks free.
+
+ ✓  others  src/perform/person.test.ts (5 tests) 188144ms
+     ✓ is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing  26486ms
+     ✓ says for a person who crouches which acts the three limits together take  25468ms
+     ✓ says for a person who ducks and goes no lower which acts the three limits together take  25934ms
+     ✓ says for a person who stands upright all the way which acts the three limits together take  68678ms
+ ✓  others  src/walk/person.test.ts (8 tests) 138017ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4446ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15871ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3918ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  16283ms
+ ✓  others  src/walk/walk.test.ts (12 tests) 57446ms
+     ✓ the narrowed copy, from which the broken copies of the next proofs are made, passes every proof itself  8053ms
+     ✓ the walk of every state follows the fight as the table moves it: its number changes at a creature's own set-back and at no other step  364ms
+     ✓ no state is a dead end  2197ms
+     ✓ the way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides  13285ms
+     ✓ a tool that cannot be reached comes back (messages.returnSeconds)  32634ms
+     ✓ lets a walker without the disc walk back to where it lies, and pulls a ring out of its turn with no flash, no set-back and no message  416ms
+stdout | src/scenes/escape/gap-leads.test.ts > the round door's last gap for a walker who comes at the door's side of straight (the deputy's note n4058) > takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight
+N4058 GAP the door's side: 27 places, 19 headings to 45 degrees on both sides, 513 walks, not through: 0; past 45 to 85 degrees, 432 walks, not through: 0 (counted, not held)
+
+ ✓  others  src/scenes/escape/gap-leads.test.ts (4 tests) 50613ms
+     ✓ takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight  43952ms
+     ✓ fails on a broken copy: the side with no point named  6612ms
+stdout | src/walk/scatter.test.ts > the two alligators of the escape, the walk's timetable (addendum 009, rule 9) > holds against the escape's wave at every stretch of the boat's line: at their rests until the start, the wave then in the scene and short of the boat, a wake as each makes off, under before the front reaches the end of its line
+the two alligators of the escape:
+  the lines: `line` 8.02 m, the wave's front at its end at boat metre 19.71; `line_2` 8.54 m, the wave's front at its end at boat metre 20.07; the boat's line 33.79 m
+  the start: at boat metre 10.5; the wave's front is then 12.00 m short of the boat's temple-side end, 11.89 m short of the rest of `line`, 11.78 m short of the rest of `line_2`
+  under: each goes under from boat metre 13.10 and is wholly under and not drawn from boat metre 14.40, at its line's end; the wave's front is then 10.37 m short of the end of `line` (5.31 boat metres to spare), 11.07 m short of the end of `line_2` (5.67 boat metres to spare)
+  to a metre of the boat's: `line` 2.06 m, `line_2` 2.19 m
+
+stdout | src/walk/rings.test.ts > the rings the walker leaves behind > over the performer's whole take: no ring where his mark has none, none older than the config keeps it, and the list's greatest length
+RINGS over the performer's whole take: 41390 ticks; 139 rings born; 17145 ticks with a ring in the list; the list's greatest length 19, first at tick 37468; kept 1080 ticks (18 s)
+
+ ✓  others  src/walk/rings.test.ts (8 tests) 44043ms
+     ✓ a ring leaves when it is older than walk.ringKeepSeconds, wherever he is by then; when the last has left the slot is gone  437ms
+     ✓ over the performer's whole take: no ring where his mark has none, none older than the config keeps it, and the list's greatest length  43291ms
+ ✓  others  src/hands/arm.test.ts (3 tests) 49281ms
+stdout | src/walk/scatter.test.ts > the two alligators of the escape, the walk's timetable (addendum 009, rule 9) > lays the start at or after the first metre of the boat's at which the wave is in sight from the boat: from the eyes over the point he boards at, and from the performer's eyes at every tick of his ride
+the wave in sight from the boat:
+  from the eyes over the point he boards at (0.97, 0.55, 31.32 at that metre), to the top of the wave's front at its middle (0.00, 0.05, 16.61): the wave is first in sight at boat metre 8.50
+  it stays in sight to boat metre 22.65, where the line first crosses "2: Vine curtain across the boardwalk"; the front has come to the boat by then: true
+  before that the line crosses: "3: Thick vines that close the way" (to boat metre 8.49; a solid that moves, counted where the layout lays it); with the solids that move left out it would first hold at boat metre 0.00
+  from the performer's eyes in the whole take (0.97, 0.55, 32.86 at tick 40543; 0.00, 0.00, 1.52 m from the eyes over the point he boards at): the wave is first in sight at boat metre 8.51, after 392 ticks of the ride in which the line crosses "3: Thick vines that close the way"
+  the start, boat metre 10.5, lies 2.00 boat metres after the first and 1.99 after the performer's; at the first tick of his ride at or beyond it (boat metre 10.51) the wave is in sight from his eyes: true
+
+stdout | src/walk/scatter.test.ts > the two alligators of the escape, the walk's timetable (addendum 009, rule 9) > makes off at the speeds the table tells, at the config's boat speed, measured tick by tick
+the two alligators of the escape, at the config's boat speed of 1.3 m/s: `line` makes off at 2.67 m/s, `line_2` makes off at 2.85 m/s
+
+ ✓  others  src/walk/scatter.test.ts (11 tests) 43409ms
+     ✓ lays the start at or after the first metre of the boat's at which the wave is in sight from the boat: from the eyes over the point he boards at, and from the performer's eyes at every tick of his ride  42788ms
+ ✓  others  tests/creatures/world.test.ts (5 tests) 23235ms
+     ✓ are made, step and are drawn at every preset, the walker standing still (and backing away from the cut webs, where the spider waits for that), and keep the drawing contract  4130ms
+     ✓ fight on the floors the scenes hand in: the walker backs to his place, the spider comes to its own and is fought down there  8566ms
+     ✓ the alligator never goes into the bed the scenes hand in: where it slides under, it stops short of it  1470ms
+     ✓ the alligator goes into no solid the scenes hand in, at any place of its three lines (addendum 008, rules 3 and 6) or of its swim in to its rest  9061ms
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 35346ms
+     ✓ fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009  472ms
+     ✓ has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards  999ms
+     ✓ stands at its place in the layout as the boat leaves the flight, and from there by the layout's travel times the boat's share of its line, to where that travel ends: by the boat's metres alone, never back  355ms
+     ✓ gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height  2046ms
+     ✓ gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms  1666ms
+     ✓ fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it  2522ms
+     ✓ fails on a broken copy: a water that never rises, and one that is not put back  797ms
+     ✓ moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over  917ms
+     ✓ fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb  2429ms
+     ✓ sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)  2331ms
+     ✓ never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs  3560ms
+     ✓ fails on a broken copy: a water that rises at its rate whether he moves or not  1561ms
+     ✓ fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18  1088ms
+     ✓ sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break)  3327ms
+     ✓ fails on a broken copy: a water that holds while he is behind the point of the room he came into  4725ms
+     ✓ fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet  697ms
+     ✓ fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls  608ms
+     ✓ waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table  365ms
+     ✓ fails on a broken copy: a system that reports nothing, and a boat that is not moved  861ms
+     ✓ fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick  1631ms
+ ✓  others  tests/scenes/hands-on.test.ts (4 tests) 29537ms
+     ✓ is walked from the boat through the round door: every act that names a thing is reported once, by its owner, and none is refused  4121ms
+     ✓ hands over no shape for a thing the hands take in the near half: the hands have it lying, and their own measure takes it  442ms
+     ✓ does not cut the curtain for a walker who took no tool: his swings cut nothing and the vines stop him  23933ms
+     ✓ counts the swings of the hand that holds the machete, whichever hand it is  1037ms
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+alligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.75122 show from S02 and 0.64020 show from LOOK.
+
+ ✓  others  src/walk/behind.test.ts (10 tests) 31723ms
+     ✓ sets him back once he has been down the way, in the water and back up: one set-back, from a later state of the water, onto its point  407ms
+     ✓ hold him at the edge of his floor: while he presses he is in the water and does not move, and at no tick do his feet stand on a bed that is off the walk  14292ms
+     ✓ fail on the broken copy with the bed behind the broken end as his floor: there the lists of the end, of the strips and under the deck stand on it  6146ms
+     ✓ fail on the broken copy with the bed beside the causeway as his floor: there the lists beyond the water stand on it  3529ms
+     ✓ is no floor of the walk, and the walk still begins on the boat over it: he stands on the floor that moves, tick by tick, and is never set back  1062ms
+     ✓ hold a list each that presses into it for the press of rule 4: he is in the water at every tick, comes nearer, stands still at its edge, and at no tick are his feet in the corner  3525ms
+     ✓ fail on the broken copy with no box in the key: there each list stands in its corner  2717ms
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+alligator, judged: dry points 1300; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 84.0 and 77.5 percent show at the last of them.
+
+ ✓  others  tests/creatures/alligator-judged.test.ts (2 tests) 38205ms
+     ✓ is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look  13529ms
+     ✓ lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under  24673ms
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41390 ticks; the walk has ended from tick 40732 on, in the state escape.away
+
+ ✓  others  tests/core/ending.test.ts (9 tests) 43364ms
+ ✓  others  src/walk/setbacklists.test.ts (4 tests) 27509ms
+     ✓ a broken copy fails: with no step he is not set back; a tick short he is still in the obstacle; a tick long is not the tick it came  5727ms
+ ✓  others  src/walk/loglists.test.ts (9 tests) 36638ms
+     ✓ a start is untouched or hit by what its play shows, as the test of the three logs reads it  19190ms
+     ✓ a broken copy of a list fails: an untouched one a step short or held on the axis, a hit one a tick long or held to another cause  537ms
+ ✓  others  src/scenes/causeway/sample/head.test.ts (48 tests) 21034ms
+     ✓ is the file of its record, in the agreed form, inside the layout's box, face to +z, skin outward  388ms
+     ✓ is told from a copy with another length, another sha256, or over the size the site ships  1169ms
+     ✓ is told from a copy that uses what the page does not read  2196ms
+     ✓ is told from a copy with a wrong material name, a missing mesh, a missing attribute or no normal map  3371ms
+     ✓ holds its maps inside at the side its record says, and is told from a record of another side  489ms
+     ✓ has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without  2644ms
+     ✓ tells the page which way the wood runs: a row a point on the roots at every tier, of length 1, in the skin; told from a copy without  381ms
+     ✓ is told from a copy that is too large, too small, inside out, turned away or of one flat colour  3753ms
+     ✓ keeps the trunk and the roots off it, and is told from a copy whose roots lie over the way  784ms
+     ✓ ends the feet of an upright head's roots where the plinth meets the platform (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on take 46 beside S04: the feet ran over the plinth's edge and down onto the sunlit paving and ended like long toes; they end in the joints, not on the open paving): the record of every tier of every upright head that bears roots says its feet as the data has them (rootFoot, rootGroundTaperM) and a longest run over the platform that ends where the data ends it, and in every such file no root stands further out of the plinth's box under the head's foot than the data's rootFootOutM; told from a record that is silent, from one laid by other numbers, from a run past the data's, from counts that are none, from a file whose root lies out on the paving, whose roots do not come down, without roots, and from data that is no run  589ms
+     ✓ carves the sample head's nose further out and with steeper sides, and its lips fuller on a narrower mouth, than it bore before take 33 (the sheet T-G and S04): on the points of every tier's file the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, and the data keeps no number of the face back for the other heads (take 34: each takes the sample head's, where it has none of its own); told from a copy whose nose is pressed back, from one whose nose is spread, from a file with no stone, and from data that is no five numbers  482ms
+     ✓ gives every other head, upright or fallen, a nose that stands out and is narrow as the sample head's (take 34; the lead's note n2620: a fallen head is the same carving as a standing one, lying): on the points of each file of every other upright head, every fallen head and the fallen head before the steps the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, in the measure of the head's own size; told from a copy whose nose is pressed back and from one whose nose is spread  593ms
+     ✓ keeps the face of every standing head clear of moss (take 36; S04 and the sheet T-G have bare carved faces, their moss on the crown, the band and the sides, where the far heads of take 35 bore green patches at the root of the nose, under the nose and on the lips): in every tier's file of the sample head and of every other standing head the moss inside the face's window, by area, is no more than the data's kept share of the moss on the rest of the stone; told from a face with the rest's moss, from a head with no moss at all, from a window that holds no triangle and from a share that is none  637ms
+     ✓ darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone made uneven by its rootToneVary (take 38: bark darker at the stone, in patches along a root and in streaks with the wood, where one tone at every point read as painted tubes), no point outside the data's bounds, some darker and some paler than the whole bark's tone, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a bark of one tone and from one with no point paler than the whole bark, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none  1940ms
+     ✓ bears the pale spots of the sample head, and of every other upright head the data frees for them, as flakes: the same found at every tier, a point of a flake's whole tone for each laid and no sliver among their triangles; told from a record that names more, from one with more laid than found, from a file with none and from a higher bound for a sliver  425ms
+     ✓ has beside each tier's file the height sheet of its stone, as that tier's own bake recorded it, named by the table under the file's own name; told from broken copies  355ms
+stdout | src/hands/order.test.ts > every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind
+The order of the take (41390 ticks, 53 states of the table passed, the last is escape.away):
+tick 1766, landing.dock: the machete goes from found to hand (held by main; grips closed: main)
+tick 2017, landing.dock: the lantern goes from found to hand (held by other; grips closed: other)
+tick 7506, crossing.shallows: the machete goes from hand to rides
+tick 7578, crossing.shallows: the lantern goes from hand to rides
+tick 8410, crossing.shallows: the disc goes from found to hand (held by main and other; grips closed: main and other)
+tick 9312, causeway.vines: the disc goes from hand to down
+tick 9409, causeway.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 9751, causeway.open: the machete goes from hand to rides
+tick 10172, causeway.open: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 11593, gate.vines: the disc goes from hand to down
+tick 11713, gate.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 12073, gate.socket: the machete goes from hand to rides
+tick 12923, gate.socket: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 13257, gate.fitted: the disc goes from hand to done
+tick 14182, logrun.sill: the machete goes from rides to hand (held by main; grips closed: main)
+tick 14248, logrun.sill: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 24852, flooded.foot: the lantern goes from hand to rides
+tick 32901, heart.freed: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 34251, heart.freed: the lantern goes from hand to rides
+tick 34347, heart.freed: the machete goes from hand to rides
+tick 34498, escape.altar: the idol goes from found to hand (held by main; grips closed: main)
+
+ ✓  others  src/hands/order.test.ts (1 test) 44681ms
+   ✓ every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind  44680ms
+ ✓  others  src/scenes/escape/made.test.ts (9 tests) 46747ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in  464ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  885ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  43937ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  788ms
+ ✓  others  src/walk/boats.test.ts (14 tests) 24827ms
+     ✓ keep his feet on its deck from the first tick to the last, through the glide and at its rest: its edge is shut to the water on every side  5186ms
+     ✓ let him off over the bow once the boat lies at its rest, and no sooner: he comes onto the platform, a floor of the ground  486ms
+     ✓ keep his feet on its deck from the tick the table takes the boarding to the end of its line and through the press after it: its edge is shut on every side for the whole ride  11406ms
+     ✓ holds the lists that press off the flight beside the boat: two on each side, down to its last step, none boards, each stands still through its press, and at no tick do his feet come onto the bed  3237ms
+     ✓ fails on the broken copy with the crossing's bed as his floor in the escape: there the lists that press on down the flight stand on it  1710ms
+     ✓ changes no list: the flight's, made again with nothing handed, are the same lists  1559ms
+     ✓ fails on the broken copies of the handing: the state he starts from not handed, the states a tick late, the last left out, one too many, and the states of another list  1155ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/person-coarse.test.ts > the follower as he was, beside the whole take, with no number given > gives the same inputs, the same calls at the device and stands in the same places as before the number was there
+AssertionError: expected { ticks: 41390, …(3) } to deeply equal { ticks: 41152, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "calls": "6ac4797456e78e7138e7017143a31f1e86965897f332d082b4f22a04129ed93b",
+-   "inputs": "2d71ecc4400f57817cc75667459c737b6fb6bfcef353185d85e4c736855cb781",
+-   "stood": "ea1d86963d4cd64c70359cca1a35eab6b3b86affbf37a5b0d5a745c1aa61a3ff",
+-   "ticks": 41152,
++   "calls": "0ef3cdccc228d3c9dd02c84c521acb514d397f3265ffff33886bf8c032db983d",
++   "inputs": "e24186470cfaade2166fd84f5b3bf080eb18a1b8bcd39082e7e73f6b7320e406",
++   "stood": "ca28d2ee0e6325e6978adead76e5a81ff33ac38bd2e33ecc333677ddb5e29020",
++   "ticks": 41390,
+  }
+
+ ❯ src/walk/person-coarse.test.ts:99:40
+     97|
+     98|   it('gives the same inputs, the same calls at the device and stands i…
+     99|     expect(sumsOf(inputs, preset, {})).toEqual(AS_HE_WAS);
+       |                                        ^
+    100|   });
+    101|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 41 passed (42)
+      Tests  1 failed | 558 passed (559)
+   Start at  09:07:09
+   Duration  1321.46s (transform 8.31s, setup 0ms, import 267.43s, tests 3658.49s, environment 4ms)
+
+SECONDS 1323
+RC 1

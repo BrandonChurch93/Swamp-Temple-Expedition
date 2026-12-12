@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  tests/walk/carried-tool-cuts-nothing.test.ts (5 tests | 2 failed) 1609ms
+     ✓ is given the two acts as the table has them, and the machete in the hand at both presets 60ms
+     × the heart: W alone over the stairs and the floor's step, then at rest, then a turn of the rig each way cut nothing; a stroke from that place cuts 405ms
+     ✓ the heart: a stroke cuts: he comes to the altar with the machete low at his side, lifts it slowly and strikes down once  323ms
+     × the boardwalk: a run at the vine curtain, as often as it takes swings to cut it and once more, counts no swing and cuts nothing 123ms
+     ✓ the boardwalk: strokes cut: he walks to the curtain, stands and strikes as often as it takes swings; each is counted once and the last takes the act  325ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/walk/carried-tool-cuts-nothing.test.ts > a carried tool cuts nothing; only a stroke cuts > the heart: W alone over the stairs and the floor's step, then at rest, then a turn of the rig each way cut nothing; a stroke from that place cuts
+AssertionError: the ticks at which the table took the cut while he walked in, his hands still: expected [ 331 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   331,
++ ]
+
+ ❯ tests/walk/carried-tool-cuts-nothing.test.ts:145:107
+    143|     // The way in is one that has steps in it: his floor rose and fell…
+    144|     expect(walked.state.walker.feet[1], 'the height of his floor at th…
+    145|     expect(walked.cutAt, 'the ticks at which the table took the cut wh…
+       |                                                                                                           ^
+    146|     expect(walked.swungAt, 'the ticks at which the blade was read as s…
+    147|     expect(walked.stood, 'he came to stand within the time').toBe(true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   others  tests/walk/carried-tool-cuts-nothing.test.ts > a carried tool cuts nothing; only a stroke cuts > the boardwalk: a run at the vine curtain, as often as it takes swings to cut it and once more, counts no swing and cuts nothing
+AssertionError: run 1: the swings counted at the curtain after it: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/walk/carried-tool-cuts-nothing.test.ts:194:103
+    192|       const ran = goIn(CURTAIN.cut, state, null, true);
+    193|       expect(ran.stood, `run ${i + 1}: he came to stand at the curtain…
+    194|       expect(curtainOf(ran.state).swings, `run ${i + 1}: the swings co…
+       |                                                                                                       ^
+    195|       expect(ran.cutAt, `run ${i + 1}: the ticks at which the table to…
+    196|       expect(ran.state.walker.table.at, `run ${i + 1}: the state after…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  09:00:02
+   Duration  2.51s (transform 562ms, setup 0ms, import 698ms, tests 1.61s, environment 0ms)
+

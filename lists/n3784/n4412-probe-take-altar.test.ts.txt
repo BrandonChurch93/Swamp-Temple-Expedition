@@ -1,0 +1,24 @@
+// Scratch probe (never committed): the take's inputs about the tick of the cut at the altar.
+import { it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { buildOf } from '../../src/perform/numbers.ts';
+import { perform } from '../../src/perform/take.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeWorld } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { SLOW_TEST_MS } from '../../src/walk/testworld.ts';
+
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
+
+it('writes the inputs', () => {
+  const sources = readWalkSources(resolve(__dirname, '..', '..'));
+  const world = makeWorld(sources, gatherSystems());
+  const inputs = perform(world, buildOf(world).wholeTake, sources.config.seed).played.inputs;
+  const lines: string[] = [`take inputs ${inputs.length}`];
+  const sum = (to: number) => createHash('sha256').update(JSON.stringify(inputs.slice(0, to))).digest('hex');
+  for (const to of [3670, 21291, 32547, 32580, 32586, 32600, 32734]) lines.push(`sum of the first ${to} inputs ${sum(to)}`);
+  for (let i = 32570; i < 32592; i += 1) lines.push(`${i + 1} ${JSON.stringify(inputs[i])}`);
+  writeFileSync(process.env.ACTS_OUT ?? '/tmp/coarse/altar.txt', lines.join('\n') + '\n');
+});

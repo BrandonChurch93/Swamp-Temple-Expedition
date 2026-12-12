@@ -1,0 +1,33 @@
+// Scratch probe (never committed): the ticks at which the take and the follower come to each state of the table.
+import { it, vi } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { buildOf } from '../../src/perform/numbers.ts';
+import { perform } from '../../src/perform/take.ts';
+import { personFollows } from '../../src/walk/person.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeWorld } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { SLOW_TEST_MS } from '../../src/walk/testworld.ts';
+
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
+
+it('writes the ticks', () => {
+  const sources = readWalkSources(resolve(__dirname, '..', '..'));
+  const world = makeWorld(sources, gatherSystems());
+  const performed = perform(world, buildOf(world).wholeTake, sources.config.seed);
+  const inputs = performed.played.inputs;
+  const lines: string[] = [`take inputs ${inputs.length}`];
+  let tick = 0;
+  let hisAt = '';
+  let takeAt = '';
+  personFollows(world, sources.config.seed, performed.list.preset, inputs, {}, (take, stepped) => {
+    tick += 1;
+    const at = stepped.state.walker.table.at;
+    if (at !== hisAt) { lines.push(`person ${tick} ${at}`); hisAt = at; }
+    const t = (take as { state?: { walker: { table: { at: string } } } } | null)?.state?.walker.table.at ?? '';
+    if (t !== takeAt) { lines.push(`take ${tick} ${t}`); takeAt = t; }
+  });
+  lines.push(`person ticks ${tick}`);
+  writeFileSync(process.env.ACTS_OUT ?? '/tmp/coarse/acts.txt', lines.join('\n') + '\n');
+});
