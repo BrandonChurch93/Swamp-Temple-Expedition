@@ -88,6 +88,24 @@ describe('the flooded room\'s own stone for its carved heads', () => {
     expect(look.surfaces.byName[OWN].moss01).toBeGreaterThan(0);
   });
 
+  // Added with the darker trial (the helper's notes n4434, point 1, and n4440, point 4, of Dec 12, 2026: the heads
+  // "darker toward S09", the heads' row only). The cases above stand as they were written and bound it: the colour
+  // stays over twice the causeway's, so the row stands at the dark end of what they allow.
+  it('stands at the dark end of that pale stone: little paler than the room\'s walls, with deep hollows and its runs of moss laid in full', () => {
+    const own = look.surfaces.byName[OWN];
+    // Paler than the walls (the case above), and by no more than a fifth.
+    expect(sum(own.colour)).toBeLessThan(1.2 * sum(look.surfaces.byName[WALL].colour));
+    // Deep hollows: under a tenth of the face's colour, and no black.
+    for (let i = 0; i < 3; i += 1) {
+      expect(own.darkColour[i]).toBeLessThan(own.colour[i] / 10);
+      expect(own.darkColour[i]).toBeGreaterThan(0);
+    }
+    // The runs: laid in full, and long beside their width.
+    const runs = mossRunsOf(look, OWN);
+    expect(runs!.run01).toBe(1);
+    expect(runs!.runDownM).toBeGreaterThan(20 * runs!.runAcrossM);
+  });
+
   it('leaves the causeway\'s own row dark and mossed, as its heads wear it', () => {
     const shared = look.surfaces.byName[SHARED];
     expect(sum(shared.colour)).toBeLessThan(0.45);
