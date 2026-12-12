@@ -45,4 +45,29 @@ describe('the flame of the lantern the hands hold, as the look lays it', () => {
       expect(blue, `${worn}: blue of its light, against its green`).toBeLessThan(green);
     }
   });
+
+  // The pale middle (`glowCore01` of the row, src/world/surfaces.ts: glowCoreGlow): where the flame's face looks at
+  // the eye its light goes toward the pale of its strongest share by the row's number; at its edge it keeps the
+  // row's colour. In the picture of the thing the flame has a pale middle in an orange edge; without the number
+  // the flame the hands hold stood one flat shape (the deputy's note n4421 of Dec 12, 2026).
+  it('holds the share of its pale middle: over 0 and no more than 1, so the middle is paler than the edge, and still a flame: red over green over blue at the middle', () => {
+    const surfaces = look.surfaces.byName;
+    const flames = [...new Set(table.parts.flatMap((part) => part.materials))].filter((name) => surfaces[name]?.glow > 0);
+    expect(flames.length, 'the materials of the hands\' things that give light by themselves').toBeGreaterThan(0);
+    for (const name of flames) {
+      const worn = look.surfaces.wearByUnit[table.unit][name].wears;
+      const row = surfaces[worn];
+      expect(row.glowCore01, `${worn}: glowCore01, the share of the pale middle`).toBeTypeOf('number');
+      expect(row.glowCore01, `${worn}: glowCore01`).toBeGreaterThan(0);
+      expect(row.glowCore01, `${worn}: glowCore01`).toBeLessThanOrEqual(1);
+      // The edge is the row's light; the middle is that light gone toward its strongest share by the row's number.
+      const edge = row.colour.map((channel) => channel * row.glow);
+      const top = Math.max(...edge);
+      const middle = edge.map((channel) => channel + (top - channel) * row.glowCore01);
+      expect(middle[1], `${worn}: green of the middle, against the edge's`).toBeGreaterThan(edge[1]);
+      expect(middle[2], `${worn}: blue of the middle, against the edge's`).toBeGreaterThan(edge[2]);
+      expect(middle[1], `${worn}: green of the middle, against its red`).toBeLessThan(middle[0]);
+      expect(middle[2], `${worn}: blue of the middle, against its green`).toBeLessThan(middle[1]);
+    }
+  });
 });
