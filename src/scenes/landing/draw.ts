@@ -16,6 +16,7 @@ import { madeOf } from '../escape/made.ts';
 import { boatOf as waitingBoatOf } from '../escape/system.ts';
 import { standInOf, stillStandIns } from '../standins.ts';
 import { UNIT, boatAway, boatHere, type LandingSlot } from './system.ts';
+import { boatMarks } from './wash.ts';
 
 // A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
 // place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
@@ -48,4 +49,6 @@ export const drawing: FolderDrawing<LandingSlot> = {
       ...models.flatMap((model) => (model.part !== boatPart ? [model] : away === null || (made !== undefined && model.piece === undefined) ? [] : [{ ...model, pose: { p: away, q: model.pose.q } }])),
     ];
   },
+  // The boat's marks on the water (./wash.ts): its wake while it glides in, and the rings of its wash.
+  marks: (slot, tick, world) => boatMarks(slot, tick, world),
 };
