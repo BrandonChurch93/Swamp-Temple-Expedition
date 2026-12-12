@@ -1,0 +1,14 @@
+WHO: hero_second_builder
+jobs check, run alone first, printed nothing; 1:10:25 AM MT, Dec 12, 2026
+BEFORE:
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 24449       469  99% /
+tmpfs               3979  1818      2162  46% /dev/shm
+COMMAND: rm -r --one-file-system /home/user/workspace/Swamp-Temple-Expedition/out/work/t1A/dist  RC 0
+COMMAND: rm -r --one-file-system /home/user/workspace/Swamp-Temple-Expedition/out/work/t1B/dist  RC 0
+AFTER: 1:10:38 AM MT, Dec 12, 2026
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 23778      1141  96% /
+tmpfs               3979  1818      2162  46% /dev/shm
+ls: cannot access '/home/user/workspace/Swamp-Temple-Expedition/out/work/t1A/dist': No such file or directory
+ls: cannot access '/home/user/workspace/Swamp-Temple-Expedition/out/work/t1B/dist': No such file or directory

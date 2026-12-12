@@ -1,0 +1,155 @@
+WHO: hero_second_builder
+HEAD: 887ee7cd040b90b2d56b91bafa362930f48ffe39 (local branch hero-escape-torrent-built; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-escape-torrent-file.test.ts --reporter=default
+started: 1:11:22 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | tests/scenes/hero-escape-torrent-file.test.ts > the escape: the torrents' made file against its recipe > is, in the full set and in every smaller one, the recipe's pieces on the recipe's arcs to the recipe's extent: so many sheets a wall, each one piece from the wall's face at a height of its own, evenly on the three arcs, down to near the floor, thick at half height, with the tongues and the mounds and nothing else, clear of the way out; a file that lacks a sheet, one with a stray piece, one flattened to a single arc and one pushed toward the way are caught
+full, left, MEASURED from the file: 21 piece(s) from the wall's face (speeds 1.72, 2.12, 2.23, 2.39, 2.39, 2.43, 2.50, 2.51, 2.60, 2.63, 2.64, 2.64, 2.74, 2.78, 2.80, 2.82, 2.93, 3.01, NaN, NaN, NaN m/s; lowest ends 0.00, 0.09, 0.13, 1.05, 1.65, 1.81, 1.85, 2.00, 2.05, 2.12, 2.21, 2.26, 2.27, 2.46, 2.53, 2.54, 2.56, 2.65, 2.71, 2.77, 2.77 m over the floor), 6545 in the air, 92 on the floor, 0.990 m thick at half the lip's height; 13306 piece(s) and 157504 triangles in the file.
+full, right, MEASURED from the file: 21 piece(s) from the wall's face (speeds 1.70, 1.98, 2.13, 2.15, 2.17, 2.18, 2.27, 2.28, 2.28, 2.41, 2.62, 2.87, 2.89, 2.89, 2.90, 3.07, 3.10, 3.13, NaN, NaN, NaN m/s; lowest ends 0.00, 0.07, 0.09, 1.02, 1.15, 1.17, 1.34, 1.36, 1.67, 2.02, 2.02, 2.14, 2.15, 2.27, 2.50, 2.52, 2.60, 2.63, 2.64, 2.66, 2.75 m over the floor), 6536 in the air, 91 on the floor, 1.145 m thick at half the lip's height; 13306 piece(s) and 157504 triangles in the file.
+
+ ❯  others  tests/scenes/hero-escape-torrent-file.test.ts (2 tests | 1 failed) 855ms
+     ✓ names arcs the water in the air runs on: the first is the fall of the particles, the further ones are the further falls where the config names them, each slower than the one before, and the sheets share out evenly over them 2ms
+     × is, in the full set and in every smaller one, the recipe's pieces on the recipe's arcs to the recipe's extent: so many sheets a wall, each one piece from the wall's face at a height of its own, evenly on the three arcs, down to near the floor, thick at half height, with the tongues and the mounds and nothing else, clear of the way out; a file that lacks a sheet, one with a stray piece, one flattened to a single arc and one pushed toward the way are caught 851ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/scenes/hero-escape-torrent-file.test.ts > the escape: the torrents' made file against its recipe > is, in the full set and in every smaller one, the recipe's pieces on the recipe's arcs to the recipe's extent: so many sheets a wall, each one piece from the wall's face at a height of its own, evenly on the three arcs, down to near the floor, thick at half height, with the tongues and the mounds and nothing else, clear of the way out; a file that lacks a sheet, one with a stray piece, one flattened to a single arc and one pushed toward the way are caught
+AssertionError: full: expected [ …(115) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "pieces: the file has 13306 piece(s), the recipe 118",
++   "pieces, left: 21 piece(s) leave the wall's face, the recipe has 9 sheets",
++   "pieces, left: 6545 piece(s) in the air off the wall, the recipe has 40 tongues",
++   "pieces, left: 92 piece(s) on the floor off the wall, the recipe has 10 mounds",
++   "pieces, left: two sheets leave the wall at one height",
++   "pieces, left, the sheet that leaves at 2.972: it leaves the wall over 0.492 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.972: its points ask 1.721 m/s, more than 0.12 from the nearest arc's 2.25",
++   "pieces, left, the sheet that leaves at 2.930: it leaves the wall over 0.056 m of height, not at one",
++   "extent, left, the sheet that leaves at 2.930: it ends 2.556 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.912: it leaves the wall over 0.083 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.912: its points ask 2.120 m/s, more than 0.12 from the nearest arc's 2.25",
++   "extent, left, the sheet that leaves at 2.912: it ends 2.121 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.960: it leaves the wall over 0.065 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.960: its points ask 2.741 m/s, more than 0.12 from the nearest arc's 2.6",
++   "extent, left, the sheet that leaves at 2.960: it ends 1.997 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.932: it leaves the wall over 0.090 m of height, not at one",
++   "extent, left, the sheet that leaves at 2.932: it ends 2.051 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.988: it leaves the wall over 0.022 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.988: its points ask NaN m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, left, the sheet that leaves at 2.988: it ends 2.767 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.986: it leaves the wall over 0.025 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.986: its points ask 2.394 m/s, more than 0.12 from the nearest arc's 2.25",
++   "extent, left, the sheet that leaves at 2.986: it ends 1.655 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.993: it leaves the wall over 0.010 m of height, not at one",
++   "pieces, left, the sheet that leaves at 2.984: it leaves the wall over 0.045 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.984: its points ask NaN m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, left, the sheet that leaves at 2.984: it ends 2.713 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.964: it leaves the wall over 0.089 m of height, not at one",
++   "extent, left, the sheet that leaves at 2.964: it ends 1.848 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.968: it leaves the wall over 0.096 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.968: its points ask 2.394 m/s, more than 0.12 from the nearest arc's 2.25",
++   "extent, left, the sheet that leaves at 2.968: it ends 1.807 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.990: it leaves the wall over 0.022 m of height, not at one",
++   "extent, left, the sheet that leaves at 2.990: it ends 2.461 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.992: it leaves the wall over 0.011 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.992: its points ask 2.802 m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, left, the sheet that leaves at 2.992: it ends 2.206 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.992: it leaves the wall over 0.009 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.992: its points ask 2.776 m/s, more than 0.12 from the nearest arc's 2.95",
++   "pieces, left, the sheet that leaves at 2.964: it leaves the wall over 0.091 m of height, not at one",
++   "extent, left, the sheet that leaves at 2.964: it ends 2.257 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.981: it leaves the wall over 0.047 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.981: its points ask 2.427 m/s, more than 0.12 from the nearest arc's 2.6",
++   "extent, left, the sheet that leaves at 2.981: it ends 1.054 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.991: it leaves the wall over 0.016 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.991: its points ask NaN m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, left, the sheet that leaves at 2.991: it ends 2.771 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.961: it leaves the wall over 0.075 m of height, not at one",
++   "extent, left, the sheet that leaves at 2.961: it ends 2.268 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.984: it leaves the wall over 0.026 m of height, not at one",
++   "arcs, left, the sheet that leaves at 2.984: its points ask 2.818 m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, left, the sheet that leaves at 2.984: it ends 2.646 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.943: it leaves the wall over 0.063 m of height, not at one",
++   "extent, left, the sheet that leaves at 2.943: it ends 2.532 m over the floor, more than 0.5",
++   "pieces, left, the sheet that leaves at 2.883: it leaves the wall over 0.036 m of height, not at one",
++   "extent, left, the sheet that leaves at 2.883: it ends 2.541 m over the floor, more than 0.5",
++   "arcs, left: 8 sheet(s) on the arc of 2.95 m/s, not 3",
++   "arcs, left: 8 sheet(s) on the arc of 2.6 m/s, not 3",
++   "arcs, left: 5 sheet(s) on the arc of 2.25 m/s, not 3",
++   "pieces, right: 21 piece(s) leave the wall's face, the recipe has 9 sheets",
++   "pieces, right: 6536 piece(s) in the air off the wall, the recipe has 40 tongues",
++   "pieces, right: 91 piece(s) on the floor off the wall, the recipe has 10 mounds",
++   "pieces, right: two sheets leave the wall at one height",
++   "pieces, right, the sheet that leaves at 2.977: it leaves the wall over 0.495 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.977: its points ask 1.698 m/s, more than 0.12 from the nearest arc's 2.25",
++   "pieces, right, the sheet that leaves at 2.840: it leaves the wall over 0.034 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.840: its points ask 1.982 m/s, more than 0.12 from the nearest arc's 2.25",
++   "extent, right, the sheet that leaves at 2.840: it ends 2.503 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.949: it leaves the wall over 0.037 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.949: it ends 2.520 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.958: it leaves the wall over 0.052 m of height, not at one",
++   "pieces, right, the sheet that leaves at 2.949: it leaves the wall over 0.091 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.949: it ends 1.672 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.990: it leaves the wall over 0.019 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.990: it ends 1.019 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.990: it leaves the wall over 0.016 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.990: its points ask 3.074 m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, right, the sheet that leaves at 2.990: it ends 2.271 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.987: it leaves the wall over 0.033 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.987: it ends 2.020 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.983: it leaves the wall over 0.040 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.983: it ends 1.342 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.963: it leaves the wall over 0.089 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.963: it ends 2.143 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.992: it leaves the wall over 0.013 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.992: its points ask 3.127 m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, right, the sheet that leaves at 2.992: it ends 1.154 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.991: it leaves the wall over 0.016 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.991: its points ask 3.104 m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, right, the sheet that leaves at 2.991: it ends 2.628 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.947: it leaves the wall over 0.127 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.947: it ends 2.021 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.991: it leaves the wall over 0.016 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.991: its points ask 2.411 m/s, more than 0.12 from the nearest arc's 2.25",
++   "pieces, right, the sheet that leaves at 2.988: it leaves the wall over 0.022 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.988: it ends 2.600 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.987: it leaves the wall over 0.028 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.987: its points ask NaN m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, right, the sheet that leaves at 2.987: it ends 2.755 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.976: it leaves the wall over 0.052 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.976: it ends 1.363 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.949: it leaves the wall over 0.086 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.949: its points ask NaN m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, right, the sheet that leaves at 2.949: it ends 2.657 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.981: it leaves the wall over 0.042 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.981: it ends 1.173 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.933: it leaves the wall over 0.062 m of height, not at one",
++   "extent, right, the sheet that leaves at 2.933: it ends 2.146 m over the floor, more than 0.5",
++   "pieces, right, the sheet that leaves at 2.919: it leaves the wall over 0.056 m of height, not at one",
++   "arcs, right, the sheet that leaves at 2.919: its points ask NaN m/s, more than 0.12 from the nearest arc's 2.95",
++   "extent, right, the sheet that leaves at 2.919: it ends 2.640 m over the floor, more than 0.5",
++   "arcs, right: 10 sheet(s) on the arc of 2.95 m/s, not 3",
++   "arcs, right: 1 sheet(s) on the arc of 2.6 m/s, not 3",
++   "arcs, right: 10 sheet(s) on the arc of 2.25 m/s, not 3",
++   "extent: a point stands 0.450 m from the middle line of the hall, nearer than 0.46",
++ ]
+
+ ❯ tests/scenes/hero-escape-torrent-file.test.ts:153:38
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  08:11:23
+   Duration  3.56s (transform 903ms, setup 0ms, import 2.49s, tests 855ms, environment 0ms)
+
+RC: 1
+ended: 1:11:27 AM MT, Dec 12, 2026
