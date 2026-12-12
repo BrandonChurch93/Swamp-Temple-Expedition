@@ -1,0 +1,28 @@
+frame 1280 by 720, 921600 pixels
+pixels the sheet changes at all: 100277 (10.88 percent of the frame); inside x 0..1279, y 0..719
+pixels the sheet changes by more than 2 of 255 in a channel: 26178 (2.84 percent of the frame); inside x 171..1037, y 0..718
+pixels the sheet changes by more than 8: 4494 (0.49 percent of the frame); inside x 186..996, y 0..713
+pixels the sheet changes by more than 16: 1133 (0.12 percent of the frame); inside x 187..898, y 0..711
+the layout's camera of S12: at [-0.301, 0.225, -39.8], looks at [-0.175, 0.179, -44.798], 34.62 degrees high; it stands 1.215 m over the sheet's top (y -0.99)
+the layout's puddle: x -1.10..1.20, z -44.20..-43.60 (ESTIMATED); the camera stands at z -39.80, so the puddle lies 3.80 to 4.40 m before it
+  its far left corner falls at x 400.6, y 669.1
+  its far right corner falls at x 1000.9, y 665.0
+  its near left corner falls at x 367.3, y 719.7
+  its near right corner falls at x 1061.7, y 714.1
+the lowest row of the frame looks down 17.84 degrees and meets the sheet's height 3.776 m before the camera, at z -43.576
+  (the sheet is the highest water of the room, so with it hidden the look takes the room's other sheet for the room's water and the whole frame shifts a little: the count of the sheet itself is taken inside its own cast place, below)
+the sheet's place in the frame, by the layout's box cast through the layout's camera: 32475 pixels (3.52 percent of the frame), inside x 367..1061, y 664..719; the lowest row is y 719
+  rows it lies in: 56 of 720 (the lowest 7.8 percent of the frame's height); its middle x 708, the frame's middle x 640
+  of them the sheet changes at all: 28616 (88.1 percent of its place)
+  of them the sheet changes by more than 2 of 255 in a channel: 19970 (61.5 percent of its place)
+  of them the sheet changes by more than 8: 2766 (8.5 percent of its place)
+  of them the sheet changes by more than 16: 352 (1.1 percent of its place)
+mean colour, of 255:
+  the sheet's place, as main draws it                            mean colour 50.0 47.6 33.5; mean light 47.06; spread of light 26.81
+  the same pixels with the sheet hidden (the ground under it)    mean colour 50.5 48.6 34.7; mean light 48.01; spread of light 30.23
+  the ground round it (24 px round its place, 19875 px), as main draws it mean colour 48.9 45.7 32.5; mean light 45.46; spread of light 24.63
+  the sheet against the ground under it: mean change of a pixel 3.17 of 255; mean light -0.94
+  the sheet against the ground round it: mean light +1.60
+  S12 on the same pixels (made to this size)                     mean colour 77.6 66.3 40.7; mean light 66.86; spread of light 39.42
+  S12 round them (the same ring)                                 mean colour 109.9 91.4 51.5; mean light 92.47; spread of light 53.11
+  S12, the same pixels against the ring: mean light -25.60

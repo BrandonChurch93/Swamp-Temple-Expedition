@@ -1,0 +1,16 @@
+WHO: hero_second_builder
+HEAD: 4bf39c647f5815db5612a60b2ce1fa23158aad66 (local branch HEAD; tree 1 file(s) not committed)
+COMMAND: npm run still -- --scene world --view heart.test --tier preview --width 1280 --height 720 --out out/work/heart-pool/hidden-4bf39c647.heart.test.preview.png
+started: 11:05:49 PM MT, Dec 11, 2026
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view heart.test --tier preview --width 1280 --height 720 --out out/work/heart-pool/hidden-4bf39c647.heart.test.preview.png
+
+still: out/work/heart-pool/hidden-4bf39c647.heart.test.preview.png
+  the world, the view heart.test in the state it names: the preset heart at tick 0; from the camera of S12 in area 8; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier preview (4 samples), 68.69 s to draw, 1.37 s to load
+  of the 68.690 s to draw: 68.338 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.352 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 e7a640ac22b0eb17986033aab755ce5d9055e88671fc530dc6ed09c269fb359a
+  No stand-in piece is in the list the picture is drawn from: it names 318 built models of 314 parts and 10 built sheets of water of 10 parts.
+RC: 0
+ended: 11:07:00 PM MT, Dec 11, 2026

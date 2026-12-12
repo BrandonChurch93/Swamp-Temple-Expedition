@@ -1,0 +1,29 @@
+inside the sheet's cast place (32475 px), with the sheet hidden, the ground's light: median 45.2; the lighter half mean 71.2, the darker half mean 25.0
+  lighter half (slab tops): the sheet changes 56.9 percent of it by more than 2; mean light with sheet 67.45, without 71.25 (-3.80)
+  darker half (joints, shade): the sheet changes 66.8 percent of it by more than 2; mean light with sheet 26.85, without 24.95 (+1.90)
+by row of the place (mean light with sheet, without, change; share changed by more than 2):
+  rows 664..671: 44.5, 44.9, -0.46; 51 percent
+  rows 672..679: 33.5, 31.7, +1.81; 63 percent
+  rows 680..687: 35.8, 33.9, +1.88; 72 percent
+  rows 688..695: 60.6, 61.7, -1.11; 62 percent
+  rows 696..703: 59.1, 62.5, -3.43; 62 percent
+  rows 704..711: 49.9, 53.3, -3.44; 65 percent
+  rows 712..719: 42.6, 44.0, -1.49; 48 percent
+S12 at this size, the band x 440..920, mean light and mean colour by rows (no place of the pool is taken from it by code):
+  rows 600..614: light 94.2, colour 110 93 60
+  rows 615..629: light 98.5, colour 116 97 63
+  rows 630..644: light 110.1, colour 134 108 64
+  rows 645..659: light 118.0, colour 143 116 62
+  rows 660..674: light 89.2, colour 110 87 45
+  rows 675..689: light 81.2, colour 100 79 46
+  rows 690..704: light 62.0, colour 70 62 41
+  rows 705..719: light 50.1, colour 54 51 33
+the build on the same band:
+  rows 600..614: light 58.9, colour 67 59 39
+  rows 615..629: light 43.5, colour 48 44 28
+  rows 630..644: light 38.6, colour 39 39 28
+  rows 645..659: light 46.9, colour 50 47 34
+  rows 660..674: light 43.4, colour 45 44 33
+  rows 675..689: light 37.2, colour 39 38 26
+  rows 690..704: light 65.7, colour 73 66 45
+  rows 705..719: light 48.9, colour 52 49 36

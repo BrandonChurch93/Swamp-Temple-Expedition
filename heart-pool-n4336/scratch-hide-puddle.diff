@@ -1,0 +1,12 @@
+diff --git a/src/scenes/heart/draw.ts b/src/scenes/heart/draw.ts
+index d40d946fd..eabc699f2 100644
+--- a/src/scenes/heart/draw.ts
++++ b/src/scenes/heart/draw.ts
+@@ -32,6 +32,7 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
+     const rooted = roots.length === 0 || ROOTS === undefined ? [] : rootsModels(roots, { cut: part?.gone.includes(ROOTS) ?? false, cutAt: part?.cutAt }, tick, world, downM);
+     for (const thing of grey.draw(part, tick, world)) {
+       if (thing.is !== 'standin') { things.push(thing); continue; }
++      if (thing.part === 'heart.puddle-in-front-of-the-altar') continue; // SCRATCH for a count (note n4336): the puddle's sheet hidden; never committed
+       if (rooted.length > 0 && thing.part === ROOTS) continue;
+       const built = stoneOf(world.sources, thing.part, downM) ?? madeOf(world.sources, thing.part, downM);
+       // A thing with no made file stays grey; one with a file is drawn once as that file, however many stand-ins it had.
