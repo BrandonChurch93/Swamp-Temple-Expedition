@@ -1,0 +1,7 @@
+HEAD 80dc035a10622807ab7e43c700c7a10f4f671f48 2:44:01 AM world files in dist: 1
+TESTS RC 0 2:47:40 AM
+TSC RC 0 2:47:44 AM
+ALLDONE
+ Test Files  79 passed (79)
+      Tests  707 passed (707)
+   Duration  217.91s (transform 6.14s, setup 0ms, import 73.69s, tests 560.51s, environment 8ms)
