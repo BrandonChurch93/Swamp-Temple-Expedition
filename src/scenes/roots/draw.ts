@@ -7,7 +7,7 @@
 import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
 import { letterHeightOf } from '../../hands/numbers.ts';
 import type { World } from '../../walk/contract.ts';
-import { areaOf, kept, thingsOf, type OwnPart } from '../logrun/blockout.ts';
+import { actsOn, areaOf, kept, thingsOf, type OwnPart } from '../logrun/blockout.ts';
 import { goneDrawing, takesOf } from '../logrun/takes.ts';
 import { bake, builtOf, muralPaint, type MuralPaint } from './dressing.ts';
 import { UNIT, type RootsSlot } from './system.ts';
@@ -81,6 +81,21 @@ function orderWords(world: Pick<World, 'sources' | 'table'>): { text: string; at
   }, world.sources);
 }
 
+/**
+ * The states of the table the murals are lit in: where the rows of the hall's one act that takes nothing away,
+ * the lighting of the murals, start. The line of the order is drawn in these alone (the deputy's note n4271 of
+ * Dec 11, 2026: "a stand-in never shows in another unit's picture"). The mark `lit` is kept for the rest of the
+ * walk, and the cameras of the spider's and the escape's stills stand in this hall, 1 m from the stop at the
+ * murals: drawn wherever the mark is, the line's start stood in both. Read from the table: no state is named here.
+ */
+function litIn(world: Pick<World, 'sources' | 'table'>): readonly string[] {
+  return kept(world.table, `${UNIT}/the states the murals are lit in`, () => {
+    const stays = takesOf(world.sources, world.table, UNIT).filter((t) => !t.gone);
+    const rows = world.table.areas.find((a) => a.area === areaOf(world.sources, UNIT).id)?.acts ?? [];
+    return [...new Set(rows.filter((r) => stays.some((t) => actsOn(r, t.verb, t.thing))).map((r) => r.from))];
+  }, world.sources);
+}
+
 export const drawing: FolderDrawing<RootsSlot | undefined> = {
   slot: grey.slot,
   draw: (part, tick, world) => {
@@ -99,8 +114,8 @@ export const drawing: FolderDrawing<RootsSlot | undefined> = {
       const built = builtOf(world.sources, d.part, downM);
       if (built) list.push(built);
     }
-    // The murals lit: the order of the rings in words, down with the hall as its things are.
-    const order = part?.lit ? orderWords(world) : null;
+    // The murals lit, and the walker in the state he lights them in: the order of the rings in words, down with the hall as its things are.
+    const order = part?.lit && litIn(world).includes(part.at) ? orderWords(world) : null;
     if (order) list.push({ is: 'words', id: orderPart.part, unit: UNIT, text: order.text, at: [order.at[0], order.at[1] - downM, order.at[2]], letterHeightM: order.letterHeightM, why: 'the murals are lit' });
     return list;
   },
