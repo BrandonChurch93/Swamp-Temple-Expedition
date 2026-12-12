@@ -35,6 +35,10 @@ girth along the length, made uneven and knotted as a stem's is, and wears the ba
 surface and so the same sheets as the trunk beside it). With `--table` the row of each such file is set in the
 table its own row of `among` names, beside the first table.
 
+The numbers' `each` gives one vine of the file, by its number in the laid order, numbers of its own in the place
+of the file's (the lead's ruling of 3:32 PM MT, Dec 12, 2026, on the vine that hangs before the trunk right of the
+middle of `boardwalk.test`: "mend the right vine's blurred see-through band"). Every other vine is made as before.
+
 Nothing here is drawn from a clock or from a generator of the machine: every draw is a hash of whole numbers
 with the seed of the numbers' file. A file that this step has written says so in `asset.extras`, and the step
 will not read such a file again. It prints the file's triangles, bytes and sha256.
@@ -506,7 +510,7 @@ def do_among(src, dst, N, row, nth):
     tubes = []
     for g, st in enumerate(strands):
         lane = 100000 * (nth + 1) + 100 * (g + 1)
-        tubes.append(dress(single(st, N, U, seed, lane + 20), draw(seed, lane, 19), lane + 90, dict(N, tone=dict(N['tone'], own=U['tone'])), seed, water_y))
+        tubes.append(dress(single(st, N, U, seed, lane + 20), draw(seed, lane, 19), lane + 90, dict(N, tone=dict(N['tone'], own=U['tone'], clamp=U.get('clamp', N['tone']['clamp']))), seed, water_y))
     p = {}
     base = 0
     parts = {k: [] for k in ('pos', 'nor', 'tan', 'uv', 'col', 'tone', 'idx')}
@@ -519,6 +523,21 @@ def do_among(src, dst, N, row, nth):
         p[k] = np.concatenate(v)
     out, materials, tris = write_among(dst, doc, blob, found[0], p, N['take'], N.get('wears'))
     return tris, len(out), hashlib.sha256(out).hexdigest(), len(strands), materials
+
+
+def own_numbers(N, g):
+    """The numbers for the vine with the number `g` of the file (its place in the laid order, from 0): the file's
+    numbers, with the rows that `each` gives that one vine laid over them, name by name. A vine without a row of
+    `each` has the file's numbers as they stand."""
+    row = N.get('each', {}).get(str(g))
+    if row is None:
+        return N
+    out = dict(N)
+    for name, value in row.items():
+        if name == 'note':
+            continue
+        out[name] = dict(N[name], **value) if isinstance(value, dict) else value
+    return out
 
 
 def do_file(src, dst, N):
@@ -542,8 +561,9 @@ def do_file(src, dst, N):
         same = i + 2 < len(strands) and all(strands[i + j]['k'] == st['k'] and len(strands[i + j]['centres']) == len(st['centres']) for j in (1, 2))
         near = same and all(np.linalg.norm(strands[i + j]['centres'][len(st['centres']) // 2] - st['centres'][len(st['centres']) // 2]) < N['threeWithinM'] for j in (1, 2))
         if near:
-            for j, (t, own) in enumerate(three(strands[i:i + 3], g, N, seed, water_y)):
-                tubes.append(dress(t, own, 100 * (g + 1) + 70 + 5 * j, N, seed, water_y))
+            Ng = own_numbers(N, g)
+            for j, (t, own) in enumerate(three(strands[i:i + 3], g, Ng, seed, water_y)):
+                tubes.append(dress(t, own, 100 * (g + 1) + 70 + 5 * j, Ng, seed, water_y))
             i += 3
         else:
             tubes.append(dress(single(st, N), draw(seed, 100 * (g + 1), 19), 100 * (g + 1) + 90, N, seed, water_y))

@@ -138,3 +138,51 @@ describe('the weathering of the vines on the trunks the step names', () => {
     }
   });
 });
+
+// The numbers a single vine may have of its own (`each`, by the vine's number in the laid order) and the bounds of
+// the tone of the stems on the trunks (`amongStem`): added with the step's take 2 (the lead's ruling of 3:32 PM MT,
+// Dec 12, 2026: the right vine's band, the roots that climb the right trunk).
+interface OwnNumbers {
+  each?: Record<string, Record<string, unknown>>;
+  amongStem: { tone: [number, number]; clamp?: [number, number] };
+  tone: { own: [number, number]; clamp: [number, number] };
+}
+const own = json<OwnNumbers>('pipeline/blender/boardwalk/weather_vines.json');
+
+describe('the numbers one vine has of its own, and the tone of the stems on the trunks', () => {
+  it('gives a vine of its own only names the file\'s numbers have, by a whole number of the laid order', () => {
+    const all = own as unknown as Record<string, unknown>;
+    for (const [nth, row] of Object.entries(own.each ?? {})) {
+      expect(Number.isInteger(Number(nth)) && Number(nth) >= 0, nth).toBe(true);
+      for (const [name, value] of Object.entries(row)) {
+        if (name === 'note') continue;
+        expect(all[name], `${nth}: ${name}`).toBeDefined();
+        if (typeof value !== 'object' || value === null) continue;
+        for (const inner of Object.keys(value)) expect((all[name] as Record<string, unknown>)[inner], `${nth}: ${name}.${inner}`).toBeDefined();
+      }
+    }
+  });
+
+  it('keeps the tone of every stem on the trunks inside the bounds the numbers give those stems', () => {
+    const [least, most] = own.amongStem.clamp ?? own.tone.clamp;
+    expect(least).toBeLessThanOrEqual(own.amongStem.tone[0]);
+    expect(most).toBeGreaterThanOrEqual(own.amongStem.tone[1]);
+    for (const row of among) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      let toned = 0;
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        const index = prim.attributes._TONE;
+        if (index === undefined) continue;
+        const acc = glb.json.accessors[index]; const view = glb.json.bufferViews[acc.bufferView];
+        const p0 = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0); const stride = view.byteStride || 4;
+        for (let i = 0; i < acc.count; i++) {
+          const t = glb.bin.readFloatLE(p0 + i * stride);
+          expect(t, row.file).toBeGreaterThanOrEqual(least - 1e-6);
+          expect(t, row.file).toBeLessThanOrEqual(most + 1e-6);
+          toned++;
+        }
+      }
+      expect(toned, row.file).toBeGreaterThan(0);
+    }
+  });
+});

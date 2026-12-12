@@ -1,6 +1,6 @@
 {
-  "note": "The numbers of pipeline/blender/boardwalk/weather_vines.py: a step on the laid file of the boardwalk's hanging vines (no bake run). Lengths in metres, shares from 0 to 1, a pair is the least and the most a draw gives. waterY is the top of the boardwalk's water in world/layout.json (area 2: centre y -1.21, 0.02 thick). `material` is the surface the laid file names and `wears` the one the written file names: the trunks' bark, which the thick vines of the curtain wear already (the look's rows are as they were). `thick` of the stem counts in the laid tube's radius; of the climber and the creeper, in the stem's. `among` names files where the vines are one shape among a trunk's others (the deputy's note n4637: the two trunks right of the break in boardwalk.test), each with the table of the folder that holds its row; `amongStem` is how their single stems are made: the line drawn `finer`, `sides` round, `thick` of the laid girth, a tone of its own a vine.",
-  "take": 1,
+  "note": "The numbers of pipeline/blender/boardwalk/weather_vines.py: a step on the laid file of the boardwalk's hanging vines (no bake run). Lengths in metres, shares from 0 to 1, a pair is the least and the most a draw gives. waterY is the top of the boardwalk's water in world/layout.json (area 2: centre y -1.21, 0.02 thick). `material` is the surface the laid file names and `wears` the one the written file names: the trunks' bark, which the thick vines of the curtain wear already (the look's rows are as they were). `thick` of the stem counts in the laid tube's radius; of the climber and the creeper, in the stem's. `among` names files where the vines are one shape among a trunk's others (the deputy's note n4637: the two trunks right of the break in boardwalk.test), each with the table of the folder that holds its row; `amongStem` is how their single stems are made: the line drawn `finer`, `sides` round, `thick` of the laid girth, a tone of its own a vine, held within `clamp`. `each` gives one hanging vine, by its number in the laid order from 0, numbers of its own in the place of the file's, name by name.",
+  "take": 2,
   "seed": 1936,
   "waterY": -1.2,
   "file": "lianas.glb",
@@ -22,6 +22,9 @@
     { "file": "crossing-trunk-crossing-right-1.glb", "table": "crossing.models.json" },
     { "file": "crossing-trunk-crossing-right-2.glb", "table": "crossing.models.json" }
   ],
-  "amongStem": { "finer": 2, "sides": 8, "thick": 1.0, "tone": [1.1, 2.1] },
+  "amongStem": { "finer": 2, "sides": 8, "thick": 1.0, "tone": [2.3, 3.0], "clamp": [0.4, 3.4] },
+  "each": {
+    "6": { "note": "The vine that hangs before the dark trunk right of the middle of boardwalk.test (the lead's ruling of 3:32 PM MT, Dec 12, 2026: its band read blurred and see-through). Thinner, paler than the trunk behind it, its creeper close by it.", "stem": { "thinnestM": 0.02 }, "creeper": { "leanM": [0.03, 0.07] }, "tone": { "own": [2.3, 2.5] } }
+  },
   "tone": { "own": [1.1, 2.1], "creeper": 0.85, "band": 0.22, "bandM": 0.6, "fine": 0.1, "fineM": 0.12, "clamp": [0.4, 2.6] }
 }
