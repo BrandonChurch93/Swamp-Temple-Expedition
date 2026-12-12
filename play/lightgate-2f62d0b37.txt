@@ -1,0 +1,61 @@
+The light gate of the new head 2f62d0b37: the five files of tools (n4220), Dec 11, 2026, 5:38 to 5:43 PM MT
+Written 5:44 PM MT (read from the clock). Five files, 20 of 20 cases, no red. Plain list: the notices text alone.
+
+Head 2f62d0b374dfc52ef0f1772267e70fc49360b036 (main, fetched by name), detached, tree clean by git status
+(0 lines before the run and 0 after). Tree 719fb5a91f3d231f3dfd6d544cd1e9a5d0e812a9, the deputy's of n4220.
+
+The way (MEASURED): npm run build -- --mode working once, RC 0, built in 8.29 s, 9 s wall. Then each file
+once, by npm test -- <file>, the exit code caught. No switch and no variable was set by me. Nothing was run
+twice. Nothing was mended. Nothing was removed.
+
+The sound step's one line, word for word (MEASURED, one line in the build's log; cut in two for the width):
+  [plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound
+  repo on this machine; the world of this build is silent
+
+The table (MEASURED, made from the raw logs by play/raw-lightgate-2f62d0b37/lightgate-table.py.txt)
+  place  file                                    RC  count line (files; cases)           seconds (vitest / wall)
+  51     src/scenes/escape/site-config.test.ts   0   1 passed (1); 4 passed (4)          1.53 / 2
+  52     tests/scenes/near-held.test.ts          0   1 passed (1); 3 passed (3)          140.13 / 141
+  54     src/scenes/heart/held.test.ts           0   1 passed (1); 4 passed (4)          49.49 / 51
+  58     src/scenes/escape/gap-angles.test.ts    0   1 passed (1); 5 passed (5)          34.12 / 34
+  59     src/scenes/escape/gap-leads.test.ts     0   1 passed (1); 4 passed (4)          52.05 / 53
+  5 files, 20 cases counted green, 0 files with RC not 0.
+  The place is the file's place in tests/SLOW-SET.txt on that head (60 files, comment lines not counted).
+
+The proof switch (the address word catchup): not on in any of the five. No file of the five asks it in its
+own text (0 lines each, counted by grep for catchup and CATCH_UP); none was set by me. Each log says so.
+Each file's log begins with WHO, the head, the tree, the build's mode and the proof switch.
+
+The build (MEASURED): dist/ holds 703 files, the deputy's count. No audio file stands in it: no dist/audio,
+  0 files with an ending of sound (28 endings, the list in the script), 0 files named pack-NN or packs.json.
+  The plain list, by the two commands of n4116:
+  mine    dff63211b016ee12d32a8047a368d6bd3ea00a7c8fa609c37524e93419838f6d
+  deputy  54b3c95d809548c5e13492f3b313fed9724cececb7d861f569c18cc43d3aa4fb (n4220)
+  Not the same, by one file: THIRD-PARTY-NOTICES.txt. The proof (MEASURED), as on f4be589b9: a copy of my
+  notices with 9 bytes a module taken off three "In the built scripts" lines (21: 35538 to 35529; 125: 449933
+  to 449924; 811: 1029932 to 1029878, 6 modules), its sum put in a copy of my plain list, gives a list whose
+  sum is 54b3c95d809548c5e13492f3b313fed9724cececb7d861f569c18cc43d3aa4fb, the deputy's to the last digit.
+  So the other 702 lines are the same. DEDUCED, as before: my tree's packages are links three folders up.
+  The list summed again after the five files: the same sum, so no file of the five changed dist/.
+  Files: plain.txt, plain-as-if-not-linked.txt, notices-as-if-not-linked-against-mine.diff in the raws' folder.
+
+The disk (MEASURED, sampled five times a second; free-falls.txt holds each new least)
+  before the build 858 MB. In the build, 5:38:09 to 5:38:12 PM MT: 827, 802, 783, 746, 687, 625, 595, 566,
+  517, 471, 422, 374, 354, 350. The least of the whole run is 350 MB, in the build: AT the floor of 350
+  (tools, n4220), not under it, for one sample of a fifth of a second. The watch only writes the figures
+  down; the script stops after the build, or leaves a file unrun, when free is 350 or less at that moment.
+  It was 516 MB after the build, at the end of each file and at the end. dist/ took 342 MB (du).
+  The next build of this size has no room to spare on this disk: 858 before, 350 at the least.
+  The memory disk (/dev/shm): 2,570 MB free before the build and 2,570 MB at the end.
+
+MOVED, not removed:
+  the raws of the last gate (f4be589b9), from out/work/play/lightgate-raw to
+  out/work/play/lightgate-raw-f4be589b9, before the run, so this run's raws stand alone;
+  the gate's dist/, 703 files, the same sum dff63211..., afterwards, from out/work/water-wt/dist to
+  /dev/shm/tools-moved/dist-gate-2f62d0b37 (memory disk, 342 MB; free there after the move 2,228 MB).
+  The disk after the move: 857 MB free. The work tree is back on agent/tools-sound-placing at eebfb21aa,
+  unchanged (n4210), git status 0 lines.
+
+The raw logs: play/raw-lightgate-2f62d0b37/ on this branch, one file per command (WHO, HEAD, TREE, BUILD
+MODE, PROOF SWITCH, FREE MB AT START, TIME, COMMAND, the output, WALL SECONDS, RC), with status.txt,
+free-least.txt, free-falls.txt and the script as it ran (lightgate-run.sh.txt).

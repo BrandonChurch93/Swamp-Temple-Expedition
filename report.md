@@ -1,5 +1,11 @@
 # tools_builder: report
 
+Time: 5:44 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4220.
+THE LIGHT GATE of main 2f62d0b37 (n4220), my five files: build RC 0, 703 files, no audio file; 5 files,
+20 of 20 cases, no red. The plain list differs from the deputy's by the notices text alone (proven).
+Free disk least 350 MB in the build, at the floor and not under. Paper: play/lightgate-2f62d0b37.txt;
+raws: play/raw-lightgate-2f62d0b37/. Nothing removed; two moves, named in the paper.
+
 Time: 4:23 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4208.
 S1, THE TIME OF ITS OWN TESTS (n4208): head agent/tools-sound-placing eebfb21aa, main b111ee8da merged in. The
 case of sound-scratch that runs tests/sound inside itself: the inner run 13.4 to 15.4 s on main, 32.6 to 35.9 s
