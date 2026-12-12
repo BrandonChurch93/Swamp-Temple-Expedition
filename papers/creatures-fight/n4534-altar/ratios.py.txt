@@ -1,0 +1,28 @@
+# ratios.py (n4534): per channel, the altar's front over the nearest other stone face turned the same way, in a still of heart.test
+# and in S12 (read from config/showcase.json keys.S12.file, made 1280 by 720). Boxes in fractions of the frame. Numbers only.
+# use: ratios.py <still.png> [more stills]
+import sys, json, numpy as np
+from PIL import Image
+cfg = json.load(open('config/showcase.json'))
+S12 = np.asarray(Image.open(cfg['keys']['S12']['file']).convert('RGB').resize((1280, 720), Image.LANCZOS), float)
+BOX = {  # x0, x1, y0, y1 in fractions of the frame
+  "the altar's front, bare stone right of the root": (0.512, 0.578, 0.701, 0.750),
+  "the altar's front, bare stone left of the root": (0.406, 0.457, 0.713, 0.740),
+  "the altar's front, whole (hero's box, roots and plants in it)": (0.389, 0.621, 0.672, 0.792),
+  "the left pier's front (the nearest other stone face turned the same way)": (0.066, 0.141, 0.278, 0.479),
+}
+def mean(a, b):
+    x0, x1, y0, y1 = b; H, W = a.shape[:2]; c = a[int(round(y0 * H)):int(round(y1 * H)), int(round(x0 * W)):int(round(x1 * W))]
+    return c.reshape(-1, 3).mean(0), c.shape[0] * c.shape[1]
+def table(name, a):
+    print(name); m = {}
+    for k, b in BOX.items():
+        m[k], n = mean(a, b); print('  %-74s x %.3f..%.3f y %.3f..%.3f  %6d px  mean %5.1f %5.1f %5.1f' % (k, *b, n, *m[k]))
+    p = m[list(BOX)[3]]; out = {}
+    for k in list(BOX)[:3]:
+        out[k] = m[k] / p; print('  ratio, %-67s %.3f %.3f %.3f' % (k + ':', *out[k]))
+    return out
+ref = table('S12', S12)
+for f in sys.argv[1:]:
+    got = table(f.split('/')[-1], np.asarray(Image.open(f).convert('RGB'), float))
+    for k in got: print('  page over S12, %-60s %.3f %.3f %.3f   (off by %s)' % (k + ':', *(got[k] / ref[k]), ' '.join('%+.0f %%' % (100 * (v - 1)) for v in got[k] / ref[k])))

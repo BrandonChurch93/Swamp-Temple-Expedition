@@ -1,0 +1,21 @@
+# cast.py (n4534): the camera of S12 from world/layout.json, a pinhole; casts a solid's face turned to the eye (its +z face) to the
+# frame, in fractions of the frame. Numbers only: nothing is drawn on a picture.
+import json, math, numpy as np
+L = json.load(open('world/layout.json')); A8 = [x for x in L['areas'] if str(x['id']) == '8'][0]
+CAM = [c for c in A8['cameras'] if c['scene'].startswith('12 ')][0]
+P = np.array(CAM['p'], float); T = np.array(CAM['look_at'], float); VF = math.radians(CAM['vfov_deg'])
+f = T - P; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f)
+def cast(p, aspect=16 / 9):
+    d = np.asarray(p, float) - P; z = d @ f; x = d @ r / z / (math.tan(VF / 2) * aspect); y = d @ u / z / math.tan(VF / 2)
+    return (x + 1) / 2, (1 - y) / 2, z
+def solid(name): return [s for s in A8['solids'] if s['name'] == name][0]
+def front(name):
+    s = solid(name); c = np.array(s['centre'], float); h = np.array(s['size'], float) / 2; z = c[2] + h[2]
+    pts = [cast([c[0] + a * h[0], c[1] + b * h[1], z]) for a in (-1, 1) for b in (-1, 1)]
+    xs = [q[0] for q in pts]; ys = [q[1] for q in pts]
+    return min(xs), max(xs), min(ys), max(ys), float(np.linalg.norm(np.array([c[0], c[1], z]) - P)), [c[0], c[1], z]
+if __name__ == '__main__':
+    a = front('Altar under the tree')
+    for n in ['Altar under the tree', 'Fluted pier, near left', 'Pier with roots, near right', 'Fallen slab carved with ripple rings, near left', 'Fallen fragment carved with ripple rings, near right', 'Chamber wall, run 8', 'Chamber wall, run 7', 'Chamber wall, run 9']:
+        x0, x1, y0, y1, d, c = front(n)
+        print('%-52s x %.3f..%.3f  y %.3f..%.3f  (px 1280: cols %d..%d rows %d..%d)  %.2f m from the eye, %.2f m from the altar\'s front' % (n, x0, x1, y0, y1, x0 * 1280, x1 * 1280, y0 * 720, y1 * 720, d, np.linalg.norm(np.array(c) - np.array(a[5]))))

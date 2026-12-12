@@ -1,0 +1,28 @@
+# ids.py (n4534): which parts are drawn in a box of the frame, read from the diagnostic still `ids` (each part one plain colour,
+# src/core/standins.ts colourOfName) by code. Numbers only; the diagnostic picture is not opened by eye.
+# use: ids.py <ids.png> x0 x1 y0 y1 [more boxes of four]
+import sys, json, glob, numpy as np
+from PIL import Image
+def colour(name):
+    h = 0x811c9dc5
+    for ch in name:
+        h ^= ord(ch); h = (h * 0x01000193) & 0xffffffff
+    return np.array([0.25 + 0.75 * ((h >> s) & 0xff) / 255 for s in (0, 8, 16)])
+def srgb(v): return np.where(v <= 0.0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - 0.055)
+names = set()
+for f in glob.glob('src/scenes/*/parts.json') + glob.glob('src/*/parts.json') + glob.glob('src/creatures/*/parts.json'):
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get('id'), str): names.add(o['id'])
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(json.load(open(f)))
+names = sorted(names); raw = np.array([colour(n) * 255 for n in names]); enc = np.array([srgb(colour(n)) * 255 for n in names])
+a = np.asarray(Image.open(sys.argv[1]).convert('RGB'), float); H, W = a.shape[:2]; v = [float(x) for x in sys.argv[2:]]
+for i in range(0, len(v), 4):
+    x0, x1, y0, y1 = v[i:i + 4]; c = a[int(round(y0 * H)):int(round(y1 * H)), int(round(x0 * W)):int(round(x1 * W))].reshape(-1, 3)
+    u, n = np.unique(c.astype(int), axis=0, return_counts=True); o = np.argsort(-n); print('box x %.3f..%.3f y %.3f..%.3f, %d px, %d colours' % (x0, x1, y0, y1, len(c), len(u)))
+    for j in o[:6]:
+        dr = np.abs(raw - u[j]).max(1); de = np.abs(enc - u[j]).max(1); k = dr.argmin() if dr.min() <= de.min() else de.argmin()
+        print('   %5.1f %%  %s  %s (off by %.1f, %s)' % (100 * n[j] / len(c), u[j].tolist(), names[k], min(dr.min(), de.min()), 'as written' if dr.min() <= de.min() else 'encoded'))

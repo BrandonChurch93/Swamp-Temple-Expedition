@@ -1,0 +1,17 @@
+WHO creatures_builder
+WHEN 8:13:58 AM Dec 12 MT
+HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b (HEAD)
+TREE 0 changed paths
+COMMAND npm run still -- --scene world --view heart.test --tier preview --width 1280 --height 720 --diagnostic light --out out/work/creatures/n4534/draw/heart-test-light-main-1b9ffa49.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view heart.test --tier preview --width 1280 --height 720 --diagnostic light --out out/work/creatures/n4534/draw/heart-test-light-main-1b9ffa49.png
+
+still: out/work/creatures/n4534/draw/heart-test-light-main-1b9ffa49.png
+  the world, the view heart.test in the state it names: the preset heart at tick 0; from the camera of S12 in area 8; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier preview (1 sample), diagnostic light, 22.04 s to draw, 1.48 s to load
+  of the 22.037 s to draw: 21.675 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.362 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 6f49388f5c46b705ee83cc653d8f05aab367c363987e77a5c2e27c06a2408f6f
+  No stand-in piece is in the list the picture is drawn from: it names 318 built models of 314 parts and 11 built sheets of water of 11 parts.
+RC 0
+

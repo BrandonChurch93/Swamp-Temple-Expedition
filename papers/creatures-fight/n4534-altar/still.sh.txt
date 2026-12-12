@@ -1,0 +1,10 @@
+#!/bin/bash
+# still.sh <ref> <tag>: from a clean tree, the ref checked out, the site built, one still of heart.test at preview, 1280 by 720, unmarked.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; L=$W/n4534/log; K=/dev/shm/sp1/n4534-$2; cd $S
+echo running > $K.rc
+[ -z "$(git status --porcelain)" ] || { echo "failed: tree not clean" > $K.rc; exit 1; }
+git switch -q --detach $1 || { echo "failed: switch" > $K.rc; exit 1; }
+bash $R $L/build-$2.log npm run build; grep -q "^RC 0" $L/build-$2.log || { echo "failed: build" > $K.rc; exit 1; }
+bash $R $L/still-$2.log npm run still -- --scene world --view heart.test --tier preview --width 1280 --height 720 --out out/work/creatures/n4534/draw/heart-test-preview-$2.png
+[ -s $W/n4534/draw/heart-test-preview-$2.png ] || { echo "failed: still" > $K.rc; exit 1; }
+echo done > $K.rc

@@ -1,0 +1,8 @@
+the pier's front  x 0.147..0.190 y 0.181..0.671  19415 px  picture 90.1 81.8 56.5  light 9.3 10.2 7.9
+the altar, every pixel     14696 px  picture  59.5  57.1  44.8  over pier 0.66 0.70 0.79 | light  13.2  12.6   9.4  over pier 1.41 1.24 1.20 | picture's over light's 0.47 0.56 0.66
+  strip 1 x 0.393..0.430    2063 px  picture  68.4  67.2  54.4  over pier 0.76 0.82 0.96 | light  14.1  14.2  11.1  over pier 1.51 1.40 1.41 | picture's over light's 0.50 0.59 0.68
+  strip 2 x 0.430..0.468    2579 px  picture  81.4  78.9  64.0  over pier 0.90 0.96 1.13 | light  19.5  18.8  14.3  over pier 2.09 1.85 1.82 | picture's over light's 0.43 0.52 0.62
+  strip 3 x 0.468..0.505    2493 px  picture  49.5  47.2  35.8  over pier 0.55 0.58 0.63 | light  11.0  10.4   7.5  over pier 1.18 1.02 0.96 | picture's over light's 0.47 0.56 0.66
+  strip 4 x 0.505..0.542    3273 px  picture  52.6  50.0  37.9  over pier 0.58 0.61 0.67 | light  11.4  10.8   7.8  over pier 1.22 1.06 0.99 | picture's over light's 0.48 0.58 0.67
+  strip 5 x 0.542..0.580    2257 px  picture  52.8  50.3  38.0  over pier 0.59 0.61 0.67 | light  11.4  10.8   7.8  over pier 1.22 1.06 1.00 | picture's over light's 0.48 0.58 0.67
+  strip 6 x 0.580..0.617    2031 px  picture  53.5  50.6  40.2  over pier 0.59 0.62 0.71 | light  11.7  11.0   8.4  over pier 1.25 1.08 1.06 | picture's over light's 0.47 0.57 0.67

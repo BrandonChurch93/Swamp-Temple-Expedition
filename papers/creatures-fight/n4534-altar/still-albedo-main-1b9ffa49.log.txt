@@ -1,0 +1,16 @@
+WHO creatures_builder
+WHEN 8:13:55 AM Dec 12 MT
+HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b (HEAD)
+TREE 0 changed paths
+COMMAND npm run still -- --scene world --view heart.test --tier preview --width 1280 --height 720 --diagnostic albedo --out out/work/creatures/n4534/draw/heart-test-albedo-main-1b9ffa49.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view heart.test --tier preview --width 1280 --height 720 --diagnostic albedo --out out/work/creatures/n4534/draw/heart-test-albedo-main-1b9ffa49.png
+
+still: page.evaluate: Error: The diagnostic view "albedo" is not built yet: it shows a surface or a light of the world (kit/04-LOOK.md, 9), and the grey world has neither. Built on the grey world: standins, ids, light, water, colliders, path, messages.
+    at Object.Pt [as setDiagnostic] (http://127.0.0.1:41995/assets/interface-RH93DQpI.js:1:37251)
+    at eval (eval at evaluate (:370:30), <anonymous>:5:7)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+RC 1
+

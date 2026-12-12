@@ -1,0 +1,21 @@
+# sixths.py (n4534): the altar's front on the page, read through the page's own parts view (every pixel that is the altar and nothing
+# else), whole and in six equal strips from left to right, over the front of the fluted pier (near left) read the same way; once in
+# the picture and once in the view that shows the light without surfaces. Numbers only, nothing drawn.
+# use: sixths.py <ids.png> <picture.png> <light.png>
+import sys, numpy as np
+from PIL import Image
+ids = np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(int)
+pic = np.asarray(Image.open(sys.argv[2]).convert('RGB'), float); li = np.asarray(Image.open(sys.argv[3]).convert('RGB'), float)
+alt = (np.abs(ids - np.array([111, 146, 231])).max(2) <= 1); pier = (np.abs(ids - np.array([74, 94, 146])).max(2) <= 1)
+pf = np.zeros_like(pier); pf[130:483, 188:243] = True; pf &= pier
+pm = pic[pf].mean(0); pl = li[pf].mean(0)
+print('the pier\'s front  x %.3f..%.3f y %.3f..%.3f  %d px  picture %.1f %.1f %.1f  light %.1f %.1f %.1f' % (188 / 1280, 243 / 1280, 130 / 720, 483 / 720, pf.sum(), *pm, *pl))
+xs = np.nonzero(alt)[1]; x0, x1 = xs.min(), xs.max() + 1
+def row(name, m):
+    a = pic[m].mean(0); l = li[m].mean(0)
+    print('%-26s %5d px  picture %5.1f %5.1f %5.1f  over pier %.2f %.2f %.2f | light %5.1f %5.1f %5.1f  over pier %.2f %.2f %.2f | picture\'s over light\'s %.2f %.2f %.2f' % (name, m.sum(), *a, *(a / pm), *l, *(l / pl), *((a / pm) / (l / pl))))
+row('the altar, every pixel', alt)
+n = 6; w = (x1 - x0) / n
+for i in range(n):
+    m = alt.copy(); m[:, :int(x0 + i * w)] = False; m[:, int(x0 + (i + 1) * w):] = False
+    row('  strip %d x %.3f..%.3f' % (i + 1, (x0 + i * w) / 1280, (x0 + (i + 1) * w) / 1280), m)

@@ -1,0 +1,38 @@
+WHO creatures_builder
+WHEN 8:08:38 AM Dec 12 MT
+HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b (HEAD)
+TREE 0 changed paths
+COMMAND npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (555 out of the store): 425167992 bytes before, 247770712 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-BccTAIDC.js                       24.17 kB │ gzip:   9.67 kB
+dist/assets/testscene-DFCXnMNQ.js                   28.53 kB │ gzip:  10.91 kB
+dist/assets/interface-RH93DQpI.js                   61.88 kB │ gzip:  22.57 kB
+dist/assets/walked-ByoCL41B.js                     243.38 kB │ gzip:  77.53 kB
+dist/assets/random-yIZoK0Vk.js                     605.22 kB │ gzip: 155.28 kB
+dist/assets/world-nMbptxv4.js                    1,493.82 kB │ gzip: 395.43 kB
+dist/assets/_virtual_showcase-world-BzzeXErj.js  1,537.26 kB │ gzip: 228.80 kB
+
+✓ built in 4.89s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.5s of the 4.9s build (92%).
+
+  total  %build  calls   avg   max  callback
+   1.9s     39%      1  1.9s  1.9s  plugin vite:prepare-out-dir · renderStart
+   1.7s     34%      1  1.7s  1.7s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+

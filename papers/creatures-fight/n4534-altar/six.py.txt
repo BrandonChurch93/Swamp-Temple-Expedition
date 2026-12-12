@@ -1,0 +1,32 @@
+# six.py (n4534): the six numbers. Per channel, the altar's front over the nearest other stone face turned the same way (the front of
+# the fluted pier, near left: 3.49 m from the altar's front by world/layout.json), on the page (a still of heart.test) and in S12.
+# The altar's box is the same in both. The pier does not stand at the same place of the frame in both (the camera's fit), so its box
+# is named for each. Boxes in fractions of the frame; numbers only, nothing drawn. With <light.png> the same boxes are read in the
+# view that shows the light without surfaces.  use: six.py <still.png> [<light.png>]
+import sys, json, numpy as np
+from PIL import Image
+cfg = json.load(open('config/showcase.json'))
+ALTAR = (653 / 1280, 718 / 1280, 503 / 720, 527 / 720)
+PIER_PAGE = (190 / 1280, 242 / 1280, 250 / 720, 480 / 720)
+PIER_S12 = (35 / 1280, 195 / 1280, 200 / 720, 470 / 720)
+def mean(a, b):
+    x0, x1, y0, y1 = b; H, W = a.shape[:2]; c = a[int(round(y0 * H)):int(round(y1 * H)), int(round(x0 * W)):int(round(x1 * W))].reshape(-1, 3)
+    return c.mean(0), len(c)
+def lin(v): v = np.asarray(v) / 255; return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+def read(name, a, pier):
+    am, an = mean(a, ALTAR); pm, pn = mean(a, pier); r = am / pm
+    print('%s' % name)
+    print('  the altar\'s front   x %.3f..%.3f y %.3f..%.3f  %5d px  mean %5.1f %5.1f %5.1f' % (*ALTAR, an, *am))
+    print('  the pier\'s front    x %.3f..%.3f y %.3f..%.3f  %5d px  mean %5.1f %5.1f %5.1f' % (*pier, pn, *pm))
+    print('  altar over pier     %.3f %.3f %.3f' % tuple(r))
+    return r, am, pm
+s12 = np.asarray(Image.open(cfg['keys']['S12']['file']).convert('RGB').resize((1280, 720), Image.LANCZOS), float)
+rs, _, _ = read('S12', s12, PIER_S12)
+page = np.asarray(Image.open(sys.argv[1]).convert('RGB'), float)
+rp, am, pm = read('the page: ' + sys.argv[1].split('/')[-1], page, PIER_PAGE)
+print('the page\'s ratio over S12\'s: %.3f %.3f %.3f  (off by %s)' % (*(rp / rs), ' '.join('%+.0f %%' % (100 * (v - 1)) for v in rp / rs)))
+if len(sys.argv) > 2:
+    li = np.asarray(Image.open(sys.argv[2]).convert('RGB'), float)
+    rl, al, pl = read('the page, the light without surfaces: ' + sys.argv[2].split('/')[-1], li, PIER_PAGE)
+    print('the page\'s ratio over the light\'s ratio (what is left for the colour): %.3f %.3f %.3f' % tuple(rp / rl))
+    print('the same reckoned on light, not on the written bytes (sRGB taken off): picture %.3f %.3f %.3f, light %.3f %.3f %.3f, left for the colour %.3f %.3f %.3f' % (*(lin(am) / lin(pm)), *(lin(al) / lin(pl)), *((lin(am) / lin(pm)) / (lin(al) / lin(pl)))))

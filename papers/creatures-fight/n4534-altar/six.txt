@@ -1,0 +1,15 @@
+S12
+  the altar's front   x 0.510..0.561 y 0.699..0.732   1560 px  mean  87.1  73.5  48.5
+  the pier's front    x 0.027..0.152 y 0.278..0.653  43200 px  mean  75.9  65.9  39.9
+  altar over pier     1.149 1.115 1.217
+the page: heart-test-preview-main-1b9ffa49.png
+  the altar's front   x 0.510..0.561 y 0.699..0.732   1560 px  mean  35.2  32.9  25.3
+  the pier's front    x 0.148..0.189 y 0.347..0.667  11960 px  mean 102.5  90.2  59.8
+  altar over pier     0.344 0.365 0.423
+the page's ratio over S12's: 0.299 0.327 0.347  (off by -70 % -67 % -65 %)
+the page, the light without surfaces: heart-test-light-main-1b9ffa49.png
+  the altar's front   x 0.510..0.561 y 0.699..0.732   1560 px  mean   6.2   5.9   4.5
+  the pier's front    x 0.148..0.189 y 0.347..0.667  11960 px  mean   8.5   9.2   7.1
+  altar over pier     0.729 0.641 0.641
+the page's ratio over the light's ratio (what is left for the colour): 0.472 0.569 0.659
+the same reckoned on light, not on the written bytes (sRGB taken off): picture 0.127 0.147 0.220, light 0.729 0.641 0.641, left for the colour 0.174 0.230 0.343
