@@ -1,0 +1,7 @@
+n4325 term 3, at 10:50:51 PM MT Dec 11 2026; tests running (vitest) 0; draws or builds 0
+BEFORE: work disk free MB 1218; memory disk free MB 1568
+rm -r --one-file-system /dev/shm/hands-suite/work/test-site: rc 0
+rm -r --one-file-system /dev/shm/hands-suite/work/test-page: rc 0
+rm -r --one-file-system /dev/shm/hands-suite/work/test-hands-route: rc 0
+AFTER at 10:50:51 PM: work disk free MB 1218; memory disk free MB 3600
+left under /dev/shm/hands-suite/work: parts tmp walk scratch sound tests hands 

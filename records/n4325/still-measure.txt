@@ -1,0 +1,7 @@
+whole still: points that differ by more than 8 of 255: 3692, by more than 24: 925, of 4161600
+the back of the left hand, the cut (250,0)-(1050,620): differ by more than 8: 920, by more than 24: 487, greatest 71
+   fine light and dark on the skin (134126 points), finer than about 6 points: before rms 8.66, after rms 8.68 of 255; points darker than their surround by more than 6: before 3303, after 3300
+   fine light and dark on the skin (134126 points), finer than about 16 points: before rms 12.40, after rms 12.42 of 255; points darker than their surround by more than 6: before 4667, after 4689
+the right fist, the cut (1385,639)-(2285,1530): differ by more than 8: 2772, by more than 24: 438, greatest 72
+   fine light and dark on the skin (198262 points), finer than about 6 points: before rms 13.11, after rms 13.09 of 255; points darker than their surround by more than 6: before 10243, after 10225
+   fine light and dark on the skin (198262 points), finer than about 16 points: before rms 18.53, after rms 18.51 of 255; points darker than their surround by more than 6: before 10258, after 10201

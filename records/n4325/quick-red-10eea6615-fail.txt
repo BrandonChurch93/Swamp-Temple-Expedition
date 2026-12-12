@@ -1,0 +1,7 @@
+ FAIL   others  src/hands/draw.test.ts > the drawing of the hands > draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath, the lantern, the two hooks it hangs on, the stone disc and the idol as built files made by script, the pick-up messages built by code, every other part a stand-in of the unit of the hands
+AssertionError: expected '8dafc321' to be 'e64c7e15' // Object.is equality
+
+Expected: "e64c7e15"
+Received: "8dafc321"
+
+ ❯ src/hands/draw.test.ts:114:43

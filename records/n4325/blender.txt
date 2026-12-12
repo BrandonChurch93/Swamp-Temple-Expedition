@@ -1,0 +1,10 @@
+STEP fetch, count at 10:52:07 PM: work disk free MB 1217, memory disk free MB 3600; the fetch writes 377826816 bytes (361 MB) to the work disk, none to the memory disk; a still is drawing beside it (its dip measured at most 170 MB): work disk after, at least 686 MB; lines 500 and 2000
+fetched from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz (download.blender.org answers 403 to curl: saved as n4325/download.blender.org-answer-403.html): http 200 bytes 377826816 seconds 35.647440 rc 0 
+sum of the archive (sha256sum): b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d
+sum blender.org gives (https://download.blender.org/release/Blender4.5/blender-4.5.17.sha256, read by the fetch tool): b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d
+the two sums: THE SAME
+after the fetch at 10:52:56 PM: work disk free MB 856, memory disk free MB 3600
+STEP unpack, count at 10:53:15 PM: work disk free MB 856, memory disk free MB 3600; the unpack writes 1171968000 bytes (1117 MB by xz -l) to /dev/shm/blender-4.5.17, none to the work disk: memory disk after, about 2483 MB; lines 500 and 2000
+unpacked: rc 0 ; /dev/shm/blender-4.5.17 is 1125 MB, 5538 files; Blender 4.5.17 LTS
+after the unpack at 10:53:38 PM: work disk free MB 852, memory disk free MB 2475; the archive stays at out/work/hands/blender/blender-4.5.17-linux-x64.tar.xz
+STEP bake, count at 11:09:48 PM: work disk free MB 844, memory disk free MB 2474; the bake writes its take to out/work/hands/bake82 on the work disk (the files handed in today are 30 MB in all; reckoned under 100 MB), the memory disk holds only the bake's tree (2 MB, written); lines 500 and 2000
