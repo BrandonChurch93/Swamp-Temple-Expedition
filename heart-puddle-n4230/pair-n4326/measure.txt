@@ -1,0 +1,30 @@
+out/work/heart-waters/pair-n4326/heart-test.without-beside-with.640.jpg  1292 x 360 px, 158278 bytes  (left: without; right: with)
+out/work/heart-waters/pair-n4326/heart-test.without-beside-S12.640.jpg  1292 x 360 px, 166064 bytes  (left: without; right: S12)
+out/work/heart-waters/pair-n4326/heart-test.with-beside-S12.640.jpg  1292 x 360 px, 166134 bytes  (left: with; right: S12)
+with against without, at the size drawn: 9280 of 921600 pixels differ at all; 366 by more than 8 of 255 in a channel
+  all inside x 383..1037, y 665..719 of the size drawn (1280 by 720)
+the pool at phone size (x 560..2240, y 1230..1530 in S12's own pixels):
+  without  mean colour 53.6 51.3 35.5; mean light 50.68; spread of light 25.55; from S12: mean difference per channel 48.480, of the mean colour 34.36, of the mean light -37.19
+  with     mean colour 53.6 51.4 35.6; mean light 50.69; spread of light 25.73; from S12: mean difference per channel 48.592, of the mean colour 34.35, of the mean light -37.17
+  S12      mean colour 102.8 86.9 53.9; mean light 87.86; spread of light 53.43
+the pool at the size drawn (x 560..2240, y 1230..1530 in S12's own pixels):
+  without  mean colour 53.6 51.3 35.5; mean light 50.66; spread of light 26.13; from S12: mean difference per channel 49.356, of the mean colour 34.28, of the mean light -37.11
+  with     mean colour 53.6 51.3 35.6; mean light 50.68; spread of light 26.32; from S12: mean difference per channel 49.471, of the mean colour 34.27, of the mean light -37.10
+  S12      mean colour 102.7 86.8 53.8; mean light 87.77; spread of light 55.10
+the part that changed, at the size drawn (x 813..2205, y 1413..1530 in S12's own pixels):
+  without  mean colour 49.7 47.3 33.5; mean light 46.85; spread of light 26.11; from S12: mean difference per channel 37.075, of the mean colour 18.69, of the mean light -20.77
+  with     mean colour 49.6 47.4 33.7; mean light 46.90; spread of light 26.69; from S12: mean difference per channel 37.429, of the mean colour 18.63, of the mean light -20.72
+  S12      mean colour 78.5 67.1 41.1; mean light 67.62; spread of light 40.17
+the whole picture at phone size (x 0..2720, y 0..1530 in S12's own pixels):
+  without  mean colour 84.1 77.8 50.9; mean light 77.19; spread of light 40.45; from S12: mean difference per channel 51.511, of the mean colour 10.28, of the mean light -10.16
+  with     mean colour 84.1 77.8 50.9; mean light 77.19; spread of light 40.47; from S12: mean difference per channel 51.524, of the mean colour 10.27, of the mean light -10.16
+  S12      mean colour 95.7 87.6 60.3; mean light 87.35; spread of light 51.14
+in 144 parts (16 across, 9 down, counted in memory, nothing drawn): 136 the same, 0 nearer S12 with the rim, 8 further
+  further: part row 9 of 9, column 5 of 16: without 51.385, with 51.401 (change +0.016)
+  further: part row 9 of 9, column 6 of 16: without 43.102, with 43.502 (change +0.400)
+  further: part row 9 of 9, column 7 of 16: without 57.601, with 57.666 (change +0.065)
+  further: part row 9 of 9, column 8 of 16: without 59.069, with 59.158 (change +0.088)
+  further: part row 9 of 9, column 10 of 16: without 39.281, with 39.421 (change +0.140)
+  further: part row 9 of 9, column 11 of 16: without 37.696, with 37.987 (change +0.291)
+  further: part row 9 of 9, column 12 of 16: without 32.425, with 32.719 (change +0.294)
+  further: part row 9 of 9, column 13 of 16: without 31.717, with 32.391 (change +0.674)
