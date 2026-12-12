@@ -1,0 +1,23 @@
+WHO: hero_second_builder
+HEAD: 44d7c0e862e71a733f2cab2aff674f4517a1523d (local branch hero-escape-torrent-built; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-escape-torrent-file.test.ts --reporter=default
+started: 2:22:52 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | tests/scenes/hero-escape-torrent-file.test.ts > the escape: the torrents' made file against its recipe > is, in the full set and in every smaller one, the recipe's pieces on the recipe's arcs to the recipe's extent: so many sheets a wall, each one piece from the wall's face at a height of its own, evenly on the three arcs, down to near the floor, thick at half height, with the tongues and the mounds and nothing else, clear of the way out; a file that lacks a sheet, one with a stray piece, one flattened to a single arc and one pushed toward the way are caught
+full, left, MEASURED from the file: 6 piece(s) from the wall's face (speeds 2.26, 2.29, 2.58, 2.60, 2.93, 2.94 m/s; lowest ends 0.05, 0.05, 0.05, 0.05, 0.15, 0.40 m over the floor), 150 in the air, 40 on the floor, 0.798 m thick at half the lip's height; 392 piece(s) and 127058 triangles in the file.
+full, right, MEASURED from the file: 6 piece(s) from the wall's face (speeds 2.26, 2.29, 2.57, 2.59, 2.94, 2.95 m/s; lowest ends 0.04, 0.05, 0.05, 0.05, 0.16, 0.45 m over the floor), 150 in the air, 40 on the floor, 0.724 m thick at half the lip's height; 392 piece(s) and 127058 triangles in the file.
+rough, left, MEASURED from the file: 6 piece(s) from the wall's face (speeds 2.24, 2.27, 2.58, 2.60, 2.92, 2.94 m/s; lowest ends 0.05, 0.05, 0.05, 0.05, 0.15, 0.40 m over the floor), 150 in the air, 40 on the floor, 0.778 m thick at half the lip's height; 392 piece(s) and 47220 triangles in the file.
+rough, right, MEASURED from the file: 6 piece(s) from the wall's face (speeds 2.24, 2.27, 2.57, 2.58, 2.93, 2.94 m/s; lowest ends 0.04, 0.05, 0.05, 0.05, 0.16, 0.45 m over the floor), 150 in the air, 40 on the floor, 0.708 m thick at half the lip's height; 392 piece(s) and 47220 triangles in the file.
+
+ ✓  others  tests/scenes/hero-escape-torrent-file.test.ts (2 tests) 2680ms
+     ✓ is, in the full set and in every smaller one, the recipe's pieces on the recipe's arcs to the recipe's extent: so many sheets a wall, each one piece from the wall's face at a height of its own, evenly on the three arcs, down to near the floor, thick at half height, with the tongues and the mounds and nothing else, clear of the way out; a file that lacks a sheet, one with a stray piece, one flattened to a single arc and one pushed toward the way are caught  2676ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:22:53
+   Duration  4.07s (transform 631ms, setup 0ms, import 1.22s, tests 2.68s, environment 0ms)
+
+RC: 0
+ended: 2:22:57 AM MT, Dec 12, 2026

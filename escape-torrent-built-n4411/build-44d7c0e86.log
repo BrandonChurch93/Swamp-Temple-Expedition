@@ -1,0 +1,38 @@
+WHO: hero_second_builder
+HEAD: 44d7c0e862e71a733f2cab2aff674f4517a1523d (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: npm run build
+started: 2:23:09 AM MT, Dec 12, 2026
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (573 out of the store): 419696540 bytes before, 246229644 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-C-QIHeIu.js                       23.93 kB │ gzip:   9.58 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DJFJixf6.js                   61.78 kB │ gzip:  22.51 kB
+dist/assets/walked-b3irgQpA.js                     240.07 kB │ gzip:  76.60 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/world-B-1iEY6y.js                    1,494.80 kB │ gzip: 395.42 kB
+dist/assets/_virtual_showcase-world-BJ8XVc1w.js  1,496.69 kB │ gzip: 224.13 kB
+
+✓ built in 12.24s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 11.8s of the 12.2s build (97%).
+
+  total  %build  calls    avg   max  callback
+   4.9s     40%      1   4.9s  4.9s  plugin vite:prepare-out-dir · renderStart
+   4.2s     34%      1   4.2s  4.2s  plugin showcase-packed-models · writeBundle
+   1.7s     14%    209  8.3ms  1.7s  plugin showcase-facts · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC: 0
+ended: 2:23:21 AM MT, Dec 12, 2026

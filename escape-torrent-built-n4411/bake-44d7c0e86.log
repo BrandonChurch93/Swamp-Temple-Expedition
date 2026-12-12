@@ -1,0 +1,10 @@
+WHO: hero_second_builder
+HEAD: 44d7c0e862e71a733f2cab2aff674f4517a1523d (local branch hero-escape-torrent-built; tree 0 file(s) not committed)
+COMMAND: python3 -B pipeline/generated/escape/torrents.py
+started: 2:23:01 AM MT, Dec 12, 2026
+full: 12 sheets, 300 tongues, 80 mounds; 127058 triangles, 72460 points, 6453888 bytes; box [-2.7, 0.0, -21.1523] to [2.7, 2.993, -15.4836]; nearest to the way 0.471 m; top 2.993 m over the floor; sha256 1cf3e08fb9254342
+  written: ./public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb and public/models/escape/made/models.json
+rough: 12 sheets, 300 tongues, 80 mounds; 47220 triangles, 29264 points, 2558504 bytes; box [-2.7, 0.0, -21.1675] to [2.7, 2.993, -15.4677]; nearest to the way 0.471 m; top 2.993 m over the floor; sha256 347688613f864c78
+  written: ./public/models/escape/made/rough/torrents-through-the-side-walls-of-the-hall.glb and public/models/escape/made/rough/models.json
+RC: 0
+ended: 2:23:02 AM MT, Dec 12, 2026

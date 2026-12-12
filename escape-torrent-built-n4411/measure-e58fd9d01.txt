@@ -1,0 +1,76 @@
+WHO hero_second_builder HEAD e58fd9d01edcda01e968bfd7c7b8027c624f20da CLOCK 2026-12-12 02:20:04 MST
+COMMAND python3 -B out/work/escape-torrent-file/measure.py <full> <rough>
+dry full pieces 392
+  left face y 2.4800..2.9930 z -19.0500..-17.5460 pieces on this side 196
+   sheets 6 [(2.89, 2.583, 0.0, 0.048, 4440), (2.993, 2.944, 0.0, 0.401, 4440), (2.48, 2.29, 0.0, 0.049, 4440), (2.685, 2.932, 0.0, 0.154, 4440), (2.788, 2.262, 0.0, 0.047, 4440), (2.583, 2.603, 0.0, 0.05, 4440)]
+   thick at half the lip's height: 0.798 m
+   others 190 on the floor 40
+  right face y 2.4830..2.9920 z -18.5620..-17.5500 pieces on this side 196
+   sheets 6 [(2.89, 2.575, 0.0, 0.044, 4440), (2.788, 2.26, 0.0, 0.048, 4440), (2.483, 2.287, 0.0, 0.049, 4440), (2.585, 2.592, 0.0, 0.049, 4440), (2.687, 2.943, 0.0, 0.156, 4440), (2.992, 2.945, 0.0, 0.454, 4440)]
+   thick at half the lip's height: 0.724 m
+   others 190 on the floor 40
+  nearest to the middle 0.471, lowest 0.0000, top 2.9930
+dry rough pieces 392
+  left face y 2.4800..2.9930 z -19.0500..-17.5460 pieces on this side 196
+   sheets 6 [(2.89, 2.576, 0.0, 0.048, 1512), (2.993, 2.936, 0.0, 0.401, 1512), (2.48, 2.27, 0.0, 0.049, 1512), (2.685, 2.922, 0.0, 0.154, 1512), (2.788, 2.24, 0.0, 0.047, 1512), (2.583, 2.596, 0.0, 0.05, 1512)]
+   thick at half the lip's height: 0.778 m
+   others 190 on the floor 40
+  right face y 2.4830..2.9920 z -18.5620..-17.5500 pieces on this side 196
+   sheets 6 [(2.89, 2.568, 0.0, 0.044, 1512), (2.788, 2.241, 0.0, 0.048, 1512), (2.483, 2.271, 0.0, 0.049, 1512), (2.585, 2.583, 0.0, 0.049, 1512), (2.687, 2.934, 0.0, 0.156, 1512), (2.992, 2.936, 0.0, 0.454, 1512)]
+   thick at half the lip's height: 0.708 m
+   others 190 on the floor 40
+  nearest to the middle 0.471, lowest 0.0000, top 2.9930
+public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb pieces 392
+  left face y 2.4800..2.9930 z -19.0500..-17.5460 pieces on this side 196
+   sheets 6 [(2.89, 2.583, 0.0, 0.048, 4440), (2.993, 2.944, 0.0, 0.401, 4440), (2.48, 2.29, 0.0, 0.049, 4440), (2.685, 2.932, 0.0, 0.154, 4440), (2.788, 2.262, 0.0, 0.047, 4440), (2.583, 2.603, 0.0, 0.05, 4440)]
+   thick at half the lip's height: 0.798 m
+   others 190 on the floor 40
+  right face y 2.4830..2.9920 z -18.5620..-17.5500 pieces on this side 196
+   sheets 6 [(2.89, 2.575, 0.0, 0.044, 4440), (2.788, 2.26, 0.0, 0.048, 4440), (2.483, 2.287, 0.0, 0.049, 4440), (2.585, 2.592, 0.0, 0.049, 4440), (2.687, 2.943, 0.0, 0.156, 4440), (2.992, 2.945, 0.0, 0.454, 4440)]
+   thick at half the lip's height: 0.724 m
+   others 190 on the floor 40
+  nearest to the middle 0.471, lowest 0.0000, top 2.9930
+public/models/escape/made/rough/torrents-through-the-side-walls-of-the-hall.glb pieces 392
+  left face y 2.4800..2.9930 z -19.0500..-17.5460 pieces on this side 196
+   sheets 6 [(2.89, 2.576, 0.0, 0.048, 1512), (2.993, 2.936, 0.0, 0.401, 1512), (2.48, 2.27, 0.0, 0.049, 1512), (2.685, 2.922, 0.0, 0.154, 1512), (2.788, 2.24, 0.0, 0.047, 1512), (2.583, 2.596, 0.0, 0.05, 1512)]
+   thick at half the lip's height: 0.778 m
+   others 190 on the floor 40
+  right face y 2.4830..2.9920 z -18.5620..-17.5500 pieces on this side 196
+   sheets 6 [(2.89, 2.568, 0.0, 0.044, 1512), (2.788, 2.241, 0.0, 0.048, 1512), (2.483, 2.271, 0.0, 0.049, 1512), (2.585, 2.583, 0.0, 0.049, 1512), (2.687, 2.934, 0.0, 0.156, 1512), (2.992, 2.936, 0.0, 0.454, 1512)]
+   thick at half the lip's height: 0.708 m
+   others 190 on the floor 40
+  nearest to the middle 0.471, lowest 0.0000, top 2.9930
+RC 0
+COMMAND python3 -B out/work/escape-torrent-file/profile.py <full>
+main (stand-in file) points 113536 tint mean 0.357 open mean 0.631
+  left
+    y 0.0-0.3: from wall 0.21..2.25, wide 3.74 (z -20.12..-16.38)
+    y 0.3-0.8: from wall 0.22..2.25, wide 3.49 (z -20.12..-16.63)
+    y 0.8-1.5: from wall 0.55..2.21, wide 2.42 (z -19.51..-17.10)
+    y 1.5-2.2: from wall 0.28..1.82, wide 2.30 (z -19.43..-17.13)
+    y 2.2-3.1: from wall -0.00..1.38, wide 2.12 (z -19.35..-17.22)
+  right
+    y 0.0-0.3: from wall 0.20..2.25, wide 3.84 (z -20.15..-16.31)
+    y 0.3-0.8: from wall 0.23..2.25, wide 3.09 (z -19.62..-16.54)
+    y 0.8-1.5: from wall 0.54..2.23, wide 1.89 (z -19.00..-17.11)
+    y 1.5-2.2: from wall 0.25..1.82, wide 1.74 (z -18.93..-17.19)
+    y 2.2-3.1: from wall -0.00..1.39, wide 1.63 (z -18.86..-17.23)
+tree points 72460 tint mean 0.083 open mean 0.337
+  left
+    y 0.0-0.3: from wall 0.06..2.21, wide 5.17 (z -20.90..-15.73)
+    y 0.3-0.8: from wall 1.12..2.14, wide 3.02 (z -19.66..-16.64)
+    y 0.8-1.5: from wall 0.72..2.04, wide 2.87 (z -19.63..-16.76)
+    y 1.5-2.2: from wall 0.37..1.72, wide 2.52 (z -19.55..-17.03)
+    y 2.2-3.1: from wall -0.00..1.24, wide 2.17 (z -19.28..-17.11)
+  right
+    y 0.0-0.3: from wall 0.06..2.23, wide 3.94 (z -19.87..-15.93)
+    y 0.3-0.8: from wall 0.64..2.16, wide 2.33 (z -19.13..-16.80)
+    y 0.8-1.5: from wall 0.54..2.05, wide 2.05 (z -19.11..-17.06)
+    y 1.5-2.2: from wall 0.26..1.69, wide 1.95 (z -19.03..-17.08)
+    y 2.2-3.1: from wall -0.00..1.22, wide 1.53 (z -18.75..-17.22)
+RC 0
+COMMAND python3 -B out/work/escape-torrent-file/profile.py colour <take 1> <take 2> <main>
+after-e58fd9d01-1.escape.tes left 101 84 56 r/b 1.80 | right 146 125 92 r/b 1.58 | feet 123 107 80 r/b 1.53
+after-e58fd9d01-2.escape.tes left 101 84 56 r/b 1.80 | right 146 125 92 r/b 1.58 | feet 123 107 80 r/b 1.53
+main-927cb45db-1.escape.test left 116 92 61 r/b 1.88 | right 150 128 95 r/b 1.58 | feet 145 124 95 r/b 1.52
+RC 0

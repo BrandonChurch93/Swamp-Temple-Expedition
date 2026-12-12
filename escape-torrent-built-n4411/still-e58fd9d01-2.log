@@ -1,0 +1,16 @@
+WHO: hero_second_builder
+HEAD: e58fd9d01edcda01e968bfd7c7b8027c624f20da (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: npm run still -- --scene world --view escape.test --tier preview --width 1280 --height 720 --out out/work/escape-torrent-file/after-e58fd9d01-2.escape.test.preview.png
+started: 2:13:51 AM MT, Dec 12, 2026
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.test --tier preview --width 1280 --height 720 --out out/work/escape-torrent-file/after-e58fd9d01-2.escape.test.preview.png
+
+still: out/work/escape-torrent-file/after-e58fd9d01-2.escape.test.preview.png
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier preview (4 samples), 170.63 s to draw, 2.44 s to load
+  of the 170.628 s to draw: 170.257 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.372 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 781362b24ee1a9ddfffb35edc31414fb7fda237106512d552f31f5f4b9f89ce5
+  STAND-IN in part: the list the picture is drawn from names 316 built models of 313 parts and 12 built sheets of water of 12 parts, and 1 stand-in piece of 1 part beside them (0 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.
+RC: 0
+ended: 2:16:46 AM MT, Dec 12, 2026
