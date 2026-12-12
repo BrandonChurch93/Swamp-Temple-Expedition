@@ -1,0 +1,15 @@
+START Fri Dec 11 20:48:56 MST 2026 head 1b125ef1ca804380a289b3843fae7ceb5c48f118 tree 4983f710e79b36d742082fb50ac3c5b3a747f067 free-MB 725 memory-disk-free-MB 3979 dist-MB-before 342
+BUILD RC 0 SECONDS 57 least-free-MB 572 dist-MB 342
+FILE 1 718 RC 0 SECONDS 277 free-after-MB 723 | Tests  24 passed (24)
+FILE 2 719 RC 0 SECONDS 187 free-after-MB 723 | Tests  5 passed (5)
+FILE 3 719 RC 0 SECONDS 142 free-after-MB 723 | Tests  8 passed (8)
+FILE 4 719 RC 0 SECONDS 99 free-after-MB 723 | Tests  1 passed (1)
+FILE 5 722 RC 0 SECONDS 58 free-after-MB 723 | Tests  6 passed (6)
+FILE 6 720 RC 0 SECONDS 49 free-after-MB 723 | Tests  4 passed (4)
+FILE 7 715 RC 0 SECONDS 48 free-after-MB 723 | Tests  9 passed (9)
+FILE 8 719 RC 0 SECONDS 45 free-after-MB 723 | Tests  1 passed (1)
+FILE 9 719 RC 0 SECONDS 136 free-after-MB 723 | Tests  2 passed (2)
+FILE 10 719 RC 0 SECONDS 150 free-after-MB 723 | Tests  5 passed (5)
+FILE 11 721 RC 0 SECONDS 40 free-after-MB 723 | Tests  8 passed (8)
+FILE 12 717 RC 0 SECONDS 168 free-after-MB 721 | Tests  3 passed (3)
+END Fri Dec 11 21:13:12 MST 2026 least-free-MB 715 least-memory-disk-free-MB 3979 git-status-lines 0

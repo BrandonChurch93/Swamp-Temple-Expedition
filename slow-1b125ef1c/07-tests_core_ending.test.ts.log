@@ -1,0 +1,27 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 21:03:25 MST 2026
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118 (main, the head of n4276; detached, clean; tree 4983f710e79b36d742082fb50ac3c5b3a747f067)
+BUILD: dist made once on this machine at this head by npm run build -- --mode working (RC 0); mode: working
+FILE: 7 of look's twelve in n4276: tests/core/ending.test.ts
+FREE-MB-BEFORE: 723
+COMMAND: npm test -- tests/core/ending.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/ending.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+[90mstdout[2m | tests/core/ending.test.ts[2m > [22m[2mthrough the performer's whole take, from the page's start to the last state[2m > [22m[2mthe walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+[22m[39mthe whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/ending.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 39318[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 04:03:26
+[2m   Duration [22m 45.85s[2m (transform 1.58s, setup 0ms, import 6.34s, tests 39.32s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 48
+FREE-MB-AFTER: 723
