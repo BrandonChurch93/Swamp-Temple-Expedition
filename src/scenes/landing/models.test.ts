@@ -258,7 +258,7 @@ describe('the landing\'s first built pass', () => {
     // camera of the picture the view landing.test is judged beside, of the tresses whose foot lies in the frame at least HUNG_LOWER hang from a top lower than the
     // top fifth of the frame, and the feet's 99th of a hundred lies FEET_REACH of the frame's height down or lower.
     // MEASURED on the files as they lay on main 7913246f1: 0 of 1,531 hung lower, the 99th at 0.277; with take 175 of the bake (hang_moss.py, a row with flank):
-    // 102 of 1,980 and 0.318. The config holds no key for it.
+    // 102 of 1,980 and 0.318; with take 177 (the bunches at the trunks' edges, flank.facingMost): 138 of 2,049 and 0.328. The config holds no key for it.
     const HUNG_LOWER = 60; const FEET_REACH = 0.3;
     const cfg = json<{ world: { layout: { path: string } }; views: Record<string, { unit: string; beside: string }>; keys: Record<string, { now: string }> }>('config/showcase.json');
     const lay = json<{ areas: { cameras: { picture: string; picture_size: number[]; p: number[]; look_at: number[]; vfov_deg: number }[] }[] }>(cfg.world.layout.path);
