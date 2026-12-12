@@ -82,3 +82,21 @@ The least free reached on the work disk: 1,370 MB, during the third build, as co
 meant: the second trial's first start built main's look file, because the edit had stopped on an unchanged number;
 it was stopped before a still was taken and started again (about 90 seconds; its own least figure was not read,
 UNKNOWN; the builds before and after it reached 1,380 and 1,374 MB).
+
+## Laid again in two commits (2:49 AM MT, Dec 12, 2026)
+
+The lead's ruling of ASK 67 (the helper's note n4427): "yes, on terms. The line pins exactly two entries by name,
+the old one unchanged. No count-only check. One commit by itself, named in the landing line; mail me its id and I
+read the diff." On the first branch the line's change shared the commit d8af9a049 with the rest. The same work is
+laid again on a new branch from main 0b1baf1ec, `agent/look-flooded-heads-2`; the first branch stays as it is.
+
+- 7a8e571a9074e71b4d29c47cc7abfe4db82fc664: everything but the standing line. At this commit alone the first case of
+  tests/world/flooded-walls.test.ts fails (two entries in the table, one named by the line).
+- 470129d69765a049c77bf7e7582cff0df67cf469, the head: the standing line's change by itself, one line of one file.
+
+MEASURED: the tree of 470129d69 is the tree of the first branch's head 3d75c1f49, hash for hash. Run again at
+470129d69: tsc rc 0, the parts check rc 0, 45 files of tests/world one by one, all rc 0, 430 passed, 155 seconds;
+the raw logs carry the head's id in their names.
+
+The two pairs lie beside this paper, at the helper's word (n4427, point 3): `heads.main-beside-take.png`,
+`heads.take-beside-S09.png`.
