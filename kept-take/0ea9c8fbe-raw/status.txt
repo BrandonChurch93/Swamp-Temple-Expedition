@@ -1,0 +1,2 @@
+STOPPED BY THE WATCHER: work 550 MB, memory 2223 MB
+1-build RC 143 seconds 9 free now 486/2223; least work 550 MB, least memory 2223 MB
