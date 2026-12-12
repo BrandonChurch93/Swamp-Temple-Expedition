@@ -1,0 +1,20 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118 on agent/scenes-far-order-state (origin/main: 1b125ef1ca804380a289b3843fae7ceb5c48f118)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4271 N3848_OUT=/home/user/workspace/ste/out/work/n4271 npx vitest run tests/core/whole-take-draws.test.ts src/scenes/escape/escape.test.ts tests/creatures/spider.test.ts src/scenes/logrun/walk.test.ts tests/hands/route-hands.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4271/slow-1.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 584 MB
+git status --short before:  M src/scenes/roots/draw.ts; M src/scenes/roots/lit.test.ts;?? node_modules;
+START: 9:01:26 PM MT, Dec 11, 2026
+RC: 0
+END: 9:06:06 PM MT, Dec 11, 2026
+free after: 584 MB
+git status --short after:  M src/scenes/roots/draw.ts; M src/scenes/roots/lit.test.ts;?? node_modules;
+ ✓  others  tests/core/whole-take-draws.test.ts (3 tests) 133384ms
+ ✓  others  src/scenes/logrun/walk.test.ts (5 tests) 40633ms
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 33355ms
+ ✓  others  tests/creatures/spider.test.ts (31 tests) 24228ms
+ ✓  others  tests/hands/route-hands.test.ts (13 tests) 2478ms
+ Test Files  5 passed (5)
+      Tests  120 passed (120)
+   Duration  279.33s (transform 1.76s, setup 0ms, import 44.36s, tests 234.08s, environment 0ms)

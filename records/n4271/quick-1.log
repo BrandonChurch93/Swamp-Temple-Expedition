@@ -1,0 +1,16 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118 on agent/scenes-far-order-state (origin/main: 1b125ef1ca804380a289b3843fae7ceb5c48f118)
+COMMAND: npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | awk 'NF {print $1}') < /dev/null > /home/user/workspace/ste/out/work/n4271/quick-1.raw.log 2>&1   (313 files of the list; sha256 of the list f6801c8b0fcb3dcf)
+processes of earlier starts alive (pgrep count): 0
+free before: 585 MB
+git status --short before:  M src/scenes/roots/draw.ts; M src/scenes/roots/lit.test.ts;?? node_modules;
+START: 8:55:26 PM MT, Dec 11, 2026
+RC: 0
+END: 9:01:03 PM MT, Dec 11, 2026
+free after: 584 MB
+git status --short after:  M src/scenes/roots/draw.ts; M src/scenes/roots/lit.test.ts;?? node_modules;
+ ✓  others  src/scenes/boardwalk/boardwalk.test.ts (9 tests) 1822ms
+ ✓  others  src/scenes/roots/lit.test.ts (11 tests) 125ms
+ Test Files  313 passed (313)
+      Tests  3090 passed | 1 expected fail | 2 skipped (3093)
+   Duration  335.75s (transform 11.88s, setup 0ms, import 184.03s, tests 752.98s, environment 31ms)

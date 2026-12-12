@@ -1,0 +1,18 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118 on agent/scenes-far-order-state (origin/main: 1b125ef1ca804380a289b3843fae7ceb5c48f118)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4271 N3848_OUT=/home/user/workspace/ste/out/work/n4271 npx vitest run src/scenes/roots/lit.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4271/red-lit.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 585 MB
+git status --short before:  M src/scenes/roots/lit.test.ts;?? node_modules;
+START: 8:54:30 PM MT, Dec 11, 2026
+RC: 1
+END: 8:54:35 PM MT, Dec 11, 2026
+free after: 585 MB
+git status --short after:  M src/scenes/roots/lit.test.ts;?? node_modules;
+ ❯  others  src/scenes/roots/lit.test.ts (11 tests | 2 failed) 97ms
+ ❯ src/scenes/roots/lit.test.ts:211:102
+ ❯ src/scenes/roots/lit.test.ts:222:63
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Duration  3.55s (transform 443ms, setup 0ms, import 3.26s, tests 97ms, environment 0ms)
