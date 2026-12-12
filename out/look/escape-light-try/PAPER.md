@@ -6,7 +6,8 @@ FIRST: one thing waits for the lead's ruling. kit/04-LOOK.md, 3: the escape's li
 
 ## Where
 
-- Try: branch `agent/escape-light-try`, head `5cf8d0c55acb05aaa6f4e47f6d13508afc4c8527`, cut from main `8b1ba72c31efe30036ff50287d7ea91304e948f3` (5 commits: 4be95a978, 634ccf6d2, a9be70945, 7adb948e3, 5cf8d0c55). Main was not merged into: it had not moved at 11:19 AM MT.
+- Try: branch `agent/escape-light-try`, head `5cf8d0c55acb05aaa6f4e47f6d13508afc4c8527`, cut from main `8b1ba72c31efe30036ff50287d7ea91304e948f3` (5 commits: 4be95a978, 634ccf6d2, a9be70945, 7adb948e3, 5cf8d0c55). Main was not merged into the try.
+- Main moved at 11:23 AM MT to `8f77a8ff6` (batches 197 and 198: the hands' lid form taken back, the paper trimmed), after the pairs were drawn. The pairs' main side is 8b1ba72c3. By name the two batches touch none of the try's six files; a dry merge (`git merge-tree`, nothing written) is clean; the rough still of `escape.test` at 8f77a8ff6 is pixel for pixel the rough pair's main side. NOT CHECKED: the film still at 8f77a8ff6, and the try with main merged in.
 - The pictures were drawn at 7adb948e3. The head 5cf8d0c55 differs from it by notes of the look file alone (LOG lines; the file with its notes left out is the same, measured by code). Drawn again at 5cf8d0c55 at both tiers: pixel for pixel the same stills (the still's own pixel hash).
 - View `escape.test`, tick 900, the view's own camera (S13's), 1360x765. View, camera and tick not changed.
 
@@ -16,6 +17,7 @@ FIRST: one thing waits for the lead's ruling. kit/04-LOOK.md, 3: the escape's li
 - `pair-rough-escape.test-tick900-1360x765-p1-left-p2-right.png`: the same pair at the rough tier (1 sample).
 - `film-p1.png`, `film-p2.png`, `rough-p1.png`, `rough-p2.png`: the four stills alone.
 - `beside-S13/`: the try at the film tier beside S13. This one tells which still is the try: keep it from a reader of the pairs.
+- `try-preview-1280.png`: the try's head 5cf8d0c55 drawn once by the command of the judged copy (the deputy's note n4601): `npm run still -- --scene world --view escape.test --tier preview --width 1280 --height 720`. Its name tells that it is the try: keep it, too, from a reader of the pairs.
 - Which of p1 and p2 is the try is told to the deputy alone, and differs between the two pairs. The pictures carry no word, line or mark, and no text inside the file.
 
 ## What changed, in ten lines
