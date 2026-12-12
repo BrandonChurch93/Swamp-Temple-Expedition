@@ -343,6 +343,31 @@ export const roomOfSource = (source: Pick<Particles, 'perSecond' | 'lifeS'>): nu
 export const PARTICLE_TRIANGLE_NUMBERS = 18;
 
 /**
+ * The corners of a particle's square as its two triangles name them: for each of the six, where it stands in the
+ * square, -1 or 1 across (the eyes' right) and -1 or 1 up (the eyes' up).
+ */
+export const PARTICLE_CORNERS: readonly (readonly [number, number])[] = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
+
+/** How many numbers the corner marks of one particle are: six corners, two numbers a corner. */
+export const PARTICLE_CORNER_NUMBERS = 12;
+
+/**
+ * The corner marks of a mesh with room for `room` particles: for each corner of each square, in the order
+ * `particleTriangles` writes them, where the corner stands in its square (PARTICLE_CORNERS). They are the same
+ * for every picture and are laid once (the attribute `corner` of a source's mesh). The drawer's own shader does
+ * not read them; a look may, to draw a square as something other than a square (src/world/flying.ts).
+ */
+export function particleCorners(room: number): Float32Array {
+  const out = new Float32Array(Math.max(0, Math.floor(room)) * PARTICLE_CORNER_NUMBERS);
+  for (let i = 0; i < out.length; i += 2) {
+    const corner = PARTICLE_CORNERS[(i / 2) % 6];
+    out[i] = corner[0];
+    out[i + 1] = corner[1];
+  }
+  return out;
+}
+
+/**
  * The triangles of the particles of a source into `out`: for each, a square of `sizeM` about its place, turned to
  * the eyes (`eyesQ`, the turn of the picture's eyes), as two triangles. `numbers` is what `particlesAt` gave
  * (./particles.ts). Answers how many particles it wrote: no more than `out` has room for. It adds, takes away
@@ -355,7 +380,7 @@ export function particleTriangles(numbers: Float32Array, sizeM: number, eyesQ: P
   const right = [(1 - 2 * (y * y + z * z)) * h, 2 * (x * y + w * z) * h, 2 * (x * z - w * y) * h];
   const up = [2 * (x * y - w * z) * h, (1 - 2 * (x * x + z * z)) * h, 2 * (y * z + w * x) * h];
   const count = Math.min(countOf(numbers), Math.floor(out.length / PARTICLE_TRIANGLE_NUMBERS));
-  const corners = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
+  const corners = PARTICLE_CORNERS;
   for (let i = 0; i < count; i += 1) {
     for (let c = 0; c < 6; c += 1) {
       for (let axis = 0; axis < 3; axis += 1) {
@@ -719,6 +744,8 @@ export class StandInWorld implements DrawableScene {
         const normal = new Float32Array(room * PARTICLE_TRIANGLE_NUMBERS);
         for (let i = 1; i < normal.length; i += 3) normal[i] = 1;
         geometry.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
+        // The corner marks, laid once: where each corner stands in its square (particleCorners).
+        geometry.setAttribute('corner', new THREE.BufferAttribute(particleCorners(room), 2));
         geometry.setDrawRange(0, 0);
         const mesh = new THREE.Mesh(geometry, this.material([1, 1, 1], true));
         // The triangles are in the world's own frame and change with every picture: the mesh is never placed and never left out by its box.

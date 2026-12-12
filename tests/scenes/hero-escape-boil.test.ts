@@ -19,10 +19,12 @@
 // Run alone: npx vitest run tests/scenes/hero-escape-boil.test.ts
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { faultsOf, PARTICLES_MOST, PARTICLES_MOST_LIST, particlesOf, type DrawList, type Particles } from '../../src/core/draw.ts';
 import { countOf, PARTICLE_NUMBERS, particlesAt } from '../../src/core/particles.ts';
-import { sourceDrawn } from '../../src/world/flying.ts';
+import { PARTICLE_CORNER_NUMBERS, PARTICLE_CORNERS, PARTICLE_TRIANGLE_NUMBERS, particleCorners, particleTriangles } from '../../src/core/standins.ts';
+import { FOAM, FlyingWater, SOFT, flyingToneOf, softRowOf, softShare01, sourceDrawn } from '../../src/world/flying.ts';
 import { readLook } from '../../src/world/look.ts';
 import { feetOf } from '../../src/world/pool.ts';
 import { boundsOf, slotAt, withSink } from '../../src/scenes/logrun/blockout.ts';
@@ -83,7 +85,7 @@ function boilFaults(list: DrawList): string[] {
       if (s.surface !== boil.surface || s.perSecond !== boil.perSecond || s.lifeS !== boil.lifeS || s.sizeM !== boil.sizeM || s.scatter !== boil.scatterMps || s.pull !== fall.pull) faults.push(`${s.piece} has not the config's numbers`);
       if (s.speed[0] !== 0 || s.speed[1] !== boil.upMps || s.speed[2] !== 0) faults.push(`${s.piece} is not thrown straight up at the config's speed`);
       if (s.seed !== fall.seed || s.bornTick !== fall.bornTick || s.standIn !== false || s.unit !== fall.unit) faults.push(`${s.piece} is not the escape's own built thing beside the fall`);
-      if (s.surface !== fall.surface || !sourceDrawn(s, look)) faults.push(`${s.piece} wears ${s.surface}, not the row the fall wears and the look answers for`);
+      if (softRowOf(s.surface, look) !== fall.surface || !sourceDrawn(s, look)) faults.push(`${s.piece} wears ${s.surface}, not the row the fall wears in the look's soft round pieces`);
     }
   }
   return faults;
@@ -110,6 +112,8 @@ describe('the escape\'s torrents: a boil where each lip\'s falls meet what they 
     expect(boilFaults([...full, one]), 'one twice').not.toEqual([]);
     expect(boilFaults([one, ...full.filter((thing) => thing !== one)]), 'one handed first').not.toEqual([]);
     expect(boilFaults(full.map((thing) => (thing === one ? { ...one, surface: 'foam' } : thing))), 'another row').not.toEqual([]);
+    expect(boilFaults(full.map((thing) => (thing === one ? { ...one, surface: t.fall.surface } : thing))), 'the row\'s plain squares').not.toEqual([]);
+    expect(boilFaults(full.map((thing) => (thing === one ? { ...one, surface: `${FOAM}${SOFT}` } : thing))), 'the look\'s white with the mark').not.toEqual([]);
     expect(boilFaults(full.map((thing) => (thing === one ? { ...one, perSecond: one.perSecond + 1 } : thing))), 'other numbers').not.toEqual([]);
     // The fallback: with no boil in the config none is handed.
     const build = (sources.config.units as unknown as Record<string, { build: { torrents: Record<string, unknown> } }>)[UNIT].build;
@@ -230,5 +234,79 @@ describe('the escape\'s torrents: a boil where each lip\'s falls meet what they 
     expect(with1, 'heights at which a lip has its boil').toBeGreaterThan(0);
     expect(none, 'heights at which a lip has none').toBeGreaterThan(0);
     expect(caught, 'a boil born at the water\'s line is a foot at some height').toBe(true);
+  });
+});
+
+describe('the boil\'s pieces: the fall\'s own tan, round, soft from the middle out, clear at the corners (the deputy\'s note n4456)', () => {
+  const row = t.fall.surface;
+  const soft = `${row}${SOFT}`;
+
+  it('the look answers for a row\'s name with its soft mark in the row\'s own tone, and for no other name with it; its material is the row\'s but for the soft round share, and the row\'s own is as it was', () => {
+    expect(boil.surface).toBe(soft);
+    expect(softRowOf(soft, look)).toBe(row);
+    expect(flyingToneOf(soft, look)).toEqual(flyingToneOf(row, look));
+    expect(flyingToneOf(soft, look)).not.toBeNull();
+    expect(sourceDrawn({ is: 'particles', part: 'a.part', surface: soft }, look)).toBe(true);
+    // No white by the mark, no name of no row, no mark alone, and a plain name is not soft.
+    for (const name of [`${FOAM}${SOFT}`, `${row}-of-no-row${SOFT}`, SOFT, `${soft}${SOFT}`]) {
+      expect(softRowOf(name, look), name).toBeNull();
+      expect(flyingToneOf(name, look), name).toBeNull();
+    }
+    expect(softRowOf(row, look)).toBeNull();
+    expect(softRowOf(FOAM, look)).toBeNull();
+    // The share of the tone across a square: whole in the middle, half at half the way, none from the middle of a side on, none at a corner; never rising outward.
+    expect(softShare01(0, 0)).toBe(1);
+    expect(softShare01(0.5, 0)).toBeCloseTo(0.5, 12);
+    for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1], ...PARTICLE_CORNERS]) expect(softShare01(x, y), `${x} ${y}`).toBe(0);
+    for (let i = 0; i < 100; i += 1) expect(softShare01((i + 1) / 100, 0)).toBeLessThanOrEqual(softShare01(i / 100, 0));
+    expect(softShare01(0.3, 0.4)).toBeCloseTo(softShare01(0.5, 0), 12);
+    // The materials: one of its own for the soft name, the row's tone and gloss, lying over what is behind it by its share and writing no depth (a rim that wrote depth drew a dark ring in the air).
+    const flying = new FlyingWater(look);
+    const plain = flying.materialOf(row)!;
+    const round = flying.materialOf(soft)!;
+    expect(round).not.toBe(plain);
+    expect(flying.materialOf(soft)).toBe(round);
+    expect(round.color.toArray()).toEqual(plain.color.toArray());
+    expect([round.roughness, round.metalness, round.flatShading, round.side]).toEqual([plain.roughness, plain.metalness, true, THREE.DoubleSide]);
+    expect([round.transparent, round.alphaTest, round.depthWrite, round.depthTest, round.blending]).toEqual([true, 0, false, true, THREE.NormalBlending]);
+    expect([plain.transparent, plain.alphaTest, plain.depthWrite]).toEqual([false, 0, true]);
+    expect(round.customProgramCacheKey()).not.toBe(plain.customProgramCacheKey());
+    // Its shader reads the drawer's corner marks and lays the share on the tone before the cut: on the lit material's own lines as the library has them.
+    const lib = THREE.ShaderLib.standard;
+    const shader = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
+    round.onBeforeCompile(shader as unknown as Parameters<typeof round.onBeforeCompile>[0], null as unknown as THREE.WebGLRenderer);
+    expect(shader.vertexShader).toContain('attribute vec2 corner;');
+    expect(shader.vertexShader).toContain('vFlyingCorner = corner;');
+    expect(shader.fragmentShader).toContain('diffuseColor.a *= ( 1.0 - smoothstep( 0.0, 1.0, length( vFlyingCorner ) ) );');
+    expect(shader.fragmentShader.indexOf('diffuseColor.a *=')).toBeGreaterThan(shader.fragmentShader.indexOf('#include <color_fragment>'));
+    const untouched = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
+    plain.onBeforeCompile(untouched as unknown as Parameters<typeof plain.onBeforeCompile>[0], null as unknown as THREE.WebGLRenderer);
+    expect(untouched).toEqual({ vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader });
+  });
+
+  it('the drawer\'s corner marks say where each corner of a particle\'s square stands in it, in the order its triangles are written, and the triangles are what they were', () => {
+    expect(PARTICLE_CORNER_NUMBERS).toBe(12);
+    expect(PARTICLE_CORNERS).toEqual([[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]);
+    expect([...particleCorners(0)]).toEqual([]);
+    const marks = particleCorners(3);
+    expect(marks.length).toBe(3 * PARTICLE_CORNER_NUMBERS);
+    expect([...marks]).toEqual([0, 1, 2].flatMap(() => PARTICLE_CORNERS.flatMap((c) => [...c])));
+    // Against the triangles of a boil at a tick: every corner stands half a side from its particle's place, across and up as its mark says (eyes not turned: across is x, up is y).
+    const one = mine(drawOf(slots()[0])).find(isBoil)!;
+    const numbers = particlesAt(one, 900, hz);
+    const count = countOf(numbers);
+    expect(count).toBeGreaterThan(0);
+    const out = new Float32Array(count * PARTICLE_TRIANGLE_NUMBERS);
+    expect(particleTriangles(numbers, one.sizeM, [0, 0, 0, 1], out)).toBe(count);
+    const all = particleCorners(count);
+    for (let i = 0; i < count; i += 1) {
+      for (let c = 0; c < 6; c += 1) {
+        const at = i * PARTICLE_TRIANGLE_NUMBERS + c * 3;
+        const mark = [all[(i * 6 + c) * 2], all[(i * 6 + c) * 2 + 1]];
+        expect(out[at] - numbers[i * PARTICLE_NUMBERS]).toBeCloseTo((mark[0] * one.sizeM) / 2, 5);
+        expect(out[at + 1] - numbers[i * PARTICLE_NUMBERS + 1]).toBeCloseTo((mark[1] * one.sizeM) / 2, 5);
+        expect(out[at + 2]).toBe(numbers[i * PARTICLE_NUMBERS + 2]);
+      }
+    }
   });
 });
