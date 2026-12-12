@@ -685,4 +685,54 @@ describe('the built models of the boardwalk', () => {
     }
     expect(flat.slice(0, 5)).toEqual([]);
   });
+
+  it('holds the curtain\'s still sweep to the bark of the trunk right of the break: of its corners round that trunk the middle one stands under 0.05 m out of the trunk\'s skin and fewer than half stand further out than that (take 170; the deputy\'s notes n4263, point 4b, and n4351, point 1)', () => {
+    // MEASURED on the laid files (take 170): the middle corner 0.0075 m out of the skin, 0.199 of them further out than 0.05 m. On take 169's, where the sweep hung in the air
+    // as a loop of wire: 0.245 m and 0.888.
+    const curtain = things.filter((thing) => thing.part === `${UNIT}.vine-curtain-across-the-boardwalk` && thing.piece === PIECES.whole)[0];
+    const trunk = things.filter((thing) => thing.part === `${UNIT}.near-trunk-right-of-the-break`)[0];
+    const corners = trianglesOf(readGlb(resolve(ROOT, curtain.file))); const skin = trianglesOf(readGlb(resolve(ROOT, trunk.file)));
+    // The band of heights where the sweep winds round the trunk, how far from the trunk's middle line a corner counts, and from how far out the skin is looked for.
+    const low = -0.6; const high = 0.6; const within = 2.2; const far = 6;
+    // The trunk's upright middle line in that band: the middle of its own corners' reach.
+    const reach = { x: [Infinity, -Infinity], z: [Infinity, -Infinity] };
+    for (let i = 0; i < skin.length; i += 3) if (skin[i + 1] > low && skin[i + 1] < high) {
+      reach.x = [Math.min(reach.x[0], skin[i]), Math.max(reach.x[1], skin[i])]; reach.z = [Math.min(reach.z[0], skin[i + 2]), Math.max(reach.z[1], skin[i + 2])];
+    }
+    const cx = (reach.x[0] + reach.x[1]) / 2; const cz = (reach.z[0] + reach.z[1]) / 2;
+    const near: number[] = [];
+    for (let i = 0; i < corners.length; i += 3) if (corners[i + 1] > low && corners[i + 1] < high && Math.hypot(corners[i] - cx, corners[i + 2] - cz) < within) near.push(i);
+    expect(near.length, 'corners of the curtain round the trunk').toBeGreaterThan(1000);
+    // How far along a ray the nearest triangle of the skin lies (tests/scenes/glb.ts tells only whether one is met).
+    const nearest = (from: number[], dir: number[]): number => {
+      let best = Infinity;
+      for (let t = 0; t < skin.length; t += 9) {
+        const e1 = [skin[t + 3] - skin[t], skin[t + 4] - skin[t + 1], skin[t + 5] - skin[t + 2]];
+        const e2 = [skin[t + 6] - skin[t], skin[t + 7] - skin[t + 1], skin[t + 8] - skin[t + 2]];
+        const h = [dir[1] * e2[2] - dir[2] * e2[1], dir[2] * e2[0] - dir[0] * e2[2], dir[0] * e2[1] - dir[1] * e2[0]];
+        const a = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
+        if (Math.abs(a) < 1e-12) continue;
+        const s = [from[0] - skin[t], from[1] - skin[t + 1], from[2] - skin[t + 2]];
+        const u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / a;
+        if (u < 0 || u > 1) continue;
+        const q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]];
+        const v = (dir[0] * q[0] + dir[1] * q[1] + dir[2] * q[2]) / a;
+        if (v < 0 || u + v > 1) continue;
+        const along = (e2[0] * q[0] + e2[1] * q[1] + e2[2] * q[2]) / a;
+        if (along > 1e-6 && along < best) best = along;
+      }
+      return best;
+    };
+    // About six hundred of them, evenly through the file: each is looked at from far out, level, towards the middle line; how far it stands out of the skin met there.
+    const step = Math.max(1, Math.floor(near.length / 600)); const out: number[] = [];
+    for (let n = 0; n < near.length; n += step) {
+      const i = near[n]; const dx = corners[i] - cx; const dz = corners[i + 2] - cz; const r = Math.hypot(dx, dz);
+      const dir = [-dx / r, 0, -dz / r]; const met = nearest([cx - dir[0] * far, corners[i + 1], cz - dir[2] * far], dir);
+      if (met < far) out.push(r - (far - met));
+    }
+    expect(out.length, 'corners with the trunk\'s skin under them').toBeGreaterThan(300);
+    out.sort((a, b) => a - b);
+    expect(out[Math.floor(out.length / 2)], 'the middle corner, metres out of the skin').toBeLessThan(0.05);
+    expect(out.filter((v) => v > 0.05).length / out.length, 'the share of corners further out of the skin than 0.05 m').toBeLessThan(0.5);
+  });
 });

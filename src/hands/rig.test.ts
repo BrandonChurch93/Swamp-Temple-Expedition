@@ -44,6 +44,13 @@ function jointsOf(bytes: Buffer): string[] {
   return file.skins[0].joints.map((i) => file.nodes[i].name);
 }
 
+/** Where each named node of a `.glb` stands in its parent's frame (its translation), read from its first chunk. */
+function placesOf(bytes: Buffer): Record<string, number[]> {
+  const length = bytes.readUInt32LE(12);
+  const file = JSON.parse(bytes.subarray(20, 20 + length).toString('utf8')) as { nodes: { name?: string; translation?: number[] }[] };
+  return Object.fromEntries(file.nodes.filter((node) => node.name !== undefined).map((node) => [node.name as string, node.translation ?? [0, 0, 0]]));
+}
+
 describe('the built hands', () => {
   it('are the files their record names, byte for byte, one for each side, and the rig sets every bone of each file\'s skin and no other', () => {
     const w = new Walk();
@@ -66,7 +73,11 @@ describe('the built hands', () => {
     expect(sideOfHand('main')).not.toBe(sideOfHand('other'));
   });
 
-  it('turn every bone from its open turn to its shut one by the share a hand is shut, by the shortest way, each a whole turn', () => {
+  it('turn every bone from its open turn to its shut one by the share a hand is shut, by the shortest way, each a whole turn, the first bones of the fore, ring and little fingers parted sideways from the middle one by hands.build.fingerPartDeg at the shut end', () => {
+    const w = new Walk();
+    const part = buildOf(w.world).fingerPartDeg;
+    expect(part).toBeGreaterThan(0);
+    const PARTED: Record<string, number> = { index_1: 1, ring_1: 1, little_1: 2 };
     for (const side of SIDES) {
       const of = (skin.hands as Record<string, { open: Record<string, number[]>; closed: Record<string, number[]> }>)[side];
       const [open, half, shut] = [bonesOf(side, 0), bonesOf(side, 1 / 2), bonesOf(side, 1)];
@@ -86,9 +97,60 @@ describe('the built hands', () => {
       // Beyond the two ends nothing bends farther.
       expect(bonesOf(side, 2)).toEqual(shut);
       expect(bonesOf(side, -1)).toEqual(open);
+      // Parted (hands.build.fingerPartDeg): the bounds above are of the hand as its file has it, which parts nothing.
+      // With the config's number an open hand is still as the file has it, every bone is still a whole turn, and no
+      // bone but the first of the fore, ring and little fingers is turned otherwise.
+      const [openParted, halfParted, shutParted] = [bonesOf(side, 0, false, part), bonesOf(side, 1 / 2, false, part), bonesOf(side, 1, false, part)];
+      expect(bonesOf(side, 1, false, 0)).toEqual(shut);
+      expect(openParted).toEqual(open);
+      const at = placesOf(readFileSync(resolve(ROOT, handFile(w.world, HAND_NAMES.find((hand) => sideOfHand(hand) === side) as HandName))));
+      const across = (q: number[]): number => turnedBy([0, 1, 0], q as unknown as Quat)[0];
+      let parted = 0;
+      for (const name of Object.keys(of.open)) {
+        for (const set of [openParted, halfParted, shutParted]) expect(long(set[name].q), `${name} parted`).toBeCloseTo(1, 9);
+        if (PARTED[name] === undefined) {
+          expect(halfParted[name], `${name}: not a parted bone`).toEqual(half[name]);
+          expect(shutParted[name], `${name}: not a parted bone`).toEqual(shut[name]);
+          continue;
+        }
+        parted += 1;
+        for (const [set, plain, share] of [[halfParted, half, 1 / 2], [shutParted, shut, 1]] as const) {
+          // Turned from the bone of the file by the config's degrees, once or twice, by the share the hand is shut.
+          const degrees = (2 * Math.acos(Math.min(1, Math.abs(dot(set[name].q, plain[name].q)))) * 180) / Math.PI;
+          expect(degrees, `${side} ${name} at ${share}: parted by the config's degrees`).toBeCloseTo(PARTED[name] * part * share, 6);
+          // Sideways: the bone's length leans across the hand by nearly the whole of that turn, and to its own side of the middle finger, where the file has the bone.
+          const lean = across(set[name].q) - across(plain[name].q);
+          expect(Math.sign(lean), `${side} ${name} at ${share}: away from the middle finger`).toBe(Math.sign(at[name][0] - at.middle_1[0]));
+          expect(Math.abs(lean), `${side} ${name} at ${share}: sideways`).toBeGreaterThan(0.9 * Math.sin((degrees * Math.PI) / 180));
+        }
+      }
+      expect(parted).toBe(Object.keys(PARTED).length);
+      // Beyond the two ends nothing is parted farther.
+      expect(bonesOf(side, 2, false, part)).toEqual(shutParted);
+      expect(bonesOf(side, -1, false, part)).toEqual(openParted);
+      // The hand that carries a ring of wire: the bones its hook holds are not parted, the others are parted as in the fist.
+      const [hooked, hookedParted] = [bonesOf(side, 1, true), bonesOf(side, 1, true, part)];
+      const hook = (skin.hands as unknown as Record<string, { hook: Record<string, number[]> }>)[side].hook;
+      for (const name of Object.keys(of.open)) expect(hookedParted[name], `${name} of the hooked hand`).toEqual(hook[name] !== undefined ? hooked[name] : shutParted[name]);
     }
     const [a, b]: Quat[] = [[0, 0, 0, 1], [0, 0, 0, -1]];
     expect(Math.abs(dot(between(a, b, 1 / 2), a))).toBeCloseTo(1, 12);
+  });
+
+  it('part the fingers of a shut hand by hands.build.fingerPartDeg of the config: degrees above 0, which the rig reads and never replaces, and without which the build stops by the key\'s name', () => {
+    // The lead's ruling of Dec 11, 2026, 11:43 PM MT (ASK 51, the one more line): "The number in the config is held
+    // by a case of its own". No degree is written in this file: the number is read from the config, and a test's own
+    // number put in its place is the number the rig reads.
+    const build = (sources.config as unknown as { hands: { build: Record<string, unknown> } }).hands.build;
+    const deg = build.fingerPartDeg as number;
+    const withPart = (v: unknown): WalkSources => ({ ...sources, config: { ...sources.config, hands: { ...(sources.config as unknown as { hands: object }).hands, build: { ...build, fingerPartDeg: v } } } as unknown as WalkSources['config'] });
+    expect(typeof deg).toBe('number');
+    expect(Number.isFinite(deg)).toBe(true);
+    expect(deg).toBeGreaterThan(0);
+    expect(buildOf(new Walk().world).fingerPartDeg).toBe(deg);
+    expect(buildOf(new Walk({ sources: withPart(deg / 2) }).world).fingerPartDeg).toBe(deg / 2);
+    // Missing, null, zero, below zero, a string or no number: the build stops, and its message names the key.
+    for (const none of [undefined, null, 0, -deg, `${deg}`, Number.NaN]) expect(() => buildOf(new Walk({ sources: withPart(none) }).world), String(none)).toThrow(/fingerPartDeg/);
   });
 
   it('are shut as far as the grip of the held thing asks, from the config: open while free, shut whole on nothing, and by the share of its kind on a thing', () => {
@@ -107,12 +169,12 @@ describe('the built hands', () => {
     expect(w.hands.hands.other.holds).toBe(second.id);
     expect(curlOf(w.world, w.hands, 'main')).toBe(curl[kindOf(w.world, first.id)]);
     expect(curlOf(w.world, w.hands, 'other')).toBe(curl[kindOf(w.world, second.id)]);
-    // Every bone but the arm's two is set by how far the hand is shut alone; the forearm's is turned to the elbow and the upper arm's toward the shoulder (./arm.test.ts).
+    // Every bone but the arm's two is set by how far the hand is shut and by how far its fingers are parted (hands.build.fingerPartDeg) alone; the forearm's is turned to the elbow and the upper arm's toward the shoulder (./arm.test.ts).
     for (const hand of HAND_NAMES) {
       const forearm = skin.hands[sideOfHand(hand)].arm.bones.at(-1) as string;
       const upperArm = skin.hands[sideOfHand(hand)].arm.upper;
       const { [forearm]: aimed, [upperArm]: hung, ...shut } = handModel(w.world, w.hands, hand, partOf(hand)).bones as Record<string, unknown>;
-      const { [forearm]: _rest, [upperArm]: _hangs, ...byCurl } = bonesOf(sideOfHand(hand), curlOf(w.world, w.hands, hand), hooksRing(w.world, w.hands, hand)) as Record<string, unknown>;
+      const { [forearm]: _rest, [upperArm]: _hangs, ...byCurl } = bonesOf(sideOfHand(hand), curlOf(w.world, w.hands, hand), hooksRing(w.world, w.hands, hand), buildOf(w.world).fingerPartDeg) as Record<string, unknown>;
       expect(aimed).toBeDefined();
       expect(hung).toBeDefined();
       expect(shut).toEqual(byCurl);
