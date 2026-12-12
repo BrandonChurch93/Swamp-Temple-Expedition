@@ -31,7 +31,7 @@ file: nothing can send a line elsewhere. Without `--disk-floor-mb` the file is n
 | line | when | what it holds |
 | --- | --- | --- |
 | refusal | the command ends by a fault before a run began | at, pid, figure, unit, name, tier, freeMb, words |
-| start | after the last refusal, before any work | run, at, pid, floorMb, countMb, stopMb, freeMbAtStart, unit, folder |
+| start | after the last refusal, before any work | run, at, pid, floorMb, countMb, stopMb, freeMbAtStart, unit |
 | end | when the process ends, by any way but a kill | run, ok, exitCode, record, fault, stopped, freeMb, clipBytes |
 
 - (a) A REFUSAL. One line, once. Said aloud as before, with the same words in the line.
