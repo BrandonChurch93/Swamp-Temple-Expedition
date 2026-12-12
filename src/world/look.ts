@@ -181,6 +181,14 @@ export interface SurfaceNumbers {
   mossMaskTimes: number;
   /** How much of a metal it is, and the light it gives by itself (0 for everything but a flame and a firefly). */
   metal01: number; glow: number;
+  /**
+   * `glowCore01`, a key a surface may leave out: how far the surface's own glow (`glow`) goes pale where its face
+   * looks at the eye, 0 to 1 (1: at the middle all three shares of the glow stand at its strongest one); where the
+   * face turns away from the eye, at the shape's edge, the glow keeps the row's colour. The surface's own glow alone:
+   * no light that falls on it and none that is thrown. A surface that leaves the key out, or holds it at 0, is drawn
+   * by the same lines as before the key stood (./surfaces.ts, glowCoreLines).
+   */
+  glowCore01?: number;
   /** What a maker's colour sheet is multiplied by on this surface. */
   sheetTint: Triple;
   /** How much of the light on the far face of a thin surface comes through to the near one. */
@@ -612,6 +620,14 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!Number.isInteger(n) || n < least) throw new Error(`\`${key}\` of the look file is not a whole number of ${least} or more.`);
     return n;
   };
+  // The pale middle of a surface's own glow (`glowCore01`): a key a row may leave out, and a row without it carries no field of it.
+  const withGlowCore = (name: string, numbers: SurfaceNumbers): SurfaceNumbers => {
+    const s = byName.child(name);
+    if (!s.has('glowCore01')) return numbers;
+    const core = s.number('glowCore01');
+    if (!(core >= 0) || !(core <= 1)) throw new Error(`\`surfaces.byName.${name}.glowCore01\` of the look file is ${core}: it is a share, 0 to 1 (leave the key out for none).`);
+    return { ...numbers, glowCore01: core };
+  };
   // The light a room's water throws up: a share, and two lengths that must be over nothing.
   const share = (r: Reader, key: string): number => {
     const n = r.number(key);
@@ -722,7 +738,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       wearByUnit: Object.fromEntries(wears.names().map((unit) => [unit, wearRow(unit)])),
       pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
       mossRunsByName: Object.fromEntries(runs.names().map((name) => [name, runRow(runs.child(name))])),
-      byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
+      byName: Object.fromEntries(byName.names().map((name) => [name, withGlowCore(name, surface(name))])),
     },
   };
 }
