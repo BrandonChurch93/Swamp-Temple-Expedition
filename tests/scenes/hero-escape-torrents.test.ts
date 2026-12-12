@@ -64,7 +64,7 @@ function furtherFaults(list: DrawList, falls: typeof more): string[] {
       const s = found[0];
       if (all.indexOf(s) < FIRST.length) faults.push(`${piece} stands among the first sources`);
       if (JSON.stringify(s.box) !== JSON.stringify({ min: lip.min, max: lip.max }) || JSON.stringify(s.pose) !== JSON.stringify(first.pose)) faults.push(`${piece} is not born in its side's lip`);
-      if (s.speed[1] !== 0 || s.speed[2] !== 0 || Math.sign(s.speed[0]) !== Math.sign(first.speed[0]) || Math.abs(s.speed[0]) !== m.speedMps) faults.push(`${piece} does not leave its wall level at the config's speed`);
+      if (s.speed[1] !== 0 || s.speed[2] !== 0 || Math.sign(s.speed[0]) !== Math.sign(first.speed[0]) || Math.abs(s.speed[0]) !== m.speedMps) faults.push(`${piece} does not leave its wall straight toward the middle at the config's speed`);
       if (!(Math.abs(s.speed[0]) < Math.abs(first.speed[0]))) faults.push(`${piece} leaves at ${Math.abs(s.speed[0])} m/s, not slower than the first fall's ${Math.abs(first.speed[0])}`);
       if (s.surface !== m.surface || s.perSecond !== m.perSecond || s.lifeS !== m.lifeS || s.sizeM !== m.sizeM || s.scatter !== m.scatterMps || s.pull !== first.pull || s.floorYM !== first.floorYM) faults.push(`${piece} has not the config's numbers`);
       if (s.seed !== first.seed || s.bornTick !== first.bornTick || s.standIn !== false || s.unit !== first.unit || s.part !== first.part) faults.push(`${piece} is not the escape's own built thing beside the first fall`);
