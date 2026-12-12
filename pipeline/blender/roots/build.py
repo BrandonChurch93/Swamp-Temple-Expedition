@@ -824,6 +824,7 @@ def build_litter():
         if s['kind'] != 'floor': continue
         lo, hi = box_of(s); rng = rng_for(s['name'] + ':litter'); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(K['material'])); half = (hi[0] - lo[0]) / 2; mid = (lo[0] + hi[0]) / 2
         area = (hi[0] - lo[0]) * (hi[2] - lo[2]); spread = lambda x: lerp(K['middleShare01'], 1.0, (abs(x - mid) / half) ** K['gatherPower'])
+        apart = [] if K.get('apartM') is not None else None
         def leaf(x, z, rng, heap=None):
             L = rng.uniform(*K['pieceM']); W = L * rng.uniform(*K['widthOfLength']); t = rng.uniform(0, 2 * math.pi); curl = rng.uniform(0, K['curlM']); over = rng.uniform(*K['overFloorM'])
             if heap is not None:
@@ -837,6 +838,9 @@ def build_litter():
                        [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); return 1
             on = lies(x, z, L / 2)
             if on is None: return 0
+            if apart is not None:   # the heart's take 75 (the deputy's note n4482, point 1: the strewn leaves, 'so each lies apart'): with litter.apartM a strewn leaf is laid only where its round (half its length about its middle) stays apartM clear of the round of every strewn leaf laid before it on that floor; every number of the leaf is drawn first, so the leaves that stay are the leaves they were. An absent key: wherever it falls, as before
+                if any(math.hypot(x - x2, z - z2) < (L + L2) / 2 + K['apartM'] for x2, z2, L2 in apart): return 0
+                apart.append((x, z, L))
             y = on[1][1] + over; ux, uz = math.cos(t) * L / 2, math.sin(t) * L / 2; vx, vz = -math.sin(t) * W / 2, math.cos(t) * W / 2
             # a leaf: pointed at both ends, widest before its middle, its rim curled up a little; a fan of four triangles round its stalk end
             sh.add([(x - ux, y, z - uz), (x - ux * 0.25 + vx, y + curl, z - uz * 0.25 + vz), (x + ux * 0.45 + vx * 0.7, y + curl, z + uz * 0.45 + vz * 0.7), (x + ux, y + curl * 0.5, z + uz),
