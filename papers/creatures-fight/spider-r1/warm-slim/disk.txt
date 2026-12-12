@@ -1,0 +1,9 @@
+3:05:38 AM Dec 12 | warm trial 0 (main as it is): a build (dist replaced in place) + 2 rough stills 4 MB | writes 5 MB work, 0 MB memory | free before: work 741 MB, memory 2579 MB | start: yes
+3:08:56 AM Dec 12 | warm trial a (3 rows of the look file, uncommitted): a build in place + 2 rough stills 4 MB | writes 5 MB work, 0 MB memory | free before: work 737 MB, memory 2579 MB | start: yes
+3:11:06 AM Dec 12 | warm trial b (3 rows of the look file, uncommitted): a build in place + 2 rough stills 4 MB | writes 5 MB work, 0 MB memory | free before: work 733 MB, memory 2579 MB | start: yes
+3:12:19 AM Dec 12 | trial 71a: a scratch bake of the slimmer legs into /dev/shm/sp1/t71a (glb + sheet) | writes 1 MB work, 12 MB memory | free before: work 731 MB, memory 2579 MB | start: yes
+3:14:31 AM Dec 12 | warm trial c (3 rows of the look file, uncommitted): a build in place + 2 rough stills 4 MB | writes 5 MB work, 0 MB memory | free before: work 729 MB, memory 2566 MB | start: yes
+3:15:00 AM Dec 12 | trial 71: the take's two files into /dev/shm/sp1/t71 (full + thin, packed) | writes 1 MB work, 15 MB memory | free before: work 728 MB, memory 2566 MB | start: yes
+3:16:55 AM Dec 12 | warm trial d (the near hole's tint lower; 3 rows of the look file, uncommitted): a build in place + 2 rough stills 4 MB | writes 5 MB work, 0 MB memory | free before: work 725 MB, memory 2553 MB | start: yes
+3:19:09 AM Dec 12 | the slimmer take laid on its own branch: two files replaced in place, git objects about 10 MB, a build in place, one rough still 2 MB, logs | writes 15 MB work, 0 MB memory | free before: work 721 MB, memory 2553 MB | start: yes
+3:20:39 AM Dec 12 | slim-run: a build in place, one rough still 2 MB, tsc, parts check, the quick list, 3 slow files (logs) | writes 6 MB work, 0 MB memory | free before: work 716 MB, memory 2552 MB | start: yes
