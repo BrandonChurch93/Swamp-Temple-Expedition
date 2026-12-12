@@ -28,7 +28,7 @@ Every dot of the still that changed by more than 6 of 255 (1,488 dots) lies in t
 
 ## NOT DONE, said plainly
 
-- The WIRE RING that lies on T-B's lid is not made. It is a shape, not a sheet: a new piece of `lantern.glb`. `tools.json` has a ring at the lid's height (`lantern.ring`, the ring the rig's record names); I did not find it in the still and did not look further. An ask if it is wanted.
+- The WIRE RING that lies on T-B's lid is not made. It is a shape, not a sheet: a new piece of `lantern.glb`. Read in `tools.py` (lines 365 to 376) after the hand-in: our lantern hangs by a tall wire bail, and `lantern.ring` is drawn as the eye at the bail's top, in the hand; no ring lies on the lid. T-B's ring lies folded flat on its lid. A small flat ring of wire on the lid would be a few lines in `tools.py` and a new `lantern.glb`. An ask if it is wanted.
 - The grain is coarser than T-B's: blots of a few dots at the phone's size, where T-B's is a fine cast grain. The rust's sheet is 512 dots on a side.
 - The lid still takes a cool cast from the light; the sheet's colour is neutral.
 
