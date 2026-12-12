@@ -28,7 +28,7 @@ After:
    - RED on the row of round 1 (`5d9895b68`'s `config/look.json`, in a scratch tree) and on the row of round 2 (at `5bc404275` itself): rc 1, `AssertionError: uSpread: expected [ 0.9500000000000002, 0.6 ] to deeply equal [ 1, +0 ]`, `tests/world/risen-air.test.ts:124`.
    - GREEN on the row of round 3 (`6f0f087bf` and the head): 10 passed, rc 0.
    - So the one commit `5bc404275` is red by itself, and `27ab8fb16` after it; the row that turns it green is two commits on. The other order would have left the old lines red on the new row.
-   - LEFT UNTRUE, for a ruling: every other line of the file stands untouched (n4653, point 3), so two lines now say what the case no longer holds: its title ("the far one thinning below its hole") and the comment over the three lines ("The far shaft's glow thins below its hole (on the way in it does not), and it stands in no rays: one gap, wider than its opening."). I ask to turn those two.
+   - LEFT UNTRUE, for a ruling: every other line of the file stands untouched (n4653, point 3), so two lines now say what the case no longer holds: its title ("the far one thinning below its hole") and the comment over the three lines ("The far shaft's glow thins below its hole (on the way in it does not), and it stands in no rays: one gap, wider than its opening."). I asked to turn those two; the lead ruled at 4:25 PM MT: not now (see the section added below).
 
 2. `ee3d8abdd`, `src/world/surfaces.ts` (with the row's reading in `src/world/look.ts`): torn water. Four keys a row of `surfaces.byName` may leave out, all four or none: `tear01`, `tearM`, `tearOverM`, `tearFoam01`, each with its note key (`tear01Note`, `tearMNote`, `tearOverMNote`, `tearFoam01Note`). Read only where the surface's grain runs with the flow. A row without them, or with `tear01` 0, is drawn by the same code path as on main. Added: `tests/world/torn-water.test.ts`, four cases, no standing case touched; its second case proves that every surface of the look file, by every way its grain is found, has the same shader text, letter for letter, without the keys. The tear does not move: a surface's shader has no time.
 
@@ -69,6 +69,40 @@ KEY: every panel is escape.test (the camera of S13, the preset `escape`, tick 90
 - `pair-escape.test-tick900-preview-1280x720-round2-left-round3-right.jpg`: round 2 (`f729370aa`) and round 3.
 - `pair-escape.test-tick900-preview-1280x720-spray-0.012-left-0.03-scratch-right.jpg`: round 3 as committed, and the same with one number of `config/showcase.json` changed in a scratch tree only: `units.escape.build.torrents.spray.sizeM`, before 0.012, after 0.03. Not committed (n4640).
 - `pair-preview-1280x720-way-in-roots.test-left-escape.test-right.jpg`: the hall on the way in (this head, which draws roots.test as main does at rough, 0 px) and round 3.
+
+## After the lead's ruling of 4:25 PM MT (the deputy's note n4687), added 4:31 PM MT; no code changed
+
+The lead: "The three turned lines are not yet allowed." "Title and comment are not turned now. The branch stays at b1ed019d6 so the head and the reader's panels agree; the round's paper quotes old and proposed new. If round 3 goes on, lines, title and comment land true together in one commit; if not, none of it lands." So nothing more is pushed to `agent/escape-build`; its head is `b1ed019d6`. The three lines stand turned on that branch only (commit `5bc404275`), old and new word for word above. The ask above to turn the title and the comment is answered: not now.
+
+The case's title, as it stands (`tests/world/risen-air.test.ts`, line 95), word for word:
+
+```
+  it('lays the row on the hall while its water has risen: its mist, the thrown-back light in it, every shaft dimmer, the far one thinning below its hole; and takes it off again', () => {
+```
+
+Proposed:
+
+```
+  it('lays the row on the hall while its water has risen: its mist, the thrown-back light in it, every shaft dimmer, the far one in the way in\'s rays; and takes it off again', () => {
+```
+
+The comment, as it stands (line 123), word for word:
+
+```
+    // The far shaft's glow thins below its hole (on the way in it does not), and it stands in no rays: one gap, wider than its opening.
+```
+
+Proposed:
+
+```
+    // The far shaft keeps the way in's rays: its spread, its gaps and the haze between them are the way in's, and its glow does not thin below its hole (on the way in it does not either).
+```
+
+READ in the tests (read, not run for this line): does any other case still guard the hall's far end against reading as stacked bars with the water risen? NO. In `tests/world/risen-air.test.ts` the word `split` stands in three places: the case of the three lines (line 126), the case of the cones (line 155, which only picks out the shafts for which the row names a tint or a split) and the case of the refusals (line 182, gaps that leave the opening's face). The three old lines were the only ones that held the far shaft, with the water risen, to "no rays: one gap, wider than its opening". With them turned, the nearest case is of the way in: `tests/world/inside.test.ts`, line 514, 'lays the light of the hall's gap and of its far hole through in gaps, the beam as rays seen edge on from the door and the far hole as thin rays before the way on, ...'. It holds the way in's row for the far hole to rays (across the hall, 4 to 8 gaps, between 0.1 and 0.5 of its light let in, `softM` under `passM`) so that "no pale flat column stands at the rear"; by the turned lines the risen row equals that row, so those bounds reach the risen state, but they ask for rays and do not guard against bars. The same case holds the gap in the right wall to 1 or 2 gaps (against "a large striped patch on the paving"), on the way in; the risen row names no split for that gap, so it is the way in's. The one case that names bars ('not hard bars', line 456) is of the flooded room. No case counts bars or stripes in a picture of the hall with the water risen.
+
+## The S13 mirror pair, hosted at this push
+
+`out/look/escape-build/s13-view/escape-s13view-pair-mirror-S13.png`: 3,060,702 bytes, git blob `7daf4870b360c21dce6af81399e78288bc54d930`, the builder's copy `out/work/s13view/pair-mirror-S13.png` of the measure of S13 (written 3:04 PM MT, Dec 12, 2026), byte for byte. Not opened again at this push.
 
 ## What it did not do
 
