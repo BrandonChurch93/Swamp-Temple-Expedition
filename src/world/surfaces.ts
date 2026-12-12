@@ -1668,7 +1668,7 @@ const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length
  * `${THIN_ATTRIBUTE}`: how thin the shape is at a point, by which the carried light comes through (LAMP_THROUGH). `coat`
  * says it has `${COAT_ATTRIBUTE}`: how long the coat of hair stands at a point (COAT_SOFT, COAT_SHEEN).
  */
-export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false, thin = false, coat = false): THREE.MeshStandardMaterial {
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false, thin = false, coat = false, rowPieces = false): THREE.MeshStandardMaterial {
   const s = look.surfaces;
   const grey = look.standIn.albedo01;
   const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
@@ -1785,9 +1785,12 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   // The sun's mirrored part on a wet surface: its lines are laid only where the look file's share is not 1.
   const wetSun = s.wetSunMirror01 !== 1;
   // What the surface sends back toward a point light, and its wet line at the water: each is laid only where the surface's row holds its keys.
-  const lampBack = lampBackOf(look, name);
+  // The pieces a surface's own row of the look file may ask for (the carried light from behind, the line at the
+  // water) are laid where the one who dresses asks for them (`rowPieces`: the dresser of a model does), as the thin
+  // parts and the coat are: asked without it, a surface compiles the program it shares with every other.
+  const lampBack = rowPieces ? lampBackOf(look, name) : null;
   if (lampBack) Object.assign(uniforms, { uSfLampBack: { value: new THREE.Vector4(...lampBack.colour, lampBack.back) }, uSfLampBackSharp: { value: lampBack.sharp } });
-  const wetLine = wetLineOf(look, name);
+  const wetLine = rowPieces ? wetLineOf(look, name) : null;
   if (wetLine) Object.assign(uniforms, { uSfWetLine: { value: new THREE.Vector4(...wetLine.colour, wetLine.line01) }, uSfWetLineM: { value: wetLine.halfM } });
   if (field) {
     // The second set of sheets: none until the table's are read and laid (./maps.ts, laySecond).

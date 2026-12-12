@@ -56,7 +56,8 @@ const withWake = lookOf((raw) => set(raw.water, WAKE_ROW));
 const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
 const facts = { seed: config.seed, waterY: 0, pass };
 const compiled = (look: typeof bare, name: string) => {
-  const m = surfaceMaterial(name, look, facts, 'attribute');
+  // As the dresser of a model asks: with the pieces of the surface's own row (the last word).
+  const m = surfaceMaterial(name, look, facts, 'attribute', null, false, false, false, false, false, false, true);
   const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
   m.onBeforeCompile(shader as never, null as never);
   return { ...shader, key: m.customProgramCacheKey() };
@@ -226,6 +227,29 @@ describe('the wet line where the hide crosses the water', () => {
     expect(wetLineShare(0.7, 0.015, 0.0075)).toBeCloseTo(0.35, 12);
     expect(wetLineShare(0.7, 0.015, -0.004)).toBe(wetLineShare(0.7, 0.015, 0.004));
     expect(wetLineShare(0.7, 0.015, 0.004)).toBeGreaterThan(wetLineShare(0.7, 0.015, 0.008));
+  });
+});
+
+describe('the pieces of a surface\'s own row', () => {
+  it('are laid where the dresser of a model asks for them and nowhere else: asked without the word, the eye and the hide compile the program they share with every other surface, keys or no keys', () => {
+    const plainly = (look: typeof bare, name: string) => {
+      const m = surfaceMaterial(name, look, facts, 'attribute');
+      const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      m.onBeforeCompile(shader as never, null as never);
+      return { fragmentShader: shader.fragmentShader, key: m.customProgramCacheKey(), names: Object.keys(shader.uniforms).sort() };
+    };
+    for (const [look, name] of [[withEye, EYE], [withLine, HIDE]] as const) {
+      const none = plainly(bare, name);
+      const asked = plainly(look, name);
+      expect(asked.fragmentShader, name).toBe(none.fragmentShader);
+      expect(asked.key, name).toBe(none.key);
+      expect(asked.names, name).toEqual(none.names);
+      expect(asked.key, name).not.toMatch(/lampback|wetline/);
+      expect(compiled(look, name).key, name).toMatch(/-(lampback|wetline)$/);
+    }
+    // The dresser of a model (./outside.ts, dressModel) asks for them: the last word of its call.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source.match(/moves, tone, field, tint, thin, coat, true\);/g)).toHaveLength(1);
   });
 });
 
