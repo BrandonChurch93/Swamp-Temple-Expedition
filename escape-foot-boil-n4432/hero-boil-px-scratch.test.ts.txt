@@ -1,0 +1,35 @@
+// SCRATCH of hero_second_builder (note n4441 point 2), not for the repo: the side of one speck of the boil in px
+// at 640 across, at the falls' feet, in the camera the still of escape.test was drawn from (its .json: drawn.camera).
+import { it } from 'vitest';
+import { drawAll, gatherDrawings } from '../../src/capture/world.ts';
+import { countOf, PARTICLE_NUMBERS, particlesAt } from '../../src/core/particles.ts';
+import type { Particles } from '../../src/core/draw.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { ROOT } from './checks.ts';
+
+const sources = readWalkSources(ROOT);
+const world = makeWorld(sources, gatherSystems());
+
+it('px', () => {
+  const eye = [0.075, 0.275, -15.086];
+  const lookAt = [-0.107, 1.506, -19.928];
+  const vfovDeg = 58.84;
+  const [W, H] = [640, 360];
+  const f = lookAt.map((v, i) => v - eye[i]);
+  const len = Math.hypot(...f);
+  const fwd = f.map((v) => v / len);
+  let state = makeState(world, sources.config.seed, 'escape');
+  for (let i = 0; i < 900; i += 1) state = stepState(world, state, stillInputs(world)).state;
+  const things = drawAll(gatherDrawings(), state.slots, state.tick, world) as unknown as Particles[];
+  const hz = (sources.config as unknown as { clock: { tickHz: number } }).clock.tickHz;
+  const pxPerM = (depth: number) => H / (2 * depth * Math.tan((vfovDeg * Math.PI) / 360));
+  for (const s of things.filter((t) => (t as { is: string }).is === 'particles')) {
+    const n = particlesAt(s, state.tick, hz);
+    const depths = Array.from({ length: countOf(n) }, (_, k) => [0, 1, 2].reduce((sum, a) => sum + (n[k * PARTICLE_NUMBERS + a] - eye[a]) * fwd[a], 0)).sort((a, b) => a - b);
+    const mid = depths[Math.floor(depths.length / 2)];
+    const line = (size: number) => `${size} m: ${(size * pxPerM(depths[depths.length - 1])).toFixed(2)} to ${(size * pxPerM(depths[0])).toFixed(2)} px, middle ${(size * pxPerM(mid)).toFixed(2)}`;
+    console.log(`PX ${s.piece} tick ${state.tick} at ${W}x${H}: ${depths.length} in the air, water ${s.floorYM}, pose ${s.pose.p.map((v) => v.toFixed(3)).join(' ')}, box x ${s.box.min[0].toFixed(3)}..${s.box.max[0].toFixed(3)}, depth ${depths[0].toFixed(2)} to ${depths[depths.length - 1].toFixed(2)} m (middle ${mid.toFixed(2)}); own size ${s.sizeM}; ${line(0.012)}; ${line(0.035)}`);
+  }
+});

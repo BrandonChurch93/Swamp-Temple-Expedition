@@ -1,0 +1,19 @@
+WHO: hero_second_builder
+HEAD: 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd (local branch hero-escape-foot; tree 5 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-escape-boil.test.ts --reporter=default
+started: 3:24:31 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | tests/scenes/hero-escape-boil.test.ts > the escape's torrents: a boil where each lip's falls meet what they fall into > flies low over the water inside the hall and stays under what a source and a list may have: no particle under what the falls fall into, none outside the hall, none higher than its fastest speck rises, some in the air at every tick, the same numbers at the same tick; a boil of ten times as many is caught by the contract
+The escape's list, RECKONED from the config: left.fall 256, left.spray 60, right.fall 256, right.spray 60, left.fall.2 256, left.fall.3 256, right.fall.2 256, right.fall.3 256, left.boil 194, right.boil 194; 2044 in the air at once of the 2048 a list may have.
+
+ ✓  others  tests/scenes/hero-escape-boil.test.ts (4 tests) 626ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:24:32
+   Duration  2.41s (transform 956ms, setup 0ms, import 1.62s, tests 626ms, environment 0ms)
+
+RC: 0
+ended: 3:24:34 AM MT, Dec 12, 2026

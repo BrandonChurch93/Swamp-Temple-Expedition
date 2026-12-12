@@ -1,0 +1,29 @@
+WHO: hero_second_builder
+HEAD: 0b1baf1ec424eef4c1cb5ad9ad8b0621ea4ae7fd (local branch hero-escape-foot; tree 5 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-boil-px-scratch.test.ts --reporter=default
+started: 3:20:08 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | tests/scenes/hero-boil-px-scratch.test.ts > px
+PX left.fall tick 900 at 640x360: 230 in the air, water 0.1972482751536142, pose 0.000 0.000 0.000, box x -2.700..-2.700, depth 2.60 to 4.54 m (middle 3.60); own size 0.015; 0.012 m: 0.84 to 1.47 px, middle 1.06; 0.035 m: 2.46 to 4.29 px, middle 3.10
+PX left.spray tick 900 at 640x360: 60 in the air, water 0.1972482751536142, pose -0.577 0.197 -18.298, box x -0.200..0.200, depth 2.51 to 4.02 m (middle 3.34); own size 0.012; 0.012 m: 0.95 to 1.52 px, middle 1.15; 0.035 m: 2.78 to 4.44 px, middle 3.34
+PX right.fall tick 900 at 640x360: 230 in the air, water 0.1972482751536142, pose 0.000 0.000 0.000, box x 2.700..2.700, depth 2.46 to 3.88 m (middle 3.24); own size 0.015; 0.012 m: 0.99 to 1.56 px, middle 1.18; 0.035 m: 2.88 to 4.54 px, middle 3.45
+PX right.spray tick 900 at 640x360: 60 in the air, water 0.1972482751536142, pose 0.577 0.197 -18.056, box x -0.200..0.200, depth 2.45 to 3.45 m (middle 3.04); own size 0.012; 0.012 m: 1.11 to 1.57 px, middle 1.26; 0.035 m: 3.23 to 4.57 px, middle 3.68
+PX left.fall.2 tick 900 at 640x360: 231 in the air, water 0.1972482751536142, pose 0.000 0.000 0.000, box x -2.700..-2.700, depth 2.62 to 4.51 m (middle 3.58); own size 0.013; 0.012 m: 0.85 to 1.46 px, middle 1.07; 0.035 m: 2.47 to 4.26 px, middle 3.12
+PX left.fall.3 tick 900 at 640x360: 226 in the air, water 0.1972482751536142, pose 0.000 0.000 0.000, box x -2.700..-2.700, depth 2.44 to 4.51 m (middle 3.57); own size 0.011; 0.012 m: 0.85 to 1.57 px, middle 1.07; 0.035 m: 2.48 to 4.57 px, middle 3.13
+PX right.fall.2 tick 900 at 640x360: 229 in the air, water 0.1972482751536142, pose 0.000 0.000 0.000, box x 2.700..2.700, depth 2.41 to 3.84 m (middle 3.22); own size 0.013; 0.012 m: 1.00 to 1.59 px, middle 1.19; 0.035 m: 2.91 to 4.64 px, middle 3.47
+PX right.fall.3 tick 900 at 640x360: 230 in the air, water 0.1972482751536142, pose 0.000 0.000 0.000, box x 2.700..2.700, depth 2.24 to 3.85 m (middle 3.20); own size 0.011; 0.012 m: 1.00 to 1.71 px, middle 1.20; 0.035 m: 2.90 to 4.98 px, middle 3.50
+PX left.boil tick 900 at 640x360: 194 in the air, water 0.1972482751536142, pose -0.829 0.397 -18.298, box x -0.402..0.402, depth 2.41 to 3.99 m (middle 3.20); own size 0.012; 0.012 m: 0.96 to 1.59 px, middle 1.20; 0.035 m: 2.80 to 4.64 px, middle 3.50
+PX right.boil tick 900 at 640x360: 194 in the air, water 0.1972482751536142, pose 0.829 0.397 -18.056, box x -0.402..0.402, depth 2.39 to 3.39 m (middle 2.88); own size 0.012; 0.012 m: 1.13 to 1.60 px, middle 1.33; 0.035 m: 3.29 to 4.68 px, middle 3.88
+
+ ✓  others  tests/scenes/hero-boil-px-scratch.test.ts (1 test) 441ms
+   ✓ px  439ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:20:09
+   Duration  2.31s (transform 848ms, setup 0ms, import 1.70s, tests 441ms, environment 0ms)
+
+RC: 0
+ended: 3:20:11 AM MT, Dec 12, 2026
