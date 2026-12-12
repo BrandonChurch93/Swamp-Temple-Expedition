@@ -1,0 +1,11 @@
+water line of the look (the first outside area that has one): y -1.2
+the altar's front (wet-wall-block-stone), faces turned to the camera's side, y -9.00..9.00, 552 of them, 0.99 m2; over the water line 0.21..0.65 m
+   masks, mean: red 0.121 green 0.637 blue 0.426
+   mean shares: wet 0.658 (times 0.671) | the blue, hollow: times 0.684 | joints 0.077 | worn edge: times 0.882 | stains: times 0.800 | moss cover 0.095
+   the row's colour at half grain [0.1225 0.1305 0.1325] -> reckoned mean drawn colour [0.0406 0.0442 0.0427]
+the pier's front (ripple-ring-carved-stone), faces turned to the camera's side, y -0.62..1.61, 1124 of them, 4.01 m2; over the water line 0.26..2.99 m
+   masks, mean: red 0.138 green 0.854 blue 0.496
+   mean shares: wet 0.854 (times 0.573) | the blue, hollow: times 0.723 | joints 0.000 | worn edge: times 1.000 | stains: times 1.000 | moss cover 0.000
+   the row's colour at half grain [0.1225 0.1195 0.1075] -> reckoned mean drawn colour [0.0522 0.0509 0.0458]
+reckoned drawn colour, altar over pier: 0.78 0.87 0.93 (as light); as bytes with a plain 2.2 power: 0.89 0.94 0.97
+factor by factor, altar over pier: wet 1.17, hollow 0.95, worn edge 0.88, stains 0.80; moss cover 0.09 against 0.00

@@ -84,3 +84,34 @@ stone under the same light (about two times in bytes), and no more. Not tried: n
 
 Before the two diagnostic stills: work 545 MB, memory 2,521 MB. The fetch of main and of hero's report was counted at 30 MB and cost
 about 49 MB; the lowest figure reached on the work disk is 545 MB.
+
+## The cause of the half (note n4547; read only, 8:25 AM MT, Dec 12)
+
+One line: UNKNOWN for the larger part; MEASURED for a tenth of it: the dressing that the altar's row carries and the pier's row does not.
+
+What stands between the row and the drawn dot, read from `src/world/surfaces.ts` and reckoned by `cause.py.txt` on 60,000 points of
+the faces each file turns to the camera's side (`cause.txt`):
+
+| what | the altar's file | the pier's file | altar over pier |
+|---|---|---|---|
+| the row | `wet-wall-block-stone` | `ripple-ring-carved-stone` | colour 1.10 1.21 1.37; at half grain 1.00 1.09 1.23 |
+| the file's own colours at its corners | masks, not colours: red 0.121, green 0.637, blue 0.426 | red 0.138, green 0.854, blue 0.496 | |
+| wet (the file's green and the band over the water line, y -1.2) | times 0.671 | times 0.573 | 1.17 |
+| hollow (the file's blue: the only shade baked into either) | times 0.684 | times 0.723 | 0.95 |
+| a sheet | none (the file names none, `models.json` names none) | none | |
+| the unit's wear (`surfaces.wearByUnit.heart`) | none: it names the leaf litter only | none | |
+| the row's courses (`surfaces.coursesByName`): joints, worn edges, stains | joints on 7.7 %, worn edge times 0.882, stains times 0.800 | no row: none | 0.88 and 0.80 |
+| moss | covers 9.5 % | covers none | |
+| pits (`surfaces.pitsByName`) | let go at this distance (a pixel is as wide as a pit) | no row | |
+| reckoned mean drawn colour | 0.0406 0.0442 0.0427 | 0.0522 0.0509 0.0458 | 0.78 0.87 0.93 as light; 0.89 0.94 0.97 as bytes (plain 2.2 power) |
+
+- MEASURED (by reckoning the look's own lines; no picture was drawn for it): the courses' stains and worn edges, the joints and the moss
+  of the altar's row take the altar from the paler of the two rows to a little under the pier: a tenth in bytes. That is not the half
+  (0.47 0.56 0.66).
+- Ruled out as the cause: the files' own corner colours (they are masks; the wet goes the pier's way), a sheet (neither has one), baked
+  shade (the blue mask alone, 0.95), the unit's wear (none on either). No fault found in the altar's own file (the heart's stone:
+  `pipeline/blender/heart/stone.py` on agent/scenes-far-bake, by `src/scenes/heart/parts.json`); no mend of it is named.
+- UNKNOWN, the rest (about 0.53 0.60 0.68 in bytes). Not ruled out, and not looked into further: the wet shine (the pier's row has
+  `wetGloss01` 1 and roughness 0.7, the altar's 0.5 and 0.8, and the pier's front is the wetter): a shine the light view, which shows
+  the light without surfaces, would not carry; and how the light view writes its bytes. The grain's height was taken at one half for
+  both rows (the altar's grain is 0.07 m, the pier's 0.7 m): reckoned, not measured.
