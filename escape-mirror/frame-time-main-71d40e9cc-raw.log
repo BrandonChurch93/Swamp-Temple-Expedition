@@ -1,0 +1,10 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 06:34:29 MST 2026
+TREE: 66278f11bbaba793ad8546756e16e5fa74a6b3e1 (0 lines of git status); the site drawn is dist/ as built: main-71d40e9cc
+COMMAND: node out/work/mirror/frame-time.mjs escape.test preview 3
+draw 1 of escape.test at preview, 2720x1530: 540.616 s whole; 539.922 s the page's own call; sha256 088c67a05f5b42ef81ee83ea3882257ddd291aede7deddb20d2755b8dd6c0e16; 13:43:38
+draw 2 of escape.test at preview, 2720x1530: 504.935 s whole; 504.356 s the page's own call; sha256 088c67a05f5b42ef81ee83ea3882257ddd291aede7deddb20d2755b8dd6c0e16; 13:52:04
+draw 3 of escape.test at preview, 2720x1530: 506.830 s whole; 506.286 s the page's own call; sha256 088c67a05f5b42ef81ee83ea3882257ddd291aede7deddb20d2755b8dd6c0e16; 14:00:32
+CLOSED
+SECONDS: 1564
+RC: 0

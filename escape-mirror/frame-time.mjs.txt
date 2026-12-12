@@ -1,0 +1,13 @@
+// The time of one view's draw, asked again and again of ONE page: the first call carries the way to the tick, the
+// models and the programs' making; the calls after it draw the same frame with all of that at hand. Writes no picture.
+// Use: node out/work/mirror/frame-time.mjs <view> <tier> <times>
+import { openShowcase, drawStill } from '../../../tools/lib/capture.mjs';
+const [view = 'escape.test', tier = 'preview', times = '3'] = process.argv.slice(2);
+const width = 2720, height = 1530;
+const session = await openShowcase({ mode: 'capture', width, height, tier, query: { scene: 'world' } });
+try {
+  for (let i = 1; i <= Number(times); i++) {
+    const d = await drawStill(session, { view, tier, width, height });
+    console.log(`draw ${i} of ${view} at ${tier}, ${d.width}x${d.height}: ${d.seconds.toFixed(3)} s whole; ${d.pageDrawSeconds === null ? 'no' : d.pageDrawSeconds.toFixed(3)} s the page's own call; sha256 ${d.sha256}; ${new Date().toTimeString().slice(0, 8)}`);
+  }
+} finally { await Promise.race([session.close(), new Promise((r) => setTimeout(r, 15000))]); console.log('CLOSED'); process.exit(0); }

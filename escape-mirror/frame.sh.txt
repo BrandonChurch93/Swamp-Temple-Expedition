@@ -1,0 +1,21 @@
+#!/bin/bash
+# The frame's time of a view from the site as built in dist/ (frame-time.mjs), with the free space of both disks written down before it (rule 10). Removes nothing.
+# Use: bash out/work/mirror/frame.sh <label> <view> <tier> <times> [build]
+LBL=${1:?label}; VIEW=${2:?view}; TIER=${3:?tier}; N=${4:-3}
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+S=out/work/mirror/summary.txt; L=out/work/mirror/frame-$LBL-$VIEW.log
+say() { echo "$(TZ=America/Boise date '+%H:%M:%S') $*" >> $S; }
+both() { echo "work-MB $(df -m / | awk 'NR==2{print $4}') shm-MB $(df -m /dev/shm | awk 'NR==2{print $4}')"; }
+if [ "$5" = build ]; then
+  say "$LBL BEFORE BUILD (counted: dips about 170 MB while it writes, net about 0) $(both); head $(git rev-parse --short=9 HEAD) with $(git status --porcelain | wc -l) lines of git status"
+  [ "$(df -m / | awk 'NR==2{print $4}')" -lt 700 ] && { say "$LBL: no build under 700"; exit 6; }
+  [ "$(df -m /dev/shm | awk 'NR==2{print $4}')" -lt 2100 ] && { say "$LBL: no build, memory disk under 2100"; exit 6; }
+  bash out/work/flooded/build.sh frame-$LBL; grep -q "^RC: 0" out/work/flooded/build-frame-$LBL.log || { say "$LBL build failed"; exit 5; }
+  say "$LBL build $(grep -E '^(SECONDS|FREE-MB-LEAST)' out/work/flooded/build-frame-$LBL.log | tr '\n' ' ')"
+fi
+say "$LBL BEFORE FRAME TIME of $VIEW at $TIER, $N draws in one page (counted: a log under 1 MB, no picture) $(both)"
+[ "$(df -m / | awk 'NR==2{print $4}')" -lt 520 ] && { say "$LBL: no draw under 520"; exit 6; }
+{ echo "WHO: /root/look_builder"; echo "WHEN: $(TZ=America/Boise date)"; echo "TREE: $(git rev-parse HEAD) ($(git status --porcelain | wc -l) lines of git status); the site drawn is dist/ as built: $LBL"; echo "COMMAND: node out/work/mirror/frame-time.mjs $VIEW $TIER $N"; } > $L
+T0=$(date +%s); node out/work/mirror/frame-time.mjs $VIEW $TIER $N >> $L 2>&1; RC=$?
+{ echo "SECONDS: $(( $(date +%s) - T0 ))"; echo "RC: $RC"; } >> $L
+say "$LBL frame time of $VIEW at $TIER SECONDS $(( $(date +%s) - T0 )) RC $RC $(both)"
