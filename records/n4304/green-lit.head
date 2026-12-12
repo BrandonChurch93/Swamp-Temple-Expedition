@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 3c3c095e46a2694ca52214c93e38b613629557b1 on agent/scenes-far-order-state (origin/main: 6cadd4c7a76e9b3879ea4dcbb221fa0369e6d7f1)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4304 N3848_OUT=/home/user/workspace/ste/out/work/n4304 npx vitest run src/scenes/roots/lit.test.ts tests/n4304-views.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4304/green-lit.raw.log 2>&1
+scratch cases copied in for the run: n4304-views.test.ts
+processes of earlier starts alive (pgrep count): 0
+free before: 536 MB
+git status --short before:  M src/scenes/roots/lit.test.ts;?? node_modules;?? tests/n4304-views.test.ts;
+START: 9:53:59 PM MT, Dec 11, 2026

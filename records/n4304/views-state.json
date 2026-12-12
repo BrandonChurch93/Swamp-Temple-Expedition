@@ -1,0 +1,39 @@
+{
+ "lightingState": "roots.murals",
+ "lightingRow": {
+  "from": "roots.murals",
+  "to": "roots.murals"
+ },
+ "views": [
+  {
+   "view": "roots.test",
+   "preset": "roots",
+   "tick": 0,
+   "tableAt": "roots.curtains",
+   "slotAt": "roots.curtains",
+   "lit": false,
+   "inLightingState": false,
+   "wordsDrawn": []
+  },
+  {
+   "view": "roots.walker",
+   "preset": "roots",
+   "tick": 0,
+   "tableAt": "roots.curtains",
+   "slotAt": "roots.curtains",
+   "lit": false,
+   "inLightingState": false,
+   "wordsDrawn": []
+  },
+  {
+   "view": "roots.murals",
+   "preset": "setback.roots.cutWebs",
+   "tick": 0,
+   "tableAt": "roots.cutWebs",
+   "slotAt": "roots.cutWebs",
+   "lit": true,
+   "inLightingState": false,
+   "wordsDrawn": []
+  }
+ ]
+}

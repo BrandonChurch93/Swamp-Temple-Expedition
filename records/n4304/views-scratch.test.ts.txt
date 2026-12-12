@@ -1,0 +1,38 @@
+// Scratch, the deputy's note n4304, point 3: which judged views of the hall of roots are made in the state the
+// murals are lit in. Read by code from config/showcase.json (`views`) and the walk's table; nothing is drawn on a page.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { DrawList, Words } from '../src/core/draw.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeState, makeWorld, slotOf } from '../src/walk/state.ts';
+import { allActs } from '../src/walk/table.ts';
+import { actsOn, areaOf } from '../src/scenes/logrun/blockout.ts';
+import { takesOf, type GoneSlot } from '../src/scenes/logrun/takes.ts';
+import { drawing } from '../src/scenes/roots/draw.ts';
+import { system, UNIT } from '../src/scenes/roots/system.ts';
+
+type Lit = GoneSlot & { lit?: true; at?: string };
+const ROOT = resolve(__dirname, '..');
+const sources = readWalkSources(ROOT);
+const world = makeWorld(sources, [system]);
+const seed = sources.config.seed;
+const area = areaOf(sources, UNIT);
+const stays = takesOf(sources, world.table, UNIT).filter((t) => !t.gone);
+const row = allActs(world.table).find((r) => r.area === area.id && stays.some((t) => actsOn(r, t.verb, t.thing)))!;
+const words = (list: DrawList): Words[] => list.filter((t): t is Words => t.is === 'words');
+
+describe('n4304, point 3', () => {
+  it('names the views of the hall and the state each is made in', () => {
+    const views = (JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { views: Record<string, { unit: string; state: { preset: string; tick: number } }> }).views;
+    const rows = Object.entries(views).filter(([, v]) => v.unit === UNIT).map(([id, v]) => {
+      const made = makeState(world, seed, v.state.preset);
+      const slot = slotOf<Lit>(made, UNIT);
+      return { view: id, preset: v.state.preset, tick: v.state.tick, tableAt: (made.walker as unknown as { table: { at: string } }).table.at, slotAt: slot.at ?? null, lit: slot.lit === true, inLightingState: slot.at === row.from, wordsDrawn: words(drawing.draw(slot, made.tick, world)).map((w) => w.id) };
+    });
+    const out = { lightingState: row.from, lightingRow: { from: row.from, to: row.to }, views: rows };
+    writeFileSync(resolve(process.env.N3938_OUT!, 'views-state.json'), JSON.stringify(out, null, 1));
+    console.log('VIEWS ' + JSON.stringify(out));
+    expect(rows.length).toBeGreaterThan(0);
+  });
+});

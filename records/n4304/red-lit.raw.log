@@ -1,0 +1,151 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/roots/lit.test.ts[2m > [22m[2mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22m[2mthe line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height
+[22m[39mLIT "1 under the surface, 2 right wall far, 3 back wall right, 4 back wall left" at [2.182, 2.063, -16.413], 1.500 m from his eyes at the stop [0.8, 0, -16]: a capital 0.035 m high, 21.3 px at 1280 by 720; the line 1.648 m long of 2.101 m the view is wide there, 1004 px
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 107[2mms[22m[39m
+     [32m✓[39m the table: one act of the hall takes nothing away, the lighting of the murals, and it leaves him in the state he is in[32m 3[2mms[22m[39m
+     [32m✓[39m the mark: none before; from the tick the lantern meets the murals the slot keeps `lit`, at the next ticks, on the way on and through a set-back[32m 17[2mms[22m[39m
+     [32m✓[39m the mark is his who lit them: one who walks on without the lantern at the murals has none; a state made past the murals by the outline's way, which lights them, has it[32m 7[2mms[22m[39m
+     [32m✓[39m the words: no line before the mark; with it one line at the murals, the rings in the order the paint has them, each with its turn; nothing else drawn changes[32m 7[2mms[22m[39m
+     [32m✓[39m the line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height[32m 8[2mms[22m[39m
+     [32m✓[39m goes down with the hall, as its things do[32m 3[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a slot without the mark has no line, and a paint in another order gives another line[32m 4[2mms[22m[39m
+     [32m✓[39m has its row in the folder's parts.json, once: a stand-in under the words' own heading, saying in the lead's words what it departs from and when it goes out; the line drawn carries the row's id[32m 3[2mms[22m[39m
+[31m     [31m×[31m with the mark, of every state of the table the line is drawn in one: the state the lighting is done in[39m[32m 38[2mms[22m[39m
+[31m     [31m×[31m the stills of other units whose worlds are made past the lighting (spider.test, escape.test): the mark is there and no line is drawn[39m[32m 11[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: without the mark the state of the lighting has no line either[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe line of the order is drawn only in the state the murals are lit in (note n4271)[2m > [22mwith the mark, of every state of the table the line is drawn in one: the state the lighting is done in
+[31m[1mAssertionError[22m: expected [ 'landing.boat', …(71) ] to deeply equal [ 'roots.murals' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "landing.boat",[39m
+[31m+   "landing.dock",[39m
+[31m+   "landing.run",[39m
+[31m+   "boardwalk.curtain",[39m
+[31m+   "boardwalk.cut",[39m
+[31m+   "boardwalk.end",[39m
+[31m+   "crossing.climb",[39m
+[31m+   "crossing.water",[39m
+[31m+   "crossing.shallows",[39m
+[31m+   "causeway.flight",[39m
+[31m+   "causeway.vines",[39m
+[31m+   "causeway.open",[39m
+[31m+   "gate.vines",[39m
+[31m+   "gate.socket",[39m
+[31m+   "gate.backCauseway",[39m
+[31m+   "gate.backFlight",[39m
+[31m+   "gate.backShallows",[39m
+[31m+   "gate.fitted",[39m
+[31m+   "gate.open",[39m
+[31m+   "logrun.sill",[39m
+[31m+   "logrun.cut1",[39m
+[31m+   "logrun.logs",[39m
+[31m+   "logrun.past",[39m
+[31m+   "logrun.cut2",[39m
+[31m+   "logrun.logs1",[39m
+[31m+   "logrun.cut3",[39m
+[31m+   "logrun.logs2",[39m
+[31m+   "roots.curtains",[39m
+[2m    "roots.murals",[22m
+[31m+   "roots.thin",[39m
+[31m+   "roots.webs",[39m
+[31m+   "roots.cutWebs",[39m
+[31m+   "roots.rears",[39m
+[31m+   "roots.opening",[39m
+[31m+   "roots.fallen",[39m
+[31m+   "roots.far",[39m
+[31m+   "roots.backInLogRun",[39m
+[31m+   "flooded.foot",[39m
+[31m+   "flooded.under",[39m
+[31m+   "flooded.under1",[39m
+[31m+   "flooded.catch1",[39m
+[31m+   "flooded.catch2",[39m
+[31m+   "flooded.catch3",[39m
+[31m+   "flooded.open",[39m
+[31m+   "sideroom.cellFoot",[39m
+[31m+   "sideroom.cellCatch1",[39m
+[31m+   "sideroom.cellCatch2",[39m
+[31m+   "sideroom.cellCatch3",[39m
+[31m+   "sideroom.cell",[39m
+[31m+   "heart.chamber",[39m
+[31m+   "sideroom.readFoot",[39m
+[31m+   "sideroom.readCatch1",[39m
+[31m+   "sideroom.readCatch2",[39m
+[31m+   "sideroom.readCatch3",[39m
+[31m+   "sideroom.read",[39m
+[31m+   "heart.altar",[39m
+[31m+   "heart.freed",[39m
+[31m+   "escape.altar",[39m
+[31m+   "escape.heart",[39m
+[31m+   "escape.farDoor",[39m
+[31m+   "escape.flooded",[39m
+[31m+   "escape.stairTop",[39m
+[31m+   "escape.roots",[39m
+[31m+   "escape.hallDoor",[39m
+[31m+   "escape.logrun",[39m
+[31m+   "escape.forecourt",[39m
+[31m+   "escape.flight",[39m
+[31m+   "escape.boat",[39m
+[31m+   "escape.away",[39m
+[31m+   "escape.behindFarDoor",[39m
+[31m+   "escape.behindStairTop",[39m
+[31m+   "escape.behindHallDoor",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m215:102[22m[39m
+    [90m213|[39m     const states = [...new Set(allActs(world.table).flatMap((r) => [r.…
+    [90m214|[39m     [34mexpect[39m(states[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m1[39m)[33m;[39m
+    [90m215|[39m     expect(states.filter((at) => words(drawing.draw({ ...lit, at }, st…
+    [90m   |[39m                                                                                                      [31m^[39m
+    [90m216|[39m   })[33m;[39m
+    [90m217|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe line of the order is drawn only in the state the murals are lit in (note n4271)[2m > [22mthe stills of other units whose worlds are made past the lighting (spider.test, escape.test): the mark is there and no line is drawn
+[31m[1mAssertionError[22m: spider.test: expected [ { is: 'words', …(6) } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "at": [[39m
+[31m+       2.181908468501009,[39m
+[31m+       2.062509990597316,[39m
+[31m+       -16.412509990597314,[39m
+[31m+     ],[39m
+[31m+     "id": "roots.murals.order",[39m
+[31m+     "is": "words",[39m
+[31m+     "letterHeightM": 0.035,[39m
+[31m+     "text": "1 under the surface, 2 right wall far, 3 back wall right, 4 back wall left",[39m
+[31m+     "unit": "roots",[39m
+[31m+     "why": "the murals are lit",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m226:63[22m[39m
+    [90m224|[39m       [34mexpect[39m(slot[33m.[39mlit[33m,[39m id)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m225|[39m       [34mexpect[39m(slot[33m.[39mat[33m,[39m id)[33m.[39mnot[33m.[39m[34mtoBe[39m(row[33m.[39m[35mfrom[39m)[33m;[39m
+    [90m226|[39m       expect(words(drawing.draw(slot, made.tick, world)), id).toEqual(…
+    [90m   |[39m                                                               [31m^[39m
+    [90m227|[39m     }
+    [90m228|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m9 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 04:53:41
+[2m   Duration [22m 4.22s[2m (transform 493ms, setup 0ms, import 3.92s, tests 107ms, environment 0ms)[22m
+
