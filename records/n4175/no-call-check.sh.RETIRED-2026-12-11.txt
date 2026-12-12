@@ -1,0 +1,14 @@
+no-call-check.sh IS RETIRED. NOBODY RUNS IT AGAIN.
+Written Dec 11, 2026, 5:25 PM MT, for note n4218 (deputy to sound), point 2. This file stands beside the script and changes nothing in it.
+
+The lead ruled on Dec 11, 2026, at 5:21 PM MT, word for word, as note n4218 carries it:
+
+"RULE b HOSTS: NO. The two lines stay as a guard of the stop Brandon set on sound. No check and no script may depend on them. They come out only when Brandon lifts the sound stop in his own words. The old script is retired. Nobody runs it again. Keep the 19 run times in the record."
+
+What that means for the file beside this one:
+- records/n4175/no-call-check.sh (sha256 b405903f0b27eb68ba733a6e8959c36bd030072f52f6f6520021bbb8f849b164) stays in the tree untouched, as a record. It is never run again, by sound or by anyone, with a network or without one.
+- Why: its lines 10 to 12 look the service's name up and want the answer the two hosts lines give. That is a look-up of a name where the network is up, and it is a check that depends on the two lines; the ruling bars both.
+- The one check from now is records/n4175/no-call-check-2026-12-11.sh. It looks no name up and reaches for no host, and it is run only as:
+  env -u SOUND_CREDENTIAL unshare -rn bash out/work/sound/no-call-check-2026-12-11.sh <the checkout>
+- The two hosts lines on sound's machine stay exactly as they are. No check and no script reads them or rests on them.
+- The old script's runs of Dec 11, 2026, with their times and exit codes: records/n4215/old-check-runs-2026-12-11.txt.

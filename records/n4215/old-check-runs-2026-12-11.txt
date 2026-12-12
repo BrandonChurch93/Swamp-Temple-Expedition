@@ -1,0 +1,65 @@
+The runs of the old check script (no-call-check.sh) on Dec 11, 2026, with the network up
+Written Dec 11, 2026, for note n4218, point 3. Made by code (stat and sha256 on text files); the old script was not run to make it.
+
+WHAT IS COUNTED. 19 runs: one for each output file the script's lines were saved in. MEASURED: 19 files, each with the
+script's own first line (its time) and its own last line (its exit code).
+
+WHERE EACH TIME COMES FROM. Two readings for each run, both MEASURED:
+  a. the time the script printed in its first line (its line 8, the machine's clock in Mountain Time), read from the saved output;
+  b. the output file's own time on disk (stat, last written), read at the making of this file.
+  A shell history: there is none on this machine (no history file in the home folder, HISTFILE unset: MEASURED), so no time comes from one.
+WHERE EACH EXIT CODE COMES FROM. The script's own last line, "exit N" (its line 24 prints the code and its line 25 leaves with
+  that same code), read from the saved output: MEASURED. The shell's own reading of the code was kept in no file for these runs:
+  UNKNOWN as a second reading.
+
+run | time the script printed (MT) | the output file's time (MT) | exit code | the output on this machine, under out/work/sound_builder/ | its copy on agent/sound-report | sha256 of the output
+ 1 | 11:24:14 AM MEASURED | 11:24:14 AM MEASURED | 0 MEASURED | no-call-check-before-step5.txt | records/n4175/no-call-check-before-step5.txt | 19776572c078ab55122c235d01bd2929d0d8f6c44be1b32d0d9cfadb3ea6b973
+ 2 | 11:28:55 AM MEASURED | 11:28:55 AM MEASURED | 0 MEASURED | no-call-check-at-mail-n4175.txt | records/n4175/no-call-check-at-mail-n4175.txt | 7dd09d74c77464d4abe13c06af3510a937abb96c99f55d7b34cc6be9cc156891
+ 3 | 11:33:07 AM MEASURED | 11:33:07 AM MEASURED | 0 MEASURED | no-call-check-n4177-start.txt | records/n4175/no-call-check-n4177-start.txt | a23b35eb0c396877316c4b11c6bf81ab22dd05c96838cd45e88c876bc0bda089
+ 4 | 11:36:50 AM MEASURED | 11:36:50 AM MEASURED | 0 MEASURED | n4177/no-call-check-before-play.txt | records/n4175/n4177-no-call-check-before-play.txt | bc14960d354630bd43b4c41c114499576b8ee54116da42c82f7fec7791be7462
+ 5 | 11:44:09 AM MEASURED | 11:44:09 AM MEASURED | 0 MEASURED | n4177/no-call-check-before-papers.txt | records/n4175/n4177-no-call-check-before-papers.txt | 74ab6bb493f85adcf9449cb54b46152ec94250a595e6a6bcf468718949a5e2e8
+ 6 | 11:45:55 AM MEASURED | 11:45:56 AM MEASURED | 0 MEASURED | n4177/no-call-check-before-papers-2.txt | records/n4175/n4177-no-call-check-before-papers-2.txt | 979af8e699af71b74194e49c1f6f75b9abcf898f3fe95a3eec540356a14d18aa
+ 7 | 11:46:33 AM MEASURED | 11:46:33 AM MEASURED | 0 MEASURED | n4177/no-call-check-before-papers-3.txt | records/n4175/n4177-no-call-check-before-papers-3.txt | d8f33c68693f77c089536ecf2d4723a91616df2f1da5ea33bfef88f745e8e6b6
+ 8 | 11:46:48 AM MEASURED | 11:46:49 AM MEASURED | 0 MEASURED | n4177/no-call-check-before-branch.txt | records/n4175/n4177-no-call-check-before-branch.txt | 7878bf55f67c8ad33867136f32096b8d4f0648a496bf2dd17630885be98b191e
+ 9 | 11:48:00 AM MEASURED | 11:48:00 AM MEASURED | 0 MEASURED | n4177/no-call-check-at-mail-n4177.txt | records/n4179/n4177-no-call-check-at-mail.txt | c9d41c8475dd6cd8fec08ac0a6fa343a9b2388eea2a9f8f611311f96319cb2c6
+10 | 11:56:17 AM MEASURED | 11:56:17 AM MEASURED | 0 MEASURED | n4179/no-call-check-start.txt | records/n4179/no-call-check-start.txt | f6929150054ac1c99c217767c8daefbf6b373636a8890edee7e1af9a4158e288
+11 | 11:58:58 AM MEASURED | 11:58:58 AM MEASURED | 0 MEASURED | n4179/no-call-check-before-private.txt | records/n4179/no-call-check-before-private.txt | e9a061e92178ff9ecb4c3a604b84b480077d662dbb918ac93e1f63b0e36f2274
+12 | 12:00:10 PM MEASURED | 12:00:10 PM MEASURED | 0 MEASURED | n4179/no-call-check-before-removal-paper.txt | records/n4179/no-call-check-before-removal-paper.txt | b4756e1789ab751ac6461a15d85bcafe17571284bbe8a58256351bfdae71101f
+13 | 12:00:25 PM MEASURED | 12:00:25 PM MEASURED | 0 MEASURED | n4179/no-call-check-before-branch.txt | records/n4179/no-call-check-before-branch.txt | 8a7987ecc4bface1f56a52a8970fa38fe3ae1551a057905def0e7dbbe0cecb36
+14 | 12:00:46 PM MEASURED | 12:00:46 PM MEASURED | 0 MEASURED | n4179/no-call-check-at-mail.txt | none | e7a728d7decead121edebef158a19a2ee625abf47c4db57417732dcb98bbef71
+15 | 1:32:11 PM MEASURED | 1:32:11 PM MEASURED | 0 MEASURED | n4201/no-call-check-start.txt | records/n4201/no-call-check-start.txt | c6d4c929d142a7809da6ca313e226b78d562ef029bce81ab4513e933b76bf123
+16 | 1:33:15 PM MEASURED | 1:33:15 PM MEASURED | 0 MEASURED | n4201/no-call-check-before-measure.txt | records/n4201/no-call-check-before-measure.txt | c168c6dc9ca885ede239fe8f67e36e9abe85abfc6ed19c47d87403d25f434ad4
+17 | 1:34:01 PM MEASURED | 1:34:02 PM MEASURED | 0 MEASURED | n4201/no-call-check-before-measure-2.txt | records/n4201/no-call-check-before-measure-2.txt | d8ae3a96eeecdeacaf4047984cdffc12aa598070486e38dcd4ec5c8de2c5a4ab
+18 | 1:34:21 PM MEASURED | 1:34:21 PM MEASURED | 0 MEASURED | n4201/no-call-check-before-branch.txt | records/n4201/no-call-check-before-branch.txt | d7eecc8ba929b6186c5181f694b686d3d3087ee584eaff38716f9fafab51494f
+19 | 1:34:41 PM MEASURED | 1:34:41 PM MEASURED | 0 MEASURED | n4201/no-call-check-at-mail.txt | none | e23dcbcbeef17fb772b4eb7d1ae3c1e4ce820e3176135be6fd66eccd78f1525a
+
+Copies: where the last column but one says none, the output stands on this machine alone, at the path named (matched by sha256
+against every check output on the branch: MEASURED). Runs 14 and 19 were made after their note's commit.
+
+IN ALL. 19 runs; exit codes seen: 0; first 11:24:14 AM MT, last 1:34:41 PM MT (the script's printed times).
+The two readings of the time differ by at most 1 s in every run (MEASURED).
+Each output file's time of making and its time of last writing differ by at most 1 s (stat, MEASURED): no output was written twice,
+so no run hides under another's file.
+
+THE OTHER LINES OF EACH OUTPUT. Lines 2 to 7 are the same, letter for letter, in all 19 outputs (MEASURED, one sha256 over them):
+  SOUND_CREDENTIAL unset: yes
+  getent hosts api.elevenlabs.io: 0.0.0.0         api.elevenlabs.io
+  the name looks up as 0.0.0.0: yes
+  calls folder: 0 files; newest file time: none (no file); the folder's own time: 2026-12-03 21:31:19 UTC
+  ledger: 69 rows; sha256 cf64cb8fd32b795570e6b7985fdfab333d43c09771ac6b17cdbc6ca28b2e4b98
+  exit 0
+
+STATED, not measured:
+  - That the network was up at each run. No output says how the script was started and no command line was kept. No note of mine
+    names a start under no network for any of them; I first started a check that way at note n4215 (5:00 PM MT). That the machine
+    had a network that day: this branch's commits stand at 11:47:24 AM, 12:00:44 PM and 1:34:38 PM MT (git, MEASURED) and each was
+    pushed right after (the push times were kept in no file).
+UNKNOWN:
+  - Whether any run asked a resolver. The look-up order on this machine is "files dns" (/etc/nsswitch.conf, read: MEASURED) and the answer in every output is the one the
+    hosts file gives; what left the machine was not measured.
+  - Whether the script ran at other times with its lines sent to the screen alone. Such a run leaves no file and there is no shell
+    history. The script file was made at 11:23:05 AM MT (stat) and the first saved output is 11:24:14 AM MT; I know of no run
+    between or after, and I cannot show there was none.
+
+The old script: sha256 b405903f0b27eb68ba733a6e8959c36bd030072f52f6f6520021bbb8f849b164, here at records/n4175/no-call-check.sh, retired (see
+records/n4175/no-call-check.sh.RETIRED-2026-12-11.txt). Its last run is run 19 above. It is not run again.

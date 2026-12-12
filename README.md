@@ -9,5 +9,6 @@ The sound builder's reports. This branch holds papers and records only: no sound
 - `faults.md`: the fault list of sound.
 - `papers/n4201/`: the machine checks of the 57 allowed takes in one channel, measured in memory (`in-one.json`), and the code that made it; `records/n4201/` holds the check's outputs.
 - `records/n4175/no-call-check-2026-12-11.sh`: the mended form of the check (note n4215): it looks no name up and reaches for no host. The old one stands untouched beside it and is not run. `records/n4215/`: the mended check's runs under no network, with their exit codes.
+- Note n4218: the old check is retired by the lead's ruling of Dec 11, 5:21 PM MT, and nobody runs it again (`records/n4175/no-call-check.sh.RETIRED-2026-12-11.txt`, the ruling word for word). Its 19 runs of Dec 11, each with its time and exit code: `records/n4215/old-check-runs-2026-12-11.txt`. `records/n4218/`: the mended check's outputs of that work and the code that made the list of runs.
 
 Every piece named in the papers is a placeholder. Nothing here is marked approved, passed or complete. Nobody in the build can hear: nothing here says how a piece sounds.
