@@ -1,0 +1,12 @@
+WHO scenes_near_builder
+HEAD the tree is ste-pairs on agent/scenes-near-mends-c-wall-trial a942fb89716375ef63f91eab1cf354cd60437855, whose crossing trunk files are main's (blobs equal to 7913246f1's: 0 lines of difference); the files after are the bake's outputs of take 174, laid on agent/scenes-near-level-feet f6c24552b8f1ef5be99c96b6784429bf898f9325
+COMMAND python3 ste/out/work/near/scratch/feet_spread.py ste-pairs crossing.test -   (BEFORE: main's files)
+crossing.test beside S03, 6 files, tresses 4110, feet in the frame 1950
+  left half: feet 1586; the middle half spread over 108.1 px = 0.0707 of the frame's height (1530); 10th 236, median 343, 90th 455 px down; feet in the world m: 10th 1.60, median 2.32, 90th 2.96, lowest 0.64
+  right half: feet 364; the middle half spread over 225.7 px = 0.1475 of the frame's height (1530); 10th 37, median 180, 90th 423 px down; feet in the world m: 10th 1.60, median 2.56, 90th 3.27, lowest 0.83
+RC 0
+COMMAND python3 ste/out/work/near/scratch/feet_spread.py ste-pairs crossing.test ste/out/work/near/bake/feet-174   (AFTER: take 174)
+crossing.test beside S03, 6 files, tresses 4110, feet in the frame 1921
+  left half: feet 1571; the middle half spread over 174.5 px = 0.1140 of the frame's height (1530); 10th 225, median 348, 90th 503 px down; feet in the world m: 10th 1.30, median 2.28, 90th 3.01, lowest 0.72
+  right half: feet 350; the middle half spread over 254.4 px = 0.1663 of the frame's height (1530); 10th 43, median 194, 90th 480 px down; feet in the world m: 10th 1.30, median 2.56, 90th 3.20, lowest 0.83
+RC 0

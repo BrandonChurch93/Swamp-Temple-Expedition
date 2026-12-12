@@ -1,0 +1,1 @@
+BEFORE (rule 10) the gates of f6c24552b (the feet's branch with main 7913246f1 merged in): tsc, parts --check, one working build over ste-pairs/dist in place, the quick list whole; the same gates on 0ae32da76 took the work disk down by at most 163 MB and gave it back; free MB work disk 1461, memory disk 2014 (the gates write nothing there); Sat Dec 12 01:34:29 MST 2026

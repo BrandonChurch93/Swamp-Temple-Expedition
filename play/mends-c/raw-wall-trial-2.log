@@ -1,0 +1,17 @@
+WHO scenes_near_builder; Sat Dec 12 01:19:29 MST 2026
+COMMAND python3 wall_inward.py <canopy.glb of mend c, take 173, sha256 dce95a3e...> out/work/near/bake/wall-trial-2/canopy.glb public/models/boardwalk/canopy-gaps.json -8.2 0.45 9.0 1.5   (run again in the place of a first run of 1:19 AM MT, which turned triangles by their middles and reached down to y 8.22, inside the frame of S03)
+SHEATH {"gapsInTheWall": ["deck-patch", "water-right-near", "right", "far-right", "crossing-right", "temple-front", "left", "far-left", "water-left", "look-strong", "look-upright", "look-high-left"], "leastY": 9.0, "sheathM": 1.5, "lowestTurnedY": 9.001, "turnedX": [3.0, 28.0]}
+TURNED {"trianglesOfTheWall": 3234, "areaM2": 590.2, "facedTheSun": 3108, "facedTheSunM2": 585.3, "turned": 1376, "turnedM2": 61.3, "facedAwayBefore": 126}
+WRITTEN {"triangles": 51462, "points": 54304, "bytes": 3351392}
+RC 0
+COMMAND the same, a second run, and cmp
+two runs write the same bytes
+RC 0
+COMMAND python3 axis_meets.py out/work/near/bake/wall-trial-2/canopy.glb ... | grep -c 'meets 0'   (of 14 axes)
+14
+COMMAND python3 wall_faces.py out/work/near/bake/wall-trial-2/canopy.glb
+materials (name, doubleSided, alphaMode): [('canopy-leaf', False, None)]
+the far wall's sheet (every corner within 0.45 m of the wall's z, upright)   triangles   3234,    590.2 m2; facing the sun   1732,    524.0 m2; facing away   1502,     66.2 m2
+of it, within 3 m of the gaps of crossing-right and look-high-left           triangles   2077,     29.4 m2; facing the sun    834,     12.6 m2; facing away   1243,     16.8 m2
+the roof (level, within 1.5 m of its height)                                 triangles  13241,  15567.6 m2; facing the sun   9628,   8711.2 m2; facing away   3613,   6856.4 m2
+the rest (crowns)                                                            triangles  34987,  19867.8 m2; facing the sun  19003,  11451.4 m2; facing away  15984,   8416.4 m2

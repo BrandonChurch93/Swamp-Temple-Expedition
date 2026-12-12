@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD a942fb89716375ef63f91eab1cf354cd60437855
+COMMAND npm run compare -- --key S03 --still out/work/near/mends/wall-trial-2-crossing.test.png
+
+> swamp-temple-expedition@0.0.0 compare
+> node tools/compare.mjs --key S03 --still out/work/near/mends/wall-trial-2-crossing.test.png
+
+compare: still (2720x1530 shown at 748x421) beside S03 (2720x1530 shown at 748x421)
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S03.png
+RC 0

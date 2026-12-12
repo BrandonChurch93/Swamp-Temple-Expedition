@@ -1,0 +1,1 @@
+BEFORE (rule 10) the feet's still at 0a2550167976f75bf9a80db2781951c88298fed4: one working build over ste-pairs/dist in place (344 MB now, no second site) and one still of about 5 MB with its log; free MB work disk 1487, memory disk 2014 (the step writes nothing there); Sat Dec 12 01:15:10 MST 2026

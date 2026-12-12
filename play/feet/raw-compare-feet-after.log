@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD f6c24552b8f1ef5be99c96b6784429bf898f9325
+COMMAND npm run compare -- --key S03 --still out/work/near/mends/feet-after-crossing.test.png
+
+> swamp-temple-expedition@0.0.0 compare
+> node tools/compare.mjs --key S03 --still out/work/near/mends/feet-after-crossing.test.png
+
+compare: still (2720x1530 shown at 748x421) beside S03 (2720x1530 shown at 748x421)
+compare: 1568x525, side by side and unmarked, names in the bands under the pictures -> out/work/compare/compare-S03.png
+RC 0

@@ -1,0 +1,19 @@
+WHO scenes_near_builder; Sat Dec 12 01:18:00 MST 2026
+COMMAND python3 wall_band.py <the trial's canopy.glb, 9aece73d4> public/models/boardwalk/canopy-gaps.json world/layout.json out/work/near/mends/gap-after-crossing.test.png out/work/near/mends/wall-trial-crossing.test.png
+/home/user/workspace/ste/out/work/near/scratch/wall_band.py:30: RuntimeWarning: Mean of empty slice
+  print('  x %4d (world x %5.1f): foot y %.2f, row %4.0f; over it: main %.0f, trial %.0f | under it (rows %d..%d): main %.0f, trial %.0f' % (x0, xw, fy, row, A[r0:r1, sl].mean(), B[r0:r1, sl].mean(), r1, r2, A[r1:r2, sl].mean() if r2 > r1 else float('nan'), B[r1:r2, sl].mean() if r2 > r1 else float('nan')))
+/usr/local/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+the table: bounds {"x": [-23.0, 29.0], "z": [-8.2, 77.0], "roofY": 15.0} ; water y -1.2
+the far wall's sheet: x -24.4 to 30.8, y -0.40 to 16.00, z -8.65 to -7.75; its triangles face (winding . sun): 0 toward the sun, 3234 away
+  its foot (lowest point) by x, 4 m steps: x -28..-24: y 1.02; x -24..-20: y 0.02; x -20..-16: y 0.26; x -16..-12: y 0.30; x -12..-8: y -0.15; x -8..-4: y 9.47; x -4..0: y 8.46; x 0..4: y 9.80; x 4..8: y -0.18; x 8..12: y -0.40; x 12..16: y -0.09; x 16..20: y 0.30; x 20..24: y -0.15; x 24..28: y -0.38; x 28..32: y 0.31
+through the camera of Swamp Temple Expedition - SR2 03 Crossin (2720x1530), at the wall (z -8.2, 45.2 m before the camera): the top row of the frame meets it at y 8.96 m; the water (y -1.2) at the wall lies on row 679
+columns of the frame (x px), the wall's foot there (y m, row px), and the mean brightness of main and of the trial: over the foot (the 60 rows over it) | under it down to the water's row at the wall
+  x 1500 (world x   2.1): foot y 11.35, row -164; over it: main 93, trial 74 | under it (rows -163..679): main nan, trial nan
+  x 1700 (world x   5.2): foot y 0.12, row  592; over it: main 132, trial 92 | under it (rows 592..679): main 105, trial 67
+  x 1900 (world x   8.2): foot y -0.40, row  626; over it: main 62, trial 38 | under it (rows 626..679): main 50, trial 27
+  x 2100 (world x  11.3): foot y -0.12, row  608; over it: main 216, trial 108 | under it (rows 608..679): main 156, trial 115
+  x 2300 (world x  14.3): foot y -0.09, row  606; over it: main 188, trial 111 | under it (rows 605..679): main 197, trial 120
+  x 2500 (world x  17.3): foot y 0.35, row  577; over it: main 226, trial 126 | under it (rows 576..679): main 220, trial 180
+  x 2650 (world x  19.6): foot y 0.58, row  562; over it: main 222, trial 97 | under it (rows 561..679): main 219, trial 164
+RC 0

@@ -1,0 +1,37 @@
+WHO scenes_near_builder; Sat Dec 12 01:11:06 MST 2026
+HEAD 1dff1468c3ff0fdc7e7c3bcdbecab2e05b65cac9 with the new case in src/scenes/crossing/models.test.ts and the five trunk files as on main (the files of take 174 set aside for this run): the case must be red
+COMMAND npx vitest run src/scenes/crossing/models.test.ts -t 'uneven heights'
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ❯  others  src/scenes/crossing/models.test.ts (8 tests | 1 failed | 7 skipped) 43ms
+     ↓ hands to the page the table the config names: every way of steps of the unit and the built things of its area as files, and no stand-in of them
+     ↓ lays no point of a board over the walk's footing and none beside the steps, and a copy that is lifted by one rise or pushed aside is found
+     ↓ slants the boards from under the upper floor into the water and down to the bed
+     ↓ stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid's width is found
+     ↓ lets the top of each thing the layout sinks break the water, its sides under it, dark at the waterline and not all the way down, and a copy left on the bed, raised a hand or marked dark to its foot is found
+     ↓ lays the built bed where the layout has its floor: over the whole of the floor's box and nowhere beside it, its rim at the box's top, no point of it under the box or out of the water, and a copy raised, sunk, shrunk or shifted is found
+     ↓ names for its own files a colour sheet in the place of the folder's, with the folder's own relief, and a copy with a row lost, a sheet that is not there or another relief is found
+     × ends the hung moss at uneven heights in the frame of the crossing's picture, and a copy whose tresses all end at one height is found 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/crossing/models.test.ts > the built way down off the broken end > ends the hung moss at uneven heights in the frame of the crossing's picture, and a copy whose tresses all end at one height is found
+AssertionError: expected 0.07065154109644568 to be greater than or equal to 0.095
+ ❯ src/scenes/crossing/models.test.ts:441:90
+    439|     expect(tresses.length).toBeGreaterThan(1000);
+    440|     const now = spread(tresses);
+    441|     for (const half of now) { expect(half.feet).toBeGreaterThan(100); …
+       |                                                                                          ^
+    442|     // The broken copy: every tress cut or drawn out to end at the hei…
+    443|     const feetY = tresses.map((tress) => Math.min(...tress.map((p) => …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  08:11:07
+   Duration  1.47s (transform 714ms, setup 0ms, import 1.25s, tests 43ms, environment 0ms)
+
+RC 1

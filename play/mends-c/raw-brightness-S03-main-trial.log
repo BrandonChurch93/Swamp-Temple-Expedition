@@ -1,0 +1,15 @@
+WHO scenes_near_builder; Sat Dec 12 01:16:23 MST 2026
+COMMAND python3 bright3.py S03=<references/approved/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png> main=out/work/near/mends/gap-after-crossing.test.png trial=out/work/near/mends/wall-trial-crossing.test.png   (main: the still of mend c at 0ae32da76, byte for byte the still of main before it; trial: 9aece73d4)
+S03: Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png, 2720x1530
+main: gap-after-crossing.test.png, 2720x1530
+trial: wall-trial-crossing.test.png, 2720x1530
+region                                                                   S03                  main                 trial              |main - S03|             |trial - S03|
+whole                                                       94.2 (113,97,73)      91.5 (109,94,72)       66.5 (82,69,48)                       2.7                      27.7
+top third                                                127.2 (147,130,104)    115.0 (133,118,94)       79.0 (97,82,57)                      12.2                      48.2
+right half                                                101.7 (121,105,79)    110.4 (127,113,91)       71.3 (87,74,53)                       8.7                      30.5
+crossing-right's streak (x 2001..2720, y 1140..1523)         69.1 (85,72,50)       75.3 (93,78,55)       53.9 (66,56,39)                       6.3                      15.2
+middle third                                                 78.0 (94,81,59)    100.8 (119,103,80)       73.8 (91,76,54)                      22.9                       4.2
+bottom third                                                 77.5 (98,80,54)       58.8 (73,62,42)       46.8 (58,50,33)                      18.7                      30.7
+left half                                                   86.7 (105,90,66)       72.6 (90,75,53)       61.8 (78,64,43)                      14.1                      24.9
+top third of the right half                              143.2 (166,147,117)   140.2 (157,143,120)      83.6 (102,87,62)                       3.0                      59.7
+RC 0
