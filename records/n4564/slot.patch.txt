@@ -1,0 +1,36 @@
+@@ -4,7 +4,7 @@
+ // with its place, its words and whether it shows.
+ import type { Pose, Vec3, World, WalkerPart } from '../walk/contract.ts';
+ import { floorAt } from '../walk/state.ts';
+-import { facing } from '../walk/geometry.ts';
++import { facing, ownMoveM } from '../walk/geometry.ts';
+ import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
+ import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
+ import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, type Body } from './places.ts';
+@@ -81,9 +81,11 @@ function handFor(world: World, slot: HandsSlot, tool: ToolRow): HandName[] {
+  * before, or null where the slot is made; `fresh` is true where nothing moved from the tick before (the slot
+  * made, or put back at a set-back), so that no swing is read from a jump of the walker. `sameTick` is true where
+  * `before` is the slot as it was settled earlier in this same tick: the speed of the blade is the one measured
+- * then, and the words that show for a time count the tick once.
++ * then, and the words that show for a time count the tick once. `carried` is the walker's part as it stood when
++ * `before` was settled, at the tick before: with it the speed of the blade's tip is its own move against the body
++ * that carries it, so that his going, a run, the step of a floor and a turn of the rig are no swing.
+  */
+-export function settle(world: World, before: HandsSlot | null, walker: WalkerPart, table: Walker, fresh: boolean, sameTick = false): HandsSlot {
++export function settle(world: World, before: HandsSlot | null, walker: WalkerPart, table: Walker, fresh: boolean, sameTick = false, carried: WalkerPart | null = null): HandsSlot {
+   const n = buildOf(world);
+   const slot = emptySlot(world, walker);
+   if (before) {
+@@ -133,7 +135,11 @@ export function settle(world: World, before: HandsSlot | null, walker: WalkerPar
+   if (bladeHand !== undefined && bladePose && kindOf(world, n.bladeThing) === 'blade') {
+     const edge = bladeEnds(world, bladePose);
+     const last = fresh ? null : before?.blade ?? null;
+-    const speedMps = !last ? 0 : sameTick ? last.speedMps : Math.hypot(edge.tip[0] - last.tip[0], edge.tip[1] - last.tip[1], edge.tip[2] - last.tip[2]) / world.tickSeconds;
++    // The tip's speed is its own move against the body that carries it (../walk/geometry.ts, ownMoveM), where the
++    // walker's part of the tick before is handed in (`carried`): his going, a run, the step of a floor and a turn of
++    // the rig are no swing. Without it the tip's move in the world is read, as a caller with no tick before has it.
++    const wentM = !last ? 0 : carried ? ownMoveM(edge.tip, walker, last.tip, carried) : Math.hypot(edge.tip[0] - last.tip[0], edge.tip[1] - last.tip[1], edge.tip[2] - last.tip[2]);
++    const speedMps = !last ? 0 : sameTick ? last.speedMps : wentM / world.tickSeconds;
+     slot.blade = { from: edge.from, tip: edge.tip, speedMps, swings: speedMps >= n.swingMinSpeedMps, hand: bladeHand };
+   }
+   const lightHand = handsHolding(slot, n.lightThing)[0];
