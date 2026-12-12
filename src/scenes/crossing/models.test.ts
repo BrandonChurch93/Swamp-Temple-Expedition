@@ -444,4 +444,77 @@ describe('the built way down off the broken end', () => {
     const levelled = tresses.map((tress) => { const top = Math.max(...tress.map((p) => p[1])); const foot = Math.min(...tress.map((p) => p[1])); const f = top - foot > 1e-6 && top > level ? (top - level) / (top - foot) : 1; return tress.map((p) => [p[0], top - (top - p[1]) * f, p[2]]); });
     expect(spread(levelled)[0].share).toBeLessThan(FEET_SPREAD);
   });
+
+  it('narrows each tress of the hung moss to a point at its foot in the frame of the crossing\'s picture, and a copy whose tresses keep one width down to the foot is found', () => {
+    // The deputy's notes n4431 (Dec 12, 2026, 3:02 AM MT), point 1: "Against S03 the tresses are still denser and straighter than its wisps", and n4477
+    // (5:17 AM MT), point 2: "take 179, your pick and mine: the tresses end in points and stand apart." The figure: a tress is a piece of triangles of the
+    // surface hanging-moss joined by a shared point; its rows are its points of one height; a row's width is the greatest distance in plan between two of its
+    // points. Of the tresses whose foot lies in the frame of the layout's camera of the picture crossing.test is judged beside, the middle one's lowest row is
+    // at most FOOT_OVER_WIDEST of its widest row. MEASURED on the files as they lay on main 71d40e9cc (take 176): 0.20 for every tress (1,919 tresses);
+    // with take 179 of the bake (wisp_moss.py, the row wispMoss179): 0.07 (1,920 tresses). The config holds no key for it.
+    const FOOT_OVER_WIDEST = 0.12;
+    const cfg = json<{ world: { layout: { path: string } }; views: Record<string, { unit: string; beside: string }>; keys: Record<string, { now: string }> }>('config', 'showcase.json');
+    const lay = json<{ areas: { cameras: { picture: string; picture_size: number[]; p: number[]; look_at: number[]; vfov_deg: number }[] }[] }>(cfg.world.layout.path);
+    const view = cfg.views[`${UNIT}.test`]; expect(view.unit).toBe(UNIT);
+    const cam = lay.areas.flatMap((a) => a.cameras).filter((c) => c.picture === cfg.keys[view.beside].now)[0];
+    const sub = (a: number[], b: number[]): number[] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const unit = (a: number[]): number[] => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+    const cross = (a: number[], b: number[]): number[] => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const ahead = unit(sub(cam.look_at, cam.p)); const right = unit(cross(ahead, [0, 1, 0])); const up = cross(right, ahead);
+    const [wide, high] = cam.picture_size; const k = high / 2 / Math.tan((cam.vfov_deg * Math.PI) / 360);
+    /** The tresses of a file: each the points of one piece of the surface hanging-moss. */
+    const tressesOf = (glb: Glb): number[][][] => {
+      const out: number[][][] = [];
+      for (const node of glb.json.nodes ?? []) expect((node.translation ?? []).every((v) => Math.abs(v) < 1e-9) && node.scale === undefined && (node.rotation === undefined || Math.abs(Math.abs(node.rotation[3]) - 1) < 1e-6)).toBe(true);
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        if (glb.json.materials?.[prim.material ?? -1]?.name !== 'hanging-moss' || prim.indices === undefined) continue;
+        const pa = glb.json.accessors[prim.attributes.POSITION]; const pv = glb.json.bufferViews[pa.bufferView]; const p0 = (pv.byteOffset ?? 0) + (pa.byteOffset ?? 0); const stride = pv.byteStride || 12;
+        const ia = glb.json.accessors[prim.indices]; const i0 = (glb.json.bufferViews[ia.bufferView].byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (n: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + 4 * n) : ia.componentType === 5123 ? glb.bin.readUInt16LE(i0 + 2 * n) : glb.bin.readUInt8(i0 + n));
+        const parent = Int32Array.from({ length: pa.count }, (_, i) => i);
+        const find = (x: number): number => { let at = x; while (parent[at] !== at) { parent[at] = parent[parent[at]]; at = parent[at]; } return at; };
+        for (let t = 0; t < ia.count; t += 3) { const a = find(index(t)); parent[find(index(t + 1))] = a; parent[find(index(t + 2))] = a; }
+        const pieces = new Map<number, number[][]>();
+        for (let i = 0; i < pa.count; i += 1) {
+          const root = find(i); const list = pieces.get(root) ?? []; if (list.length === 0) pieces.set(root, list);
+          list.push([glb.bin.readFloatLE(p0 + i * stride), glb.bin.readFloatLE(p0 + i * stride + 4), glb.bin.readFloatLE(p0 + i * stride + 8)]);
+        }
+        out.push(...pieces.values());
+      }
+      return out;
+    };
+    const footInFrame = (tress: number[][]): boolean => {
+      const foot = tress.reduce((a, b) => (b[1] < a[1] ? b : a)); const d = sub(foot, cam.p); const depth = dot(d, ahead);
+      const x = wide / 2 + (dot(d, right) / depth) * k; const y = high / 2 - (dot(d, up) / depth) * k;
+      return depth > 0.5 && x >= 0 && x < wide && y >= 0 && y < high;
+    };
+    /** The rows of a tress from its foot up: the points of one height (to a millimetre). */
+    const rowsOf = (tress: number[][]): number[][][] => {
+      const rows = new Map<number, number[][]>();
+      for (const p of tress) { const key = Math.round(p[1] * 1000); const row = rows.get(key) ?? []; if (row.length === 0) rows.set(key, row); row.push(p); }
+      return [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([, row]) => row);
+    };
+    const widthOf = (row: number[][]): number => Math.max(0, ...row.flatMap((a) => row.map((b) => Math.hypot(a[0] - b[0], a[2] - b[2]))));
+    /** The middle, over the tresses of three rows or more, of the lowest row's width over the widest row's; and how many they are. */
+    const footOverWidest = (tresses: number[][][]): { tresses: number; middle: number } => {
+      const shares = tresses.map((tress) => rowsOf(tress).filter((row) => row.length >= 2).map(widthOf)).filter((ws) => ws.length >= 3 && Math.max(...ws) > 1e-6).map((ws) => ws[0] / Math.max(...ws)).sort((a, b) => a - b);
+      return { tresses: shares.length, middle: shares[Math.floor(shares.length / 2)] };
+    };
+    const seen = table.parts.filter((row) => row.materials.includes('hanging-moss')).flatMap((row) => tressesOf(readGlb(resolve(ROOT, modelsFolder(tablePath), row.file)))).filter(footInFrame);
+    const now = footOverWidest(seen);
+    expect(now.tresses).toBeGreaterThan(1000);
+    expect(now.middle).toBeLessThanOrEqual(FOOT_OVER_WIDEST);
+    // The broken copy: every row of two points drawn out about its own middle to the width of the tress's widest row. Heights stay; the tress is a strip of one width.
+    const strips = seen.map((tress) => {
+      const rows = rowsOf(tress); const widest = Math.max(...rows.map(widthOf));
+      return rows.flatMap((row) => {
+        if (row.length !== 2) return row;
+        const [a, b] = row; const w = Math.hypot(a[0] - b[0], a[2] - b[2]); const dir = w > 1e-9 ? [(b[0] - a[0]) / w, (b[2] - a[2]) / w] : [1, 0]; const mid = [(a[0] + b[0]) / 2, (a[2] + b[2]) / 2];
+        return [[mid[0] - (dir[0] * widest) / 2, a[1], mid[1] - (dir[1] * widest) / 2], [mid[0] + (dir[0] * widest) / 2, b[1], mid[1] + (dir[1] * widest) / 2]];
+      });
+    });
+    const broken = footOverWidest(strips);
+    expect(broken.tresses).toBe(now.tresses);
+    expect(broken.middle).toBeGreaterThan(FOOT_OVER_WIDEST);
+  });
 });
