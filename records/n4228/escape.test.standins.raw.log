@@ -1,0 +1,10 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.test --diagnostic standins --out out/work/n4236/escape.test.standins.png
+
+still: out/work/n4236/escape.test.standins.png
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (1 sample), diagnostic standins, 4.22 s to draw, 2.36 s to load
+  of the 4.221 s to draw: 3.519 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.702 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 2688e198f84d674708d7f3cea11ce430bcd4a665d6d97c96c97e7bf34416f5b5
+  STAND-IN in part: the list the picture is drawn from names 316 built models of 313 parts and 12 built sheets of water of 12 parts, and 1 stand-in piece of 1 part beside them (0 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.

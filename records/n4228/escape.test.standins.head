@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 4ab7a43efa3c17d7ded96ecf9317945920fe3bd1 on  (origin/main: 1b125ef1ca804380a289b3843fae7ceb5c48f118)
+COMMAND: timeout 5400 npm run still -- --scene world --view escape.test --diagnostic standins --out out/work/n4236/escape.test.standins.png
+processes of earlier starts alive (pgrep count): 0
+free before: 595 MB
+git status --short before: ?? node_modules;
+START: 8:49:29 PM MT, Dec 11, 2026

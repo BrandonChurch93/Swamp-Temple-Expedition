@@ -1,0 +1,6 @@
+WHO: far, host space-sandbox, 4 cores
+HEAD: 1b125ef1ca804380a289b3843fae7ceb5c48f118
+COMMAND: npx vitest run src/scenes/escape/gap-sideways.test.ts
+free before: 595 MB
+git status --short before: ?? node_modules;
+START: 8:48:31 PM MT, Dec 11, 2026
