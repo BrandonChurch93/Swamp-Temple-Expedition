@@ -105,8 +105,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 14390,
-   "bytes": 936592
+   "triangles": 14942,
+   "bytes": 978548
   },
   {
    "part": "landing.landing-platform-of-the-dock",
@@ -234,8 +234,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 21096,
-   "bytes": 1449776
+   "triangles": 22576,
+   "bytes": 1562264
   },
   {
    "part": "landing.trunk-left",
@@ -245,8 +245,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 22212,
-   "bytes": 1513968
+   "triangles": 23284,
+   "bytes": 1595440
   },
   {
    "part": "landing.trunk-left-far",
@@ -278,8 +278,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 15408,
-   "bytes": 998792
+   "triangles": 15896,
+   "bytes": 1035884
   }
  ],
  "maps": {}

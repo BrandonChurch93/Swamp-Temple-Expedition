@@ -2,6 +2,17 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-landing-hang: the landing's moss hung down the trunks' flanks (the deputy's notes n4375 and n4396, point 4)
+
+Written Dec 12, 2026, 2:08 AM MT (clock). Cut from `main` `7913246f1db215b079e4a1b4225a0048c141bd84`. It waits for the deputy's look. Nothing here is scored by me.
+
+- The fault, named under take 146 below: "ours hangs from the limbs at the frame's top alone", where S01's moss is "draped along side limbs at many heights and down the flank of the great left trunk". MEASURED through the layout's camera of S01 on `main`: of 1,531 tresses with the foot in the frame none hung from lower than the top fifth; the camera sees no limb's underside lower than 0.18 of its frame.
+- Take 175 of the boardwalk's bake, a step on the files, no bake run: `pipeline/blender/boardwalk/hang_moss.py` (on `agent/scenes-near-bake` at `07fcb5bb0`) with a new key of a row, `flank`: places on the upright bark that faces the camera, in the top 0.27 of S01's frame (the camera looks down at the boat, so on the near trunks that is the bark from the water's line to some 2.4 m up). Short bunches hang there. Every tress hung before stays byte for byte.
+- MEASURED now: 1,980 tresses with the foot in the frame; 102 hang from lower than the top fifth; the feet's 99th of a hundred lies 0.318 of the frame's height down (0.277 before), the lowest 0.378 (0.312). No point of the moss within 0.6 m of a walker's way.
+- Four files laid with their rows: `landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb`, `landing-trunk-left.glb`, `landing-trunk-right-of-the-boardwalk.glb`, `landing-trunk-far-right.glb` (sha256 and sizes in `ASSETS.md`). No row's state changed.
+- The case: `src/scenes/landing/models.test.ts`, "hangs moss lower than the top fifth of the frame of the landing's picture, and a copy whose moss hangs from the frame's top alone is found": at least 60 tresses hang from lower than the top fifth and the feet's 99th lies 0.3 of the frame's height down or lower. MEASURED: red on the files as they lay on `main` (0 and 0.277), green now.
+- What it does not mend: no side limb at middle heights is built, so nothing is draped along one; a bunch on a flank is the trunk's own tress again, hung 0.1 m out of the bark, and may cut into a root's flare.
+
 ## agent/scenes-near-mends: the reviewers' mends at the boardwalk's broken end (the deputy's notes n4263, point 4, and n4294)
 
 Written Dec 11, 2026, 9:44 PM MT (clock). Cut from `main` `1d92cb6990ce6c7aafde7c5b4488446d7b83b88c`. One mend a commit, in the deputy's order; each waits for the deputy's look. Nothing here is scored by me.
