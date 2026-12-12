@@ -1,0 +1,29 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 17:44:21 MST 2026
+HEAD: 2f62d0b374dfc52ef0f1772267e70fc49360b036 (main, the head of n4220; detached, clean; tree 719fb5a91f3d231f3dfd6d544cd1e9a5d0e812a9)
+BUILD: dist made once on this machine at this head by npm run build -- --mode working (RC 0); mode: working
+PROOF SWITCH (the address word catchup): off (no page is opened by this file)
+FILE: 5 of look's seven in n4220: src/walk/person-coarse.test.ts
+FREE-MB-BEFORE: 766
+COMMAND: npm test -- src/walk/person-coarse.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/person-coarse.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 302854[2mms[22m[39m
+     [33m[2m✓[22m[39m at 12 ticks a look he comes to the last state of the take, and no obstacle stops him [33m 59188[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: at 20 ticks a look he does not come to the last state of the take [33m 100063[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the same inputs, the same calls at the device and stands in the same places as before the number was there [33m 55454[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums [33m 11633[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 00:44:22
+[2m   Duration [22m 304.51s[2m (transform 879ms, setup 0ms, import 1.48s, tests 302.85s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 305
+FREE-MB-AFTER: 766

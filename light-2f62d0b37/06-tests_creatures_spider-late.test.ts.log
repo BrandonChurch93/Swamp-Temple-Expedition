@@ -1,0 +1,33 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 17:49:26 MST 2026
+HEAD: 2f62d0b374dfc52ef0f1772267e70fc49360b036 (main, the head of n4220; detached, clean; tree 719fb5a91f3d231f3dfd6d544cd1e9a5d0e812a9)
+BUILD: dist made once on this machine at this head by npm run build -- --mode working (RC 0); mode: working
+PROOF SWITCH (the address word catchup): off (no page is opened by this file)
+FILE: 6 of look's seven in n4220: tests/creatures/spider-late.test.ts
+FREE-MB-BEFORE: 766
+COMMAND: npm test -- tests/creatures/spider-late.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/spider-late.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+[90mstdout[2m | tests/creatures/spider-late.test.ts[2m > [22m[2mthe fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it[2m > [22m[2mUsual: walk's person beside the whole take fells the spider and is set back nowhere
+[22m[39mUsual: {"takeCut":21291,"cut":20709,"drop":20949,"takeFell":23546,"fell":23545,"hits":13,"setBacks":[],"ticks":23576}
+
+[90mstdout[2m | tests/creatures/spider-late.test.ts[2m > [22m[2mthe fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it[2m > [22m[2mLate: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+[22m[39mLate: stands 1182 ticks longer from index 20064: {"takeCut":22473,"cut":21891,"drop":22131,"takeFell":24728,"fell":24727,"hits":13,"setBacks":[],"ticks":24758}
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-late.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 90934[2mms[22m[39m
+     [33m[2m✓[22m[39m Usual: walk's person beside the whole take fells the spider and is set back nowhere [33m 31190[2mms[22m[39m
+     [33m[2m✓[22m[39m Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not [33m 59741[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 00:49:27
+[2m   Duration [22m 130.17s[2m (transform 811ms, setup 0ms, import 39.01s, tests 90.93s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 131
+FREE-MB-AFTER: 766

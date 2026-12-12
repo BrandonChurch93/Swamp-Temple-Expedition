@@ -1,0 +1,9 @@
+START Fri Dec 11 17:38:21 MST 2026 head 2f62d0b374dfc52ef0f1772267e70fc49360b036 tree 719fb5a91f3d231f3dfd6d544cd1e9a5d0e812a9 free-MB 766 memory-disk-free-MB 3979
+FILE 1 src/walk/person.test.ts RC 0 SECONDS 133
+FILE 2 src/scenes/landing/boat-way.test.ts RC 0 SECONDS 43
+FILE 3 src/walk/person-route-keys.test.ts RC 0 SECONDS 149
+FILE 4 src/scenes/escape/gap.test.ts RC 0 SECONDS 35
+FILE 5 src/walk/person-coarse.test.ts RC 0 SECONDS 305
+FILE 6 tests/creatures/spider-late.test.ts RC 0 SECONDS 131
+FILE 7 tests/creatures/spider-mercy-person.test.ts RC 0 SECONDS 166
+END Fri Dec 11 17:54:23 MST 2026 least-free-MB 762 least-memory-disk-free-MB 3979
