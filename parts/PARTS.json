@@ -14340,7 +14340,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/hand-right.glb",
@@ -14390,7 +14390,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/hand-left.glb",
@@ -14419,7 +14419,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "fb7e636b",
+              "commit": "c95b1038",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -14440,7 +14440,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/machete.glb",
@@ -14466,7 +14466,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "fb7e636b",
+              "commit": "c95b1038",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -14487,7 +14487,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/sheath.glb",
@@ -14513,7 +14513,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "fb7e636b",
+              "commit": "c95b1038",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -14534,7 +14534,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/lantern.glb",
@@ -14585,7 +14585,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/belt-hook.glb",
@@ -14638,7 +14638,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/post-hook.glb",
@@ -14692,7 +14692,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/disc.glb",
@@ -14746,7 +14746,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "7865834660a4dde72054fdf2f8c675b6ed6b06f45828675355e76bb5486cc39e"
+              "sha256": "2129bf7470268611010648917049730c8815d35ef05987de171b6df57ea478a4"
             },
             {
               "path": "public/models/hands/idol.glb",
