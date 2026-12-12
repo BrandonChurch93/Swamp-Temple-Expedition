@@ -11,7 +11,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 2 (the sound test, from Phase 2; holds every further paid ElevenLabs call, except the remakes his notes on the test ask for): not reached
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
-- Quality check: answered
+- Quality check: waiting
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`; read again in Phase 0 at commit `7921650`: five files the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E); `HOUSE-RULES.md` copied again from commit `3b39dff`.
@@ -1065,6 +1065,7 @@ Later calls:
 - Dec 10, 2026, 5:21 PM MT, to the lead, whole, as the lead's mail of 5:29 PM MT to its deputy gives it: "I’ll go with your recommendations on all the open questions, and feel free to alter to the rules if there getting in the way of your speed, for as long as you have been working to still be on phase one is crazy. We need to move forward with this project. If it’s the quality that you suck on, I say go ahead and continue and build the rest of the experience so we can come back and update the quality at the very end". Applied: addendum 019: the whole experience playable from landing to escape at the live address first, quality last; the deputy lands what adds no new red.
 - Dec 11, 2026, 10:38 AM MT, in Partner's chat, relayed by Partner's mail of 10:39 AM MT, house rule 23 (whole: Decisions): "I'll go with all of them across the board" Applied: the lead's reading: the Dec 3 test sounds may be placed as placeholders, no new credits, no ElevenLabs call; 36 quality hours added, the limit 108.0; the clock rests until the lead starts it.
 - Dec 11, 2026, 10:28 PM MT, to the lead, whole, as the lead's mail of 10:41 PM MT gives it (three contraction marks restored): "Yeah, 11 labs is down right now so don't worry about that. I need to establish the API connection. I'll do that tomorrow. You can just keep working on other stuff if you're done with everything and then just get back to work on quality for another 12 hours" Applied: the lead's reading: sound unchanged, no ElevenLabs call until his word; building first; quality beside it for 12 hours, a mark at 10:28 AM MT, Dec 12; no hours added.
+- Dec 12, 2026, 9:59 AM MT, to the lead, whole, as the lead's mail of 10:01 AM MT gives it: "I’ll go with you recommendation on making new builders for the tasks" Asked, in gist: may a new builder make one try at the heart's light and one at the escape's roof light.
 
 ## Blocked turns
 
@@ -1088,7 +1089,7 @@ none
 
 ## Open items
 
-Six old lines lie whole in `kit/PROGRESS-archive.md`.
+Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
@@ -1103,11 +1104,8 @@ Six old lines lie whole in `kit/PROGRESS-archive.md`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
 - Stand-ins on `main` (the register, MEASURED Dec 11): 2 rows of 348: the murals' order in words, the escape's torrents.
 - Fault, open: the parts check does not read two things of `kit/05-ARCHITECTURE.md`, line 142; tools owes a paper.
-- The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
-- Dec 10, 2026, 9:55 PM MT: a temporary address came again at the publish of Dec 10, 9:32 PM MT; it is written nowhere.
-- Later, quality (the lead, Dec 10): the two start messages are 3 px tall at the start, by design.
 
 ## Review items not done
 
