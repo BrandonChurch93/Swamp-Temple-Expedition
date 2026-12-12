@@ -1244,8 +1244,8 @@
      "rough": 0.85,
      "metal": 0.3,
      "perMetre": 55.0,
-     "from": 0.35,
-     "to": 0.65,
+     "from": 0.47,
+     "to": 0.8,
      "band01": [
       0.615,
       0.63,
@@ -1253,10 +1253,16 @@
       0.75
      ],
      "by": "worn",
-     "scuff": 0.3,
+     "scuff": 0.5,
      "note2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:52 PM MT): the chimney read as one flat even black (13, 9, 5 of 255 in the frame; the picture's 42, 36, 37, a mottled dark grey with the tin showing through), and its holes hardly read against it. The soot is greyer and a thin film over the metal now, its noise finer than the chimney is tall, and the mark's number is moved further by that noise, so that about a fifth of the wall shows the tin through it.",
      "note143": "Dec 7, 2026, 3:38 AM MT: darker (0.06, 0.055, 0.05 before): MEASURED beside T-B the chimney stood at 68, 64, 53 of 255 where the picture's is 31, 28, 29, its darkest tin",
-     "note144": "Dec 7, 2026, 3:52 AM MT: more of the wall under it (from 0.6 to 0.9 before): MEASURED on the sheet the soot lay on 0.38 of the wall, and the chimney stood pale in the frame where the picture has its darkest tin"
+     "note144": "Dec 7, 2026, 3:52 AM MT: more of the wall under it (from 0.6 to 0.9 before): MEASURED on the sheet the soot lay on 0.38 of the wall, and the chimney stood pale in the frame where the picture has its darkest tin",
+     "was464": {
+      "from": 0.35,
+      "to": 0.65,
+      "scuff": 0.3
+     },
+     "noteQ2": "Round 2 of agent/hands-quality (Dec 12, 2026): beside T-B the chimney's wall under the hood read as one dark brown band where the picture has worn tin with soot in patches about its holes; the soot's mask begins and ends higher (from 0.35 to 0.47, to 0.65 to 0.8), so tin shows between the patches. Its noise moves the mark by 0.5 (was 0.3)."
     },
     {
      "note": "soot under the cap: on the posts, the cap and what stands over the hood's top",
@@ -2420,6 +2426,10 @@
    ],
    [
     0.42,
+    0.729
+   ],
+   [
+    0.42,
     0.735
    ],
    [
@@ -2591,7 +2601,7 @@
    "note148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose tubes are about 0.31 of the radius across (read by code; ours twice 0.125): deep01 0.15 (0.125 before)"
   },
   "guard": {
-   "wire01": 0.012,
+   "wire01": 0.018,
    "sides": 6,
    "rings": [
     [
@@ -2631,7 +2641,8 @@
    "note": " After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045: the worst fault of my part beside its picture; the built guard stood as a close cage of thick wires, the picture's is a few thin wires that cross once before the glass): the wire about half as thick, three crossed pairs in the place of four, each wire a third of the way round, so that each pair crosses once at the middle and the ends meet at the upper ring.",
    "bare": 1.0,
    "bareNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the guard's two rings and its crossed wires read as bright copper; the picture's are grey wire with one copper twist. The wires lie against the globe, in a hollow of the lantern's own shape, and the rust of the creases gathered on them whole. bare: how far the wires are marked for the layers of wear as the ring is (0 to 1; swatches.tin.notOnNote), so that the layers held off the ring are held off them.",
-   "crossNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): three wires each way read as a nest of six before the glass; the picture has two wires crossed there. Two each way now."
+   "crossNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): three wires each way read as a nest of six before the glass; the picture has two wires crossed there. Two each way now.",
+   "wireNoteQ2": "Dec 12, 2026, 2:48 PM MT, quality round 2 (the readers' lines on hands.test: 'no wire guard across the globe', 'no crossed wire guard'): the wire 0.018 of the radius (0.012 before): at the size the lantern stands in the walker's view the thinner wire was under a point of the frame wide and was not seen. T-B's wire measures about 0.024 of the globe's breadth."
   },
   "cap": {
    "at": [
@@ -2707,35 +2718,35 @@
   "flame": [
    [
     0.0,
-    0.316
+    0.3026
    ],
    [
-    0.0648,
-    0.32
+    0.0778,
+    0.3084
    ],
    [
-    0.1026,
-    0.3299
+    0.1231,
+    0.3228
    ],
    [
-    0.0972,
-    0.3391
+    0.1166,
+    0.3361
    ],
    [
-    0.067,
-    0.3536
+    0.0804,
+    0.3572
    ],
    [
-    0.0346,
-    0.3655
+    0.0415,
+    0.3744
    ],
    [
-    0.0119,
-    0.3721
+    0.0143,
+    0.384
    ],
    [
     0.0,
-    0.3754
+    0.3888
    ]
   ],
   "wick": [
@@ -2870,15 +2881,15 @@
   "tankNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the tank stood as a drum with a nearly flat top; the picture's is a dome on a stepped foot, its wall short, its shoulder rounding in to the burner's collar. Then: after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the foot stepped out a twentieth of the tank's radius and the wall ran smooth; the picture's foot steps out about an eighth of it (MEASURED in the picture: the wall 0.81 and the foot 0.94 of the tank's radius as the table counts it), and its wall carries a pressed bead low and one under the shoulder.",
   "topKind": "rust",
   "topNote": "After the same view: the cap stood as a flat pale disc; the picture's is a dark dome, blackened by the heat. topKind: the cap's own metal, the dark burnt tin the chimney's neck and holes have.",
-  "wickKind": "brass",
+  "wickKind": "tin",
   "wickKindNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the burner's dome stood as a large bright gold boss under the flame, the brightest thing of the lantern after the flame; the picture's is a small dull pale cone, half hidden by the plate and the guard. wickKind: the swatch the dome wears (brass where the key is absent); wick: the same dome four fifths as wide, its slot's lip and its height as before, so that the flame stands where it stood.",
-  "galleryMarked": 1.0,
+  "galleryMarked": 0.65,
   "galleryMarkedNote": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:46 PM MT): the soot of the chimney, a band of the lantern's height, lay across the two tubes and the belt's hook at the same height as a black band. galleryMarked: how far the chimney's points are marked for the layers of wear (0 to 1), as the ring's and the guard's are; the soot is drawn in by that mark inside its band, so it lies on the chimney alone, and the rust of the patches, the specks and the creases is held off it.",
   "hoodNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:59 AM MT): the hood was a rounded pot that narrowed upward over a small lip; the picture's is a straight collar with a pressed ridge near its foot and one near its top, over a skirt that flares out to a sharp lip. The collar is 0.535 of the lantern's radius now and stands straight; the skirt's lip 0.635. The chimney under it is broader (0.42; 0.37 before), its foot a cone that widens down onto the globe (a flat plate before), and it has one row of sixteen small holes (two rows of ten large ones before). The cap's posts are eight and stouter and stand round a broader dark neck, so that the cap reads as a crown with openings.",
   "flameNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): the flame stood about 0.09 of the lantern's height tall and broad as a drop; the picture's is about 0.056 of it and slim. Its heights are drawn toward its foot to 0.66 of what they were and its breadths to 0.8; its foot stays on the wick. The middle of the flame, which is where the carried light stands, comes down by that with it.",
   "globeSkins": {
    "note": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): the globe was not seen at all. The page draws the glass see-through face by face, each face laying the same thin pale cover (the look's lantern-glass, clear01), so one skin gives the glass no body. A work-around in the model alone, to be taken back when the look draws a glass's outline and soot itself (asked of the look's builder at 2:35 AM MT, Dec 7, 2026): whole: how many more whole skins stand inside the first; gap01: how far apart, as a share of the lantern's radius; sootFrom01: for each further skin the share of the lantern's height at which it begins (it runs from there to the globe's top); sootShut01: how shut those skins' points are marked (the look's third mask: 1 is the darkest), so that the glass is smoked under the hood as the picture's is.",
-   "whole": 1,
+   "whole": 0,
    "gap01": 0.008,
    "sootFrom01": [
     0.455,
@@ -2891,12 +2902,17 @@
    ],
    "sootShut01": 1.0,
    "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: seven skins of soot in the place of three (0.47, 0.52, 0.555 before), so that the veil under the hood reads as smoke on the glass and thins out downward",
-   "note148": "Dec 7, 2026, 7:08 AM MT: left as they are. MEASURED in nine frames from the same place (k137 to k147: no skin of soot, three, seven): the upper glass reads 166, 161, 155 of 255 in all nine, the air beside it 163, 159, 152; T-B's upper glass stands at half its air (78 before 159). More skins change nothing where far air stands behind the glass; named to the look in the report"
+   "note148": "Dec 7, 2026, 7:08 AM MT: left as they are. MEASURED in nine frames from the same place (k137 to k147: no skin of soot, three, seven): the upper glass reads 166, 161, 155 of 255 in all nine, the air beside it 163, 159, 152; T-B's upper glass stands at half its air (78 before 159). More skins change nothing where far air stands behind the glass; named to the look in the report",
+   "noteQ2": "Dec 12, 2026, 2:48 PM MT, quality round 2 (the readers' lines: 'murky brown glass', 'glass hardly seen'): 0 more whole skin(s) inside the first (1 before): every skin a line of sight crosses lays the look's cover on once more, and four crossings stood as a brown murk where T-B's glass is clear under its soot."
   },
   "radiusShare01": 0.9,
   "radiusShareNote148": "Dec 7, 2026, 7:08 AM MT, beside T-B: the body's radius as a share of the config's (tools.py, lantern). T-B is 0.575 as broad across its tubes as it is high from its foot to the cap's top (384 px on 667, read by code); ours was 0.644 (0.1866 m on 0.2898 m, read from the model file). The heights, the ring it hangs by and the flame's place on the axis stay",
   "flameNote148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose flame is about 0.19 of the radius broad at its white heart (read by code; ours 0.15): the breadths 1.35 times what they were, the heights as they were, so that the carried light's place does not move. Before: [[0.0, 0.316], [0.048, 0.32], [0.076, 0.3299], [0.072, 0.3391], [0.0496, 0.3536], [0.0256, 0.3655], [0.0088, 0.3721], [0.0, 0.3754]]",
-  "wickKindNote148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose burner is a small dome lit warm (144, 113, 89 of 255, read by code) where ours in tin stood grey and dark (106, 101, 91 in the frame of k144; 75, 65, 53 in that of k147): brass again, at the smaller size"
+  "wickKindNote148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose burner is a small dome lit warm (144, 113, 89 of 255, read by code) where ours in tin stood grey and dark (106, 101, 91 in the frame of k144; 75, 65, 53 in that of k147): brass again, at the smaller size",
+  "flameNoteQ2": "Dec 12, 2026, 2:48 PM MT, quality round 2 (the readers' lines: 'a tiny flame that lights nothing', 'flame a tiny wedge'): the heights 1.45 times as far from the flame's middle and the breadths 1.2 times what they were. The middle stays where it was to the last digit (0.3457), so the carried light does not move; the foot goes down into the burner's dome, which hides it. Before: [[0.0, 0.316], [0.0648, 0.32], [0.1026, 0.3299], [0.0972, 0.3391], [0.067, 0.3536], [0.0346, 0.3655], [0.0119, 0.3721], [0.0, 0.3754]]",
+  "wickKindNoteQ2": "Dec 12, 2026, 2:48 PM MT, quality round 2 (the readers' lines: 'a yellow ridged lump at the base reads as a shell', 'burner reads as an orange shell'): the dome wears tin (brass before); T-B's is a dull pale cone, 124, 95, 75 of 255 in the flame's light.",
+  "galleryNoteQ2": "Dec 12, 2026, 2:55 PM MT, quality round 2: a ring of points at 0.729, just under the wall's top. The wall's top ring lies on the hood's first ring and is joined with it, and the joined points lose the chimney's mark (galleryMarked); the wall was one row of faces from 0.642 to 0.735, so the soot faded out up the whole wall and its bare upper half stood as pale tabs under the hood (MEASURED on the sheet: the wall's lower half one soot, its upper half 65 to 165 of 255). Now the fade lies in the top 0.006 of the height, under the hood's rim.",
+  "galleryMarkedNoteQ2": "Round 2 of agent/hands-quality (Dec 12, 2026): 1 to 0.65, so the soot's mask (swatches.tin.wear[28], by this mark) stands between its from and its to and its own noise breaks it into patches; at 1 the wall was soot all over."
  },
  "render": {
   "samples": 48,
