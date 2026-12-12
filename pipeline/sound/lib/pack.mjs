@@ -34,11 +34,15 @@ import { checkSound } from './checks.mjs';
 import { decodeFile, readWav, wavBytes } from './wav.mjs';
 
 /**
- * The hold on placing, in the lead's words as the deputy's note n4120 brought them. While this is a text the
- * command reads no file of the private sound repo and writes nothing. It is lifted by a change of this line on
- * main, on the lead's word of Brandon's yes, and by nothing else.
+ * The hold on placing, in the lead's words as the deputy's note n4180 brought them (his terms of 11:10 and 11:52 AM
+ * MT, Dec 11, 2026, on Brandon's yes to placeholders of 10:38 AM MT). It was, until then, his line of 6:30 AM MT:
+ * "Until his yes: nothing fetched or cloned from the private sound repo, nothing placed, no bought take touched, no
+ * call." What it holds now: `--pack` alone still reads no file of the private sound repo and writes nothing; the one
+ * way past it is `--pack --placeholders`, which packs what `--place` stamped a placeholder by the allow list
+ * (./place.mjs) and nothing else. It is changed by a change of this line on main, on the lead's word, and by
+ * nothing else.
  */
-export const PLACING_HOLD = 'the lead, Dec 11, 2026, 6:30 AM MT: "Until his yes: nothing fetched or cloned from the private sound repo, nothing placed, no bought take touched, no call."';
+export const PLACING_HOLD = 'the lead, Dec 11, 2026, 11:10 and 11:52 AM MT, on placeholders: "no ElevenLabs call, nothing bought, nothing from outside."; "The command places only a hash on the list"; "stamps placeholder and unfixed; cannot stamp approved."; "Packs only, no piece at an address by itself." Nothing is packed but a placeholder the allow list lets through; nothing about sound is marked approved, passed or complete; no call.';
 
 /** The format of a pack: the one audio/records/FORMAT.md chose by measurement, with the arguments it was measured with. */
 export const PACK_FORMAT = CANDIDATES.find((c) => c.id === 'flac');
@@ -232,6 +236,38 @@ export function indexFaults(index, { limitBytes, totalBytes = Infinity, takes = 
   return faults;
 }
 
+/** The one status an index of placed sounds can hold, of itself and of each sound. */
+export const PLACEHOLDER = 'placeholder';
+const NEVER_IN_AN_INDEX = ['approved', 'final', 'passed', 'complete'];
+
+/**
+ * What is wrong with an index of placeholders, beyond indexFaults: it says of itself and of every sound that it is
+ * a placeholder, each sound has its row of the ledger and its sum of 64 hex digits, and no value of it holds a word
+ * that marks sound approved, final, passed or complete. An empty list is a pass.
+ */
+export function placingFaults(index) {
+  const faults = [];
+  if (!isRecord(index) || !isRecord(index.placing) || !Array.isArray(index.packs)) return ['the index is not one of placeholders: it has no `placing`'];
+  if (index.placing.status !== PLACEHOLDER) faults.push(`the index's own status is "${PLACEHOLDER}" and nothing else; got ${JSON.stringify(index.placing.status)}`);
+  if (typeof index.placing.head !== 'string' || !/^[0-9a-f]{40}$/.test(index.placing.head)) faults.push('the index names no head of the private sound repo');
+  for (const pack of index.packs) for (const s of (Array.isArray(pack?.sounds) ? pack.sounds : [])) {
+    if (s.status !== PLACEHOLDER) faults.push(`${s.id}: its status is "${PLACEHOLDER}" and nothing else; got ${JSON.stringify(s.status)}`);
+    if (!whole(s.row) || s.row < 1) faults.push(`${s.id}: \`row\` is its row of the ledger, a whole number from 1; got ${JSON.stringify(s.row)}`);
+    if (typeof s.takeSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(s.takeSha256)) faults.push(`${s.id}: \`takeSha256\` is 64 hex digits; got ${JSON.stringify(s.takeSha256)}`);
+    if (typeof s.fix !== 'string' || s.fix === '') faults.push(`${s.id}: \`fix\` says whether it is unfixed`);
+  }
+  const words = [];
+  const walk = (v, key) => {
+    if (Array.isArray(v)) v.forEach((x) => walk(x, key));
+    else if (isRecord(v)) for (const [k, x] of Object.entries(v)) { words.push(k); walk(x, k); }
+    else if (key !== 'why') words.push(String(v));
+  };
+  walk(index, '');
+  const hit = NEVER_IN_AN_INDEX.find((w) => words.some((text) => !/^[0-9a-f]{40,64}$/.test(text) && new RegExp(`\\b${w}\\b`, 'i').test(text)));
+  if (hit) faults.push(`the index holds the word "${hit}": nothing about sound is marked approved, passed or complete, and no placeholder is final`);
+  return faults;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // The run: read ship, fold, plan; and where it writes: encode, decode again, prove, keep.
 // ---------------------------------------------------------------------------------------------------------------
@@ -264,14 +300,42 @@ function encodeAndProve({ samples, sampleRate, path, sourcePath }) {
  * false it is a dry run: the files of ship are read, folded and planned, nothing is encoded and nothing is written
  * anywhere. Answers { ok: false, refusal, leftOut } or { ok: true, written, plan, leftOut } and, where it wrote,
  * `index` and `text` as well. Whatever happens, nothing is kept unless everything passed.
+ *
+ * With `placing` (./place.mjs, readPlacing: `placed`, a Map of take to its entry of the stamp, `notPlaced`, and the
+ * stamp's `repo`, `head`, `allowList` and `allowListSha256`) it packs placeholders: only the takes the stamp places,
+ * each only where the file in ship has the sum it was stamped with. The other takes stay silent and are listed
+ * (`silent`), in the answer and in the index; the index says of itself and of every sound that it is a placeholder,
+ * with the sound's row of the ledger and its sum on the allow list. `ruled` (./place.mjs, PLACEHOLDERS_RULED) is the
+ * count ruled for the allow list: with another count the run stops before a file is read.
+ *
+ * With `weigh` and no `write` the run weighs: the packs are encoded and proven as a writing run does, in a scratch
+ * folder of the system's own that goes with the run, and the answer holds `index` with each pack's bytes and sum;
+ * nothing is kept, in the packs' folder or as an index. `placing.from` (a Map of take to a path) names, for a run
+ * that weighs before the placing, the takes that are read where they were bought.
  */
-export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, indexPath, write = false }) {
+export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, indexPath, write = false, placing = null, weigh = false, ruled = null }) {
   const limitBytes = config.repo.hostedFileMaxMb * MB;
   const totalBytes = config.budgets.site.totalMb * MB;
-  const { takes, leftOut } = takesToPack({ rows, cues, recordOf });
-  const no = (refusal) => ({ ok: false, refusal, leftOut });
-  if (takes.length === 0) return no('no kept take may go in a pack by the ledger and the records');
-  const fileOf = (take) => join(shipDir, `${take.id}.wav`);
+  const all = takesToPack({ rows, cues, recordOf });
+  const { leftOut } = all;
+  const takes = placing ? all.takes.filter((t) => placing.placed.has(t.id)) : all.takes;
+  const whyNot = new Map((placing?.notPlaced ?? []).map((n) => [n.take, n.why]));
+  const silent = placing ? all.takes.filter((t) => !placing.placed.has(t.id)).map((t) => ({ take: t.id, cue: t.cue, row: rows.findIndex((r) => String(r.cue_file) === t.id) + 1, why: whyNot.get(t.id) ?? 'it is not placed' })) : [];
+  // Every cue of the sound list that has no sound in a pack of this run.
+  const silentCues = placing ? cues.cues.map((c) => c.id).filter((id) => !takes.some((t) => t.cue === id)) : null;
+  const no = (refusal) => ({ ok: false, refusal, leftOut, silent });
+  if (placing) {
+    const unknown = [...placing.placed.keys()].filter((id) => !all.takes.some((t) => t.id === id));
+    if (unknown.length > 0) return no(`the stamp places takes that the ledger and the records do not let into a pack: ${unknown.join(', ')}`);
+  }
+  // The count against the ruling for this allow list (lib/place.mjs, PLACEHOLDERS_RULED), before a file is read.
+  if (placing && ruled && (takes.length !== ruled.placed || silentCues.length !== ruled.silentCues)) {
+    return no(`by this tree ${takes.length} takes would be packed and ${silentCues.length} cues would stay silent, and the count ruled for this allow list is ${ruled.placed} placed and ${ruled.silentCues} silent: nothing is placed or packed by another count`);
+  }
+  if (takes.length === 0) return no(placing ? 'no take is placed: there is nothing to pack' : 'no kept take may go in a pack by the ledger and the records');
+  // A take is read in ship; a run that weighs before the placing reads a take not yet copied where it was bought
+  // (`placing.from`), and holds it to the same sum.
+  const fileOf = (take) => placing?.from?.get(take.id) ?? join(shipDir, `${take.id}.wav`);
   const missing = takes.filter((t) => !existsSync(fileOf(t)));
   if (missing.length > 0) return no(`no file stands in ship for ${missing.length} of ${takes.length} takes: ${missing.map((t) => t.id).join(', ')}. The packer reads ship only (kit/12-SOUND.md, 10): a take that needed no fix reaches ship by a recorded copy`);
 
@@ -279,7 +343,11 @@ export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, index
   let sampleRate = null;
   for (const take of takes) {
     let sound;
-    try { sound = readWav(readFileSync(fileOf(take))); } catch (e) { return no(`the file of ${take.id} in ship does not read: ${e.message}`); }
+    let fileBytes;
+    try { fileBytes = readFileSync(fileOf(take)); } catch (e) { return no(`the file of ${take.id} in ship does not read: ${e.message}`); }
+    // A placeholder is packed only from the bytes it was stamped with: the sum the allow list holds for it.
+    if (placing && sha256(fileBytes) !== placing.placed.get(take.id).shipSha256) return no(`the file of ${take.id} in ship has not the sum it was stamped with: a hash off the allow list is never packed`);
+    try { sound = readWav(fileBytes); } catch (e) { return no(`the file of ${take.id} in ship does not read: ${e.message}`); }
     sampleRate ??= sound.sampleRate;
     if (sound.sampleRate !== sampleRate) return no(`${take.id} is at ${sound.sampleRate} Hz and the takes before it at ${sampleRate} Hz: a pack has one rate`);
     if (!(sound.frames > 0)) return no(`the file of ${take.id} in ship holds no sample`);
@@ -291,16 +359,20 @@ export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, index
     file: packFile(n + 1), frames: pack.reduce((t, s) => t + s.frames, 0), upperBytes: upperBytes(pack.reduce((t, s) => t + s.frames, 0)),
     sounds: pack.map((s) => ({ id: s.id, cue: s.cue, type: s.type, frames: s.frames, channelsWas: s.channelsWas })),
   }));
-  if (!write) return { ok: true, written: false, plan, leftOut, sampleRate };
+  if (!write && !weigh) return { ok: true, written: false, plan, leftOut, silent, sampleRate, ...(placing ? { silentCues } : {}) };
 
   // An older pack that the new index would not name is not removed here and not written beside: the run stops.
   const names = new Set(plan.map((p) => p.file));
-  const stale = existsSync(packsDir) ? readdirSync(packsDir).filter((f) => !f.startsWith('.') && !names.has(f)) : [];
+  const stale = write && existsSync(packsDir) ? readdirSync(packsDir).filter((f) => !f.startsWith('.') && !names.has(f)) : [];
   if (stale.length > 0) return no(`files stand in the packs' folder that this run would not name: ${stale.join(', ')}. Nothing is removed here and nothing is written beside them`);
 
   const work = mkdtempSync(join(tmpdir(), 'sound-pack-'));
   try {
-    const index = { sampleRate, packs: [] };
+    const index = placing
+      ? { sampleRate, placing: { status: PLACEHOLDER, repo: placing.repo, head: placing.head, allowList: placing.allowList, allowListSha256: placing.allowListSha256 }, packs: [] }
+      : { sampleRate, packs: [] };
+    // What the index says of a placed sound more: its row of the ledger, its sum on the allow list, and its stamp.
+    const traced = (s) => { const e = placing.placed.get(s.id); return { ...s, row: e.row, takeSha256: e.sourceSha256, status: e.status, fix: e.fix }; };
     planned.packs.forEach((pack, n) => {
       const laid = layPack(pack, sampleRate);
       const path = join(work, packFile(n + 1));
@@ -315,17 +387,24 @@ export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, index
         if (!res.passed) throw new Error(`${s.id}, in one channel, fails on its slice of the decoded pack: ${res.failed.join(', ')}`);
       }
       const bytes = readFileSync(path);
-      index.packs.push({ file: packFile(n + 1), channels: PACK_CHANNELS, frames: laid.frames, bytes: statSync(path).size, sha256: sha256(bytes), sounds: laid.sounds });
+      index.packs.push({ file: packFile(n + 1), channels: PACK_CHANNELS, frames: laid.frames, bytes: statSync(path).size, sha256: sha256(bytes), sounds: placing ? laid.sounds.map(traced) : laid.sounds });
     });
     const faults = indexFaults(index, { limitBytes, totalBytes, takes: takes.map((t) => t.id) });
+    // Events without a fitting piece stay silent, listed: the takes that are not placed, with the reason, and every
+    // cue of the sound list that has no sound in a pack.
+    if (placing) index.silent = silent;
+    if (placing) index.silentCues = silentCues;
+    if (placing) faults.push(...placingFaults(index));
     if (faults.length > 0) throw new Error(`the index is not kept: ${faults.join('; ')}`);
+    // A run that weighs keeps nothing: the packs were made and proven in the scratch folder, which goes with it.
+    if (!write) return { ok: true, written: false, weighed: true, plan, leftOut, silent, sampleRate, index, ...(placing ? { silentCues } : {}) };
     // Everything passed: only now is anything kept.
     mkdirSync(packsDir, { recursive: true });
     for (const pack of index.packs) copyFileSync(join(work, pack.file), join(packsDir, pack.file));
     mkdirSync(dirname(indexPath), { recursive: true });
     const text = indexText(index);
     writeFileSync(indexPath, text);
-    return { ok: true, written: true, plan, leftOut, sampleRate, index, text };
+    return { ok: true, written: true, plan, leftOut, silent, sampleRate, index, text, ...(placing ? { silentCues } : {}) };
   } catch (e) {
     return no(String(e.message));
   } finally {

@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch133 is on `main`; batch134 is not cut.
+- Open step: batches: batch136 is on `main`; batch137 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3188,6 +3188,29 @@ none
 - Dec 11, 2026, 10:47 AM MT: Recorded: Decisions lines for batch 131 (one added case in the page file) and batch 132 (take messages within messages.takeWithinM, ASK 27).
 - Dec 11, 2026, 11:06 AM MT: Landed, by addendum 019: batch 133, agent/roomwater-escape-record-5 cfd9740ae merged into main: room waters' record of the escape test on main 7f69d6411: 37 of 37 lists, kept under out/keep/phase-4
 - Dec 11, 2026, 11:29 AM MT: Recorded: Brandon's words of Dec 11, 10:38 AM MT (Notes); quality hours' limit 108.0 by the clock's command, no time added, clock resting; sound placeholders' terms; term 3 of ASK 27 (Decisions).
+- Dec 11, 2026, 2:43 PM MT: Landed, by addendum 019: batch 134, agent/scenes-near-band 98357acf5 merged into main: near's mend of the platform check's findings: start panel and button styled, bounded; P row in the second column; eight page cases
+- Dec 11, 2026, 2:44 PM MT: Fault 89: sound's: a removal without an ask: test folders by the pattern /tmp/sound-test-*, 27,799 folders, 11.8 GB, as STATED; the command as run UNKNOWN; what else it matched UNKNOWN.
+- Dec 11, 2026, 2:44 PM MT: Fault 90: tools': a test's deliberate break started a real git fetch of the public repository, a 126.7 MB pack, as STATED; disk fell to 528 MB; pack and refs kept, no prune.
+- Dec 11, 2026, 2:44 PM MT: Removed, lead's word 1:43 PM: seven old candidates' folders on the memory disk (pub-src-4ff7a64e6, six swamp-site), 3,038 MB freed there; the lead unlinked five dead links in the lead measures folder, freed nothing.
+- Dec 11, 2026, 2:44 PM MT: Moved, lead's word 2:01 PM: the browsers' cache /home/user/.cache/ms-playwright to the memory disk behind a link, 419 MB freed; after a restart remove the dead link and run npx playwright-core install chromium.
+- Dec 11, 2026, 3:55 PM MT: Fault 91: the deputy's: disk fell to 475 MB, under the 500 line, at the eighth build: the models' cache a build makes, 236 MB, was not counted; every cache is counted first.
+- Dec 11, 2026, 3:55 PM MT: The record commit f4be589b9 says three Session log lines in its message; four went in. The lead, 3:07 PM: the short message stays.
+- Dec 11, 2026, 3:55 PM MT: Removed, lead's word 3:07 PM: the old staged folder site-609b3e776-w, 342 MB freed; its five files that differ from the eighth build's kept beside its lists and checked; every record of it stays.
+- Dec 11, 2026, 3:55 PM MT: Removed, lead's word 3:07 PM: the older copy of the models' cache on the memory disk, 593 files, 239 MB; the newer copy's 575 files were all in it by name and size.
+- Dec 11, 2026, 3:55 PM MT: Linked, lead's word 3:07 PM: the build's models' cache to the memory disk; after a restart the dead link ends a build with ENOENT; then make the folder again or remove the link.
+- Dec 11, 2026, 3:55 PM MT: Publish try of f4be589b9 blocked about 3:42 PM by the platform's visual check, the white band at rows 694 to 746; no second try; folders restored 3:43 PM; c7636729f stays published.
+- Dec 11, 2026, 3:55 PM MT: Fault 92: the deputy's: the light gate was named as 26 files and sent as 23; a search by code found 30; the seven missing were sent at once and ran green.
+- Dec 11, 2026, 5:02 PM MT: Landed, by addendum 019: batch 135, agent/tools-sound-placing eebfb21aa merged into main: S1, sound placing code and its tests: allow list, fail-closed build step, no pack and no piece placed; quick set 311
+- Dec 11, 2026, 5:03 PM MT: Batch 135, S1: L01 Bullfrog accepted as stated, L01.1 off, its check and open row stay; pack.test.mjs line 464 turned by ASK 29a; build step fail closed, one line a build.
+- Dec 11, 2026, 5:03 PM MT: Record copy of group2.sh renewed: after the quick set it runs the sound files once more with no network and the credential unset (lead-1324, ASK 32 answer 5).
+- Dec 11, 2026, 5:33 PM MT: Landed, by addendum 019: batch 136, agent/core-loading-cover 333d2cf62 merged into main: the loading line's cover: nothing of the scene shows while the line stands (ASK 38); one page case added
+- Dec 11, 2026, 5:33 PM MT: Fault 93: engine's code: the part-loaded world showed behind the loading line, against the loading code; batch 136 covers it; the band's cause at rows 694 to 746 stays unknown.
+- Dec 11, 2026, 5:33 PM MT: Batch 135 count squared (the lead, 5:21 PM): 16 files added, ten under tests/sound and six elsewhere, 7 modified; mail 121's twelve new test files were eleven, tests/sound/helpers.mjs being modified.
+- Dec 11, 2026, 5:33 PM MT: S1, tests/sound/no-network.test.mjs stands (the lead, 5:21 PM): tools ran its two breaks: a tracked file changed while --place ran, then while --pack ran; each turned its one case red.
+- Dec 11, 2026, 5:33 PM MT: The lead, 5:21 PM: sound's two hosts lines stay, a guard of Brandon's sound stop; no check or script may depend on them; the old no-call-check.sh is retired, never run again.
+- Dec 11, 2026, 5:33 PM MT: The old check's 19 saved runs, 11:24:14 AM to 1:34:41 PM, exit 0 each: agent/sound-report b6fc07812, records/n4215/old-check-runs-2026-12-11.txt; the network up at each is STATED by sound.
+- Dec 11, 2026, 5:33 PM MT: The band hunt ended (the lead, 5:21 PM): no solid band on rows 694 to 746 in my captures or near's 141 pictures; a soft one under a half, tilted 19 degrees.
+- Dec 11, 2026, 5:33 PM MT: Batch 136: the new case of tests/core/page.test.mjs (part window) is UNRUN on this machine, which runs no page test; its runs are engine's and perform's, in the gate mail.
 
 ## From planning (Dec 1, 2026)
 
