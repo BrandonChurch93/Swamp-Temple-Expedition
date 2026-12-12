@@ -1690,6 +1690,7 @@ def build_tree(T, seed_of='tree'):
     cx, cz = tr['centre'][0], tr['centre'][2]; rng = rng_for(seed_of); seed = rng.uniform(0, 1000); turn0 = rng.uniform(0, 2 * math.pi); t_foot = f_hi[1]
     FB = None if TIER.get('treeNoBark') else T.get('fine')   # the heart's take 35 (the lead's note n3047 of Dec 6, 2026, line 5: the trunk is smooth; S12's is furrowed): a second, fine bark in the skin's own shape, see ring(); a set without bark, and a tree that names none, is made as before
     sides = max(8, round((FB['sides'] if FB else T['sides']) * TIER.get('treeSides01', 1))); every = TIER.get('treeEveryRing', 1); H = t_hi[1] - t_foot; smooth = lambda v: v * v * (3 - 2 * v)
+    HO = None if TIER.get('treeNoBark') else T.get('hollow')   # the heart's take 72, second form (the deputy's notes n4289, point 3, and n4423, point 2: 'a dark hollow behind the figure so it reads by value', the hollow with the trunk): where the skin faces `atRad` about the middle line, round the height `midYM`, it stands back by `deepM` at the most, in an egg `halfWideM` to either side (narrower upward by `point01`), `upM` up and `downM` down, falling off over `edge01` of that egg from its rim; there the skin is shut (`shut01`, the look's third mask) and its moss thinned (`noMoss01`). No number is drawn for it. A tree that names none, and a set without bark, is made as before
     TN = T.get('tone')   # the heart's take 49 (the deputy's note n3087: the bark behind the idol read as 'big pale green-tan lobes like melted wax'; 12b's is dark furrowed bark): the skin carries the maker's tone (`_TONE`, one number a point, which the look lays onto the surface's own colour): a plate of bark a number by the patch it lies in (plate01), less in a furrow of the bark (furrow01) and between two ribs (rib01). No number is drawn for it. A tree that names none is made as before
     def ring(y):
         if y < f_hi[1] - 1e-9:
@@ -1717,6 +1718,11 @@ def build_tree(T, seed_of='tree'):
                 fine = max(fine, FB['break01'] * max(0.0, 1 - min(v2, 1 - v2) * ln2 / (FB['breakWideM'] / 2)))
                 st = min(FB['plateSteps'] - 1, math.floor(max(0.0, min(0.999, noise.noise(Vector((i2 * 5.71 + seed, y / FB['plateM'], 9.9))) * FB['plateGain'] * 0.5 + 0.5)) * FB['plateSteps'])) / max(1, FB['plateSteps'] - 1) - 0.5
                 r *= 1 - FB['cut01'] * fine + FB['plate01'] * st * (1 - fine)
+            hol = 0.0
+            if HO:   # take 72, second form: the hollow behind the figure, see HO above
+                da = (a - HO['atRad'] + math.pi) % (2 * math.pi) - math.pi; dy = y - HO['midYM']; tall = HO['upM'] if dy > 0 else HO['downM']
+                d = math.hypot(da * R / (HO['halfWideM'] * (1 - HO.get('point01', 0.0) * max(0.0, min(1.0, dy / HO['upM'])))), dy / tall) if abs(dy) < tall else 2.0
+                hol = smooth(max(0.0, min(1.0, (1 - d) / HO['edge01']))); r -= HO['deepM'] * hol
             p = (cx + math.cos(a) * r, y, cz + math.sin(a) * r); up = y - f_lo[1]
             if 'mossFullToM' in T:                                                                             # the moss as a cover that is whole low on the tree, broken into patches up the trunk and gone higher up
                 env = 1.0 if up <= T['mossFullToM'] else max(0.0, 1 - (up - T['mossFullToM']) / (T['mossGoneByM'] - T['mossFullToM']))
@@ -1727,8 +1733,10 @@ def build_tree(T, seed_of='tree'):
             else:
                 moss = max(0.0, min(1.0, T['mossLow01'] * max(0.0, 1 - up / T['mossOverM']) + T['moss01'] * (0.5 + 0.5 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM'])))) + T.get('mossInFurrow01', 0.0) * cut))   # green low on the trunk, in patches, and in the furrows between the ribs
             shut = max(0.0, min(1.0, T.get('shutInFurrow01', 0.0) * cut + T.get('shutInBark01', 0.0) * (0.0 if TIER.get('treeNoBark') else bark) + (FB['shut01'] * fine if FB else 0.0)))                               # the look's third mask: the skin lies less open in a furrow
+            if hol: moss *= 1 - HO.get('noMoss01', 0.0) * hol; shut = max(shut, HO['shut01'] * hol)   # take 72, second form: in the hollow the skin is shut and its moss thinned
             V.append(p); UV.append((T['tilesRound'] * k / sides, up / T['tileM'])); C.append((moss, max(0.0, min(1.0, T['wetLow01'] * (1 - up / T['wetOverM']))), OPEN[2] * (1 - shut)))
             if TN: TNl.append(lerp(TN['plate01'][0], TN['plate01'][1], max(0.0, min(1.0, 0.5 + TN['patchGain'] * noise.noise(Vector((p[0] / TN['patchScaleM'] + 5.3, y / TN['patchScaleM'], p[2] / TN['patchScaleM'] + seed)))))) * (1 - TN['furrow01'] * max(bark, fine)) * (1 - TN['rib01'] * cut) * (lerp(1.0, TN['up']['to'], smooth(max(0.0, min(1.0, (y - TN['up']['fromYM']) / (TN['up']['toYM'] - TN['up']['fromYM']))))) if TN.get('up') else 1.0))   # take 66: `tone.up`: the skin's tone falls with the height, from 1 at fromYM to `to` at toYM and above (the trunk's upper part stands in the sun); without the key as before
+            elif HO and 'tone01' in HO: TNl.append(lerp(1.0, HO['tone01'], hol))   # take 72, second form: the hollow is dark by the maker's tone (`_TONE`): 1 on the skin, `tone01` at the hollow's deepest; the look lays it onto the surface's own colour
         return V, UV, C, TNl
     def loft(part, ys, cap):
         sh = shape(part, mat); V, UV, C, F, TNs = [], [], [], [], []; n = sides + 1
@@ -1737,6 +1745,7 @@ def build_tree(T, seed_of='tree'):
             for k in range(sides): a = i * n + k; F.append([a, a + n, a + n + 1, a + 1])
         if cap: V.append((cx, ys[-1], cz)); UV.append((0.5, 0.5)); C.append(OPEN); last = (len(ys) - 1) * n; F += [[last + k, len(V) - 1, last + k + 1] for k in range(sides)]
         if TN: sh.tone = (getattr(sh, 'tone', None) or [1.0] * len(sh.v)) + TNs + [sum(TN['plate01']) / 2] * (len(V) - len(TNs))   # take 49: the skin's tone after what the shape held before it; the cap's middle point: a plate's mean
+        elif HO and 'tone01' in HO: sh.tone = (getattr(sh, 'tone', None) or [1.0] * len(sh.v)) + TNs + [1.0] * (len(V) - len(TNs))   # take 72, second form: the skin's tone with the hollow's; the cap's middle point: 1
         sh.add(V, F, UV, C); return len(ys)
     def heights(lo, hi, step):
         m = max(2, round((hi - lo) / step)); ys = [lerp(lo, hi, i / m) for i in range(m + 1)]; keep = sorted(set(range(0, m + 1, every)) | {m}); return [ys[i] for i in keep]
