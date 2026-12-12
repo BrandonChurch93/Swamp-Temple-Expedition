@@ -2075,7 +2075,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-left.glb",
-              "sha256": "24ffdede9dcff9f725b423a79f1d28b304bba287fbd3c8ec476d3366a09f7ac9"
+              "sha256": "9b17aec98d2ac11ca0879366ccfc3e1c260bf5a17f1f428a67e4fd6164b90480"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
@@ -2114,7 +2114,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-right-1.glb",
-              "sha256": "73139f00b00f0489966aba957a07f859a54bf340b0c04526e7de3ddee18ebe99"
+              "sha256": "31f69678e5ad915507ae7b78af1ad5a0228c0b7668e0adb85eca52320269e27c"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
@@ -2153,7 +2153,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-right-2.glb",
-              "sha256": "6bdabffeb8feaf9431a94ca2ebfaf78e8aba102e45dcba5dd530e9ede30a87ca"
+              "sha256": "f52ddf479f4e69164ed33ba01b8d5758dc7e60b4968cb1023859e80a7b672eeb"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
@@ -2192,7 +2192,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-left-far.glb",
-              "sha256": "5720edd068f3b358bfca1ac5c93ecbebe0158c963d2481ec3efd9f02f5132b1b"
+              "sha256": "835c6aaf78a5fca8d65ef135d497ef581c4b90627b8c44a65e317366990d39dc"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
@@ -2270,7 +2270,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-behind-the-platform-left.glb",
-              "sha256": "8d4d2863c7448fd5d2290850056b679d9de604b094c6f85fe8adefea60bedf42"
+              "sha256": "c2cd1998a6c4bba35bc75793d0ff58b70e199eb3e95db1107610daf77f908c21"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
