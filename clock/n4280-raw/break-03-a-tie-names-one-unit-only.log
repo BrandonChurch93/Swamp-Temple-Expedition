@@ -1,0 +1,50 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/clock-score.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/clock-score.test.mjs (12 tests | 1 failed) 21ms
+     ✓ prints them word for word: one unit judged, one unit lowest in hand 3ms
+     ✓ does not say 5 for the project, nor any number, while a unit of the table has no score 1ms
+     × on a tie names each unit, in the order of the Units table, whatever the order of the list 9ms
+     ✓ with no list of readings, or an empty one, says none 2ms
+     ✓ the score sentence never takes a reading for a score: a unit with a reading is not judged 1ms
+     ✓ a reading under the lowest score never changes the first sentence 1ms
+     ✓ the lowest in hand never takes a score for a reading 0ms
+     ✓ reads unit, number, whose eye, when 0ms
+     ✓ ends the list at the next heading: a line of the same form after it is no reading 1ms
+     ✓ says so where a line of the list is not in the form, or names a unit a second time, and reads the rest 1ms
+     ✓ with no Units table says what it said, and still names what is in hand 0ms
+     ✓ reads kit/PROGRESS.md once, for both lists, and prints the lines of plainLines 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  04:09:09
+   Duration  238ms (transform 26ms, setup 0ms, import 42ms, tests 21ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/clock-score.test.mjs > the score line of npm run clock: the lead's two sentences > on a tie names each unit, in the order of the Units table, whatever the order of the list
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Project score: none yet, 1 of 14 units judged, alligator 5. Lowest in hand: heart 3, escape 3, readings, not scores.",
++   "Project score: none yet, 1 of 14 units judged, alligator 5. Lowest in hand: escape 3, a reading, not a score.",
+  ]
+
+ ❯ tests/tools/clock-score.test.mjs:47:67
+     45|   it('on a tie names each unit, in the order of the Units table, whate…
+     46|     const tie = ['- `escape`: 3, the deputy, Dec 11, 2026, 8:45 PM MT'…
+     47|     expect(scoreLine(page({ scores: ALLIGATOR, readings: tie }))).toEq…
+       |                                                                   ^
+     48|     expect(inHandSentence(readScores(page({ readings: [...tie].reverse…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

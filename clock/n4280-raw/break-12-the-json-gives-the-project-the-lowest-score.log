@@ -1,0 +1,102 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/clock-score.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/clock-score.test.mjs (12 tests | 1 failed) 33ms
+     ✓ prints them word for word: one unit judged, one unit lowest in hand 3ms
+     ✓ does not say 5 for the project, nor any number, while a unit of the table has no score 1ms
+     ✓ on a tie names each unit, in the order of the Units table, whatever the order of the list 1ms
+     ✓ with no list of readings, or an empty one, says none 1ms
+     ✓ the score sentence never takes a reading for a score: a unit with a reading is not judged 1ms
+     ✓ a reading under the lowest score never changes the first sentence 1ms
+     ✓ the lowest in hand never takes a score for a reading 0ms
+     ✓ reads unit, number, whose eye, when 0ms
+     ✓ ends the list at the next heading: a line of the same form after it is no reading 1ms
+     ✓ says so where a line of the list is not in the form, or names a unit a second time, and reads the rest 2ms
+     ✓ with no Units table says what it said, and still names what is in hand 0ms
+     × reads kit/PROGRESS.md once, for both lists, and prints the lines of plainLines 20ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  04:09:17
+   Duration  245ms (transform 25ms, setup 0ms, import 40ms, tests 33ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/clock-score.test.mjs > the score line of npm run clock: in the command > reads kit/PROGRESS.md once, for both lists, and prints the lines of plainLines
+AssertionError: expected '// npm run clock: keeps the quality c…' to contain 'projectScore: scores && scores.units.…'
+
+- Expected
++ Received
+
+- projectScore: scores && scores.units.length > 0 && scores.judged.length === scores.units.length ? scores.lowest.score : null, lowestInHand: scores ? scores.readings.lowest : []
++ // npm run clock: keeps the quality clock in kit/CLOCK.json and prints, in plain words, the quality
++ // hours used and left, the project's score and the lowest scene.
++ // The score line reads two lists of kit/PROGRESS.md and keeps them apart: the Score column of the Units table, and the
++ // list of readings under "### Readings". A reading is never printed as a score (the lead, Dec 11, 2026, 8:37 PM MT).
++ // kit/05-ARCHITECTURE.md, The quality clock; kit/shared/quality-bar.md, rules 6 to 10 and 24 to 25.
++ //
++ //   npm run clock                         a tick: adds the time since the last tick
++ //   npm run clock -- --start              the start of a task: adds no time (rule 7)
++ //   npm run clock -- --phase 2            the build phase now in hand (build time is measured only)
++ //   npm run clock -- --quality-start      rule 8: the first scene has no stand-in left in it
++ //   npm run clock -- --quality on|off     rule 7: the quality team is working, or not
++ //   npm run clock -- --add-hours 12 --words "his words, with their date"     rules 24 and 25
++ //   npm run clock -- --build-finished     rule 9: the half kept for the finished film is free
++ //   npm run clock -- --check waiting      the quality check as it stands (the lead writes it; the clock decides nothing)
++ //   npm run clock -- --status             marks that a status was delivered now
++ //   npm run clock -- --json               also prints the numbers as JSON
++ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
++ import { readConfig, readFlags, rootPath, mountainTime } from './lib/config.mjs';
++ import {
++   newClock, prepare, tick, setPhase, markStatus, startQuality, setQualityRunning, addHours, buildTeamFinished, setCheck,
++   summary, readScores, plainLines,
++ } from './lib/clock-core.mjs';
++
++ const CLOCK_FILE = rootPath('kit', 'CLOCK.json');
++ const PROGRESS_FILE = rootPath('kit', 'PROGRESS.md');
++
++ function bootId() {
++   try { return readFileSync('/proc/sys/kernel/random/boot_id', 'utf8').trim(); } catch { return null; }
++ }
++
++ const { flags } = readFlags();
++ const config = readConfig();
++ const now = Date.now();
++ const state = prepare(existsSync(CLOCK_FILE)
++   ? JSON.parse(readFileSync(CLOCK_FILE, 'utf8'))
++   : newClock({ hours: config.quality.hours, pickedOn: config.quality.pickedOn }));
++
++ // A working task ticks at every status, and statuses are never further apart than
++ // work.statusMaxGapMinutes. Twice that with no tick means no task was running.
++ const maxGapSeconds = config.work.statusMaxGapMinutes * 60 * 2;
++ const ticked = tick(state, { now, bootId: bootId(), start: Boolean(flags.start), maxGapSeconds });
++
++ if (flags.phase !== undefined && flags.phase !== true) setPhase(state, { now, phase: flags.phase });
++ if (flags['quality-start']) startQuality(state, { now, why: typeof flags.why === 'string' ? flags.why : '' });
++ if (flags.quality === 'on' || flags.quality === 'off') {
++   setQualityRunning(state, { now, running: flags.quality === 'on', why: typeof flags.why === 'string' ? flags.why : '' });
++ }
++ if (flags['add-hours'] !== undefined) addHours(state, { now, hours: flags['add-hours'], words: typeof flags.words === 'string' ? flags.words : '' });
++ if (flags['build-finished']) buildTeamFinished(state, { now });
++ if (typeof flags.check === 'string') setCheck(state, { now, check: flags.check });
++ if (flags.status) markStatus(state, { now });
++
++ writeFileSync(CLOCK_FILE, `${JSON.stringify(state, null, 2)}\n`);
++
++ const scores = existsSync(PROGRESS_FILE) ? readScores(readFileSync(PROGRESS_FILE, 'utf8')) : null;
++ const lines = plainLines(state, scores);
++ console.log(`Clock tick, ${mountainTime(new Date(now))}. ${ticked.why === 'counted' ? `${Math.round(ticked.addedSeconds / 60)} minutes added to the build time of Phase ${state.build.phase}${ticked.qualitySeconds ? ', and to the quality clock' : ''}.` : `No time added: ${ticked.why}.`}`);
++ for (const line of lines) console.log(line);
++ if (flags.json) console.log(JSON.stringify({ summary: summary(state), lowest: scores ? scores.lowest : null, projectScore: scores && scores.lowest ? scores.lowest.score : null, lowestInHand: scores ? scores.readings.lowest : [] }, null, 2));
++
+
+ ❯ tests/tools/clock-score.test.mjs:134:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,5 +1,12 @@
 # tools_builder: report
 
+Time: 9:10 PM MT, Dec 11, 2026 (read from the clock before this line was written). The score line of npm run clock
+(n4280 B, n4285): branch agent/tools-clock-readings, head da82f932aabbad5c9f73e2fc522f5cce2fd8012e, one commit on
+main 2e155f0f80c0b3861084a20cb2ad3e1e62cbb4a6. On main's own kit/PROGRESS.md the code now says: "Project score: none
+yet, 1 of 14 units judged, alligator 5. Lowest in hand: heart 3, escape 3, readings, not scores." New file
+tests/tools/clock-score.test.mjs, 12 of 12 passed; tsc rc 0; 14 planted faults, each red, code put back. The command
+itself was NOT RUN (it writes kit/CLOCK.json). Paper: clock/n4280-the-score-line.md, raws in clock/n4280-raw/.
+
 Time: 9:07 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4286. My six files of the
 slow set on main 1b125ef1ca804380a289b3843fae7ceb5c48f118: all rc 0, 34 cases passed, none failed or skipped,
 nothing written to the work disk (846 MB free throughout). Paper slow-set/n4280-my-six-of-the-slow-set.md, raws

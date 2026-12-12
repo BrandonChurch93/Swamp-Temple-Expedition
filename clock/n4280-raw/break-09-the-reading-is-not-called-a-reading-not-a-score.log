@@ -1,0 +1,140 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/clock-score.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/clock-score.test.mjs (12 tests | 6 failed) 25ms
+     × prints them word for word: one unit judged, one unit lowest in hand 12ms
+     ✓ does not say 5 for the project, nor any number, while a unit of the table has no score 1ms
+     ✓ on a tie names each unit, in the order of the Units table, whatever the order of the list 1ms
+     ✓ with no list of readings, or an empty one, says none 2ms
+     × the score sentence never takes a reading for a score: a unit with a reading is not judged 1ms
+     × a reading under the lowest score never changes the first sentence 2ms
+     × the lowest in hand never takes a score for a reading 1ms
+     ✓ reads unit, number, whose eye, when 0ms
+     × ends the list at the next heading: a line of the same form after it is no reading 1ms
+     ✓ says so where a line of the list is not in the form, or names a unit a second time, and reads the rest 1ms
+     × with no Units table says what it said, and still names what is in hand 1ms
+     ✓ reads kit/PROGRESS.md once, for both lists, and prints the lines of plainLines 0ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 6 passed (12)
+   Start at  04:09:14
+   Duration  329ms (transform 76ms, setup 0ms, import 96ms, tests 25ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/clock-score.test.mjs > the score line of npm run clock: the lead's two sentences > prints them word for word: one unit judged, one unit lowest in hand
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Project score: none yet, 1 of 14 units judged, alligator 5. Lowest in hand: heart 3, a reading, not a score.",
++   "Project score: none yet, 1 of 14 units judged, alligator 5. Lowest in hand: heart 3, a reading.",
+  ]
+
+ ❯ tests/tools/clock-score.test.mjs:34:69
+     32| describe('the score line of npm run clock: the lead\'s two sentences',…
+     33|   it('prints them word for word: one unit judged, one unit lowest in h…
+     34|     expect(scoreLine(page({ scores: ALLIGATOR, readings: TODAY }))).to…
+       |                                                                     ^
+     35|   });
+     36|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL   others  tests/tools/clock-score.test.mjs > the score line of npm run clock: a reading is never a score > the score sentence never takes a reading for a score: a unit with a reading is not judged
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Project score: none yet, 0 of 14 units judged. Lowest in hand: heart 3, a reading, not a score.",
++   "Project score: none yet, 0 of 14 units judged. Lowest in hand: heart 3, a reading.",
+  ]
+
+ ❯ tests/tools/clock-score.test.mjs:70:50
+     68|     expect(scoreSentence(readScores(page({ scores: ALLIGATOR, readings…
+     69|     // With no score at all and readings in hand: none judged.
+     70|     expect(scoreLine(page({ readings: TODAY }))).toEqual(['Project sco…
+       |                                                  ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL   others  tests/tools/clock-score.test.mjs > the score line of npm run clock: a reading is never a score > a reading under the lowest score never changes the first sentence
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Project score: 7. Lowest scene: gate (7, strong). Lowest in hand: heart 3, a reading, not a score.",
++   "Project score: 7. Lowest scene: gate (7, strong). Lowest in hand: heart 3, a reading.",
+  ]
+
+ ❯ tests/tools/clock-score.test.mjs:80:114
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL   others  tests/tools/clock-score.test.mjs > the score line of npm run clock: a reading is never a score > the lowest in hand never takes a score for a reading
+AssertionError: expected 'Lowest in hand: heart 6, a reading.' to be 'Lowest in hand: heart 6, a reading, n…' // Object.is equality
+
+Expected: "Lowest in hand: heart 6, a reading, not a score."
+Received: "Lowest in hand: heart 6, a reading."
+
+ ❯ tests/tools/clock-score.test.mjs:86:85
+     84|     // The alligator's 5 stands in the table and is under every readin…
+     85|     const high = ['- `heart`: 6, the deputy, Dec 11, 2026, 8:49 PM MT'…
+     86|     expect(inHandSentence(readScores(page({ scores: ALLIGATOR, reading…
+       |                                                                                     ^
+     87|   });
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL   others  tests/tools/clock-score.test.mjs > the score line of npm run clock: the list as it is read > ends the list at the next heading: a line of the same form after it is no reading
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Project score: none yet, 1 of 14 units judged, alligator 5. Lowest in hand: heart 3, a reading, not a score.",
++   "Project score: none yet, 1 of 14 units judged, alligator 5. Lowest in hand: heart 3, a reading.",
+  ]
+
+ ❯ tests/tools/clock-score.test.mjs:104:29
+    102|     const text = page({ scores: ALLIGATOR, readings: TODAY, after: '- …
+    103|     expect(readReadings(text, UNITS).readings.map((r) => r.unit)).toEq…
+    104|     expect(scoreLine(text)).toEqual(['Project score: none yet, 1 of 14…
+       |                             ^
+    105|     // And with no heading of the list at all, such a line is no readi…
+    106|     expect(scoreLine(page({ scores: ALLIGATOR, after: '- `gate`: 1, th…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL   others  tests/tools/clock-score.test.mjs > the score line of npm run clock: the list as it is read > with no Units table says what it said, and still names what is in hand
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Project score: none yet. Lowest scene: none yet (no Units table found). Lowest in hand: heart 3, a reading, not a score.",
++   "Project score: none yet. Lowest scene: none yet (no Units table found). Lowest in hand: heart 3, a reading.",
+  ]
+
+ ❯ tests/tools/clock-score.test.mjs:122:81
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

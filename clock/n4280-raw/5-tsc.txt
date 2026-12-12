@@ -1,0 +1,12 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-clock-readings)
+HEAD: da82f932aabbad5c9f73e2fc522f5cce2fd8012e
+TREE: 6b080ee95e5baad4cbed6a9550b874fb04a8832d
+FREE MB AT START: 844
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 9:09:43 PM MT, Dec 11, 2026
+COMMAND: npx tsc --noEmit -p .
+---- output
+---- end of output
+WALL SECONDS: 2
+RC: 0
