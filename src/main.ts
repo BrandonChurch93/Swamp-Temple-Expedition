@@ -3,7 +3,7 @@
 // the cut of it that it reads (src/core/page-config.ts) and reads it strictly: a key that is not there
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
-import { LOADING_ID, drawnThroughMark, firstFrameAfter, loadingShown } from './capture/loading.ts';
+import { COVERED, LOADING_ID, STAGE_ID, drawnThroughMark, firstFrameAfter, loadingShown } from './capture/loading.ts';
 import { strict } from './core/page-config.ts';
 import { cueVoice } from './capture/cue-voice.ts';
 import { CueSounds, PACKS_ADDRESS, readPackIndex } from './capture/cue-sound.ts';
@@ -63,10 +63,14 @@ function flash(strength: number): void {
   if (cover) cover.style.opacity = String(strength);
 }
 
-/** The loading line of index.html goes: the first frame after the world is ready has come, or the world has failed, or this is no person's page (./capture/loading.ts). */
+/**
+ * The loading line of index.html goes: the first frame after the world is ready has come, or the world has failed, or this is no person's page (./capture/loading.ts).
+ * The cover of the scene goes with it, never before and never after: while the line stands the window is the line on black.
+ */
 function loaded(): void {
   const line = document.getElementById(LOADING_ID);
   if (line) line.hidden = true;
+  document.getElementById(STAGE_ID)?.classList.remove(COVERED);
 }
 if (!loadingShown(location.search)) loaded();
 
