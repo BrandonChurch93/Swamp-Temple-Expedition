@@ -1,0 +1,14 @@
+WHO scenes_near_builder
+HEAD bc64b690d2487e8d97c8c277da2062d9ef031661
+COMMAND python3 out/work/near/scratch/next_faults.py /home/user/workspace/ste-pairs
+crossing-pale-roots-under-the-surface-on-the-path.glb: nodes moved 0; pieces 15; length m median 1.26; width m median 0.334; thickness m median 0.101; thickness over width: median 0.34, least 0.15, most 0.78; pieces thinner than a quarter of their width: 4
+landing-pale-roots-under-the-surface-beside-the-dock.glb: nodes moved 0; pieces 22; length m median 1.25; width m median 0.141; thickness m median 0.055; thickness over width: median 0.47, least 0.12, most 0.99; pieces thinner than a quarter of their width: 4
+S03 (03 The crossing), units ('crossing',): pieces of hung moss 4110; with the foot inside the frame 1950
+   hung over the frame's top edge 370 (0.19); hung inside the top fifth 1580 (0.81); hung lower than the top fifth 0 (0.00); length m: 10th 0.71 median 1.32 90th 2.04
+   left half: 1586 pieces; feet at y px: 10th 236, median 343, 90th 455 of 1530; the middle half of the feet lie within 108 px (0.071 of the height); feet in the world m: 10th 1.60 median 2.32 90th 2.96, the middle half within 0.69 m; heights of hanging (0.5 m bins) 6; metres from the camera median 19.2
+   right half: 364 pieces; feet at y px: 10th 37, median 180, 90th 423 of 1530; the middle half of the feet lie within 226 px (0.148 of the height); feet in the world m: 10th 1.60 median 2.56 90th 3.27, the middle half within 0.91 m; heights of hanging (0.5 m bins) 5; metres from the camera median 12.9
+S01 (01 The landing), units ('landing',): pieces of hung moss 3734; with the foot inside the frame 1531
+   hung over the frame's top edge 314 (0.21); hung inside the top fifth 1217 (0.79); hung lower than the top fifth 0 (0.00); length m: 10th 0.73 median 1.24 90th 1.99
+   left half: 779 pieces; feet at y px: 10th 97, median 222, 90th 337 of 1530; the middle half of the feet lie within 112 px (0.073 of the height); feet in the world m: 10th 1.12 median 1.83 90th 2.58, the middle half within 0.69 m; heights of hanging (0.5 m bins) 5; metres from the camera median 14.4
+   right half: 752 pieces; feet at y px: 10th 127, median 230, 90th 319 of 1530; the middle half of the feet lie within 110 px (0.072 of the height); feet in the world m: 10th 1.41 median 2.16 90th 2.98, the middle half within 0.93 m; heights of hanging (0.5 m bins) 6; metres from the camera median 17.9
+RC 0
