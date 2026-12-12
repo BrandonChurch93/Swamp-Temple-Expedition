@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch157 is on `main`; batch158 is not cut.
+- Open step: batches: batch158 is on `main`; batch159 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3301,6 +3301,7 @@ none
 - Dec 12, 2026, 12:33 AM MT: Landed, by addendum 019: batch 155, agent/roomwater-flood-water 129023541 merged into main: the escape's rising sheet: darker, browner, reads as water; look.json alone; no test touched; unreviewed.
 - Dec 12, 2026, 1:22 AM MT: Landed, by addendum 019: batch 156, agent/hero-escape-torrents a630ae9d6 merged into main: the escape's torrents: three tan falls a lip; two test files touched, ASK 64; row stays stand-in; unreviewed.
 - Dec 12, 2026, 1:23 AM MT: Landed, by addendum 019: batch 157, agent/look-flooded-walls 6ea79dbb5 merged into main: the flooded room's walls: a stone row of their own, darker, worn; one new test file; unreviewed, stays 4.
+- Dec 12, 2026, 1:26 AM MT: Landed, by addendum 019: batch 158, agent/roomwater-foam-trail 8138088b5 merged into main: foam trail 2.5; unreviewed.
 
 ## From planning (Dec 1, 2026)
 
