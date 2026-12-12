@@ -1300,15 +1300,19 @@ export class OutsideLook implements DrawableScene {
    * A name the look file has no surface for throws, with the names it has. `wear` is the row of the look's
    * `surfaces.wearByUnit` for the model's unit, where it has one: a name of that row is dressed in the surface
    * the row gives it (wornName), and the maker's sheets are still found by the name the file gives.
+   * `places` are the boxes of `inside.bounceTimesByPlace` that lie in the rooms of the model's unit: each is one
+   * more box after the rooms' own on this model's surfaces (./surfaces.ts, placeSoftOf); left out, none.
    */
-  dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial, named: string): void } | null = null, wear: Readonly<Record<string, string>> | null = null): void {
+  dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial, named: string): void } | null = null, wear: Readonly<Record<string, string>> | null = null, places: readonly RoomSoft[] = []): void {
+    // The rooms' own boxes, and after them the places' boxes of the model's unit (`inside.bounceTimesByPlace`); without a place the list is the rooms' own, the same one for every model.
+    const rooms = places.length > 0 ? [...(this.facts.rooms ?? []), ...places] : this.facts.rooms;
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along the maker's own direction where the file has one, else along a mesh's tangents; a mesh that has neither takes it upward.
     const dressed = (own: THREE.Material, grain: 'flow' | 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean, field: boolean, tint: boolean, thin: boolean, coat: boolean): THREE.MeshStandardMaterial => {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint} ${thin} ${coat}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(wornName(wear, own.name), this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat, true);
+        have = surfaceMaterial(wornName(wear, own.name), this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat, true);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have, own.name);

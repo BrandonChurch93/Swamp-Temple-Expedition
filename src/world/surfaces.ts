@@ -166,6 +166,50 @@ export function roomSoftOf(layout: unknown, byArea: Readonly<Record<string, { ti
   });
 }
 
+/**
+ * The rows of `inside.bounceTimesByPlace` as the surfaces take them: each row is one more box of the list the
+ * shader's lines of the rooms loop over (ROOM), laid after the rooms' own (`roomSoftOf`), so that inside it the
+ * room's soft light is taken times the row's number over the room's own. A row carries no wet floor, no colour and
+ * no roof's share: those stay the room's. An area the layout lacks or one of the outside, a box that is no box or
+ * that leaves its area's bounds, a number under 0 or a length of 0 or less is a loud failure. No row: no box, and
+ * the list is the rooms' own, as before the key stood. The world lays a place's box on the built models of its
+ * room's unit alone (`placeSoftByUnit`).
+ */
+export function placeSoftOf(layout: unknown, byPlace: Readonly<Record<string, { area: string; min: Triple; max: Triple; times: number; easeM: number }>>): RoomSoft[] {
+  const areas = (layout as { areas?: unknown } | null)?.areas;
+  const list = (Array.isArray(areas) ? areas : []) as { id?: unknown; bounds?: { min?: unknown; max?: unknown }; fog_end_m?: unknown }[];
+  const three = (v: unknown): v is number[] => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
+  return Object.entries(byPlace).map(([name, row]) => {
+    const area = list.find((a) => String(a?.id) === row.area);
+    if (!area || !three(area.bounds?.min) || !three(area.bounds?.max)) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" the area "${row.area}", and world/layout.json has no area of that id with bounds.`);
+    if (typeof area.fog_end_m === 'number') throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" the area "${row.area}", and that area is of the outside in world/layout.json: no room throws daylight back there.`);
+    if (!three(row.min) || !three(row.max) || !row.min.every((n, i) => n < row.max[i])) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" a box from ${String(row.min)} to ${String(row.max)}: \`min\` and \`max\` are three numbers each, and \`min\` lies under \`max\` along each axis.`);
+    const [lo, hi] = [area.bounds.min as number[], area.bounds.max as number[]];
+    if (!row.min.every((n, i) => n >= lo[i]) || !row.max.every((n, i) => n <= hi[i])) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" a box from ${row.min.join(', ')} to ${row.max.join(', ')}, and the bounds of its area "${row.area}" run from ${lo.join(', ')} to ${hi.join(', ')}: a place lies in its room.`);
+    if (!(row.times >= 0)) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" the number ${row.times}: a place keeps 0 times its room's daylight or more.`);
+    if (!(row.easeM > 0)) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" the length ${row.easeM}: the place's own share eases back over a length above 0.`);
+    return { id: name, at: [(row.min[0] + row.max[0]) / 2, (row.min[1] + row.max[1]) / 2, (row.min[2] + row.max[2]) / 2], half: [(row.max[0] - row.min[0]) / 2, (row.max[1] - row.min[1]) / 2, (row.max[2] - row.min[2]) / 2], times: row.times, easeM: row.easeM };
+  });
+}
+
+/**
+ * The boxes of `inside.bounceTimesByPlace` (`placeSoftOf`) by the unit of the room each lies in: the world lays a
+ * place's box on the surfaces of the built models of that unit, after the rooms' own boxes, and on no other
+ * thing, so that a room without a place is drawn by the program it had. A place whose area names no unit is a
+ * loud failure.
+ */
+export function placeSoftByUnit(layout: unknown, byPlace: Readonly<Record<string, { area: string; min: Triple; max: Triple; times: number; easeM: number }>>): Record<string, RoomSoft[]> {
+  const areas = (layout as { areas?: unknown } | null)?.areas;
+  const list = (Array.isArray(areas) ? areas : []) as { id?: unknown; unit?: unknown }[];
+  const byUnit: Record<string, RoomSoft[]> = {};
+  for (const place of placeSoftOf(layout, byPlace)) {
+    const unit = list.find((a) => String(a?.id) === byPlace[place.id].area)?.unit;
+    if (typeof unit !== 'string' || unit.length === 0) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${place.id}" the area "${byPlace[place.id].area}", and that area names no unit in world/layout.json: a place's box is laid on the built models of its room's unit.`);
+    (byUnit[unit] ??= []).push(place);
+  }
+  return byUnit;
+}
+
 /** How many times the common share of a room's thrown-back daylight reaches the point `p` of the world: the shader's own lines (ROOM), for the tests and the notes. */
 export function roomSoftAt(rooms: readonly RoomSoft[], p: Triple): number {
   let times = 1;

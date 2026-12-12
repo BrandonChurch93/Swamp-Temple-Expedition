@@ -311,6 +311,7 @@ tests/world/open-sky.test.ts
 tests/world/outside.test.ts
 tests/world/over-air.test.ts
 tests/world/pits.test.ts
+tests/world/place-soft.test.ts
 tests/world/plain-water.test.ts
 tests/world/pool.test.ts
 tests/world/rim-cone.test.ts

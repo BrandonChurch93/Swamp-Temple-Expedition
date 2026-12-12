@@ -72,6 +72,13 @@ export interface LookNumbers {
      * the common share. A room with no row is lit by `bounce01` alone, as before the key stood.
      */
     bounceTimesByArea: Record<string, { times: number; easeM: number }>;
+    /**
+     * `bounceTimesByPlace`: a room's thrown-back daylight at one place in the room, by the place's name: inside the
+     * row's box (`min` to `max`, metres of the world, within the bounds of the row's `area` in world/layout.json) the
+     * room's soft light is taken times the row's number, over the room's own, and that eases back over `easeM` metres
+     * beyond the box. No row: every room is lit as its own row of `bounceTimesByArea` has it, as before the key stood.
+     */
+    bounceTimesByPlace: Record<string, { area: string; min: Triple; max: Triple; times: number; easeM: number }>;
     /** `wetFloorByArea`: how wet the floor of one room stands, 0 to 1, by its area's id in world/layout.json: every face that looks up inside the room's box (the box of its row of `bounceTimesByArea`, which it must have). A room with no row keeps its floor as dry as its shape has it. */
     wetFloorByArea: Record<string, { wet01: number }>;
     /** `bounceTintByArea`: the colour of the daylight one room throws back, by its area's id in world/layout.json: three shares the room's soft light is taken times, inside the box of its row of `bounceTimesByArea` (which it must have), eased out as that row is. A room with no row throws its daylight back in the light's own colour. */
@@ -475,6 +482,16 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!(bounceByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" a number under 0: a room throws back 0 times its daylight or more.`);
     if (!(bounceByArea.child(id).number('easeM') > 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" an \`easeM\` of 0 or less: the room's own share eases back over a length, however short.`);
   }
+  const bounceByPlace = inside.child('bounceTimesByPlace');
+  for (const name of bounceByPlace.names()) {
+    // That the box lies in its room is asked where the table meets the layout (./surfaces.ts, placeSoftOf).
+    const row = bounceByPlace.child(name);
+    if (!areaIds.includes(row.text('area'))) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" the area "${row.text('area')}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+    if (!(row.number('times') >= 0)) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" a number under 0: a place keeps 0 times its room's daylight or more.`);
+    if (!(row.number('easeM') > 0)) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" an \`easeM\` of 0 or less: the place's own share eases back over a length, however short.`);
+    const [lo, hi] = [row.triple('min'), row.triple('max')];
+    if (!lo.every((n, i) => n < hi[i])) throw new Error(`\`inside.bounceTimesByPlace\` of the look file gives the place "${name}" a box from ${lo.join(', ')} to ${hi.join(', ')}: \`min\` lies under \`max\` along each axis.`);
+  }
   const wetFloors = inside.child('wetFloorByArea');
   for (const id of wetFloors.names()) {
     // That the room has a row of `inside.bounceTimesByArea`, whose box the wet floor lies in, is asked where both tables meet the layout (./surfaces.ts, roomSoftOf).
@@ -726,6 +743,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
       lowMistTimesByArea: Object.fromEntries(lowMistByArea.names().map((id) => [id, lowMistByArea.child(id).number('times')])),
       bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
+      bounceTimesByPlace: Object.fromEntries(bounceByPlace.names().map((name) => [name, { area: bounceByPlace.child(name).text('area'), min: bounceByPlace.child(name).triple('min'), max: bounceByPlace.child(name).triple('max'), times: bounceByPlace.child(name).number('times'), easeM: bounceByPlace.child(name).number('easeM') }])),
       wetFloorByArea: Object.fromEntries(wetFloors.names().map((id) => [id, { wet01: wetFloors.child(id).number('wet01') }])),
       bounceTintByArea: Object.fromEntries(bounceTints.names().map((id) => [id, { tint: bounceTints.child(id).triple('tint') }])),
       bounceRoofByArea: Object.fromEntries(bounceRoofs.names().map((id) => [id, { roof01: bounceRoofs.child(id).number('roof01') }])),

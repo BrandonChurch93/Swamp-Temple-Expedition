@@ -23,7 +23,7 @@ import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
 import { RoomWater, coneFactsOf, feetOf, risenOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
-import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
+import { GLOW_BEAMS, THROWN_POOLS, placeSoftByUnit, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 import { surfaceOf as sheetHasSurface, waterDrawnOf, type SheetDrawn, type WaterFacts } from './water-drawn.ts';
 
 /** What the page hands the look at its start. */
@@ -330,6 +330,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   let builtDrawn: SheetDrawn[] = [];
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace), rooms: roomSoftOf(facts.layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea, look.inside.bounceRoofByArea), side: sidePlacesOf(facts.layout, look.surround.sideLightByPlace) });
   outside.shadowWithSample = true;
+  // The places where a room's soft light is taken times a number of the place's own (`inside.bounceTimesByPlace`), by the unit of the room each lies in.
+  const placesByUnit = placeSoftByUnit(facts.layout, look.inside.bounceTimesByPlace);
   // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
   // from its own floor up, with the outside's sun.
   const openSkies = openSkiesOf(look, areas, directionToSun, sun);
@@ -517,7 +519,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The unit's own row of `surfaces.wearByUnit`, where the look file has one: its names are dressed in the surfaces it gives them.
       const unit = isRecord(thing) && typeof thing.unit === 'string' ? thing.unit : null;
       const wear = unit !== null && Object.hasOwn(look.surfaces.wearByUnit, unit) ? look.surfaces.wearByUnit[unit] : null;
-      outside.dressModel(object, sheets && file !== null ? { dress: (material, named) => sheets.dress(file, material, named) } : null, wear);
+      // The places of `inside.bounceTimesByPlace` that lie in the rooms of the model's unit: their boxes are laid after the rooms' own on its surfaces, and on no other unit's.
+      const places = unit !== null && Object.hasOwn(placesByUnit, unit) ? placesByUnit[unit] : [];
+      outside.dressModel(object, sheets && file !== null ? { dress: (material, named) => sheets.dress(file, material, named) } : null, wear, places);
     },
     settled(): Promise<void> {
       return sheets ? sheets.settled() : Promise.resolve();
