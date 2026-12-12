@@ -1,0 +1,16 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 05:35:29 MST 2026
+HEAD: 66278f11bbaba793ad8546756e16e5fa74a6b3e1 (0 lines of git status)
+COMMAND: npm run still -- --scene world --view sideroom.test --tier preview --out out/work/mirror/take-66278f11b-sideroom.test.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view sideroom.test --tier preview --out out/work/mirror/take-66278f11b-sideroom.test.png
+
+still: out/work/mirror/take-66278f11b-sideroom.test.png
+  the world, the view sideroom.test in the state it names: the preset sideroom at tick 0; from the camera of S11 in area 7a; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier preview (4 samples), 233.97 s to draw, 1.51 s to load
+  of the 233.969 s to draw: 233.182 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.787 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 06a454fc7eed46689e08d58e00ba574289555caa26e5bafec904f0a076adc120
+  No stand-in piece is in the list the picture is drawn from: it names 318 built models of 314 parts and 11 built sheets of water of 11 parts.
+SECONDS: 238
+RC: 0

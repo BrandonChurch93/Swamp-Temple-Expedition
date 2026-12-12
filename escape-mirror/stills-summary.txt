@@ -1,0 +1,18 @@
+05:19:39 take-66278f11b BEFORE BUILD (counted: dips about 170 MB while it writes, net about 0) work-MB 1459 shm-MB 2965; head 66278f11b with 0 lines of git status
+05:19:46 take-66278f11b build SECONDS: 7 FREE-MB-LEAST: 1309 
+05:19:46 take-66278f11b BEFORE STILL of escape.test at preview (counted: under 10 MB) work-MB 1451 shm-MB 2965
+05:29:00 take-66278f11b still of escape.test at preview SECONDS 554 RC 0 dffdecf96217ba0cd4bd1e5d3cdcc1564960a67b7fd4a7d81da9aa587b8afe43 work-MB 1446 shm-MB 2965
+05:29:00 take-66278f11b BEFORE STILL of flooded.test at preview (counted: under 10 MB) work-MB 1446 shm-MB 2965
+05:35:29 take-66278f11b still of flooded.test at preview SECONDS 389 RC 0 5423234d8fcb8bd530231b6c93ee7625d77211f74d7f1851ca23cb3337823eb4 work-MB 1441 shm-MB 2965
+05:35:29 take-66278f11b BEFORE STILL of sideroom.test at preview (counted: under 10 MB) work-MB 1441 shm-MB 2965
+05:39:27 take-66278f11b still of sideroom.test at preview SECONDS 238 RC 0 06a454fc7eed46689e08d58e00ba574289555caa26e5bafec904f0a076adc120 work-MB 1437 shm-MB 2965
+05:39:27 take-66278f11b END work-MB 1437 shm-MB 2965
+05:39:37 main-71d40e9cc BEFORE BUILD (counted: dips about 170 MB while it writes, net about 0) work-MB 1437 shm-MB 2965; head 71d40e9cc with 0 lines of git status
+05:39:43 main-71d40e9cc build SECONDS: 6 FREE-MB-LEAST: 1286 
+05:39:43 main-71d40e9cc BEFORE STILL of escape.test at preview (counted: under 10 MB) work-MB 1437 shm-MB 2965
+05:48:40 main-71d40e9cc still of escape.test at preview SECONDS 537 RC 0 088c67a05f5b42ef81ee83ea3882257ddd291aede7deddb20d2755b8dd6c0e16 work-MB 1432 shm-MB 2965
+05:48:40 main-71d40e9cc BEFORE STILL of flooded.test at preview (counted: under 10 MB) work-MB 1432 shm-MB 2965
+05:55:13 main-71d40e9cc still of flooded.test at preview SECONDS 393 RC 0 5423234d8fcb8bd530231b6c93ee7625d77211f74d7f1851ca23cb3337823eb4 work-MB 1425 shm-MB 2965
+05:55:13 main-71d40e9cc BEFORE STILL of sideroom.test at preview (counted: under 10 MB) work-MB 1425 shm-MB 2965
+05:59:11 main-71d40e9cc still of sideroom.test at preview SECONDS 238 RC 0 06a454fc7eed46689e08d58e00ba574289555caa26e5bafec904f0a076adc120 work-MB 1421 shm-MB 2965
+05:59:11 main-71d40e9cc END work-MB 1421 shm-MB 2965

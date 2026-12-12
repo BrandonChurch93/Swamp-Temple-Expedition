@@ -1,0 +1,8 @@
+out/work/mirror/main-71d40e9cc-flooded.test.png: 2720 by 1530, sha256 5423234d8fcb8bd530231b6c93ee7625d77211f74d7f1851ca23cb3337823eb4
+out/work/mirror/take-66278f11b-flooded.test.png: 2720 by 1530, sha256 5423234d8fcb8bd530231b6c93ee7625d77211f74d7f1851ca23cb3337823eb4
+files byte for byte the same: True; pixels that differ: 0 of 4161600; greatest difference: 0
+rc 0
+out/work/mirror/main-71d40e9cc-sideroom.test.png: 2720 by 1530, sha256 06a454fc7eed46689e08d58e00ba574289555caa26e5bafec904f0a076adc120
+out/work/mirror/take-66278f11b-sideroom.test.png: 2720 by 1530, sha256 06a454fc7eed46689e08d58e00ba574289555caa26e5bafec904f0a076adc120
+files byte for byte the same: True; pixels that differ: 0 of 4161600; greatest difference: 0
+rc 0

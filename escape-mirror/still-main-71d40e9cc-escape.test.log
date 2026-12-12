@@ -1,0 +1,16 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 05:39:43 MST 2026
+HEAD: 71d40e9ccf1daebe74eea698f433e5c6baa55e41 (0 lines of git status)
+COMMAND: npm run still -- --scene world --view escape.test --tier preview --out out/work/mirror/main-71d40e9cc-escape.test.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.test --tier preview --out out/work/mirror/main-71d40e9cc-escape.test.png
+
+still: out/work/mirror/main-71d40e9cc-escape.test.png
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier preview (4 samples), 533.48 s to draw, 1.50 s to load
+  of the 533.479 s to draw: 532.691 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.788 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 088c67a05f5b42ef81ee83ea3882257ddd291aede7deddb20d2755b8dd6c0e16
+  STAND-IN in part: the list the picture is drawn from names 316 built models of 313 parts and 12 built sheets of water of 12 parts, and 1 stand-in piece of 1 part beside them (0 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.
+SECONDS: 537
+RC: 0

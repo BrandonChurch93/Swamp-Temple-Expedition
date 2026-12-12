@@ -1,0 +1,16 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 05:29:00 MST 2026
+HEAD: 66278f11bbaba793ad8546756e16e5fa74a6b3e1 (0 lines of git status)
+COMMAND: npm run still -- --scene world --view flooded.test --tier preview --out out/work/mirror/take-66278f11b-flooded.test.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view flooded.test --tier preview --out out/work/mirror/take-66278f11b-flooded.test.png
+
+still: out/work/mirror/take-66278f11b-flooded.test.png
+  the world, the view flooded.test in the state it names: the preset flooded at tick 0; from the camera of S09 in area 7; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier preview (4 samples), 383.66 s to draw, 1.77 s to load
+  of the 383.664 s to draw: 382.973 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.690 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 5423234d8fcb8bd530231b6c93ee7625d77211f74d7f1851ca23cb3337823eb4
+  No stand-in piece is in the list the picture is drawn from: it names 318 built models of 314 parts and 11 built sheets of water of 11 parts.
+SECONDS: 389
+RC: 0
