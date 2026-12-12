@@ -99,7 +99,7 @@
    0.02,
    0.05
   ],
-  "jointNote": "The open joint between two blocks.",
+  "facesNote": "The hall's take 62 (the deputy's note n4407, point 2, a fault of the murals: 'the wall blocks at the right plain pale boxes'; they are the pier that stands at the right of the stone of the order). What the shapes say of one solid by its name; the first row whose match finds the name holds. The pier named here is laid in lower courses (courseM; its kind has 0.7 to 1.0, which gave five stones as tall as a door is wide), its stones are more often chipped and broken, more worn, and carry the maker's tone: each stone a number of its own (stone01), darker in broad patches (patch01 over patchM) and low on the pier (low01, gone at lowOverM over the floor); deep in the joints behind01. seedStones: the pier counts as the five stones it had, so that what grows in the joints of the solids laid after it stays the same bytes. No other pier is touched: this one alone stands in the view of the murals. The build's own starting numbers.", "faces": [{"match": "^Square pier, right 1$", "courseM": [0.36, 0.56], "seedStones": {"Square pier, right 1": 5}, "of": {"chipShare01": 0.55, "brokenShare01": 0.3, "wearM": 0.03, "tone": {"stone01": [0.5, 0.82], "patchM": 0.9, "patch01": 0.35, "low01": 0.25, "lowOverM": 2.5, "behind01": 0.15}}}], "jointNote": "The open joint between two blocks.",
   "proudM": [
    -0.04,
    0.02
@@ -912,6 +912,7 @@
     1.0
    ]
   },
+  "band": {"note": "The hall's take 62 (the deputy's note n4407, point 2, a fault of the murals: 'the carved stones as plates laid before the wall, not cut into its blocks'). The carved stones stand in a band of plain blocks of their own stone, as far before the wall as they: one course under them from the foot of the layout's solid and one over them to its top, of courses courseM high and blocks blockM long with jointM between, from a seed of the band's own. Stones side by side (no more than gapM apart) with one foot or one top share a course; a strip lower than leastM is left out. The layout's solid is filled where the stones stand, and no further: nothing is laid before the pier. No carved stone moves. Metres; the build's own starting numbers.", "courseM": [0.4, 0.62], "blockM": [0.42, 0.78], "jointM": 0.012, "gapM": 0.02, "leastM": 0.15},
   "proudM": 0.045,
   "chipM": 0.02,
   "chipShare01": 0.6,
@@ -938,7 +939,8 @@
     "deepM": 0.006,
     "scaleM": 0.045,
     "from01": 0.5
-   }
+   },
+   "mossPatch": {"scaleM": 0.12, "from01": 0.45, "to01": 0.6}
   },
   "rings": {
    "rings": 4,
@@ -1011,17 +1013,26 @@
    },
    "film": {
     "liftM": 0.003,
-    "worn01": 0.1,
+    "worn01": 0.3,
     "grooves": {
      "liftM": 0.003,
-     "halfWidthOfPitch": 0.2, "segments": 160, "lanes": 3, "dull": 0.8
+     "halfWidthOfPitch": 0.2, "segments": 320, "lanes": 6, "dull": 0.8
     },
-    "orderSegments": 144, "orderFlake01": 1.0, "orderLanes": 3, "flake": {"patchM": 0.06, "fine01": 0.25},
+    "orderSegments": 288, "orderFlake01": 1.0, "orderLanes": 6, "flake": {"patchM": 0.035, "fine01": 0.5}, "moonFlake01": 0.35,
     "sunk": {
      "deepM": 0.028,
      "edgeM": 0.006,
      "moss01": 0.9,
-     "cellM": 0.008, "marginM": 0.02, "paintDepth01": 0.75, "dull": 0.65, "dots": {"roundM": 0.036, "edgeM": 0.005, "flake01": 0.0}, "water": {"halfM": 0.02, "edgeM": 0.006, "flake01": 1.0, "pieces": 4}
+     "cellM": 0.008, "marginM": 0.02, "paintDepth01": 0.75, "dull": 0.65, "dots": {"roundM": 0.036, "edgeM": 0.005, "flake01": 0.75, "dull": 0.6}, "water": {"halfM": 0.013, "edgeM": 0.005, "flake01": 1.0, "pieces": 1, "widthM": 0.014, "dull": 0.6},
+     "mossPatch": {"scaleM": 0.12, "from01": 0.45, "to01": 0.6},
+     "way": {
+      "note": "The hall's take 62, the murals (written Dec 12, 2026, 6:07 AM MT; the deputy's note n4473, saved 5:12 AM MT, point 1: 'yes, the three new shapes: the hand with its forearm closed on one ring; the groove from sign to sign; the open doorway with its head. No word, no arrow, no numeral, no new reference picture'). Three shapes cut into the stone of the order, as deep as its signs and by the same cutter, so that a reader alone may be sure of the starting end and of the act: `hand`: a forearm (armM long, armHalfM wide at the elbow and at the wrist) and a palm of palmM with `fingers` fingers of fingerM, each spreadM beside the last, and a thumb apart, laid on the rim of the sign of the first turn; it comes to that sign from atDeg about the sign's middle (degrees from the stone's across-way toward up) and its fingers lie over the rim onto the sign's field: a hand closed on a ring. Which sign is the first is read from the walk's order (the file given by --order), never written here. `groove`: one cut of halfM from each sign to the next of the order, rim to rim, intoM into each rim: a path to be followed from the hand onward. `door`: an open doorway (wideM by highM, its opening cut away whole, a frame of two posts and a lintel offM about it) under a head (roundM, two eyes and a mouth) at `at` on the stone, and one groove from the sign of the last turn up to the head: the path ends where one walks out. The water's line of the order runs through the open doorway. edgeM is the cut's worn edge; marginM is how near a shape may come to the stone's edge: the bake stops if a shape leaves the stone or lies in a sign. Only the full set cuts them: the rough set paints its signs proud of an uncut stone and has no cut to carry them.",
+      "edgeM": 0.005, "marginM": 0.012,
+      "groove": {"halfM": 0.011, "intoM": 0.004},
+      "door": {"at": [-0.2, -0.21], "wideM": 0.15, "highM": 0.2, "strokeHalfM": 0.02, "clearM": 0.01, "frame": {"offM": 0.02, "halfM": 0.007, "overM": 0.0},
+       "head": {"upM": 0.084, "roundM": 0.055, "halfM": 0.011, "eyeOffM": 0.022, "eyeUpM": 0.012, "eyeM": 0.011, "mouthDownM": 0.024, "mouthM": 0.014}},
+      "hand": {"atDeg": 200, "palmOffM": 0.036, "palmM": 0.042, "armDeg": 197, "armM": 0.165, "armHalfM": [0.03, 0.021], "fingers": 4, "fanDeg": 5, "spreadM": 0.021, "fingerM": 0.085, "fingerHalfM": 0.0085, "thumb": {"deg": 62, "lengthM": 0.062, "halfM": 0.011}}
+     }
     }
    },
    "grooves": {
@@ -1031,14 +1042,14 @@
    },
    "order": {
     "fieldHalfM": [
-     0.18,
-     0.36
+     0.2,
+     0.39
     ],
-    "waterAt01": 0.5,
+    "waterAt01": 0.36,
     "rowEnds": true,
     "markM": [
-     0.175,
-     0.13
+     0.15,
+     0.11
     ],
     "segments": 28,
     "wornShare01": 0.5,
@@ -1048,8 +1059,9 @@
     "clearM": 0.006,
     "water": {
      "widthM": 0.03,
-     "waveM": 0.035,
-     "lengthM": 0.2
+     "waveM": 0.04,
+     "lengthM": 0.16,
+     "strokeM": 0.012
     }
    }
   }
