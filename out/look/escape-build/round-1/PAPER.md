@@ -1,6 +1,6 @@
 # The Escape, round 1: darkness, and the roof daylight weaker than on the way in
 
-Builder: escape_light_builder. Round: 1:27 PM to 2:10 PM MT, Dec 12, 2026. Code: branch `agent/escape-build`, head `5d9895b68`, cut from main `8f77a8ff6`. Nothing here is a score: a reader scores.
+Builder: escape_light_builder. Round: 1:27 PM to 1:59 PM MT, Dec 12, 2026. Code: branch `agent/escape-build`, head `5d9895b68`, cut from main `8f77a8ff6`. Nothing here is a score: a reader scores.
 
 ## What was done
 
