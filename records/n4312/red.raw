@@ -1,0 +1,41 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/hands/rig.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/hands/rig.test.ts [2m([22m[2m12 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 9906[2mms[22m[39m
+     [32m✓[39m are the files their record names, byte for byte, one for each side, and the rig sets every bone of each file's skin and no other[32m 45[2mms[22m[39m
+[31m     [31m×[31m turn every bone from its open turn to its shut one by the share a hand is shut, by the shortest way, each a whole turn, the first bones of the fore, ring and little fingers parted sideways from the middle one by hands.build.fingerPartDeg at the shut end[39m[32m 18[2mms[22m[39m
+     [32m✓[39m are shut as far as the grip of the held thing asks, from the config: open while free, shut whole on nothing, and by the share of its kind on a thing[32m 31[2mms[22m[39m
+     [32m✓[39m lie on the hold: the grip of the file on the point a hand closes on, the blade leaving the fist on the thumb's side with the forearm above it, and a free hand along its hold with its middle there[32m 9[2mms[22m[39m
+     [32m✓[39m carry a plain thing of one hand on the palm: the thing stays at the hand's own place as the state has it, and the drawn hand lies under it, its palm up against the underside, its fingers along the thing's forward[32m 7[2mms[22m[39m
+     [32m✓[39m are handed in as built files that the drawing contract takes, the same at the same tick[32m 9[2mms[22m[39m
+     [33m[2m✓[22m[39m are, for each tier the config names, the files their record names, byte for byte, and the same hand as the full file: the same bones at the same rest, bound the same way, one skin of the same material that lies on the full skin and hangs from the same bones, with fewer triangles [33m 4223[2mms[22m[39m
+     [33m[2m✓[22m[39m is in every file, the full and the lighter alike, as one float a point under the name the look reads, as its record has it: darker than the surface in some places and paler in others, the same on both hands, and a lighter file holds no tone its full file does not [33m 1064[2mms[22m[39m
+     [32m✓[39m is an arm and no tube, in every file, the full and the lighter alike: behind the hand the skin is narrowest at the wrist, fills to the forearm's muscles, is narrower again at the elbow and fuller again on the upper arm[32m 93[2mms[22m[39m
+     [33m[2m✓[22m[39m is one sheet, its colour and its height, found by the skin's name in the table of the hands' folder as the look reads sheets; each picture is the file its record names, byte for byte, and a square; every file of the two hands, the full and the lighter, wears that one name, lies inside the square, fills it well and lies on the same places of it [33m 3380[2mms[22m[39m
+     [33m[2m✓[22m[39m is in every file, the full and the lighter alike, as one float a point under the one name its record has, from 0 (thick) to 1 (thin), as the record has it: the fingers' ends are thin and the hand as a whole is not, and both hands hold the same [33m 1012[2mms[22m[39m
+     [32m✓[39m are named in the table of the hands' folder for the files of the tier that reads them, as the look finds the sheets of a drawn file; each is the picture its record names, byte for byte, a square smaller than the sheet; and a full file reads the sheet itself[32m 11[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/hands/rig.test.ts[2m > [22mthe built hands[2m > [22mturn every bone from its open turn to its shut one by the share a hand is shut, by the shortest way, each a whole turn, the first bones of the fore, ring and little fingers parted sideways from the middle one by hands.build.fingerPartDeg at the shut end
+[31m[1mAssertionError[22m: right index_1 at 0.5: parted by the config's degrees: expected 0.0000017075472925031877 to be close to 2.5, received difference is 2.4999982924527075, but expected 5e-7[39m
+[36m [2m❯[22m src/hands/rig.test.ts:[2m120:90[22m[39m
+    [90m118|[39m           // Turned from the bone of the file by the config's degrees,…
+    [90m119|[39m           const degrees = (2 * Math.acos(Math.min(1, Math.abs(dot(set[…
+    [90m120|[39m           expect(degrees, `${side} ${name} at ${share}: parted by the …
+    [90m   |[39m                                                                                          [31m^[39m
+    [90m121|[39m           // Sideways: the bone's length leans across the hand by near…
+    [90m122|[39m           [35mconst[39m lean [33m=[39m [34macross[39m([35mset[39m[name][33m.[39mq) [33m-[39m [34macross[39m(plain[name][33m.[39mq)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 05:27:08
+[2m   Duration [22m 11.46s[2m (transform 528ms, setup 0ms, import 1.34s, tests 9.91s, environment 0ms)[22m
+

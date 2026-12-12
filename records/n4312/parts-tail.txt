@@ -1,0 +1,2 @@
+hash  of 344 part(s) that read built, by the sums the register keeps: 243 passes; 59 relabel (0 with every file at its kept sum, 59 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 2 stand-in, 344 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. Written: parts/PARTS.json
