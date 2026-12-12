@@ -8,8 +8,8 @@
     "alligator-teeth",
     "alligator-eye"
   ],
-  "bytes": 1432368,
-  "sha256": "58ea0bb6431c1a469e2b6b0f2ccf6857e182c5d34596ed46b9362037fa5fa559",
+  "bytes": 1510828,
+  "sha256": "e54c72fbaffa68d21ba3e2f6d36841573ee9afe1e14fbd616a6f70243446cc0e",
   "bones": [
     "head",
     "trunk-1",
@@ -283,7 +283,7 @@
         "toneFrom": 0.0563,
         "toneTo": 3.2975,
         "wetMost": 0.8,
-        "mossShare": 0.0047
+        "mossShare": 0.0052
       },
       {
         "material": "alligator-teeth",
@@ -296,7 +296,7 @@
         "material": "alligator-eye",
         "toneFrom": 0.2,
         "toneTo": 1.0,
-        "wetMost": 0.8,
+        "wetMost": 0.3,
         "mossShare": 0.0
       }
     ]

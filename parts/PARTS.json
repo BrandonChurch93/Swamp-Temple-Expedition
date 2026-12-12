@@ -14033,8 +14033,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/creatures-bake",
-              "commit": "ac7c31de3cf495311ccdbc5bd5f41a10d17cc79e",
+              "branch": "agent/creatures-bake-r1",
+              "commit": "9f87c0a4889c56c446aa5d97448eca59601002d0",
               "path": "pipeline/blender/alligator/build.py"
             },
             "planned": null,
@@ -14055,15 +14055,15 @@
             },
             {
               "path": "src/creatures/alligator/body.json",
-              "sha256": "e756fde198ea7c2219d7350d7ac39f24733e6360b45692b5ca7114efd2c6cf7a"
+              "sha256": "90c1f561bcd0391d51f55bf1b32cf4e02809104d657a4c3e34bf7769ab1a9f0e"
             },
             {
               "path": "src/creatures/alligator/model.json",
-              "sha256": "5e081bf880f79b333176139aceab5ad72802caebfee050dfe7692efa52ecfe7b"
+              "sha256": "ccf428352c5fe2c79d7d8d9add0572548036375110259aa3093a4215714c8f81"
             },
             {
               "path": "public/models/alligator/alligator.glb",
-              "sha256": "58ea0bb6431c1a469e2b6b0f2ccf6857e182c5d34596ed46b9362037fa5fa559"
+              "sha256": "e54c72fbaffa68d21ba3e2f6d36841573ee9afe1e14fbd616a6f70243446cc0e"
             }
           ],
           "standInSha256": {
@@ -14087,8 +14087,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/creatures-bake",
-              "commit": "ac7c31de3cf495311ccdbc5bd5f41a10d17cc79e",
+              "branch": "agent/creatures-bake-r1",
+              "commit": "9f87c0a4889c56c446aa5d97448eca59601002d0",
               "path": "pipeline/blender/alligator/build.py"
             },
             "planned": null,
@@ -14109,15 +14109,15 @@
             },
             {
               "path": "src/creatures/alligator/body.json",
-              "sha256": "e756fde198ea7c2219d7350d7ac39f24733e6360b45692b5ca7114efd2c6cf7a"
+              "sha256": "90c1f561bcd0391d51f55bf1b32cf4e02809104d657a4c3e34bf7769ab1a9f0e"
             },
             {
               "path": "src/creatures/alligator/model.json",
-              "sha256": "5e081bf880f79b333176139aceab5ad72802caebfee050dfe7692efa52ecfe7b"
+              "sha256": "ccf428352c5fe2c79d7d8d9add0572548036375110259aa3093a4215714c8f81"
             },
             {
               "path": "public/models/alligator/alligator.glb",
-              "sha256": "58ea0bb6431c1a469e2b6b0f2ccf6857e182c5d34596ed46b9362037fa5fa559"
+              "sha256": "e54c72fbaffa68d21ba3e2f6d36841573ee9afe1e14fbd616a6f70243446cc0e"
             }
           ],
           "standInSha256": {
