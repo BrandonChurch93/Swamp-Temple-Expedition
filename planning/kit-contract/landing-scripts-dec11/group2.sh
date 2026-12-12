@@ -8,7 +8,7 @@ G="$1"; OWN="$2"; shift 2
 O=out/work/in/root/group-$G; mkdir -p $O; L=$O/group.txt
 now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
 free() { df -m /tmp | tail -1 | awk '{print $4}'; }
-stop() { echo "STOP: $1" | tee -a $L; [ -f .git/MERGE_HEAD ] && { GIT_NO_LAZY_FETCH=1 git merge --abort; for f in tests/QUICK-SET.txt tests/SLOW-SET.txt; do git ls-files --error-unmatch $f > /dev/null 2>&1 || { [ -f $f ] && mv $f /tmp/stop-$(basename $f); }; done; echo "merge aborted; clone status lines: $(git status --short | grep -vc '^??')" | tee -a $L; }; exit 1; }
+stop() { echo "STOP: $1" | tee -a $L; [ -f .git/MERGE_HEAD ] && { git update-index -q --refresh; GIT_NO_LAZY_FETCH=1 git merge --abort; for f in tests/QUICK-SET.txt tests/SLOW-SET.txt; do git ls-files --error-unmatch $f > /dev/null 2>&1 || { [ -f $f ] && mv $f /tmp/stop-$(basename $f); }; done; echo "merge aborted; clone status lines: $(git status --short | grep -vc '^??')" | tee -a $L; }; exit 1; }
 echo "GROUP $G: $*, $(now) MT $(TZ=America/Boise date '+%b %-d') (WHO: the deputy, in the lead's clone)" > $L
 [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || stop "not on main"
 [ -z "$(git status --short)" ] || stop "the clone is not clean"
@@ -78,5 +78,5 @@ grep -a "^ *× " $O/raw-person.txt | sed -E 's/^ *× //; s/ +[0-9]+ms$//' | sort
 echo "src/walk/person.test.ts rc $prc | $(grep -aE '^ +Tests ' $O/raw-person.txt | head -1) | failing cases $(wc -l < $O/person-failing.txt) | $(now)" >> $L
 [ $prc = 0 ] || stop "person.test.ts is red: $(tr '\n' ';' < $O/person-failing.txt | cut -c1-400)"; echo "person.test.ts is green" >> $L
 [ $red = 0 ] || stop "red files:$REDS: split"
-GIT_NO_LAZY_FETCH=1 git merge --abort; for f in tests/QUICK-SET.txt tests/SLOW-SET.txt; do git ls-files --error-unmatch $f > /dev/null 2>&1 || { [ -f $f ] && mv $f $O/trial-$(basename $f); }; done; echo "trial merge aborted; clone status lines: $(git status --short | grep -vc '^??'); head $(git rev-parse --short=9 HEAD)" >> $L
+git update-index -q --refresh; GIT_NO_LAZY_FETCH=1 git merge --abort; for f in tests/QUICK-SET.txt tests/SLOW-SET.txt; do git ls-files --error-unmatch $f > /dev/null 2>&1 || { [ -f $f ] && mv $f $O/trial-$(basename $f); }; done; echo "trial merge aborted; clone status lines: $(git status --short | grep -vc '^??'); head $(git rev-parse --short=9 HEAD)" >> $L
 echo "GROUP GREEN $(now)" >> $L
