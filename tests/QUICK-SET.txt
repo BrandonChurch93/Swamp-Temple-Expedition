@@ -225,10 +225,12 @@ tests/sound/no-network.test.mjs
 tests/sound/onmain.test.mjs
 tests/sound/pack.test.mjs
 tests/sound/place.test.mjs
+tests/sound/promises.test.mjs
 tests/sound/ruled.test.mjs
 tests/sound/texts.test.mjs
 tests/sound/tracked.test.mjs
 tests/sound/weigh.test.mjs
+tests/sound/words.test.mjs
 tests/tools/animatic-label.test.mjs
 tests/tools/animatic-page.test.mjs
 tests/tools/animatic.test.mjs

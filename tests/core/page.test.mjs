@@ -24,6 +24,7 @@
 // (`builtOf` below says what that is); the whole file builds both anew, always.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { gzipSync } from 'node:zlib';
@@ -4819,12 +4820,104 @@ part('world.particles', 'the world on the page', () => {
 });
 
 part('world.sound', 'the world on the page', () => {
-  test('a walk page of a repo that holds no pack index is silent: it asks for no address under audio/ and warns of nothing but the config\'s own line that the world is silent', async () => {
-    // The deputy's note n4122 of Dec 11, 2026, point 3. A sound at a cue is a slice of a pack that the index names
-    // (src/capture/cue-sound.ts); the index is audio/packs.json, taken into the code at build time (src/main.ts).
-    // The repo holds none today, and the case stands on that: it never ends green without asking. Once an index is
-    // placed this line fails, and the case is then to be turned, on the lead's word, to ask the page that has one.
-    expect(existsSync(rootPath('audio', 'packs.json')), 'the repo holds a pack index (audio/packs.json): this case asks a page that has none, and is to be turned on the lead\'s word, never left to fail or taken out without it').toBe(false);
+  test('a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config\'s own line that the world is silent', async () => {
+    // The deputy's notes n4122, point 3, and n4180 of Dec 11, 2026, with the lead's term of 11:52 AM MT: "It turns to
+    // the page that has an index: placed cues traced to row and hash, silent cues still silent, no audio piece in the
+    // tree; it asserts no less than before." A sound at a cue is a slice of a pack that the index names
+    // (src/capture/cue-sound.ts); the index is audio/packs.json, text, taken into the code at build time (src/main.ts).
+    // The repo holds one now, and the case stands on that: it never ends green without asking.
+    expect(existsSync(rootPath('audio', 'packs.json')), 'the repo holds no pack index (audio/packs.json): this case asks the page that has one, and is never left to fail or taken out without the lead\'s word').toBe(true);
+    const indexText = readFileSync(rootPath('audio', 'packs.json'), 'utf8');
+    const index = JSON.parse(indexText);
+    // The engine's own reader takes the index whole, and it names a slice: the world it tells of is not silent.
+    const { CueSounds, readPackIndex } = await import('../../src/capture/cue-sound.ts');
+    const slices = readPackIndex(index);
+    expect(slices.size).toBeGreaterThan(0);
+    // Placed sounds, traced to row and hash. A sound of the index is a take (`id`, as the packer writes it: the cue,
+    // a point, the take's number) of the cue it sounds at, and that is a cue of the sound list (sound/cues.json). Its
+    // row of the ledger (audio/LEDGER.csv, text) is there once and is kept. The allow list (ALLOWED, text, landed
+    // before any piece was placed; its form is the one of batch S1, the deputy's note n4196: head lines begin with #,
+    // two of them name the private repo and its head; then the columns, then one line a take) names it on one line,
+    // with the same row and cue and with its hash: the sum of the take as it was bought, the first of the line's sums.
+    // The index says the same row and the same hash of the sound, and names it a placeholder, mended or not: nothing
+    // else is said of a sound. A take that is not on the list is in no pack.
+    const ALLOWED = ['audio', 'ALLOW-LIST.csv'];
+    const { parseLedger, OUTCOME } = await import('../../pipeline/sound/lib/ledger.mjs');
+    const rows = parseLedger(readFileSync(rootPath('audio', 'LEDGER.csv'), 'utf8'));
+    const cueIds = JSON.parse(readFileSync(rootPath('sound', 'cues.json'), 'utf8')).cues.map((cue) => cue.id);
+    expect(existsSync(rootPath(...ALLOWED)), `the allow list (${ALLOWED.join('/')}) is not there: no piece is placed without it`).toBe(true);
+    const allowLines = readFileSync(rootPath(...ALLOWED), 'utf8').split('\n').filter((line) => line.trim() !== '');
+    const headLine = (word) => allowLines.filter((line) => line.startsWith(`# ${word}: `)).map((line) => line.slice(`# ${word}: `.length).trim());
+    const [columns, ...lines] = allowLines.filter((line) => !line.startsWith('#')).map((line) => line.split(','));
+    expect(columns).toEqual(['ledger_row', 'cue', 'take', 'sha256', 'ship_sha256']);
+    const allowed = lines.map(([row, cue, take, sha256, shipSha256]) => ({ row: Number(row), cue, take, sha256, shipSha256 }));
+    expect(allowed.length).toBeGreaterThan(0);
+    expect(new Set(allowed.map((line) => line.take)).size, 'a take stands on the allow list twice').toBe(allowed.length);
+    for (const line of allowed) expect(line.sha256, `${line.take}: its sum on the allow list`).toMatch(/^[0-9a-f]{64}$/);
+    // The index names the list it was placed by: this file, by its own sum, and the private repo and head the list names.
+    expect(headLine('repo').length).toBe(1);
+    expect(headLine('head').map((head) => /^[0-9a-f]{40}$/.test(head))).toEqual([true]);
+    expect(index.placing).toEqual({ status: 'placeholder', repo: headLine('repo')[0], head: headLine('head')[0], allowList: ALLOWED.join('/'), allowListSha256: createHash('sha256').update(readFileSync(rootPath(...ALLOWED))).digest('hex') });
+    const placed = index.packs.flatMap((pack) => pack.sounds.map((sound) => ({ ...sound, file: pack.file })));
+    expect(placed.length).toBeGreaterThan(0);
+    expect(new Set(placed.map((sound) => sound.id)).size, 'a take lies in the packs twice').toBe(placed.length);
+    for (const sound of placed) {
+      expect(sound.id, `a sound of ${sound.file}`).toMatch(/^[^./]+\.[1-9][0-9]*$/);
+      expect(sound.id.slice(0, sound.id.lastIndexOf('.')), sound.id).toBe(sound.cue);
+      expect(cueIds, sound.id).toContain(sound.cue);
+      expect(rows.filter((row) => row.cue_file === sound.id).map((row) => row.outcome), `${sound.id}: its row of the ledger`).toEqual([OUTCOME.kept]);
+      const row = rows.findIndex((line) => line.cue_file === sound.id) + 1;
+      const onList = allowed.filter((line) => line.take === sound.id);
+      expect(onList.map((line) => [line.row, line.cue]), `${sound.id}: its one line of the allow list, with its row and its cue`).toEqual([[row, sound.cue]]);
+      expect([sound.row, sound.takeSha256], `${sound.id}: its row and its hash, as the index says them`).toEqual([row, onList[0].sha256]);
+      expect(sound.status, `${sound.id}: what the index names it`).toBe('placeholder');
+      expect(['unfixed', 'mended before the placing'], `${sound.id}: its fix`).toContain(sound.fix);
+      expect(slices.get(sound.cue).some((slice) => slice.file === sound.file), sound.id).toBe(true);
+    }
+    // The page has this index: the script of the built site holds every pack's name, and none of a pack the index does not name.
+    const scripts = readdirSync(join(dirs.light, 'assets')).filter((name) => name.endsWith('.js')).map((name) => readFileSync(join(dirs.light, 'assets', name), 'utf8')).join('\n');
+    for (const pack of index.packs) expect(scripts.includes(pack.file), `${pack.file} in the page's scripts`).toBe(true);
+    expect([...new Set(scripts.match(/\bpack-[0-9]+\.[a-z0-9]+\b/g) ?? [])].sort()).toEqual(index.packs.map((pack) => pack.file).sort());
+    // Silent cues stay silent, by the engine's own rule: a cue of the sound list that has no piece in a pack plays
+    // nothing when it happens, a cue with one plays one slice of a pack the index names, and nothing but a cue plays.
+    const silentCues = cueIds.filter((id) => !slices.has(id));
+    expect(silentCues.length).toBe(cueIds.length - slices.size);
+    expect(silentCues.length).toBeGreaterThan(0);
+    // Silent, listed: the index's own list of the silent cues is this one, and every take of the allow list is placed
+    // or stands in the index's list of the silent takes with its reason, its row and its cue, and no take stands in
+    // both or twice. (The placing may name there a kept take that the list lacks: it is in no pack, as asked above.)
+    expect([...index.silentCues].sort()).toEqual([...silentCues].sort());
+    for (const entry of index.silent) expect(typeof entry.why === 'string' && entry.why !== '', `${entry.take}: why it stays silent`).toBe(true);
+    const told = [...placed.map((sound) => sound.id), ...index.silent.map((entry) => entry.take)];
+    expect(new Set(told).size, 'a take is placed and silent, or named twice').toBe(told.length);
+    expect(allowed.filter((line) => !told.includes(line.take)).map((line) => line.take), 'takes of the allow list that the index does not tell of').toEqual([]);
+    for (const entry of index.silent) for (const line of allowed.filter((one) => one.take === entry.take)) expect([entry.row, entry.cue], `${entry.take}: silent, with its row and its cue`).toEqual([line.row, line.cue]);
+    const sounds = new CueSounds(slices);
+    for (const id of silentCues) expect(sounds.after([{ kind: 'cue', cue: id }]), id).toEqual([]);
+    for (const id of slices.keys()) expect(sounds.after([{ kind: 'cue', cue: id }]).map((slice) => [slice.cue, index.packs.some((pack) => pack.file === slice.file)]), id).toEqual([[id, true]]);
+    expect(sounds.after([{ kind: 'step', cue: [...slices.keys()][0] }, { cue: [...slices.keys()][0] }])).toEqual([]);
+    // No audio piece in the tree: of every file git knows here or would take up, none is named as a sound is, and
+    // none that lies here begins as a sound file does (WAVE, Ogg, FLAC, an MP3 with its tag or bare, AIFF, an M4A).
+    // The index tells of packs and holds none: it is text, and no line of it is long enough to hold a piece.
+    const { closeSync, openSync, readSync } = await import('node:fs');
+    const tree = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString('utf8').split('\0').filter(Boolean);
+    expect(tree).toContain('audio/packs.json');
+    expect(tree.filter((file) => /\.(wav|wave|mp3|ogg|oga|opus|flac|m4a|aac|aif|aiff|aifc|wma|weba|caf|ac3|amr|mka)$/i.test(file))).toEqual([]);
+    const begins = (file) => {
+      const first = Buffer.alloc(12);
+      const from = openSync(join(ROOT, file), 'r');
+      try {
+        readSync(from, first, 0, 12, 0);
+      } finally {
+        closeSync(from);
+      }
+      const at = (start, word) => first.toString('latin1', start, start + word.length) === word;
+      return (at(0, 'RIFF') && at(8, 'WAVE')) || at(0, 'OggS') || at(0, 'fLaC') || at(0, 'ID3') || (at(0, 'FORM') && (at(8, 'AIFF') || at(8, 'AIFC'))) || (at(4, 'ftyp') && at(8, 'M4A')) || (first[0] === 0xff && (first[1] & 0xe6) === 0xe2);
+    };
+    const lying = tree.filter((file) => statSync(join(ROOT, file), { throwIfNoEntry: false })?.isFile());
+    expect(lying.length).toBeGreaterThan(0);
+    expect(lying.filter(begins)).toEqual([]);
+    expect(Math.max(...indexText.split('\n').map((line) => line.length))).toBeLessThan(400);
     // The page keeps the address of every file it asks for from its first script on (the browser's own list of them),
     // and every address handed to fetch, which is how a pack would be asked for (src/capture/cue-voice.ts).
     // How many addresses the page keeps is said in the page's first script itself (a first script is handed no word of
@@ -5018,6 +5111,219 @@ part('window', 'the page in a window', () => {
     }
     await page.context().close();
   });
+
+  // The phone and the wide window, and the states of the headset question that no case held (the deputy's note n4207
+  // of Dec 11, 2026; the lead: "CASES, phone, wide and any state found missing: additions only, none red as the page
+  // stands"). At the phone's width the start panel lies over the foot of the list of the keys (MEASURED Dec 11, 2026
+  // at 390 by 844: the panel x 76.67 to 390, y 764 to 820, the list x 0 to 390, y 80 to 820). That stands on the end
+  // list and is not mended here: the phone's panel case holds only that the panel lies inside the window.
+  const MORE = [{ name: 'a phone', width: 390, height: 844, clearOfTheList: false }, { name: 'a wide window', width: 1920, height: 1080, clearOfTheList: true }];
+  for (const state of STATES) {
+    MORE.forEach((more, i) => {
+      const size = { width: more.width, height: more.height };
+      const other = MORE[(i + 1) % MORE.length];
+      const next = { width: other.width, height: other.height };
+      test(`${state.name}: in ${more.name}, a window of ${size.width} by ${size.height}, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to ${next.width} by ${next.height}, and when a frame stands in the new buffers`, async () => {
+        const { page } = await openAt(WORLD, state.init, size, 'light');
+        await frameShownAt(page, size, 0);
+        await panelSettled(page, state.offered);
+        const atLoad = await edges(page);
+        expect(atLoad.mode).toBe('live');
+        expect(atLoad.panelHidden, 'the start panel is away where no headset is offered, and shown where one is').toBe(!state.offered);
+        expect(atLoad.window).toEqual([size.width, size.height]);
+        expect(atLoad.canvasInBox, 'the canvas in its box, at load').toEqual(NO_GAP);
+        expect(atLoad.boxInWindow, 'the box in the window, at load').toEqual(NO_GAP);
+        expect(atLoad.buffer).toEqual([size.width, size.height]);
+        await page.setViewportSize(next);
+        const atOnce = await edges(page);
+        expect(atOnce.window).toEqual([next.width, next.height]);
+        expect(atOnce.canvasInBox, 'the canvas in its box, at once after the resize').toEqual(NO_GAP);
+        expect(atOnce.boxInWindow, 'the box in the window, at once after the resize').toEqual(NO_GAP);
+        await frameShownAt(page, next, atOnce.frames);
+        const after = await edges(page);
+        expect(after.window).toEqual([next.width, next.height]);
+        expect(after.canvasInBox, 'the canvas in its box, with a frame in the new buffers').toEqual(NO_GAP);
+        expect(after.boxInWindow, 'the box in the window, with a frame in the new buffers').toEqual(NO_GAP);
+        expect(after.buffer).toEqual([next.width, next.height]);
+        expect(after.panelHidden).toBe(!state.offered);
+        await page.context().close();
+      });
+    });
+  }
+
+  for (const more of MORE) {
+    const size = { width: more.width, height: more.height };
+    const at = `at ${size.width} by ${size.height}`;
+    test(`a headset offered by a stub: in ${more.name}, a window of ${size.width} by ${size.height}, the start panel is shown and lies inside the window${more.clearOfTheList ? ' on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page\'s style says' : ' (that it lies clear of the list of the keys is not held at this width: it does not, and that stands on the end list)'}`, async () => {
+      const { page } = await openAt(WORLD, OFFERED, size, 'light');
+      await panelSettled(page, true);
+      const got = await panelOf(page);
+      expect(got.window, at).toEqual([size.width, size.height]);
+      expect(got.hidden, at).toBe(false);
+      expect(got.shown, at).toBe(true);
+      // Inside the window.
+      expect(got.panel.left, at).toBeGreaterThanOrEqual(0);
+      expect(got.panel.top, at).toBeGreaterThanOrEqual(0);
+      expect(got.panel.right, at).toBeLessThanOrEqual(size.width);
+      expect(got.panel.bottom, at).toBeLessThanOrEqual(size.height);
+      expect(got.panel.width, at).toBeGreaterThan(0);
+      expect(got.panel.height, at).toBeGreaterThan(0);
+      if (more.clearOfTheList) {
+        // As at 1280 wide: on its foot and at the right edge, bounded, beside the list, its button inside it, painted by the page's style.
+        expect(got.panel.right, at).toBe(size.width);
+        expect(got.panel.bottom, at).toBe(size.height - PANEL.foot);
+        expect(got.panel.height, at).toBe(PANEL.height);
+        expect(got.panel.width, at).toBeLessThanOrEqual(PANEL.widest);
+        expect(got.list, at).not.toBe(null);
+        expect(got.panel.left, at).toBeGreaterThanOrEqual(got.list.right);
+        expect(got.button.height, at).toBe(BUTTON.height);
+        expect(got.button.width, at).toBeLessThanOrEqual(BUTTON.widest);
+        expect(got.within.length, at).toBeGreaterThanOrEqual(2);
+        for (const box of got.within) {
+          expect(box.left, at).toBeGreaterThanOrEqual(got.panel.left);
+          expect(box.top, at).toBeGreaterThanOrEqual(got.panel.top);
+          expect(box.right, at).toBeLessThanOrEqual(got.panel.right);
+          expect(box.bottom, at).toBeLessThanOrEqual(got.panel.bottom);
+        }
+        expect(got.paint.panel.background, at).toBe(PANEL.background);
+        expect(got.paint.panel.colour, at).toBe(PANEL.colour);
+        expect({ background: got.paint.button.background, colour: got.paint.button.colour, border: got.paint.button.border, appearance: got.paint.button.appearance }, at).toEqual({ background: BUTTON.background, colour: BUTTON.colour, border: BUTTON.border, appearance: BUTTON.appearance });
+      }
+      await page.context().close();
+    });
+
+    test(`no headset offered: in ${more.name}, a window of ${size.width} by ${size.height}, the start panel is away: hidden by the page's own word, and it takes no room in the window`, async () => {
+      const { page } = await openAt(WORLD, undefined, size, 'light');
+      await panelSettled(page, false);
+      const got = await panelOf(page);
+      expect(got.window, at).toEqual([size.width, size.height]);
+      expect(got.hidden, at).toBe(true);
+      expect(got.shown, at).toBe(false);
+      expect([got.panel.width, got.panel.height], at).toEqual([0, 0]);
+      await page.context().close();
+    });
+  }
+
+  // The states of the headset question in which the panel must stay away (the lead's pointer of Dec 11, 2026: "the
+  // headset question pending, refused, thrown inside a frame, and no WebXR object"), at 1280 by 768, where the panel
+  // would fill rows 688 to 744. Each is set by a stub before any script of the page runs, and the stub counts the
+  // questions the page asks of it: the page's own code leaves the panel away, the test takes nothing off by hand.
+  const ASKED_STUB = (answer) => `(() => { window.xrAsked = 0; const xr = { isSessionSupported: () => { window.xrAsked += 1; return ${answer}; }, requestSession: async () => { throw new Error('the stub gives no session'); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
+  const AWAY = [
+    { name: 'pending: the browser never answers', init: ASKED_STUB('new Promise(() => {})'), asked: 1 },
+    { name: 'refused: the browser answers no', init: ASKED_STUB('Promise.resolve(false)'), asked: 1 },
+    { name: 'thrown: the browser\'s answer is a fault', init: ASKED_STUB('Promise.reject(new DOMException(\'the stub throws\', \'SecurityError\'))'), asked: 1 },
+    { name: 'no WebXR object: navigator.xr is undefined', init: `(() => { window.xrAsked = 0; Object.defineProperty(Navigator.prototype, 'xr', { get: () => undefined, configurable: true }); })();`, asked: 0 },
+  ];
+  const AT_768 = { width: WIDE, height: 768 };
+  for (const away of AWAY) {
+    test(`the headset question ${away.name}: at ${AT_768.width} by ${AT_768.height} the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it`, async () => {
+      const { page, said } = await openAt(WORLD, away.init, AT_768, 'light');
+      await frameShownAt(page, AT_768, 0);
+      await panelSettled(page, false);
+      // Frames more, so that a late answer would have landed.
+      const frames = (await edges(page)).frames;
+      await waitOnPage(page, (n) => window.showcase.info().shown.frames >= n + 3, frames);
+      expect(await page.evaluate(() => [typeof navigator.xr, window.xrAsked])).toEqual([away.asked === 0 ? 'undefined' : 'object', away.asked]);
+      const got = await panelOf(page);
+      expect(got.window).toEqual([AT_768.width, AT_768.height]);
+      expect(got.hidden).toBe(true);
+      expect(got.shown).toBe(false);
+      expect([got.panel.width, got.panel.height]).toEqual([0, 0]);
+      const lies = await edges(page);
+      expect(lies.canvasInBox).toEqual(NO_GAP);
+      expect(lies.boxInWindow).toEqual(NO_GAP);
+      expect(lies.buffer).toEqual([AT_768.width, AT_768.height]);
+      // The page's own word of a silent world is no fault (as in the part of the sound); nothing else is said.
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await page.context().close();
+    });
+  }
+
+  /**
+   * The page inside a frame that fills the window of an outer page of another origin: the outer page is made here, on
+   * another port of 127.0.0.1, with the leave it gives the frame (`allow`), and the page itself is not changed. A stub
+   * handed in is set in the frame before any script of the page runs. Answers the frame and the way to close both.
+   */
+  const openInFrame = async (query, init, size, allow) => {
+    const inner = `${servers.light.url}?${new URLSearchParams(query).toString()}`;
+    const outer = createServer((request, response) => {
+      response.writeHead(200, { 'content-type': 'text/html' });
+      response.end(`<!doctype html><html><head><style>html, body { margin: 0; height: 100%; overflow: hidden; background: #000; } iframe { position: fixed; left: 0; top: 0; width: 100%; height: 100%; border: 0; }</style></head><body><iframe src="${inner.replace(/&/g, '&amp;')}"${allow ? ` allow="${allow}"` : ''}></iframe></body></html>`);
+    });
+    await new Promise((listening) => outer.listen(0, '127.0.0.1', listening));
+    const close = async (context) => {
+      await context?.close().catch(() => undefined);
+      await new Promise((closed) => outer.close(closed));
+    };
+    let context;
+    try {
+      const opened = await openPage(await theBrowser(), size);
+      context = opened.context;
+      open.push(context);
+      opened.page.on('crash', () => {
+        ended += 1;
+      });
+      context.setDefaultTimeout(PAGE_WAIT_MS);
+      const said = [];
+      opened.page.on('console', (m) => {
+        if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text()}`);
+      });
+      opened.page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
+      if (init) await context.addInitScript(init);
+      await opened.page.goto(`http://127.0.0.1:${outer.address().port}/`, { waitUntil: 'load' });
+      const frame = opened.page.frames().find((one) => one !== opened.page.mainFrame());
+      await waitOnPage(frame, () => Boolean(window.showcase && window.showcase.ready));
+      return { frame, said, close: () => close(context) };
+    } catch (error) {
+      await close(context);
+      throw error;
+    }
+  };
+  /** Where the page stands, by its own reading (src/capture/host.ts), and the questions the stub was asked. */
+  const hostOf = (frame) => frame.evaluate(() => { const host = window.showcase.info().host; return { topPage: host.topPage, allowed: host.xr.allowed, asked: window.xrAsked }; });
+  const LEAVE = CONFIG.host.xrCheck;
+  const FRAMES = [
+    { name: 'given no leave for a headset, where a headset would be offered: the page does not ask the browser', allow: '', init: ASKED_STUB('Promise.resolve(true)'), allowed: false, asked: 0, shown: false },
+    { name: `given the leave (allow="${LEAVE}"), the headset question thrown: the browser's answer is a fault`, allow: LEAVE, init: ASKED_STUB('Promise.reject(new DOMException(\'the stub throws\', \'SecurityError\'))'), allowed: true, asked: 1, shown: false },
+    { name: `given the leave (allow="${LEAVE}"), a headset offered by a stub`, allow: LEAVE, init: ASKED_STUB('Promise.resolve(true)'), allowed: true, asked: 1, shown: true },
+  ];
+  for (const inFrame of FRAMES) {
+    test(`inside a frame of another origin, ${inFrame.name}: at ${AT_768.width} by ${AT_768.height} the start panel ${inFrame.shown ? 'is shown and lies inside the frame on its foot, bounded, clear of the list of the keys' : 'stays away and takes no room'}, and the canvas fills its box and its box fills the frame`, async () => {
+      const { frame, close } = await openInFrame(WORLD, inFrame.init, AT_768, inFrame.allow);
+      try {
+        await frameShownAt(frame, AT_768, 0);
+        await panelSettled(frame, inFrame.shown);
+        const frames = (await edges(frame)).frames;
+        await waitOnPage(frame, (n) => window.showcase.info().shown.frames >= n + 3, frames);
+        expect(await hostOf(frame)).toEqual({ topPage: false, allowed: inFrame.allowed, asked: inFrame.asked });
+        const got = await panelOf(frame);
+        expect(got.window).toEqual([AT_768.width, AT_768.height]);
+        expect(got.hidden).toBe(!inFrame.shown);
+        expect(got.shown).toBe(inFrame.shown);
+        if (inFrame.shown) {
+          expect(got.panel.right).toBe(AT_768.width);
+          expect(got.panel.bottom).toBe(AT_768.height - PANEL.foot);
+          expect(got.panel.height).toBe(PANEL.height);
+          expect(got.panel.width).toBeLessThanOrEqual(PANEL.widest);
+          expect(got.panel.left).toBeGreaterThanOrEqual(0);
+          expect(got.panel.top).toBeGreaterThanOrEqual(0);
+          expect(got.list).not.toBe(null);
+          expect(got.panel.left).toBeGreaterThanOrEqual(got.list.right);
+          expect(got.paint.panel.background).toBe(PANEL.background);
+          expect({ background: got.paint.button.background, colour: got.paint.button.colour, border: got.paint.button.border, appearance: got.paint.button.appearance }).toEqual({ background: BUTTON.background, colour: BUTTON.colour, border: BUTTON.border, appearance: BUTTON.appearance });
+        } else {
+          expect([got.panel.width, got.panel.height]).toEqual([0, 0]);
+        }
+        const lies = await edges(frame);
+        expect(lies.canvasInBox).toEqual(NO_GAP);
+        expect(lies.boxInWindow).toEqual(NO_GAP);
+        expect(lies.buffer).toEqual([AT_768.width, AT_768.height]);
+      } finally {
+        await close();
+      }
+    });
+  }
 });
 
 // The cover of the scene while the loading line stands (the deputy's notes n4212 and n4214 of Dec 11, 2026; the

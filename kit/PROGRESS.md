@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch137 is on `main`; batch138 is not cut.
+- Open step: batches: batch139 is on `main`; batch140 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -311,13 +311,13 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 11, 2026, 11:29 AM MT. No time added: a gap of 2815 minutes, longer than a working task leaves (120 minutes).
-- Quality clock: 70.9 of 108.0 hours used, 37.1 left (resting).
+- Clock tick, Dec 11, 2026, 8:25 PM MT. 15 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 72.2 of 108.0 hours used, 35.8 left (running).
 - Kept for the finished film: 54.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 72.0 (2 times).
-- Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
+- Project score: 5 so far (1 of 14 units judged). Lowest scene: alligator (5 (the lowest reading in hand, that of walk; the ceiling is 6: no stand-in, 4 severe faults open; never a pass; `kit/FAULTS.md`)).
 - Quality check: answered.
-- Build time so far, measured only (build work has no hour cap): 104.8 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 99.2).
+- Build time so far, measured only (build work has no hour cap): 106.1 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 100.5).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -353,7 +353,7 @@ Units and their pictures: `units` in `config/showcase.json`. Judged views: `kit/
 | `sideroom` | not started | 0 | | | | |
 | `heart` | not started | 0 | | | | |
 | `escape` | not started | 0 | | | | |
-| `alligator` | not started | 0 | | | | |
+| `alligator` | round 1 open (Dec 11, 2026) | 0 | 5 (the lowest reading in hand, that of walk; the ceiling is 6: no stand-in, 4 severe faults open; never a pass; `kit/FAULTS.md`) | | | |
 | `spider` | not started | 0 | | | | |
 | `hands` | not started | 0 | | | | |
 
@@ -3221,6 +3221,24 @@ none
 - Dec 11, 2026, 7:07 PM MT: The lead's mail of 7:02 PM lifted the stop on look rounds, trial draws and polish: first round escape and the alligator, the heart's waters as building beside; the deputy looks and scores.
 - Dec 11, 2026, 7:07 PM MT: The quality clock was set running at 7:07 PM by its command as the first round opened: 70.9 of 108.0 hours used, 37.1 left; no time added.
 - Dec 11, 2026, 7:07 PM MT: The lead published the head 2f62d0b37 at about 6:25 PM, one try, the hosting check on: uploaded, not blocked; the same private address; main since adds tests and records only.
+- Dec 11, 2026, 7:42 PM MT: Round 1 opened with escape and the alligator. The alligator's first look, by the deputy alone on the film still of alligator.test: two severe faults, four major, one minor, in kit/FAULTS.md.
+- Dec 11, 2026, 7:42 PM MT: The alligator is recorded 5, the lowest reading in hand (walk's), on the lead's word of 7:37 PM; its ceiling is 6: no stand-in by code, two severe faults open; no clip judged.
+- Dec 11, 2026, 7:42 PM MT: Walk's look sample, a reading and no score: heart 3; landing, boardwalk, crossing, gate, logrun, roots, spider 4; causeway, alligator 5; flooded, sideroom set aside, walk built on them; escape, hands not made.
+- Dec 11, 2026, 7:42 PM MT: Rule 9 is departed from by Brandon's words of Dec 6: the lead gives no build finished word, sound is not made and stand-ins remain; rounds go on; the clock runs as started.
+- Dec 11, 2026, 8:07 PM MT: Landed, by addendum 019: batch 138, agent/tools-sound-words 163e23c75 merged into main: the pack index of S2, the page case turned, the sound tool's stop on unknown words, two new sound test files
+- Dec 11, 2026, 8:07 PM MT: Recorded: the quick list grown by tools' new test files tests/sound/words.test.mjs and tests/sound/promises.test.mjs; 313 quick files, 61 slow.
+- Dec 11, 2026, 8:07 PM MT: Batch 138: the pack index audio/packs.json (56 sounds placed, 110 cues silent), the page case turned on the lead's word, the sound tool's stop on unknown words, two new sound test files.
+- Dec 11, 2026, 8:07 PM MT: Fault 95: mine: at 6:37 PM I gave the sound tool --help, a word it did not know; it ran its dry run outside the no-network wrapper; mended in batch 138, exit 2.
+- Dec 11, 2026, 8:07 PM MT: Fault 94's mend, an index refresh before the trial script's merge abort, stands UNPROVEN: the stale entry was not made again; the script's record copy lands with this record.
+- Dec 11, 2026, 8:07 PM MT: On the lead's leave of 6:49 PM engine removed the b111ee8da build from its memory disk; sound's runs 14 and 19 stand in its private clone at 8a17d66b5, not pushed.
+- Dec 11, 2026, 8:07 PM MT: Not held: four git fetches of the sound line are not bound to the allow list; the tool says so before each; an end list line; placed and packed are held by tests/sound/promises.test.mjs.
+- Dec 11, 2026, 8:10 PM MT: Round 1, the alligator: two reviewers of the lead, reused, each alone, looked at its still under neutral names; by rule 41 two faults rise to severe, one to major; two are new.
+- Dec 11, 2026, 8:10 PM MT: On the same still the blade, the hands and the lantern open the list of hands: two severe, one major. The frame's light, reeds and a floating wire wait for the boardwalk's round.
+- Dec 11, 2026, 8:10 PM MT: The deputy's readings at phone size beside the approved pictures, no scores: flooded 4, sideroom 4, crossing 4, landing 4, boardwalk 4, heart 3; notes in each unit's folder under out/work/in/rounds.
+- Dec 11, 2026, 8:25 PM MT: The Clock section is the print of this minute's tick: a tick writes kit/CLOCK.json alone and prints its lines, so the section is copied from the print. The alligator's cell reads four severe.
+- Dec 11, 2026, 8:25 PM MT: The band: engine's hunt stopped after fourteen probes, Mesa among them (band-cause.md, daa6753c6): cause NOT FOUND. The fault stays open, the cover a guard; no publish try without a measured mend.
+- Dec 11, 2026, 8:25 PM MT: Engine, MEASURED: the walk begins under the loading line, the walker going from z 75.611 at tick 0 to 67.611 at tick 604 while files are held. Not mended; told to the lead.
+- Dec 11, 2026, 8:41 PM MT: Landed, by addendum 019: batch 139, agent/scenes-near-band-cases 3e0edb91f merged into main: page test cases by near: the canvas fills the window at load and after a resize; the start panel shown or away.
 
 ## From planning (Dec 1, 2026)
 
