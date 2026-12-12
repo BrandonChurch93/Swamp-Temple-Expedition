@@ -1252,8 +1252,8 @@
   },
   "rust": {
    "colour": [
-    0.05,
-    0.047,
+    0.059,
+    0.0465,
     0.045
    ],
    "metal": 0.3,
@@ -1263,8 +1263,8 @@
     {
      "note": "the lid's grain, lighter: the lid on top of the hood read as one flat grey-green on the still at the phone's size; T-B's is near black and rough, a cast grain (the deputy's note n4445 of Dec 12, 2026, point 4; written Dec 12, 2026, 4:09 AM MT). Fine paler specks over the lid alone; the neck under it is below this band and stays plain.",
      "colour": [
-      0.09,
-      0.09,
+      0.1061,
+      0.0891,
       0.0927
      ],
      "rough": 0.8,
@@ -1312,7 +1312,20 @@
      },
      "note476": "Dec 12, 2026, 5:24 AM MT, beside T-B (the deputy's n4476, point 3: close, the grain is coarse, lumps a twelfth of the lid's width where T-B's is fine as sand): finer (before: was476)"
     }
-   ]
+   ],
+   "was511": {
+    "colour": [
+     0.05,
+     0.047,
+     0.045
+    ],
+    "grain": [
+     0.09,
+     0.09,
+     0.0927
+    ]
+   },
+   "note511": "Dec 12, 2026, 7:15 AM MT, beside T-B (the deputy's notes n4484, point 1, and n4511, point 3): the lid's dome read blue-green in the walker's hand (mean 45.8, 50.1, 49.1 on the phone's still) where T-B's lid is a charcoal with no colour to speak of (59.1, 57.9, 60.9). The dome faces up and takes the colour of the world's light from above, which is the look's; the hands' part is the sheet alone: the metal and its grain warmed, red up about a sixth, green down a hundredth, blue as it was. A first step (red up a tenth, blue down a twentieth: 0.055, 0.047, 0.043 and 0.099, 0.09, 0.088) left green over red by 1.7 on the dome and put red over blue by 1.0; this is the second step and the last. The pits stay."
   },
   "glass": {
    "colour": [
