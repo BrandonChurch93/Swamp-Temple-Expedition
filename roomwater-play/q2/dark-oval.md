@@ -28,7 +28,7 @@ colour is 123, 116, 105 to 136, 129, 116: pale grey, the shaft's mist before the
   cleared to black. src/world/index.ts, lines 466 to 482: the room's air (the mist with the shafts in it,
   ./air.ts) is laid on the picture after that, as a pass of its own (`ctx.accumulate(air.passOf(...))`). The
   mirror never has it.
-- So the far opening, which the picture shows pale under the shaft's mist, stands in the mirror without the mist:
+- RECKONED from the two above (the mirror's own picture was not opened or traced): the far opening, which the picture shows pale under the shaft's mist, stands in the mirror without the mist:
   dark stone or nothing, on black. The oval is the mirror of that opening, drawn round by the ripples.
 
 ## Whose it is
