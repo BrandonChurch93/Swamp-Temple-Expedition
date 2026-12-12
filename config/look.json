@@ -1707,6 +1707,12 @@
           "wearsNote": "The build's starting number (here a name: the surface worn), set by the quality team at 10:38 PM MT, Dec 6, 2026 (the lead's note n3045, point 2: by my own recommendation, on my branch, where it can be taken back): the roots that the giant tree sends down over the gate's front are dark warm brown and wet beside S05, never the pale grey of the temple's inner roots."
         }
       },
+      "heart": {
+        "leaf-litter": {
+          "wears": "heart-leaf-litter",
+          "wearsNote": "The build's starting number (here a name: the surface worn), set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: one row for fallen leaves, worn by the heart alone, the shared row unchanged; leaf colour only): the leaves and twigs of the heart's two floors (chamber paving, stepping slabs in front of the altar) wear a row of the heart's own, laid after gate and before hands as the quality team asked (the deputy's note n4368)."
+        }
+      },
       "hands": {
         "lantern-tin": {
           "wears": "hands-lantern-tin",
@@ -4196,6 +4202,70 @@
           0.009
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. Darker, less red and wetter since 6:30 AM MT, Dec 4, 2026 (scenes_far_builder's finding on its take 32: the leaves read orange against the grey stone, where S07's litter is wet and dark; the file carries no sheet, so the colour is this row's): from [0.15, 0.095, 0.045] over [0.035, 0.022, 0.012] at roughness 0.95. MEASURED on the litter's own pixels at roots.test (rough tier, 1280 by 720, mean red, green, blue of 255): 124, 96, 60 (red to blue 2.08) before, 107, 87, 63 (1.70) after; the paving round it 98, 87, 68 (1.44).",
+        "roughness01": 0.6,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. Darker, less red and wetter since 6:30 AM MT, Dec 4, 2026 (scenes_far_builder's finding on its take 32: the leaves read orange against the grey stone, where S07's litter is wet and dark; the file carries no sheet, so the colour is this row's): from [0.15, 0.095, 0.045] over [0.035, 0.022, 0.012] at roughness 0.95. MEASURED on the litter's own pixels at roots.test (rough tier, 1280 by 720, mean red, green, blue of 255): 124, 96, 60 (red to blue 2.08) before, 107, 87, 63 (1.70) after; the paving round it 98, 87, 68 (1.44).",
+        "grainM": [
+          0.08,
+          0.05
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
+        "furrow01": 0.5,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
+        "reliefM": 0.006,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
+        "mossMaskTimes": 1,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
+      "heart-leaf-litter": {
+        "note": "Fallen leaves on the heart's paving: the leaves and twigs the heart's two floors carry, dry, matte. A row of the heart's own, worn by the heart alone through surfaces.wearByUnit in place of leaf-litter, which stays as it is for every other unit (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026). A full copy of leaf-litter as it stood on Dec 12, 2026; only colour and darkColour are its own. No glow, no light term and no value of light, sky or air is touched.",
+        "colour": [
+          0.255,
+          0.174,
+          0.102
+        ],
+        "colourNote": "The build's starting number, set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: one row for fallen leaves, worn by the heart alone, the shared row unchanged; leaf colour only). The colour of the surface where it is lightest. leaf-litter has [0.085, 0.058, 0.034]: at that colour a leaf on the heart's paving reads as the stone it lies on. The hue is leaf-litter's own, kept; the lightness is set by measuring a leaf against the stone beside it in the heart's test view and in S12, each in the same light, never against S12's sunlit patches (agent/hero-report, heart-leaves-n4365). Free to tune.",
+        "darkColour": [
+          0.066,
+          0.045,
+          0.027
+        ],
+        "darkColourNote": "The build's starting number, set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: one row for fallen leaves, worn by the heart alone, the shared row unchanged; leaf colour only). The colour in its grain, cracks and furrows. leaf-litter has [0.022, 0.015, 0.009]; made lighter by the same share as colour, the hue kept. Free to tune.",
         "roughness01": 0.6,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. Darker, less red and wetter since 6:30 AM MT, Dec 4, 2026 (scenes_far_builder's finding on its take 32: the leaves read orange against the grey stone, where S07's litter is wet and dark; the file carries no sheet, so the colour is this row's): from [0.15, 0.095, 0.045] over [0.035, 0.022, 0.012] at roughness 0.95. MEASURED on the litter's own pixels at roots.test (rough tier, 1280 by 720, mean red, green, blue of 255): 124, 96, 60 (red to blue 2.08) before, 107, 87, 63 (1.70) after; the paving round it 98, 87, 68 (1.44).",
         "grainM": [
