@@ -92,6 +92,8 @@ async function start(): Promise<void> {
     tell,
     happened: cueSounds(),
     flash,
+    // The walk holds its start while the cover of the loading line stands (./capture/loading.ts, StartHold).
+    covered: () => document.getElementById(STAGE_ID)?.classList.contains(COVERED) === true,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
     loadStandIn: async (seed) => {
       const { createTestScene, TESTSCENE_DIAGNOSTICS } = await import('./testscene/index.ts');

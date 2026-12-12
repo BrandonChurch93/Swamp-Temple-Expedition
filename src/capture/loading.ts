@@ -55,6 +55,40 @@ export function firstFrameAfter(ready: Promise<unknown>, nextFrame: (then: () =>
   }));
 }
 
+/**
+ * The walk's start under the cover (the lead's word of Dec 11, 2026, 8:37 PM MT: "the walk holding its start until
+ * the loading line is gone"). The fault, MEASURED Dec 11, 2026 on a local page of the working build with its load
+ * held by code: the page's clock followed real time from the display's first frame, so the walker's rig went by
+ * itself from z 75.611 at tick 0 to z 67.611 at tick 604 while the line stood and nothing of the scene showed.
+ * `frame()` is asked once at each frame of the display, before its ticks, and says whether that frame runs no
+ * tick: every frame at which the cover still stood when the frame before it was asked, and so the frame at which
+ * the cover is first found gone as well. The first picture a visitor sees is then the walk at its start, and the
+ * ticks follow real time from the frame after it, by that frame's own time alone. Once the start is let go it is
+ * never held again, whatever `covered` answers later. Where the page gives no `covered` (or it answers false at
+ * the first frame, as on every page without a line) only the display's first frame runs no tick, and that frame
+ * has no time behind it: such a page begins as it did.
+ */
+export class StartHold {
+  private holds = true;
+  private readonly covered: (() => boolean) | undefined;
+
+  constructor(covered?: () => boolean) {
+    this.covered = covered;
+  }
+
+  /** True until a frame has found the cover gone. */
+  get held(): boolean {
+    return this.holds;
+  }
+
+  /** Asked once at each frame of the display, before its ticks: true where this frame runs no tick. */
+  frame(): boolean {
+    const was = this.holds;
+    if (was) this.holds = this.covered?.() === true;
+    return was;
+  }
+}
+
 /** The part of the page's drawing side (its WebGL2 context) that a mark reads; `isSync` where it has it, as every browser's context has. */
 export type DrawingSide = Pick<WebGL2RenderingContext, 'SYNC_GPU_COMMANDS_COMPLETE' | 'SYNC_STATUS' | 'SIGNALED' | 'fenceSync' | 'getSyncParameter' | 'deleteSync' | 'flush' | 'isContextLost'> & Partial<Pick<WebGL2RenderingContext, 'isSync'>>;
 
