@@ -1,0 +1,32 @@
+// n4223, point 3: on the light site of the page file, which cue events does a visitor's walk that stands still make
+// in its first ticks, and are any of them cues the index places? Numbers and names only; no picture, nothing kept.
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+const lib = (name) => import(pathToFileURL(resolve(process.cwd(), 'tools', 'lib', name)).href);
+const { launchBrowser, openPage } = await lib('browser.mjs');
+const { serveDist } = await lib('serve.mjs');
+const index = JSON.parse(readFileSync(resolve(process.cwd(), 'audio', 'packs.json'), 'utf8'));
+const placed = new Set(index.packs.flatMap((pack) => pack.sounds.map((sound) => sound.cue)));
+const server = await serveDist({ dir: resolve(process.argv[2]) });
+const { browser } = await launchBrowser();
+const { context, page } = await openPage(browser, { width: 1280, height: 835 });
+const said = [];
+const asked = [];
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text().slice(0, 200)}`); });
+page.on('pageerror', (e) => said.push(`pageerror: ${e.message.slice(0, 300)}`));
+page.on('request', (request) => asked.push(new URL(request.url()).pathname));
+await page.goto(`${server.url}?mode=live&tier=rough&scene=world`, { waitUntil: 'load' });
+const read = () => page.evaluate(() => {
+  const told = window.showcase.events();
+  return { tick: window.showcase.state().tick, keys: Object.keys(told), through: told.through, events: (told.events ?? []).map((one) => ({ tick: one.tick, kind: one.event && one.event.kind, cue: one.event && one.event.cue, from: one.event && one.event.from })) };
+});
+for (const ticks of [60, 300, 900]) {
+  await page.waitForFunction((n) => window.showcase && window.showcase.state && window.showcase.state().tick >= n, ticks, { polling: 100, timeout: 60000 });
+  const got = await read();
+  const cues = got.events.filter((one) => one.kind === 'cue');
+  console.log(JSON.stringify({ askedFor: ticks, tick: got.tick, through: got.through, events: got.events.length, kinds: [...new Set(got.events.map((one) => one.kind))], cues: cues.length, cuesPlaced: cues.filter((one) => placed.has(one.cue)).map((one) => `${one.cue} at tick ${one.tick} from ${one.from}`).slice(0, 12), cuesNotPlaced: cues.filter((one) => !placed.has(one.cue)).map((one) => `${one.cue} at tick ${one.tick}`).slice(0, 12) }));
+}
+console.log('under audio/ asked', JSON.stringify(asked.filter((path) => path.includes('/audio/'))), 'requests', asked.length);
+console.log('said', JSON.stringify(said.slice(0, 6)));
+await context.close(); await browser.close(); await server.close();

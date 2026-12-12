@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-sound-index-turn, HEAD 966f09e8031bb24d8f1e9dddeb5c1a4730414081
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:44:59 PM MT, Dec 11; ended 6:45:18 PM MT, Dec 11
+what: the part world.sound of the page file on the head with the index, no pack on this machine
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/core/page.test.mjs (1 test) 14926ms
+     ✓ a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent  2840ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:45:01
+   Duration  17.30s (transform 1.35s, setup 0ms, import 2.18s, tests 14.93s, environment 0ms)
+
+--- end of output ---

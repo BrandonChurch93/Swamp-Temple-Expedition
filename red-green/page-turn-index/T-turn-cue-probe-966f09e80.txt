@@ -1,0 +1,14 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-sound-index-turn, HEAD 966f09e8031bb24d8f1e9dddeb5c1a4730414081
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:46:19 PM MT, Dec 11; ended 6:47:35 PM MT, Dec 11
+what: which cue events a standing visitor's first ticks make on the light site of this head
+command: node ../scratch/turn-cue-probe.mjs /dev/shm/test-page/dist-light
+rc 0
+--- output, raw ---
+{"askedFor":60,"tick":61,"through":61,"events":0,"kinds":[],"cues":0,"cuesPlaced":[],"cuesNotPlaced":[]}
+{"askedFor":300,"tick":304,"through":304,"events":0,"kinds":[],"cues":0,"cuesPlaced":[],"cuesNotPlaced":[]}
+{"askedFor":900,"tick":902,"through":902,"events":0,"kinds":[],"cues":0,"cuesPlaced":[],"cuesNotPlaced":[]}
+under audio/ asked [] requests 6
+said ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent."]
+--- end of output ---
