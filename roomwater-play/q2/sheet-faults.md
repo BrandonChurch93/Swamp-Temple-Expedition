@@ -108,7 +108,8 @@ dark places. It also bounds the flood's ripple for this view: rippleSlope under 
 - "turn" rises, 0.30 to 0.44, away from S13's 0.10: with calmer ripples the mirror's upright streaks stand beside
   the foam's level ones, so the lines run more ways than before. The swirls are fewer to my eye; the measure does
   not say so, and I do not score.
-- The dark place in the middle of the near water (the mirror of a dark place over the far opening) stays.
+- The dark place in the middle of the near water stays (RECKONED, not traced: the mirror of a dark place over
+  the far opening).
 
 ## What of batch 155 it turns back, in numbers
 
