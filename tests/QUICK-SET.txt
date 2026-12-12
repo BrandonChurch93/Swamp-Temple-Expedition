@@ -271,6 +271,7 @@ tests/tools/record.test.mjs
 tests/tools/redraw-core.test.mjs
 tests/tools/runner.test.mjs
 tests/tools/seq-floor-lines.test.mjs
+tests/tools/seq-floor-second.test.mjs
 tests/tools/seq-floor.test.mjs
 tests/tools/seq-take.test.mjs
 tests/tools/site-head.test.mjs
@@ -308,6 +309,7 @@ tests/world/lamp-follow.test.ts
 tests/world/look.test.ts
 tests/world/low-mist.test.ts
 tests/world/maps.test.ts
+tests/world/mirror-mist.test.ts
 tests/world/open-sky.test.ts
 tests/world/outside.test.ts
 tests/world/over-air.test.ts
