@@ -96,3 +96,42 @@ describe('the wire ring on the lid of the lantern the hands hold', () => {
     expect(ring.highM).toBeLessThan(lantern.ring.riseM);
   });
 });
+
+// The cap itself (the deputy's notes n4541 and n4543 of Dec 12, 2026): in the picture of the thing the lid is a
+// low iron cap with a sharp rim; the built one was a tall dome (its height 0.204 of its width against the
+// picture's 0.144, both measured by code: records/n4541 on the report's branch). The script that makes the
+// file is given the aim (the lantern's `lidCap` of its numbers) and writes down what it made and the aim
+// (the record's `lid`); this holds the record inside the aim and the built file to the record.
+describe('the cap of the lantern the hands hold', () => {
+  it('is a low cap with its rim where the record says: its height over its width inside the aim, and the built file as the record', () => {
+    const lid = lantern.lid;
+    expect(lid, 'the lantern\'s row of the record names the lid').toBeDefined();
+    const [least, most] = lid.aimHighOfWide;
+    expect(least).toBeLessThan(most);
+    expect(lid.highM / lid.wideM).toBeGreaterThanOrEqual(least);
+    expect(lid.highM / lid.wideM).toBeLessThanOrEqual(most);
+    expect(lantern.materials).toContain(lid.material);
+    // The ring lies on this crown: the two rows of the record name one crown and one width.
+    expect(lid.crownM).toBe(lantern.lidRing.crownM);
+    expect(lid.wideM).toBe(lantern.lidRing.lidM);
+    const points = pointsOf(file, lid.material);
+    const far = (point) => Math.hypot(point[0], point[2]);
+    const half = Math.max(...points.map(far));
+    const fine = lid.wideM / 1000;
+    expect(Math.abs(2 * half - lid.wideM)).toBeLessThan(fine);
+    // The rim: the points of the lid's metal that lie out at its edge (from the record's share of its radius), no further under the crown than twice
+    // the cap's height (other parts of that metal, lower on the lantern, are as wide). Its under edge lies the
+    // cap's height under the crown, and its outermost point above that edge and under the crown: a rim, then
+    // a cap over it.
+    const edge = points.filter((point) => far(point) >= lid.rimFrom01 * half - fine && point[1] > -lid.crownM - 2 * lid.highM && point[1] <= -lid.crownM + fine);
+    expect(edge.length, 'points at the lid\'s edge').toBeGreaterThan(0);
+    const under = Math.min(...edge.map((point) => point[1]));
+    expect(Math.abs(-lid.crownM - under - lid.highM)).toBeLessThan(fine);
+    const upper = Math.max(...edge.map((point) => point[1]));
+    expect(Math.abs(upper - under - lid.rimM)).toBeLessThan(fine);
+    expect(lid.rimM).toBeLessThan(lid.highM / 2);
+    // Nothing of the cap's metal stands over the crown but the ring and its tab, no higher than the ring's row says.
+    const over = points.filter((point) => point[1] > -lid.crownM + fine);
+    expect(Math.max(...over.map((point) => point[1]))).toBeLessThan(-lid.crownM + lantern.lidRing.highM + fine);
+  });
+});
