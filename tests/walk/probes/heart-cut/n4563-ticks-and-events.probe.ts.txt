@@ -1,0 +1,43 @@
+// Scratch probe (kept on agent/walk-probe-heart-cut; in no test list): the whole take tick by tick, with the table's state row, what each hand holds,
+// where the table has each tool, whether the blade reads as a swing, and every event the world answers, the cues
+// and steps with them, for laying one tree's take beside another's (n4563).
+import { it, vi } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { buildOf } from '../../src/perform/numbers.ts';
+import { perform } from '../../src/perform/take.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, slotOf } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { SLOW_TEST_MS } from '../../src/walk/testworld.ts';
+import type { HandsSlot } from '../../src/hands/slot.ts';
+
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
+
+it('writes', () => {
+  const sources = readWalkSources(resolve(__dirname, '..', '..'));
+  const world = makeWorld(sources, gatherSystems());
+  const performed = perform(world, buildOf(world).wholeTake, sources.config.seed);
+  const inputs = performed.played.inputs;
+  let state = makeState(world, sources.config.seed, performed.list.preset);
+  const ticks: string[] = [];
+  const ev: string[] = [`inputs ${inputs.length}`];
+  for (let i = 0; i < inputs.length; i += 1) {
+    const x = inputs[i];
+    const r = stepState(world, state, x);
+    state = r.state;
+    const slot = slotOf<HandsSlot>(state, 'hands');
+    const tools = Object.entries(state.walker.table.tools).map(([k, v]) => `${k}=${v}`).join(',');
+    const f = state.walker.feet;
+    ticks.push([i + 1, state.walker.table.at, `main=${slot.hands.main.holds}`, `other=${slot.hands.other.holds}`, tools, `swing=${slot.blade?.swings ? 1 : 0}`, `up=${slot.light?.up ? 1 : 0}`,
+      `move=${x.move.forward !== 0 || x.move.right !== 0 ? 1 : 0}${x.move.run ? 'r' : ''}`, `grip=${x.grip.main ? 1 : 0}${x.grip.other ? 1 : 0}`, `gait=${state.walker.gait}`,
+      `feet=${f[0].toFixed(2)},${f[1].toFixed(2)},${f[2].toFixed(2)}`, `head=${x.head.p[1].toFixed(3)}`, `hm=${x.hands.main.p[1].toFixed(3)}`, `ho=${x.hands.other.p[1].toFixed(3)}`, `turn=${x.turnDeg.toFixed(3)}`].join(' '));
+    for (const e of r.events) {
+      if (e.kind === 'table') ev.push(`${i + 1} table ${e.act} ${JSON.stringify(e.event).slice(0, 200)}`);
+      else ev.push(`${i + 1} ${e.kind} ${JSON.stringify(e).slice(0, 200)}`);
+    }
+  }
+  const out = process.env.ACTS_OUT ?? '/tmp/coarse/n4563';
+  writeFileSync(`${out}-ticks.txt`, ticks.join('\n') + '\n');
+  writeFileSync(`${out}-ev.txt`, ev.join('\n') + '\n');
+});

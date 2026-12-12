@@ -1,0 +1,49 @@
+// Scratch probe (kept on agent/walk-probe-heart-cut; in no test list; changes no file of the tree): the whole take replayed, and at every tick where the
+// hands' slot gives a shape of the raised lantern or of the swing: where the shape is, where his body is, how far the
+// shape is from his body in plan against half the body's width, and whether the world answers a touch (n4572).
+import { it, vi } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { buildOf } from '../../src/perform/numbers.ts';
+import { perform } from '../../src/perform/take.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, slotOf, meetsBody } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { SLOW_TEST_MS } from '../../src/walk/testworld.ts';
+import { gapTo } from '../../src/walk/geometry.ts';
+import { lanternShape, lanternInHandShape, swingShape, lightAt, type HandsSlot } from '../../src/hands/shapes.ts';
+
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
+
+it('writes', () => {
+  const sources = readWalkSources(resolve(__dirname, '..', '..'));
+  const world = makeWorld(sources, gatherSystems());
+  const performed = perform(world, buildOf(world).wholeTake, sources.config.seed);
+  const inputs = performed.played.inputs;
+  let state = makeState(world, sources.config.seed, performed.list.preset);
+  const half = (sources.config as unknown as { walk: { bodyWidthM: number } }).walk.bodyWidthM / 2;
+  const f = (v: readonly number[]): string => v.map((x) => x.toFixed(3)).join(',');
+  const out: string[] = [`half ${half}`];
+  for (let i = 0; i < inputs.length; i += 1) {
+    const r = stepState(world, state, inputs[i]);
+    state = r.state;
+    const t = i + 1;
+    if (t < 32500) continue;
+    const slot = slotOf<HandsSlot>(state, 'hands');
+    const w = state.walker;
+    const touches = r.events.filter((e) => e.kind === 'touch').map((e) => (e as { shape: string }).shape).join('+') || '-';
+    const up = lanternShape(slot, world);
+    const held = lanternInHandShape(slot, world);
+    const swing = swingShape(slot, world);
+    const lit = lightAt(slot, world);
+    const lantern = slot.things[buildOf(world).lightThing as unknown as string] ?? null;
+    const gap = (s: unknown): string => (s ? gapTo(s as never, w.feet[0], w.feet[2]).toFixed(4) : '-');
+    const meets = (s: unknown): string => (s ? (meetsBody(s as never, w, half) ? '1' : '0') : '-');
+    out.push([t, w.table.at, `touch=${touches}`, `feet=${f(w.feet)}`, `headY=${w.head.p[1].toFixed(3)}`, `yaw=${w.rig.yawDeg.toFixed(2)}`,
+      `lightHand=${slot.light ? slot.light.hand : '-'}`, `up=${slot.light ? (slot.light.up ? 1 : 0) : '-'}`, `lightAt=${slot.light ? f(slot.light.at) : '-'}`, `heldGap=${gap(held)}`, `upMeets=${meets(up)}`,
+      `lit=${lit ? f(lit) : 'null'}`, `lanternPlace=${lantern ? (lantern as { place: string }).place : '?'}`,
+      `swings=${slot.blade ? (slot.blade.swings ? 1 : 0) : '-'}`, `tipMps=${slot.blade ? slot.blade.speedMps.toFixed(3) : '-'}`, `swingGap=${gap(swing)}`, `swingMeets=${meets(swing)}`,
+      `handOther=${f(w.hands.other.p)}`, `handMain=${f(w.hands.main.p)}`].join(' '));
+  }
+  writeFileSync(`${process.env.ACTS_OUT ?? '/tmp/coarse/n4572'}-light.txt`, out.join('\n') + '\n');
+});
