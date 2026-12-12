@@ -58,3 +58,55 @@ The lower left was one even tone (spread 3.2); it now has the sheet's own tones 
 
 ## Disk
 Before the draws 12:20 AM: work 2,953 MB, memory 3,593 MB. After: work 2,944 MB, memory 3,593 MB. The draws wrote two stills with their records (2.8 MB) and two builds in place in the first clone's dist.
+
+## The two together (n4382 point 2), added Dec 12, 12:46 AM MT. MEASURED.
+
+### Head
+agent/roomwater-foam-trail 8138088b5fb629ee5632fdbe6c3a4c361d0fb9a7: main 1dff1468c3ff0fdc7e7c3bcdbecab2e05b65cac9 (batch 155, the sheet) merged into 34f9edb3f. One conflict, config/look.json, as named: main's side taken whole (the sheet's eight numbers), then foamStretch 2.5 and its note kept from this branch. Against main 1dff1468c the head differs in config/look.json by 2 lines (foamStretch, its note) and in tests/world/risen-water.test.ts by 23 added lines; nothing else.
+
+water.risen on the head: siltColour 0.22, 0.15, 0.09; siltSun01 0.6; siltSoft01 0.35; sightOverM 0.15; seeIntoM 0.25; rippleSlope 0.3; runTo 0, 1; runMps 1.2; foamColour 0.66, 0.56, 0.42; foamCover01 0.12; foamPatchM 0.6; foamStretch 2.5; foamSoft01 0.3; foamSideM 0.7; foamSide01 0.4; foamFootM 0.15; foamFoot01 0.6; foamDeepM 0.15.
+
+### After the merge
+- npm run parts: exit 0, "Written: parts/PARTS.json (unchanged)". npm run parts -- --check: exit 0, "The register on disk reads as the lists give it."
+- tests/world/risen-water.test.ts on the head: 11 of 11 (raw: foam-trail/trail-merged-case.txt). 2.5 clears it with the sheet's numbers: the widened lines measure what the feet add over the sheet's own cover and where their foam ends, and neither reads a number the sheet changed.
+- The list: 74 of 74 files, 677 of 677, 12:37 to 12:42 AM MT; tsc exit 0.
+
+### The test file and its cases, before (main 1dff1468c) and after (the head)
+tests/world/risen-water.test.ts: 11 cases before, the same 11 after, by the same titles; none added, none removed, none retitled. Ten are untouched. The eleventh gains 23 lines at its end and loses none.
+water that has risen in a room:
+1. has a block of its own in the look file (water.risen), each number with its note ...
+2. is refused by the reader where a number of the block cannot be drawn ...
+3. is one sheet over many rooms that stands off the room's own line ...
+4. in the world as it is built is the rising water of the escape and no other water ...
+5. is risen water in each state of the escape where the flood is the highest water of a room off the room's own line ...
+the pool's sheets, by the water they lie on:
+6. hand every water that is not risen the numbers it had ...
+7. hand risen water the block ...
+8. read the block in no line that water which is not risen reaches ...
+the feet of falling water on a room's water:
+9. are the sources of particles born at the water's line in the room's plan ...
+10. at the judged state of the escape are two in the hall, one at the foot of each torrent, and none in any other room
+11. keep their foam round themselves and leave the near sheet of the view escape.test its own tones ... (WIDENED: the wide band and where each foot's foam ends)
+The whole titles are in the raw.
+
+### By code, the view escape.test, 1280 by 720, preview tier, both drawn in the first clone
+Main 1dff1468c (sha256 feb986f60e92f3e9c4e919289292a45f7b4032c816b0a72cdc0836c376627af3, the same bytes as the sheet's head 129023541 gave) then the merged head 8138088b5 (ebea78d3f67472370994b74a88e85b8732c4b53e832845fcc302d0def5b20ef3). Luma mean and spread:
+
+| box | main 1dff1468c | merged 8138088b5 |
+| --- | --- | --- |
+| lower left, 0 0.8 0.3 0.98 | 83.1, 9.8 | 78.3, 34.0 |
+| near sheet, 0.3 0.85 0.7 0.98 | 68.1, 24.4 | 66.2, 24.6 |
+| the lower band, 0 0.85 1 0.98 | 70.8, 21.3 | 68.5, 25.0 |
+| whole sheet, 0 0.76 1 1 | 77.7, 30.3 | 78.5, 38.5 |
+
+The lower left: spread 9.8 to 34.0. The sheet's own patches are now 1.5 m long (0.6 x 2.5), from 2.4 m.
+
+### Pictures (foam-trail/, plain, nothing drawn, sizes by code)
+- escape.test-main-1dff1468c-beside-merged-8138088b5.png, 1280 by 360.
+- escape.test-merged-8138088b5-beside-S13.png, 1280 by 360.
+
+### Disk
+Counted before the draw: two stills of about 1.4 MB with records of 56 KB, two builds in place of about 5 MB each. Before, 12:37 AM: work 2,934 MB, memory 3,593 MB. After: work 2,927 MB, memory 3,593 MB.
+
+### Not reached
+Frame 17,700 not drawn for the merged head. No clip: the run's motion is unseen. A glint and the near mirror are look's.
