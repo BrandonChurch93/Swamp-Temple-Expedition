@@ -1,0 +1,11 @@
+take k170t beside what agent/hands-rust b7f7b40b2 serves, sheets turned top to bottom as handin.py turns them; MEASURED
+lantern-tin.colour.png points that differ 24655 of 1048576 largest 162
+lantern.glb OTHER BYTES
+machete-steel.colour.png points that differ 0 of 1048576 largest 0
+machete.glb same bytes
+rusted-tin.colour.png points that differ 0 of 262144 largest 0
+sheath-leather.colour.png points that differ 0 of 262144 largest 0
+sheath.glb same bytes
+tool-brass.colour.png points that differ 0 of 65536 largest 0
+tool-copper.colour.png points that differ 0 of 262144 largest 0
+tool-grip-wood.colour.png points that differ 0 of 1048576 largest 0

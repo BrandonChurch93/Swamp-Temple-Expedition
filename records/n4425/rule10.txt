@@ -1,0 +1,9 @@
+THE COUNT before the bake (n4425, point 2: the tube's rust), free now: work 594 MB, memory 2450 MB.
+Memory disk: bake takes of 8 MB each (MEASURED k168t, k169t), three at most = 24 MB; leaves over 2,420 (line 2,000).
+Work disk: preview draws, three at most at 1.6 MB and about 2 MB of build each (MEASURED: 610 to 596 over three draws and two test runs) = 11 MB; the sheet's objects 1 MB; test logs 1 MB; the record's pair and objects 4 MB. Sum about 17 MB: leaves about 579 (line 500). It fits. The before still is the tank's after still (out/work/hands/n4406/trial-after.png, the same drawn bytes as this branch's start): no draw for it.
+rule 10, bake k170t: one take of about 8 MB on the memory disk; free memory 2450 MB, work 594 MB; at rest
+rule 10, draw 1 (trial k170t): free work 594 MB; vitest 0
+the first try of draw 1 was not drawn: my trial script's own margin stood at 600 MB and the disk at 594; the rule's line is 500; the script's margin now 520 (a draw writes about 3 MB). Draw 1 again as tag k170tb; vitest 0
+rule 10, bake k171t: one take of about 8 MB on the memory disk; free memory 2442 MB, work 592 MB; at rest
+rule 10, draw 2 (trial k171t): free work 592 MB; vitest 0
+rule 10, the tests on the head: logs about 1 MB; free work 589 MB; vitest 0

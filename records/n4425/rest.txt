@@ -1,0 +1,4 @@
+after (take k171t) beside before (the tank's after still): points that differ 7252 box 256 311 475 719
+rows 270 to 385 (the cap and the hood) points that differ 10 by more than 8: 0 largest 1
+rows 385 to 640 (the tubes and what stands between) points that differ 7236 by more than 8: 2953 largest 89
+rows 640 to 765 (the tank) points that differ 6 by more than 8: 0 largest 1

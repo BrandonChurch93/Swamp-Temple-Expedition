@@ -1,0 +1,4 @@
+lengths: k170t 3446668 served 3446668 k169t 3446668 | k169t and served the same bytes: True
+the text part the same: True | the binary part the same: False
+binary part: bytes that differ 2 of 3438368 first at 1698344 last at 1698345
+ view 3 offset 1517792 length 758896 [('VEC4', 5126, 47431)]

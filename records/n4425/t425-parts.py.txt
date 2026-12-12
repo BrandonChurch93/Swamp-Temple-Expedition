@@ -1,0 +1,12 @@
+# t425-parts.py <label> <preview still> ...: orange share and mean of the tube, hood, cap and tank cuts of a phone's preview still (1360 x 765), and of T-B's own cuts with the label T-B. Reads only.
+import sys, numpy as np
+from PIL import Image
+sys.path.insert(0, '/tmp/next'); import hue
+OURS = {'tube': (422, 395, 440, 620), 'hood': (305, 330, 405, 380), 'cap': (320, 295, 405, 310), 'tank': (340, 630, 455, 720)}
+TB = {'tube': (1615, 375, 1675, 900), 'hood': (1225, 225, 1510, 375), 'cap': (1200, 90, 1520, 140), 'tank': (1150, 1230, 1600, 1350)}
+a = sys.argv[1:]
+for i in range(0, len(a), 2):
+    pic = np.asarray(Image.open(a[i + 1]).convert('RGB')).astype(float); row = []
+    for name, box in (TB if a[i] == 'T-B' else OURS).items():
+        r = hue.shares(pic[box[1]:box[3], box[0]:box[2]].reshape(-1, 3)); row.append('%s orange %s mean %s' % (name, r['orange01'], r['mean']))
+    print(a[i] + ': ' + '; '.join(row))
