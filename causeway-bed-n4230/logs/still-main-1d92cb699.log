@@ -1,0 +1,16 @@
+WHO: hero_second_builder
+HEAD: 1d92cb6990ce6c7aafde7c5b4488446d7b83b88c (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: npm run still -- --scene world --view causeway.test --tier film --width 2720 --height 1530 --out out/work/causeway-bed/main-1d92cb699.causeway.test.png
+started: 9:23:25 PM MT, Dec 11, 2026
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view causeway.test --tier film --width 2720 --height 1530 --out out/work/causeway-bed/main-1d92cb699.causeway.test.png
+
+still: out/work/causeway-bed/main-1d92cb699.causeway.test.png
+  the world, the view causeway.test in the state it names: the preset causeway at tick 0; from the camera of S04 in area 3; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 1272.31 s to draw, 21.69 s to load
+  of the 1272.313 s to draw: 1271.050 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 1.263 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 c8a16be18738ed07740ef11c5faa326d2adfae8bba1afbcd8363e6004513dd6c
+  No stand-in piece is in the list the picture is drawn from: it names 322 built models of 317 parts and 11 built sheets of water of 11 parts.
+RC: 0
+ended: 9:45:04 PM MT, Dec 11, 2026

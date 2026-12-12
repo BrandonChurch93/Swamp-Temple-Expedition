@@ -1,0 +1,37 @@
+WHO: hero_second_builder
+HEAD: 1d92cb6990ce6c7aafde7c5b4488446d7b83b88c (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: npm run build
+started: 9:22:50 PM MT, Dec 11, 2026
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 419230432 bytes before, 244857468 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-3VZPMDeo.js                       23.93 kB │ gzip:   9.58 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-BK-OyuVm.js                   61.78 kB │ gzip:  22.51 kB
+dist/assets/walked-C8KSGoj0.js                     233.59 kB │ gzip:  74.83 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-B2BYHq5s.js  1,427.56 kB │ gzip: 217.27 kB
+dist/assets/world-C5ljRh2w.js                    1,493.76 kB │ gzip: 395.10 kB
+
+✓ built in 10.56s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 9.9s of the 10.5s build (94%).
+
+  total  %build  calls   avg   max  callback
+   4.6s     44%      1  4.6s  4.6s  plugin vite:prepare-out-dir · renderStart
+   3.8s     36%      1  3.8s  3.8s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC: 0
+ended: 9:23:02 PM MT, Dec 11, 2026

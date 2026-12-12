@@ -1,0 +1,14 @@
+camera: {"p": [-0.066, 0.947, 24.553], "look_at": [-0.03, 0.91, 19.554], "vfov_deg": 45.03, "picture_size": [2720, 1530]}
+pixels read: 64940 (every 8th each way); first met the causeway's water: 171 (0.26 percent of the frame)
+  first met: statue (area 3)              30.75 percent
+  first met: nothing of the layout        16.11 percent
+  first met: step (area 3)                13.75 percent
+  first met: prop (area 3)                11.66 percent
+  first met: wall (area 3)                10.47 percent
+  first met: plinth (area 3)              7.46 percent
+  first met: floor (area 3)               5.00 percent
+  first met: platform (area 3)            3.57 percent
+where the water is met: z 4.4..7.3; the sight's sine down 0.100..0.120 (5.8..6.9 degrees over the water)
+seeIntoM 0.30, bend 0.444 (from fresnelFloor01 0.04): the share of the bed's light kept at 1.0 m under the top, by exp(-depth/(sightDownUnder*seeIntoM)): 0.0116..0.0117, middle 0.0117
+straight down at 0.8 m under the top: 0.0695
+straight down at 1.0 m under the top: 0.0357

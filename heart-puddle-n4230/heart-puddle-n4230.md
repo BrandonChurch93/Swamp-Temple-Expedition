@@ -148,7 +148,7 @@ Largest first. The largest are not mine to mend; I began with the largest that i
 - `tests/scenes/hero-heart-water.test.ts` line 75 holds that each row "reads built"; the notes say rows stay stand-in. Not touched.
 - Needs in others' places, one line each: section 7.
 
-## 11. Added 9:45 PM MT on the deputy's n4295: numbers for look (the pool does not read as water)
+## 11. Added 9:39 PM MT (first written here as 9:45 PM, a slip of mine: the clock read 9:39) on the deputy's n4295: numbers for look (the pool does not read as water)
 
 The deputy's word (n4295): the rim waits on its branch, pair kept, and lands together with the first change that makes the pool read as water at phone size; "send look your numbers and ask its yes".
 
