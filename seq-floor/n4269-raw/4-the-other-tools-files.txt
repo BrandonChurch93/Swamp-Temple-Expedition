@@ -1,0 +1,34 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-floor)
+HEAD: 5173532e1a78129895c986b374f369e4c2a3995a
+TREE: 9100573d041a28c81f192557abc9e4ca21362bf6
+FREE MB AT START: 851
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 8:39:19 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- tests/tools/frame-list.test.mjs tests/tools/record.test.mjs tests/tools/animatic-label.test.mjs tests/tools/preset.test.mjs tests/tools/record-list.test.mjs tests/tools/page-door.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/frame-list.test.mjs tests/tools/record.test.mjs tests/tools/animatic-label.test.mjs tests/tools/preset.test.mjs tests/tools/record-list.test.mjs tests/tools/page-door.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/animatic-label.test.mjs (8 tests) 741ms
+     ✓ in every frame of a shot every pixel of the picture's rectangle is the picture's own colour, and the band under it holds the label  318ms
+ ✓  others  tests/tools/page-door.test.mjs (4 tests) 87ms
+ ✓  others  tests/tools/record.test.mjs (5 tests) 1259ms
+     ✓ says which working copy a tool ran from: its commit, whether it differs from it, and the hash over tools/ alone  1033ms
+ ✓  others  tests/tools/frame-list.test.mjs (11 tests) 1545ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  1125ms
+ ✓  others  tests/tools/record-list.test.mjs (8 tests) 29ms
+ ✓  pages  tests/tools/preset.test.mjs (19 tests | 4 skipped) 25ms
+
+ Test Files  6 passed (6)
+      Tests  51 passed | 4 skipped (55)
+   Start at  03:39:19
+   Duration  2.51s (transform 409ms, setup 0ms, import 1.01s, tests 3.69s, environment 2ms)
+
+---- end of output
+WALL SECONDS: 3
+RC: 0

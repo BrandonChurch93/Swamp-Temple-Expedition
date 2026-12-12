@@ -1,0 +1,35 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-floor)
+HEAD: 5173532e1a78129895c986b374f369e4c2a3995a
+TREE: 9100573d041a28c81f192557abc9e4ca21362bf6
+FREE MB AT START: 851
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 8:38:58 PM MT, Dec 11, 2026
+COMMAND: sh -c B="--scene world --from 300 --name n4269-by-hand"; for w in "--tier preview --seconds 8 --unit alligator --disk-floor-mb 930" "--tier film --seconds 8 --unit alligator --disk-floor-mb 930" "--tier preview --seconds 8 --unit alligator --disk-floor-mb 929" "--tier preview --seconds 8 --unit alligator,spider --disk-floor-mb 930" "--tier preview --seconds 8 --disk-floor-mb 930" "--tier preview --seconds 9 --unit alligator --disk-floor-mb 930" "--tier preview --seconds 8 --unit alligator --disk-floor-mb 930 --free-disk-gb 20"; do echo "== node tools/seq.mjs $B $w"; node tools/seq.mjs $B $w 2>&1 | grep -a "^seq:" | cut -c1-400; echo "== exit code $(node tools/seq.mjs $B $w >/dev/null 2>&1; echo $?)"; done; echo "== out/work/seq holds: $(ls out/work/seq | tr "\n" " ")"; echo "== git status: $(git status --porcelain | wc -l) lines"
+---- output
+== node tools/seq.mjs --scene world --from 300 --name n4269-by-hand --tier preview --seconds 8 --unit alligator --disk-floor-mb 930
+seq: Free disk is 850 MB and this run needs 930 MB (--disk-floor-mb, in the place of work.freeDiskGb for this one run). Nothing was drawn.
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4269-by-hand --tier film --seconds 8 --unit alligator --disk-floor-mb 930
+seq: --disk-floor-mb is taken at the preview tier only (tools.judged.clipTiers.working), for a clip of one unit: a clip of the film tier stays refused
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4269-by-hand --tier preview --seconds 8 --unit alligator --disk-floor-mb 929
+seq: --disk-floor-mb is never under 930 MB: the 500 MB stop line and the largest clip, 430 MB (the lead, Dec 11, 2026, 8:22 PM MT). 929 MB was given. Nothing was drawn.
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4269-by-hand --tier preview --seconds 8 --unit alligator,spider --disk-floor-mb 930
+seq: --disk-floor-mb is taken for a clip of one unit, one clip at a time: --unit names 2 (alligator, spider)
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4269-by-hand --tier preview --seconds 8 --disk-floor-mb 930
+seq: --disk-floor-mb is taken for a clip of one unit: name it with --unit <unit> (landing, boardwalk, crossing, causeway, gate, logrun, roots, flooded, sideroom, heart, escape, alligator, spider, hands)
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4269-by-hand --tier preview --seconds 9 --unit alligator --disk-floor-mb 930
+seq: --disk-floor-mb is taken for a run no longer than a clip: 8 s (quality.clipSeconds) at 30 frames a second is 240 frames, and this run holds 270
+== exit code 1
+== node tools/seq.mjs --scene world --from 300 --name n4269-by-hand --tier preview --seconds 8 --unit alligator --disk-floor-mb 930 --free-disk-gb 20
+seq: --disk-floor-mb and --free-disk-gb are not given together: under --disk-floor-mb the free disk is the machine's own, read at the start, never a handed figure
+== exit code 1
+== out/work/seq holds: lower-floor-run.json 
+== git status: 0 lines
+---- end of output
+WALL SECONDS: 9
+RC: 0

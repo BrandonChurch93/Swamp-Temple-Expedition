@@ -1,0 +1,65 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/seq-floor.test.mjs (34 tests | 1 failed) 3532ms
+     ✓ are 930, 500 and 430, and 930 is the stop line and the largest clip; the flag is --disk-floor-mb; the setting of 10 GB stands unedited 3ms
+     ✓ without the flag is nothing: the run is held to work.freeDiskGb as it was, and no disk is read for it 0ms
+     ✓ is taken for a clip of one unit at the tier of a working clip, no longer than a clip, at 930 MB or more, on the machine's own free disk read once at the start 1ms
+     ✓ is refused in words, before the disk is read: a handed figure of free disk beside it 1ms
+     ✓ is refused in words, before the disk is read: the film tier: a film clip stays refused 0ms
+     ✓ is refused in words, before the disk is read: another tier than the tier of a working clip 0ms
+     ✓ is refused in words, before the disk is read: the preview of the blockout walk: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: a motion clip: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: no unit named 0ms
+     ✓ is refused in words, before the disk is read: a unit flag with no name 0ms
+     ✓ is refused in words, before the disk is read: more than one unit 0ms
+     ✓ is refused in words, before the disk is read: a name that is no unit 0ms
+     ✓ is refused in words, before the disk is read: a run one frame longer than a clip 0ms
+     ✓ is refused in words, before the disk is read: a figure under 930 MB 0ms
+     ✓ is refused in words, before the disk is read: a figure of nothing 0ms
+     ✓ is refused in words, before the disk is read: a figure that is no whole number of MB 0ms
+     ✓ is refused in words, before the disk is read: a figure in other words 0ms
+     ✓ is refused in words, before the disk is read: the flag with no figure 0ms
+     × is refused where the machine's own free disk is under the figure, or cannot be read: nothing is drawn 9ms
+     ✓ names what the config does not hold 1ms
+     ✓ reads the free disk again before every frame, goes on at 500 MB and over, and stops under 500 MB and says so 1ms
+     ✓ stops where the free disk cannot be read, and keeps the least it saw where it goes on 0ms
+     ✓ refuses a folder that holds anything, in words that name it; an empty one is taken 0ms
+     ✓ refuses a run while another run under the lower floor is alive, and no other 0ms
+     ✓ writes the departure for the record: the flag, its figure, the free MB read, the setting it stands in the place of, and where the run stopped 1ms
+     ✓ the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened  610ms
+     ✓ the command refuses the film tier, before a folder is touched, a note written or a page opened  559ms
+     ✓ the command refuses more than one unit, before a folder is touched, a note written or a page opened  578ms
+     ✓ the command refuses a longer run, before a folder is touched, a note written or a page opened  569ms
+     ✓ the command refuses a handed figure beside it, before a folder is touched, a note written or a page opened  618ms
+     ✓ the command refuses the machine's own free disk under the figure, before a folder is touched, a note written or a page opened  563ms
+     ✓ asks the lower floor first: before the disk rule, a folder, the note of the run and the page; and the free disk it is given is the machine's own, by no flag 1ms
+     ✓ reads the free disk again before each frame is drawn, and stops the run of frames where the watch says stop 0ms
+     ✓ removes nothing under the lower floor: each of the command's three removals stands behind a line that keeps a run under the floor from it 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  03:37:04
+   Duration  3.80s (transform 62ms, setup 0ms, import 91ms, tests 3.53s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/seq-floor.test.mjs > the lower floor of one run: what it is taken for > is refused where the machine's own free disk is under the figure, or cannot be read: nothing is drawn
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/tools/seq-floor.test.mjs:91:123
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

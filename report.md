@@ -1,5 +1,12 @@
 # tools_builder: report
 
+Time: 8:40 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4269. The lower disk floor
+of seq for one preview clip of one unit: branch agent/tools-seq-floor, head 5173532e1a78129895c986b374f369e4c2a3995a,
+on main 617d257260aeee659d0e91897f5461f004553fb6. It bends kit/05-ARCHITECTURE.md line 235 and waits for the lead's
+word. Paper seq-floor/n4269-the-lower-floor.md, raws seq-floor/n4269-raw/. Flag --disk-floor-mb with --unit; new file
+tests/tools/seq-floor.test.mjs 34 of 34; 19 planted faults each red; config unchanged. On my machine the flag
+refuses: 850 MB free, under 930. A clip of 240 frames: NOT RUN.
+
 Time: 7:51 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4243, n4250.
 BATCH 138, MY PART, ONE HEAD (n4250): agent/tools-sound-words 163e23c7536fa89b3bbacd55a6d39d8aed748f51, which
 holds engine's 92502091d (with main 592a510f8) merged in. The tool says before each of its four fetches that what

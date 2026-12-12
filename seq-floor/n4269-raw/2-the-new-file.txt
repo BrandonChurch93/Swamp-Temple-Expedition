@@ -1,0 +1,32 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-floor)
+HEAD: 5173532e1a78129895c986b374f369e4c2a3995a
+TREE: 9100573d041a28c81f192557abc9e4ca21362bf6
+FREE MB AT START: 851
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 8:39:07 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- tests/tools/seq-floor.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/seq-floor.test.mjs (34 tests) 3719ms
+     ✓ the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened  683ms
+     ✓ the command refuses the film tier, before a folder is touched, a note written or a page opened  581ms
+     ✓ the command refuses more than one unit, before a folder is touched, a note written or a page opened  600ms
+     ✓ the command refuses a longer run, before a folder is touched, a note written or a page opened  626ms
+     ✓ the command refuses a handed figure beside it, before a folder is touched, a note written or a page opened  595ms
+     ✓ the command refuses the machine's own free disk under the figure, before a folder is touched, a note written or a page opened  606ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  03:39:07
+   Duration  3.99s (transform 63ms, setup 0ms, import 95ms, tests 3.72s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 4
+RC: 0

@@ -1,0 +1,32 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-floor)
+HEAD: 5173532e1a78129895c986b374f369e4c2a3995a
+TREE: 9100573d041a28c81f192557abc9e4ca21362bf6
+FREE MB AT START: 851
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 8:39:11 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- tests/tools/seq.test.mjs tests/tools/seq-take.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq.test.mjs tests/tools/seq-take.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/seq-take.test.mjs (9 tests) 5414ms
+     ✓ reads the take of the performer's file: its preset, its seed, the count of its inputs and of its frames are named  1164ms
+     ✓ holds a run to the length of the performer's take: a run past its last frame is refused in words  831ms
+     ✓ refuses in words a file of another format, and a performer's file whose take the frame interface would not read  1604ms
+     ✓ reads a take itself as before: held to its own length, its faults named, and no line of a walk's file printed  1802ms
+ ✓  pages  tests/tools/seq.test.mjs (32 tests | 4 skipped) 604ms
+     ✓ the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened  557ms
+
+ Test Files  2 passed (2)
+      Tests  37 passed | 4 skipped (41)
+   Start at  03:39:12
+   Duration  6.64s (transform 355ms, setup 0ms, import 267ms, tests 6.02s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 8
+RC: 0
