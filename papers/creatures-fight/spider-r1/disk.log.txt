@@ -1,0 +1,4 @@
+11:23:54 PM Dec 11 | note n4349 saved; the pair chain's stills run (5 MB each on work; the built site on memory) | writes 5 MB work, 0 MB memory | free before: work 818 MB, memory 2585 MB | start: yes
+11:25:30 PM Dec 11 | tsc, parts check, papers and the spider's quick files with the new one, in ste-hb (logs only) | writes 1 MB work, 0 MB memory | free before: work 818 MB, memory 2585 MB | start: yes
+11:27:58 PM Dec 11 | git fetch origin main and the merge of main into the mend in ste-hb (counted 40 MB at the most) | writes 40 MB work, 0 MB memory | free before: work 816 MB, memory 2585 MB | start: yes
+12:28:22 AM Dec 12 | the quick list whole with the new case, then the 3 slow files, on c0e63168 in ste (logs only) | writes 2 MB work, 0 MB memory | free before: work 807 MB, memory 2584 MB | start: yes

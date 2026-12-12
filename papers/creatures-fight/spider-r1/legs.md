@@ -70,3 +70,48 @@ Both from a pushed head with a clean tree, film tier, `spider.walker` at its own
 ## Look's answer
 
 A low mail of `/root/look_builder`, 11:00 PM MT, answers my question of 10:28 PM MT (sent before n4317 point 5). Saved word for word as `out/work/creatures/LOOK-D11-2300.md`. I build nothing on it.
+
+## Added 12:40 AM MT, Dec 12: the hand-in on the deputy's note n4342
+
+### The heads
+
+- The mend: `agent/creatures-spider-r1`, head `c0e631681200abd4f11f4a29750ef54db85b362c`, pushed: `ea512abc9` (the legs), `5b50f8b4f` (the thinner file, the new case, the papers), then main's head `4bf39c647` merged in, never rebased. Main moved by `kit/CLOCK.json` and `kit/PROGRESS.md` alone since `27ce076aa`.
+- The script: `agent/creatures-bake-spider-r1`, head `07eddffd877c6806a6550aa25fc8c37037746e6f`, pushed. It stands on the script of take 38, `71785dba0`, which is the one whose bake is main's file byte for byte (point 1 of the note). The bake branch's head, `agent/creatures-bake` at `17d6ba960` (take 39, a bone for each feeler, 30 bones; `agent/creatures-bake-r1` at `9f87c0a48` stands on it), is NOT what was built on.
+
+### Point 3: the thinner file's rings, and the figure
+
+Trial 69's thinner file had 14 rings a part against the whole file's 18. MEASURED: 3,900 places of its skin were not places of the whole file's, and 5,052 of the whole file's were not in it. I did not look for a bar under which that would stand: a bar is the lead's.
+
+Trial 70 (`07eddffd8`): the thinner file keeps the legs' rings and rounds and takes fewer hairs, 9 to a round where the whole file takes 19 (`thin.legsFormAround`). MEASURED: both files hold their skin at the same 7,427 places (8,137 points whose coat is over nought in each), none in one file alone. The figure is that count: 0. The thinner file: 4,594,336 bytes (4,401,120 at trial 69; 3,970,192 on main), 68,711 points, 61,339 triangles, 14,881 hairs (14,601 on main). The whole file is trial 69's byte for byte (sha256 `b470d02b…5fe9`, written again by the bake at `07eddffd8`).
+
+The case: `tests/creatures/spider-legs.test.ts`, new, 2 cases, no number of its own. It holds that every place of the thinner file's skin is a place of the whole file's to the last bit and the other way round, and that the two records count as many points of skin. Red once inside the case on broken copies (a point of skin moved off the skin; a place of skin with no coat; a file with no skin; a record one point short), and red once by hand with trial 69's thinner file in the place of trial 70's (rc 1, 3,900 and 5,052 places). It stands in neither `tests/QUICK-SET.txt` nor `tests/SLOW-SET.txt`, which are the deputy's: it is a quick one (about 6 s of its own).
+
+### Point 4: the papers, written on the branch on the deputy's word
+
+- `ASSETS.md`: 1 line in, 0 out: the row of Dec 11, 2026, 11:24 PM MT, after the row of Dec 8, 2026, 7:59 PM MT.
+- `pipeline/blender/spider/RECIPE.md`: 5 lines in, 4 out: the take it is written for (line 3), where the script lies (line 7 and a new first bullet), what it writes (the whole file's line and the thinner file's line).
+- Read against each other, named and not settled silently: main's recipe line for the whole file said the coat is over nought on 5,603 points and the tone runs to 2.58552; main's record `src/creatures/spider/body.json` said 5,329 and 2.19986. Both now stand as measured on this take (8,137; 2.19986).
+
+### What ran
+
+On `5b50f8b4f` in a second tree (the first was drawing): `npx tsc --noEmit -p .` rc 0; `node tools/parts.mjs --check` rc 0 (every state as it stood); `tests/core/papers.test.ts` with the spider's eight quick files and the new case: 10 of 10 files, 46 of 46, rc 0 (`spider-r1b.log.txt`).
+
+On `c0e631681`, clean tree:
+- the quick list whole with the new case: 318 of 318 files, 3,181 passed, 1 expected fail, 2 skipped, rc 0, 396 s (`spider-r1b-quick.log.txt`);
+- the three slow files: 36 of 36, rc 0, 176 s: `tests/creatures/spider.test.ts` 30 s, `tests/creatures/spider-late.test.ts` 94 s, `tests/creatures/spider-mercy-person.test.ts` 131 s (`spider-r1b-slow.log.txt`).
+- `tests/core/page.test.mjs` (the deputy's note n3955; the take changes two files the page loads): NOT run. It builds two sites into `out/work/test-page`, which is not on this machine; `dist` is 342 MB, the work disk had 807 MB free, so by rule 10 (n4349) it may not start here.
+
+No new number in `config/`. The performer's whole take does not move: 28 bones, each number for number.
+
+### The pair
+
+Both stills: film tier, `spider.walker` at its own tick, from a pushed head with a clean tree, unmarked, 2720 by 1530.
+- before: main `27ce076aa` (sha256 `c4ad2df2…8d27`), drawn 11:11 to 11:50 PM MT.
+- after: `c0e631681`, the hand-in head (sha256 `ce2393af…dd32`), drawn 11:52 PM to 12:28 AM MT. Its file is named `spider-walker-film-after-ea512abc.png`, a name given before the branch moved: the log's HEAD line says `c0e631681`.
+- `spider-legs.before-beside-after.jpg` and `spider-legs.after-beside-TE.jpg`: each half 646 by 363 by a plain downscale, each pair 1292 by 363, read by code.
+
+What I see, and I score nothing. Nearer T-E: a thigh is one thickness and no wedge; on the standing legs a knee and a second joint can be told; the feet end blunt. Lower or no better in the hall's view: the two raised thighs stand as heavier, even columns, stouter against the body than T-E's legs; the necks of the lower leg are faint under the coat at this size; the thigh's smooth panels (the hair, item 4) are as they were.
+
+### The second tree
+
+`/home/user/workspace/ste-hb`, which my disk ask named as one that could go, now stands detached at `c0e631681` with a link `node_modules` to the first tree's. Nothing in it is unpushed. It can still go.

@@ -1,0 +1,56 @@
+WHO creatures_builder
+WHEN 11:50:32 PM Dec 11 MT
+HEAD c0e631681200abd4f11f4a29750ef54db85b362c (agent/creatures-spider-r1)
+TREE 0 changed paths
+COMMAND npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (573 out of the store): 420175260 bytes before, 245425864 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-BGkB8t3T.js                       23.93 kB │ gzip:   9.59 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-CAcPCj__.js                   61.78 kB │ gzip:  22.52 kB
+dist/assets/walked-DAtyRxJW.js                     233.59 kB │ gzip:  74.83 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-CIaxqFS8.js  1,453.93 kB │ gzip: 219.40 kB
+dist/assets/world-BzJYzCNd.js                    1,494.08 kB │ gzip: 395.20 kB
+
+✓ built in 31.50s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 31.2s of the 31.5s build (99%).
+
+  total  %build  calls    avg    max  callback
+  25.2s     80%      1  25.2s  25.2s  plugin vite:prepare-out-dir · renderStart
+   2.8s      9%    209   13ms   2.8s  plugin showcase-facts · load
+   2.3s      7%      1   2.3s   2.3s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+
+WHO creatures_builder
+WHEN 11:51:05 PM Dec 11 MT
+HEAD c0e631681200abd4f11f4a29750ef54db85b362c (agent/creatures-spider-r1)
+TREE 0 changed paths
+COMMAND npm run still -- --scene world --view spider.walker --out out/work/creatures/sp1/draw/spider-walker-film-after-ea512abc.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view spider.walker --out out/work/creatures/sp1/draw/spider-walker-film-after-ea512abc.png
+
+still: out/work/creatures/sp1/draw/spider-walker-film-after-ea512abc.png
+  the world, the view spider.walker in the state it names: the preset roots.rears at tick 60; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 2199.80 s to draw, 16.00 s to load
+  of the 2199.798 s to draw: 2198.677 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 1.121 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 ce2393afa98f7d60fcbe38f55d0b607d5f008fc6b317ba0ba0c395c20218dd32
+  No stand-in piece is in the list the picture is drawn from: it names 325 built models of 321 parts and 11 built sheets of water of 11 parts.
+RC 0
+
