@@ -1,0 +1,70 @@
+// n4573: ONE READ BY CODE, PREPARED ON PAPER. NOT TO BE STARTED but on the deputy's word.
+// What it does: serves the built site that stands at out/work/test-creatures-live/dist on 127.0.0.1 (tools/lib/serve.mjs), opens its plain
+// address in the browser of the tests (tools/lib/browser.mjs: headless shell, the same flags), as a visitor opens it: no word in the address,
+// no frame held, no key, no click. It reads window.showcase.state().tick 10 s and 30 s after the address was asked, then closes everything.
+// It builds nothing and writes one text file beside itself: tick-read.txt. It ends by itself inside 100 s whatever the page does.
+// Run from the root of the public clone:  env -u SOUND_CREDENTIAL timeout 115 node out/work/sound_builder/n4573/tick-read.mjs
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, '..', '..', '..', '..');
+const out = join(here, 'tick-read.txt');
+if (existsSync(out)) { console.log('tick-read.txt stands already: the read was made; nothing is run twice'); process.exit(99); }
+const say = (line) => { appendFileSync(out, `${line}\n`); console.log(line); };
+const free = () => execFileSync('df', ['-m', '--output=avail', '/', '/dev/shm']).toString().split('\n').slice(1).map((s) => s.trim()).filter(Boolean).join(' / ');
+const load = () => readFileSync('/proc/loadavg', 'utf8').trim();
+const clock = () => execFileSync('date', ['+%-I:%M:%S %p MT'], { env: { ...process.env, TZ: 'America/Boise' } }).toString().trim();
+
+// The end, whatever happens: 100 s after the start, the process goes.
+setTimeout(() => { say(`ENDED BY THE BOUND of 100 s at ${clock()}; free ${free()} MB; load ${load()}`); process.exit(3); }, 100000).unref();
+
+say(`n4573, one read. Start ${clock()}. Free MB (work disk / memory disk): ${free()}. Load: ${load()}.`);
+say(`HEAD ${execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()}; credential set: ${process.env.SOUND_CREDENTIAL === undefined ? 'no' : 'YES'}`);
+if (process.env.SOUND_CREDENTIAL !== undefined) { say('the credential is set: nothing is started'); process.exit(4); }
+
+const { launchBrowser, openPage } = await import(join(root, 'tools', 'lib', 'browser.mjs'));
+const { serveDist } = await import(join(root, 'tools', 'lib', 'serve.mjs'));
+const server = await serveDist({ dir: join(root, 'out', 'work', 'test-creatures-live', 'dist') });
+const launched = await launchBrowser();
+const { context, page } = await openPage(launched.browser, { width: 1280, height: 720 });
+const said = [];
+const outside = [];
+page.on('console', (m) => { if (m.type() === 'error') said.push(`error: ${m.text()}`); });
+page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
+page.on('request', (r) => { if (!r.url().startsWith(server.url) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) outside.push(r.url()); });
+
+/** What the page says of itself now; every word of it read, nothing set. */
+const read = () => page.evaluate(() => {
+  const line = document.getElementById('loading');
+  const stage = document.getElementById('stage');
+  let state = null, why = null;
+  try { state = window.showcase.state(); } catch (e) { why = String(e && e.message ? e.message : e); }
+  return {
+    tick: state ? state.tick : null, at: state?.walker?.table?.at ?? null, fault: state?.fault ?? null, noState: why,
+    showcase: typeof window.showcase, loadingLineHidden: line ? (line.hidden || getComputedStyle(line).display === 'none') : 'no such element',
+    stageCovered: stage ? stage.classList.contains('covered') : 'no such element', visible: document.visibilityState, focus: document.hasFocus(),
+  };
+});
+const at = async (seconds, t0) => {
+  await new Promise((r) => setTimeout(r, Math.max(0, t0 + seconds * 1000 - Date.now())));
+  const asked = (Date.now() - t0) / 1000;
+  let got;
+  try { got = await read(); } catch (e) { got = { failed: String(e.message).split('\n')[0] }; }
+  say(`READ at ${seconds} s: asked ${asked.toFixed(1)} s, answered ${((Date.now() - t0) / 1000).toFixed(1)} s after the address was asked: ${JSON.stringify(got)}`);
+};
+
+const t0 = Date.now();
+say(`address asked at ${clock()}: the plain address of the site, nothing after it (browser build ${launched.build}, ${launched.kind})`);
+page.goto(server.url, { waitUntil: 'commit', timeout: 90000 }).catch((e) => say(`goto: ${String(e.message).split('\n')[0]}`));
+await at(10, t0);
+await at(30, t0);
+say(`the page said in error: ${said.length ? said.slice(0, 5).join(' | ') : 'nothing'}`);
+say(`addresses asked outside this machine: ${outside.length ? outside.slice(0, 5).join(' | ') : 'none'}`);
+await context.close().catch(() => undefined);
+await launched.browser.close().catch(() => undefined);
+await server.close();
+say(`End ${clock()}, ${((Date.now() - t0) / 1000).toFixed(1)} s after the address was asked. Free MB: ${free()}. Load: ${load()}.`);
+process.exit(0);
