@@ -1,0 +1,29 @@
+WHO scenes_near_builder
+DATE Sat Dec 12 03:48:01 MST 2026
+ASK 69, the lead's word by the deputy's note n4452 point 1. Read whole before it, 3:47 AM MT: kit/addenda/002-this-chat-first-cap-compilation.md Part A rule 5; kit/addenda/004-the-card-second-version.md rule 10 and its line 37.
+CHECK ALONE AND FIRST, 3:47 AM MT: ps -eo pid,comm,args, lines with 'blend' other than the check itself: none. No node, vitest, vite or still process.
+FREE BEFORE (df -m): work disk 1299 MB, memory disk 2014 MB
+RULE 10: the listing writes one text file under out/work/near/removal-ask69 on the work disk (reckoned under 2 MB) and nothing on the memory disk.
+COMMAND tar -tJf /dev/shm/near-tools-n4190/blender-4.5.17-linux-x64.tar.xz > out/work/near/removal-ask69/tar-list.txt
+RC 0
+SECONDS 27
+lines listed: 6485; stderr bytes: 0; first: blender-4.5.17-linux-x64/; last: blender-4.5.17-linux-x64/readme.html
+COMMAND xz -t /dev/shm/near-tools-n4190/blender-4.5.17-linux-x64.tar.xz
+RC 0
+COMMAND (cd /dev/shm/near-tools-n4190 && grep blender-4.5.17-linux-x64.tar.xz blender-4.5.17.sha256 | sha256sum -c -)
+blender-4.5.17-linux-x64.tar.xz: OK
+RC 0
+files and links in the unpacked folder: 5609; entries of the tar that are not folders: 5609
+in the folder but not in the tar: 0
+in the tar but not in the folder: 0
+DATE Sat Dec 12 03:49:23 MST 2026
+JUST BEFORE THE REMOVAL: processes with blend, node, vitest, vite or still.mjs: 0. No test, no build, no Blender job runs.
+FREE BEFORE (df -m): work disk 1298 MB, memory disk 2014 MB
+du -sm /dev/shm/near-tools-n4190/blender-4.5.17-linux-x64: 1125 MB
+COMMAND rm -r --one-file-system /dev/shm/near-tools-n4190/blender-4.5.17-linux-x64
+RC 0
+FREE AFTER (df -m): work disk 1298 MB, memory disk 3139 MB
+what stands in /dev/shm/near-tools-n4190 now: blender-4.5.17-linux-x64.tar.xz blender-4.5.17.sha256 
+what stands in /dev/shm now, MB by du: 361 /dev/shm/near-tools-n4190 342 /dev/shm/near-moved 139 /dev/shm/near-gate-scratch 
+made again by: tar -xJf /dev/shm/near-tools-n4190/blender-4.5.17-linux-x64.tar.xz -C <a folder with 1,125 MB to spare>
+ENDED Sat Dec 12 03:49:24 MST 2026
