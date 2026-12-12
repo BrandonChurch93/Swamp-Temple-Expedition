@@ -1,0 +1,35 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 8aa96fa48fd6813792faa13529db54c1d306bfdf
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 7:54:53 AM MT, Dec 12; ended 7:55:10 AM MT, Dec 12
+what: the throat file on the merge
+command: npx vitest run src/scenes/flooded/throat.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+THROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > W from the side room's start at the three headings: where he stands, a sidestep and W free him, the key A at each of the three
+THROAT with the side, heading 275: stands true at [1.495, -2.200, -38.167] in flooded.open; freed by KeyA
+THROAT with the side, heading 280: stands true at [1.490, -2.200, -38.177] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.406, -2.200, -38.348] in flooded.open; freed by KeyA
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > fails on a broken copy: without the side he stands in the throat at each of the three headings, and the keys that free him are D, A, A, not the whole room's A, A, A
+THROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyD
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyA
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyA
+
+ ✓ |others| src/scenes/flooded/throat.test.ts (5 tests) 4771ms
+     ✓ W from the side room's start at the three headings: where he stands, a sidestep and W free him, the key A at each of the three  2614ms
+     ✓ fails on a broken copy: without the side he stands in the throat at each of the three headings, and the keys that free him are D, A, A, not the whole room's A, A, A  2144ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:54:56
+   Duration  13.92s (transform 779ms, setup 0ms, import 8.94s, tests 4.77s, environment 0ms)
+
+--- end of output ---

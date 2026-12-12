@@ -204,3 +204,26 @@ src/perform person 5, whole 134.
 
 STILL RED, the lead's to rule, not the engine's to change: gap.test.ts 161 and 212, boat-way.test.ts 112.
 NOT RUN on this head: the other slow files, the page file, the 720-walk comparison.
+
+## The wall end on main of today (written 8:20 AM MT, Dec 12)
+
+MEASURED. Two merges, no rebase, nothing else changed: 8aa96fa48fd6813792faa13529db54c1d306bfdf (main d8275c992 into
+6d2f08b42) and on it 906f67ffcb83515e4407b879b5657ab07d51849f (main 1b9ffa497, the first publish head). Against main
+the branch differs in five files: src/walk/state.ts, src/walk/wall-end.test.ts, src/walk/wall-end-scan.test.ts,
+src/scenes/flooded/throat.test.ts, tests/QUICK-SET.txt.
+
+| head | tsc | throat file | person-coarse alone | quick list whole |
+|---|---|---|---|---|
+| 8aa96fa48 | rc 0 | rc 0, 5 passed | rc 0, 5 passed | rc 0, 333 files, 3,340 passed, 1 expected fail, 2 skipped |
+| 906f67ffc | rc 0 | rc 0, 5 passed | rc 0, 5 passed | rc 0, 334 files, 3,345 passed, 1 expected fail, 2 skipped |
+
+Person-coarse on both: the take did not move; the file's pins (lines 37 to 40) stand untouched: 41,158 ticks, inputs
+b8a368bc4328c5fa91ca1eb94732bf3aa644f7f171390689cdde8a17a6529a42, calls
+f60dd14efed2ae956ef66439e82135b13cd6b75184270f5f9c44e395bd82051f, stood
+13e9fa01ad4788db60fca01fce39446834854593a62778272126e78599e1110f.
+
+The lead's one thing of 7:31 AM (that the broken copy holds the opposite): it stood already, line 159 of
+src/scenes/flooded/throat.test.ts on these heads, from b6b8bbd7f. Nothing was added.
+
+NOT RUN on these heads: the slow files, the page file. Logs: red-green/wall-end/wall-end-*-8aa96fa48.txt and
+wall-end-*-merge2.txt.

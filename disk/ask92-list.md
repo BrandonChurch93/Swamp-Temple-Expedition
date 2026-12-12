@@ -78,3 +78,11 @@ carry no lock. The check is run again just before the removal; a profile that a 
 
 Could go: 500 packs, 553.7 MB, and 29 profiles, 111.5 MB: 665 MB. Free now: work disk 505 MB, memory disk 2,667 MB.
 The lists were made by out/work/scratch/store-list.py (reads only).
+
+## Done (written 8:20 AM MT, Dec 12)
+
+On the deputy's word (note n4528) exactly the names of the two lists at 6c6d22180 were taken away, one by one, each
+checked first (a pack: a plain file of that name and the listed size; a profile: a folder of that name that no process
+names, holds open, stands in or locks). MEASURED: packs 2,334 before, 500 gone (553.7 MB), none left out, 1,834 after;
+profiles 29 before, 29 gone, 0 after; no browser process ran. Work disk 505 MB free before, 1,171 after; memory disk
+2,665. The names as they went: disk/ask92-removed.txt. Done by out/work/scratch/ask92-go.py.

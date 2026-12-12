@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 8aa96fa48fd6813792faa13529db54c1d306bfdf
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 7:55:19 AM MT, Dec 12; ended 8:00:42 AM MT, Dec 12
+what: person-coarse alone on the merge
+command: npx vitest run src/walk/person-coarse.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/person-coarse.test.ts (5 tests) 313149ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  60980ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  105085ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  56399ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  12971ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:55:21
+   Duration  321.20s (transform 974ms, setup 0ms, import 7.86s, tests 313.15s, environment 0ms)
+
+--- end of output ---

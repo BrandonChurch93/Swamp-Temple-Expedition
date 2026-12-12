@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 906f67ffcb83515e4407b879b5657ab07d51849f
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 8:08:58 AM MT, Dec 12; ended 8:09:01 AM MT, Dec 12
+what: tsc on the merge of main 1b9ffa497
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
