@@ -1,0 +1,242 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-second)
+HEAD: 71d40e9ccf1daebe74eea698f433e5c6baa55e41
+TREE: 1 changed files
+FREE MB AT START: 720
+TIME: 5:23:31 AM MT, Dec 12, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/tools/seq-floor-second.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor-second.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/seq-floor-second.test.mjs (16 tests | 16 failed) 27ms
+     × is named: once in 1,000 ms, with the key its count is written under, and the lower floor holds no new number 11ms
+     × keeps the least of both kinds in the same place, and counts the readings each second apart 4ms
+     × leaves what the watch says as it was where no reading each second was taken 1ms
+     × under the stop line says the same stop in the same words as the reading before a frame, and the run then stops 1ms
+     × once a stop is said, neither kind of reading asks the disk again, and the stop stays the first one 1ms
+     × a disk that cannot be read stops the run, and a reading that throws is such a disk: a clock has no one to throw to 0ms
+     × with no frame left to draw it reads and keeps the least, and stops nothing 0ms
+     × the end line holds the count under its key, and its lowest is the least of both kinds 1ms
+     × the end line of a run stopped by a reading each second says the stop, and is no pass 1ms
+     × the end line of a run with no reading each second holds no such key: it reads as it did 1ms
+     × the departure holds the count beside the readings while drawing, its least is the least of both, and none is said where none was taken 1ms
+     × starts one clock, after the start line and the watch, under the flag only, and it never holds the command open 1ms
+     × ends the clock in the exit hook, before the end line is written 1ms
+     × tells the clock where the run stands before each frame, and that no frame is left once the run of frames is over 1ms
+     × does not write the frame in drawing where a reading each second said stop while it was drawn 1ms
+     × the same lines, run by a clock: a frame that takes 78 s is read 78 times, and a stop while it draws leaves it unwritten 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the watch (a) > is named: once in 1,000 ms, with the key its count is written under, and the lower floor holds no new number
+AssertionError: expected undefined to deeply equal { everyMs: 1000, …(2) }
+
+- Expected:
+{
+  "by": "the deputy's note n4478 of Dec 12, 2026, 5:17 AM MT",
+  "everyMs": 1000,
+  "key": "readingsEachSecond",
+}
+
++ Received:
+undefined
+
+ ❯ tests/tools/seq-floor-second.test.mjs:47:22
+     45| describe('the reading each second: the watch (a)', () => {
+     46|   it('is named: once in 1,000 ms, with the key its count is written un…
+     47|     expect(second()).toEqual({ everyMs: 1000, key: 'readingsEachSecond…
+       |                      ^
+     48|     expect(Object.isFrozen(second())).toBe(true);
+     49|     expect(Object.keys(LOWER_FLOOR)).not.toContain('everyMs');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the watch (a) > keeps the least of both kinds in the same place, and counts the readings each second apart
+TypeError: watch.between is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:57:18
+     55|     const watch = floorWatch({ floor, freeMb: disk.read });
+     56|     expect(watch.before(0, 300)).toBeNull();
+     57|     expect(watch.between(0, 300)).toBeNull();
+       |                  ^
+     58|     expect(watch.between(0, 300)).toBeNull();
+     59|     expect(watch.said()).toEqual({ leastFreeMb: 700, readings: 1, stop…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the watch (a) > leaves what the watch says as it was where no reading each second was taken
+TypeError: watch.saidBetween is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:73:18
+     71|     watch.before(0, 300);
+     72|     watch.before(1, 301);
+     73|     expect(watch.saidBetween()).toEqual({ readings: 0 });
+       |                  ^
+     74|     expect(watch.said()).toEqual({ leastFreeMb: 880, readings: 2, stop…
+     75|     expect(Object.keys(watch.said())).toEqual(['leastFreeMb', 'reading…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the watch (a) > under the stop line says the same stop in the same words as the reading before a frame, and the run then stops
+TypeError: between.between is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:82:26
+     80|     const between = floorWatch({ floor, freeMb: reader(900, 499).read …
+     81|     expect(between.before(3, 303)).toBeNull();
+     82|     const stop = between.between(3, 303);
+       |                          ^
+     83|     const before = floorWatch({ floor, freeMb: reader(900, 499).read }…
+     84|     before.before(2, 302);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the watch (a) > once a stop is said, neither kind of reading asks the disk again, and the stop stays the first one
+TypeError: watch.between is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:97:24
+     95|     const disk = reader(499, 100, 50);
+     96|     const watch = floorWatch({ floor, freeMb: disk.read });
+     97|     const stop = watch.between(0, 300);
+       |                        ^
+     98|     expect(watch.between(0, 300)).toBe(stop);
+     99|     expect(watch.before(0, 300)).toBe(stop);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the watch (a) > a disk that cannot be read stops the run, and a reading that throws is such a disk: a clock has no one to throw to
+TypeError: watch.between is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:115:26
+    113|     for (const figure of [null, undefined, Number.NaN, '900', new Erro…
+    114|       const watch = floorWatch({ floor, freeMb: reader(figure).read });
+    115|       const stop = watch.between(2, 302);
+       |                          ^
+    116|       expect(stop).toEqual({ place: 2, frame: 302, freeMb: null, words…
+    117|       expect(watch.said()).toEqual({ leastFreeMb: 1000, readings: 0, s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the watch (a) > with no frame left to draw it reads and keeps the least, and stops nothing
+TypeError: watch.between is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:126:18
+    124|     const watch = floorWatch({ floor, freeMb: disk.read });
+    125|     watch.before(0, 300);
+    126|     expect(watch.between(1, null)).toBeNull();
+       |                  ^
+    127|     expect(watch.between(1, null)).toBeNull();
+    128|     expect(watch.between(1, null)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the end line and the departure (c) > the end line holds the count under its key, and its lowest is the least of both kinds
+TypeError: watch.between is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:140:11
+    138|     const watch = floorWatch({ floor, freeMb: reader(990, 715, 720, 76…
+    139|     watch.before(0, 300);
+    140|     watch.between(0, 300);
+       |           ^
+    141|     watch.before(1, 301);
+    142|     watch.between(1, 301);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the end line and the departure (c) > the end line of a run stopped by a reading each second says the stop, and is no pass
+TypeError: watch.between is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:156:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the end line and the departure (c) > the end line of a run with no reading each second holds no such key: it reads as it did
+TypeError: watch.saidBetween is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:167:18
+    165|     watch.before(0, 300);
+    166|     watch.before(1, 301);
+    167|     expect(watch.saidBetween()).toEqual({ readings: 0 });
+       |                  ^
+    168|     log.end({ exitCode: 0, recorded: true, watch, freeMbAtEnd: 780, fr…
+    169|     expect(Object.keys(lines()[1])).toEqual(['line', 'run', 'at', 'pid…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the end line and the departure (c) > the departure holds the count beside the readings while drawing, its least is the least of both, and none is said where none was taken
+TypeError: watch.between is not a function
+ ❯ tests/tools/seq-floor-second.test.mjs:181:11
+    179|     const watch = floorWatch({ floor, freeMb: reader(700, 640, 655).re…
+    180|     watch.before(0, 300);
+    181|     watch.between(0, 300);
+       |           ^
+    182|     watch.between(0, 300);
+    183|     const whole = floorDeparture({ floor, watch, settingGb: config.wor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the command (b) > starts one clock, after the start line and the watch, under the flag only, and it never holds the command open
+AssertionError: expected -1 to be greater than -1
+ ❯ tests/tools/seq-floor-second.test.mjs:204:16
+    202|   it('starts one clock, after the start line and the watch, under the …
+    203|     const at = code.indexOf(clock);
+    204|     expect(at).toBeGreaterThan(-1);
+       |                ^
+    205|     expect(code.split('setInterval(')).toHaveLength(2);
+    206|     expect(at).toBeGreaterThan(code.indexOf('const begun = floorLog.st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the command (b) > ends the clock in the exit hook, before the end line is written
+AssertionError: expected -1 to be greater than -1
+ ❯ tests/tools/seq-floor-second.test.mjs:221:18
+    219|   it('ends the clock in the exit hook, before the end line is written'…
+    220|     const hook = code.indexOf("process.on('exit', (code) => {\n      c…
+    221|     expect(hook).toBeGreaterThan(code.indexOf(clock));
+       |                  ^
+    222|     expect(hook).toBeLessThan(code.indexOf('floorLog.end({'));
+    223|     expect(code.split('clearInterval(everySecond)')).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the command (b) > tells the clock where the run stands before each frame, and that no frame is left once the run of frames is over
+AssertionError: expected -1 to be greater than -1
+ ❯ tests/tools/seq-floor-second.test.mjs:229:18
+    227|     const loop = code.slice(code.indexOf('for (const run of runs) {'),…
+    228|     const told = loop.indexOf('floorAt.place = place; floorAt.frame = …
+    229|     expect(told).toBeGreaterThan(-1);
+       |                  ^
+    230|     expect(told).toBeLessThan(loop.indexOf('if (watch && watch.before(…
+    231|     expect(loop.trimEnd().endsWith('floorAt.frame = null;')).toBe(true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the command (b) > does not write the frame in drawing where a reading each second said stop while it was drawn
+AssertionError: expected 1803 to be less than 706
+ ❯ tests/tools/seq-floor-second.test.mjs:246:18
+    244|     expect(drawn).toBeGreaterThan(-1);
+    245|     expect(stop).toBeGreaterThan(drawn);
+    246|     expect(stop).toBeLessThan(written);
+       |                  ^
+    247|     expect(stop).toBeLessThan(loop.indexOf('frames.push(row);'));
+    248|     // And the stop still ends the list of runs: the same line stands …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL   others  tests/tools/seq-floor-second.test.mjs > the reading each second: the command (b) > the same lines, run by a clock: a frame that takes 78 s is read 78 times, and a stop while it draws leaves it unwritten
+TypeError: Cannot read properties of undefined (reading 'everyMs')
+ ❯ run tests/tools/seq-floor-second.test.mjs:259:103
+    257|       const watch = floorWatch({ floor, freeMb: () => { state.asked +=…
+    258|       const floorAt = { place: 0, frame: 300 };
+    259|       const everySecond = setInterval(() => { watch.between(floorAt.pl…
+       |                                                                                                       ^
+    260|       let place = 0;
+    261|       for (let index = 300; index < 300 + count; index += 1) {
+ ❯ tests/tools/seq-floor-second.test.mjs:275:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed (16)
+   Start at  12:23:32
+   Duration  331ms (transform 57ms, setup 0ms, import 86ms, tests 27ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 1
+RC: 1

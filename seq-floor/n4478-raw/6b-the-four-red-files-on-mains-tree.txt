@@ -1,0 +1,225 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-second)
+HEAD: 7fa8ff38b643239b2f3eab57294c826df93a41f1
+TREE: 3 changed files
+FREE MB AT START: 720
+TIME: 5:30:34 AM MT, Dec 12, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- src/scenes/boardwalk/models.test.ts src/scenes/gate/models.test.ts tests/creatures/alligator-model.test.ts tests/tools/parts.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/boardwalk/models.test.ts src/scenes/gate/models.test.ts tests/creatures/alligator-model.test.ts tests/tools/parts.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest in the escape it floats higher by the config's number, its back and tail flat behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+ESCAPE REST floating 0.04 m higher: 2263 of 15339 points over the water (head 1178, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+ESCAPE REST at 0: 339 of 15339 points over the water (head 334, back 5, tail 0)
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before
+ESCAPE REST drawn 0.02 m lower than it floats (line 2): 1124 of 15339 points over the water (head 714, behind it 410), the highest 85 mm; at the float itself 2263 (head 1178, behind it 1085), the highest 164 mm
+ESCAPE REST drawn 0.02 m lower than it floats (line 1): 1124 of 15339 points over the water (head 714, behind it 410), the highest 85 mm; at the float itself 2263 (head 1178, behind it 1085), the highest 164 mm
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+LANDING REST drawn 0.04 m higher: 2263 of 15339 points over the water (head 1178, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+THE PASS drawn 0.04 m higher: 1300 of 15339 points over the water (head 1120, back 180, tail 0), the highest 72 mm
+THE PASS at 0: 339 of 15339 points over the water (head 334, back 5, tail 0), the highest 32 mm
+LANDING REST at 0: 339 of 15339 points over the water (head 334, back 5, tail 0)
+
+ ❯  others  tests/creatures/alligator-model.test.ts (15 tests | 2 failed) 2559ms
+     ✓ is the file its record names: one skin of the kit's material with UVs over one skeleton, the spine a chain on the middle line of its solid and as long 145ms
+     ✓ fails on a broken copy of each thing it guards  1028ms
+     × lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none 115ms
+     × fails on broken copies: no table entry, a sheet under another name, one that is missing, one changed, one that is no square of a power of two, and a generated picture that was touched 64ms
+     ✓ sets only bones the file holds, each by its name, and they put the file's joints where the rig's chain has them 18ms
+     ✓ fails on broken copies: a first bone left at the file's rest place, turns told in the body's frame, and a bone the file lacks 28ms
+     ✓ afloat, little of the skin lies over the water: some of the head and some of the back behind it, no more than an eye bump high 100ms
+     ✓ at its rest in the escape it floats higher by the config's number, its back and tail flat behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more 142ms
+     ✓ each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before 127ms
+     ✓ at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before  405ms
+     ✓ gliding, the legs lie back along the flanks: each bone of a leg along the bone it hangs on in the file, and so laid the skin passes its solid to a side by less than half the walker's body 87ms
+     ✓ hands in one thing an animal that shows: the whole file, its place and the bones of the tick, under the animal's own part 3ms
+     ✓ fails on broken copies: a thing with a node beside its bones, one with no bones, one with a bone the file lacks, two animals under one part 1ms
+     ✓ holds, on every point of every material, the tone as one float and the look's masks with the wet in their green, as its record says 34ms
+     ✓ fails on broken copies: no tone, a tone under another name, a tone held as shares of a whole number, a tone of nought, no masks, moss, a hide that is not open, a wet its record does not say, a hide that shows through, and a record of another tone 253ms
+ ❯  others  tests/tools/parts.test.mjs (38 tests | 1 failed) 3865ms
+     ✓ takes a good list: a plain stand-in and staging in code both read as stand-ins 2ms
+     ✓ names a state the kit does not have 0ms
+     ✓ takes the mark of the stop's frames beside any state, counts the row in its state, and takes neither mark as a state 1ms
+     ✓ does not let a row read as built over a part that is a stand-in or staging in code (addendum 005, rules 54 and 55) 0ms
+     ✓ asks a part made by script for the branch and the commit of its script (addendum 005, rule 56) 0ms
+     ✓ asks a built part made by code for the line of the kit that plans code for it (addendum 005, rule 55) 0ms
+     ✓ asks a fallback for which one was taken and where it is logged 0ms
+     ✓ names every other break of a row: no id, no name, a method that is no heading, no file, an unknown key, mark and light 1ms
+     ✓ names a list that is no list, an empty one, and one whose unit is not its folder's 0ms
+     ✓ finds the folder of a unit of an area, of a creature and of the hands 0ms
+     ✓ writes every part with its unit, its state and what it is made of; a unit with no folder waits 2ms
+     ✓ fails on a unit whose folder is there with no list in it 0ms
+     ✓ fails on a part named twice in the world 0ms
+     ✓ fails on a state the kit does not have, on a list that is not JSON, and on a file that is not in the repo 3ms
+     ✓ fails on a built part whose file lies on the disk and is not tracked by git, and where git gives no answer (addendum 005, rule 56) 3ms
+     ✓ asks git itself which files it tracks, and gives no answer where git gives none 1ms
+     ✓ fails on a list in a folder that is the folder of no unit 0ms
+     ✓ removes nothing: a part of the register that is in no list fails 0ms
+     ✓ keeps the hashes of the stand-in files when a part stops being a stand-in 1ms
+     ✓ names a key of tools.parts that the config does not hold 6ms
+     ✓ asks a row with the mark for the three and no more, and a row with the three for the mark 1ms
+     ✓ keeps the row as the register last had it, with the mark and the three, and counts it apart 2ms
+     ✓ fails on an ended row that never stood in the register, and on one that is not as it last stood 1ms
+     ✓ lets the mark stand only when the addendum lies in the kit and ends the part by name under the rule named 3ms
+     ✓ lets the mark stand only when its commit is one git knows and lies behind the head 2ms
+     ✓ fails where the id of the ended part still stands in a tracked file of the source that is not its folder's list 3ms
+     ✓ reads the newest kept record of a still of a view of the unit that lists its stand-ins: fails where the part is among them, and where no such record is kept 5ms
+     ✓ reads a kept record of a still of a view only where it says its list is of the still's own draw: one without the word, or whose word is another, is never read as the view's 10ms
+     ✓ takes a kept still of the world at the unit's own preset as well, says which of the two kinds it read, and holds the record to the commit that ends the part 6ms
+     ✓ reads the frame's own rows of a kept still of the world at a preset where its record proves them, refuses the record where the proof does not agree and never reads an older one in its place, and reads a record that tells nothing of the frame as before 11ms
+     ✓ reads the still's own written record of a frame at a preset by the word that lies beside its list: with the word draw the rows come out as themselves; with the word draw and a proof that does not agree the refusal says that the opening's sum tells nothing of that list; with the word opening it says by the opening's sum which side is off  3531ms
+     ✓ measures the layout by code, with no browser: fails on a solid of the part's name, on room left between the solids its name names, and on a layout it cannot read 3ms
+     ✓ reads the mark from the config, and refuses one that is also a mark or a state 3ms
+     ✓ asks git itself whether a commit lies in another: yes, no, and no answer for a commit git does not know 0ms
+     ✓ asks git itself whether a commit lies behind the head, and gives no answer where git gives none 142ms
+     × have no fault: every folder that is there has a list in the format 56ms
+     ✓ rest, for every built part, on files that git tracks (addendum 005, rule 56) 57ms
+     ✓ give a register with every unit of the config, in the config's order 0ms
+ ❯  others  src/scenes/boardwalk/models.test.ts (20 tests | 1 failed) 4818ms
+     ✓ hands to the page the table the config names, and of a part in pieces the one piece its state says 3ms
+     ✓ names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size 83ms
+     ✓ hands in each node of the cut file as a model of its own while the pieces fall, each where the share of the fall has it 37ms
+     ✓ holds each node of a file in pieces once, at the rest the table gives, and each length that fell lies on the planks or in the water 100ms
+     ✓ lays the thickest length that fell onto the planks wholly on a floor of the layout and beside the walker, clear of the middle line of the path by more than half his body 66ms
+     ✓ lays the wood of every length that fell onto the planks over a floor of the layout: no point of it lies past the planks' edge 67ms
+     ✓ lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks  2296ms
+     × puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names 80ms
+     ✓ lays the bare wood of a break face or a cut end on a surface of its own, which wears the sheets of the wood it belongs to 12ms
+     ✓ hangs the wood of every stub of the cut curtain clear of the walker: no point of it lower than his eyes comes nearer to the middle line of the path than half his body 41ms
+     ✓ keeps the wood of every stub clear of the walker through its whole swing: at no angle up to the one the table gives it does a point lower than his eyes come nearer to the middle line of the path than half his body 194ms
+     ✓ ends the stubs that hang lower than his eyes at unlike heights: no row of cuts at one height, and their ends spread over more than half the width of his body 30ms
+     ✓ shows the two thick cut stubs in a view of the unit, one at each side of the way: the bark of both hangs whole inside the frame of the layout's camera of one picture the unit is judged beside 26ms
+     ✓ cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours 65ms
+     ✓ lays the masks of the look on the top of the deck: moss in patches on a part of the boards and never evenly, wet over most of them 54ms
+     ✓ stands each model where world/layout.json has its thing  516ms
+     ✓ carries the foot of a thing that lies across the planks and stops no body down into the water beside the deck, and none of it under the planks 9ms
+     ✓ opens the canopy where the axis of each shaft, followed towards the sun of the layout, leaves it, and nowhere beside it 104ms
+     ✓ stands every reed as a stem with a girth: a ring of three points round an area at its foot, no sheet whose foot is a line (take 169; the deputy's note n4263, point 4a) 126ms
+     ✓ holds the curtain's still sweep to the bark of the trunk right of the break: of its corners round that trunk the middle one stands under 0.05 m out of the trunk's skin and fewer than half stand further out than that (take 170; the deputy's notes n4263, point 4b, and n4351, point 1)  901ms
+ ❯  others  src/scenes/gate/models.test.ts (8 tests | 1 failed) 1985ms
+     ✓ names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size, and hands every one of them in at every state, where the file has it  346ms
+     × puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each sheet the table names 23ms
+     ✓ cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one tress and nothing of its neighbours 118ms
+     ✓ stands the roof tree where the layout has its cylinder: its foot on the cylinder's foot and its top under the cylinder's top, round the cylinder's axis; as thick as the cylinder at the roof line between its flanges, and no flange longer than the cylinder is wide 7ms
+     ✓ lays every root on the stone of the temple front or on the roof tree as it is built: no point of a root lies farther from the stone and from the tree's model than half the layout's trunk is wide, and the roots reach from the tree's foot down to the tier below the top 194ms
+     ✓ keeps the dressing off the walker: where he walks or wades under the sky no point of it lower than his eyes and his body's width above the highest floor stands out of the stone by more than half his body, and none lies where the round door stands or rolls 141ms
+     ✓ keeps the dressing out of every room: no point of it lies inside the bounds of an area that has a floor of its own and no fog 75ms
+     ✓ shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, a tenth of the points of each part lie, and points of the roof tree  1075ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/alligator-model.test.ts > the sheets the built body wears > lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "alligator-hide: the picture its sheets were made out of, pipeline/generated/alligator/alligator-hide.generated.png, is not in the repo.",
++ ]
+
+ ❯ tests/creatures/alligator-model.test.ts:137:37
+    135|     expect(bareFaults(text(tablePath))).toEqual([]);
+    136|     expect(tableFaults(tablePath)).toEqual([]);
+    137|     expect(faults(text(tablePath))).toEqual([]);
+       |                                     ^
+    138|   });
+    139|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL   others  tests/creatures/alligator-model.test.ts > the sheets the built body wears > fails on broken copies: no table entry, a sheet under another name, one that is missing, one changed, one that is no square of a power of two, and a generated picture that was touched
+AssertionError: expected 'alligator-hide: the picture its sheet…' to match /it was changed/
+
+- Expected:
+/it was changed/
+
++ Received:
+"alligator-hide: the picture its sheets were made out of, pipeline/generated/alligator/alligator-hide.generated.png, is not in the repo."
+
+ ❯ tests/creatures/alligator-model.test.ts:156:52
+    154|     expect(faults(table, made, wider).join(' ')).toMatch(/no square wi…
+    155|     const touched = (path: string): Uint8Array | null => { const bytes…
+    156|     expect(faults(table, made, touched).join(' ')).toMatch(/it was cha…
+       |                                                    ^
+    157|     expect(faults(table, {}).join(' ')).toMatch(/does not name it/);
+    158|     expect(tableFaults('').join(' ')).toMatch(/no such file is there/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL   others  tests/tools/parts.test.mjs > the lists of the repo as it stands > have no fault: every folder that is there has a list in the format
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "part (roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall): the mark `ended` does not stand: a record is missing: no kept record lists the stand-ins of `roots`, so whether the standins view flags a pixel of the part is UNKNOWN. Such a record is a tracked .json under out, cut, deliver with `drawn` and `standIns`, of one of two kinds: a still of a view of the unit (roots.test or roots.walker or roots.murals) whose view.ofState is true, or a still of the world at the preset roots with no tick asked for (npm run still -- --scene world --preset roots); npm run keep copies it there. A record of a view is read only where it says its list is of the still's own draw (`listOf`: draw); one without that word holds the list of the page as it opened (addendum 012, rule 7)",
++   "part (roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower): the mark `ended` does not stand: a record is missing: no kept record lists the stand-ins of `roots`, so whether the standins view flags a pixel of the part is UNKNOWN. Such a record is a tracked .json under out, cut, deliver with `drawn` and `standIns`, of one of two kinds: a still of a view of the unit (roots.test or roots.walker or roots.murals) whose view.ofState is true, or a still of the world at the preset roots with no tick asked for (npm run still -- --scene world --preset roots); npm run keep copies it there. A record of a view is read only where it says its list is of the still's own draw (`listOf`: draw); one without that word holds the list of the page as it opened (addendum 012, rule 7)",
++ ]
+
+ ❯ tests/tools/parts.test.mjs:604:24
+    602|
+    603|   it('have no fault: every folder that is there has a list in the form…
+    604|     expect(got.faults).toEqual([]);
+       |                        ^
+    605|   });
+    606|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL   others  src/scenes/boardwalk/models.test.ts > the built models of the boardwalk > puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names
+AssertionError: swamp-trunk-bark.generated.png: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/scenes/boardwalk/models.test.ts:286:126
+    284|       }
+    285|       // A sheet made out of a generated picture names it, and the pic…
+    286|       if (row.from !== undefined) expect(existsSync(resolve(ROOT, 'pip…
+       |                                                                                                                              ^
+    287|       if (row.alpha === true) {
+    288|         expect(row.cards?.length ?? 0, name).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL   others  src/scenes/gate/models.test.ts > the built dressing of the gate > puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each sheet the table names
+AssertionError: hanging-moss.generated.png: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/scenes/gate/models.test.ts:154:158
+    152|       }
+    153|       // A sheet made out of a generated picture names it, and the pic…
+    154|       if (row.from !== undefined) expect(readdirSync(generated).filter…
+       |                                                                                                                                                              ^
+    155|       if (row.alpha === true) expect(row.cards?.length ?? 0, name).toB…
+    156|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  5 failed | 76 passed (81)
+   Start at  12:30:34
+   Duration  7.24s (transform 2.18s, setup 0ms, import 6.32s, tests 13.23s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 8
+RC: 1

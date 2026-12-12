@@ -1,0 +1,32 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-seq-second)
+HEAD: 71d40e9ccf1daebe74eea698f433e5c6baa55e41
+TREE: 4 changed files
+FREE MB AT START: 720
+TIME: 5:22:58 AM MT, Dec 12, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/tools/seq-floor.test.mjs tests/tools/seq-floor-lines.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq-floor.test.mjs tests/tools/seq-floor-lines.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/seq-floor-lines.test.mjs (25 tests) 2694ms
+     ✓ each start of the command that is refused under the flag adds one line to the file, with the words it said; without the flag none  2412ms
+ ✓  others  tests/tools/seq-floor.test.mjs (41 tests) 3585ms
+     ✓ the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened  572ms
+     ✓ the command refuses the film tier, before a folder is touched, a note written or a page opened  577ms
+     ✓ the command refuses more than one unit, before a folder is touched, a note written or a page opened  582ms
+     ✓ the command refuses a longer run, before a folder is touched, a note written or a page opened  651ms
+     ✓ the command refuses a handed figure beside it, before a folder is touched, a note written or a page opened  588ms
+     ✓ the command refuses the machine's own free disk under the figure, before a folder is touched, a note written or a page opened  588ms
+
+ Test Files  2 passed (2)
+      Tests  66 passed (66)
+   Start at  12:22:59
+   Duration  3.92s (transform 231ms, setup 0ms, import 315ms, tests 6.28s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 5
+RC: 0

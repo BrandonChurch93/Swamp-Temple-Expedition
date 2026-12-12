@@ -1,5 +1,12 @@
 # tools_builder: report
 
+Time: 5:32 AM MT, Dec 12, 2026 (read from the clock before this line was written). Saved: n4478. The reading each second
+is built on `agent/tools-seq-second` (one commit on main 71d40e9cc; the head is in the paper): under the flag only,
+no standing check changed. New file `tests/tools/seq-floor-second.test.mjs`: 16 of 16 red on main, 16 of 16 green
+on the branch; the standing two 66 of 66; quick list 3,257 of 3,267, the 7 red not mine (2 loopback, 5 of the
+sparse tree, the same on main's tree). Paper: `seq-floor/n4478-the-reading-each-second.md`; raw logs in
+`seq-floor/n4478-raw/`. Free: work disk 719 MB, memory disk 2,223 MB.
+
 Time: 5:13 AM MT, Dec 12, 2026 (read from the clock before this line was written). Saved: n4470. Point 3 in words,
 nothing built: the free space read each second while a run under the flag draws, by additions only, with its tests
 and its limits: seq-floor/n4470-the-reading-each-second-in-words.md. The kept take waits on ASK 77.

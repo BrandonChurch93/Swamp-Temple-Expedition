@@ -1,0 +1,15 @@
+1-new-file-on-branch RC 1 seconds 1 free 720
+1-new-file-on-branch RC 0 seconds 1 free 720
+2-standing-two-on-branch RC 1 seconds 5 free 720
+1-new-file-on-branch RC 0 seconds 1 free 720
+2-standing-two-on-branch RC 0 seconds 5 free 720
+0-the-tree-is-mains RC 0 seconds 0 free 720
+0-new-file-on-main-as-it-stands RC 1 seconds 1 free 720
+3-new-file-at-head RC 0 seconds 1 free 720
+4-standing-two-at-head RC 0 seconds 4 free 720
+5-tsc RC 0 seconds 4 free 720
+9-quick-list-whole RC 1 seconds 320 free 720
+9b-the-two-loopback-files RC 0 seconds 6 free 720
+DONE
+6a-the-tree-is-mains-but-the-new-file RC 0 seconds 1 free 720
+6b-the-four-red-files-on-mains-tree RC 1 seconds 8 free 720
