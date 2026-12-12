@@ -649,6 +649,7 @@ part('window', 'the page in a window', () => {
     const over = CONFIG.tiers.film.samples;
     const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'world', device: 'desktop' }, undefined, SIZE, 'light');
     await holdFrames(page);
+    await framesUntil(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
     // The light of each pixel of the picture on the canvas.
     const lights = () => page.evaluate(() => {
       const view = document.getElementById('view');
@@ -715,6 +716,7 @@ part('window', 'the page in a window', () => {
     const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
     const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
     await holdFrames(page);
+    await framesUntil(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
     // The page is held to its ticks: a frame is handed out so long after the one before as so many ticks last.
     const tickMs = 1000 / CONFIG.clock.tickHz;
     const most = CONFIG.clock.maxCatchUpTicks;
@@ -4489,6 +4491,7 @@ part('faults', 'a graphics context that is taken from the page for a while', () 
   test('holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one', async () => {
     const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, { width: 2 * SIZE.width, height: 2 * SIZE.height }, 'light');
     await holdFrames(page);
+    await framesUntil(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
     // The page is held to its ticks: a frame is handed out so long after the one before as so many ticks last.
     const tickMs = 1000 / CONFIG.clock.tickHz;
     const most = CONFIG.clock.maxCatchUpTicks;
