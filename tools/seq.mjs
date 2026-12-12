@@ -57,6 +57,10 @@
 //                   out/work/seq/lower-floor-lines.jsonl: a refusal one line; a run a start line before any work and an
 //                   end line after, with the free disk at the start, the lowest seen and at the end. A run that was
 //                   killed shows as a start line with no end line.
+//                   THE READING EACH SECOND (the deputy's note n4478, Dec 12, 2026): from the start line on, a clock of
+//                   the command reads the same free disk once a second as well, between the readings before each frame.
+//                   The lowest seen is the least of all of them, and the end line and the record hold their count
+//                   (readingsEachSecond). Under the stop line the run stops, and the frame in drawing is not written.
 //
 // The site is drawn only where dist/ was built from the tree's head: where the page names another commit than git
 // does, nothing is drawn and the two commits are named (tools/lib/site-head.mjs).
@@ -83,7 +87,7 @@ import { clipSum, isMemoryDisk } from './lib/seq-core.mjs';
 import { statfsSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { appendFileSync } from 'node:fs';
-import { FLOOR_LINES, floorKilled, floorLines } from './lib/seq-core.mjs';
+import { FLOOR_LINES, FLOOR_SECOND, floorKilled, floorLines } from './lib/seq-core.mjs';
 
 // The lines of a run under the lower floor (tools/lib/seq-core.mjs, FLOOR_LINES): null where --disk-floor-mb is not given.
 let floorLog = null;
@@ -220,6 +224,8 @@ async function main() {
   // Under the lower floor nothing is removed and one clip is drawn at a time: a folder that holds anything is refused,
   // and so is a run while another such run is alive. Both before the page is opened.
   let watch = null; let floorEnd = null;
+  // Where the run stands, for the reading each second: the frames written and the frame in drawing (null: none is left).
+  const floorAt = { place: 0, frame: runs[0]?.from ?? null };
   if (floor) {
     const held = existsSync(outDir) ? readdirSync(outDir, { recursive: true }).map(String).filter((entry) => entry !== 'frames') : [];
     const fault = floorFolderFault({ folder: relative(rootPath(), outDir), entries: held });
@@ -242,12 +248,17 @@ async function main() {
     console.log(`seq: START LINE -> ${relative(rootPath(), linesFile)}`);
     sayNote(null);
     watch = floorWatch({ floor, freeMb: () => diskAt(outDir).freeMb });
+    // The reading each second, from the start line to the exit hook: outside the drawing loop, which waits on the page.
+    // It never holds the command open.
+    const everySecond = setInterval(() => { watch.between(floorAt.place, floorAt.frame); }, FLOOR_SECOND.everyMs);
+    everySecond.unref();
     // Each run records the floor, the count, the free disk before and after and the sum of the clip: in record.json where
     // the run reaches it, and in departure.json of the same folder where it ends without one (a fault, a hand that stops it).
     const clipNow = () => clipSum(existsSync(framesDir) ? readdirSync(framesDir).map((name) => ({ name, bytes: statSync(`${framesDir}/${name}`).size, sha256: sha256OfFile(`${framesDir}/${name}`) })) : []);
     const departureNow = (fault) => { const clip = clipNow(); return floorDeparture({ floor, watch, settingGb: disk.need, framesDrawn: clip.frames, folder: relative(rootPath(), framesDir), clip, freeMbAfter: diskAt(outDir).freeMb, fault }); };
     floorEnd = { recorded: false, fault: null, departureNow };
     process.on('exit', (code) => {
+      clearInterval(everySecond);
       sayNote(new Date().toISOString());
       // The end line, at every ending the run can speak of: the free disk at the start, the lowest seen and at the end.
       const sizes = existsSync(framesDir) ? readdirSync(framesDir).map((name) => statSync(`${framesDir}/${name}`).size) : [];
@@ -293,11 +304,14 @@ async function main() {
     for (const run of runs) {
       for (let index = run.from; index < run.from + run.count; index += 1) {
         // Under the lower floor the machine's own free disk is read again before every frame: under the stop line the run stops.
+        floorAt.place = place; floorAt.frame = index;
         if (watch && watch.before(place, index)) break;
         const drawn = await drawFrame(session, index);
         // The hands are read again at this frame's tick, before the frame is written.
         await mayKeep(session, loaded, index, { given });
         if (drawn.width !== settings.width || drawn.height !== settings.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${settings.width}x${settings.height}`);
+        // A stop said by a reading each second while this frame was drawn: the frame is not written.
+        if (watch && watch.said().stopped) break;
         if (!check) writeOut(`${framesDir}/${frameName(place)}`, drawn.png);
         const row = { place, frame: index, unit: run.unit, sha256: drawn.sha256, pixelSha256: drawn.pixelSha256 };
         if (check) {
@@ -313,8 +327,12 @@ async function main() {
       }
       if (watch && watch.said().stopped) break;
     }
+    // No frame is left to draw: the reading each second goes on and keeps the least, and stops nothing.
+    floorAt.frame = null;
     record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
   } catch (error) {
+    // The run of frames is over: a reading each second after this stops nothing, and the fault stands as it is.
+    floorAt.frame = null;
     // A take that was refused, by the page or at the door, leaves no folder of frames behind it, not even an empty one.
     // A take that brings a hand to the head at a later frame leaves none of the frames written before it.
     // Under the lower floor this run removes nothing, whatever stopped it: the frames written before are kept and named.
