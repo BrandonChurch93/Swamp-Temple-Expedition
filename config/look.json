@@ -325,6 +325,82 @@
         "timesNote": "The build's starting number, set by the quality team at 3:30 AM MT, Dec 7, 2026, beside S07 (view roots.test); it is tuned by measuring, and every change is logged. The hall of roots: a fifth of the common low mist. With the common low mist (0.015 a metre at the floor over 0.01 all through) the glow of the far hole's light stood as a white dome on the floor, widest and brightest at the paving, where S07 has its far end lit from a bright hole high under the arch. MEASURED at roots.test, rough tier, with the low mist of every room at a fifth and the thin mist at 0.013 (a trial; chain L1): the glow a tall column, the floor from 67.8 to 63.7 of 255 (S07 80.0: its floor is lit by the beam's pool, not by mist)."
       }
     },
+    "risenAirByArea": {
+      "note": "The roof light, the shafts and the mist of one room while water has risen in it (the flood of the escape; src/world/pool.ts, risenOf), by its area's id in world/layout.json (src/world/look.ts, RisenAir). A room with no row, and a room whose water has not risen, are lit and misted as on the way in. A key of a shaft's row stands in place of that shaft's number of the way in; a key it leaves out stands as on the way in.",
+      "6": {
+        "note": "The hall of roots (area 6) while the flood of the escape stands in it (S13; kit/04-LOOK.md, 3. The light: \"the last daylight through the roof holes, as S13 shows it, paler than on the way in, in shafts thick with spray and dust\"; line 46: \"inside, the last daylight, paler than on the way in\"). The lead's term of Dec 12, 2026: the roof daylight is weaker than in the same hall on the way in, not only whiter; so every shaft's light on the stone and in the air stands at or under its number of the way in, and the room keeps a share of its thrown-back daylight (tests/world/risen-air.test.ts holds it). On the way in, and in every other room, nothing of this row is read.",
+        "softTimes": 0.1,
+        "softTimesNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. The share that stands of the daylight thrown back on what the eye sees while the eye stands in the hall and its water has risen (src/world/inside.ts, wearRisen): 0 to 1, never more than on the way in. Readers of the judged copy: \"far too bright and even; approved is near black\". Tried by taking each light away in a scratch tree: with the shafts off and this light whole the hall stood as bright as before; with this light off it stood near black. It is the one soft light of the inside, so what is seen through the far doorway dims with it. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 0.12, then 0.1.",
+        "mistTimes": 1.0,
+        "mistTimesNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. What the room's thin mist is taken times. 1: as thick as on the way in; the spray is the torrents' own. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 1.0, 0.8, back to 1.0.",
+        "lowMistTimes": 0.2,
+        "lowMistTimesNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. In place of the hall's row of lowMistTimesByArea (0.2): the same number as on the way in. The try had 1.5, which laid a pale band over the water.",
+        "backTimes": 0.05,
+        "backTimesNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. What the thrown-back light is taken times in the mist alone. Low: the mist of a near-black hall glows little. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 0.1, then 0.05.",
+        "backTint": [
+          1.0,
+          0.98,
+          0.94
+        ],
+        "backTintNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. The colour of that light in the mist: near white, a little warm; paler than the try's 1.1, 0.95, 0.75.",
+        "shafts": {
+          "Near hole in the roof of the hall": {
+            "tint": [
+              0.1,
+              0.11,
+              0.13
+            ],
+            "tintNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. In place of the way in's 0.85, 0.98, 1.4: each share lower (weaker) and the three nearer one another (paler). Its air takes this tint, as on the way in. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 0.13, 0.15, 0.21; 0.08, 0.1, 0.14; then 0.1, 0.11, 0.13 (paler, by the lead's word that warm light comes only from the round door)."
+          },
+          "Gap high in the right wall": {
+            "tint": [
+              0.28,
+              0.26,
+              0.24
+            ],
+            "tintNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. In place of the way in's 5.6, 5, 4.3: each share lower and the three nearer one another. On the way in this is the hall's strongest light and lands mid hall, just before this camera. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 0.67, 0.6, 0.52; 0.28, 0.25, 0.21; then 0.28, 0.26, 0.24.",
+            "mistTimes": 0.2,
+            "mistTimesNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. In place of the way in's 2.6: its glow in the mist far lower. Its gaps stand as on the way in. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 0.5, then 0.2."
+          },
+          "Hole in the roof above the webs": {
+            "tint": [
+              0.28,
+              0.29,
+              0.31
+            ],
+            "tintNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. In place of the way in's 0.3, 0.34, 0.42: each share lower and the three nearer one another. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 0.28, 0.26, 0.2; 0.3, 0.27, 0.2 (warm: taken back, since by the lead's word of 1:37 PM MT warm light comes only from the round door, which this camera does not see); then 0.28, 0.29, 0.31.",
+            "airTint": [
+              1.1,
+              1.07,
+              1.02
+            ],
+            "airTintNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. In place of the way in's 1.4, 1.35, 1.25: each share lower and the three nearer one another. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 0.5, 0.42, 0.3 (too faint to show the far end); 1.3, 1.05, 0.7 (a warm column that hid the doorway); then 1.1, 1.07, 1.02.",
+            "mistTimes": 1.1,
+            "mistTimesNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. In place of the way in's 1.2: lower. LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 0.5, 1.0, 0.9, then 1.1 with the spread below.",
+            "split": {
+              "across": [
+                1,
+                0,
+                0
+              ],
+              "acrossNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. The way the gaps follow one another across the opening: along x, in the opening's face.",
+              "everyM": 10,
+              "everyMNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. One gap only: the step to the next is wider than the opening (1.4 m), so no ray and no stripe stands in this light. The row is here for `spread01` alone.",
+              "passM": 10,
+              "passMNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. The one gap is as wide as its step: the whole opening passes.",
+              "softM": 0.1,
+              "softMNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. The edge of the one gap, which lies outside the opening: read by the parser, seen nowhere.",
+              "wanderM": 0,
+              "wanderMNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. No wander: there is one gap and no ray.",
+              "wanderEveryM": 1,
+              "wanderEveryMNote": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. Read by the parser (over 0); with no wander it moves nothing.",
+              "spread01": 0.3,
+              "spread01Note": "The build's starting number for the whole Escape, set by the builder of the escape on Dec 12, 2026 (the lead's mail of 1:26 PM MT and the deputy's note n4606 of that day: the Escape built in rounds on the branch agent/escape-build; the table carried over from the one try, agent/escape-light-try 5cf8d0c55, with new numbers: the roof daylight down); it is tuned by measuring, and every change is logged. How far the glow thins below the hole: the glow stands by the roof hole and thins toward the floor, so that the far doorway under it is seen dark and is not hidden. Readers of the judged copy and of the try: \"a pale water column hides it\", \"the central column is wider and brighter, hiding more of the end\". LOG, Dec 12, 2026, round 1 of the whole Escape, from rough draws of escape.test at 680x383 on the builder's machine (seen, not scored): 1 (nothing left at the doorway's height, the far end black); 0.35; then 0.3."
+            }
+          }
+        }
+      }
+    },
     "lanternLeastM": 1.5,
     "lanternLeastMNote": "The build's starting number, set by the quality team at 7:27 PM MT, Dec 4, 2026 (the key named by the lead's note n2610 of that day, 6:51 PM MT: inside.lanternLeastM, start 1.5); it is tuned by measuring, and every change is logged. The carried light's least distance inside, in metres: a surface nearer the flame than this is lit as if it stood this far away. Outside the least distance stays lightGroups.lantern.leastM (3 m, set at the look picture's lower left patch); inside, where the flame stands in an area that is not outside, that number lit wall, floor and roots within 3 m alike, an even flood with no pool. MEASURED at the raise of tick 16410 of the performer's take, rough tier, lit against the lantern out, added grey of the left, middle and right third: 30.9 / 28.6 / 19.3 at 3 m; 30.1 / 20.3 / 14.8 at 1.5 m with inside.lanternTimes 1 (a trial on a scratch tree, 5:23 PM MT, Dec 4, 2026): the light falls off across the wall. 0 leaves the light without a least distance.",
     "mistPerM": 0.01,
