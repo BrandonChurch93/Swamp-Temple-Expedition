@@ -1,0 +1,2 @@
+heart.test-preview-1280x720, main against the joined tree: 1280x720: 0 of 921600 pixels differ (0.000%), the largest step in a channel 0 of 255; the records' pixel sums the same
+main record: commit 8f77a8ff6 dirty False tier preview; joined record: commit b7de51dae dirty True tier preview
