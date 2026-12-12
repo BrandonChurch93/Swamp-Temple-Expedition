@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import { Random } from '../core/random.ts';
 import { passMaterial, type SampleContext } from '../core/renderer.ts';
 import { airOfTheRun } from './over-air.ts';
-import { crossShareAt, crossWayOf, splitShareAt, type Shaft } from './inside.ts';
+import { crossShareAt, crossWayOf, risenShaftsOf, splitShareAt, type Shaft } from './inside.ts';
 import { lanternTimesAt, type LookNumbers, type ShaftSplit, type Triple } from './look.ts';
 import type { GlowBeam, GlowMist } from './surfaces.ts';
 
@@ -529,7 +529,34 @@ export function floorsOf(layout: unknown): Record<string, number> {
   return floors;
 }
 
-interface RoomAir { pass: THREE.RawShaderMaterial; shafts: number; dust: THREE.Group; specks: THREE.ShaderMaterial[] }
+/** The numbers of a room's pass that the room's row of `inside.risenAirByArea` sets anew: its mist, the light it throws back, and each shaft's light, gaps, haze and spread in the air. */
+type AirWear = Record<'uMist' | 'uAmbient' | 'uSplit' | 'uGap' | 'uSecond' | 'uHaze' | 'uSpread' | 'uLight', unknown>;
+const WORN: readonly (keyof AirWear)[] = ['uMist', 'uAmbient', 'uSplit', 'uGap', 'uSecond', 'uHaze', 'uSpread', 'uLight'];
+
+/**
+ * What the mist sends toward the eyes of a shaft's light while water has risen in its room: `beamGainOf`, with the
+ * shaft's number of the room's row of `inside.risenAirByArea` (`mistTimes`) in place of its row of
+ * `inside.shaftMistTimesByFire` where the row names one.
+ */
+export function risenGainOf(look: LookNumbers, id: string, fire: string): number {
+  const own = look.inside.risenAirByArea?.[id]?.shafts[fire]?.mistTimes;
+  return own === undefined ? beamGainOf(look, fire) : look.inside.shaftMistTimes * own / (4 * Math.PI);
+}
+
+/**
+ * The mist of one room while water has risen in it (`roomMistOf` for the way in): the thin mist times the row's
+ * `mistTimes`, the low mist by the row's `lowMistTimes` in place of the room's row of `inside.lowMistTimesByArea`,
+ * and the same height. A room with no row of `inside.risenAirByArea` holds the mist of the way in.
+ */
+export function risenMistOf(look: LookNumbers, id: string): readonly [number, number, number] {
+  const row = look.inside.risenAirByArea?.[id];
+  if (!row) return roomMistOf(look, id);
+  const n = look.inside;
+  const open = openAirOf(look, id);
+  return [n.mistPerM * open.mistTimes * row.mistTimes, n.lowMistPerM * open.mistTimes * row.lowMistTimes, n.lowMistHeightM];
+}
+
+interface RoomAir { pass: THREE.RawShaderMaterial; shafts: number; dust: THREE.Group; specks: THREE.ShaderMaterial[]; base: AirWear; risen: AirWear | null }
 
 /** A mirror of a room's water as the mist reads it: what the mirror holds, how far each place of it lies, its size. */
 export interface MirrorOfWater { texture: THREE.Texture; depthTexture: THREE.Texture | null; width: number; height: number }
@@ -630,6 +657,24 @@ export class InsideAir {
       uSunk: { value: new THREE.Vector4(0, 1 / look.water.roomSightM, 0, 0) }, uMurk: { value: vec(roomMurkOf(look, openings)) }, uMurkBeam: { value: vec(murkBeamOf(look)) },
     }, true);
     pass.uniforms.uAir = airOfTheRun(pass.uniforms as { tDepth: { value: unknown } });
+    // The room's air on the way in, and its air while water has risen in it (`inside.risenAirByArea`, the flood of
+    // the escape): the same pass with the same text, its mist, its thrown-back light and its shafts' light, gaps,
+    // haze and spread set anew from the row (`wearRisen`). No place, way, face or cone of a shaft is moved.
+    const base = Object.fromEntries(WORN.map((k) => [k, pass.uniforms[k].value])) as AirWear;
+    const row = n.risenAirByArea?.[id];
+    let risen: AirWear | null = null;
+    if (row) {
+      const worn = risenShaftsOf(this.facts.shafts, id, row).filter((s) => s.area === id);
+      const wornBeams = worn.map((s) => beamOf(s, n.shaftSoft01));
+      const each = <T>(of: (b: Beam, i: number) => T, empty: T): T[] => (wornBeams.length > 0 ? wornBeams.map(of) : [empty]);
+      risen = {
+        uMist: new THREE.Vector4(...risenMistOf(look, id), floor),
+        uAmbient: new THREE.Vector3(light.colour[0] * row.backTint[0], light.colour[1] * row.backTint[1], light.colour[2] * row.backTint[2]).multiplyScalar(back * row.backTimes).add(vec(open.sky)),
+        uSplit: each((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)), uGap: each((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)), uSecond: each((b) => secondOf(b), new THREE.Vector2(0, 1)),
+        uHaze: each((b) => hazeOf(b), 0), uSpread: each((b) => new THREE.Vector2(...spreadOf(b)), new THREE.Vector2(1, 0)),
+        uLight: each((_b, i) => vec(airLightOf(worn[i]), risenGainOf(look, id, worn[i].name)), vec(none)),
+      };
+    }
     // The specks: one cloud for each shaft, in the shaft's own box, riding the mist's drift.
     const dust = new THREE.Group();
     dust.name = 'the dust in the shafts';
@@ -663,9 +708,21 @@ export class InsideAir {
       dust.add(cloud);
       specks.push(material);
     });
-    const made: RoomAir = { pass, shafts: beams.length, dust, specks };
+    const made: RoomAir = { pass, shafts: beams.length, dust, specks, base, risen };
     this.rooms.set(id, made);
     return made;
+  }
+
+  /**
+   * Lays the air of a room as it stands while water has risen in it (`risen`), or as it stands on the way in: the
+   * numbers of the room's row of `inside.risenAirByArea` in the room's own pass, for the mirror of its water and for
+   * the sample's last pass alike. A room with no row is never moved.
+   */
+  wearRisen(id: string, box: AirBox, risen: boolean): void {
+    const room = this.room(id, box);
+    if (!room.risen) return;
+    const now = risen ? room.risen : room.base;
+    for (const k of WORN) room.pass.uniforms[k].value = now[k];
   }
 
   /** The specks of a room for one sample, set to the sample's time and picture: laid into the scene before it is drawn. */

@@ -11,7 +11,7 @@
 // the heart's sun through the leaves; the net of light on the roof of the flooded room. The shaft in the mist, the
 // low mist and the dust are the room's air (./air.ts).
 import * as THREE from 'three';
-import type { LookNumbers, ShaftSplit, Triple } from './look.ts';
+import type { LookNumbers, RisenAir, ShaftSplit, Triple } from './look.ts';
 
 /** One shaft of daylight: `at` is the layout's place of it, `along` a unit direction the light travels, `halfWidthM` half its width at the opening. */
 export interface Shaft {
@@ -264,6 +264,33 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
   return shafts;
 }
 
+/**
+ * The shafts of one room as they stand while water has risen in it (a row of `inside.risenAirByArea`; the flood of
+ * the escape): each shaft of the room the row names wears the row's own tint, air tint and gaps in place of those
+ * of the way in, and every other shaft, and every key the row leaves out, stands as it stood. Nothing of a shaft's
+ * place, way, width or opening is moved. A name of the row that is no shaft of that room is a loud failure, and so
+ * are gaps that lie across no opening or leave its face.
+ */
+export function risenShaftsOf(shafts: readonly Shaft[], id: string, row: RisenAir): Shaft[] {
+  for (const name of Object.keys(row.shafts)) {
+    if (!shafts.some((s) => s.area === id && s.name === name)) throw new Error(`\`inside.risenAirByArea.${id}.shafts\` of the look file names "${name}", and area ${id} of world/layout.json has no such shaft.`);
+  }
+  return shafts.map((shaft) => {
+    const own = shaft.area === id && Object.hasOwn(row.shafts, shaft.name) ? row.shafts[shaft.name] : null;
+    if (!own) return shaft;
+    const worn: Shaft = { ...shaft };
+    if (own.tint) worn.tint = [own.tint[0], own.tint[1], own.tint[2]];
+    if (own.airTint) worn.airTint = [own.airTint[0], own.airTint[1], own.airTint[2]];
+    if (own.split) {
+      if (!shaft.opening) throw new Error(`\`inside.risenAirByArea.${id}.shafts.${shaft.name}.split\` of the look file names gaps for a light whose place lies in no opening of world/layout.json: gaps lie across an opening.`);
+      const across = unit(own.split.across, `\`inside.risenAirByArea.${id}.shafts.${shaft.name}.split.across\` of the look file`);
+      if (across[shaft.opening.out] !== 0) throw new Error(`\`inside.risenAirByArea.${id}.shafts.${shaft.name}.split.across\` of the look file leaves the face of its opening: the gaps follow one another across the opening, not through it.`);
+      worn.split = { ...own.split, across };
+    }
+    return worn;
+  });
+}
+
 /** The sheet of a cut as the drawer's spot light takes it: grey, plain numbers, smooth between its cells. */
 function sheetOf(cut: ShaftCut): THREE.DataTexture {
   const bytes = new Uint8Array(cut.share.length * 4);
@@ -287,6 +314,8 @@ export class InsideLook {
   private readonly share: number;
   private readonly group: string;
   private readonly standIn: LookNumbers['standIn'];
+  /** What a cone wears on the way in and while water has risen in its room (`inside.risenAirByArea`): its colour and the sheet of its cut. */
+  private readonly worn: { cone: THREE.SpotLight; area: string; base: { colour: THREE.Color; map: THREE.Texture | null }; risen: { colour: THREE.Color; map: THREE.Texture | null } }[] = [];
   /** The one plain grey a stand-in wears under the inside's light. */
   readonly plain: THREE.MeshStandardMaterial;
 
@@ -322,10 +351,35 @@ export class InsideLook {
       this.rig.add(cone, cone.target);
       return cone;
     });
+    // The roof light of a room while water has risen in it (`inside.risenAirByArea`): each shaft the room's row
+    // names has a second colour and, where the row names gaps, a second sheet of its cut; `wearRisen` lays them.
+    for (const [id, row] of Object.entries(n.risenAirByArea ?? {})) {
+      const risen = risenShaftsOf(this.shafts, id, row);
+      this.shafts.forEach((shaft, i) => {
+        if (risen[i] === shaft) return;
+        const cone = this.cones[i];
+        const cut = risen[i].split !== shaft.split ? cutOf(risen[i], n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells) : null;
+        const own = colour.clone().multiply(new THREE.Color().setRGB(risen[i].tint[0], risen[i].tint[1], risen[i].tint[2], THREE.LinearSRGBColorSpace));
+        this.worn.push({ cone, area: id, base: { colour: cone.color.clone(), map: cone.map }, risen: { colour: own, map: cut ? sheetOf(cut) : cone.map } });
+      });
+    }
     // The daylight the room throws back: from above in the openings' colour, from below a share of it.
     this.soft = new THREE.HemisphereLight(colour, colour.clone().multiplyScalar(n.bounceBelowTimes), light.strength * n.bounce01);
     this.soft.name = 'the daylight the room throws back';
     this.rig.add(this.soft);
+  }
+
+  /**
+   * Lays the roof light of the room whose water has risen (the area's id), or of no room (null): the cones of that
+   * room which its row of `inside.risenAirByArea` names wear the row's colour and cut, and every other cone wears
+   * what it wore on the way in. A look with no such row moves nothing.
+   */
+  wearRisen(id: string | null): void {
+    for (const w of this.worn) {
+      const now = w.area === id ? w.risen : w.base;
+      w.cone.color.copy(now.colour);
+      w.cone.map = now.map;
+    }
   }
 
   /** Draws one light group alone (the `light` view), or all of them with null. */

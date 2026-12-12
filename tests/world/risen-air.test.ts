@@ -1,0 +1,185 @@
+// The roof light, the shafts and the mist of a room while water has risen in it (`inside.risenAirByArea` of the look
+// file; src/world/look.ts RisenAir, src/world/inside.ts risenShaftsOf and wearRisen, src/world/air.ts wearRisen):
+// the hall of roots in the escape, beside S13. What this file holds: the table's rows are rooms and shafts of the
+// layout; a room whose water has not risen, every other room, and a look without the table are lit and misted
+// number for number as on the way in; the pass's text is not changed by the table; no place, way or cone of a shaft
+// is moved.
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import type { SampleContext } from '../../src/core/renderer.ts';
+import { InsideAir, beamGainOf, floorsOf, risenGainOf, risenMistOf, roomMistOf } from '../../src/world/air.ts';
+import { areasOf } from '../../src/world/index.ts';
+import { InsideLook, risenShaftsOf, shaftsOf } from '../../src/world/inside.ts';
+import { marchStepsOf, readLook } from '../../src/world/look.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; views: Record<string, { unit: string }>; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const layout = read(config.world.layout.path) as { areas: { id: string | number; unit: string }[] };
+const areaIds = layout.areas.map((a) => String(a.id));
+const groups = config.look.lightGroups;
+const [, , openings] = groups;
+type Raw = { inside: Record<string, unknown> } & Record<string, unknown>;
+const raw = () => read(config.look.file) as Raw;
+const look = readLook(raw(), groups, areaIds);
+const without = () => { const file = raw(); delete file.inside.risenAirByArea; return file; };
+const bare = readLook(without(), groups, areaIds);
+const table = look.inside.risenAirByArea ?? {};
+const hall = String(layout.areas.find((a) => a.unit === config.views['roots.test'].unit)!.id);
+const WORN = ['uMist', 'uAmbient', 'uSplit', 'uGap', 'uSecond', 'uHaze', 'uSpread', 'uLight'] as const;
+const noise = () => new THREE.Data3DTexture(new Uint8Array(1), 1, 1, 1);
+const ctx = { camera: new THREE.PerspectiveCamera(), sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 4, height: 2 } as unknown as SampleContext;
+const airOf = (of: typeof look) => new InsideAir({ look: of, seed: config.seed, shafts: shaftsOf(layout, of.inside), floors: floorsOf(layout as never), noise: noise(), openings, steps: marchStepsOf(of.fog) });
+/** The numbers of a room's pass, as plain lists: every number the pass holds but what is set for each sample. */
+const numbersOf = (air: InsideAir, id: string) => {
+  const room = areasOf(layout as never).find((a) => String(a.id) === id)!;
+  const u = air.passOf(room.id, room.bounds, ctx).uniforms;
+  const plain = (v: unknown): unknown => (Array.isArray(v) ? v.map(plain) : v instanceof THREE.Vector2 || v instanceof THREE.Vector3 || v instanceof THREE.Vector4 ? v.toArray() : v);
+  return Object.fromEntries(['uBoxMin', 'uBoxMax', 'uFrom', 'uAlong', 'uFaceAt', 'uFaceOut', 'uSideA', 'uSideB', 'uHalf', 'uCone', 'uSoftM', ...WORN].map((k) => [k, plain(u[k].value)]));
+};
+const insideRooms = areasOf(layout as never).filter((a) => !a.outside);
+
+describe('the roof light, the shafts and the mist of a room while water has risen in it', () => {
+  it('is a table of the look file with its note; each row is a room of the inside, and each shaft it names is a shaft of that room', () => {
+    const file = raw().inside.risenAirByArea as Record<string, unknown>;
+    expect(typeof file.note).toBe('string');
+    expect(Object.keys(table).sort()).toEqual(Object.keys(file).filter((k) => k !== 'note').sort());
+    expect(Object.keys(table)).toEqual([hall]);
+    const shafts = shaftsOf(layout, look.inside);
+    for (const [id, row] of Object.entries(table)) {
+      expect(insideRooms.map((a) => String(a.id)), id).toContain(id);
+      expect(row.mistTimes).toBeGreaterThanOrEqual(0);
+      expect(row.lowMistTimes).toBeGreaterThanOrEqual(0);
+      expect(row.backTimes).toBeGreaterThanOrEqual(0);
+      for (const name of Object.keys(row.shafts)) expect(shafts.some((s) => s.area === id && s.name === name), name).toBe(true);
+    }
+  });
+
+  it('moves no number of the look that the way in reads: the look with the table and the look without it differ by the table alone', () => {
+    const { risenAirByArea: _table, ...insideWith } = look.inside;
+    expect(insideWith).toEqual(bare.inside);
+    expect({ ...look, inside: null }).toEqual({ ...bare, inside: null });
+    expect(bare.inside.risenAirByArea).toBeUndefined();
+  });
+
+  it('leaves every room whose water has not risen misted number for number as a look without the table mists it, in a pass of the same text', () => {
+    const withTable = airOf(look);
+    const plain = airOf(bare);
+    for (const room of insideRooms) {
+      const id = String(room.id);
+      withTable.wearRisen(room.id, room.bounds, false);
+      plain.wearRisen(room.id, room.bounds, false);
+      expect(numbersOf(withTable, id), id).toEqual(numbersOf(plain, id));
+      expect(withTable.passOf(room.id, room.bounds, ctx).fragmentShader, id).toBe(plain.passOf(room.id, room.bounds, ctx).fragmentShader);
+    }
+  });
+
+  it('never moves a room with no row, whatever its water does; a look without the table moves no room at all', () => {
+    const withTable = airOf(look);
+    const plain = airOf(bare);
+    for (const room of insideRooms) {
+      const id = String(room.id);
+      const before = numbersOf(plain, id);
+      plain.wearRisen(room.id, room.bounds, true);
+      expect(numbersOf(plain, id), id).toEqual(before);
+      if (id in table) continue;
+      withTable.wearRisen(room.id, room.bounds, true);
+      expect(numbersOf(withTable, id), id).toEqual(before);
+    }
+  });
+
+  it('lays the row on the hall while its water has risen: thicker mist, a warmer thrown-back light in it, a stronger near shaft in rays, a dimmer far one; and takes it off again', () => {
+    const row = table[hall];
+    const air = airOf(look);
+    const room = insideRooms.find((a) => String(a.id) === hall)!;
+    const wayIn = numbersOf(air, hall);
+    air.wearRisen(room.id, room.bounds, true);
+    const risen = numbersOf(air, hall);
+    // No place, way, face or cone of a shaft is moved, and the room's box is the same.
+    for (const k of ['uBoxMin', 'uBoxMax', 'uFrom', 'uAlong', 'uFaceAt', 'uFaceOut', 'uSideA', 'uSideB', 'uHalf', 'uCone', 'uSoftM']) expect(risen[k], k).toEqual(wayIn[k]);
+    const mist = risenMistOf(look, hall);
+    const [thin, , heightM] = roomMistOf(look, hall);
+    expect(mist[0]).toBeCloseTo(thin * row.mistTimes, 12);
+    expect(mist[1]).toBeCloseTo(look.inside.lowMistPerM * row.lowMistTimes, 12);
+    expect(mist[2]).toBe(heightM);
+    expect((risen.uMist as number[]).slice(0, 3).map((n) => +n.toFixed(6))).toEqual(mist.map((n) => +n.toFixed(6)));
+    expect((risen.uMist as number[])[0]).toBeGreaterThan((wayIn.uMist as number[])[0]);
+    const amb = risen.uAmbient as number[];
+    const was = wayIn.uAmbient as number[];
+    for (let i = 0; i < 3; i += 1) expect(amb[i]).toBeCloseTo(was[i] * row.backTimes * row.backTint[i], 6);
+    const shafts = shaftsOf(layout, look.inside).filter((s) => s.area === hall);
+    const at = (name: string) => shafts.findIndex((s) => s.name === name);
+    const near = at('Near hole in the roof of the hall');
+    const far = at('Hole in the roof above the webs');
+    expect(near).toBeGreaterThanOrEqual(0);
+    expect(far).toBeGreaterThanOrEqual(0);
+    const sum = (list: unknown, i: number) => ((list as number[][])[i]).reduce((a, b) => a + b, 0);
+    expect(sum(risen.uLight, near)).toBeGreaterThan(sum(wayIn.uLight, near));
+    expect(sum(risen.uLight, far)).toBeLessThan(sum(wayIn.uLight, far));
+    // The near shaft stands in rays with haze between, and its glow thins below the hole.
+    expect((risen.uSplit as number[][])[near][3]).toBeGreaterThan(0);
+    expect((wayIn.uSplit as number[][])[near][3]).toBe(0);
+    expect((risen.uHaze as number[])[near]).toBeGreaterThan(0);
+    expect((risen.uSpread as number[][])[near][1]).toBeGreaterThan(0);
+    // A shaft's gain is the row's number in place of the way in's, and the way in's where the row names none.
+    expect(risenGainOf(look, hall, 'Near hole in the roof of the hall')).toBeCloseTo(look.inside.shaftMistTimes * row.shafts['Near hole in the roof of the hall'].mistTimes! / (4 * Math.PI), 12);
+    expect(risenGainOf(bare, hall, 'Near hole in the roof of the hall')).toBe(beamGainOf(bare, 'Near hole in the roof of the hall'));
+    air.wearRisen(room.id, room.bounds, false);
+    expect(numbersOf(air, hall)).toEqual(wayIn);
+  });
+
+  it('lays the row\'s roof light on the cones of that room alone, moves no cone\'s place, way or angle, and puts every cone back as it was', () => {
+    const inside = new InsideLook({ look, layout, openings });
+    const plain = new InsideLook({ look: bare, layout, openings });
+    const facts = (of: InsideLook) => of.cones.map((c) => ({ name: c.name, colour: c.color.toArray(), at: c.position.toArray(), to: c.target.position.toArray(), angle: c.angle, penumbra: c.penumbra, intensity: c.intensity, sheet: c.map ? Array.from((c.map.image as { data: Uint8Array }).data) : null }));
+    const wayIn = facts(plain);
+    expect(facts(inside)).toEqual(wayIn);
+    inside.wearRisen(null);
+    expect(facts(inside)).toEqual(wayIn);
+    // Another room's water has risen: the hall's cones stand as on the way in.
+    for (const other of insideRooms.map((a) => String(a.id)).filter((id) => !(id in table))) {
+      inside.wearRisen(other);
+      expect(facts(inside), other).toEqual(wayIn);
+    }
+    plain.wearRisen(hall);
+    expect(facts(plain)).toEqual(wayIn);
+    inside.wearRisen(hall);
+    const risen = facts(inside);
+    const named = Object.keys(table[hall].shafts).filter((name) => table[hall].shafts[name].tint || table[hall].shafts[name].split);
+    expect(named.length).toBeGreaterThan(0);
+    risen.forEach((cone, i) => {
+      const moved = inside.shafts[i].area === hall && named.includes(cone.name);
+      if (!moved) expect(cone, cone.name).toEqual(wayIn[i]);
+      expect({ ...cone, colour: null, sheet: null }, cone.name).toEqual({ ...wayIn[i], colour: null, sheet: null });
+    });
+    const near = risen.findIndex((c) => c.name === 'Near hole in the roof of the hall');
+    expect(risen[near].colour).not.toEqual(wayIn[near].colour);
+    expect(risen[near].sheet).not.toEqual(wayIn[near].sheet);
+    inside.wearRisen(null);
+    expect(facts(inside)).toEqual(wayIn);
+  });
+
+  it('refuses a row for an area the layout does not carry, a number under 0, a shaft that is none of the room\'s and gaps that leave the opening\'s face', () => {
+    const withRow = (change: (row: Record<string, unknown>, tableOf: Record<string, unknown>) => void) => {
+      const file = raw();
+      const t = file.inside.risenAirByArea as Record<string, Record<string, unknown>>;
+      change(t[hall], t);
+      return file;
+    };
+    expect(() => readLook(withRow((row, t) => { t['no such area'] = row; }), groups, areaIds)).toThrow(/risenAirByArea/);
+    expect(() => readLook(withRow((row) => { row.mistTimes = -1; }), groups, areaIds)).toThrow(/risenAirByArea/);
+    expect(() => readLook(withRow((row) => { delete row.backTimes; }), groups, areaIds)).toThrow();
+    const shafts = shaftsOf(layout, look.inside);
+    const row = table[hall];
+    expect(() => risenShaftsOf(shafts, hall, { ...row, shafts: { 'no such shaft': {} } })).toThrow(/risenAirByArea/);
+    const near = 'Near hole in the roof of the hall';
+    expect(() => risenShaftsOf(shafts, hall, { ...row, shafts: { [near]: { split: { ...row.shafts[near].split!, across: [0, 1, 0] } } } })).toThrow(/leaves the face/);
+    // Every shaft the row does not name, and every shaft of another room, is the same shaft as on the way in.
+    const worn = risenShaftsOf(shafts, hall, row);
+    shafts.forEach((s, i) => { if (s.area !== hall || !(s.name in row.shafts)) expect(worn[i]).toBe(s); });
+  });
+});

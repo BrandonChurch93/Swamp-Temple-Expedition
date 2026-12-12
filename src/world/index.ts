@@ -450,6 +450,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         // foam round where water that flies comes down on it; every other room's water wears what it wore (./pool.ts, wear).
         const risen = stands !== null && room !== null && scene.picture !== null && risenOf(scene.picture, roundSides, stands, room, areas, look.water.mirrorKeepUnderM);
         roomWater.wear(risen, stands, stands && scene.picture ? feetOf(scene.picture, stands, look.water.mirrorKeepUnderM) : []);
+        // The roof light, the shafts and the mist of a room where water has risen (the flood of the escape) are the
+        // room's own row of `inside.risenAirByArea` of the look file, where it has one; every other room, and this
+        // room with no risen water, is lit and misted as on the way in (./inside.ts and ./air.ts, wearRisen).
+        inside.wearRisen(risen && room ? room.id : null);
+        if (room) air.wearRisen(room.id, room.bounds, risen);
         const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
         // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
         const sunk = stands && !pooled ? stands : null;

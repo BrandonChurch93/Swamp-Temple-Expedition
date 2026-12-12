@@ -325,6 +325,84 @@
         "timesNote": "The build's starting number, set by the quality team at 3:30 AM MT, Dec 7, 2026, beside S07 (view roots.test); it is tuned by measuring, and every change is logged. The hall of roots: a fifth of the common low mist. With the common low mist (0.015 a metre at the floor over 0.01 all through) the glow of the far hole's light stood as a white dome on the floor, widest and brightest at the paving, where S07 has its far end lit from a bright hole high under the arch. MEASURED at roots.test, rough tier, with the low mist of every room at a fifth and the thin mist at 0.013 (a trial; chain L1): the glow a tall column, the floor from 67.8 to 63.7 of 255 (S07 80.0: its floor is lit by the beam's pool, not by mist)."
       }
     },
+    "risenAirByArea": {
+      "note": "The roof light, the shafts and the mist of one room while water has risen in it (the flood of the escape; src/world/pool.ts, risenOf), by its area's id in world/layout.json (src/world/look.ts, RisenAir). A room with no row, and a room whose water has not risen, are lit and misted as on the way in. A key of a shaft's row stands in place of that shaft's number of the way in; a key it leaves out stands as on the way in.",
+      "6": {
+        "note": "The hall of roots (area 6) while the flood of the escape stands in it (S13; kit/04-LOOK.md, 3. The light: \"the last daylight through the roof holes, as S13 shows it, paler than on the way in, in shafts thick with spray and dust\"). On the way in, and in every other room, nothing of this row is read.",
+        "mistTimes": 2.5,
+        "mistTimesNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. What the hall's thin mist is taken times while water has risen in it: the spray and dust of the water that bursts in through both walls.",
+        "lowMistTimes": 2,
+        "lowMistTimesNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. What the common low mist is taken times in the hall while water has risen in it, in place of the hall's row of inside.lowMistTimesByArea: spray lies on the flood.",
+        "backTimes": 3,
+        "backTimesNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. What the light the hall throws back is taken times in its mist alone while water has risen in it: spray sends the shafts' light on round the room. The light on the stone is not moved by it.",
+        "backTint": [
+          1.1,
+          0.95,
+          0.75
+        ],
+        "backTintNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The colour of that light in the mist, red, green and blue: the warm of the last daylight in brown spray.",
+        "shafts": {
+          "Near hole in the roof of the hall": {
+            "tint": [
+              2.4,
+              2.3,
+              2.1
+            ],
+            "tintNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The light of the near roof hole on what stands under it in the escape, in place of its row of inside.shaftTintByFire: pale gold-white, the brightest thing of S13.",
+            "airTint": [
+              2.4,
+              2.25,
+              1.95
+            ],
+            "airTintNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The same light in its air.",
+            "mistTimes": 3,
+            "mistTimesNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. What inside.shaftMistTimes is taken times for the near roof hole's shaft in the escape: the shaft stands in thick spray.",
+            "split": {
+              "across": [
+                1,
+                0,
+                0
+              ],
+              "acrossNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The gaps follow one another across the hall: the roots that hang through the hole part its light into rays, as S13 has them.",
+              "everyM": 0.34,
+              "everyMNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. One gap every this many metres.",
+              "passM": 0.2,
+              "passMNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. A gap's width in metres.",
+              "softM": 0.08,
+              "softMNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. A gap's soft edge in metres.",
+              "wanderM": 0.06,
+              "wanderMNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. How far a gap wanders from its even place, in metres.",
+              "wanderEveryM": 1.1,
+              "wanderEveryMNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The length the wander swings over, in metres.",
+              "haze01": 0.6,
+              "haze01Note": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The share of the whole light that the mist between the rays holds.",
+              "spread01": 1,
+              "spread01Note": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The shaft's glow thins by the square of the way below the hole: the glow stands at the roof hole."
+            }
+          },
+          "Gap high in the right wall": {
+            "mistTimes": 1.6,
+            "mistTimesNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. What inside.shaftMistTimes is taken times for the gap's shaft in the escape, in place of its row of inside.shaftMistTimesByFire: less, because the hall's mist is thicker then."
+          },
+          "Hole in the roof above the webs": {
+            "tint": [
+              0.12,
+              0.136,
+              0.168
+            ],
+            "tintNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The light of the far roof hole on the webs and the stone under it in the escape: four tenths of the way in's, so that the far end of the hall stands dark behind the near shaft, as S13 has it.",
+            "airTint": [
+              0.5,
+              0.48,
+              0.44
+            ],
+            "airTintNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. The same light in its air.",
+            "mistTimes": 0.5,
+            "mistTimesNote": "The build's starting number, set by the builder of the escape's light on Dec 12, 2026 (the deputy's note n4587: one try at the escape's roof light, shaft and mist, on the branch agent/escape-light-try alone), before any frame of it was read by a reader beside S13; it is tuned by measuring, and every change is logged. What inside.shaftMistTimes is taken times for the far hole's shaft in the escape."
+          }
+        }
+      }
+    },
     "lanternLeastM": 1.5,
     "lanternLeastMNote": "The build's starting number, set by the quality team at 7:27 PM MT, Dec 4, 2026 (the key named by the lead's note n2610 of that day, 6:51 PM MT: inside.lanternLeastM, start 1.5); it is tuned by measuring, and every change is logged. The carried light's least distance inside, in metres: a surface nearer the flame than this is lit as if it stood this far away. Outside the least distance stays lightGroups.lantern.leastM (3 m, set at the look picture's lower left patch); inside, where the flame stands in an area that is not outside, that number lit wall, floor and roots within 3 m alike, an even flood with no pool. MEASURED at the raise of tick 16410 of the performer's take, rough tier, lit against the lantern out, added grey of the left, middle and right third: 30.9 / 28.6 / 19.3 at 3 m; 30.1 / 20.3 / 14.8 at 1.5 m with inside.lanternTimes 1 (a trial on a scratch tree, 5:23 PM MT, Dec 4, 2026): the light falls off across the wall. 0 leaves the light without a least distance.",
     "mistPerM": 0.01,
