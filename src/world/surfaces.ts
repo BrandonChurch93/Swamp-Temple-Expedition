@@ -15,7 +15,7 @@ export interface SurfaceFacts {
   seed: number;
   waterY: number;
   /** The uniforms the look sets by pass: the water's height, how far the eye sees into the water, and 1 in the world's own pass (0 in the mirror). */
-  pass: { uLookWaterY: { value: number }; uLookSee: { value: number }; uLookOn: { value: number }; uLookPlain: { value: number } };
+  pass: { uLookWaterY: { value: number }; uLookSee: { value: number }; uLookOn: { value: number }; uLookPlain: { value: number }; /** A water of the outside that stands higher than the open water: each side's reach in plan (least x, least z, most x, most z). */ uLookUpper?: { value: unknown[] }; /** Its height; left out, or under every thing, where there is none. */ uLookUpperY?: { value: number } };
   /** The places where less of the soft light from all round reaches a thing (softPlacesOf). Left out, it is whole everywhere. */
   soft?: readonly SoftPlace[];
   /** The rooms that throw back their daylight by a number of their own (roomSoftOf). Left out, every room throws it back by the common share. */
@@ -666,6 +666,8 @@ uniform float uLookWaterY;
 uniform float uLookSee;
 uniform float uLookOn;
 uniform float uLookPlain;
+uniform vec4 uLookUpper[2];
+uniform float uLookUpperY;
 uniform float uSfOn;
 uniform vec3 uSfSeed;
 uniform vec3 uSfColour;
@@ -1403,6 +1405,25 @@ if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWater
   float sfWay = sfDeep / sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend);
   gl_FragColor.rgb *= exp(-sfWay / uLookSee) * pow(uSfSeeHue, vec3((sfDeep + sfWay) / uLookSee));
 }
+// A water of the outside that stands higher than the open water (uLookUpper: its sides in plan; uLookUpperY: its
+// height): where the sight comes down through that water's surface, the thing is seen into from there, and the
+// water between that surface and the open water's line (or the thing, where it stands higher) takes its light and
+// stains it by the same two sums. Where no water stands higher, uLookUpperY lies under the open water and no line
+// here is taken.
+if (uLookOn > 0.5 && uLookUpperY > uLookWaterY && vLookWorld.y < uLookUpperY && cameraPosition.y > uLookUpperY) {
+  vec3 sfTo = vLookWorld - cameraPosition;
+  vec2 sfThrough = cameraPosition.xz + sfTo.xz * ((uLookUpperY - cameraPosition.y) / sfTo.y);
+  float sfUnder = 0.0;
+  for (int sfU = 0; sfU < 2; sfU++) {
+    if (sfThrough.x > uLookUpper[sfU].x && sfThrough.y > uLookUpper[sfU].y && sfThrough.x < uLookUpper[sfU].z && sfThrough.y < uLookUpper[sfU].w) sfUnder = 1.0;
+  }
+  if (sfUnder > 0.5) {
+    float sfUpDown = clamp(-normalize(sfTo).y, 0.0, 1.0);
+    float sfUpDeep = uLookUpperY - max(vLookWorld.y, uLookWaterY);
+    float sfUpWay = sfUpDeep / sqrt(1.0 - (1.0 - sfUpDown * sfUpDown) * uSfSeeBend);
+    gl_FragColor.rgb *= exp(-sfUpWay / uLookSee) * pow(uSfSeeHue, vec3((sfUpDeep + sfUpWay) / uLookSee));
+  }
+}
 `;
 
 const colourOf = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
@@ -1698,6 +1719,9 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     }
   }
   const uniforms: Record<string, { value: unknown }> = {
+    // No water of the outside stands higher than the open water, unless the pass says so (SEE_INTO).
+    uLookUpper: { value: [new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0)] },
+    uLookUpperY: { value: -1e30 },
     ...facts.pass,
     uSfOn: { value: n ? 1 : 0 },
     uSfSeed: { value: new THREE.Vector3(...grainOffset(facts.seed)) },

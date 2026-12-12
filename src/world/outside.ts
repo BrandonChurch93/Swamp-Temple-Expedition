@@ -19,6 +19,7 @@ import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { leafMeanCover } from './afloat.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
+import { cornersOf, sheetOf as waterSheetOf, type WaterFacts } from './water-drawn.ts';
 import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, glowUniforms, surfaceMaterial, thrownUniforms, wornName } from './surfaces.ts';
 import type { Glow, RoomSoft, SidePlace, SoftPlace, Thrown } from './surfaces.ts';
 
@@ -237,6 +238,9 @@ export function skyDomeOf(seen: { horizonColour: Triple; zenithColour: Triple; z
   return dome;
 }
 
+/** The most sides in plan a water of the outside that stands higher than the open water may have (its sheets). */
+export const UPPER_SIDES = 2;
+
 const WATER_VERT = /* glsl */ `
 varying vec3 vWorld;
 void main() {
@@ -343,6 +347,8 @@ uniform vec3 uLeafDrift;
 uniform vec3 uLeafColor;
 uniform int uLeafSeed;
 uniform float uPart;
+uniform vec4 uUpper[${UPPER_SIDES}];
+uniform vec2 uUpperY;
 varying vec3 vWorld;
 // Three whole numbers from three, for the leaves' places: the same steps as leafHash of ./afloat.ts, bit for bit.
 uvec3 leafHash(uvec3 v) {
@@ -492,6 +498,16 @@ void main() {
   col = mix(col, uLeafColor * mix(leafShade, 1.0 - 0.5 * uLeafSize.w, leafFine) * light, leaves);
   // What stands in the water shows through where the surface mirrors least: the drawer blends by this share.
   gl_FragColor = vec4(col, 1.0 - (1.0 - fres) * (1.0 - weed) * (1.0 - glint) * (1.0 - scum) * (1.0 - leaves));
+  // Under a water of the outside that stands higher (uUpper: its sides in plan; uUpperY: its height, and how deep the
+  // eye sees into water): where the sight comes down through that water's surface, this sheet lies in the dark under it.
+  // Where no such water stands, uUpperY.x lies under every sheet and no line here is taken.
+  if (vWorld.y < uUpperY.x - 0.001 && cameraPosition.y > uUpperY.x) {
+    vec3 down = vWorld - cameraPosition;
+    vec2 through = cameraPosition.xz + down.xz * ((uUpperY.x - cameraPosition.y) / down.y);
+    for (int i = 0; i < ${UPPER_SIDES}; i++) {
+      if (through.x > uUpper[i].x && through.y > uUpper[i].y && through.x < uUpper[i].z && through.y < uUpper[i].w) gl_FragColor = vec4(gl_FragColor.rgb * exp(-2.0 * (uUpperY.x - vWorld.y) / uUpperY.y), 1.0);
+    }
+  }
 }
 `;
 
@@ -1005,6 +1021,46 @@ export const swampWaterLines = (w: { rippleCount: number; ringMax: number; wakeM
   return before(out, '  // Scum (./afloat.ts, scumShare): a thin pale skin in patches, drawn to every waterline by the shore, open where\n', WAKE_LAMP);
 };
 
+/** The height the look holds where no water of the outside stands higher than the open water: under every sheet. */
+export const NO_UPPER = -1e30;
+
+/**
+ * The water of the outside that stands higher than the open water, of the things of a picture: the built sheets of
+ * water (never a stand-in) that lie flat, higher than the open water by more than `nearM`, with every corner in an
+ * area of the outside (of the boxes that hold a corner the smallest decides, as ./water-drawn.ts has it). They are
+ * one water: the first found gives the height, and a sheet at another height is none of it. Null where there is none
+ * or the look was handed no areas. Its sides are each sheet's reach in plan (least x, least z, most x, most z).
+ */
+export function upperOf<T>(things: readonly T[], areas: WaterFacts['areas'], waterY: number, nearM: number): { y: number; things: T[]; sides: [number, number, number, number][] } | null {
+  const outside = (p: readonly number[]): boolean => {
+    const size = (b: { min: readonly number[]; max: readonly number[] }) => (b.max[0] - b.min[0]) * (b.max[1] - b.min[1]) * (b.max[2] - b.min[2]);
+    let found: WaterFacts['areas'][number] | null = null;
+    for (const area of areas) {
+      const b = area.bounds;
+      if ([0, 1, 2].some((i) => p[i] < b.min[i] || p[i] > b.max[i])) continue;
+      if (found === null || size(b) < size(found.bounds)) found = area;
+    }
+    return found !== null && found.outside;
+  };
+  let y: number | null = null;
+  const found: T[] = [];
+  const sides: [number, number, number, number][] = [];
+  for (const thing of things) {
+    const sheet = waterSheetOf(thing);
+    if (!sheet || sheet.standIn) continue;
+    const corners = cornersOf(sheet);
+    const top = corners[0][1];
+    if (top <= waterY + nearM || corners.some((c) => Math.abs(c[1] - top) > 1e-9 || !outside(c))) continue;
+    if (y === null) y = top;
+    if (Math.abs(top - y) > 1e-9) continue;
+    found.push(thing);
+    sides.push([Math.min(...corners.map((c) => c[0])), Math.min(...corners.map((c) => c[2])), Math.max(...corners.map((c) => c[0])), Math.max(...corners.map((c) => c[2]))]);
+  }
+  if (y === null) return null;
+  if (sides.length > UPPER_SIDES) throw new Error(`The look of the outside draws a water that stands higher than the open water in ${UPPER_SIDES} sheets at the most: the picture has ${sides.length}.`);
+  return { y, things: found, sides };
+}
+
 /** The outside, lit: the stand-ins of a picture under the sun and the sky, the water, and the fog with its shafts. */
 export class OutsideLook implements DrawableScene {
   readonly name = 'outside';
@@ -1029,7 +1085,7 @@ export class OutsideLook implements DrawableScene {
   readonly thrown: Thrown = thrownUniforms();
   /** The glow of a room's shafts in its mist, as a wet surface mirrors it: set by sample. */
   readonly glow: Glow = glowUniforms();
-  private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
+  private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 }, uLookUpper: { value: Array.from({ length: UPPER_SIDES }, () => new THREE.Vector4(0, 0, 0, 0)) }, uLookUpperY: { value: NO_UPPER } };
   private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
   /** How deep an eye sees into water, as the surfaces have it: the water that stands in a room lays its own loss and sets this aside for its sample. */
   get under(): { uLookSee: { value: number } } { return this.into; }
@@ -1040,6 +1096,24 @@ export class OutsideLook implements DrawableScene {
   private readonly solid: THREE.Mesh;
   private readonly water: THREE.Mesh;
   private readonly waterMaterial: THREE.ShaderMaterial;
+  /**
+   * A water of the outside that stands higher than the open water (a built sheet whose every corner stands in an
+   * area of the outside, `upperOf`): its sheets, drawn by the open water's own lines with a mirror of its own, made
+   * at its own height. The open water's mirror is the world turned over at the open water's line, and a sheet that
+   * stands 1 m over that line read it 2 m off. Null where the picture has none: then no pass is added and no line moves.
+   */
+  private readonly upper: THREE.Mesh;
+  private readonly upperMaterial: THREE.ShaderMaterial;
+  private upperY: number | null = null;
+  private readonly upperBox = new THREE.Box3();
+  private upperMirror: THREE.WebGLRenderTarget | null = null;
+  private readonly upperMatrix = new THREE.Matrix4();
+  private readonly upperClip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+  private readonly upperCut: THREE.Plane[] = [this.upperClip];
+  private readonly seen = new THREE.Frustum();
+  private readonly seenBy = new THREE.Matrix4();
+  /** The areas of the layout, by which a sheet is known to stand in the outside (./water-drawn.ts). None: no sheet has a mirror of its own. */
+  private areas: WaterFacts['areas'] = [];
   private readonly fogMaterial: THREE.RawShaderMaterial;
   /** The cube of drifting noise, which the air of the inside reads too (./air.ts). */
   readonly noise: THREE.Data3DTexture;
@@ -1200,6 +1274,8 @@ export class OutsideLook implements DrawableScene {
         uLeafSize: { value: new THREE.Vector4(w.leafLengthM, w.leafWidth01, w.leafSmall01, w.leafShade01) },
         uLeafDrift: { value: new THREE.Vector3(w.leafDriftM, w.leafDriftM > 0 ? w.leafDriftMps / w.leafDriftM : 0, leafMeanCover(w)) },
         uLeafColor: { value: vec(w.leafColour, w.weedLight) }, uLeafSeed: { value: facts.seed | 0 }, uPart: { value: w.partShare01 },
+        // A water of the outside that stands higher: its sides in plan and its height (and how deep the eye sees into water); none until a picture has one.
+        uUpper: { value: this.into.uLookUpper.value }, uUpperY: { value: new THREE.Vector2(NO_UPPER, look.water.seeIntoM) },
       },
     });
     this.water = new THREE.Mesh(new THREE.BufferGeometry(), this.waterMaterial);
@@ -1210,6 +1286,16 @@ export class OutsideLook implements DrawableScene {
     }
     this.water.frustumCulled = false;
     this.scene.add(this.water);
+    // The higher water: the same lines and the same numbers (every uniform is the open water's own), but for its mirror.
+    this.upperMaterial = new THREE.ShaderMaterial({
+      vertexShader: WATER_VERT, fragmentShader: this.waterMaterial.fragmentShader, fog: false, side: THREE.DoubleSide,
+      transparent: true, depthWrite: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      uniforms: { ...this.waterMaterial.uniforms, tMirror: { value: null } },
+    });
+    this.upper = new THREE.Mesh(new THREE.BufferGeometry(), this.upperMaterial);
+    this.upper.frustumCulled = false;
+    this.upper.visible = false;
+    this.scene.add(this.upper);
 
     // The fog with the sun's shafts: the last pass, which also adds the sample to the frame.
     const fog = look.fog;
@@ -1251,7 +1337,9 @@ export class OutsideLook implements DrawableScene {
    * of its material in the look file; left out, every stand-in is the plain grey of a stand-in.
    */
   setPicture(picture: WorldPicture, wornBy: (thing: StandIn) => Worn | null = () => null): void {
-    const { water } = standInTriangles(picture, this.facts.roundSides);
+    // A water of the outside that stands higher than the open water is laid by itself (`upperOf`); every other sheet as before.
+    const raised = upperOf(picture.things, this.areas, this.facts.waterY, this.facts.look.water.mirrorKeepUnderM);
+    const { water } = standInTriangles(raised === null ? picture : { ...picture, things: picture.things.filter((thing) => !raised.things.includes(thing)) }, this.facts.roundSides);
     const worn = standInSurfaces(picture, this.facts.roundSides, wornBy);
     const set = (mesh: THREE.Mesh, triangles: Float32Array): THREE.BufferGeometry => {
       mesh.geometry.dispose();
@@ -1280,7 +1368,32 @@ export class OutsideLook implements DrawableScene {
       for (let j = 0; j < 9; j += 1) sheets.push(water[i + j]);
     }
     set(this.water, new Float32Array(sheets));
-    this.triangles = (solid.length + water.length) / 9;
+    const over = raised === null ? new Float32Array(0) : standInTriangles({ ...picture, things: raised.things }, this.facts.roundSides).water;
+    set(this.upper, over);
+    this.upperY = raised === null ? null : raised.y;
+    this.upper.visible = raised !== null;
+    this.into.uLookUpperY.value = raised === null ? NO_UPPER : raised.y;
+    (this.waterMaterial.uniforms.uUpperY.value as THREE.Vector2).x = raised === null ? NO_UPPER : raised.y;
+    this.into.uLookUpper.value.forEach((side, i) => side.set(...(raised?.sides[i] ?? [0, 0, 0, 0])));
+    if (raised !== null) {
+      this.upperBox.setFromBufferAttribute(this.upper.geometry.getAttribute('position') as THREE.BufferAttribute);
+      this.upperMatrix.makeScale(1, -1, 1).setPosition(0, 2 * raised.y, 0);
+      this.upperClip.constant = raised.y + this.facts.look.water.mirrorKeepUnderM;
+    }
+    this.triangles = (solid.length + water.length + over.length) / 9;
+  }
+
+  /** Hands the look the areas of the layout (./water-drawn.ts, WaterFacts): by them a sheet is known to stand in the outside. */
+  setAreas(areas: WaterFacts['areas']): void {
+    this.areas = areas;
+  }
+
+  /** Whether the camera's own frustum holds any of the higher water: only then is its mirror made. */
+  private upperSeen(camera: THREE.Camera): boolean {
+    if (this.upperY === null) return false;
+    camera.updateMatrixWorld();
+    this.seen.setFromProjectionMatrix(this.seenBy.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    return this.seen.intersectsBox(this.upperBox);
   }
 
   /**
@@ -1478,6 +1591,13 @@ export class OutsideLook implements DrawableScene {
         generateMipmaps: false, depthBuffer: true, stencilBuffer: false, colorSpace: THREE.NoColorSpace,
       });
     }
+    if (this.upperY !== null && (!this.upperMirror || this.upperMirror.width !== mw || this.upperMirror.height !== mh)) {
+      this.upperMirror?.dispose();
+      this.upperMirror = new THREE.WebGLRenderTarget(mw, mh, {
+        type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+        generateMipmaps: false, depthBuffer: true, stencilBuffer: false, colorSpace: THREE.NoColorSpace,
+      });
+    }
     if (!this.surround) {
       // What a wet, metal or glass surface mirrors: the fog bank, the canopy and the water, blurred by how rough the surface is.
       const picture = surroundPicture(this.facts.directionToSun, fogBankColour(this.facts.look, this.facts.groups), this.facts.look.surround);
@@ -1513,6 +1633,7 @@ export class OutsideLook implements DrawableScene {
     r.clippingPlanes = this.noCut;
     r.shadowMap.needsUpdate = true;
     this.water.visible = false;
+    this.upper.visible = false;
     this.sky.visible = false;
     r.setRenderTarget(this.tiny);
     r.clear();
@@ -1520,6 +1641,7 @@ export class OutsideLook implements DrawableScene {
     r.clippingPlanes = planes;
     this.scene.fog = null;
     this.water.visible = true;
+    this.upper.visible = this.upperY !== null;
     this.sky.visible = true;
     this.shadowMatrix.copy(this.sun.shadow.matrix);
   }
@@ -1556,6 +1678,7 @@ export class OutsideLook implements DrawableScene {
     this.world.matrix.copy(this.mirrorMatrix);
     this.world.updateMatrixWorld(true);
     this.water.visible = false;
+    this.upper.visible = false;
     this.into.uLookOn.value = 0;
     const planes = r.clippingPlanes;
     this.mirrorFog.density = this.mirrorFogPerM;
@@ -1566,18 +1689,38 @@ export class OutsideLook implements DrawableScene {
     r.setClearColor(0x000000, 1);
     r.clear();
     r.render(this.scene, camera);
+    // 1b. The mirror of a water that stands higher: the world turned over at that water's own line, and only where
+    // the camera's frustum holds some of it. The surfaces read the line they are turned back over (uLookWaterY), and
+    // the sky's dome stands on it, for this pass alone.
+    const raised = this.upperSeen(camera);
+    if (raised) {
+      const y = this.upperY as number;
+      this.world.matrix.copy(this.upperMatrix);
+      this.sky.position.y = y;
+      this.into.uLookWaterY.value = y;
+      this.world.updateMatrixWorld(true);
+      this.sun.shadow.matrix.copy(this.shadowMatrix).multiply(this.upperMatrix);
+      r.clippingPlanes = this.upperCut;
+      r.setRenderTarget(this.upperMirror);
+      r.clear();
+      r.render(this.scene, camera);
+      this.sky.position.y = this.facts.waterY;
+      this.into.uLookWaterY.value = this.facts.waterY;
+    }
     // The world's pass keeps the one fog, at nought, and one plane, that cuts nothing.
     r.clippingPlanes = this.noCut;
     this.sun.shadow.matrix.copy(this.shadowMatrix);
     this.mirrorFog.density = 0;
     this.into.uLookOn.value = 1;
     this.water.visible = true;
+    this.upper.visible = raised;
     this.world.matrix.identity();
     this.world.updateMatrixWorld(true);
 
     // 2. The world itself, with the water reading the mirror.
     const wu = this.waterMaterial.uniforms;
     wu.tMirror.value = this.mirror!.texture;
+    if (raised) this.upperMaterial.uniforms.tMirror.value = this.upperMirror!.texture;
     wu.tShadow.value = shadowTexture;
     wu.uShadowMatrix.value.copy(this.shadowMatrix);
     wu.uResolution.value.set(ctx.width, ctx.height);
@@ -1608,7 +1751,7 @@ export class OutsideLook implements DrawableScene {
   describe(): Record<string, unknown> {
     return {
       name: this.name, standIn: true, seed: this.facts.seed, triangles: this.triangles, farTrunkTriangles: this.farTriangles,
-      passesASample: ['mirror', 'world', 'fog and shafts'], shadowMap: this.facts.look.shadow.mapSize, diagnostics: [LIGHT_VIEW],
+      passesASample: this.upperY === null ? ['mirror', 'world', 'fog and shafts'] : ['mirror', 'mirror of the higher water, where it is seen', 'world', 'fog and shafts'], shadowMap: this.facts.look.shadow.mapSize, diagnostics: [LIGHT_VIEW],
     };
   }
 }

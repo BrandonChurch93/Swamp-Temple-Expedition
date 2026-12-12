@@ -330,6 +330,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   let builtDrawn: SheetDrawn[] = [];
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace), rooms: roomSoftOf(facts.layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea, look.inside.bounceRoofByArea), side: sidePlacesOf(facts.layout, look.surround.sideLightByPlace) });
   outside.shadowWithSample = true;
+  // By the layout's areas the outside knows a sheet of water that stands in it at a height of its own (./outside.ts, upperOf).
+  outside.setAreas(waterFacts.areas);
   // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
   // from its own floor up, with the outside's sun.
   const openSkies = openSkiesOf(look, areas, directionToSun, sun);

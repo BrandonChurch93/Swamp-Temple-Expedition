@@ -15,14 +15,15 @@
 // ticks of the slot and come to rest where the file has them (the lead's ruling of Dec 9, 2026, 2:28 PM MT; these
 // lines are scenes_near_builder's, by leave of hero_builder, the deputy's note n3545).
 // Nothing here knows where a stem or a leaf lies: that is the file's.
-import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+import { builtWaterOf, type BuiltModel, type BuiltWater, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
-import { buildOf, type UnitBuild } from '../area.ts';
+import { buildOf, partOf, type UnitBuild } from '../area.ts';
 import { builtModels, fallingModels, PIECES, type ModelTable } from '../boardwalk/models.ts';
 import { fallTicks, type CutSlot } from '../cut.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
+import pond from './pond.json';
 import { builtHeads } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
@@ -50,12 +51,36 @@ export function vinesAt(vines: CutSlot, world: World): BuiltModel[] {
 // on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
 const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
 
+/** The causeway's own water as its file has it (./pond.json): the height of its top, and each side's reach in plan. */
+export interface Pond {
+  piece: string;
+  topY: number;
+  sides: readonly { of: string; x: readonly number[]; z: readonly number[] }[];
+}
+
+/**
+ * The causeway's own water (./pond.json): the body that stands beside the paved way at the height the approved picture
+ * shows, over the site's one water, which lies under it as the layout has it (Brandon's yes of Dec 12, 2026, 1:02 PM MT,
+ * as the lead's mail of that day has it). Each side is a built sheet of water, a piece of the layout's water of that side:
+ * it carries that water's part, and the look draws its surface as it draws a sheet that stands at a height of its own.
+ * The walk does not know it: no floor, no solid and no water of the walk is made here.
+ */
+export function upperWaters(file: Pond = pond): BuiltWater[] {
+  return file.sides.map((side) => {
+    const [x0, x1] = side.x;
+    const [z0, z1] = side.z;
+    const hx = (x1 - x0) / 2;
+    const hz = (z1 - z0) / 2;
+    return { is: 'water', part: partOf(UNIT, side.of), unit: UNIT, standIn: false, piece: file.piece, shape: { kind: 'water', outline: [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]], depthM: null }, pose: { p: [(x0 + x1) / 2, file.topY, (z0 + z1) / 2], q: [0, 0, 0, 1] } };
+  });
+}
+
 export const drawing: FolderDrawing<CausewaySlot> = {
   slot: UNIT,
   draw: (slot, _tick, world): DrawThing[] => {
     const heads = builtHeads(world.sources);
     const vines = vinesAt(slot.vines, world);
     const built = new Set([...heads, ...vines].map((model) => model.part));
-    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
+    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...upperWaters(), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
   },
 };
