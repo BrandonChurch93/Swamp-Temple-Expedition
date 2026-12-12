@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch155 is on `main`; batch156 is not cut.
+- Open step: batches: batch156 is on `main`; batch157 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3299,6 +3299,7 @@ none
 - Dec 12, 2026, 12:08 AM MT: Landed, by addendum 019: batch 153, agent/hands-fingers 4613a59ba merged into main: the fingers of a shut hand part by the config's degrees; one case reworded, one line changed, one case added, as ruled.
 - Dec 12, 2026, 12:08 AM MT: Landed, by addendum 019: batch 154, agent/scenes-near-liana-case bc64b690d merged into main: a case holds the lianas' sweep within 0.05 m of the bark; one test file, additions only.
 - Dec 12, 2026, 12:33 AM MT: Landed, by addendum 019: batch 155, agent/roomwater-flood-water 129023541 merged into main: the escape's rising sheet: darker, browner, reads as water; look.json alone; no test touched; unreviewed.
+- Dec 12, 2026, 1:22 AM MT: Landed, by addendum 019: batch 156, agent/hero-escape-torrents a630ae9d6 merged into main: the escape's torrents: three tan falls a lip; two test files touched, ASK 64; row stays stand-in; unreviewed.
 
 ## From planning (Dec 1, 2026)
 
