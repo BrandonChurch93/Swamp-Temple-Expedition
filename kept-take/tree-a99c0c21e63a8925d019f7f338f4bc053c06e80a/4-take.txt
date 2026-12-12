@@ -1,0 +1,20 @@
+WHO: /root/tools_builder (the main clone, a whole tree; branch )
+HEAD: 1b9ffa497ae222e081f311b3d978131ecf45120b
+MAIN: 1b9ffa497ae222e081f311b3d978131ecf45120b (HEAD, detached), with four heads merged on it without commit, in this order:
+  agent/tools-take-held b3f35cffc4bcfcac4afbb6ff8c4652b1dd7419d2
+  agent/hands-lidcolour f094c95801670495c72d4f01594f7a055312cd79
+  agent/roomwater-churn-place 63780517dc6f0c3d61ea8b346cfb1ad504fd3521
+  agent/hero-escape-froth 3c68086737a0e9791dfef2fe9cf3c7a8a38a0c32
+MERGE_HEAD: b3f35cffc4bcfcac4afbb6ff8c4652b1dd7419d2 f094c95801670495c72d4f01594f7a055312cd79 63780517dc6f0c3d61ea8b346cfb1ad504fd3521 3c68086737a0e9791dfef2fe9cf3c7a8a38a0c32 
+TREE ID (git write-tree, after node tools/parts.mjs and git add parts/PARTS.json): a99c0c21e63a8925d019f7f338f4bc053c06e80a
+CHANGED AGAINST HEAD: 14 files, not staged: 0
+FREE MB AT START: work 1016, memory 3082
+TIME: 8:34:50 AM MT, Dec 12, 2026
+COMMAND: npm run -s take -- --file out/work/walk/whole.inputs.take.json
+---- output
+take: out/work/walk/whole.inputs.take.json: 41158 ticks, sum d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4
+kept take: THE SAME: 41158 ticks, sum d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4, as tools/kept-take.json keeps it
+---- end of output
+WALL SECONDS: 3
+FREE WHILE IT RAN, each second from outside: least work 1016 MB, least memory 3082 MB
+RC: 0

@@ -1,0 +1,6 @@
+1-build RC 0 seconds 8 free now 1016/3082; least work 860 MB, least memory 3082 MB
+2-perform RC 0 seconds 58 free now 1016/3082; least work 1016 MB, least memory 3082 MB
+3-walk RC 0 seconds 28 free now 1016/3082; least work 1016 MB, least memory 3082 MB
+4-take RC 0 seconds 3 free now 1016/3082; least work 1016 MB, least memory 3082 MB
+5-determinism RC 0 seconds 1105 free now 1016/3082; least work 1011 MB, least memory 3082 MB
+CHAIN DONE
