@@ -544,3 +544,138 @@ describe('the order of the rings reads from the stone of the murals at phone siz
     expect(hiddenFaults({ signs: paint.signs })).toEqual(['the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)']);
   });
 });
+
+// The counting dots are whole (the deputy's note n4374 of Dec 12, 2026: two reviewers at phone size name the pale
+// dots "broken into wedges like pie charts; the lowest dot is almost gone; counts can be misread"; "Each whole and
+// round, the lowest as plain as the top"; "A case holds the least share"). Held here by code from the made file of
+// the full set and the bake's table, with no picture. A dot is laid as pale pieces of the murals' paint that share
+// its middle; its disc is the paint's own radius about that middle (the farthest reach of a pale piece from any
+// dot's middle). Of each dot's disc at least 0.95 is pale as laid (a whole disc of 12 sides or more lays 0.955 or
+// more; one of 20 sides with one piece gone 0.934), and of 200 places spread over it at least 0.95 are seen pale
+// from the eye of the view `roots.murals`: the place is on a pale piece and the stone's own cut does not stand
+// before it. Each ring sign has as many such dots as its turn.
+describe('the counting dots of the order are whole and round, the lowest as the top', () => {
+  const PALE_LEAST = 0.95;
+  const PLACES = 200;
+  /** A point shared by at least this many pale pieces is a dot's middle: a stroke of the water's line shares a point among three at most. */
+  const MIDDLE_SHARES = 5;
+  /** How near the place a ray may be stopped and still count as reaching it, in metres. */
+  const AT_THE_PLACE_M = 0.002;
+  type V3 = [number, number, number];
+  type DotStone = { middle: number[]; right: number[]; signM: number; cutM: number };
+  type DotPaint = { surface: string; signs: { ring: string; turn: number; rightM: number; upM: number }[]; stone?: DotStone };
+  /** A piece of paint or of stone: three points, each as metres to the right, up and into the stone from the middle of the carved face. */
+  type Piece = [V3, V3, V3];
+  const whole = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { views: Record<string, { place: { p: number[] } }>; walk: { eyeHeightM: number } };
+  const floorY = (JSON.parse(readFileSync(resolve(ROOT, 'world/layout.json'), 'utf8')) as { areas: { unit?: string; floor_y: number }[] }).areas.find((a) => a.unit === UNIT)!.floor_y;
+  const at = whole.views[`${UNIT}.murals`].place.p;
+  const EYE: V3 = [at[0], floorY + whole.walk.eyeHeightM, at[1]];
+  const paint = (JSON.parse(readFileSync(resolve(ROOT, tablePath), 'utf8')) as { stone: { murals: { paint: DotPaint } } }).stone.murals.paint;
+  const UP: V3 = [0, 1, 0];
+  const dot = (a: readonly number[], b: readonly number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a: readonly number[], b: readonly number[]): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  /** The pieces of one surface of the murals' file in the stone's own frame; with `pale`, only those whose three points carry the second tint. */
+  const piecesOf = (stone: DotStone, material: string, pale: boolean): Piece[] => {
+    const glb = readGlb(resolve(folder, 'murals-on-the-right-wall.glb'));
+    const into = cross(UP, stone.right);
+    const out: Piece[] = [];
+    for (const node of glb.json.nodes ?? []) {
+      if (node.mesh === undefined) continue;
+      expect(node.rotation, 'the file turns no node').toBeUndefined();
+      const moved = node.translation ?? [0, 0, 0];
+      for (const prim of glb.json.meshes[node.mesh].primitives) {
+        if ((glb.json.materials ?? [])[prim.material ?? -1]?.name !== material) continue;
+        const floats = (index: number, parts: number): number[][] => {
+          const acc = glb.json.accessors[index]; const view = glb.json.bufferViews[acc.bufferView];
+          expect(acc.componentType, 'a float a number').toBe(5126);
+          const stride = view.byteStride ?? 4 * parts; const p0 = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+          return Array.from({ length: acc.count }, (_n, n) => Array.from({ length: parts }, (_o, o) => glb.bin.readFloatLE(p0 + n * stride + 4 * o)));
+        };
+        const points = floats(prim.attributes.POSITION, 3).map((p): V3 => { const d = p.map((v, i) => v + moved[i] - stone.middle[i]); return [dot(d, stone.right), dot(d, UP), dot(d, into)]; });
+        const tint = prim.attributes._TINT === undefined ? null : floats(prim.attributes._TINT, 1).map((t) => t[0]);
+        const ia = glb.json.accessors[prim.indices!]; const iv = glb.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (i: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + i * 4) : ia.componentType === 5123 ? glb.bin.readUInt16LE(i0 + i * 2) : glb.bin.readUInt8(i0 + i));
+        for (let i = 0; i + 2 < ia.count; i += 3) {
+          const [a, b, c] = [index(i), index(i + 1), index(i + 2)];
+          if (pale && !(tint && tint[a] >= 0.5 && tint[b] >= 0.5 && tint[c] >= 0.5)) continue;
+          out.push([points[a], points[b], points[c]]);
+        }
+      }
+    }
+    return out;
+  };
+  type Dot = { turn: number; rightM: number; upM: number; pieces: number; laid01: number; seen01: number };
+  /** Each dot of the order with the share of its disc that is pale, as laid and as seen from the eye; and what is wrong, in words. */
+  const dotsOf = (pale: readonly Piece[], cutStone: readonly Piece[], of: DotPaint, eye: V3 = EYE): { dots: Dot[]; faults: string[] } => {
+    const stone = of.stone;
+    if (!stone) return { dots: [], faults: ['the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)'] };
+    const into = cross(UP, stone.right);
+    const key = (p: V3): string => `${Math.round(p[0] * 1e5)},${Math.round(p[1] * 1e5)}`;
+    const shares = new Map<string, { p: V3; pieces: Piece[] }>();
+    for (const piece of pale) for (const p of piece) { const k = key(p); const had = shares.get(k) ?? { p, pieces: [] }; had.pieces.push(piece); shares.set(k, had); }
+    const middles = [...shares.values()].filter((s) => s.pieces.length >= MIDDLE_SHARES);
+    const reach = Math.max(0, ...middles.flatMap((m) => m.pieces.flatMap((piece) => piece.map((p) => Math.hypot(p[0] - m.p[0], p[1] - m.p[1])))));
+    const eyeIn = ((): V3 => { const d = eye.map((v, i) => v - stone.middle[i]); return [dot(d, stone.right), dot(d, UP), dot(d, into)]; })();
+    const side = (p: readonly number[], q: readonly number[], x: number, y: number): number => (x - q[0]) * (p[1] - q[1]) - (p[0] - q[0]) * (y - q[1]);
+    const within = (piece: Piece, x: number, y: number): boolean => { const [d1, d2, d3] = [side(piece[0], piece[1], x, y), side(piece[1], piece[2], x, y), side(piece[2], piece[0], x, y)]; return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0)); };
+    /** Whether a piece of the stone stands on the way from the eye to a place, before it. */
+    const hidden = (to: V3, near: readonly Piece[]): boolean => {
+      const d = to.map((v, i) => v - eyeIn[i]); const length = Math.hypot(d[0], d[1], d[2]); const dir = d.map((v) => v / length);
+      for (const [p0, p1, p2] of near) {
+        const e1 = p1.map((v, i) => v - p0[i]); const e2 = p2.map((v, i) => v - p0[i]); const h = cross(dir, e2); const det = dot(e1, h);
+        if (Math.abs(det) < 1e-12) continue;
+        const s = eyeIn.map((v, i) => v - p0[i]); const u = dot(s, h) / det; const q = cross(s, e1); const v = dot(dir, q) / det; const t = dot(e2, q) / det;
+        if (u >= 0 && v >= 0 && u + v <= 1 && t > 1e-6 && t < length - AT_THE_PLACE_M) return true;
+      }
+      return false;
+    };
+    const dots: Dot[] = [];
+    const faults: string[] = [];
+    for (const sign of of.signs) {
+      const mine = middles.filter((m) => Math.hypot(m.p[0] - sign.rightM, m.p[1] - sign.upM) <= 0.6 * (stone.signM / 2));
+      if (mine.length !== sign.turn) faults.push(`turn ${sign.turn}: ${mine.length} dots are laid in its sign`);
+      for (const m of mine) {
+        const laid = m.pieces.reduce((sum, [a, b, c]) => sum + Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2, 0) / (Math.PI * reach * reach);
+        const deep = m.pieces.reduce((sum, piece) => sum + (piece[0][2] + piece[1][2] + piece[2][2]) / 3, 0) / m.pieces.length;
+        const near = cutStone.filter((piece) => Math.abs((piece[0][0] + piece[1][0] + piece[2][0]) / 3 - m.p[0]) < 0.08 && Math.abs((piece[0][1] + piece[1][1] + piece[2][1]) / 3 - m.p[1]) < 0.12);
+        let seen = 0;
+        for (let i = 0; i < PLACES; i += 1) {
+          const [r, turn] = [reach * Math.sqrt((i + 0.5) / PLACES), i * 2.399963229728653];
+          const [x, y] = [m.p[0] + r * Math.cos(turn), m.p[1] + r * Math.sin(turn)];
+          if (m.pieces.some((piece) => within(piece, x, y)) && !hidden([x, y, deep], near)) seen += 1;
+        }
+        const one: Dot = { turn: sign.turn, rightM: m.p[0], upM: m.p[1], pieces: m.pieces.length, laid01: laid, seen01: seen / PLACES };
+        dots.push(one);
+        if (one.laid01 < PALE_LEAST) faults.push(`turn ${sign.turn}: of the dot ${one.rightM.toFixed(3)} m right and ${one.upM.toFixed(3)} m up, ${one.laid01.toFixed(3)} of the disc is pale as laid, under ${PALE_LEAST}`);
+        if (one.seen01 < PALE_LEAST) faults.push(`turn ${sign.turn}: of the dot ${one.rightM.toFixed(3)} m right and ${one.upM.toFixed(3)} m up, ${one.seen01.toFixed(3)} of the disc is seen pale from the stop, under ${PALE_LEAST}`);
+      }
+    }
+    return { dots, faults };
+  };
+  const stone = paint.stone;
+  const pale = stone ? piecesOf(stone, paint.surface, true) : [];
+  const cutStone = stone ? piecesOf(stone, 'wet-wall-block-stone', false) : [];
+  it('ten dots, one to four a sign; of each dot\'s disc at least 0.95 is pale as laid and as seen from the stop', () => {
+    const { dots, faults } = dotsOf(pale, cutStone, paint);
+    expect(faults).toEqual([]);
+    expect(dots.map((d) => d.turn)).toEqual([1, 2, 2, 3, 3, 3, 4, 4, 4, 4]);
+    expect(Math.min(...dots.map((d) => d.laid01)), 'the least share laid').toBeGreaterThanOrEqual(PALE_LEAST);
+    expect(Math.min(...dots.map((d) => d.seen01)), 'the least share seen').toBeGreaterThanOrEqual(PALE_LEAST);
+    // The lowest dot as the top: the dot of turn 1 lies lowest, and its shares are no less than the least of the others by more than 0.02.
+    const lowest = dots.reduce((low, d) => (d.upM < low.upM ? d : low));
+    expect(lowest.turn).toBe(1);
+    expect(lowest.laid01).toBeGreaterThanOrEqual(Math.max(...dots.map((d) => d.laid01)) - 0.02);
+    expect(lowest.seen01).toBeGreaterThanOrEqual(Math.max(...dots.map((d) => d.seen01)) - 0.02);
+  });
+  it('fails on a broken copy: every fourth piece of the lowest dot gone, the eye far along the hall, a table that does not place the stone', () => {
+    const low = Math.min(...pale.flat().map((p) => p[1]));
+    const lowest = pale.filter((piece) => piece.every((p) => p[1] < low + 0.08));
+    const flaked = pale.filter((piece) => !lowest.includes(piece) || lowest.indexOf(piece) % 4 !== 0);
+    expect(lowest.length).toBeGreaterThanOrEqual(MIDDLE_SHARES);
+    expect(dotsOf(flaked, cutStone, paint).faults.join('\n')).toMatch(/^turn 1: of the dot .* of the disc is pale as laid, under 0\.95$/m);
+    // From 4 m further along the hall the cups are seen aslant, and each cup's own side stands before a part of its dot.
+    const aslant = dotsOf(pale, cutStone, paint, [EYE[0], EYE[1], EYE[2] + 4 * stone!.right[2]]);
+    expect(aslant.faults.filter((f) => f.includes('seen pale from the stop')).length).toBe(10);
+    expect(dotsOf(pale, cutStone, { surface: paint.surface, signs: paint.signs }).faults).toEqual(['the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)']);
+  });
+});

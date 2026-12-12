@@ -2,18 +2,17 @@
   "note": "How the built body carries a leg that the rig holds up while the body is reared: numbers of the drawing alone. The rig's hip and the rig's tip stay where they are; the state is not read and not written. One row for each pair that the rig raises, from the front. Ways are told as [out to the leg's own side, up, ahead] of the body's heading; they need no length. `tipM`, where a row has it, is told in the same ways, in metres: the drawn tip of the held leg is carried by it from the rig's held tip, by the same share as the bend (the body's pitch of its reared pitch, times the foot's lift), so that a foot on the floor is never carried and the rig's own tip is not changed.",
   "pairs": [
     {
-      "kneeWay": [-0.6, 1, 0],
-      "curlWay": [0.7, -0.5, 0],
-      "curlDeg": 30,
-      "tipM": [0.15, -0.1, 0],
-      "note": "The first pair, raised over the walker: the knee is carried up and in, so that the thigh rises steeply to one elbow; the foot's part is turned at the ankle so that its tip goes toward out and down, which lays it into the shin's own line: the lower leg runs on from the elbow as one straight length, out and up to a blunt end (picture S08 has its forelegs so: a thigh steeply up, one elbow, a straight lower leg toward the frame's upper corner). The drawn tip is carried a little out and down (`tipM`): a turn at the ankle and a carried tip spend the leg's slack, and what is left bends the knee. MEASURED at the rear's hold: the knee stands open 143 degrees, the ankle 172. Before it the foot's part was turned 10 degrees toward in and ahead (knee 145, ankle 136), and the leg's end stood up as a small hook that the picture does not have."
+      "kneeWay": [0.45, 1, -0.5],
+      "curlWay": [0.5, 1, 0],
+      "curlDeg": 45,
+      "tipM": [-0.1, 0.1, 0],
+      "note": "The first pair, raised wide over the walker: the knee is carried up, a little out and a little back, so that the thigh rises from the shoulder to one elbow beside the head; the foot's part is turned at the ankle toward out and up, which lays it into the shin's own line: the lower leg runs on from the elbow as one straight length, out and up toward the frame's upper corner (picture S08 has its forelegs so: a thigh up to one elbow, a straight lower leg to the corner, the two legs a wide V). The drawn tip is carried a little in and up (`tipM`), toward where the picture has the leg's end: the rig's own leg cannot hold its foot there (its knee would open past what its follow-through bears). MEASURED Dec 12, 2026, in S08's camera at the rear's hold: the knee stands open 118 degrees, the ankle 164; the elbow at 0.579 of the frame's width and 0.334 of its height, the tip at 0.718 and 0.057, 3.04 m over the floor. Since the deputy's note n4383 of Dec 12, 2026, 12:35 AM MT (the rear pose, legs spread and bent as in S08). Before it the knee was carried up and in and the drawn tip carried out and down (`tipM` [0.15, -0.1, 0]; knee 143, ankle 172 on the held feet of that day): from S08's camera the two forelegs stood straight up, their ends over the frame's upper edge."
     },
     {
-      "kneeWay": [0, -0.3, -1],
-      "curlWay": [-0.3, -0.9, 0.3],
-      "curlDeg": 70,
-      "tipM": [-0.9, 0.6, -0.6],
-      "note": "The second pair, held as a short arch between the forelegs over the head (picture S08 has two short inner arches there): the knee is carried back and a little down, so that the thigh lies back over the body's top, behind the forelegs; the drawn tip is carried from the rig's held place in, up and back (`tipM`), to stand between the forelegs' thighs over the head; the shin comes forward and up from the knee to the ankle, the leg's highest point, and the foot's part is turned down and in from it. So from the front the leg, as long as every other, shows as a slim short arch with its end hooked in. MEASURED at the rear's hold: the knee 53 degrees, the ankle 67. Before it the knee was carried up and ahead and the foot's part turned down and out: from the front two stumps that pointed outward. Tried and dropped: a knee carried nearer the body's middle (the two thighs meet), and a turn of 40 degrees (the thigh then lies at the hip's own height)."
+      "kneeWay": [0, 1, -0.5],
+      "curlWay": [1, -1, 0],
+      "curlDeg": 40,
+      "note": "The second pair, held as a short arch beside the head (picture S08 has two short inner arches there, each with its end at the foreleg's elbow): the knee is carried up and a little back, so that the thigh rises to the arch's top; the shin comes down from it toward the walker, and the foot's part is turned toward out and down, into the shin's line. MEASURED Dec 12, 2026, in S08's camera at the rear's hold: the knee 42 degrees, the ankle 168; the knee at 0.559 of the frame's width and 0.268 of its height, the tip at 0.603 and 0.408. Since the deputy's note n4383 of Dec 12, 2026, 12:35 AM MT. Before it the knee was carried back and a little down and the drawn tip carried in, up and back (`tipM` [-0.9, 0.6, -0.6]; knee 53, ankle 67): on the body's lower pitch that laid the leg behind the head, out of S08's camera's sight. Tried and dropped on Dec 12: a held foot nearer the body's middle line with the knee straight up (the shin then points at the camera and the leg shows as a stump)."
     }
   ]
 }
