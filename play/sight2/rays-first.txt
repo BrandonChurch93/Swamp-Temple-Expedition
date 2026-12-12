@@ -1,0 +1,29 @@
+what each of the 4988 rays meets first, over x 600..2320, y 380..1530 (one ray every 20 px):
+  WATER: 3519 rays (70.5%); frame x 600..2300, y 380..1520; 2.71 to 6.67 m from the camera
+  hands.main | walker-skin: 624 rays (12.5%); frame x 1620..2300, y 380..1320; 0.33 to 0.58 m from the camera
+  hands.machete | machete-steel: 196 rays (3.9%); frame x 1220..1700, y 380..980; 0.50 to 0.86 m from the camera
+  hands.machete | tool-grip-wood: 131 rays (2.6%); frame x 1620..2020, y 860..1380; 0.43 to 0.51 m from the camera
+  alligator.big | alligator-hide: 113 rays (2.3%); frame x 1100..1600, y 560..880; 3.78 to 5.02 m from the camera
+  boardwalk.loose-plank-standing-on-end-at-the-break | dock-and-boardwalk-wood: 110 rays (2.2%); frame x 1940..2300, y 1340..1520; 1.24 to 1.52 m from the camera
+  hands.machete | tool-copper: 75 rays (1.5%); frame x 1660..1940, y 920..1220; 0.44 to 0.50 m from the camera
+  boardwalk.loose-plank-standing-on-end-at-the-break | broken-plank-wood: 44 rays (0.9%); frame x 2060..2300, y 1300..1480; 1.24 to 1.48 m from the camera
+  boardwalk.snapped-posts-at-the-break | broken-plank-wood: 41 rays (0.8%); frame x 1660..1780, y 1280..1440; 2.04 to 2.12 m from the camera
+  boardwalk.snapped-posts-at-the-break | dock-and-boardwalk-wood: 40 rays (0.8%); frame x 1620..1780, y 1400..1520; 2.03 to 2.19 m from the camera
+  boardwalk.reeds | reed: 25 rays (0.5%); frame x 1780..2000, y 380..480; 5.60 to 6.32 m from the camera
+  hands.machete | sheath-leather: 21 rays (0.4%); frame x 1900..2040, y 1300..1440; 0.43 to 0.47 m from the camera
+  boardwalk.lianas | leafy-door-vines: 16 rays (0.3%); frame x 2140..2300, y 740..1000; 3.62 to 3.72 m from the camera
+  crossing.sunken-plank-on-the-path | dock-and-boardwalk-wood: 15 rays (0.3%); frame x 600..700, y 460..520; 5.54 to 6.02 m from the camera
+  boardwalk.near-trunk-right-of-the-break | swamp-trunk-bark: 12 rays (0.2%); frame x 1620..2300, y 380..680; 4.90 to 6.19 m from the camera
+  crossing.sunken-plank-on-the-path | broken-plank-wood: 3 rays (0.1%); frame x 660..700, y 500..520; 5.52 to 5.62 m from the camera
+  hands.machete | tool-brass: 3 rays (0.1%); frame x 1640..1860, y 960..1240; 0.44 to 0.50 m from the camera
+under the water's sheet, first thing (3519 rays; 1768 of them where the boardwalk's sheet and the crossing's overlap, z 38 to 40):
+  crossing.bed-under-the-crossing | silt-floor: 2063 rays; frame x 600..2300, y 380..1520; 0.90 to 1.11 m under (middle 1.00)
+  alligator.big | alligator-hide: 571 rays; frame x 720..1880, y 520..1360; 0.00 to 0.40 m under (middle 0.15)
+  boardwalk.bed-under-the-boardwalk | silt-floor: 419 rays; frame x 840..2300, y 1100..1520; 0.78 to 1.00 m under (middle 0.94)
+  boardwalk.near-trunk-right-of-the-break | swamp-trunk-bark: 222 rays; frame x 1600..2300, y 400..1060; 0.00 to 1.03 m under (middle 0.57)
+  boardwalk.torn-planks-at-the-break | dock-and-boardwalk-wood: 211 rays; frame x 1160..2000, y 1060..1520; 0.76 to 0.88 m under (middle 0.82)
+  boardwalk.reeds | reed: 19 rays; frame x 1780..1980, y 440..540; 0.02 to 0.21 m under (middle 0.14)
+  boardwalk.lianas | leafy-door-vines: 8 rays; frame x 2020..2140, y 1020..1160; 0.03 to 0.38 m under (middle 0.18)
+  crossing.sunken-plank-on-the-path | broken-plank-wood: 2 rays; frame x 660..720, y 500..540; 0.02 to 0.03 m under (middle 0.03)
+  crossing.sunken-plank-on-the-path | dock-and-boardwalk-wood: 2 rays; frame x 620..640, y 540..540; 0.02 to 0.04 m under (middle 0.04)
+  alligator.big | alligator-teeth: 2 rays; frame x 1520..1760, y 540..600; 0.17 to 0.19 m under (middle 0.19)

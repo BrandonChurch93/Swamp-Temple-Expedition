@@ -1,0 +1,73 @@
+WHO scenes_near_builder
+HEAD 3e0edb91f944af5861712588236abff84712a807 (branch agent/scenes-near-band-cases)
+DATE Fri Dec 11 20:19:17 MST 2026
+FREE DISK BEFORE 970 MB
+COMMAND env PAGE_PART=window npx vitest run tests/core/page.test.mjs
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2mwhat moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place
+[22m[39mWhat moves by itself: 6248 places; the picture stands 1.97 from a frame alone and 26.95 from the past held within nine pixels (mean colour, 0 to 255).
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2ma thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does
+[22m[39mA thing thinner than a pixel: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 0.03 (sum of three colours, 0 to 765).
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2min a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too
+[22m[39mHalf a round kept (960 x 2185): 263 places; a frame alone stands 28.33 from the film frame there, the picture at its worst frame 4.38.
+A card of less than a whole cover (960 x 2185, 8 frames kept): 3066 places; a frame alone stands 143.49 from the film frame there, the picture at its worst frame of a round 12.34 (sum of three colours, 0 to 765).
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2ma card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still
+[22m[39mA card of less than a whole cover (640 x 360, 16 frames kept): 1372 places; a frame alone stands 145.33 from the film frame there, the picture at its worst frame of a round 9.55 (sum of three colours, 0 to 765).
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2mwhere the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark
+[22m[39mThe kept frames refused: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 14.35.
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/core/page.test.mjs [2m([22m[2m39 tests[22m[2m)[22m[33m 372877[2mms[22m[39m
+     [33m[2m✓[22m[39m fills a window of 1356x848 in live mode, at the size it is shown, and again after a resize [33m 8404[2mms[22m[39m
+     [33m[2m✓[22m[39m fills a window of 800x600 in live mode, at the size it is shown, and again after a resize [33m 3052[2mms[22m[39m
+     [33m[2m✓[22m[39m fills the window when the page is opened with no parameters [33m 984[2mms[22m[39m
+     [33m[2m✓[22m[39m a page whose seam is given no drawing, opened with no word on the scene, fills its window with the test scene, and again after a resize [33m 3251[2mms[22m[39m
+     [33m[2m✓[22m[39m a page whose seam is given one drawing, opened with no word on the scene, fills its window with the world, and again after a resize [33m 2667[2mms[22m[39m
+     [33m[2m✓[22m[39m the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize [33m 72325[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels [33m 2132[2mms[22m[39m
+     [33m[2m✓[22m[39m a page that draws by itself gathers its frames in the flat view: each frame is laid into the frames before it, over the samples of the film tier; the gathered picture is smoother than a frame alone; a still asked through the interface is drawn alone and what was gathered is forgotten; a capture gathers nothing [33m 2276[2mms[22m[39m
+     [33m[2m✓[22m[39m a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does [33m 2209[2mms[22m[39m
+     [33m[2m✓[22m[39m what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place [33m 3467[2mms[22m[39m
+     [33m[2m✓[22m[39m a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does [33m 6043[2mms[22m[39m
+     [33m[2m✓[22m[39m in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too [33m 35454[2mms[22m[39m
+     [33m[2m✓[22m[39m a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still [33m 5761[2mms[22m[39m
+     [33m[2m✓[22m[39m where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark [33m 4814[2mms[22m[39m
+     [33m[2m✓[22m[39m no headset offered: in a window of 1280 by 745 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 768, and when a frame stands in the new buffers [33m 3949[2mms[22m[39m
+     [33m[2m✓[22m[39m no headset offered: in a window of 1280 by 768 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 800, and when a frame stands in the new buffers [33m 4832[2mms[22m[39m
+     [33m[2m✓[22m[39m no headset offered: in a window of 1280 by 800 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 745, and when a frame stands in the new buffers [33m 4803[2mms[22m[39m
+     [33m[2m✓[22m[39m a headset offered by a stub: in a window of 1280 by 745 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 768, and when a frame stands in the new buffers [33m 4526[2mms[22m[39m
+     [33m[2m✓[22m[39m a headset offered by a stub: in a window of 1280 by 768 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 800, and when a frame stands in the new buffers [33m 4815[2mms[22m[39m
+     [33m[2m✓[22m[39m a headset offered by a stub: in a window of 1280 by 800 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 745, and when a frame stands in the new buffers [33m 5226[2mms[22m[39m
+     [33m[2m✓[22m[39m a headset offered by a stub: at 1280 by 745, 768, 800 the start panel is shown and lies inside the window on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page's style says, not as the browser paints a bare button [33m 1840[2mms[22m[39m
+     [33m[2m✓[22m[39m every row of the list of the keys begins what its key does in the second column, the P row of the pause among them; a line that goes on begins there too, and no line is blank [33m 741[2mms[22m[39m
+     [33m[2m✓[22m[39m no headset offered: in a phone, a window of 390 by 844, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1920 by 1080, and when a frame stands in the new buffers [33m 4580[2mms[22m[39m
+     [33m[2m✓[22m[39m no headset offered: in a wide window, a window of 1920 by 1080, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 390 by 844, and when a frame stands in the new buffers [33m 7808[2mms[22m[39m
+     [33m[2m✓[22m[39m a headset offered by a stub: in a phone, a window of 390 by 844, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1920 by 1080, and when a frame stands in the new buffers [33m 3610[2mms[22m[39m
+     [33m[2m✓[22m[39m a headset offered by a stub: in a wide window, a window of 1920 by 1080, the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 390 by 844, and when a frame stands in the new buffers [33m 7722[2mms[22m[39m
+     [33m[2m✓[22m[39m a headset offered by a stub: in a phone, a window of 390 by 844, the start panel is shown and lies inside the window (that it lies clear of the list of the keys is not held at this width: it does not, and that stands on the end list) [33m 1012[2mms[22m[39m
+     [33m[2m✓[22m[39m no headset offered: in a phone, a window of 390 by 844, the start panel is away: hidden by the page's own word, and it takes no room in the window [33m 916[2mms[22m[39m
+     [33m[2m✓[22m[39m a headset offered by a stub: in a wide window, a window of 1920 by 1080, the start panel is shown and lies inside the window on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page's style says [33m 2768[2mms[22m[39m
+     [33m[2m✓[22m[39m no headset offered: in a wide window, a window of 1920 by 1080, the start panel is away: hidden by the page's own word, and it takes no room in the window [33m 3157[2mms[22m[39m
+     [33m[2m✓[22m[39m the headset question pending: the browser never answers: at 1280 by 768 the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it [33m 4697[2mms[22m[39m
+     [33m[2m✓[22m[39m the headset question refused: the browser answers no: at 1280 by 768 the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it [33m 3519[2mms[22m[39m
+     [33m[2m✓[22m[39m the headset question thrown: the browser's answer is a fault: at 1280 by 768 the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it [33m 4480[2mms[22m[39m
+     [33m[2m✓[22m[39m the headset question no WebXR object: navigator.xr is undefined: at 1280 by 768 the start panel stays away and takes no room, the canvas fills its box and its box fills the window, and the page says no fault of it [33m 4061[2mms[22m[39m
+     [33m[2m✓[22m[39m inside a frame of another origin, given no leave for a headset, where a headset would be offered: the page does not ask the browser: at 1280 by 768 the start panel stays away and takes no room, and the canvas fills its box and its box fills the frame [33m 4513[2mms[22m[39m
+     [33m[2m✓[22m[39m inside a frame of another origin, given the leave (allow="xr-spatial-tracking"), the headset question thrown: the browser's answer is a fault: at 1280 by 768 the start panel stays away and takes no room, and the canvas fills its box and its box fills the frame [33m 4576[2mms[22m[39m
+     [33m[2m✓[22m[39m inside a frame of another origin, given the leave (allow="xr-spatial-tracking"), a headset offered by a stub: at 1280 by 768 the start panel is shown and lies inside the frame on its foot, bounded, clear of the list of the keys, and the canvas fills its box and its box fills the frame [33m 3961[2mms[22m[39m
+     [33m[2m✓[22m[39m while the loading line stands nothing of the scene shows, in a window of 1280 by 835 through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on black, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas [33m 106000[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m39 passed[39m[22m[90m (39)[39m
+[2m   Start at [22m 03:19:18
+[2m   Duration [22m 375.21s[2m (transform 1.27s, setup 0ms, import 2.15s, tests 372.88s, environment 0ms)[22m
+
+RC 0
+SECONDS 376
+FREE DISK AFTER 970 MB
+ENDED Fri Dec 11 20:25:33 MST 2026

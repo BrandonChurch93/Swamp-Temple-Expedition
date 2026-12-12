@@ -1,0 +1,808 @@
+WHO scenes_near_builder
+HEAD 3e0edb91f944af5861712588236abff84712a807 (branch agent/scenes-near-band-cases)
+DATE Fri Dec 11 20:13:44 MST 2026
+FREE DISK BEFORE 970 MB
+COMMAND npm test -- src/build/notices.test.ts src/build/sound-packs.test.ts src/capture/frame-times.test.ts src/capture/handed.test.ts src/capture/host.test.ts src/capture/presets.test.ts src/capture/window.test.ts src/core/clock.test.ts src/core/config.test.ts src/core/draw-order.test.ts src/core/draw.test.ts src/core/hint-line.test.ts src/core/letters.test.ts src/core/models.test.ts src/core/moved.test.ts src/core/page-config.test.ts src/core/particles.test.ts src/core/random.test.ts src/core/sampler.test.ts src/core/view-angle.test.ts src/core/view-camera.test.ts src/creatures/config-paths.test.ts src/hands/built.test.ts src/hands/config-paths.test.ts src/hands/draw.test.ts src/hands/duck.test.ts src/hands/found.test.ts src/hands/held-up.test.ts src/hands/light.test.ts src/hands/reach.test.ts src/hands/rig.test.ts src/hands/standing.test.ts src/hands/take-within.test.ts src/hands/tools.test.ts src/perform/perform.test.ts src/perform/start-words-far.test.ts src/scenes/boardwalk/boardwalk.test.ts src/scenes/boardwalk/far-end.test.ts src/scenes/boardwalk/models.test.ts src/scenes/boardwalk/moves.test.ts src/scenes/boardwalk/swings.test.ts src/scenes/causeway/causeway.test.ts src/scenes/causeway/sample/bed.test.ts src/scenes/causeway/sample/before.test.ts src/scenes/causeway/sample/cover.test.ts src/scenes/causeway/sample/others.test.ts src/scenes/causeway/sample/plinth.test.ts src/scenes/causeway/sample/stone.test.ts src/scenes/crossing/crossing.test.ts src/scenes/crossing/models.test.ts src/scenes/escape/door.test.ts src/scenes/escape/gap-corner.test.ts src/scenes/escape/sinking.test.ts src/scenes/escape/torrents-top.test.ts src/scenes/escape/torrents.test.ts src/scenes/flooded/flooded.test.ts src/scenes/flooded/made-stray.test.ts src/scenes/flooded/made.test.ts src/scenes/flooded/throat.test.ts src/scenes/gate/gate.test.ts src/scenes/gate/models.test.ts src/scenes/gate/stone.test.ts src/scenes/gate/vines.test.ts src/scenes/heart/crown.test.ts src/scenes/heart/heart.test.ts src/scenes/heart/roots.test.ts src/scenes/heart/stone.test.ts src/scenes/landing/boat.test.ts src/scenes/landing/landing.test.ts src/scenes/landing/models.test.ts src/scenes/logrun/dressing.test.ts src/scenes/logrun/ground.test.ts src/scenes/logrun/hands.test.ts src/scenes/logrun/logrun.test.ts src/scenes/logrun/logs.test.ts src/scenes/logrun/mercy.test.ts src/scenes/logrun/method.test.ts src/scenes/logrun/reach.test.ts src/scenes/logrun/readings.test.ts src/scenes/logrun/ropes-desk.test.ts src/scenes/logrun/sidestep.test.ts src/scenes/logrun/stone.test.ts src/scenes/logrun/words.test.ts src/scenes/roots/dressing.test.ts src/scenes/roots/lit.test.ts src/scenes/roots/roots.test.ts src/scenes/sideroom/made.test.ts src/scenes/sideroom/sideroom.test.ts src/testscene/pieces.test.ts src/walk/actsteps.test.ts src/walk/arrival.test.ts src/walk/border.test.ts src/walk/carried.test.ts src/walk/clock.test.ts src/walk/config-paths.test.ts src/walk/contract.test.ts src/walk/copy.test.ts src/walk/cues.test.ts src/walk/cuetimes.test.ts src/walk/deck.test.ts src/walk/doorrolls.test.ts src/walk/edges.test.ts src/walk/enters.test.ts src/walk/fight.test.ts src/walk/free.test.ts src/walk/geometry.test.ts src/walk/going.test.ts src/walk/handing-in.test.ts src/walk/headunder.test.ts src/walk/ids.test.ts src/walk/kept.test.ts src/walk/logs.test.ts src/walk/lowroof.test.ts src/walk/marks.test.ts src/walk/moving.test.ts src/walk/person-keys.test.ts src/walk/picks.test.ts src/walk/play.test.ts src/walk/ride.test.ts src/walk/rowcues.test.ts src/walk/setback.test.ts src/walk/start.test.ts src/walk/stepback.test.ts src/walk/steps.test.ts src/walk/still.test.ts src/walk/stop.test.ts src/walk/takes.test.ts src/walk/timing.test.ts src/walk/unread.test.ts src/walk/wading.test.ts src/walk/waiting.test.ts src/walk/wet.test.ts src/walk/wordswait.test.ts tests/core/capture-lib.test.mjs tests/core/carried-light.test.ts tests/core/catch-up.test.ts tests/core/config-paths.test.ts tests/core/cue-sound.test.ts tests/core/desktop-focus.test.ts tests/core/desktop-return.test.ts tests/core/desktop.test.ts tests/core/eye-drawn.test.ts tests/core/flash.test.ts tests/core/font-pairs.test.mjs tests/core/frame-list.test.ts tests/core/hand-rest.test.ts tests/core/headset-quiet.test.ts tests/core/headset.test.ts tests/core/hint-again.test.ts tests/core/hint-once.test.ts tests/core/hint-session.test.ts tests/core/hint-tell-form.test.ts tests/core/hint-tell.test.ts tests/core/lines-readable.test.ts tests/core/loading-first-frame.test.ts tests/core/loading.test.ts tests/core/look-gather.test.ts tests/core/look-keys.test.ts tests/core/no-wall-clock.test.ts tests/core/pack-model.test.mjs tests/core/packed-model.test.mjs tests/core/page-lines.test.ts tests/core/papers.test.ts tests/core/pause.test.ts tests/core/record-list.test.ts tests/core/session-rig.test.ts tests/core/stand-in-stays-out.test.ts tests/core/standins.test.ts tests/core/turn-keys.test.ts tests/core/types.test.mjs tests/core/view-cameras.test.mjs tests/core/water-marks.test.ts tests/core/words-length.test.mjs tests/core/world-run.test.ts tests/creatures/all-drawn.test.ts tests/creatures/alligator-gives-way-path.test.ts tests/creatures/alligator-marks.test.ts tests/creatures/alligator-model.test.ts tests/creatures/alligator-skin.test.ts tests/creatures/alligator-touch.test.ts tests/creatures/alligator-wake.test.ts tests/creatures/alligator.test.ts tests/creatures/fish.test.ts tests/creatures/passes.test.ts tests/creatures/spider-flood.test.ts tests/creatures/spider-mercy.test.ts tests/creatures/spider-model.test.ts tests/creatures/spider-person.test.ts tests/creatures/spider-rows.test.ts tests/creatures/spider-skin.test.ts tests/creatures/spider-table.test.ts tests/creatures/spider-wait.test.ts tests/hands/all-drawn.test.ts tests/hands/lines.test.mjs tests/hands/once-more.test.mjs tests/hands/sheets.test.mjs tests/scenes/causeway-vines.test.ts tests/scenes/checks-parts.test.ts tests/scenes/checks.test.ts tests/scenes/escape-waters.test.ts tests/scenes/ground-kinds.test.ts tests/scenes/hands-on-back.test.ts tests/scenes/hands-on-desk.test.ts tests/scenes/hands-on-strays.test.ts tests/scenes/hero-fallen.test.ts tests/scenes/hero-files.test.ts tests/scenes/hero-heart-water.test.ts tests/scenes/hero-waters.test.ts tests/scenes/near-waters.test.ts tests/scenes/near.test.ts tests/scenes/room-water-flooded.test.ts tests/scenes/room-water-sideroom.test.ts tests/scenes/water.test.ts tests/sound/allow-list.test.mjs tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/place.test.mjs tests/sound/promises.test.mjs tests/sound/ruled.test.mjs tests/sound/texts.test.mjs tests/sound/tracked.test.mjs tests/sound/weigh.test.mjs tests/sound/words.test.mjs tests/tools/animatic-label.test.mjs tests/tools/animatic-page.test.mjs tests/tools/animatic.test.mjs tests/tools/audiomap.test.mjs tests/tools/budget.test.mjs tests/tools/caps.test.mjs tests/tools/cut.test.mjs tests/tools/determinism-core.test.mjs tests/tools/draw-seconds.test.mjs tests/tools/film-command.test.mjs tests/tools/film-proof.test.mjs tests/tools/film.test.mjs tests/tools/frame-list.test.mjs tests/tools/gate-phase1.test.mjs tests/tools/gate-phase2.test.mjs tests/tools/gate-phase3.test.mjs tests/tools/gate-phase4.test.mjs tests/tools/gate.test.mjs tests/tools/hostcheck.test.mjs tests/tools/judged.test.mjs tests/tools/kept-take.test.mjs tests/tools/lockcheck.test.mjs tests/tools/look.test.mjs tests/tools/page-door.test.mjs tests/tools/parts-hash.test.mjs tests/tools/parts-planned.test.mjs tests/tools/parts.test.mjs tests/tools/record-list.test.mjs tests/tools/record.test.mjs tests/tools/redraw-core.test.mjs tests/tools/runner.test.mjs tests/tools/seq-take.test.mjs tests/tools/site-head.test.mjs tests/tools/sound-scratch.test.mjs tests/tools/status-check.test.mjs tests/tools/status.test.mjs tests/tools/still-says.test.mjs tests/tools/still-sheets.test.mjs tests/tools/still.test.mjs tests/tools/test-builds.test.mjs tests/tools/unit-sheet.test.mjs tests/tools/working-review.test.mjs tests/tools/world.test.mjs tests/world/afloat.test.ts tests/world/air.test.ts tests/world/built-rooms.test.ts tests/world/by-place.test.ts tests/world/coat-mirror.test.ts tests/world/exposure-blend.test.ts tests/world/flood.test.ts tests/world/flying-water.test.ts tests/world/glow.test.ts tests/world/heart-way.test.ts tests/world/hollow.test.ts tests/world/index.test.ts tests/world/inside.test.ts tests/world/laid.test.ts tests/world/lamp-follow.test.ts tests/world/look.test.ts tests/world/low-mist.test.ts tests/world/maps.test.ts tests/world/open-sky.test.ts tests/world/outside.test.ts tests/world/over-air.test.ts tests/world/pits.test.ts tests/world/plain-water.test.ts tests/world/pool.test.ts tests/world/rim-cone.test.ts tests/world/roofed-waters.test.ts tests/world/room-roof.test.ts tests/world/room-tint.test.ts tests/world/runs.test.ts tests/world/shafts.test.ts tests/world/shore.test.ts tests/world/silt-soft.test.ts tests/world/spread.test.ts tests/world/surfaces.test.ts tests/world/tables.test.ts tests/world/thrown.test.ts tests/world/water-drawn.test.ts tests/world/wear.test.ts tests/world/wet-floor.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/build/notices.test.ts src/build/sound-packs.test.ts src/capture/frame-times.test.ts src/capture/handed.test.ts src/capture/host.test.ts src/capture/presets.test.ts src/capture/window.test.ts src/core/clock.test.ts src/core/config.test.ts src/core/draw-order.test.ts src/core/draw.test.ts src/core/hint-line.test.ts src/core/letters.test.ts src/core/models.test.ts src/core/moved.test.ts src/core/page-config.test.ts src/core/particles.test.ts src/core/random.test.ts src/core/sampler.test.ts src/core/view-angle.test.ts src/core/view-camera.test.ts src/creatures/config-paths.test.ts src/hands/built.test.ts src/hands/config-paths.test.ts src/hands/draw.test.ts src/hands/duck.test.ts src/hands/found.test.ts src/hands/held-up.test.ts src/hands/light.test.ts src/hands/reach.test.ts src/hands/rig.test.ts src/hands/standing.test.ts src/hands/take-within.test.ts src/hands/tools.test.ts src/perform/perform.test.ts src/perform/start-words-far.test.ts src/scenes/boardwalk/boardwalk.test.ts src/scenes/boardwalk/far-end.test.ts src/scenes/boardwalk/models.test.ts src/scenes/boardwalk/moves.test.ts src/scenes/boardwalk/swings.test.ts src/scenes/causeway/causeway.test.ts src/scenes/causeway/sample/bed.test.ts src/scenes/causeway/sample/before.test.ts src/scenes/causeway/sample/cover.test.ts src/scenes/causeway/sample/others.test.ts src/scenes/causeway/sample/plinth.test.ts src/scenes/causeway/sample/stone.test.ts src/scenes/crossing/crossing.test.ts src/scenes/crossing/models.test.ts src/scenes/escape/door.test.ts src/scenes/escape/gap-corner.test.ts src/scenes/escape/sinking.test.ts src/scenes/escape/torrents-top.test.ts src/scenes/escape/torrents.test.ts src/scenes/flooded/flooded.test.ts src/scenes/flooded/made-stray.test.ts src/scenes/flooded/made.test.ts src/scenes/flooded/throat.test.ts src/scenes/gate/gate.test.ts src/scenes/gate/models.test.ts src/scenes/gate/stone.test.ts src/scenes/gate/vines.test.ts src/scenes/heart/crown.test.ts src/scenes/heart/heart.test.ts src/scenes/heart/roots.test.ts src/scenes/heart/stone.test.ts src/scenes/landing/boat.test.ts src/scenes/landing/landing.test.ts src/scenes/landing/models.test.ts src/scenes/logrun/dressing.test.ts src/scenes/logrun/ground.test.ts src/scenes/logrun/hands.test.ts src/scenes/logrun/logrun.test.ts src/scenes/logrun/logs.test.ts src/scenes/logrun/mercy.test.ts src/scenes/logrun/method.test.ts src/scenes/logrun/reach.test.ts src/scenes/logrun/readings.test.ts src/scenes/logrun/ropes-desk.test.ts src/scenes/logrun/sidestep.test.ts src/scenes/logrun/stone.test.ts src/scenes/logrun/words.test.ts src/scenes/roots/dressing.test.ts src/scenes/roots/lit.test.ts src/scenes/roots/roots.test.ts src/scenes/sideroom/made.test.ts src/scenes/sideroom/sideroom.test.ts src/testscene/pieces.test.ts src/walk/actsteps.test.ts src/walk/arrival.test.ts src/walk/border.test.ts src/walk/carried.test.ts src/walk/clock.test.ts src/walk/config-paths.test.ts src/walk/contract.test.ts src/walk/copy.test.ts src/walk/cues.test.ts src/walk/cuetimes.test.ts src/walk/deck.test.ts src/walk/doorrolls.test.ts src/walk/edges.test.ts src/walk/enters.test.ts src/walk/fight.test.ts src/walk/free.test.ts src/walk/geometry.test.ts src/walk/going.test.ts src/walk/handing-in.test.ts src/walk/headunder.test.ts src/walk/ids.test.ts src/walk/kept.test.ts src/walk/logs.test.ts src/walk/lowroof.test.ts src/walk/marks.test.ts src/walk/moving.test.ts src/walk/person-keys.test.ts src/walk/picks.test.ts src/walk/play.test.ts src/walk/ride.test.ts src/walk/rowcues.test.ts src/walk/setback.test.ts src/walk/start.test.ts src/walk/stepback.test.ts src/walk/steps.test.ts src/walk/still.test.ts src/walk/stop.test.ts src/walk/takes.test.ts src/walk/timing.test.ts src/walk/unread.test.ts src/walk/wading.test.ts src/walk/waiting.test.ts src/walk/wet.test.ts src/walk/wordswait.test.ts tests/core/capture-lib.test.mjs tests/core/carried-light.test.ts tests/core/catch-up.test.ts tests/core/config-paths.test.ts tests/core/cue-sound.test.ts tests/core/desktop-focus.test.ts tests/core/desktop-return.test.ts tests/core/desktop.test.ts tests/core/eye-drawn.test.ts tests/core/flash.test.ts tests/core/font-pairs.test.mjs tests/core/frame-list.test.ts tests/core/hand-rest.test.ts tests/core/headset-quiet.test.ts tests/core/headset.test.ts tests/core/hint-again.test.ts tests/core/hint-once.test.ts tests/core/hint-session.test.ts tests/core/hint-tell-form.test.ts tests/core/hint-tell.test.ts tests/core/lines-readable.test.ts tests/core/loading-first-frame.test.ts tests/core/loading.test.ts tests/core/look-gather.test.ts tests/core/look-keys.test.ts tests/core/no-wall-clock.test.ts tests/core/pack-model.test.mjs tests/core/packed-model.test.mjs tests/core/page-lines.test.ts tests/core/papers.test.ts tests/core/pause.test.ts tests/core/record-list.test.ts tests/core/session-rig.test.ts tests/core/stand-in-stays-out.test.ts tests/core/standins.test.ts tests/core/turn-keys.test.ts tests/core/types.test.mjs tests/core/view-cameras.test.mjs tests/core/water-marks.test.ts tests/core/words-length.test.mjs tests/core/world-run.test.ts tests/creatures/all-drawn.test.ts tests/creatures/alligator-gives-way-path.test.ts tests/creatures/alligator-marks.test.ts tests/creatures/alligator-model.test.ts tests/creatures/alligator-skin.test.ts tests/creatures/alligator-touch.test.ts tests/creatures/alligator-wake.test.ts tests/creatures/alligator.test.ts tests/creatures/fish.test.ts tests/creatures/passes.test.ts tests/creatures/spider-flood.test.ts tests/creatures/spider-mercy.test.ts tests/creatures/spider-model.test.ts tests/creatures/spider-person.test.ts tests/creatures/spider-rows.test.ts tests/creatures/spider-skin.test.ts tests/creatures/spider-table.test.ts tests/creatures/spider-wait.test.ts tests/hands/all-drawn.test.ts tests/hands/lines.test.mjs tests/hands/once-more.test.mjs tests/hands/sheets.test.mjs tests/scenes/causeway-vines.test.ts tests/scenes/checks-parts.test.ts tests/scenes/checks.test.ts tests/scenes/escape-waters.test.ts tests/scenes/ground-kinds.test.ts tests/scenes/hands-on-back.test.ts tests/scenes/hands-on-desk.test.ts tests/scenes/hands-on-strays.test.ts tests/scenes/hero-fallen.test.ts tests/scenes/hero-files.test.ts tests/scenes/hero-heart-water.test.ts tests/scenes/hero-waters.test.ts tests/scenes/near-waters.test.ts tests/scenes/near.test.ts tests/scenes/room-water-flooded.test.ts tests/scenes/room-water-sideroom.test.ts tests/scenes/water.test.ts tests/sound/allow-list.test.mjs tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/place.test.mjs tests/sound/promises.test.mjs tests/sound/ruled.test.mjs tests/sound/texts.test.mjs tests/sound/tracked.test.mjs tests/sound/weigh.test.mjs tests/sound/words.test.mjs tests/tools/animatic-label.test.mjs tests/tools/animatic-page.test.mjs tests/tools/animatic.test.mjs tests/tools/audiomap.test.mjs tests/tools/budget.test.mjs tests/tools/caps.test.mjs tests/tools/cut.test.mjs tests/tools/determinism-core.test.mjs tests/tools/draw-seconds.test.mjs tests/tools/film-command.test.mjs tests/tools/film-proof.test.mjs tests/tools/film.test.mjs tests/tools/frame-list.test.mjs tests/tools/gate-phase1.test.mjs tests/tools/gate-phase2.test.mjs tests/tools/gate-phase3.test.mjs tests/tools/gate-phase4.test.mjs tests/tools/gate.test.mjs tests/tools/hostcheck.test.mjs tests/tools/judged.test.mjs tests/tools/kept-take.test.mjs tests/tools/lockcheck.test.mjs tests/tools/look.test.mjs tests/tools/page-door.test.mjs tests/tools/parts-hash.test.mjs tests/tools/parts-planned.test.mjs tests/tools/parts.test.mjs tests/tools/record-list.test.mjs tests/tools/record.test.mjs tests/tools/redraw-core.test.mjs tests/tools/runner.test.mjs tests/tools/seq-take.test.mjs tests/tools/site-head.test.mjs tests/tools/sound-scratch.test.mjs tests/tools/status-check.test.mjs tests/tools/status.test.mjs tests/tools/still-says.test.mjs tests/tools/still-sheets.test.mjs tests/tools/still.test.mjs tests/tools/test-builds.test.mjs tests/tools/unit-sheet.test.mjs tests/tools/working-review.test.mjs tests/tools/world.test.mjs tests/world/afloat.test.ts tests/world/air.test.ts tests/world/built-rooms.test.ts tests/world/by-place.test.ts tests/world/coat-mirror.test.ts tests/world/exposure-blend.test.ts tests/world/flood.test.ts tests/world/flying-water.test.ts tests/world/glow.test.ts tests/world/heart-way.test.ts tests/world/hollow.test.ts tests/world/index.test.ts tests/world/inside.test.ts tests/world/laid.test.ts tests/world/lamp-follow.test.ts tests/world/look.test.ts tests/world/low-mist.test.ts tests/world/maps.test.ts tests/world/open-sky.test.ts tests/world/outside.test.ts tests/world/over-air.test.ts tests/world/pits.test.ts tests/world/plain-water.test.ts tests/world/pool.test.ts tests/world/rim-cone.test.ts tests/world/roofed-waters.test.ts tests/world/room-roof.test.ts tests/world/room-tint.test.ts tests/world/runs.test.ts tests/world/shafts.test.ts tests/world/shore.test.ts tests/world/silt-soft.test.ts tests/world/spread.test.ts tests/world/surfaces.test.ts tests/world/tables.test.ts tests/world/thrown.test.ts tests/world/water-drawn.test.ts tests/world/wear.test.ts tests/world/wet-floor.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/creatures/spider-mercy.test.ts[2m > [22m[2mthe spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win[2m > [22m[2mNever: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before
+[22m[39mNever, a walker set back in roots.rears: set-backs at 585, 1171, 1757, 2343, 2929; a visit: webs 89, drop 54, land 24, come 321, rear 90, strike 7, webs 1
+Never, a walker set back in roots.opening: set-backs at 798, 1597, 2396, 3195, 3994; a visit: webs 89, drop 54, land 24, come 321, rear 33, strike 30, standOff 150, rear 90, strike 7, webs 1
+
+[90mstdout[2m | tests/creatures/spider-mercy.test.ts[2m > [22m[2mthe spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win[2m > [22m[2mCount: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them
+[22m[39mCount: at the rear set-backs at 585, 1171 of 4172 ticks; out of the opening at 798, 1597 of 4598 ticks
+
+[90mstdout[2m | tests/creatures/spider-mercy.test.ts[2m > [22m[2mthe spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win[2m > [22m[2mHits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes
+[22m[39mHits: after 2 set-backs and 3000 ticks of waiting it falls 413 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 316 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-mercy.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 47613[2mms[22m[39m
+     [33m[2m✓[22m[39m Before: until the count comes the fight is the kit's, tick for tick the fight of a world whose count never comes [33m 12683[2mms[22m[39m
+     [33m[2m✓[22m[39m Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before [33m 13410[2mms[22m[39m
+     [33m[2m✓[22m[39m Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them [33m 7056[2mms[22m[39m
+     [33m[2m✓[22m[39m Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes [33m 10515[2mms[22m[39m
+     [33m[2m✓[22m[39m Anew: a new visit counts anew; a walker who passes at once carries no count at any tick [33m 3939[2mms[22m[39m
+[90mstdout[2m | src/walk/arrival.test.ts[2m > [22m[2mthe landing's arrival, the walk's timetable (addendum 009, rule 6)[2m > [22m[2mholds on the site: the cue at its tick, the crossing behind the boat while it glides in, under at the line's end and not drawn from there, afloat at its rest before a walker stands on the platform, ahead and left of him
+[22m[39mthe landing's arrival:
+  the cue C01 of alligator: at tick 1; on the site at [C01 1]
+  the crossing: 14.60 m in 390 ticks (6.50 s), 2.25 m/s; the boat lies at its rest at tick 600 (10.00 s)
+  behind the stern: 4.85 m at the least, at tick 0
+  under: it goes under from tick 270 (10.11 m along), is wholly under and not drawn from tick 390 (6.50 s), at the line's end (-6, 84), to tick 480 (8.00 s); 29.1 m from there to its rest (-4, 55)
+  up: it comes up at its rest from tick 480 and is afloat there from tick 600 (10.00 s); feet first on the platform: boat/off/rest/ahead at tick 749; a runner who presses for the platform from tick 0 at tick 614
+  from the path's point on the platform, facing the next: its rest 9.43 m ahead, 7.11 m to the left
+
+[90mstdout[2m | src/walk/arrival.test.ts[2m > [22m[2mthe landing's arrival, the walk's timetable (addendum 009, rule 6)[2m > [22m[2mbegins with the walks whose boat glides in, and with no other: the first unit's own, not another area's preset, not a set-back's
+[22m[39mthe arrival begins with the boat's glide in: landing begins, boardwalk no, crossing no, causeway no, gate no, logrun no, roots no, flooded no, sideroom no, heart no, escape no, alligator begins, spider begins, hands begins; the set-backs setback.boardwalk.end, setback.logrun.sill, setback.logrun.cut1, setback.logrun.cut2, setback.roots.cutWebs, setback.escape.altar, setback.escape.farDoor, setback.escape.stairTop, setback.escape.hallDoor: no
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/sound-scratch.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 68797[2mms[22m[39m
+     [33m[2m✓[22m[39m are gone after a run of the sound's tests [33m 67601[2mms[22m[39m
+     [33m[2m✓[22m[39m are gone after a test that fails, and after one that made its folder before any test ran [33m 1188[2mms[22m[39m
+[90mstdout[2m | tests/core/flash.test.ts[2m > [22m[2mthrough the performer's whole take[2m > [22m[2mthe performer is never caught: no tick of the take flashes, and the page is handed nothing
+[22m[39mthe whole take: 41152 ticks, 0 with a flash
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/flash.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 70167[2mms[22m[39m
+     [33m[2m✓[22m[39m is none at every preset the walk can enter by [33m 548[2mms[22m[39m
+     [33m[2m✓[22m[39m is whole in a state a set-back has just made, and falls tick by tick to none as the walk counts down: one flash, never a strobe [33m 909[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/arrival.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 25389[2mms[22m[39m
+     [33m[2m✓[22m[39m holds on the site: the cue at its tick, the crossing behind the boat while it glides in, under at the line's end and not drawn from there, afloat at its rest before a walker stands on the platform, ahead and left of him [33m 11004[2mms[22m[39m
+     [33m[2m✓[22m[39m begins with the walks whose boat glides in, and with no other: the first unit's own, not another area's preset, not a set-back's [33m 327[2mms[22m[39m
+       [33m[2m✓[22m[39m the line lies beside the boat: moved the boat's own way in ahead, it is not behind the stern [33m 7045[2mms[22m[39m
+       [33m[2m✓[22m[39m a site without the animal's system: the cue comes at no tick [33m 6797[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap-corner.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 17759[2mms[22m[39m
+     [33m[2m✓[22m[39m every walk of the sweep past 45 degrees on the door's side is through, set back nowhere [33m 16995[2mms[22m[39m
+     [33m[2m✓[22m[39m both stop his move at the place and the wall's parts are stopped; the part along the steering side toward the gap is free, and pressed on at 45 to 85 degrees he is through [33m 366[2mms[22m[39m
+     [33m[2m✓[22m[39m from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through [33m 384[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/film.test.mjs [2m([22m[2m60 tests[22m[2m)[22m[33m 14966[2mms[22m[39m
+       [33m[2m✓[22m[39m draws nothing again where nothing changed, and gives the same film [33m 584[2mms[22m[39m
+       [33m[2m✓[22m[39m draws only the chunk whose take changed [33m 835[2mms[22m[39m
+       [33m[2m✓[22m[39m draws again a chunk whose file is no longer the one its record names, and one whose record is gone [33m 1010[2mms[22m[39m
+       [33m[2m✓[22m[39m draws every chunk again on another commit of the code that draws [33m 1342[2mms[22m[39m
+       [33m[2m✓[22m[39m is caught where its frames were brought to BT.601 and the file is tagged BT.709 [33m 334[2mms[22m[39m
+       [33m[2m✓[22m[39m is caught where the chunks were joined in another order [33m 1874[2mms[22m[39m
+       [33m[2m✓[22m[39m adds the sound and still copies the picture [33m 1344[2mms[22m[39m
+       [33m[2m✓[22m[39m draws in no more lanes at once than the render processes of one machine [33m 2306[2mms[22m[39m
+     [33m[2m✓[22m[39m gives no film and writes no record of one where the joined file is not as its chunks are [33m 1858[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/no-network.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[33m 33260[2mms[22m[39m
+     [33m[2m✓[22m[39m by running: both commands, dry and with --write, ask nothing of the network and start only git, ffmpeg and ffprobe on files [33m 2309[2mms[22m[39m
+     [33m[2m✓[22m[39m where no network is (unshare -rn), both commands give the same result, byte for byte [33m 16544[2mms[22m[39m
+     [33m[2m✓[22m[39m the control: in the same trap, a line that asks for the network is thrown out and written down, and no program that could reach out is started [33m 546[2mms[22m[39m
+     [33m[2m✓[22m[39m npm run sound -- --place, as it is started in this repo with no --write, asks nothing of the network and changes no file git knows [33m 13577[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/pack.test.mjs [2m([22m[2m49 tests[22m[2m)[22m[33m 7429[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps one pack and an index in which each sound is its source folded, sample for sample [33m 708[2mms[22m[39m
+     [33m[2m✓[22m[39m writes the form the reader takes: these keys, in this order, and no other [33m 591[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the same index text and the same packs, byte for byte, from the same input twice [33m 1438[2mms[22m[39m
+     [33m[2m✓[22m[39m a loop between two shots still passes the checks of a loop on its slice of the decoded pack [33m 604[2mms[22m[39m
+     [33m[2m✓[22m[39m splits over several packs where one would be over the limit: none over it and none of one sound [33m 943[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves a take of a FAILED line and the clips of a test out of the pack [33m 458[2mms[22m[39m
+     [33m[2m✓[22m[39m a loop that does not join, and a sound the fold empties, are found on the decoded pack [33m 903[2mms[22m[39m
+     [33m[2m✓[22m[39m passes a good index and one a run wrote [33m 529[2mms[22m[39m
+     [33m[2m✓[22m[39m with the hold lifted, on tones: dry by default, written with --write, stopped where the code is not on main [33m 524[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/place.test.mjs [2m([22m[2m51 tests[22m[2m)[22m[33m 8431[2mms[22m[39m
+     [33m[2m✓[22m[39m a hash off the list: a take the list does not name is placed nowhere, and one it names that the ledger does not let through stops the run [33m 359[2mms[22m[39m
+     [33m[2m✓[22m[39m a private tree whose head is not the head the list names [33m 355[2mms[22m[39m
+     [33m[2m✓[22m[39m packs the placed takes and no other: the index traces each to its row and its sum, calls each a placeholder, and lists what stays silent [33m 606[2mms[22m[39m
+     [33m[2m✓[22m[39m an index of placeholders that says approved or final of itself or of a sound is no index [33m 603[2mms[22m[39m
+     [33m[2m✓[22m[39m two worlds laid out alike are two repos apart with one head and the same files, and a change in one is in no other [33m 341[2mms[22m[39m
+     [33m[2m✓[22m[39m a world of another list of sounds is another tree, with its own head and its own list [33m 488[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/promises.test.mjs [2m([22m[2m8 tests[22m[2m)[22m[33m 8287[2mms[22m[39m
+     [33m[2m✓[22m[39m originals untouched: the weighing, the place line with --write and the pack line with --write leave every take as bought where it lay, with the bytes it had [33m 3452[2mms[22m[39m
+     [33m[2m✓[22m[39m edits on copies only: the fold and the encoding are in the pack alone; each copy in ship is still the take as bought, and the mended copy is as it was [33m 1156[2mms[22m[39m
+     [33m[2m✓[22m[39m a take that came into the private tree after the list was made, as a fetch and a merge bring one, is not placed, not weighed and not packed: the tree is not at the head the list names [33m 592[2mms[22m[39m
+     [33m[2m✓[22m[39m and with the head let by, the list still holds each take: other bytes for a take it names stop the run, and a take it does not name, in the ledger or not, goes nowhere [33m 2808[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/hands.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 13239[2mms[22m[39m
+     [33m[2m✓[22m[39m hears every act on a thing of a far folder once, from its one reporter, when the hands do it in the whole world [33m 2529[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: far scenes deaf where he stands at a stop of the path beyond the first [33m 1999[2mms[22m[39m
+     [33m[2m✓[22m[39m counts a tool by the hands' own shapes: a blade that does not swing cuts nothing, and a light held low lights nothing [33m 2729[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: far scenes that are not shown the hands' slot, and so count the hand's point [33m 2868[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: scenes that report nothing, and hands that grip nothing [33m 3109[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/doorrolls.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 20513[2mms[22m[39m
+     [33m[2m✓[22m[39m played twice, what is held is the same [33m 2207[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy of the door fails: a door that never moves, a door that stands aside until he has left the log run, a door that moves back [33m 7022[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy of the walker fails as at the round door: a step short he never comes through, set back he was caught, standing a tick his feet stood [33m 5609[2mms[22m[39m
+[90mstdout[2m | src/perform/perform.test.ts[2m > [22m[2meach check fails on a broken copy[2m > [22m[2mhands that the rounding makes alike are carried out of step: where both creep one grain of the inputs a tick the same way, tick after tick, the other is carried a grain on at every second such tick; a broken copy that passes them on as they come is named
+[22m[39mhands creeping alike, passed on as they come: tick 33: the two hands move in step; tick 35: the two hands move in step; tick 37: the two hands move in step; tick 39: the two hands move in step
+hands creeping alike, through the performer's carrying on: the other hand carried a grain on at 3 of the 8 ticks; in step: 0
+
+[90mstdout[2m | src/perform/perform.test.ts[2m > [22m[2mthe ride in[2m > [22m[2mhe is carried in standing: no step is asked until the boat lies still, his look goes to both sides and is never frozen, and he stands at his place when it ends
+[22m[39mthe ride in: carried 8.00 m in 449 ticks, 389 of them in the ride; 0.0000 m from his place at its end.
+
+ [32m✓[39m [30m[43m others [49m[39m src/perform/perform.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 13000[2mms[22m[39m
+     [33m[2m✓[22m[39m is the same take, byte for byte, for the same seed, and another for another seed [33m 3935[2mms[22m[39m
+     [33m[2m✓[22m[39m is what the walk's own playing makes of its list [33m 1438[2mms[22m[39m
+     [33m[2m✓[22m[39m speeds and turn rates change smoothly [33m 1319[2mms[22m[39m
+     [33m[2m✓[22m[39m no speed is held and no line is straight [33m 961[2mms[22m[39m
+     [33m[2m✓[22m[39m the hands and the head keep clear of each other and of the world [33m 1837[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-touch.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 11104[2mms[22m[39m
+     [33m[2m✓[22m[39m over the whole pass the skin as the rig poses it never meets the body of the walker who stands at the broken end; beside the gliding animal the legs at the file's rest meet a body that the legs laid back leave clear [33m 2782[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/edges.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 20905[2mms[22m[39m
+     [33m[2m✓[22m[39m hold him on the floor he pressed from, at its edge: at no tick on a bed that is off the walk, and nothing sets him back [33m 8409[2mms[22m[39m
+     [33m[2m✓[22m[39m fail where the sides are open, the beds floors a fall ends on: each list leaves its floor or is set back (the broken copy) [33m 12473[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-gives-way-path.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 9008[2mms[22m[39m
+     [33m[2m✓[22m[39m as built no shown alligator meets him at any start; one that gives way to no one goes through him, the same inputs tick for tick [33m 9005[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/hands-on-back.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 10015[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a walker who left the disc in the shallows walk back for it from the socket, take it there and fit it [33m 6310[2mms[22m[39m
+     [33m[2m✓[22m[39m sets back a walker who falls off the broken end with the tools in his hands, once, and lets him walk on through the door [33m 3703[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-model.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 11515[2mms[22m[39m
+     [33m[2m✓[22m[39m is the file its record names: one skin of the kit's material with UVs over one skeleton of 28 bones [33m 1409[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy of each thing it guards [33m 8684[2mms[22m[39m
+     [33m[2m✓[22m[39m is one number a point over nought under the record's name, dark on the skin and paler toward a hair's tip, and fails on a file without it and on a record of another count [33m 347[2mms[22m[39m
+     [33m[2m✓[22m[39m is the file its record names: the same skin over the same 28 bones in the same material, with fewer triangles [33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy of each thing it guards [33m 432[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/look.test.mjs [2m([22m[2m22 tests[22m[2m)[22m[33m 8867[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the part at the rough tier and the preview size, keeps the still and its row [33m 555[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the same bytes for the same look [33m 535[2mms[22m[39m
+     [33m[2m✓[22m[39m draws 12 looks of a part in a round and then nothing, and says so [33m 2381[2mms[22m[39m
+     [33m[2m✓[22m[39m counts each part and each round by itself [33m 2709[2mms[22m[39m
+     [33m[2m✓[22m[39m says so when the engine drew a stand-in scene in place of the view, and counts the look [33m 415[2mms[22m[39m
+     [33m[2m✓[22m[39m says no, with the reason the engine gives, where nothing of the part is drawn or the camera is not turned [33m 807[2mms[22m[39m
+     [33m[2m✓[22m[39m never reads silence as a yes: a record with no word of the part is UNKNOWN [33m 437[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/rig.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 11736[2mms[22m[39m
+     [33m[2m✓[22m[39m are, for each tier the config names, the files their record names, byte for byte, and the same hand as the full file: the same bones at the same rest, bound the same way, one skin of the same material that lies on the full skin and hangs from the same bones, with fewer triangles [33m 5213[2mms[22m[39m
+     [33m[2m✓[22m[39m is in every file, the full and the lighter alike, as one float a point under the name the look reads, as its record has it: darker than the surface in some places and paler in others, the same on both hands, and a lighter file holds no tone its full file does not [33m 1218[2mms[22m[39m
+     [33m[2m✓[22m[39m is one sheet, its colour and its height, found by the skin's name in the table of the hands' folder as the look reads sheets; each picture is the file its record names, byte for byte, and a square; every file of the two hands, the full and the lighter, wears that one name, lies inside the square, fills it well and lies on the same places of it [33m 4008[2mms[22m[39m
+     [33m[2m✓[22m[39m is in every file, the full and the lighter alike, as one float a point under the one name its record has, from 0 (thick) to 1 (thin), as the record has it: the fingers' ends are thin and the hand as a whole is not, and both hands hold the same [33m 1038[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/lamp-follow.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 11648[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box [33m 2222[2mms[22m[39m
+     [33m[2m✓[22m[39m burns, tick by tick of a walk from every stand, by the numbers of the walker's own area or, at an opening, by those of the area the flame has reached [33m 8072[2mms[22m[39m
+     [33m[2m✓[22m[39m steps at the side room's doorway from the room's own number to the flooded room's, and nowhere else on the way through [33m 1059[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/film-proof.test.mjs [2m([22m[2m18 tests[22m[2m)[22m[33m 8280[2mms[22m[39m
+     [33m[2m✓[22m[39m passes a right chunk of frames whose colours balance each other, and writes its reading into the record [33m 321[2mms[22m[39m
+     [33m[2m✓[22m[39m catches such a chunk brought to BT.601 and tagged BT.709, which the first proof lets through [33m 470[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the joined film by its parts too: chunks joined in another order whose means are alike are caught [33m 2033[2mms[22m[39m
+     [33m[2m✓[22m[39m draws again a chunk that was proven by the first proof alone, once the second is named [33m 2962[2mms[22m[39m
+     [33m[2m✓[22m[39m names a frame of the joined film by its place in the film, not by its place in its chunk [33m 1250[2mms[22m[39m
+     [33m[2m✓[22m[39m asks every chunk for its second proof again at the join: a record that lost it while another chunk was drawn stops the join [33m 1219[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/mercy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 7549[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a walker who walks straight down the middle through at his third try at the latest, from every start of the swing [33m 3794[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a walk along the wall of the logged line through at any start once the logs have given way [33m 3631[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/stone.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 6947[2mms[22m[39m
+     [33m[2m✓[22m[39m has each file as its record has it, in the agreed form, the stone alone, inside the layout's box, its stone under the count of points; the stone of the row the data file names for it; told from a copy of another length, from a box of half the size, from a thing that should have roots, from a thing that should wear the stone of the heads and from a copy with its skin turned inside out [33m 4352[2mms[22m[39m
+     [33m[2m✓[22m[39m has the upright faces of each less open than a face that sees half the sky may be, and the top of each thing the walker treads on bare of moss but for its joints and edges; told from a copy whose blue is full and from a wall's top read as a tread [33m 929[2mms[22m[39m
+     [33m[2m✓[22m[39m sets each upright inside its own box of the layout, under the unit's part id, with the file of every tier; told from a thing moved, a thing laid over, a pose that would scale and a thing in the box of the next [33m 1305[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/still.test.mjs [2m([22m[2m26 tests[22m[2m)[22m[33m 5272[2mms[22m[39m
+     [33m[2m✓[22m[39m makes no still where the preset is built and a hand stands exactly at the head: it throws with one line and writes nothing [33m 339[2mms[22m[39m
+     [33m[2m✓[22m[39m still records the heavy test scene where no place is asked for: a view, and a frame of its own take [33m 328[2mms[22m[39m
+     [33m[2m✓[22m[39m says of a view that names a place that the still is from a walker's eyes at that place, never that the page has no camera [33m 367[2mms[22m[39m
+     [33m[2m✓[22m[39m says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record [33m 679[2mms[22m[39m
+     [33m[2m✓[22m[39m counts a built sheet of water that the page's list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet [33m 312[2mms[22m[39m
+     [33m[2m✓[22m[39m names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never as built [33m 437[2mms[22m[39m
+     [33m[2m✓[22m[39m puts the tick into the file's name, so a working still never lies where the judged one does [33m 455[2mms[22m[39m
+     [33m[2m✓[22m[39m says of the state's own tick, asked for, that it is the state; and asks the page as before where no tick is asked [33m 306[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/words.test.mjs [2m([22m[2m49 tests[22m[2m)[22m[33m 3095[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown flag: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line [33m 444[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown plain word: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line [33m 630[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/inside.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 6434[2mms[22m[39m
+     [33m[2m✓[22m[39m cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4) [33m 4467[2mms[22m[39m
+     [33m[2m✓[22m[39m lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06) [33m 738[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/seq-take.test.mjs [2m([22m[2m9 tests[22m[2m)[22m[33m 7466[2mms[22m[39m
+     [33m[2m✓[22m[39m reads the take of the performer's file: its preset, its seed, the count of its inputs and of its frames are named [33m 2105[2mms[22m[39m
+     [33m[2m✓[22m[39m holds a run to the length of the performer's take: a run past its last frame is refused in words [33m 1351[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses in words a file of another format, and a performer's file whose take the frame interface would not read [33m 1952[2mms[22m[39m
+     [33m[2m✓[22m[39m reads a take itself as before: held to its own length, its faults named, and no line of a walk's file printed [33m 2041[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/deck.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 7766[2mms[22m[39m
+     [33m[2m✓[22m[39m a free walker who presses every edge stays on the deck through the whole glide; over the bow and its corners he runs at it too [33m 4712[2mms[22m[39m
+     [33m[2m✓[22m[39m at the boat's rest he steps off onto the platform: he walks to the second point of the landing's path and stands on it [33m 485[2mms[22m[39m
+     [33m[2m✓[22m[39m at the boat's rest its sides and its stern stay shut: the landing's water is no floor of the walk [33m 2296[2mms[22m[39m
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma clean clone of the branch is the code on it
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/passes.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 8942[2mms[22m[39m
+     [33m[2m✓[22m[39m Passes: he backs, steps back from each rear and hits as it stands off; the spider falls, nothing sets him back, and he walks on [33m 1911[2mms[22m[39m
+     [33m[2m✓[22m[39m Rear: he does not step back from the rear and is struck; he stands at the cut webs again, on the row's point, the spider up in its webs, and passes from there [33m 3923[2mms[22m[39m
+     [33m[2m✓[22m[39m Opening: he steps back from the first rear, steps in as it stands off and then neither hits nor steps back; he is struck out of the opening and stands at the cut webs again, on the row's point [33m 3105[2mms[22m[39m
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma changed file of the sound code, not committed, is not the code on the branch
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/hands-on-strays.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 9488[2mms[22m[39m
+     [33m[2m✓[22m[39m takes a walker who strays off the way through the door all the same: the table goes with him wherever he comes from [33m 9485[2mms[22m[39m
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma commit that the branch does not hold is not the code on the branch
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma new file that git does not know yet is counted
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma newer commit on the branch is seen: the question fetches first
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma change outside the sound code does not count
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/onmain.test.mjs[2m > [22m[2mthe code and the allow list against the build's own branch as last fetched (lib/onmain.mjs)[2m > [22m[2ma newer commit on the remote is NOT seen: nothing is fetched, and the question of a paid call, which fetches, sees it
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2mwhere the branch cannot be read, the answer is no
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/code.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[33m 6580[2mms[22m[39m
+     [33m[2m✓[22m[39m a clean clone of the branch is the code on it [33m 756[2mms[22m[39m
+     [33m[2m✓[22m[39m a changed file of the sound code, not committed, is not the code on the branch [33m 608[2mms[22m[39m
+     [33m[2m✓[22m[39m a commit that the branch does not hold is not the code on the branch [33m 834[2mms[22m[39m
+     [33m[2m✓[22m[39m a new file that git does not know yet is counted [33m 866[2mms[22m[39m
+     [33m[2m✓[22m[39m a newer commit on the branch is seen: the question fetches first [33m 1707[2mms[22m[39m
+     [33m[2m✓[22m[39m a change outside the sound code does not count [33m 857[2mms[22m[39m
+     [33m[2m✓[22m[39m where the branch cannot be read, the answer is no [33m 941[2mms[22m[39m
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mthe layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+[22m[39mTHROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/onmain.test.mjs [2m([22m[2m12 tests[22m[2m)[22m[33m 6327[2mms[22m[39m
+     [33m[2m✓[22m[39m a clean clone of the branch is the code and the list on it, and nothing was fetched to say so [33m 949[2mms[22m[39m
+     [33m[2m✓[22m[39m a changed file of the sound code, not committed, is not the code on the branch; the list is still the list [33m 354[2mms[22m[39m
+     [33m[2m✓[22m[39m a changed allow list, not committed, is not the list on the branch; the code is still the code [33m 422[2mms[22m[39m
+     [33m[2m✓[22m[39m a change that is staged and not committed counts as well, for the code and for the list [33m 455[2mms[22m[39m
+     [33m[2m✓[22m[39m a commit that the branch does not hold is not on the branch, for the code and for the list [33m 429[2mms[22m[39m
+     [33m[2m✓[22m[39m a new file that git does not know yet is counted, and a list that git does not know is no list of the branch [33m 684[2mms[22m[39m
+     [33m[2m✓[22m[39m a list that is gone from this machine is not the list on the branch [33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m a newer commit on the remote is NOT seen: nothing is fetched, and the question of a paid call, which fetches, sees it [33m 1309[2mms[22m[39m
+     [33m[2m✓[22m[39m a change outside the sound code and the list does not count [33m 503[2mms[22m[39m
+     [33m[2m✓[22m[39m each test has a remote, a first repo and a clone of its own: what one pushes, no other holds (note n4208) [33m 607[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/door.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6781[2mms[22m[39m
+     [33m[2m✓[22m[39m is walked from the far end of the log run through the last gap: the door rolls shut after the walker, the gate reports him through once, the door slams, and the escape reports nothing of it [33m 4014[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a gate that does not step its door, so that nobody reports the walker through [33m 2766[2mms[22m[39m
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mW from the side room's start at the three headings: where he stands, a sidestep and W free him
+[22m[39mTHROAT with the side, heading 275: stands true at [1.495, -2.200, -38.167] in flooded.open; freed by KeyA
+THROAT with the side, heading 280: stands true at [1.490, -2.200, -38.177] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.406, -2.200, -38.348] in flooded.open; freed by KeyA
+
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mfails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him
+[22m[39mTHROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/flooded/throat.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 5369[2mms[22m[39m
+     [33m[2m✓[22m[39m W from the side room's start at the three headings: where he stands, a sidestep and W free him [33m 3003[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him [33m 2352[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/buy.test.mjs [2m([22m[2m57 tests[22m[2m)[22m[33m 5357[2mms[22m[39m
+     [33m[2m✓[22m[39m commits and pushes each cue before the next is started, and does not buy a kept clip twice [33m 310[2mms[22m[39m
+     [33m[2m✓[22m[39m the command stops with a plain line when it has none, before anything is bought or read [33m 451[2mms[22m[39m
+     [33m[2m✓[22m[39m a run buys each cue of the list once, in its order, each cue committed and pushed before the next call, and the ledger ends at the planned credits [33m 728[2mms[22m[39m
+     [33m[2m✓[22m[39m a kept take is not bought twice: not in a second run, not after a run that was cut short [33m 1325[2mms[22m[39m
+     [33m[2m✓[22m[39m goes on where the charge is less than one credit from the counted price [33m 376[2mms[22m[39m
+     [33m[2m✓[22m[39m gives one line where the clip on the model in use fails a check that the other model's clip passes, and goes on [33m 306[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 4829[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit [33m 342[2mms[22m[39m
+     [33m[2m✓[22m[39m poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it [33m 828[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut [33m 1793[2mms[22m[39m
+     [33m[2m✓[22m[39m has the vines whole before the cut and cut from it on, at every state the route stands in [33m 400[2mms[22m[39m
+     [33m[2m✓[22m[39m has the disc, the socket and the door as the table says, at every state the route stands in [33m 303[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the same frame from the same tick [33m 352[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/hands-on-desk.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4966[2mms[22m[39m
+     [33m[2m✓[22m[39m can be done from a desktop: the mouse, the keys, the wheel and the buttons of the page take the walker from the boat through the round door [33m 4963[2mms[22m[39m
+[90mstdout[2m | src/scenes/logrun/sidestep.test.ts[2m > [22m[2mthe dead logs on the way out, by a person's keys alone[2m > [22m[2mW to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back
+[22m[39mSIDESTEP KeyD: at the log [0.000, 0.000, -7.402] in escape.logrun at tick 509, 0 set-backs; aside [-0.898, 0.000, -7.402] in escape.logrun at tick 616, 0 set-backs; then W: [-1.220, -2.000, 23.493] in escape.flight at tick 2390, 0 set-backs
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/film-command.test.mjs [2m([22m[2m25 tests[22m[2m)[22m[33m 5295[2mms[22m[39m
+       [33m[2m✓[22m[39m draws nothing again where nothing changed, and one chunk where its take's file changed [33m 1597[2mms[22m[39m
+       [33m[2m✓[22m[39m keeps the chunks of another tier in a folder of their own [33m 1911[2mms[22m[39m
+     [33m[2m✓[22m[39m stops with one plain line where a flag is missing or is no flag of its own [33m 330[2mms[22m[39m
+[90mstdout[2m | src/scenes/logrun/sidestep.test.ts[2m > [22m[2mthe dead logs on the way out, by a person's keys alone[2m > [22m[2mand from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt
+[22m[39mSIDESTEP ON KeyD: [-1.990, -2.000, 23.493] in escape.flight at tick 2516, 0 set-backs
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/sidestep.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 5083[2mms[22m[39m
+     [33m[2m✓[22m[39m W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back [33m 2616[2mms[22m[39m
+     [33m[2m✓[22m[39m and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt [33m 2462[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/others.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 4741[2mms[22m[39m
+     [33m[2m✓[22m[39m has each file as its record has it, in the agreed form, inside its own box of the layout by no more than its lean, its roots off the walked ground, its stone under the count of points; told from a copy of another length and from the box of another head [33m 2198[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves bare the head the data leaves bare: its record says so, has every root of the data taken out and names the stone alone, and its file holds no other mesh; told from a record that does not say it, from one with a root left, from a rooted head that says it, from a bare head with a rooted head's meshes, and from the files of a bare and a rooted head handed in for each other [33m 336[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves the far heads a share of their moss alone, the near right head all of it (take 42; the far heads of the picture are grey stone nearly bare of green): a head whose share of the data is not 1 says that share at every tier and no point of its stone carries more moss than it, and a head whose share is 1 says nothing of it; told from a record with another share, from one silent on it, from a head that says a share though the data has 1 for it, from a file whose stone carries more moss than its share, and from data short by a head [33m 460[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the head that bears the disc numbers of its own, lets its disc and rods pass the layout's box by the data's reach alone and keeps them out of the walker's reach; told from a record without the names, from a plain head with them, from a narrower reach, from no reach and from the same stone moved within his arm [33m 1479[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/waiting.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4125[2mms[22m[39m
+     [33m[2m✓[22m[39m is set back on the site at every set-back point of the way out where he stands still: the water rises there in the state the row puts him back to [33m 2662[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy: on a world with no system no water rises, and he is set back at none of them [33m 741[2mms[22m[39m
+     [33m[2m✓[22m[39m is not set back on the site; the water never falls; and his eyes stay walk.build.escapeWaterHeldBelowEyesM or more over it all the way to the next room's point [33m 717[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-person.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4078[2mms[22m[39m
+     [33m[2m✓[22m[39m stands at the cut webs: the spider waits a stand-off's length after its drop falls due, then drops clear of him, never onto him, and the fight goes on where he stands [33m 1122[2mms[22m[39m
+     [33m[2m✓[22m[39m stands under it, nearer than its body is wide: it goes on waiting, and drops at the first tick he is clear [33m 348[2mms[22m[39m
+     [33m[2m✓[22m[39m backs a little and stands: the spider comes to the fight's distance from him and the table goes to the rear there, far from his place of the fight [33m 813[2mms[22m[39m
+     [33m[2m✓[22m[39m backs all the way to his place: the spider follows and reports nothing; the walk tells the going as he comes into his place, as before [33m 696[2mms[22m[39m
+     [33m[2m✓[22m[39m a slow sweep hits: a blade that never moves as fast as a swing hits by its path within reach, and a blade held still hits nothing [33m 1096[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/config-paths.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3200[2mms[22m[39m
+     [33m[2m✓[22m[39m are each read: with any one path taken out, the walk fails or makes another world [33m 2993[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/causeway-vines.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3741[2mms[22m[39m
+     [33m[2m✓[22m[39m have their row and the cut piece's row in the table the config names, and each file is what its row says [33m 1575[2mms[22m[39m
+     [33m[2m✓[22m[39m fall by the table (kit/02-SUBJECT.md, line 97: the cut pieces fall): every cut length is a node of the cut file that hangs, at the tick of the cut, where it hung in the whole vines, drops on its lowest point, never under the floor, and comes to rest where the file has it; what still hangs does not move [33m 1853[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/logs.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 4918[2mms[22m[39m
+     [33m[2m✓[22m[39m on the axis no start gets through: the path points of the layout mark the way and are no rail [33m 4848[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/status.test.mjs [2m([22m[2m13 tests[22m[2m)[22m[33m 3702[2mms[22m[39m
+     [33m[2m✓[22m[39m gathers the newest 4, reduced to at most 1280 px and never enlarged [33m 993[2mms[22m[39m
+     [33m[2m✓[22m[39m takes out what the run before gathered, and nothing else [33m 370[2mms[22m[39m
+     [33m[2m✓[22m[39m takes the newest finished preview and passes over one still being written [33m 1053[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/index.test.ts [2m([22m[2m37 tests[22m[2m)[22m[33m 3430[2mms[22m[39m
+     [33m[2m✓[22m[39m reads of the config the keys its list names and no other, and says which key a cut lacks [33m 1540[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/models.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 4148[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks [33m 2312[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each model where world/layout.json has its thing [33m 698[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/types.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 5046[2mms[22m[39m
+     [33m[2m✓[22m[39m hold across src/, tests/ and the config files: tsc --noEmit ends 0 [33m 5044[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/format.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[33m 5016[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the sounds of the model test end to end, the loop between two shots, the same every time [33m 4914[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/landing/landing.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2917[2mms[22m[39m
+     [33m[2m✓[22m[39m draws every thing of its area of the layout at its size and place, as a stand-in under its part id or as its built file, once the boat has come in [33m 364[2mms[22m[39m
+     [33m[2m✓[22m[39m stands the walker in the boat at the height the layout gives, and holds him from the boat to the first run [33m 508[2mms[22m[39m
+     [33m[2m✓[22m[39m sets off the cue of the start of the walk once, at the bow of the boat, in the tick that brings the bow to the dock [33m 485[2mms[22m[39m
+     [33m[2m✓[22m[39m glides the boat in along the layout's line with the walker on it: at tick 0 its floor lies at the line's start under him, it slows all the way, and after the config's time it lies where the layout has it [33m 499[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/hero-fallen.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3333[2mms[22m[39m
+     [33m[2m✓[22m[39m hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on [33m 1215[2mms[22m[39m
+     [33m[2m✓[22m[39m hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on [33m 835[2mms[22m[39m
+     [33m[2m✓[22m[39m hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on [33m 752[2mms[22m[39m
+     [33m[2m✓[22m[39m reaches every point of the path from the first state the route stands in [33m 429[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 3910[2mms[22m[39m
+     [33m[2m✓[22m[39m holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds [33m 2605[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout [33m 952[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/audiomap.test.mjs [2m([22m[2m19 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m[33m 3285[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a known tempo and puts every bar line where the clicks are [33m 485[2mms[22m[39m
+     [33m[2m✓[22m[39m starts bar 1 after a silent lead-in, at the first click and not at the start of the file [33m 386[2mms[22m[39m
+     [33m[2m✓[22m[39m maps the one file of the source folder with its own mapper where the skill cannot run, says so, and re-times the list [33m 1086[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/tools.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 3173[2mms[22m[39m
+     [33m[2m✓[22m[39m is where the table says, at every state of the table and in every place the table can have it [33m 831[2mms[22m[39m
+     [33m[2m✓[22m[39m reports, at every state of the table, the one act a hand does there and no other: a taking only where the table has one [33m 1368[2mms[22m[39m
+     [33m[2m✓[22m[39m is out of reach over every part of the pool, a floor of the walk's ground under the hand or none: it has no place, is not drawn and has no words, and is back where it rides after messages.returnSeconds; over the ledge beside the pool it lies [33m 324[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/fix.test.mjs [2m([22m[2m27 tests[22m[2m)[22m[33m 3507[2mms[22m[39m
+     [33m[2m✓[22m[39m a check compares the number as it is, not as it is written: a take a hair past a limit fails though both round to the same [33m 326[2mms[22m[39m
+     [33m[2m✓[22m[39m is a number that puts the peak at elevenlabs.soundTest.reviewPeakDb, read from the config, and changes no sample and no file [33m 339[2mms[22m[39m
+     [33m[2m✓[22m[39m a trim refuses while its key holds no number, whatever the cut and the row, and is made when it does [33m 397[2mms[22m[39m
+     [33m[2m✓[22m[39m a join refuses while its key holds no number, with a crossfade named by the caller as without, and is made when it does [33m 888[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/ruled.test.mjs [2m([22m[2m15 tests[22m[2m)[22m[33m 3404[2mms[22m[39m
+     [33m[2m✓[22m[39m with the count that was ruled, the place line places and the pack line packs [33m 893[2mms[22m[39m
+     [33m[2m✓[22m[39m the place line, dry and with --write, stops where the ruling is one fewer placed than this tree gives, and writes nothing [33m 305[2mms[22m[39m
+     [33m[2m✓[22m[39m the place line, dry and with --write, stops where the ruling is one more silent than this tree gives, and writes nothing [33m 317[2mms[22m[39m
+     [33m[2m✓[22m[39m a ruling of another list does not hold for this one: the tree of the test is placed by its own list [33m 486[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/kept.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2867[2mms[22m[39m
+     [33m[2m✓[22m[39m in the world as it is built, from each unit's start, the kept is what asking afresh gives at every tick of a stretch [33m 2773[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-wait.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3498[2mms[22m[39m
+     [33m[2m✓[22m[39m Works: a walker who swings his blade at the cut webs is waited for, however long; he rests it, and the spider drops a wait's length after his last swing [33m 970[2mms[22m[39m
+     [33m[2m✓[22m[39m Quiet: a walker who stands short of his place and still swings his blade is not met there; he rests it, and the spider tells the going a wait's length after his last swing [33m 1994[2mms[22m[39m
+     [33m[2m✓[22m[39m Still: a walker who holds the blade out still at the cut webs is met after one wait's length, as one who gives nothing is [33m 531[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/weigh.test.mjs [2m([22m[2m6 tests[22m[2m)[22m[33m 2892[2mms[22m[39m
+     [33m[2m✓[22m[39m before the placing: says the bytes and the sum of the pack the two lines would make, and writes nothing anywhere [33m 1520[2mms[22m[39m
+     [33m[2m✓[22m[39m after the placing: weighs what stands in ship by its stamp, the same bytes and sum, and again writes nothing [33m 1037[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/causeway.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2751[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws under a heading of the kit: each built head as made by the script of its bake, with its files; the rest as stand-ins [33m 325[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors along the path of the layout, from its entry to its exit [33m 387[2mms[22m[39m
+     [33m[2m✓[22m[39m stops the walker at the vines while they are whole [33m 845[2mms[22m[39m
+     [33m[2m✓[22m[39m has the vines whole before the cut and cut from it on, at every state the route stands in [33m 724[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/crossing.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2351[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws under a heading of the kit: the built way of steps as made by the script of the bake, with its files; the rest as stand-ins [33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker down the steps off the broken end and along the wade of the layout, from its entry to its exit [33m 1225[2mms[22m[39m
+     [33m[2m✓[22m[39m sets the walker back when he falls off the broken end, in the states of the fall, and reports no act of its own [33m 460[2mms[22m[39m
+[90mstdout[2m | tests/creatures/alligator-model.test.ts[2m > [22m[2mthe rig on the file's skeleton[2m > [22m[2mat its rest in the escape it floats higher by the config's number, its back and tail flat behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+[22m[39mESCAPE REST floating 0.04 m higher: 2039 of 14527 points over the water (head 954, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+ESCAPE REST at 0: 211 of 14527 points over the water (head 206, back 5, tail 0)
+
+[90mstdout[2m | tests/creatures/alligator-model.test.ts[2m > [22m[2mthe rig on the file's skeleton[2m > [22m[2meach of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before
+[22m[39mESCAPE REST drawn 0.02 m lower than it floats (line 2): 950 of 14527 points over the water (head 540, behind it 410), the highest 85 mm; at the float itself 2039 (head 954, behind it 1085), the highest 164 mm
+ESCAPE REST drawn 0.02 m lower than it floats (line 1): 950 of 14527 points over the water (head 540, behind it 410), the highest 85 mm; at the float itself 2039 (head 954, behind it 1085), the highest 164 mm
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2142[2mms[22m[39m
+     [33m[2m✓[22m[39m its wake crosses the water at the landing: in a walk that begins with the arrival it crosses behind the boat, goes under, is not drawn, comes up behind its rest and swims in to it, tick by tick as the walk's timetable and its swim in have it; and there it stays with the table [33m 606[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves its rest as the walker leaves the landing for the boardwalk: by the table it glides to the first corner of its line at the speed of its glide and waits there; the pass begins from the corner, or from where it is, late [33m 567[2mms[22m[39m
+     [33m[2m✓[22m[39m in the escape two alligators scatter from the wave as the boat passes: the walk's timetable lays the two by the boat's metres, each on its own line of the layout, and each is under at its end before the wave's front is there [33m 521[2mms[22m[39m
+[90mstdout[2m | tests/creatures/alligator-model.test.ts[2m > [22m[2mthe rig on the file's skeleton[2m > [22m[2mat its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+[22m[39mLANDING REST drawn 0.04 m higher: 2039 of 14527 points over the water (head 954, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+THE PASS drawn 0.04 m higher: 1076 of 14527 points over the water (head 896, back 180, tail 0), the highest 70 mm
+THE PASS at 0: 211 of 14527 points over the water (head 206, back 5, tail 0), the highest 30 mm
+LANDING REST at 0: 211 of 14527 points over the water (head 206, back 5, tail 0)
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-model.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 2693[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy of each thing it guards [33m 1094[2mms[22m[39m
+     [33m[2m✓[22m[39m at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before [33m 384[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/cover.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2252[2mms[22m[39m
+     [33m[2m✓[22m[39m from the camera of the unit's approved picture each covers fallenCoverMost of the far head's face behind it at most, at every tier; told from a fallen head laid before that face [33m 2250[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/near.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 2201[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker from the boat through the open door, across every seam between the areas [33m 1734[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-flood.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1856[2mms[22m[39m
+     [33m[2m✓[22m[39m at every preset the spider is taken from the flood on and stays so, and is whole before it [33m 775[2mms[22m[39m
+     [33m[2m✓[22m[39m fought down it lies fallen and drawn; at the tick the table comes to the flood it is taken where it lay, and a blade swung at it hits nothing [33m 1064[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/hero-waters.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2219[2mms[22m[39m
+     [33m[2m✓[22m[39m is waded straight across and left dry behind, in every state of the heart [33m 467[2mms[22m[39m
+     [33m[2m✓[22m[39m is waded straight across and left dry behind, in every state of the heart [33m 420[2mms[22m[39m
+     [33m[2m✓[22m[39m stands in the drawing once, the made file as a recorded stand-in at the base of the layout box [33m 350[2mms[22m[39m
+     [33m[2m✓[22m[39m hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed [33m 651[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/stone.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1925[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the front's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of the door that rolls and of the vines that are cut and off the walker's way, drawn with the stone at every state and with no grey box; a point in the door's box or on the way is caught [33m 703[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose (the round door alone where it has rolled to), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in [33m 325[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/flooded/flooded.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 1775[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/lockcheck.test.mjs [2m([22m[2m29 tests[22m[2m)[22m[33m 1838[2mms[22m[39m
+     [33m[2m✓[22m[39m ends with 1 on a folder built with no .git, on one built from changed files, and on one with no facts [33m 348[2mms[22m[39m
+     [33m[2m✓[22m[39m with --commit ends with 1 on a folder that names another commit and with 0 on the one asked for [33m 421[2mms[22m[39m
+     [33m[2m✓[22m[39m ends with 1 and says why where --commit is given no name of a commit [33m 367[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/air.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 1729[2mms[22m[39m
+     [33m[2m✓[22m[39m gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`) [33m 577[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/sinking.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1847[2mms[22m[39m
+     [33m[2m✓[22m[39m stands while the walker is in the temple, goes down from the tick he is out by where he is on the way out with no jump, never comes back up, and is drawn by every folder of a room that goes down, lower by the same metres [33m 349[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a folder that does not hold the metres; one that follows the walker back up; one that is down in the temple; one that is down at once [33m 1296[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/copy.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2197[2mms[22m[39m
+     [33m[2m✓[22m[39m is the one the data gives now: run `node src/walk/write-copy.mjs` when this fails [33m 340[2mms[22m[39m
+     [33m[2m✓[22m[39m goes stale when a cue is moved to another row, whichever row and whichever cue [33m 1787[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/lowroof.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2003[2mms[22m[39m
+     [33m[2m✓[22m[39m a roof stops nobody: with the list and without it he walks the same way, tick for tick, upright and with his head lowered [33m 1575[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/models.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1902[2mms[22m[39m
+     [33m[2m✓[22m[39m names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size, and hands every one of them in at every state, where the file has it [33m 387[2mms[22m[39m
+     [33m[2m✓[22m[39m shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, a tenth of the points of each part lie, and points of the roof tree [33m 1066[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/gate-phase4.test.mjs [2m([22m[2m50 tests[22m[2m)[22m[33m 1879[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/open-sky.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1811[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the dome into the clean picture of that room alone, and takes it out again [33m 718[2mms[22m[39m
+     [33m[2m✓[22m[39m lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp's sheet, in the air and on the specks alike; a light through an opening takes none [33m 671[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/letters.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 1919[2mms[22m[39m
+     [33m[2m✓[22m[39m N3: lacks nothing for a line drawn large: none of the desktop readings is touched [33m 419[2mms[22m[39m
+     [33m[2m✓[22m[39m N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack [33m 507[2mms[22m[39m
+     [33m[2m✓[22m[39m N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message [33m 517[2mms[22m[39m
+     [33m[2m✓[22m[39m N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured [33m 335[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/heart/stone.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1839[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box [33m 689[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught [33m 835[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/pool.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1934[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn twice for an eye over the water: first the room turned over at the water's line into the mirror, cut a little under that line, then the room with the look's sheets where the drawer's sheet lay; afterwards the group stands as it stood [33m 370[2mms[22m[39m
+     [33m[2m✓[22m[39m stands as it stood also where the draw breaks [33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays [33m 411[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room [33m 373[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/before.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1210[2mms[22m[39m
+     [33m[2m✓[22m[39m has each file as its record has it, in the agreed form, the stone alone under the count of points, wearing the look's row for a fallen head, its height sheet beside it; told from a cut file, from a lower box, from the standing heads' stone and from a table without the sheet's row [33m 435[2mms[22m[39m
+     [33m[2m✓[22m[39m lays each over its own box in that unit's area by the data's fallenBefore, resting on its mound over the bed, half out of the water, clear of the walker's path, in no other thing's box and no further out of its own than half the walker's body, under that unit's part id with the file of every tier; told from a head moved, a head left upright, a head lifted off the bed, a head on the walker's way and a head slid out of its box [33m 435[2mms[22m[39m
+     [33m[2m✓[22m[39m has a mound of silt and broken stone for each head and no other, its one file as its record has it, a piece of the head's own part set flat on the bed under the head's box, as high as the data has it, whole under the water, in the box's plan to less than half the walker's body, in no other thing's box, the head's stone resting on its flat top at every tier; told from a cut file, a mound lifted off the bed, a mound sunk, a mound slid out of the box, a mound tipped, a head lifted off it, a head beside its flat top, and a lower mound [33m 329[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/world-run.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 1653[2mms[22m[39m
+     [33m[2m✓[22m[39m says a preset is built only where a folder hands in the floor it stands on, and says why where it is not [33m 337[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`) [33m 532[2mms[22m[39m
+     [33m[2m✓[22m[39m hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it [33m 345[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/kept-take.test.mjs [2m([22m[2m10 tests[22m[2m)[22m[33m 1685[2mms[22m[39m
+     [33m[2m✓[22m[39m writes a kept file from a whole take, finds the same take the same, and fails on a broken copy with both sides named [33m 409[2mms[22m[39m
+     [33m[2m✓[22m[39m neither writes nor compares a take that is not the whole take, and says what to run where no file is named or none is kept [33m 441[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy of the whole take before a page is opened: it names both sides, draws nothing and writes no record [33m 809[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/boardwalk.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2055[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins [33m 342[2mms[22m[39m
+     [33m[2m✓[22m[39m stops the walker at the curtain while it is whole [33m 609[2mms[22m[39m
+     [33m[2m✓[22m[39m has the curtain whole before the cut and cut from it on, at every state the route stands in, and draws the piece of it that the state names [33m 416[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the same frame from the same tick: the whole curtain before the cut, its pieces one by one while they fall, the cut one at rest [33m 351[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/draw-seconds.test.mjs [2m([22m[2m8 tests[22m[2m)[22m[33m 1956[2mms[22m[39m
+     [33m[2m✓[22m[39m put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's [33m 453[2mms[22m[39m
+     [33m[2m✓[22m[39m names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 [33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed [33m 509[2mms[22m[39m
+     [33m[2m✓[22m[39m writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said [33m 652[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/frame-list.test.mjs [2m([22m[2m11 tests[22m[2m)[22m[33m 1817[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate [33m 1156[2mms[22m[39m
+     [33m[2m✓[22m[39m writes and says what it did before where the page's record of the frame tells no object [33m 452[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/budget.test.mjs [2m([22m[2m10 tests[22m[2m)[22m[33m 1534[2mms[22m[39m
+     [33m[2m✓[22m[39m names its run by the page's hashes and the code handed in, keeps a measurement for the same code and takes it again for another [33m 418[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps no measurement of a frame behind which a hand stands at the head: the first frame, and one frame of the three measured [33m 408[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/plinth.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1538[2mms[22m[39m
+     [33m[2m✓[22m[39m has every plinth darker than its row and damp on its upright faces as the data has it (take 48; the plinth under the near left head of S04 is dark wet stone, darkest at the water, where a plinth in its row's own colour stood as pale as the head on it): the record of every tier says the data's plinthTone and plinthWet and the tones its bake wrote, and every file bears them, each point's tone the data's at its height, darkest at the foot, no upright face drier than the data's wet at its height; told from a record that is silent, from one darkened or wetted by other numbers or under another name, from tones the data does not bound, from a file without the row, of one tone, with dry sides, of another material, and from data that is no tone [33m 385[2mms[22m[39m
+     [33m[2m✓[22m[39m has each file as its record has it, in the agreed form, the stone alone, inside the layout's box, its stone under the count of points; told from a copy of another length, from a lower box and from a thing that should have roots [33m 596[2mms[22m[39m
+     [33m[2m✓[22m[39m sets each upright inside its own box of the layout, under the unit's part id, with the file of every tier; told from a plinth moved, a plinth laid over and a plinth in another plinth's box [33m 476[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-rows.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1434[2mms[22m[39m
+     [33m[2m✓[22m[39m at every tick of the fight the one built file alone is handed in, with every bone of its legs and fangs set, and no stand-in [33m 358[2mms[22m[39m
+     [33m[2m✓[22m[39m the built file and each thinner file hold the legs and the fangs: every such bone is a joint of the skin and triangles hang on it [33m 843[2mms[22m[39m
+[90mstdout[2m | src/scenes/escape/torrents.test.ts[2m > [22m[2mthe torrents through the side walls of the hall, their water that flies[2m > [22m[2mis born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+[22m[39mtorrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the left lip from -2.7000, 2.4802, -19.0500 to -2.7000, 2.9928, -17.5460; the config has -2.7, 2.48, -19.05 to -2.7, 2.993, -17.546.
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the right lip from 2.7000, 2.4826, -18.5620 to 2.7000, 2.9924, -17.5500; the config has 2.7, 2.483, -18.562 to 2.7, 2.992, -17.55.
+
+[90mstdout[2m | tests/creatures/alligator-marks.test.ts[2m > [22m[2mthe alligator hands the water its marks through the drawing[2m > [22m[2mprints what it saw
+[22m[39mMARKS swim in from tick 481; at the judged tick 600 in S01's picture 4.0% across, 49.7% down, 10.98 m ahead, 1.20 m/s, heading 39.9 degrees off the camera's look
+MARKS first tick at its rest 776; in S01's picture 2.0% across, 47.6% down, 12.19 m ahead; the crossing 13.77 to 16.52 m behind the camera
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-marks.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1291[2mms[22m[39m
+     [33m[2m✓[22m[39m Picture: the whole picture of a tick of the crossing carries the alligator's mark, the picture of the judged tick the moving one of its swim in, and the picture of a tick at its rest the one of its rest [33m 905[2mms[22m[39m
+[90mstdout[2m | src/scenes/escape/torrents.test.ts[2m > [22m[2mthe torrents through the side walls of the hall, their water that flies[2m > [22m[2mstays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract
+[22m[39mThe torrents' sources, RECKONED from the config: left.fall 384, left.spray 128, right.fall 384, right.spray 128; 1024 in the air at once of the 2048 a list may have.
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/torrents.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1115[2mms[22m[39m
+     [33m[2m✓[22m[39m is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught [33m 398[2mms[22m[39m
+     [33m[2m✓[22m[39m flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught [33m 338[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/afloat.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1278[2mms[22m[39m
+     [33m[2m✓[22m[39m cover the water where a leaf lies and nowhere else, with a leaf's outline [33m 1081[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/play.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1252[2mms[22m[39m
+     [33m[2m✓[22m[39m the report holds the state it ended in, whole, and how long the take ran; the command reads a file and names the stand-in [33m 739[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/thrown.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1173[2mms[22m[39m
+     [33m[2m✓[22m[39m is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown [33m 467[2mms[22m[39m
+     [33m[2m✓[22m[39m takes the water's colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool's light is the shaft's times the share times the colour, and the page hands the file's colour on [33m 351[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/all-drawn.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1198[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-keys.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1179[2mms[22m[39m
+     [33m[2m✓[22m[39m turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced [33m 491[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/room-water-flooded.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1289[2mms[22m[39m
+     [33m[2m✓[22m[39m is waded as the table says: out of it up the stair and down again, waist-deep from the foot of the stair, along the path to the far door [33m 410[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a room whose walk is handed no water, water half a metre lower, water over half the room [33m 736[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/room-water-sideroom.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 884[2mms[22m[39m
+     [33m[2m✓[22m[39m is one water with the flooded room's through the doorway: the way of the layout from the cell into the flooded room and back is waded without a dry tick under the level, and the table follows [33m 572[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/session-rig.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 951[2mms[22m[39m
+     [33m[2m✓[22m[39m a desktop's camera is unchanged: the picture's eyes are the head of the state, at the side room's start and at every preset [33m 394[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/shore.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1028[2mms[22m[39m
+     [33m[2m✓[22m[39m is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach [33m 1018[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/ropes-desk.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1165[2mms[22m[39m
+     [33m[2m✓[22m[39m a visitor at a desktop cuts all three ropes: the first from the sill, each next one from beside the logs that lie fallen, and walks on past the piers [33m 1056[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/outside.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 983[2mms[22m[39m
+     [33m[2m✓[22m[39m stand by the seed alone, as many as the look file says, each beyond the box the areas fill by its foot and nearM, none past farM [33m 381[2mms[22m[39m
+     [33m[2m✓[22m[39m are closed tubes of triangles from under the water to their height, the foot wider than the trunk, every corner outside the box [33m 315[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/record.test.mjs [2m([22m[2m5 tests[22m[2m)[22m[33m 1076[2mms[22m[39m
+     [33m[2m✓[22m[39m says which working copy a tool ran from: its commit, whether it differs from it, and the hash over tools/ alone [33m 822[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/setback.test.ts [2m([22m[2m40 tests[22m[2m)[22m[33m 1000[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/status-check.test.mjs [2m([22m[2m21 tests[22m[2m)[22m[33m 1071[2mms[22m[39m
+     [33m[2m✓[22m[39m exits 0 on a status that keeps the rules and 1 on one that breaks them, naming each line [33m 720[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/moves.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 810[2mms[22m[39m
+     [33m[2m✓[22m[39m moves no piece by a jump: from one step of the time to the next a place changes little and a turn changes little [33m 641[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/stop.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1010[2mms[22m[39m
+     [33m[2m✓[22m[39m on the site the state a preset of a unit makes holds while the walker stands there a second, for every unit with a path [33m 705[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/landing/boat.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 911[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the escape's made file under its own part where the boat is, at every tick of the glide in and at its rest, and never a stand-in [33m 662[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/parts.test.mjs [2m([22m[2m38 tests[22m[2m)[22m[33m 772[2mms[22m[39m
+     [33m[2m✓[22m[39m reads the still's own written record of a frame at a preset by the word that lies beside its list: with the word draw the rows come out as themselves; with the word draw and a proof that does not agree the refusal says that the opening's sum tells nothing of that list; with the word opening it says by the opening's sum which side is off [33m 488[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/animatic-page.test.mjs [2m([22m[2m8 tests[22m[2m)[22m[33m 859[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/water.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 690[2mms[22m[39m
+     [33m[2m✓[22m[39m is not said for a hand that hangs in the water and is carried along as the walker wades [33m 514[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/gate-phase3.test.mjs [2m([22m[2m41 tests[22m[2m)[22m[33m 679[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/built.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 648[2mms[22m[39m
+     [33m[2m✓[22m[39m counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing's pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs on its face at the rim, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor [33m 464[2mms[22m[39m
+[90mstdout[2m | src/walk/steps.test.ts[2m > [22m[2mthe floors of the site and their ground kinds[2m > [22m[2mlists every floor of the site that names no ground kind yet: on these a step has no cue
+[22m[39mFLOORS WITH NO GROUND KIND: 2 of 156
+boardwalk: boardwalk.fall/0/0 (a floor he falls onto)
+crossing: crossing.bed-under-the-crossing
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/steps.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 581[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/swings.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 557[2mms[22m[39m
+     [33m[2m✓[22m[39m cuts more with every swing, opens the way with the last, and draws the same on every run [33m 360[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/bed.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 565[2mms[22m[39m
+     [33m[2m✓[22m[39m is set at the foot of its own box, never scaled, its one file at every tier; the silt covers the whole plan under the box's top, lies at the top beside what stands in the water on it and under the laid heads, and the whole lies under the water; each broken copy is told [33m 489[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/cues.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 732[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/tracked.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 959[2mms[22m[39m
+     [33m[2m✓[22m[39m lists every sound piece or pack git tracks here, by ending, by place, by name and by first bytes: none [33m 584[2mms[22m[39m
+     [33m[2m✓[22m[39m the two folders a pack or a piece lies in are ignored by this repo, so a plain `git add` takes none of them [33m 372[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/sheets.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 686[2mms[22m[39m
+     [33m[2m✓[22m[39m lie the way up the look reads a sheet, row 0 of the file at v = 1: the corners of every face lie on its drawn places, and fewer of them on the sheet's empty ground than with the sheet turned over [33m 684[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/gate-phase2.test.mjs [2m([22m[2m35 tests[22m[2m)[22m[33m 501[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/landing/models.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 584[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each built thing on its own solid of the layout where the walker comes up to it, and a copy pushed aside by the solid's width is found [33m 362[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/models.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 609[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid's width is found [33m 330[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/flying-water.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 525[2mms[22m[39m
+     [33m[2m✓[22m[39m says, on the source alone and the look file, that it draws a source whose surface the look has a line for; and the hook of the look says the same [33m 324[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/draw.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 482[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/config.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 531[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/built-rooms.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 665[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps, as built, what it has as a stand-in: the room wet, the same parts and triangles, the same word, the flat shape hidden [33m 403[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/heart/crown.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 561[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the openings for the light clear of leaves: no point of a leaf of the crown or of the boughs stands in an opening the table names; a leaf point put on an opening's line is caught [33m 379[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/maps.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 496[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/vines.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 357[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/roots/roots.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 577[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/roots/dressing.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 555[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/animatic-label.test.mjs [2m([22m[2m8 tests[22m[2m)[22m[33m 727[2mms[22m[39m
+     [33m[2m✓[22m[39m in every frame of a shot every pixel of the picture's rectangle is the picture's own colour, and the band under it holds the label [33m 306[2mms[22m[39m
+[90mstdout[2m | src/walk/marks.test.ts[2m > [22m[2mthe walker's mark on the water[2m > [22m[2mon the site itself: every preset that makes him standing in water hands a mark of a unit of the config, at the water he stands in
+[22m[39mPRESETS MADE STANDING IN WATER WITH A MARK: 3; WITH NONE (dry, or the head under): 20
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/marks.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 502[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/heart/roots.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 432[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/perform/start-words-far.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 528[2mms[22m[39m
+     [33m[2m✓[22m[39m no message shows smaller than the smallest capital the desktop readings hold [33m 526[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/working-review.test.mjs [2m([22m[2m13 tests[22m[2m)[22m[33m 481[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/files.test.mjs [2m([22m[2m20 tests[22m[2m)[22m[33m 412[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/random.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 435[2mms[22m[39m
+     [33m[2m✓[22m[39m stays in range and spreads evenly [33m 418[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 358[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/models.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 419[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/surfaces.test.ts [2m([22m[2m71 tests[22m[2m)[22m[33m 405[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/heart/heart.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 429[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/config-paths.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 407[2mms[22m[39m
+     [33m[2m✓[22m[39m the repo as it stands: the cut the page carries makes the walk the same state as the whole config does [33m 371[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/spread.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 376[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/hint-line.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 353[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/stepback.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 258[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/water-marks.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 514[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/moving.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 314[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/look-gather.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 297[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/wear.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 305[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/picks.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 335[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/sideroom/made.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 352[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/ids.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 381[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-wake.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 254[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/stone.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 341[2mms[22m[39m
+[90mstdout[2m | src/hands/light.test.ts[2m > [22m[2mthe carried light[2m > [22m[2mis the flame of the lantern where the state has it: in the hand, on the belt, on the post's hook, lying; and nowhere while the state has no place for the lantern
+[22m[39mthe carried light, by the lantern's place, walker's feet at [3.1,-1.1,67.611]: {"found":[3.586,-0.13,64.286],"hand":[2.907,0.029,67.293],"rides":[2.901,-0.376,67.593],"down":[3.131,-0.996,67.262],"lost":null,"done":null}; the flame in its file [0,-0.196,0]
+
+[90mstdout[2m | src/hands/light.test.ts[2m > [22m[2mthe carried light[2m > [22m[2mrides on a walker who stands at a place in plan: in the hand that carries the lantern, at rest, at each camera of the layout that stands over a floor
+[22m[39mthe carried light on a walker who stands at each camera of the layout (hand "other", at rest): {"01 The landing":{"camera":[2.575,0.488,67.611],"floorY":-1.1,"yawDeg":-4.4,"light":[2.378,0.029,67.295],"overTheFloorM":1.129},"02 The broken boardwalk":{"camera":[0.508,0.55,42.6],"floorY":-0.7,"yawDeg":-0.3,"light":[0.29,0.429,42.299],"overTheFloorM":1.129},"LOOK The boardwalk before the break (look pick R2 A2)":{"camera":[-0.032,0.55,46],"floorY":-0.7,"yawDeg":0,"light":[-0.252,0.429,45.7],"overTheFloorM":1.129},"03 The crossing":{"camera":[-0.006,1.171,37],"floorY":-2.2,"yawDeg":0,"light":[-0.226,-1.071,36.7],"overTheFloorM":1.129},"04 The causeway steps":{"camera":[-0.066,0.947,24.553],"floorY":-1.1,"yawDeg":-0.4,"light":[-0.284,0.029,24.251],"overTheFloorM":1.129},"05 The gate":{"camera":[-0.08,1.07,12.5],"floorY":0,"yawDeg":0,"light":[-0.3,1.129,12.2],"overTheFloorM":1.129},"06 The log run":{"camera":[-0.076,0.822,-1.15],"floorY":0,"yawDeg":-2.8,"light":[-0.281,1.129,-1.46],"overTheFloorM":1.129},"07 The hall of roots":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129},"08 The spider":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129},"09 The flooded room":{"camera":[0.028,0.066,-32.861],"floorY":-2.2,"yawDeg":0.6,"light":[-0.195,-1.071,-33.159],"overTheFloorM":1.129},"11 The explorer camp":{"camera":[-4.445,0.25,-36.677],"floorY":-1,"yawDeg":92.5,"light":[-4.735,0.129,-36.444],"overTheFloorM":1.129},"12 The heart":{"camera":[-0.301,0.225,-39.8],"floorY":-1.96,"yawDeg":-1.4,"light":[-0.513,-0.831,-40.105],"overTheFloorM":1.129},"13 The escape, inside":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129}}
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/light.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 361[2mms[22m[39m
+     [33m[2m✓[22m[39m is the flame of the lantern where the state has it: in the hand, on the belt, on the post's hook, lying; and nowhere while the state has no place for the lantern [33m 348[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/hint-once.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 307[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/creatures/config-paths.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/water-drawn.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 322[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/wordswait.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 349[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/free.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 256[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/hint-again.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 339[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-skin.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 241[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/cuetimes.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 263[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/handing-in.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 250[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/enters.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 379[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/reach.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 252[2mms[22m[39m
+[90mstdout[2m | src/hands/standing.test.ts[2m > [22m[2mthe hands on a walker who stands at a place in plan[2m > [22m[2mare drawn on him: the hands at rest, what he holds in them, what rides on his belt, the sheath and the hook; what waits or lies stays in the world; and without a place the list is the state's own
+[22m[39mthe hands on a walker who stands at each camera of the layout, both things in a hand: {"01 The landing":{"hands":{"main":[2.817,0.25,67.329],"other":[2.378,0.25,67.295]},"sheathMouth":[2.774,-0.15,67.626],"beltHook":[2.376,-0.15,67.596],"flameInHand":[2.378,0.029,67.295]},"02 The broken boardwalk":{"hands":{"main":[0.73,0.65,42.301],"other":[0.29,0.65,42.299]},"sheathMouth":[0.708,0.25,42.601],"beltHook":[0.308,0.25,42.599],"flameInHand":[0.29,0.429,42.299]},"LOOK The boardwalk before the break (look pick R2 A2)":{"hands":{"main":[0.188,0.65,45.7],"other":[-0.252,0.65,45.7]},"sheathMouth":[0.168,0.25,46],"beltHook":[-0.232,0.25,46],"flameInHand":[-0.252,0.429,45.7]},"03 The crossing":{"hands":{"main":[0.214,-0.85,36.7],"other":[-0.226,-0.85,36.7]},"sheathMouth":[0.194,-1.25,37],"beltHook":[-0.206,-1.25,37],"flameInHand":[-0.226,-1.071,36.7]},"04 The causeway steps":{"hands":{"main":[0.156,0.25,24.255],"other":[-0.284,0.25,24.251]},"sheathMouth":[0.134,-0.15,24.554],"beltHook":[-0.266,-0.15,24.552],"flameInHand":[-0.284,0.029,24.251]},"05 The gate":{"hands":{"main":[0.14,1.35,12.2],"other":[-0.3,1.35,12.2]},"sheathMouth":[0.12,0.95,12.5],"beltHook":[-0.28,0.95,12.5],"flameInHand":[-0.3,1.129,12.2]},"06 The log run":{"hands":{"main":[0.158,1.35,-1.439],"other":[-0.281,1.35,-1.46]},"sheathMouth":[0.124,0.95,-1.14],"beltHook":[-0.276,0.95,-1.16],"flameInHand":[-0.281,1.129,-1.46]},"07 The hall of roots":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]},"08 The spider":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]},"09 The flooded room":{"hands":{"main":[0.245,-0.85,-33.163],"other":[-0.195,-0.85,-33.159]},"sheathMouth":[0.228,-1.25,-32.863],"beltHook":[-0.172,-1.25,-32.859],"flameInHand":[-0.195,-1.071,-33.159]},"11 The explorer camp":{"hands":{"main":[-4.754,0.35,-36.884],"other":[-4.735,0.35,-36.444]},"sheathMouth":[-4.454,-0.05,-36.877],"beltHook":[-4.436,-0.05,-36.477],"flameInHand":[-4.735,0.129,-36.444]},"12 The heart":{"hands":{"main":[-0.074,-0.61,-40.094],"other":[-0.513,-0.61,-40.105]},"sheathMouth":[-0.101,-1.01,-39.795],"beltHook":[-0.501,-1.01,-39.805],"flameInHand":[-0.513,-0.831,-40.105]},"13 The escape, inside":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]}}
+
+[90mstdout[2m | src/hands/standing.test.ts[2m > [22m[2mthe hands on a walker who stands at a place in plan[2m > [22m[2mnames what is not on him: a thing that waits or lies where the state has it, and the hook on the post; never a hand, a thing in a hand, a thing that rides, the sheath or the hook on the belt
+[22m[39mwhat is not on the walker, both things that ride in the same place of the table: {"found":["hands.machete","hands.postHook","hands.lantern","hands.disc","hands.idol"],"hand":["hands.postHook","hands.disc","hands.idol"],"rides":["hands.postHook","hands.disc","hands.idol"],"down":["hands.machete","hands.postHook","hands.lantern","hands.disc","hands.idol"],"lost":["hands.postHook","hands.disc","hands.idol"],"done":["hands.postHook","hands.disc","hands.idol"]}
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/standing.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 231[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/wading.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 275[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/sideroom/sideroom.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 253[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/config-paths.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 220[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/flood.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 354[2mms[22m[39m
+     [33m[2m✓[22m[39m stands in the walker's room at the height the walk has it, in every state and as it rises [33m 352[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/plain-water.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 380[2mms[22m[39m
+     [33m[2m✓[22m[39m lies on every sheet the room's water does not hold, in both forms, on nothing else, and is put back [33m 373[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/flooded/made-stray.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 214[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/gate-phase1.test.mjs [2m([22m[2m12 tests[22m[2m)[22m[32m 178[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/timing.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 215[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/going.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 290[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/logrun.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 245[2mms[22m[39m
+[90mstdout[2m | tests/scenes/hero-files.test.ts[2m > [22m[2mthe causeway's made files on the route, from 'public'[2m > [22m[2mserves every model the scenes ask for, its table and every sheet the table names for it
+[22m[39mpublic: 61 model files asked on the route; 121 addresses load, 0 stop
+
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/hero-files.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 270[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/hint-tell.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 251[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/unit-sheet.test.mjs [2m([22m[2m18 tests[22m[2m)[22m[32m 283[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/actsteps.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 161[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/pits.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+[90mstdout[2m | src/hands/duck.test.ts[2m > [22m[2mthe walker's arm while he ducks[2m > [22m[2mcomes into his view from below or from the side, its end outside his view and its elbow below his eyes, at every eye height from standing down to the lowered head, each hand, free and holding
+[22m[39mthe walker's arm while he ducks: 468 hand-poses looked at, at 13 eye heights from 1.65 m down to 0.6 m over his feet; with the wrist in view 286; faults 0; the blade machete, the light lantern
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/duck.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 173[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/wet.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 211[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/by-place.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 183[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/hollow.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 176[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/view-cameras.test.mjs [2m([22m[2m17 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/headunder.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 209[2mms[22m[39m
+[90mstdout[2m | src/scenes/escape/torrents-top.test.ts[2m > [22m[2mthe torrents through the side walls of the hall, their top[2m > [22m[2mstand no higher over the hall's floor than the layout's words have the water burst in, in the full set and in every smaller one; a point one millimetre over it is caught
+[22m[39mtorrents-through-the-side-walls-of-the-hall.glb, the full set, MEASURED from the file: top 2.993 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.993 m (570 points in the wall's face); the right lip from 2.483 to 2.992 m (573 points)
+torrents-through-the-side-walls-of-the-hall.glb, the rough set, MEASURED from the file: top 2.992 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.992 m (297 points in the wall's face); the right lip from 2.483 to 2.992 m (308 points)
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/torrents-top.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 179[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/standins.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 151[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/geometry.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 125[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/take-within.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/readings.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 143[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/look.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 148[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-skin.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 122[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/reach.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 140[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/runs.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/border.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 196[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/fish.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 162[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/testscene/pieces.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/words-length.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/rim-cone.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/logs.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/coat-mirror.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/cut.test.mjs [2m([22m[2m30 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/glow.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/particles.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/ride.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/escape-waters.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/carried.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/ground.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/exposure-blend.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/held-up.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/contract.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/judged.test.mjs [2m([22m[2m18 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/frame-list.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/texts.test.mjs [2m([22m[2m19 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/wet-floor.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/room-tint.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+[90mstdout[2m | src/scenes/roots/lit.test.ts[2m > [22m[2mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22m[2mthe line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height
+[22m[39mLIT "1 under the surface, 2 right wall far, 3 back wall right, 4 back wall left" at [2.182, 2.063, -16.413], 1.500 m from his eyes at the stop [0.8, 0, -16]: a capital 0.035 m high, 21.3 px at 1280 by 720; the line 1.648 m long of 2.101 m the view is wide there, 1004 px
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/build/sound-packs.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/no-wall-clock.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/page-door.test.mjs [2m([22m[2m4 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/shafts.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/hand-rest.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/start.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 128[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/dressing.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/world.test.mjs [2m([22m[2m13 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/room-roof.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/clock.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/pack-model.test.mjs [2m([22m[2m8 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/capture-lib.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/still.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/animatic.test.mjs [2m([22m[2m16 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/handed.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/ground-kinds.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/record-list.test.mjs [2m([22m[2m8 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/takes.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/test-builds.test.mjs [2m([22m[2m6 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/hero-heart-water.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/stand-in-stays-out.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/low-mist.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/gate.test.mjs [2m([22m[2m16 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/lines.test.mjs [2m([22m[2m1 test[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/laid.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/roofed-waters.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/tables.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/method.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+[90mstdout[2m | tests/hands/all-drawn.test.ts[2m > [22m[2mthe hands and the tools in the list the page is handed, over the whole route[2m > [22m[2mholds every built part of the hands once, unflagged, with its file, in the list after each act of the outline, from the first state of the table to the last; a thing used up, in none
+[22m[39mthe outline: 78 lists of its own, 53 states; with the states off it 97 lists, 72 states of the table's 72; 9 built parts in each (hands.main, hands.other, hands.machete, hands.sheath, hands.lantern, hands.beltHook, hands.postHook, hands.disc, hands.idol); lacking 0; the places the things had: machete found/hand/rides, lantern found/hand/rides, disc found/hand/down/done, idol found/hand
+
+[90mstdout[2m | tests/hands/all-drawn.test.ts[2m > [22m[2mthe hands and the tools in the list the page is handed, over the whole route[2m > [22m[2mholds them at every preset the page can start from: the start, each unit, each set-back point and each state entered by its name; and the page's whole list holds each once, the fitted disc from the gate
+[22m[39mthe presets: 25 lists, 19 states of the table; lacking 0
+the presets, the page's whole list of 15 folders' drawings: lacking 0; 15 of the 25 presets stand past a thing used up
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/all-drawn.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/papers.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/far-end.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/record-list.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/checks.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/rowcues.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/silt-soft.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/build/notices.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/allow-list.test.mjs [2m([22m[2m5 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/look-keys.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/sampler.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/checks-parts.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/parts-planned.test.mjs [2m([22m[2m11 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/parts-hash.test.mjs [2m([22m[2m11 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/turn-keys.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+[90mstdout[2m | tests/core/page-lines.test.ts[2m > [22m[2mthe rows the register has as a stand-in whose made file lies under public/[2m > [22m[2mon the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+[22m[39mThe register's stand-in rows with a made file under public/ as it lies: 1 (1 with a view of their unit): escape.torrents-through-the-side-walls-of-the-hall.
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/page-lines.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/draw.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/page-config.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/cause.test.mjs [2m([22m[2m11 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/heart-way.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/hostcheck.test.mjs [2m([22m[2m18 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/catch-up.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/words.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/desktop-return.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/desktop.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/hint-session.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/lines-readable.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+context canceled
+ [32m✓[39m [30m[43m others [49m[39m src/walk/unread.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/headset.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/packed-model.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/hint-tell-form.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/determinism-core.test.mjs [2m([22m[2m9 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/site-head.test.mjs [2m([22m[2m10 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/moved.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/ledger.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/loading.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/font-pairs.test.mjs [2m([22m[2m5 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/caps.test.mjs [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/pause.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/clock.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/redraw-core.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/still-says.test.mjs [2m([22m[2m12 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/desktop-focus.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/cue-sound.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/loading-first-frame.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/once-more.test.mjs [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/fight.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/window.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/host.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/headset-quiet.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/frame-times.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/runner.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/found.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/eye-drawn.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/view-angle.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-table.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/still-sheets.test.mjs [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/view-camera.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/presets.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/core/draw-order.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/world/over-air.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/carried-light.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m313 passed[39m[22m[90m (313)[39m
+[2m      Tests [22m [1m[32m3087 passed[39m[22m[2m | [22m[36m1 expected fail[39m[2m | [22m[33m2 skipped[39m[90m (3090)[39m
+[2m   Start at [22m 03:13:45
+[2m   Duration [22m 331.83s[2m (transform 12.35s, setup 0ms, import 167.17s, tests 761.48s, environment 31ms)[22m
+
+RC 0
+SECONDS 332
+FREE DISK AFTER 970 MB
+ENDED Fri Dec 11 20:19:16 MST 2026
