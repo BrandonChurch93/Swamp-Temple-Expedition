@@ -112,3 +112,56 @@ Side by sides at 640 by 360 a picture, unmarked: `out/work/q2/w-t4/pair-flooded-
 
 The stills of 79323ebae were drawn 10:18 to 10:24 PM on that commit with a clean tree; the push of the same commit
 followed the tests (10:28 PM, by the reflog). Disk: 3,167 MB free before the trials, 3,144 MB after.
+
+## After the merge of main 03d3dd398 (the deputy's note n4321) — the hand-in is HELD for one more trial
+
+- Main `03d3dd3984f18080666de7a357da98402ec693e2` merged into the branch (merge, no rebase): head
+  `3d04a713fa9e4b212596d396c4fb4f6496f107f3`, pushed. Against main the branch still differs by 18 lines of
+  `config/look.json` only.
+- `npm run parts`: exit 0, "Written: parts/PARTS.json (unchanged)". `npm run parts -- --check`: exit 0, "The
+  register on disk reads as the lists give it."
+- Tests at 3d04a713f (the same list): 74 of 74 files, 676 of 676 cases. `npx tsc --noEmit -p .`: 0.
+- Stills drawn again, clean tree, each from its pushed head:
+
+| still | head | sha256 |
+| --- | --- | --- |
+| frame 17,700, before | main 03d3dd398 | d25f0d2fe836af8c3bde582a62c5bb35955ec5e2bf5a02f1e1d36d5d1b9a5834 |
+| frame 17,700, after | 3d04a713f | da96d044435b92611eed1982cba4beab488723c53f50f368d3c2967ff84c20de |
+| escape.test tick 900, before | main 03d3dd398 | 53a337763857a37970ed3a0c2e6a0ff03b19ab2fe19a24015c6f4804e7885f6d |
+| escape.test tick 900, after | 3d04a713f | d71b4b4b28881eab6ad30d8d65ec857e779a2fbb4cb63535a7c302bda9b1b417 |
+
+| box | before (main 03d3dd398) | after (3d04a713f) |
+| --- | --- | --- |
+| frame 17,700, near water | 100, 73, 41; luma 76.5; spread 13.5 | 61, 42, 22; luma 44.6; spread 12.3 |
+| frame 17,700, far water | 73, 59, 39; luma 60.3; spread 24.5 | 45, 36, 25; luma 37.0; spread 17.4 |
+| escape.test, near sheet | 97, 76, 48; luma 78.3; spread 1.7 | 99, 82, 55; luma 83.4; spread 2.7 |
+
+### The finding (MEASURED; the cause RECKONED from the code), and it is mine
+
+The near sheet in `escape.test` is one even pale foam since batch 145 (the torrents' numbers, my own):
+
+| still of escape.test | near sheet box (0.3 0.85 0.7 0.98): luma spread |
+| --- | --- |
+| main 2e155f0f8 (before the torrents' numbers) | 11.6 |
+| e697b4cf7 (torrents, second numbers) | 2.4 |
+| 5bb09fc38 (torrents, third numbers: landed as batch 145) | 1.7 |
+| main 03d3dd398 | 1.7 |
+| 79323ebae (flood numbers on the old main: before batch 145) | 14.5 |
+| 3d04a713f (flood numbers with main merged) | 2.7 |
+
+- Cause, RECKONED: the sheet's foam stands round each place where water that flies comes down
+  (src/world/pool.ts, `feetOf`). The torrents' numbers moved those places from 1.55 m to 0.58 m of the hall's
+  middle line. A foot's half width is half the longer side of the source's box of birth, and that side is the
+  lip's length along the hall; the foam round it is `foamFoot01` (0.6) of cover out to `foamFootM` (1.6 m) past
+  that half width, and down the run the whole reach is `foamStretch` times as long. So the foam of the feet lies
+  over all of the near sheet, and the mirror and the ripples are under it.
+- What I failed in: the detail of the torrents' hand-in said the places moved ("the sheet changes too"); it did
+  not say what that does to the picture, and my hand-in's words did not name it.
+- What reaches it, by my numbers: `foamFoot01` and `foamFootM` of `water.risen`. One more trial, then both
+  stills again. It needs the tree, which the measured run of n4323 holds until about 4:00 AM MT (RECKONED).
+- Not reached by a number: that a foot is taken as round and as wide as the lip is long. That is a line of
+  `feetOf` in src/world/pool.ts (written by me in batch 140; the file is look's).
+
+Stills by head: `escape-record/out/work/q2/handin/` (`…-before-main-03d3dd398.png`, `…-after-flood-3d04a713f.png`
+for both views); pairs at 640 by 360: `out/work/q2/w-m-after/pair-flooded-frame-17700.png`,
+`out/work/q2/w-m-after/pair-escape.test.png`.
