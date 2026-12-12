@@ -22,7 +22,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 10024,
-   "bytes": 595556
+   "bytes": 559764
   },
   {
    "part": "boardwalk.boardwalk-bend-2",
@@ -32,7 +32,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 6660,
-   "bytes": 379756
+   "bytes": 357008
   },
   {
    "part": "boardwalk.boardwalk-last-run-to-the-break",
@@ -42,7 +42,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 10588,
-   "bytes": 597544
+   "bytes": 561852
   },
   {
    "part": "boardwalk.bracket-fungus",
@@ -97,8 +97,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 1392,
-   "bytes": 62460
+   "triangles": 348,
+   "bytes": 19224
   },
   {
    "part": "boardwalk.near-trunk-left-of-the-break",
@@ -134,8 +134,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 5072,
-   "bytes": 330796
+   "triangles": 1268,
+   "bytes": 124428
   },
   {
    "part": "boardwalk.torn-planks-at-the-break",
@@ -144,8 +144,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 11392,
-   "bytes": 517388
+   "triangles": 2848,
+   "bytes": 150704
   },
   {
    "part": "boardwalk.trunk-boardwalk-left",
@@ -4356,78 +4356,6 @@
    },
    "broken-plank-wood": {
     "colour": "log-cut-end.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   }
-  },
-  "torn-planks-at-the-break.glb": {
-   "dock-and-boardwalk-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   },
-   "broken-plank-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   }
-  },
-  "loose-plank-standing-on-end-at-the-break.glb": {
-   "dock-and-boardwalk-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   },
-   "broken-plank-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   }
-  },
-  "snapped-posts-at-the-break.glb": {
-   "dock-and-boardwalk-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   },
-   "broken-plank-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   }
-  },
-  "boardwalk-last-run-to-the-break.glb": {
-   "dock-and-boardwalk-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   },
-   "broken-plank-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   }
-  },
-  "boardwalk-bend-2.glb": {
-   "dock-and-boardwalk-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   },
-   "broken-plank-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   }
-  },
-  "boardwalk-bend-1.glb": {
-   "dock-and-boardwalk-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
-    "normal": "dock-and-boardwalk-wood.normal.png",
-    "height": "dock-and-boardwalk-wood.height.png"
-   },
-   "broken-plank-wood": {
-    "colour": "boardwalk-plank-wood.colour.png",
     "normal": "dock-and-boardwalk-wood.normal.png",
     "height": "dock-and-boardwalk-wood.height.png"
    }

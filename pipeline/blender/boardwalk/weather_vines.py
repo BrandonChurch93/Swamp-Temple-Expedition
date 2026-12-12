@@ -49,11 +49,62 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-sys.dont_write_bytecode = True  # the step leaves nothing beside itself
-from weather_planks import accessor, hash01, read_glb, smooth  # noqa: E402  (the planks' step: no bpy)
 
 MARK = 'weatherVines'
+
+
+# ---------------------------------------------------------------- the file
+
+CT = {5126: ('<f4', 4), 5123: ('<u2', 2), 5125: ('<u4', 4), 5121: ('u1', 1), 5120: ('i1', 1), 5122: ('<i2', 2)}
+NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
+
+
+def read_glb(path):
+    raw = open(path, 'rb').read()
+    if raw[:4] != b'glTF' or struct.unpack('<I', raw[4:8])[0] != 2:
+        raise SystemExit(f'{path}: no binary glTF 2')
+    jl = struct.unpack('<I', raw[12:16])[0]
+    doc = json.loads(raw[20:20 + jl])
+    bl = struct.unpack('<I', raw[20 + jl:24 + jl])[0]
+    return doc, raw[28 + jl:28 + jl + bl]
+
+
+def accessor(doc, blob, i):
+    a = doc['accessors'][i]
+    view = doc['bufferViews'][a['bufferView']]
+    kind, size = CT[a['componentType']]
+    n = NC[a['type']]
+    off = view.get('byteOffset', 0) + a.get('byteOffset', 0)
+    stride = view.get('byteStride', 0)
+    if stride and stride != size * n:
+        rows = np.frombuffer(blob, dtype='u1', count=stride * a['count'], offset=off).reshape(a['count'], stride)[:, :size * n].copy()
+        out = rows.view(kind).reshape(a['count'], n)
+    else:
+        out = np.frombuffer(blob, dtype=kind, count=a['count'] * n, offset=off).reshape(a['count'], n)
+    out = out.astype(np.float64) if a['componentType'] == 5126 else out.astype(np.int64)
+    if a.get('normalized'):
+        out = out / {5123: 65535.0, 5121: 255.0}[a['componentType']]
+    return out
+
+
+def hash01(ix, iy, iz, seed):
+    """A number from 0 to under 1 for a place on a grid of whole numbers: the same on every machine."""
+    m = np.uint64(0xFFFFFFFF)
+    h = (np.asarray(ix).astype(np.int64).astype(np.uint64) * np.uint64(0x9E3779B1)) & m
+    h ^= (np.asarray(iy).astype(np.int64).astype(np.uint64) * np.uint64(0x85EBCA77)) & m
+    h ^= (np.asarray(iz).astype(np.int64).astype(np.uint64) * np.uint64(0xC2B2AE3D)) & m
+    h ^= np.uint64((int(seed) * 0x27D4EB2F) & 0xFFFFFFFF)
+    h ^= h >> np.uint64(15)
+    h = (h * np.uint64(0x2C1B3C6D)) & m
+    h ^= h >> np.uint64(12)
+    h = (h * np.uint64(0x297A2D39)) & m
+    h ^= h >> np.uint64(15)
+    return h.astype(np.float64) / 4294967296.0
+
+
+def smooth(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
 
 
 # ---------------------------------------------------------------- draws without a generator
