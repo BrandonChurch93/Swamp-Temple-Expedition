@@ -1,0 +1,6 @@
+dark (luma under 25) in rows 540..609, cols 498..795: 1609 px in 25 joined patches; those of 40 px or more:
+   170 px, cols 631..651, rows 540..552, mean colour [16, 15, 11]; cast there: altar-under-the-tree 100%, chamber-paving 100%, giant-tree-of-the-heart-root-flare 100%
+   521 px, cols 568..667, rows 566..590, mean colour [18, 19, 11]; cast there: chamber-paving 100%
+   567 px, cols 743..795, rows 574..601, mean colour [16, 17, 9]; cast there: chamber-paving 100%, stepping-slabs-in-front-of-the-alt 21%
+    82 px, cols 680..696, rows 594..603, mean colour [26, 23, 10]; cast there: chamber-paving 100%, stepping-slabs-in-front-of-the-alt 100%
+    70 px, cols 678..695, rows 605..609, mean colour [20, 19, 8]; cast there: chamber-paving 100%, stepping-slabs-in-front-of-the-alt 100%

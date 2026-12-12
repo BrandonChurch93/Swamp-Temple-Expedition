@@ -1,0 +1,20 @@
+camera p [-0.301, 0.225, -39.8] lookAt [-0.175, 0.179, -44.798] vfov 34.62
+the layout's box of the altar: x -0.925..0.725, y -1.000..-0.530, z -47.000..-46.200; its front (z -46.200), 6.48 m before the eye, casts to 25332 px: cols 498..795, rows 484..570
+not read (a node is moved: fall-00:cracked-grey-root-bark): roots-round-the-idol.cut
+the altar's file covers 87.9 percent of that front (22278 px); the front's rows the file leaves bare, from the top: [100, 4, 8, 7, 6, 5, 3, 5, 56]
+other files of the stone folder cast into the front (share of the front; nearest point of the file to the eye in m; nothing reckoned for what hides what):
+  chamber-paving                                                 100.0 %   1.26 m
+  giant-tree-of-the-heart-root-flare                              84.7 %   6.46 m
+  thick-root-across-the-altar-front                               40.7 %   6.20 m
+  roots-of-the-tree-down-its-trunk-and-over-the-altar             19.9 %   5.82 m
+  orchids-at-the-foot-of-the-tree                                  6.5 %   5.70 m
+  ferns-on-the-paving                                              2.0 %   2.60 m
+the still in the front:
+  the whole front: 25332 px; mean colour [66, 64, 48]; luma mean 63; under 20: 7.5 %, under 40: 26.3 %, over 100: 8.3 %
+  rows 484..504: 5961 px; mean colour [68, 65, 49]; luma mean 65; under 20: 5.2 %, under 40: 22.4 %, over 100: 11.5 %
+  rows 505..526: 6556 px; mean colour [66, 61, 48]; luma mean 61; under 20: 13.7 %, under 40: 42.8 %, over 100: 11.2 %
+  rows 527..548: 6556 px; mean colour [68, 66, 51]; luma mean 65; under 20: 8.5 %, under 40: 24.5 %, over 100: 8.6 %
+  rows 549..570: 6259 px; mean colour [62, 63, 46]; luma mean 62; under 20: 1.9 %, under 40: 14.5 %, over 100: 1.9 %
+the box's top casts to 4229 px, rows 469..485
+  the top: 4227 px; mean colour [73, 69, 49]; luma mean 68; under 20: 1.2 %, under 40: 15.7 %, over 100: 9.0 %
+  the 12 rows under the front: 3576 px; mean colour [59, 58, 36]; luma mean 57; under 20: 3.5 %, under 40: 24.5 %, over 100: 4.5 %

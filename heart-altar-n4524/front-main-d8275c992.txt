@@ -1,0 +1,10 @@
+altar-under-the-tree.glb: 1864 points, 2802 triangles; x -0.918..0.715, y -0.992..-0.535, z -47.005..-46.195
+points of the front (within 0.12 m of the foremost, facing the eye): 650; z -46.315..-46.195
+  under the cap (y under -0.665): 472 points; z -46.3147..-46.2219: relief 92.9 mm; tenth -46.3004, nine tenths -46.2381
+  0.00..0.05 m from the middle of the front:   14 points, z mean -46.2659, lowest -46.2822
+  0.05..0.10 m from the middle of the front:   49 points, z mean -46.2717, lowest -46.3068
+  0.10..0.15 m from the middle of the front:   80 points, z mean -46.2708, lowest -46.3134
+  0.15..0.20 m from the middle of the front:   95 points, z mean -46.2672, lowest -46.3136
+  0.20..0.30 m from the middle of the front:  106 points, z mean -46.2624, lowest -46.3147
+  0.30..0.90 m from the middle of the front:  128 points, z mean -46.2725, lowest -46.3146
+  heights that hold front points (cm steps): 33 of 33
