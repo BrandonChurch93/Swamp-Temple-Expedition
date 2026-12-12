@@ -1,0 +1,93 @@
+{
+ "errors": [],
+ "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+ "without": {
+  "key": "look-surface-attribute-own",
+  "middle": [
+   204,
+   102,
+   24
+  ],
+  "half": [
+   204,
+   102,
+   24
+  ],
+  "edge": [
+   204,
+   102,
+   24
+  ],
+  "beside": [
+   0,
+   0,
+   0
+  ],
+  "emissive": [
+   1,
+   0.5,
+   0.12
+  ],
+  "intensity": 0.8
+ },
+ "with08": {
+  "key": "look-surface-attribute-own",
+  "middle": [
+   204,
+   184,
+   168
+  ],
+  "half": [
+   204,
+   163,
+   132
+  ],
+  "edge": [
+   204,
+   107,
+   33
+  ],
+  "beside": [
+   0,
+   0,
+   0
+  ],
+  "emissive": [
+   1,
+   0.5,
+   0.12
+  ],
+  "intensity": 0.8
+ },
+ "with1": {
+  "key": "look-surface-attribute-own",
+  "middle": [
+   204,
+   204,
+   204
+  ],
+  "half": [
+   204,
+   178,
+   159
+  ],
+  "edge": [
+   204,
+   108,
+   35
+  ],
+  "beside": [
+   0,
+   0,
+   0
+  ],
+  "emissive": [
+   1,
+   0.5,
+   0.12
+  ],
+  "intensity": 0.8
+ },
+ "programs": 2
+}
+CONSOLE: ["error: Failed to load resource: the server responded with a status of 404 (Not Found)"]

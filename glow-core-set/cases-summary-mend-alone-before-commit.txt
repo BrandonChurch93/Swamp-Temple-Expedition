@@ -1,0 +1,5 @@
+FILE tests/world/glow-core.test.ts RC 0 SECONDS 1       Tests  8 passed (8)
+FILE tests/world/index.test.ts RC 0 SECONDS 4       Tests  37 passed (37)
+FILE tests/world/surfaces.test.ts RC 0 SECONDS 2       Tests  71 passed (71)
+FILE tests/world/maps.test.ts RC 0 SECONDS 2       Tests  21 passed (21)
+END Sat Dec 12 03:06:18 MST 2026
