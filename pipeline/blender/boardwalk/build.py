@@ -1251,7 +1251,7 @@ def leaves(lsh, pts, rad, st, only=None, keep=None):
 LEAF_T = (0.22, 0.5, 0.78)
 
 def reeds(part, trees, door):
-    Rd = SH['reeds']; sh = shape(part, Rd['material']); rng = rng_for('reeds'); spots = []
+    Rd = SH['reeds']; sh = shape(part, Rd['material']); rng = rng_for('reeds'); spots = []; St = Rd.get('stems'); tufts = 0; stems = 0
     for t in trees:
         for ci in range(rng.randint(*Rd['clumpsPerTrunk'])):
             a = rng.uniform(0, 2 * math.pi); dist = t['size'][0] / 2 * rng.uniform(*Rd['outOfRadius']); spots.append((t['centre'][0] + dist * math.cos(a), t['centre'][2] + dist * math.sin(a), 1.3))
@@ -1259,6 +1259,28 @@ def reeds(part, trees, door):
     spots += [(door[0] + x, door[2] + z, Rd['besideTheWalkClearM']) for x, z in Rd['besideTheWalk']]
     for bx, bz, clear in spots:
             if in_the_way(bx, bz, clear): continue
+            if St:
+                # Take 169 (reeds.stems; the deputy's note n4263, point 4a): a blade was one flat sheet and a spot's blades fanned out of one point, so a clump read as flat cards
+                # in a fan. With the key a spot holds several tufts, each with a foot, a lean and a spread of its own, and a stem is a thin tube of a few sides round that
+                # tapers to its tip and arches out of its tuft. The spots are drawn as before, from the same stream. Without the key: one sheet a blade, as before.
+                for ti in range(rng.randint(*St['tuftsPerSpot'])):
+                    ta = rng.uniform(0, 2 * math.pi); td = rng.uniform(*St['tuftOutM']); tx = bx + td * math.cos(ta); tz = bz + td * math.sin(ta)
+                    la = rng.uniform(0, 2 * math.pi); lean = Vector((math.cos(la), 0, math.sin(la))) * rng.uniform(*St['tuftLeanOfHeight'])
+                    spread = rng.uniform(*St['spreadM']); tall = rng.uniform(*St['tuftHeightGain']); count = rng.randint(*St['stemsPerTuft'])
+                    skip = in_the_way(tx, tz, clear); tufts += not skip
+                    for bi in range(count):
+                        dx, dz = rng.gauss(0, spread), rng.gauss(0, spread); hgt = rng.uniform(*Rd['heightM']) * tall; r0 = rng.uniform(*St['radiusM'])
+                        bend = rng.uniform(*St['bendOfHeight']) * hgt; ph = rng.uniform(0, 2 * math.pi); far = math.hypot(dx, dz)
+                        if skip: continue
+                        o = Vector((tx + dx, WATER_Y - 0.25, tz + dz)); out = Vector((dx / far, 0, dz / far)) if far > 1e-6 else Vector((1, 0, 0))
+                        tip = lean * hgt + out * bend; rise = hgt + 0.25; steps = St['steps']; sides = St['sides']; P, UV, C, cens = [], [], [], []
+                        for st in range(steps + 1):
+                            g = st / steps; cen = o + Vector((0, rise * g, 0)) + tip * (g * g); tang = (Vector((0, rise, 0)) + tip * (2 * g)).normalized()
+                            u = tang.cross(Vector((1, 0, 0))).normalized(); v = tang.cross(u); rad = r0 * (St['tipOf'] + (1 - St['tipOf']) * (1 - g) ** St['taper'])
+                            P.append([tuple(cen + (u * math.cos(ph + 2 * math.pi * j / sides) + v * math.sin(ph + 2 * math.pi * j / sides)) * rad) for j in range(sides + 1)])
+                            UV.append([(j / sides, g) for j in range(sides + 1)]); C.append([(0, 1.0 if g < 0.2 else 0.0, 0)] * (sides + 1)); cens.append(cen)
+                        mid = (steps) // 2; sh.grid(P, UV, C, tuple((cens[mid] + cens[mid + 1]) / 2)); stems += 1
+                continue
             for bi in range(rng.randint(*Rd['blades'])):
                 o = Vector((bx + rng.gauss(0, Rd['spreadM']), WATER_Y - 0.25, bz + rng.gauss(0, Rd['spreadM']))); hgt = rng.uniform(*Rd['heightM']); wd = rng.uniform(*Rd['widthM'])
                 ya = rng.uniform(0, 2 * math.pi); out = Vector((math.cos(ya), 0, math.sin(ya))); sidev = Vector((-out.z, 0, out.x)); bend = rng.uniform(*(Rd.get('bendOfHeight') or (0.05, 0.45))) * hgt; steps = 7  # take 113 (reeds.bendOfHeight): how far a blade's tip leans out, as a part of its height; without the key as before
@@ -1272,6 +1294,7 @@ def reeds(part, trees, door):
                     P.append([tuple(cen - sidev * half), tuple(cen + sidev * half)]); UV.append([(0, g), (1, g)]); C.append([(0, 1.0 if g < 0.2 else 0.0, 0)] * 2)
                 sh.grid(P, UV, C, tuple(o - out))
                 if Rd.get('bothSides'): sh.grid(P, UV, C, tuple(o + out * 3))
+    if St: print('REEDS', {'spots': len(spots), 'tufts': tufts, 'stems': stems})
 
 def torn_planks(part, door, rng):
     """At the break: boards that stand on end beside it, and boards that float (the outline asks for both; world/layout.json, the note of the loose plank)."""
