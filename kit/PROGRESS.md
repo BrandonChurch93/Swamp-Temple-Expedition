@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch166 is on `main`; batch167 is not cut.
+- Open step: batches: batch167 is on `main`; batch168 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3310,6 +3310,7 @@ none
 - Dec 12, 2026, 2:30 AM MT: Landed, by addendum 019: batch 164, agent/look-glow-core c43e3780f merged into main: glow key, set nowhere.
 - Dec 12, 2026, 2:31 AM MT: Landed, by addendum 019: batch 165, agent/roomwater-near-foam 72fc91fd3 merged into main: near foam broken small; unreviewed.
 - Dec 12, 2026, 2:31 AM MT: Landed, by addendum 019: batch 166, agent/core-walk-holds-start 1c97989c0 merged into main: landing-1; 3 page cases changed, ASK 61; unreviewed.
+- Dec 12, 2026, 2:32 AM MT: Landed, by addendum 019: batch 167, agent/creatures-spider-rear b9a678ce6 merged into main: spider's rear pose; unreviewed.
 
 ## From planning (Dec 1, 2026)
 
