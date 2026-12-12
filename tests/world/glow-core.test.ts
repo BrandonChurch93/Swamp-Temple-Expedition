@@ -167,4 +167,85 @@ describe('the pale middle of a surface\'s own glow', () => {
     expect(glowCoreLines.glow).toContain('float sfCoreFace = abs(dot(nonPerturbedNormal, normalize(vViewPosition)));');
     expect(glowCoreLines.glow).toContain('vec3(max(totalEmissiveRadiance.r, max(totalEmissiveRadiance.g, totalEmissiveRadiance.b))), uSfGlowCore * sfCoreFace * sfCoreFace);');
   });
+
+  // The cases below are added on the helper's note n4434 of Dec 12, 2026, when the key was set in a row for the first
+  // time (the hands' own flame): the program's key stays the surface's own, and a text that is no whole shader of a
+  // standard surface takes no line. The cases above stand as they were written.
+  it('leaves the program\'s key the surface\'s own, and tells the program with the two lines apart by a define of the material', () => {
+    const none = compiled(bare, FLAME);
+    const core = compiled(withCore, FLAME);
+    expect(glowCoreLines.key).toBe('');
+    expect(core.key).toBe(none.key);
+    for (const grain of ['attribute', 'tangent', 'up'] as const) {
+      expect(surfaceMaterial(FLAME, withCore, facts, grain).customProgramCacheKey(), grain).toBe(surfaceMaterial(FLAME, bare, facts, grain).customProgramCacheKey());
+    }
+    // The define: on the surface with the key, and on no other; nothing else of the material's defines changes.
+    const has = (m: THREE.Material) => Object.hasOwn(m.defines ?? {}, glowCoreLines.define);
+    expect(glowCoreLines.define).toBe('LOOK_GLOW_CORE');
+    expect(has(core.material)).toBe(true);
+    expect(has(none.material)).toBe(false);
+    expect(has(compiled(lookOf({ [FLAME]: 0 }), FLAME).material)).toBe(false);
+    expect(has(compiled(withCore, STONE).material)).toBe(false);
+    const { [glowCoreLines.define]: _define, ...rest } = core.material.defines as Record<string, unknown>;
+    expect(rest).toEqual(none.material.defines);
+    // three.js counts a material's defines into its own key of a program, name and value, beside the material's key:
+    // two surfaces with one key and other defines are two programs. The lines of its source that do so stand.
+    const programs = readFileSync(resolve(root, 'node_modules/three/src/renderers/webgl/WebGLPrograms.js'), 'utf8');
+    expect(programs).toMatch(/function getProgramCacheKey\( parameters \) \{[\s\S]{0,400}for \( const name in parameters\.defines \) \{\s*array\.push\( name \);\s*array\.push\( parameters\.defines\[ name \] \);[\s\S]{0,400}array\.push\( parameters\.customProgramCacheKey \);/);
+    expect(programs).toMatch(/defines: material\.defines,/);
+  });
+
+  it('takes no line and no uniform where the text is no whole shader of a standard surface, and fails loudly where light is counted and the glow is not read exactly once', () => {
+    const lay = (look: typeof bare, fragmentShader: string) => {
+      const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader };
+      surfaceMaterial(FLAME, look, facts, 'attribute').onBeforeCompile(shader as never, null as never);
+      return shader;
+    };
+    // The short texts that the cases of other terms compile: neither the place where the glow is read nor the one where light is counted.
+    for (const short of ['#include <common>\n#include <normal_fragment_maps>\n#include <opaque_fragment>', '#include <common>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>\n#include <opaque_fragment>']) {
+      const got = lay(withCore, short);
+      const none = lay(bare, short);
+      expect(got.fragmentShader).toBe(none.fragmentShader);
+      expect(got.vertexShader).toBe(none.vertexShader);
+      expect(plain(got.uniforms)).toBe(plain(none.uniforms));
+      for (const trace of TRACES) expect(got.fragmentShader.includes(trace), trace).toBe(false);
+    }
+    // The whole shader of three.js holds each place once, the glow read before light is counted: there the lines are laid.
+    const whole = THREE.ShaderLib.standard.fragmentShader;
+    for (const place of ['#include <common>', '#include <emissivemap_fragment>', '#include <lights_physical_fragment>']) expect(whole.split(place), place).toHaveLength(2);
+    expect(whole.indexOf('#include <emissivemap_fragment>')).toBeLessThan(whole.indexOf('#include <lights_physical_fragment>'));
+    expect(lay(withCore, whole).uniforms.uSfGlowCore.value).toBe(CORE);
+    // Light counted and the glow not read, the glow read twice, or no place for the uniform: a loud failure, and no line laid.
+    const short = '#include <common>\n#include <normal_fragment_maps>\n#include <opaque_fragment>';
+    expect(() => lay(withCore, `${short}\n#include <lights_physical_fragment>`)).toThrow(/glowCore01.*#include <emissivemap_fragment>" 0 times/);
+    expect(() => lay(withCore, `${short}\n#include <emissivemap_fragment>\n#include <emissivemap_fragment>`)).toThrow(/glowCore01.*#include <emissivemap_fragment>" 2 times/);
+    expect(() => lay(withCore, '#include <normal_fragment_maps>\n#include <emissivemap_fragment>\n#include <lights_physical_fragment>')).toThrow(/glowCore01.*#include <common>" 0 times/);
+    // Without the key the same texts are compiled in silence, as before the key stood.
+    expect(() => lay(bare, `${short}\n#include <lights_physical_fragment>`)).not.toThrow();
+  });
+
+  it('lays the two lines for every row of the look file as it stands that holds the key over 0, in the whole shader and in every way the grain is found, under the surface\'s own key', () => {
+    const real = readLook(read(config.look.file), config.look.lightGroups, areaIds);
+    for (const name of Object.keys(real.surfaces.byName)) {
+      const core = glowCoreOf(real, name);
+      const got = compiled(real, name);
+      const none = compiled(bare, name);
+      expect(got.key, name).toBe(none.key);
+      expect(got.vertexShader, name).toBe(none.vertexShader);
+      if (core === null) {
+        expect(got.fragmentShader, name).toBe(none.fragmentShader);
+        expect(plain(got.uniforms), name).toBe(plain(none.uniforms));
+        continue;
+      }
+      expect(got.uniforms.uSfGlowCore.value, name).toBe(core);
+      expect(without(without(got.fragmentShader, glowCoreLines.glow), glowCoreLines.pars), name).toBe(none.fragmentShader);
+      for (const grain of ['attribute', 'tangent', 'up'] as const) {
+        const m = surfaceMaterial(name, real, facts, grain);
+        const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+        m.onBeforeCompile(shader as never, null as never);
+        expect(shader.uniforms.uSfGlowCore.value, `${name} ${grain}`).toBe(core);
+        expect(m.customProgramCacheKey(), `${name} ${grain}`).toBe(surfaceMaterial(name, bare, facts, grain).customProgramCacheKey());
+      }
+    }
+  });
 });
