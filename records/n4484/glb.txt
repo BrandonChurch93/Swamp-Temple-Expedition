@@ -1,0 +1,13 @@
+nodes the same: True | materials the same: True | the rest of the header the same: True
+lantern-flame/lantern-flame: points 142 -> 142, triangles 192 -> 192; every number the same
+lantern/lantern-glass: points 2488 -> 2488, triangles 3200 -> 3200; old rows that stand unchanged in the new: 0 of 2488; COLOR_0 2488 of 2488; NORMAL 2488 of 2488; POSITION 2488 of 2488; TANGENT 256 of 2488; TEXCOORD_0 0 of 2488
+lantern/lantern-tin: points 47431 -> 47424, triangles 57260 -> 57260; old rows that stand unchanged in the new: 0 of 47431; COLOR_0 47431 of 47431; NORMAL 47356 of 47431; POSITION 47404 of 47431; TANGENT 43456 of 47431; TEXCOORD_0 0 of 47431
+lantern/rusted-tin: points 1158 -> 1837, triangles 1008 -> 1644; old rows that stand unchanged in the new: 0 of 1158; COLOR_0 1158 of 1158; NORMAL 1158 of 1158; POSITION 1158 of 1158; TANGENT 16 of 1158; TEXCOORD_0 0 of 1158
+lantern/tool-brass: points 1659 -> 1659, triangles 1356 -> 1356; old rows that stand unchanged in the new: 1659 of 1659; COLOR_0 1659 of 1659; NORMAL 1659 of 1659; POSITION 1659 of 1659; TANGENT 1659 of 1659; TEXCOORD_0 1659 of 1659
+lantern/tool-copper: points 1665 -> 1665, triangles 976 -> 976; every number the same
+lantern-tin: old points 47431; farthest an old point lies from a new one 0.0007 mm; old points over a hundredth of a mm from every new one 0; of 47350 points matched by place and normal, places on the sheet moved by over a thousandth: 45786, the farthest 0.9607
+tool-brass: old points 1659; farthest an old point lies from a new one 0.0000 mm; old points over a hundredth of a mm from every new one 0; of 1659 points matched by place and normal, places on the sheet moved by over a thousandth: 145, the farthest 0.8139
+lantern-glass: old points 2488; farthest an old point lies from a new one 0.0000 mm; old points over a hundredth of a mm from every new one 0; of 2488 points matched by place and normal, places on the sheet moved by over a thousandth: 2488, the farthest 0.9369
+rusted-tin: old points 1158; farthest an old point lies from a new one 0.0000 mm; old points over a hundredth of a mm from every new one 0; of 1158 points matched by place and normal, places on the sheet moved by over a thousandth: 1157, the farthest 0.8879
+tool-copper: old points 1665; farthest an old point lies from a new one 0.0000 mm; old points over a hundredth of a mm from every new one 0; of 1665 points matched by place and normal, places on the sheet moved by over a thousandth: 80, the farthest 0.0018
+lantern-flame: old points 142; farthest an old point lies from a new one 0.0000 mm; old points over a hundredth of a mm from every new one 0; of 142 points matched by place and normal, places on the sheet moved by over a thousandth: 28, the farthest 0.9238

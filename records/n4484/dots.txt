@@ -1,0 +1,5 @@
+still 1360 by 765 | dots that differ at all: 50462 of 1040400 | by over 8 of 255: 3462
+the box of the dots that differ: x 256 1110 y 136 739
+outside the cut of the lantern (215,270,506,765): differ at all 1139 | by over 8: 91
+over the lid (285,270,425,300): differ by over 8: 220
+under the hood, the body and the glass (215,410,506,765): differ by over 8: 1783 mean step there 0.9
