@@ -253,11 +253,18 @@ def fleck_of(p, tag):
     share = F['share01'] * 2 * drift
     return 0.0 if h >= share else lerp(F['least01'], F.get('most01', 1.0), h / share)
 
-def wet_of(p):
-    """How wet the hide is at a point, for the green of the look's masks: patches, the same at every run."""
+def wet_of(p, ridge=False):
+    """How wet the hide is at a point, for the green of the look's masks: patches, the same at every run.
+    On the top of the animal (hide.wetTop: over from01 of the section's height at the point's place along the length) the patches reach most01 only,
+    and ridge01 on the ridge of a plate: the top dries first, and the ridges of its plates stay the wettest of it."""
     field = sum(math.sin(TWO_PI * (a * p[2] + b_ * p[0] + c * p[1]) + shift) for a, b_, c, shift in HIDE['waves']) / len(HIDE['waves'])
     k = clamp((0.5 + 0.5 * field - HIDE['wetFrom01']) / (HIDE['wetTo01'] - HIDE['wetFrom01']))
-    return HIDE['wetMost01'] * k * k * (3 - 2 * k)
+    most = HIDE['wetMost01']
+    WT = HIDE.get('wetTop')
+    if WT:
+        _, lo, _, hi = section(clamp((p[2] + LONG / 2) / LONG))
+        if (p[1] - lo) / (hi - lo) > WT['from01']: most = WT['ridge01'] if ridge else WT['most01']
+    return most * k * k * (3 - 2 * k)
 
 def mouth(s):
     """The line of the mouth at a share of the length: its height, and the underside and the top of the head there."""
@@ -367,11 +374,12 @@ def top_at(s, across01):
 
 class Shell:
     """The faces of the one skin, gathered in the layout's frame, each face turned away from a point inside; each point with the bones that hold it."""
-    def __init__(self, tag='skin'): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind, self.m, self.mat, self.l, self.lift = [], [], [], [], [], tag, None, [], None, [], 0.0
+    def __init__(self, tag='skin'): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind, self.m, self.mat, self.l, self.lift, self.r, self.ridge = [], [], [], [], [], tag, None, [], None, [], 0.0, [], False
     def point(self, p, uv):
         # Each point keeps the name of what it is a point of (the skin, an eye bump, a nostril, a scute, a tooth, the jaw, a leg): the proof of what shows over the water reads it.
         # lift: the share by which the point's tone stands over its place's (a plate's own tone, a keel's worn ridge): 0 where nothing is said.
-        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); self.l.append(self.lift); return len(self.v) - 1
+        # ridge: whether the point is one of a plate's ridge (hide.wetTop reads it).
+        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); self.l.append(self.lift); self.r.append(self.ridge); return len(self.v) - 1
     def face(self, idx, inside):
         a, b, c = (self.v[i] for i in idx[:3])
         n = (b - a).cross(c - a)
@@ -644,8 +652,10 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     # The ridge leans back: low at the front, highest near the rear end, as a scute stands.
     # A blade of the tail's crest has places of its own for the two ends of its ridge (crestFrontAt01, crestBackAt01): its top end may stand past its foot's rear end, so that it leans.
     front_at, back_at = (SC['ridgeFrontAt01'], SC['ridgeBackAt01']) if knob else (SC.get('crestFrontAt01', SC['ridgeFrontAt01']), SC.get('crestBackAt01', SC['ridgeBackAt01']))
+    sh.ridge = True
     front = sh.point(lerp(top_plus(s0, across01), top_plus(s1, across01), front_at) + up * (tall_m * front_tall01), body_uv(lerp(s0, s1, front_at), theta(across01)))
     back = sh.point(lerp(top_plus(s0, across01), top_plus(s1, across01), back_at) + up * (tall_m * (front_tall01 if knob else 1)), body_uv(lerp(s0, s1, back_at), theta(across01)))
+    sh.ridge = False
     inside = middle + sink
     # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
     rise = up * (tall_m * pad_up01)
@@ -657,7 +667,9 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     if knob:
         # A plate of the back is a low knob with a ridge: the keel is highest at plateMidAt01 of its run and falls to both ends.
         at = SC['plateMidAt01']
+        sh.ridge = True
         mid = sh.point(lerp(top_plus(s0, across01), top_plus(s1, across01), at) + up * tall_m, body_uv(lerp(s0, s1, at), theta(across01)))
+        sh.ridge = False
         for a, b in ((pad[1], pad[2]), (pad[3], pad[0])):
             first, last = (front, back) if a is pad[1] else (back, front)
             sh.face([a, b, mid], inside); sh.face([b, last, mid], inside); sh.face([a, mid, first], inside)
@@ -940,9 +952,32 @@ def build():
         b_s, b_long, b_wide, b_tall = eye_at + HD['browAhead01'], HD['browLong01'] * LONG, HD['browWide01'] * half_width(eye_at) * 2, HD['browTall01'] * TALL
         lid_r = HD['eyeBall01'] * TALL * HD['lidWide'] * BP['eyeClear']
         for side in SIDES:
-            def over(s_at, across, side=side):
+            # The eye of this side as eye() makes it: its middle, its lids' half sizes, and the axes its opening is laid out round.
+            e_mid = top_at(eye_at, side * (HD['eyeOut01'] + HD['browWide01'] * HD['eyeSide01'])) + Vector((0, b_tall * HD['eyeUp01'], 0))
+            e_r = HD['eyeBall01'] * TALL * HD['lidWide']
+            e_half = (e_r, e_r, e_r * HD['eyeLong'])
+            lu, la = math.radians(HD.get('eyeLookUpDeg', 0.0)), math.radians(HD.get('eyeLookAheadDeg', 0.0))
+            e_out = Vector((side * math.cos(lu) * math.cos(la), math.sin(lu), -math.cos(lu) * math.sin(la)))
+            e_ahead = (Vector((0, 0, 1)) - e_out * e_out.z).normalized()
+            e_up = e_ahead.cross(e_out).normalized() * side
+            on_lids = BP.get('onLids', False)
+            def over(s_at, across, side=side, e_mid=e_mid, e_half=e_half):
                 rho = math.hypot((across - side * HD['eyeOut01']) * w_b / (b_wide / 2), (s_at - b_s) * LONG / (b_long / 2))
-                return max(0.0, b_tall * (HD['bumpRise01'] * math.sqrt(1 - rho * rho) - HD['bumpSink01'] * rho)) if rho < 1 else 0.0
+                dome = max(0.0, b_tall * (HD['bumpRise01'] * math.sqrt(1 - rho * rho) - HD['bumpSink01'] * rho)) if rho < 1 else 0.0
+                if not on_lids: return dome
+                # Where the upper lid stands over the brow, a plate stands on the lid.
+                p = top_at(s_at, across)
+                q = 1 - ((p.x - e_mid.x) / e_half[0]) ** 2 - ((p.z - e_mid.z) / e_half[2]) ** 2
+                return max(dome, e_mid.y + e_half[1] * math.sqrt(q) - p.y) if q > 0 else dome
+            def in_opening(c, e_mid=e_mid, e_half=e_half, e_out=e_out, e_ahead=e_ahead, e_up=e_up):
+                """Whether a point lies in the lids' opening, or within lidClearDeg of its edge, seen from the eye's middle; only for points no further than lidNear times the lids' size from there."""
+                d = Vector(((c.x - e_mid.x) / e_half[0], (c.y - e_mid.y) / e_half[1], (c.z - e_mid.z) / e_half[2]))
+                if d.length > BP['lidNear'] or d.length < 1e-9: return False
+                d.normalize()
+                theta, psi = math.acos(clamp(d.dot(e_out), -1, 1)), math.atan2(d.dot(e_ahead), d.dot(e_up))
+                cs, qs, n = math.cos(psi), math.sin(psi), HD['lidPoint']
+                tall = math.radians(HD['lidOpenUpDeg'] if cs >= 0 else HD['lidOpenDownDeg'])
+                return theta < ((abs(cs) / tall) ** n + (abs(qs) / math.radians(HD['lidCornerDeg'])) ** n) ** (-1 / n) + math.radians(BP['lidClearDeg'])
             LIFT = over
             rows = max(1, round(b_long * BP['reach01'] / BP['sizeM']))
             count = max(1, round(b_wide * BP['reach01'] / BP['sizeM']))
@@ -952,9 +987,13 @@ def build():
                     dx = ((r + 0.5) / count - 0.5) * b_wide * BP['reach01']
                     if math.hypot(dx / (b_wide / 2), dz / (b_long / 2)) > BP['reach01']: continue
                     at_s, across = b_s + dz / LONG, side * HD['eyeOut01'] + dx / w_b
-                    # Clear of the eye and its lids: an oval round the eye's middle, eyeClear times the lids' own size.
-                    ex, ez = (across - side * (HD['eyeOut01'] + HD['browWide01'] * HD['eyeSide01'])) * w_b, (at_s - eye_at) * LONG
-                    if (side * ex > -lid_r * BP['innerClear01']) and math.hypot(ex / lid_r, ez / (lid_r * HD['eyeLong'])) < 1: continue
+                    if on_lids:
+                        # Clear of the lids' opening alone: the upper lid carries plates as the brow does.
+                        if in_opening(top_plus(at_s, across)): continue
+                    else:
+                        # Clear of the eye and its lids: an oval round the eye's middle, eyeClear times the lids' own size.
+                        ex, ez = (across - side * (HD['eyeOut01'] + HD['browWide01'] * HD['eyeSide01'])) * w_b, (at_s - eye_at) * LONG
+                        if (side * ex > -lid_r * BP['innerClear01']) and math.hypot(ex / lid_r, ez / (lid_r * HD['eyeLong'])) < 1: continue
                     differ = 1 + BP['differ01'] * (2 * chance(i, r + 7 * (side > 0), 26) - 1)
                     scute(sh, at_s, across, b_long * BP['reach01'] / rows / LONG * BP['long01'] * differ, b_wide * BP['reach01'] / count / w_b * BP['wide01'] * differ, BP['tall01'] * TALL * (1 + BP['differ01'] * (2 * chance(i, r + 7 * (side > 0), 27) - 1)), BP['frontTall01'], BP['padUp01'], True)
             LIFT = None
@@ -1067,7 +1106,7 @@ def make_objects(sh, bones):
         tone.data[i].value = tone_of(p, tag) * (1 + sh.l[i])
         if tint: tint.data[i].value = tint_of(p, tag)
         if eye: eye.data[i].value = 1.0 if tag in HIDE['eye']['on'] else 0.0
-        masks.data[i].color = (fleck_of(p, tag), 0.0 if tag in HIDE['dryKinds'] else wet_of(p), 1.0, 1.0)
+        masks.data[i].color = (fleck_of(p, tag), 0.0 if tag in HIDE['dryKinds'] else wet_of(p, sh.r[i]), 1.0, 1.0)
     me.color_attributes.active_color = masks; me.color_attributes.render_color_index = 0
     skin_ob = bpy.data.objects.new(UNIT, me)
     bpy.context.scene.collection.objects.link(skin_ob)

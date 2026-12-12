@@ -216,7 +216,7 @@
     "bumpSink01": 0.3,
     "bumpRise01": 1.0,
     "browAhead01": 0.0,
-    "browLong01": 0.10,
+    "browLong01": 0.1,
     "browWide01": 0.22,
     "browTall01": 0.1,
     "tableRound": 2.6,
@@ -235,11 +235,14 @@
       "note": "Round 1 of the alligator (the deputy's notes n4240 and n4258 of Dec 11, 2026: the head a smooth slab, no scales, no jaw line). The top of the skull and of the snout carries low plates, as the back does: from from01 to to01 of the length, sizeM metres across at the nose end and at the neck end, reach01 of the half width to each side, each long01 and wide01 of its place, tall01 of the body's height (tallAtNose01 of that at the nose end), each up to differ01 larger or smaller and higher or lower than its place gives, gaps01 of them missing, every second one set off along the head by stagger01 of a step; a plate is a slab padUp01 of its height with a low ridge whose front stands frontTall01 of its rear. None stands where a brow with its eye or a nostril's mound does (browClear and nostrilClear times their own sizes). lip: one row of plates on each side along the edge of the upper jaw, up01 of the head's height over the line of the mouth, each longM long: the jaw line. brow: each brow carries plates of its own on its top, sizeM across, within reach01 of the brow's own half sizes, long01 and wide01 of their places, tall01 of the body's height, set off by stagger01; none within eyeClear times the lids' size of the eye's middle, but for those further than innerClear01 of that toward the head's middle: the brows read as scaled bone, not as smooth lumps (the reviewers' words in n4258: \"four dark lumps\", \"smooth dark pill shapes\"). The builder's starting numbers, by the pair beside T-F.",
       "from01": 0.03,
       "to01": 0.238,
-      "sizeM": [0.04, 0.075],
+      "sizeM": [
+        0.06,
+        0.11
+      ],
       "reach01": 0.86,
       "long01": 0.88,
       "wide01": 0.88,
-      "tall01": 0.013,
+      "tall01": 0.018,
       "tallAtNose01": 0.55,
       "differ01": 0.35,
       "gaps01": 0.06,
@@ -249,17 +252,20 @@
       "browClear": 1.15,
       "nostrilClear": 0.6,
       "brow": {
-        "sizeM": 0.042,
-        "reach01": 0.9,
+        "sizeM": 0.075,
+        "reach01": 1.0,
         "long01": 0.86,
         "wide01": 0.86,
-        "tall01": 0.012,
+        "tall01": 0.02,
         "differ01": 0.3,
         "stagger01": 0.5,
         "padUp01": 0.6,
         "frontTall01": 0.6,
         "eyeClear": 1.1,
-        "innerClear01": 0.35
+        "innerClear01": 0.35,
+        "onLids": false,
+        "lidNear": 1.6,
+        "lidClearDeg": 14
       },
       "lip": {
         "from01": 0.012,
@@ -272,7 +278,8 @@
         "differ01": 0.3,
         "padUp01": 0.7,
         "frontTall01": 0.8
-      }
+      },
+      "thinNote": "The bar of tests/creatures/alligator-model.test.ts (the dry share of the points at the rest in the escape; the lead's ruling of Dec 11, 2026, 8:48 PM MT: the bar stays, the plates are thinned, the relief that goes is carried by the hide's sheets, which add no point). So the plates of the head are fewer and larger: sizeM 0.06 to 0.11 (was 0.04 to 0.075), tall01 0.018 (was 0.013); those of a brow sizeM 0.075 (was 0.042) and none on the lids (onLids false: at the judged view a lid under small plates read as a cluster of beads, not as a lid; lidNear and lidClearDeg are read only with onLids). uv.fine.most is lowered with it, so that the sheet's own scales are seen on the head between the plates."
     },
     "eyeLookUpDeg": 35,
     "eyeLookAheadDeg": 10,
@@ -504,11 +511,11 @@
     "toeApart": 1.5,
     "drawnOutOver": 2,
     "fine": {
-      "most": 6.5,
+      "most": 3.0,
       "to01": 0.17,
       "over01": 0.16
     },
-    "fineNote": "fine: the sheet lies finer on the head than on the trunk (the lead's note of Dec 3, 2026, 9:32 PM MT: the head wore the back's large plates; T-F has small scales there). most: how many times finer, from the nose to to01 of the length; over over01 of the length behind that it eases back to 1. Along the animal u adds up the length, each stretch counted as many times as the sheet is finer there; round it v is multiplied by the same, so a scale stays as long as it is wide. Where it eases, the sheet is sheared a little on the sides of the neck, the more the further from the middle of the back; the script's count of drawn-out faces says how much. Take 29 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size): most 6.5 (was 2.6): at 2.6 the head wore scales the size of bricks, where the sheet's head is dark hide with a fine pebbling; at 6.5 it reads as finely grained."
+    "fineNote": "fine: the sheet lies finer on the head than on the trunk (the lead's note of Dec 3, 2026, 9:32 PM MT: the head wore the back's large plates; T-F has small scales there). most: how many times finer, from the nose to to01 of the length; over over01 of the length behind that it eases back to 1. Along the animal u adds up the length, each stretch counted as many times as the sheet is finer there; round it v is multiplied by the same, so a scale stays as long as it is wide. Where it eases, the sheet is sheared a little on the sides of the neck, the more the further from the middle of the back; the script's count of drawn-out faces says how much. Take 29 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size): most 6.5 (was 2.6): at 2.6 the head wore scales the size of bricks, where the sheet's head is dark hide with a fine pebbling; at 6.5 it reads as finely grained. Round 1 of the alligator (the deputy's note n4258 of Dec 11, 2026: \"scales on the head as on the back\"; the lead's ruling of 8:48 PM MT the same day: the relief the thinned plates drop may be carried in the hide's sheets): most 3.0 (was 6.5), so that a scale of the sheet is about 26 mm on the head (was about 12 mm, too fine to be seen from the walker's stop). This reads against take 29's line above (fine pebbling); named to the deputy, his to rule."
   },
   "render": {
     "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left. A view 'from' the sheet is the sheet's own side and frame, measured (sheet.json), for a look beside the sheet at one size. A view 'from' the meeting is where the walker meets the animal: views.alligator.test of the config and world/layout.json, with the water at its height as a plain dark plane. tiltDeg of the sheet view: raised from 4 to 10 after the render of 42bdbd9, by eye (STATED): the sheet shows the top of the back, so its eye stands higher than 4 degrees over the ground.",
@@ -667,7 +674,20 @@
     "toothGaps01": 0.25,
     "toothPeg": {
       "sides": 6,
-      "rows": [[0.0, 1.0], [0.55, 0.85], [0.88, 0.5]]
+      "rows": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.55,
+          0.85
+        ],
+        [
+          0.88,
+          0.5
+        ]
+      ]
     },
     "toothPegNote": "Take 31 (Dec 6, 2026, by the pair beside T-F: the sheet's teeth are blunt pegs, the built ones were sharp pyramids of four sides). toothPeg: a tooth is a peg of `sides` points round; each row is a ring at a share of the tooth's height with a share of its breadth, and the tip closes it. Where the key is absent a tooth is the pyramid it was. toothGaps01 0.25 (was 0.38): fewer places stand empty, as the sheet shows a tooth at most places along the lip.",
     "toothDiffer01": 0.75,
@@ -787,7 +807,10 @@
     "attribute": "_TONE",
     "eye": {
       "attribute": "_EYE",
-      "on": ["ball", "pupil"],
+      "on": [
+        "ball",
+        "pupil"
+      ],
       "note": "The lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 5 (the eyes with look_builder), and look_builder's mails of 5:47 and 5:54 PM MT: one float a point, 1 on the ball of an eye and its slit, 0 elsewhere, as _COAT marks the spider's coat. The look reads it for the eye's answer to the carried light; a file without it has no eye shine."
     },
     "masks": "Color",
@@ -913,6 +936,12 @@
       "fadeFrom01": 0.85
     },
     "lipNote": "Take 29 (Dec 6, 2026, by the pair beside T-F): the sheet has a pale, tan, stippled band along both lips, between the near black of the upper jaw and the tan of the lower. lip: on the line of the mouth the tone is `tone` and the tint tint01, eased to the hide's own over halfTall01 of the head's height above and below the line; from fadeFrom01 of the way from the nose to the hinge on it fades, and is none at the hinge. It lies in the tone and the tint of the points alone: no point moves by it. The builder's starting numbers, by eye.",
-    "headNote": "The head (the sheet, T-F: the skull's top and the snout's top are near black, the sides of both jaws pale down from there, palest under the jaw): before to01 of the length the tone's heights are these, and they ease back to the trunk's over over01 of the length behind it. paleLift01, where given, is the head's own rise of the pale. STATED, read off the sheet by eye: starting numbers. Take 29 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size): darkFrom01 0.45, darkTo01 0.72 and paleTo01 0.52 (were 0.58, 1.0 and 0.66): the side of the upper jaw read brown and pale; on the sheet it is near black down to the pale band along the lip (hide.lip), and the lower jaw is tan."
+    "headNote": "The head (the sheet, T-F: the skull's top and the snout's top are near black, the sides of both jaws pale down from there, palest under the jaw): before to01 of the length the tone's heights are these, and they ease back to the trunk's over over01 of the length behind it. paleLift01, where given, is the head's own rise of the pale. STATED, read off the sheet by eye: starting numbers. Take 29 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size): darkFrom01 0.45, darkTo01 0.72 and paleTo01 0.52 (were 0.58, 1.0 and 0.66): the side of the upper jaw read brown and pale; on the sheet it is near black down to the pale band along the lip (hide.lip), and the lower jaw is tan.",
+    "wetTop": {
+      "from01": 0.6,
+      "most01": 0.3,
+      "ridge01": 0.5,
+      "note": "Agreed with look_builder (its mail of Dec 11, 2026, 8:53 PM MT, on the deputy's notes n4254 and n4281): on the top of the animal, over from01 of the section's height, the wet patches reach most01 only (was wetMost01 there too), and ridge01 on the ridge of a plate: the top dries, the ridges of its plates stay the wettest of it. Under that height the patches are as they were. The look's own band at the water (its wetBandM) adds to this."
+    }
   }
 }
