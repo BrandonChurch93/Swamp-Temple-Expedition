@@ -237,7 +237,9 @@ async function main() {
     for (const words of floorKilled({ text: existsSync(linesFile) ? readFileSync(linesFile, 'utf8') : '', self: process.pid, alive: (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } } })) console.log(`seq: NOTE: ${words}`);
     // The start line: after the last refusal and before any work of the run (its note, its folder, the page, a frame).
     const begun = floorLog.start({ floor, folder: relative(rootPath(), outDir) });
-    console.log(begun.written ? `seq: START LINE -> ${relative(rootPath(), linesFile)}` : `seq: NOTE: the start line could not be written to ${relative(rootPath(), linesFile)}: ${begun.why}`);
+    // No start line, no run: where it could not be written a kill would not show, so nothing is drawn.
+    if (!begun.written) throw new Error(`${floor.flag}: the start line of this run could not be written to ${relative(rootPath(), linesFile)} (${begun.why}). Nothing was drawn.`);
+    console.log(`seq: START LINE -> ${relative(rootPath(), linesFile)}`);
     sayNote(null);
     watch = floorWatch({ floor, freeMb: () => diskAt(outDir).freeMb });
     // Each run records the floor, the count, the free disk before and after and the sum of the clip: in record.json where

@@ -21,7 +21,7 @@ import * as core from '../../tools/lib/seq-core.mjs';
 // The names are read off the module when a case runs, so that on a head that lacks them (main as it stood before
 // these lines) each case is red by itself, and none hides behind a file that could not be read.
 const { LOWER_FLOOR, floorWatch } = core;
-const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'no-such-file-on-this-head.jsonl' };
+const FLOOR_LINES = core.FLOOR_LINES ?? { file: 'lower-floor-lines.jsonl' };
 const floorLines = (given) => core.floorLines(given);
 const floorLinesRead = (text) => core.floorLinesRead(text);
 const floorKilled = (given) => core.floorKilled(given);
@@ -286,7 +286,12 @@ describe('the lines of the lower floor: in the command', () => {
   const name = `test-floor-lines-${process.pid}-${Date.now()}`;
   const folder = rootPath(config.tools.seq.folder, name);
   const linesFile = rootPath(config.tools.seq.folder, FLOOR_LINES.file);
-  const mine = () => (existsSync(linesFile) ? floorLinesRead(readFileSync(linesFile, 'utf8')) : floorLinesRead(''));
+  // The file is read here by the test's own hand, line by line, and not by the reader under test: so on a head whose
+  // command writes no line, the case is red for that and for nothing else.
+  const mine = () => {
+    const lines = existsSync(linesFile) ? readFileSync(linesFile, 'utf8').split('\n').filter((raw) => raw.trim()).map((raw) => JSON.parse(raw)) : [];
+    return { refusals: lines.filter((line) => line.line === 'refusal'), starts: lines.filter((line) => line.line === 'start') };
+  };
   const ofMine = (lines) => lines.filter((line) => line.name === name || String(line.folder ?? '').endsWith(name));
   beforeAll(() => { mkdirSync(folder, { recursive: true }); writeFileSync(`${folder}/held-by-the-test.txt`, 'a file of tests/tools/seq-floor-lines.test.mjs\n'); });
   afterAll(() => { rmSync(folder, { recursive: true, force: true }); });
@@ -320,7 +325,7 @@ describe('the lines of the lower floor: in the command', () => {
     expect(plain.stderr).toContain('--tier nonesuch is not a tier of tiers');
     expect(ofMine(mine().refusals)).toHaveLength(3);
     // No run began: no start line of this name, and the folder of the test stands as it was.
-    expect(ofMine(mine().runs.map((run) => run.start))).toHaveLength(0);
+    expect(ofMine(mine().starts)).toHaveLength(0);
     expect(readdirSync(folder)).toEqual(['held-by-the-test.txt']);
     for (const run of [under, early, full, plain]) expect(run.stdout).not.toMatch(/START LINE|END LINE|DEPARTURE/);
   });
@@ -361,6 +366,11 @@ describe('the lines of the lower floor: in the command', () => {
       expect(code.indexOf(work)).toBeGreaterThan(-1);
       expect(start).toBeLessThan(code.indexOf(work));
     }
+    // No start line, no run: where the line could not be written the command stops there, before any work.
+    const stop = code.indexOf('if (!begun.written) throw new Error(`${floor.flag}: the start line of this run could not be written to ${relative(rootPath(), linesFile)} (${begun.why}). Nothing was drawn.`);');
+    expect(stop).toBeGreaterThan(start);
+    expect(code.slice(start, stop).split('\n')).toHaveLength(2);
+    expect(stop).toBeLessThan(code.indexOf('sayNote(null);'));
     // Between the last refusal and the start line stands only the look for a run that was killed before.
     const between = code.slice(code.indexOf('if (diskAt(outDir).dev !== floorDisk.dev) throw new Error('), start).split('\n').slice(1).filter((line) => line.trim());
     expect(between).toHaveLength(1);
