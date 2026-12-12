@@ -1,0 +1,43 @@
+MEASURED. The fourteen test-view frames of n4491/n4498/n4529, drawn once each by the tool, frame alone, preview tier, 1280x720, in n4498's order, in my scratch tree at the head each row names (built there by npm run build). Not opened by me. A record's stand-in flag is given in each row.
+view heart.test
+  file views-1b9ffa497/heart.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1361421 bytes
+  tick 0 (preset heart); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 fb1262b1effccb15abdbae2057dcd02776c27221399950286578860932461f10 (the same as the record's)
+  light, read by code and not by eye: mean 77.9 of 255; 0.1 % of the pixels under 8
+  seconds: 111.04 to draw, 7.97 to load (the tool's own line)
+  command: npm run still -- --scene world --view heart.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/heart.test.png
+view escape.test
+  file views-1b9ffa497/escape.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1336916 bytes
+  tick 900 (preset escape); tier preview; stand-in flag of the record: True
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 c85f31bdb07d94c32579095a84346cb5dee5e4b84e1250d6b61a3631e66b23a1 (the same as the record's)
+  light, read by code and not by eye: mean 86.0 of 255; 0.6 % of the pixels under 8
+  seconds: 167.67 to draw, 6.43 to load (the tool's own line)
+  command: npm run still -- --scene world --view escape.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/escape.test.png
+view flooded.test
+  file views-1b9ffa497/flooded.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1100823 bytes
+  tick 0 (preset flooded); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 f5ae8d986827f0124eacef205740e0018ab7ec89be32d8392a7ac88e5e9f9e18 (the same as the record's)
+  light, read by code and not by eye: mean 44.7 of 255; 3.2 % of the pixels under 8
+  seconds: 120.33 to draw, 7.48 to load (the tool's own line)
+  command: npm run still -- --scene world --view flooded.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/flooded.test.png
+view hands.test
+  file views-1b9ffa497/hands.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1409557 bytes
+  tick 0 (preset boardwalk); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 8b44baae932b64240295791247957abe5b4ef3892f52dc17318650818395e3e8 (the same as the record's)
+  light, read by code and not by eye: mean 62.4 of 255; 0.0 % of the pixels under 8
+  seconds: 197.98 to draw, 5.62 to load (the tool's own line)
+  command: npm run still -- --scene world --view hands.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/hands.test.png
+
+The rows of the script (seconds by the clock, the tool's start and end with it):
+ROW heart.test RC 0 seconds 124 bytes 1361421 ended 08:09:55
+ROW escape.test RC 0 seconds 179 bytes 1336916 ended 08:12:54
+ROW flooded.test RC 0 seconds 132 bytes 1100823 ended 08:15:06
+ROW hands.test RC 0 seconds 210 bytes 1409557 ended 08:18:36
