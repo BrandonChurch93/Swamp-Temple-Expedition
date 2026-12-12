@@ -1,0 +1,45 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 2f62d0b374dfc52ef0f1772267e70fc49360b036
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:02:08 PM MT, Dec 11; ended 6:06:53 PM MT, Dec 11
+what: n4212/n4214, after: main 2f62d0b37 (it holds the cover, batch 136), the light gate's own build in dist; the measure frame by frame, out/work/scratch/cover-steps.mjs with its wait asked by a timer
+command: node ../scratch/cover-steps.mjs after-2f62d0b37-steps-1280x835 dist
+rc 0
+--- output, raw ---
+{
+ "label": "after-2f62d0b37-steps-1280x835",
+ "size": {
+  "width": 1280,
+  "height": 835
+ },
+ "pale": 200,
+ "heldFrames": 6,
+ "seconds": 280.1,
+ "said": [],
+ "framesInAll": 24,
+ "a_whileTheLineStands": {
+  "frames": 14,
+  "framesWithAPaleWindowRow": 0,
+  "windowPaleRowsMost": 0,
+  "framesWithAPaleCanvasRow": 8,
+  "canvasPaleRowsMost": 473
+ },
+ "b_groundBehindTheLine": {
+  "grounds": [
+   "0,0,0"
+  ],
+  "differFromGroundShareMost": 0.031376,
+  "differFromGroundShareLeast": 0.02857,
+  "notBlackShareMost": 0.031376,
+  "lineLitLeast": 3393,
+  "coveredInAll": true
+ },
+ "c_afterTheLineIsGone": {
+  "frames": 10,
+  "framesWithAPaleWindowRow": 0,
+  "coveredInAny": false,
+  "notBlackShareLeast": 0.999979
+ },
+ "lineWentAtFrame": 15
+}
+--- end of output ---

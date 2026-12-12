@@ -1,0 +1,33 @@
+// What the plain address does with its frames held and its fetches gated (n4212): numbers only, 40 s at most.
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+const lib = (name) => import(pathToFileURL(resolve(process.cwd(), 'tools', 'lib', name)).href);
+const { launchBrowser, openPage } = await lib('browser.mjs');
+const { serveDist } = await lib('serve.mjs');
+const server = await serveDist({ dir: resolve(process.argv[2]) });
+const { browser } = await launchBrowser();
+const { context, page } = await openPage(browser, { width: 1280, height: 835 });
+const said = [];
+page.on('console', (m) => said.push(`${m.type()}: ${m.text().slice(0, 200)}`));
+page.on('pageerror', (e) => said.push(`pageerror: ${e.message.slice(0, 300)}`));
+await context.addInitScript(() => {
+  const waiting = new Map();
+  let handle = Number.MAX_SAFE_INTEGER;
+  window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
+  window.cancelAnimationFrame = (which) => { waiting.delete(which); };
+  window.frame = () => { const asked = [...waiting.values()]; waiting.clear(); const now = performance.now(); for (const each of asked) each(now); return asked.length; };
+  window.framesWaiting = () => waiting.size;
+  const ask = window.fetch.bind(window);
+  let go = () => {};
+  const gate = new Promise((done) => { go = done; });
+  window.loadWaits = [];
+  window.fetch = async (...all) => { window.loadWaits.push(String(all[0] && all[0].url ? all[0].url : all[0]).split('/').slice(-2).join('/')); await gate; return ask(...all); };
+  window.letLoad = () => go();
+});
+await page.goto(`${server.url}${process.argv[3] ?? ''}`, { waitUntil: 'load' });
+const state = () => page.evaluate(() => ({ ms: Math.round(performance.now()), showcase: Boolean(window.showcase), ready: Boolean(window.showcase && window.showcase.ready), waiting: window.framesWaiting(), waits: window.loadWaits.slice(0, 4), waitCount: window.loadWaits.length, lineHidden: document.getElementById('loading').hidden, covered: document.getElementById('stage').classList.contains('covered'), notice: document.getElementById('notice').hidden ? null : document.getElementById('notice').textContent.slice(0, 200) }));
+for (const wait of [2000, 4000, 6000]) { await new Promise((r) => setTimeout(r, wait)); console.log(JSON.stringify(await state())); }
+console.log('frame ran', await page.evaluate(() => window.frame()));
+await new Promise((r) => setTimeout(r, 2000)); console.log(JSON.stringify(await state()));
+console.log('said', JSON.stringify(said.slice(0, 8)));
+await context.close(); await browser.close(); await server.close();

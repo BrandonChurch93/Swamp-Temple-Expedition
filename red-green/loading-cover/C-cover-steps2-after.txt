@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 2f62d0b374dfc52ef0f1772267e70fc49360b036
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 5:59:02 PM MT, Dec 11; ended 6:01:07 PM MT, Dec 11
+what: n4212/n4214, after: main 2f62d0b37 (it holds the cover, batch 136), the light gate's own build in dist; the measure frame by frame, the mended script out/work/scratch/cover-steps.mjs
+command: node ../scratch/cover-steps.mjs after-2f62d0b37-steps-1280x835 dist
+rc 1
+--- output, raw ---
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 120000ms exceeded.
+    at /home/user/workspace/Swamp-Temple-Expedition/out/work/scratch/cover-steps.mjs:43:12 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2
+--- end of output ---

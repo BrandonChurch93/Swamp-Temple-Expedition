@@ -38,9 +38,12 @@ await context.addInitScript(() => {
 });
 const began = Date.now();
 await page.goto(server.url, { waitUntil: 'load' });
-// The page's interface and a frame that waits; no wait for a held file: MEASURED 5:17 to 5:27 PM MT, Dec 11, 2026, at the
-// plain address no file was asked for before a frame was handed out (this line then waited for one, 600 s, and faulted).
-await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready) && window.framesWaiting() > 0, null, { timeout: 120000 });
+// The page's interface and a frame that waits. The page is asked every 100 ms by a timer: the browser's own way of
+// asking (at each frame of the display) never comes round here, since the display's frames are held by this script.
+// That was the fault of three runs of this script (5:17, 5:27 and 5:59 PM MT, Dec 11, 2026: the wait ended at its
+// limit, RC 1), and not the page: MEASURED 6:01 PM by cover-plain-probe.mjs, at the plain address the interface
+// stands, one frame waits and 22 files wait within 4 s.
+await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready) && window.framesWaiting() > 0 && window.loadWaits > 0, null, { polling: 100, timeout: 120000 });
 await page.evaluate(() => { window.showcase.ready.then(() => { window.worldCame = true; }, () => { window.worldCame = 'failed'; }); });
 const state = () => page.evaluate((pale) => {
   const [line, stage, view] = ['loading', 'stage', 'view'].map((id) => document.getElementById(id));

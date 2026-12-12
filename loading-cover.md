@@ -77,20 +77,56 @@ line, before any frame is made; a frame is read from the canvas, which the cover
 search: page.screenshot is called nowhere in tools/ or src/, only in tests/core/page.test.mjs. NOT RUN by me on
 the branch: the capture files; the light gate's three files (determinism, preset, seq) on main 2f62d0b37 follow.
 
-## Before and after by one measure: owed
+## Before and after by one measure (MEASURED, added 6:12 PM MT, Dec 11)
 
-The first measure (4:52 PM, main b111ee8da, the page running free, 5 samples in 405 s) read too few frames to
-count: 2 samples with the line standing, 0 pale rows of the window in either, 469 pale rows of the canvas at most.
+The measure: red-green/loading-cover/cover-steps.mjs.txt, run inside out/work/wt-play. A built site at its plain
+address in a window of 1,280 by 835. The display's frames are handed out by the script; every file the page
+fetches waits for the first 6 frames and is then let go (a slowed load, by code). After every frame the canvas is
+read in the page and the window is captured, decoded in memory and kept nowhere. A row is pale where over half its
+pixels have every channel 200 or more; of the window the rows that cross the line's own box are left out while the
+line stands. It runs until 10 frames after the line has gone.
 
-The second (frame by frame, cover-steps.mjs) faulted twice, on the branch and on main, by a fault of the script:
-it waited for a held file before handing out any frame, and at the plain address none was asked for in 600 s
-(C-cover-steps-branch.txt, C-cover-steps-main.txt, RC 1 both). UNKNOWN why the plain address asks for no file
-before a frame where mode=live and tier=rough does. The script here (cover-steps.mjs.txt) is the one mended
-after those two runs: it waits for a frame only. Its numbers are not yet made.
+- BEFORE: the build of main b111ee8da (made 4:52 PM, C-cover-main-build.txt of the first run). 23 frames, 280.3 s.
+- AFTER: the light gate's build of main 2f62d0b37, which holds the cover (batch 136). 24 frames, 280.1 s.
 
-The numbers that stand: the red above, 339 pale rows of the window outside the line's box on main at the first
-frame with the load held; on 333d2cf62 the same read gives 0, and 0 pixels not black outside the line and the
-page's own words, at three reads while the line stands.
+| What | Before (b111ee8da) | After (2f62d0b37) |
+| --- | --- | --- |
+| Frames with the line standing | 13 | 14 |
+| a. Of them, frames with a row of the window over half pale | 7 (frames 1 to 7) | 0 |
+| a. Most pale rows of the window in one frame | 339 | 0 |
+| Frames with a pale row of the canvas itself, most rows | 7, 470 | 8, 473 |
+| b. The ground: the window's most frequent colour outside the line | pale (240,235,228 to 245,241,235) in frames 1 to 7, then dark (12,11,8; 15,13,10) | 0,0,0 in all 14 |
+| b. Share of pixels outside the line that differ from that colour | 99.1 to 99.3 percent | 2.9 to 3.1 percent |
+| b. Share of pixels outside the line that are not black | 100 percent | 2.9 to 3.1 percent |
+| b. The line seen: its lit pixels, least | 3,563 | 3,393 |
+| The class on the canvas's box in every such frame | no | yes |
+| The line went at frame | 14 | 15 |
+| c. Ten frames after: frames with a row over half pale | 0 | 0 |
+| c. Share of the window not black, least | 99.998 percent | 99.998 percent |
+
+The 2.9 to 3.1 percent after are the page's own words over the canvas's box (the list of the keys), which this
+script does not leave out. The page case leaves them out by their boxes and finds 0 pixels not black (at the
+address words mode=live and tier=rough).
+
+c, the settled frame, the tenth after the line went, row by row (the mean of a row's channels): largest
+difference between before and after 8.5 of 255 (row 165), mean over the 835 rows 0.95. The two are not the same
+frame of the world: 23 against 24 frames handed out, and the page's clock ran on its own time in both.
+
+Raws: C-cover-steps3-before.txt, C-cover-steps3-after.txt; every frame's numbers in
+before-b111ee8da-steps-1280x835.json.txt and after-2f62d0b37-steps-1280x835.json.txt.
+
+Faults of the script on the way, none of the page: three runs ended at the limit of a wait, RC 1
+(C-cover-steps-branch.txt, C-cover-steps-main.txt, C-cover-steps2-after.txt). The wait asked the page at each
+frame of the display, and the script holds the display's frames, so it was never asked. MEASURED 6:01 PM by
+cover-plain-probe.mjs.txt: at the plain address the interface stands, one frame waits and 22 files wait within
+4 s. What this paper said at 5:38 PM, that the plain address asks for no file before a frame, was wrong and is
+taken back here. The script now asks by a timer.
+
+The first measure of all (4:52 PM, main b111ee8da, the page running free, 5 samples in 405 s) read too few
+frames to count and is not used.
+
+/dev/shm/cover-main-dist (342 MB, the copy of main b111ee8da's build on the memory disk) still stands; it can be
+made again. I move nothing without a word.
 
 ## A slip of mine
 
