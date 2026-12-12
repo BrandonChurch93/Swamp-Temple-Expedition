@@ -1,0 +1,18 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 19:42:38 MST 2026
+HEAD: 4ab7a43efa3c17d7ded96ecf9317945920fe3bd1 (0 lines of git status)
+FREE-MB-BEFORE: 764 memory available 7080
+COMMAND: npm run still -- --scene world --view alligator.test  --tier film --out out/work/gator/before-479.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view alligator.test --tier film --out out/work/gator/before-479.png
+
+still: out/work/gator/before-479.png
+  the world, the view alligator.test in the state it names: the preset setback.boardwalk.end at tick 479; from the eyes of a walker who stands at the place the view names (x 0, z 40.6, facing -20.16 degrees), looking at the point [1.3,-1.35,37.06]; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 504.02 s to draw, 2.00 s to load
+  of the 504.022 s to draw: 502.330 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 1.692 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 68eb0603f8cdda3d6bdbe401d1f28ed49e2f4a3a100cd5f7ff808cdee89ca53e
+  No stand-in piece is in the list the picture is drawn from: it names 329 built models of 324 parts and 11 built sheets of water of 11 parts.
+SECONDS: 510
+FREE-MB-AFTER: 758
+RC: 0
