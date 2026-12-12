@@ -15,6 +15,7 @@ import { makeWorld } from '../../walk/state.ts';
 import { areaOf, boundsOf, partId, slotAt, statesOf, thingsOf } from '../logrun/blockout.ts';
 import { KIND } from '../logrun/words.ts';
 import { ringsOf } from '../flooded/system.ts';
+import { pointsOf, readGlb } from '../../../tests/scenes/glb.ts';
 import { bake, clearOf, dressing, dressingFaults, handedIn, handedInBy, madeFaults, muralPaint, ON_FLOOR_M, orderFaults, type Dressed, type Made } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
@@ -372,5 +373,115 @@ describe('the dressing of the hall of roots', () => {
     expect(JSON.parse(readFileSync(resolve(ROOT, tablePath), 'utf8'))).toEqual(JSON.parse(JSON.stringify(bake)));
     // The broken copy: the table of a folder beside the code.
     expect(importedTable(code.replace(/^import table from '[^']+';$/m, "import table from './dressing/models.json';"))).not.toEqual([tablePath]);
+  });
+});
+
+// The order of the rings reads from the stone (the deputy's note n4299 of Dec 11, 2026, 9:39 PM MT: "a walker who
+// stops at roots.murals reads the order of the four rings from the stone alone, at phone size, without the
+// words"; "a counting mark no smaller than 14 px at 640 wide, each sign no smaller than 90 px, cut as relief").
+// Held here by code from the made file of the full set and the bake's table, with no picture: from the eye of the
+// view `roots.murals` (the config's place, at walk.eyeHeightM over the layout's floor, formats.captureFovDegrees
+// wide) in a frame 640 wide, the cut of each ring sign is at least 90 px across and up and whole in the frame, and
+// in each sign as many counting marks are cut as its turn, each at least 14 px across and up. A cut is the stone's
+// own points that lie at half the cut's depth or deeper behind the carved face (the table's `paint.stone`).
+describe('the order of the rings reads from the stone of the murals at phone size', () => {
+  const PHONE_WIDE = 640;
+  const SIGN_PX = 90;
+  const MARK_PX = 14;
+  /** Two points of a cut nearer than this, in metres, are one mark. */
+  const ONE_MARK_M = 0.015;
+  type V3 = [number, number, number];
+  type OrderStone = { middle: number[]; right: number[]; signM: number; cutM: number };
+  type OrderSign = { ring: string; turn: number; rightM: number; upM: number };
+  type OrderPaint = { signs: OrderSign[]; stone?: OrderStone };
+  const whole = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { views: Record<string, { place: { p: number[]; lookAt: number[] } }>; walk: { eyeHeightM: number }; formats: { captureFovDegrees: number; sceneStill: { width: number; height: number } } };
+  const floorY = (JSON.parse(readFileSync(resolve(ROOT, 'world/layout.json'), 'utf8')) as { areas: { unit?: string; floor_y: number }[] }).areas.find((a) => a.unit === UNIT)!.floor_y;
+  const place = whole.views[`${UNIT}.murals`].place;
+  const EYE: V3 = [place.p[0], floorY + whole.walk.eyeHeightM, place.p[1]];
+  const paint = (JSON.parse(readFileSync(resolve(ROOT, tablePath), 'utf8')) as { stone: { murals: { paint: OrderPaint } } }).stone.murals.paint;
+  const MURALS_FILE = 'murals-on-the-right-wall.glb';
+  const STONE = 'wet-wall-block-stone';
+  const stonePoints = (): number[][] => {
+    const glb = readGlb(resolve(folder, MURALS_FILE));
+    return (glb.json.nodes ?? []).flatMap((node) => (node.name ? pointsOf(glb, node.name, (m) => m === STONE) : []));
+  };
+  const dot = (a: readonly number[], b: readonly number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a: readonly number[], b: readonly number[]): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = (a: readonly number[]): V3 => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+  const UP: V3 = [0, 1, 0];
+  /** What does not read, in words: none where the order reads. */
+  const orderReadFaults = (points: readonly number[][], of: OrderPaint, eye: V3 = EYE): string[] => {
+    const stone = of.stone;
+    if (!stone) return ['the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)'];
+    const fw = unit(place.lookAt.map((v, i) => v - EYE[i]));
+    const rt = unit(cross(fw, UP));
+    const upward = cross(rt, fw);
+    const focal = PHONE_WIDE / 2 / Math.tan((whole.formats.captureFovDegrees * Math.PI) / 360);
+    const high = (PHONE_WIDE * whole.formats.sceneStill.height) / whole.formats.sceneStill.width;
+    const into = cross(UP, stone.right);
+    /** A place of the carved face (metres to the right and up from its middle), in px of the frame. */
+    const px = (a: number, b: number): [number, number] => {
+      const d = stone.middle.map((v, i) => v + a * stone.right[i] + b * UP[i] - eye[i]);
+      const z = dot(d, fw);
+      return [PHONE_WIDE / 2 + (focal * dot(d, rt)) / z, high / 2 - (focal * dot(d, upward)) / z];
+    };
+    const far = (p: [number, number], q: [number, number]): number => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    const cut: [number, number][] = [];
+    for (const p of points) {
+      const d = p.map((v, i) => v - stone.middle[i]);
+      const deep = dot(d, into);
+      if (deep >= stone.cutM / 2 && deep <= stone.cutM * 1.25) cut.push([dot(d, stone.right), dot(d, UP)]);
+    }
+    const faults: string[] = [];
+    const span = (list: readonly [number, number][], k: 0 | 1): [number, number] => [Math.min(...list.map((q) => q[k])), Math.max(...list.map((q) => q[k]))];
+    for (const sign of of.signs) {
+      const [ca, cb] = [sign.rightM, sign.upM];
+      const round = stone.signM / 2;
+      const mine = cut.filter(([a, b]) => Math.hypot(a - ca, b - cb) <= round + 0.012);
+      if (mine.length === 0) { faults.push(`turn ${sign.turn}: no sign is cut in the stone`); continue; }
+      const [a0, a1] = span(mine, 0);
+      const [b0, b1] = span(mine, 1);
+      const [wide, tall] = [far(px(a0, cb), px(a1, cb)), far(px(ca, b0), px(ca, b1))];
+      if (Math.min(wide, tall) < SIGN_PX) faults.push(`turn ${sign.turn}: the sign is ${wide.toFixed(0)} by ${tall.toFixed(0)} px at ${PHONE_WIDE} wide, under ${SIGN_PX}`);
+      if ([px(a0, b0), px(a1, b0), px(a0, b1), px(a1, b1)].some(([x, y]) => x < 0 || x > PHONE_WIDE || y < 0 || y > high)) faults.push(`turn ${sign.turn}: the sign is not whole in the frame`);
+      // The counting marks: the cuts well inside the sign's round, gathered into marks.
+      const inside = mine.filter(([a, b]) => Math.hypot(a - ca, b - cb) <= 0.6 * round);
+      const mark = inside.map(() => -1);
+      let marks = 0;
+      for (let i = 0; i < inside.length; i += 1) {
+        if (mark[i] >= 0) continue;
+        mark[i] = marks;
+        const todo = [i];
+        while (todo.length) {
+          const j = todo.pop()!;
+          for (let k = 0; k < inside.length; k += 1) if (mark[k] < 0 && Math.hypot(inside[k][0] - inside[j][0], inside[k][1] - inside[j][1]) < ONE_MARK_M) { mark[k] = marks; todo.push(k); }
+        }
+        marks += 1;
+      }
+      const cups = Array.from({ length: marks }, (_, m) => inside.filter((_q, i) => mark[i] === m)).filter((list) => list.length >= 5);
+      if (cups.length !== sign.turn) faults.push(`turn ${sign.turn}: ${cups.length} counting marks are cut in its sign`);
+      const small = cups.map((list) => { const [m0, m1] = span(list, 0); const [n0, n1] = span(list, 1); return Math.min(far(px(m0, cb), px(m1, cb)), far(px(ca, n0), px(ca, n1))); }).filter((size) => size < MARK_PX);
+      if (small.length) faults.push(`turn ${sign.turn}: a counting mark is ${Math.min(...small).toFixed(0)} px at ${PHONE_WIDE} wide, under ${MARK_PX}`);
+    }
+    return faults;
+  };
+  it('each ring sign is cut at least 90 px wide and whole in the frame, with as many counting marks as its turn, each at least 14 px', () => {
+    expect(paint.signs.map((s) => s.turn)).toEqual([1, 2, 3, 4]);
+    expect(orderReadFaults(stonePoints(), paint)).toEqual([]);
+  });
+  it('fails on a broken copy: a table that does not place the stone, the eye 3 m further back, a counting mark filled up', () => {
+    const points = stonePoints();
+    expect(orderReadFaults(points, { signs: paint.signs })).toEqual(['the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)']);
+    const stone = paint.stone!;
+    const fw = unit(place.lookAt.map((v, i) => v - EYE[i]));
+    const back = orderReadFaults(points, paint, [EYE[0] - 3 * fw[0], EYE[1] - 3 * fw[1], EYE[2] - 3 * fw[2]]);
+    for (const turn of [1, 2, 3, 4]) expect(back.join('\n')).toContain(`turn ${turn}: the sign is`);
+    // A counting mark filled up: every cut point of the stone within 0.07 m of the first cut inside the third sign is brought to the face.
+    const into = cross(UP, stone.right);
+    const third = paint.signs[2];
+    const on = (p: readonly number[]): [number, number, number] => { const d = p.map((v, i) => v - stone.middle[i]); return [dot(d, stone.right), dot(d, UP), dot(d, into)]; };
+    const first = points.map(on).find(([a, b, deep]) => deep >= stone.cutM / 2 && deep <= stone.cutM * 1.25 && Math.hypot(a - third.rightM, b - third.upM) <= 0.3 * stone.signM)!;
+    const filled = points.map((p) => { const [a, b, deep] = on(p); return Math.hypot(a - first[0], b - first[1]) < 0.07 ? p.map((v, i) => v - deep * into[i]) : p; });
+    expect(orderReadFaults(filled, paint).join('\n')).toMatch(/turn 3: [012] counting marks are cut in its sign/);
   });
 });
