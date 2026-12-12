@@ -6,6 +6,13 @@
 // headings 275, 280 and 285). An unseen side of the ground now stands across the throat, from corner to corner:
 // he meets it before he meets both corners, and where he stands a sidestep and W free him.
 //
+// Since the walk goes round a wall's end (the lead's order of Dec 12, 2026, 1:44 AM MT, and his word on ask 72 in
+// the deputy's note n4454): in the room without the side he still walks into the throat and stands there, within
+// reach of both corners, but a sidestep no longer stands dead against a corner: it slides him round that solid's
+// end and out, a body's width off (MEASURED Dec 12, 2026: D at heading 275, where A moves him 6 mm and stands; A
+// at 280 and at 285). So the broken copy is told from the whole room by where he stands, and by the keys: D, A, A
+// without the side, A, A, A with it; both lists are held exactly.
+//
 // By node alone: the desktop's own device and its keys, the walk's own step. Nothing is drawn, and the case holds
 // that the room's drawn list is the same with the side and without it. The broken copy is the room without the side.
 import { resolve } from 'node:path';
@@ -131,19 +138,21 @@ describe('the flooded room: the throat between two solids is shut by an unseen s
     for (const side of sides) for (const stop of area.path) expect(gapOrDepth(side.shape, stop.p[0], stop.p[2]), `the stop at [${stop.p.join(', ')}]`).toBeGreaterThan(body);
   });
 
-  it('W from the side room\'s start at the three headings: where he stands, a sidestep and W free him', () => {
+  it('W from the side room\'s start at the three headings: where he stands, a sidestep and W free him, the key A at each of the three', () => {
     const walks = HELD_AT.map((yawDeg) => walkFrom(world, yawDeg));
     for (const x of walks) console.log(`THROAT with the side, ${told(x)}`);
     expect(walks.filter((x) => x.stands && x.freedBy !== 'KeyA' && x.freedBy !== 'KeyD').map(told)).toEqual([]);
+    // Exactly: the room without the side gives D, A, A here (the broken copy below), and fails this line.
+    expect(walks.map((x) => x.freedBy)).toEqual(['KeyA', 'KeyA', 'KeyA']);
     // He comes to the far corner of the flooded room as he did, and stands: the side sends him nowhere else.
     for (const x of walks) expect(x.stands && x.at.startsWith(`${UNIT}.`), told(x)).toBe(true);
     for (const x of walks) expect(Math.hypot(x.place[0] - throats[0].from[0], x.place[2] - throats[0].from[1]), told(x)).toBeLessThan(4 * body);
   });
 
-  it('fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him', () => {
+  it('fails on a broken copy: without the side he stands in the throat at each of the three headings, and the keys that free him are D, A, A, not the whole room\'s A, A, A', () => {
     const walks = HELD_AT.map((yawDeg) => walkFrom(bare, yawDeg));
     for (const x of walks) console.log(`THROAT without the side, ${told(x)}`);
-    expect(walks.map((x) => x.freedBy)).toEqual(['KeyS', 'KeyS', 'KeyS']);
+    expect(walks.map((x) => x.freedBy)).toEqual(['KeyD', 'KeyA', 'KeyA']);
     for (const x of walks) for (const corner of [throats[0].from, throats[0].to]) expect(Math.hypot(x.place[0] - corner[0], x.place[2] - corner[1]), told(x)).toBeLessThan(body / 2 + 0.01);
   });
 
