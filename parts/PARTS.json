@@ -973,7 +973,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1012,7 +1012,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1051,7 +1051,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1090,7 +1090,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1133,7 +1133,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1172,7 +1172,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1211,7 +1211,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1250,7 +1250,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1289,7 +1289,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1328,7 +1328,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1367,7 +1367,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1406,7 +1406,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1441,11 +1441,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/canopy.glb",
-              "sha256": "dce95a3ef51f1a284dcb005b51732a6c932c49a9b6a53c1195d4b132f8553b34"
+              "sha256": "df8151e5bae473f3d88d9d37e3826775b42b88577f97e052549a0c50a92bfb65"
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1481,7 +1481,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1517,7 +1517,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1553,7 +1553,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1589,7 +1589,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1625,7 +1625,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "6c85a464ebf7177e3ead89453c90be80bbae78d5237d4cb766bbff4c5e490fbc"
+              "sha256": "173f3a97c7f50e468ffc7eb87b7317d7c9a6155a63464d56b3ccb41a419cc4ea"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
