@@ -245,6 +245,58 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * w;
 }
 `;
+// The carried light on a wake (`water.wakeLampShine01`, `water.wakeLampSharp` of the look file): the flank of a crest
+// that leans toward the flame sends a share of the flame's light to the eye. The lean is the wakes' own tilt toward
+// the flame over the steepest tilt a wake has (so the swamp's ripples and a ring take none of it), the light falls
+// with the flame's distance as a point light's does (its reach, and its least distance where it has one), and the
+// lines are laid only where the look file holds the keys with a share over 0: a look without them draws the water
+// letter for letter as before. The room's water lays the same three pieces (./pool.ts).
+const WAKE_LAMP_PARS = /* glsl */ `uniform vec3 uWakeLampAt;
+uniform vec3 uWakeLampColor;
+uniform vec4 uWakeLamp;
+`;
+const WAKE_LAMP_SUM = /* glsl */ `    gw += out2 * (run.y * band * cos(6.2831853 * u / uWakeCrest.x) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
+`;
+const wakeLampLight = (into: string) => /* glsl */ `  {
+    vec3 toLamp = uWakeLampAt - vWorld;
+    float lampD2 = max(dot(toLamp, toLamp), 0.000001);
+    float lampCut = clamp(1.0 - (lampD2 * lampD2) / (uWakeLamp.z * uWakeLamp.z * uWakeLamp.z * uWakeLamp.z), 0.0, 1.0);
+    float lampFall = lampCut * lampCut / max(lampD2, uWakeLamp.w * uWakeLamp.w);
+    float lean = clamp(dot(-gw, toLamp.xz / max(length(toLamp.xz), 0.0001)), 0.0, 1.0);
+    ${into} += uWakeLampColor * (uWakeLamp.x * pow(lean, uWakeLamp.y) * lampFall);
+  }
+`;
+const WAKE_LAMP = wakeLampLight('col');
+
+/**
+ * The pieces the waters lay for the carried light on a wake: its uniforms, the start of its sum before the loop of
+ * the wakes, its line in that loop, and its light, added to the colour the water names (`light`).
+ */
+export const wakeLampLines: { pars: string; start: string; sum: string; light: (into: string) => string } = { pars: WAKE_LAMP_PARS, start: '  vec2 gw = vec2(0.0);\n', sum: WAKE_LAMP_SUM, light: wakeLampLight };
+
+/**
+ * The share of a point light's light that stands at a distance, as the waters' lines count it for the carried light
+ * on a wake: one over the distance squared (the least distance in the distance's place nearer than that), cut off
+ * smoothly at the reach. The surfaces are lit by the same fall (three.js's own for a point light, with the drawer's
+ * least distance).
+ */
+export function wakeLampFall(distanceM: number, reachM: number, leastM: number): number {
+  const d2 = Math.max(distanceM * distanceM, 0.000001);
+  const cut = Math.min(Math.max(1 - (d2 * d2) / reachM ** 4, 0), 1);
+  return (cut * cut) / Math.max(d2, leastM * leastM);
+}
+
+/** Whether the waters lay the carried light on a wake: the look file holds the keys and the share is over 0. */
+export const wakeLampOn = (water: { wakeLampShine01?: number }): boolean => (water.wakeLampShine01 ?? 0) > 0;
+
+/**
+ * The numbers of the carried light on a wake as the waters take them: the share, the sharpness, the flame's reach
+ * and its least distance in metres (a point nearer than that is lit as if it stood that far; a hair where the flame has none).
+ */
+export function wakeLampNumbers(water: { wakeLampShine01?: number; wakeLampSharp?: number }, reachM: number, leastM: number): [number, number, number, number] {
+  return [water.wakeLampShine01 ?? 0, water.wakeLampSharp ?? 1, reachM, leastM > 0 ? leastM : 0.001];
+}
+
 const waterFrag = (waves: number, rings: number, wakes: number) => /* glsl */ `
 precision highp sampler3D;
 precision highp sampler2DShadow;
@@ -938,6 +990,21 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
 }
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
+/** The lines of the swamp's water as its material takes them, by the look's numbers for the water: with the carried light on a wake where the look file holds its keys, and without it the lines of before the keys stood. */
+export const swampWaterLines = (w: { rippleCount: number; ringMax: number; wakeMax: number; wakeLampShine01?: number }): string => {
+  const lines = waterFrag(w.rippleCount, w.ringMax, w.wakeMax);
+  if (!wakeLampOn(w)) return lines;
+  // Each piece is laid before a line that stands once in the water's lines; a line that is gone or doubled is an error, never a guess.
+  const before = (text: string, line: string, piece: string): string => {
+    if (text.split(line).length !== 2) throw new Error(`outside: the carried light on a wake finds the line "${line.trim()}" ${text.split(line).length - 1} times in the water's lines, not once`);
+    return text.replace(line, () => piece + line);
+  };
+  let out = before(lines, 'uniform vec4 uUnder;\n', WAKE_LAMP_PARS);
+  out = before(out, `  for (int i = 0; i < ${w.wakeMax}; i++) {\n    vec4 wake = uWakes[i];\n`, wakeLampLines.start);
+  out = before(out, '    // The face of each crest that leans away from the arm is steep enough to mirror the bright bank low at the\n', WAKE_LAMP_SUM);
+  return before(out, '  // Scum (./afloat.ts, scumShare): a thin pale skin in patches, drawn to every waterline by the shore, open where\n', WAKE_LAMP);
+};
+
 /** The outside, lit: the stand-ins of a picture under the sun and the sky, the water, and the fog with its shafts. */
 export class OutsideLook implements DrawableScene {
   readonly name = 'outside';
@@ -1136,6 +1203,11 @@ export class OutsideLook implements DrawableScene {
       },
     });
     this.water = new THREE.Mesh(new THREE.BufferGeometry(), this.waterMaterial);
+    // The carried light on a wake: its three uniforms stand only where the look file holds the keys (wakeLampOn).
+    if (wakeLampOn(w)) {
+      this.waterMaterial.fragmentShader = swampWaterLines(w);
+      Object.assign(this.waterMaterial.uniforms, { uWakeLampAt: { value: new THREE.Vector3() }, uWakeLampColor: { value: new THREE.Vector3() }, uWakeLamp: { value: new THREE.Vector4(...wakeLampNumbers(w, lantern.reachM, lantern.leastM)) } });
+    }
     this.water.frustumCulled = false;
     this.scene.add(this.water);
 
@@ -1236,7 +1308,7 @@ export class OutsideLook implements DrawableScene {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint} ${thin} ${coat}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(wornName(wear, own.name), this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
+        have = surfaceMaterial(wornName(wear, own.name), this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat, true);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have, own.name);
@@ -1371,6 +1443,11 @@ export class OutsideLook implements DrawableScene {
       fu.uLampPos.value.set(...this.lampAt);
     }
     fu.uLampColor.value.copy(vec(l.colour, flame * l.fogScatter));
+    // The same flame on a wake, where the look file asks for it: its place, and its light with its flicker and its switch.
+    if (wu.uWakeLampAt) {
+      if (this.lampAt) wu.uWakeLampAt.value.set(...this.lampAt);
+      wu.uWakeLampColor.value.copy(vec(l.colour, flame));
+    }
     // The murk under the surface is lit by what falls on the water from above.
     const above = k.strength * on(sky) + s.strength * on(sun) * Math.max(this.sunDir.y, 0);
     const murk = vec(look.water.murkColour, look.water.murkLight * above);

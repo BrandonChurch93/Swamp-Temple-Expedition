@@ -18,7 +18,7 @@ import type { WorldPicture } from '../core/standins.ts';
 import { BEAM_SHARE, beamOf, gapOf, secondOf, splitOf, type Beam } from './air.ts';
 import type { Shaft } from './inside.ts';
 import type { LookNumbers, Triple } from './look.ts';
-import { standInTriangles, wakeSlots, type Wake } from './outside.ts';
+import { standInTriangles, wakeLampLines, wakeLampNumbers, wakeLampOn, wakeSlots, type Wake } from './outside.ts';
 import { waterHue } from './surfaces.ts';
 
 interface Box { min: readonly number[]; max: readonly number[] }
@@ -262,7 +262,9 @@ float beamOff(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 sid
 // One source for both sheets: with uAdds at 0 it gives the share of what lies under that comes through (the
 // drawer multiplies what stands there by it); at 1 what the surface adds over that: the mirror, and what the water
 // itself gives back of the light that falls on it (the room's shafts and the daylight the room throws back).
-const poolFrag = (cones: number, wakes: number) => /* glsl */ `
+// `lamp`: the carried light on a wake (outside.ts, wakeLampLines), laid only where the look file holds its keys with a
+// share over 0; without it the lines are letter for letter the ones of before the keys stood.
+const poolFrag = (cones: number, wakes: number, lamp = false) => /* glsl */ `
 uniform sampler2D tMirror;
 uniform vec2 uResolution;
 uniform vec3 uDeep;
@@ -274,7 +276,7 @@ uniform vec4 uWakes[${wakes}];
 uniform vec2 uWakeRun[${wakes}];
 uniform vec4 uWake;
 uniform vec2 uWakeCrest;
-uniform vec2 uFade;
+${lamp ? wakeLampLines.pars : ''}uniform vec2 uFade;
 uniform vec4 uSee;
 uniform float uAdds;
 uniform vec4 uUnder;
@@ -330,7 +332,7 @@ void main() {
   // can hold go out smoothly.
   vec2 dx = dFdx(vWorld.xz);
   vec2 dy = dFdy(vWorld.xz);
-  for (int i = 0; i < ${wakes}; i++) {
+${lamp ? wakeLampLines.start : ''}  for (int i = 0; i < ${wakes}; i++) {
     vec4 wake = uWakes[i];
     vec2 run = uWakeRun[i];
     if (run.x <= 0.0 || run.y <= 0.0) continue;
@@ -344,7 +346,7 @@ void main() {
     float band = exp(-(u * u) / (uWakeCrest.y * uWakeCrest.y)) * exp(-behind / run.x) * smoothstep(0.0, uWakeCrest.x, behind);
     float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uWakeCrest.x;
     g += out2 * (uWake.y * run.y * band * cos(6.2831853 * u / uWakeCrest.x) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
-  }
+${lamp ? wakeLampLines.sum : ''}  }
   // The top's own small ripples: two swells that cross and bend each other, by the look file's length and beat,
   // and wander with the room's long swells so that they stand in no rows; ripples finer than the picture can hold
   // go out smoothly. An eye over the water sees the mirror waver by them (roomRippleSlope); an eye under it sees
@@ -463,7 +465,7 @@ void main() {
   // Foam mirrors nothing and hides the water under it: a matte pale skin, lit as the top is lit.
   if (uRun.w > 0.5) shown = mix(shown, uFoamTone * onTop * 0.3183098862, foam);
   gl_FragColor = vec4(shown, 1.0);
-}
+${lamp ? wakeLampLines.light('gl_FragColor.rgb') : ''}}
 `;
 
 /** The hue the water lays on what is seen through it: the water's own dark colour over its largest share. */
@@ -539,6 +541,9 @@ export class RoomWater {
   private key = '';
   private parts: ReadonlySet<string> = new Set();
   private count = 0;
+  /** The carried light's own light at this tick (red, green, blue, with its strength), and whether its shine on a wake is shown. */
+  private lampLight: [number, number, number] = [0, 0, 0];
+  private lampShown = true;
 
   /** How many cones the sheets can take: one at least, since a list in a shader cannot be empty. */
   private readonly cones: number;
@@ -606,8 +611,11 @@ export class RoomWater {
       uFoamAt: { value: new THREE.Vector4(1, 0, 1, 0) }, uFoamFoot: { value: new THREE.Vector2(1, 0) }, uSides: { value: new THREE.Vector4() },
       uFeet: { value: Array.from({ length: FEET_MOST }, () => new THREE.Vector4(0, 0, 0, 0)) },
     };
+    // The carried light on a wake: its three uniforms stand only where the look file holds the keys (wakeLampOn of
+    // outside.ts); the flame's place, light, reach and least distance are handed in tick by tick (setLantern).
+    if (wakeLampOn(w)) Object.assign(shared, { uWakeLampAt: { value: new THREE.Vector3() }, uWakeLampColor: { value: new THREE.Vector3() }, uWakeLamp: { value: new THREE.Vector4(...wakeLampNumbers(w, look.lantern.reachM, look.inside.lanternLeastM)) } });
     const sheet = (adds: boolean): THREE.ShaderMaterial => new THREE.ShaderMaterial({
-      vertexShader: POOL_VERT, fragmentShader: poolFrag(this.cones, this.wakes), fog: false, side: THREE.DoubleSide, transparent: true, depthWrite: adds,
+      vertexShader: POOL_VERT, fragmentShader: poolFrag(this.cones, this.wakes, wakeLampOn(w)), fog: false, side: THREE.DoubleSide, transparent: true, depthWrite: adds,
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation,
       // What comes through: what stands there times the share. What the surface adds: laid on top of that.
       blendSrc: adds ? THREE.OneFactor : THREE.ZeroFactor, blendDst: adds ? THREE.OneFactor : THREE.SrcColorFactor,
@@ -626,7 +634,7 @@ export class RoomWater {
       this.sheets.add(mesh);
     });
     this.sheets.name = 'the water of a room';
-    this.below = new THREE.ShaderMaterial({ vertexShader: POOL_VERT, fragmentShader: poolFrag(this.cones, this.wakes), fog: false, side: THREE.DoubleSide, uniforms: { ...shared, uAdds: { value: 2 } } });
+    this.below = new THREE.ShaderMaterial({ vertexShader: POOL_VERT, fragmentShader: poolFrag(this.cones, this.wakes, wakeLampOn(w)), fog: false, side: THREE.DoubleSide, uniforms: { ...shared, uAdds: { value: 2 } } });
     this.lid = new THREE.Mesh(geometry, this.below);
     this.lid.frustumCulled = false;
     this.lid.name = 'the top of a room\'s water, from under it';
@@ -678,6 +686,34 @@ export class RoomWater {
       at[i].set(...slot.at);
       run[i].set(...slot.run);
     });
+  }
+
+  /**
+   * Says where the carried light is at this tick and what it gives (the light the drawer of models is handed for it:
+   * ./index.ts, carriedLightOf), or that nobody carries one (null): a wake near the flame takes its shine by the look
+   * file's share (`water.wakeLampShine01`). A look without the keys holds no place for it, and nothing changes.
+   */
+  setLantern(light: { at: readonly number[]; colour: readonly number[]; strength: number; reachM: number; leastM?: number } | null): void {
+    const u = this.over.uniforms;
+    if (!u.uWakeLampAt) return;
+    const on = light ? light.strength : 0;
+    const colour = light ? light.colour : [0, 0, 0];
+    this.lampLight = [colour[0] * on, colour[1] * on, colour[2] * on];
+    this.showLantern(this.lampShown);
+    if (!light) return;
+    (u.uWakeLampAt.value as THREE.Vector3).set(light.at[0], light.at[1], light.at[2]);
+    const numbers = u.uWakeLamp.value as THREE.Vector4;
+    numbers.z = light.reachM;
+    numbers.w = light.leastM !== undefined && light.leastM > 0 ? light.leastM : 0.001;
+  }
+
+  /** Shows the flame's shine on a wake, or leaves it out: the view of the light draws one group alone (./index.ts). */
+  showLantern(shown: boolean): void {
+    this.lampShown = shown;
+    const u = this.over.uniforms;
+    if (!u.uWakeLampColor) return;
+    const by = shown ? 1 : 0;
+    (u.uWakeLampColor.value as THREE.Vector3).set(this.lampLight[0] * by, this.lampLight[1] * by, this.lampLight[2] * by);
   }
 
   /** Takes the room's sheets from a tick's picture. True where the room has water to draw. */
