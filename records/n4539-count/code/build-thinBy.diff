@@ -1,0 +1,11 @@
+diff --git a/pipeline/blender/roots/build.py b/pipeline/blender/roots/build.py
+index 8fefb5543..fc0d41c4a 100644
+--- a/pipeline/blender/roots/build.py
++++ b/pipeline/blender/roots/build.py
+@@ -840,0 +843,3 @@ def build_litter():
++            if K.get('thinBy'):   # the heart's take 76 (the deputy's notes n4518, point 2, and n4539: the lead's ruling 'scatter and no drift ... nine tenths on the open floor'): with litter.thinBy a strewn leaf whose middle lies, seen from above, within `withinM` of the box of a solid named there stays with the share `keep01` alone, by a number of its own place (no number of the floor's own row is drawn for it). An absent key: as before
++                TB = K['thinBy']
++                if any(math.hypot(max(b0[0] - x, 0.0, x - b1[0]), max(b0[2] - z, 0.0, z - b1[2])) < TB['withinM'] for b0, b1 in [box_of(o) for o in AREA['solids'] if o is not s and any(re.search(q, o['name']) for q in TB['names'])]) and (math.sin(x * 127.1 + z * 311.7) * 43758.5453) % 1.0 >= TB['keep01']: return 0
+@@ -915,0 +921,2 @@ def build_litter():
++                # the heart's take 76 (the deputy's note n4539: 'nine tenths on the open floor'): with litter.thinBy.twigsKeep01 a twig whose middle lies within thinBy.withinM of a solid named there stays with that share alone, by a number of its own place. An absent key: every twig as before.
++                if K.get('thinBy') and K['thinBy'].get('twigsKeep01') is not None and any(math.hypot(max(b0[0] - x, 0.0, x - b1[0]), max(b0[2] - z, 0.0, z - b1[2])) < K['thinBy']['withinM'] for b0, b1 in [box_of(o) for o in AREA['solids'] if o is not s and any(re.search(q, o['name']) for q in K['thinBy']['names'])]) and (math.sin(x * 269.5 + z * 183.3) * 43758.5453) % 1.0 >= K['thinBy']['twigsKeep01']: continue

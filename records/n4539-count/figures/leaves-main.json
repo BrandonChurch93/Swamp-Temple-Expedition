@@ -1,0 +1,38 @@
+{
+ "/home/user/workspace/ste/out/work/wt-far2/public/models/heart/stone/chamber-paving.glb": {
+  "leaves": 5006,
+  "otherPieces": 193,
+  "flat": 1578,
+  "tilted": 3428,
+  "flatThatTouchAFlatLeaf": 1188,
+  "flatThatTouchAnyLeaf": 1276,
+  "lengthM": [
+   0.1,
+   0.24
+  ]
+ },
+ "/home/user/workspace/ste/out/work/wt-far2/public/models/heart/stone/passage-landing.glb": {
+  "leaves": 14,
+  "otherPieces": 1,
+  "flat": 14,
+  "tilted": 0,
+  "flatThatTouchAFlatLeaf": 9,
+  "flatThatTouchAnyLeaf": 9,
+  "lengthM": [
+   0.1122,
+   0.2179
+  ]
+ },
+ "/home/user/workspace/ste/out/work/wt-far2/public/models/heart/stone/stepping-slabs-in-front-of-the-altar.glb": {
+  "leaves": 142,
+  "otherPieces": 10,
+  "flat": 142,
+  "tilted": 0,
+  "flatThatTouchAFlatLeaf": 123,
+  "flatThatTouchAnyLeaf": 123,
+  "lengthM": [
+   0.1008,
+   0.2387
+  ]
+ }
+}

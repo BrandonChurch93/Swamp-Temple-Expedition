@@ -1,0 +1,105 @@
+{
+ "camera": {
+  "p": [
+   -0.301,
+   0.225,
+   -39.8
+  ],
+  "lookAt": [
+   -0.175,
+   0.179,
+   -44.798
+  ],
+  "vfovDeg": 34.62
+ },
+ "floorTopY": -0.9999999999999999,
+ "innerRingM": 5.0,
+ "pictures": {
+  "t76cB": {
+   "file": "out/work/wt-far2/out/work/trunk/lv76cB.png",
+   "sizePx": [
+    2720,
+    1530
+   ],
+   "floorPixels": 712036,
+   "floorShareOfPicture": 0.1711,
+   "orangeShareOfFloor": {
+    "leaf": 0.0171,
+    "leafNarrow": 0.0138,
+    "leafWide": 0.0184,
+    "gold": 0.0666
+   },
+   "floorMeanColourBytes": [
+    63.4,
+    62.1,
+    42.1
+   ],
+   "orangeMeanColourBytes": [
+    111.4,
+    71.5,
+    36.5
+   ],
+   "byPlace": {
+    "roots": {
+     "shareOfFloorPixels": 0.2063,
+     "orangeShareThere": 0.0182,
+     "shareOfAllOrange": 0.2193
+    },
+    "block": {
+     "shareOfFloorPixels": 0.1104,
+     "orangeShareThere": 0.004,
+     "shareOfAllOrange": 0.026
+    },
+    "wall": {
+     "shareOfFloorPixels": 0.0165,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "open": {
+     "shareOfFloorPixels": 0.6668,
+     "orangeShareThere": 0.0194,
+     "shareOfAllOrange": 0.7546
+    }
+   },
+   "fromAbove": {
+    "cellM": 0.05,
+    "floorSeenM2": 19.41,
+    "orangeM2": 0.15,
+    "orangeShareOfSeenFloor": 0.0079,
+    "inDriftsM2": 0,
+    "scatterM2": 0.15,
+    "drifts": 0
+   },
+   "fullestSquareMetres": [
+    {
+     "middleXZ": [
+      1.03,
+      -44.88
+     ],
+     "fromTheEyeM": 5.25,
+     "orangeShare": 0.053,
+     "seenM2": 1.0
+    },
+    {
+     "middleXZ": [
+      -0.27,
+      -45.23
+     ],
+     "fromTheEyeM": 5.43,
+     "orangeShare": 0.048,
+     "seenM2": 1.0
+    },
+    {
+     "middleXZ": [
+      -0.02,
+      -43.92
+     ],
+     "fromTheEyeM": 4.13,
+     "orangeShare": 0.023,
+     "seenM2": 0.87
+    }
+   ],
+   "drifts": []
+  }
+ }
+}

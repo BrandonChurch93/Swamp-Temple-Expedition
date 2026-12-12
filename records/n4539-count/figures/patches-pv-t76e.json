@@ -1,0 +1,671 @@
+{
+  "tool": "measure",
+  "when": "Dec 12, 2026, 8:46 AM MT",
+  "code": {
+    "commit": "d018a03a4f36babef90c44106254496bdd8b5c9f",
+    "short": "d018a03",
+    "branch": "agent/scenes-far-heart-leafcolour",
+    "changed": true,
+    "hashes": {
+      "tools": {
+        "files": 80,
+        "sha256": "cea876517e04e3e2928034c0b41db91b0d63e4fc663929da20537bf021158334"
+      },
+      "src": {
+        "files": 444,
+        "sha256": "5c9b5607a9e2fd21c5c4b071c82f606caa41ddac9453c4461b0ce553c9be2e32"
+      }
+    }
+  },
+  "machine": {
+    "platform": "linux 6.1.155 x64",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryMb": 7957,
+    "node": "v20.20.2"
+  },
+  "measure": "patches of a test still against the same patches of its picture",
+  "passLine": "none: it falls or holds from round to round; a rise is explained in the log (kit/07-QUALITY-BAR.md, Measures)",
+  "view": "heart.test",
+  "still": {
+    "file": "out/work/trunk/lv76e.png",
+    "sha256": "72ae113f0dc8273173f4ff0a6eb8c29246b40efa049a7dbf2741112b4705b772",
+    "size": "1280x720"
+  },
+  "picture": {
+    "key": "S12",
+    "file": "references/approved/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png",
+    "sha256": "2d7c96110ca383a184df3d097fe359922a9d86cadf18852f00ab9727dc2d26eb",
+    "size": "2720x1530"
+  },
+  "sameShape": true,
+  "patchesPerView": 15,
+  "places": [
+    {
+      "index": 1,
+      "inStill": {
+        "x": 99,
+        "y": 91,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 211,
+        "y": 194,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 2,
+      "inStill": {
+        "x": 355,
+        "y": 91,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 755,
+        "y": 194,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 3,
+      "inStill": {
+        "x": 611,
+        "y": 91,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 1299,
+        "y": 194,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 4,
+      "inStill": {
+        "x": 867,
+        "y": 91,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 1843,
+        "y": 194,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 5,
+      "inStill": {
+        "x": 1123,
+        "y": 91,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 2387,
+        "y": 194,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 6,
+      "inStill": {
+        "x": 99,
+        "y": 331,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 211,
+        "y": 704,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 7,
+      "inStill": {
+        "x": 355,
+        "y": 331,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 755,
+        "y": 704,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 8,
+      "inStill": {
+        "x": 611,
+        "y": 331,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 1299,
+        "y": 704,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 9,
+      "inStill": {
+        "x": 867,
+        "y": 331,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 1843,
+        "y": 704,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 10,
+      "inStill": {
+        "x": 1123,
+        "y": 331,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 2387,
+        "y": 704,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 11,
+      "inStill": {
+        "x": 99,
+        "y": 571,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 211,
+        "y": 1214,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 12,
+      "inStill": {
+        "x": 355,
+        "y": 571,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 755,
+        "y": 1214,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 13,
+      "inStill": {
+        "x": 611,
+        "y": 571,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 1299,
+        "y": 1214,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 14,
+      "inStill": {
+        "x": 867,
+        "y": 571,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 1843,
+        "y": 1214,
+        "width": 122,
+        "height": 122
+      }
+    },
+    {
+      "index": 15,
+      "inStill": {
+        "x": 1123,
+        "y": 571,
+        "width": 58,
+        "height": 58
+      },
+      "inPicture": {
+        "x": 2387,
+        "y": 1214,
+        "width": 122,
+        "height": 122
+      }
+    }
+  ],
+  "light": {
+    "meanDifference": -0.04248,
+    "meanAbsDifference": 0.11221,
+    "spreadStill": 0.2453,
+    "spreadPicture": 0.49253
+  },
+  "colour": {
+    "meanDistance": 69.44,
+    "largestDistance": 230.31
+  },
+  "patches": [
+    {
+      "index": 1,
+      "at": {
+        "across": 0.1,
+        "down": 0.1667
+      },
+      "still": {
+        "colour": [
+          44.01,
+          37.54,
+          24.56
+        ],
+        "light": 0.02525
+      },
+      "picture": {
+        "colour": [
+          87.48,
+          82.17,
+          59.84
+        ],
+        "light": 0.08766
+      },
+      "lightDifference": -0.06241,
+      "colourDistance": 71.6
+    },
+    {
+      "index": 2,
+      "at": {
+        "across": 0.3,
+        "down": 0.1667
+      },
+      "still": {
+        "colour": [
+          149.45,
+          141.34,
+          91.06
+        ],
+        "light": 0.26893
+      },
+      "picture": {
+        "colour": [
+          133.48,
+          131.69,
+          96.99
+        ],
+        "light": 0.22714
+      },
+      "lightDifference": 0.04179,
+      "colourDistance": 19.58
+    },
+    {
+      "index": 3,
+      "at": {
+        "across": 0.5,
+        "down": 0.1667
+      },
+      "still": {
+        "colour": [
+          84.85,
+          72.98,
+          49.37
+        ],
+        "light": 0.07407
+      },
+      "picture": {
+        "colour": [
+          76.74,
+          70.46,
+          44.74
+        ],
+        "light": 0.06858
+      },
+      "lightDifference": 0.00549,
+      "colourDistance": 9.67
+    },
+    {
+      "index": 4,
+      "at": {
+        "across": 0.7,
+        "down": 0.1667
+      },
+      "still": {
+        "colour": [
+          50.82,
+          61.01,
+          34.12
+        ],
+        "light": 0.05924
+      },
+      "picture": {
+        "colour": [
+          205.49,
+          188.87,
+          147.14
+        ],
+        "light": 0.52398
+      },
+      "lightDifference": -0.46474,
+      "colourDistance": 230.31
+    },
+    {
+      "index": 5,
+      "at": {
+        "across": 0.9,
+        "down": 0.1667
+      },
+      "still": {
+        "colour": [
+          88.19,
+          80.98,
+          57.13
+        ],
+        "light": 0.08428
+      },
+      "picture": {
+        "colour": [
+          67,
+          64.91,
+          47.69
+        ],
+        "light": 0.0594
+      },
+      "lightDifference": 0.02488,
+      "colourDistance": 28.22
+    },
+    {
+      "index": 6,
+      "at": {
+        "across": 0.1,
+        "down": 0.5
+      },
+      "still": {
+        "colour": [
+          76.11,
+          62.11,
+          42.4
+        ],
+        "light": 0.06027
+      },
+      "picture": {
+        "colour": [
+          69.66,
+          58.97,
+          30.63
+        ],
+        "light": 0.06783
+      },
+      "lightDifference": -0.00756,
+      "colourDistance": 13.78
+    },
+    {
+      "index": 7,
+      "at": {
+        "across": 0.3,
+        "down": 0.5
+      },
+      "still": {
+        "colour": [
+          154,
+          134.87,
+          90.18
+        ],
+        "light": 0.25094
+      },
+      "picture": {
+        "colour": [
+          96.16,
+          91.16,
+          64.34
+        ],
+        "light": 0.10439
+      },
+      "lightDifference": 0.14655,
+      "colourDistance": 76.97
+    },
+    {
+      "index": 8,
+      "at": {
+        "across": 0.5,
+        "down": 0.5
+      },
+      "still": {
+        "colour": [
+          51.45,
+          55.81,
+          37.83
+        ],
+        "light": 0.04185
+      },
+      "picture": {
+        "colour": [
+          111.2,
+          94.33,
+          68.96
+        ],
+        "light": 0.14065
+      },
+      "lightDifference": -0.0988,
+      "colourDistance": 77.61
+    },
+    {
+      "index": 9,
+      "at": {
+        "across": 0.7,
+        "down": 0.5
+      },
+      "still": {
+        "colour": [
+          37.63,
+          40.77,
+          34.07
+        ],
+        "light": 0.02437
+      },
+      "picture": {
+        "colour": [
+          113.43,
+          101.2,
+          69.41
+        ],
+        "light": 0.13402
+      },
+      "lightDifference": -0.10965,
+      "colourDistance": 103.18
+    },
+    {
+      "index": 10,
+      "at": {
+        "across": 0.9,
+        "down": 0.5
+      },
+      "still": {
+        "colour": [
+          132.1,
+          114.98,
+          75.27
+        ],
+        "light": 0.17851
+      },
+      "picture": {
+        "colour": [
+          49.9,
+          48.08,
+          31.48
+        ],
+        "light": 0.03145
+      },
+      "lightDifference": 0.14706,
+      "colourDistance": 114.67
+    },
+    {
+      "index": 11,
+      "at": {
+        "across": 0.1,
+        "down": 0.8333
+      },
+      "still": {
+        "colour": [
+          46.79,
+          38.93,
+          20.38
+        ],
+        "light": 0.02363
+      },
+      "picture": {
+        "colour": [
+          39.16,
+          45.24,
+          14.09
+        ],
+        "light": 0.03219
+      },
+      "lightDifference": -0.00856,
+      "colourDistance": 11.73
+    },
+    {
+      "index": 12,
+      "at": {
+        "across": 0.3,
+        "down": 0.8333
+      },
+      "still": {
+        "colour": [
+          61.71,
+          59.19,
+          44.89
+        ],
+        "light": 0.04396
+      },
+      "picture": {
+        "colour": [
+          122.63,
+          104.48,
+          70.63
+        ],
+        "light": 0.20257
+      },
+      "lightDifference": -0.15861,
+      "colourDistance": 80.16
+    },
+    {
+      "index": 13,
+      "at": {
+        "across": 0.5,
+        "down": 0.8333
+      },
+      "still": {
+        "colour": [
+          65.21,
+          57.75,
+          39.35
+        ],
+        "light": 0.05117
+      },
+      "picture": {
+        "colour": [
+          139.69,
+          117.65,
+          72.9
+        ],
+        "light": 0.25787
+      },
+      "lightDifference": -0.2067,
+      "colourDistance": 101.3
+    },
+    {
+      "index": 14,
+      "at": {
+        "across": 0.7,
+        "down": 0.8333
+      },
+      "still": {
+        "colour": [
+          51.59,
+          49.12,
+          36.67
+        ],
+        "light": 0.03678
+      },
+      "picture": {
+        "colour": [
+          67.67,
+          62.37,
+          38.91
+        ],
+        "light": 0.07993
+      },
+      "lightDifference": -0.04315,
+      "colourDistance": 20.96
+    },
+    {
+      "index": 15,
+      "at": {
+        "across": 0.9,
+        "down": 0.8333
+      },
+      "still": {
+        "colour": [
+          94.89,
+          97.47,
+          63.79
+        ],
+        "light": 0.18933
+      },
+      "picture": {
+        "colour": [
+          42.79,
+          42.79,
+          32.3
+        ],
+        "light": 0.03211
+      },
+      "lightDifference": 0.15722,
+      "colourDistance": 81.83
+    }
+  ],
+  "before": {
+    "when": "Dec 12, 2026, 8:46 AM MT",
+    "commit": "d018a03a4f36babef90c44106254496bdd8b5c9f",
+    "light": {
+      "meanDifference": -0.04195,
+      "meanAbsDifference": 0.11185,
+      "spreadStill": 0.2453,
+      "spreadPicture": 0.49253
+    },
+    "colour": {
+      "meanDistance": 68.68,
+      "largestDistance": 230.31
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "camera": {
+  "p": [
+   -0.301,
+   0.225,
+   -39.8
+  ],
+  "lookAt": [
+   -0.175,
+   0.179,
+   -44.798
+  ],
+  "vfovDeg": 34.62
+ },
+ "floorTopY": -0.9999999999999999,
+ "innerRingM": 5.0,
+ "pictures": {
+  "main": {
+   "file": "out/work/leaves/main-1b9ffa497-heart.test.png",
+   "sizePx": [
+    1280,
+    720
+   ],
+   "floorPixels": 157616,
+   "floorShareOfPicture": 0.171,
+   "orangeShareOfFloor": {
+    "leaf": 0.0,
+    "leafNarrow": 0.0,
+    "leafWide": 0.0064,
+    "gold": 0.2428
+   },
+   "floorMeanColourBytes": [
+    68.3,
+    64.8,
+    42.3
+   ],
+   "orangeMeanColourBytes": null,
+   "byPlace": {
+    "roots": {
+     "shareOfFloorPixels": 0.2061,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "block": {
+     "shareOfFloorPixels": 0.1105,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "wall": {
+     "shareOfFloorPixels": 0.0164,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "open": {
+     "shareOfFloorPixels": 0.6669,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    }
+   },
+   "fromAbove": {
+    "cellM": 0.05,
+    "floorSeenM2": 18.24,
+    "orangeM2": 0.0,
+    "orangeShareOfSeenFloor": 0.0,
+    "inDriftsM2": 0,
+    "scatterM2": 0.0,
+    "drifts": 0
+   },
+   "fullestSquareMetres": [],
+   "drifts": []
+  }
+ }
+}

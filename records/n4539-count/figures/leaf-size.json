@@ -1,0 +1,369 @@
+{
+ "camera": "12 The heart",
+ "floorTopY": -0.9999999999999999,
+ "pictures": {
+  "S12": {
+   "file": "out/work/wt-far2/references/approved/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png",
+   "sizePx": [
+    2720,
+    1530
+   ],
+   "pieces": 48,
+   "pixelsInPieces": 23356,
+   "wideM": {
+    "quarter": 0.04,
+    "median": 0.064,
+    "threeQuarters": 0.11,
+    "most": 0.307
+   },
+   "piecesThatHoldHalfOfThePixels": 4,
+   "theirMedianWideM": 0.28,
+   "nearerThan4_5M": 20,
+   "pixelsNearerThan4_5M": 15578,
+   "tenLargest": [
+    {
+     "atXZ": [
+      -0.67,
+      -43.76
+     ],
+     "fromTheEyeM": 3.96,
+     "pixels": 4882,
+     "wideM": 0.307,
+     "tallPx1280": 37.6
+    },
+    {
+     "atXZ": [
+      -1.28,
+      -43.64
+     ],
+     "fromTheEyeM": 3.82,
+     "pixels": 2972,
+     "wideM": 0.154,
+     "tallPx1280": 39.1
+    },
+    {
+     "atXZ": [
+      -1.05,
+      -43.96
+     ],
+     "fromTheEyeM": 4.15,
+     "pixels": 2545,
+     "wideM": 0.24,
+     "tallPx1280": 31.5
+    },
+    {
+     "atXZ": [
+      0.4,
+      -44.61
+     ],
+     "fromTheEyeM": 4.83,
+     "pixels": 1697,
+     "wideM": 0.28,
+     "tallPx1280": 19.8
+    },
+    {
+     "atXZ": [
+      -1.06,
+      -43.7
+     ],
+     "fromTheEyeM": 3.89,
+     "pixels": 1592,
+     "wideM": 0.135,
+     "tallPx1280": 23.1
+    },
+    {
+     "atXZ": [
+      -1.02,
+      -45.03
+     ],
+     "fromTheEyeM": 5.22,
+     "pixels": 930,
+     "wideM": 0.125,
+     "tallPx1280": 13.2
+    },
+    {
+     "atXZ": [
+      -0.38,
+      -43.91
+     ],
+     "fromTheEyeM": 4.11,
+     "pixels": 839,
+     "wideM": 0.136,
+     "tallPx1280": 14.1
+    },
+    {
+     "atXZ": [
+      0.57,
+      -44.45
+     ],
+     "fromTheEyeM": 4.68,
+     "pixels": 728,
+     "wideM": 0.164,
+     "tallPx1280": 10.4
+    },
+    {
+     "atXZ": [
+      0.05,
+      -43.6
+     ],
+     "fromTheEyeM": 3.82,
+     "pixels": 696,
+     "wideM": 0.081,
+     "tallPx1280": 17.9
+    },
+    {
+     "atXZ": [
+      0.44,
+      -45.15
+     ],
+     "fromTheEyeM": 5.38,
+     "pixels": 595,
+     "wideM": 0.151,
+     "tallPx1280": 8.9
+    }
+   ]
+  },
+  "t76c": {
+   "file": "out/work/wt-far2/out/work/trunk/lv76c.png",
+   "sizePx": [
+    1280,
+    720
+   ],
+   "pieces": 48,
+   "pixelsInPieces": 5457,
+   "wideM": {
+    "quarter": 0.059,
+    "median": 0.086,
+    "threeQuarters": 0.144,
+    "most": 0.306
+   },
+   "piecesThatHoldHalfOfThePixels": 6,
+   "theirMedianWideM": 0.196,
+   "nearerThan4_5M": 9,
+   "pixelsNearerThan4_5M": 1100,
+   "tenLargest": [
+    {
+     "atXZ": [
+      -4.21,
+      -49.71
+     ],
+     "fromTheEyeM": 9.82,
+     "pixels": 999,
+     "wideM": 0.306,
+     "tallPx1280": 81.0
+    },
+    {
+     "atXZ": [
+      -2.77,
+      -45.4
+     ],
+     "fromTheEyeM": 5.55,
+     "pixels": 955,
+     "wideM": 0.154,
+     "tallPx1280": 51.0
+    },
+    {
+     "atXZ": [
+      -0.04,
+      -44.23
+     ],
+     "fromTheEyeM": 4.45,
+     "pixels": 241,
+     "wideM": 0.2,
+     "tallPx1280": 8.0
+    },
+    {
+     "atXZ": [
+      1.15,
+      -44.9
+     ],
+     "fromTheEyeM": 5.14,
+     "pixels": 225,
+     "wideM": 0.196,
+     "tallPx1280": 16.0
+    },
+    {
+     "atXZ": [
+      -2.6,
+      -44.28
+     ],
+     "fromTheEyeM": 4.43,
+     "pixels": 225,
+     "wideM": 0.084,
+     "tallPx1280": 25.0
+    },
+    {
+     "atXZ": [
+      -2.53,
+      -44.59
+     ],
+     "fromTheEyeM": 4.75,
+     "pixels": 224,
+     "wideM": 0.095,
+     "tallPx1280": 16.0
+    },
+    {
+     "atXZ": [
+      -0.45,
+      -44.28
+     ],
+     "fromTheEyeM": 4.49,
+     "pixels": 216,
+     "wideM": 0.144,
+     "tallPx1280": 8.0
+    },
+    {
+     "atXZ": [
+      1.43,
+      -43.69
+     ],
+     "fromTheEyeM": 3.94,
+     "pixels": 177,
+     "wideM": 0.266,
+     "tallPx1280": 20.0
+    },
+    {
+     "atXZ": [
+      -0.76,
+      -44.93
+     ],
+     "fromTheEyeM": 5.12,
+     "pixels": 131,
+     "wideM": 0.106,
+     "tallPx1280": 9.0
+    },
+    {
+     "atXZ": [
+      -0.49,
+      -45.17
+     ],
+     "fromTheEyeM": 5.38,
+     "pixels": 124,
+     "wideM": 0.144,
+     "tallPx1280": 7.0
+    }
+   ]
+  },
+  "t76cB": {
+   "file": "out/work/wt-far2/out/work/trunk/lv76cB.png",
+   "sizePx": [
+    2720,
+    1530
+   ],
+   "pieces": 47,
+   "pixelsInPieces": 22936,
+   "wideM": {
+    "quarter": 0.052,
+    "median": 0.097,
+    "threeQuarters": 0.142,
+    "most": 0.317
+   },
+   "piecesThatHoldHalfOfThePixels": 6,
+   "theirMedianWideM": 0.195,
+   "nearerThan4_5M": 10,
+   "pixelsNearerThan4_5M": 4239,
+   "tenLargest": [
+    {
+     "atXZ": [
+      -2.76,
+      -45.38
+     ],
+     "fromTheEyeM": 5.53,
+     "pixels": 4266,
+     "wideM": 0.153,
+     "tallPx1280": 51.3
+    },
+    {
+     "atXZ": [
+      -4.22,
+      -49.75
+     ],
+     "fromTheEyeM": 9.86,
+     "pixels": 3980,
+     "wideM": 0.317,
+     "tallPx1280": 79.1
+    },
+    {
+     "atXZ": [
+      -0.04,
+      -44.24
+     ],
+     "fromTheEyeM": 4.45,
+     "pixels": 977,
+     "wideM": 0.201,
+     "tallPx1280": 7.1
+    },
+    {
+     "atXZ": [
+      1.15,
+      -44.9
+     ],
+     "fromTheEyeM": 5.15,
+     "pixels": 962,
+     "wideM": 0.195,
+     "tallPx1280": 15.5
+    },
+    {
+     "atXZ": [
+      -2.53,
+      -44.58
+     ],
+     "fromTheEyeM": 4.73,
+     "pixels": 937,
+     "wideM": 0.095,
+     "tallPx1280": 16.5
+    },
+    {
+     "atXZ": [
+      -2.61,
+      -44.28
+     ],
+     "fromTheEyeM": 4.43,
+     "pixels": 896,
+     "wideM": 0.081,
+     "tallPx1280": 24.5
+    },
+    {
+     "atXZ": [
+      -0.45,
+      -44.28
+     ],
+     "fromTheEyeM": 4.48,
+     "pixels": 757,
+     "wideM": 0.148,
+     "tallPx1280": 8.5
+    },
+    {
+     "atXZ": [
+      1.43,
+      -43.68
+     ],
+     "fromTheEyeM": 3.94,
+     "pixels": 696,
+     "wideM": 0.268,
+     "tallPx1280": 19.8
+    },
+    {
+     "atXZ": [
+      -0.76,
+      -44.92
+     ],
+     "fromTheEyeM": 5.12,
+     "pixels": 594,
+     "wideM": 0.106,
+     "tallPx1280": 8.9
+    },
+    {
+     "atXZ": [
+      -0.49,
+      -45.17
+     ],
+     "fromTheEyeM": 5.38,
+     "pixels": 562,
+     "wideM": 0.151,
+     "tallPx1280": 7.1
+    }
+   ]
+  }
+ }
+}
