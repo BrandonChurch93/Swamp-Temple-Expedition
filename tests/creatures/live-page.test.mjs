@@ -8,11 +8,25 @@
 // No case here waits on wall time (kit/05-ARCHITECTURE.md, Tests). The file hands the display's frames out
 // itself, as tests/core/page.test.mjs does for its pages: from the page's first script on, a frame the page asks
 // for waits in a list, and `window.frame(ms)` runs that list once with a time `ms` after the frame before. The
-// page's clock runs the ticks of just that long; the file reads the tick the page says and never a time.
+// page's clock runs the ticks of just that long; the file reads the tick the page says and never a time, but
+// for the one limit of the wait below.
 // A frame is handed FRAME_TICKS ticks after the one before, and the address lifts the most ticks of one drawn
 // frame to that for the load by the proofs' switch (src/capture/catch-up.ts): this machine draws by its
 // processors alone and a frame takes it a second and more. People get the config's `clock.maxCatchUpTicks`; what
 // the page took is read from `info().catchUp` and held.
+//
+// The walk holds its start under the loading line (src/capture/loading.ts, StartHold): while the line stands no
+// tick runs, whatever frames are handed out. So each case waits for the line before it counts. Once the world is
+// ready, frames are handed out 0 ms after the one before (no time of the walk passes in them, and nothing
+// sleeps) until the page says the line is hidden. The wait has a bar of its own: the line goes within LINE_MS of
+// the world's coming ready, or the case fails there and says the frames and the seconds it stood. A line that
+// does not go is a fault of the page, not of the follower. That limit is the one time this file reads from the
+// machine's clock, as `framesUntil` of tests/core/page.test.mjs reads its own. Each case prints the frames and
+// the seconds the line stood, and what the follower did.
+// CHANGED Dec 12, 2026, what this file proves. Before: the cases counted from the page's first frame after the
+// world was ready, and so held that the walk ran from that frame on; since StartHold it does not, and both cases
+// failed (500 frames, 0 ticks). Now: they hold that the line goes, and every bar of before from its going on.
+// No bar of before is changed, none is left out, no case is skipped or run again.
 //
 // The follower is this file's own and a plain one: he sees the state once a frame and holds his keys until the
 // next. At the alligators he walks the points of the layout's path from the set-back point before the water to
@@ -55,6 +69,12 @@ const TEST_MS = 900000;
 const FRAME_TICKS = 12;
 /** The most frames a case hands out before it says the follower did not come through. The file's own bound. */
 const MOST_FRAMES = 500;
+/** How long the loading line may stand once the world is ready, before the case fails: the file's own bound for its one wait, no number of the world.
+ * Sized from the measured, not picked: MEASURED Dec 12, 2026 on this machine (4 processors, drawn by software), one page at a time,
+ * the line stood 40.8, 60.9 and 62.7 s after the world was ready. A loaded machine is given five times the longest. */
+const LINE_STOOD_SECONDS = 62.7;
+const LINE_UNDER_LOAD = 5;
+const LINE_MS = Math.ceil(LINE_STOOD_SECONDS * LINE_UNDER_LOAD) * 1000;
 /** How near a point of the path counts as reached, and how far off its line he lets himself be, in metres: the follower's own, for one look in FRAME_TICKS ticks. */
 const REACH_M = 0.3;
 const OFF_LINE_M = 0.12;
@@ -128,6 +148,20 @@ async function openLive(preset) {
   // The page's first frame begins its clock: no tick runs in it.
   await page.waitForFunction(() => window.framesWaiting() > 0, null, { polling: 100, timeout: TEST_MS });
   await page.evaluate(() => window.frame(0));
+  // The walk holds its start under the loading line (src/capture/loading.ts, StartHold): the case counts from the
+  // line's going. Frames are handed out 0 ms after the one before, so no time of the walk passes in them; nothing
+  // sleeps. The bar: the line goes within LINE_MS of the world's coming ready.
+  const readyAt = Date.now();
+  const lineStands = () => page.evaluate(() => !document.getElementById('loading').hidden);
+  let stood = 1;
+  let stands = await lineStands();
+  while (stands && Date.now() - readyAt < LINE_MS) {
+    if (await page.evaluate(() => window.frame(0)) > 0) stood += 1;
+    stands = await lineStands();
+  }
+  const line = `at ${preset} the loading line ${stands ? 'STANDS YET' : 'went'}: it stood ${stood} frames handed out and ${((Date.now() - readyAt) / 1000).toFixed(1)} s after the world was ready; the tick then ${await page.evaluate(() => window.showcase.state().tick)}`;
+  console.log(line);
+  expect(stands, `the loading line goes within ${LINE_MS} ms of the world's coming ready: ${line}`).toBe(false);
   return { page, said };
 }
 
@@ -245,6 +279,7 @@ describe('both creatures on a live page, the display\'s frames handed out by the
     await keys([]);
     const events = await told(page);
     const how = `after ${frames} frames and ${s.tick - from} ticks he stands in ${s.at} at ${s.x.toFixed(2)}, ${s.z.toFixed(2)}, ${leg} of ${legs.length} points reached, through ${states.join(' > ')}`;
+    console.log(`${how}; the most ticks of one frame ${mostTicks}`);
     expect(said, 'the page said no error').toEqual([]);
     expect(s.fault, how).toBeNull();
     // The page's own frame ran the ticks: the switch's most at the most, and it did run them.
@@ -307,6 +342,7 @@ describe('both creatures on a live page, the display\'s frames handed out by the
     await keys([]);
     const events = await told(page);
     const how = `after ${frames} frames and ${s.tick - from} ticks he stands in ${s.at}, the spider's action ${s.action}, hits ${JSON.stringify(events.hits)}`;
+    console.log(`${how}; the most ticks of one frame ${mostTicks}`);
     expect(said, 'the page said no error').toEqual([]);
     expect(s.fault, how).toBeNull();
     expect(mostTicks, how).toBeLessThanOrEqual(FRAME_TICKS);
