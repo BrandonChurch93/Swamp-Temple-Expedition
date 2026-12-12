@@ -1,6 +1,6 @@
 # Quality round 1 of escape: the waters (room_waters_builder)
 
-On the deputy's note n4231 of Dec 11, 2026, 7:07 PM MT. Written 7:27 PM MT. Nothing here scores anything and nothing here closes a fault.
+On the deputy's note n4231 of Dec 11, 2026, 7:07 PM MT. Written 7:17 PM MT. Nothing here scores anything and nothing here closes a fault.
 
 ## What was read and drawn
 
@@ -39,11 +39,11 @@ By my own eye on the two trial stills beside S13 and S14 (a builder's look, not 
 
 1. The torrents' bodies. Mine: two fans of pale straw-coloured ribbons, hard-edged, each some 3 m wide at the floor, filling both sides of the walker's frame; they read as straw or hair. S13: thick dark-brown water thrown 1 to 2 m out from the wall in an arc, its crest torn white. The body is the made file of far's bake and the look's row `torrent-water`: NO particle kind. The torn crest and rim: NEEDS it.
 2. No white water where a torrent lands. Mine: about 104 white squares of 5 cm a side. S13: a boil of foam and thrown water 1 to 1.5 m high and 2 to 3 m wide at each foot, the brightest thing low in the frame (the floor's window: luma 124 against my 70). NEEDS the particle kind.
-3. No spray in the air. Mine: clear air and one thin shaft. S13 and the kit (\"one shaft thick with spray\"; \"spray, dust and falling grit fill the hall\"): the whole hall hazed with lit spray, thickest in the shafts and round the torrents. NEEDS the particle kind (large, soft, lit by the shafts).
-4. The sheet's colour and how far one sees into it. Mine: clear dark water, the flags of the floor seen through it, pale reflections on it from the low camera. S13 and the kit (\"brown and fast\"; \"The flood water is brown swamp water carrying mud and leaves\"; \"Brown flood water\"): opaque brown. NO particle kind. It lives in the look's pool and the look file's `water` numbers.
+3. No spray in the air. Mine: clear air and one thin shaft. S13 and the kit ("one shaft thick with spray"; "spray, dust and falling grit fill the hall"): the whole hall hazed with lit spray, thickest in the shafts and round the torrents. NEEDS the particle kind (large, soft, lit by the shafts).
+4. The sheet's colour and how far one sees into it. Mine: clear dark water, the flags of the floor seen through it, pale reflections on it from the low camera. S13 and the kit ("brown and fast"; "The flood water is brown swamp water carrying mud and leaves"; "Brown flood water"): opaque brown. NO particle kind. It lives in the look's pool and the look file's `water` numbers.
 5. The sheet does not run. Mine: two slow swells and small ripples, the water of a still room. S13: fast water that runs down the hall toward the way out, with standing waves round the torrents' feet. NO particle kind (ripples from the tick and the seed, with a way and a speed).
 6. No foam on the sheet. S13: streaks and patches of foam ride the flow from each torrent's foot. NO particle kind where it is drawn in the sheet (as the swamp's scum and weed are); thrown foam is line 2.
-7. The sheet's edge against the walls, the roots and the door. Mine: a clean cut line. S13 and the kit (\"ripples or scum sit at every waterline the walker comes close to\"; \"A wet band darkens stone and wood just above the line\"): froth and a wet band at every edge. NO particle kind.
+7. The sheet's edge against the walls, the roots and the door. Mine: a clean cut line. S13 and the kit ("ripples or scum sit at every waterline the walker comes close to"; "A wet band darkens stone and wood just above the line"): froth and a wet band at every edge. NO particle kind.
 8. The particles as they are drawn today: flat hard squares of 5 and 8 cm in one tone; in `escape.test` they show as squares, in `escape.walker` as white specks like snow. NEEDS the particle kind (round, soft, of many sizes, lit).
 9. The rise is not seen. At the judged state the sheet is ankle-deep (y 0.197) and climbs 0.026 m a second: no front, no surge down the hall, and the kit's knee-deep hall is not in the still. NO particle kind. The state and its tick are the lead's trial, not mine to move; a surge front on the sheet would be mine.
 10. S14, outside: no white water and foam bursting up at the temple's base and no foam on the wave's front. By code no source of particles stands outside the hall (MEASURED). I drew no still of S14's place this round: by eye UNKNOWN. NEEDS the particle kind.
