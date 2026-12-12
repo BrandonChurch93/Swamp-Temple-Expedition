@@ -17,6 +17,7 @@ import { crown, crownStandIns, handedInOfCrown, hung } from './crown.ts';
 import { drawing } from './draw.ts';
 import { builtSheetsOf } from '../../../tests/scenes/checks.ts';
 import { partOf } from '../area.ts';
+import { PUDDLE, puddleOf } from './puddle.ts';
 import { handedInPieces } from './roots.ts';
 import { bake, handedIn } from './stone.ts';
 import { mechanism, system, UNIT } from './system.ts';
@@ -65,9 +66,10 @@ describe('the heart, drawn', () => {
     const drawnNow = drawing.draw(undefined, 0, world);
     expect(handedIn.length).toBeGreaterThan(0);
     expect(handedIn.filter((row) => drawnNow.filter((t) => t.is === 'model' && t.part === row.part).length !== 1 || drawnNow.some((t) => t.is === 'standin' && t.part === row.part)).map((row) => row.part)).toEqual([]);
-    // And each water stands in the drawing itself once: the built sheet of its stand-in sheet, at the same place and in the same shape, and nowhere as a stand-in.
+    // And each water stands in the drawing itself once: the built sheet of its stand-in sheet, at the same place and in the same shape
+    // (the puddle with its own rim inside the sheet's rectangle, ./puddle.ts), and nowhere as a stand-in.
     expect(greyWaters.length).toBe(2);
-    expect(drawnNow.filter((t) => t.is === 'water')).toEqual(greyWaters.map((sheet) => builtWaterOf(sheet)));
+    expect(drawnNow.filter((t) => t.is === 'water')).toEqual(greyWaters.map((sheet) => (sheet.part === PUDDLE ? puddleOf(sheet) : builtWaterOf(sheet))));
     expect(drawnNow.filter((t) => (t.is === 'standin' || t.is === 'model') && waterParts.includes(t.part))).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out', () => {

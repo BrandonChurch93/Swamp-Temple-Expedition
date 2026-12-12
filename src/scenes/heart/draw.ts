@@ -12,6 +12,7 @@
 import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
 import { goneDrawing } from '../logrun/takes.ts';
 import { crownStandIns, hungOf, madeOf } from './crown.ts';
+import { PUDDLE, puddleOf } from './puddle.ts';
 import { ROOTS, rootsModels, rootsOf } from './roots.ts';
 import { dressingOf, stoneOf } from './stone.ts';
 import { UNIT, type HeartSlot } from './system.ts';
@@ -38,7 +39,8 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
       // A sheet of water (the water at the foot of the steps, the puddle in front of the altar) is handed in by the
       // contract's built form: the same sheet at the same place, saying it is no stand-in, its surface the look's
       // under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling W3). A first pass, unjudged.
-      if (!built) things.push(thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
+      // The puddle keeps the sheet's place, height and depth and has the pool's own rim inside the sheet's rectangle (./puddle.ts).
+      if (!built) things.push(thing.shape.kind !== 'water' ? thing : thing.part === PUDDLE ? puddleOf(thing) : builtWaterOf(thing));
       else if (!made.has(thing.part)) { made.add(thing.part); things.push(built); }
     }
     // The tree's dressing (the roots down its trunk and over the altar) has no stand-in: it is drawn with the stone, lower by what the temple took it down.
