@@ -1,0 +1,28 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-sound-index-turn, HEAD 92502091d6360eb82eb57a586ae911159be64985
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 7:44:45 PM MT, Dec 11; ended 7:44:48 PM MT, Dec 11
+what: tsc on the head with the new case
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-sound-index-turn, HEAD 92502091d6360eb82eb57a586ae911159be64985
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 7:44:48 PM MT, Dec 11; ended 7:44:50 PM MT, Dec 11
+what: the quick file of the new case, whole
+command: npx vitest run tests/core/cue-sound.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/cue-sound.test.ts (8 tests) 22ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  02:44:49
+   Duration  1.19s (transform 790ms, setup 0ms, import 967ms, tests 22ms, environment 0ms)
+
+--- end of output ---

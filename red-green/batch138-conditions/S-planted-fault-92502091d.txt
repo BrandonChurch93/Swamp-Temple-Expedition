@@ -1,0 +1,66 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-sound-index-turn, HEAD 92502091d6360eb82eb57a586ae911159be64985
+tree against that head (git status --short, whole; nothing listed = equal):  M audio/packs.json;?? dist;?? node_modules;?? references;
+when: started 7:45:07 PM MT, Dec 11; ended 7:46:11 PM MT, Dec 11
+what: PLANTED FAULT, scratch tree, never committed: in audio/packs.json the takeSha256 of the placed sound A07.1 has its first digit changed (7 to 0), so its hash is not the allow list's; the page part world.sound must be red
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 60740ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 95ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: A07.1: its row and its hash, as the index says them: expected [ 11, …(1) ] to deeply equal [ 11, …(1) ]
+
+- Expected
++ Received
+
+  [
+    11,
+-   "746c67491d77fa52168f4ae48dcbe15bacc442e6a5fb6ea062027da70fc5018e",
++   "046c67491d77fa52168f4ae48dcbe15bacc442e6a5fb6ea062027da70fc5018e",
+  ]
+
+ ❯ tests/core/page.test.mjs:4871:106
+    4869|       const onList = allowed.filter((line) => line.take === sound.id);
+    4870|       expect(onList.map((line) => [line.row, line.cue]), `${sound.id}:…
+    4871|       expect([sound.row, sound.takeSha256], `${sound.id}: its row and …
+       |                                                                                                          ^
+    4872|       expect(sound.status, `${sound.id}: what the index names it`).toB…
+    4873|       expect(['unfixed', 'mended before the placing'], `${sound.id}: i…
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:45:08
+   Duration  63.21s (transform 1.24s, setup 0ms, import 2.29s, tests 60.74s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-sound-index-turn, HEAD 92502091d6360eb82eb57a586ae911159be64985
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 7:46:22 PM MT, Dec 11; ended 7:47:25 PM MT, Dec 11
+what: THE FAULT TAKEN OUT: audio/packs.json as the head holds it (sha256 bf4f4197...), tree equal to the head; the same part must be green
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/core/page.test.mjs (1 test) 57287ms
+     ✓ a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent  5424ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  02:46:25
+   Duration  60.25s (transform 1.59s, setup 0ms, import 2.68s, tests 57.29s, environment 0ms)
+
+--- end of output ---
