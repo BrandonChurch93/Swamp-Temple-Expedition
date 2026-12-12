@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch186 is on `main`; batch187 is not cut.
+- Open step: batches: batch187 is on `main`; batch188 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3330,6 +3330,7 @@ none
 - Dec 12, 2026, 7:09 AM MT: Landed, by addendum 019: batch 184, agent/tools-kept-take-175 762b56eea merged into main: kept take 41,158, by its tool; batch 167's six ticks, the spider's rear numbers.
 - Dec 12, 2026, 7:22 AM MT: Landed, by addendum 019: batch 185, agent/look-escape-mirror 66278f11b merged into main: the escape's risen water mirrors the room's mist: the black oval gone; unreviewed.
 - Dec 12, 2026, 7:22 AM MT: Landed, by addendum 019: batch 186, agent/tools-seq-second 7fa8ff38b merged into main: seq reads the free disk each second under its floor.
+- Dec 12, 2026, 7:57 AM MT: Landed, by addendum 019: batch 187, agent/scenes-near-wisps f7766083e merged into main: the crossing's hung moss narrows to points; unreviewed.
 
 ## From planning (Dec 1, 2026)
 
