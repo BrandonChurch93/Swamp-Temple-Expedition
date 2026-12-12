@@ -1541,7 +1541,7 @@
       "sightOverMNote": "How far the eye over the flood sees down into it, in metres, in place of roomSightOverM: mud, so the floor is lost a hand's depth down. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237), from S13 by eye on trial stills; free to tune.",
       "seeIntoM": 0.25,
       "seeIntoMNote": "The length of flood water that lays the water's hue on a thing once, in metres, in place of roomSeeIntoM. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237), from S13 by eye on trial stills; free to tune.",
-      "rippleSlope": 0.26,
+      "rippleSlope": 0.34,
       "rippleSlopeNote": "The slope of the flood's small ripples for an eye over it, in place of roomRippleSlope: a share, 0 to 1. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237), from S13 by eye on trial stills; free to tune.",
       "runTo": [0, 1],
       "runToNote": "Where the flood runs to, in plan (x, z): toward the way out, which world/layout.json lays along z. Made one long by the reader. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237), from S13 by eye on trial stills; free to tune.",
