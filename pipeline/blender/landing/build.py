@@ -1,7 +1,7 @@
 # Builds the landing's own two near-edge files from world/layout.json and config/showcase.json and writes them as
 # binary glTF (kit/03-METHOD.md, The places; kit/06-ASSETS.md, Built assets: the script is the recipe):
 #   the dock's low step under the footing of the bow step (units.landing.build.stairs.step-off), and
-#   what lies in the flat boat (a piece of the boat's part: the bow board and the coil of rope).
+#   what lies in and on the flat boat (a piece of the boat's part: its two top strakes, the boards across its bow and stern, the bow's thwart, a short deck of planks and the rope).
 #   blender -b --python pipeline/blender/landing/build.py -- --root <the tree the files are laid in> --out <folder> [--table <the landing's table>]
 # --root: the tree whose config/showcase.json and world/layout.json are read (the unit's branch, where the files are laid); without it, this tree's.
 # With --table the rows of the two files in that table take the triangles, bytes and materials of what was written.
@@ -94,10 +94,11 @@ def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0
     side(lambda a, b: f(a, 0, b), nu, nw, L, T); side(lambda a, b: f(a, 1, b), nu, nw, L, T)
     side(lambda a, b: f(0, a, b), nv, nw, W, T, to=end_sh); side(lambda a, b: f(1, a, b), nv, nw, W, T, to=end_sh)
 
-def plank(sh, end_sh, c, ax, az, length, width, thick, rng, ragged=0.012, nu=10, nv=3, moss=0.0, top_skin=None, dry_top=0.8, face_moss=0.45, side_gain=(1.0, 1.0)):
-    """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends."""
+def plank(sh, end_sh, c, ax, az, length, width, thick, rng, ragged=0.012, nu=10, nv=3, moss=0.0, top_skin=None, dry_top=0.8, face_moss=0.45, side_gain=(1.0, 1.0), up=None):
+    """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends.
+    up: the way its top looks (a board that lies, without it: straight up; a board on its edge names it)."""
     k = rng.random() * 100
-    up = Vector((0, 1, 0))
+    up = Vector((0, 1, 0)) if up is None else up
     def f(u, v, w):
         x = (u - 0.5) * length; z = (v - 0.5) * width
         if u == 0: x -= ragged * (1 + nz(k, v * 9, w * 3))
@@ -161,39 +162,86 @@ def low_step(key):
                                   'farthestAlongM': round(along, 4), 'halfTheStepsRunM': round(B['run'] / 2, 4), 'nearestTheBoatZ': round(max(p[2] for p in pts), 4)}))
     if high > B['top'] - m or low < B['low'] + m or wide > B['half'] - m or along > B['run'] / 2 - m: raise SystemExit(f'a point of {part} lies out of the step\'s box')
 
+def spline(points, step):
+    """A smooth line through the points (Catmull-Rom), cut about every `step` metres."""
+    P = [Vector(p) for p in points]; P = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]; out = []
+    for i in range(1, len(P) - 2):
+        a, b, c, d = P[i - 1], P[i], P[i + 1], P[i + 2]; n = max(1, round((c - b).length / step))
+        for q in range(n):
+            t = q / n; out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    out.append(P[-2]); return out
+
+def edge_board(sh, ends, cx, z_in, n, y0, y1, half0, half1, thick, rng, T, rows):
+    """A board on its edge across the boat, between two leaning sides: its inner face at z_in looking along z by n (+1 or -1), from y0 (half as long as half0) up to y1 (half1)."""
+    k = rng.random() * 100
+    def f(u, v, w):
+        x = (2 * u - 1) * (half0 + (half1 - half0) * v); y = y0 + (y1 - y0) * v + (0.004 * nz(k + x * 1.3, 2, 5) if v == 1 else 0)
+        off = 0.003 * nz(k + x * 2.5, y * 30, 0) * w - thick * (1 + 0.12 * nz(k + x, y * 5, 7)) * (1 - w)
+        return (cx + x, y, z_in + n * off)
+    box(sh, f, nu=rows, nv=2, nw=1, tile=SH['uvTileM'], size=(2 * half1, y1 - y0, thick), dry_top=T['dryFace'], face_moss=T['mossFace'], top_skin=T['topSkin'], end_sh=ends, side_gain=tuple(T['sideGain']))
+
 def boat_dressing():
-    """What lies in the flat boat at the landing: boards across its bow end, laid over the rim, and a coil of rope on them with its loose end across the boards (S01).
+    """What lies in and on the flat boat at the landing (S01: a square-bowed grey skiff with leaning sides, a broad wet thwart at the bow, floor planks laid fore and aft, a rope
+    draped from the thwart into loose coils, its end frayed): a top strake on each side, leaning out; a board on edge across the bow and one across the stern; a thwart across the
+    bow; a short deck of planks fore and aft behind and under it, on a bearer; a rope from the thwart's top over its rear edge into a loose coil on the deck, both ends frayed.
     Made in the boat's box of the layout at its rest; the scene moves it with the boat. The boat itself is the escape's one made file: this file holds no board of the hull."""
-    T = SH['boatDressing']; Bb, R = T['bowBoard'], T['rope']; s = solid_named('Flat boat'); part = f"{UNIT}.{'-'.join(s['name'].lower().split())}#{T['piece']}"
-    sh = shape(part, Bb.get('material', SH['wood'])); ends = shape(part, Bb.get('endMaterial', SH['endMaterial'])); rng = rng_for(f'dressing:{part}')
+    T = SH['boatDressing']; St, Tr, Th, Dk, R = T['strake'], T['transom'], T['thwart'], T['deck'], T['rope']; s = solid_named('Flat boat'); part = f"{UNIT}.{'-'.join(s['name'].lower().split())}#{T['piece']}"
+    sh = shape(part, T['material']); ends = shape(part, T['endMaterial']); rng = rng_for(f'dressing:{part}')
     c = Vector(s['centre']); w, hgt, L = s['size']; ax, az = Vector((1, 0, 0)), Vector((0, 0, 1))
     if s.get('turn_y_deg'): raise SystemExit('the boat is turned in the layout: this script lays it square')
     toward = Vector(AREA['path'][BUILD['stairs']['step-off']['path'][1]]['p']); bow = 1 if (toward - c).dot(az) > 0 else -1
-    rim = c.y + hgt / 2; top = rim + Bb['topOverRimM']; front = c.z + bow * (L / 2 + Bb['frontOverBowM']); at = front
-    for i, wd in enumerate(Bb['boards']):
-        mid = at - bow * wd / 2
-        plank(sh, ends, Vector((c.x, top - 0.0015 * i, mid)), ax, az, w + 2 * Bb['overhangM'] - rng.uniform(0, 0.02), wd, Bb['thickM'], rng, ragged=Bb['raggedM'], nu=Bb['rows'], nv=3, top_skin=Bb['topSkin'], dry_top=Bb['dryFace'], face_moss=Bb['mossFace'], side_gain=(0.25, 0.5))
-        at = at - bow * (wd + Bb['seamM'])
-    rope = shape(part, R['material']); rr = R['thickM'] / 2; m = R['turns'] * R['cuts']; ph = rng.uniform(0, 30)
-    mid = Vector((c.x + R['asideM'], 0, c.z + bow * (L / 2 - R['fromBowM'])))
-    line = []
-    for t in range(m + 1):
-        a = ph + 2 * math.pi * t / R['cuts']; rad = R['radiusM'] * (1 + R['wobble'] * nz(ph, t * 0.21, 1.7)) - R['narrowM'] * t / m
-        p = mid + (ax * math.cos(a) + az * math.sin(a)) * rad
-        line.append(Vector((p.x, top + 0.006 + rr + 2 * rr * R['stackOfRope'] * t / R['cuts'], p.z)))
-    # The loose end: off the coil's first turn, down onto the boards and across them in a slack line.
-    Tl = R['tail']; first = line[0]; way = (ax * math.cos(math.radians(Tl['toDeg'])) + az * math.sin(math.radians(Tl['toDeg']))); sidew = Vector((-way.z, 0, way.x)); tail = []
-    for u in range(1, Tl['cuts'] + 1):
-        q = u / Tl['cuts']; p = first + way * (Tl['lengthM'] * q) + sidew * (Tl['waveM'] * math.sin(2 * math.pi * Tl['wavePerM'] * Tl['lengthM'] * q / (2 * math.pi)) * q)
-        tail.append(Vector((p.x, top + 0.006 + rr, p.z)))
-    line = list(reversed(tail)) + line
+    rim = c.y + hgt / 2; bow_z = c.z + bow * L / 2; stern_z = c.z - bow * L / 2; skin = dict(side_gain=tuple(T['sideGain']))
+    # The two top strakes: each a board on its edge on the hull's rim, leaning out, its inner face the one the look reads as its top.
+    foot_in, foot_y, top_out, top_y = w / 2 - St['footInM'], rim - St['footUnderRimM'], w / 2 + St['topOutM'], rim + St['topOverRimM']
+    lean = Vector((top_out - foot_in, top_y - foot_y, 0)); wide = lean.length; lean.normalize()
+    z0, z1 = bow_z + bow * St['overBowM'], stern_z - bow * St['overSternM']
+    for side in (-1, 1):
+        across = Vector((side * lean.x, lean.y, 0)); inward = Vector((-side * lean.y, lean.x, 0))
+        mid = Vector((c.x + side * (foot_in + top_out) / 2, (foot_y + top_y) / 2, (z0 + z1) / 2))
+        plank(sh, ends, mid, az, across, abs(z1 - z0), wide, St['thickM'], rng, ragged=St['raggedM'], nu=St['rows'], nv=3, top_skin=St['topSkin'], dry_top=St['dryFace'], face_moss=St['mossFace'], up=inward, **skin)
+    def half_at(y): return foot_in + (top_out - foot_in) * (y - foot_y) / (top_y - foot_y)  # from the boat's middle line to a strake's inner face at a height
+    # The boards on edge across the bow and across the stern, between the strakes.
+    ty = rim + Tr['topOverRimM']; into = Tr['intoStrakeM']
+    bow_in = bow_z + bow * (Tr['overBowM'] - Tr['thickM'])
+    edge_board(sh, ends, c.x, bow_in, -bow, foot_y, ty, half_at(foot_y) + into, half_at(ty) + into, Tr['thickM'], rng, Tr, Tr['rows'])
+    edge_board(sh, ends, c.x, stern_z - bow * (Tr['overSternM'] - Tr['thickM']), bow, foot_y, ty, half_at(foot_y) + into, half_at(ty) + into, Tr['thickM'], rng, Tr, Tr['rows'])
+    # The deck: planks fore and aft from the bow's board back, on a bearer between the hull's sides; each ends where it ends.
+    dy = rim + Dk['topOverRimM']; n = Dk['boards']; span = 2 * (half_at(dy) + Dk['intoStrakeM']); bw = (span - (n - 1) * Dk['seamM']) / n; front = bow_in - bow * 0.004
+    for i in range(n):
+        back = bow_z - bow * (Dk['toM'] - rng.uniform(0, Dk['unevenM'])); x = c.x - span / 2 + bw / 2 + i * (bw + Dk['seamM'])
+        plank(sh, ends, Vector((x, dy - Dk['stepM'] * (i % 2), (front + back) / 2)), az, ax, abs(back - front), bw, Dk['thickM'], rng, ragged=Dk['raggedM'], nu=Dk['rows'], nv=4, top_skin=Dk['topSkin'], dry_top=Dk['dryFace'], face_moss=Dk['mossFace'], **skin)
+    Br = Dk['bearer']
+    plank(sh, ends, Vector((c.x, dy - Dk['thickM'] * 1.15 - 0.004, bow_z - bow * Br['fromBowM'])), ax, az, w - 2 * Br['shortM'], Br['wideM'], Br['thickM'], rng, ragged=0.004, nu=6, nv=2, dry_top=Dk['dryFace'], face_moss=Dk['mossFace'], **skin)
+    # The thwart: one broad board across, on the deck, against the bow's board.
+    hy = rim + Th['topOverRimM']; rear = bow_in - bow * Th['widthM']
+    plank(sh, ends, Vector((c.x, hy, (bow_in + rear) / 2 - bow * 0.002)), ax, az, 2 * (half_at(hy) + Th['intoStrakeM']), Th['widthM'], Th['thickM'], rng, ragged=0.003, nu=Th['rows'], nv=Th['across'], top_skin=Th['topSkin'], dry_top=Th['dryFace'], face_moss=Th['mossFace'], **skin)
+    # The rope: its points as [aside of the boat's middle line, behind the bow end of the boat's box, its middle over the rim]; then the coil; then the loose end.
+    rope = shape(part, R['material']); rr = R['thickM'] / 2
+    def at(p): return Vector((c.x + p[0], rim + p[2], bow_z - bow * p[1]))
+    line = [at(p) for p in R['fromThwart']]; K = R['coil']; ph = rng.uniform(0, 30); cuts = round(K['turns'] * K['cutsPerTurn'])
+    for q in range(cuts + 1):
+        turn = K['turns'] * q / cuts; a = math.radians(K['startDeg']) - 2 * math.pi * turn; sc = 1 - K['narrowPerTurn'] * turn + K['wobble'] * nz(ph, turn * 1.9, 1.7)
+        mx = K['middle'][0] + K['driftM'][0] * math.sin(2 * math.pi * turn * 0.9 + 1); mz = K['middle'][1] + K['driftM'][1] * math.cos(2 * math.pi * turn * 0.7)
+        line.append(at([mx + K['radiiM'][0] * sc * math.cos(a), mz + K['radiiM'][1] * sc * math.sin(a), K['overRimM'] + K['risePerTurnM'] * clamp(turn - K['riseFromTurn'], 0, 9)]))
+    line += [at(p) for p in R['looseEnd']]
+    line = spline(line, R['cutM'])
     rope_tube(rope, line, rr, R)
+    # The two frayed ends: the strands of the rope come apart, each a thin line of its own, fanned and lying down.
+    F = R['fray']; Rf = {**R, 'strands': 1, 'strandDeep': 0.0, 'segs': F['segs']}
+    for end, way, floor in ((line[-1], (line[-1] - line[-4]), dy), (line[0], (line[0] - line[3]), hy)):
+        way.y = 0; way.normalize()
+        for i in range(F['strands']):
+            turn = math.radians(F['fanDeg'] * (2 * i / (F['strands'] - 1) - 1) + rng.uniform(-6, 6)); d = Vector((way.x * math.cos(turn) - way.z * math.sin(turn), 0, way.x * math.sin(turn) + way.z * math.cos(turn)))
+            ln = rng.uniform(*F['lengthM']); low = floor + 0.004 + F['thickM'] / 2; a0 = end - way * (rr * 0.5) + Vector((0, rr * rng.uniform(-0.5, 0.5), 0))
+            pts = [a0, a0 + d * (ln * 0.35) + Vector((0, (low - a0.y) * 0.3, 0)), a0 + d * (ln * 0.7) + Vector((0, (low - a0.y) * 0.75, 0)), Vector((a0.x + d.x * ln, low, a0.z + d.z * ln))]
+            rope_tube(rope, spline(pts, F['cutM']), F['thickM'] / 2, Rf)
     pts = [p for shp in PARTS[part].values() for p in shp.v]; low = min(p[1] for p in pts); high = max(p[1] for p in pts)
-    wide = max(abs(p[0] - c.x) for p in pts); far = max(abs(p[2] - c.z) for p in pts); proud = CFG['units']['escape']['build']['stone']['proudM']
-    print('BOAT DRESSING', json.dumps({'part': part, 'bowIsToward': bow, 'rimM': round(rim, 4), 'boardsTopM': round(top, 4), 'lowestM': round(low, 4), 'highestM': round(high, 4), 'overRimAtMostM': T['overRimAtMostM'],
-                                      'widestFromTheMiddleM': round(wide, 4), 'halfTheBoatsWidthM': w / 2, 'farthestAlongM': round(far, 4), 'halfTheBoatsLengthM': L / 2, 'proudM': proud,
+    widest = max(abs(p[0] - c.x) for p in pts); far = max(abs(p[2] - c.z) for p in pts); proud = CFG['units']['escape']['build']['stone']['proudM']
+    print('BOAT DRESSING', json.dumps({'part': part, 'bowIsToward': bow, 'rimM': round(rim, 4), 'strakesTopM': round(top_y, 4), 'thwartsTopM': round(hy, 4), 'decksTopM': round(dy, 4), 'ropesTopM': round(max(p[1] for p in rope.v), 4),
+                                      'lowestM': round(low, 4), 'highestM': round(high, 4), 'overRimAtMostM': T['overRimAtMostM'],
+                                      'widestFromTheMiddleM': round(widest, 4), 'halfTheBoatsWidthM': w / 2, 'farthestAlongM': round(far, 4), 'halfTheBoatsLengthM': L / 2, 'proudM': proud,
                                       'reachesAcrossM': round(max(p[0] for p in pts) - min(p[0] for p in pts), 4)}))
-    if high > rim + T['overRimAtMostM'] or low < c.y - hgt / 2 or wide > w / 2 + proud - 0.005 or far > L / 2 + proud - 0.005: raise SystemExit(f'{part}: a thing in the boat lies out of the boat\'s box by more than the config allows')
+    if high > rim + T['overRimAtMostM'] or low < c.y - hgt / 2 or widest > w / 2 + proud - 0.005 or far > L / 2 + proud - 0.005: raise SystemExit(f'{part}: a thing in the boat lies out of the boat\'s box by more than the config allows')
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)

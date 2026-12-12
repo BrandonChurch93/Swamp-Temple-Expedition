@@ -6,62 +6,377 @@
  "lowStep": {
   "note": "The bow step (units.landing.build.stairs.step-off) as a low step of the dock: boards square to the dock's edge on two bearers, in the stretch between the dock and the boat's bow at its rest, so that no board lies over the bow. boards: each as its middle x, the z of its dock-side edge, its length along x and its width along z; topUnderFootM: their tops under the step's footing; thickM; bearers: each as its middle x, from z to z, wide, thick, its top under the boards' undersides by underM; insideM: how far inside the step's own box every point must lie (the script stops otherwise).",
   "boards": [
-   { "x": 3.275, "z": 64.24, "lengthM": 0.66, "widthM": 0.245 },
-   { "x": 3.32, "z": 64.52, "lengthM": 0.82, "widthM": 0.245 }
+   {
+    "x": 3.275,
+    "z": 64.24,
+    "lengthM": 0.66,
+    "widthM": 0.245
+   },
+   {
+    "x": 3.32,
+    "z": 64.52,
+    "lengthM": 0.82,
+    "widthM": 0.245
+   }
   ],
   "topUnderFootM": 0.014,
   "thickM": 0.04,
   "raggedM": 0.008,
   "rows": 8,
   "bearers": [
-   { "x": 3.03, "z": [64.26, 64.74], "wideM": 0.07, "thickM": 0.075 },
-   { "x": 3.5, "z": [64.26, 64.74], "wideM": 0.07, "thickM": 0.075 }
+   {
+    "x": 3.03,
+    "z": [
+     64.26,
+     64.74
+    ],
+    "wideM": 0.07,
+    "thickM": 0.075
+   },
+   {
+    "x": 3.5,
+    "z": [
+     64.26,
+     64.74
+    ],
+    "wideM": 0.07,
+    "thickM": 0.075
+   }
   ],
   "bearerUnderM": 0.002,
   "insideM": 0.002,
-  "topSkin": { "seamMoss": [0.85, 1.0], "patchMoss": [0.8, 1.0], "bareMoss": [0.08, 0.4], "patchPerM": 1.6, "patchOver": 0.82, "stain": { "deep": [0.55, 1.0], "perM": 1.1 }, "wet": [0.85, 1.0], "seamWet": 0.9, "seamDeep": 0.6, "endDeep": 0.25 },
+  "topSkin": {
+   "seamMoss": [
+    0.85,
+    1.0
+   ],
+   "patchMoss": [
+    0.8,
+    1.0
+   ],
+   "bareMoss": [
+    0.08,
+    0.4
+   ],
+   "patchPerM": 1.6,
+   "patchOver": 0.82,
+   "stain": {
+    "deep": [
+     0.55,
+     1.0
+    ],
+    "perM": 1.1
+   },
+   "wet": [
+    0.85,
+    1.0
+   ],
+   "seamWet": 0.9,
+   "seamDeep": 0.6,
+   "endDeep": 0.25
+  },
   "dryFace": 0.8,
   "mossFace": 0.45
  },
  "boatDressing": {
-  "note": "What lies in the flat boat (the lead's note n2620 of Dec 4, 2026, point 3: the bow, the thwart and the coil of rope in the walker's first view; S01 has the thwart at the bow with the coil on and behind it). piece: the name of the file's piece in the landing's table. bowBoard: boards across the boat at its bow end, laid over the rim: material and endMaterial: the look's rows their faces and ends wear (the landing's own rows boat-wood and hemp-rope of config/look.json, the deputy's yes n4621); frontOverBowM: how far the first board's front edge stands before the bow end of the boat's box; boards: the width of each along the boat; seamM between them; overhangM: how much longer each is than the boat is wide, at each side; topOverRimM: their tops over the rim; thickM. rope: a coil on the bow board: thickM; turns of cuts each; radiusM with wobble, narrower by narrowM to its top; each turn stackOfRope of a rope higher; fromBowM: its middle from the bow end; asideM: its middle from the boat's middle line (below 0: to the left as the boat goes in); tail: the loose end, from the coil's last turn across the board: lengthM, toDeg (the way it runs, 0 along +x, 90 toward the stern), waveM and wavePerM, cuts; strands, strandDeep, strandTurnsPerM, strandDark: the rope's lay (ribs that turn round it); segs round it; tileM along it; moss and wet: the masks of its points. overRimAtMostM: nothing stands higher over the rim (boat.test.ts holds the config's proudM, 0.15).",
+  "note": "What lies in and on the flat boat (the lead's note n2620 of Dec 4, 2026, point 3: the bow, the thwart and the coil of rope in the walker's first view; the lead's rulings of Dec 12, 2026, 3:28 PM and 3:32 PM MT, by the deputy's notes n4654 and n4659: the boat's sides, a bow shape, a floor of wet planks; the deputy's yes n4666: side rails, a cross thwart, wet grey planks fore and aft, the thicker coil, inside the bounds). S01 has a square-bowed grey skiff with leaning sides, a broad wet thwart at the bow, floor planks fore and aft and a rope draped from the thwart into loose coils, its end frayed. piece: the name of the file's piece in the landing's table. overRimAtMostM: nothing of the file may stand higher over the boat's rim (the script stops; src/scenes/landing/boat.test.ts allows 0.15 m out of the boat's box on each axis). material and endMaterial: the look's rows the boards' faces and ends wear (the landing's own row boat-wood of config/look.json, the deputy's yes n4621). sideGain: the share of the moss and of the wet that every side of a board but its top keeps. strake: the top board of each side, on its edge on the hull's rim, leaning out, the whole boat long: footInM: its inner foot inside the hull's outer face; footUnderRimM; topOutM: its inner top edge outside the hull's outer face; topOverRimM; thickM; overBowM and overSternM: how far it runs past the ends of the boat's box. transom: a board on its edge across the bow and one across the stern, between the strakes: overBowM and overSternM: where its outer face stands past the box's end; topOverRimM; intoStrakeM: how far its ends run into the strakes. deck: boards planks fore and aft from the bow's board back to toM behind the bow end of the box (each shorter by up to unevenM), seamM between them, their tops topOverRimM over the rim, every second one lower by stepM; bearer: the beam under them between the hull's sides, fromBowM behind the bow end, shortM short of the box at each side. thwart: one board across on the deck against the bow's board: widthM along the boat, topOverRimM, thickM, rows by across points of its top (its puddles lie by its points). rope: thickM; fromThwart: its points from its end on the thwart over the thwart's rear edge down to the deck, each as [aside of the boat's middle line (to the walker's right is more), behind the bow end of the box, its middle over the rim]; coil: from startDeg round middle by radiiM (aside, along) for turns, each turn narrower by narrowPerTurn and moved by driftM, its middle overRimM over the rim and from riseFromTurn on higher by risePerTurnM a turn (the turns lie on one another); looseEnd: the points after the coil, as fromThwart; cutM: the length of a cut of the line; strands, strandDeep, strandTurnsPerM, strandDark: the lay of the rope; fray: at each end strands thin lines, thickM thick and lengthM long, fanned by fanDeg to each side.",
   "piece": "dressing",
   "overRimAtMostM": 0.145,
-  "bowBoard": {
-   "material": "boat-wood",
-   "endMaterial": "boat-wood",
-   "frontOverBowM": 0.12,
-   "boards": [0.25, 0.235],
-   "seamM": 0.007,
-   "overhangM": 0.035,
-   "topOverRimM": 0.055,
-   "thickM": 0.042,
-   "raggedM": 0.006,
+  "material": "boat-wood",
+  "endMaterial": "boat-wood",
+  "sideGain": [
+   0.25,
+   0.5
+  ],
+  "strake": {
+   "footInM": 0.015,
+   "footUnderRimM": 0.005,
+   "topOutM": 0.095,
+   "topOverRimM": 0.128,
+   "thickM": 0.032,
+   "overBowM": 0.125,
+   "overSternM": 0.02,
+   "raggedM": 0.004,
+   "rows": 30,
+   "topSkin": {
+    "seamMoss": [
+     0.1,
+     0.3
+    ],
+    "patchMoss": [
+     0.2,
+     0.5
+    ],
+    "bareMoss": [
+     0.0,
+     0.05
+    ],
+    "patchPerM": 2.4,
+    "patchOver": 0.86,
+    "stain": {
+     "deep": [
+      0.0,
+      0.45
+     ],
+     "perM": 2.6
+    },
+    "wet": [
+     0.25,
+     0.8
+    ],
+    "seamWet": 0.9,
+    "seamDeep": 0.6,
+    "endDeep": 0.25
+   },
+   "dryFace": 0.8,
+   "mossFace": 0.2
+  },
+  "transom": {
+   "overBowM": 0.118,
+   "overSternM": 0.015,
+   "thickM": 0.022,
+   "topOverRimM": 0.122,
+   "intoStrakeM": 0.008,
    "rows": 10,
-   "topSkin": { "seamMoss": [0.25, 0.55], "patchMoss": [0.35, 0.7], "bareMoss": [0.0, 0.1], "patchPerM": 2.4, "patchOver": 0.86, "stain": { "deep": [0.0, 0.45], "perM": 2.6 }, "wet": [0.1, 0.55], "seamWet": 0.8, "seamDeep": 0.6, "endDeep": 0.25 },
+   "sideGain": [
+    0.25,
+    0.5
+   ],
+   "topSkin": {
+    "seamMoss": [
+     0.1,
+     0.3
+    ],
+    "patchMoss": [
+     0.2,
+     0.5
+    ],
+    "bareMoss": [
+     0.0,
+     0.05
+    ],
+    "patchPerM": 2.4,
+    "patchOver": 0.86,
+    "stain": {
+     "deep": [
+      0.0,
+      0.45
+     ],
+     "perM": 2.6
+    },
+    "wet": [
+     0.25,
+     0.8
+    ],
+    "seamWet": 0.9,
+    "seamDeep": 0.6,
+    "endDeep": 0.25
+   },
+   "dryFace": 0.8,
+   "mossFace": 0.2
+  },
+  "deck": {
+   "boards": 5,
+   "seamM": 0.012,
+   "topOverRimM": 0.04,
+   "thickM": 0.038,
+   "toM": 0.58,
+   "unevenM": 0.05,
+   "intoStrakeM": 0.004,
+   "raggedM": 0.01,
+   "rows": 8,
+   "topSkin": {
+    "seamMoss": [
+     0.1,
+     0.3
+    ],
+    "patchMoss": [
+     0.2,
+     0.5
+    ],
+    "bareMoss": [
+     0.0,
+     0.05
+    ],
+    "patchPerM": 2.4,
+    "patchOver": 0.86,
+    "stain": {
+     "deep": [
+      0.0,
+      0.6
+     ],
+     "perM": 2.6
+    },
+    "wet": [
+     0.65,
+     1.0
+    ],
+    "seamWet": 0.9,
+    "seamDeep": 0.6,
+    "endDeep": 0.25
+   },
+   "dryFace": 0.8,
+   "mossFace": 0.2,
+   "bearer": {
+    "fromBowM": 0.47,
+    "shortM": 0.09,
+    "wideM": 0.07,
+    "thickM": 0.06
+   },
+   "stepM": 0.004
+  },
+  "thwart": {
+   "widthM": 0.16,
+   "topOverRimM": 0.093,
+   "thickM": 0.05,
+   "intoStrakeM": 0.004,
+   "rows": 24,
+   "across": 6,
+   "topSkin": {
+    "seamMoss": [
+     0.1,
+     0.3
+    ],
+    "patchMoss": [
+     0.2,
+     0.5
+    ],
+    "bareMoss": [
+     0.0,
+     0.05
+    ],
+    "patchPerM": 2.4,
+    "patchOver": 0.86,
+    "stain": {
+     "deep": [
+      0.0,
+      0.45
+     ],
+     "perM": 2.6
+    },
+    "wet": [
+     0.3,
+     1.0
+    ],
+    "seamWet": 0.9,
+    "seamDeep": 0.6,
+    "endDeep": 0.25
+   },
    "dryFace": 0.8,
    "mossFace": 0.2
   },
   "rope": {
    "material": "hemp-rope",
-   "thickM": 0.03,
-   "turns": 3,
-   "cuts": 26,
-   "radiusM": 0.155,
-   "wobble": 0.1,
-   "narrowM": 0.035,
-   "stackOfRope": 0.55,
-   "fromBowM": 0.1,
-   "asideM": -0.1,
-   "tail": { "lengthM": 0.5, "toDeg": 200, "waveM": 0.035, "wavePerM": 5.0, "cuts": 18 },
+   "thickM": 0.042,
+   "cutM": 0.016,
+   "fromThwart": [
+    [
+     -0.17,
+     -0.03,
+     0.116
+    ],
+    [
+     -0.145,
+     0.005,
+     0.116
+    ],
+    [
+     -0.12,
+     0.04,
+     0.116
+    ],
+    [
+     -0.105,
+     0.078,
+     0.108
+    ],
+    [
+     -0.09,
+     0.108,
+     0.076
+    ],
+    [
+     -0.05,
+     0.15,
+     0.063
+    ]
+   ],
+   "coil": {
+    "middle": [
+     0.14,
+     0.19
+    ],
+    "radiiM": [
+     0.16,
+     0.1
+    ],
+    "startDeg": 180,
+    "turns": 2.75,
+    "cutsPerTurn": 18,
+    "narrowPerTurn": 0.14,
+    "wobble": 0.05,
+    "driftM": [
+     0.02,
+     0.01
+    ],
+    "overRimM": 0.063,
+    "riseFromTurn": 0.8,
+    "risePerTurnM": 0.019
+   },
+   "looseEnd": [
+    [
+     0.07,
+     0.118,
+     0.102
+    ],
+    [
+     0.0,
+     0.112,
+     0.108
+    ],
+    [
+     -0.07,
+     0.116,
+     0.114
+    ],
+    [
+     -0.14,
+     0.128,
+     0.09
+    ],
+    [
+     -0.2,
+     0.142,
+     0.066
+    ],
+    [
+     -0.25,
+     0.15,
+     0.063
+    ]
+   ],
    "strands": 3,
-   "strandDeep": 0.16,
-   "strandTurnsPerM": 11,
-   "strandDark": 0.7,
-   "segs": 12,
+   "strandDeep": 0.34,
+   "strandTurnsPerM": 7,
+   "strandDark": 1.0,
+   "segs": 10,
    "tileM": 0.2,
    "moss": 0.0,
-   "wet": [0.15, 0.4]
+   "wet": [
+    0.15,
+    0.4
+   ],
+   "fray": {
+    "strands": 6,
+    "thickM": 0.011,
+    "lengthM": [
+     0.04,
+     0.07
+    ],
+    "fanDeg": 38,
+    "segs": 5,
+    "cutM": 0.02
+   }
   }
  }
 }
