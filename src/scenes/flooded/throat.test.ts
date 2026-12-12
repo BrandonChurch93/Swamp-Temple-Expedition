@@ -147,6 +147,9 @@ describe('the flooded room: the throat between two solids is shut by an unseen s
     // He comes to the far corner of the flooded room as he did, and stands: the side sends him nowhere else.
     for (const x of walks) expect(x.stands && x.at.startsWith(`${UNIT}.`), told(x)).toBe(true);
     for (const x of walks) expect(Math.hypot(x.place[0] - throats[0].from[0], x.place[2] - throats[0].from[1]), told(x)).toBeLessThan(4 * body);
+    // Nor does he stand in the throat: at each heading one of its two corners is out of his reach. The room without the
+    // side fails this line at all three headings: there he stands within reach of both (the broken copy below).
+    for (const x of walks) expect(Math.max(...[throats[0].from, throats[0].to].map((corner) => Math.hypot(x.place[0] - corner[0], x.place[2] - corner[1]))), told(x)).toBeGreaterThan(body / 2 + 0.01);
   });
 
   it('fails on a broken copy: without the side he stands in the throat at each of the three headings, and the keys that free him are D, A, A, not the whole room\'s A, A, A', () => {
