@@ -1,0 +1,10 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view heart.test --out out/work/n4284/heart.test.t71.png
+
+still: out/work/n4284/heart.test.t71.png
+  the world, the view heart.test in the state it names: the preset heart at tick 0; from the camera of S12 in area 8; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 1663.78 s to draw, 8.76 s to load
+  of the 1663.785 s to draw: 1660.785 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 3.000 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 ce667ae7a1d756ca3583f2d56dfdbd0c482dedf1f38f85d6dee5454dabfa3d32
+  No stand-in piece is in the list the picture is drawn from: it names 318 built models of 314 parts and 11 built sheets of water of 11 parts.

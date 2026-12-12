@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 827ddcdbf71a33f447ee92078add3418d8904148 on agent/scenes-far-heart-idol (origin/main: 4bf39c647f5815db5612a60b2ce1fa23158aad66)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4284 N3848_OUT=/home/user/workspace/ste/out/work/n4284 npx vitest run tests/core/whole-take-draws.test.ts src/scenes/escape/escape.test.ts tests/creatures/spider.test.ts src/scenes/logrun/walk.test.ts tests/hands/route-hands.test.ts src/scenes/heart/held.test.ts src/scenes/heart/roots.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4284/slow-idol.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 881 MB
+git status --short before: ?? node_modules;
+START: 11:43:33 PM MT, Dec 11, 2026

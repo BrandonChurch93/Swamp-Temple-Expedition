@@ -1,0 +1,9 @@
+RC: 0
+END: 11:29:55 PM MT, Dec 11, 2026
+free after: 3198 MB where it wrote; work disk 884 MB
+written: 88 files, 37 MB
+749992 21830515d8f3021836ad46d5af29b3107afe08443ea384ded12e7f077f644ea3 roots-round-the-idol.whole.glb
+776952 a3028e9345d7429583184c09f95fff70a9387c1727528416bb9a0c114a073310 roots-round-the-idol.cut.glb
+120192 83a55f1927c19ac6dea2cdb086bb28158af80d6e47c66986332b15f2e3c8c145 rough/roots-round-the-idol.whole.glb
+163124 dd0ddc9fd51242bd2ef19945488afc64b8a0aba987a2db6e099b6f36a0e26b8a rough/roots-round-the-idol.cut.glb
+git status --short of the bake tree after: 

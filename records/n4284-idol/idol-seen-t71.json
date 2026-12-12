@@ -1,0 +1,49 @@
+{
+ "what": "the idol's figure in the camera of S12 (view heart.test): rays from the camera to the middles of its triangles",
+ "stone": "/dev/shm/far-n4284/t71",
+ "camera": {
+  "p": [
+   -0.301,
+   0.225,
+   -39.8
+  ],
+  "look_at": [
+   -0.175,
+   0.179,
+   -44.798
+  ],
+  "vfov_deg": 34.62
+ },
+ "pointsTowardTheCamera": 1494,
+ "seenShare": 0.873,
+ "byHeight": {
+  "the top quarter (the head)": {
+   "points": 309,
+   "seenShare": 1.0
+  },
+  "the upper middle (the chest)": {
+   "points": 493,
+   "seenShare": 0.921
+  },
+  "the lower middle": {
+   "points": 380,
+   "seenShare": 0.934
+  },
+  "the lowest quarter": {
+   "points": 312,
+   "seenShare": 0.599
+  }
+ },
+ "hidFirstBy": {
+  "roots-round-the-idol.whole.glb : cracked-grey-root-bark": 0.127
+ },
+ "hidByAtAll": {
+  "roots-round-the-idol.whole.glb : cracked-grey-root-bark": 0.127
+ },
+ "near": {
+  "giant-tree-of-the-heart-root-flare.glb : bark-of-the-heart-tree": 308,
+  "giant-tree-of-the-heart-trunk.glb : bark-of-the-heart-tree": 1512,
+  "roots-of-the-tree-down-its-trunk-and-over-the-altar.glb : bark-of-the-heart-tree": 380,
+  "roots-round-the-idol.whole.glb : cracked-grey-root-bark": 16600
+ }
+}

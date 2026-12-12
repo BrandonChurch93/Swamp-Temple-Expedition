@@ -1,0 +1,33 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/heart/roots.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 454[2mms[22m[39m
+     [32m✓[39m names the two pieces of the one thing in every set, each a binary glTF 2 beside its table with the table's bytes and hash, wearing only surfaces the look holds; a changed byte is caught[32m 64[2mms[22m[39m
+     [32m✓[39m keeps the whole file inside its thing's box of the layout; a file moved is caught[32m 4[2mms[22m[39m
+     [32m✓[39m makes every strand of the cut file in short lengths that part at the cut: a stub that stays inside the box and swings, and lengths no longer than the bake lets a length be, each of which stood in the box, drops and lies at its rest no lower than the floor[32m 11[2mms[22m[39m
+     [32m✓[39m takes the time of the fall from the heart's own key, follows it when it changes, fails by its name without it, and lists no key of the gate[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the tick of the cut in the slot from the tick the machete cuts the roots, and none in a state made after the cut[32m 94[2mms[22m[39m
+     [32m✓[39m draws, by a list that names the two files, the whole file before the cut, every node of the cut file as a model of its own while the pieces move, the cut file after, the same from the same tick, lower by what the temple went down, and never the grey box; by this folder's list as it stands, what its row names[32m 178[2mms[22m[39m
+[31m     [31m×[31m sees at least 0.8 of the figure's near side, 0.98 of its head and 0.85 of its chest[39m[32m 52[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a root laid across the head, and no roots at all read as all seen[32m 47[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/heart/roots.test.ts[2m > [22mthe idol is seen past the roots round it, from the camera of its picture[2m > [22msees at least 0.8 of the figure's near side, 0.98 of its head and 0.85 of its chest
+[31m[1mAssertionError[22m: seen {"all":0.48058902275769744,"head":0.36423841059602646,"chest":0.452}: expected 0.48058902275769744 to be greater than or equal to 0.8[39m
+[36m [2m❯[22m src/scenes/heart/roots.test.ts:[2m280:54[22m[39m
+    [90m278|[39m     [34mexpect[39m(places[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m500[39m)[33m;[39m
+    [90m279|[39m     [35mconst[39m seen [33m=[39m [34mseenPast[39m([34mwholeFile[39m())[33m;[39m
+    [90m280|[39m     expect(seen.all, `seen ${JSON.stringify(seen)}`).toBeGreaterThanOr…
+    [90m   |[39m                                                      [31m^[39m
+    [90m281|[39m     expect(seen.head, `seen ${JSON.stringify(seen)}`).toBeGreaterThanO…
+    [90m282|[39m     expect(seen.chest, `seen ${JSON.stringify(seen)}`).toBeGreaterThan…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 06:32:23
+[2m   Duration [22m 6.55s[2m (transform 845ms, setup 0ms, import 5.92s, tests 454ms, environment 0ms)[22m
+

@@ -1,0 +1,1 @@
+before the quick list (writes its log, dips about 20 MB): work disk 881 MB, memory disk 3198 MB

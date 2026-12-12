@@ -1,0 +1,62 @@
+{
+ "heart.test.before": {
+  "size": [
+   2720,
+   1530
+  ],
+  "figureBoxMeanY": 62.8,
+  "figureBoxRGB": [
+   63.8,
+   64.5,
+   42.7
+  ],
+  "figureBoxP10_50_90": [
+   31.4,
+   67.5,
+   87.2
+  ],
+  "ringRoundMeanY": 55.4,
+  "ringP10_50_90": [
+   29.8,
+   51.0,
+   84.5
+  ],
+  "quartersTopDownMeanY": [
+   63.7,
+   62.5,
+   64.8,
+   60.9
+  ],
+  "greenOverRed": 1.012
+ },
+ "heart.test.t71": {
+  "size": [
+   2720,
+   1530
+  ],
+  "figureBoxMeanY": 54.6,
+  "figureBoxRGB": [
+   49.8,
+   57.5,
+   40.3
+  ],
+  "figureBoxP10_50_90": [
+   28.4,
+   54.7,
+   81.6
+  ],
+  "ringRoundMeanY": 45.1,
+  "ringP10_50_90": [
+   28.0,
+   42.1,
+   66.9
+  ],
+  "quartersTopDownMeanY": [
+   50.5,
+   53.8,
+   55.5,
+   57.5
+  ],
+  "greenOverRed": 1.153
+ }
+}

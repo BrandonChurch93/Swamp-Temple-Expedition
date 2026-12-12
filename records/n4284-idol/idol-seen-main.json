@@ -1,0 +1,52 @@
+{
+ "what": "the idol's figure in the camera of S12 (view heart.test): rays from the camera to the middles of its triangles",
+ "stone": "/home/user/workspace/ste/out/work/wt-far2/public/models/heart/stone",
+ "camera": {
+  "p": [
+   -0.301,
+   0.225,
+   -39.8
+  ],
+  "look_at": [
+   -0.175,
+   0.179,
+   -44.798
+  ],
+  "vfov_deg": 34.62
+ },
+ "pointsTowardTheCamera": 1494,
+ "seenShare": 0.484,
+ "byHeight": {
+  "the top quarter (the head)": {
+   "points": 309,
+   "seenShare": 0.362
+  },
+  "the upper middle (the chest)": {
+   "points": 493,
+   "seenShare": 0.473
+  },
+  "the lower middle": {
+   "points": 380,
+   "seenShare": 0.568
+  },
+  "the lowest quarter": {
+   "points": 312,
+   "seenShare": 0.519
+  }
+ },
+ "hidFirstBy": {
+  "roots-round-the-idol.whole.glb : cracked-grey-root-bark": 0.29,
+  "roots-round-the-idol.whole.glb : hanging-root-curtain": 0.226
+ },
+ "hidByAtAll": {
+  "roots-round-the-idol.whole.glb : cracked-grey-root-bark": 0.295,
+  "roots-round-the-idol.whole.glb : hanging-root-curtain": 0.363
+ },
+ "near": {
+  "giant-tree-of-the-heart-root-flare.glb : bark-of-the-heart-tree": 308,
+  "giant-tree-of-the-heart-trunk.glb : bark-of-the-heart-tree": 1512,
+  "roots-of-the-tree-down-its-trunk-and-over-the-altar.glb : bark-of-the-heart-tree": 380,
+  "roots-round-the-idol.whole.glb : cracked-grey-root-bark": 1224,
+  "roots-round-the-idol.whole.glb : hanging-root-curtain": 1048
+ }
+}

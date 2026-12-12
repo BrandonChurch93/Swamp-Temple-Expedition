@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 8259553b126fbd1e66957e28396df9e4f7940f81 on agent/scenes-far-heart-idol (origin/main: 8f8401fcaea2771cb01a05ff733f0ceb6f70ecc3)
+COMMAND: npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | awk 'NF {print $1}') < /dev/null > /home/user/workspace/ste/out/work/n4291/quick-idol-merge.raw.log 2>&1   (317 files of the list; sha256 of the list 1af0f058ebe38445)
+processes of earlier starts alive (pgrep count): 0
+free before: 854 MB
+git status --short before: ?? node_modules;
+START: 12:19:54 AM MT, Dec 12, 2026
