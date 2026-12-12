@@ -107,6 +107,24 @@ view landing.test
   light, read by code and not by eye: mean 88.5 of 255; 0.0 % of the pixels under 8
   seconds: 119.79 to draw, 8.53 to load (the tool's own line)
   command: npm run still -- --scene world --view landing.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/landing.test.png
+view causeway.test
+  file views-1b9ffa497/causeway.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1416527 bytes
+  tick 0 (preset causeway); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 b73b1a09dfe4c028ef99402d1b41d232e690c7052980f14c149a582dd7be99cc (the same as the record's)
+  light, read by code and not by eye: mean 73.4 of 255; 0.3 % of the pixels under 8
+  seconds: 119.44 to draw, 8.29 to load (the tool's own line)
+  command: npm run still -- --scene world --view causeway.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/causeway.test.png
+view alligator.test
+  file views-1b9ffa497/alligator.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1141241 bytes
+  tick 479 (preset setback.boardwalk.end); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 09441cb8ac234e99052fe7aa7c942bba123c641d686aa7a725855248e75227ae (the same as the record's)
+  light, read by code and not by eye: mean 46.2 of 255; 0.1 % of the pixels under 8
+  seconds: 71.30 to draw, 8.58 to load (the tool's own line)
+  command: npm run still -- --scene world --view alligator.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/alligator.test.png
 
 The rows of the script (seconds by the clock, the tool's start and end with it):
 ROW heart.test RC 0 seconds 124 bytes 1361421 ended 08:09:55
@@ -121,3 +139,5 @@ ROW gate.test RC 0 seconds 144 bytes 1374559 ended 08:29:14
 ROW crossing.test RC 0 seconds 160 bytes 1326414 ended 08:31:54
 ROW boardwalk.test RC 0 seconds 139 bytes 1338771 ended 08:34:13
 ROW landing.test RC 0 seconds 134 bytes 1181606 ended 08:36:27
+ROW causeway.test RC 0 seconds 133 bytes 1416527 ended 08:38:40
+ROW alligator.test RC 0 seconds 86 bytes 1141241 ended 08:40:06
