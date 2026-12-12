@@ -3213,6 +3213,11 @@ none
 - Dec 11, 2026, 5:33 PM MT: Batch 136: the new case of tests/core/page.test.mjs (part window) is UNRUN on this machine, which runs no page test; its runs are engine's and perform's, in the gate mail.
 - Dec 11, 2026, 6:35 PM MT: Landed, by addendum 019: batch 137, agent/scenes-far-gap-sideways 94ebb95e8 merged into main: far's measure of the gap walked sideways: one new test file, four cases; end list item 12, build 1
 - Dec 11, 2026, 6:35 PM MT: Recorded: the slow list grown by far's new test file src/scenes/escape/gap-sideways.test.ts, 44 s by far's own run; 61 slow files, 311 quick.
+- Dec 11, 2026, 6:35 PM MT: The light gate of 2f62d0b37 (gate mail, 6:18 PM): 30 slow files RC 0, 240 cases, six builders' machines; quick set whole here, 311 files RC 0; the other 30 not rerun.
+- Dec 11, 2026, 6:35 PM MT: On the lead's leave of 5:21 PM the staged folder site-f4be589b9-w was removed, 342 MB, free 691 to 1,032 MB; four differing files and its lists kept (out/work/in/root/ask38-removal-dec11.md).
+- Dec 11, 2026, 6:35 PM MT: Walk's stills: escape.test and escape.walker were cut at the runner's 2,400 s, never drawn; I ruled each once under 5,400 s, no third try, a cut spider still likewise; else NOT MADE.
+- Dec 11, 2026, 6:35 PM MT: Batch 137: far's gap-sideways.test.ts ran once on the merged tree in the trial g140, green; it stands in the slow list, not in the named head 2f62d0b37 or its staged folder.
+- Dec 11, 2026, 6:35 PM MT: Fault 94: mine: the trial g140's merge abort failed on a stale index entry of tests/SLOW-SET.txt; the clone stood mid-merge under a minute; mended by an index refresh and the abort; nothing landed.
 
 ## From planning (Dec 1, 2026)
 
