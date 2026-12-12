@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch193 is on `main`; batch194 is not cut.
+- Open step: batches: batch194 is on `main`; batch195 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3337,6 +3337,7 @@ none
 - Dec 12, 2026, 9:15 AM MT: Landed, by addendum 019: batch 191, agent/hands-lidcolour f094c9580 merged into main: the lantern's lid a shade greyer, nearer its picture; a small step; unreviewed.
 - Dec 12, 2026, 9:15 AM MT: Landed, by addendum 019: batch 192, agent/roomwater-churn-place 63780517d merged into main: the escape's floor foam in longer streaks; at the left foot the light is short, not the foam.
 - Dec 12, 2026, 9:16 AM MT: Landed, by addendum 019: batch 193, agent/hero-escape-froth 3c6808673 merged into main: the escape's falls' feet in pale broken heaps; a reader not fresh: nearer; neither yet reads as froth.
+- Dec 12, 2026, 9:58 AM MT: Landed, by addendum 019: batch 194, agent/creatures-spider-rear-place aa13461db merged into main: the reared spider's hind feet step out to a place of the rig and home again; the take the same; unreviewed.
 
 ## From planning (Dec 1, 2026)
 

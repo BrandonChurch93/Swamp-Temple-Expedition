@@ -89,9 +89,9 @@ function inWebs(world: World, tick: number, dropAt: number): SpiderSlot {
 function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot['body'], tick: number, world: World, n: SpiderNumbers, gait: boolean): Foot[] {
   const feet: Foot[] = slot.feet.map((f) => (f.began >= 0 && tick - f.began >= n.stepTicks ? { p: f.to, from: f.to, to: f.to, began: -1 } : f));
   if (gait) gaitSteps(feet, body, before, tick, world, n);
-  // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body.
+  // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body, the reared place while it rears.
   const again = plantsAgain(slot, feet, tick, n);
-  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again), began: tick };
+  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again, slot.action === 'rear'), began: tick };
   return stumbleFeet(slot, feet, tick, world, n);
 }
 
