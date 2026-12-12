@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /home/user/workspace/escape-record
+
+ ❯ |others| tests/world/risen-water.test.ts (11 tests | 1 failed) 2234ms
+     ✓ has a block of its own in the look file (`water.risen`), each number with its note; the way it runs is made one long; left out, the look reads none 8ms
+     ✓ is refused by the reader where a number of the block cannot be drawn: no way to run, a patch shorter along the run than across it, no length to see over or to a patch, a share over the whole 15ms
+     ✓ is one sheet over many rooms that stands off the room's own line: a sheet at the room's line is the room's own, and so is a sheet that lies whole in a room at any height 3ms
+     ✓ in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of  1334ms
+     ✓ is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area  312ms
+     ✓ hand every water that is not risen the numbers it had: a pool that was never told, one told the water is not risen, one that wore the block and took it off, and one whose look file has no block 4ms
+     ✓ hand risen water the block: its silt and sight in place of the room's, its run, its foam, the room's sides and the feet of falling water; all three sheets read the same numbers 2ms
+     ✓ read the block in no line that water which is not risen reaches: every line of the sheets that names a number of the block stands under the test of risen water 2ms
+     ✓ are the sources of particles born at the water's line in the room's plan: the middle of each one's box and half its width; none of a source born over the water, under it or outside the room, nor of a thing that is no source; the first few alone 1ms
+     ✓ at the judged state of the escape are two in the hall, one at the foot of each torrent, and none in any other room 268ms
+     × keep their foam round themselves and leave the near sheet of the view escape.test its own tones: at the view's state each foot has more foam than water at its middle; the sheet in the half metre before the camera is more water than foam, and somewhere on it the feet add next to nothing, so that the near sheet is not one even tone 281ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/world/risen-water.test.ts > the feet of falling water on a room's water > keep their foam round themselves and leave the near sheet of the view escape.test its own tones: at the view's state each foot has more foam than water at its middle; the sheet in the half metre before the camera is more water than foam, and somewhere on it the feet add next to nothing, so that the near sheet is not one even tone
+AssertionError: expected 0.6 to be less than 0.06
+ ❯ tests/world/risen-water.test.ts:384:31
+    382|     }
+    383|     expect(wide.length).toBe(221);
+    384|     expect(Math.max(...wide)).toBeLessThan(r.foamFoot01 / 10);
+       |                               ^
+    385|     for (const foot of feet) {
+    386|       // Where the foot's foam ends, in metres down the run from its m…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  07:18:16
+   Duration  6.67s (transform 1.36s, setup 0ms, import 4.15s, tests 2.23s, environment 0ms)
+
