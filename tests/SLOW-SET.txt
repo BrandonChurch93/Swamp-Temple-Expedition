@@ -62,3 +62,4 @@ tests/hands/route-hands.test.ts 46 s (hands' own run on 78a027a12, Dec 11, 2026:
 src/scenes/escape/gap-angles.test.ts 35 s (far's own run on 6b0963ac3, Dec 11, 2026: 5 cases, about 35 s)
 src/scenes/escape/gap-leads.test.ts 50 s (the deputy's single run in the lead's clone, the trial of batches 111 to 116, Dec 11, 2026: 4 cases, 50.41 s)
 src/walk/person-coarse.test.ts 311 s (the deputy's single run in the lead's clone, the trial of batches 111 to 116, Dec 11, 2026: 5 cases, 310.99 s; walk's own run on its machine 63 s)
+src/scenes/escape/gap-sideways.test.ts 44 s (far's own run on 94ebb95e8, Dec 11, 2026: 4 cases, 44 s; the deputy's single run in the lead's clone beside its landing, the trial g140)

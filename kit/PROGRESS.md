@@ -3212,6 +3212,7 @@ none
 - Dec 11, 2026, 5:33 PM MT: The band hunt ended (the lead, 5:21 PM): no solid band on rows 694 to 746 in my captures or near's 141 pictures; a soft one under a half, tilted 19 degrees.
 - Dec 11, 2026, 5:33 PM MT: Batch 136: the new case of tests/core/page.test.mjs (part window) is UNRUN on this machine, which runs no page test; its runs are engine's and perform's, in the gate mail.
 - Dec 11, 2026, 6:35 PM MT: Landed, by addendum 019: batch 137, agent/scenes-far-gap-sideways 94ebb95e8 merged into main: far's measure of the gap walked sideways: one new test file, four cases; end list item 12, build 1
+- Dec 11, 2026, 6:35 PM MT: Recorded: the slow list grown by far's new test file src/scenes/escape/gap-sideways.test.ts, 44 s by far's own run; 61 slow files, 311 quick.
 
 ## From planning (Dec 1, 2026)
 
