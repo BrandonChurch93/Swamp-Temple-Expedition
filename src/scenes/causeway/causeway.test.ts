@@ -14,7 +14,7 @@ import { makeState } from '../../walk/state.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
 import { bedSolids, builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
-import { builtVines } from './draw.ts';
+import { builtVines, weirs } from './draw.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
 const vinesOf = (slot: unknown) => (slot as CausewaySlot).vines;
@@ -35,7 +35,7 @@ describe('the causeway', () => {
     // file of the page's tier from each one's list.
     // Before the cut the vines' built files stand with them (./draw.ts, builtVines): each is the layout's vines and nothing else.
     const vines = builtVines(sources, false);
-    expect(models).toEqual([...vines, ...heads]);
+    expect(models).toEqual([...vines, ...heads, ...weirs(sources)]);
     expect(vines.length).toBeGreaterThan(0);
     expect(vines.filter((model) => model.part !== vinesPart)).toEqual([]);
     expect(heads.length).toBe(solids.length);

@@ -1,0 +1,8 @@
+{
+  "note": "The cut stone wall each side of the flight, seen from the crossing: each wing of the head platform runs on outward as a second length of its own stone, its own made file drawn once more, moved by its own width along x (3.6 m: world/layout.json, area 3, the wings are 3.6 m wide, x 1.4 to 5), so that stone stands from x 5 to 8.6 at z 17 to 20 with the wings' top, 0.00. On its own, with the site's water as it is (the lead's words of Dec 12, 2026, 3:32 PM MT, the deputy's note n4661: offered as its own change). No row of the layout, no new part, no solid of the walk: drawn, never walked.",
+  "piece": "wall",
+  "lengths": [
+    { "of": "Head platform, left wing", "byM": [-3.6, 0, 0] },
+    { "of": "Head platform, right wing", "byM": [3.6, 0, 0] }
+  ]
+}

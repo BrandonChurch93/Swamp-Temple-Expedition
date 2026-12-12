@@ -23,8 +23,9 @@ import { buildOf, type UnitBuild } from '../area.ts';
 import { builtModels, fallingModels, PIECES, type ModelTable } from '../boardwalk/models.ts';
 import { fallTicks, type CutSlot } from '../cut.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
-import { builtHeads } from './sample/head.ts';
+import { builtHeads, stone } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
+import wall from './wall.json';
 
 /** The built files of the thick vines that stand at a state of the cut, as scenes_near_builder's table names them: none where the table has no row for that state. */
 export function builtVines(sources: WalkSources, cut: boolean): BuiltModel[] {
@@ -50,12 +51,32 @@ export function vinesAt(vines: CutSlot, world: World): BuiltModel[] {
 // on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
 const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
 
+/** The file of the walls beside the wings (./wall.json): the label of a length beside its part, and each length: the stone of the layout it is a second length of, and by how far that stone's file is moved, in metres. */
+export interface Wall {
+  piece: string;
+  lengths: readonly { of: string; byM: readonly number[] }[];
+}
+
+/**
+ * The cut stone wall each side of the flight, beyond the wings of the head platform (./wall.json): each wing runs on
+ * outward as a second length of its own stone. The wing's own made file is drawn once more, as the wing is
+ * (./sample/head.ts, stone: its files by tier, its turn), moved as the file says and never scaled: a piece of the wing's
+ * own part. It is no thing of the layout: the walk has no floor and no solid of it, it carries no state and stops nobody.
+ */
+export function weirs(sources: WalkSources, file: Wall = wall): BuiltModel[] {
+  return file.lengths.map((length) => {
+    const wing = stone(sources, length.of);
+    const [x, y, z] = wing.pose.p;
+    return { ...wing, piece: file.piece, pose: { p: [x + length.byM[0], y + length.byM[1], z + length.byM[2]], q: wing.pose.q } };
+  });
+}
+
 export const drawing: FolderDrawing<CausewaySlot> = {
   slot: UNIT,
   draw: (slot, _tick, world): DrawThing[] => {
     const heads = builtHeads(world.sources);
     const vines = vinesAt(slot.vines, world);
     const built = new Set([...heads, ...vines].map((model) => model.part));
-    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
+    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads, ...weirs(world.sources)];
   },
 };
