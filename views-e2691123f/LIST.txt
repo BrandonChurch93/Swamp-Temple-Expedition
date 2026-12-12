@@ -1,0 +1,23 @@
+MEASURED. Test-view frames of n4571, drawn once each by the tool, frame alone, preview tier, 1280x720, in my scratch tree at the head each row names (built there by npm run build). Unmarked; not opened by me. A record's stand-in flag is given in each row.
+view escape.test
+  file views-e2691123f/escape.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1329813 bytes
+  tick 900 (preset escape); tier preview; stand-in flag of the record: True
+  head e2691123fc01d785e133fb59a5d6c33198b864aa (dirty: False)
+  sha256 cbe7c993026f9a5bf94abbb3c33e02adb5610df97cf4b595448de954f438d400 (the same as the record's)
+  light, read by code and not by eye: mean 92.6 of 255; 0.5 % of the pixels under 8
+  seconds: 172.04 to draw, 9.78 to load (the tool's own line)
+  command: npm run still -- --scene world --view escape.test --tier preview --width 1280 --height 720 --out out/work/views-e2691123f/escape.test.png
+view hands.test
+  file views-e2691123f/hands.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1409619 bytes
+  tick 0 (preset boardwalk); tier preview; stand-in flag of the record: False
+  head e2691123fc01d785e133fb59a5d6c33198b864aa (dirty: False)
+  sha256 9ffebf38ced20db9f7512d90e78fb486fc94c2a52b073711ba24763584c9d2df (the same as the record's)
+  light, read by code and not by eye: mean 62.4 of 255; 0.0 % of the pixels under 8
+  seconds: 123.32 to draw, 9.33 to load (the tool's own line)
+  command: npm run still -- --scene world --view hands.test --tier preview --width 1280 --height 720 --out out/work/views-e2691123f/hands.test.png
+
+The rows of the script (seconds by the clock, the tool's start and end with it):
+ROW escape.test RC 0 seconds 188 bytes 1329813 ended 09:25:40
+ROW hands.test RC 0 seconds 138 bytes 1409619 ended 09:27:58
