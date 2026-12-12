@@ -19,6 +19,7 @@ import { rootPath } from '../../tools/lib/config.mjs';
 import { FIXES } from '../../pipeline/sound/lib/fix.mjs';
 import { LEDGER_PATH, WORDS, callsOf, notKnownLines, wordsNotKnown } from '../../pipeline/sound/sound.mjs';
 import { config, cues, prompts, workDir } from './helpers.mjs';
+import { FETCH_NOT_HELD, fetchLine } from '../../pipeline/sound/lib/code.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TRAP = join(HERE, 'no-network-trap.cjs');
@@ -226,5 +227,46 @@ describe('the words the tool knows', () => {
     // One asking and one place where it stops; the file that holds the two lines of the placing has none of its own.
     expect([...soundText.matchAll(/wordsNotKnown\(process\.argv\.slice\(2\)\)/g)]).toHaveLength(1);
     expect(readFileSync(PLACING_MJS, 'utf8')).not.toContain('process.argv');
+  });
+});
+
+// Where the tool fetches (the lead, Dec 11, 2026, 7:37 PM MT: "Fetched goes on the end list; until mended the tool
+// says that promise is not held"; the deputy's note n4250). The line is started as it is started by hand, behind the
+// same trap: a mend that is no trial asks first whether the sound code is the branch's, and that asks a fetch of
+// this repo. The tool says the line; the trap writes the fetch down and does not start it; the tool stops there.
+// tests/sound/promises.test.mjs holds that no fetch in the sound code stands without the line before it.
+describe('npm run sound, where it fetches', () => {
+  const take = callsOf('all', config, cues, prompts)[0].take;
+
+  it('a mend that is no trial says, where it fetches this repo, that what the fetch brings is not bound to the allow list: that promise is not held', () => {
+    const run = started(['--fix', take, '--do', 'trim']);
+    expect(run.stderr).toBe('');
+    expect(run.status).toBe(2);
+    const lines = run.stdout.trimEnd().split('\n');
+    // The first line said, once, in these words.
+    expect(lines[0]).toBe(fetchLine('this repo'));
+    expect(lines[0]).toBe(`FETCHING from this repo: ${FETCH_NOT_HELD}`);
+    expect(lines[0]).toContain('is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it');
+    expect(lines.filter((l) => l.includes('that promise is not held'))).toHaveLength(1);
+    // The one fetch it asked for is the one program it asked for, and the trap did not start it: nothing was reached.
+    expect(run.entries[0]).toEqual({ kind: 'trap', laid: true, credential: 'unset' });
+    expect(run.network).toEqual([]);
+    expect(run.spawns).toEqual([{ kind: 'spawn', by: 'spawnSync', command: 'git', args: ['fetch', 'origin'], started: false }]);
+    expect(lines.slice(1)).toHaveLength(2);
+    expect(lines[1]).toBe('no call was made; nothing was charged');
+    expect(lines[2]).toContain('STOPPED: ');
+    expect(lines[2]).toContain('the fetch of this repo failed');
+  });
+
+  it.each([
+    ['--place'],
+    ['--pack --placeholders --weigh'],
+    ['--dry-run price'],
+  ])('a line that fetches nothing does not say it: %s', (line) => {
+    const run = started(line.split(' '));
+    expect(run.stdout).not.toContain('FETCHING');
+    expect(run.stdout).not.toContain('that promise is not held');
+    expect(run.spawns.filter((e) => e.command === 'git' && e.args.includes('fetch'))).toEqual([]);
+    expect(run.network).toEqual([]);
   });
 });

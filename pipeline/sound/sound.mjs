@@ -50,6 +50,7 @@ import { checkFile } from './lib/checks.mjs';
 import { addAssetsRow, addTake, promptRecord, recordPath, takeSection, writePromptRecord } from './lib/records.mjs';
 import { liveService, handleGiven, NO_HANDLE } from './lib/service.mjs';
 import { codeOnBranch } from './lib/code.mjs';
+import { sayFetch } from './lib/code.mjs';
 // The place line and the pack line stand in a file of their own, which loads no file that fetches (./placing.mjs).
 import { LEDGER_PATH, packCommand, placeCommand, placingOnMain } from './placing.mjs';
 
@@ -148,6 +149,7 @@ function git(cwd, args) {
 function privatePushed(config) {
   const dir = rootPath(config.elevenlabs.sourceRepo.path);
   if (!existsSync(`${dir}/.git`)) return { ok: false, why: 'the private sound repo is not cloned at its path' };
+  sayFetch('the private sound repo');
   if (!git(dir, ['fetch', 'origin']).ok) return { ok: false, why: 'the fetch of the private sound repo failed' };
   const dirty = git(dir, ['status', '--porcelain']).out;
   if (dirty) return { ok: false, why: 'the private sound repo holds files that are not committed' };
@@ -204,6 +206,7 @@ export function livePorts(config) {
         git(privateDir, ['add', '-A']);
         const c = commitAs(privateDir, `Sound: ${call.take} as bought`, config);
         if (!c.ok) return { ok: false, why: `the commit in the private sound repo failed: ${c.err.split('\n').pop()}` };
+        sayFetch('the private sound repo');
         git(privateDir, ['fetch', 'origin']);
         const m = git(privateDir, ['merge', '--no-edit', '@{u}']);
         if (!m.ok) return { ok: false, why: 'the merge in the private sound repo failed' };
@@ -245,6 +248,7 @@ function afterFix({ take, kept, shipPath, record, steps, config }) {
     git(privateDir, ['add', '--', shipPath.slice(privateDir.length + 1)]);
     const c = commitAs(privateDir, `Sound: ${take} mended at no cost (${steps.join(', ')})`, config);
     if (!c.ok) return { ok: false, why: `the commit in the private sound repo failed: ${c.err.split('\n').pop()}` };
+    sayFetch('the private sound repo');
     git(privateDir, ['fetch', 'origin']);
     if (!git(privateDir, ['merge', '--no-edit', '@{u}']).ok) return { ok: false, why: 'the merge in the private sound repo failed' };
     const p = git(privateDir, ['push', 'origin', 'HEAD']);

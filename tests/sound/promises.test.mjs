@@ -21,6 +21,10 @@ import { rootPath } from '../../tools/lib/config.mjs';
 import { STAMP_FILE } from '../../pipeline/sound/lib/place.mjs';
 import { packCommand, placeCommand } from '../../pipeline/sound/placing.mjs';
 import { filesOf, git, placeWorld, portsOf, sha256, tone } from './place-world.mjs';
+import { vi } from 'vitest';
+import { mkdirSync } from 'node:fs';
+import { FETCH_NOT_HELD, codeOnBranch, fetchLine, sayFetch } from '../../pipeline/sound/lib/code.mjs';
+import { workDir } from './helpers.mjs';
 
 const PLACED = ['T01.1', 'T02.1', 'T03.1', 'T05.1'];
 const AS_BOUGHT = ['T01.1', 'T02.1', 'T03.1'];
@@ -249,5 +253,71 @@ describe('the second promise: nothing off the allow list fetched, placed or pack
       expect(code.get(f), f).not.toMatch(/'fetch'|'merge'|'push'|'clone'|'pull'|'curl'|https?:\/\/|\bfetch\s*\(/);
       expect(code.get(f), f).not.toMatch(/from '\.\.?\/(lib\/)?(service|buy|code)\.mjs'|from '\.\/sound\.mjs'|from '\.\.\/sound\.mjs'/);
     }
+  });
+});
+
+// FETCHED IS NOT HELD, and the tool says so (the lead, Dec 11, 2026, 7:37 PM MT: "Fetched goes on the end list; until
+// mended the tool says that promise is not held"; the deputy's note n4250). Nothing here binds a fetch to the list:
+// that is a mend owed. What is held here is that the tool says it wherever it fetches: no line of the sound code
+// asks git for a fetch without the line said on the line before it, and the line says these words. The tool
+// started by hand, behind the trap, is in tests/sound/words.test.mjs ("npm run sound, where it fetches").
+describe('fetched is not held to the allow list, and the tool says so wherever it fetches', () => {
+  it('no line of the sound code fetches without the line said on the line before it: three of the private sound repo in sound.mjs, one of this repo in lib/code.mjs', () => {
+    const dir = rootPath('pipeline', 'sound');
+    const files = ['placing.mjs', 'sound.mjs', ...readdirSync(join(dir, 'lib')).filter((n) => n.endsWith('.mjs')).sort().map((n) => `lib/${n}`)];
+    const sites = [];
+    for (const file of files) {
+      const lines = readFileSync(join(dir, file), 'utf8').split('\n');
+      lines.forEach((line, i) => {
+        if (/^\s*(\/\/|\/\*|\*)/.test(line) || !/'fetch'/.test(line)) return;
+        sites.push({ file, before: lines[i - 1].trim() });
+      });
+    }
+    expect(sites).toEqual([
+      { file: 'sound.mjs', before: "sayFetch('the private sound repo');" },
+      { file: 'sound.mjs', before: "sayFetch('the private sound repo');" },
+      { file: 'sound.mjs', before: "sayFetch('the private sound repo');" },
+      { file: 'lib/code.mjs', before: "sayFetch('this repo');" },
+    ]);
+  });
+
+  it('the line, word for word: what the fetch brings is not bound to the allow list; that promise is not held; what is fetched is never placed or packed unless the list names it', () => {
+    expect(FETCH_NOT_HELD).toBe('what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it');
+    expect(fetchLine('the private sound repo')).toBe(`FETCHING from the private sound repo: ${FETCH_NOT_HELD}`);
+    expect(fetchLine('this repo')).toBe(`FETCHING from this repo: ${FETCH_NOT_HELD}`);
+    expect(fetchLine('this repo').split('\n')).toHaveLength(1);
+    const said = [];
+    sayFetch('the private sound repo', (line) => said.push(line));
+    expect(said).toEqual([fetchLine('the private sound repo')]);
+  });
+
+  it('the question whether the sound code is the branch\'s says the line each time it is asked, and before git is asked for the fetch', () => {
+    // A repo of the test with no origin at all: the fetch fails on this machine and reaches nothing.
+    const root = join(workDir(), 'repo');
+    mkdirSync(root);
+    git(root, 'init', '-q');
+    const said = [];
+    const spy = vi.spyOn(console, 'log').mockImplementation((line) => { said.push(line); });
+    let first;
+    let second;
+    try {
+      first = codeOnBranch({ root, branch: 'main' });
+      second = codeOnBranch({ root, branch: 'main' });
+    } finally {
+      spy.mockRestore();
+    }
+    expect(said).toEqual([fetchLine('this repo'), fetchLine('this repo')]);
+    expect(first.ok).toBe(false);
+    expect(first.why).toContain('the fetch of this repo failed');
+    expect(second.ok).toBe(false);
+    // A question that names no branch asks no fetch and says no line.
+    const quiet = [];
+    const spy2 = vi.spyOn(console, 'log').mockImplementation((line) => { quiet.push(line); });
+    try {
+      expect(codeOnBranch({ root, branch: '' }).ok).toBe(false);
+    } finally {
+      spy2.mockRestore();
+    }
+    expect(quiet).toEqual([]);
   });
 });
