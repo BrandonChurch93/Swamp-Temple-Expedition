@@ -556,7 +556,12 @@ def eye(sh, s, side):
     r = HD['eyeBall01'] * TALL
     middle = base + Vector((0, brow_tall * HD['eyeUp01'], 0))
     half = (r, r, r * HD['eyeLong'])
-    out, upward, ahead = Vector((side, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+    # The axis the eye looks along: out to the side, turned eyeLookUpDeg up from there and eyeLookAheadDeg toward the nose (the nose points to -z). With both 0 it looks straight out, as the first eye did.
+    look_up, look_ahead = math.radians(HD.get('eyeLookUpDeg', 0.0)), math.radians(HD.get('eyeLookAheadDeg', 0.0))
+    straight = look_up == 0 and look_ahead == 0
+    out = Vector((side, 0, 0)) if straight else Vector((side * math.cos(look_up) * math.cos(look_ahead), math.sin(look_up), -math.cos(look_up) * math.sin(look_ahead)))
+    ahead = Vector((0, 0, 1)) if straight else (Vector((0, 0, 1)) - out * out.z).normalized()
+    upward = Vector((0, 1, 0)) if straight else ahead.cross(out).normalized() * side
     def at(theta, psi, k):
         """A point round the eye's middle: theta from the axis that looks out to the side, psi round that axis (0 up, a quarter turn the corner ahead), k times the ball's own size."""
         d = math.cos(theta) * out + math.sin(theta) * (math.cos(psi) * upward + math.sin(psi) * ahead)
@@ -603,6 +608,13 @@ def eye(sh, s, side):
     for ra, rb in zip(rows, rows[1:]):
         for j in range(A): sh.face([ra[j], ra[(j + 1) % A], rb[(j + 1) % A], rb[j]], middle)
 
+LIFT = None  # while the plates of a brow are made: how far over the skin the brow's own top stands at a place (top_plus)
+
+def top_plus(s, across01):
+    """A point on the top of what a plate stands on: the skin, or, while LIFT is set, the brow that lies on it."""
+    p = top_at(s, across01)
+    return p if LIFT is None else p + Vector((0, LIFT(s, across01), 0))
+
 def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=None, outward=False):
     """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's.
     outward: the scute stands out of the skin where it lies (a knob of the flank), not straight up as a plate of the back does."""
@@ -612,7 +624,7 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     sh.tag = 'scute'
     sh.bind = spine_weights(s)  # a plate is held whole as the skin under its middle is
     s0, s1 = clamp(s - long01 / 2), clamp(s + long01 / 2)
-    corners = [top_at(s0, across01 - wide01 / 2), top_at(s0, across01 + wide01 / 2), top_at(s1, across01 + wide01 / 2), top_at(s1, across01 - wide01 / 2)]
+    corners = [top_plus(s0, across01 - wide01 / 2), top_plus(s0, across01 + wide01 / 2), top_plus(s1, across01 + wide01 / 2), top_plus(s1, across01 - wide01 / 2)]
     middle = sum(corners, Vector()) / 4
     up = Vector((0, 1, 0))
     if outward:
@@ -632,8 +644,8 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     # The ridge leans back: low at the front, highest near the rear end, as a scute stands.
     # A blade of the tail's crest has places of its own for the two ends of its ridge (crestFrontAt01, crestBackAt01): its top end may stand past its foot's rear end, so that it leans.
     front_at, back_at = (SC['ridgeFrontAt01'], SC['ridgeBackAt01']) if knob else (SC.get('crestFrontAt01', SC['ridgeFrontAt01']), SC.get('crestBackAt01', SC['ridgeBackAt01']))
-    front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), front_at) + up * (tall_m * front_tall01), body_uv(lerp(s0, s1, front_at), theta(across01)))
-    back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), back_at) + up * (tall_m * (front_tall01 if knob else 1)), body_uv(lerp(s0, s1, back_at), theta(across01)))
+    front = sh.point(lerp(top_plus(s0, across01), top_plus(s1, across01), front_at) + up * (tall_m * front_tall01), body_uv(lerp(s0, s1, front_at), theta(across01)))
+    back = sh.point(lerp(top_plus(s0, across01), top_plus(s1, across01), back_at) + up * (tall_m * (front_tall01 if knob else 1)), body_uv(lerp(s0, s1, back_at), theta(across01)))
     inside = middle + sink
     # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
     rise = up * (tall_m * pad_up01)
@@ -645,7 +657,7 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     if knob:
         # A plate of the back is a low knob with a ridge: the keel is highest at plateMidAt01 of its run and falls to both ends.
         at = SC['plateMidAt01']
-        mid = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), at) + up * tall_m, body_uv(lerp(s0, s1, at), theta(across01)))
+        mid = sh.point(lerp(top_plus(s0, across01), top_plus(s1, across01), at) + up * tall_m, body_uv(lerp(s0, s1, at), theta(across01)))
         for a, b in ((pad[1], pad[2]), (pad[3], pad[0])):
             first, last = (front, back) if a is pad[1] else (back, front)
             sh.face([a, b, mid], inside); sh.face([b, last, mid], inside); sh.face([a, mid, first], inside)
@@ -877,6 +889,75 @@ def build():
         w_nose = half_width(HD['nostrilAt01']) * nose_wide(HD['nostrilAt01'])
         # The nostril's mound lies on the skin and follows it, as the brow does: it hangs nowhere over the tip of the snout.
         ridge(sh, HD['nostrilAt01'], side * HD['nostrilOut01'], HD['nostrilLong01'] * LONG, HD['nostrilWide01'] * w_nose * 2, HD['nostrilTall01'] * TALL, 'nostril')
+    # The plates of the head (head.plates): the skull's top and the snout's carry low plates as the back does, smaller toward the nose, each of its own
+    # size and tone, here and there one missing; none where a brow, an eye or a nostril's mound stands. And along the edge of the upper jaw, over the
+    # line of the mouth, one row of lip plates on each side: the jaw line.
+    HP = HD.get('plates')
+    if HP:
+        brow_s, brow_long = eye_at + HD['browAhead01'], HD['browLong01'] * HP['browClear']
+        nose_to = HD['nostrilAt01'] + HD['nostrilLong01'] * HP['nostrilClear']
+        s, i = HP['from01'], 0
+        while s < HP['to01']:
+            k = clamp((s - HP['from01']) / (HP['to01'] - HP['from01']))
+            size_m = lerp(HP['sizeM'][0], HP['sizeM'][1], k)
+            w = max(half_width(s) * nose_wide(s), 1e-6)
+            count = max(2, round(2 * HP['reach01'] * w / size_m))
+            for r in range(count):
+                across = ((r + 0.5) / count * 2 - 1) * HP['reach01']
+                at_s = s + size_m / LONG * HP['stagger01'] * (r % 2)
+                if chance(i, r, 21) < HP['gaps01'] or at_s < nose_to: continue
+                # Clear of the brow and of the eye on its flank: an oval round the brow's middle, browClear times the brow's own size.
+                # (Toward the head's middle the oval is as wide as the brow; outward of the brow's middle the eye stands, and no plate does.)
+                inner = HD['eyeOut01'] - abs(across)
+                if ((at_s - brow_s) / (brow_long / 2)) ** 2 + (max(inner, 0.0) / (HD['browWide01'] * HP['browClear'])) ** 2 < 1: continue
+                differ = 1 + HP['differ01'] * (2 * chance(i, r, 22) - 1)
+                scute(sh, at_s, across, size_m / LONG * HP['long01'] * differ, 2 * HP['reach01'] / count * HP['wide01'] * differ, HP['tall01'] * TALL * lerp(HP['tallAtNose01'], 1, k) * (1 + HP['differ01'] * (2 * chance(i, r, 23) - 1)), HP['frontTall01'], HP['padUp01'], True)
+            s += size_m / LONG
+            i += 1
+        LP = HP.get('lip')
+        if LP:
+            s, i = LP['from01'], 0
+            while s < min(LP['to01'], HINGE):
+                # Where the upper jaw's skin stands lipUp01 of the head's height over the line of the mouth: found on the skin itself.
+                want = mouth(s)[0] + LP['up01'] * (mouth(s)[2] - mouth(s)[1])
+                lo_a, hi_a = 0.0, 1.0
+                for _ in range(24):
+                    mid_a = (lo_a + hi_a) / 2
+                    if top_at(s, mid_a).y > want: lo_a = mid_a
+                    else: hi_a = mid_a
+                across = (lo_a + hi_a) / 2
+                long_m = LP['longM'] * (1 + LP['differ01'] * (2 * chance(i, 0, 24) - 1))
+                for side in SIDES:
+                    scute(sh, s, side * across, long_m / LONG * LP['long01'], LP['wide01'], LP['tall01'] * TALL * (1 + LP['differ01'] * (2 * chance(i, side, 25) - 1)), LP['frontTall01'], LP['padUp01'], True)
+                s += long_m / LONG
+                i += 1
+    # The plates of the brows (head.plates.brow): each brow carries small plates on its top, as the skull beside it does, so that it reads as scaled
+    # bone and not as a smooth lump; none where the eye and its lids stand.
+    BP = HP.get('brow') if HP else None
+    if BP:
+        global LIFT
+        w_b = max(half_width(eye_at + HD['browAhead01']), 1e-6)
+        b_s, b_long, b_wide, b_tall = eye_at + HD['browAhead01'], HD['browLong01'] * LONG, HD['browWide01'] * half_width(eye_at) * 2, HD['browTall01'] * TALL
+        lid_r = HD['eyeBall01'] * TALL * HD['lidWide'] * BP['eyeClear']
+        for side in SIDES:
+            def over(s_at, across, side=side):
+                rho = math.hypot((across - side * HD['eyeOut01']) * w_b / (b_wide / 2), (s_at - b_s) * LONG / (b_long / 2))
+                return max(0.0, b_tall * (HD['bumpRise01'] * math.sqrt(1 - rho * rho) - HD['bumpSink01'] * rho)) if rho < 1 else 0.0
+            LIFT = over
+            rows = max(1, round(b_long * BP['reach01'] / BP['sizeM']))
+            count = max(1, round(b_wide * BP['reach01'] / BP['sizeM']))
+            for i in range(rows):
+                for r in range(count):
+                    dz = ((i + 0.5 + BP['stagger01'] * (r % 2 - 0.5)) / rows - 0.5) * b_long * BP['reach01']
+                    dx = ((r + 0.5) / count - 0.5) * b_wide * BP['reach01']
+                    if math.hypot(dx / (b_wide / 2), dz / (b_long / 2)) > BP['reach01']: continue
+                    at_s, across = b_s + dz / LONG, side * HD['eyeOut01'] + dx / w_b
+                    # Clear of the eye and its lids: an oval round the eye's middle, eyeClear times the lids' own size.
+                    ex, ez = (across - side * (HD['eyeOut01'] + HD['browWide01'] * HD['eyeSide01'])) * w_b, (at_s - eye_at) * LONG
+                    if (side * ex > -lid_r * BP['innerClear01']) and math.hypot(ex / lid_r, ez / (lid_r * HD['eyeLong'])) < 1: continue
+                    differ = 1 + BP['differ01'] * (2 * chance(i, r + 7 * (side > 0), 26) - 1)
+                    scute(sh, at_s, across, b_long * BP['reach01'] / rows / LONG * BP['long01'] * differ, b_wide * BP['reach01'] / count / w_b * BP['wide01'] * differ, BP['tall01'] * TALL * (1 + BP['differ01'] * (2 * chance(i, r + 7 * (side > 0), 27) - 1)), BP['frontTall01'], BP['padUp01'], True)
+            LIFT = None
     step = (SC['to01'] - SC['from01']) / SC['alongCount']
     for i in range(SC['alongCount']):
         s = SC['from01'] + (i + 0.5) * step
@@ -1252,6 +1333,13 @@ def render(png):
         # The animal lies in its rest pose in the water: the bones are set, each by its name, as the rig will set them, and the skin follows.
         set_pose(RIG, REST['pose'])
         print(f"{UNIT}: the meeting: the stop of area {m['area']}, {m['farM']:.2f} m from the line; the eye at {tuple(round(c, 2) for c in eye)} in the animal's frame; the water {m['waterY']:.2f} m over the animal's middle; fov {m['fovDeg']}")
+    elif view.get('from') == 'head':
+        # Round the head, by angles: the look rests on the skull's top between the eyes; the eye of the view stands backM from it, awayDeg off the way the nose points (toward the animal's +x side) and upDeg over the ground.
+        cam.lens = view['lensMm']
+        look = top_at(SHEET['eyeAt01'], 0.0)
+        away, up = math.radians(view['awayDeg']), math.radians(view['upDeg'])
+        eye = look + Vector((math.cos(up) * math.sin(away), math.sin(up), -math.cos(up) * math.cos(away))) * view['backM']
+        flat_plane('floor', GROUND, R['floor'], half, 1)
     else:
         cam.lens = view['lensMm']
         eye, look = Vector(view['eyeAt']), Vector(view['lookAt'])
