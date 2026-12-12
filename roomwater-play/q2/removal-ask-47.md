@@ -64,3 +64,23 @@ among them) without reading the free space and counting what the run would write
 point; the deputy's standing line "Before each draw count what it writes"). It wrote 1,363 MB into my work
 folder (test-site 1,021 MB, test-core-hint-session 342 MB) and left 853 MB free. My miss. Since then I do not
 run tests/core.
+
+## Done: Dec 11, 2026, 9:35 PM MT (MEASURED, df -m after each command; each ended with code 0)
+
+The list's commit 0a0a178a0370e0ab550b79af15f230a4eeb937a9 was sent to the deputy at 9:34 PM MT, before the
+first command. Each path was found before its command. One command a folder, the full path typed, no wildcard,
+no variable.
+
+| command | free after |
+|---|---|
+| (before any) | 821 MB |
+| rm -r --one-file-system /home/user/workspace/escape-record/out/work/test-site | 1,842 MB |
+| rm -r --one-file-system /home/user/workspace/escape-record/out/work/test-core-hint-session | 2,184 MB |
+| rm -r --one-file-system /home/user/workspace/escape-record/out/work/dist-c7636729f | 2,525 MB |
+| rm -r --one-file-system /home/user/workspace/escape-record/out/work/dist-609b3e776 | 2,866 MB |
+| rm -r --one-file-system /home/user/workspace/escape-record/out/work/dist-24469526b | 3,206 MB |
+
+Freed 2,385 MB. Nothing else was removed: the tree was clean after, the keep files of preview 06
+(/dev/shm/prev06-moved, Swamp-Temple-Expedition/out/work/prev06) and every other folder of out/work stand.
+(The free space read 830 MB when the list was written and 821 MB before the first command: my own scratch
+measures and this record in between.)
