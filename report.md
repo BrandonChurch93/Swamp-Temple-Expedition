@@ -1,5 +1,10 @@
 # tools_builder: report
 
+Time: 9:55 AM MT, Dec 12, 2026 (read from the clock before this line was written). n4577: the world's line of the five
+on trial g172's tree c9a464a50 (main e2691123f with three heads merged without commit): five rc 0, 12 draws PASS,
+the take THE SAME, 41158 ticks; 18 min 32 s. Paper and raw logs:
+kept-take/tree-c9a464a50cd4f9e2f3c324c5b877d34333f62f7b/.
+
 Time: 9:01 AM MT, Dec 12, 2026 (read from the clock before this line was written). n4568: dist/ moved to the memory
 disk with sums (703 files equal), then tests/core/hint-session-emulator.test.mjs once on main 1b9ffa497: RC 0,
 1 passed (1), 64 s, least 850 MB. The four page files of tools are green; the first start of the fourth (RC 143,

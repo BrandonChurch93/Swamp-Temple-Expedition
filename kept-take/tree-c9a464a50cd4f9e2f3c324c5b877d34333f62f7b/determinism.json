@@ -1,0 +1,237 @@
+{
+ "what": "npm run determinism: the same take made in fresh browser processes; the same frames alone, in a run and out of order; compared byte for byte as PNG.",
+ "pass": true,
+ "takeHash": "e5bf835674bdcb3622ba8bc0df73b9192b100aacc8951f5f1bb5ff65965194d2",
+ "takeHashOf": "sha256 of the lines \"<frame index>:<sha256 of the frame's PNG>\", one a frame, in the order asked",
+ "take": {
+  "preset": "start",
+  "seed": 1936,
+  "frames": 20580,
+  "inputs": 41158,
+  "id": "2627703df5b75337402b1e9481db99e6f3d72dc7d54b4ef92551532d56c581e4"
+ },
+ "takeMade": 7,
+ "takeFile": "out/work/walk/whole.inputs.take.json",
+ "keptTake": {
+  "file": "tools/kept-take.json",
+  "ticks": 41158,
+  "sha256": "d38c3ac0fc85b9528ef8a1f5bd880befae784ef724decf4f6046765acea0e9e4",
+  "same": true
+ },
+ "worldAsked": {
+  "address": {
+   "scene": "world"
+  },
+  "world": {
+   "drawn": true,
+   "state": true,
+   "drawings": [
+    "alligator",
+    "spider",
+    "hands",
+    "boardwalk",
+    "causeway",
+    "crossing",
+    "escape",
+    "flooded",
+    "gate",
+    "heart",
+    "landing",
+    "logrun",
+    "roots",
+    "sideroom",
+    "walker on water"
+   ],
+   "reachedBy": {
+    "world": "scene=world",
+    "testscene": "scene=testscene"
+   },
+   "device": null,
+   "headset": null,
+   "byDefault": {
+    "live": "world",
+    "autopilot": "world",
+    "capture": "testscene",
+    "probe": "testscene"
+   },
+   "part": null,
+   "autopilot": {
+    "word": "take",
+    "take": null,
+    "loaded": false,
+    "endTick": null,
+    "ended": false,
+    "fault": null,
+    "packed": null,
+    "bytes": null
+   }
+  }
+ },
+ "frames": [
+  {
+   "index": 0,
+   "sha256": "f24caff7259a6abe74fc6f563132075f7f60409223a121bbd3efd5b115831864",
+   "pixelSha256": "1a455b652b6fc68584f9eb924e5efe295c43525b0b596715190e08701e1126b2",
+   "same": true,
+   "draws": [
+    {
+     "how": "in a run",
+     "process": 1,
+     "sha256": "f24caff7259a6abe74fc6f563132075f7f60409223a121bbd3efd5b115831864",
+     "seconds": 102.868
+    },
+    {
+     "how": "out of order",
+     "process": 1,
+     "sha256": "f24caff7259a6abe74fc6f563132075f7f60409223a121bbd3efd5b115831864",
+     "seconds": 50.532
+    },
+    {
+     "how": "alone",
+     "process": 2,
+     "sha256": "f24caff7259a6abe74fc6f563132075f7f60409223a121bbd3efd5b115831864",
+     "seconds": 104.06
+    },
+    {
+     "how": "alone",
+     "process": 5,
+     "sha256": "f24caff7259a6abe74fc6f563132075f7f60409223a121bbd3efd5b115831864",
+     "seconds": 105.579
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "sha256": "666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337",
+   "pixelSha256": "e0e9868aaa4f1b0240c3c6f632fd24dbb9e95e9a00cad3b664e65a36369a3ed7",
+   "same": true,
+   "draws": [
+    {
+     "how": "in a run",
+     "process": 1,
+     "sha256": "666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337",
+     "seconds": 22.397
+    },
+    {
+     "how": "out of order",
+     "process": 1,
+     "sha256": "666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337",
+     "seconds": 22.017
+    },
+    {
+     "how": "alone",
+     "process": 3,
+     "sha256": "666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337",
+     "seconds": 43.99
+    },
+    {
+     "how": "alone",
+     "process": 6,
+     "sha256": "666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337",
+     "seconds": 46.304
+    }
+   ]
+  },
+  {
+   "index": 90,
+   "sha256": "52e078ebe18274b6a2f3db3f0310bd228604b8d5051f2295e22f3d5c4aadcaa8",
+   "pixelSha256": "d0bb61a628e8bbfd17e9d08aba2550c7abf053b520c98b6a5f7fbcc84c2945d0",
+   "same": true,
+   "draws": [
+    {
+     "how": "in a run",
+     "process": 1,
+     "sha256": "52e078ebe18274b6a2f3db3f0310bd228604b8d5051f2295e22f3d5c4aadcaa8",
+     "seconds": 56.557
+    },
+    {
+     "how": "out of order",
+     "process": 1,
+     "sha256": "52e078ebe18274b6a2f3db3f0310bd228604b8d5051f2295e22f3d5c4aadcaa8",
+     "seconds": 55.735
+    },
+    {
+     "how": "alone",
+     "process": 4,
+     "sha256": "52e078ebe18274b6a2f3db3f0310bd228604b8d5051f2295e22f3d5c4aadcaa8",
+     "seconds": 108.246
+    },
+    {
+     "how": "alone",
+     "process": 7,
+     "sha256": "52e078ebe18274b6a2f3db3f0310bd228604b8d5051f2295e22f3d5c4aadcaa8",
+     "seconds": 108.631
+    }
+   ]
+  }
+ ],
+ "width": 1280,
+ "height": 720,
+ "tier": "preview",
+ "processes": 7,
+ "processesOpened": 7,
+ "redraws": [],
+ "redrawsOf": "the draws under which the page said that the graphics context was lost: the process was closed, a fresh one opened, the take loaded again and the frame drawn once more; one redraw a draw, a second loss is red",
+ "alone": 2,
+ "oneByOne": null,
+ "aloneOf": "how often each frame is drawn alone, each time first thing in a fresh browser process of its own",
+ "problems": [],
+ "record": {
+  "made": "2026-12-12T16:37:47.151Z",
+  "code": {
+   "commit": "e2691123fc01d785e133fb59a5d6c33198b864aa",
+   "commitDirty": true,
+   "config": "8ec5f4e5f23738d9da9e15197cf0d3878b682dccb14eb77459c6bae166d29034",
+   "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+   "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+  },
+  "versions": {
+   "app": "0.0.0",
+   "three": "0.185.0",
+   "vite": "8.4.1",
+   "typescript": "7.0.2"
+  },
+  "browser": {
+   "build": 1255,
+   "kind": "shell",
+   "version": "159.0.8154.6"
+  },
+  "graphics": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "extensionsUsed": [
+    "EXT_color_buffer_float",
+    "EXT_color_buffer_half_float"
+   ],
+   "extensionsRefused": [
+    "WEBGL_clip_cull_distance",
+    "OES_texture_float_linear",
+    "WEBGL_multisampled_render_to_texture",
+    "WEBGL_render_shared_exponent",
+    "OCULUS_multiview"
+   ]
+  },
+  "machine": {
+   "host": "space-sandbox",
+   "platform": "linux 6.1.155",
+   "cpus": 4,
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+   "memoryGb": 8.3,
+   "freeMemoryGb": 5.2,
+   "node": "v20.20.2"
+  },
+  "seed": 1936,
+  "scene": "world",
+  "standIns": [],
+  "listOf": "opening",
+  "drawnBy": {
+   "commit": "e2691123fc01d785e133fb59a5d6c33198b864aa",
+   "changed": true,
+   "tools": {
+    "files": 80,
+    "sha256": "cea876517e04e3e2928034c0b41db91b0d63e4fc663929da20537bf021158334"
+   }
+  }
+ }
+}

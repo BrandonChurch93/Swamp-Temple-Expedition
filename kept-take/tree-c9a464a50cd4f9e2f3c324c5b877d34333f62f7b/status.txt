@@ -1,0 +1,7 @@
+BUILD START LINE: work disk: free 1355 MB, the build's peak 510 MB (counted: the size of public/), difference 845 MB; memory disk: free 2737 MB, the build's peak 0 MB (it writes nothing there), difference 2737 MB (its stop is 2,000); built sites on the machine: dist/ on the work disk 0 MB (none: it was moved at 8:59 AM); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+1-build RC 0 seconds 7 free now 1008/2737; least work 874 MB, least memory 2737 MB
+2-perform RC 0 seconds 57 free now 1008/2737; least work 1008 MB, least memory 2737 MB
+3-walk RC 0 seconds 29 free now 1008/2737; least work 1008 MB, least memory 2737 MB
+4-take RC 0 seconds 2 free now 1008/2737; least work 1008 MB, least memory 2737 MB
+5-determinism RC 0 seconds 1017 free now 1008/2737; least work 1002 MB, least memory 2737 MB
+CHAIN DONE
