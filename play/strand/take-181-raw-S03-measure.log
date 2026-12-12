@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD 2b6b8d425fa6f1ae2cfeecf802e2fe6d21bea57e (ste-pairs, agent/scenes-near-strand); the script and the picture are read only
+DATE Sat Dec 12 08:34:18 MST 2026
+COMMAND python3 out/work/near/scratch/strand_measure.py 'references/drafts/scene-round-2/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png' 2200 60 2700 430
+Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png box (2200, 60, 2700, 430) size 500 x 370
+  ground luma (90th) 240.8 strand share of the box 0.727 strand middle colour [89.0, 73.0, 50.0] ground middle colour [248.0, 232.0, 202.0]
+  strand luma over ground: quarter 0.23 middle 0.31 three quarters 0.44
+  level runs of strand, px: quarter 1.0 middle 4.0 three quarters 20.0 ninth of ten 163.0 runs 3691
+  strand colour spread (max-min over max), middle 0.43
+RC 0
