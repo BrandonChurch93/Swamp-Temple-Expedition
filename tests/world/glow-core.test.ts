@@ -248,4 +248,59 @@ describe('the pale middle of a surface\'s own glow', () => {
       }
     }
   });
+
+  // Added on the lead's word on ASK 73 (the helper's note n4455, point 1, of Dec 12, 2026): the narrowed failure
+  // stands if cases hold that three's text for a physical surface takes the two lines, and that a text with neither
+  // place comes back as it came. The cases above stand as they were written.
+  it('lays the two lines in the text three.js hands a surface of the world: its shader for a physical surface, and no other text', () => {
+    // A surface of the world is a standard material, and three.js draws that kind by its shader named "physical":
+    // the lines of its source that say so stand.
+    const core = compiled(withCore, FLAME);
+    expect(core.material).toBeInstanceOf(THREE.MeshStandardMaterial);
+    expect(core.material.type).toBe('MeshStandardMaterial');
+    const programs = readFileSync(resolve(root, 'node_modules/three/src/renderers/webgl/WebGLPrograms.js'), 'utf8');
+    expect(programs).toMatch(/MeshStandardMaterial: 'physical',/);
+    expect(programs).toMatch(/const shaderID = shaderIDs\[ material\.type \];/);
+    expect(programs).toMatch(/const shader = ShaderLib\[ shaderID \];\s*vertexShader = shader\.vertexShader;\s*fragmentShader = shader\.fragmentShader;/);
+    // That shader's text is the one the cases above compile, and it takes each of the two pieces exactly once.
+    const physical = THREE.ShaderLib.physical.fragmentShader;
+    expect(physical).toBe(THREE.ShaderChunk.meshphysical_frag);
+    expect(THREE.ShaderLib.standard.fragmentShader).toBe(physical);
+    const m = surfaceMaterial(FLAME, withCore, facts, 'attribute');
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.physical.vertexShader, fragmentShader: physical };
+    m.onBeforeCompile(shader as never, null as never);
+    expect(shader.fragmentShader.split(glowCoreLines.glow)).toHaveLength(2);
+    expect(shader.fragmentShader.split(glowCoreLines.pars)).toHaveLength(2);
+    expect(shader.uniforms.uSfGlowCore.value).toBe(CORE);
+    expect(shader.fragmentShader).toBe(core.fragmentShader);
+  });
+
+  it('hands a text with neither place back as the surface without the key has it, letter for letter, whatever the row holds', () => {
+    // Neither the place where the glow is read nor the one where light is counted: no text that three.js hands a
+    // surface of the world is such a one (the case above); the short texts of the cases of other terms are.
+    const texts = [
+      '#include <common>\n#include <normal_fragment_maps>\n#include <opaque_fragment>',
+      '#include <common>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>\n#include <opaque_fragment>',
+      '#include <common>\n#include <normal_fragment_maps>',
+    ];
+    for (const text of texts) {
+      for (const place of ['#include <emissivemap_fragment>', '#include <lights_physical_fragment>']) expect(text.includes(place), place).toBe(false);
+      for (const core01 of [0.12, CORE, 1]) {
+        for (const grain of ['attribute', 'tangent', 'up'] as const) {
+          const lay = (look: typeof bare) => {
+            const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: text };
+            surfaceMaterial(FLAME, look, facts, grain).onBeforeCompile(shader as never, null as never);
+            return shader;
+          };
+          const got = lay(lookOf({ [FLAME]: core01 }));
+          const none = lay(bare);
+          expect(got.fragmentShader, `${core01} ${grain}`).toBe(none.fragmentShader);
+          expect(got.vertexShader, `${core01} ${grain}`).toBe(none.vertexShader);
+          expect(plain(got.uniforms), `${core01} ${grain}`).toBe(plain(none.uniforms));
+          expect(Object.hasOwn(got.uniforms, 'uSfGlowCore'), `${core01} ${grain}`).toBe(false);
+          for (const trace of TRACES) expect(got.fragmentShader.includes(trace), trace).toBe(false);
+        }
+      }
+    }
+  });
 });
