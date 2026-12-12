@@ -89,7 +89,8 @@
     "crease": {
      "take83Note": "Hand take 83 (the deputy's note n4445 of Dec 12, 2026, point 3; written 3:40 AM MT, Dec 12, 2026): on the still at the phone's size the fingers' backs read smooth, the creases at the knuckles hardly at all. One mend in the sheet alone: this share 0.5 to 1.0, so that a crease takes the whole of its tint. The form and the skin's own colour stay.",
      "deep": 0.8,
-     "share": 1.0,
+     "take85Note": "Hand take 85 (the same note n4445, point 3; written 3:53 AM MT, Dec 12, 2026): take 84 was drawn: the creases at the knuckles read a little darker, the fine step of the right fist's top joints 3.43 to 3.57, of the left hand's back 2.08 to 2.24. This share and the wrinkle's 1.0 to 2.0 (the sum is held to 1 by the build): a mark takes its whole tint from half its strength on, so it reads wider.",
+     "share": 2.0,
      "take84Note": "Hand take 84 (the same note n4445, point 3; written 3:47 AM MT, Dec 12, 2026): take 83 was drawn and did not read: the still at the phone's size changed by 12 of 255 at the most, the fine step of the fingers' backs stayed 2.1. The mark's tint [0.62, 0.48, 0.44] to [0.38, 0.27, 0.24]: a crease holds shade. The skin's own colour is not this number and stays.",
      "tint": [
       0.38,
@@ -112,7 +113,7 @@
      "stepM": 0.0048,
      "wide01": 0.5,
      "deep": 0.8,
-     "share": 1.0,
+     "share": 2.0,
      "bendOfStep01": 0.3,
      "bendM": 0.006,
      "uneven01": 0.5,
