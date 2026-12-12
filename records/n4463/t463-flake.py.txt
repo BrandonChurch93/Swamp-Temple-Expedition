@@ -1,0 +1,18 @@
+# t463-flake.py: the tubes' rust flakes finer, and thin runs of rust along the tubes' pressed edges (the deputy's "still seen" on the tube: blotches of one size;
+# T-B's are finer, with thin runs along the edges). In the sheet alone: the tin's wear in tools.json, whole round trip.
+# Args: flake perMetre, detail, from, to; run perMetre, from, to, stretch along the length, edge share.
+import json, subprocess, sys
+p = '/dev/shm/hands-bake-wt/pipeline/blender/hands/tools.json'; t = json.load(open(p)); wear = t['swatches']['tin']['wear']
+when = subprocess.run('TZ=America/Boise date "+%b %-d, %Y, %-I:%M %p MT"', shell=True, text=True, capture_output=True).stdout.strip()
+fp, fd, ff, ft, rp, rf, rt, rs, re_ = [float(x) for x in sys.argv[1:10]]
+A = 'rust flakes on the tubes'; B = "thin runs of rust along the tubes' pressed edges"
+i = [k for k, w in enumerate(wear) if str(w.get('note', '')).startswith(A)]; assert len(i) == 1, i; i = i[0]; f = wear[i]
+was = f.get('was463') or {k: f[k] for k in ('perMetre', 'detail', 'from', 'to')}
+f.update({'perMetre': fp, 'detail': fd, 'from': ff, 'to': ft, 'was463': was,
+          'note463': when + ", beside T-B (the deputy's look at the tube: blotches of one size; T-B's are finer): smaller and fewer, ragged by more detail in the noise (before: was463)"})
+run = {'note': B + ": T-B's tubes carry their rust in thin lines along the raised rims, not in patches on the face (written " + when + '). Drawn out along the length, gathered on the ridges, in the tubes\' band alone.',
+       'colour': [0.24, 0.1, 0.04], 'rough': 0.92, 'metal': 0.05, 'perMetre': rp, 'detail': 7.0, 'stretch': [1.0, 1.0, rs], 'from': rf, 'to': rt, 'edge': [0.51, 0.58, re_], 'band01': f['band01'], 'notOn': 'worn'}
+wear[:] = [w for w in wear if not str(w.get('note', '')).startswith(B)]
+i = [k for k, w in enumerate(wear) if str(w.get('note', '')).startswith(A)][0]; wear.insert(i + 1, run)
+open(p, 'w').write(json.dumps(t, indent=1, ensure_ascii=False) + '\n')
+print(len(wear), 'layers on tin; flakes', {k: v for k, v in f.items() if not k.startswith('note')}, 'runs', {k: v for k, v in run.items() if k != 'note'})

@@ -1,0 +1,30 @@
+# t463-blob.py <label> <still> ...: the rust blobs of the tube's cut (the label T-B takes T-B's own cut). Reads only.
+# Sizes are in tube widths (the cut's width), so the two views compare. A run is a blob at least three times as tall as wide.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage
+OURS = (422, 395, 440, 620); TB = (1615, 375, 1675, 900)
+def mask(rgb):
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    mx = rgb.max(-1); mn = rgb.min(-1); d = mx - mn
+    s = np.where(mx > 0, d / np.maximum(mx, 1e-9), 0)
+    h = np.zeros_like(mx); nz = d > 0
+    hr = ((g - b) / np.maximum(d, 1e-9)) % 6; hg = (b - r) / np.maximum(d, 1e-9) + 2; hb = (r - g) / np.maximum(d, 1e-9) + 4
+    h = np.where(mx == r, hr, np.where(mx == g, hg, hb)) * 60; h = np.where(nz, h, 0)
+    return (s > 0.25) & ((h < 45) | (h >= 345))
+a = sys.argv[1:]
+for i in range(0, len(a), 2):
+    box = TB if a[i] == 'T-B' else OURS
+    pic = np.asarray(Image.open(a[i + 1]).convert('RGB')).astype(float)[box[1]:box[3], box[0]:box[2]]
+    m = mask(pic); w = box[2] - box[0]
+    lab, n = ndimage.label(m)
+    if n == 0: print(a[i], 'no blob'); continue
+    sl = ndimage.find_objects(lab); area = ndimage.sum(m, lab, range(1, n + 1))
+    hw = np.array([((s[0].stop - s[0].start) / w, (s[1].stop - s[1].start) / w) for s in sl])
+    big = area >= max(2.0, (w / 18.0) ** 2 * 2)
+    side = np.sqrt(area[big]) / w
+    runs = (hw[big, 0] >= 3 * hw[big, 1])
+    # the rust's share by column across the tube (5 bands, left to right)
+    cols = [round(float(c.mean()), 3) for c in np.array_split(m, 5, axis=1)]
+    print('%s: orange %.3f; blobs %d in %.1f tube widths of length (%.2f a width); side in tube widths at the 10th, 50th, 90th: %.3f, %.3f, %.3f; runs %d (%.2f of the blobs); share by fifth across: %s'
+          % (a[i], m.mean(), int(big.sum()), (box[3] - box[1]) / w, big.sum() / ((box[3] - box[1]) / w), *np.percentile(side, [10, 50, 90]), int(runs.sum()), runs.mean(), cols))
