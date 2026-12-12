@@ -42,8 +42,9 @@ if '--thin' in ARGS:
     LG['hair'].update(around=TH['legsAround'], between=TH['legsBetween'], wideRadii=LG['hair']['wideRadii'] * TH['wideTimes'])
     BD['hair'].update(stepM=BD['hair']['stepM'] * TH['bodyApartTimes'], aroundM=BD['hair']['aroundM'] * TH['bodyApartTimes'], wideM=BD['hair']['wideM'] * TH['wideTimes'])
     if JW.get('hair'): JW['hair'].update(stepM=JW['hair']['stepM'] * TH['bodyApartTimes'], wideM=JW['hair']['wideM'] * TH['wideTimes'])
-    # A leg built by legs.form has rings and rounds of its own: the thinner file takes fewer of each (thin.legsFormRings, thin.legsFormBetween).
-    if LG.get('form'): LG['form'].update(rings=TH.get('legsFormRings', LG['form']['rings']), hairBetween=TH.get('legsFormBetween', LG['form']['hairBetween']))
+    # A leg built by legs.form keeps its rings and its rounds in the thinner file, so that both files hold the same skin; the thinner file
+    # takes fewer hairs to a round (thin.legsFormAround).
+    if LG.get('form') and 'legsFormAround' in TH: LG['form']['hairAround'] = TH['legsFormAround']
 # --legs-before: the legs without their own form (legs.form left unread), as they stood through trial 68: for a pair of before and after from one view.
 if '--legs-before' in ARGS: LG.pop('form', None)
 TWO_PI = 2 * math.pi
@@ -489,7 +490,7 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_
             if line: at = at + arch * (line_at(line, u, form.get('lineRound01', 0)) * long_m)
             rows.append((at, eased(outlines[i], u) * thick, (i + u) / parts, bind))
     tube(sh, rows, LG['around'], row, hinge)
-    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge, hair, parts, {'between': form['hairBetween']} if form else None)
+    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge, hair, parts, {'between': form['hairBetween'], **({'around': form['hairAround']} if 'hairAround' in form else {})} if form else None)
 
 def ankle_of(hip, foot):
     """Where the ankle stands over a foot, by rule: the foot's part, footLong01 of the config's lower leg long, stands footSteepDeg steep to the floor
