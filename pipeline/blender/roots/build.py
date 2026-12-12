@@ -840,6 +840,9 @@ def build_litter():
             if on is None: return 0
             if apart is not None:   # the heart's take 75 (the deputy's note n4482, point 1: the strewn leaves, 'so each lies apart'): with litter.apartM a strewn leaf is laid only where its round (half its length about its middle) stays apartM clear of the round of every strewn leaf laid before it on that floor; every number of the leaf is drawn first, so the leaves that stay are the leaves they were. An absent key: wherever it falls, as before
                 if any(math.hypot(x - x2, z - z2) < (L + L2) / 2 + K['apartM'] for x2, z2, L2 in apart): return 0
+            if K.get('thinBy'):   # the heart's take 76 (the deputy's notes n4518, point 2, and n4539: the lead's ruling 'scatter and no drift ... nine tenths on the open floor'): with litter.thinBy a strewn leaf whose middle lies, seen from above, within `withinM` of the box of a solid named there stays with the share `keep01` alone, by a number of its own place (no number of the floor's own row is drawn for it). An absent key: as before
+                TB = K['thinBy']
+                if any(math.hypot(max(b0[0] - x, 0.0, x - b1[0]), max(b0[2] - z, 0.0, z - b1[2])) < TB['withinM'] for b0, b1 in [box_of(o) for o in AREA['solids'] if o is not s and any(re.search(q, o['name']) for q in TB['names'])]) and (math.sin(x * 127.1 + z * 311.7) * 43758.5453) % 1.0 >= TB['keep01']: return 0
                 apart.append((x, z, L))
             y = on[1][1] + over; ux, uz = math.cos(t) * L / 2, math.sin(t) * L / 2; vx, vz = -math.sin(t) * W / 2, math.cos(t) * W / 2
             # a leaf: pointed at both ends, widest before its middle, its rim curled up a little; a fan of four triangles round its stalk end
@@ -915,6 +918,8 @@ def build_litter():
                 if off_floor(s, x, z): continue
                 # a twig may lie across a joint: it rests on the highest stone under it, and stays clear of the gap's patch, the walls and the piers
                 ux, uz = math.cos(t), math.sin(t); flat = [(x - ux * L / 2, z - uz * L / 2), (x - uz * bend, z + ux * bend), (x + ux * L / 2, z + uz * L / 2)]
+                # the heart's take 76 (the deputy's note n4539: 'nine tenths on the open floor'): with litter.thinBy.twigsKeep01 a twig whose middle lies within thinBy.withinM of a solid named there stays with that share alone, by a number of its own place. An absent key: every twig as before.
+                if K.get('thinBy') and K['thinBy'].get('twigsKeep01') is not None and any(math.hypot(max(b0[0] - x, 0.0, x - b1[0]), max(b0[2] - z, 0.0, z - b1[2])) < K['thinBy']['withinM'] for b0, b1 in [box_of(o) for o in AREA['solids'] if o is not s and any(re.search(q, o['name']) for q in K['thinBy']['names'])]) and (math.sin(x * 269.5 + z * 183.3) * 43758.5453) % 1.0 >= K['thinBy']['twigsKeep01']: continue
                 fx, fz = lerp(flat[1][0], flat[2][0], fa), lerp(flat[1][1], flat[2][1], fa); tip = (fx + math.cos(ft) * fl, fz + math.sin(ft) * fl)
                 ends = flat + ([tip] if fork else [])
                 if any(not (lo[0] + r < px < hi[0] - r and lo[2] + r < pz < hi[2] - r) or any(b0[0] < px < b1[0] and b0[2] < pz < b1[2] for b0, b1 in piers) for px, pz in ends): continue
@@ -1744,7 +1749,7 @@ def build_tree(T, seed_of='tree'):
             if hol: moss *= 1 - HO.get('noMoss01', 0.0) * hol; shut = max(shut, HO['shut01'] * hol)   # take 72, second form: in the hollow the skin is shut and its moss thinned
             V.append(p); UV.append((T['tilesRound'] * k / sides, up / T['tileM'])); C.append((moss, max(0.0, min(1.0, T['wetLow01'] * (1 - up / T['wetOverM']))), OPEN[2] * (1 - shut)))
             if TN: TNl.append(lerp(TN['plate01'][0], TN['plate01'][1], max(0.0, min(1.0, 0.5 + TN['patchGain'] * noise.noise(Vector((p[0] / TN['patchScaleM'] + 5.3, y / TN['patchScaleM'], p[2] / TN['patchScaleM'] + seed)))))) * (1 - TN['furrow01'] * max(bark, fine)) * (1 - TN['rib01'] * cut) * (lerp(1.0, TN['up']['to'], smooth(max(0.0, min(1.0, (y - TN['up']['fromYM']) / (TN['up']['toYM'] - TN['up']['fromYM']))))) if TN.get('up') else 1.0))   # take 66: `tone.up`: the skin's tone falls with the height, from 1 at fromYM to `to` at toYM and above (the trunk's upper part stands in the sun); without the key as before
-            elif HO and 'tone01' in HO: TNl.append(lerp(1.0, HO['tone01'], hol))   # take 72, second form: the hollow is dark by the maker's tone (`_TONE`): 1 on the skin, `tone01` at the hollow's deepest; the look lays it onto the surface's own colour
+            elif HO and 'tone01' in HO: TNl.append(lerp(lerp(1.0, HO['skinAbove']['to'], smooth(max(0.0, min(1.0, (y - HO['skinAbove']['fromYM']) / (HO['skinAbove']['toYM'] - HO['skinAbove']['fromYM']))))) if HO.get('skinAbove') else 1.0, HO['tone01'], hol))   # (take 72, the pass on tone alone, the lead's word in the deputy's note n4508, point 3: `hollow.skinAbove`: the skin's tone falls with the height, from 1 at fromYM to `to` at toYM and above; the form untouched; without the key as before) take 72, second form: the hollow is dark by the maker's tone (`_TONE`): 1 on the skin, `tone01` at the hollow's deepest; the look lays it onto the surface's own colour
         return V, UV, C, TNl
     def loft(part, ys, cap):
         sh = shape(part, mat); V, UV, C, F, TNs = [], [], [], [], []; n = sides + 1
@@ -1753,7 +1758,7 @@ def build_tree(T, seed_of='tree'):
             for k in range(sides): a = i * n + k; F.append([a, a + n, a + n + 1, a + 1])
         if cap: V.append((cx, ys[-1], cz)); UV.append((0.5, 0.5)); C.append(OPEN); last = (len(ys) - 1) * n; F += [[last + k, len(V) - 1, last + k + 1] for k in range(sides)]
         if TN: sh.tone = (getattr(sh, 'tone', None) or [1.0] * len(sh.v)) + TNs + [sum(TN['plate01']) / 2] * (len(V) - len(TNs))   # take 49: the skin's tone after what the shape held before it; the cap's middle point: a plate's mean
-        elif HO and 'tone01' in HO: sh.tone = (getattr(sh, 'tone', None) or [1.0] * len(sh.v)) + TNs + [1.0] * (len(V) - len(TNs))   # take 72, second form: the skin's tone with the hollow's; the cap's middle point: 1
+        elif HO and 'tone01' in HO: sh.tone = (getattr(sh, 'tone', None) or [1.0] * len(sh.v)) + TNs + [(TNs[-1] if TNs else 1.0) if HO.get('skinAbove') else 1.0] * (len(V) - len(TNs))   # take 72, second form: the skin's tone with the hollow's; the cap's middle point: 1 (with `skinAbove`: as the ring under it)
         sh.add(V, F, UV, C); return len(ys)
     def heights(lo, hi, step):
         m = max(2, round((hi - lo) / step)); ys = [lerp(lo, hi, i / m) for i in range(m + 1)]; keep = sorted(set(range(0, m + 1, every)) | {m}); return [ys[i] for i in keep]
