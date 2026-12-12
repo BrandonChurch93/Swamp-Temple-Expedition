@@ -1,0 +1,7 @@
+4:19:40 AM Dec 12 | ASK 71 lists on 563456ca: tsc, parts, 3 slow, quick whole, coarse; logs ~2 MB work | writes 2 MB work, 0 MB memory | free before: work 687 MB, memory 2551 MB | start: yes
+4:22:55 AM Dec 12 | git fetch origin main (objects, est. under 20 MB work) | writes 20 MB work, 0 MB memory | free before: work 665 MB, memory 2551 MB | start: yes
+4:33:45 AM Dec 12 | build of 563456ca over the standing dist (same size, est. +5 MB) and one rough still (2 MB), logs 1 MB | writes 8 MB work, 0 MB memory | free before: work 677 MB, memory 2551 MB | start: yes
+4:35:08 AM Dec 12 | build of main 30cb88e2 (dist lies on the memory disk: 205 MB replaced, net about 0) and one rough still (2 MB work), logs 1 MB | writes 3 MB work, 10 MB memory | free before: work 675 MB, memory 2551 MB | start: yes
+4:36:59 AM Dec 12 | ASK 71 on e442948c: build (dist on the memory disk, 205 MB replaced, net about 0), one rough still 2 MB, lists' logs 3 MB | writes 5 MB work, 10 MB memory | free before: work 668 MB, memory 2551 MB | start: yes
+4:43:09 AM Dec 12 | git fetch origin main (batch 175, est. under 5 MB work) | writes 5 MB work, 0 MB memory | free before: work 654 MB, memory 2551 MB | start: yes
+4:52:13 AM Dec 12 | ASK 71 lists on the merge of main fb5b1184: tsc, parts, own, coarse, quick whole; logs 2 MB work | writes 2 MB work, 0 MB memory | free before: work 665 MB, memory 2551 MB | start: yes

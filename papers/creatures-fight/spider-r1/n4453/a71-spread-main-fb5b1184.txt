@@ -1,0 +1,6 @@
+tick 549, tick 60 of the rear; body keys: p yawDeg
+leg 2: 1.4 m from the body's middle on the floor, height 0, last lifted at tick -1
+leg 3: 1.573 m from the body's middle on the floor, height 0, last lifted at tick -1
+leg 6: 1.4 m from the body's middle on the floor, height 0, last lifted at tick -1
+leg 7: 1.238 m from the body's middle on the floor, height 0, last lifted at tick -1
+legs 2 and 6 apart 2.663 m; legs 3 and 7 apart 2.276 m

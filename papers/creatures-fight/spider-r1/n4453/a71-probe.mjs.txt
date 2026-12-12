@@ -1,0 +1,23 @@
+// probe.mjs: the steps of the feet through the first rear, its strike, the stand-off and the next rear of the test hall (he steps back), by code.
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+const root = resolve('.');
+const load = async (file) => (await runnerImport(resolve(root, file), { root, configFile: false })).module;
+const hall = await load('tests/creatures/hall.ts');
+const rig = await load('src/creatures/spider/rig.ts');
+const back = process.argv[2] !== 'stands';
+const world = hall.hallWorld(back);
+const n = rig.spiderNumbers(world);
+const ticks = hall.run(world, hall.atCutWebs(world, hall.sources.config.seed), 6000, hall.fighter(world, { hits: process.argv[3] === 'hits', stepsBack: back }));
+const r = (x) => Math.round(x * 1000) / 1000;
+let seen = 0, last = '';
+for (const t of ticks) {
+  const s = t.spider;
+  if (s.action !== last) { last = s.action; if (s.action === 'rear') seen += 1; if (seen >= 1 && seen <= 2) console.log(`-- ${s.action} from tick ${t.state.tick}, yaw ${r(s.body.yawDeg)}`); }
+  if (seen < 1 || seen > 2) continue;
+  s.feet.forEach((f, leg) => {
+    if (f.began !== t.state.tick) return;
+    const d = (p, reared) => { const h = rig.homeOf(world, n, s.body, leg, reared); return r(Math.hypot(p[0] - h[0], p[2] - h[2])); };
+    console.log(`  tick ${t.state.tick} (t ${t.state.tick - s.since}) leg ${leg}: from ${d(f.from, false)} m off the stand's place, ${d(f.from, true)} off the reared; to ${d(f.to, false)} and ${d(f.to, true)}`);
+  });
+}

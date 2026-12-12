@@ -1,0 +1,15 @@
+#!/bin/bash
+# run3.sh: on the pushed head of agent/creatures-spider-rear-place after main fb5b11846 is merged in, clean tree: tsc, the parts
+# check, the new file alone, the quick list whole, and src/walk/person-coarse.test.ts alone. Marker /dev/shm/sp1/a71-run3.rc.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; L=$W/sp1/log; T=agent/creatures-spider-rear-place; cd $S
+step() { echo "$1" > /dev/shm/sp1/a71-run3.step; }
+fail() { echo "failed at $(cat /dev/shm/sp1/a71-run3.step)" > /dev/shm/sp1/a71-run3.rc; exit 1; }
+echo running > /dev/shm/sp1/a71-run3.rc; step clean; : > /dev/shm/sp1/a71-run3.secs
+[ -z "$(git status --porcelain)" ] || fail; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/$T)" ] || fail
+git rev-parse HEAD > $L/a71-run3.head
+step tsc; bash $R $L/a71h-tsc.log npx tsc --noEmit
+step parts; bash $R $L/a71h-parts.log node tools/parts.mjs --check
+step own; T0=$SECONDS; bash $R $L/a71h-own.log npx vitest run tests/creatures/spider-rear-feet.test.ts; echo "own $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run3.secs
+step coarse; T0=$SECONDS; bash $R $L/a71h-coarse.log npx vitest run src/walk/person-coarse.test.ts; echo "coarse $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run3.secs
+step quick; T0=$SECONDS; bash $R $L/a71h-quick.log npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | grep .); echo "quick $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run3.secs
+step end; echo done > /dev/shm/sp1/a71-run3.rc

@@ -1,0 +1,10 @@
+-- rear from tick 489, yaw -180
+  tick 501 (t 12) leg 2: from 0.3 m off the stand's place, 0.749 off the reared; to 0.6 and 0
+  tick 513 (t 24) leg 7: from 0.3 m off the stand's place, 0.677 off the reared; to 0.45 and 0
+  tick 525 (t 36) leg 6: from 0.26 m off the stand's place, 0.575 off the reared; to 0.6 and 0
+  tick 537 (t 48) leg 3: from 0.26 m off the stand's place, 0.355 off the reared; to 0.45 and 0
+  tick 561 (t 72) leg 3: from 0.45 m off the stand's place, 0 off the reared; to 0.45 and 0
+-- strike from tick 579, yaw -180
+-- webs from tick 586, yaw -180
+-- drop from tick 676, yaw -180
+-- land from tick 730, yaw -180

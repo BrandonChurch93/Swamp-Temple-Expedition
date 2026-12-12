@@ -1,0 +1,10 @@
+# note-fix.py <tree>: one sentence of the note of rearStandRadiusM set to what the run measures: in the stand-off the gait's own
+# rule brings the hind feet home, a set of them together. Exact text, once; the number is not touched.
+import sys
+p = sys.argv[1] + '/config/showcase.json'
+s = open(p, encoding='utf-8').read()
+old = 'They step out to there one at a time as the body rises, no planted foot moved, and step home under the body one at a time in the stand-off after (src/creatures/spider/rig.ts, plantsAgain).'
+new = 'They step out to there one at a time as the body rises, no planted foot moved (src/creatures/spider/rig.ts, plantsAgain); in the stand-off after, which is a gait, the gait\'s own steps bring them home under the body, a set of feet together.'
+assert s.count(old) == 1
+open(p, 'w', encoding='utf-8').write(s.replace(old, new))
+print('note set')

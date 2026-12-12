@@ -1,0 +1,12 @@
+#!/bin/bash
+# still-any.sh <name>: on the head checked out, clean tree: the site built, one still of view spider.test, rough tier, 1360 by 765,
+# unmarked, written as spider-test-rough-<name>-<head8>.png. Marker /dev/shm/sp1/a71-still.rc.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; D=out/work/creatures/sp1/draw; cd $S
+fail() { echo "failed at $1" > /dev/shm/sp1/a71-still.rc; exit 1; }
+echo running > /dev/shm/sp1/a71-still.rc
+[ -z "$(git status --porcelain)" ] || fail clean
+H=$(git rev-parse --short=8 HEAD)
+bash $R $W/sp1/log/a71-build-$H.log npm run build; grep -q "^RC 0" $W/sp1/log/a71-build-$H.log || fail build
+bash $R $W/sp1/log/a71-still-$H.log npm run still -- --scene world --view spider.test --tier rough --width 1360 --height 765 --out $D/spider-test-rough-$1-$H.png
+[ -s $D/spider-test-rough-$1-$H.png ] || fail still
+echo done > /dev/shm/sp1/a71-still.rc

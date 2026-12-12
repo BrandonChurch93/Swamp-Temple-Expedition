@@ -1,0 +1,115 @@
+# lay.py <tree>: the edits of ASK 71 (the hind feet's reared place), by exact text, each found once or the script stops.
+import sys, io
+root = sys.argv[1]
+def edit(rel, pairs):
+    p = root + '/' + rel; s = io.open(p, encoding='utf8').read()
+    for old, new in pairs:
+        if s.count(old) != 1: sys.exit('%s: found %d times: %s' % (rel, s.count(old), old[:70]))
+        s = s.replace(old, new)
+    io.open(p, 'w', encoding='utf8').write(s); print('laid', rel)
+
+edit('src/creatures/spider/rig.ts', [
+("  rearFeet: Vec3[];\n",
+ "  rearFeet: Vec3[];\n"
+ "  /** Where each foot's place under the body is while the spider rears, as `homes`: the feet of the hind pairs stand spread out, each at its own angle; a raised pair's place is the stand's. */\n"
+ "  rearHomes: Vec3[];\n"),
+("  const homes = around(spanM / 2, -standM);\n",
+ "  const homes = around(spanM / 2, -standM);\n"
+ "  // While it rears the hind pairs stand spread out: each foot at its own angle, as far from the body's middle as the config says for its pair.\n"
+ "  const rearStand = numbersOf(b, SPIDER, 'rearStandRadiusM', PAIRS - RAISED_PAIRS);\n"
+ "  const rearHomes = homes.map((home, leg): Vec3 => {\n"
+ "    const pair = leg % PAIRS;\n"
+ "    if (pair < RAISED_PAIRS) return home;\n"
+ "    const k = rearStand[pair - RAISED_PAIRS] / (spanM / 2);\n"
+ "    return [home[0] * k, home[1], home[2] * k];\n"
+ "  });\n"),
+("    rearFeet: pointsOf(b, SPIDER, 'rearFeetM', RAISED_PAIRS),\n",
+ "    rearFeet: pointsOf(b, SPIDER, 'rearFeetM', RAISED_PAIRS),\n    rearHomes,\n"),
+(" * stand for as long as a step lasts, and the next one goes, in the order of the legs' lags, so that no two go\n"
+ " * together and the two sides are no mirror. None begins that would not be down again as the hold runs out, and\n"
+ " * none while another foot is in the air. It is told from the tick the action began, and from no clock of its own.\n"
+ " */\n",
+ " * stand for as long as a step lasts, and the next one goes, in the order of the legs' lags, so that no two go\n"
+ " * together and the two sides are no mirror. None begins that would not be down again as the hold runs out, and\n"
+ " * none while another foot is in the air. It is told from the tick the action began, and from no clock of its own.\n"
+ " *\n"
+ " * The place of a hold is its own (`holdHomes`): while the spider rears the hind feet stand spread out. A foot the\n"
+ " * hold keeps on the floor that stands farther from its place than a step of the gait is triggered at goes before\n"
+ " * the others, the farthest first, one step after the other from the tick the hold began: so the hind feet step out\n"
+ " * as the body rises, one at a time, and step home again in the stand-off after; no planted foot is moved.\n"
+ " */\n"),
+("  if (lasts === null || t < n.rearRiseTicks || t + n.stepTicks > lasts || feet.some((f) => f.began >= 0)) return -1;\n"
+ "  const turn = (t - n.rearRiseTicks) / (n.stepTicks + n.stepTicks);\n"
+ "  if (!Number.isInteger(turn)) return -1;\n"
+ "  const lift = carryAt(slot, tick, n).lift;\n"
+ "  const down = lift.map((_, leg) => leg).filter((leg) => lift[leg] <= 0).sort((a, b) => n.legLagTicks[a] - n.legLagTicks[b] || a - b);\n"
+ "  return down.length > 0 ? down[turn % down.length] : -1;\n",
+ "  if (lasts === null || t + n.stepTicks > lasts || feet.some((f) => f.began >= 0)) return -1;\n"
+ "  const lift = carryAt(slot, tick, n).lift;\n"
+ "  const down = lift.map((_, leg) => leg).filter((leg) => lift[leg] <= 0).sort((a, b) => n.legLagTicks[a] - n.legLagTicks[b] || a - b);\n"
+ "  // A foot that stands off its place in this hold goes first: one the pose come to keeps on the floor, the farthest first, a step after a step.\n"
+ "  const kept = carryAt(slot, slot.since + n.rearRiseTicks, n).lift;\n"
+ "  const places = holdHomes(slot.action, n);\n"
+ "  const turnOf = bodyTurn(slot.body.yawDeg, 0, 0);\n"
+ "  const off = (leg: number): number => {\n"
+ "    const h = turned(turnOf, places[leg]);\n"
+ "    return Math.hypot(feet[leg].p[0] - slot.body.p[0] - h[0], feet[leg].p[2] - slot.body.p[2] - h[2]);\n"
+ "  };\n"
+ "  const astray = down.filter((leg) => kept[leg] <= 0 && off(leg) > n.stepTriggerM).sort((a, b) => off(b) - off(a) || n.legLagTicks[a] - n.legLagTicks[b] || a - b);\n"
+ "  if (astray.length > 0) return t % n.stepTicks === 0 ? astray[0] : -1;\n"
+ "  if (t < n.rearRiseTicks) return -1;\n"
+ "  const turn = (t - n.rearRiseTicks) / (n.stepTicks + n.stepTicks);\n"
+ "  if (!Number.isInteger(turn)) return -1;\n"
+ "  return down.length > 0 ? down[turn % down.length] : -1;\n"),
+("/** Where a foot's place under the body is, on the floor, for a body that stands at `p` with a heading. */\n"
+ "export function homeOf(world: World, n: SpiderNumbers, body: { p: Vec3; yawDeg: number }, leg: number): Vec3 {\n"
+ "  const h = turned(bodyTurn(body.yawDeg, 0, 0), n.homes[leg]);\n",
+ "/** The places of the feet in a hold, in the body's own frame: the reared ones while the spider rears, the stand's in every other. */\n"
+ "export function holdHomes(action: SpiderAction, n: SpiderNumbers): readonly Vec3[] {\n"
+ "  return action === 'rear' ? n.rearHomes : n.homes;\n"
+ "}\n\n"
+ "/** Where a foot's place under the body is, on the floor, for a body that stands at `p` with a heading; `reared` gives the place it has while the spider rears (`rearHomes`). */\n"
+ "export function homeOf(world: World, n: SpiderNumbers, body: { p: Vec3; yawDeg: number }, leg: number, reared = false): Vec3 {\n"
+ "  const h = turned(bodyTurn(body.yawDeg, 0, 0), (reared ? n.rearHomes : n.homes)[leg]);\n"),
+])
+
+edit('src/creatures/spider/system.ts', [
+("  // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body.\n"
+ "  const again = plantsAgain(slot, feet, tick, n);\n"
+ "  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again), began: tick };\n",
+ "  // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body, the reared place while it rears.\n"
+ "  const again = plantsAgain(slot, feet, tick, n);\n"
+ "  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again, slot.action === 'rear'), began: tick };\n"),
+])
+
+edit('src/creatures/config-paths.ts', [
+("  'creatures.spider.build.rearFeetM',\n", "  'creatures.spider.build.rearFeetM',\n  'creatures.spider.build.rearStandRadiusM',\n"),
+])
+
+edit('tests/creatures/checks.ts', [
+(" * long enough for it (the pose come to, then one step), a foot leaves the floor and is set down again. A foot that\n"
+ " * lifts in a hold is one the pose has on the floor, and it is set down at its place under the body. In a hold that\n"
+ " * is no gait, one goes at a time. `plants` counts the feet that lifted in a hold.\n",
+ " * long enough for it (the pose come to, then one step), a foot leaves the floor and is set down again. A foot that\n"
+ " * lifts in a hold is one the pose has on the floor, and it is set down at its place under the body: while the\n"
+ " * spider rears, the reared place, the rig's own number as `homes` is (the lead's word on ASK 71, Dec 12, 2026); in\n"
+ " * every other hold the stand's. In a hold that is no gait, one goes at a time. `plants` counts the feet that lifted\n"
+ " * in a hold.\n"),
+("        const off = dist(f.to, homeOf(world, n, t.spider.body, leg));\n"
+ "        if (off > PLACE_M) faults.push(`tick ${t.tick} (${action}): the foot of leg ${leg} is set down",
+ "        const off = dist(f.to, homeOf(world, n, t.spider.body, leg, action === 'rear'));\n"
+ "        if (off > PLACE_M) faults.push(`tick ${t.tick} (${action}): the foot of leg ${leg} is set down"),
+])
+
+def after_line(rel, starts, new_lines):
+    p = root + '/' + rel; L = io.open(p, encoding='utf8').read().split('\n')
+    hit = [i for i, s in enumerate(L) if s.startswith(starts)]
+    if len(hit) != 1: sys.exit('%s: %d lines start with %s' % (rel, len(hit), starts))
+    L[hit[0] + 1:hit[0] + 1] = new_lines
+    io.open(p, 'w', encoding='utf8').write('\n'.join(L)); print('laid', rel)
+
+after_line('config/showcase.json', '        "rearFeetMNote": "', [
+ '        "rearStandRadiusM": [2.0, 1.85],',
+ '        "rearStandRadiusMNote": "How far from the middle of the body the feet of the two hind pairs stand on the floor while it rears, in metres, each at its own angle of legAnglesDegrees: the third pair, then the fourth. They step out to there one at a time as the body rises, no planted foot moved, and step home under the body one at a time in the stand-off after (src/creatures/spider/rig.ts, plantsAgain). The build\'s starting number (addendum 005, rule 23), free to tune. Since the lead\'s word on ASK 71 (the deputy\'s note n4453 of Dec 12, 2026, 3:46 AM MT; the rear pose beside S08: the legs spread wide and bent, the feet of the hind legs on the floor, the body low between them).",',
+])
+after_line('tests/QUICK-SET.txt', 'tests/creatures/spider-rear.test.ts', ['tests/creatures/spider-rear-feet.test.ts'])

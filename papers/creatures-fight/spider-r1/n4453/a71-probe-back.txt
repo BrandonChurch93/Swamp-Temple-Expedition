@@ -1,0 +1,28 @@
+-- rear from tick 489, yaw -180
+  tick 501 (t 12) leg 2: from 0.3 m off the stand's place, 0.749 off the reared; to 0.6 and 0
+  tick 513 (t 24) leg 7: from 0.3 m off the stand's place, 0.677 off the reared; to 0.45 and 0
+-- strike from tick 522, yaw -180
+-- standOff from tick 552, yaw -180
+  tick 553 (t 1) leg 2: from 0.6 m off the stand's place, 0 off the reared; to 0 and 0.6
+  tick 553 (t 1) leg 7: from 0.45 m off the stand's place, 0 off the reared; to 0 and 0.45
+  tick 576 (t 24) leg 1: from 0.26 m off the stand's place, 0.26 off the reared; to 0 and 0
+  tick 600 (t 48) leg 5: from 0.3 m off the stand's place, 0.3 off the reared; to 0 and 0
+  tick 624 (t 72) leg 0: from 0.3 m off the stand's place, 0.3 off the reared; to 0 and 0
+  tick 648 (t 96) leg 6: from 0.26 m off the stand's place, 0.575 off the reared; to 0 and 0.6
+  tick 672 (t 120) leg 2: from 0 m off the stand's place, 0.6 off the reared; to 0 and 0.6
+-- rear from tick 702, yaw -180
+  tick 714 (t 12) leg 2: from 0 m off the stand's place, 0.6 off the reared; to 0.6 and 0
+  tick 726 (t 24) leg 6: from 0 m off the stand's place, 0.6 off the reared; to 0.6 and 0
+  tick 738 (t 36) leg 7: from 0 m off the stand's place, 0.45 off the reared; to 0.45 and 0
+  tick 750 (t 48) leg 3: from 0.26 m off the stand's place, 0.355 off the reared; to 0.45 and 0
+  tick 774 (t 72) leg 3: from 0.45 m off the stand's place, 0 off the reared; to 0.45 and 0
+-- strike from tick 792, yaw -180
+-- standOff from tick 822, yaw -180
+  tick 823 (t 1) leg 2: from 0.6 m off the stand's place, 0 off the reared; to 0 and 0.6
+  tick 823 (t 1) leg 7: from 0.45 m off the stand's place, 0 off the reared; to 0 and 0.45
+  tick 835 (t 13) leg 3: from 0.45 m off the stand's place, 0 off the reared; to 0 and 0.45
+  tick 835 (t 13) leg 6: from 0.6 m off the stand's place, 0 off the reared; to 0 and 0.6
+  tick 870 (t 48) leg 5: from 0 m off the stand's place, 0 off the reared; to 0 and 0
+  tick 894 (t 72) leg 0: from 0 m off the stand's place, 0 off the reared; to 0 and 0
+  tick 918 (t 96) leg 6: from 0 m off the stand's place, 0.6 off the reared; to 0 and 0.6
+  tick 942 (t 120) leg 2: from 0 m off the stand's place, 0.6 off the reared; to 0 and 0.6

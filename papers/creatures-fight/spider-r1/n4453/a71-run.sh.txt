@@ -1,0 +1,14 @@
+#!/bin/bash
+# run.sh: on the commit of ASK 71, with a clean tree: tsc, the parts check, the spider's three slow files, the quick list whole,
+# and src/walk/person-coarse.test.ts alone. Marker /dev/shm/sp1/a71-run.rc, step in a71-run.step, seconds in a71-run.secs.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; L=$W/sp1/log; cd $S
+step() { echo "$1" > /dev/shm/sp1/a71-run.step; }
+echo running > /dev/shm/sp1/a71-run.rc; step clean; : > /dev/shm/sp1/a71-run.secs
+[ -z "$(git status --porcelain)" ] || { echo "failed at clean" > /dev/shm/sp1/a71-run.rc; exit 1; }
+git rev-parse HEAD > $L/a71-run.head
+step tsc; bash $R $L/a71-tsc.log npx tsc --noEmit
+step parts; bash $R $L/a71-parts.log node tools/parts.mjs --check
+step slow; T0=$SECONDS; bash $R $L/a71-slow.log npx vitest run tests/creatures/spider.test.ts tests/creatures/spider-late.test.ts tests/creatures/spider-mercy-person.test.ts; echo "slow $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run.secs
+step quick; T0=$SECONDS; bash $R $L/a71-quick.log npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | grep .); echo "quick $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run.secs
+step coarse; T0=$SECONDS; bash $R $L/a71-coarse.log npx vitest run src/walk/person-coarse.test.ts; echo "coarse $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run.secs
+step end; echo done > /dev/shm/sp1/a71-run.rc

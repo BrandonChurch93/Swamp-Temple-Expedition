@@ -1,0 +1,21 @@
+#!/bin/bash
+# run2.sh: on the pushed head of agent/creatures-spider-rear-place, clean tree: the site built and one still of view spider.test
+# (rough tier, 1360 by 765, unmarked), then tsc, the parts check, the new file alone, the spider's three slow files, the quick list
+# whole, and src/walk/person-coarse.test.ts alone. Marker /dev/shm/sp1/a71-run2.rc, step in a71-run2.step, seconds in a71-run2.secs.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; L=$W/sp1/log; D=out/work/creatures/sp1/draw; T=agent/creatures-spider-rear-place; cd $S
+step() { echo "$1" > /dev/shm/sp1/a71-run2.step; }
+fail() { echo "failed at $(cat /dev/shm/sp1/a71-run2.step)" > /dev/shm/sp1/a71-run2.rc; exit 1; }
+echo running > /dev/shm/sp1/a71-run2.rc; step clean; : > /dev/shm/sp1/a71-run2.secs
+[ -z "$(git status --porcelain)" ] || fail; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/$T)" ] || fail
+H=$(git rev-parse --short=8 HEAD); git rev-parse HEAD > $L/a71-run2.head
+step build; bash $R $L/a71-build-$H.log npm run build; grep -q "^RC 0" $L/a71-build-$H.log || fail
+step still; bash $R $L/a71-still-$H.log npm run still -- --scene world --view spider.test --tier rough --width 1360 --height 765 --out $D/spider-test-rough-feet-$H.png
+[ -s $D/spider-test-rough-feet-$H.png ] || fail
+echo stills > /dev/shm/sp1/a71-run2.still
+step tsc; bash $R $L/a71m-tsc.log npx tsc --noEmit
+step parts; bash $R $L/a71m-parts.log node tools/parts.mjs --check
+step own; T0=$SECONDS; bash $R $L/a71m-own.log npx vitest run tests/creatures/spider-rear-feet.test.ts; echo "own $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run2.secs
+step slow; T0=$SECONDS; bash $R $L/a71m-slow.log npx vitest run tests/creatures/spider.test.ts tests/creatures/spider-late.test.ts tests/creatures/spider-mercy-person.test.ts; echo "slow $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run2.secs
+step quick; T0=$SECONDS; bash $R $L/a71m-quick.log npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | grep .); echo "quick $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run2.secs
+step coarse; T0=$SECONDS; bash $R $L/a71m-coarse.log npx vitest run src/walk/person-coarse.test.ts; echo "coarse $((SECONDS-T0)) s" >> /dev/shm/sp1/a71-run2.secs
+step end; echo done > /dev/shm/sp1/a71-run2.rc

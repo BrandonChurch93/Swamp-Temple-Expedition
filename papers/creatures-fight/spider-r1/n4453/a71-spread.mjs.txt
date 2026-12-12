@@ -1,0 +1,18 @@
+// spread.mjs: the hind feet at tick 60 of the first rear of the test hall (he stands), by code: how far each stands from the body's
+// middle on the floor, how far the two of a pair stand apart, and whether each is planted. Reads only what main's rig has too.
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+const root = resolve('.');
+const load = async (file) => (await runnerImport(resolve(root, file), { root, configFile: false })).module;
+const hall = await load('tests/creatures/hall.ts');
+const world = hall.hallWorld(false);
+const ticks = hall.run(world, hall.atCutWebs(world, hall.sources.config.seed), 6000, hall.fighter(world, { hits: false, stepsBack: false }));
+const r = (x) => Math.round(x * 1000) / 1000;
+const at = ticks.find((t) => t.spider.action === 'rear' && t.state.tick - t.spider.since === 60);
+const s = at.spider; const m = s.body.p ?? s.body.position ?? s.body;
+const mid = Array.isArray(m) ? m : [m.x, m.y, m.z];
+const out = (leg) => { const p = s.feet[leg].p; return r(Math.hypot(p[0] - mid[0], p[2] - mid[2])); };
+const apart = (a, b) => { const p = s.feet[a].p, q = s.feet[b].p; return r(Math.hypot(p[0] - q[0], p[2] - q[2])); };
+console.log(`tick ${at.state.tick}, tick 60 of the rear; body keys: ${Object.keys(s.body).join(' ')}`);
+for (const leg of [2, 3, 6, 7]) console.log(`leg ${leg}: ${out(leg)} m from the body's middle on the floor, height ${r(s.feet[leg].p[1])}, last lifted at tick ${s.feet[leg].began}`);
+console.log(`legs 2 and 6 apart ${apart(2, 6)} m; legs 3 and 7 apart ${apart(3, 7)} m`);

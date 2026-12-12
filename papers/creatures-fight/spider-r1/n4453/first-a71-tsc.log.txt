@@ -1,0 +1,7 @@
+WHO creatures_builder
+WHEN 4:19:40 AM Dec 12 MT
+HEAD 563456ca46670bc343130aa1dc0d76bdbf65929b (agent/creatures-spider-rear-feet)
+TREE 0 changed paths
+COMMAND npx tsc --noEmit
+RC 0
+
