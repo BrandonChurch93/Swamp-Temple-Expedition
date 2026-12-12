@@ -7,5 +7,11 @@
     { "of": "Swamp water, causeway left", "x": [-9, -1.4], "z": [4, 20] },
     { "of": "Swamp water, causeway right", "x": [1.4, 9], "z": [4, 20] }
   ],
+  "weirPiece": "weir",
+  "weirs": [
+    { "of": "Head platform, left wing", "byM": [-3.6, 0, 0] },
+    { "of": "Head platform, right wing", "byM": [3.6, 0, 0] }
+  ],
+  "weirsNote": "What holds the water at its front, beyond the wings (x 5 to 8.6 at z 17 to 20): each wing of the head platform runs on outward as a second length of its own stone, its own made file drawn once more, moved by its own width along x (3.6 m: world/layout.json, the wing's size), at the wing's own height. A piece of the wing's own part; no thing of the layout, no floor and no solid of the walk (no walker reaches x 5). The approved picture S03 shows a stone wall at the paving's height running out from the flight to the trunks.",
   "sidesNote": "From the kerbs' outer face (x 1.4) to the area's side (x 9), from the temple's front (z 4) to the front of the wings (z 20). Beside the flight (z 20 to 21.75) the site's water stands alone, as before."
 }

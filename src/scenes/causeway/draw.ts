@@ -24,7 +24,7 @@ import { builtModels, fallingModels, PIECES, type ModelTable } from '../boardwal
 import { fallTicks, type CutSlot } from '../cut.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
 import pond from './pond.json';
-import { builtHeads } from './sample/head.ts';
+import { builtHeads, stone } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
 /** The built files of the thick vines that stand at a state of the cut, as scenes_near_builder's table names them: none where the table has no row for that state. */
@@ -56,6 +56,9 @@ export interface Pond {
   piece: string;
   topY: number;
   sides: readonly { of: string; x: readonly number[]; z: readonly number[] }[];
+  /** The label of a weir beside its part, and each weir: the stone of the layout it is a second length of, and by how far that stone's file is moved, in metres. */
+  weirPiece: string;
+  weirs: readonly { of: string; byM: readonly number[] }[];
 }
 
 /**
@@ -75,12 +78,26 @@ export function upperWaters(file: Pond = pond): BuiltWater[] {
   });
 }
 
+/**
+ * What holds the causeway's own water at its front, beyond the wings of the head platform (./pond.json, `weirs`): each
+ * wing runs on outward as a second length of its own stone. The wing's own made file is drawn once more, as the wing is
+ * (./sample/head.ts, stone: its files by tier, its turn), moved as the file says and never scaled: a piece of the wing's
+ * own part. It is no thing of the layout: the walk has no floor and no solid of it, it carries no state and stops nobody.
+ */
+export function weirs(sources: WalkSources, file: Pond = pond): BuiltModel[] {
+  return file.weirs.map((weir) => {
+    const wing = stone(sources, weir.of);
+    const [x, y, z] = wing.pose.p;
+    return { ...wing, piece: file.weirPiece, pose: { p: [x + weir.byM[0], y + weir.byM[1], z + weir.byM[2]], q: wing.pose.q } };
+  });
+}
+
 export const drawing: FolderDrawing<CausewaySlot> = {
   slot: UNIT,
   draw: (slot, _tick, world): DrawThing[] => {
     const heads = builtHeads(world.sources);
     const vines = vinesAt(slot.vines, world);
     const built = new Set([...heads, ...vines].map((model) => model.part));
-    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...upperWaters(), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
+    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...upperWaters(), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads, ...weirs(world.sources)];
   },
 };
