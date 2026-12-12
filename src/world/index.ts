@@ -450,7 +450,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         const stands = pool && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
         // Water that has risen in the room (the flood of the escape) wears the look file's own block for it, with
         // foam round where water that flies comes down on it; every other room's water wears what it wore (./pool.ts, wear).
-        roomWater.wear(stands !== null && room !== null && scene.picture !== null && risenOf(scene.picture, roundSides, stands, room, areas, look.water.mirrorKeepUnderM), stands, stands && scene.picture ? feetOf(scene.picture, stands, look.water.mirrorKeepUnderM) : []);
+        const risen = stands !== null && room !== null && scene.picture !== null && risenOf(scene.picture, roundSides, stands, room, areas, look.water.mirrorKeepUnderM);
+        roomWater.wear(risen, stands, stands && scene.picture ? feetOf(scene.picture, stands, look.water.mirrorKeepUnderM) : []);
         const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
         // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
         const sunk = stands && !pooled ? stands : null;
@@ -465,7 +466,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         setGlow(outside.glow, glow ? glow.beams : [], glow ? glow.mist : [0, 0, 1, 0], look.inside.wetGlow01);
         let dry = (): void => undefined;
         try {
-          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned);
+          // The mirror of risen water takes the room's mist before the sheets read it: the picture's own mist is the
+          // sample's last pass, and a mirror without it is black where the picture shows a place by its mist alone.
+          // Every other room's water is drawn by the lines it was drawn by.
+          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned, risen && room ? (mirror, into, turned) => air.onMirror(room.id, room.bounds, ctx, mirror, into, turned, pooled.waterY) : null);
           else if (sunk) dry = roomWater.beginUnder(ctx, scene.group, inside, roomMurkOf(look, openings));
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
