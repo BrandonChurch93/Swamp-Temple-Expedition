@@ -4,7 +4,7 @@ A READING, NOT A SCORE, until the lead has read the table (n4195) and the deputy
 
 FLAG, found at 7:20 PM MT while reading my own folders for n4235 point 3: I am NOT a looker who built none of the units for TWO rows. The lead's note n2650 of Dec 4, 2026, 8:52 PM MT (saved as out/work/walk-note-148.md) set me to build the side room and the flooded room "as the third scene builder", and my folders out/work/sideroom and out/work/flooded hold that work of Dec 4 to Dec 9. Later work on both rooms is of other builders. So the rows of flooded and sideroom below are a builder's reading of rooms he worked on: I leave them as written, marked, and the deputy rules whether their numbers count. The other rows are of units I did not build.
 
-State: 11 of 14 rows. spider and hands follow their stills; escape follows its two stills (both NOT MADE yet, see below).
+State: 12 of 14 rows (spider added 7:35 PM MT, Dec 11, after spider.walker was made in 2,168 s, not cut). hands follows its still; escape follows its two stills (both NOT MADE yet). No new still begins under 500 MB free (n4235); free stood at 443 MB when the runner ended.
 
 ## The table
 
@@ -22,11 +22,11 @@ State: 11 of 14 rows. spider and hands follow their stills; escape follows its t
 | heart (S12) | 3 | 1. The idol cannot be made out: at the trunk's middle stand a few pale grey-green crooked bars over a small dark green spot, where the picture has a small blue-grey carved figure held in a fold of thick brown roots just above the altar. 2. The sky over the wall is one flat pale green with sharp-cornered flat leaves hanging in front of it and a soft yellow glow at the top left, where the picture has misted forest behind the wall and strong gold rays falling from the top right across the whole right half. 3. The trunk is smooth grey-tan ridges like poured wax with flat orange ribbons hanging over a hard grey block wall, and the floor is flat brown slabs with paper-flat ferns and pink flowers, where the picture has rough mossed bark, a worn mossed wall with roots on it, and wet ground with a pool, fallen leaves and ferns. |
 | alligator (no picture's camera; beside its look targets S02 and T-F, read for form, hide, eyes and how much shows) | 5 | 1. The whole back from the neck to the tail's root shows bright and hard-lit in the middle of the frame, a glint on every scale, as if it rode above the water, where S02 has only the eye bumps, the nostrils and a few scute tips breaking the water. 2. The head at the top of the animal is a dark block of rounded lumps with no eye, snout line or eye-shine to be made out, where T-F has a long flat snout, a clear eye under its brow and a jaw line with teeth. 3. The hide is a warm gold-brown in even rows like a woven mat and the tail thins away into the dark at the lower left, where T-F has a near-black grey hide of large uneven plates, paler scales on the flank, a tall saw-edged tail and bits of green weed on it. |
 | escape | no number | NOT MADE: both of its stills (escape.test, escape.walker) were cut by my runner's own 2,400 s limit; one making each under 5,400 s is allowed by n4219 when the disk allows. |
-| spider | not yet written | spider.test is made; spider.walker is being made; the row follows. |
+| spider (S08; look T-E) | 4 | 1. The spider is built of thick furry tubes: in the test still four big limbs and two short ones cross the frame's middle, each with one bend, and in the walker's still its body is one brown mass with no eyes and no break between fore part and hind part, where S08 shows eight thin jointed legs with long hair and T-E shows two body parts, eyes and tapering legs with paler joints. 2. The hanging roots along both walls and across the hall's middle are flat orange-brown ribbons, evenly lit, and the hall's end in the upper middle is a plain white glow, where S08 has dark round wet roots, heavy webs and a deep dark hall; only a few thin white lines of web show at the left wall in the walker's still. 3. White letters stand in the test still's top right corner, cut by the frame's edge ("1 unc" can be read), and a white pointed sliver stands at the walker's still's bottom edge right of the middle; under them the floor is pale grey tiles with flat leaf marks and no wet shine, where T-E's stone is dark and wet with pools that mirror the legs. |
 | hands | not yet written | hands.test is not begun (no new still under 500 MB free, n4235). |
 
-The numbers in the table's order: landing 4, boardwalk 4, crossing 4, causeway 5, gate 4, logrun 4, roots 4, flooded 4 (flagged), sideroom 5 (flagged), heart 3, alligator 5; escape, spider, hands: none yet.
-Lowest first: heart 3; then landing, boardwalk, crossing, gate, logrun, roots, flooded at 4; then causeway, sideroom, alligator at 5.
+The numbers in the table's order: landing 4, boardwalk 4, crossing 4, causeway 5, gate 4, logrun 4, roots 4, flooded 4 (flagged), sideroom 5 (flagged), heart 3, alligator 5, spider 4; escape, hands: none yet.
+Lowest first: heart 3; then landing, boardwalk, crossing, gate, logrun, roots, flooded, spider at 4; then causeway, sideroom, alligator at 5.
 
 ## Notes on rows
 
@@ -57,6 +57,7 @@ Head 609b3e776dda2c86e8b919e66a4d820374f52740 (tree 939e0f2f324f4f5d7aeb3e4de0a2
 | escape.walker | NOT MADE (no file) | none | film, 16 samples | none | none | 2401 | 5:31:36 PM MT | RC 124: cut by my runner's own 2,400 s limit |
 | alligator.test | /home/user/workspace/Swamp-Temple-Expedition/out/work/look-sample-609b3e776/alligator.test.png | 68eb0603f8cdda3d6bdbe401d1f28ed49e2f4a3a100cd5f7ff808cdee89ca53e | film, 16 samples | 2720x1530 | 4,586,685 | 504 | 6:11:37 PM MT | RC 0 |
 | spider.test | /home/user/workspace/Swamp-Temple-Expedition/out/work/look-sample-609b3e776/spider.test.png | 6f54cb6501d60a53e466c4ceabe13d075726dd337aed00c9ee0cb3c49b76d1b4 | film, 16 samples | 2720x1530 | 5,223,527 | 2014 | 6:20:01 PM MT | RC 0 |
+| spider.walker | /home/user/workspace/Swamp-Temple-Expedition/out/work/look-sample-609b3e776/spider.walker.png | eb992fc509cd9b715d6376fba707541ab8d5882c54dde36fc99bdc08ac7cffed | film, 16 samples | 2720x1530 | 4,872,874 | 2168 | 6:53:35 PM MT | RC 0 |
 
 ## The readings done before the look
 
@@ -70,7 +71,7 @@ Head 609b3e776dda2c86e8b919e66a4d820374f52740 (tree 939e0f2f324f4f5d7aeb3e4de0a2
 
 ## The pictures each still stood beside (the repo's own, under references/approved)
 
-landing S01; boardwalk S02; crossing S03; causeway S04; gate S05; logrun S06; roots S07; flooded S09; sideroom S11; heart S12; spider S08; alligator: its look targets S02 and T-F. No picture of a planning-era folder was opened. T-G, T-H, T-J, T-C, S10, T-I, S12b, T-D, S08 for roots: not opened.
+spider.walker beside T-E; landing S01; boardwalk S02; crossing S03; causeway S04; gate S05; logrun S06; roots S07; flooded S09; sideroom S11; heart S12; spider S08; alligator: its look targets S02 and T-F. No picture of a planning-era folder was opened. T-G, T-H, T-J, T-C, S10, T-I, S12b, T-D, S08 for roots: not opened.
 
 ## n4235 point 3: the three folders that could go (nothing touched, no picture opened)
 
@@ -81,3 +82,22 @@ All three stand under out/work of my clone, are git-ignored, and are named by no
 - out/work/floors-turn: 262 MB by du; 242 files: 77 log, 75 json, 72 png, 18 txt; oldest Dec 9, 3:06 PM MT, newest Dec 9, 4:48 PM MT. What made it: the floors' turn of notes n3405, n3560, n3596, n3602: its own run.sh.txt drew stills before and after (129 MB each) with logs, the tool's records and status files. Made again by that script at the heads its status files name; NOT TRIED now.
 
 Where they could go: no other disk stands on this machine but the memory disk (/dev/shm, 3,592 MB free), and a still's draw takes about 3.5 GB of memory, so a move there cuts into the draws. Out of this machine: nowhere I can reach without a push or an attachment, which the rules stop for pictures.
+
+## n4233 point 4: where the stills stand (kept, nothing removed)
+
+Folder /home/user/workspace/Swamp-Temple-Expedition/out/work/look-sample-609b3e776 on my machine, git-ignored: 67 MB by du, 14 PNG with 14 records. By du, in KB:
+
+- alligator.test.png: 4484 KB
+- boardwalk.test.png: 5208 KB
+- causeway.test.png: 5568 KB
+- crossing.test.png: 4916 KB
+- flooded.test.png: 3884 KB
+- gate.test.png: 5352 KB
+- heart.test.png: 4996 KB
+- landing.test.png: 4708 KB
+- logrun.test.png: 4008 KB
+- roots.test.png: 5528 KB
+- roots.walker.png: 4788 KB
+- sideroom.test.png: 4096 KB
+- spider.test.png: 5108 KB
+- spider.walker.png: 4764 KB
