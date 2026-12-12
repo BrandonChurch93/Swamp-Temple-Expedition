@@ -111,4 +111,4 @@ Side by sides at 640 by 360 a picture, unmarked: `out/work/q2/w-t4/pair-flooded-
 ## The order of things
 
 The stills of 79323ebae were drawn 10:18 to 10:24 PM on that commit with a clean tree; the push of the same commit
-followed the tests (10:29 PM). Disk: 3,167 MB free before the trials, 3,144 MB after.
+followed the tests (10:28 PM, by the reflog). Disk: 3,167 MB free before the trials, 3,144 MB after.
