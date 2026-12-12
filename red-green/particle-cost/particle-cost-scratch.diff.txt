@@ -1,0 +1,172 @@
+diff --git a/src/core/draw.ts b/src/core/draw.ts
+index 5e7cc6654..d69f5736e 100644
+--- a/src/core/draw.ts
++++ b/src/core/draw.ts
+(hunk) -331,10 +331,19 (hunk) export interface BuiltWater {
+ }
+ 
+ /** The most particles one source may have in the air at once: `perSecond * lifeS` of a source is never over it. */
+-export const PARTICLES_MOST = 512;
++/** SCRATCH, the cost number only, never committed: ?ptest=<off|square|soft|cut>:<in the air, all sources>:<times>. */
++export const PTEST: { mode: string; count: number; times: number } | null = (() => {
++  try {
++    const q = new URLSearchParams((globalThis as { location?: { search?: string } }).location?.search ?? '').get('ptest');
++    if (!q) return null;
++    const [mode, count, times] = q.split(':');
++    return { mode, count: Number(count ?? 0) || 0, times: Number(times ?? 1) || 1 };
++  } catch { return null; }
++})();
++export const PARTICLES_MOST = PTEST ? 16384 : 512;
+ 
+ /** The most particles all the sources of one list may have in the air at once. */
+-export const PARTICLES_MOST_LIST = 2048;
++export const PARTICLES_MOST_LIST = PTEST ? 65536 : 2048;
+ 
+ /**
+  * A source of particles (the lead's word of Dec 11, 2026, 3:20 AM MT, on the plan of n4070): water that flies,
+diff --git a/src/core/standins.ts b/src/core/standins.ts
+index 9998d25ad..091fd340c 100644
+--- a/src/core/standins.ts
++++ b/src/core/standins.ts
+(hunk) -7,7 +7,7 (hunk)
+ //
+ // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
+ import * as THREE from 'three';
+-import { flaggedOf, PARTICLES_MOST, particlesOf, standInsOf, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type Particles, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
++import { flaggedOf, PTEST, PARTICLES_MOST, particlesOf, standInsOf, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type Particles, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
+ import type { ModelsDrawer } from './models.ts';
+ import { Moved, ballOfShape, boxOfShape, isBall, roundHolds, type Ball, type Box, type Stood } from './moved.ts';
+ import { PARTICLE_NUMBERS, countOf, particlesAt } from './particles.ts';
+(hunk) -348,6 +348,34 (hunk) export const PARTICLE_TRIANGLE_NUMBERS = 18;
+  * (./particles.ts). Answers how many particles it wrote: no more than `out` has room for. It adds, takes away
+  * and multiplies, and nothing else, so the same numbers and the same eyes are the same triangles on any machine.
+  */
++/** SCRATCH, the cost number only: squares that grow from `size0` to `size1` over the life, far to near where `sort`; alpha by life into `colour`. */
++export function ptestTriangles(numbers: Float32Array, size0: number, size1: number, eyesQ: Pose['q'], out: Float32Array, colour: Float32Array, sort: boolean): number {
++  const [x, y, z, w] = eyesQ;
++  const right = [1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y)];
++  const up = [2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x)];
++  const fwd = [-2 * (x * z + w * y), -2 * (y * z - w * x), -(1 - 2 * (x * x + y * y))];
++  const count = Math.min(countOf(numbers), Math.floor(out.length / PARTICLE_TRIANGLE_NUMBERS));
++  const order = Array.from({ length: count }, (_, i) => i);
++  if (sort) {
++    const depth = order.map((i) => numbers[i * PARTICLE_NUMBERS] * fwd[0] + numbers[i * PARTICLE_NUMBERS + 1] * fwd[1] + numbers[i * PARTICLE_NUMBERS + 2] * fwd[2]);
++    order.sort((a, b) => depth[b] - depth[a] || a - b);
++  }
++  const corners = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
++  for (let n = 0; n < count; n += 1) {
++    const i = order[n];
++    const life = numbers[i * PARTICLE_NUMBERS + 3];
++    const h = (size0 + (size1 - size0) * life) / 2;
++    const alpha = sort ? (1 - life) * Math.min(1, life * 8) : 1;
++    for (let c = 0; c < 6; c += 1) {
++      for (let axis = 0; axis < 3; axis += 1) {
++        out[n * PARTICLE_TRIANGLE_NUMBERS + c * 3 + axis] = numbers[i * PARTICLE_NUMBERS + axis] + (corners[c][0] * right[axis] + corners[c][1] * up[axis]) * h;
++      }
++      colour.set([1, 1, 1, alpha], (n * 6 + c) * 4);
++    }
++  }
++  return count;
++}
++
+ export function particleTriangles(numbers: Float32Array, sizeM: number, eyesQ: Pose['q'], out: Float32Array): number {
+   const [x, y, z, w] = eyesQ;
+   // The eyes' own right and up, in the world: the turn laid on [1, 0, 0] and on [0, 1, 0].
+(hunk) -719,6 +747,16 (hunk) export class StandInWorld implements DrawableScene {
+         const normal = new Float32Array(room * PARTICLE_TRIANGLE_NUMBERS);
+         for (let i = 1; i < normal.length; i += 3) normal[i] = 1;
+         geometry.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
++        if (PTEST && (PTEST.mode === 'soft' || PTEST.mode === 'cut')) {
++          // SCRATCH, the cost number only: where a corner lies in its square, and its alpha.
++          const uv = new Float32Array(room * 12);
++          const corners = [0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1];
++          for (let i = 0; i < uv.length; i += 1) uv[i] = corners[i % 12];
++          geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
++          const colour = new THREE.BufferAttribute(new Float32Array(room * 24).fill(1), 4);
++          colour.setUsage(THREE.DynamicDrawUsage);
++          geometry.setAttribute('color', colour);
++        }
+         geometry.setDrawRange(0, 0);
+         const mesh = new THREE.Mesh(geometry, this.material([1, 1, 1], true));
+         // The triangles are in the world's own frame and change with every picture: the mesh is never placed and never left out by its box.
+(hunk) -738,7 +776,11 (hunk) export class StandInWorld implements DrawableScene {
+       const numbers = hz !== undefined && picture.tick !== undefined ? particlesAt(source, picture.tick, hz) : new Float32Array(0);
+       const position = kept.mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
+       const before = kept.drawn;
+-      kept.drawn = particleTriangles(numbers, source.sizeM, picture.eyes.q, position.array as Float32Array);
++      const colour = kept.mesh.geometry.getAttribute('color') as THREE.BufferAttribute | undefined;
++      if (PTEST && colour) {
++        kept.drawn = ptestTriangles(numbers, source.sizeM, (source as { sizeEndM?: number }).sizeEndM ?? source.sizeM, picture.eyes.q, position.array as Float32Array, colour.array as Float32Array, PTEST.mode === 'soft');
++        colour.needsUpdate = true;
++      } else kept.drawn = particleTriangles(numbers, source.sizeM, picture.eyes.q, position.array as Float32Array);
+       position.needsUpdate = true;
+       kept.mesh.geometry.setDrawRange(0, kept.drawn * 6);
+       kept.box = null;
+diff --git a/src/scenes/escape/torrents.ts b/src/scenes/escape/torrents.ts
+index 6b53c543c..92fed8767 100644
+--- a/src/scenes/escape/torrents.ts
++++ b/src/scenes/escape/torrents.ts
+(hunk) -14,7 +14,7 (hunk)
+ // lip the water has reached hands no source. Every number is the config's (`units.escape.build.torrents`,
+ // addendum 005, rule 23); the names of the two surfaces are the look's (src/world/flying.ts). The row of the
+ // part reads what `npm run parts` writes: nothing here says built or stand-in.
+-import { NO_TURN, type DrawList, type Particles } from '../../core/draw.ts';
++import { NO_TURN, PTEST, type DrawList, type Particles } from '../../core/draw.ts';
+ import type { WalkSources } from '../../walk/sources.ts';
+ import { buildOf, type UnitBuild } from '../area.ts';
+ import { boundsOf, routeAreas } from '../logrun/blockout.ts';
+(hunk) -100,6 +100,18 (hunk) export function torrentSources(sources: WalkSources, things: DrawList, downM: (d
+         box: { min: [0 - t.spray.halfWidthM, 0, lip.min[2] - mid[2]], max: [t.spray.halfWidthM, 0, lip.max[2] - mid[2]] },
+         speed: [0, t.spray.upMps, 0], scatter: t.spray.scatterMps, perSecond: t.spray.perSecond, lifeS: t.spray.lifeS, sizeM: t.spray.sizeM, surface: t.spray.surface,
+       };
++      // SCRATCH, the cost number only: the count in the air and the sizes of the wants.
++      if (PTEST) {
++        if (PTEST.mode === 'off') return [];
++        if (PTEST.count > 0) {
++          fall.perSecond = (0.375 * PTEST.count * PTEST.times) / fall.lifeS;
++          spray.perSecond = (0.125 * PTEST.count * PTEST.times) / spray.lifeS;
++        }
++        if (PTEST.mode === 'soft' || PTEST.mode === 'cut') {
++          Object.assign(fall, { sizeM: 0.15, sizeEndM: 0.6 });
++          Object.assign(spray, { sizeM: 0.3, sizeEndM: 1.2 });
++        }
++      }
+       return [fall, spray];
+     });
+   });
+diff --git a/src/world/flying.ts b/src/world/flying.ts
+index 98b54ce6f..d5398a835 100644
+--- a/src/world/flying.ts
++++ b/src/world/flying.ts
+(hunk) -18,6 +18,22 (hunk)
+ // (`sourceDrawn`).
+ import * as THREE from 'three';
+ import type { LookNumbers, Triple } from './look.ts';
++import { PTEST } from '../core/draw.ts';
++
++/** SCRATCH, the cost number only: a round falloff made by code, read as an alpha map (its green). */
++const roundMap = (() => {
++  const n = 64;
++  const data = new Uint8Array(n * n * 4);
++  for (let j = 0; j < n; j += 1) for (let i = 0; i < n; i += 1) {
++    const [u, v] = [(i + 0.5) / n * 2 - 1, (j + 0.5) / n * 2 - 1];
++    const r2 = Math.min(1, u * u + v * v);
++    const a = Math.round(255 * (1 - r2) * (1 - r2));
++    data.set([a, a, a, 255], (j * n + i) * 4);
++  }
++  const map = new THREE.DataTexture(data, n, n, THREE.RGBAFormat);
++  map.magFilter = THREE.LinearFilter; map.minFilter = THREE.LinearFilter; map.needsUpdate = true;
++  return map;
++})();
+ 
+ /** The one name the look draws without a row of the look file: the white of torn water. */
+ export const FOAM = 'foam';
+(hunk) -104,6 +120,8 (hunk) export class FlyingWater {
+   private make(tone: FlyingTone): THREE.MeshStandardMaterial {
+     const material = new THREE.MeshStandardMaterial({ roughness: tone.roughness01, metalness: tone.metal01, side: THREE.DoubleSide, flatShading: true });
+     material.color.setRGB(tone.colour[0], tone.colour[1], tone.colour[2], THREE.LinearSRGBColorSpace);
++    if (PTEST && PTEST.mode === 'soft') Object.assign(material, { transparent: true, depthWrite: false, alphaMap: roundMap, vertexColors: true });
++    if (PTEST && PTEST.mode === 'cut') Object.assign(material, { alphaMap: roundMap, alphaTest: 0.25 });
+     return material;
+   }
+ 
