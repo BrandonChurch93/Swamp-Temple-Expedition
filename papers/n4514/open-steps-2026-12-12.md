@@ -115,7 +115,7 @@ Made Dec 12, 2026, 7:18 AM MT, by sound, for note n4514. A reading job: nothing 
 - Written: Dec 12, 7:09 AM MT, commit 65dcc1e81
 - The step it names: batch 184 on main; batch 185 not cut.
 - Shown:
-  - Batch 184: LANDED, commit 65dcc1e818acd4134660fbf96c06d6f190257d37, main's head at my fetch of 7:15 AM MT: "Merge agent/tools-kept-take-175 762b56eea into main as batch 184, by addendum 019".
+  - Batch 184: LANDED, commit 65dcc1e818acd4134660fbf96c06d6f190257d37, main's head at my fetch of 7:14 AM MT (the time of the fetch file, by stat): "Merge agent/tools-kept-take-175 762b56eea into main as batch 184, by addendum 019".
     - kit/PROGRESS.md line 3330: "- Dec 12, 2026, 7:09 AM MT: Landed, by addendum 019: batch 184, agent/tools-kept-take-175 762b56eea merged into main: kept take 41,158, by its tool; batch 167's six ticks, the spider's rear numbers."
   - Batch 185: NOT LANDED. No commit on main names batch 185 (git log, 0 commits). The line says so itself; it reads true at this head.
 

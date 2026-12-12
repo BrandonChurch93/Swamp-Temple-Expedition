@@ -62,7 +62,7 @@ F[10] = ("addendum 018 out of draft; three scratch trials on Brandon's word (cau
   "\"nothing under world/ before the lead's word\" is a rule; it names no step."])
 F[11] = ("batch 184 on main; batch 185 not cut.",
  "LANDED",
- ["Batch 184: LANDED, commit 65dcc1e818acd4134660fbf96c06d6f190257d37, main's head at my fetch of 7:15 AM MT: \"Merge agent/tools-kept-take-175 762b56eea into main as batch 184, by addendum 019\".",
+ ["Batch 184: LANDED, commit 65dcc1e818acd4134660fbf96c06d6f190257d37, main's head at my fetch of 7:14 AM MT (the time of the fetch file, by stat): \"Merge agent/tools-kept-take-175 762b56eea into main as batch 184, by addendum 019\".",
   "    " + q(2109),
   "Batch 185: NOT LANDED. No commit on main names batch 185 (git log, 0 commits). The line says so itself; it reads true at this head."])
 F[12] = ("none: lead_deputy does the lead's work since Dec 7 (a standing order; it names no step that lands).",
