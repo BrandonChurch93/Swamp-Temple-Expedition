@@ -27,6 +27,7 @@ import { configPaths } from './config-paths.ts';
 import { UNIT as FELL_AS } from '../gate/system.ts';
 import type { World } from '../../walk/contract.ts';
 import rows from './parts.json';
+import { trianglesOf as idolTriangles } from '../../../tests/scenes/glb.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; radius?: number; height?: number }
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
@@ -198,5 +199,97 @@ describe('the roots round the idol, as made files', () => {
     expect(rootsOf(sources, without)).toEqual([]);
     expect(handedInPieces(naming).length).toBe(pieces.length);
     expect(rootsModels([], { cut: true, cutAt: 0 }, 1, world)).toEqual([]);
+  });
+});
+
+// The idol is seen past the roots round it (the deputy's notes n4284 and n4289 of Dec 11, 2026: in the heart's own
+// still beside S12 at phone size the idol "cannot be found: at the trunk's middle stand a few pale crooked bars";
+// the plan taken: "the head and chest open, one gripping root low, hair roots thin"). Held here by code, with no
+// picture: from the camera of the picture (world/layout.json, the heart's camera of scene 12) a straight line is
+// drawn to the middle of one in every few triangles of the idol's figure (the hands' made file, its origin at the
+// middle of the layout's solid `Idol`, no turn), those on its near side. A place is seen where the line meets no
+// triangle of the whole file of the roots round the idol before it. At least 0.8 of the places are seen, 0.98 of
+// those in the top quarter of the solid's height (the head) and 0.85 of those in the quarter under it (the chest).
+// Read: the layout, the config's path of the figure, the full set's file. Not read: the tree's trunk and the other
+// files of the heart, the light, the tone; whether the figure reads by value is seen in a still, not here.
+describe('the idol is seen past the roots round it, from the camera of its picture', () => {
+  const SEEN_01 = 0.8;
+  const HEAD_01 = 0.98;
+  const CHEST_01 = 0.85;
+  const PLACES = 1500;
+  const layoutOf = json<{ areas: { unit?: string; cameras?: { scene: string; p: number[] }[]; solids: Solid[] }[] }>('world', 'layout.json');
+  const heart = layoutOf.areas.find((a) => a.unit === UNIT)!;
+  const eye = heart.cameras!.find((c) => c.scene.startsWith('12 '))!.p;
+  const idol = heart.solids.find((s) => s.name === 'Idol')!;
+  const figurePath = json<{ hands: { build: { toolModels: { idol: string } } } }>('config', 'showcase.json').hands.build.toolModels.idol;
+  const figure = idolTriangles(readGlb(resolve(ROOT, 'public', figurePath))).map((v, i) => v + idol.centre[i % 3]);
+  const wholeFile = (): Float32Array => idolTriangles(readGlb(resolve(ROOT, dirname(stone.models), pieceOf(PIECES.whole).file)));
+  /** The nearest meeting of the line from `from` along `dir` with the triangles, as a share of `dir`; Infinity where none. */
+  const nearest = (tris: Float32Array, from: number[], dir: number[]): number => {
+    let best = Infinity;
+    for (let t = 0; t < tris.length; t += 9) {
+      const e1 = [tris[t + 3] - tris[t], tris[t + 4] - tris[t + 1], tris[t + 5] - tris[t + 2]];
+      const e2 = [tris[t + 6] - tris[t], tris[t + 7] - tris[t + 1], tris[t + 8] - tris[t + 2]];
+      const h = [dir[1] * e2[2] - dir[2] * e2[1], dir[2] * e2[0] - dir[0] * e2[2], dir[0] * e2[1] - dir[1] * e2[0]];
+      const a = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
+      if (Math.abs(a) < 1e-14) continue;
+      const s = [from[0] - tris[t], from[1] - tris[t + 1], from[2] - tris[t + 2]];
+      const u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / a;
+      if (u < 0 || u > 1) continue;
+      const q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]];
+      const v = (dir[0] * q[0] + dir[1] * q[1] + dir[2] * q[2]) / a;
+      if (v < 0 || u + v > 1) continue;
+      const far = (e2[0] * q[0] + e2[1] * q[1] + e2[2] * q[2]) / a;
+      if (far > 1e-6 && far < best) best = far;
+    }
+    return best;
+  };
+  /** The triangles that come near the lines from the eye to the figure: those that touch the box round the two. */
+  const nearTheLines = (tris: Float32Array): Float32Array => {
+    const lo = [0, 1, 2].map((k) => Math.min(eye[k], idol.centre[k] - 0.45));
+    const hi = [0, 1, 2].map((k) => Math.max(eye[k], idol.centre[k] + 0.45));
+    const keep: number[] = [];
+    for (let t = 0; t < tris.length; t += 9) {
+      if ([0, 1, 2].some((k) => Math.max(tris[t + k], tris[t + 3 + k], tris[t + 6 + k]) < lo[k] || Math.min(tris[t + k], tris[t + 3 + k], tris[t + 6 + k]) > hi[k])) continue;
+      for (let i = 0; i < 9; i += 1) keep.push(tris[t + i]);
+    }
+    return new Float32Array(keep);
+  };
+  /** The places of the figure's near side: the middle of one in every few of its triangles, not behind the figure itself. */
+  const places: number[][] = [];
+  const every = Math.max(1, Math.floor(figure.length / 9 / PLACES));
+  for (let t = 0; t < figure.length; t += 9 * every) {
+    const p = [0, 1, 2].map((k) => (figure[t + k] + figure[t + 3 + k] + figure[t + 6 + k]) / 3);
+    if (nearest(figure, eye, p.map((v, k) => v - eye[k])) >= 1 - 2e-3) places.push(p);
+  }
+  /** The shares of the places that are seen past the roots: of all, of the head's, of the chest's. */
+  const seenPast = (roots: Float32Array): { all: number; head: number; chest: number } => {
+    const near = nearTheLines(roots);
+    const foot = idol.centre[1] - idol.size![1] / 2;
+    const count = { all: [0, 0], head: [0, 0], chest: [0, 0] };
+    for (const p of places) {
+      const seen = nearest(near, eye, p.map((v, k) => v - eye[k])) >= 1 - 1e-3 ? 1 : 0;
+      const up = (p[1] - foot) / idol.size![1];
+      for (const band of ['all', up >= 0.75 ? 'head' : up >= 0.5 ? 'chest' : ''] as const) if (band) { count[band][0] += seen; count[band][1] += 1; }
+    }
+    return { all: count.all[0] / count.all[1], head: count.head[0] / count.head[1], chest: count.chest[0] / count.chest[1] };
+  };
+  it('sees at least 0.8 of the figure\'s near side, 0.98 of its head and 0.85 of its chest', () => {
+    expect(places.length).toBeGreaterThan(500);
+    const seen = seenPast(wholeFile());
+    expect(seen.all, `seen ${JSON.stringify(seen)}`).toBeGreaterThanOrEqual(SEEN_01);
+    expect(seen.head, `seen ${JSON.stringify(seen)}`).toBeGreaterThanOrEqual(HEAD_01);
+    expect(seen.chest, `seen ${JSON.stringify(seen)}`).toBeGreaterThanOrEqual(CHEST_01);
+  });
+  it('fails on a broken copy: a root laid across the head, and no roots at all read as all seen', () => {
+    // A flat root 0.3 m wide across the top quarter of the solid, 0.25 m nearer the camera than its middle.
+    const [x, y, z] = [idol.centre[0], idol.centre[1] + idol.size![1] / 2, idol.centre[2] + 0.25];
+    const across = new Float32Array([x - 0.15, y - 0.075, z, x + 0.15, y - 0.075, z, x + 0.15, y + 0.02, z, x - 0.15, y - 0.075, z, x + 0.15, y + 0.02, z, x - 0.15, y + 0.02, z]);
+    const roots = wholeFile();
+    const broken = new Float32Array(roots.length + across.length);
+    broken.set(roots);
+    broken.set(across, roots.length);
+    expect(seenPast(broken).head).toBeLessThan(0.5);
+    expect(seenPast(new Float32Array(0))).toEqual({ all: 1, head: 1, chest: 1 });
   });
 });
