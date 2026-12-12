@@ -4271,17 +4271,17 @@
       "heart-leaf-litter": {
         "note": "Fallen leaves on the heart's paving: the leaves and twigs the heart's two floors carry, dry, matte. A row of the heart's own, worn by the heart alone through surfaces.wearByUnit in place of leaf-litter, which stays as it is for every other unit (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026). A full copy of leaf-litter as it stood on Dec 12, 2026; only colour and darkColour are its own. No glow, no light term and no value of light, sky or air is touched.",
         "colour": [
-          0.255,
-          0.174,
-          0.102
+          0.42,
+          0.18,
+          0.089
         ],
-        "colourNote": "The build's starting number, set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: one row for fallen leaves, worn by the heart alone, the shared row unchanged; leaf colour only). The colour of the surface where it is lightest. leaf-litter has [0.085, 0.058, 0.034]: at that colour a leaf on the heart's paving reads as the stone it lies on. The hue is leaf-litter's own, kept; the lightness is set by measuring a leaf against the stone beside it in the heart's test view and in S12, each in the same light, never against S12's sunlit patches (agent/hero-report, heart-leaves-n4365). Free to tune.",
+        "colourNote": "The build's starting number, set by the builder of the far scenes at 7:44 AM MT, Dec 12, 2026 (the lead's ruling of 7:21 AM MT that day, in the deputy's note n4518, point 2: 'a row of its own for the heart's leaves in look.json, set from S12's leaf pixels by code, the roots' row untouched; far writes it, look reads it'). The colour of the surface where it is lightest. Set by code from S12's leaf pixels (the heart's floor in S12, hue 10 to 33 degrees, fullness 0.5 or more, light 0.15 or more: 22,914 pixels, their mean of 255: 111.6, 75.0, 39.8): with this colour the leaf pixels of heart.test (preview tier, 1280 by 720, main d8275c992; the floor's pixels that change when the row is drawn black) have the mean 112.0, 75.0, 40.0, the median hue 26.6 degrees (S12's 30.0), fullness 0.70 (0.64) and light 0.40 (0.40), and 82 of 100 of them lie in that band, where at [0.255, 0.174, 0.102] none did (mean 89.2, 73.7, 42.9; median hue 38.7 degrees). Before: [0.255, 0.174, 0.102], set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: the hue of leaf-litter kept, the lightness by a leaf against the stone beside it). leaf-litter has [0.085, 0.058, 0.034] and is untouched. The code and its figures: agent/scenes-far-report, records/n4518-leaf-colour. No light, glow, sky or air is touched. Free to tune.",
         "darkColour": [
-          0.066,
-          0.045,
-          0.027
+          0.109,
+          0.047,
+          0.024
         ],
-        "darkColourNote": "The build's starting number, set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: one row for fallen leaves, worn by the heart alone, the shared row unchanged; leaf colour only). The colour in its grain, cracks and furrows. leaf-litter has [0.022, 0.015, 0.009]; made lighter by the same share as colour, the hue kept. Free to tune.",
+        "darkColourNote": "The build's starting number, set by the builder of the far scenes at 7:44 AM MT, Dec 12, 2026 (the lead's ruling of 7:21 AM MT that day, in the deputy's note n4518, point 2). The colour in its grain, cracks and furrows. Changed by the same share as colour, channel by channel, from [0.066, 0.045, 0.027] (set by the builder of the heart's ground on Dec 12, 2026; leaf-litter has [0.022, 0.015, 0.009], untouched). Free to tune.",
         "roughness01": 0.6,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. Darker, less red and wetter since 6:30 AM MT, Dec 4, 2026 (scenes_far_builder's finding on its take 32: the leaves read orange against the grey stone, where S07's litter is wet and dark; the file carries no sheet, so the colour is this row's): from [0.15, 0.095, 0.045] over [0.035, 0.022, 0.012] at roughness 0.95. MEASURED on the litter's own pixels at roots.test (rough tier, 1280 by 720, mean red, green, blue of 255): 124, 96, 60 (red to blue 2.08) before, 107, 87, 63 (1.70) after; the paving round it 98, 87, 68 (1.44).",
         "grainM": [
