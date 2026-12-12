@@ -1,0 +1,11 @@
+RULE 10, written before the step starts. Dec 12, 2026, 4:41 AM MT.
+The step: fetch main fb5b1184659c51fa93558040646e75b254ef434a into the public clone and take it into agent/sound by merge (n4463, point 3).
+Counted (MEASURED through the host's tree listing and my own object store, no fetch yet):
+- fetch: 125 blobs of that head are not held here, 61,144,037 bytes unpacked (58 MB). 212 commits lie between 609b3e7 and it; older forms
+  of those files may come too. Counted at three times: 183 MB at most.
+- the merge's checkout: 2,389 files written, 806,585,163 bytes (769 MB), largest 10,140,280 bytes; some take the place of files that stand.
+- in all: 952 MB at most on the work disk. Nothing on the memory disk.
+Free before: work disk 10,402 MB, memory disk 3,979 MB. Would leave: work disk 9,450 MB or more (floor 500), memory disk 3,979 MB (floor 2,000).
+No path of that head stands here as a file my head does not track (2,079 new paths checked): the checkout writes over nothing of mine.
+agent/sound (73b0ca1) is an ancestor of main: the merge is a fast-forward, no merge commit, nothing of mine to commit.
+Files my head tracks that main no longer has: 1 (list: gone-in-main.txt). Git takes those out of the working tree; they stay in history.

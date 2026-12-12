@@ -1,0 +1,14 @@
+HELD, not sent (note n4460: no mail until the deputy's next note). Written Dec 12, 2026, 3:47 AM MT.
+This is what sound would send. It goes when that note comes. Nothing is owed by sound before then, so nothing is sent at 4:45 AM MT
+of my own accord; see the last lines.
+
+Sound to deputy, Dec 12. Nothing here bends a kit sentence or changes what a test proves.
+- n4349 (rule 10) and n4460 (hold) read and saved word for word. No heavy step was started since n4227; none is planned.
+- State, unchanged since my mail of Dec 11, 6:54 PM MT, all MEASURED at 3:47 AM MT: mended check under no network exit 0 (0 call
+  files, ledger 69 rows, same sum); public clone clean; private clone at 8a17d66 on c8d73c4, 1 ahead of its remote, not pushed;
+  agent/sound-report at 7ce830fe8afa7ac26fa44ea4e89b11d73993cec2; hosts file unchanged; old script not run.
+- No call, nothing bought, nothing placed, packed, fetched, removed or moved.
+- Free: work disk 10,402 MB, memory disk 3,979 MB.
+
+Named, both lines: n4460 says "if it has not come by 4:45 AM MT, send then". I act only when a note reaches me, so I cannot send
+at a clock time by myself; and I hold nothing that was asked for. This file is sent with my next report.
