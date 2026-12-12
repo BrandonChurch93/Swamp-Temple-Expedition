@@ -1220,7 +1220,49 @@
    ],
    "metal": 0.3,
    "rough": 0.9,
-   "colourNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the cap over the chimney read brown from below (colour 0.05, 0.035, 0.03) where the picture's cap is a sooty dark grey; the swatch is a dark grey now, hardly warm. It has no layer of wear, so the dark discs of the chimney's holes, which wear it too, stay plain."
+   "colourNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the cap over the chimney read brown from below (colour 0.05, 0.035, 0.03) where the picture's cap is a sooty dark grey; the swatch is a dark grey now, hardly warm. It has no layer of wear, so the dark discs of the chimney's holes, which wear it too, stay plain.",
+   "wear": [
+    {
+     "note": "the lid's grain, lighter: the lid on top of the hood read as one flat grey-green on the still at the phone's size; T-B's is near black and rough, a cast grain (the deputy's note n4445 of Dec 12, 2026, point 4; written Dec 12, 2026, 4:09 AM MT). Fine paler specks over the lid alone; the neck under it is below this band and stays plain.",
+     "colour": [
+      0.09,
+      0.09,
+      0.0927
+     ],
+     "rough": 0.8,
+     "metal": 0.3,
+     "perMetre": 420.0,
+     "detail": 3.0,
+     "from": 0.5,
+     "to": 0.6,
+     "band01": [
+      0.905,
+      0.914,
+      1.5,
+      1.6
+     ]
+    },
+    {
+     "note": "the lid's pits, darker: the same note, written Dec 12, 2026, 4:09 AM MT. Fine pits nearer black between the specks, over the lid alone.",
+     "colour": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "rough": 0.97,
+     "metal": 0.1,
+     "perMetre": 260.0,
+     "detail": 4.0,
+     "from": 0.46,
+     "to": 0.56,
+     "band01": [
+      0.905,
+      0.914,
+      1.5,
+      1.6
+     ]
+    }
+   ]
   },
   "glass": {
    "colour": [
