@@ -1,0 +1,31 @@
+WHO scenes_near_builder
+HEAD ec573f4aa5a235cb37f5708b992086ab0025f290 with take 173's canopy.glb and its row laid in the tree (not yet committed)
+BEFORE (rule 10): writes under 1 MB (logs); free MB work disk 1542, memory disk 2014; Sat Dec 12 00:19:52 MST 2026
+COMMAND npx vitest run src/scenes/boardwalk src/scenes/gate/vines.test.ts tests/scenes/causeway-vines.test.ts
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  others  src/scenes/boardwalk/boardwalk.test.ts (9 tests) 1754ms
+     ✓ lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins  386ms
+     ✓ stops the walker at the curtain while it is whole  491ms
+ ✓  others  src/scenes/boardwalk/moves.test.ts (6 tests) 943ms
+     ✓ moves no piece by a jump: from one step of the time to the next a place changes little and a turn changes little  734ms
+ ✓  others  tests/scenes/causeway-vines.test.ts (5 tests) 3704ms
+     ✓ have their row and the cut piece's row in the table the config names, and each file is what its row says  1671ms
+     ✓ fall by the table (kit/02-SUBJECT.md, line 97: the cut pieces fall): every cut length is a node of the cut file that hangs, at the tick of the cut, where it hung in the whole vines, drops on its lowest point, never under the floor, and comes to rest where the file has it; what still hangs does not move  1773ms
+ ✓  others  src/scenes/boardwalk/swings.test.ts (4 tests) 509ms
+     ✓ cuts more with every swing, opens the way with the last, and draws the same on every run  301ms
+ ✓  others  src/scenes/boardwalk/models.test.ts (20 tests) 4812ms
+     ✓ lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks  2438ms
+     ✓ stands each model where world/layout.json has its thing  490ms
+     ✓ holds the curtain's still sweep to the bark of the trunk right of the break: of its corners round that trunk the middle one stands under 0.05 m out of the trunk's skin and fewer than half stand further out than that (take 170; the deputy's notes n4263, point 4b, and n4351, point 1)  705ms
+ ✓  others  src/scenes/gate/vines.test.ts (4 tests) 418ms
+     ✓ draws the whole file before the cut, every node of the cut file as a model of its own while the pieces move, the cut file after, the same from the same tick, and never the grey slab; a row that names no made file hands none in  306ms
+ ✓  others  src/scenes/boardwalk/far-end.test.ts (2 tests) 31ms
+
+ Test Files  7 passed (7)
+      Tests  50 passed (50)
+   Start at  07:19:53
+   Duration  7.10s (transform 2.06s, setup 0ms, import 6.27s, tests 12.17s, environment 2ms)
+
+RC 0
+END Sat Dec 12 00:20:00 MST 2026

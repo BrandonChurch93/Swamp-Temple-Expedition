@@ -1,0 +1,77 @@
+WHO scenes_near_builder; Sat Dec 12 00:49:40 MST 2026
+== main-8f8401fca  sha256 7a9a5504727347dc21e548b5322300a664d8effd058b74bc8c5f60f3438759a6
+COMMAND python3 axis_meets.py <that file> public/models/boardwalk/canopy-gaps.json world/layout.json
+triangles 49318 nodes with a transform: 0
+water y -1.2
+deck-patch         lands [0.08, 41.16] radius 0.75: meets 0
+water-right-near   lands [0.81, 38.79] radius 0.90: meets 0
+right              lands [9.5, 34.83] radius 1.20: meets 0
+far-right          lands [9.0, 29.5] radius 1.40: meets 0
+crossing-right     lands [2.6, 29.5] radius 1.00: meets 0
+temple-front       lands [-3.54, 27.22] radius 1.20: meets 0
+left               lands [-6.0, 33.5] radius 1.00: meets 0
+far-left           lands [-8.0, 24.5] radius 1.10: meets 0
+water-left         lands [-3.6, 44.2] radius 0.90: meets 0
+landing-1          lands [5.96, 60.72] radius 1.40: meets 0
+landing-2          lands [2.9, 70.56] radius 1.20: meets 0
+look-strong        lands [6.55, 26.35] radius 0.90: meets 0
+look-upright       lands [7.85, 26.35] radius 0.80: meets 0
+look-high-left     lands [0.71, 31.94] radius 0.80: meets 0
+RC 0
+== take-172-c7f5891cd  sha256 85eee0b9048c221ddab699d78f9a102e961b21358b02c2cc8037ff712edda74c
+COMMAND python3 axis_meets.py <that file> public/models/boardwalk/canopy-gaps.json world/layout.json
+triangles 50830 nodes with a transform: 0
+water y -1.2
+deck-patch         lands [0.08, 41.16] radius 0.75: meets 0
+water-right-near   lands [0.81, 38.79] radius 0.90: meets 0
+right              lands [9.5, 34.83] radius 1.20: meets 0
+far-right          lands [9.0, 29.5] radius 1.40: meets 0
+crossing-right     lands [2.6, 29.5] radius 1.00: meets 0
+temple-front       lands [-3.54, 27.22] radius 1.20: meets 0
+left               lands [-6.0, 33.5] radius 1.00: meets 0
+far-left           lands [-8.0, 24.5] radius 1.10: meets 0
+water-left         lands [-3.6, 44.2] radius 0.90: meets 0
+landing-1          lands [5.96, 60.72] radius 1.40: meets 0
+landing-2          lands [2.9, 70.56] radius 1.20: meets 0
+look-strong        lands [6.55, 26.35] radius 0.90: meets 0
+look-upright       lands [7.85, 26.35] radius 0.80: meets 0
+look-high-left     lands [0.71, 31.94] radius 0.80: meets 1 | at [15.31, 10.26, -8.23], 44.3 m along, triangle 50739 of 0.0104 m2, middle [15.33, 10.27, -8.23]
+RC 0
+== take-173-0ae32da76  sha256 dce95a3ef51f1a284dcb005b51732a6c932c49a9b6a53c1195d4b132f8553b34
+COMMAND python3 axis_meets.py <that file> public/models/boardwalk/canopy-gaps.json world/layout.json
+triangles 51462 nodes with a transform: 0
+water y -1.2
+deck-patch         lands [0.08, 41.16] radius 0.75: meets 0
+water-right-near   lands [0.81, 38.79] radius 0.90: meets 0
+right              lands [9.5, 34.83] radius 1.20: meets 0
+far-right          lands [9.0, 29.5] radius 1.40: meets 0
+crossing-right     lands [2.6, 29.5] radius 1.00: meets 0
+temple-front       lands [-3.54, 27.22] radius 1.20: meets 0
+left               lands [-6.0, 33.5] radius 1.00: meets 0
+far-left           lands [-8.0, 24.5] radius 1.10: meets 0
+water-left         lands [-3.6, 44.2] radius 0.90: meets 0
+landing-1          lands [5.96, 60.72] radius 1.40: meets 0
+landing-2          lands [2.9, 70.56] radius 1.20: meets 0
+look-strong        lands [6.55, 26.35] radius 0.90: meets 0
+look-upright       lands [7.85, 26.35] radius 0.80: meets 0
+look-high-left     lands [0.71, 31.94] radius 0.80: meets 0
+RC 0
+== wall-trial-9aece73d4  sha256 df8151e5bae473f3d88d9d37e3826775b42b88577f97e052549a0c50a92bfb65
+COMMAND python3 axis_meets.py <that file> public/models/boardwalk/canopy-gaps.json world/layout.json
+triangles 51462 nodes with a transform: 0
+water y -1.2
+deck-patch         lands [0.08, 41.16] radius 0.75: meets 0
+water-right-near   lands [0.81, 38.79] radius 0.90: meets 0
+right              lands [9.5, 34.83] radius 1.20: meets 0
+far-right          lands [9.0, 29.5] radius 1.40: meets 0
+crossing-right     lands [2.6, 29.5] radius 1.00: meets 0
+temple-front       lands [-3.54, 27.22] radius 1.20: meets 0
+left               lands [-6.0, 33.5] radius 1.00: meets 0
+far-left           lands [-8.0, 24.5] radius 1.10: meets 0
+water-left         lands [-3.6, 44.2] radius 0.90: meets 0
+landing-1          lands [5.96, 60.72] radius 1.40: meets 0
+landing-2          lands [2.9, 70.56] radius 1.20: meets 0
+look-strong        lands [6.55, 26.35] radius 0.90: meets 0
+look-upright       lands [7.85, 26.35] radius 0.80: meets 0
+look-high-left     lands [0.71, 31.94] radius 0.80: meets 0
+RC 0

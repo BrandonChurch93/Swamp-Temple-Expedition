@@ -1,0 +1,25 @@
+WHO scenes_near_builder; Sat Dec 12 00:50:00 MST 2026
+== main-8f8401fca
+COMMAND python3 wall_faces.py <that file> public/models/boardwalk/canopy-gaps.json
+materials (name, doubleSided, alphaMode): [('canopy-leaf', False, None)]
+the far wall's sheet (every corner within 0.45 m of the wall's z, upright)   triangles   1090,    590.2 m2; facing the sun    964,    585.3 m2; facing away    126,      5.0 m2
+of it, within 3 m of the gaps of crossing-right and look-high-left           triangles     46,     30.6 m2; facing the sun     46,     30.6 m2; facing away      0,      0.0 m2
+the roof (level, within 1.5 m of its height)                                 triangles  13241,  15567.6 m2; facing the sun   9628,   8711.2 m2; facing away   3613,   6856.4 m2
+the rest (crowns)                                                            triangles  34987,  19867.8 m2; facing the sun  19003,  11451.4 m2; facing away  15984,   8416.4 m2
+RC 0
+== take-173-0ae32da76
+COMMAND python3 wall_faces.py <that file> public/models/boardwalk/canopy-gaps.json
+materials (name, doubleSided, alphaMode): [('canopy-leaf', False, None)]
+the far wall's sheet (every corner within 0.45 m of the wall's z, upright)   triangles   3234,    590.2 m2; facing the sun   3108,    585.3 m2; facing away    126,      5.0 m2
+of it, within 3 m of the gaps of crossing-right and look-high-left           triangles   2077,     29.4 m2; facing the sun   2077,     29.4 m2; facing away      0,      0.0 m2
+the roof (level, within 1.5 m of its height)                                 triangles  13241,  15567.6 m2; facing the sun   9628,   8711.2 m2; facing away   3613,   6856.4 m2
+the rest (crowns)                                                            triangles  34987,  19867.8 m2; facing the sun  19003,  11451.4 m2; facing away  15984,   8416.4 m2
+RC 0
+== wall-trial-9aece73d4
+COMMAND python3 wall_faces.py <that file> public/models/boardwalk/canopy-gaps.json
+materials (name, doubleSided, alphaMode): [('canopy-leaf', False, None)]
+the far wall's sheet (every corner within 0.45 m of the wall's z, upright)   triangles   3234,    590.2 m2; facing the sun      0,      0.0 m2; facing away   3234,    590.2 m2
+of it, within 3 m of the gaps of crossing-right and look-high-left           triangles   2077,     29.4 m2; facing the sun      0,      0.0 m2; facing away   2077,     29.4 m2
+the roof (level, within 1.5 m of its height)                                 triangles  13241,  15567.6 m2; facing the sun   9628,   8711.2 m2; facing away   3613,   6856.4 m2
+the rest (crowns)                                                            triangles  34987,  19867.8 m2; facing the sun  19003,  11451.4 m2; facing away  15984,   8416.4 m2
+RC 0

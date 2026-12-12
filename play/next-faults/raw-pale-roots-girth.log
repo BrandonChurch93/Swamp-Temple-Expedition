@@ -1,0 +1,18 @@
+WHO scenes_near_builder; Sat Dec 12 00:51:59 MST 2026
+HEAD 9aece73d427d0e6fb23c47329330e203a62f24e9 (the two files are as on main 8f8401fca: 0 lines of difference)
+COMMAND python3 root_girth.py public/models/boardwalk/crossing-pale-roots-under-the-surface-on-the-path.glb -1.2
+crossing-pale-roots-under-the-surface-on-the-path.glb: roots 15; run m median 1.24; girth, cut by cut: tall m median 0.039, wide m median 0.034, tall over wide: median 0.98, least 0.92, most 1.05; roots under 0.7: 0
+  the whole root as a body (what the first measure read): second span m median 0.353, third span m median 0.131, third over second median 0.41
+  heights: all roots lie between y -1.419 and -1.170 (a layer 0.250 m deep); each root spans in height median 0.157 m, most 0.226 m
+  against the water at y -1.200: points over it 303 of 9020 (3.4%); roots whose top is over it 5 of 15; highest point 0.030 m over it
+RC 0
+COMMAND python3 root_girth.py public/models/boardwalk/landing-pale-roots-under-the-surface-beside-the-dock.glb -1.2
+landing-pale-roots-under-the-surface-beside-the-dock.glb: roots 16; run m median 0.91; girth, cut by cut: tall m median 0.024, wide m median 0.021, tall over wide: median 1.02, least 0.67, most 5.24; roots under 0.7: 1
+  the whole root as a body (what the first measure read): second span m median 0.139, third span m median 0.066, third over second median 0.51
+  heights: all roots lie between y -2.054 and -1.838 (a layer 0.216 m deep); each root spans in height median 0.075 m, most 0.117 m
+  against the water at y -1.200: points over it 0 of 6534 (0.0%); roots whose top is over it 0 of 16; highest point -0.638 m over it
+RC 0
+COMMAND python3 next_faults.py /home/user/workspace/ste-pairs | head -2   (the first measure, of mail 71)
+crossing-pale-roots-under-the-surface-on-the-path.glb: nodes moved 0; pieces 15; length m median 1.26; width m median 0.334; thickness m median 0.101; thickness over width: median 0.34, least 0.15, most 0.78; pieces thinner than a quarter of their width: 4
+landing-pale-roots-under-the-surface-beside-the-dock.glb: nodes moved 0; pieces 22; length m median 1.25; width m median 0.141; thickness m median 0.055; thickness over width: median 0.47, least 0.12, most 0.99; pieces thinner than a quarter of their width: 4
+RC 0

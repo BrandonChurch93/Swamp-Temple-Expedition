@@ -1,0 +1,40 @@
+WHO scenes_near_builder
+HEAD 0ae32da76e7086c75a586cc239d2f2eca28facf6 (branch agent/scenes-near-mends-c)
+TREE 0 changed files
+DATE Sat Dec 12 00:40:47 MST 2026
+FREE DISK BEFORE 1531 MB
+COMMAND npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 423241936 bytes before, 247250552 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-lChYyOe_.js                       23.93 kB │ gzip:   9.59 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-D7WCiRON.js                   61.60 kB │ gzip:  22.46 kB
+dist/assets/walked-BBgHJNQC.js                     233.59 kB │ gzip:  74.83 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-_eKof5ME.js  1,454.95 kB │ gzip: 219.79 kB
+dist/assets/world-Dvm_vN4F.js                    1,494.42 kB │ gzip: 395.36 kB
+
+✓ built in 3.24s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 2.9s of the 3.2s build (90%).
+
+  total  %build  calls   avg   max  callback
+   1.3s     41%      1  1.3s  1.3s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 3
+FREE DISK AFTER 1531 MB
+ENDED Sat Dec 12 00:40:50 MST 2026

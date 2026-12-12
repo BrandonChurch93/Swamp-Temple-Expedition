@@ -1,0 +1,33 @@
+WHO scenes_near_builder
+HEAD ec573f4aa5a235cb37f5708b992086ab0025f290
+BEFORE (rule 10): writes under 1 MB (logs); free MB work disk 1548, memory disk 2014; Sat Dec 12 00:16:52 MST 2026
+COMMAND npx tsc --noEmit
+RC 0
+COMMAND npx vitest run src/scenes/boardwalk src/scenes/gate/vines.test.ts tests/scenes/causeway-vines.test.ts
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/boardwalk/models.test.ts[2m > [22mthe built models of the boardwalk[2m > [22mopens the canopy where the axis of each shaft, followed towards the sun of the layout, leaves it, and nowhere beside it
+[31m[1mAssertionError[22m: look-high-left: the axis: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/scenes/boardwalk/models.test.ts:[2m638:72[22m[39m
+    [90m636|[39m     [35mfor[39m ([35mconst[39m shaft [35mof[39m gaps[33m.[39mshafts) {
+    [90m637|[39m       const from = [shaft.lands[0], area.water_level_y, shaft.lands[1]…
+    [90m638|[39m       expect(rayMeets(tris, from, unitSun), `${shaft.name}: the axis`)…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m639|[39m       [90m// The gap the table names lies on that axis.[39m
+    [90m640|[39m       const d = shaft.gap.map((v, i) => v - from[i]); const along = d[…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m49 passed[39m[22m[90m (50)[39m
+[2m   Start at [22m 07:16:56
+[2m   Duration [22m 6.82s[2m (transform 2.12s, setup 0ms, import 6.17s, tests 11.94s, environment 1ms)[22m
+
+RC 1
+END Sat Dec 12 00:17:03 MST 2026; free MB work disk 1548, memory disk 2014

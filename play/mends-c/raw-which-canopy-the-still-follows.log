@@ -1,0 +1,16 @@
+WHO scenes_near_builder; Sat Dec 12 00:49:41 MST 2026
+COMMAND python3 patch_two.py /tmp/canopy-main.glb,/tmp/canopy-173.glb public/models/boardwalk/canopy-gaps.json world/layout.json 2 0 out/work/near/mends/gap-after-crossing.test.png 0 6 24 34 0.05   (first: main's canopy; second: take 173's; the still: mend c's, which equals the still before it byte for byte)
+points on the water 24321 ; inside the frame 11438
+  open through both                                1532 points in the frame; brightness of the still mean   82.4, median   78.0
+  shaded by both                                   8040 points in the frame; brightness of the still mean   74.9, median   59.2
+  open through the first, shaded by the second     1208 points in the frame; brightness of the still mean  100.9, median  103.0
+  shaded by the first, open through the second      658 points in the frame; brightness of the still mean   73.1, median   66.9
+by depth (z, 1 m bands), mean brightness [points]: both open; both shaded; first alone open; second alone open
+  z  24.0:      - [   0];   82.6 [2150];  147.2 [ 180];      - [   0]
+  z  25.0:  110.7 [  78];   69.5 [1729];  123.8 [ 328];      - [  12]
+  z  26.0:  109.5 [ 201];   73.7 [1509];  109.5 [ 201];   86.2 [  54]
+  z  27.0:   95.4 [ 244];   83.5 [1220];   99.0 [ 158];   84.5 [ 161]
+  z  28.0:   79.0 [ 398];   71.2 [ 875];   51.6 [  39];   68.3 [ 287]
+  z  29.0:   68.5 [ 524];   53.8 [ 498];   50.6 [ 270];   64.9 [ 125]
+  z  30.0:   57.2 [  87];   42.3 [  59];   46.4 [  32];   57.5 [  19]
+RC 0

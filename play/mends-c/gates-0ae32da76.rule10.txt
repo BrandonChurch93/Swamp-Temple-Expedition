@@ -1,0 +1,1 @@
+BEFORE (rule 10) the gates of 0ae32da76: tsc, parts --check, one working build over ste-pairs/dist in place, the quick list whole; the same gates on e761ca24b took the work disk from 1,587 to 1,424 MB at the least (163 MB) and gave it back; free MB work disk 1532, memory disk 2014 (the gates write nothing there); Sat Dec 12 00:40:42 MST 2026

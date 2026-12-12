@@ -1,0 +1,1 @@
+BEFORE (rule 10) the trial still at 9aece73d427d0e6fb23c47329330e203a62f24e9: one working build over ste-pairs/dist in place (344 MB now, no second site) and one still of about 5 MB with its log; free MB work disk 1526, memory disk 2014 (the step writes nothing there); Sat Dec 12 00:49:18 MST 2026

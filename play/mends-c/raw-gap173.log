@@ -1,0 +1,7 @@
+BEFORE (rule 10): the step writes about 3.2 MB (one glb) and a log; free MB work disk 1545, memory disk 2014; Sat Dec 12 00:19:20 MST 2026
+WHO scenes_near_builder
+HEAD 399a02e9f9192d9602d77f44167dd46d311584ff with ragged_gap.py and shapes.json changed in the tree (take 173, not yet committed)
+COMMAND python3 pipeline/blender/boardwalk/ragged_gap.py /home/user/workspace/ste/out/work/near/bake/gap-172/canopy-before-take122.glb /home/user/workspace/ste/out/work/near/bake/gap-173/canopy.glb /home/user/workspace/ste-pairs /home/user/workspace/ste-pairs/public/models/boardwalk/canopy-gaps.json
+RAGGED {"shaft": "crossing-right", "gap": [16.3, 9.55, -8.2], "with": ["look-high-left"], "axesOfTheTableOpen": 14, "cellsLaidAgain": 20, "ofThemLeftOutByTheBake": 3, "otherGapsNearLeftAsTheyAre": 9, "piecesACell": 64, "pieces": 1280, "piecesOpen": 191, "openAreaBeforeM2": 3.939, "openAreaNowM2": 3.932, "outlineM": 0.719, "openFurthestFromTheAxisM": 1.306, "trianglesBefore": 49318, "trianglesNow": 51462, "pointsBefore": 48621, "points": 52909, "bytes": 3273272, "seed": 173866105}
+RC 0
+END Sat Dec 12 00:19:35 MST 2026; free MB work disk 1542, memory disk 2014
