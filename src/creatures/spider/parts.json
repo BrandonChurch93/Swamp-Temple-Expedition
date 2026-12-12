@@ -19,7 +19,7 @@
         ],
         "script": {
           "branch": "agent/creatures-bake-spider-legs",
-          "commit": "cfcaff6abf2ae9b6790385f38526bb109f7793e1",
+          "commit": "43e608040e78550049e9b7dc061aec14c296d58c",
           "path": "pipeline/blender/spider/build.py"
         }
       }
@@ -42,7 +42,7 @@
         ],
         "script": {
           "branch": "agent/creatures-bake-spider-legs",
-          "commit": "cfcaff6abf2ae9b6790385f38526bb109f7793e1",
+          "commit": "43e608040e78550049e9b7dc061aec14c296d58c",
           "path": "pipeline/blender/spider/build.py"
         }
       }
@@ -65,7 +65,7 @@
         ],
         "script": {
           "branch": "agent/creatures-bake-spider-legs",
-          "commit": "cfcaff6abf2ae9b6790385f38526bb109f7793e1",
+          "commit": "43e608040e78550049e9b7dc061aec14c296d58c",
           "path": "pipeline/blender/spider/build.py"
         }
       }
