@@ -3267,6 +3267,9 @@ none
 - Dec 11, 2026, 9:29 PM MT: The clock's print reads the list of readings (batch 142, lead 8:37 PM): no project score yet, one of fourteen units judged; the lowest in hand are readings, not scores.
 - Dec 11, 2026, 9:29 PM MT: Batch 141's departure, ASK 45: a lower disk floor for one preview clip of one unit, never under 930 MB; its ground Brandon's words of Dec 10, 5:21 PM, on rules and speed.
 - Dec 11, 2026, 9:29 PM MT: Near, MEASURED: while its last slow file built a site the free disk fell to 482 MB, under the 500 line, for a passing moment; its runner now watches every two seconds.
+- Dec 11, 2026, 9:36 PM MT: The slow set whole on 1b125ef1c, seven builders, one file at a time: 61 of 61 files green, 788 cases passed, none failed, none skipped; the page file 110 of 110. STATED.
+- Dec 11, 2026, 9:36 PM MT: kit/FAULTS.md, landing-1: marked unreviewed (lead, 9:17 PM): minor is the deputy's word alone; its mend comes before any publish try.
+- Dec 11, 2026, 9:36 PM MT: The lead, 9:17 PM (ASK 47): room waters may remove five built folders on its machine, list first, one command a folder; its uncounted 7:36 PM run stands as a rule 10 miss.
 
 ## From planning (Dec 1, 2026)
 
