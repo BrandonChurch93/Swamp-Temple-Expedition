@@ -140,6 +140,12 @@ export interface LookNumbers {
      * where the file leaves it out, and then such water is drawn as every other room's water is (./pool.ts, risenOf).
      */
     risen: RisenWater | null;
+    /**
+     * The open water by place (`water.byArea` of the look file): a row by an area's id in world/layout.json holds
+     * where the eyes stand well inside that area's box, and comes in over `fromEdgeM` as a row of `fog.byArea` does
+     * (../world/outside.ts, waterAtOf). Empty where the file leaves the table out, and then every water is the file's own.
+     */
+    byArea: Record<string, WaterByPlace>;
   };
   lens: { apertureM: number; focusM: number; nearM: number; farM: number };
   dust: { perCubicM: number; sizeM: number; brightness: number };
@@ -293,6 +299,28 @@ const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.l
  * The look of water that has risen in a room, where it parts from the water that stands in one (./pool.ts): what
  * the silt in it gives back and how far the eye sees into it, how it runs, and the foam it carries.
  */
+/**
+ * The open water of one place (a row of `water.byArea` of the look file): fine ripples of the place's own, laid over
+ * the water's own ripples, and the glint on their faces that lean toward the eye. `rippleSlope`, `rippleLengthM`,
+ * `rippleSpeedMps`: the place's ripples, as the water's own keys of those names have them. `rippleHeadingDeg`: the
+ * heading the place's ripples run along, in degrees on the ground from the world's x toward its z, and how far to
+ * either side of it one may turn: a narrow spread gives long crests that lie across the heading, as a breath of wind
+ * or a wake that has passed leaves them, where the water's own ripples run to all sides. `rippleBend`: how far a
+ * ripple bends the mirror here, in place of `water.rippleBend`. `glint01`: the share of the pale sky a leaning face
+ * shows at the most; `glintColour`: that pale sky's colour, in linear light; `glintLean`: the slope toward the eye at
+ * which the glint begins and at which it is whole; `glintGraze`: how fast the glint falls off as the eye looks down
+ * more steeply (the power of one less the eye's height over its distance); `glintFarLengthM` and `glintFar01`: far
+ * off, where a ripple of that length is finer than the picture can hold, the glint goes over into that even share;
+ * `glintMirror` and `glintMirrorFloor01`: the glint is whole where the mirror shows a brightness of the second number
+ * or more, and falls to the floor's share where it shows the first or less (a dark trunk in the mirror keeps the
+ * water dark). `fromEdgeM`: the two depths inside the area's box between which the row comes in.
+ */
+export interface WaterByPlace {
+  rippleSlope: number; rippleLengthM: readonly [number, number]; rippleSpeedMps: readonly [number, number]; rippleHeadingDeg: readonly [number, number]; rippleBend: number;
+  glint01: number; glintColour: Triple; glintLean: readonly [number, number]; glintGraze: number; glintFarLengthM: number; glintFar01: number;
+  glintMirror: readonly [number, number]; glintMirrorFloor01: number; fromEdgeM: readonly [number, number];
+}
+
 export interface RisenWater {
   /** The colour of the silt it carries, and the shares of a shaft's light and of the room's even light that it gives back. */
   siltColour: Triple; siltSun01: number; siltSoft01: number;
@@ -450,6 +478,23 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!(row.densityPerM >= 0) || !(row.skyScatter >= 0) || !(row.sunScatter >= 0) || row.ambientTint.some((n) => !(n >= 0))) throw new Error('A row of `fog.byArea` of the look file has a number under 0.');
     if (!(row.sunPale01 >= 0 && row.sunPale01 <= 1)) throw new Error('`sunPale01` of a row of `fog.byArea` of the look file is not a share from 0 to 1.');
     if (!(row.fromEdgeM[0] >= 0 && row.fromEdgeM[1] > row.fromEdgeM[0])) throw new Error('`fromEdgeM` of a row of `fog.byArea` of the look file is not two depths, the second the larger.');
+    return row;
+  };
+  // The open water by place: a table the file may leave out; a row names an area of the layout, as a row of `fog.byArea` does.
+  const waterByArea = top.child('water').has('byArea') ? top.child('water').child('byArea') : null;
+  for (const id of waterByArea?.names() ?? []) if (!areaIds.includes(id)) throw new Error(`\`water.byArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+  const waterRow = (r: Reader): WaterByPlace => {
+    const row: WaterByPlace = {
+      rippleSlope: r.number('rippleSlope'), rippleLengthM: r.pair('rippleLengthM'), rippleSpeedMps: r.pair('rippleSpeedMps'), rippleHeadingDeg: r.pair('rippleHeadingDeg'), rippleBend: r.number('rippleBend'),
+      glint01: r.number('glint01'), glintColour: r.triple('glintColour'), glintLean: r.pair('glintLean'), glintGraze: r.number('glintGraze'), glintFarLengthM: r.number('glintFarLengthM'), glintFar01: r.number('glintFar01'),
+      glintMirror: r.pair('glintMirror'), glintMirrorFloor01: r.number('glintMirrorFloor01'), fromEdgeM: r.pair('fromEdgeM'),
+    };
+    if (!(row.rippleSlope >= 0) || !(row.rippleBend >= 0) || !(row.glintGraze >= 0) || row.glintColour.some((n) => !(n >= 0))) throw new Error('A row of `water.byArea` of the look file has a number under 0.');
+    if (!(row.rippleLengthM[0] > 0 && row.rippleLengthM[1] >= row.rippleLengthM[0]) || !(row.glintFarLengthM > 0)) throw new Error('A row of `water.byArea` of the look file has a ripple\'s length that is not over 0, or the longest under the shortest.');
+    if (!(row.rippleHeadingDeg[1] >= 0 && row.rippleHeadingDeg[1] <= 180)) throw new Error('`rippleHeadingDeg` of a row of `water.byArea` of the look file turns to either side by less than 0 or more than 180 degrees.');
+    for (const key of ['glint01', 'glintFar01', 'glintMirrorFloor01'] as const) if (!(row[key] >= 0 && row[key] <= 1)) throw new Error(`\`${key}\` of a row of \`water.byArea\` of the look file is not a share from 0 to 1.`);
+    if (!(row.glintLean[1] > row.glintLean[0]) || !(row.glintMirror[1] > row.glintMirror[0])) throw new Error('`glintLean` or `glintMirror` of a row of `water.byArea` of the look file is not two numbers, the second the larger.');
+    if (!(row.fromEdgeM[0] >= 0 && row.fromEdgeM[1] > row.fromEdgeM[0])) throw new Error('`fromEdgeM` of a row of `water.byArea` of the look file is not two depths, the second the larger.');
     return row;
   };
   const skyRow = (r: Reader) => {
@@ -776,6 +821,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       leafCellM: over0(water, 'leafCellM'), leafShare01: share01(water, 'leafShare01'), leafShore01: share01(water, 'leafShore01'), leafLengthM: over0(water, 'leafLengthM'), leafSmall01: share01(water, 'leafSmall01'), leafWidth01: shareOver0(water, 'leafWidth01'),
       leafColour: water.triple('leafColour'), leafShade01: share01(water, 'leafShade01'), ...leafDrift(water), partShare01: share01(water, 'partShare01'),
       risen: water.has('risen') ? risenWater(water.child('risen')) : null,
+      byArea: Object.fromEntries((waterByArea?.names() ?? []).map((id) => [id, waterRow(waterByArea!.child(id))])),
     },
     lens: { apertureM: lens.number('apertureM'), focusM: lens.number('focusM'), nearM: lens.number('nearM'), farM: lens.number('farM') },
     dust: { perCubicM: dust.number('perCubicM'), sizeM: dust.number('sizeM'), brightness: dust.number('brightness') },
