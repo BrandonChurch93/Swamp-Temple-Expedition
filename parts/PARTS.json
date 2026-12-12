@@ -14336,19 +14336,19 @@
             },
             {
               "path": "src/hands/skin.json",
-              "sha256": "35eb86a3293bddcbe950a1bca78a3cbdcf107dffa4c4a4b9a1734c653fffa18a"
+              "sha256": "e2e2e84166c47b1a43a98edeab0aab3ac440d91100656e5e0b426952796d07da"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/hand-right.glb",
-              "sha256": "09f08b1fc0b2e850a9f5a2888513e152b94c425dacad61253b5b65de08e94694"
+              "sha256": "ab4d77a6bee5a4fedc4ccd45572e3813bd2cd81d7697d8e93be51ffc65eb66a3"
             },
             {
               "path": "public/models/hands/hand-right.rough.glb",
-              "sha256": "a69796368339a2e94ee8b15c1ed43ec77939a416ed6ee0a5d6613d0d4b1470e6"
+              "sha256": "c1887cc84601591efc38d4c75e7f4b44a1af35b2c846bf2e1b9fee65cecaa5fd"
             }
           ],
           "standInSha256": {
@@ -14386,19 +14386,19 @@
             },
             {
               "path": "src/hands/skin.json",
-              "sha256": "35eb86a3293bddcbe950a1bca78a3cbdcf107dffa4c4a4b9a1734c653fffa18a"
+              "sha256": "e2e2e84166c47b1a43a98edeab0aab3ac440d91100656e5e0b426952796d07da"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/hand-left.glb",
-              "sha256": "f01736476020c5f56b96e8a850803255e4b1038dd2a98e26e59706361dd54542"
+              "sha256": "c48feec9883456af37f590cc05e65a7c522f32c36078322ea38181f0463cd925"
             },
             {
               "path": "public/models/hands/hand-left.rough.glb",
-              "sha256": "4e890391162ffcef0e0aba74b3f2016d5d410bbd52131884e1d7a5278479317f"
+              "sha256": "1486fbdc6c42cc34e8f9ecc64846719afcf7f55fa86b9fad94bf3b588f5fa71b"
             }
           ],
           "standInSha256": {
@@ -14440,7 +14440,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/machete.glb",
@@ -14487,7 +14487,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/sheath.glb",
@@ -14534,7 +14534,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/lantern.glb",
@@ -14585,7 +14585,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/belt-hook.glb",
@@ -14638,7 +14638,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/post-hook.glb",
@@ -14692,7 +14692,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/disc.glb",
@@ -14746,7 +14746,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
+              "sha256": "52e4ea03055f9cd036145668a49f771531aca089e79ba31bb424490f3597d2f5"
             },
             {
               "path": "public/models/hands/idol.glb",
