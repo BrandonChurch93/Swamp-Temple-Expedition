@@ -10,7 +10,8 @@ Nothing here is scored, closed, or marked as more than a first pass: the rows st
 - `484e887d1136506cb202ef87b407b468de5ababd` the register's sums of `src/scenes/heart/draw.ts` (46 rows, by `npm run parts`).
 - `4dc4fd491207a63a6ad46dfeacaeab751515eb3f` the fifth case and the triangles case. far's YES is to this head (section 8). The after-still is drawn on this head.
 - `9d63aa00daadb00f7ec0941130fcb3c56b658de7` main `592a510f8` merged in (kit files only).
-- `9fe840a64513d435fb6aae40d7a599e6b7c7df4b` main `0dae9b1ae2c9a7410ae4a99732f7830a19a7486f` merged in. This is the head handed in. MEASURED: `git diff --stat 4dc4fd491 9fe840a64 -- src parts tests/scenes public` is empty, so the picture's sources are those of the still's head.
+- `9fe840a64513d435fb6aae40d7a599e6b7c7df4b` main `0dae9b1ae2c9a7410ae4a99732f7830a19a7486f` merged in. This is the head handed in at 8:49 PM MT. MEASURED: `git diff --stat 4dc4fd491 9fe840a64 -- src parts tests/scenes public` is empty, so the picture's sources are those of the still's head.
+- `144745c358c6e8e09c33bc187f7ced8a57d09dca` main `1d92cb6990ce6c7aafde7c5b4488446d7b83b88c` merged in (batches 139 to 141: look's own block for the escape's risen water in `config/look.json`, `src/world/look.ts`, `src/world/pool.ts`, `src/world/index.ts`; rows' sums of those files in `parts/PARTS.json`; tests; kit). The merge is clean. MEASURED on it: tsc 0, parts check 0, quick list whole 0 (315 files, 3144 passed, 1 expected fail, 2 skipped). `git diff --stat 4dc4fd491 144745c35 -- src/scenes tests/scenes` is empty. No still is drawn on this head: whether batch 140 changes how the heart's water is drawn is UNKNOWN to me (its line names the escape's risen water alone).
 
 ## 2. What changed, file by file (MEASURED: `git diff --numstat 4ab7a43ef..4dc4fd491`)
 
@@ -95,7 +96,7 @@ So the water is not hidden by stone from above. Earlier output of this probe (al
 | written | 5,111,459 B png, 55,891 B json | 5,113,061 B png, 55,888 B json |
 | code of the command | 0 | 143 (see below) |
 
-The after-still's command ended with code 143, not 0. MEASURED: the tool printed all its lines (the picture's name, the state, the time, the sha256, the line of stand-ins) and wrote both files at 8:45:11 PM MT; the code came 3 s later. The png's own sha256, taken again from the file, is the one the tool printed; the png opens whole at 2720 by 1530. What ended the command is UNKNOWN (the kernel's log names a fork of the machine at about that time; that is a guess, not a cause). I name it as a red of mine and mend it by drawing again: the same command on the same head, started 8:45:35 PM MT, log `logs/still-4dc4fd491-again.log` when it ends. Its code and whether its sha256 equals the first go to the deputy in one line.
+The after-still's command ended with code 143, not 0. MEASURED: the tool printed all its lines (the picture's name, the state, the time, the sha256, the line of stand-ins) and wrote both files at 8:45:11 PM MT; the code came 3 s later. The png's own sha256, taken again from the file, is the one the tool printed; the png opens whole at 2720 by 1530. What ended the command is UNKNOWN (the kernel's log names a fork of the machine at about that time; that is a guess, not a cause). I named it as a red of mine (mail of 8:49 PM MT) and drew again: the same command on the same head, 8:45:35 to 9:22:06 PM MT, 2167 s to draw, log `logs/still-4dc4fd491-again.log`. MEASURED: code 0; sha256 53d159406d7790dee5d2085797bce890aa563c2e84735b3a61a6f544b5ce7549, the first draw's; `cmp` of the two png files finds them the same byte for byte; the tool's line of stand-ins is the same. So the picture attached to the hand-in is the picture of a command that ended 0.
 
 Side by side, unmarked, no line or mark on any picture (made by `probes/side.py`, a plain gap between the pictures):
 - `stills/heart-test.side-by-side.half.jpg`: before, after, S12, each at half size.
@@ -132,10 +133,12 @@ Largest first. The largest are not mine to mend; I began with the largest that i
 | quick list whole | 4dc4fd491 | 0; 311 files, 3035 passed, 1 expected fail, 2 skipped | logs/quick-4dc4fd491.log |
 | quick list whole | 9d63aa00d | 0; 311 files, 3035 passed, 1 expected fail, 2 skipped | logs/quick-9d63aa00d.log |
 | quick list whole | 9fe840a64 | 0; 313 files, 3093 passed, 1 expected fail, 2 skipped | logs/quick-9fe840a64.log |
+| tsc, parts check, quick list whole | 144745c35 | 0, 0, 0; 315 files, 3144 passed, 1 expected fail, 2 skipped | logs/tsc-144745c35.log, logs/parts-check-144745c35.log, logs/quick-144745c35.log |
 | build | 13767c9c2 | 0 | logs/build-main.log |
 | build | 4dc4fd491 | 0 | logs/build-4dc4fd491.log |
 | still, before | 13767c9c2 | 0 | logs/still-main-clean.log |
 | still, after | 4dc4fd491 | 143 after the picture was written; drawn again, section 6 | logs/still-4dc4fd491.log |
+| still, after, drawn again | 4dc4fd491 | 0; the same sha256 | logs/still-4dc4fd491-again.log |
 
 `tests/core/page.test.mjs`: not run by me (it runs alone, beside nothing, and a still draws here). Whether it passes on my machine is UNKNOWN; the browser it needs is the one the stills use here (MEASURED by the stills). On a word it is run alone on the handed-in head.
 
