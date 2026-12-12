@@ -1092,7 +1092,7 @@ Six old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1088 MB free (MEASURED Dec 9), under `work.freeDiskGb`. Page tests: builders' machines.
+- Disk: 747 MB free (MEASURED Dec 11), under `work.freeDiskGb`. Page tests: builders' machines.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1101,7 +1101,7 @@ Six old lines lie whole in `kit/PROGRESS-archive.md`.
 - The sound test: 1,937 of 3,000 credits charged (MEASURED, the ledger on `main`). Row 1's 60 takes (the sound repo's `c8d73c4`) are test material, none approved; three loops fail one machine check.
 - M19 is held until Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
-- Stand-ins on `main` (the register, MEASURED Dec 9): 27 rows of 347: 14 waters, one bed, the round door, ten of the flooded and side rooms, the hands' messages.
+- Stand-ins on `main` (the register, MEASURED Dec 11): 2 rows of 348: the murals' order in words, the escape's torrents.
 - Fault, open: the parts check does not read two things of `kit/05-ARCHITECTURE.md`, line 142; tools owes a paper.
 - The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
@@ -1141,11 +1141,11 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | `scenes_near_builder` | Dec 3 | `agent/scenes-near` | landing, boardwalk, crossing, causeway, gate, logrun |
 | `scenes_far_builder` | Dec 3 | `agent/scenes-far` | roots, flooded, sideroom, heart, escape |
 | `hands_builder` | Dec 3 | `agent/hands` | `src/hands` |
-| `creatures_builder` | Dec 3 | `agent/creatures` | alligator, spider; waits |
+| `creatures_builder` | Dec 3 | `agent/creatures` | alligator, spider |
 | `perform_builder` | Dec 3 | `agent/perform` | the takes and the slow runs |
-| `look_builder` | Dec 3 | `agent/look-roof` | the waters' surface, `src/world`; waits |
-| `hero_second_builder` | Dec 5 | `agent/hero` | the heart's two waters, the causeway bed; holds |
-| `room_waters_builder` | Dec 9 | `agent/roomwater` | the rising water, the torrents, the door list, the escape record |
+| `look_builder` | Dec 3 | `agent/look-roof` | the waters' surface, `src/world` |
+| `hero_second_builder` | Dec 5 | `agent/hero` | the heart's two waters, the causeway bed, the escape's torrents |
+| `room_waters_builder` | Dec 9 | `agent/roomwater` | the rising water, the foam, the door list, the escape record |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
