@@ -1,0 +1,270 @@
+{
+ "T-B": {
+  "cap": {
+   "mean": [
+    76,
+    75,
+    78
+   ],
+   "hueDeg": 262,
+   "strength01": 0.04,
+   "green01": 0.004,
+   "orange01": 0.0,
+   "greenLeadsRed01": 0.004,
+   "points": 16000
+  },
+  "hood": {
+   "mean": [
+    94,
+    91,
+    87
+   ],
+   "hueDeg": 32,
+   "strength01": 0.072,
+   "green01": 0.0,
+   "orange01": 0.055,
+   "greenLeadsRed01": 0.005,
+   "points": 42750
+  },
+  "tank": {
+   "mean": [
+    78,
+    74,
+    68
+   ],
+   "hueDeg": 33,
+   "strength01": 0.128,
+   "green01": 0.0,
+   "orange01": 0.122,
+   "greenLeadsRed01": 0.002,
+   "points": 54000
+  },
+  "tube": {
+   "mean": [
+    86,
+    75,
+    67
+   ],
+   "hueDeg": 26,
+   "strength01": 0.23,
+   "green01": 0.0,
+   "orange01": 0.394,
+   "greenLeadsRed01": 0.001,
+   "points": 31500
+  },
+  "hood, tank and tube": {
+   "mean": [
+    86,
+    80,
+    74
+   ],
+   "hueDeg": 30,
+   "strength01": 0.133,
+   "green01": 0.0,
+   "orange01": 0.167,
+   "greenLeadsRed01": 0.003,
+   "points": 128250
+  }
+ },
+ "before, main 06aac2f4f": {
+  "cap": {
+   "mean": [
+    79,
+    58,
+    34
+   ],
+   "hueDeg": 32,
+   "strength01": 0.568,
+   "green01": 0.0,
+   "orange01": 0.997,
+   "greenLeadsRed01": 0.0,
+   "points": 5100
+  },
+  "hood": {
+   "mean": [
+    57,
+    57,
+    45
+   ],
+   "hueDeg": 58,
+   "strength01": 0.207,
+   "green01": 0.032,
+   "orange01": 0.158,
+   "greenLeadsRed01": 0.329,
+   "points": 20000
+  },
+  "tank": {
+   "mean": [
+    59,
+    53,
+    39
+   ],
+   "hueDeg": 40,
+   "strength01": 0.334,
+   "green01": 0.001,
+   "orange01": 0.488,
+   "greenLeadsRed01": 0.035,
+   "points": 41400
+  },
+  "tube": {
+   "mean": [
+    67,
+    62,
+    52
+   ],
+   "hueDeg": 42,
+   "strength01": 0.212,
+   "green01": 0.0,
+   "orange01": 0.194,
+   "greenLeadsRed01": 0.005,
+   "points": 15750
+  },
+  "hood, tank and tube": {
+   "mean": [
+    60,
+    56,
+    44
+   ],
+   "hueDeg": 43,
+   "strength01": 0.275,
+   "green01": 0.009,
+   "orange01": 0.342,
+   "greenLeadsRed01": 0.105,
+   "points": 77150
+  }
+ },
+ "first after, eef82523e": {
+  "cap": {
+   "mean": [
+    59,
+    58,
+    54
+   ],
+   "hueDeg": 44,
+   "strength01": 0.085,
+   "green01": 0.0,
+   "orange01": 0.289,
+   "greenLeadsRed01": 0.523,
+   "points": 5100
+  },
+  "hood": {
+   "mean": [
+    57,
+    56,
+    52
+   ],
+   "hueDeg": 54,
+   "strength01": 0.086,
+   "green01": 0.0,
+   "orange01": 0.119,
+   "greenLeadsRed01": 0.329,
+   "points": 20000
+  },
+  "tank": {
+   "mean": [
+    59,
+    52,
+    45
+   ],
+   "hueDeg": 33,
+   "strength01": 0.247,
+   "green01": 0.0,
+   "orange01": 0.415,
+   "greenLeadsRed01": 0.036,
+   "points": 41400
+  },
+  "tube": {
+   "mean": [
+    67,
+    62,
+    60
+   ],
+   "hueDeg": 19,
+   "strength01": 0.096,
+   "green01": 0.0,
+   "orange01": 0.077,
+   "greenLeadsRed01": 0.005,
+   "points": 15750
+  },
+  "hood, tank and tube": {
+   "mean": [
+    60,
+    56,
+    50
+   ],
+   "hueDeg": 34,
+   "strength01": 0.173,
+   "green01": 0.0,
+   "orange01": 0.269,
+   "greenLeadsRed01": 0.105,
+   "points": 77150
+  }
+ },
+ "after, a6dfd1505": {
+  "cap": {
+   "mean": [
+    59,
+    58,
+    54
+   ],
+   "hueDeg": 44,
+   "strength01": 0.085,
+   "green01": 0.0,
+   "orange01": 0.289,
+   "greenLeadsRed01": 0.523,
+   "points": 5100
+  },
+  "hood": {
+   "mean": [
+    59,
+    55,
+    53
+   ],
+   "hueDeg": 19,
+   "strength01": 0.089,
+   "green01": 0.0,
+   "orange01": 0.137,
+   "greenLeadsRed01": 0.042,
+   "points": 20000
+  },
+  "tank": {
+   "mean": [
+    61,
+    51,
+    46
+   ],
+   "hueDeg": 23,
+   "strength01": 0.248,
+   "green01": 0.0,
+   "orange01": 0.423,
+   "greenLeadsRed01": 0.005,
+   "points": 41400
+  },
+  "tube": {
+   "mean": [
+    68,
+    61,
+    62
+   ],
+   "hueDeg": 352,
+   "strength01": 0.113,
+   "green01": 0.0,
+   "orange01": 0.076,
+   "greenLeadsRed01": 0.0,
+   "points": 15750
+  },
+  "hood, tank and tube": {
+   "mean": [
+    62,
+    54,
+    51
+   ],
+   "hueDeg": 19,
+   "strength01": 0.175,
+   "green01": 0.0,
+   "orange01": 0.278,
+   "greenLeadsRed01": 0.014,
+   "points": 77150
+  }
+ }
+}

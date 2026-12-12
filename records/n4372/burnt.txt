@@ -1,0 +1,2 @@
+t/work/hands/n4372/hands.test.before.png points 17500 burnt share 0.0 brightest 144 99th of the brightest channel 128
+t/work/hands/n4372/hands.test.after2.png points 17500 burnt share 0.0 brightest 144 99th of the brightest channel 128

@@ -1,0 +1,7 @@
+# burnt.py <still>...: the share of points of the lantern's cap and its rim (one cut, by the still's width) with a channel at 250 of 255 or over, and the brightest point. Nothing drawn.
+import sys, numpy as np
+from PIL import Image
+for path in sys.argv[1:]:
+    p = Image.open(path).convert('RGB'); k = p.size[0] / 2720
+    a = np.asarray(p.crop(tuple(round(v * k) for v in (600, 570, 850, 640)))).reshape(-1, 3)
+    print(path[-40:], 'points', len(a), 'burnt share', round(float((a.max(axis=1) >= 250).mean()), 4), 'brightest', a.max(axis=1).max(), '99th of the brightest channel', int(np.percentile(a.max(axis=1), 99)))

@@ -1,0 +1,24 @@
+/Swamp Temple Expedition - DS L1 - 2720x1530.png
+  cap       mean [76, 75, 78] hue 262 strength 0.040 value 0.304; green 0.004 orange 0.000 grey 0.888 (16000 points)
+  hood      mean [94, 91, 87] hue 32 strength 0.072 value 0.368; green 0.000 orange 0.055 grey 0.945 (42750 points)
+  tank      mean [78, 74, 68] hue 33 strength 0.128 value 0.308; green 0.000 orange 0.122 grey 0.878 (54000 points)
+  tube      mean [86, 75, 67] hue 26 strength 0.230 value 0.339; green 0.000 orange 0.394 grey 0.606 (31500 points)
+  all three mean [86, 80, 74] hue 30 strength 0.133 value 0.335; green 0.000 orange 0.167 grey 0.833 (128250 points)
+out/work/hands/n4372/hands.test.before.png
+  cap       mean [79, 58, 34] hue 32 strength 0.568 value 0.308; green 0.000 orange 0.997 grey 0.003 (5100 points)
+  hood      mean [57, 57, 45] hue 58 strength 0.207 value 0.223; green 0.032 orange 0.158 grey 0.701 (20000 points)
+  tank      mean [59, 53, 39] hue 40 strength 0.334 value 0.232; green 0.001 orange 0.488 grey 0.375 (41400 points)
+  tube      mean [67, 62, 52] hue 42 strength 0.212 value 0.261; green 0.000 orange 0.194 grey 0.798 (15750 points)
+  all three mean [60, 56, 44] hue 43 strength 0.275 value 0.236; green 0.009 orange 0.342 grey 0.546 (77150 points)
+out/work/hands/n4372/trial-a.png
+  cap       mean [58, 57, 54] hue 44 strength 0.080 value 0.229; green 0.000 orange 0.278 grey 0.722 (1275 points)
+  hood      mean [55, 54, 55] hue 311 strength 0.028 value 0.218; green 0.000 orange 0.085 grey 0.915 (5000 points)
+  tank      mean [56, 49, 46] hue 19 strength 0.183 value 0.219; green 0.000 orange 0.327 grey 0.672 (10350 points)
+  tube      mean [62, 57, 63] hue 292 strength 0.088 value 0.246; green 0.000 orange 0.016 grey 0.984 (4050 points)
+  all three mean [57, 52, 52] hue 3 strength 0.094 value 0.224; green 0.000 orange 0.200 grey 0.800 (19400 points)
+out/work/hands/n4372/trial-b.png
+  cap       mean [58, 57, 54] hue 44 strength 0.081 value 0.229; green 0.000 orange 0.278 grey 0.722 (1275 points)
+  hood      mean [55, 55, 51] hue 58 strength 0.077 value 0.217; green 0.000 orange 0.114 grey 0.869 (5000 points)
+  tank      mean [56, 50, 43] hue 33 strength 0.237 value 0.219; green 0.000 orange 0.392 grey 0.594 (10350 points)
+  tube      mean [62, 59, 58] hue 7 strength 0.059 value 0.243; green 0.000 orange 0.037 grey 0.963 (4050 points)
+  all three mean [57, 53, 48] hue 34 strength 0.156 value 0.224; green 0.000 orange 0.246 grey 0.742 (19400 points)

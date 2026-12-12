@@ -1,0 +1,21 @@
+# measure.py: the lantern's tin by code, the same cuts in every still and the same parts of T-B. Reads only; draws nothing. Prints Markdown rows and writes them to tin-final.json.
+import sys, json, numpy as np
+from PIL import Image
+sys.path.insert(0, '/tmp/next'); import tin, hue
+D = '/home/user/workspace/Swamp-Temple-Expedition/'
+PICS = [('T-B', D + 'references/approved/Swamp Temple Expedition - DS L1 - 2720x1530.png', tin.TB), ('before, main 06aac2f4f', D + 'out/work/hands/n4372/hands.test.before.png', tin.OURS),
+        ('first after, eef82523e', D + 'out/work/hands/n4372/hands.test.after.png', tin.OURS), ('after, a6dfd1505', D + 'out/work/hands/n4372/hands.test.after2.png', tin.OURS)]
+out = {}
+for label, path, cuts in PICS:
+    p = Image.open(path).convert('RGB'); every = []; out[label] = {}
+    for name, box in list(cuts.items()) + [('hood, tank and tube', None)]:
+        if box is None: a = np.concatenate(every)
+        else:
+            a = np.asarray(p.crop(box)).reshape(-1, 3)
+            if name != 'cap': every.append(a)
+        s = hue.shares(a); lead = float(((a[:, 1].astype(int) - a[:, 0].astype(int)) >= 3).mean())
+        out[label][name] = {'mean': s['mean'], 'hueDeg': s['meanHueDeg'], 'strength01': round(s['meanStrength01'], 3), 'green01': s['green01'], 'orange01': s['orange01'], 'greenLeadsRed01': round(lead, 3), 'points': s['points']}
+json.dump(out, open(D + 'out/work/hands/n4372/tin-final.json', 'w'), indent=1)
+print('| still | part | mean of 255 | hue | strength | green points | orange points | green leads red |'); print('|---|---|---|---|---|---|---|---|')
+for label, parts in out.items():
+    for name, r in parts.items(): print('| %s | %s | %s | %d | %.3f | %.3f | %.3f | %.3f |' % (label, name, ', '.join(str(v) for v in r['mean']), r['hueDeg'], r['strength01'], r['green01'], r['orange01'], r['greenLeadsRed01']))

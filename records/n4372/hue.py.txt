@@ -1,0 +1,21 @@
+# The colour of a set of points, read by code: nothing is drawn. Used as a module (shares) or: hue.py <picture>[@x0,y0,x1,y1] ...
+import sys, colorsys, numpy as np
+from PIL import Image
+def shares(rgb):
+    """rgb: n x 3 of 0..255. Hue in degrees, strength of colour (HSV saturation), and the shares of green and of orange points."""
+    a = rgb.astype(float) / 255; mx = a.max(axis=1); mn = a.min(axis=1); d = mx - mn
+    s = np.where(mx > 0, d / np.maximum(mx, 1e-9), 0)
+    h = np.zeros(len(a)); ok = d > 1e-9; r, g, b = a[:, 0], a[:, 1], a[:, 2]
+    i = ok & (mx == r); h[i] = (60 * ((g[i] - b[i]) / d[i])) % 360
+    i = ok & (mx == g) & (mx != r); h[i] = 60 * ((b[i] - r[i]) / d[i]) + 120
+    i = ok & (mx == b) & (mx != r) & (mx != g); h[i] = 60 * ((r[i] - g[i]) / d[i]) + 240
+    strong = s > 0.25
+    green = strong & (h >= 70) & (h < 200); orange = strong & ((h < 45) | (h >= 345))
+    m = a.mean(axis=0); mh, ms, mv = colorsys.rgb_to_hsv(*m)
+    return {'points': len(a), 'mean': [round(float(v) * 255) for v in m], 'meanHueDeg': round(mh * 360), 'meanStrength01': round(ms, 3), 'meanValue01': round(mv, 3),
+            'strengthMedian01': round(float(np.median(s)), 3), 'green01': round(float(green.mean()), 3), 'orange01': round(float(orange.mean()), 3), 'grey01': round(float((s <= 0.25).mean()), 3)}
+if __name__ == '__main__':
+    for spec in sys.argv[1:]:
+        path, _, cut = spec.partition('@'); p = Image.open(path).convert('RGB')
+        if cut: p = p.crop(tuple(int(n) for n in cut.split(',')))
+        print(spec[-70:], shares(np.asarray(p).reshape(-1, 3)))

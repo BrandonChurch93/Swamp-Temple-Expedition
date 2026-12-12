@@ -1,0 +1,23 @@
+# look.py <file> <tin r g b> <cap r g b> [note]: sets sheetTint of the hands' own rows of the tin and of the cap in the look file, in place, the rest of the file byte for byte.
+# With "note" a LOG line is added to each row's sheetTintNote (the time from the clock); without it the numbers alone change (a trial).
+import sys, json, re, subprocess
+path = sys.argv[1]; tin = [float(x) for x in sys.argv[2:5]]; cap = [float(x) for x in sys.argv[5:8]]; note = len(sys.argv) > 8
+text = open(path).read(); look = json.loads(text)
+def num(x): return json.dumps(int(x) if x == int(x) else x)
+when = subprocess.run(['date', '+%-I:%M %p MT, %b %-d, %Y'], env={'TZ': 'America/Boise'}, capture_output=True, text=True).stdout.strip()
+WHY = {'hands-lantern-tin': "on the film still of the numbers before, green still led red on a third of the hood's points (0.329 of them by 3 of 255 or more, as before the mend; T-B 0.005), so red goes up and green down a little", 'hands-rusted-tin': "the cap stood rust-orange beside the picture's dark grey cap"}
+for name, new in (('hands-lantern-tin', tin), ('hands-rusted-tin', cap)):
+    old = look['surfaces']['byName'][name]['sheetTint']
+    if [float(x) for x in old] == new: continue
+    start = text.index('"%s": {' % name); at = text.index('"sheetTint": [', start); end = text.index(']', at)
+    assert at - start < 9000
+    indent = re.search(r'\n( *)"sheetTint": \[', text[start:at + 14]).group(1)
+    body = '"sheetTint": [\n' + ',\n'.join(indent + '  ' + num(x) for x in new) + '\n' + indent
+    text = text[:at] + body + text[end:]
+    if note:
+        k = text.index('"sheetTintNote": "', at); q = k + len('"sheetTintNote": "')
+        e = q
+        while text[e] != '"' or text[e - 1] == '\\': e += 1
+        log = " LOG %s: [%s] to [%s]: %s; leaning to the blue, as the blade's row does (the deputy's note n4372: the green and the rust-orange down to grey steel); by the hands builder's measure of that hour on stills of hands.test beside T-B (STATED by it; not measured by the quality team); what it does in another light than the landing's is UNKNOWN." % (when, ', '.join(num(x) for x in old), ', '.join(num(x) for x in new), WHY[name])
+        text = text[:e] + log + text[e:]
+json.loads(text); open(path, 'w').write(text); print('set', tin, cap, 'note' if note else 'trial', when)

@@ -1,0 +1,18 @@
+#!/bin/bash
+# n4312: one build of the head, then one film still of hands.test, named by a tag; the free disk sampled every 5 s; nothing removed.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+T=$1; D=out/work/hands/n4372
+free() { df -m --output=avail . | tail -1 | tr -d ' '; }
+[ "$(free)" -lt 670 ] && { echo "not drawn: free $(free) MB" > $D/still-$T.done; exit 3; }
+echo "tag $T head $(git rev-parse HEAD) tree $(git rev-parse 'HEAD^{tree}') status lines $(git status --short | wc -l) free before MB $(free) at $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/disk-$T.log
+( while [ ! -e $D/still-$T.done ]; do free >> $D/disk-samples-$T.txt; sleep 5; done ) &
+S=$(date +%s)
+npm run build -- --mode working > $D/build-$T.raw 2>&1; BRC=$?
+echo "build rc $BRC seconds $(( $(date +%s) - S )) free MB $(free)" >> $D/disk-$T.log
+if [ $BRC -eq 0 ]; then
+  S=$(date +%s)
+  npm run still -- --scene world --view hands.test --out $D/hands.test.$T.png > $D/still-$T.raw 2>&1; SRC=$?
+  echo "still rc $SRC seconds $(( $(date +%s) - S )) free MB $(free) at $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/disk-$T.log
+fi
+echo "least MB $(sort -n $D/disk-samples-$T.txt | head -1)" >> $D/disk-$T.log
+echo done > $D/still-$T.done

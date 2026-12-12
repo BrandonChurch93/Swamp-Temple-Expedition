@@ -1,0 +1,15 @@
+tion - DS L1 - 2720x1530.png
+  cap   green leads red in 0.004 of points; their median [7, 10, 11]; median of all [70, 68, 72]
+  hood  green leads red in 0.005 of points; their median [90, 93, 90]; median of all [90, 87, 84]
+  tank  green leads red in 0.002 of points; their median [73, 76, 73]; median of all [72, 68, 63]
+  tube  green leads red in 0.001 of points; their median [99, 102, 97]; median of all [77, 67, 58]
+/n4372/hands.test.before.png
+  cap   green leads red in 0.000 of points; their median -; median of all [75, 57, 34]
+  hood  green leads red in 0.329 of points; their median [52, 57, 46]; median of all [55, 55, 45]
+  tank  green leads red in 0.035 of points; their median [58, 62, 50]; median of all [54, 49, 36]
+  tube  green leads red in 0.005 of points; their median [72, 76, 64]; median of all [63, 60, 52]
+s/n4372/hands.test.after.png
+  cap   green leads red in 0.523 of points; their median [53, 58, 57]; median of all [56, 57, 55]
+  hood  green leads red in 0.329 of points; their median [52, 57, 53]; median of all [55, 55, 52]
+  tank  green leads red in 0.036 of points; their median [58, 62, 58]; median of all [54, 49, 42]
+  tube  green leads red in 0.005 of points; their median [73, 76, 75]; median of all [63, 60, 60]
