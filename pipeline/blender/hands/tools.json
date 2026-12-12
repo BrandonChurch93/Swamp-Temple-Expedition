@@ -1269,7 +1269,7 @@
      ],
      "rough": 0.8,
      "metal": 0.3,
-     "perMetre": 420.0,
+     "perMetre": 1500.0,
      "detail": 3.0,
      "from": 0.5,
      "to": 0.6,
@@ -1278,7 +1278,13 @@
       0.914,
       1.5,
       1.6
-     ]
+     ],
+     "was476": {
+      "perMetre": 420.0,
+      "from": 0.5,
+      "to": 0.6
+     },
+     "note476": "Dec 12, 2026, 5:24 AM MT, beside T-B (the deputy's n4476, point 3: close, the grain is coarse, lumps a twelfth of the lid's width where T-B's is fine as sand): finer (before: was476)"
     },
     {
      "note": "the lid's pits, darker: the same note, written Dec 12, 2026, 4:09 AM MT. Fine pits nearer black between the specks, over the lid alone.",
@@ -1289,7 +1295,7 @@
      ],
      "rough": 0.97,
      "metal": 0.1,
-     "perMetre": 260.0,
+     "perMetre": 1100.0,
      "detail": 4.0,
      "from": 0.46,
      "to": 0.56,
@@ -1298,7 +1304,13 @@
       0.914,
       1.5,
       1.6
-     ]
+     ],
+     "was476": {
+      "perMetre": 260.0,
+      "from": 0.46,
+      "to": 0.56
+     },
+     "note476": "Dec 12, 2026, 5:24 AM MT, beside T-B (the deputy's n4476, point 3: close, the grain is coarse, lumps a twelfth of the lid's width where T-B's is fine as sand): finer (before: was476)"
     }
    ]
   },
