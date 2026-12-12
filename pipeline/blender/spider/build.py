@@ -42,6 +42,10 @@ if '--thin' in ARGS:
     LG['hair'].update(around=TH['legsAround'], between=TH['legsBetween'], wideRadii=LG['hair']['wideRadii'] * TH['wideTimes'])
     BD['hair'].update(stepM=BD['hair']['stepM'] * TH['bodyApartTimes'], aroundM=BD['hair']['aroundM'] * TH['bodyApartTimes'], wideM=BD['hair']['wideM'] * TH['wideTimes'])
     if JW.get('hair'): JW['hair'].update(stepM=JW['hair']['stepM'] * TH['bodyApartTimes'], wideM=JW['hair']['wideM'] * TH['wideTimes'])
+    # A leg built by legs.form has rings and rounds of its own: the thinner file takes fewer of each (thin.legsFormRings, thin.legsFormBetween).
+    if LG.get('form'): LG['form'].update(rings=TH.get('legsFormRings', LG['form']['rings']), hairBetween=TH.get('legsFormBetween', LG['form']['hairBetween']))
+# --legs-before: the legs without their own form (legs.form left unread), as they stood through trial 68: for a pair of before and after from one view.
+if '--legs-before' in ARGS: LG.pop('form', None)
 TWO_PI = 2 * math.pi
 SIDES = (-1, 1)  # the left and the right of the animal, in the order of the rig
 ANGLES = BUILD['legAnglesDegrees']
@@ -340,11 +344,11 @@ def chance(*at):
     v = math.sin(sum(n * k for n, k in zip(at, (12.9898, 78.233, 37.719, 4.581)))) * 43758.5453
     return v - math.floor(v)
 
-def hairs(sh, rows, row, across, over=None, parts=1):
+def hairs(sh, rows, row, across, over=None, parts=1, more=None):
     """The hair of a leg (legs.hair; the lead's note of Dec 3, 2026, 11:00 PM MT, point 4): at each ring of the leg and between the rings a round of bristles, each a thin
     spike of three sides that stands out of the skin and leans toward the foot. A bristle is held by the bones of the ring it stands on, so it bends with
     its part of the leg and with nothing else; it is part of the one skin and takes the leg's place on the sheet. None at the hip's cap or at the toe."""
-    H0, kind = dict(LG['hair'], **(over or {})), sh.tag  # a feeler may carry numbers of its own over the legs' (palps.hair)
+    H0, kind = dict(LG['hair'], **(over or {}), **(more or {})), sh.tag  # a feeler may carry numbers of its own over the legs' (palps.hair); a leg built by legs.form its own count of rounds between two rings
     # A part of a leg may carry numbers of its own over the leg's (legs.hair.byPart, one table a part from the hip on): the foot's part is slim and its hair short.
     by = H0.get('byPart') if over is None else None
     sh.tag = 'hair'
@@ -421,14 +425,30 @@ def curve(a, corner, b, k):
     """A place on the curve from a to b that leans toward the corner between them (k from 0 at a to 1 at b); it leaves a along the line to the corner and comes to b along the line from it."""
     return a * ((1 - k) ** 2) + corner * (2 * k * (1 - k)) + b * (k ** 2)
 
-def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_all=False):
+def line_at(pairs, at01, round01):
+    """How far a part's middle line stands off its bone's straight line at a share of its length, as a share of that length: a row of
+    [share, off] read straight between its neighbours, nought at both ends, each corner rounded over round01 to either side of it."""
+    def straight(u):
+        sign = 1.0
+        if u < 0: u, sign = -u, -1.0
+        if u > 1: u, sign = 2 - u, -sign
+        for (a, va), (b, vb) in zip(pairs, pairs[1:]):
+            if u <= b: return sign * lerp(va, vb, (u - a) / (b - a))
+        return sign * pairs[-1][1]
+    if not round01: return straight(at01)
+    n = 8
+    return sum(straight(at01 + round01 * (2 * k / n - 1)) for k in range(n + 1)) / (n + 1)
+
+def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_all=False, form=None):
     """A limb of two or three parts as one run of skin: no seam at a joint. Each part is hard: its rings are held by that part's bone alone, but for
     a short band at a joint (legs.bandRadii of the limb's radius there, to each side of it), where a ring is shared with the bone of the part beyond it,
     half and half at the joint itself: the skin bends there and nowhere else (addendum 015; kit/04-LOOK.md, "joints that work"). The band has rings of
     its own, so that the bend is round and no ring of a part's middle is drawn into it. names: a bone for each part, or one for all.
+    form: a leg's own form (legs.form): more rings to a part, so that a neck and a swell within a bone have rings to stand on, and a middle line
+    that leaves the bone's straight line within a part (form.lines), toward the side the knee stands on. The bones and the joints stand where they stood.
     outlines: for each part its radius along it. round_all: a limb held by one bone (a feeler) has the band and its round bend at each joint too,
     each ring held whole by that bone (palps.roundJoints). hair: numbers laid over legs.hair for this limb (palps.hair)."""
-    M, parts = LG['rings'], len(joints) - 1
+    M, parts = (form or LG)['rings'], len(joints) - 1
     hinge = (joints[1] - joints[0]).cross(joints[2] - joints[1]).normalized()  # the line the joints fold about
     # The last part of a limb of two parts (a feeler) is bowed a little away from the body; a leg has its own third part instead.
     last = joints[-1] - joints[-2]
@@ -438,6 +458,10 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_
     rows = []
     for i in range(parts):
         long_m = (joints[i + 1] - joints[i]).length
+        # The side a part's middle line leaves its bone to (form.lines): square to the part, in the plane the leg folds in, toward the knee.
+        arch = hinge.cross(joints[i + 1] - joints[i]).normalized()
+        if arch.dot(joints[1] - (joints[0] + joints[-1]) / 2) < 0: arch = -arch
+        line = form['lines'][i] if form and form.get('lines') and i < len(form['lines']) else None
         # The band at each end of the part, as a share of its length: none where the part beyond is held by the same bone, or where the limb ends.
         band = lambda u, other: min(LG['bandMost01'], LG['bandRadii'] * eased(outlines[i], u) * thick / long_m) if 0 <= other < parts and (names[other] != names[i] or round_all) else 0.0
         b0, b1 = band(0, i - 1), band(1, i + 1)
@@ -462,9 +486,10 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_
                 reach_a, reach_b = R01 * b1 * long_m, min(R01 * b1 * long_m, after.length / 2)
                 s = (1 - u) * long_m
                 if s < reach_a: at = curve(joints[i + 1] - (joints[i + 1] - joints[i]).normalized() * reach_a, joints[i + 1], joints[i + 1] + after.normalized() * reach_b, (1 - s / reach_a) / 2)
+            if line: at = at + arch * (line_at(line, u, form.get('lineRound01', 0)) * long_m)
             rows.append((at, eased(outlines[i], u) * thick, (i + u) / parts, bind))
     tube(sh, rows, LG['around'], row, hinge)
-    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge, hair, parts)
+    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge, hair, parts, {'between': form['hairBetween']} if form else None)
 
 def ankle_of(hip, foot):
     """Where the ankle stands over a foot, by rule: the foot's part, footLong01 of the config's lower leg long, stands footSteepDeg steep to the floor
@@ -542,7 +567,9 @@ def build():
             knee = knee_of(hip, ankle, side)
             name = leg_name(side, pair)
             sh.tag = 'leg'
-            limb(sh, [hip, knee, ankle, foot], [name + SK['upper'], name + SK['lower'], name + SK['foot']], thick, row, (LG['upper01'], LG['shin01'], LG['foot01']), hairy=True); row += 1
+            # A leg's own form (legs.form), where it stands: its outlines, its rings and its middle lines; the feelers keep the legs' three outlines of before.
+            FORM = LG.get('form')
+            limb(sh, [hip, knee, ankle, foot], [name + SK['upper'], name + SK['lower'], name + SK['foot']], thick, row, (FORM['upper01'], FORM['shin01'], FORM['foot01']) if FORM else (LG['upper01'], LG['shin01'], LG['foot01']), hairy=True, form=FORM); row += 1
             bones.append((name + SK['upper'], hip, knee, BODY))
             bones.append((name + SK['lower'], knee, ankle, name + SK['upper']))
             bones.append((name + SK['foot'], ankle, foot, name + SK['lower']))
