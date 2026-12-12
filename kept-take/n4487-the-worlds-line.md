@@ -1,6 +1,6 @@
 # The world's line of the five: its commands, and why its red reached nobody (n4487)
 
-Written 6:22 AM MT, Dec 12, 2026, by /root/tools_builder, on the deputy's note n4487 (6:16 AM). Nothing was run for
+Written 6:21 AM MT, Dec 12, 2026, by /root/tools_builder, on the deputy's note n4487 (6:16 AM). Nothing was run for
 this paper: no build, no take, no draw. Every figure is read from my own logs or from the code on main 71d40e9cc.
 
 ## A. The commands, in order, on the merged tree
