@@ -1,0 +1,13 @@
+diff --git a/src/creatures/spider/system.ts b/src/creatures/spider/system.ts
+index cb93d68b2..39c9c9bd9 100644
+--- a/src/creatures/spider/system.ts
++++ b/src/creatures/spider/system.ts
+@@ -91,7 +91,7 @@ function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot
+   if (gait) gaitSteps(feet, body, before, tick, world, n);
+   // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body, the reared place while it rears.
+   const again = plantsAgain(slot, feet, tick, n);
+-  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again, slot.action === 'rear'), began: tick };
++  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again), began: tick };
+   return stumbleFeet(slot, feet, tick, world, n);
+ }
+ 

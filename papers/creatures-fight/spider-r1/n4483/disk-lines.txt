@@ -1,0 +1,1 @@
+6:17:37 AM Dec 12 | n4483: scratch merges in ste (local, not pushed) and runs of spider-rear-feet + three slow spider files | writes 30 MB work, 5 MB memory | free before: work 644 MB, memory 2523 MB | start: yes

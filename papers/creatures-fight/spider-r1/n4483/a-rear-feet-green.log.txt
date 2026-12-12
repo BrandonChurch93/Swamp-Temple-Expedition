@@ -1,0 +1,22 @@
+WHO creatures_builder
+WHEN 6:17:45 AM Dec 12 MT
+HEAD 41db8a921d8c8549970d395a0324517262651484 (scratch/n4483-a71-on-main)
+TREE 0 changed paths
+COMMAND npx vitest run tests/creatures/spider-rear-feet.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+stdout | tests/creatures/spider-rear-feet.test.ts > the hind feet of the reared spider > step out to it as the spider rears, one at a time, nothing slides, and a reared foot set down off it is a fault
+spider, reared, the hind feet: a rear of 90 ticks; steps leg 2 at 12, leg 7 at 24, leg 6 at 36, leg 3 at 48, leg 3 at 72; 4 of them after the rise
+
+ ✓  others  tests/creatures/spider-rear-feet.test.ts (3 tests) 2429ms
+     ✓ step out to it as the spider rears, one at a time, nothing slides, and a reared foot set down off it is a fault  1278ms
+     ✓ step home in the stand-off after and stand at the stand's place again, and step out again in the rear that follows  1016ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:17:46
+   Duration  4.45s (transform 923ms, setup 0ms, import 1.79s, tests 2.43s, environment 0ms)
+
+RC 0
+

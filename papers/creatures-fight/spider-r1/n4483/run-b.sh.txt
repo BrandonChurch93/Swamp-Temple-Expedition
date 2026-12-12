@@ -1,0 +1,8 @@
+#!/bin/bash
+# run-b.sh: on the scratch merge (ASK 71 on main with the legs' take), the rear-feet file, then the spider's three slow files.
+W=/home/user/workspace/ste/out/work/creatures; S=/home/user/workspace/ste; R=$W/flood/runlog.sh; cd $S
+echo running > /dev/shm/sp1/n4483-b.rc; : > /dev/shm/sp1/n4483-b.secs
+T0=$SECONDS; bash $R $W/n4483/b-rear-feet.log npx vitest run tests/creatures/spider-rear-feet.test.ts; echo "rear-feet $((SECONDS-T0)) s" >> /dev/shm/sp1/n4483-b.secs
+T0=$SECONDS; bash $R $W/n4483/b-slow.log npx vitest run tests/creatures/spider.test.ts tests/creatures/spider-late.test.ts tests/creatures/spider-mercy-person.test.ts; echo "slow $((SECONDS-T0)) s" >> /dev/shm/sp1/n4483-b.secs
+T0=$SECONDS; bash $R $W/n4483/b-tsc.log npx tsc --noEmit; echo "tsc $((SECONDS-T0)) s" >> /dev/shm/sp1/n4483-b.secs
+echo done > /dev/shm/sp1/n4483-b.rc

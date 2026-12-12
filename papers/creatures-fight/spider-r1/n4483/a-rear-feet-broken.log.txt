@@ -1,0 +1,61 @@
+WHO creatures_builder
+WHEN 6:17:51 AM Dec 12 MT
+HEAD 41db8a921d8c8549970d395a0324517262651484 (scratch/n4483-a71-on-main)
+TREE 1 changed paths
+COMMAND npx vitest run tests/creatures/spider-rear-feet.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  tests/creatures/spider-rear-feet.test.ts (3 tests | 2 failed) 2225ms
+     ✓ have a reared place of the rig, read from the config: spread out from the stand's, at the same angle 121ms
+     × step out to it as the spider rears, one at a time, nothing slides, and a reared foot set down off it is a fault 1246ms
+     × step home in the stand-off after and stand at the stand's place again, and step out again in the rear that follows 855ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider-rear-feet.test.ts > the hind feet of the reared spider > step out to it as the spider rears, one at a time, nothing slides, and a reared foot set down off it is a fault
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "as the rear ends leg 2 stands 0.6 m from its reared place",
++   "as the rear ends leg 3 stands 0.355 m from its reared place",
++   "leg 3 stands 0.355 m from its reared place as the rear begins and takes no step in it",
++   "as the rear ends leg 6 stands 0.575 m from its reared place",
++   "leg 6 stands 0.575 m from its reared place as the rear begins and takes no step in it",
++   "as the rear ends leg 7 stands 0.45 m from its reared place",
++ ]
+
+ ❯ tests/creatures/spider-rear-feet.test.ts:148:42
+    146|     expect(stood.length).toBe(2);
+    147|     const [rear] = stood;
+    148|     expect(wayFaults(world, rear, true)).toEqual([]);
+       |                                          ^
+    149|     expect(slideFaults(world, stood.flatMap((part) => part), limits)).…
+    150|     expect(reachFaults(world, stood.flatMap((part) => part), limits)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   others  tests/creatures/spider-rear-feet.test.ts > the hind feet of the reared spider > step home in the stand-off after and stand at the stand's place again, and step out again in the rear that follows
+AssertionError: leg 2: expected 0.6 to be less than or equal to 0.3
+ ❯ tests/creatures/spider-rear-feet.test.ts:182:149
+    180|     const n = spiderNumbers(apart);
+    181|     expect(again.length).toBe(n.rearTicks);
+    182|     for (const leg of HIND) expect(distFlat(standOff[0].spider.feet[le…
+       |                                                                                                                                                     ^
+    183|     expect(wayFaults(apart, standOff, false)).toEqual([]);
+    184|     expect(plantAgainFaults(apart, standOff).faults).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  13:17:52
+   Duration  3.89s (transform 927ms, setup 0ms, import 1.45s, tests 2.22s, environment 0ms)
+
+RC 1
+

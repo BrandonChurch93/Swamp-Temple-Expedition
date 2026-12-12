@@ -1,0 +1,7 @@
+WHO creatures_builder
+WHEN 6:21:30 AM Dec 12 MT
+HEAD 1d7b70ee4a83a7b70c321c0ad6e42bd22b3e511e (scratch/n4483-a71-legs)
+TREE 0 changed paths
+COMMAND npx tsc --noEmit
+RC 0
+
