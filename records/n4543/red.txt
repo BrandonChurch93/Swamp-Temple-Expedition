@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  tests/hands/lid-ring.test.mjs (4 tests | 1 failed) 22ms
+     ✓ is written down by the script that made the file: its wire, its width, where it lies and the lid it lies on 3ms
+     ✓ is in the built file where the record says: a loop of wire on the crown of the lid, and nothing else over the lid 11ms
+     ✓ is smaller than the lid it lies on, wholly over it, and of thinner wire than the bail the lantern hangs by 0ms
+     × is a low cap with its rim where the record says: its height over its width inside the aim, and the built file as the record 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/hands/lid-ring.test.mjs > the cap of the lantern the hands hold > is a low cap with its rim where the record says: its height over its width inside the aim, and the built file as the record
+AssertionError: the lantern's row of the record names the lid: expected undefined to be defined
+ ❯ tests/hands/lid-ring.test.mjs:108:67
+    106|   it('is a low cap with its rim where the record says: its height over…
+    107|     const lid = lantern.lid;
+    108|     expect(lid, 'the lantern\'s row of the record names the lid').toBe…
+       |                                                                   ^
+    109|     const [least, most] = lid.aimHighOfWide;
+    110|     expect(least).toBeLessThan(most);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  15:17:16
+   Duration  278ms (transform 36ms, setup 0ms, import 58ms, tests 22ms, environment 0ms)
+
+rc 1
+red at 8:17:16 AM

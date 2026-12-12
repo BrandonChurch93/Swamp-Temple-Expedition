@@ -1,0 +1,8 @@
+the built file (lantern.glb, 3487724 bytes), MEASURED: the lid's width 76.32 mm; the crown 14.70 mm under the place it hangs by; the rim's under edge 25.80 mm under it: height 11.10 mm over width = 0.145 (before 0.204; T-B 0.144)
+the rim 4.80 mm = 0.063 of the width (before 0.063; T-B 0.054); the crown's rise over the rim's top 0.083 (before 0.142; T-B 0.091)
+the record, lid: {'material': 'rusted-tin', 'wideM': 0.07632, 'highM': 0.0111, 'rimM': 0.0048, 'rimFrom01': 0.94, 'crownM': 0.0147, 'aimHighOfWide': [0.13, 0.16]}
+the record, lidRing: {'material': 'rusted-tin', 'wireM': 0.001526, 'outerM': 0.031291, 'leftM': 0.007632, 'middleM': [0.0, 0.007632], 'lidM': 0.07632, 'crownM': 0.0147, 'highM': 0.008113}
+still c195, the dome (325, 292, 400, 304): mean 50.5, 49.8, 49.0; light mean 49.9, middle 51
+still c195, the lid with its rim (320, 295, 405, 310): mean 55.0, 49.0, 46.4; light mean 50.1, middle 50
+still f199, the dome (325, 292, 400, 304): mean 55.8, 51.6, 47.6; light mean 52.2, middle 53
+still f199, the lid with its rim (320, 295, 405, 310): mean 57.0, 50.6, 46.6; light mean 51.6, middle 53

@@ -1,0 +1,7 @@
+nodes the same: True | materials the same: True | the rest of the header the same: True
+lantern-flame/lantern-flame: points 142 -> 142, triangles 192 -> 192; every number the same
+lantern/lantern-glass: points 2488 -> 2488, triangles 3200 -> 3200; old rows that stand unchanged in the new: 0 of 2488; COLOR_0 2488 of 2488; NORMAL 2488 of 2488; POSITION 2488 of 2488; TANGENT 98 of
+lantern/lantern-tin: points 47424 -> 47424, triangles 57260 -> 57260; every number the same
+lantern/rusted-tin: points 1837 -> 1830, triangles 1644 -> 1644; old rows that stand unchanged in the new: 0 of 1837; COLOR_0 1837 of 1837; NORMAL 1093 of 1837; POSITION 1037 of 1837; TANGENT 350 of 1
+lantern/tool-brass: points 1659 -> 1659, triangles 1356 -> 1356; every number the same
+lantern/tool-copper: points 1665 -> 1665, triangles 976 -> 976; every number the same
