@@ -1,0 +1,6 @@
+above the tank (rows 325 to 600) points that differ 6 by more than 8: 0 largest 1
+the tank and its foot (rows 600 to 740) points that differ 13592 by more than 8: 7735 largest 111
+hood before: orange 0.129 mean [57, 54, 53] | after: orange 0.129 mean [57, 54, 53]
+cap before: orange 0.278 mean [58, 57, 54] | after: orange 0.278 mean [58, 57, 54]
+tube before: orange 0.037 mean [64, 57, 60] | after: orange 0.037 mean [64, 57, 60]
+tank before: orange 0.407 mean [57, 49, 44] | after: orange 0.15 mean [60, 54, 51]

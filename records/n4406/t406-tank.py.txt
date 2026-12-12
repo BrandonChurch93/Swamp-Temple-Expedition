@@ -1,0 +1,10 @@
+# t406-tank.py <label> <picture> <x0,y0,x1,y1> ...: the tank's cut by code: orange, green and grey shares, mean, median hue and strength. Reads only.
+import sys, json, numpy as np
+from PIL import Image
+sys.path.insert(0, '/tmp/next'); import hue
+a = sys.argv[1:]
+for i in range(0, len(a), 3):
+    p = Image.open(a[i + 1]).convert('RGB'); box = tuple(int(v) for v in a[i + 2].split(','))
+    px = np.asarray(p.crop(box)).reshape(-1, 3).astype(float)
+    r = hue.shares(px)
+    print(a[i], 'mean', [round(float(v)) for v in px.mean(0)], json.dumps(r))

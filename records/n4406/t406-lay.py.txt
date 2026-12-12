@@ -1,0 +1,6 @@
+# t406-lay.py <take>: a trial only: lays the take's tin sheet over the served one as handin.py's put_sheet does (turned top to bottom, PNG, optimize). The record is written later by handin.py itself.
+import sys
+from PIL import Image
+K = '/dev/shm/hands-bake-wt/out/work/hands-bake/%s/model/lantern-tin.colour.png' % sys.argv[1]
+with Image.open(K) as p: p.transpose(Image.FLIP_TOP_BOTTOM).save('/home/user/workspace/Swamp-Temple-Expedition/public/models/hands/lantern-tin.colour.png', format='PNG', optimize=True)
+print('laid', sys.argv[1])

@@ -1,0 +1,11 @@
+THE COUNT before the bake and its draws (n4406, point 3), free now: work 632 MB, memory 2465 MB.
+Memory disk: the bake's takes, about 8 MB each (MEASURED: the tools' takes k154t to k156t, 8 MB each), four at most = 32 MB; leaves over 2,400 (line 2,000).
+Work disk: the hand-in lays files over files of the same size in public/models/hands (about 0); git objects of the new sheet and, if its bytes change, the lantern's file, 8 MB at most; previews, five at most at 1.6 MB = 8 MB; builds over dist, 6 MB each seen at the last one, five = 30 MB; test logs 1 MB; main's objects fetched 5 MB; the record's pictures and their objects 8 MB. Sum about 60 MB: leaves about 575 (line 500). It fits.
+rule 10, draw 1 (before, main 927cb45db): build over dist, preview 1.6 MB; free work 632 MB; vitest 0
+rule 10, bake k168t: one take of about 8 MB on the memory disk; free memory 2465 MB, work 629 MB; at rest
+rule 10, draw 2 (trial k168t): build over dist, preview 1.6 MB; free work 629 MB; vitest 0
+rule 10, bake k169t: one take of about 8 MB on the memory disk; free memory 2457 MB, work 627 MB; at rest
+rule 10, draw 3 (trial k169t): build over dist, preview 1.6 MB; free work 627 MB; vitest 0
+rule 10, draw 4 (after, on the head): build over dist, preview 1.6 MB; free work 624 MB; vitest 0
+rule 10, the tests: logs about 1 MB; free work 623 MB
+rule 10, the tests again on the head: logs about 1 MB; free work 620 MB; vitest 0

@@ -1,0 +1,12 @@
+#!/bin/sh
+# t406-bake.sh <take name>: the tools' sheets and files baked by tools.py into a fresh take on the memory disk; removes nothing; refuses a take that exists.
+R=/home/user/workspace/Swamp-Temple-Expedition; W=/dev/shm/hands-bake-wt; K=$W/out/work/hands-bake/$1; L=$R/out/work/hands/n4406
+[ -e "$K" ] && { echo "take exists"; exit 3; }
+[ "$(pgrep -fc 'vitest|blender')" != 0 ] && { echo "not at rest"; exit 4; }
+MEM=$(df -m --output=avail /dev/shm | tail -1 | tr -d ' '); WORK=$(df -m --output=avail $R | tail -1 | tr -d ' ')
+[ "$MEM" -lt 2000 ] || [ "$WORK" -lt 500 ] && { echo "disk line: memory $MEM work $WORK"; exit 5; }
+echo "rule 10, bake $1: one take of about 8 MB on the memory disk; free memory $MEM MB, work $WORK MB; at rest" >> $L/rule10.txt
+mkdir -p $K/model; cd $W; S=$(date +%s)
+/dev/shm/blender-4.5.17/blender -b --python pipeline/blender/hands/tools.py -- --out $K/model --sheets $K/model --config $R/config/showcase.json --layout $R/world/layout.json > $L/bake-$1.out 2>&1; RC=$?
+echo "bake $1 rc $RC seconds $(( $(date +%s) - S )) take MB $(du -sm $K | cut -f1) free memory $(df -m --output=avail /dev/shm | tail -1 | tr -d ' ') at $(TZ=America/Boise date '+%-I:%M:%S %p')" | tee $L/bake-$1.log
+touch $L/bake-$1.done

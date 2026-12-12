@@ -1,0 +1,5 @@
+T-B mean [78, 74, 68] {"points": 54000, "mean": [78, 74, 68], "meanHueDeg": 33, "meanStrength01": 0.128, "meanValue01": 0.308, "strengthMedian01": 0.108, "green01": 0.0, "orange01": 0.122, "grey01": 0.878}
+before mean [57, 49, 44] {"points": 10350, "mean": [57, 49, 44], "meanHueDeg": 23, "meanStrength01": 0.238, "meanValue01": 0.225, "strengthMedian01": 0.19, "green01": 0.0, "orange01": 0.407, "grey01": 0.592}
+k168t mean [59, 52, 47] {"points": 10350, "mean": [59, 52, 47], "meanHueDeg": 21, "meanStrength01": 0.193, "meanValue01": 0.231, "strengthMedian01": 0.142, "green01": 0.0, "orange01": 0.286, "grey01": 0.713}
+k169t mean [60, 54, 51] {"points": 10350, "mean": [60, 54, 51], "meanHueDeg": 19, "meanStrength01": 0.149, "meanValue01": 0.234, "strengthMedian01": 0.119, "green01": 0.0, "orange01": 0.15, "grey01": 0.849}
+after mean [60, 54, 51] {"points": 10350, "mean": [60, 54, 51], "meanHueDeg": 19, "meanStrength01": 0.149, "meanValue01": 0.234, "strengthMedian01": 0.119, "green01": 0.0, "orange01": 0.15, "grey01": 0.849}

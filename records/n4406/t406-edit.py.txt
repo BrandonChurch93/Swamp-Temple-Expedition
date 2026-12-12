@@ -1,0 +1,42 @@
+# t406-edit.py <tools.json> <step>: the tank's rust (n4406, point 3) in swatches.tin.wear; the file is a whole round trip of json.dumps(indent=1), checked before writing.
+# Layers are found by the first words of their note, never by place. Each changed layer gets "note406" with the clock's time and what stood before.
+import sys, json, subprocess
+path, step = sys.argv[1], sys.argv[2]
+text = open(path).read(); doc = json.loads(text); assert json.dumps(doc, indent=1, ensure_ascii=False) + '\n' == text
+when = subprocess.run(['date', '+%b %-d, %Y, %-I:%M %p MT'], env={'TZ': 'America/Boise'}, capture_output=True, text=True).stdout.strip()
+wear = doc['swatches']['tin']['wear']
+def layer(first): return next(w for w in wear if w['note'].startswith(first))
+def put(first, why, **new):
+    w = layer(first); was = ', '.join('%s %s' % (k, json.dumps(w[k]) if k in w else 'none') for k in new)
+    old = w.get('note406'); first_was = old[old.index('(before: ') + 9:old.rindex(')')] if old else was
+    for k, v in new.items(): w[k] = v
+    keep = {k: v for k, v in w.items() if k != 'note406'}; w.clear()
+    for k, v in keep.items():
+        w[k] = v
+        if k == 'note': w['note406'] = '%s, beside T-B (the deputy\'s n4406, point 3): %s (before: %s)' % (when, why, first_was)
+ABOVE = [0.2, 0.24, 1.5, 1.6]        # in over the tank's top, never out again
+TANK = layer('grime on the tank')['band01']
+FLAKES = 'small crisp flakes of rust on the tank'
+if step == '1':
+    put('rust in patches', 'the broad patches leave the tank and stay on the rest: in T-B the tank is grey steel with a few small flakes and thin lines at its seams; measured orange share of the tank 0.423 against 0.122', band01=ABOVE)
+    if not any(w['note'].startswith(FLAKES) for w in wear):
+        at = wear.index(layer('rust in patches')) + 1; p = layer('rust in patches')
+        wear.insert(at, {'note': FLAKES + ': in place of the broad patches there, as T-B has them (%s, the deputy\'s n4406, point 3)' % when, 'colour': p['colour'], 'rough': p['rough'], 'metal': p['metal'],
+                         'perMetre': 60.0, 'detail': 9.0, 'from': 0.66, 'to': 0.69, 'band01': TANK, 'notOn': 'worn'})
+    put("rust along the tank's shoulder", 'a thin broken line, not a band of patches', **{'from': 0.64, 'to': 0.74})
+    put('rust along the seam at the foot', 'a thin broken line, not a band of patches', **{'from': 0.52, 'to': 0.68})
+elif step == '2':        # the creases' and the pressed edges' rust: on the tank a thinner copy of each, the rest as it stood
+    for first, name, frm, to in (('rust in the creases', "rust in the tank's creases", 0.72, 0.9), ('rust along the pressed edges', "rust along the tank's pressed edges", 0.7, 0.84)):
+        if any(w['note'].startswith(name) for w in wear): continue
+        src = layer(first); copy = {k: v for k, v in src.items() if not k.startswith('note')}; copy['from'] = frm; copy['to'] = to; copy['band01'] = TANK
+        copy = {'note': name + ': a thinner copy of the layer before it, which leaves the tank (%s, the deputy\'s n4406, point 3; the tank\'s orange share stood at 0.286 against 0.122 after the first take)' % when, **copy}
+        put(first, 'leaves the tank, where a thinner copy follows it; the rest as it stood', band01=ABOVE)
+        wear.insert(wear.index(layer(first)) + 1, copy)
+    put("rust along the tank's shoulder", 'thinner again after the first take', **{'from': 0.68, 'to': 0.76})
+    put('rust along the seam at the foot', 'thinner again after the first take', **{'from': 0.6, 'to': 0.72})
+else:
+    for spec in sys.argv[3:]:        # <first words of the note>|<why>|<key>=<json>,...
+        first, why, sets = spec.split('|'); put(first, why, **{k: json.loads(v) for k, v in (one.split('=') for one in sets.split(';'))})
+open(path, 'w').write(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+for w in wear:
+    if 'note406' in w or w['note'].startswith(FLAKES): print({k: v for k, v in w.items() if not k.startswith('note')})
