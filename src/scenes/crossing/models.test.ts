@@ -526,23 +526,27 @@ describe('the built way down off the broken end', () => {
     // crossing.test at film beside S03, unmarked, in a box of moss before bright fog: our strand's middle colour 117, 98, 71 against the picture's 186, 155, 104;
     // level runs of strand with a middle of 4 px against 2. The figure: a texel of a sheet is strand where its alpha is at or over the look's cut; the sheet
     // these files name under their own names is as large as the folder's, has strand only where the folder's has it (the cards of the meshes fit it as they
-    // fit the first), its strand's middle light is at least STRAND_LIGHTER times the folder's, and the middle of its level runs of strand is at most
-    // STRAND_RUN_TEXELS. MEASURED: the folder's sheet (hanging-moss.colour.png) against itself 1.0 and 7 texels; the made sheet (take 180,
+    // fit the first), its strand's middle light is at least STRAND_LIGHTER times the folder's, and (take 180; changed in take 181, below) the middle of its level runs of strand
+    // was at most 4 texels. MEASURED: the folder's sheet (hanging-moss.colour.png) against itself 1.0 and 7 texels; the made sheet (take 180,
     // pipeline/generated/boardwalk/thread_sheet.py) 1.59 and 4 texels.
-    // Take 181 (the deputy's note n4540, Dec 12, 2026, 8:11 AM MT: "trial 181 is the one"; "set STRAND_RUN_TEXELS to what S03 itself shows (you measured
-    // S03's level runs at 2 and 6)"): from the crossing's camera take 180's threads were about one pixel wide and read as a haze, so the row keeps five of
-    // every seven strand texels in wider threads, and the made sheet measures 1.59 and 6 texels. The number was set before this case ever landed on main.
-    // Plainly: 6 is the three-quarter level run of S03's strand in pixels of the picture, and this case counts texels of the sheet; they are not one unit.
-    // Seen at the crossing's size (4 by 4 texels averaged and cut at the look's cut, which gives the folder's sheet the 4 and 11 px its stills measured)
-    // the made sheet's level runs are 2 and 4 against S03's 2 and 6, and the still of take 181 measured 2 and 4.
-    const STRAND_LIGHTER = 1.5; const STRAND_RUN_TEXELS = 6; const MOSS = 'hanging-moss';
+    // Take 181 (the deputy's notes n4540 and n4555, Dec 12, 2026; the lead's terms: "The number comes from S03 alone, measured by code, middle and spread
+    // written in the line; never from the take's own reading; set once, not moved for this take. If take 181 fails it, it does not land on that case.").
+    // The run is now asked in the picture's unit, not in texels of the sheet: the sheet's alpha is averaged over STRAND_FAR_TEXELS by STRAND_FAR_TEXELS texels
+    // and cut at the look's cut (what the cut-out keeps when the card is seen small), and the middle of the level runs of what is left is at most
+    // STRAND_RUN_PX. STRAND_RUN_PX = 2 is S03 alone, MEASURED by code (strand_measure.py, Dec 12, 5:24 AM MT, box 1820, 10, 2180, 290 of the 2,720 px
+    // picture, its moss before bright fog, 4,037 level runs): middle 2 px; spread: quarter 1, three quarters 6, ninth of ten 16; in three other boxes of
+    // S03, which hold trunk and dark leaf beside the moss, the middle is 3, 4 and 4. STRAND_FAR_TEXELS = 4 is from the files BEFORE the take alone: of 1, 2,
+    // 4 and 8 it is the one at which the folder's sheet gives the level runs its stills of crossing.test measured (4 and 11 px). It is a model, not a draw.
+    // Neither number is a reading of take 181. MEASURED after they were set: the folder's sheet 4 px (7 texels of the sheet), red; take 181's sheet passes.
+    // The same model in python (out/work, not in the tree) gave take 180's sheet 1 px and take 181's 2 px; the still of take 181 measured 2 px, S03 2 px.
+    const STRAND_LIGHTER = 1.5; const STRAND_RUN_PX = 2; const STRAND_FAR_TEXELS = 4; const MOSS = 'hanging-moss';
     const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
     const folder = json<FolderTable>(beside[0]);
     const landing = config.units.landing; if (typeof landing !== 'object' || !landing.build?.models) throw new Error('the landing names no table of models');
     const files = [...table.parts, ...json<ModelTable>(landing.build.models).parts].filter((part) => part.materials.includes(MOSS)).map((part) => part.file);
     expect(files.length).toBe(13);
     const cut = Math.ceil(json<{ surfaces: { sheets: { alphaCut01: number } } }>(config.look.file).surfaces.sheets.alphaCut01 * 255);
-    type Strand = { width: number; height: number; is: Uint8Array; light: number; run: number };
+    type Strand = { width: number; height: number; is: Uint8Array; light: number; run: number; far: number };
     const read = new Map<string, Strand>();
     const strandOf = (name: string): Strand => {
       const had = read.get(name); if (had) return had;
@@ -560,7 +564,17 @@ describe('the built way down off the broken end', () => {
         }
       }
       const middle = (bins: Uint32Array, of: number): number => { let seen = 0; for (let i = 0; i < bins.length; i += 1) { seen += bins[i]; if (seen * 2 >= of) return i; } return bins.length; };
-      const got = { width: png.width, height: png.height, is, light: middle(lights, texels), run: middle(runs, count) };
+      // Seen small: k by k texels averaged, cut at the look's cut, the level runs of what is left.
+      const k = STRAND_FAR_TEXELS; const wide = Math.floor(png.width / k); const high = Math.floor(png.height / k); const farRuns = new Uint32Array(wide + 1); let farCount = 0;
+      for (let y = 0; y < high; y += 1) {
+        let run = 0;
+        for (let x = 0; x <= wide; x += 1) {
+          let sum = 0;
+          if (x < wide) for (let v = 0; v < k; v += 1) for (let u = 0; u < k; u += 1) sum += png.data[((y * k + v) * png.width + x * k + u) * 4 + 3];
+          if (x < wide && sum >= cut * k * k) run += 1; else if (run > 0) { farRuns[run] += 1; farCount += 1; run = 0; }
+        }
+      }
+      const got = { width: png.width, height: png.height, is, light: middle(lights, texels), run: middle(runs, count), far: middle(farRuns, farCount) };
       read.set(name, got); return got;
     };
     const faults = (of: FolderTable): string[] => {
@@ -575,7 +589,7 @@ describe('the built way down off the broken end', () => {
         if (sheet.width !== first.width || sheet.height !== first.height) { out.push(`${file}: ${own.colour} is not of the size of the folder's sheet`); continue; }
         if (sheet.is.some((strand, i) => strand === 1 && first.is[i] === 0)) out.push(`${file}: ${own.colour} has strand where the folder's sheet has none`);
         if (sheet.light < STRAND_LIGHTER * first.light) out.push(`${file}: the strand of ${own.colour} is ${(sheet.light / first.light).toFixed(2)} times as light as the folder's`);
-        if (sheet.run > STRAND_RUN_TEXELS) out.push(`${file}: the strand of ${own.colour} runs ${sheet.run} texels across at the middle`);
+        if (sheet.far > STRAND_RUN_PX) out.push(`${file}: the strand of ${own.colour} runs ${sheet.far} px across at the middle when seen at the crossing's size (${sheet.run} texels of the sheet)`);
       }
       return out;
     };
