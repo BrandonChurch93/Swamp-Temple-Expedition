@@ -1,0 +1,239 @@
+alligator-view: view alligator.test, preset setback.boardwalk.end; the view's tick today 479; tried 479, 404, 384, 365, 340, 320, 300, 280, 260; frame 2720 x 1530, 70 wide, 42.996 high.
+tick 479: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [1.3,-1.35,37.06] (fitted [2.28,-1.1,36.39]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things true {"eyes":true,"nose":true,"tail root":true}
+  skin over the water: 1542 points, 1542 in the frame, 0 cut by the scene, 0 by a carried thing, 1542 in the frame and cut by neither; eyes over the water 134/134; scene: {}; carried: {}
+  carried hands.machete: 45384 of 49380 corners in the frame, across 0.685 to 0.976, down 0.214 to 1.118, nearest 0.426 m
+  carried hands.lantern: 58760 of 191976 corners in the frame, across -0.007 to 0.344, down 0.619 to 1.497, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.575, 0.313 in | 5.288 m | over water 0.095 | deck 1.236 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.575, 0.303 in | 5.271 m | over water 0.140 | deck 1.247 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.619, 0.334 in | 5.138 m | over water 0.095 | deck 1.201 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.619, 0.323 in | 5.120 m | over water 0.140 | deck 1.213 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.582, 0.316 in | 5.488 m | over water 0.006 | deck 1.231 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.582, 0.305 in | 5.480 m | over water 0.053 | deck 1.243 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.636, 0.341 in | 5.318 m | over water 0.006 | deck 1.188 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.639, 0.330 in | 5.301 m | over water 0.053 | deck 1.199 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.637, 0.321 in | 5.901 m | over water -0.150 | deck 1.209 m | cuts 1: [water] world/layout.json: Swamp water, crossing (area 2a) at 5.516 m
+  nose | the top of the rig's first piece over the nose point | frame 0.639, 0.280 in | 5.826 m | over water 0.050 | deck 1.253 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.641, 0.257 in | 5.788 m | over water 0.157 | deck 1.277 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.467, 0.584 in | 4.292 m | over water -0.320 | deck 0.974 m | cuts 1: [water] world/layout.json: Swamp water, crossing (area 2a) at 3.736 m
+  tail root | the top of the rig's body over that joint | frame 0.465, 0.490 in | 4.090 m | over water 0.050 | deck 1.081 m | cuts 0
+  beside | the rig's middle (the look point's rule) | frame 0.501, 0.500 in | 4.415 m | over water -0.150 | deck 1.056 m | cuts 1: [water] world/layout.json: Swamp water, crossing (area 2a) at 4.127 m
+  beside | the skin's last joint (the tip of the tail) | frame 0.283, 0.924 in | 3.699 m | over water -0.566 | deck 0.677 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 2.928 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 2.928 m
+tick 479: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [2.28,-1.1,36.39] (fitted [2.28,-1.1,36.39]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things true {"eyes":true,"nose":true,"tail root":true}
+  skin over the water: 1542 points, 1542 in the frame, 0 cut by the scene, 0 by a carried thing, 1542 in the frame and cut by neither; eyes over the water 134/134; scene: {}; carried: {}
+  carried hands.machete: 24586 of 49380 corners in the frame, across 0.681 to 1.014, down 0.400 to 1.362, nearest 0.426 m
+  carried hands.lantern: 2850 of 191976 corners in the frame, across -0.031 to 0.330, down 0.806 to 1.831, nearest 0.431 m
+  carried hands.disc: 149748 of 149748 corners in the frame, across 0.162 to 0.182, down 0.168 to 0.181, nearest 17.619 m
+  eyes | the rig's eye bump 1, its middle | frame 0.478, 0.493 in | 5.288 m | over water 0.095 | deck 1.236 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.478, 0.483 in | 5.271 m | over water 0.140 | deck 1.247 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.522, 0.509 in | 5.138 m | over water 0.095 | deck 1.201 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.523, 0.499 in | 5.120 m | over water 0.140 | deck 1.213 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.486, 0.496 in | 5.488 m | over water 0.006 | deck 1.231 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.485, 0.485 in | 5.480 m | over water 0.053 | deck 1.243 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.539, 0.514 in | 5.318 m | over water 0.006 | deck 1.188 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.541, 0.504 in | 5.301 m | over water 0.053 | deck 1.199 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.539, 0.496 in | 5.901 m | over water -0.150 | deck 1.209 m | cuts 1: [water] world/layout.json: Swamp water, crossing (area 2a) at 5.516 m
+  nose | the top of the rig's first piece over the nose point | frame 0.540, 0.455 in | 5.826 m | over water 0.050 | deck 1.253 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.540, 0.433 in | 5.788 m | over water 0.157 | deck 1.277 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.379, 0.781 in | 4.292 m | over water -0.320 | deck 0.974 m | cuts 1: [water] world/layout.json: Swamp water, crossing (area 2a) at 3.736 m
+  tail root | the top of the rig's body over that joint | frame 0.375, 0.684 in | 4.090 m | over water 0.050 | deck 1.081 m | cuts 0
+  beside | the rig's middle (the look point's rule) | frame 0.411, 0.689 in | 4.415 m | over water -0.150 | deck 1.056 m | cuts 1: [water] world/layout.json: Swamp water, crossing (area 2a) at 4.127 m
+  beside | the skin's last joint (the tip of the tail) | frame 0.182, 1.199 OUT | 3.699 m | over water -0.566 | deck 0.677 m | cuts 3: [carried] hands.lantern: public/models/hands/lantern.glb at 0.502 m; [water] world/layout.json: Swamp water, boardwalk (area 2) at 2.928 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 2.928 m
+tick 404: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [0.01,-1.1,37.94] (fitted [0.01,-1.1,37.94]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things false {"eyes":true,"nose":true,"tail root":false}
+  skin over the water: 1542 points, 1542 in the frame, 0 cut by the scene, 0 by a carried thing, 1542 in the frame and cut by neither; eyes over the water 134/134; scene: {}; carried: {}
+  carried hands.machete: 49380 of 49380 corners in the frame, across 0.691 to 0.959, down 0.065 to 0.955, nearest 0.426 m
+  carried hands.lantern: 113196 of 191976 corners in the frame, across 0.003 to 0.352, down 0.481 to 1.291, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.479, 0.469 in | 3.477 m | over water 0.095 | deck 0.976 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.479, 0.456 in | 3.451 m | over water 0.140 | deck 0.991 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.523, 0.538 in | 3.244 m | over water 0.095 | deck 0.896 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.523, 0.524 in | 3.216 m | over water 0.140 | deck 0.912 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.507, 0.466 in | 3.639 m | over water 0.006 | deck 0.980 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.507, 0.450 in | 3.622 m | over water 0.053 | deck 0.998 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.562, 0.548 in | 3.364 m | over water 0.006 | deck 0.884 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.565, 0.535 in | 3.331 m | over water 0.053 | deck 0.899 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.611, 0.486 in | 3.870 m | over water -0.150 | deck 0.957 m | cuts 1: [water] world/layout.json: Swamp water, crossing (area 2a) at 3.618 m
+  nose | the top of the rig's first piece over the nose point | frame 0.614, 0.431 in | 3.755 m | over water 0.050 | deck 1.020 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.616, 0.400 in | 3.696 m | over water 0.157 | deck 1.054 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.198, 0.889 in | 3.266 m | over water -0.320 | deck 0.468 m | cuts 3: [carried] hands.lantern: public/models/hands/lantern.glb at 0.511 m; [water] world/layout.json: Swamp water, boardwalk (area 2) at 2.843 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 2.843 m
+  tail root | the top of the rig's body over that joint | frame 0.173, 0.782 in | 2.996 m | over water 0.050 | deck 0.599 m | cuts 1: [carried] hands.lantern: public/models/hands/lantern.glb at 0.485 m
+  beside | the rig's middle (the look point's rule) | frame 0.267, 0.765 in | 3.179 m | over water -0.150 | deck 0.619 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 2.972 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 2.972 m
+  beside | the skin's last joint (the tip of the tail) | frame -0.226, 1.305 OUT | 3.810 m | over water -0.566 | deck 0.595 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.015 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 3.015 m
+tick 384: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [-0.57,-1.1,38.38] (fitted [-0.57,-1.1,38.38]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things false {"eyes":true,"nose":true,"tail root":false}
+  skin over the water: 1542 points, 1542 in the frame, 4 cut by the scene, 6 by a carried thing, 1532 in the frame and cut by neither; eyes over the water 134/134; scene: {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":4}; carried: {"hands.lantern: public/models/hands/lantern.glb":6}
+  carried hands.machete: 48822 of 49380 corners in the frame, across 0.696 to 0.951, down -0.042 to 0.853, nearest 0.426 m
+  carried hands.lantern: 186914 of 191976 corners in the frame, across 0.005 to 0.355, down 0.387 to 1.167, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.485, 0.458 in | 3.205 m | over water 0.095 | deck 0.852 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.485, 0.444 in | 3.176 m | over water 0.140 | deck 0.868 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.514, 0.551 in | 2.953 m | over water 0.095 | deck 0.747 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.514, 0.537 in | 2.922 m | over water 0.140 | deck 0.765 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.519, 0.459 in | 3.339 m | over water 0.006 | deck 0.862 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.520, 0.442 in | 3.319 m | over water 0.053 | deck 0.883 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.561, 0.569 in | 3.046 m | over water 0.006 | deck 0.743 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.564, 0.557 in | 3.009 m | over water 0.053 | deck 0.759 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.636, 0.504 in | 3.499 m | over water -0.150 | deck 0.849 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.271 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 3.271 m
+  nose | the top of the rig's first piece over the nose point | frame 0.642, 0.447 in | 3.371 m | over water 0.050 | deck 0.917 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.645, 0.415 in | 3.305 m | over water 0.157 | deck 0.954 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.155, 0.752 in | 3.419 m | over water -0.320 | deck 0.479 m | cuts 3: [carried] hands.lantern: public/models/hands/lantern.glb at 0.501 m; [water] world/layout.json: Swamp water, boardwalk (area 2) at 2.977 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 2.977 m
+  tail root | the top of the rig's body over that joint | frame 0.124, 0.649 in | 3.163 m | over water 0.050 | deck 0.625 m | cuts 1: [carried] hands.lantern: public/models/hands/lantern.glb at 0.507 m
+  beside | the rig's middle (the look point's rule) | frame 0.227, 0.694 in | 3.187 m | over water -0.150 | deck 0.483 m | cuts 4: [carried] hands.lantern: public/models/hands/lantern.glb at 0.505 m; [scene] boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb at 1.575 m; [water] world/layout.json: Swamp water, boardwalk (area 2) at 2.979 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 2.979 m
+  beside | the skin's last joint (the tip of the tail) | frame -0.239, 1.095 OUT | 4.046 m | over water -0.566 | deck 0.744 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.202 m
+tick 365: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [-1.15,-1.1,38.77] (fitted [-1.15,-1.1,38.77]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things false {"eyes":true,"nose":true,"tail root":false}
+  skin over the water: 1542 points, 1542 in the frame, 57 cut by the scene, 2 by a carried thing, 1483 in the frame and cut by neither; eyes over the water 134/134; scene: {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":57}; carried: {"hands.lantern: public/models/hands/lantern.glb":2}
+  carried hands.machete: 48390 of 49380 corners in the frame, across 0.699 to 0.949, down -0.086 to 0.813, nearest 0.426 m
+  carried hands.lantern: 189154 of 191976 corners in the frame, across 0.006 to 0.356, down 0.350 to 1.121, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.497, 0.452 in | 3.114 m | over water 0.095 | deck 0.710 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.497, 0.438 in | 3.084 m | over water 0.140 | deck 0.728 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.501, 0.557 in | 2.853 m | over water 0.095 | deck 0.579 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.501, 0.543 in | 2.821 m | over water 0.140 | deck 0.597 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.539, 0.463 in | 3.220 m | over water 0.006 | deck 0.734 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.540, 0.446 in | 3.198 m | over water 0.053 | deck 0.757 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.549, 0.593 in | 2.907 m | over water 0.006 | deck 0.583 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.551, 0.582 in | 2.866 m | over water 0.053 | deck 0.598 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.659, 0.561 in | 3.262 m | over water -0.150 | deck 0.722 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.049 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 3.049 m
+  nose | the top of the rig's first piece over the nose point | frame 0.666, 0.503 in | 3.124 m | over water 0.050 | deck 0.794 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.670, 0.470 in | 3.053 m | over water 0.157 | deck 0.834 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.165, 0.622 in | 3.612 m | over water -0.320 | deck 0.660 m | cuts 3: [carried] hands.lantern: public/models/hands/lantern.glb at 0.492 m; [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.145 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 3.145 m
+  tail root | the top of the rig's body over that joint | frame 0.137, 0.519 in | 3.370 m | over water 0.050 | deck 0.793 m | cuts 0
+  beside | the rig's middle (the look point's rule) | frame 0.227, 0.586 in | 3.347 m | over water -0.150 | deck 0.610 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.128 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 3.128 m
+  beside | the skin's last joint (the tip of the tail) | frame -0.148, 0.739 OUT | 4.491 m | over water -0.566 | deck 0.890 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.554 m
+tick 340: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [-1.93,-1.1,39.27] (fitted [-1.93,-1.1,39.27]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things true {"eyes":true,"nose":true,"tail root":true}
+  skin over the water: 1542 points, 1542 in the frame, 151 cut by the scene, 0 by a carried thing, 1391 in the frame and cut by neither; eyes over the water 134/134; scene: {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":151}; carried: {}
+  carried hands.machete: 49002 of 49380 corners in the frame, across 0.696 to 0.952, down -0.025 to 0.868, nearest 0.426 m
+  carried hands.lantern: 176642 of 191976 corners in the frame, across 0.005 to 0.355, down 0.402 to 1.185, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.515, 0.459 in | 3.244 m | over water 0.095 | deck 0.698 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.515, 0.445 in | 3.216 m | over water 0.140 | deck 0.717 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.486, 0.550 in | 2.991 m | over water 0.095 | deck 0.584 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.486, 0.535 in | 2.960 m | over water 0.140 | deck 0.603 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.559, 0.493 in | 3.287 m | over water 0.006 | deck 0.649 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.561, 0.478 in | 3.263 m | over water 0.053 | deck 0.672 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.523, 0.608 in | 2.981 m | over water 0.006 | deck 0.488 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.524, 0.597 in | 2.938 m | over water 0.053 | deck 0.502 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.654, 0.653 in | 3.163 m | over water -0.150 | deck 0.512 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 2.957 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 2.957 m
+  nose | the top of the rig's first piece over the nose point | frame 0.661, 0.595 in | 3.021 m | over water 0.050 | deck 0.589 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.665, 0.561 in | 2.948 m | over water 0.157 | deck 0.634 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.221, 0.510 in | 3.992 m | over water -0.320 | deck 0.858 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.475 m
+  tail root | the top of the rig's body over that joint | frame 0.201, 0.409 in | 3.775 m | over water 0.050 | deck 0.976 m | cuts 0
+  beside | the rig's middle (the look point's rule) | frame 0.278, 0.474 in | 3.749 m | over water -0.150 | deck 0.855 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.504 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 3.517 m
+  beside | the skin's last joint (the tip of the tail) | frame 0.058, 0.424 in | 5.217 m | over water -0.566 | deck 1.043 m | cuts 2: [carried] hands.lantern: public/models/hands/lantern.glb at 0.445 m; [water] world/layout.json: Swamp water, boardwalk (area 2) at 4.129 m
+tick 320: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [-2.52,-1.1,39.7] (fitted [-2.52,-1.1,39.7]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things true {"eyes":true,"nose":true,"tail root":true}
+  skin over the water: 1542 points, 1542 in the frame, 0 cut by the scene, 0 by a carried thing, 1542 in the frame and cut by neither; eyes over the water 134/134; scene: {}; carried: {}
+  carried hands.machete: 49380 of 49380 corners in the frame, across 0.691 to 0.959, down 0.069 to 0.959, nearest 0.426 m
+  carried hands.lantern: 111035 of 191976 corners in the frame, across 0.002 to 0.351, down 0.484 to 1.296, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.522, 0.469 in | 3.493 m | over water 0.095 | deck 0.867 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.522, 0.456 in | 3.467 m | over water 0.140 | deck 0.884 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.477, 0.536 in | 3.261 m | over water 0.095 | deck 0.804 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.477, 0.522 in | 3.233 m | over water 0.140 | deck 0.821 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.558, 0.513 in | 3.490 m | over water 0.006 | deck 0.792 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.561, 0.498 in | 3.466 m | over water 0.053 | deck 0.810 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.505, 0.601 in | 3.202 m | over water 0.006 | deck 0.705 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.505, 0.591 in | 3.161 m | over water 0.053 | deck 0.719 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.629, 0.681 in | 3.273 m | over water -0.150 | deck 0.541 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.060 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 3.060 m
+  nose | the top of the rig's first piece over the nose point | frame 0.634, 0.622 in | 3.136 m | over water 0.050 | deck 0.621 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.637, 0.589 in | 3.065 m | over water 0.157 | deck 0.667 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.294, 0.443 in | 4.497 m | over water -0.320 | deck 0.994 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.915 m
+  tail root | the top of the rig's body over that joint | frame 0.282, 0.348 in | 4.305 m | over water 0.050 | deck 1.099 m | cuts 0
+  beside | the rig's middle (the look point's rule) | frame 0.331, 0.431 in | 4.189 m | over water -0.150 | deck 0.993 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.915 m
+  beside | the skin's last joint (the tip of the tail) | frame 0.168, 0.366 in | 5.740 m | over water -0.566 | deck 1.115 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 4.543 m
+tick 300: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [-3.11,-1.1,40.14] (fitted [-3.11,-1.1,40.14]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things true {"eyes":true,"nose":true,"tail root":true}
+  skin over the water: 1542 points, 1542 in the frame, 0 cut by the scene, 0 by a carried thing, 1542 in the frame and cut by neither; eyes over the water 134/134; scene: {}; carried: {}
+  carried hands.machete: 46362 of 49380 corners in the frame, across 0.687 to 0.970, down 0.174 to 1.072, nearest 0.426 m
+  carried hands.lantern: 79848 of 191976 corners in the frame, across -0.004 to 0.346, down 0.581 to 1.437, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.525, 0.480 in | 3.861 m | over water 0.095 | deck 1.012 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.525, 0.467 in | 3.837 m | over water 0.140 | deck 1.027 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.475, 0.525 in | 3.655 m | over water 0.095 | deck 0.967 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.475, 0.512 in | 3.630 m | over water 0.140 | deck 0.983 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.554, 0.523 in | 3.830 m | over water 0.006 | deck 0.955 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.557, 0.509 in | 3.808 m | over water 0.053 | deck 0.971 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.496, 0.586 in | 3.563 m | over water 0.006 | deck 0.890 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.495, 0.575 in | 3.525 m | over water 0.053 | deck 0.903 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.604, 0.678 in | 3.535 m | over water -0.150 | deck 0.751 m | cuts 2: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.304 m; [water] world/layout.json: Swamp water, crossing (area 2a) at 3.304 m
+  nose | the top of the rig's first piece over the nose point | frame 0.608, 0.621 in | 3.408 m | over water 0.050 | deck 0.824 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.610, 0.588 in | 3.343 m | over water 0.157 | deck 0.864 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.363, 0.425 in | 5.070 m | over water -0.320 | deck 1.099 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 4.414 m
+  tail root | the top of the rig's body over that joint | frame 0.357, 0.340 in | 4.901 m | over water 0.050 | deck 1.190 m | cuts 0
+  beside | the rig's middle (the look point's rule) | frame 0.378, 0.426 in | 4.702 m | over water -0.150 | deck 1.096 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 4.396 m
+  beside | the skin's last joint (the tip of the tail) | frame 0.243, 0.373 in | 6.273 m | over water -0.566 | deck 1.169 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 4.965 m
+tick 280: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [-3.72,-1.1,40.54] (fitted [-3.72,-1.1,40.54]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things true {"eyes":true,"nose":true,"tail root":true}
+  skin over the water: 1542 points, 1542 in the frame, 0 cut by the scene, 0 by a carried thing, 1542 in the frame and cut by neither; eyes over the water 134/134; scene: {}; carried: {}
+  carried hands.machete: 43102 of 49380 corners in the frame, across 0.684 to 0.986, down 0.273 to 1.189, nearest 0.426 m
+  carried hands.lantern: 9116 of 191976 corners in the frame, across -0.013 to 0.340, down 0.676 to 1.591, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.524, 0.487 in | 4.344 m | over water 0.095 | deck 1.122 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.524, 0.475 in | 4.323 m | over water 0.140 | deck 1.134 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.475, 0.517 in | 4.161 m | over water 0.095 | deck 1.089 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.474, 0.505 in | 4.139 m | over water 0.140 | deck 1.102 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.549, 0.528 in | 4.285 m | over water 0.006 | deck 1.076 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.552, 0.515 in | 4.263 m | over water 0.053 | deck 1.089 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.488, 0.568 in | 4.055 m | over water 0.006 | deck 1.030 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.487, 0.557 in | 4.020 m | over water 0.053 | deck 1.043 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.577, 0.663 in | 3.918 m | over water -0.150 | deck 0.917 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 3.662 m
+  nose | the top of the rig's first piece over the nose point | frame 0.579, 0.608 in | 3.804 m | over water 0.050 | deck 0.982 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.580, 0.578 in | 3.746 m | over water 0.157 | deck 1.017 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.389, 0.446 in | 5.621 m | over water -0.320 | deck 1.168 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 4.893 m
+  tail root | the top of the rig's body over that joint | frame 0.386, 0.367 in | 5.469 m | over water 0.050 | deck 1.249 m | cuts 0
+  beside | the rig's middle (the look point's rule) | frame 0.406, 0.439 in | 5.268 m | over water -0.150 | deck 1.174 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 4.925 m
+  beside | the skin's last joint (the tip of the tail) | frame 0.310, 0.390 in | 6.934 m | over water -0.566 | deck 1.227 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 5.488 m
+tick 260: feet [0,-0.7,40.6] eyes [0,0.95,40.6]; lookAt used [-4.34,-1.1,40.94] (fitted [-4.34,-1.1,40.94]); clear of the scene true {"eyes":true,"nose":true,"tail root":true}; of the scene and the carried things true {"eyes":true,"nose":true,"tail root":true}
+  skin over the water: 1542 points, 1542 in the frame, 0 cut by the scene, 0 by a carried thing, 1542 in the frame and cut by neither; eyes over the water 134/134; scene: {}; carried: {}
+  carried hands.machete: 30846 of 49380 corners in the frame, across 0.682 to 1.003, down 0.355 to 1.297, nearest 0.426 m
+  carried hands.lantern: 3475 of 191976 corners in the frame, across -0.024 to 0.334, down 0.759 to 1.740, nearest 0.431 m
+  eyes | the rig's eye bump 1, its middle | frame 0.523, 0.491 in | 4.896 m | over water 0.095 | deck 1.203 m | cuts 0
+  eyes | the rig's eye bump 1, its top | frame 0.523, 0.481 in | 4.878 m | over water 0.140 | deck 1.214 m | cuts 0
+  eyes | the rig's eye bump 2, its middle | frame 0.477, 0.512 in | 4.733 m | over water 0.095 | deck 1.179 m | cuts 0
+  eyes | the rig's eye bump 2, its top | frame 0.477, 0.501 in | 4.713 m | over water 0.140 | deck 1.191 m | cuts 0
+  eyes | the skin's eye on the file's -x side, the mean of its 130 points | frame 0.544, 0.530 in | 4.805 m | over water 0.006 | deck 1.164 m | cuts 0
+  eyes | the skin's eye on the file's -x side, its highest point | frame 0.546, 0.518 in | 4.784 m | over water 0.053 | deck 1.176 m | cuts 0
+  eyes | the skin's eye on the file's +x side, the mean of its 130 points | frame 0.485, 0.555 in | 4.612 m | over water 0.006 | deck 1.133 m | cuts 0
+  eyes | the skin's eye on the file's +x side, its highest point | frame 0.484, 0.545 in | 4.581 m | over water 0.053 | deck 1.144 m | cuts 0
+  nose | the rig's nose point (on its line, at the body's middle height) | frame 0.556, 0.644 in | 4.391 m | over water -0.150 | deck 1.039 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 4.105 m
+  nose | the top of the rig's first piece over the nose point | frame 0.558, 0.593 in | 4.290 m | over water 0.050 | deck 1.096 m | cuts 0
+  nose | the skin's first joint (the nose) | frame 0.558, 0.565 in | 4.238 m | over water 0.157 | deck 1.127 m | cuts 0
+  tail root | the skin's joint at which bone tail-1 begins | frame 0.401, 0.468 in | 6.189 m | over water -0.320 | deck 1.221 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 5.388 m
+  tail root | the top of the rig's body over that joint | frame 0.399, 0.396 in | 6.051 m | over water 0.050 | deck 1.294 m | cuts 0
+  beside | the rig's middle (the look point's rule) | frame 0.425, 0.455 in | 5.871 m | over water -0.150 | deck 1.235 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 5.489 m
+  beside | the skin's last joint (the tip of the tail) | frame 0.366, 0.412 in | 7.624 m | over water -0.566 | deck 1.276 m | cuts 1: [water] world/layout.json: Swamp water, boardwalk (area 2) at 6.034 m
+the ray straight down at tick 479: [scene] world/layout.json: Boardwalk, last run to the break (area 2) at 1.650 m; [ground] floor boardwalk.boardwalk-last-run-to-the-break at 1.650 m; [water] world/layout.json: Swamp water, boardwalk (area 2) at 2.150 m; [water] world/layout.json: Bed under the boardwalk (area 2) at 3.150 m; [scene] boardwalk.bed-under-the-boardwalk: public/models/boardwalk/bed-under-the-boardwalk.glb at 3.155 m
+rule eyes; first clear of the ticks tried, in their order: of the scene 479; of the scene and the carried things 479
+TABLE tick 479 | look [1.3,-1.35,37.06] | heads 153.3 deg away | eye far: 7/130 seen, 9x13 px, mirror 64.7 deg off | eye near: 19/130 seen, 15x16 px, mirror 16.0 deg off | eyes from the flame 5.056, 4.902 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 15956/15956 of all its points in the frame; over the water 1542/1542 in the frame and clear, cut by carried {}, by the scene {}
+TABLE tick 479 | look [2.28,-1.1,36.39] | heads 153.3 deg away | eye far: 7/130 seen, 8x13 px, mirror 64.7 deg off | eye near: 19/130 seen, 14x16 px, mirror 16.0 deg off | eyes from the flame 5.056, 4.902 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 14156/15956 of all its points in the frame; over the water 1542/1542 in the frame and clear, cut by carried {}, by the scene {}
+TABLE tick 404 | look [0.01,-1.1,37.94] | heads 124.2 deg away | eye far: 0/130 seen, 0x0 px, mirror none deg off | eye near: 21/130 seen, 33x30 px, mirror 11.8 deg off | eyes from the flame 3.054, 2.777 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 12429/15956 of all its points in the frame; over the water 1542/1542 in the frame and clear, cut by carried {}, by the scene {}
+TABLE tick 384 | look [-0.57,-1.1,38.38] | heads 111.6 deg away | eye far: 0/130 seen, 0x0 px, mirror none deg off | eye near: 21/130 seen, 42x30 px, mirror 2.4 deg off | eyes from the flame 2.725, 2.421 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 13559/15956 of all its points in the frame; over the water 1532/1542 in the frame and clear, cut by carried {"hands.lantern: public/models/hands/lantern.glb":6}, by the scene {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":4}
+TABLE tick 365 | look [-1.15,-1.1,38.77] | heads 93.3 deg away | eye far: 0/130 seen, 0x0 px, mirror none deg off | eye near: 21/130 seen, 48x27 px, mirror 9.6 deg off | eyes from the flame 2.606, 2.278 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 14132/15956 of all its points in the frame; over the water 1483/1542 in the frame and clear, cut by carried {"hands.lantern: public/models/hands/lantern.glb":2}, by the scene {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":57}
+TABLE tick 340 | look [-1.93,-1.1,39.27] | heads 67.6 deg away | eye far: 0/130 seen, 0x0 px, mirror none deg off | eye near: 21/130 seen, 46x23 px, mirror 2.6 deg off | eyes from the flame 2.725, 2.413 m | in frame: eyes true, nose true, head over the water 1140/1291 clear | body: 15924/15956 of all its points in the frame; over the water 1391/1542 in the frame and clear, cut by carried {}, by the scene {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":151}
+TABLE tick 320 | look [-2.52,-1.1,39.7] | heads 53.9 deg away | eye far: 2/130 seen, 3x3 px, mirror 82.6 deg off | eye near: 21/130 seen, 39x22 px, mirror 8.4 deg off | eyes from the flame 2.999, 2.717 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 15956/15956 of all its points in the frame; over the water 1542/1542 in the frame and clear, cut by carried {}, by the scene {}
+TABLE tick 300 | look [-3.11,-1.1,40.14] | heads 44.8 deg away | eye far: 3/130 seen, 6x9 px, mirror 68.4 deg off | eye near: 21/130 seen, 31x20 px, mirror 4.1 deg off | eyes from the flame 3.417, 3.163 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 15956/15956 of all its points in the frame; over the water 1542/1542 in the frame and clear, cut by carried {}, by the scene {}
+TABLE tick 280 | look [-3.72,-1.1,40.54] | heads 36.1 deg away | eye far: 5/130 seen, 7x10 px, mirror 62.3 deg off | eye near: 20/130 seen, 23x17 px, mirror 6.6 deg off | eyes from the flame 3.940, 3.730 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 15956/15956 of all its points in the frame; over the water 1542/1542 in the frame and clear, cut by carried {}, by the scene {}
+TABLE tick 260 | look [-4.34,-1.1,40.94] | heads 28.6 deg away | eye far: 7/130 seen, 9x11 px, mirror 57.4 deg off | eye near: 19/130 seen, 19x14 px, mirror 14.0 deg off | eyes from the flame 4.517, 4.348 m | in frame: eyes true, nose true, head over the water 1291/1291 clear | body: 15956/15956 of all its points in the frame; over the water 1542/1542 in the frame and clear, cut by carried {}, by the scene {}
+R1 tick 479: nose 26.166 m along, deep 0.000; heads 153.3 deg off the way to his eye (0 at him, 180 away); skin over the water 1542/1542 in the frame and cut by neither, carried {}, scene {}
+   eye on the file's -x side: 5.488 m from his eye, 5.056 m from the flame; of 130 points 67 over the water, 66 turned to his eye, 7 seen past its own skin (frame 0.576-0.579, 0.306-0.314); the ball's mirror of the flame is 10.8 deg off its nearest point, 64.7 off its nearest seen point
+   eye on the file's +x side: 5.318 m from his eye, 4.902 m from the flame; of 130 points 67 over the water, 57 turned to his eye, 19 seen past its own skin (frame 0.638-0.643, 0.332-0.342); the ball's mirror of the flame is 5.1 deg off its nearest point, 16.0 off its nearest seen point
+R1 tick 479: nose 26.166 m along, deep 0.000; heads 153.3 deg off the way to his eye (0 at him, 180 away); skin over the water 1542/1542 in the frame and cut by neither, carried {}, scene {}
+   eye on the file's -x side: 5.488 m from his eye, 5.056 m from the flame; of 130 points 67 over the water, 66 turned to his eye, 7 seen past its own skin (frame 0.480-0.483, 0.486-0.494); the ball's mirror of the flame is 10.8 deg off its nearest point, 64.7 off its nearest seen point
+   eye on the file's +x side: 5.318 m from his eye, 4.902 m from the flame; of 130 points 67 over the water, 57 turned to his eye, 19 seen past its own skin (frame 0.541-0.546, 0.506-0.515); the ball's mirror of the flame is 5.1 deg off its nearest point, 16.0 off its nearest seen point
+R1 tick 404: nose 23.416 m along, deep 0.000; heads 124.2 deg off the way to his eye (0 at him, 180 away); skin over the water 1542/1542 in the frame and cut by neither, carried {}, scene {}
+   eye on the file's -x side: 3.639 m from his eye, 3.054 m from the flame; of 130 points 67 over the water, 65 turned to his eye, 0 seen past its own skin; the ball's mirror of the flame is 9.3 deg off its nearest point, none off its nearest seen point
+   eye on the file's +x side: 3.364 m from his eye, 2.777 m from the flame; of 130 points 67 over the water, 61 turned to his eye, 21 seen past its own skin (frame 0.559-0.571, 0.536-0.555); the ball's mirror of the flame is 11.8 deg off its nearest point, 11.8 off its nearest seen point
+R1 tick 384: nose 22.682 m along, deep 0.000; heads 111.6 deg off the way to his eye (0 at him, 180 away); skin over the water 1532/1542 in the frame and cut by neither, carried {"hands.lantern: public/models/hands/lantern.glb":6}, scene {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":4}
+   eye on the file's -x side: 3.339 m from his eye, 2.725 m from the flame; of 130 points 67 over the water, 67 turned to his eye, 0 seen past its own skin; the ball's mirror of the flame is 7.9 deg off its nearest point, none off its nearest seen point
+   eye on the file's +x side: 3.046 m from his eye, 2.421 m from the flame; of 130 points 67 over the water, 63 turned to his eye, 21 seen past its own skin (frame 0.556-0.571, 0.560-0.578); the ball's mirror of the flame is 2.4 deg off its nearest point, 2.4 off its nearest seen point
+R1 tick 365: nose 21.986 m along, deep 0.000; heads 93.3 deg off the way to his eye (0 at him, 180 away); skin over the water 1483/1542 in the frame and cut by neither, carried {"hands.lantern: public/models/hands/lantern.glb":2}, scene {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":57}
+   eye on the file's -x side: 3.220 m from his eye, 2.606 m from the flame; of 130 points 67 over the water, 66 turned to his eye, 0 seen past its own skin; the ball's mirror of the flame is 8.5 deg off its nearest point, none off its nearest seen point
+   eye on the file's +x side: 2.907 m from his eye, 2.278 m from the flame; of 130 points 67 over the water, 60 turned to his eye, 21 seen past its own skin (frame 0.541-0.558, 0.587-0.604); the ball's mirror of the flame is 9.6 deg off its nearest point, 9.6 off its nearest seen point
+R1 tick 340: nose 21.069 m along, deep 0.000; heads 67.6 deg off the way to his eye (0 at him, 180 away); skin over the water 1391/1542 in the frame and cut by neither, carried {}, scene {"boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb":151}
+   eye on the file's -x side: 3.287 m from his eye, 2.725 m from the flame; of 130 points 67 over the water, 66 turned to his eye, 0 seen past its own skin; the ball's mirror of the flame is 3.8 deg off its nearest point, none off its nearest seen point
+   eye on the file's +x side: 2.981 m from his eye, 2.413 m from the flame; of 130 points 67 over the water, 62 turned to his eye, 21 seen past its own skin (frame 0.512-0.529, 0.603-0.617); the ball's mirror of the flame is 2.6 deg off its nearest point, 2.6 off its nearest seen point
+R1 tick 320: nose 20.336 m along, deep 0.000; heads 53.9 deg off the way to his eye (0 at him, 180 away); skin over the water 1542/1542 in the frame and cut by neither, carried {}, scene {}
+   eye on the file's -x side: 3.490 m from his eye, 2.999 m from the flame; of 130 points 67 over the water, 65 turned to his eye, 2 seen past its own skin (frame 0.564-0.565, 0.499-0.500); the ball's mirror of the flame is 8.9 deg off its nearest point, 82.6 off its nearest seen point
+   eye on the file's +x side: 3.202 m from his eye, 2.717 m from the flame; of 130 points 67 over the water, 61 turned to his eye, 21 seen past its own skin (frame 0.495-0.508, 0.594-0.608); the ball's mirror of the flame is 8.4 deg off its nearest point, 8.4 off its nearest seen point
+R1 tick 300: nose 19.602 m along, deep 0.000; heads 44.8 deg off the way to his eye (0 at him, 180 away); skin over the water 1542/1542 in the frame and cut by neither, carried {}, scene {}
+   eye on the file's -x side: 3.830 m from his eye, 3.417 m from the flame; of 130 points 67 over the water, 65 turned to his eye, 3 seen past its own skin (frame 0.561-0.563, 0.511-0.516); the ball's mirror of the flame is 2.2 deg off its nearest point, 68.4 off its nearest seen point
+   eye on the file's +x side: 3.563 m from his eye, 3.163 m from the flame; of 130 points 67 over the water, 61 turned to his eye, 21 seen past its own skin (frame 0.486-0.497, 0.578-0.590); the ball's mirror of the flame is 4.1 deg off its nearest point, 4.1 off its nearest seen point
+R1 tick 280: nose 18.869 m along, deep 0.000; heads 36.1 deg off the way to his eye (0 at him, 180 away); skin over the water 1542/1542 in the frame and cut by neither, carried {}, scene {}
+   eye on the file's -x side: 4.285 m from his eye, 3.940 m from the flame; of 130 points 67 over the water, 66 turned to his eye, 5 seen past its own skin (frame 0.554-0.557, 0.516-0.522); the ball's mirror of the flame is 10.7 deg off its nearest point, 62.3 off its nearest seen point
+   eye on the file's +x side: 4.055 m from his eye, 3.730 m from the flame; of 130 points 67 over the water, 63 turned to his eye, 20 seen past its own skin (frame 0.481-0.489, 0.559-0.569); the ball's mirror of the flame is 6.6 deg off its nearest point, 6.6 off its nearest seen point
+R1 tick 260: nose 18.136 m along, deep 0.000; heads 28.6 deg off the way to his eye (0 at him, 180 away); skin over the water 1542/1542 in the frame and cut by neither, carried {}, scene {}
+   eye on the file's -x side: 4.805 m from his eye, 4.517 m from the flame; of 130 points 67 over the water, 66 turned to his eye, 7 seen past its own skin (frame 0.548-0.551, 0.519-0.525); the ball's mirror of the flame is 6.6 deg off its nearest point, 57.4 off its nearest seen point
+   eye on the file's +x side: 4.612 m from his eye, 4.348 m from the flame; of 130 points 67 over the water, 59 turned to his eye, 19 seen past its own skin (frame 0.478-0.484, 0.546-0.555); the ball's mirror of the flame is 7.3 deg off its nearest point, 14.0 off its nearest seen point
+R1 rides, head: 1291 of 6341 points over the water, the highest 0.071 m over it; 0.505 of 5.100 m2 of skin wholly over it
+R1 rides, trunk: 251 of 6871 points over the water, the highest 0.050 m over it; 0.203 of 7.503 m2 of skin wholly over it
+R1 rides, tail: 0 of 2744 points over the water, the highest -0.143 m over it; 0.000 of 2.174 m2 of skin wholly over it
+R1 eye on the file's -x side: seen best from 0 deg up and 55.2 deg off its heading: 21 of 130 points; his eye stands 23.0 deg up from it
+R1 eye on the file's +x side: seen best from 0 deg up and 109.8 deg off its heading: 21 of 130 points; his eye stands 23.8 deg up from it

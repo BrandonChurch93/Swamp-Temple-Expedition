@@ -1,0 +1,92 @@
+WHO creatures_builder
+WHEN 8:32:06 PM Dec 11 MT
+HEAD 13767c9c23b972231e8baeab2f16a6e06af99ab8 (agent/creatures-alligator-r1)
+TREE 4 changed paths
+COMMAND npx vitest run tests/creatures/alligator-model.test.ts tests/creatures/alligator-skin.test.ts tests/creatures/alligator-touch.test.ts tests/creatures/alligator.test.ts tests/creatures/alligator-marks.test.ts tests/creatures/alligator-wake.test.ts tests/creatures/alligator-judged.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/creatures/alligator.test.ts (11 tests) 2275ms
+     ✓ its wake crosses the water at the landing: in a walk that begins with the arrival it crosses behind the boat, goes under, is not drawn, comes up behind its rest and swims in to it, tick by tick as the walk's timetable and its swim in have it; and there it stays with the table  680ms
+     ✓ leaves its rest as the walker leaves the landing for the boardwalk: by the table it glides to the first corner of its line at the speed of its glide and waits there; the pass begins from the corner, or from where it is, late  612ms
+     ✓ in the escape two alligators scatter from the wave as the boat passes: the walk's timetable lays the two by the boat's metres, each on its own line of the layout, and each is under at its end before the wave's front is there  453ms
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest in the escape it floats higher by the config's number, its back and tail ~ behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+ESCAPE REST floating 0.04 m higher: 2506 of 15956 points over the water (head 1421, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before
+ESCAPE REST drawn 0.02 m lower than it floats (line 2): 1265 of 15956 points over the water (head 855, behind it 410), the highest 85 mm; at the float itself 2506 (head 1421, behind it 1085), the highest 164 mm
+ESCAPE REST drawn 0.02 m lower than it floats (line 1): 1265 of 15956 points over the water (head 855, behind it 410), the highest 85 mm; at the float itself 2506 (head 1421, behind it 1085), the highest 164 mm
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+LANDING REST drawn 0.04 m higher: 2506 of 15956 points over the water (head 1421, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+
+ ❯  others  tests/creatures/alligator-model.test.ts (15 tests | 2 failed) 2856ms
+     ✓ is the file its record names: one skin of the kit's material with UVs over one skeleton, the spine a chain on the middle line of its solid and as long 187ms
+     ✓ fails on a broken copy of each thing it guards  1157ms
+     ✓ lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none  524ms
+     ✓ fails on broken copies: no table entry, a sheet under another name, one that is missing, one changed, one that is no square of a power of two, and a generated picture that was touched 133ms
+     ✓ sets only bones the file holds, each by its name, and they put the file's joints where the rig's chain has them 18ms
+     ✓ fails on broken copies: a first bone left at the file's rest place, turns told in the body's frame, and a bone the file lacks 56ms
+     ✓ afloat, little of the skin lies over the water: some of the head and some of the back behind it, no more than an eye bump high 113ms
+     × at its rest in the escape it floats higher by the config's number, its back and tail ~ behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more 73ms
+     ✓ each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before 120ms
+     × at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before 32ms
+     ✓ gliding, the legs lie back along the flanks: each bone of a leg along the bone it hangs on in the file, and so laid the skin passes its solid to a side by less than half the walker's body 87ms
+     ✓ hands in one thing an animal that shows: the whole file, its place and the bones of the tick, under the animal's own part 4ms
+     ✓ fails on broken copies: a thing with a node beside its bones, one with no bones, one with a bone the file lacks, two animals under one part 1ms
+     ✓ holds, on every point of every material, the tone as one float and the look's masks with the wet in their green, as its record says 42ms
+     ✓ fails on broken copies: no tone, a tone under another name, a tone held as shares of a whole number, a tone of nought, no masks, moss, a hide that is not open, a wet its record does not say, a hide that shows through, and a record of another tone 298ms
+stdout | tests/creatures/alligator-marks.test.ts > the alligator hands the water its marks through the drawing > prints what it saw
+MARKS swim in from tick 481; at the judged tick 600 in S01's picture 4.0% across, 49.7% down, 10.98 m ahead, 1.20 m/s, heading 39.9 degrees off the camera's look
+MARKS first tick at its rest 776; in S01's picture 2.0% across, 47.6% down, 12.19 m ahead; the crossing 13.77 to 16.52 m behind the camera
+
+ ✓  others  tests/creatures/alligator-marks.test.ts (6 tests) 1488ms
+     ✓ Picture: the whole picture of a tick of the crossing carries the alligator's mark, the picture of the judged tick the moving one of its swim in, and the picture of a tick at its rest the one of its rest  1001ms
+ ✓  others  tests/creatures/alligator-skin.test.ts (6 tests) 299ms
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+alligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.76084 show from S02 and 0.65411 show from LOOK.
+
+ ✓  others  tests/creatures/alligator-wake.test.ts (3 tests) 208ms
+ ✓  others  tests/creatures/alligator-touch.test.ts (6 tests) 13324ms
+     ✓ over the whole pass the skin as the rig poses it never meets the body of the walker who stands at the broken end; beside the gliding animal the legs at the file's rest meet a body that the legs laid back leave clear  3251ms
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+alligator, judged: dry points 1542; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 84.6 and 78.4 percent show at the last of them.
+
+ ✓  others  tests/creatures/alligator-judged.test.ts (2 tests) 40141ms
+     ✓ is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look  17774ms
+     ✓ lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under  22360ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest in the escape it floats higher by the config's number, its back and tail ~ behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+AssertionError: expected 0.15705690649285536 to be less than 0.15
+ ❯ tests/creatures/alligator-model.test.ts:248:35
+    246|     expect(high.tail).toBeGreaterThan(0);
+    247|     // No more than that: a small share of the skin, no higher than th…
+    248|     expect(high.count / high.all).toBeLessThan(ESCAPE_DRY_MOST_01);
+       |                                   ^
+    249|     expect(high.high).toBeLessThan(n.size[1] / 2);
+    250|     expect(high.wide).toBeLessThan(n.size[0] / 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   others  tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+AssertionError: expected 0.15705690649285536 to be less than 0.15
+ ❯ tests/creatures/alligator-model.test.ts:331:35
+    329|     expect(high.tail).toBeGreaterThan(0);
+    330|     // No more than that: a small share of the skin, no higher than th…
+    331|     expect(high.count / high.all).toBeLessThan(ESCAPE_DRY_MOST_01);
+       |                                   ^
+    332|     expect(high.high).toBeLessThan(n.size[1] / 2);
+    333|     expect(high.wide).toBeLessThan(n.size[0] / 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 47 passed (49)
+   Start at  03:32:09
+   Duration  44.06s (transform 3.44s, setup 0ms, import 27.90s, tests 60.59s, environment 1ms)
+
+RC 1
+
