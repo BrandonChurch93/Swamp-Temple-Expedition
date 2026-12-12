@@ -1,0 +1,28 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 2f62d0b374dfc52ef0f1772267e70fc49360b036
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 5:53:02 PM MT, Dec 11; ended 5:57:49 PM MT, Dec 11
+what: the light gate: head 2f62d0b374dfc52ef0f1772267e70fc49360b036 (main, the new head of n4220), tree 719fb5a91f3d231f3dfd6d544cd1e9a5d0e812a9; the build's mode: working; the proof switch (the address word catchup): off, no switch and no variable set; npm test -- tests/tools/seq.test.mjs
+command: npm test -- tests/tools/seq.test.mjs
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/tools/seq.test.mjs (32 tests) 284767ms
+     ✓ the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened  869ms
+     ✓ reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame  72419ms
+     ✓ refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0  4104ms
+     ✓ the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them  100169ms
+     ✓ the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused  107099ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  00:53:04
+   Duration  285.24s (transform 346ms, setup 0ms, import 203ms, tests 284.77s, environment 0ms)
+
+--- end of output ---

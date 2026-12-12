@@ -1,0 +1,36 @@
+#!/bin/bash
+# The deputy's note n4220 (as n4204): the light gate of the new head; engine's files are tests/tools/determinism.test.mjs,
+# tests/tools/preset.test.mjs and tests/tools/seq.test.mjs.
+# Use: bash ../scratch/light-gate.sh <the head, whole>   from inside wt-play, a clean tree detached at the head.
+# The build once by npm run build -- --mode working; dist is a link into the memory disk (/dev/shm/play-dist), since
+# the disk has no room for it above the floor. Then file by file, each by npm test -- <file>, its exit code caught,
+# no switch and no variable set, nothing run twice. Nothing is removed by this script.
+R=../red-green; P=L2-gate
+WANT="$1"; [ -n "$WANT" ] || exit 8
+[ "$(git rev-parse HEAD)" = "$WANT" ] || exit 9
+[ -z "$(git status --short | grep -v -E '^\?\? (dist|node_modules|references)$')" ] || exit 7
+[ -e $R/$P-0-before.txt ] && exit 6
+TREE="$(git rev-parse 'HEAD^{tree}')"
+H="head $WANT (main, the new head of n4220), tree $TREE; the build's mode: working; the proof switch (the address word catchup): off, no switch and no variable set"
+sample() { echo "$(TZ=America/Boise date '+%H:%M:%S') avail $(awk '/MemAvailable/ {printf "%d", $2/1024}' /proc/meminfo) MB, disk / $(df -m / | awk 'NR==2 {print $4}') MB, /dev/shm $(df -m /dev/shm | awk 'NR==2 {print $4}') MB, oom_kill $(awk '/^oom_kill / {print $2}' /proc/vmstat)"; }
+sample > $R/$P-0-before.txt
+( while [ ! -f $R/$P-done.txt ]; do sample >> $R/$P-memory-5s.txt; sleep 5; done ) &
+[ -e dist ] || ln -s /dev/shm/play-dist dist
+bash $R/runlog-here.sh $R/$P-1-build.txt "the light gate: $H; npm run build -- --mode working, once; dist is a link to /dev/shm/play-dist" npm run build -- --mode working > /dev/null 2>&1
+( cd dist && find . -type f | sed 's|^\./||' | LC_ALL=C sort | xargs -d '\n' sha256sum ) > $R/$P-1-plain-list.txt 2>&1
+{ wc -l < $R/$P-1-plain-list.txt; sha256sum < $R/$P-1-plain-list.txt; grep ' THIRD-PARTY-NOTICES.txt$' $R/$P-1-plain-list.txt; } > $R/$P-1-plain-list-sum.txt 2>&1
+# Audio in the build: by name, and by the first bytes of every file (fLaC, OggS, RIFF....WAVE, ID3, an MPEG frame's sync is not asked: by name only).
+{ echo "by name:"; ( cd dist && find . -type f | grep -i -E '\.(flac|wav|ogg|oga|opus|mp3|m4a|aac|webm|aiff?)$' ); echo "by first bytes (fLaC, OggS, RIFF, ID3):"; ( cd dist && find . -type f | while read -r f; do b="$(head -c 4 "$f" | tr -d '\0')"; case "$b" in fLaC|OggS|RIFF|ID3*) echo "$f: $b";; esac; done ); echo "end"; } > $R/$P-1-audio-in-build.txt 2>&1
+sample > $R/$P-1-after-build.txt
+echo done > $R/$P-build-done.txt
+n=0
+for f in tests/tools/determinism.test.mjs tests/tools/preset.test.mjs tests/tools/seq.test.mjs; do
+  n=$((n+1))
+  bash $R/runlog-here.sh $R/$P-file-$n.txt "the light gate: $H; npm test -- $f" npm test -- $f > /dev/null 2>&1
+  sample > $R/$P-file-$n-after.txt
+  echo "$f" > $R/$P-file-$n-done.txt
+done
+sample > $R/$P-9-after.txt
+{ git rev-parse HEAD 'HEAD^{tree}'; git status --short; } > $R/$P-9-tree-after.txt
+echo done > $R/$P-done.txt
+wait
