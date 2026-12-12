@@ -1,0 +1,6 @@
+WHO scenes_near_builder; COMMAND mean luma (0..255) and share of pixels darker than 60 in the box x 240..340, y 260..500 of each still (2720x1530), where take 174's slab hung
+gap-before-crossing.test.png 115.5 0.185
+main-7913246f1-crossing.test.png 115.5 0.185
+feet-after-crossing.test.png 91.6 0.409
+feet-176-after-crossing.test.png 126.4 0.122
+RC 0

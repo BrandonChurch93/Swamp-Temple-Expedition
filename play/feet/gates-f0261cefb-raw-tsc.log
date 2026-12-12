@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD f0261cefb603442bada6e07e6d6b2847bd9c69d0 (branch agent/scenes-near-level-feet)
+TREE 0 changed files
+DATE Sat Dec 12 02:40:04 MST 2026
+FREE DISK BEFORE 1365 MB
+COMMAND npx tsc --noEmit -p .
+RC 0
+SECONDS 2
+FREE DISK AFTER 1365 MB
+ENDED Sat Dec 12 02:40:07 MST 2026

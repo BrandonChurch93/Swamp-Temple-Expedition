@@ -1,0 +1,2 @@
+NOTE Sat Dec 12 02:07:15 MST 2026: still-v.sh is faulty (my sed changed the echoed COMMAND only): the still it draws now under the name hang-before-landing.test is in truth crossing.test on main 7913246f1. still-w.sh is the mended script. still-v.sh stays, not to be used.
+the still drawn 2:00-2:19 AM Dec 12 under the name hang-before-landing.test.png was crossing.test on main 7913246f1 (still-v.sh's fault); moved to main-7913246f1-crossing.test.png; its log keeps the old name

@@ -1,0 +1,49 @@
+WHO scenes_near_builder
+HEAD 35814502c95664311e4feb1d23cb4d9359e3e46c (branch agent/scenes-near-level-feet) + take 176's two files laid, not yet committed
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND node tools/parts.mjs --check
+hash  of 344 part(s) that read built, by the sums the register keeps: 243 passes; 59 relabel (0 with every file at its kept sum, 59 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 2 stand-in, 344 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+COMMAND npx vitest run src/scenes/crossing src/scenes/landing src/scenes/boardwalk
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/landing/models.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 597[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each built thing on its own solid of the layout where the walker comes up to it, and a copy pushed aside by the solid's width is found [33m 330[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/crossing.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2546[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws under a heading of the kit: the built way of steps as made by the script of the bake, with its files; the rest as stand-ins [33m 353[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker down the steps off the broken end and along the wade of the layout, from its entry to its exit [33m 1253[2mms[22m[39m
+     [33m[2m✓[22m[39m sets the walker back when he falls off the broken end, in the states of the fall, and reports no act of its own [33m 528[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/models.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 4609[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks [33m 2169[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each model where world/layout.json has its thing [33m 521[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the curtain's still sweep to the bark of the trunk right of the break: of its corners round that trunk the middle one stands under 0.05 m out of the trunk's skin and fewer than half stand further out than that (take 170; the deputy's notes n4263, point 4b, and n4351, point 1) [33m 791[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/landing/landing.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2707[2mms[22m[39m
+     [33m[2m✓[22m[39m draws every thing of its area of the layout at its size and place, as a stand-in under its part id or as its built file, once the boat has come in [33m 371[2mms[22m[39m
+     [33m[2m✓[22m[39m sets off the cue of the start of the walk once, at the bow of the boat, in the tick that brings the bow to the dock [33m 505[2mms[22m[39m
+     [33m[2m✓[22m[39m glides the boat in along the layout's line with the walker on it: at tick 0 its floor lies at the line's start under him, it slows all the way, and after the config's time it lies where the layout has it [33m 501[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/boardwalk.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2095[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins [33m 409[2mms[22m[39m
+     [33m[2m✓[22m[39m stops the walker at the curtain while it is whole [33m 739[2mms[22m[39m
+     [33m[2m✓[22m[39m has the curtain whole before the cut and cut from it on, at every state the route stands in, and draws the piece of it that the state names [33m 307[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/landing/boat.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 793[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the escape's made file under its own part where the boat is, at every tick of the glide in and at its rest, and never a stand-in [33m 533[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/moves.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 978[2mms[22m[39m
+     [33m[2m✓[22m[39m moves no piece by a jump: from one step of the time to the next a place changes little and a turn changes little [33m 747[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/swings.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 415[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/models.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 637[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid's width is found [33m 331[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/far-end.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/landing/boat-way.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 42144[2mms[22m[39m
+     [33m[2m✓[22m[39m brings a person who only holds W to the dock: from the first tick, from tick 22 and from the middle of the glide, with the view untouched and turned up to 30 degrees to either side, and never off the boat before its rest [33m 22289[2mms[22m[39m
+     [33m[2m✓[22m[39m brings a person who holds W only from the boat's rest to the dock: with the view untouched, to 10 degrees to the right and to 30 to the left [33m 16915[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock [33m 2933[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m82 passed[39m[22m[90m (82)[39m
+[2m   Start at [22m 09:20:15
+[2m   Duration [22m 43.58s[2m (transform 2.26s, setup 0ms, import 8.70s, tests 57.55s, environment 1ms)[22m
+
+RC 0

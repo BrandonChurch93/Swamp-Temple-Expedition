@@ -1,0 +1,26 @@
+WHO scenes_near_builder
+HEAD f0261cefb603442bada6e07e6d6b2847bd9c69d0 (branch agent/scenes-near-level-feet); changed files: 
+DATE Sat Dec 12 02:21:22 MST 2026
+FREE DISK BEFORE 1373 MB
+COMMAND npm run build -- --mode working
+   1.6s     35%      1  1.6s  1.6s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 5
+COMMAND npm run still -- --scene world --view crossing.test --tier film --width 2720 --height 1530 --out out/work/near/mends/feet-176-after-crossing.test.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view crossing.test --tier film --width 2720 --height 1530 --out out/work/near/mends/feet-176-after-crossing.test.png
+
+still: out/work/near/mends/feet-176-after-crossing.test.png
+  the world, the view crossing.test in the state it names: the preset crossing at tick 0; from the camera of S03 in area 2a; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 1095.47 s to draw, 1.69 s to load
+  of the 1095.473 s to draw: 1094.737 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.736 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 cbef7c90cc431ba39a07c0e252039025d63997299e18476888d368dfaf766de0
+  No stand-in piece is in the list the picture is drawn from: it names 322 built models of 317 parts and 11 built sheets of water of 11 parts.
+RC 0
+SECONDS 1099
+FREE DISK AFTER 1365 MB
+ENDED Sat Dec 12 02:39:46 MST 2026
