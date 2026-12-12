@@ -3,6 +3,9 @@
 // tier clip of one unit the flag may carry a lower figure for that run, recorded as a departure, never under 930 MB:
 // rule 10 by count, the 500 MB stop line plus the largest clip, 430 MB. One clip at a time. Under 500 MB free the run
 // stops. Frames go under the removal rules once the clip is checked and its sum recorded." (The deputy's note n4269.)
+// And again, 8:37 PM MT (note n4280): "It counts the clip first and refuses unless 500 stays free after it, reads
+// again while running and stops under 500, or under 2,000 on the memory disk if frames go there. Each refusal has a
+// test, red once on a planted fault. Each run records floor, count, free before and after, clip sum."
 //
 // All cases here are new; no case of tests/tools/seq.test.mjs is changed, and --free-disk-gb stands as it stood with
 // its cases there. Nothing here opens a page or draws a frame: the rules are plain functions on data
@@ -13,9 +16,11 @@
 // for it.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { LOWER_FLOOR, floorBusy, floorDeparture, floorFolderFault, floorWatch, lowerFloor } from '../../tools/lib/seq-core.mjs';
+import { clipCountMb, clipSum, isMemoryDisk } from '../../tools/lib/seq-core.mjs';
 
 const config = readConfig();
 const clipTier = config.tools.judged.clipTiers.working;
@@ -36,7 +41,7 @@ const ask = (over = {}) => ({ flag: '930', handed: undefined, tier: clipTier, cl
 
 describe('the lower floor of one run: the lead\'s numbers', () => {
   it('are 930, 500 and 430, and 930 is the stop line and the largest clip; the flag is --disk-floor-mb; the setting of 10 GB stands unedited', () => {
-    expect(LOWER_FLOOR).toEqual({ flag: 'disk-floor-mb', leastMb: 930, stopMb: 500, largestClipMb: 430, by: 'the lead, Dec 11, 2026, 8:22 PM MT' });
+    expect(LOWER_FLOOR).toEqual({ flag: 'disk-floor-mb', leastMb: 930, stopMb: 500, memoryStopMb: 2000, largestClipMb: 430, by: 'the lead, Dec 11, 2026, 8:22 PM MT', again: 'the lead, Dec 11, 2026, 8:37 PM MT' });
     expect(LOWER_FLOOR.leastMb).toBe(LOWER_FLOOR.stopMb + LOWER_FLOOR.largestClipMb);
     expect(Object.isFrozen(LOWER_FLOOR)).toBe(true);
     expect(config.work.freeDiskGb).toBe(10);
@@ -57,7 +62,7 @@ describe('the lower floor of one run: what it is taken for', () => {
 
   it('is taken for a clip of one unit at the tier of a working clip, no longer than a clip, at 930 MB or more, on the machine\'s own free disk read once at the start', () => {
     const disk = reader(931);
-    expect(lowerFloor(ask({ freeMb: disk.read }))).toEqual({ flag: '--disk-floor-mb', figureMb: 930, freeMbAtStart: 931, unit: units[0], frames: most, mostFrames: most, stopMb: 500 });
+    expect(lowerFloor(ask({ freeMb: disk.read }))).toEqual({ flag: '--disk-floor-mb', figureMb: 930, freeMbAtStart: 931, unit: units[0], frames: most, mostFrames: most, stopMb: 500, countMb: 430, memory: false });
     expect(disk.state.asked).toBe(1);
     // The figure may be more than 930, a run may be shorter than a clip, and free disk that is just the figure is enough.
     expect(lowerFloor(ask({ flag: '1200', frames: 1, unit: units.at(-1), freeMb: () => 1200 }))).toMatchObject({ figureMb: 1200, freeMbAtStart: 1200, unit: units.at(-1), frames: 1 });
@@ -209,11 +214,19 @@ describe('the lower floor of one run: in the command', () => {
     expect(asked).toBeLessThan(code.indexOf('mkdirSync(framesDir'));
     expect(asked).toBeLessThan(code.indexOf('sayNote(null)'));
     expect(asked).toBeLessThan(code.indexOf('await openShowcase('));
-    // The reader: the capture's own read of the disk of the repo, in MB of 1,048,576 bytes, rounded down. No flag in it.
-    expect(code).toContain('const freeMbNow = () => Math.floor((freeDiskGb() * 1e9) / 1048576);');
-    expect(code).toContain('freeMb: freeMbNow,');
-    expect(code).toContain('watch = floorWatch({ floor, freeMb: freeMbNow });');
-    expect(code.match(/freeMbNow/g)).toHaveLength(3);
+    // The reader: the real free disk, of the disk the frames go to, read by statfs at the folder of the run or the
+    // nearest folder above it that stands, in MB of 1,048,576 bytes, rounded down. No flag in it, and no handed figure.
+    const reader = code.slice(code.indexOf('const diskAt = (path) => {'), code.indexOf('const floorDisk = '));
+    expect(reader).toContain('while (!existsSync(at) && dirname(at) !== at) at = dirname(at);');
+    expect(reader).toContain('const s = statfsSync(at);');
+    expect(reader).toContain('freeMb: Math.floor((Number(s.bavail) * Number(s.bsize)) / 1048576), memory: isMemoryDisk(s.type) }');
+    expect(reader).not.toMatch(/flags|free-disk-gb|process\.env/);
+    expect(code).toContain("const floorDisk = flags[LOWER_FLOOR.flag] === undefined ? null : diskAt(rootPath(settings.folder, own ?? '.'));");
+    expect(code).toContain('freeMb: () => floorDisk.freeMb, memory: floorDisk?.memory,');
+    // While it draws the same reader is asked, at the folder of the run itself; and that folder stands on the disk that was read.
+    expect(code).toContain('watch = floorWatch({ floor, freeMb: () => diskAt(outDir).freeMb });');
+    expect(code.indexOf('if (diskAt(outDir).dev !== floorDisk.dev) throw new Error(')).toBeGreaterThan(asked);
+    expect(code.indexOf('if (diskAt(outDir).dev !== floorDisk.dev) throw new Error(')).toBeLessThan(code.indexOf('sayNote(null)'));
     // The handed figure reaches the lower floor only to be refused beside it.
     expect(code).toContain("flag: flags[LOWER_FLOOR.flag], handed: flags['free-disk-gb'],");
     // Where the lower floor is taken, the disk rule's own check is not asked, and the departure is said aloud.
@@ -232,7 +245,7 @@ describe('the lower floor of one run: in the command', () => {
     const said = after.indexOf('if (watch && watch.said().stopped) {\n    ok = false;\n    console.log(`seq: STOPPED: ');
     expect(said).toBeGreaterThan(-1);
     expect(said).toBeLessThan(after.indexOf('writeOut(`${outDir}/record.json`'));
-    expect(code).toContain('...(floor ? { diskDeparture: floorDeparture({ floor, watch, settingGb: disk.need, framesDrawn: frames.length, folder: relative(rootPath(), framesDir) }) } : {}),');
+    expect(code).toContain('...(floor ? { diskDeparture: floorEnd.departureNow() } : {}),');
   });
 
   it('removes nothing under the lower floor: each of the command\'s three removals stands behind a line that keeps a run under the floor from it', () => {
@@ -244,11 +257,12 @@ describe('the lower floor of one run: in the command', () => {
       'rmSync(framesDir, { recursive: true, force: true });',
     ]);
     // The second: a run under the floor has thrown its error on before that line is reached, with its frames named.
-    const before = lines.slice(removals[1].i - 4, removals[1].i).map((l) => l.trim());
+    const before = lines.slice(removals[1].i - 5, removals[1].i).map((l) => l.trim());
     expect(before[0]).toBe('if (floor) {');
     expect(before[1]).toContain('nothing is removed: the ${frames.length} frames written before it are kept in');
-    expect(before[2]).toBe('throw error;');
-    expect(before[3]).toBe('}');
+    expect(before[2]).toBe('floorEnd.fault = error.message;');
+    expect(before[3]).toBe('throw error;');
+    expect(before[4]).toBe('}');
     // The third is the check's (--blockout --walk --check), which the lower floor refuses: it goes with --blockout alone.
     expect(lines[removals[2].i - 1].trim()).toBe('if (check) {');
     expect(code).toContain("if (check && !(flags.blockout && typeof flags.walk === 'string')) throw new Error(");
@@ -258,5 +272,104 @@ describe('the lower floor of one run: in the command', () => {
     expect(code.indexOf('if (fault) throw new Error(fault);')).toBeGreaterThan(fault);
     expect(code.indexOf('if (fault) throw new Error(fault);')).toBeLessThan(code.indexOf('await openShowcase('));
     expect(code.indexOf('if (busy) throw new Error(busy);')).toBeLessThan(code.indexOf('await openShowcase('));
+  });
+});
+
+// The lead's words of 8:37 PM MT: the count first, the memory disk's 2,000, and the five things each run records.
+describe('the lower floor of one run: the count first, the memory disk, the five things recorded', () => {
+  const sum = (text) => createHash('sha256').update(text).digest('hex');
+
+  it('counts the clip before a frame is drawn: its share of the largest clip, 430 MB, rounded up', () => {
+    expect(clipCountMb({ frames: most, mostFrames: most })).toBe(430);
+    expect(clipCountMb({ frames: most / 2, mostFrames: most })).toBe(215);
+    expect(clipCountMb({ frames: most - 1, mostFrames: most })).toBe(429);
+    expect(clipCountMb({ frames: 1, mostFrames: most })).toBe(2);
+    expect(lowerFloor(ask({ frames: most / 2, freeMb: () => 930 }))).toMatchObject({ countMb: 215, stopMb: 500, memory: false });
+    // On a disk that is no memory disk, 930 holds the count: a whole clip on 930 MB free leaves the 500 exactly.
+    expect(lowerFloor(ask({ freeMb: () => 930 }))).toMatchObject({ countMb: 430, freeMbAtStart: 930, stopMb: 500 });
+  });
+
+  it('refuses unless the stop line stays free after the counted clip: 2,000 MB where the frames go to a memory disk', () => {
+    const disk = reader(2429);
+    expect(() => lowerFloor(ask({ memory: true, freeMb: disk.read }))).toThrow('Free disk of the memory disk, where the frames go, is 2429 MB and this clip is counted at 430 MB (240 of the 240 frames of the largest clip, 430 MB): 1999 MB would stay free after it, and 2000 MB must (--disk-floor-mb). Nothing was drawn.');
+    expect(disk.state.asked).toBe(1);
+    expect(lowerFloor(ask({ memory: true, freeMb: () => 2430 }))).toEqual({ flag: '--disk-floor-mb', figureMb: 930, freeMbAtStart: 2430, unit: units[0], frames: most, mostFrames: most, stopMb: 2000, countMb: 430, memory: true });
+    // A shorter run is counted for less; the 2,000 stand.
+    expect(() => lowerFloor(ask({ memory: true, frames: most / 2, freeMb: () => 2214 }))).toThrow(/counted at 215 MB \(120 of the 240 frames[^\n]+: 1999 MB would stay free after it, and 2000 MB must/);
+    expect(lowerFloor(ask({ memory: true, frames: most / 2, freeMb: () => 2215 }))).toMatchObject({ countMb: 215, stopMb: 2000, memory: true });
+    // The same free disk, where the frames go to no memory disk, is taken: there the line is 500.
+    expect(lowerFloor(ask({ memory: false, freeMb: () => 2429 }))).toMatchObject({ stopMb: 500, memory: false });
+    // The refusals of the figure come first on a memory disk too.
+    expect(() => lowerFloor(ask({ memory: true, flag: '929', freeMb: () => 9000 }))).toThrow(/never under 930 MB/);
+    expect(() => lowerFloor(ask({ memory: true, freeMb: () => 929 }))).toThrow(/^Free disk is 929 MB and this run needs 930 MB/);
+  });
+
+  it('while it draws on a memory disk, stops under 2,000 MB and says which disk', () => {
+    const floor = lowerFloor(ask({ memory: true, freeMb: () => 2500 }));
+    const disk = reader(2000, 1999);
+    const watch = floorWatch({ floor, freeMb: disk.read });
+    expect(watch.before(0, 300)).toBeNull();
+    expect(watch.before(1, 301)).toEqual({ place: 1, frame: 301, freeMb: 1999, words: 'free disk is 1999 MB, under the 2000 MB stop line of the memory disk: the run stops before frame 301; 1 frames were written and are kept' });
+    expect(watch.said()).toMatchObject({ leastFreeMb: 1999, readings: 2 });
+  });
+
+  it('knows a memory disk by what statfs says of it: tmpfs and ramfs, and no other', () => {
+    expect(isMemoryDisk(0x01021994)).toBe(true);
+    expect(isMemoryDisk(0x858458f6)).toBe(true);
+    expect(isMemoryDisk(BigInt(0x01021994))).toBe(true);
+    expect(isMemoryDisk(0xef53)).toBe(false); // ext4
+    expect(isMemoryDisk(0x794c7630)).toBe(false); // overlayfs
+    expect(isMemoryDisk(undefined)).toBe(false);
+  });
+
+  it('sums a clip of frames as a hand would: the sha256 of the lines sha256sum prints of them, in order of name', () => {
+    const a = { name: 'frame-000000.png', bytes: 1048576, sha256: 'a'.repeat(64) };
+    const b = { name: 'frame-000001.png', bytes: 524289, sha256: 'b'.repeat(64) };
+    const whole = clipSum([b, a]);
+    expect(whole).toMatchObject({ frames: 2, bytes: 1572865, mb: 2, sha256: sum(`${'a'.repeat(64)}  frame-000000.png\n${'b'.repeat(64)}  frame-000001.png\n`) });
+    expect(clipSum([a, b]).sha256).toBe(whole.sha256);
+    expect(clipSum([a, { ...b, sha256: 'c'.repeat(64) }]).sha256).not.toBe(whole.sha256);
+    expect(clipSum([a]).sha256).not.toBe(whole.sha256);
+    // No frames, no sum.
+    expect(clipSum([])).toMatchObject({ frames: 0, bytes: 0, mb: 0, sha256: null });
+  });
+
+  it('records the five things of a run: the floor, the count, the free disk before and after, the sum of the clip', () => {
+    const floor = lowerFloor(ask({ freeMb: () => 940 }));
+    const watch = floorWatch({ floor, freeMb: () => 700 });
+    const clip = clipSum([{ name: 'frame-000000.png', bytes: 3 * 1048576, sha256: 'd'.repeat(64) }]);
+    const said = floorDeparture({ floor, watch, settingGb: 10, framesDrawn: 1, folder: 'out/work/seq/clip/frames', clip, freeMbAfter: 512 });
+    expect(said).toMatchObject({ floorMb: 930, countMb: 430, freeMbBefore: 940, freeMbAfter: 512, clipSum: clip.sha256, clip, wroteOverTheCount: false, disk: 'the disk the frames go to; no memory disk', again: 'the lead, Dec 11, 2026, 8:37 PM MT' });
+    expect(said.counted).toBe('240 of the 240 frames of the largest clip, 430 MB, rounded up: counted before a frame was drawn, never measured');
+    expect('fault' in said).toBe(false);
+    // A run that ended without its record says the same five and its fault; with no frame there is no sum.
+    const thrown = floorDeparture({ floor, watch, settingGb: 10, framesDrawn: 0, folder: 'out/work/seq/clip/frames', clip: clipSum([]), freeMbAfter: 939, fault: 'the page refused the take' });
+    expect(thrown).toMatchObject({ floorMb: 930, countMb: 430, freeMbBefore: 940, freeMbAfter: 939, clipSum: null, fault: 'the page refused the take' });
+    // A clip that wrote more than was counted says so.
+    const fat = clipSum([{ name: 'frame-000000.png', bytes: 430 * 1048576 + 1, sha256: 'e'.repeat(64) }]);
+    expect(floorDeparture({ floor, watch, settingGb: 10, framesDrawn: 1, folder: 'f', clip: fat, freeMbAfter: 509 }).wroteOverTheCount).toBe(true);
+    expect(floorDeparture({ floor: lowerFloor(ask({ memory: true, freeMb: () => 2500 })), watch, settingGb: 10, framesDrawn: 0, folder: 'f' })).toMatchObject({ disk: 'a memory disk, where the frames go', stopUnderMb: 2000, clipSum: null, freeMbAfter: null });
+  });
+
+  it('in the command every ending of a run records them: in record.json, or in departure.json where the run ends without its record', () => {
+    const tool = readFileSync(rootPath('tools', 'seq.mjs'), 'utf8');
+    const code = tool.split('\n').filter((line) => !/^\s*\/\//.test(line)).join('\n');
+    // The five are read when the record is written: the frames as they stand in the folder, and the free disk then.
+    expect(code).toContain('const clipNow = () => clipSum(existsSync(framesDir) ? readdirSync(framesDir).map((name) => ({ name, bytes: statSync(`${framesDir}/${name}`).size, sha256: sha256OfFile(`${framesDir}/${name}`) })) : []);');
+    expect(code).toContain('const departureNow = (fault) => { const clip = clipNow(); return floorDeparture({ floor, watch, settingGb: disk.need, framesDrawn: clip.frames, folder: relative(rootPath(), framesDir), clip, freeMbAfter: diskAt(outDir).freeMb, fault }); };');
+    // A run that reaches its record: the departure is in it, and the run is marked recorded once the file is written.
+    const written = code.indexOf('writeOut(`${outDir}/record.json`');
+    expect(code.indexOf('...(floor ? { diskDeparture: floorEnd.departureNow() } : {}),')).toBeGreaterThan(-1);
+    expect(code.slice(written).indexOf('floorEnd.recorded = true;')).toBeGreaterThan(-1);
+    expect(code.slice(0, written)).not.toContain('floorEnd.recorded = true');
+    // A run that ends without it, by a fault or by a hand: when the process ends, the same five are written with the fault.
+    const end = code.slice(code.indexOf("process.on('exit', (code) => {"), code.indexOf("for (const signal of ['SIGINT', 'SIGTERM'])"));
+    expect(end).toContain('if (floorEnd.recorded) return;');
+    expect(end).toMatch(/writeOut\(`\$\{outDir\}\/departure\.json`, `\$\{JSON\.stringify\(\{ is: '[^']+', ok: false, diskDeparture: departureNow\(fault\) \}, null, 1\)\}\\n`\);/);
+    expect(end.indexOf('if (floorEnd.recorded) return;')).toBeLessThan(end.indexOf('writeOut(`${outDir}/departure.json`'));
+    expect(code).toContain("for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { floorEnd.fault = `the run was stopped by ${signal}`; process.exit(1); });");
+    // The hook stands before the page is opened, so a page that cannot be opened is recorded too.
+    expect(code.indexOf("process.on('exit', (code) => {")).toBeLessThan(code.indexOf('await openShowcase('));
+    expect(code.match(/process\.on\('exit'/g)).toHaveLength(1);
   });
 });
