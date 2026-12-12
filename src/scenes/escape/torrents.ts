@@ -12,7 +12,7 @@
 // temple as it is. What a fall falls into is the rising water's sheet where it stands over the hall, or the
 // hall's floor where it stands under it: under that height no particle is drawn (`floorYM`), and a side whose
 // lip the water has reached hands no source. Every number is the config's (`units.escape.build.torrents`,
-// addendum 005, rule 23); the names of the two surfaces are the look's (src/world/flying.ts). The row of the
+// addendum 005, rule 23); the one name of surface, the fall's and the spray's alike, is a row of the look's (src/world/flying.ts). The row of the
 // part reads what `npm run parts` writes: nothing here says built or stand-in.
 import { NO_TURN, type DrawList, type Particles } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
