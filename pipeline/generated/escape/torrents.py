@@ -81,11 +81,29 @@ def build(recipe, config, layout, tier, seed):
         draws = Draws(seed * 31 + (1 if side == 'left' else 2)); n = sh['aWall']; hosts = []
         for k in range(n):
             arc = len(speeds) - 1 - (k % len(speeds)); v0 = speeds[arc]; yl = y0 + (y1 - y0) * k / (n - 1); rank = k / (n - 1)
-            T = math.sqrt(2 * (yl - floor) / g); rows, cols = s['down'] + 1, s['across'] + 1
-            u = np.linspace(0, 1, cols)[None, :].repeat(rows, 0); tau = np.linspace(0, 1, rows)[:, None].repeat(cols, 1); tt = tau * T
+            T = math.sqrt(2 * (yl - floor) / g); ns = sh['strands']; c = s['across'] // ns; rows, cols = s['down'] + 1, ns * c
+            # The strands of this sheet, drawn the same in every set: where each begins across the lip, where the slit beside it opens,
+            # where it ends, how proud of the sheet it stands, how far it strays, how pale its crest is.
+            cut = np.array([0.0] + sorted((i + draws.between(-0.32, 0.32)) / ns for i in range(1, ns)) + [1.0])
+            slit = np.array([draws.between(sh['tornFrom01'][0], sh['tornFrom01'][1]) for _ in range(ns - 1)])
+            short = np.array([draws.one() ** 2 for _ in range(ns)]); proud = np.array([draws.between(sh['ridgeM'][0], sh['ridgeM'][1]) for _ in range(ns)])
+            sway = np.array([draws.between(-1, 1) for _ in range(ns)]); pale = np.array([draws.between(0.25, 1.0) for _ in range(ns)])
+            # No strand runs on past the walker's way or into the floor: it ends before.
+            cap = min(1.0, (abs(xw - mid) - clear - 0.04) / (v0 * (1 + sh['strayMps01']) * T), math.sqrt(1 - 0.05 / (yl - floor)))
+            ends = np.minimum(1 - sh['raggedEnd01'] * short, cap)
+            i_of = np.arange(cols) // c; sloc = (np.arange(cols) % c) / (c - 1); rnd = (1 - (2 * sloc - 1) ** 2)[None, :]  # 1 on a strand's crest, 0 at its edges
+            q = np.linspace(0, 1, rows)[:, None].repeat(cols, 1); gap = sh['slitM'] / wide
+            lo = cut[:-1] + np.where(np.arange(ns) > 0, gap / 2, 0); hi = cut[1:] - np.where(np.arange(ns) < ns - 1, gap / 2, 0); w = hi - lo
+            sl = np.concatenate([[sh['tornFrom01'][1]], slit]); sr = np.concatenate([slit, [sh['tornFrom01'][1]]])
+            h = lambda q0: np.clip((q - q0[i_of][None, :]) / (1 - q0[i_of][None, :]), 0, 1) ** sh['narrowPow']
+            hl, hr = h(sl), h(sr); thin = (w[i_of] * 0.5 * (1 - sh['endWidth01']))[None, :]
+            left = lo[i_of][None, :] + thin * hl; right = hi[i_of][None, :] - thin * hr
+            u = left + (right - left) * sloc[None, :] + (sh['swayM'] / wide) * sway[i_of][None, :] * np.maximum(hl, hr)
+            tau = q * ends[i_of][None, :] * (1 - sh['tip01'] * (1 - rnd)); tt = tau * T
             fan = sh['fan01'][0] + (sh['fan01'][1] - sh['fan01'][0]) * (0.8 * rank + 0.2 * draws.one())
             vcol = v0 * (1 + sh['strayMps01'] * streaks(draws, u[:1], u[:1] * 0, (3, 9), (0, 0), 3))
-            toss = sh['tossM'] * (0.7 + 0.3 * rank) * tau ** 1.2 * streaks(draws, u, tau, (5, 23), (0.5, 2.0))
+            calm = 1 - 0.85 * np.clip((tau - 0.75) / 0.25, 0, 1)  # the toss dies toward the floor, so the feet stand where the arcs land
+            toss = sh['tossM'] * (0.7 + 0.3 * rank) * tau ** 1.2 * calm * streaks(draws, u, tau, (2, 7), (0.5, 2.0))
             L = np.hypot(vcol, g * tt)
             x = xw + m * vcol * tt + toss * (m * g * tt / L)
             y = np.minimum(yl - 0.5 * g * tt * tt + toss * (vcol / L), y1)
@@ -95,27 +113,26 @@ def build(recipe, config, layout, tier, seed):
                 e = np.clip((np.abs(2 * u - 1) - sh['wrapFrom01']) / (1 - sh['wrapFrom01']), 0, 1); e = e * e * (3 - 2 * e) * np.clip(tau / 0.15, 0, 1) * sh['wrap01']
                 tin = tau * math.sqrt(2 * (y0 - floor) / g)
                 x = x + (xw + m * speeds[-1] * tin - x) * e; y = y + (y0 - 0.5 * g * tin * tin - y) * e
-            P = np.stack([x, y, z], -1)
-            # Torn: nothing before tornFrom01 of the fall, then more toward the floor; the streaks end ragged.
-            tear = streaks(draws, u, tau, (4, 15), (0.4, 1.6)); cell = lambda a: (a[:-1, :-1] + a[:-1, 1:] + a[1:, :-1] + a[1:, 1:]) / 4
-            share = sh['tornAtFoot01'][0] + (sh['tornAtFoot01'][1] - sh['tornAtFoot01'][0]) * rank
-            down = np.clip((cell(tau) - sh['tornFrom01']) / (1 - sh['tornFrom01']), 0, 1)
-            order = np.sort(cell(tear).ravel()); thr = order[np.minimum((share * down * (len(order) - 1)).astype(int), len(order) - 1)]
-            end = 1 - sh['raggedEnd01'] * (0.5 + 0.5 * streaks(draws, u[:1, :-1], u[:1, :-1] * 0, (6, 18), (0, 0), 3))
+            # Each strand stands proud of its sheet along its crest, as a rope of water does: nothing at the lip, less where it has grown thin.
+            out = np.stack([m * g * tt / L, vcol / L + 0 * tt, 0 * tt], -1)
+            width01 = 1 - (1 - sh['endWidth01']) * 0.5 * (hl + hr); rise = proud[i_of][None, :] * rnd * np.clip(tau / 0.1, 0, 1) * width01
+            P = np.stack([x, y, z], -1) + out * rise[..., None]
+            P[..., 1] = np.minimum(P[..., 1], y1)  # never over the lip's top
+            x, y, z = P[..., 0], P[..., 1], P[..., 2]
+            # Torn: the slit beside a strand opens at its own place down the fall and widens to the floor; the strands end ragged.
             ok = lambda a: np.minimum(np.minimum(a[:-1, :-1], a[:-1, 1:]), np.minimum(a[1:, :-1], a[1:, 1:]))
             inside = ok(((np.abs(x - mid) >= clear) & (y >= floor + 0.02)).astype(float)) > 0
-            kept = ((cell(tear) >= thr) | (down <= 0)) & (cell(tau) <= end) & inside
+            between = (np.arange(cols - 1) % c) == c - 1; opens = np.concatenate([slit, [1.0]])[np.arange(cols - 1) // c]
+            kept = (~between[None, :] | (q[1:, :-1] <= opens[None, :])) & inside
             kept = hangs_from_top(kept)
-            # The sheet's own directions: down the flow and across it; the face's way out of the mass.
-            dv = np.gradient(P, axis=0); du = np.gradient(P, axis=1); nrm = unit(np.cross(du, dv))
-            out = np.stack([m * g * tt / L, vcol / L + 0 * tt, 0 * tt], -1); nrm = nrm * np.where((nrm * out).sum(-1, keepdims=True) < 0, -1.0, 1.0)
+            # The sheet's own directions: down the flow; the face's way out of the mass, leaning off a strand's crest to its edges.
+            fine = streaks(draws, u, tau, (17, 41), (0.5, 2.0))
+            dv = np.gradient(P, axis=0); lean = (sh['round'] * (2 * sloc - 1)[None, :] + sh['roundFine'] * fine) * np.clip(tau / 0.1, 0, 1)
+            nrm = unit(out + np.stack([0 * lean, 0 * lean, lean], -1))
             along = np.concatenate([np.zeros((1, cols)), np.cumsum(np.linalg.norm(P[1:] - P[:-1], axis=-1), axis=0)])
-            edge = np.zeros((rows, cols)); gone = ~kept
-            for dr in (0, 1):
-                for dc in (0, 1): edge[dr:rows - 1 + dr, dc:cols - 1 + dc] = np.maximum(edge[dr:rows - 1 + dr, dc:cols - 1 + dc], gone)
-            crest = streaks(draws, u, tau, (5, 23), (0.5, 2.0))
-            tint = np.clip((ti['atLip'] + ti['downFall'] * tau ** 1.3 + ti['crest'] * np.maximum(crest, 0) ** 1.5 * (0.3 + 0.7 * tau) + ti['tornEdge'] * edge * (tau > sh['tornFrom01'])) * (0.75 + 0.25 * rank), 0, 1)
-            open_ = np.clip((op['inmost'] + (1 - op['inmost']) * rank) * (1 - op['furrow'] * np.maximum(-crest, 0)), 0.05, 1)
+            edge = np.maximum(hl * (1 - sloc[None, :]), hr * sloc[None, :])
+            tint = np.clip((ti['atLip'] + ti['downFall'] * tau ** 1.3 + ti['crest'] * rnd * pale[i_of][None, :] * (0.3 + 0.7 * tau) + ti['fine'] * fine + ti['tornEdge'] * edge) * (0.75 + 0.25 * rank), 0, 1)
+            open_ = np.clip((op['inmost'] + (1 - op['inmost']) * rank) * (1 - op['furrow'] * (1 - rnd)) + 0 * tau, 0.05, 1)
             used, tri = keep_used(P.shape, kept, rows, cols); flat = lambda a: a.reshape(rows * cols, -1)[used]
             mesh.add(flat(P), flat(nrm), flat(np.stack([u, tau], -1)), np.concatenate([flat(unit(dv)), np.ones((len(used), 1))], 1), flat(tint)[:, 0], flat(np.stack([z, along], -1)), flat(open_)[:, 0], tri)
             told['sheets'] += 1; hosts.append((arc, v0, yl, T, fan, rank))
@@ -153,9 +170,9 @@ def build(recipe, config, layout, tier, seed):
             if abs(cx - mid) < clear + r * long + 0.01: continue
             rings, sides = s['moundRings'], s['moundSides']; rho = np.linspace(0, 1, rings + 1)[1:]; th = np.linspace(0, 2 * math.pi, sides, endpoint=False)
             ph = [draws.one(), draws.one(), draws.one()]  # the same draws in every set, so both sets hold the same mounds
-            lump = np.array([[1 + 0.2 * math.sin(3 * a + 6.28 * ph[0]) + 0.12 * math.sin(7 * a + 9 * q0 + 6.28 * ph[1]) + 0.08 * math.sin(11 * a - 5 * q0 + 6.28 * ph[2]) for a in th] for q0 in rho])
+            lump = np.array([[1 + 0.14 * math.sin(2 * a + 6.28 * ph[0]) + 0.09 * math.sin(3 * a + 4 * q0 + 6.28 * ph[1]) + 0.05 * math.sin(4 * a - 3 * q0 + 6.28 * ph[2]) for a in th] for q0 in rho])
             px = cx + (rho[:, None] * np.cos(th)[None, :]) * r * long; pz = cz + (rho[:, None] * np.sin(th)[None, :]) * r
-            py = floor + h * (1 - rho[:, None] ** 2) ** 0.8 * lump; py[-1, :] = floor
+            py = floor + h * np.cos(rho[:, None] * math.pi / 2) ** 1.2 * lump; py[-1, :] = floor  # a round hump, no peak
             P = np.concatenate([np.array([[cx, floor + h, cz]]), np.stack([px, py, pz], -1).reshape(-1, 3)])
             tri = [[0, 1 + j, 1 + (j + 1) % sides] for j in range(sides)]
             for i in range(rings - 1):
@@ -169,7 +186,7 @@ def build(recipe, config, layout, tier, seed):
             nrm = unit(fn); rr = np.concatenate([[0.0], rho[:, None].repeat(sides, 1).ravel()])
             tint = ti['mound'][1] - (ti['mound'][1] - ti['mound'][0]) * rr
             outw = unit(np.stack([P[:, 0] - cx, np.zeros(len(P)) - 0.3, P[:, 2] - cz], -1) + np.array([1e-6, 0, 0]))
-            mesh.add(P, nrm, np.stack([0.5 + 0.5 * (P[:, 0] - cx) / (r * long), 0.5 + 0.5 * (P[:, 2] - cz) / r], -1), np.concatenate([outw, np.ones((len(P), 1))], 1), tint, np.stack([P[:, 2], rr * r], -1), np.full(len(P), 0.9), tri)
+            mesh.add(P, nrm, np.stack([0.5 + 0.5 * (P[:, 0] - cx) / (r * long), 0.5 + 0.5 * (P[:, 2] - cz) / r], -1), np.concatenate([outw, np.ones((len(P), 1))], 1), tint, np.stack([P[:, 2], rr * r], -1), np.full(len(P), op['mound']), tri)
             made += 1; told['mounds'] += 1
         told['each'].append({'wall': side, 'lip': lip, 'arcsMps': speeds, 'feetFromWallM': [round(v, 3) for v in reach]})
     P = np.concatenate(mesh.p).astype('<f4'); tri = np.concatenate(mesh.tri).astype('<u4')

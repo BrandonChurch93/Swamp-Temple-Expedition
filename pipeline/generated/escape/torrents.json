@@ -4,9 +4,9 @@
   "part": "escape.torrents-through-the-side-walls-of-the-hall",
   "surface": "torrent-water",
   "sets": {
-    "full": { "table": "public/models/escape/made/models.json", "across": 72, "down": 52, "moundRings": 5, "moundSides": 14, "tongueSteps": 8 },
-    "rough": { "table": "public/models/escape/made/rough/models.json", "across": 36, "down": 26, "moundRings": 3, "moundSides": 10, "tongueSteps": 5 },
-    "note": "The two sets the escape hands in (config/showcase.json, units.escape.build.stone). across and down: the squares of one sheet across its lip and down its fall before it is torn. moundRings and moundSides: the rings and the sides of one mound of churn. tongueSteps: the steps along one thrown tongue. Both sets hold the same sheets, tongues and mounds."
+    "full": { "table": "public/models/escape/made/models.json", "across": 120, "down": 36, "moundRings": 5, "moundSides": 14, "tongueSteps": 8 },
+    "rough": { "table": "public/models/escape/made/rough/models.json", "across": 72, "down": 20, "moundRings": 3, "moundSides": 10, "tongueSteps": 5 },
+    "note": "The two sets the escape hands in (config/showcase.json, units.escape.build.stone). across and down: the squares of one sheet across its lip and down its fall; across is the sheet's strands (sheets.strands) times the squares of one strand, the last of them the slit beside it. moundRings and moundSides: the rings and the sides of one mound of churn. tongueSteps: the steps along one thrown tongue. Both sets hold the same sheets, strands, tongues and mounds."
   },
   "arcs": {
     "speedsMps": [2.95, 2.6, 2.25],
@@ -17,31 +17,39 @@
     "aWall": 9,
     "fan01": [0.35, 0.65],
     "strayMps01": 0.04,
-    "tossM": 0.11,
-    "tornFrom01": 0.16,
-    "tornAtFoot01": [0.28, 0.5],
-    "raggedEnd01": 0.22,
+    "tossM": 0.14,
+    "strands": 24,
+    "tornFrom01": [0.12, 0.6],
+    "slitM": 0.006,
+    "endWidth01": 0.3,
+    "narrowPow": 0.8,
+    "swayM": 0.03,
+    "ridgeM": [0.02, 0.06],
+    "round": 1.4,
+    "roundFine": 0.6,
+    "tip01": 0.05,
+    "raggedEnd01": 0.05,
     "wrapFrom01": 0.72,
     "wrap01": 0.9,
-    "note": "The layers of one wall's water: aWall sheets, three on each arc, each leaving the lip at a height of its own (the lip's height in aWall - 1 equal steps, the slowest arc lowest in each three), so that the fastest water from the top of the lip is the outside of the mass and the slowest from its foot the inside. fan01: how much wider than its lip a sheet is at the floor, least (the inmost) and most (the outmost), as a share. strayMps01: how far a streak's own speed strays from its arc's, as a share. tossM: how far a sheet's face is thrown in and out of its arc at the floor, in streaks along the flow, nothing at the lip. tornFrom01: the share of the fall after which a sheet is torn; tornAtFoot01: the share of a sheet torn away at the floor, least (the inmost sheet) and most (the outmost). raggedEnd01: the most a streak ends short of the floor, as a share of the fall. wrapFrom01 and wrap01: from that share of its half width outward a sheet bends in toward the inmost arc, by wrap01 of the way at its very edge, nothing at the wall, so the layers close into one round body seen from the hall's end. A torn piece that hangs on nothing is left out: each sheet is one piece from its lip."
+    "note": "The layers of one wall's water: aWall sheets, three on each arc, each leaving the lip at a height of its own (the lip's height in aWall - 1 equal steps, the slowest arc lowest in each three), so that the fastest water from the top of the lip is the outside of the mass and the slowest from its foot the inside. fan01: how much wider than its lip a sheet is at the floor, least (the inmost) and most (the outmost), as a share. strayMps01: how far a strand's own speed strays from its arc's, as a share. tossM: how far a sheet's face is thrown in and out of its arc, in broad streaks along the flow, nothing at the lip and little at the floor. strands: the strands one sheet is torn into, side by side and of unlike widths, whole across the lip. tornFrom01: between these shares of the fall the slit beside a strand opens, each at a place of its own; slitM: how wide a slit is where it opens; from there each strand grows thin to endWidth01 of its width at its end (narrowPow: how soon) and strays sideways by swayM at most, so the slits widen toward the floor. ridgeM: how far a strand's crest stands proud of its sheet, least and most, as a rope of water does; round and roundFine: how far the face leans off a crest toward its edges, and by the fine streaks, so the light draws the streaks. tip01: how much sooner a strand's edges end than its crest. raggedEnd01: the most a strand ends short of the floor, as a share of the fall; a strand also ends before the walker's way (wayClearM). wrapFrom01 and wrap01: from that share of its half width outward a sheet bends in toward the inmost arc, by wrap01 of the way at its very edge, nothing at the wall, so the layers close into one round body seen from the hall's end. Each sheet is one piece from its lip: the strands hold together above their slits."
   },
   "tongues": {
     "aWall": 40,
-    "kickMps": [0.6, 1.8],
-    "sideMps": 0.8,
-    "lastS": [0.12, 0.3],
-    "widthM": [0.05, 0.12],
-    "from01": [0.2, 0.75],
+    "kickMps": [0.2, 0.8],
+    "sideMps": 0.6,
+    "lastS": [0.08, 0.18],
+    "widthM": [0.06, 0.14],
+    "from01": [0.35, 0.9],
     "note": "Water thrown off the mass: aWall narrow tongues a wall, each leaving a sheet somewhere between from01 of its fall with the sheet's own speed and a kick outward (kickMps) and sideways (sideMps at most), drawn over lastS seconds of its own flight, widthM wide where it leaves and narrow at its end."
   },
   "mounds": {
     "aWall": 10,
-    "radiusM": [0.16, 0.34],
-    "heightM": [0.07, 0.2],
-    "note": "The churn where a wall's water lands: aWall low rough mounds a wall on the hall's floor, under the feet of the three arcs."
+    "radiusM": [0.28, 0.5],
+    "heightM": [0.2, 0.34],
+    "note": "The churn where a wall's water lands: aWall low round humps a wall on the hall's floor, under the feet of the three arcs, high enough to stand out of the room's risen water."
   },
-  "tint": { "atLip": 0.06, "downFall": 0.5, "crest": 0.55, "tornEdge": 0.35, "tongue": [0.6, 1.0], "mound": [0.75, 1.0], "note": "How far a point wears the look's second tint (_TINT, 0 the water's own brown, 1 its foam): atLip at the wall, downFall more by the floor, crest more on the crests of the streaks, tornEdge more along a torn edge; a tongue from its root to its tip; a mound from its rim to its top." },
-  "open": { "inmost": 0.4, "furrow": 0.25, "note": "The look's open mask (the blue of COLOR_0; red and green, moss and wet, stand at 0 as in the stand-in's file): the outmost sheet 1, the inmost this, and less by furrow in the furrows between the streaks." },
+  "tint": { "atLip": 0.0, "downFall": 0.08, "crest": 0.3, "fine": 0.08, "tornEdge": 0.15, "tongue": [0.3, 0.8], "mound": [0.0, 0.35], "note": "How far a point wears the look's second tint (_TINT, 0 the water's own brown, 1 its foam): atLip at the wall, downFall more by the floor, crest more on the crest of a strand (each strand by a share of its own), fine more or less by the fine streaks, tornEdge more along the edge of an open slit; a tongue from its root to its tip; a mound from its rim to its top. Kept low so that the body is brown-tan and only crests and torn edges are pale." },
+  "open": { "inmost": 0.2, "furrow": 0.95, "mound": 0.35, "note": "The look's open mask (the blue of COLOR_0; red and green, moss and wet, stand at 0 as in the stand-in's file): the outmost sheet 1, the inmost this, and less by furrow at a strand's edges, the furrows between the crests, where the look shuts the glance and the soft light out; mound: a hump of churn." },
   "wayClearM": 0.46,
   "thickM": 0.45,
   "footGapM": 0.5,
