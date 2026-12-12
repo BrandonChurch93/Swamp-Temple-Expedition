@@ -1,0 +1,17 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 1dff1468c3ff0fdc7e7c3bcdbecab2e05b65cac9 on  (origin/main: 1dff1468c3ff0fdc7e7c3bcdbecab2e05b65cac9)
+COMMAND: timeout 5400 npm run still -- --scene world --view heart.idol --tier film --width 1280 --height 720 --out out/work/n4393/close-main.png
+processes of earlier starts alive (pgrep count): 0
+free before: 830 MB
+git status --short before:  M config/showcase.json; M src/build/view-cameras.ts;?? node_modules;
+START: 1:16:40 AM MT, Dec 12, 2026
+RC: 0
+END: 1:22:17 AM MT, Dec 12, 2026
+free after: 829 MB
+written: 55857 /home/user/workspace/ste/out/work/wt-far2/out/work/n4393/close-main.json;1526420 /home/user/workspace/ste/out/work/wt-far2/out/work/n4393/close-main.png;
+still: out/work/n4393/close-main.png
+  the world, the view heart.idol in the state it names: the preset heart at tick 0; from the camera of S12b in area 8; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier film (16 samples), 323.02 s to draw, 10.85 s to load
+  of the 323.024 s to draw: 322.503 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.521 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 0d7310289e10a892078ed1b318b665f687a3b7638493bb108d69e338fe532d14
+  No stand-in piece is in the list the picture is drawn from: it names 318 built models of 314 parts and 11 built sheets of water of 11 parts.

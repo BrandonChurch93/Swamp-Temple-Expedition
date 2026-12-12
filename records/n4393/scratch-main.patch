@@ -1,0 +1,26 @@
+diff --git a/config/showcase.json b/config/showcase.json
+index 06343d741..7543bf908 100644
+--- a/config/showcase.json
++++ b/config/showcase.json
+@@ -1203,6 +1203,7 @@
+         "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `sideroom` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S11). Added Dec 4, 2026, 1:13 AM MT."
+       }
+     },
++    "heart.idol": { "unit": "heart", "camera": "world/layout.json, the camera of S12b", "beside": "S12b", "state": { "preset": "heart", "tick": 0, "note": "A scratch entry (n3167): the idol from the layout's camera of S12b, same state and tick as views.heart.test." } },
+     "heart.test": {
+       "unit": "heart",
+       "camera": "world/layout.json, the camera of S12",
+diff --git a/src/build/view-cameras.ts b/src/build/view-cameras.ts
+index f77a9ff0f..121981c85 100644
+--- a/src/build/view-cameras.ts
++++ b/src/build/view-cameras.ts
+@@ -191,7 +191,8 @@ export function viewCameras(config: unknown, layout: unknown): ViewCameras {
+       continue;
+     }
+     const { area, camera } = found[0];
+-    const { p, look_at: lookAt, vfov_deg: vfovDeg } = camera;
++    let { p, look_at: lookAt, vfov_deg: vfovDeg } = camera;
++    { const sc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.SCRATCH_CAM; if (view === 'heart.idol' && sc) { const j = JSON.parse(sc); p = j.p; lookAt = j.lookAt; } }
+     if (!isPoint(p) || !isPoint(lookAt) || p.every((n, i) => n === lookAt[i]) || !(typeof vfovDeg === 'number' && vfovDeg > 0 && vfovDeg < 180)) {
+       without[view] = `the camera of ${named[1]} in area ${area} lacks a place, a point it looks at or a height of its view`;
+       continue;

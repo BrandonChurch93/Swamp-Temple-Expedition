@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 1dff1468c3ff0fdc7e7c3bcdbecab2e05b65cac9 on  (origin/main: 1dff1468c3ff0fdc7e7c3bcdbecab2e05b65cac9)
+COMMAND: SCRATCH_CAM={"p": [-0.6153, 0.2761, -46.9], "lookAt": [-0.1, 0.245, -46.88]} timeout 1500 npm run build
+processes of earlier starts alive (pgrep count): 0
+free before: 830 MB; dist before: 344 MB
+git status --short before:  M config/showcase.json; M src/build/view-cameras.ts;?? node_modules;
+START: 1:15:59 AM MT, Dec 12, 2026
+RC: 0
+END: 1:16:36 AM MT, Dec 12, 2026
+free after: 830 MB; dist after: 344 MB
+git status --short after:  M config/showcase.json; M src/build/view-cameras.ts;?? node_modules;

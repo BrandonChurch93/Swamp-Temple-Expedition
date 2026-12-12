@@ -1,0 +1,65 @@
+{
+ "cropPxByLayoutAlone": {
+  "left": 1252,
+  "top": 670,
+  "right": 1483,
+  "bottom": 800
+ },
+ "shiftPxPlacedByEye": [
+  -52,
+  68
+ ],
+ "closeCamera": {
+  "p": [
+   -0.6153,
+   0.2761,
+   -46.9
+  ],
+  "lookAt": [
+   -0.1,
+   0.245,
+   -46.88
+  ],
+  "vfovDeg": 40.0,
+  "distanceM": 0.5166,
+  "frameHeightM": 0.3761,
+  "frameWidthM": 0.6686
+ },
+ "s12": {
+  "picture": "references/drafts/scene-round-3/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png",
+  "size": [
+   2720,
+   1530
+  ],
+  "p": [
+   -0.301,
+   0.225,
+   -39.8
+  ],
+  "lookAt": [
+   -0.175,
+   0.179,
+   -44.798
+  ],
+  "vfovDeg": 34.62,
+  "depthOfLookAtM": 7.082,
+  "pxPerM": 346.58,
+  "centrePx": [
+   1367.8,
+   735.5
+  ]
+ },
+ "cropPx": {
+  "left": 1200,
+  "top": 738,
+  "right": 1431,
+  "bottom": 868,
+  "width": 231,
+  "height": 130
+ },
+ "shownAs": [
+  640,
+  360
+ ],
+ "enlargedBy": 2.771
+}
