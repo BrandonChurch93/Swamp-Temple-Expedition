@@ -5,10 +5,45 @@ of Dec 11, 11:43 PM MT (ask 61): "yes, that one line in each of the three, nothi
 case within a fixed time if the line never goes." And the mend touches the kit's sentence "In `live` the ticks
 follow real time in whole ticks." (kit/05-ARCHITECTURE.md, line 132), by the lead's word of Dec 11, 8:37 PM MT.
 
-Engine builder, written 12:43 AM MT, Dec 12; first written 11:28 PM MT, Dec 11. Nothing is marked built or complete. Nothing
+Engine builder, written 1:44 AM MT, Dec 12; first written 11:28 PM MT, Dec 11. Nothing is marked built or complete. Nothing
 lands but on the lead's word.
 
 ## Where it stands now (the sections below this one are the first hand-in, kept as they were)
+
+### After the trial's red (the deputy's notes n4390 and n4394), added 1:44 AM MT, Dec 12
+
+The trial g158 was red from head 6a44a9dec in tests/core/catch-up.test.ts, the case 'reaches the page's own frame
+alone: the session of a headset follows as before, and info() names the value': its line 97 asks for the text
+`const ran = clock.follow(elapsed, catchUp.most);` in src/capture/interface.ts, and the hold had written that line
+as `const ran = waits ? 0 : clock.follow(elapsed, catchUp.most);`. My fault that it reached the trial: before that
+hand-in I had run the node cases of the loading line alone, not the quick list whole.
+
+The mend, commit 1c97989c0, in src/capture/interface.ts alone, no test touched: the standing line is back word for
+word. One line before it, `if (waits) elapsed = 0;`: while the walk waits the time handed to the clock is nought,
+at which the clock runs no tick and carries nothing over (src/core/clock.ts line 104: `if (!(elapsedSeconds > 0))
+return 0;`, before the carry is touched). `clock.follow(` stands twice in the file, as the case asks.
+
+The head now: agent/core-walk-holds-start 1c97989c0b9b2a02de767f510a6392979f08d50c, main 1dff1468c merged in.
+
+MEASURED on that head, raw in red-green/walk-holds-start/ (walk-holds-start-quick.txt, walk-holds-start-slow.txt):
+
+| What ran | When (MT, Dec 12) | rc | Files | Cases |
+|---|---|---|---|---|
+| The quick list whole: every file of tests/QUICK-SET.txt in one call | 1:07 to 1:12 AM | 0 | 317, 317 passed | 3,193: 3,190 passed, 1 expected fail, 2 skipped, 0 failed |
+| The slow file tests/core/page.test.mjs whole, its 12 parts one after the other | 1:13 to 1:44 AM | 0 in each of the 12 | 1 | 111: 111 passed, 0 failed, 0 skipped |
+
+The parts: window 40, faults 6, world.state 17, world.hook 7, capture 4, world.models 9, world.particles 1,
+world.sound 1, world.autopilot 4, emulator 15, world.ships 3, world.look 4. The three old cases and the new case
+are among window's 40 and faults' 6.
+
+Disks: work 629 MB free before the quick list, 628 after both; memory 2,671 before and after.
+
+Main moved meanwhile to 7913246f1 (batches 156 to 159 and a line of the quick list). It is NOT merged in: the
+slow file ran whole on 1c97989c0 and a merge would make a head it has not run on. What main brought, by
+git diff --stat: 18 files, none of src/core, src/capture, src/main.ts, index.html or tests/core; a merge of the two
+is clean (git merge-tree, rc 0). On that merged tree nothing was run by me.
+
+### Before the trial (written 12:43 AM MT, Dec 12)
 
 The branch agent/core-walk-holds-start, head 6a44a9decc3b86a060676764d7abd274f5fc96bf. Its commits: 2c8a3adef
 (the new cases alone, red), cadfd4223 (the mend), ee24a19f4 (the ruled line in the three old cases, the three
