@@ -1529,61 +1529,6 @@
     "leafDriftMNote": "The build's starting number: a first value, set once from the kit's words by the quality team on 5:33 PM MT, Dec 9, 2026 (the lead's word of 5:23 PM, note n3611: the build of a recorded stand-in row, lead-2204), unjudged: no trial beside a picture stands behind it, and no frame was measured for it; it waits for the later quality round, and every change is logged. kit/03-METHOD.md, Water: 'Duckweed, scum and floating leaves ride the surface and part where something passes'. The width of the small round a leaf drifts on about its place of rest, in metres, 0 (it lies still) or more. From kit/02-SUBJECT.md, picture 2a: 'drifting leaves', and Wades: 'duckweed and leaves part and drift'. Small, so that no leaf drifts into what stands in the water, and since the water is 'still' (kit/04-LOOK.md, 3).",
     "leafDriftMps": 0.01,
     "leafDriftMpsNote": "The build's starting number: a first value, set once from the kit's words by the quality team on 5:33 PM MT, Dec 9, 2026 (the lead's word of 5:23 PM, note n3611: the build of a recorded stand-in row, lead-2204), unjudged: no trial beside a picture stands behind it, and no frame was measured for it; it waits for the later quality round, and every change is logged. kit/03-METHOD.md, Water: 'Duckweed, scum and floating leaves ride the surface and part where something passes'. A leaf's speed along that round, in metres a second, 0 (it lies still) or more: a function of the time alone. Slow: the water is 'still' (kit/04-LOOK.md, 3), under the slowest ripple's speed (`rippleSpeedMps`).",
-    "byArea": {
-      "note": "The open water by place: a row by an area's id in world/layout.json holds where the eyes stand well inside that area's box, and comes in over a stretch of the way (fromEdgeM), a function of the place alone, as a row of fog.byArea does. Where no row holds, the water's own numbers above stand, to the last bit. A row changes no number above: it lays ripples of the place's own over the water's own and lets their leaning faces glint. One set of numbers holds for a whole frame, so the water of a place and of its neighbour are never drawn by two sets. Row 1, the landing: S01 shows the water by the dock rippled and glittering, where LOOK, at the boardwalk, has it still.",
-      "1": {
-        "rippleSlope": 0.08,
-        "rippleSlopeNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The steepness of each of the place's own fine ripples, laid over the water's own (water.rippleSlope, which this row leaves as it is).",
-        "rippleLengthM": [
-          0.06,
-          0.4
-        ],
-        "rippleLengthMNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The shortest and the longest of the place's own ripples, in metres: far finer than the water's own, so a face of one is a fleck in the picture, as S01 has the water by the dock.",
-        "rippleSpeedMps": [
-          0.05,
-          0.22
-        ],
-        "rippleSpeedMpsNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The slowest and the fastest of the place's own ripples, in metres a second: the water's own speeds.",
-        "rippleHeadingDeg": [
-          90,
-          40
-        ],
-        "rippleHeadingDegNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The heading the place's ripples run along, in degrees on the ground from the world's x toward its z (90: along the dock's length, toward and away from the boat), and how far to either side of it one may turn: the crests lie across the way the eye looks from the boat, long and braided, as S01 has them.",
-        "rippleBend": 0.25,
-        "rippleBendNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. How far a ripple bends the mirror here, in place of water.rippleBend (0.1 there): the trunks' mirrors break up as S01 has them.",
-        "glint01": 0.9,
-        "glint01Note": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The share of the pale sky that a ripple's face leaning toward the eye shows at the most. A mix toward the sky's colour, never a sum.",
-        "glintColour": [
-          0.5,
-          0.49,
-          0.48
-        ],
-        "glintColourNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The pale sky low over the water as a leaning face shows it, in linear light: S01's glitter is a grey white, not the gold of the mist.",
-        "glintLean": [
-          0.02,
-          0.11
-        ],
-        "glintLeanNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The slope toward the eye at which a face begins to glint and at which it glints whole.",
-        "glintGraze": 1.5,
-        "glintGrazeNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. How fast the glint falls off as the eye looks down more steeply: the power of one less the eye's height over its distance. The water at the boat's side stays dark; the water far out glitters.",
-        "glintFarLengthM": 0.15,
-        "glintFarLengthMNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The length of ripple, in metres, that stands for the place's ripples where they are finer than the picture can hold: from there the flecks go over into an even share (glintFar01), by water.rippleFade.",
-        "glintFar01": 0.26,
-        "glintFar01Note": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The even share of the glint far off, where no single fleck can be told.",
-        "glintMirror": [
-          0.05,
-          0.35
-        ],
-        "glintMirrorNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The brightness the mirror shows, in linear light, under which the glint falls to its floor and over which it is whole: a dark trunk's mirror keeps the water dark, the sky's mirror glitters.",
-        "glintMirrorFloor01": 0.3,
-        "glintMirrorFloor01Note": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The share of the glint that stays where the mirror shows a dark thing.",
-        "fromEdgeM": [
-          12,
-          20
-        ],
-        "fromEdgeMNote": "The build's starting number, set by the landing's quality builder at 3:16 PM MT, Dec 12, 2026 (the lead's yes of 2:56 PM MT that day for a row by place for area 1 alone, read like fog.byArea); it is tuned by measuring beside S01, and every change is logged. The two depths inside the area's box, in metres, between which the row comes in: fog.byArea's row 1 has the same, so the water and the air of the landing come in over the same stretch of the way, and every camera that stands outside it is not moved."
-      }
-    },
     "risen": {
       "note": "Water that has risen in a room and does not stand at the room's own line: the flood of the escape (kit/03-METHOD.md, Rooms that break: the rising water uses the water of that file, brown and fast; kit/02-SUBJECT.md, line 574: the flood water is brown swamp water carrying mud and leaves). The pool draws such water with this block in place of the room numbers it names (src/world/pool.ts, risenOf, wear); the water of a room that stands at the room's own line reads none of it. Left out, risen water is drawn as every room's water is.",
       "siltColour": [0.22, 0.15, 0.09],
