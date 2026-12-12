@@ -829,9 +829,9 @@
    "take53Note": "Hand take 53 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: nails that catch light). The nail's free end is round: at the plate's sides it lies back by endRound01 of the plate's half width, falling as the square of the way across. tipM is how far back from that end the pale free edge reaches; its tone is detail.tone.nailTip. The plate is sunk 0.004 and the fold round it stands 0.005 (0.006 and 0.007 in take 51 made the finger's end a box)."
   },
   "handVein": {
-   "note": "Hand take 53 (the same note, line 1: no veins that read): veins that stand out of the skin on the back of the hand, between the cords. Each line is a run of points, across and along the hand in shares of its length (the thumb's side is the lesser across); height and wide as the veins of the arm have them. The build's starting numbers.",
-   "height": 0.008,
-   "wide": 0.012,
+   "take82Note": "Hand take 82 (the same word and note): the veins on the back of the hand did not read on the film still of hands.test. Higher and wider: height 0.008 to 0.012, wide 0.012 to 0.016.", "note": "Hand take 53 (the same note, line 1: no veins that read): veins that stand out of the skin on the back of the hand, between the cords. Each line is a run of points, across and along the hand in shares of its length (the thumb's side is the lesser across); height and wide as the veins of the arm have them. The build's starting numbers.",
+   "height": 0.012,
+   "wide": 0.016,
    "lines": [[[0.115, 0.5], [0.1, 0.4], [0.055, 0.3], [0.075, 0.17], [0.105, 0.04]], [[0.005, 0.5], [0.0, 0.42], [0.055, 0.3]], [[-0.11, 0.48], [-0.1, 0.38], [-0.065, 0.27], [-0.095, 0.14], [-0.12, 0.03]], [[-0.065, 0.27], [0.055, 0.3]]]
   },
   "flexCrease": {
@@ -843,14 +843,14 @@
    "sideFadeNote": "Hand take 57: a fold on the palm's side of a joint fades out toward the finger's sides, from the first to the second of these shares of its half breadth; before, it ran whole to the side and ended there as a dark notch, seen on the thumb. The build's starting numbers."
   },
   "knuckleWrinkle": {
-   "uneven": {"deep01": [1.0, 0.5, 0.85, 0.4], "shift01": [0.0, 0.2, -0.14, 0.22], "bend01": 0.7, "across01": [0.95, 0.7, 0.9, 0.6, 0.8], "take57Note": "Hand take 57 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the wrinkles over a finger's knuckle stood as straight bars of one length, a ladder. bend01 is how far they draw together toward the finger's sides (0 straight, 1 meeting at the side), so that they lie as an oval round the knuckle; across01 is how far across the finger each reaches, in shares of its half breadth. The build's starting numbers.", "note": "Hand take 53: the share of the depth each wrinkle over a knuckle keeps, and how far it is moved from its even place, in shares of the gap; before, the wrinkles stood as even strokes, like a ladder."},
-   "crease01": 0.45,
+   "take82Note": "Hand take 82 (the lead's word of Dec 11, 2026, 10:41 PM MT, ASK 56; the deputy's note n4325, term 5): on the film still of hands.test the wrinkles over the knuckles did not read, even at full size: they were finer than a point of the picture at phone size and too faint. Wider, deeper, fewer and darker: wide 0.0045 to 0.007, gap 0.0105 to 0.016, count 5 to 3, depth 0.0045 to 0.007, crease01 0.45 to 0.7.", "uneven": {"deep01": [1.0, 0.5, 0.85, 0.4], "shift01": [0.0, 0.2, -0.14, 0.22], "bend01": 0.7, "across01": [0.95, 0.7, 0.9, 0.6, 0.8], "take57Note": "Hand take 57 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the wrinkles over a finger's knuckle stood as straight bars of one length, a ladder. bend01 is how far they draw together toward the finger's sides (0 straight, 1 meeting at the side), so that they lie as an oval round the knuckle; across01 is how far across the finger each reaches, in shares of its half breadth. The build's starting numbers.", "note": "Hand take 53: the share of the depth each wrinkle over a knuckle keeps, and how far it is moved from its even place, in shares of the gap; before, the wrinkles stood as even strokes, like a ladder."},
+   "crease01": 0.7,
    "take56Note": "Hand take 56 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the lines over a finger's knuckle read as a dark band with even stripes: the band and the stripes of the sheet are laid on thinner, and the wrinkles of the shape are five where four were, finer (0.0045 where 0.0055 was), deeper (0.004 where 0.003 was) and take more of a crease's tone (0.4 where 0.25 was). The build's starting numbers.",
    "crease01Note": "Hand take 52 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): how much of a crease's tone and of its mark in the sheet a wrinkle of the shape over a knuckle takes. 0.6 stood in the code; with the darker creases of take 51 the skin over a finger's knuckle read as a dark brown band with stripes, as if painted on.",
-   "depth": 0.0045,
-   "wide": 0.0045,
-   "gap": 0.0105,
-   "count": 5,
+   "depth": 0.007,
+   "wide": 0.007,
+   "gap": 0.016,
+   "count": 3,
    "thumb01": 0.3,
    "thumb01Note": "Hand take 30: how much of the wrinkles over a knuckle, and of their tone and their mark in the sheet, the thumb's two knuckles keep. In the shut hand the thumb is bent round the grip and the skin over its knuckles is drawn smooth; whole, the wrinkles read as a dark knot there."
   },
