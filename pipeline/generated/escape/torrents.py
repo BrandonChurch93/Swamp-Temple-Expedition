@@ -90,7 +90,9 @@ def build(recipe, config, layout, tier, seed):
             sway = np.array([draws.between(-1, 1) for _ in range(ns)]); pale = np.array([draws.between(0.25, 1.0) for _ in range(ns)])
             # No strand runs on past the walker's way or into the floor: it ends before.
             cap = min(1.0, (abs(xw - mid) - clear - 0.04) / (v0 * (1 + sh['strayMps01']) * T), math.sqrt(1 - 0.05 / (yl - floor)))
-            ends = np.minimum(1 - sh['raggedEnd01'] * short, cap)
+            early = np.array([draws.one() for _ in range(ns)]); stop = np.array([draws.between(sh['endsEarly01'][0], sh['endsEarly01'][1]) for _ in range(ns)]); turn = np.array([draws.one() for _ in range(ns)])
+            if arc == len(speeds) - 1: slit = np.maximum(slit, sh['bodyWhole01']); early = early * 0 + 1  # the inmost arc's sheets are the body: whole nearly to the floor
+            ends = np.minimum(np.where(early < sh['early01'], stop, 1 - sh['raggedEnd01'] * short), cap)  # some strands end in the air, broken off
             i_of = np.arange(cols) // c; sloc = (np.arange(cols) % c) / (c - 1); rnd = (1 - (2 * sloc - 1) ** 2)[None, :]  # 1 on a strand's crest, 0 at its edges
             q = np.linspace(0, 1, rows)[:, None].repeat(cols, 1); gap = sh['slitM'] / wide
             lo = cut[:-1] + np.where(np.arange(ns) > 0, gap / 2, 0); hi = cut[1:] - np.where(np.arange(ns) < ns - 1, gap / 2, 0); w = hi - lo
@@ -98,7 +100,7 @@ def build(recipe, config, layout, tier, seed):
             h = lambda q0: np.clip((q - q0[i_of][None, :]) / (1 - q0[i_of][None, :]), 0, 1) ** sh['narrowPow']
             hl, hr = h(sl), h(sr); thin = (w[i_of] * 0.5 * (1 - sh['endWidth01']))[None, :]
             left = lo[i_of][None, :] + thin * hl; right = hi[i_of][None, :] - thin * hr
-            u = left + (right - left) * sloc[None, :] + (sh['swayM'] / wide) * sway[i_of][None, :] * np.maximum(hl, hr)
+            u = left + (right - left) * sloc[None, :] + (sh['swayM'] / wide) * sway[i_of][None, :] * np.maximum(hl, hr) * q * np.sin(2 * math.pi * (sh['swayTurns'] * q + turn[i_of][None, :]))
             tau = q * ends[i_of][None, :] * (1 - sh['tip01'] * (1 - rnd)); tt = tau * T
             fan = sh['fan01'][0] + (sh['fan01'][1] - sh['fan01'][0]) * (0.8 * rank + 0.2 * draws.one())
             vcol = v0 * (1 + sh['strayMps01'] * streaks(draws, u[:1], u[:1] * 0, (3, 9), (0, 0), 3))
@@ -132,47 +134,60 @@ def build(recipe, config, layout, tier, seed):
             along = np.concatenate([np.zeros((1, cols)), np.cumsum(np.linalg.norm(P[1:] - P[:-1], axis=-1), axis=0)])
             edge = np.maximum(hl * (1 - sloc[None, :]), hr * sloc[None, :])
             tint = np.clip((ti['atLip'] + ti['downFall'] * tau ** 1.3 + ti['crest'] * rnd * pale[i_of][None, :] * (0.3 + 0.7 * tau) + ti['fine'] * fine + ti['tornEdge'] * edge) * (0.75 + 0.25 * rank), 0, 1)
-            open_ = np.clip((op['inmost'] + (1 - op['inmost']) * rank) * (1 - op['furrow'] * (1 - rnd)) + 0 * tau, 0.05, 1)
+            open_ = np.clip((op['inmost'] + (op['sheetMost'] - op['inmost']) * rank) * (1 - op['furrow'] * (1 - rnd)) + 0 * tau, 0.05, 1)
             used, tri = keep_used(P.shape, kept, rows, cols); flat = lambda a: a.reshape(rows * cols, -1)[used]
             mesh.add(flat(P), flat(nrm), flat(np.stack([u, tau], -1)), np.concatenate([flat(unit(dv)), np.ones((len(used), 1))], 1), flat(tint)[:, 0], flat(np.stack([z, along], -1)), flat(open_)[:, 0], tri)
             told['sheets'] += 1; hosts.append((arc, v0, yl, T, fan, rank))
-        # Tongues thrown off the mass: each on its own flight from a place on a sheet.
-        made = 0
-        while made < tg['aWall']:
-            arc, v0, yl, T, fan, rank = hosts[int(draws.one() * len(hosts))]
-            u0 = draws.between(0.05, 0.95); t0 = draws.between(tg['from01'][0], tg['from01'][1]) * T; L0 = math.hypot(v0, g * t0)
-            start = np.array([xw + m * v0 * t0, yl - 0.5 * g * t0 * t0, zc + (u0 - 0.5) * wide * (1 + fan * (t0 / T) ** 1.2)])
-            kick = draws.between(tg['kickMps'][0], tg['kickMps'][1]); sidew = draws.between(-tg['sideMps'], tg['sideMps'])
-            vel = np.array([m * v0 + kick * m * g * t0 / L0, -g * t0 + kick * v0 / L0, sidew])
-            last = draws.between(tg['lastS'][0], tg['lastS'][1]); width = draws.between(tg['widthM'][0], tg['widthM'][1]); tilt = draws.between(-0.6, 0.6)
-            steps = s['tongueSteps']; q = np.linspace(0, 1, steps + 1); tq = q * last
-            centre = start[None, :] + vel[None, :] * tq[:, None] + np.array([0, -0.5 * g, 0])[None, :] * (tq ** 2)[:, None]
-            run = unit(vel[None, :] + np.array([0, -g, 0])[None, :] * tq[:, None])
-            across = unit(np.cross(run, np.array([m * math.cos(tilt), math.sin(tilt), 0.0])[None, :]))
-            half = 0.5 * width * np.maximum((1 - q) ** 0.7, 0.08)  # a narrow end, never a point: no triangle without a face
-            P = np.stack([centre - across * half[:, None], centre + np.cross(across, run) * (0.25 * half)[:, None], centre + across * half[:, None]], 1)  # steps+1 by 3 by 3
-            # Whether the tongue may stand is asked of its whole flight at nine places, the same in every set, so both sets hold the same tongues.
-            qa = np.linspace(0, 1, 9); ta = qa * last; ca = start[None, :] + vel[None, :] * ta[:, None] + np.array([0, -0.5 * g, 0])[None, :] * (ta ** 2)[:, None]; reach_ = 0.5 * width + 0.01
-            if (np.abs(ca[:, 0] - mid) < clear + reach_).any() or (ca[:, 1] < floor + 0.02 + reach_).any() or (ca[:, 1] > y1 - reach_).any() or (np.abs(ca[:, 0] - xw) < 0.05 + reach_).any(): continue
-            rows, cols = steps + 1, 3; dv = np.gradient(P, axis=0); du = np.gradient(P, axis=1); nrm = unit(np.cross(du, dv))
-            qq = q[:, None].repeat(3, 1); tint = ti['tongue'][0] + (ti['tongue'][1] - ti['tongue'][0]) * qq
-            along = np.concatenate([np.zeros((1, 3)), np.cumsum(np.linalg.norm(P[1:] - P[:-1], axis=-1), axis=0)])
-            kept = np.ones((steps, 2), dtype=bool); used, tri = keep_used(P.shape, kept, rows, cols); flat = lambda a: a.reshape(rows * cols, -1)[used]
-            uv = np.stack([np.array([0, 0.5, 1.0])[None, :].repeat(rows, 0), qq], -1)
-            mesh.add(flat(P), flat(nrm), flat(uv), np.concatenate([flat(unit(dv)), np.ones((len(used), 1))], 1), flat(tint)[:, 0], flat(np.stack([P[..., 2], along], -1)), np.ones(len(used)), tri)
-            made += 1; told['tongues'] += 1
-        # The churn at the foot: low rough mounds on the floor where the three arcs land.
+        # Shreds: lengths of torn water in the air, each a round rope on a flight of its own. Most ride on or near the arcs and
+        # cross one another; some fall slower, nearer the wall, the body behind the arcs; some are thrown up and out from the foot.
         reach = [speeds[a] * math.sqrt(2 * ((y0 + y1) / 2 - floor) / g) for a in range(len(speeds))]
+        made = 0; pull = np.array([0.0, -g, 0.0])
+        while made < tg['aWall']:
+            kind = draws.one(); r0 = draws.between(tg['radiusM'][0], tg['radiusM'][1])
+            wob = draws.between(0, tg['wobbleM']); turns = draws.between(0.6, 2.2); ph = draws.one()
+            if kind < tg['splash01']:
+                start = np.array([xw + m * draws.between(min(reach) - 0.5, max(reach) + 0.15), floor + 0.04 + r0, zc + draws.between(-0.5, 0.5) * wide * (1 + sh['fan01'][1]) * 1.25])
+                ang = draws.between(-1.3, 1.3); flatv = draws.between(tg['splashOutMps'][0], tg['splashOutMps'][1])
+                vel = np.array([m * flatv * math.cos(ang), draws.between(tg['splashUpMps'][0], tg['splashUpMps'][1]), flatv * math.sin(ang)])
+                ta = draws.between(0.0, 0.08); last = draws.between(tg['splashS'][0], tg['splashS'][1]); t0, t1 = ti['splash']
+            else:
+                slow = kind < tg['splash01'] + tg['inner01']; onArc = speeds[int(draws.one() * len(speeds)) % len(speeds)] + draws.between(-tg['offArcMps'], tg['offArcMps'])
+                v = draws.between(tg['innerMps'][0], tg['innerMps'][1]) if slow else onArc
+                yl = draws.between(y0, y1); T = math.sqrt(2 * (yl - floor) / g)
+                start = np.array([xw, yl, zc + draws.between(-0.5, 0.5) * wide * 1.15]); vel = np.array([m * v, 0.0, draws.between(-tg['sideMps'], tg['sideMps'])])
+                ta = draws.between(tg['from01'][0], tg['from01'][1]) * T; last = draws.between(tg['length01'][0], tg['length01'][1]) * T; t0, t1 = ti['tongue']
+            # Whether the shred may stand is asked of its whole flight at nine places, the same in every set, so both sets hold the same shreds.
+            qa = np.linspace(0, 1, 9); tq = ta + qa * last; ca = start[None, :] + vel[None, :] * tq[:, None] + 0.5 * pull[None, :] * (tq ** 2)[:, None]
+            if (np.abs(ca[:, 0] - mid) < clear + r0 + 0.03).any() or (ca[:, 1] < floor + 0.03 + r0).any() or (ca[:, 1] > y1 - r0 - 0.01).any() or (np.abs(ca[:, 0] - xw) < 0.05 + r0).any(): continue
+            steps, sides_ = s['tongueSteps'], s['shredSides']; q = np.linspace(0, 1, steps + 1); tq = ta + q * last
+            centre = start[None, :] + vel[None, :] * tq[:, None] + 0.5 * pull[None, :] * (tq ** 2)[:, None]
+            centre[:, 2] += wob * np.sin(2 * math.pi * (turns * q + ph)) * np.sin(math.pi * q)
+            run = unit(vel[None, :] + pull[None, :] * tq[:, None]); a = unit(np.cross(run, np.array([0.0, 0.0, 1.0])[None, :])); b = np.cross(run, a)
+            rad = r0 * (0.1 + 0.9 * np.sin(math.pi * q) ** 0.8); phi = np.linspace(0, 2 * math.pi, sides_, endpoint=False)
+            nrm = np.cos(phi)[None, :, None] * a[:, None, :] + np.sin(phi)[None, :, None] * b[:, None, :]  # steps+1 by sides by 3
+            P = centre[:, None, :] + rad[:, None, None] * nrm; qq = q[:, None].repeat(sides_, 1)
+            tint = np.clip(t0 + (t1 - t0) * qq ** 1.5 + 0.5 * ti['crest'] * np.maximum(nrm[..., 1], 0), 0, 1)
+            open_ = np.clip(op['under'] + (1 - op['under']) * (0.5 + 0.5 * nrm[..., 1]), 0.05, 1)
+            along = np.concatenate([[0.0], np.cumsum(np.linalg.norm(centre[1:] - centre[:-1], axis=-1))]) + 3.0 * ph
+            idx = np.arange((steps + 1) * sides_).reshape(steps + 1, sides_); i0, i1 = idx[:-1], idx[1:]; j1 = np.roll(np.arange(sides_), -1)
+            tri = np.concatenate([np.stack([i0, i1, i0[:, j1]], -1).reshape(-1, 3), np.stack([i0[:, j1], i1, i1[:, j1]], -1).reshape(-1, 3)])
+            flat = lambda v: v.reshape((steps + 1) * sides_, -1)
+            uv = np.stack([(np.arange(sides_) / sides_)[None, :].repeat(steps + 1, 0), qq], -1)
+            mesh.add(flat(P), flat(nrm), flat(uv), np.concatenate([flat(run[:, None, :].repeat(sides_, 1)), np.ones(((steps + 1) * sides_, 1))], 1), flat(tint)[:, 0],
+                     flat(np.stack([P[..., 2], along[:, None].repeat(sides_, 1)], -1)), flat(open_)[:, 0], tri)
+            made += 1; told['tongues'] += 1
+        # The boil at the foot: round humps of churn on the floor, high where the arcs land, lower and longer where it is thrown outward.
         made = 0
         while made < md['aWall']:
-            r = draws.between(md['radiusM'][0], md['radiusM'][1]); h = draws.between(md['heightM'][0], md['heightM'][1]); long = draws.between(1.0, 1.5)
-            cx = xw + m * draws.between(min(reach) - 0.35, max(reach) + 0.1); cz = zc + draws.between(-0.5, 0.5) * wide * (1 + sh['fan01'][1])
-            if abs(cx - mid) < clear + r * long + 0.01: continue
+            r = draws.between(md['radiusM'][0], md['radiusM'][1]); h = draws.between(md['heightM'][0], md['heightM'][1]); long = draws.between(1.0, md['longMost'])
+            far = draws.between(0.3, max(reach) + md['outM']); cx = xw + m * far; halfw = 0.5 * wide * (1 + sh['fan01'][1]); cz = zc + draws.between(-1, 1) * (halfw + md['outM'])
+            if not (min(reach) - 0.3 <= far <= max(reach) + 0.15 and abs(cz - zc) <= halfw): h *= md['thrownLow01']  # thrown outward: lower
+            if abs(cx - mid) < clear + r * long + 0.01 or far < r * long + 0.02: continue
             rings, sides = s['moundRings'], s['moundSides']; rho = np.linspace(0, 1, rings + 1)[1:]; th = np.linspace(0, 2 * math.pi, sides, endpoint=False)
             ph = [draws.one(), draws.one(), draws.one()]  # the same draws in every set, so both sets hold the same mounds
             lump = np.array([[1 + 0.14 * math.sin(2 * a + 6.28 * ph[0]) + 0.09 * math.sin(3 * a + 4 * q0 + 6.28 * ph[1]) + 0.05 * math.sin(4 * a - 3 * q0 + 6.28 * ph[2]) for a in th] for q0 in rho])
             px = cx + (rho[:, None] * np.cos(th)[None, :]) * r * long; pz = cz + (rho[:, None] * np.sin(th)[None, :]) * r
-            py = floor + h * np.cos(rho[:, None] * math.pi / 2) ** 1.2 * lump; py[-1, :] = floor  # a round hump, no peak
+            py = floor + h * np.cos(rho[:, None] * math.pi / 2) ** 0.6 * lump; py[-1, :] = floor  # a round hump, no peak
             P = np.concatenate([np.array([[cx, floor + h, cz]]), np.stack([px, py, pz], -1).reshape(-1, 3)])
             tri = [[0, 1 + j, 1 + (j + 1) % sides] for j in range(sides)]
             for i in range(rings - 1):

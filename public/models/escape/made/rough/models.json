@@ -42,14 +42,14 @@
    "materials": [
     "torrent-water"
    ],
-   "triangles": 29402,
-   "bytes": 1728600,
-   "sha256": "f760db00223f53828a55931027fbe17b61d47def5fad19052fea56f0fd25ed17"
+   "triangles": 47220,
+   "bytes": 2558500,
+   "sha256": "ef266f35cebc957ebb545b487a88761c4ee82b3cc96eeee3a65e84726c96c457"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 45206,
+ "triangles": 63024,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -62,12 +62,12 @@
    "min": [
     -2.7,
     0.0,
-    -19.9105
+    -20.9127
    ],
    "max": [
     2.7,
     2.993,
-    -16.8313
+    -15.7146
    ]
   }
  ],
@@ -78,8 +78,8 @@
   "torrents": {
    "madeBy": "pipeline/generated/escape/torrents.py, a plain script without Blender, from pipeline/generated/escape/torrents.json",
    "sheets": 12,
-   "tongues": 80,
-   "mounds": 20,
+   "tongues": 300,
+   "mounds": 80,
    "each": [
     {
      "wall": "left",
@@ -136,7 +136,7 @@
     "isM": 2.993,
     "floorY": 0
    },
-   "nearestToTheWayM": 0.472
+   "nearestToTheWayM": 0.471
   },
   "boards": {
    "things": 1,
