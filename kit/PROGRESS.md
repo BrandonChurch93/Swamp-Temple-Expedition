@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch139 is on `main`; batch140 is not cut.
+- Open step: batches: batch140 is on `main`; batch141 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3239,6 +3239,7 @@ none
 - Dec 11, 2026, 8:25 PM MT: The band: engine's hunt stopped after fourteen probes, Mesa among them (band-cause.md, daa6753c6): cause NOT FOUND. The fault stays open, the cover a guard; no publish try without a measured mend.
 - Dec 11, 2026, 8:25 PM MT: Engine, MEASURED: the walk begins under the loading line, the walker going from z 75.611 at tick 0 to 67.611 at tick 604 while files are held. Not mended; told to the lead.
 - Dec 11, 2026, 8:41 PM MT: Landed, by addendum 019: batch 139, agent/scenes-near-band-cases 3e0edb91f merged into main: page test cases by near: the canvas fills the window at load and after a resize; the start panel shown or away.
+- Dec 11, 2026, 8:57 PM MT: Landed, by addendum 019: batch 140, agent/roomwater-flood-sheet c76e85993 merged into main: the escape's risen water draws by its own look block (brown, flowing, foam); one new test file; a working round, nothing finished.
 
 ## From planning (Dec 1, 2026)
 
