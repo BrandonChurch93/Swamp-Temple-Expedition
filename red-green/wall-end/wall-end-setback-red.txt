@@ -1,0 +1,41 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 649a6f9282de087679669a0568e6f34cf6935307
+tree against that head (git status --short, whole; nothing listed = equal):  M src/walk/wall-end.test.ts;?? dist;?? node_modules;?? references;
+when: started 5:52:03 AM MT, Dec 12; ended 5:52:04 AM MT, Dec 12
+what: RED on purpose: the two new cases of src/walk/wall-end.test.ts on the walk of 649a6f928 (the wall end before this mend; state.ts as the head has it, the test file with the new cases)
+command: npx vitest run src/walk/wall-end.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| src/walk/wall-end.test.ts (7 tests | 1 failed) 119ms
+     ✓ lets a walker who walks on by W alone come round it 34ms
+     ✓ lets a walker who slides along a passage wall come round a jamb that stands 0.05 m out of it 19ms
+     × does not turn him where the step is narrower than his body: he stands before the corner on his line, as he did 19ms
+     ✓ takes him round the end where a body can stand behind it: he stands before the wall behind 13ms
+     ✓ stops a walker who walks on by W, as it did 11ms
+     ✓ stops him too where the face ends a little to his side: he stands beyond no corner 11ms
+     ✓ takes him where it took him, to the last bit 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/walk/wall-end.test.ts > a wall set back behind the end of a wall > does not turn him where the step is narrower than his body: he stands before the corner on his line, as he did
+AssertionError: expected 0.05195144961648354 to be less than 1e-9
+ ❯ src/walk/wall-end.test.ts:131:35
+    129|     const last = went.places.at(-1)!;
+    130|     expect(T.setBackM).toBeLessThan(2 * half);
+    131|     expect(Math.abs(last.rightM)).toBeLessThan(1e-9);
+       |                                   ^
+    132|     expect(last.forwardM).toBeLessThanOrEqual(stopsAtM + 1e-9);
+    133|     expect(last.forwardM).toBeGreaterThan(stopsAtM - stepM);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  12:52:03
+   Duration  880ms (transform 226ms, setup 0ms, import 597ms, tests 119ms, environment 0ms)
+
+--- end of output ---

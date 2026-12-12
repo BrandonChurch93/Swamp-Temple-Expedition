@@ -105,3 +105,66 @@ pinned. Raw: red-green/wall-end/wall-end-person-coarse-649a6f928.txt.
 
 NOT RUN on 649a6f928: the quick list whole, the other slow files, the page file. The five standing lines above
 still wait on the lead's ruling; no hand-in before it.
+
+## Added 6:09 AM MT, Dec 12: the fifth line mended (the step behind a wall's end), main 71d40e9cc merged in
+
+By the deputy's note n4472 point 1: the fifth line is a fault of the wall end and is mended first, with a case.
+
+Head 03fd4764727a04d9386470aadcd0f5c5bbf41a03 (pushed): eb497450a the cases, 495939b0a the mend, then the merge
+of main 71d40e9ccf1daebe74eea698f433e5c6baa55e41 (batches 176 to 179; a merge, not a rebase). Files changed by the
+two commits: src/walk/wall-end.test.ts (two cases added, none edited), src/walk/state.ts. No solid moved, no
+number of config or layout changed, no standing case edited.
+
+THE FAULT (MEASURED by a scratch probe on 649a6f928, in metres beside the gap's line and inside the round door):
+the ground solid "Left wall" spans beside -0.6 to 0.0 and inside 0.85 to 12.85, so its end stands at 0.85 inside.
+"gate.door-jamb-left" spans beside -0.75 to -0.25 and inside -0.75 to 0.85: its face stands 0.25 m back behind the
+wall's end. On the line 0.75 m inside, walking at -90 degrees, he meets the wall's end corner at (0, 0.85). On
+main he stood there, about 0.17 m beside (kind A of the case). With the wall end he turned round that corner into
+the step before the jamb, which is 0.25 m deep where his body is 0.4 m wide, and stood at -0.034 beside, 0.647
+inside: a place of standing the case does not know.
+
+THE MEND: roundEnd gives its part only where a body has room behind the end. Two points are asked: where he would
+come before the box's next side (as far from the corner as he is now, no nearer than half his body), and half a
+body on along that side. If a stop at his height stands nearer than half his body to either, there is no way
+round and he stands as he did before the wall end. The floor is not asked at those points.
+
+A FIRST FORM THAT FAILED (MEASURED, kept as a log): asking the floor too at those two points left two of the
+scan's 61 red, crossing at headings 210 and 215, at "boardwalk.loose-plank-standing-on-end-at-the-break": there
+the way round climbs by steps, and the floor a step further on is above what he can step to from where he stands.
+Raw: red-green/wall-end/wall-end-setback-try1-floor-asked.txt.
+
+THE CASES (src/walk/wall-end.test.ts, "a wall set back behind the end of a wall", their own two walls):
+1. set back 0.25 m: he stands before the corner on his line, as he did. RED on the wall end before the mend
+   (he went 0.052 m to the side: line 131), green after.
+2. set back 0.45 m, wider than his body: he still comes round the end and stands before the wall behind. Green
+   before and after: it holds the mend from closing every step.
+Raw: red-green/wall-end/wall-end-setback-red.txt (rc 1, 1 failed, 6 passed, on the head's walk with the new
+cases), wall-end-setback-green.txt (the working tree before the commit, the seven files: both new cases green;
+its rc is 1 by the three standing lines of the table below).
+
+THE FIVE LINES AFTER THE MEND (MEASURED on 03fd47647, raw red-green/wall-end/wall-end-five-lines-03fd47647.txt,
+7 files, 93 passed, 3 failed):
+
+| Line | Before the mend | After |
+|---|---|---|
+| src/scenes/escape/gap-sideways.test.ts 180 | red | GREEN, unedited |
+| src/scenes/escape/gap-angles.test.ts 252 | red | GREEN, unedited |
+| src/scenes/escape/gap.test.ts 161 | red | red, as before: the lead's to rule |
+| src/scenes/escape/gap.test.ts 212 | red | red, as before: the lead's to rule |
+| src/scenes/landing/boat-way.test.ts 112 | red | red, as before: the lead's to rule |
+
+So three lines are left for the ruling, not four. The scan's 61 wall ends are all still left one second on
+(src/walk/wall-end-scan.test.ts 63 passed), and src/scenes/flooded/throat.test.ts (ask 72) is green.
+NOT MEASURED after the mend: where the eleven walks stand, by probe; the case at line 180 says each is of kind A,
+B or C.
+
+ON THE MERGED HEAD (MEASURED):
+- src/walk/person-coarse.test.ts alone: rc 0, 1 file, 5 passed. Line 99 holds as pinned (lines 37 to 40 of the
+  file): 41,158 ticks; inputs b8a368bc4328c5fa91ca1eb94732bf3aa644f7f171390689cdde8a17a6529a42; calls
+  f60dd14efed2ae956ef66439e82135b13cd6b75184270f5f9c44e395bd82051f; stood
+  13e9fa01ad4788db60fca01fce39446834854593a62778272126e78599e1110f. Raw: wall-end-person-coarse-03fd47647.txt.
+- The quick list whole: rc 0, 331 files passed, 3,318 passed, 1 expected fail, 2 skipped. Raw:
+  wall-end-quick-03fd47647.txt.
+
+NOT RUN on 03fd47647: walk's other slow files, the other slow files named above, the page file, the 720-walk
+comparison. The branch joins no trial until the lead rules on the three lines.

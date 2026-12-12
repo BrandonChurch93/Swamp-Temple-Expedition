@@ -1,0 +1,161 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 03fd4764727a04d9386470aadcd0f5c5bbf41a03
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:08:09 AM MT, Dec 12; ended 6:09:12 AM MT, Dec 12
+what: the wall end's own two files and the five files whose standing lines the wall end moved, on the head after the mend of the set-back wall and the merge of main 71d40e9cc. RED is expected at three lines only: gap.test.ts 161 and 212, boat-way.test.ts 112 (the lead's to rule, ask 76); gap-sideways.test.ts 180 and gap-angles.test.ts 252 are green again
+command: npx vitest run src/walk/wall-end.test.ts src/walk/wall-end-scan.test.ts src/scenes/escape/gap-sideways.test.ts src/scenes/escape/gap.test.ts src/scenes/escape/gap-angles.test.ts src/scenes/landing/boat-way.test.ts src/scenes/flooded/throat.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > at 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured
+GAP-SIDEWAYS 54 walks from 27 places: 0 through, 0 set back, 54 stand: A 27, B 22, C 5, none of the three 0
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+N3848 GAP places 44; through 44; stood 0; set back 0; most ticks 174 from x 1.05 z -1.35; heading 180
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+N3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+N3848 GAP term 5: ways 22; places looked at 107; in the corridor's width 74, S back out from 74; in the gap's lane 33, S back out from 33 with the side and 33 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.216 z -0.421: with the side out at x -1.047 z -1.356; without it out at x -1.047 z -1.356
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+N3848 GAP without the side: places 44; not through 42
+
+ ❯ |others| src/scenes/escape/gap.test.ts (8 tests | 2 failed) 23204ms
+     ✓ takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere  3784ms
+     × takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them 546ms
+     ✓ term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap 112ms
+     ✓ term 2: the side is no thing of world/layout.json, and the ground of the world is as it is without it 2ms
+     × term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood 1451ms
+     ✓ term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side  2995ms
+     ✓ leaves the gap as it was: on the line through its middle he walks through as before, in the same ticks with the side and without it 201ms
+     ✓ fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line  14098ms
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides
+GAP-SIDEWAYS 13 places where one stands, 455 walks from them: 0 not through
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+N4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+N4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ ❯ |others| src/scenes/landing/boat-way.test.ts (4 tests | 1 failed) 44062ms
+     ✓ brings a person who only holds W to the dock: from the first tick, from tick 22 and from the middle of the glide, with the view untouched and turned up to 30 degrees to either side, and never off the boat before its rest  23691ms
+     ✓ brings a person who holds W only from the boat's rest to the dock: with the view untouched, to 10 degrees to the right and to 30 to the left  19576ms
+     ✓ has the boat's floor as wide as the way through it about the hull's middle, and while it rides in a seam's width to either side of the middle, with the walker's place on it 4ms
+     × finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock 785ms
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing
+GAP-SIDEWAYS in the copy whose side names no point: 149 not through of 455
+
+ ✓ |others| src/scenes/escape/gap-sideways.test.ts (4 tests) 45399ms
+     ✓ by the keys a visitor has: facing the gap, a sidestep key held alone ends where W ends at 90 degrees  2603ms
+     ✓ nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides  17403ms
+     ✓ fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing  25384ms
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+THROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > W from the side room's start at the three headings: where he stands, a sidestep and W free him, the key A at each of the three
+THROAT with the side, heading 275: stands true at [1.495, -2.200, -38.167] in flooded.open; freed by KeyA
+THROAT with the side, heading 280: stands true at [1.490, -2.200, -38.177] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.406, -2.200, -38.348] in flooded.open; freed by KeyA
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > fails on a broken copy: without the side he stands in the throat at each of the three headings, and the keys that free him are D, A, A, not the whole room's A, A, A
+THROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyD
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyA
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyA
+
+ ✓ |others| src/scenes/flooded/throat.test.ts (5 tests) 5486ms
+     ✓ W from the side room's start at the three headings: where he stands, a sidestep and W free him, the key A at each of the three  3025ms
+     ✓ fails on a broken copy: without the side he stands in the throat at each of the three headings, and the keys that free him are D, A, A, not the whole room's A, A, A  2448ms
+ ✓ |others| src/walk/wall-end.test.ts (7 tests) 159ms
+ ✓ |others| src/walk/wall-end-scan.test.ts (63 tests) 15052ms
+     ✓ landing, heading 320: one second after tick 655 he has left the end of the wall  830ms
+     ✓ landing, heading 325: one second after tick 656 he has left the end of the wall  532ms
+     ✓ boardwalk, heading 165: one second after tick 470 he has left the end of the wall  577ms
+     ✓ causeway, heading 145: one second after tick 532 he has left the end of the wall  450ms
+     ✓ causeway, heading 150: one second after tick 719 he has left the end of the wall  482ms
+     ✓ causeway, heading 210: one second after tick 505 he has left the end of the wall  310ms
+     ✓ roots, heading 5: one second after tick 255 he has left the end of the wall  302ms
+     ✓ roots, heading 200: one second after tick 345 he has left the end of the wall  321ms
+     ✓ flooded, heading 10: one second after tick 668 he has left the end of the wall  493ms
+     ✓ sideroom, heading 210: one second after tick 576 he has left the end of the wall  511ms
+     ✓ sideroom, heading 225: one second after tick 549 he has left the end of the wall  409ms
+     ✓ heart, heading 115: one second after tick 709 he has left the end of the wall  486ms
+     ✓ heart, heading 120: one second after tick 655 he has left the end of the wall  449ms
+     ✓ heart, heading 125: one second after tick 624 he has left the end of the wall  418ms
+     ✓ heart, heading 130: one second after tick 610 he has left the end of the wall  398ms
+     ✓ heart, heading 135: one second after tick 611 he has left the end of the wall  366ms
+     ✓ heart, heading 320: one second after tick 337 he has left the end of the wall  317ms
+     ✓ heart, heading 335: one second after tick 463 he has left the end of the wall  362ms
+     ✓ from the start, heading 320, he comes past the near mooring post and up onto the landing  406ms
+ ✓ |others| src/scenes/escape/gap-angles.test.ts (5 tests) 35239ms
+     ✓ takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap  12901ms
+     ✓ takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line  2206ms
+     ✓ takes one who walks straight at the door from the hall through, as before  416ms
+     ✓ fails on a broken copy: the round end asked first everywhere; the side alone everywhere  19709ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+AssertionError: without the side he stands from 0.08 m beside the line: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/scenes/escape/gap.test.ts:161:119
+    159|     const from = Array.from({ length: 2 * CLOSE_MOST + 1 }, (_, k) => …
+    160|     expect(from.some((m) => Math.abs(m - CREATURES_M) < 1e-9), 'the pl…
+    161|     expect(walk(beside(CREATURES_M), yawOut, bare).through, 'without t…
+       |                                                                                                                       ^
+    162|     const runs = from.map((m) => ({ m, ...walk(beside(m), yawOut, worl…
+    163|     const stood = runs.filter((r) => !r.through);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/scenes/escape/gap.test.ts:212:31
+    210|     for (const p of [from[0], from[Math.floor(from.length / 4)], from[…
+    211|       const asItWas = walk(p, yawOut, bare);
+    212|       expect(asItWas.through).toBe(false);
+       |                               ^
+    213|       expect(walk(p, yawOut, world0)).toEqual(asItWas);
+    214|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| src/scenes/landing/boat-way.test.ts > the way off the boat > finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock
+AssertionError: expected 'landing.dock' to be 'landing.boat' // Object.is equality
+
+Expected: "landing.boat"
+Received: "landing.dock"
+
+ ❯ src/scenes/landing/boat-way.test.ts:112:42
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  3 failed | 93 passed (96)
+   Start at  13:08:10
+   Duration  61.80s (transform 1.87s, setup 0ms, import 10.67s, tests 168.60s, environment 1ms)
+
+--- end of output ---

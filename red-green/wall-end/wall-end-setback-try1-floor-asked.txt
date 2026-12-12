@@ -1,0 +1,110 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-wall-end, HEAD 649a6f9282de087679669a0568e6f34cf6935307
+tree against that head (git status --short, whole; nothing listed = equal):  M src/walk/state.ts; M src/walk/wall-end.test.ts;?? dist;?? node_modules;?? references;
+when: started 5:52:04 AM MT, Dec 12; ended 5:52:20 AM MT, Dec 12
+what: GREEN: src/walk/wall-end.test.ts with the mend of the set-back wall in the working tree (not yet committed)
+command: npx vitest run src/walk/wall-end.test.ts src/walk/wall-end-scan.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/walk/wall-end.test.ts (7 tests) 227ms
+ ❯ |others| src/walk/wall-end-scan.test.ts (63 tests | 2 failed) 13065ms
+     ✓ are the scan's 61 2ms
+     ✓ landing, heading 320: one second after tick 655 he has left the end of the wall  601ms
+     ✓ landing, heading 325: one second after tick 656 he has left the end of the wall  465ms
+     ✓ boardwalk, heading 165: one second after tick 470 he has left the end of the wall  365ms
+     ✓ crossing, heading 205: one second after tick 78 he has left the end of the wall 105ms
+     × crossing, heading 210: one second after tick 77 he has left the end of the wall 121ms
+     × crossing, heading 215: one second after tick 78 he has left the end of the wall 126ms
+     ✓ causeway, heading 30: one second after tick 118 he has left the end of the wall 125ms
+     ✓ causeway, heading 50: one second after tick 181 he has left the end of the wall 157ms
+     ✓ causeway, heading 55: one second after tick 197 he has left the end of the wall 180ms
+     ✓ causeway, heading 60: one second after tick 217 he has left the end of the wall 226ms
+     ✓ causeway, heading 65: one second after tick 248 he has left the end of the wall 178ms
+     ✓ causeway, heading 145: one second after tick 532 he has left the end of the wall  353ms
+     ✓ causeway, heading 150: one second after tick 719 he has left the end of the wall  427ms
+     ✓ causeway, heading 210: one second after tick 505 he has left the end of the wall  306ms
+     ✓ causeway, heading 220: one second after tick 279 he has left the end of the wall 254ms
+     ✓ causeway, heading 295: one second after tick 248 he has left the end of the wall 178ms
+     ✓ causeway, heading 300: one second after tick 217 he has left the end of the wall 146ms
+     ✓ causeway, heading 305: one second after tick 197 he has left the end of the wall 134ms
+     ✓ causeway, heading 310: one second after tick 181 he has left the end of the wall 125ms
+     ✓ causeway, heading 330: one second after tick 118 he has left the end of the wall 96ms
+     ✓ gate, heading 70: one second after tick 99 he has left the end of the wall 92ms
+     ✓ gate, heading 290: one second after tick 99 he has left the end of the wall 82ms
+     ✓ roots, heading 5: one second after tick 255 he has left the end of the wall 224ms
+     ✓ roots, heading 170: one second after tick 116 he has left the end of the wall 142ms
+     ✓ roots, heading 175: one second after tick 117 he has left the end of the wall 116ms
+     ✓ roots, heading 200: one second after tick 345 he has left the end of the wall 235ms
+     ✓ roots, heading 245: one second after tick 117 he has left the end of the wall 107ms
+     ✓ roots, heading 250: one second after tick 116 he has left the end of the wall 104ms
+     ✓ flooded, heading 10: one second after tick 668 he has left the end of the wall  551ms
+     ✓ flooded, heading 120: one second after tick 124 he has left the end of the wall 123ms
+     ✓ flooded, heading 125: one second after tick 120 he has left the end of the wall 117ms
+     ✓ flooded, heading 280: one second after tick 123 he has left the end of the wall 117ms
+     ✓ flooded, heading 285: one second after tick 127 he has left the end of the wall 113ms
+     ✓ sideroom, heading 15: one second after tick 110 he has left the end of the wall 110ms
+     ✓ sideroom, heading 40: one second after tick 55 he has left the end of the wall 73ms
+     ✓ sideroom, heading 45: one second after tick 53 he has left the end of the wall 72ms
+     ✓ sideroom, heading 50: one second after tick 53 he has left the end of the wall 76ms
+     ✓ sideroom, heading 55: one second after tick 55 he has left the end of the wall 80ms
+     ✓ sideroom, heading 60: one second after tick 59 he has left the end of the wall 83ms
+     ✓ sideroom, heading 145: one second after tick 300 he has left the end of the wall 215ms
+     ✓ sideroom, heading 150: one second after tick 280 he has left the end of the wall 213ms
+     ✓ sideroom, heading 155: one second after tick 263 he has left the end of the wall 186ms
+     ✓ sideroom, heading 160: one second after tick 251 he has left the end of the wall 252ms
+     ✓ sideroom, heading 165: one second after tick 241 he has left the end of the wall 173ms
+     ✓ sideroom, heading 170: one second after tick 234 he has left the end of the wall 169ms
+     ✓ sideroom, heading 175: one second after tick 229 he has left the end of the wall 166ms
+     ✓ sideroom, heading 180: one second after tick 229 he has left the end of the wall 167ms
+     ✓ sideroom, heading 210: one second after tick 576 he has left the end of the wall  335ms
+     ✓ sideroom, heading 225: one second after tick 549 he has left the end of the wall  327ms
+     ✓ sideroom, heading 325: one second after tick 55 he has left the end of the wall 68ms
+     ✓ sideroom, heading 330: one second after tick 53 he has left the end of the wall 64ms
+     ✓ sideroom, heading 335: one second after tick 54 he has left the end of the wall 66ms
+     ✓ heart, heading 115: one second after tick 709 he has left the end of the wall  426ms
+     ✓ heart, heading 120: one second after tick 655 he has left the end of the wall  463ms
+     ✓ heart, heading 125: one second after tick 624 he has left the end of the wall  379ms
+     ✓ heart, heading 130: one second after tick 610 he has left the end of the wall  356ms
+     ✓ heart, heading 135: one second after tick 611 he has left the end of the wall  358ms
+     ✓ heart, heading 205: one second after tick 318 he has left the end of the wall 209ms
+     ✓ heart, heading 315: one second after tick 348 he has left the end of the wall 226ms
+     ✓ heart, heading 320: one second after tick 337 he has left the end of the wall 270ms
+     ✓ heart, heading 335: one second after tick 463 he has left the end of the wall 273ms
+     ✓ from the start, heading 320, he comes past the near mooring post and up onto the landing  401ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > crossing, heading 210: one second after tick 77 he has left the end of the wall
+AssertionError: expected 0.0005310560847811981 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| src/walk/wall-end-scan.test.ts > the ends of the site's walls that the scan found him standing at > crossing, heading 215: one second after tick 78 he has left the end of the wall
+AssertionError: expected 0.00031958180338677143 to be greater than 0.4
+ ❯ src/walk/wall-end-scan.test.ts:123:80
+    121|       it(`${preset}, heading ${headingDeg}: one second after tick ${ti…
+    122|         const state = walkTo(preset, headingDeg, tick + hz);
+    123|         expect(Math.hypot(state.walker.feet[0] - x, state.walker.feet[…
+       |                                                                                ^
+    124|       });
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 68 passed (70)
+   Start at  12:52:05
+   Duration  14.39s (transform 908ms, setup 0ms, import 1.71s, tests 13.29s, environment 0ms)
+
+--- end of output ---
