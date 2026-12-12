@@ -15,13 +15,13 @@
         "words": "Brandon, Dec 11, 2026, 10:38 AM MT, in Partner's chat, relayed by Partner (house rule 23), one clause on another project left out by the lead: \"Also, you gave me a bunch of recommendations earlier. I'll go with all of them across the board except for [a clause on another project, left out by the lead]. You may go ahead and message all the chats with your recommendations, though I may have already updated them with a direction because that was a message you sent last night I believe.\" It answers Partner's message of 10:11 AM MT: \"You are approving 36 more quality hours, as you did on Dec 6. ... I recommend yes, starting once the whole experience plays on the published copy.\""
       }
     ],
-    "usedHours": 70.92009999999999,
+    "usedHours": 73.28084305555555,
     "startedAt": "2026-12-04T21:27:55.980Z",
-    "running": false,
+    "running": true,
     "buildTeamDone": false,
     "check": "answered"
   },
-  "lastTickAt": "2026-12-11T18:29:32.999Z",
+  "lastTickAt": "2026-12-12T04:29:06.390Z",
   "lastStatusAt": "2026-12-09T04:56:07.265Z",
   "log": [
     {
@@ -191,6 +191,14 @@
     {
       "at": "2026-12-11T18:29:32.999Z",
       "what": "36 quality hours added; the limit is now 108 hours. His words: Brandon, Dec 11, 2026, 10:38 AM MT, in Partner's chat, relayed by Partner (house rule 23), one clause on another project left out by the lead: \"Also, you gave me a bunch of recommendations earlier. I'll go with all of them across the board except for [a clause on another project, left out by the lead]. You may go ahead and message all the chats with your recommendations, though I may have already updated them with a direction because that was a message you sent last night I believe.\" It answers Partner's message of 10:11 AM MT: \"You are approving 36 more quality hours, as you did on Dec 6. ... I recommend yes, starting once the whole experience plays on the published copy.\""
+    },
+    {
+      "at": "2026-12-12T02:07:27.715Z",
+      "what": "no time added: a gap of 458 minutes, longer than a working task leaves (120 minutes)"
+    },
+    {
+      "at": "2026-12-12T02:07:27.715Z",
+      "what": "quality clock running"
     }
   ],
   "build": {
@@ -198,12 +206,12 @@
     "hoursByPhase": {
       "0": 2.981285555555555,
       "1": 2.7015980555555554,
-      "2": 99.1605391666667
+      "2": 101.52128222222225
     }
   },
   "task": {
-    "number": 34,
-    "startedAt": "2026-12-11T18:29:32.999Z",
+    "number": 35,
+    "startedAt": "2026-12-12T02:07:27.715Z",
     "bootId": "b47d8f81-432d-4038-b75b-cc342f60ac59"
   }
 }

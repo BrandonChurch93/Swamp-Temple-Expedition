@@ -21,7 +21,7 @@ import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
-import { RoomWater, coneFactsOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
+import { RoomWater, coneFactsOf, feetOf, risenOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 import { surfaceOf as sheetHasSurface, waterDrawnOf, type SheetDrawn, type WaterFacts } from './water-drawn.ts';
@@ -440,6 +440,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         // flooded room's at the layout's line; water that rises in a room where it stands now).
         const pool = room && scene.picture ? wetRoomOf(scene.picture, roundSides, room, look.water.mirrorKeepUnderM) : null;
         const stands = pool && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
+        // Water that has risen in the room (the flood of the escape) wears the look file's own block for it, with
+        // foam round where water that flies comes down on it; every other room's water wears what it wore (./pool.ts, wear).
+        roomWater.wear(stands !== null && room !== null && scene.picture !== null && risenOf(scene.picture, roundSides, stands, room, areas, look.water.mirrorKeepUnderM), stands, stands && scene.picture ? feetOf(scene.picture, stands, look.water.mirrorKeepUnderM) : []);
         const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
         // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
         const sunk = stands && !pooled ? stands : null;
