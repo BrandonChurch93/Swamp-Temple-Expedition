@@ -1,0 +1,692 @@
+151828	written by the build	/home/user/workspace/hands-turn-wt/dist/THIRD-PARTY-NOTICES.txt
+1400100	written by the build	/home/user/workspace/hands-turn-wt/dist/assets/_virtual_showcase-world-BdFbEhhF.js
+7859	written by the build	/home/user/workspace/hands-turn-wt/dist/assets/index-BgKFgfEO.js
+46338	written by the build	/home/user/workspace/hands-turn-wt/dist/assets/interface-CxK7u4O1.js
+605167	written by the build	/home/user/workspace/hands-turn-wt/dist/assets/random-Cx10-bVT.js
+28530	written by the build	/home/user/workspace/hands-turn-wt/dist/assets/testscene-pYW6jMUV.js
+211807	written by the build	/home/user/workspace/hands-turn-wt/dist/assets/walked-DGJuhO-w.js
+1433366	written by the build	/home/user/workspace/hands-turn-wt/dist/assets/world-BB4TYvHc.js
+2038	written by the build	/home/user/workspace/hands-turn-wt/dist/index.html
+2090422	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/alligator/alligator-hide.colour.png
+1901199	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/alligator/alligator-hide.height.png
+2744617	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/alligator/alligator-hide.normal.png
+593352	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/alligator/alligator.glb
+184	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/alligator/models.json
+60008	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/bed-under-the-boardwalk.glb
+310588	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/boardwalk-bend-1.glb
+203164	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/boardwalk-bend-2.glb
+314072	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/boardwalk-last-run-to-the-break.glb
+118288	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/bracket-fungus.glb
+5258	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/canopy-gaps.json
+1520720	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/canopy.glb
+2569180	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/causeway-thick-vines-that-close-the-way.glb
+798	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/causeway.models.json
+22312	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-climb.glb
+13596	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-old-post-left-1.glb
+13800	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-old-post-left-2.glb
+13856	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-old-post-left-3.glb
+13848	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-old-post-right-1.glb
+13768	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-old-post-right-2.glb
+291156	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-pale-roots-under-the-surface-on-the-path.glb
+11264	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-sunken-plank-on-the-path.glb
+1217824	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-trunk-behind-the-platform-left.glb
+683128	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-trunk-crossing-left-far.glb
+793936	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-trunk-crossing-left.glb
+901872	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-trunk-crossing-right-1.glb
+921864	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-trunk-crossing-right-2.glb
+684528	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing-trunk-crossing-right-far.glb
+3837	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/crossing.models.json
+464629	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/cut-vine-wood.colour.png
+150128	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/cut-vine-wood.height.png
+570555	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/cut-vine-wood.normal.png
+8874314	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/dock-and-boardwalk-wood.colour.png
+706485	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/dock-and-boardwalk-wood.height.png
+2122729	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/dock-and-boardwalk-wood.normal.png
+88520	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/fallen-branch-across-the-planks.glb
+1270987	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/hanging-moss.colour.png
+298596	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/hanging-moss.glb
+232524	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-bed-under-the-landing.glb
+364400	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-boardwalk-first-run-from-the-platform.glb
+25272	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-boardwalk-post.glb
+25432	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-dock-post-centre-far.glb
+25432	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-dock-post-far-left.glb
+25220	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-dock-post-far-right.glb
+25380	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-dock-post-leaning-left.glb
+25152	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-dock-post-right-far.glb
+52856	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-flat-boat.dressing.glb
+492384	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb
+212920	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-landing-platform-of-the-dock.glb
+25212	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern.glb
+196844	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-pale-roots-under-the-surface-beside-the-dock.glb
+22680	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-step-off.glb
+10724	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-sunken-plank-beside-the-dock.glb
+628056	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-trunk-far-left.glb
+722800	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-trunk-far-right.glb
+621380	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-trunk-left-far.glb
+770504	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-trunk-left.glb
+713100	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-trunk-right-near.glb
+528496	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing-trunk-right-of-the-boardwalk.glb
+6146	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/landing.models.json
+2371726	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/leafy-door-vines.colour.png
+663876	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/leafy-door-vines.height.png
+2579128	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/leafy-door-vines.normal.png
+876684	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/lianas.glb
+820115	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/log-cut-end.colour.png
+9528	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-beam-between-the-piers.glb
+56768	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-bracket-fungi-on-left-wall.glb
+41036	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-bracket-fungi-on-right-wall.glb
+15068	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-broken-wood-on-floor-slabs.glb
+15156	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-fallen-branch-on-the-floor-at-the-left.glb
+578728	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-floor-slabs.glb
+718892	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-left-wall.glb
+31492	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-low-bracket-fungi-on-left-wall.glb
+28364	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-low-bracket-fungi-on-right-wall.glb
+725976	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-right-wall.glb
+39948	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-roof-slabs-far.glb
+87712	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-roof-slabs-near.glb
+14084	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-rootlets-under-roof-slabs-far.glb
+26592	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-rootlets-under-roof-slabs-near.glb
+32908	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-roots-climbing-left-wall.glb
+40856	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-roots-through-hole-in-the-roof.glb
+159988	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-spiked-log-1.log.glb
+338900	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-spiked-log-1.ropes.glb
+159676	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-spiked-log-2.log.glb
+360956	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-spiked-log-2.ropes.glb
+159436	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-spiked-log-3.log.glb
+316188	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-spiked-log-3.ropes.glb
+18496	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-wall-pier-left.glb
+16076	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun-wall-pier-right.glb
+8550	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/logrun.models.json
+14632	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/loose-plank-standing-on-end-at-the-break.glb
+68417	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/models.json
+1173804	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/near-trunk-left-of-the-break.glb
+1245720	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/near-trunk-right-of-the-break.glb
+491224	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/reeds.glb
+67260	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/snapped-posts-at-the-break.glb
+7442762	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/swamp-trunk-bark-grey.colour.png
+9158698	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/swamp-trunk-bark.colour.png
+757949	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/swamp-trunk-bark.height.png
+2737538	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/swamp-trunk-bark.normal.png
+84748	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/torn-planks-at-the-break.glb
+1289412	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/trunk-boardwalk-left.glb
+1330076	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/trunk-boardwalk-right.glb
+5426288	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/vine-curtain-across-the-boardwalk.cut.glb
+4076672	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/vine-curtain-across-the-boardwalk.whole.glb
+1230912	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/boardwalk/vine-leaf.colour.png
+2058844	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/causeway-deck-paved-way.glb
+1664020	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/causeway-deck-paved-way.preview.glb
+1805432	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/causeway-deck-paved-way.preview.stone-height.png
+362560	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/causeway-deck-paved-way.rough.glb
+306517	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/causeway-deck-paved-way.rough.stone-height.png
+1700816	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/causeway-deck-paved-way.stone-height.png
+3992972	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-in-the-water-left.preview.glb
+1344659	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png
+1344836	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-in-the-water-left.rough.glb
+485090	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png
+1845616	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-in-the-water-right.preview.glb
+1431696	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png
+624708	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-in-the-water-right.rough.glb
+488420	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png
+17196	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.mound.glb
+1875316	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb
+1219101	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png
+611052	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.glb
+440968	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png
+4145596	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/far-left-head-wrapped-in-roots.preview.glb
+1414580	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png
+1403120	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/far-left-head-wrapped-in-roots.rough.glb
+491721	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/far-left-head-wrapped-in-roots.rough.stone-height.png
+1983720	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/far-right-head-plain-brow-band.preview.glb
+1410304	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/far-right-head-plain-brow-band.preview.stone-height.png
+630500	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/far-right-head-plain-brow-band.rough.glb
+489430	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/far-right-head-plain-brow-band.rough.stone-height.png
+517144	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-side-wall-left.rough.glb
+444354	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-side-wall-left.rough.stone-height.png
+519164	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-side-wall-right.rough.glb
+436601	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-side-wall-right.rough.stone-height.png
+1452772	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-1.glb
+851232	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-1.preview.glb
+557084	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-1.preview.stone-height.png
+523440	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-1.rough.glb
+382683	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-1.rough.stone-height.png
+704503	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-1.stone-height.png
+202536	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-10.rough.glb
+142385	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-10.rough.stone-height.png
+1232508	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-2.glb
+819380	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-2.preview.glb
+544572	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-2.preview.stone-height.png
+323624	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-2.rough.glb
+231795	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-2.rough.stone-height.png
+555995	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-2.stone-height.png
+1182844	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-3.glb
+789992	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-3.preview.glb
+523706	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-3.preview.stone-height.png
+239332	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-3.rough.glb
+145129	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-3.rough.stone-height.png
+510266	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-3.stone-height.png
+1227492	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-4.glb
+820936	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-4.preview.glb
+563603	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-4.preview.stone-height.png
+277452	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-4.rough.glb
+191645	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-4.rough.stone-height.png
+565575	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-4.stone-height.png
+1173628	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-5.glb
+1134376	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-5.preview.glb
+826025	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-5.preview.stone-height.png
+512480	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-5.rough.glb
+383918	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-5.rough.stone-height.png
+516816	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-5.stone-height.png
+1166012	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-6.glb
+763512	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-6.preview.glb
+522723	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-6.preview.stone-height.png
+351780	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-6.rough.glb
+245734	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-6.rough.stone-height.png
+527888	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-6.stone-height.png
+256788	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-7.rough.glb
+169311	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-7.rough.stone-height.png
+424188	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-8.rough.glb
+307564	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-8.rough.stone-height.png
+235064	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-9.rough.glb
+155529	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/flight-step-9.rough.stone-height.png
+505132	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-platform-left-wing.rough.glb
+503051	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-platform-left-wing.rough.stone-height.png
+515540	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-platform-right-wing.rough.glb
+508667	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-platform-right-wing.rough.stone-height.png
+6242472	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-wrapped-in-roots.glb
+4102964	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-wrapped-in-roots.preview.glb
+1428941	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-wrapped-in-roots.preview.stone-height.png
+1406160	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-wrapped-in-roots.rough.glb
+493355	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-wrapped-in-roots.rough.stone-height.png
+1378436	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/head-wrapped-in-roots.stone-height.png
+2024364	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-left.glb
+1576908	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-left.preview.glb
+1357832	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-left.preview.stone-height.png
+516124	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-left.rough.glb
+472586	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-left.rough.stone-height.png
+1394187	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-left.stone-height.png
+1999264	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-right.glb
+1552232	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-right.preview.glb
+1359375	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-right.preview.stone-height.png
+520600	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-right.rough.glb
+475317	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-right.rough.stone-height.png
+1393344	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/kerb-right.stone-height.png
+316785	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/models.json
+5620756	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/near-right-head-flat-disc-and-fringe.glb
+3528284	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb
+1387588	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png
+1255160	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb
+461225	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png
+1267620	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png
+1400368	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-far-left-head.preview.glb
+1586161	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png
+486740	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-far-left-head.rough.glb
+544396	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png
+1417012	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-far-right-head.preview.glb
+1523847	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png
+471568	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-far-right-head.rough.glb
+518889	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png
+1509972	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-near-left-head.preview.glb
+1517462	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png
+501196	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-near-left-head.rough.glb
+527263	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-near-left-head.rough.stone-height.png
+1497532	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-near-right-head.preview.glb
+1428992	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png
+498576	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-near-right-head.rough.glb
+500727	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/causeway/plinth-of-the-near-right-head.rough.stone-height.png
+8008	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/escape/made/falling-blocks-in-the-hall.glb
+249800	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/escape/made/flat-boat-waiting.glb
+2334	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/escape/made/models.json
+7300	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/escape/made/rough/falling-blocks-in-the-hall.glb
+144832	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/escape/made/rough/flat-boat-waiting.glb
+2330	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/escape/made/rough/models.json
+1538504	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/escape/made/rough/torrents-through-the-side-walls-of-the-hall.glb
+4161616	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb
+17448	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/back-wall-above-the-far-door.glb
+52576	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/back-wall-left-of-the-far-door.glb
+43780	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/back-wall-right-of-the-far-door.glb
+1383804	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/carved-head-on-the-back-wall-left-ring.glb
+1271792	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/carved-head-on-the-back-wall-middle-no-ring.glb
+1264700	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/carved-head-on-the-back-wall-right-ring.glb
+827472	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/carved-head-on-the-right-wall-far-ring-half-in-the-water.glb
+2819092	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/carved-head-on-the-right-wall-near-no-ring.glb
+55104	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/entry-wall-left-of-the-stair-mouth.glb
+3036	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/entry-wall-of-the-room-above-the-stair-mouth.glb
+52876	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/entry-wall-right-of-the-stair-mouth.glb
+3040	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/far-door-the-block-that-carries-the-middle-head.glb
+416280	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/floor-of-the-deep-pool-far-part.glb
+1188788	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/floor-of-the-deep-pool-main-part.glb
+93724	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/kerb-along-the-back-ledge.glb
+179848	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/kerb-along-the-landing.glb
+364100	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/kerb-along-the-right-ledge.glb
+166124	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/kerb-along-the-widened-left-end-front.glb
+137404	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/kerb-along-the-widened-left-end-side.glb
+198596	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/left-wall-above-the-doorway.glb
+737408	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/left-wall-beyond-the-doorway.glb
+1679136	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/left-wall-near-part.glb
+19425	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/models.json
+65124	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/pale-roots-on-the-floor-under-the-water.glb
+1441792	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/right-wall.glb
+16336	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/ring-back-wall-left-head.glb
+16256	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/ring-back-wall-right-head.glb
+1325588	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/ring-head-under-the-surface-in-the-pool.glb
+16360	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/ring-right-wall-far-head-half-in-the-water.glb
+47876	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/ring-under-the-surface.glb
+118408	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/roof-slabs-back-left-edge.glb
+37144	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/roof-slabs-back-strip.glb
+95192	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/roof-slabs-main.glb
+14764	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/back-wall-above-the-far-door.glb
+45620	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/back-wall-left-of-the-far-door.glb
+35944	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/back-wall-right-of-the-far-door.glb
+57624	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/carved-head-on-the-back-wall-left-ring.glb
+33368	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/carved-head-on-the-back-wall-middle-no-ring.glb
+34152	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/carved-head-on-the-back-wall-right-ring.glb
+33020	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/carved-head-on-the-right-wall-far-ring-half-in-the-water.glb
+42976	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/carved-head-on-the-right-wall-near-no-ring.glb
+45480	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/entry-wall-left-of-the-stair-mouth.glb
+3036	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/entry-wall-of-the-room-above-the-stair-mouth.glb
+42780	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/entry-wall-right-of-the-stair-mouth.glb
+3040	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/far-door-the-block-that-carries-the-middle-head.glb
+34012	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/floor-of-the-deep-pool-far-part.glb
+88452	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/floor-of-the-deep-pool-main-part.glb
+33452	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/kerb-along-the-back-ledge.glb
+58668	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/kerb-along-the-landing.glb
+118352	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/kerb-along-the-right-ledge.glb
+54268	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/kerb-along-the-widened-left-end-front.glb
+47964	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/kerb-along-the-widened-left-end-side.glb
+69620	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/left-wall-above-the-doorway.glb
+231376	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/left-wall-beyond-the-doorway.glb
+493956	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/left-wall-near-part.glb
+19330	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/models.json
+27776	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/pale-roots-on-the-floor-under-the-water.glb
+510804	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/right-wall.glb
+7540	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/ring-back-wall-left-head.glb
+7492	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/ring-back-wall-right-head.glb
+34804	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/ring-head-under-the-surface-in-the-pool.glb
+7584	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/ring-right-wall-far-head-half-in-the-water.glb
+7504	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/ring-under-the-surface.glb
+46952	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/roof-slabs-back-left-edge.glb
+23576	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/roof-slabs-back-strip.glb
+46576	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/roof-slabs-main.glb
+28648	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/stair-roof.glb
+128740	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/stair-side-wall-left.glb
+132036	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/stair-side-wall-right.glb
+2996	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-1.glb
+2980	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-10.glb
+2996	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-2.glb
+2984	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-3.glb
+2980	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-4.glb
+2980	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-5.glb
+2996	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-6.glb
+2996	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-7.glb
+2980	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-8.glb
+2980	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/step-down-9.glb
+17656	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/sunken-boulder-or-broken-piece.glb
+20596	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/sunken-head-pitted-on-its-side.glb
+101020	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/sunken-head-toppled-wrapped-in-roots.glb
+6920	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/sunken-plank.glb
+36104	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/wading-ledge-along-the-right-wall.glb
+14260	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb
+44084	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/wading-ledge-in-front-of-the-back-wall.glb
+27996	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/rough/wading-ledge-landing-at-the-foot-of-the-stair.glb
+52432	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/stair-roof.glb
+160856	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/stair-side-wall-left.glb
+165292	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/stair-side-wall-right.glb
+3000	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-1.glb
+2984	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-10.glb
+3000	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-2.glb
+2988	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-3.glb
+2984	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-4.glb
+2984	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-5.glb
+3000	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-6.glb
+3000	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-7.glb
+2984	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-8.glb
+2984	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/flooded/step-down-9.glb
+225316	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/sunken-boulder-or-broken-piece.glb
+242160	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/sunken-head-pitted-on-its-side.glb
+2021344	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/sunken-head-toppled-wrapped-in-roots.glb
+8288	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/sunken-plank.glb
+48948	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/wading-ledge-along-the-right-wall.glb
+18580	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb
+53740	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/wading-ledge-in-front-of-the-back-wall.glb
+36596	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/flooded/wading-ledge-landing-at-the-foot-of-the-stair.glb
+2451612	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/far-canopy.glb
+1690600	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/giant-tree-on-the-roof-front-trunk.glb
+1304194	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/gate/hanging-moss.colour.png
+2226072	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/hanging-moss.glb
+3164	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/gate/models.json
+264800	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/more-trunks-in-the-fog.glb
+481432	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/roots-over-the-temple-top.glb
+24992	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/door-jamb-left.glb
+40372	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/door-jamb-right.glb
+25536	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/door-lintel.glb
+612672	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/ferns-on-the-steps-of-the-temple-front.glb
+909320	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/forecourt-paving.glb
+664804	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.cut.glb
+341096	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.whole.glb
+1027268	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb
+39086	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/models.json
+2544860	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/roots-and-moss-over-the-tiers-of-the-temple-front.glb
+15248	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/door-jamb-left.glb
+29532	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/door-jamb-right.glb
+12028	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/door-lintel.glb
+612668	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/ferns-on-the-steps-of-the-temple-front.glb
+834860	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/forecourt-paving.glb
+664936	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/leafy-vines-and-hanging-roots-over-the-door.cut.glb
+341100	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/leafy-vines-and-hanging-roots-over-the-door.whole.glb
+1027272	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb
+39073	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/models.json
+613784	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/roots-and-moss-over-the-tiers-of-the-temple-front.glb
+203668	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/round-stone-door.glb
+69012	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/sill-slabs-under-the-door.glb
+55584	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/stone-in-the-corners-of-the-round-door-opening.glb
+115592	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/temple-front-base-tier-left.glb
+205316	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/temple-front-base-tier-right.glb
+100656	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/temple-front-second-tier-left.glb
+107676	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/temple-front-second-tier-right.glb
+57484	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/temple-front-third-tier-left.glb
+44440	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/temple-front-third-tier-right.glb
+45592	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/top-blocks-left.glb
+48096	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/top-blocks-right.glb
+23460	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/trunk-in-the-fog-left-of-the-front.glb
+23528	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/trunk-in-the-fog-right-of-the-front.glb
+38316	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/rough/wall-above-the-lintel.glb
+203672	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/round-stone-door.glb
+79208	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/sill-slabs-under-the-door.glb
+55580	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/stone-in-the-corners-of-the-round-door-opening.glb
+335532	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/temple-front-base-tier-left.glb
+511248	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/temple-front-base-tier-right.glb
+306228	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/temple-front-second-tier-left.glb
+312988	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/temple-front-second-tier-right.glb
+102004	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/temple-front-third-tier-left.glb
+79064	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/temple-front-third-tier-right.glb
+74628	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/top-blocks-left.glb
+77540	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/top-blocks-right.glb
+77184	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/trunk-in-the-fog-left-of-the-front.glb
+77600	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/trunk-in-the-fog-right-of-the-front.glb
+65340	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/stone/wall-above-the-lintel.glb
+283536	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/thin-bare-limbs.glb
+357428	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/gate/thin-roots-beside-the-door.glb
+56816	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/belt-hook.glb
+403469	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/disc-stone-pitted-grey.colour.png
+487269	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/disc-stone-pitted-grey.height.png
+944768	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/disc.glb
+1897404	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/hand-left.glb
+770024	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/hand-left.rough.glb
+1896984	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/hand-right.glb
+769984	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/hand-right.rough.glb
+936334	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/idol-stone-mottled-green.colour.png
+413687	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/idol-stone-mottled-green.height.png
+381532	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/idol.glb
+813855	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/lantern-tin.colour.png
+2087908	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/lantern.glb
+309481	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/machete-steel.colour.png
+658092	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/machete.glb
+8650	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/models.json
+35698	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/post-hook-iron.colour.png
+53548	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/post-hook.glb
+8287	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/rusted-tin.colour.png
+200981	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/sheath-leather.colour.png
+331144	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/hands/sheath.glb
+47692	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/tool-brass.colour.png
+248198	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/tool-copper.colour.png
+698400	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/tool-grip-wood.colour.png
+3255315	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/walker-skin.colour.png
+1044089	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/walker-skin.colour.rough.png
+2211955	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/walker-skin.height.png
+615346	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/hands/walker-skin.height.rough.png
+1722268	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/giant-tree-of-the-heart-crown.glb
+1409732	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/low-boughs-of-the-giant-tree-with-their-leaves.glb
+2716	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/heart/models.json
+75348	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/altar-under-the-tree.glb
+1767080	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-paving.glb
+78160	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-1.glb
+514392	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-10.glb
+500000	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-11.glb
+92188	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-12.glb
+77520	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-13.glb
+75928	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-14.glb
+341708	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-15.glb
+84760	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-2.glb
+68648	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-3.glb
+85848	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-4.glb
+540504	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-5.glb
+460144	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-6.glb
+543528	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-7.glb
+511900	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-8.glb
+529380	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/chamber-wall-run-9.glb
+270764	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb
+60924	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/fallen-fragment-carved-with-ripple-rings-near-right.glb
+143024	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/fallen-slab-carved-with-ripple-rings-near-left.glb
+578028	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/ferns-on-the-paving.glb
+183524	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/fluted-pier-near-left.glb
+151596	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/giant-tree-of-the-heart-root-flare.glb
+1509572	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/giant-tree-of-the-heart-trunk.glb
+29808	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/models.json
+854604	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/moss-on-the-chamber-wall-and-roots-down-it.glb
+441092	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/orchids-at-the-foot-of-the-tree.glb
+21532	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/passage-landing.glb
+24596	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/passage-roof.glb
+553788	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/passage-wall-left.glb
+311788	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/passage-wall-right.glb
+200548	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/pier-with-roots-near-right.glb
+1433700	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/roots-of-the-tree-down-its-trunk-and-over-the-altar.glb
+199136	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/roots-round-the-idol.cut.glb
+64200	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/roots-round-the-idol.whole.glb
+209492	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/roots-that-clasp-the-pier-at-the-near-right.glb
+39372	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/altar-under-the-tree.glb
+1477800	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-paving.glb
+53144	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-1.glb
+175428	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-10.glb
+167316	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-11.glb
+67452	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-12.glb
+54400	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-13.glb
+52640	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-14.glb
+222232	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-15.glb
+60268	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-2.glb
+49520	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-3.glb
+59760	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-4.glb
+184892	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-5.glb
+149504	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-6.glb
+188436	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-7.glb
+175428	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-8.glb
+181392	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/chamber-wall-run-9.glb
+44344	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb
+23848	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/fallen-fragment-carved-with-ripple-rings-near-right.glb
+47740	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/fallen-slab-carved-with-ripple-rings-near-left.glb
+578024	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/ferns-on-the-paving.glb
+155264	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/fluted-pier-near-left.glb
+17740	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/giant-tree-of-the-heart-root-flare.glb
+135860	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/giant-tree-of-the-heart-trunk.glb
+29767	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/models.json
+385656	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/moss-on-the-chamber-wall-and-roots-down-it.glb
+441084	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/orchids-at-the-foot-of-the-tree.glb
+16600	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/passage-landing.glb
+16004	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/passage-roof.glb
+332824	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/passage-wall-left.glb
+187316	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/passage-wall-right.glb
+168204	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/pier-with-roots-near-right.glb
+83536	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/roots-of-the-tree-down-its-trunk-and-over-the-altar.glb
+198948	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/roots-round-the-idol.cut.glb
+64192	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/roots-round-the-idol.whole.glb
+40832	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/roots-that-clasp-the-pier-at-the-near-right.glb
+9484	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/step-up-to-the-heart-1.glb
+9400	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/step-up-to-the-heart-2.glb
+9468	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/step-up-to-the-heart-3.glb
+9664	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/step-up-to-the-heart-4.glb
+11060	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/step-up-to-the-heart-5.glb
+10980	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/step-up-to-the-heart-6.glb
+46296	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/stepping-slabs-in-front-of-the-altar.glb
+30600	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/rough/thick-root-across-the-altar-front.glb
+10892	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/step-up-to-the-heart-1.glb
+12284	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/step-up-to-the-heart-2.glb
+12976	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/step-up-to-the-heart-3.glb
+14008	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/step-up-to-the-heart-4.glb
+15552	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/step-up-to-the-heart-5.glb
+16004	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/step-up-to-the-heart-6.glb
+54032	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/stepping-slabs-in-front-of-the-altar.glb
+59964	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/heart/stone/thick-root-across-the-altar-front.glb
+57812	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/arched-head-way-on-behind-the-webs.glb
+87840	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/broken-edge-hole-in-the-roof-above-the-webs.glb
+76192	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/broken-edge-near-hole-in-the-roof.glb
+17012	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/broken-left-jamb-way-on-behind-the-webs.glb
+17316	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/broken-right-jamb-way-on-behind-the-webs.glb
+31268	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/clinging-roots-on-the-left-wall.glb
+64800	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/entry-wall-above-the-way-in.glb
+74892	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/entry-wall-left-of-the-way-in.glb
+74856	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/entry-wall-right-of-the-way-in.glb
+64560	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/far-wall-above-the-way-on.glb
+79744	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/far-wall-left-of-the-way-on.glb
+82904	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/far-wall-right-of-the-way-on.glb
+2017832	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/floor-slabs.glb
+1197360	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/hanging-roots-thick-near-left.glb
+504512	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/hanging-roots-thick-right-over-the-murals.glb
+166088	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/hanging-roots-thin-across-the-hall.glb
+818320	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/left-wall.glb
+21632	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/loose-strands-before-the-pier.glb
+26764	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/roots/models.json
+1507500	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/murals-on-the-right-wall.glb
+36752	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/pale-mushrooms-at-the-foot-of-the-roots.glb
+604480	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/right-wall-lower.glb
+118904	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/right-wall-upper-far.glb
+53548	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/right-wall-upper-near.glb
+448848	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/root-mass-down-the-left-wall-at-the-far-end.glb
+405032	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/root-mass-down-the-right-wall-at-the-far-end.glb
+275060	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-from-the-vault-to-the-floor-before-the-webs-left.glb
+233664	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-from-the-vault-to-the-floor-before-the-webs-right.glb
+669436	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-hanging-from-the-vault-before-the-webs.glb
+46212	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-sprawling-over-the-floor-on-the-path.glb
+276404	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets.glb
+350872	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-that-grip-the-stones-of-the-left-wall-near.glb
+746676	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-that-grip-the-stones-of-the-right-wall.glb
+59920	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-through-hole-in-the-roof-above-the-webs.glb
+75988	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/roots-through-near-hole-in-the-roof.glb
+45628	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/arched-head-way-on-behind-the-webs.glb
+87164	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/broken-edge-hole-in-the-roof-above-the-webs.glb
+68800	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/broken-edge-near-hole-in-the-roof.glb
+14332	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/broken-left-jamb-way-on-behind-the-webs.glb
+14608	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/broken-right-jamb-way-on-behind-the-webs.glb
+13260	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/clinging-roots-on-the-left-wall.glb
+39192	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/entry-wall-above-the-way-in.glb
+47652	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/entry-wall-left-of-the-way-in.glb
+47192	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/entry-wall-right-of-the-way-in.glb
+39188	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/far-wall-above-the-way-on.glb
+52332	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/far-wall-left-of-the-way-on.glb
+53872	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/far-wall-right-of-the-way-on.glb
+1689172	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/floor-slabs.glb
+306736	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/hanging-roots-thick-near-left.glb
+129136	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/hanging-roots-thick-right-over-the-murals.glb
+70056	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/hanging-roots-thin-across-the-hall.glb
+500112	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/left-wall.glb
+10652	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/loose-strands-before-the-pier.glb
+26728	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/models.json
+130240	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/murals-on-the-right-wall.glb
+15616	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/pale-mushrooms-at-the-foot-of-the-roots.glb
+359704	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/right-wall-lower.glb
+67384	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/right-wall-upper-far.glb
+33324	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/right-wall-upper-near.glb
+121292	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/root-mass-down-the-left-wall-at-the-far-end.glb
+114280	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/root-mass-down-the-right-wall-at-the-far-end.glb
+81772	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-from-the-vault-to-the-floor-before-the-webs-left.glb
+71728	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-from-the-vault-to-the-floor-before-the-webs-right.glb
+208828	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-hanging-from-the-vault-before-the-webs.glb
+15044	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-sprawling-over-the-floor-on-the-path.glb
+80236	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets.glb
+100588	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-that-grip-the-stones-of-the-left-wall-near.glb
+210124	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-that-grip-the-stones-of-the-right-wall.glb
+23248	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-through-hole-in-the-roof-above-the-webs.glb
+28572	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/roots-through-near-hole-in-the-roof.glb
+16324	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/square-pier-left-1.glb
+84212	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/square-pier-left-2.glb
+19396	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/square-pier-left-3.glb
+19404	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/square-pier-right-1.glb
+84776	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/square-pier-right-2.glb
+19284	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/square-pier-right-3.glb
+108524	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/stepped-vault-course-1-left.glb
+107816	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/stepped-vault-course-1-right.glb
+164624	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/stepped-vault-course-2-left.glb
+152668	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/stepped-vault-course-2-right.glb
+267996	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/stepped-vault-course-3-left.glb
+270592	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/stepped-vault-course-3-right.glb
+277272	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/strands-down-the-left-wall.glb
+56520	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/strands-down-the-right-wall.glb
+35060	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/strands-twisting-into-one-trunk-at-the-pier.glb
+57536	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/vault-crown-entry-end.glb
+18048	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/vault-crown-middle.glb
+26412	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/veil-of-web-hole-in-the-roof-above-the-webs.glb
+41552	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/web-sheets-on-the-left-wall.glb
+95568	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/rough/webs-across-the-far-end.glb
+22408	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/square-pier-left-1.glb
+184488	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/square-pier-left-2.glb
+25328	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/square-pier-left-3.glb
+24892	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/square-pier-right-1.glb
+180996	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/square-pier-right-2.glb
+25784	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/square-pier-right-3.glb
+143336	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/stepped-vault-course-1-left.glb
+144036	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/stepped-vault-course-1-right.glb
+230284	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/stepped-vault-course-2-left.glb
+224684	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/stepped-vault-course-2-right.glb
+377356	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/stepped-vault-course-3-left.glb
+376440	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/stepped-vault-course-3-right.glb
+1163156	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/strands-down-the-left-wall.glb
+173896	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/strands-down-the-right-wall.glb
+91896	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/strands-twisting-into-one-trunk-at-the-pier.glb
+75316	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/vault-crown-entry-end.glb
+24724	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/vault-crown-middle.glb
+77168	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/veil-of-web-hole-in-the-roof-above-the-webs.glb
+159116	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/web-sheets-on-the-left-wall.glb
+334552	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/roots/webs-across-the-far-end.glb
+49992	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/bedroll.glb
+90136	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/cans-mug-and-candle-stub.glb
+883496	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/cell-back-wall.glb
+357196	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/cell-floor.glb
+18384	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/cell-roof-edge.glb
+55732	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/cell-roof-main.glb
+1295432	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/cell-wall-left-of-the-camera.glb
+282948	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/cell-wall-right-of-the-camera.glb
+260676	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/jamb-left-of-the-camera.glb
+1519772	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/jamb-right-of-the-camera.glb
+486248	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/journal-on-the-raised-slab.glb
+8785	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/sideroom/models.json
+442320	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/raised-slab.glb
+13984	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/bedroll.glb
+21324	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/cans-mug-and-candle-stub.glb
+212308	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/cell-back-wall.glb
+59380	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/cell-floor.glb
+9296	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/cell-roof-edge.glb
+23280	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/cell-roof-main.glb
+196052	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/cell-wall-left-of-the-camera.glb
+119632	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/cell-wall-right-of-the-camera.glb
+45768	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/jamb-left-of-the-camera.glb
+220592	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/jamb-right-of-the-camera.glb
+31396	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/journal-on-the-raised-slab.glb
+8227	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/models.json
+42204	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/raised-slab.glb
+22588	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/rusted-lantern-on-its-side.glb
+9236	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-floor-wet-end.glb
+13516	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-landing.glb
+20920	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-roof.glb
+6360	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-step-up-1.glb
+9084	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-step-up-2.glb
+6440	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-step-up-3.glb
+30844	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-step-up-4.glb
+23968	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-step-up-5.glb
+37116	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-step-up-6.glb
+419348	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-wall-north.glb
+397440	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/side-passage-wall-south.glb
+179744	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rough/skeleton-sitting-against-the-back-wall.glb
+32688	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/rusted-lantern-on-its-side.glb
+17000	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-floor-wet-end.glb
+93716	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-landing.glb
+50096	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-roof.glb
+10776	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-step-up-1.glb
+16792	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-step-up-2.glb
+13244	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-step-up-3.glb
+390184	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-step-up-4.glb
+342204	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-step-up-5.glb
+494544	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-step-up-6.glb
+1284900	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-wall-north.glb
+1250680	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/side-passage-wall-south.glb
+1532232	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/sideroom/skeleton-sitting-against-the-back-wall.glb
+17	copy of the public folder at the head	/home/user/workspace/hands-turn-wt/dist/models/spider/models.json
+2761120	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/spider/spider.glb
+1292428	written by the build (a model of the public folder, written smaller)	/home/user/workspace/hands-turn-wt/dist/models/spider/spider.rough.glb
