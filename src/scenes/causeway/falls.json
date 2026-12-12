@@ -1,0 +1,46 @@
+{
+  "note": "Written by src/scenes/causeway/falls/make_falls.py; not edited by hand. The causeway's running water as made files: the threads over each riser of the flight and the fall beside it on each side, in the frame of world/layout.json, drawn with no pose (./draw.ts, falls). `of` is the thing of the layout whose part a file is drawn as a piece of: the flight's wall on its side, since src/scenes/causeway/causeway.test.ts holds the parts of the causeway's models to the vines' and the built stone's; a part of the water's own is the lead's to rule.",
+  "seed": 1304,
+  "piece": "falls",
+  "material": "torrent-water",
+  "files": [
+    {
+      "side": "left",
+      "of": "Flight side wall, left",
+      "file": "public/models/causeway/water-over-the-steps-left.glb",
+      "bytes": 336244,
+      "sha256": "73e41abf5be767bee9d1e454fa037464097a3511e3f49c07a9932dd49dfa7806",
+      "triangles": 4971,
+      "points": 4582,
+      "min": [
+        -4.0806,
+        -1.194,
+        19.62
+      ],
+      "max": [
+        -0.1169,
+        0.0379,
+        21.8812
+      ]
+    },
+    {
+      "side": "right",
+      "of": "Flight side wall, right",
+      "file": "public/models/causeway/water-over-the-steps-right.glb",
+      "bytes": 336244,
+      "sha256": "501bab572b6655097bd1fad1352e3084cf6b2cd84c7d479ffcaa7b025af43ec7",
+      "triangles": 4971,
+      "points": 4582,
+      "min": [
+        0.147,
+        -1.194,
+        19.62
+      ],
+      "max": [
+        4.1557,
+        0.0406,
+        21.902
+      ]
+    }
+  ]
+}

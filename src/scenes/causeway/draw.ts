@@ -23,6 +23,7 @@ import { areaOf, buildOf, partOf, solidOf, type UnitBuild } from '../area.ts';
 import { builtModels, fallingModels, PIECES, type ModelTable } from '../boardwalk/models.ts';
 import { fallTicks, type CutSlot } from '../cut.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
+import fallsRecord from './falls.json';
 import pond from './pond.json';
 import { builtHeads, stone } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
@@ -93,7 +94,7 @@ export function weirs(sources: WalkSources, file: Pond = pond): BuiltModel[] {
     const [x, y, z] = wing.pose.p;
     return { ...wing, piece: file.weirPiece, pose: { p: [x + weir.byM[0], y + weir.byM[1], z + weir.byM[2]], q: wing.pose.q } };
   });
-  return [...front, ...rims(sources, file)];
+  return [...front, ...rims(sources, file), ...falls()];
 }
 
 /**
@@ -112,6 +113,20 @@ export function rims(sources: WalkSources, file: Pond = pond): BuiltModel[] {
     if (tall === undefined) throw new Error(`causeway: "${rim.of}" of world/layout.json has no size.`);
     return { ...wall, piece: `${file.rimPiece} ${i + 1}`, pose: { p: [rim.x, rim.topY - tall, rim.z], q: turnAboutY((solid.turn_y_deg ?? 0) + rim.turnDeg) } };
   });
+}
+
+/**
+ * The causeway's running water (./falls.json, the record ./falls/make_falls.py writes beside its files): the threads
+ * over each riser of the flight and the fall beside the flight on each side, with the foam at its foot, as the approved
+ * picture S04 has them (the lead's words of Dec 12, 2026, 3:32 PM MT; the deputy's note n4661). One made file a side,
+ * its points in the layout's own frame, so it is drawn with no pose and no turn, the same file at every tier; its one
+ * surface is the look's for running water built as made files. Each is a piece of the part of the flight's wall on its
+ * side (the record's `of`: the causeway's test holds its models' parts to the vines' and the built stone's). It is
+ * the same at every tick: nothing here reads the tick, the state or a clock. No thing of the layout: no floor, no
+ * solid, and it stops nobody. Handed in by `weirs`, after the rims.
+ */
+export function falls(record: typeof fallsRecord = fallsRecord): BuiltModel[] {
+  return record.files.map((row): BuiltModel => ({ is: 'model', part: partOf(UNIT, row.of), unit: UNIT, standIn: false, piece: record.piece, file: row.file, pose: { p: [0, 0, 0], q: [0, 0, 0, 1] } }));
 }
 
 export const drawing: FolderDrawing<CausewaySlot> = {

@@ -308,6 +308,7 @@
         "files": [
           "public/models/causeway/flight-side-wall-left.rough.glb",
           "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
+   "public/models/causeway/water-over-the-steps-left.glb",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
@@ -329,6 +330,7 @@
         "files": [
           "public/models/causeway/flight-side-wall-right.rough.glb",
           "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
+   "public/models/causeway/water-over-the-steps-right.glb",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
