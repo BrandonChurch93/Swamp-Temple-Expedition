@@ -1,0 +1,15 @@
+WHO scenes_near_builder
+ON the lead's word of 10:17 PM MT Dec 11 (ASK 55, by the deputy's note n4315); listing on GitHub at agent/scenes-near-report ee474ba0ca03120bc3d3f1c068f28193064ec6ed play/room-ask55/
+DATE Fri Dec 11 22:23:52 MST 2026
+RUNNING tests, builds, bakes, stills (pgrep -f 'vitest|blender|tools/still|vite|npm'): 0
+FREE BEFORE work disk 719 MB; memory disk 801 MB
+COMMAND rm -r --one-file-system /home/user/workspace/ste-pairs/out/work/test-page
+RC 0
+GONE /home/user/workspace/ste-pairs/out/work/test-page
+FREE NOW work disk 1400 MB
+COMMAND rm -r --one-file-system /home/user/workspace/ste-set/dist
+RC 0
+GONE /home/user/workspace/ste-set/dist
+FREE NOW work disk 1736 MB
+FREE AFTER work disk 1736 MB; memory disk 801 MB
+ENDED Fri Dec 11 22:23:52 MST 2026
