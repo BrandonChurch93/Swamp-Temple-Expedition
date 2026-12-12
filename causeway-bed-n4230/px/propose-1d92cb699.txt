@@ -1,0 +1,24 @@
+causeway.test (S04)  p [-0.066, 0.947, 24.553]  look_at [-0.03, 0.91, 19.554]  vfov 45.03
+  as-is     water of area 3 84; water of area 4 3
+  A(-0.40)  UPPER water (area 3) 2985
+  A(-0.10)  UPPER water (area 3) 4760
+  A(+0.00)  UPPER water (area 3) 10738
+  B(-0.40)  UPPER water (area 3) 2985
+  B(-0.10)  UPPER water (area 3) 4395
+  B(+0.00)  UPPER water (area 3) 9453
+crossing.test (S03)  p [-0.006, 1.171, 37.0]  look_at [-0.002, 0.765, 32.017]  vfov 28.86
+  as-is     open plane beyond x 9 beside area 3, at -1.2 2610; water of area 2a 78757; water of area 3 8006
+  A(-0.40)  OPEN FACE near 10285; UPPER water (area 3) 7555; open plane beyond x 9 beside area 3, at -1.2 106; water of area 2a 78757
+  A(-0.10)  OPEN FACE near 15839; UPPER water (area 3) 7420; water of area 2a 78757
+  A(+0.00)  OPEN FACE near 17423; UPPER water (area 3) 8287; water of area 2a 78757
+  B(-0.40)  LOWER strip beside the flight (area 3) 3008; OPEN FACE near 6561; UPPER water (area 3) 4774; open plane beyond x 9 beside area 3, at -1.2 106; water of area 2a 78757
+  B(-0.10)  LOWER strip beside the flight (area 3) 3008; OPEN FACE near 9326; UPPER water (area 3) 5206; water of area 2a 78757
+  B(+0.00)  LOWER strip beside the flight (area 3) 3008; OPEN FACE near 10242; UPPER water (area 3) 5993; water of area 2a 78757
+gate.test (S05)  p [-0.08, 1.07, 12.5]  look_at [-0.076, 1.43, 7.513]  vfov 29.16
+  as-is     no water, no face
+  A(-0.40)  UPPER water (area 3) 1405
+  A(-0.10)  UPPER water (area 3) 7966
+  A(+0.00)  UPPER water (area 3) 10897
+  B(-0.40)  UPPER water (area 3) 1405
+  B(-0.10)  UPPER water (area 3) 7966
+  B(+0.00)  UPPER water (area 3) 10897
