@@ -1,0 +1,71 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-particles-key, HEAD 71d40e9ccf1daebe74eea698f433e5c6baa55e41
+tree against that head (git status --short, whole; nothing listed = equal):  M src/core/draw.ts; M src/core/standins.ts;?? dist;?? node_modules;?? references;?? tests/core/particles-round.test.ts;
+when: started 6:49:15 AM MT, Dec 12; ended 6:49:17 AM MT, Dec 12
+what: RED on purpose, never committed: the key PARTICLES_ROUND forced to true in src/core/draw.ts of the working tree; the new file and the standing files of the particles' draw
+command: npx vitest run tests/core/particles-round.test.ts tests/core/standins.test.ts tests/world/flying-water.test.ts src/core/particles.test.ts src/core/draw.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| src/core/particles.test.ts (13 tests) 123ms
+ ✓ |others| tests/core/standins.test.ts (39 tests) 213ms
+ ❯ |others| tests/core/particles-round.test.ts (7 tests | 2 failed) 60ms
+     × is off 9ms
+     × off, the drawer lays what it laid before the key was there: the same corners, byte for byte 21ms
+     ✓ fails on a broken copy: a drawer handed the key on lays other corners, three times as many 13ms
+     ✓ on, the drawer lays the round patch of each particle, and counts and bounds the part as it did 10ms
+     ✓ is six triangles of eight corners about the particle's place, as wide and as high as the square, flat before the eyes 4ms
+     ✓ turns with the eyes, and is the same bytes for the same numbers 1ms
+     ✓ writes no more particles than it is handed room for 0ms
+ ✓ |others| src/core/draw.test.ts (14 tests) 17ms
+ ✓ |others| tests/world/flying-water.test.ts (6 tests) 402ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/particles-round.test.ts > the key of the round particle > is off
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/core/particles-round.test.ts:77:29
+     75| describe('the key of the round particle', () => {
+     76|   it('is off', () => {
+     77|     expect(PARTICLES_ROUND).toBe(false);
+       |                             ^
+     78|   });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/core/particles-round.test.ts > the key of the round particle > off, the drawer lays what it laid before the key was there: the same corners, byte for byte
+AssertionError: expected 9720 to be 3240 // Object.is equality
+
+- Expected
++ Received
+
+- 3240
++ 9720
+
+ ❯ tests/core/particles-round.test.ts:84:34
+     82|       const now = laid(q);
+     83|       expect(now.inTheAir).toBe(AS_IT_WAS.inTheAir);
+     84|       expect(now.corners.length).toBe(AS_IT_WAS.corners * 3);
+       |                                  ^
+     85|       expect(sumOf(now.corners)).toBe(sum);
+     86|       // And they are the square's: what `particleTriangles` gives for…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 77 passed (79)
+   Start at  13:49:16
+   Duration  1.40s (transform 1.14s, setup 0ms, import 1.84s, tests 815ms, environment 1ms)
+
+--- end of output ---

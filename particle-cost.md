@@ -118,3 +118,51 @@ each particle as a square of its size"); tests/world/flying-water.test.ts lines 
 
 Raw: red-green/particles/today-fb5b11846.jsonl.txt, ptest2-build-fb5b11846.txt, ptest2-measure-fb5b11846.txt.
 NOT RUN: any other view, tier or size; the key's build; the probe with the key on.
+
+## Added 7:01 AM MT, Dec 12: the round patch, built behind a key that is off (n4327 point 2)
+
+Branch agent/core-particles-key, head c1719789204184dc4eb922fc936eb3751a5af132 (pushed), one commit on main
+71d40e9cc. Files: src/core/draw.ts, src/core/standins.ts; tests by additions only: tests/core/particles-round.test.ts
+(new, 7 cases), tests/QUICK-SET.txt (one line for it). No standing test edited.
+
+THE KEY: PARTICLES_ROUND in src/core/draw.ts, false. It is not turned on by this hand-in.
+- Off: the drawer lays each particle as the square of two triangles, as before.
+- On: a flat patch of eight sides, as wide and as high as the square (particleRoundTriangles): six triangles a
+  particle where the square has two; no blend, no sheet, no sort, the look's material untouched. Its area is 0.83
+  of the square's.
+- It adds, takes away and multiplies only, as the square does: the same numbers give the same bytes, so the
+  film's frames stay the same from run to run (held by a case: the same bytes for the same numbers; the same tick
+  alone or after another tick).
+
+WHAT THE TESTS PROVE:
+1. "is off": the key is false.
+2. "off, the drawer lays what it laid before the key was there": the corners the drawer of main 71d40e9cc laid
+   for the test's torrent at tick 400 were read BEFORE the key was built, through the drawer's kept mesh (MEASURED:
+   180 particles, 1,080 corners; sha256 38328d1f1f9668feea3af3429e7bddb5502cb38791442c41ee1fa918018fa180 with eyes
+   not turned, fc1a9ba56f1e50195fa4c396fc122e8da2ad1c0a7432fb598e648899bfe4a475 turned a quarter; raw
+   red-green/particles/particles-key-bytes-main-71d40e9cc.txt). The case holds those two sums on the built code.
+3. "fails on a broken copy": a drawer handed the key on lays three times the corners and other bytes.
+4. RED ONCE with the key forced on (the constant set to true in the working tree, never committed): cases 1 and 2
+   fail, lines 77 and 84; raw red-green/particles/particles-key-red-forced-on.txt. In that same run the standing
+   files tests/core/standins.test.ts, tests/world/flying-water.test.ts, src/core/particles.test.ts and
+   src/core/draw.test.ts stay green: they hold the square of the function particleTriangles, which stays as it
+   is, and not what the drawer lays. So turning the key on edits no standing test; it changes cases 1 and 2 of the
+   new file, by the lead's word.
+5. The patch's shape: eight corners on one circle, eight sides of one length, as wide and as high as the square,
+   every triangle facing the eyes, the whole 0.83 of the square, turning with the eyes, never over the room handed.
+
+ON THE HEAD (MEASURED):
+- The new file with the four standing files: rc 0, 5 files, 79 passed (particles-key-green-c17197892.txt).
+- src/walk/person-coarse.test.ts alone: rc 0, 5 passed; line 99 as pinned: 41,158 ticks, inputs
+  b8a368bc4328c5fa91ca1eb94732bf3aa644f7f171390689cdde8a17a6529a42, calls
+  f60dd14efed2ae956ef66439e82135b13cd6b75184270f5f9c44e395bd82051f, stood
+  13e9fa01ad4788db60fca01fce39446834854593a62778272126e78599e1110f (particles-key-person-coarse-c17197892.txt).
+- The quick list whole: rc 0, 330 files, 3,255 passed, 1 expected fail, 2 skipped (particles-key-quick-c17197892.txt).
+
+NOT RUN: the probe with the key on (point 3). It needs a build, and a build on this head packs the spider's two
+new models into the store on the work disk (about 8 MB by the store's own ratio), which would take the disk under
+its floor of 500 MB: asked of the deputy first. NOT RUN: the slow files, the page file, any draw of a page.
+
+FOR THE LOOK, not touched here: the head of src/world/flying.ts says the drawer fills "a square for every
+particle"; with the key on that word is a round patch. A SOFT edge is still the look's (blend on, no depth write,
+a round sheet for the alpha in that file's material); at today's size it cost nothing measurable (above).

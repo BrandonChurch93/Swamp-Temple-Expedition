@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-particles-key, HEAD c1719789204184dc4eb922fc936eb3751a5af132
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:50:09 AM MT, Dec 12; ended 6:50:11 AM MT, Dec 12
+what: GREEN: the new file tests/core/particles-round.test.ts and the standing files of the particles' draw on the head of agent/core-particles-key, the key off
+command: npx vitest run tests/core/particles-round.test.ts tests/core/standins.test.ts tests/world/flying-water.test.ts src/core/particles.test.ts src/core/draw.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/particles-round.test.ts (7 tests) 60ms
+ ✓ |others| tests/core/standins.test.ts (39 tests) 199ms
+ ✓ |others| src/core/particles.test.ts (13 tests) 112ms
+ ✓ |others| src/core/draw.test.ts (14 tests) 15ms
+ ✓ |others| tests/world/flying-water.test.ts (6 tests) 400ms
+
+ Test Files  5 passed (5)
+      Tests  79 passed (79)
+   Start at  13:50:10
+   Duration  1.26s (transform 835ms, setup 0ms, import 1.51s, tests 787ms, environment 0ms)
+
+--- end of output ---

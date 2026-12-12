@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-particles-key, HEAD 71d40e9ccf1daebe74eea698f433e5c6baa55e41
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;?? tests/zz-scratch-particle-bytes.test.ts;
+when: started 6:48:03 AM MT, Dec 12; ended 6:48:05 AM MT, Dec 12
+what: SCRATCH, never committed: the bytes the drawer lays for the test's torrent at tick 400 on main 71d40e9cc (src/core as main has it), read through the drawer's kept mesh: what today's draw is
+command: npx vitest run tests/zz-scratch-particle-bytes.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/zz-scratch-particle-bytes.test.ts > scratch: bytes
+BYTES not turned: corners 1080, numbers 3240, sha256 38328d1f1f9668feea3af3429e7bddb5502cb38791442c41ee1fa918018fa180
+BYTES a quarter: corners 1080, numbers 3240, sha256 fc1a9ba56f1e50195fa4c396fc122e8da2ad1c0a7432fb598e648899bfe4a475
+
+ ✓ |others| tests/zz-scratch-particle-bytes.test.ts (1 test) 21ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:48:04
+   Duration  668ms (transform 243ms, setup 0ms, import 425ms, tests 21ms, environment 2ms)
+
+--- end of output ---
