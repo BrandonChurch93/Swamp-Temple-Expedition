@@ -1,0 +1,1648 @@
+=== tsc
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:28:57 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (0 lines of git status)
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+SECONDS: 4
+
+=== node tools/parts.mjs --check
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:01 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122
+COMMAND: node tools/parts.mjs --check
+pass  landing: 22 part(s) from src/scenes/landing/parts.json
+pass  boardwalk: 19 part(s) from src/scenes/boardwalk/parts.json
+pass  crossing: 17 part(s) from src/scenes/crossing/parts.json
+pass  causeway: 31 part(s) from src/scenes/causeway/parts.json
+pass  gate: 31 part(s) from src/scenes/gate/parts.json
+pass  logrun: 21 part(s) from src/scenes/logrun/parts.json
+pass  roots: 57 part(s) from src/scenes/roots/parts.json
+pass  flooded: 57 part(s) from src/scenes/flooded/parts.json
+pass  sideroom: 26 part(s) from src/scenes/sideroom/parts.json
+pass  heart: 46 part(s) from src/scenes/heart/parts.json
+pass  escape: 6 part(s) from src/scenes/escape/parts.json
+pass  alligator: 2 part(s) from src/creatures/alligator/parts.json
+pass  spider: 3 part(s) from src/creatures/spider/parts.json
+pass  hands: 10 part(s) from src/hands/parts.json
+pass  `ended` roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall: ended by rule 7 of kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md at 1dac84b, which lies behind the head; its id stands in none of the 444 tracked files under src but its own list; no solid of the 11 areas of the layout carries its name; "Webs across the far end" and "Left wall" of area 6 leave 0.000 m open between them (along x their faces meet) (world/layout.json); the record read: out/keep/batch-15/world-roots-rough-2720x1530.png.record.json, a still of the world at the preset roots, no tick asked for, made 2026-12-04T03:07:58.100Z: the list read is of the page as it opened, not of the frame's own draw; it holds 279 stand-ins and the part is not among them; it was drawn at 5b8aa37578e417e3b284d6e0bac35fdc4f4011f8, which holds the commit 1dac84b
+pass  `ended` roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower: ended by rule 7 of kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md at 1dac84b, which lies behind the head; its id stands in none of the 444 tracked files under src but its own list; no solid of the 11 areas of the layout carries its name; "Webs across the far end" and "Right wall, lower" of area 6 leave 0.000 m open between them (along x their faces meet) (world/layout.json); the record read: out/keep/batch-15/world-roots-rough-2720x1530.png.record.json, a still of the world at the preset roots, no tick asked for, made 2026-12-04T03:07:58.100Z: the list read is of the page as it opened, not of the frame's own draw; it holds 279 stand-ins and the part is not among them; it was drawn at 5b8aa37578e417e3b284d6e0bac35fdc4f4011f8, which holds the commit 1dac84b
+hash  passes        landing.swamp-water-landing: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        landing.bed-under-the-landing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.landing-platform-of-the-dock: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.boardwalk-first-run-from-the-platform: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.flat-boat: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.sunken-plank-beside-the-dock: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.pale-roots-under-the-surface-beside-the-dock: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-far-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-leaning-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-far-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-centre-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.dock-post-right-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.boardwalk-post: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.giant-trunk-beside-the-dock-left-of-the-boardwalk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-right-of-the-boardwalk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-far-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-right-near: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-far-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.trunk-left-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        landing.step-off: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.swamp-water-boardwalk: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        boardwalk.bed-under-the-boardwalk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.boardwalk-bend-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.boardwalk-bend-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.boardwalk-last-run-to-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.vine-curtain-across-the-boardwalk: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.fallen-branch-across-the-planks: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.loose-plank-standing-on-end-at-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.snapped-posts-at-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.near-trunk-left-of-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.near-trunk-right-of-the-break: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.trunk-boardwalk-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        boardwalk.trunk-boardwalk-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  boardwalk.canopy: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.lianas: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.hanging-moss: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.reeds: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.bracket-fungus: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  boardwalk.torn-planks-at-the-break: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  passes        crossing.swamp-water-crossing: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        crossing.bed-under-the-crossing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-left-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-left-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-left-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-right-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.old-post-right-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.fallen-head-lying-in-the-water-left-of-the-steps: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.pale-roots-under-the-surface-on-the-path: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.sunken-plank-on-the-path: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-right-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-right-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-left-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-crossing-right-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.trunk-behind-the-platform-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        crossing.climb: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-1: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-2: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-3: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-4: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-5: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-6: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-7: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-8: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-9: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-step-10: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.swamp-water-causeway-left: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        causeway.swamp-water-causeway-right: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        causeway.bed-beside-the-causeway: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-side-wall-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.flight-side-wall-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.head-platform-left-wing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.head-platform-right-wing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.causeway-deck-paved-way: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.kerb-left: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.kerb-right: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.plinth-of-the-near-left-head: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.plinth-of-the-near-right-head: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.near-left-head-wrapped-in-roots: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.near-right-head-flat-disc-and-fringe: 3 of its 3 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.plinth-of-the-far-left-head: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.plinth-of-the-far-right-head: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.far-left-head-wrapped-in-roots: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.far-right-head-plain-brow-band: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.fallen-head-in-the-water-left: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.fallen-head-in-the-water-right: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        causeway.thick-vines-that-close-the-way: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.forecourt-paving: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.sill-slabs-under-the-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.water-round-the-forecourt-left: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        gate.water-round-the-forecourt-right: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        gate.temple-front-base-tier-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-base-tier-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-second-tier-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-second-tier-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-third-tier-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.temple-front-third-tier-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.top-blocks-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.top-blocks-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.door-jamb-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.door-jamb-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.door-lintel: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.wall-above-the-lintel: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.round-stone-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       gate.leafy-vines-and-hanging-roots-over-the-door: it is made by a script and none of its 2 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/gate/stone/models.json, src/scenes/gate/draw.ts
+hash  relabel       gate.roots-and-moss-over-the-tiers-of-the-temple-front: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/gate/stone/models.json, src/scenes/gate/draw.ts, src/scenes/gate/stone.ts
+hash  relabel       gate.stone-in-the-corners-of-the-round-door-opening: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/gate/stone/models.json, src/scenes/gate/draw.ts, src/scenes/gate/stone.ts
+hash  relabel       gate.ferns-on-the-steps-of-the-temple-front: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/gate/stone/models.json, src/scenes/gate/draw.ts, src/scenes/gate/stone.ts
+hash  relabel       gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/gate/stone/models.json, src/scenes/gate/draw.ts, src/scenes/gate/stone.ts
+hash  passes        gate.giant-tree-on-the-roof-front-trunk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.trunk-in-the-fog-left-of-the-front: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        gate.trunk-in-the-fog-right-of-the-front: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  gate.far-canopy: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.hanging-moss: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.more-trunks-in-the-fog: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.roots-over-the-temple-top: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.thin-bare-limbs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  gate.thin-roots-beside-the-door: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  passes        logrun.floor-slabs: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.right-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.roof-slabs-near: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.roof-slabs-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.wall-pier-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.wall-pier-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.beam-between-the-piers: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.spiked-log-1: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.spiked-log-2: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        logrun.spiked-log-3: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  logrun.roots-through-hole-in-the-roof: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.bracket-fungi-on-left-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.bracket-fungi-on-right-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.low-bracket-fungi-on-left-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.low-bracket-fungi-on-right-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.rootlets-under-roof-slabs-near: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.rootlets-under-roof-slabs-far: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.roots-climbing-left-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.fallen-branch-on-the-floor-at-the-left: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  logrun.broken-wood-on-floor-slabs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  passes        roots.floor-slabs: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.right-wall-lower: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.right-wall-upper-near: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.right-wall-upper-far: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-1-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-1-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-2-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-2-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-3-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.stepped-vault-course-3-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.vault-crown-entry-end: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.vault-crown-middle: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.far-wall-left-of-the-way-on: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.far-wall-right-of-the-way-on: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.far-wall-above-the-way-on: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.entry-wall-left-of-the-way-in: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.entry-wall-right-of-the-way-in: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.entry-wall-above-the-way-in: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-left-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-left-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-left-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-right-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-right-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.square-pier-right-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.hanging-roots-thick-near-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.hanging-roots-thin-across-the-hall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.hanging-roots-thick-right-over-the-murals: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.murals-on-the-right-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.roots-sprawling-over-the-floor-on-the-path: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.webs-across-the-far-end: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.web-sheets-on-the-left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.strands-down-the-left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.strands-down-the-right-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.strands-twisting-into-one-trunk-at-the-pier: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.clinging-roots-on-the-left-wall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        roots.loose-strands-before-the-pier: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  roots.root-mass-down-the-left-wall-at-the-far-end: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.root-mass-down-the-right-wall-at-the-far-end: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-that-grip-the-stones-of-the-left-wall-near: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-that-grip-the-stones-of-the-right-wall: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.veil-of-web-hole-in-the-roof-above-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.arched-head-way-on-behind-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.broken-left-jamb-way-on-behind-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.broken-right-jamb-way-on-behind-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.broken-edge-near-hole-in-the-roof: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.broken-edge-hole-in-the-roof-above-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-through-near-hole-in-the-roof: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-through-hole-in-the-roof-above-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-hanging-from-the-vault-before-the-webs: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-from-the-vault-to-the-floor-before-the-webs-left: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.roots-from-the-vault-to-the-floor-before-the-webs-right: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  roots.pale-mushrooms-at-the-foot-of-the-roots: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  passes        flooded.step-down-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-4: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-5: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-6: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-7: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-8: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-9: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.step-down-10: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.stair-side-wall-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.stair-side-wall-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.stair-roof: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.entry-wall-of-the-room-above-the-stair-mouth: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.entry-wall-left-of-the-stair-mouth: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.entry-wall-right-of-the-stair-mouth: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.wading-ledge-landing-at-the-foot-of-the-stair: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       flooded.wading-ledge-along-the-right-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.wading-ledge-in-front-of-the-back-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.floor-of-the-deep-pool-main-part: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.floor-of-the-deep-pool-far-part: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-landing: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-right-ledge: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-back-ledge: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-widened-left-end-side: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.kerb-along-the-widened-left-end-front: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  passes        flooded.water-of-the-flooded-room: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  relabel       flooded.left-wall-near-part: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.left-wall-beyond-the-doorway: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.left-wall-above-the-doorway: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.right-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  passes        flooded.back-wall-left-of-the-far-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.back-wall-right-of-the-far-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.back-wall-above-the-far-door: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.far-door-the-block-that-carries-the-middle-head: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.roof-slabs-main: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.roof-slabs-back-strip: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       flooded.roof-slabs-back-left-edge: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-back-wall-left-ring: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-back-wall-middle-no-ring: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-back-wall-right-ring: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.carved-head-on-the-right-wall-near-no-ring: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-head-under-the-surface-in-the-pool: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-back-wall-left-head: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-back-wall-right-head: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-right-wall-far-head-half-in-the-water: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.ring-under-the-surface: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  relabel       flooded.sunken-head-toppled-wrapped-in-roots: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  passes        flooded.sunken-head-pitted-on-its-side: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       flooded.sunken-boulder-or-broken-piece: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/flooded/draw.ts, public/models/flooded/models.json, src/scenes/flooded/made.ts
+hash  passes        flooded.sunken-plank: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.pale-roots-on-the-floor-under-the-water: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.floor-joined-where-the-layout-lists-none-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.floor-joined-where-the-layout-lists-none-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        flooded.floor-joined-where-the-layout-lists-none-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       sideroom.side-passage-step-up-1: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-step-up-2: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  passes        sideroom.side-passage-step-up-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        sideroom.side-passage-step-up-4: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       sideroom.side-passage-step-up-5: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-step-up-6: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-floor-wet-end: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  passes        sideroom.side-passage-landing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       sideroom.side-passage-wall-north: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-wall-south: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.side-passage-roof: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  passes        sideroom.water-in-the-side-passage: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  relabel       sideroom.cell-floor: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-back-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-wall-left-of-the-camera: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-wall-right-of-the-camera: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.jamb-left-of-the-camera: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.jamb-right-of-the-camera: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-roof-main: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cell-roof-edge: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.skeleton-sitting-against-the-back-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.bedroll: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.raised-slab: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.journal-on-the-raised-slab: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.rusted-lantern-on-its-side: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  relabel       sideroom.cans-mug-and-candle-stub: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/sideroom/draw.ts, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+hash  passes        heart.step-up-to-the-heart-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-4: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-5: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.step-up-to-the-heart-6: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.passage-wall-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.passage-wall-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.passage-roof: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.passage-landing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.water-at-the-foot-of-the-steps: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        heart.chamber-paving: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-1: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-2: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-3: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-4: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-5: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-6: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-7: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-8: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-9: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-10: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-11: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-12: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-13: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-14: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.chamber-wall-run-15: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.fluted-pier-near-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.pier-with-roots-near-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.giant-tree-of-the-heart-root-flare: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.giant-tree-of-the-heart-trunk: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.altar-under-the-tree: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.roots-round-the-idol: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.thick-root-across-the-altar-front: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.stepping-slabs-in-front-of-the-altar: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.puddle-in-front-of-the-altar: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        heart.fallen-slab-carved-with-ripple-rings-near-left: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.fallen-fragment-carved-with-ripple-rings-near-right: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        heart.giant-tree-of-the-heart-crown: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  no kept sums  heart.low-boughs-of-the-giant-tree-with-their-leaves: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  no kept sums  heart.ferns-on-the-paving: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  relabel       heart.orchids-at-the-foot-of-the-tree: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/heart/stone/models.json, src/scenes/heart/draw.ts
+hash  relabel       heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/heart/stone/models.json, src/scenes/heart/draw.ts
+hash  no kept sums  heart.roots-of-the-tree-down-its-trunk-and-over-the-altar: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  relabel       heart.moss-on-the-chamber-wall-and-roots-down-it: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/heart/stone/models.json, src/scenes/heart/draw.ts
+hash  relabel       heart.roots-that-clasp-the-pier-at-the-near-right: it is made by a script and none of its 1 made file(s) is new or changed since the sums kept of its stand-in; only: public/models/heart/stone/models.json, src/scenes/heart/draw.ts
+hash  passes        escape.flat-boat-waiting: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        escape.the-wave: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        escape.falling-blocks-in-the-hall: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        escape.the-rising-water: 2 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        escape.the-swamp-over-the-temple: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  passes        alligator.big: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        alligator.second: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.body: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.fangs: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.legs: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.main: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.other: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.machete: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.sheath: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.lantern: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.beltHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.postHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.messages: 3 of its file(s) new, changed or gone since the sums kept of its stand-in
+hash  of 344 part(s) that read built, by the sums the register keeps: 244 passes; 58 relabel (0 with every file at its kept sum, 58 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 2 stand-in, 344 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+
+=== the cases, file by file: summary
+FILE tests/world/afloat.test.ts RC 0 SECONDS 3       Tests  11 passed (11)
+FILE tests/world/air.test.ts RC 0 SECONDS 3       Tests  27 passed (27)
+FILE tests/world/alligator-trial.test.ts RC 0 SECONDS 1       Tests  15 passed (15)
+FILE tests/world/built-rooms.test.ts RC 0 SECONDS 7       Tests  7 passed (7)
+FILE tests/world/by-place.test.ts RC 0 SECONDS 2       Tests  10 passed (10)
+FILE tests/world/coat-mirror.test.ts RC 0 SECONDS 1       Tests  4 passed (4)
+FILE tests/world/exposure-blend.test.ts RC 0 SECONDS 1       Tests  3 passed (3)
+FILE tests/world/flood.test.ts RC 0 SECONDS 6       Tests  1 passed (1)
+FILE tests/world/flooded-heads.test.ts RC 0 SECONDS 2       Tests  5 passed (5)
+FILE tests/world/flooded-rings.test.ts RC 0 SECONDS 1       Tests  3 passed (3)
+FILE tests/world/flooded-walls.test.ts RC 0 SECONDS 2       Tests  3 passed (3)
+FILE tests/world/flying-water.test.ts RC 0 SECONDS 2       Tests  6 passed (6)
+FILE tests/world/glow-core.test.ts RC 0 SECONDS 1       Tests  10 passed (10)
+FILE tests/world/glow.test.ts RC 0 SECONDS 2       Tests  9 passed (9)
+FILE tests/world/heart-way.test.ts RC 0 SECONDS 1       Tests  4 passed (4)
+FILE tests/world/hollow.test.ts RC 0 SECONDS 1       Tests  3 passed (3)
+FILE tests/world/index.test.ts RC 0 SECONDS 5       Tests  37 passed (37)
+FILE tests/world/inside.test.ts RC 0 SECONDS 7       Tests  19 passed (19)
+FILE tests/world/judged-wakes.test.ts RC 0 SECONDS 8       Tests  1 passed (1)
+FILE tests/world/laid.test.ts RC 0 SECONDS 2       Tests  3 passed (3)
+FILE tests/world/lamp-follow.test.ts RC 0 SECONDS 15       Tests  7 passed (7)
+FILE tests/world/look.test.ts RC 0 SECONDS 2       Tests  8 passed (8)
+FILE tests/world/low-mist.test.ts RC 0 SECONDS 1       Tests  5 passed (5)
+FILE tests/world/maps.test.ts RC 0 SECONDS 2       Tests  21 passed (21)
+FILE tests/world/mirror-mist.test.ts RC 0 SECONDS 2       Tests  5 passed (5)
+FILE tests/world/open-sky.test.ts RC 0 SECONDS 3       Tests  11 passed (11)
+FILE tests/world/outside.test.ts RC 0 SECONDS 2       Tests  22 passed (22)
+FILE tests/world/over-air.test.ts RC 0 SECONDS 1       Tests  2 passed (2)
+FILE tests/world/pits.test.ts RC 0 SECONDS 1       Tests  5 passed (5)
+FILE tests/world/place-soft.test.ts RC 0 SECONDS 2       Tests  10 passed (10)
+FILE tests/world/plain-water.test.ts RC 0 SECONDS 5       Tests  4 passed (4)
+FILE tests/world/pool.test.ts RC 0 SECONDS 3       Tests  21 passed (21)
+FILE tests/world/rim-cone.test.ts RC 0 SECONDS 1       Tests  5 passed (5)
+FILE tests/world/risen-water.test.ts RC 0 SECONDS 8       Tests  12 passed (12)
+FILE tests/world/roofed-waters.test.ts RC 0 SECONDS 11       Tests  8 passed (8)
+FILE tests/world/room-roof.test.ts RC 0 SECONDS 2       Tests  5 passed (5)
+FILE tests/world/room-tint.test.ts RC 0 SECONDS 1       Tests  5 passed (5)
+FILE tests/world/runs.test.ts RC 0 SECONDS 1       Tests  4 passed (4)
+FILE tests/world/shafts.test.ts RC 0 SECONDS 1       Tests  2 passed (2)
+FILE tests/world/shore.test.ts RC 0 SECONDS 2       Tests  4 passed (4)
+FILE tests/world/silt-soft.test.ts RC 0 SECONDS 1       Tests  3 passed (3)
+FILE tests/world/spread.test.ts RC 0 SECONDS 1       Tests  4 passed (4)
+FILE tests/world/surfaces.test.ts RC 0 SECONDS 2       Tests  71 passed (71)
+FILE tests/world/tables.test.ts RC 0 SECONDS 2       Tests  2 passed (2)
+FILE tests/world/thrown.test.ts RC 0 SECONDS 2       Tests  11 passed (11)
+FILE tests/world/water-drawn.test.ts RC 0 SECONDS 5       Tests  7 passed (7)
+FILE tests/world/wear.test.ts RC 0 SECONDS 2       Tests  4 passed (4)
+FILE tests/world/wet-floor.test.ts RC 0 SECONDS 1       Tests  5 passed (5)
+END Sat Dec 12 08:31:50 MST 2026
+
+=== out/work/gator/cases-heads-light-m3/tests_world_afloat.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:20 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1139
+COMMAND: npm test -- tests/world/afloat.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/afloat.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/afloat.test.ts (11 tests) 1148ms
+     ✓ cover the water where a leaf lies and nowhere else, with a leaf's outline  980ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  15:29:21
+   Duration  1.90s (transform 345ms, setup 0ms, import 577ms, tests 1.15s, environment 0ms)
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1138
+
+=== out/work/gator/cases-heads-light-m3/tests_world_air.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:23 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1138
+COMMAND: npm test -- tests/world/air.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/air.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/air.test.ts (27 tests) 1475ms
+     ✓ gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`)  378ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  15:29:24
+   Duration  2.39s (transform 354ms, setup 0ms, import 743ms, tests 1.48s, environment 0ms)
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1138
+
+=== out/work/gator/cases-heads-light-m3/tests_world_alligator-trial.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:26 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1138
+COMMAND: npm test -- tests/world/alligator-trial.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/alligator-trial.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/alligator-trial.test.ts (15 tests) 211ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  15:29:27
+   Duration  1.01s (transform 415ms, setup 0ms, import 633ms, tests 211ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1137
+
+=== out/work/gator/cases-heads-light-m3/tests_world_built-rooms.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:28 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1137
+COMMAND: npm test -- tests/world/built-rooms.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/built-rooms.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/built-rooms.test.ts (7 tests) 467ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:29:29
+   Duration  6.41s (transform 746ms, setup 0ms, import 5.77s, tests 467ms, environment 0ms)
+
+RC: 0
+SECONDS: 7
+FREE-MB-AFTER: 1134
+
+=== out/work/gator/cases-heads-light-m3/tests_world_by-place.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:35 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1134
+COMMAND: npm test -- tests/world/by-place.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/by-place.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/by-place.test.ts (10 tests) 227ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:29:37
+   Duration  995ms (transform 351ms, setup 0ms, import 597ms, tests 227ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1133
+
+=== out/work/gator/cases-heads-light-m3/tests_world_coat-mirror.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:38 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1133
+COMMAND: npm test -- tests/world/coat-mirror.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/coat-mirror.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/coat-mirror.test.ts (4 tests) 78ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:29:38
+   Duration  467ms (transform 135ms, setup 0ms, import 225ms, tests 78ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1133
+
+=== out/work/gator/cases-heads-light-m3/tests_world_exposure-blend.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:39 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1133
+COMMAND: npm test -- tests/world/exposure-blend.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/exposure-blend.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/exposure-blend.test.ts (3 tests) 123ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:29:40
+   Duration  816ms (transform 338ms, setup 0ms, import 523ms, tests 123ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1132
+
+=== out/work/gator/cases-heads-light-m3/tests_world_flood.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:40 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1132
+COMMAND: npm test -- tests/world/flood.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flood.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/flood.test.ts (1 test) 203ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:29:41
+   Duration  5.68s (transform 724ms, setup 0ms, import 5.32s, tests 203ms, environment 0ms)
+
+RC: 0
+SECONDS: 6
+FREE-MB-AFTER: 1131
+
+=== out/work/gator/cases-heads-light-m3/tests_world_flooded-heads.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:47 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1131
+COMMAND: npm test -- tests/world/flooded-heads.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flooded-heads.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/flooded-heads.test.ts (5 tests) 282ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:29:48
+   Duration  1.14s (transform 406ms, setup 0ms, import 688ms, tests 282ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1131
+
+=== out/work/gator/cases-heads-light-m3/tests_world_flooded-rings.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:49 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1131
+COMMAND: npm test -- tests/world/flooded-rings.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flooded-rings.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/flooded-rings.test.ts (3 tests) 10ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:29:50
+   Duration  356ms (transform 84ms, setup 0ms, import 149ms, tests 10ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1131
+
+=== out/work/gator/cases-heads-light-m3/tests_world_flooded-walls.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:50 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1131
+COMMAND: npm test -- tests/world/flooded-walls.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flooded-walls.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/flooded-walls.test.ts (3 tests) 279ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:29:51
+   Duration  1.07s (transform 411ms, setup 0ms, import 624ms, tests 279ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1131
+
+=== out/work/gator/cases-heads-light-m3/tests_world_flying-water.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:52 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1131
+COMMAND: npm test -- tests/world/flying-water.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/flying-water.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/flying-water.test.ts (6 tests) 438ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:29:53
+   Duration  1.19s (transform 354ms, setup 0ms, import 543ms, tests 438ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1130
+
+=== out/work/gator/cases-heads-light-m3/tests_world_glow-core.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:54 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1130
+COMMAND: npm test -- tests/world/glow-core.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/glow-core.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/glow-core.test.ts (10 tests) 229ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:29:55
+   Duration  610ms (transform 122ms, setup 0ms, import 220ms, tests 229ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1130
+
+=== out/work/gator/cases-heads-light-m3/tests_world_glow.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:55 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1130
+COMMAND: npm test -- tests/world/glow.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/glow.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/glow.test.ts (9 tests) 92ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  15:29:56
+   Duration  532ms (transform 172ms, setup 0ms, import 276ms, tests 92ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1130
+
+=== out/work/gator/cases-heads-light-m3/tests_world_heart-way.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:57 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1130
+COMMAND: npm test -- tests/world/heart-way.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/heart-way.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/heart-way.test.ts (4 tests) 10ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:29:57
+   Duration  376ms (transform 112ms, setup 0ms, import 203ms, tests 10ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1130
+
+=== out/work/gator/cases-heads-light-m3/tests_world_hollow.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:58 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1130
+COMMAND: npm test -- tests/world/hollow.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/hollow.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/hollow.test.ts (3 tests) 161ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:29:58
+   Duration  658ms (transform 145ms, setup 0ms, import 245ms, tests 161ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1130
+
+=== out/work/gator/cases-heads-light-m3/tests_world_index.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:29:59 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1129
+COMMAND: npm test -- tests/world/index.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/index.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/index.test.ts (37 tests) 3182ms
+     ✓ reads of the config the keys its list names and no other, and says which key a cut lacks  1358ms
+
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  15:30:00
+   Duration  4.03s (transform 396ms, setup 0ms, import 638ms, tests 3.18s, environment 0ms)
+
+RC: 0
+SECONDS: 5
+FREE-MB-AFTER: 1129
+
+=== out/work/gator/cases-heads-light-m3/tests_world_inside.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:04 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1129
+COMMAND: npm test -- tests/world/inside.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/inside.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/inside.test.ts (19 tests) 5784ms
+     ✓ cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4)  3891ms
+     ✓ lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06)  866ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  15:30:04
+   Duration  6.65s (transform 458ms, setup 0ms, import 691ms, tests 5.78s, environment 0ms)
+
+RC: 0
+SECONDS: 7
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_judged-wakes.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:11 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/judged-wakes.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/judged-wakes.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/world/judged-wakes.test.ts > the judged views and the wakes on the water at their ticks > names, for each view that has a state, the wakes the waters draw at its tick, with how far each lies from the flame and from the eyes
+JUDGED-WAKES landing.test (start at tick 600): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x -3.07, z 56.30: 1.20 m/s, strength 1.00, arms 4.80 m, 10.39 m from the flame in plan, 12.88 m from the eyes in plan
+JUDGED-WAKES boardwalk.test (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES boardwalk.look (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES crossing.test (crossing at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES crossing.walker (crossing at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES causeway.test (causeway at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES causeway.head (causeway at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES gate.test (gate at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES logrun.test (logrun at tick 135): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.test (roots at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.walker (roots at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES roots.murals (setback.roots.cutWebs at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES flooded.test (flooded at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES flooded.under (flooded at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES sideroom.test (sideroom at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES heart.test (heart at tick 0): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES escape.test (escape at tick 900): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES escape.walker (escape at tick 900): 2 marks on the water, 0 wakes drawn
+JUDGED-WAKES alligator.test (setback.boardwalk.end at tick 479): 1 marks on the water, 1 wakes drawn: alligator/alligator.big at x 2.87, z 35.98: 2.20 m/s, strength 1.00, arms 8.80 m, 5.31 m from the flame in plan, 5.43 m from the eyes in plan
+JUDGED-WAKES spider.test (roots.rears at tick 60): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES spider.walker (roots.rears at tick 60): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES hands.test (boardwalk at tick 0): 0 marks on the water, 0 wakes drawn
+JUDGED-WAKES the lantern reaches 5.5 m; views with a wake: landing.test, boardwalk.test, boardwalk.look, alligator.test; views with a wake nearer the flame than its reach: boardwalk.test, boardwalk.look, alligator.test
+
+ ✓  others  tests/world/judged-wakes.test.ts (1 test) 1378ms
+     ✓ names, for each view that has a state, the wakes the waters draw at its tick, with how far each lies from the flame and from the eyes  1377ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:30:12
+   Duration  7.31s (transform 1.26s, setup 0ms, import 5.72s, tests 1.38s, environment 0ms)
+
+RC: 0
+SECONDS: 8
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_laid.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:19 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/laid.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/laid.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/laid.test.ts (3 tests) 28ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:30:20
+   Duration  496ms (transform 136ms, setup 0ms, import 297ms, tests 28ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_lamp-follow.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:21 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/lamp-follow.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/lamp-follow.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/lamp-follow.test.ts (7 tests) 8527ms
+     ✓ keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box  1365ms
+     ✓ burns, tick by tick of a walk from every stand, by the numbers of the walker's own area or, at an opening, by those of the area the flame has reached  6109ms
+     ✓ steps at the side room's doorway from the room's own number to the flooded room's, and nowhere else on the way through  839ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:30:22
+   Duration  14.44s (transform 845ms, setup 0ms, import 5.69s, tests 8.53s, environment 0ms)
+
+RC: 0
+SECONDS: 15
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_look.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:36 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/look.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/look.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/look.test.ts (8 tests) 134ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  15:30:37
+   Duration  392ms (transform 62ms, setup 0ms, import 84ms, tests 134ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_low-mist.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:38 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/low-mist.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/low-mist.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/low-mist.test.ts (5 tests) 34ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:30:38
+   Duration  834ms (transform 391ms, setup 0ms, import 634ms, tests 34ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_maps.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:39 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/maps.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/maps.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/maps.test.ts (21 tests) 480ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  15:30:40
+   Duration  1.17s (transform 337ms, setup 0ms, import 528ms, tests 480ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_mirror-mist.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:41 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/mirror-mist.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/mirror-mist.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/mirror-mist.test.ts (5 tests) 809ms
+     ✓ is laid for risen water alone: the flooded room's own water and a sheet that lies in a room alone are drawn as they were, the mirror and then the picture, whose sheets read the mirror as it was drawn; an eye under risen water has no mirror  340ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:30:42
+   Duration  1.53s (transform 371ms, setup 0ms, import 565ms, tests 809ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_open-sky.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:43 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/open-sky.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/open-sky.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/open-sky.test.ts (11 tests) 1623ms
+     ✓ lays the dome into the clean picture of that room alone, and takes it out again  577ms
+     ✓ lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp's sheet, in the air and on the specks alike; a light through an opening takes none  697ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  15:30:44
+   Duration  2.32s (transform 341ms, setup 0ms, import 525ms, tests 1.62s, environment 0ms)
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_outside.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:46 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/outside.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/outside.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/outside.test.ts (22 tests) 730ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  15:30:47
+   Duration  1.47s (transform 364ms, setup 0ms, import 564ms, tests 730ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_over-air.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:49 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/over-air.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/over-air.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/over-air.test.ts (2 tests) 4ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:30:49
+   Duration  643ms (transform 306ms, setup 0ms, import 479ms, tests 4ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_pits.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:50 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/pits.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/pits.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/pits.test.ts (5 tests) 145ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:30:51
+   Duration  510ms (transform 116ms, setup 0ms, import 205ms, tests 145ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_place-soft.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:51 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/place-soft.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/place-soft.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/place-soft.test.ts (10 tests) 772ms
+     ✓ goes by the built models, not the layout's boxes alone: no point of the right wall's model is darkened, each right head's model is held from its foremost point over the water's line, and no point of a back wall's head is  366ms
+     ✓ is laid by the world on the built models of the place's room's unit alone: a model of the flooded room takes the box after the rooms' own; a model of another unit, a thing of no unit and the hands are drawn by the program they had  305ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:30:52
+   Duration  1.50s (transform 365ms, setup 0ms, import 557ms, tests 772ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_plain-water.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:53 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/plain-water.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/plain-water.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/plain-water.test.ts (4 tests) 245ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:30:54
+   Duration  5.16s (transform 757ms, setup 0ms, import 4.74s, tests 245ms, environment 0ms)
+
+RC: 0
+SECONDS: 5
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_pool.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:30:59 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/pool.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/pool.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/pool.test.ts (21 tests) 2073ms
+     ✓ stands as it stood also where the draw breaks  373ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  393ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  436ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  15:31:00
+   Duration  2.89s (transform 404ms, setup 0ms, import 646ms, tests 2.07s, environment 0ms)
+
+RC: 0
+SECONDS: 3
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_rim-cone.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:03 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/rim-cone.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/rim-cone.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/rim-cone.test.ts (5 tests) 94ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:31:04
+   Duration  479ms (transform 118ms, setup 0ms, import 212ms, tests 94ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_risen-water.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:05 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/risen-water.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/risen-water.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/risen-water.test.ts (12 tests) 2516ms
+     ✓ in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of  1292ms
+     ✓ is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area  374ms
+     ✓ at the judged state of the escape are two in the hall, one at the foot of each torrent, and none in any other room  308ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  15:31:05
+   Duration  7.87s (transform 1.11s, setup 0ms, import 5.14s, tests 2.52s, environment 0ms)
+
+RC: 0
+SECONDS: 8
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_roofed-waters.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:13 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/roofed-waters.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/roofed-waters.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/roofed-waters.test.ts (8 tests) 58ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  15:31:14
+   Duration  9.67s (transform 1.18s, setup 0ms, import 9.44s, tests 58ms, environment 0ms)
+
+RC: 0
+SECONDS: 11
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_room-roof.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:24 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/room-roof.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/room-roof.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/room-roof.test.ts (5 tests) 54ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:31:25
+   Duration  471ms (transform 127ms, setup 0ms, import 256ms, tests 54ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_room-tint.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:26 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/room-tint.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/room-tint.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/room-tint.test.ts (5 tests) 49ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:31:26
+   Duration  412ms (transform 110ms, setup 0ms, import 202ms, tests 49ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_runs.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:27 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1128
+COMMAND: npm test -- tests/world/runs.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/runs.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/runs.test.ts (4 tests) 115ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:31:28
+   Duration  479ms (transform 111ms, setup 0ms, import 200ms, tests 115ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1128
+
+=== out/work/gator/cases-heads-light-m3/tests_world_shafts.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:28 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/shafts.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/shafts.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/shafts.test.ts (2 tests) 56ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:31:29
+   Duration  269ms (transform 19ms, setup 0ms, import 30ms, tests 56ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_shore.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:29 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/shore.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/shore.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/shore.test.ts (4 tests) 826ms
+     ✓ is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach  819ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:31:30
+   Duration  1.18s (transform 132ms, setup 0ms, import 189ms, tests 826ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_silt-soft.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:31 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/silt-soft.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/silt-soft.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/silt-soft.test.ts (3 tests) 30ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:31:32
+   Duration  744ms (transform 347ms, setup 0ms, import 543ms, tests 30ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_spread.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:32 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/spread.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/spread.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/spread.test.ts (4 tests) 398ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:31:33
+   Duration  1.10s (transform 343ms, setup 0ms, import 534ms, tests 398ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_surfaces.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:34 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/surfaces.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/surfaces.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/surfaces.test.ts (71 tests) 560ms
+
+ Test Files  1 passed (1)
+      Tests  71 passed (71)
+   Start at  15:31:35
+   Duration  1.40s (transform 406ms, setup 0ms, import 628ms, tests 560ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_tables.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:36 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/tables.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/tables.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/tables.test.ts (2 tests) 216ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:31:37
+   Duration  894ms (transform 326ms, setup 0ms, import 508ms, tests 216ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_thrown.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:38 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/thrown.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/thrown.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/thrown.test.ts (11 tests) 927ms
+     ✓ is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown  377ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  15:31:39
+   Duration  1.73s (transform 422ms, setup 0ms, import 642ms, tests 927ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_water-drawn.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:40 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/water-drawn.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/water-drawn.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/water-drawn.test.ts (7 tests) 302ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:31:41
+   Duration  5.04s (transform 653ms, setup 0ms, import 4.56s, tests 302ms, environment 0ms)
+
+RC: 0
+SECONDS: 5
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_wear.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:46 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/wear.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/wear.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/wear.test.ts (4 tests) 296ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:31:47
+   Duration  1.13s (transform 403ms, setup 0ms, import 662ms, tests 296ms, environment 0ms)
+
+RC: 0
+SECONDS: 2
+FREE-MB-AFTER: 1127
+
+=== out/work/gator/cases-heads-light-m3/tests_world_wet-floor.test.ts.log
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:49 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122 (branch agent/look-flooded-heads-light; 0 lines of git status)
+FREE-MB-BEFORE: 1127
+COMMAND: npm test -- tests/world/wet-floor.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/world/wet-floor.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/wet-floor.test.ts (5 tests) 49ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:31:49
+   Duration  418ms (transform 123ms, setup 0ms, import 211ms, tests 49ms, environment 0ms)
+
+RC: 0
+SECONDS: 1
+FREE-MB-AFTER: 1127
+
+=== src/walk/person-coarse.test.ts alone
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:31:56 MST 2026
+HEAD: e4e37a59334bec8192a8bcd76ceabf3fa98fd122
+CMD: npx vitest run src/walk/person-coarse.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/person-coarse.test.ts (5 tests) 288574ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  56996ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  95098ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  52871ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  11658ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:31:57
+   Duration  293.34s (transform 759ms, setup 0ms, import 4.54s, tests 288.57s, environment 0ms)
+
+RC: 0
+SECONDS: 294

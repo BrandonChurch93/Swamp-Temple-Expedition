@@ -1,0 +1,111 @@
+WHO: /root/look_builder
+WHEN: Sat Dec 12 08:08:39 MST 2026
+BEFORE: out/work/mirror/take-66278f11b-flooded.test.png (main's picture; the same file byte for byte as main-71d40e9cc-flooded.test.png, sha256 5423234d...)
+AFTER: out/work/mirror/heads-103409440-flooded.test.png (head 103409440: the box at 0.65, the heads' row's mossMaskTimes 2)
+== near right head (0.845 0.27 0.90 0.42)
+take-66278f11b-flooded.test.png: size 2720x1530; box x 2298..2448, y 413..643 (34500 pixels); mean as stored [84, 72, 54]; mean in linear light [0.1136, 0.0838, 0.0511] = sRGB [95, 82, 64]
+heads-103409440-flooded.test.png: size 2720x1530; box x 2298..2448, y 413..643 (34500 pixels); mean as stored [74, 62, 45]; mean in linear light [0.0911, 0.0641, 0.0377] = sRGB [85, 72, 55]
+== lower right head (0.715 0.52 0.765 0.66)
+take-66278f11b-flooded.test.png: size 2720x1530; box x 1945..2081, y 796..1010 (29104 pixels); mean as stored [82, 75, 58]; mean in linear light [0.1066, 0.0868, 0.0565] = sRGB [92, 83, 67]
+heads-103409440-flooded.test.png: size 2720x1530; box x 1945..2081, y 796..1010 (29104 pixels); mean as stored [64, 57, 42]; mean in linear light [0.0644, 0.0501, 0.0313] = sRGB [72, 63, 49]
+== back middle head (0.485 0.45 0.52 0.55)
+take-66278f11b-flooded.test.png: size 2720x1530; box x 1319..1414, y 688..842 (14630 pixels); mean as stored [72, 66, 52]; mean in linear light [0.0824, 0.0693, 0.0456] = sRGB [81, 74, 60]
+heads-103409440-flooded.test.png: size 2720x1530; box x 1319..1414, y 688..842 (14630 pixels); mean as stored [73, 67, 53]; mean in linear light [0.0836, 0.0702, 0.0463] = sRGB [82, 75, 61]
+== right wall (0.793 0.283 0.847 0.462)
+take-66278f11b-flooded.test.png: size 2720x1530; box x 2157..2304, y 433..707 (40278 pixels); mean as stored [49, 41, 29]; mean in linear light [0.0503, 0.0358, 0.0206] = sRGB [63, 53, 39]
+heads-103409440-flooded.test.png: size 2720x1530; box x 2157..2304, y 433..707 (40278 pixels); mean as stored [48, 41, 29]; mean in linear light [0.0488, 0.0345, 0.0197] = sRGB [62, 52, 38]
+== left wall (0.162 0.285 0.216 0.462)
+take-66278f11b-flooded.test.png: size 2720x1530; box x 441..588, y 436..707 (39837 pixels); mean as stored [28, 25, 19]; mean in linear light [0.0133, 0.0114, 0.0074] = sRGB [30, 28, 21]
+heads-103409440-flooded.test.png: size 2720x1530; box x 441..588, y 436..707 (39837 pixels); mean as stored [28, 25, 19]; mean in linear light [0.0133, 0.0114, 0.0074] = sRGB [30, 28, 21]
+== the whole picture
+out/work/mirror/take-66278f11b-flooded.test.png: 2720 by 1530, sha256 5423234d8fcb8bd530231b6c93ee7625d77211f74d7f1851ca23cb3337823eb4
+out/work/mirror/heads-103409440-flooded.test.png: 2720 by 1530, sha256 980498fa309a5465a4e2f45bc1103144b447bbd3d3711c69ed5a9ed9888c49eb
+files byte for byte the same: False; pixels that differ: 212223 of 4161600; greatest difference: 56
+== where the pixels that differ lie (before beside after; by code, nothing drawn)
+all that differ: 212223; x share 0.351..0.958, y share 0.189..0.882
+differ by more than 2: 183217; x share 0.352..0.957, y share 0.192..0.711
+differ by more than 4: 172862; x share 0.353..0.957, y share 0.193..0.709
+differ by more than 8: 149417; x share 0.358..0.954, y share 0.217..0.708
+differ by more than 16: 73278; x share 0.385..0.946, y share 0.218..0.708
+by tenth of the width, pixels that differ by more than 2: [0, 0, 0, 1501, 899, 1608, 2197, 69566, 55907, 51539]
+right wall: 40278 pixels, differ 4128, by more than 2 2173, by more than 8 1191, greatest 29
+left wall: 39837 pixels, differ 0, by more than 2 0, by more than 8 0, greatest 0
+back middle head: 14630 pixels, differ 3912, by more than 2 1177, by more than 8 213, greatest 56
+near right head: 34500 pixels, differ 29579, by more than 2 27911, by more than 8 20507, greatest 49
+lower right head: 29104 pixels, differ 29104, by more than 2 29102, by more than 8 27860, greatest 31
+== the right wall's box: where its pixels that differ lie
+x share 0.793..0.847, y share 0.283..0.453
+by sixth of the box's width, left to right: [676, 431, 62, 532, 742, 1685]
+by sixth of the box's height, top to bottom: [797, 1021, 735, 556, 700, 319]
+darker / lighter among them: 2812 1307
+right wall, left four sixths of its box take-66278f11b-flooded.test.png [37, 31, 22] differ 1701
+right wall, left four sixths of its box heads-103409440-flooded.test.png [37, 31, 21] differ 1701
+== the side room's view, main's picture beside the head's (103409440)
+out/work/mirror/take-66278f11b-sideroom.test.png: 2720 by 1530, sha256 06a454fc7eed46689e08d58e00ba574289555caa26e5bafec904f0a076adc120
+out/work/mirror/heads-103409440-sideroom.test.png: 2720 by 1530, sha256 06a454fc7eed46689e08d58e00ba574289555caa26e5bafec904f0a076adc120
+files byte for byte the same: True; pixels that differ: 0 of 4161600; greatest difference: 0
+
+== SECOND BOX (x 1.5 to 1.97, times 0.75, moss 2), Sat Dec 12 08:20:43 MST 2026
+BEFORE out/work/mirror/take-66278f11b-flooded.test.png
+AFTER  out/work/mirror/heads-box2-flooded.test.png
+near right head (0.845 0.27 0.9 0.42; 34500 pixels): before [84.0, 72.2, 53.8] brightness 73.4; after [75.3, 62.9, 45.7] brightness 64.3; differ 34499, by more than 2 33672, darker 32689, lighter 1746, greatest 55
+lower right head (0.715 0.52 0.765 0.66; 29104 pixels): before [82.5, 75.2, 58.1] brightness 75.5; after [69.5, 62.3, 47.2] brightness 62.8; differ 29104, by more than 2 29044, darker 29085, lighter 17, greatest 21
+back middle head (0.485 0.45 0.52 0.55; 14630 pixels): before [72.2, 66.5, 51.9] brightness 66.6; after [72.9, 67.0, 52.6] brightness 67.2; differ 3912, by more than 2 1177, darker 371, lighter 3528, greatest 56
+right wall (0.793 0.283 0.847 0.462; 40278 pixels): before [49.0, 41.3, 29.2] brightness 42.0; after [45.4, 37.6, 25.9] brightness 38.4; differ 14200, by more than 2 14139, darker 14200, lighter 0, greatest 20
+left wall (0.162 0.285 0.216 0.462; 39837 pixels): before [27.7, 25.1, 18.5] brightness 25.2; after [27.7, 25.1, 18.5] brightness 25.2; differ 0, by more than 2 0, darker 0, lighter 0, greatest 0
+the whole picture: 207501 of 4161600 pixels differ; x share 0.351..0.958, y share 0.217..0.882; greatest 56
+== FIRST BOX (x 1.66 to 2.02, times 0.65, moss 2; head 103409440), the same measure
+BEFORE out/work/mirror/take-66278f11b-flooded.test.png
+AFTER  out/work/mirror/heads-103409440-flooded.test.png
+near right head (0.845 0.27 0.9 0.42; 34500 pixels): before [84.0, 72.2, 53.8] brightness 73.4; after [74.4, 62.0, 45.1] brightness 63.4; differ 29579, by more than 2 27911, darker 27683, lighter 1850, greatest 49
+lower right head (0.715 0.52 0.765 0.66; 29104 pixels): before [82.5, 75.2, 58.1] brightness 75.5; after [63.7, 56.5, 42.4] brightness 57.0; differ 29104, by more than 2 29102, darker 29104, lighter 0, greatest 31
+back middle head (0.485 0.45 0.52 0.55; 14630 pixels): before [72.2, 66.5, 51.9] brightness 66.6; after [72.9, 67.0, 52.6] brightness 67.2; differ 3912, by more than 2 1177, darker 371, lighter 3528, greatest 56
+right wall (0.793 0.283 0.847 0.462; 40278 pixels): before [49.0, 41.3, 29.2] brightness 42.0; after [48.5, 40.7, 28.7] brightness 41.5; differ 4128, by more than 2 2173, darker 2812, lighter 1307, greatest 29
+left wall (0.162 0.285 0.216 0.462; 39837 pixels): before [27.7, 25.1, 18.5] brightness 25.2; after [27.7, 25.1, 18.5] brightness 25.2; differ 0, by more than 2 0, darker 0, lighter 0, greatest 0
+the whole picture: 212223 of 4161600 pixels differ; x share 0.351..0.958, y share 0.189..0.882; greatest 56
+
+== the right wall's part of the picture, by sixths of its width (left to right) and of its height (top to bottom): pixels that differ from main's picture, and main's own mean as stored
+first box by width [676, 431, 62, 532, 742, 1685] by height [797, 1021, 735, 556, 700, 319]
+    0.29 0.20 0.00 0.02 0.09 0.13
+    0.24 0.17 0.00 0.09 0.05 0.34
+    0.09 0.01 0.05 0.15 0.18 0.17
+    0.00 0.00 0.01 0.20 0.12 0.17
+    0.00 0.00 0.00 0.00 0.23 0.38
+    0.00 0.00 0.00 0.00 0.00 0.28
+second box by width [0, 0, 134, 3146, 4907, 6013] by height [2549, 3167, 3503, 2944, 1718, 319]
+    0.00 0.00 0.00 0.34 0.97 1.00
+    0.00 0.00 0.00 0.79 1.00 1.00
+    0.00 0.00 0.12 0.98 1.00 1.00
+    0.00 0.00 0.01 0.65 1.00 1.00
+    0.00 0.00 0.00 0.00 0.52 0.99
+    0.00 0.00 0.00 0.00 0.00 0.28
+main's mean red by the same 6 by 6:
+       44    59    28    44    97    77
+       41    44    26    72    72    86
+       31    31    33   100    62    44
+       24    23    29    78    78    95
+       23    20    22    22    64    96
+       30    30    25    15    33    66
+
+== FINAL TABLE, Sat Dec 12 08:22:07 MST 2026: main beside the second box, with the wall alone
+BEFORE out/work/mirror/take-66278f11b-flooded.test.png
+AFTER  out/work/mirror/heads-box2-flooded.test.png
+near right head (0.845 0.27 0.9 0.42; 34500 pixels): before [84.0, 72.2, 53.8] brightness 73.4; after [75.3, 62.9, 45.7] brightness 64.3; differ 34499, by more than 2 33672, darker 32689, lighter 1746, greatest 55
+lower right head (0.715 0.52 0.765 0.66; 29104 pixels): before [82.5, 75.2, 58.1] brightness 75.5; after [69.5, 62.3, 47.2] brightness 62.8; differ 29104, by more than 2 29044, darker 29085, lighter 17, greatest 21
+back middle head (0.485 0.45 0.52 0.55; 14630 pixels): before [72.2, 66.5, 51.9] brightness 66.6; after [72.9, 67.0, 52.6] brightness 67.2; differ 3912, by more than 2 1177, darker 371, lighter 3528, greatest 56
+right wall (0.793 0.283 0.847 0.462; 40278 pixels): before [49.0, 41.3, 29.2] brightness 42.0; after [45.4, 37.6, 25.9] brightness 38.4; differ 14200, by more than 2 14139, darker 14200, lighter 0, greatest 20
+right wall alone (the left third of that part, where no head stands in front) (0.793 0.283 0.811 0.462; 13426 pixels): before [33.3, 28.0, 19.4] brightness 28.5; after [33.3, 28.0, 19.4] brightness 28.5; differ 0, by more than 2 0, darker 0, lighter 0, greatest 0
+near right head, its front (the right third of the same part) (0.829 0.283 0.847 0.4; 8771 pixels): before [76.0, 64.5, 46.4] brightness 65.7; after [66.7, 55.0, 38.1] brightness 56.3; differ 8738, by more than 2 8680, darker 8738, lighter 0, greatest 19
+left wall (0.162 0.285 0.216 0.462; 39837 pixels): before [27.7, 25.1, 18.5] brightness 25.2; after [27.7, 25.1, 18.5] brightness 25.2; differ 0, by more than 2 0, darker 0, lighter 0, greatest 0
+the whole picture: 207501 of 4161600 pixels differ; x share 0.351..0.958, y share 0.217..0.882; greatest 56
+== the first box beside main, the same parts
+right wall (0.793 0.283 0.847 0.462; 40278 pixels): before [49.0, 41.3, 29.2] brightness 42.0; after [48.5, 40.7, 28.7] brightness 41.5; differ 4128, by more than 2 2173, darker 2812, lighter 1307, greatest 29
+right wall alone (the left third of that part, where no head stands in front) (0.793 0.283 0.811 0.462; 13426 pixels): before [33.3, 28.0, 19.4] brightness 28.5; after [32.8, 27.4, 18.9] brightness 28.0; differ 1107, by more than 2 966, darker 1107, lighter 0, greatest 15
+near right head, its front (the right third of the same part) (0.829 0.283 0.847 0.4; 8771 pixels): before [76.0, 64.5, 46.4] brightness 65.7; after [76.0, 64.5, 46.3] brightness 65.6; differ 1397, by more than 2 113, darker 442, lighter 946, greatest 19
+== S09, its own parts
+Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.pn: size 2720x1530; box x 2312..2530, y 566..842 (60168 pixels); mean as stored [65, 62, 55]; mean in linear light [0.0942, 0.0886, 0.0763] = sRGB [86, 84, 78]
+Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.pn: size 2720x1530; box x 1986..2149, y 796..994 (32274 pixels); mean as stored [66, 63, 54]; mean in linear light [0.0883, 0.0825, 0.0644] = sRGB [84, 81, 72]
+Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.pn: size 2720x1530; box x 1346..1442, y 673..826 (14688 pixels); mean as stored [112, 105, 91]; mean in linear light [0.2041, 0.1740, 0.1321] = sRGB [125, 116, 102]
+Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.pn: size 2720x1530; box x 2157..2304, y 433..707 (40278 pixels); mean as stored [111, 100, 89]; mean in linear light [0.1790, 0.1484, 0.1189] = sRGB [117, 107, 97]
+Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.pn: size 2720x1530; box x 441..588, y 436..707 (39837 pixels); mean as stored [48, 47, 41]; mean in linear light [0.0444, 0.0418, 0.0315] = sRGB [59, 58, 50]
+== one still each, seconds (take 66278f11b, main 71d40e9cc, first box, second box, in that order, as the logs stand; the line's order mended at 8:23 AM MT): SECONDS: 389 SECONDS: 393 SECONDS: 405 SECONDS: 402
