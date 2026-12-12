@@ -5459,5 +5459,95 @@ part('window', 'the page in a window', () => {
   }, 1);
 });
 
+// The walk's start under the loading line (the deputy's notes n4268, n4278 and n4310 of Dec 11, 2026; the lead's
+// word of that day, 8:37 PM MT: "The mend shows the walk holding its start until the loading line is gone, by a
+// test red on the old behaviour and green after"). The fault: the page's clock followed real time from the
+// display's first frame, under the line. MEASURED Dec 11, 2026 on a local page of the working build of 966f09e80,
+// its load held by code: the walker's rig went by itself from z 75.611 at tick 0 to z 67.611 at tick 604 while the
+// line stood. So here the load is held by code and the display's frames are handed out by the test, each a tenth
+// of a second after the one before it, which the old page answered with ticks at once: while the line stands the
+// walk is at tick 0 and the walker where the page was opened; when the line is found gone the walk is still at
+// that start; and the frames after it run their ticks, no more of them than their own time holds.
+// One case, added to the part `window` and its group; it opens one page of the site as it ships.
+part('window', 'the page in a window', () => {
+  const WINDOW = { width: 1280, height: 835 };
+  /** The milliseconds a frame is handed out after the one before it, and the ticks of the page's clock in that long. */
+  const STEP_MS = 100;
+  const STEP_TICKS = Math.round((CONFIG.clock.tickHz * STEP_MS) / 1000);
+  // Runs in the page before its own code: a file the page fetches is asked of the site only when the test lets the load go.
+  const loadHeld = () => {
+    const ask = window.fetch.bind(window);
+    let go = () => {};
+    const let_ = new Promise((done) => { go = done; });
+    window.loadWaits = 0;
+    window.fetch = async (...all) => { window.loadWaits += 1; await let_; return ask(...all); };
+    window.letLoad = () => go();
+  };
+  /** The walk as the page has it now: its tick and the walker's rig, and whether the line and the cover stand. */
+  const walkNow = (page) => page.evaluate(() => {
+    const state = window.showcase.state();
+    return {
+      tick: state.tick,
+      rig: state.walker?.rig ?? null,
+      lineStands: !document.getElementById('loading').hidden,
+      covered: document.getElementById('stage').classList.contains('covered'),
+      worldCame: window.worldCame === true,
+    };
+  });
+  /** One frame of the display, handed out STEP_MS after the one before it; how many asks of the page it ran. */
+  const frame = (page) => page.evaluate((ms) => window.frame(ms), STEP_MS);
+
+  test(`while the loading line stands the walk holds its start, in a window of ${WINDOW.width} by ${WINDOW.height} through a load held by code, each frame handed out ${STEP_MS} ms after the one before: with the world's files waiting and with the world ready the walk is at tick 0 and the walker where the page was opened; when the line is gone the walk is still at that start, and the frames after it run their ticks`, async () => {
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough' }, `(${framesHeld})();(${loadHeld})();`, WINDOW);
+    await page.evaluate(() => { window.showcase.ready.then(() => { window.worldCame = true; }, () => { window.worldCame = false; }); });
+    await waitOnPage(page, () => window.framesWaiting() > 0 && window.loadWaits > 0);
+    const start = await walkNow(page);
+    expect([start.lineStands, start.covered], 'the page is opened under its loading line and the cover').toEqual([true, true]);
+    expect(start.tick, 'the walk is at tick 0 before a frame is handed out').toBe(0);
+    expect(start.rig, 'the page names the walker\'s rig').not.toBe(null);
+    // The world's files wait: three frames, each a tenth of a second after the one before.
+    for (const n of [1, 2, 3]) {
+      expect(await frame(page), 'a frame of the page waited to be run').toBeGreaterThan(0);
+      const held = await walkNow(page);
+      expect([held.lineStands, held.covered, held.worldCame], `the load held, frame ${n}: the line and the cover stand and the world is not ready`).toEqual([true, true, false]);
+      expect(held.tick, `the load held, frame ${n} handed out ${STEP_MS} ms after the one before: the tick of the walk under the loading line`).toBe(0);
+      expect(held.rig, `the load held, frame ${n}: the walker stands where the page was opened`).toEqual(start.rig);
+    }
+    // The load let go: the world comes ready, and the line waits for a frame of it drawn through.
+    await page.evaluate(() => window.letLoad());
+    await waitOnPage(page, () => window.worldCame === true);
+    const until = Date.now() + PAGE_WAIT_MS;
+    let handed = 0;
+    for (;;) {
+      const now = await walkNow(page);
+      expect(now.tick, `the world ready, ${handed} frames handed out: the tick of the walk, the loading line ${now.lineStands ? 'standing' : 'gone'}`).toBe(0);
+      expect(now.rig, `the world ready, ${handed} frames handed out: the walker stands where the page was opened`).toEqual(start.rig);
+      expect(now.covered, 'the cover stands and goes with the line').toBe(now.lineStands);
+      if (!now.lineStands) break;
+      expect(Date.now(), `the line went within the ${handed} frames handed to the page`).toBeLessThan(until);
+      expect(await frame(page), 'a frame of the page waited to be run').toBeGreaterThan(0);
+      handed += 1;
+    }
+    expect(handed, 'frames of the ready world were drawn before the line went').toBeGreaterThan(0);
+    // The line is gone: the walk begins by itself. The frame that first finds the cover gone may still show the
+    // start; the one after it runs the ticks of its own time, and so does the next.
+    expect(await frame(page), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    let begun = await walkNow(page);
+    if (begun.tick === 0) {
+      expect(await frame(page), 'a frame of the page waited to be run').toBeGreaterThan(0);
+      begun = await walkNow(page);
+    }
+    expect(begun.tick, `the tick of the walk at its first frame with ticks after the line went: more than 0, and no more than the ${STEP_TICKS} ticks of ${STEP_MS} ms`).toBeGreaterThan(0);
+    expect(begun.tick).toBeLessThanOrEqual(STEP_TICKS);
+    expect(await frame(page), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const on = await walkNow(page);
+    expect(on.tick, 'the walk goes on at the next frame').toBeGreaterThan(begun.tick);
+    expect(on.tick).toBeLessThanOrEqual(2 * STEP_TICKS);
+    expect([on.lineStands, on.covered], 'the line and the cover stay gone').toEqual([false, false]);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await page.context().close();
+  }, 1);
+});
+
 // A word of `PAGE_PART` that names no part stops the file here, where every part has said its name.
 for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`tests/core/page.test.mjs has no part "${word}". Its parts: ${PARTS.join(', ')}.`);
