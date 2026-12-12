@@ -1,0 +1,268 @@
+WHO: hero_second_builder
+HEAD: efeb7e3d3bebb4e4beaffd49c7ea6ac78b776d3a (local branch hero-escape-foot; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/scenes/escape src/core/draw.test.ts src/core/particles.test.ts tests/core/standins.test.ts tests/scenes/escape-waters.test.ts tests/scenes/hero-escape-boil.test.ts tests/scenes/hero-escape-torrents.test.ts tests/world/built-rooms.test.ts tests/world/flood.test.ts tests/world/flying-water.test.ts tests/world/plain-water.test.ts tests/world/risen-water.test.ts src/walk/escapelists.test.ts tests/core/frame-list.test.ts tests/core/record-list.test.ts tests/core/session-rig.test.ts tests/world/pool.test.ts tests/world/roofed-waters.test.ts tests/world/thrown.test.ts tests/world/water-drawn.test.ts tests/tools/still-sheets.test.mjs --reporter=default
+started: 4:46:40 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+stdout | tests/scenes/hero-escape-torrents.test.ts > the escape's torrents: each wall's one fall is a few along the lip > stays under what a source and a list may have in the air, counted at a tick in full flow
+MEASURED at tick 600: left.fall 240, left.spray 192, right.fall 242, right.spray 192, left.fall.2 239, left.fall.3 241, right.fall.2 243, right.fall.3 242, left.boil 64, right.boil 64; together 1959 of the 2048 a list may have.
+
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the left lip from -2.7000, 2.4802, -19.0500 to -2.7000, 2.9928, -17.5460; the config has -2.7, 2.48, -19.05 to -2.7, 2.993, -17.546.
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the right lip from 2.7000, 2.4826, -18.5620 to 2.7000, 2.9924, -17.5500; the config has 2.7, 2.483, -18.562 to 2.7, 2.992, -17.55.
+
+ ❯  others  tests/scenes/hero-escape-torrents.test.ts (4 tests | 1 failed) 548ms
+     × each side has the config's further falls after the four first sources, born in its lip, slower than the first fall, with the config's numbers; one left out, one moved among the first, one faster, one of another lip are caught 148ms
+     ✓ fills the arc: halfway down the further falls fly nearer the wall than the first fall does, and none flies further in than the first fall reaches 134ms
+     ✓ stays under what a source and a list may have in the air, counted at a tick in full flow 44ms
+     ✓ moves no foot: at whatever height the hall's water stands under the lips, the places where flying water comes down on it are the ones the four first sources give alone, and a lip whose water stands near under it has its first fall and no further one; further falls handed at every height are caught 220ms
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract
+The torrents' sources, RECKONED from the config: left.fall 256, left.spray 192, right.fall 256, right.spray 192, left.fall.2 256, left.fall.3 256, right.fall.2 256, right.fall.3 256, left.boil 64, right.boil 64; 2048 in the air at once of the 2048 a list may have.
+
+ ❯  others  src/scenes/escape/torrents.test.ts (8 tests | 1 failed) 1347ms
+     × is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, and after these four each lip's further falls, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught 82ms
+     ✓ is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught 152ms
+     ✓ goes down with the room as the made file does: with the temple settled every source stands lower by what the file is lower, and so does every particle; a source left up is caught 117ms
+     ✓ flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught  730ms
+     ✓ falls into the rising water where its sheet stands over the hall's floor and onto the floor where it does not, and the spray is born there, under where the middle of the lip's water comes down; a side whose lip the water has reached hands nothing 156ms
+     ✓ stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract 78ms
+     ✓ reckons the seconds of a fall by halving, with no root, and comes to the root's number: within a millionth of a millionth of a second, never over the most, 0 where there is no drop or no pull 2ms
+     ✓ wears one name of surface the look answers for, the fall and the spray alike: the look's row of the torrents, and no source the look's white of foam (S13: the foam at the foot of a fall is the fall's own tan); a source of a name the look has no line for is not answered for 22ms
+stdout | src/scenes/escape/gap-leads.test.ts > the round door's last gap for a walker who comes at the door's side of straight (the deputy's note n4058) > takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight
+N4058 GAP the door's side: 27 places, 19 headings to 45 degrees on both sides, 513 walks, not through: 0; past 45 to 85 degrees, 432 walks, not through: 0 (counted, not held)
+
+ ✓  others  src/scenes/escape/slow.test.ts (6 tests) 48003ms
+     ✓ rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise  29126ms
+     ✓ sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third  9120ms
+     ✓ has a person who holds his keys a third of the time through every room by his third try  3717ms
+     ✓ fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note  5925ms
+ ✓  others  src/scenes/escape/gap-leads.test.ts (4 tests) 50184ms
+     ✓ takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight  43518ms
+     ✓ fails on a broken copy: the side with no point named  6622ms
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > at 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured
+GAP-SIDEWAYS 54 walks from 27 places: 0 through, 0 set back, 54 stand: A 27, B 22, C 5, none of the three 0
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides
+GAP-SIDEWAYS 13 places where one stands, 455 walks from them: 0 not through
+
+ ✓  others  src/walk/escapelists.test.ts (11 tests) 96718ms
+     ✓ made twice, the lists are the same  11967ms
+     ✓ a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short  8837ms
+ ✓  others  src/scenes/escape/made.test.ts (9 tests) 45242ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in  454ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  773ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  42612ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  961ms
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing
+GAP-SIDEWAYS in the copy whose side names no point: 149 not through of 455
+
+ ✓  others  src/scenes/escape/gap-sideways.test.ts (4 tests) 45911ms
+     ✓ by the keys a visitor has: facing the gap, a sidestep key held alone ends where W ends at 90 degrees  2356ms
+     ✓ nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides  18042ms
+     ✓ fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing  25506ms
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+N3848 GAP places 44; through 44; stood 0; set back 0; most ticks 174 from x 1.05 z -1.35; heading 180
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+N3848 GAP close: places 35 from -0.04 m to 0.30 m beside the line; through 35; not through 0; most ticks 50 from 0.30 m
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+N3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+N4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+N4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+N3848 GAP term 5: ways 22; places looked at 107; in the corridor's width 74, S back out from 74; in the gap's lane 33, S back out from 2 with the side and 2 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.216 z -0.421: with the side stood at x -1.216 z -0.789; without it stood at x -1.216 z -0.789
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+N3848 GAP without the side: places 44; not through 44
+
+ ✓  others  src/scenes/escape/gap.test.ts (8 tests) 35178ms
+     ✓ takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere  3719ms
+     ✓ takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them  1415ms
+     ✓ term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood  3707ms
+     ✓ term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side  11150ms
+     ✓ fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line  14811ms
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 37055ms
+     ✓ fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009  567ms
+     ✓ has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards  1096ms
+     ✓ gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height  2299ms
+     ✓ gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms  1871ms
+     ✓ fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it  2573ms
+     ✓ fails on a broken copy: a water that never rises, and one that is not put back  919ms
+     ✓ moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over  818ms
+     ✓ fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb  2637ms
+     ✓ sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)  2144ms
+     ✓ never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs  3538ms
+     ✓ fails on a broken copy: a water that rises at its rate whether he moves or not  1757ms
+     ✓ fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18  1071ms
+     ✓ sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break)  3524ms
+     ✓ fails on a broken copy: a water that holds while he is behind the point of the room he came into  4817ms
+     ✓ gives the cue of a block that falls into water once, in the tick it goes from over the sheet to not over it, from the sheet's top there, where water stands over the floor; and none at the floor after it  323ms
+     ✓ fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet  717ms
+     ✓ fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls  652ms
+     ✓ waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table  550ms
+     ✓ fails on a broken copy: a system that reports nothing, and a boat that is not moved  815ms
+     ✓ fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick  1817ms
+ ✓  others  src/scenes/escape/gap-angles.test.ts (5 tests) 34715ms
+     ✓ takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap  13130ms
+     ✓ takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line  2338ms
+     ✓ takes one who walks straight at the door from the hall through, as before  486ms
+     ✓ fails on a broken copy: the round end asked first everywhere; the side alone everywhere  18755ms
+ ✓  others  tests/world/risen-water.test.ts (12 tests) 3341ms
+     ✓ in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of  1933ms
+     ✓ is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area  463ms
+     ✓ at the judged state of the escape are two in the hall, one at the foot of each torrent, and none in any other room  402ms
+ ✓  others  src/scenes/escape/door.test.ts (2 tests) 6161ms
+     ✓ is walked from the far end of the log run through the last gap: the door rolls shut after the walker, the gate reports him through once, the door slams, and the escape reports nothing of it  3492ms
+     ✓ fails on a broken copy: a gate that does not step its door, so that nobody reports the walker through  2662ms
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 2019ms
+     ✓ stands while the walker is in the temple, goes down from the tick he is out by where he is on the way out with no jump, never comes back up, and is drawn by every folder of a room that goes down, lower by the same metres  441ms
+     ✓ fails on a broken copy: a folder that does not hold the metres; one that follows the walker back up; one that is down in the temple; one that is down at once  1368ms
+ ✓  others  tests/world/pool.test.ts (21 tests) 2310ms
+     ✓ is drawn twice for an eye over the water: first the room turned over at the water's line into the mirror, cut a little under that line, then the room with the look's sheets where the drawer's sheet lay; afterwards the group stands as it stood  457ms
+     ✓ stands as it stood also where the draw breaks  598ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  442ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  402ms
+stdout | tests/scenes/hero-escape-boil.test.ts > the escape's torrents: a boil where each lip's falls meet what they fall into > flies low over the water inside the hall and stays under what a source and a list may have: no particle under what the falls fall into, none outside the hall, none higher than its fastest speck rises, some in the air at every tick, the same numbers at the same tick; a boil of ten times as many is caught by the contract
+The escape's list, RECKONED from the config: left.fall 256, left.spray 192, right.fall 256, right.spray 192, left.fall.2 256, left.fall.3 256, right.fall.2 256, right.fall.3 256, left.boil 64, right.boil 64; 2048 in the air at once of the 2048 a list may have.
+
+ ✓  others  tests/world/thrown.test.ts (11 tests) 1218ms
+     ✓ is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown  518ms
+     ✓ takes the water's colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool's light is the shaft's times the share times the colour, and the page hands the file's colour on  389ms
+ ✓  others  tests/scenes/hero-escape-boil.test.ts (6 tests) 772ms
+ ✓  others  tests/world/built-rooms.test.ts (7 tests) 706ms
+     ✓ keeps, as built, what it has as a stand-in: the room wet, the same parts and triangles, the same word, the flat shape hidden  362ms
+     ✓ is what the hook says of a sheet alone that makes its own room wet, and what the hook records for an eye in the room  332ms
+ ✓  others  tests/core/session-rig.test.ts (6 tests) 1016ms
+     ✓ a desktop's camera is unchanged: the picture's eyes are the head of the state, at the side room's start and at every preset  485ms
+     ✓ where sunkM is absent the picture's rig holds the same values as today, the state's floor point and heading, and the eyes of a session and of a desktop are the same as today  309ms
+ ✓  others  tests/world/flying-water.test.ts (6 tests) 480ms
+ ❯  others  src/scenes/escape/site-config.test.ts (4 tests | 1 failed) 49ms
+     ✓ is in the cut the build makes from every folder's list, and the temple goes down from it as from the whole config 30ms
+     ✓ fails on a broken copy: the lists without every path that carries the key, which leave the walk's one key of that object 13ms
+     ✓ is named by the escape's own list, whole or as the key itself 0ms
+     × is in the site as it is built, and a copy of that site's config without the key is caught 5ms
+ ✓  others  tests/world/water-drawn.test.ts (7 tests) 368ms
+ ✓  others  tests/world/plain-water.test.ts (4 tests) 307ms
+stdout | src/scenes/escape/torrents-top.test.ts > the torrents through the side walls of the hall, their top > stand no higher over the hall's floor than the layout's words have the water burst in, in the full set and in every smaller one; a point one millimetre over it is caught
+torrents-through-the-side-walls-of-the-hall.glb, the full set, MEASURED from the file: top 2.993 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.993 m (570 points in the wall's face); the right lip from 2.483 to 2.992 m (573 points)
+torrents-through-the-side-walls-of-the-hall.glb, the rough set, MEASURED from the file: top 2.992 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.992 m (297 points in the wall's face); the right lip from 2.483 to 2.992 m (308 points)
+
+ ✓  others  src/scenes/escape/torrents-top.test.ts (1 test) 211ms
+ ✓  others  tests/world/flood.test.ts (1 test) 252ms
+ ✓  others  src/core/particles.test.ts (13 tests) 101ms
+ ✓  others  tests/core/standins.test.ts (39 tests) 195ms
+ ✓  others  src/scenes/escape/gap-corner.test.ts (4 tests) 16376ms
+     ✓ every walk of the sweep past 45 degrees on the door's side is through, set back nowhere  15773ms
+     ✓ from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through  321ms
+ ✓  others  tests/scenes/escape-waters.test.ts (5 tests) 97ms
+ ✓  others  tests/core/record-list.test.ts (3 tests) 34ms
+ ✓  others  tests/core/frame-list.test.ts (16 tests) 94ms
+ ✓  others  tests/world/roofed-waters.test.ts (8 tests) 43ms
+ ✓  others  src/core/draw.test.ts (14 tests) 16ms
+ ✓  others  tests/tools/still-sheets.test.mjs (4 tests) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/scenes/hero-escape-torrents.test.ts > the escape's torrents: each wall's one fall is a few along the lip > each side has the config's further falls after the four first sources, born in its lip, slower than the first fall, with the config's numbers; one left out, one moved among the first, one faster, one of another lip are caught
+AssertionError: escape.altar: expected [ '10 sources where 8 are owed' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "10 sources where 8 are owed",
++ ]
+
+ ❯ tests/scenes/hero-escape-torrents.test.ts:82:84
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   others  src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is in the site as it is built, and a copy of that site's config without the key is caught
+AssertionError: dist/assets holds one file of the page's world: run npm run build before the full test: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/scenes/escape/site-config.test.ts:67:117
+     65|     const folder = resolve(ROOT, SITE_CODE);
+     66|     const files = existsSync(folder) ? readdirSync(folder).filter((nam…
+     67|     expect(files.length, `${SITE_CODE} holds one file of the page's wo…
+       |                                                                                                                     ^
+     68|     const built = (await import(/* @vite-ignore */ pathToFileURL(resol…
+     69|     expect(speedFaults(built.sources.config)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   others  src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, and after these four each lip's further falls, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught
+AssertionError: expected [ …(30) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "escape.altar: 10 sources of the torrents where 8 are owed",
++   "escape.altar: 10 sources of the torrents where 8 are owed",
++   "escape.heart: 10 sources of the torrents where 8 are owed",
++   "escape.heart: 10 sources of the torrents where 8 are owed",
++   "escape.farDoor: 10 sources of the torrents where 8 are owed",
++   "escape.farDoor: 10 sources of the torrents where 8 are owed",
++   "escape.behindFarDoor: 10 sources of the torrents where 8 are owed",
++   "escape.behindFarDoor: 10 sources of the torrents where 8 are owed",
++   "escape.flooded: 10 sources of the torrents where 8 are owed",
++   "escape.flooded: 10 sources of the torrents where 8 are owed",
++   "escape.stairTop: 10 sources of the torrents where 8 are owed",
++   "escape.stairTop: 10 sources of the torrents where 8 are owed",
++   "escape.behindStairTop: 10 sources of the torrents where 8 are owed",
++   "escape.behindStairTop: 10 sources of the torrents where 8 are owed",
++   "escape.roots: 10 sources of the torrents where 8 are owed",
++   "escape.roots: 10 sources of the torrents where 8 are owed",
++   "escape.hallDoor: 10 sources of the torrents where 8 are owed",
++   "escape.hallDoor: 10 sources of the torrents where 8 are owed",
++   "escape.behindHallDoor: 10 sources of the torrents where 8 are owed",
++   "escape.behindHallDoor: 10 sources of the torrents where 8 are owed",
++   "escape.logrun: 10 sources of the torrents where 8 are owed",
++   "escape.logrun: 10 sources of the torrents where 8 are owed",
++   "escape.forecourt: 10 sources of the torrents where 8 are owed",
++   "escape.forecourt: 10 sources of the torrents where 8 are owed",
++   "escape.flight: 10 sources of the torrents where 8 are owed",
++   "escape.flight: 10 sources of the torrents where 8 are owed",
++   "escape.boat: 10 sources of the torrents where 8 are owed",
++   "escape.boat: 10 sources of the torrents where 8 are owed",
++   "escape.away: 10 sources of the torrents where 8 are owed",
++   "escape.away: 10 sources of the torrents where 8 are owed",
++ ]
+
+ ❯ src/scenes/escape/torrents.test.ts:171:34
+    169|     expect(first, 'a state of the escape').toBeDefined();
+    170|     expect(early, 'a state before the escape').toBeDefined();
+    171|     expect(handedFaults(drawOf)).toEqual([]);
+       |                                  ^
+    172|     // Since the deputy's note n4352 of Dec 11, 2026, 11:28 PM MT (poi…
+    173|     expect(mine(drawOf(first)).map((p) => p.piece)).toEqual(['left.fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 30 passed (33)
+      Tests  3 failed | 327 passed (330)
+   Start at  11:46:41
+   Duration  155.29s (transform 4.28s, setup 0ms, import 27.87s, tests 431.07s, environment 3ms)
+
+RC: 1
+ended: 4:49:16 AM MT, Dec 12, 2026

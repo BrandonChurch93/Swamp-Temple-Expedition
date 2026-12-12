@@ -1,0 +1,20 @@
+WHO: hero_second_builder
+HEAD: efeb7e3d3bebb4e4beaffd49c7ea6ac78b776d3a (local branch hero-escape-foot; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/walk/person-coarse.test.ts --reporter=verbose
+started: 4:41:38 AM MT, Dec 12, 2026
+
+ RUN  v4.1.12 /home/user/workspace/hero-work
+
+ ✓  others  src/walk/person-coarse.test.ts > a coarse person at the desktop, who looks and presses once in so many ticks, beside the whole take > at 12 ticks a look he comes to the last state of the take, and no obstacle stops him 58129ms
+ ✓  others  src/walk/person-coarse.test.ts > a coarse person at the desktop, who looks and presses once in so many ticks, beside the whole take > a broken copy fails: at 20 ticks a look he does not come to the last state of the take 99450ms
+ ✓  others  src/walk/person-coarse.test.ts > a coarse person at the desktop, who looks and presses once in so many ticks, beside the whole take > refuses a number that is no count of ticks, and a pace that is no share 2ms
+ ✓  others  src/walk/person-coarse.test.ts > the follower as he was, beside the whole take, with no number given > gives the same inputs, the same calls at the device and stands in the same places as before the number was there 54944ms
+ ✓  others  src/walk/person-coarse.test.ts > the follower as he was, beside the whole take, with no number given > a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums 11717ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:41:39
+   Duration  301.37s (transform 797ms, setup 0ms, import 1.63s, tests 299.56s, environment 0ms)
+
+RC: 0
+ended: 4:46:40 AM MT, Dec 12, 2026

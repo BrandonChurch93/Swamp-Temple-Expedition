@@ -76,3 +76,17 @@ Against S12, on the take of `agent/hero-heart-leaf-row` `e24b7cc22`; no mend mad
 
 - I printed rows of `config/look.json` at length once, and my boil note whole once.
 - My first draw of the soft material wrote depth and cost a draw.
+
+## Added 5:06 AM MT, after note n4463: main taken in, the follower's file run, the stills drawn again
+
+Everything above was written at 4:13 AM MT on head `e69649671`, before note n4463 came (4:39 AM MT). The held mail was not sent at the note's coming: its point 3 asks for main in the branch before the next hand-in, so I took main in first and send one mail.
+
+- **The head handed in: `efeb7e3d3bebb4e4beaffd49c7ea6ac78b776d3a`**, pushed to `agent/hero-escape-foot`: a merge (never a rebase) of main `fb5b1184659c51fa93558040646e75b254ef434a` into `e69649671`. No file of mine was touched by it; `tests/QUICK-SET.txt` merged by itself. Against main the branch differs in 7 files.
+- **`src/walk/person-coarse.test.ts`, alone, on that head (n4463 point 2; the head touches `config/showcase.json` and the engine): 5 of 5 green in 301 s**, line 99 among them. The count and the three sums it holds: 41,158 ticks; inputs `b8a368bc4328c5fa91ca1eb94732bf3aa644f7f171390689cdde8a17a6529a42`; calls `f60dd14efed2ae956ef66439e82135b13cd6b75184270f5f9c44e395bd82051f`; stood `13e9fa01ad4788db60fca01fce39446834854593a62778272126e78599e1110f`. They are the numbers written in the file; the case that compares them is green; my log does not print them apart. Log: `merged/merged-person-coarse.log`.
+- The other cases on that head, as before the merge: `merged/merged-group.log` 33 files, 327 of 330 green, the same three red (the two standing cases, unedited; site-config, which is 4 of 4 green where the build is: `merged/merged-site-config-in-P.log`); `merged/merged-whole.log` 134 of 134 green in 614 s; tsc RC 0.
+- The stills drawn again, each from its own checked-out tree (`merged/chain3.sh`): main `fb5b11846` 166.570 s, the merged head 169.205 s: **+1.6 percent** (before the merge +1.9). MEASURED: each new still differs from its older one in 0.00 percent of pixels by more than 8 of 255; the pair's measures are the same to the last number (`merged/pair-merged.txt`). So my look above stands for the merged head; I did not open the new pair.
+- The new pair, unmarked: `merged/escape-test.main-fb5b11846-beside-take-efeb7e3d3.640.jpg`, `merged/escape-test.take-efeb7e3d3-beside-S13.640.jpg`.
+- Draws made for this take, all told: four (two before the merge, two after: main's and the head's).
+- The heart's fault above was measured on `e24b7cc22`, which has landed since (batch 170); nothing in it was drawn again.
+- A fault in my own record: the line of slips in `out/work/open-notes.md` says my boil note was printed "again in the hold"; it was my own mail's text that I printed, not the note.
+- Free now: work disk 951 MB, memory disk 2162 MB (its least during these draws 2,162).
