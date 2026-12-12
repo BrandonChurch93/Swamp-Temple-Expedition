@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch168 is on `main`; batch169 is not cut.
+- Open step: batches: batch169 is on `main`; batch170 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3312,6 +3312,7 @@ none
 - Dec 12, 2026, 2:31 AM MT: Landed, by addendum 019: batch 166, agent/core-walk-holds-start 1c97989c0 merged into main: landing-1; 3 page cases changed, ASK 61; unreviewed.
 - Dec 12, 2026, 2:32 AM MT: Landed, by addendum 019: batch 167, agent/creatures-spider-rear b9a678ce6 merged into main: spider's rear pose; unreviewed.
 - Dec 12, 2026, 4:17 AM MT: Landed, by addendum 019: batch 168, agent/hands-rust b7f7b40b2 merged into main: tank's rust small; unreviewed.
+- Dec 12, 2026, 4:17 AM MT: Landed, by addendum 019: batch 169, agent/look-flooded-heads-2 470129d69 merged into main: heads' own stone row; flooded-walls.test.ts wearByUnit line, ASK 67: entry SHARED: OWN gains causeway-head-stone-pitted-with-lichen: flooded-head-stone; unreviewed.
 
 ## From planning (Dec 1, 2026)
 

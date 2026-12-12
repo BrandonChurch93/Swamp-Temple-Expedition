@@ -289,6 +289,7 @@ tests/world/by-place.test.ts
 tests/world/coat-mirror.test.ts
 tests/world/exposure-blend.test.ts
 tests/world/flood.test.ts
+tests/world/flooded-heads.test.ts
 tests/world/flooded-walls.test.ts
 tests/world/flying-water.test.ts
 tests/world/glow-core.test.ts
