@@ -48,7 +48,7 @@
     "lantern-flame"
    ],
    "triangles": 64628,
-   "bytes": 3488120
+   "bytes": 3488136
   },
   {
    "thing": "beltHook",
@@ -178,7 +178,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 824268
+    "colour": 776917
    },
    "wornBy": [
     "lantern"
@@ -189,7 +189,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 269992
+    "colour": 202118
    },
    "wornBy": [
     "lantern"

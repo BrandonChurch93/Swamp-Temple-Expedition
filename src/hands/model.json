@@ -204,8 +204,8 @@
   "note": "The skin's own sheet (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py with the full file, one sheet for every file of the two hands, which all lie on the same places of it. files: each picture as it lies in the folder of the hands' files; its row stands in that folder's table under maps, by the material's name, and the look reads it there. fill01: the share of the sheet's square the faces of each file fill, as the bake measured it."
  },
  "tools": {
-  "branch": "agent/hands-bake",
-  "commit": "9b0d450e",
+  "branch": "agent/hands-quality-bake",
+  "commit": "4c0a7133",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
@@ -220,8 +220,8 @@
     "sha256": "5f1ef6816265cb202c616e6967469f933edb620c5d64002341c19d1838cdf7da"
    },
    "light": {
-    "bytes": 3488120,
-    "sha256": "efbe89a120f40a9d6be9d03a780121651ac28b5acf40d21df1ef3a4065e99e2d"
+    "bytes": 3488136,
+    "sha256": "5ea7e415700d714f13e1f91df845780e79acf9ab9ca7bf478822d30c269f1b93"
    },
    "beltHook": {
     "bytes": 90172,
@@ -262,12 +262,12 @@
     "sha256": "0bc31b175ecdf901f160b15bcd4500f95a40e184c9aece1db5a9b5ea4d505f56"
    },
    "lantern-tin.colour.png": {
-    "bytes": 824268,
-    "sha256": "ad9318b89dfb83a4ccd74bb8d6b56b22ae292e517f45d24355abfd8c56b6654c"
+    "bytes": 776917,
+    "sha256": "c4c2c5f687a93b2c24cf13b14bd625efecd43a08a3da846c6ee39f930739d2c0"
    },
    "rusted-tin.colour.png": {
-    "bytes": 269992,
-    "sha256": "9add00cb1a6caa0b232463552cd732f0dba055dc456f76187090c054e4c94b42"
+    "bytes": 202118,
+    "sha256": "28fa4b5db71ed6b222d2bb18a1a15c89fbb1a9a68384a462306c5fc2de32f0e1"
    },
    "post-hook-iron.colour.png": {
     "bytes": 35698,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8652,
-   "sha256": "7b8c5b8d313919cad22bb5c1ec15a993e4bd3908172f1e4a1376c3aa58e976bd",
+   "sha256": "6260c9f07007f83e3a996b1ccdcf6c0401d27533a94cab2a5bca1674a8d10a7d",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -358,7 +358,7 @@
      "crownM": 0.0102,
      "highM": 0.007587
     },
-    "bytes": 3488120
+    "bytes": 3488136
    },
    "lantern-flame": {
     "triangles": 192,
@@ -435,7 +435,7 @@
      "colour": "lantern-tin.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 908456
+      "colour": 878519
      },
      "wornBy": [
       "lantern"
@@ -446,7 +446,7 @@
      "colour": "rusted-tin.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 241621
+      "colour": 199094
      },
      "wornBy": [
       "lantern"
