@@ -29,7 +29,7 @@ So I summed the bytes of every model blob that the host's branches reach (4,677 
 --objects --remotes and git cat-file) and matched the sums to the names. Every one of the 2,334 entries matches a
 model in a pushed commit: none is "no build product", none comes from a commit that only this machine has.
 
-Which entries a head still needs: the host's 495 branch heads were read (git ls-remote at 7:28 AM; a tree this clone
+Which entries a head still needs: the host's 495 branch heads were read (git ls-remote at 7:27 AM; a tree this clone
 lacks was read at the host, 46 of them). main is d8275c992. A branch counts as landed when its head lies in main
 (348); the other 146 count as not landed, 22 of them papers' branches that share no history with main. Branches that
 exist here only, the heads of the 14 trees on this disk and the model files lying in them were read too: they need
@@ -69,7 +69,7 @@ They stay, all of them. Whether a branch of Dec 5 to 9 is still in use is not mi
 
 MEASURED. 29 folders, 111.5 MB by du; disk/ask92-profiles.txt has each with its size, its last writing and its lock.
 
-How I know no running browser holds one, read at 7:38 AM: no process on the machine has "chrom" or "headless_shell"
+How I know no running browser holds one, read at 7:40 AM: no process on the machine has "chrom" or "headless_shell"
 or a profile's path in its command line; no process has a file open under any profile or stands in one (the fd and
 cwd links under /proc); 26 profiles carry a lock that names a process number and none of those processes exists, 3
 carry no lock. The check is run again just before the removal; a profile that a browser holds then stays.
