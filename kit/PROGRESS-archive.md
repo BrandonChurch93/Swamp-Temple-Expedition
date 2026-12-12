@@ -22,3 +22,9 @@ Old lines of the progress paper, moved here whole and unchanged to keep the pape
 - KTX2: no tool that writes it is installed. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142).
 - `npm run audiomap` is on `main`; on real music it is UNKNOWN (no file exists). The pictures `S11`, `T-B`, `T-G`, `T-H` and `T-I` are on no shot, and shot `m4.1` is drawn from `T-J` against its words.
 - The hall picture's camera (S07; also 08, 13) stands higher and narrower than the layout's (the manager, ESTIMATED); the lead's call now; until then no one re-fits it.
+
+## From Open items, moved Dec 12, 2026, 10:31 AM MT
+
+- The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
+- Dec 10, 2026, 9:55 PM MT: a temporary address came again at the publish of Dec 10, 9:32 PM MT; it is written nowhere.
+- Later, quality (the lead, Dec 10): the two start messages are 3 px tall at the start, by design.

@@ -11,7 +11,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 2 (the sound test, from Phase 2; holds every further paid ElevenLabs call, except the remakes his notes on the test ask for): not reached
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
-- Quality check: answered
+- Quality check: waiting
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`; read again in Phase 0 at commit `7921650`: five files the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E); `HOUSE-RULES.md` copied again from commit `3b39dff`.
@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch196 is on `main`; batch197 is not cut.
+- Open step: batches: batch197 is on `main`; batch198 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1065,6 +1065,7 @@ Later calls:
 - Dec 10, 2026, 5:21 PM MT, to the lead, whole, as the lead's mail of 5:29 PM MT to its deputy gives it: "I’ll go with your recommendations on all the open questions, and feel free to alter to the rules if there getting in the way of your speed, for as long as you have been working to still be on phase one is crazy. We need to move forward with this project. If it’s the quality that you suck on, I say go ahead and continue and build the rest of the experience so we can come back and update the quality at the very end". Applied: addendum 019: the whole experience playable from landing to escape at the live address first, quality last; the deputy lands what adds no new red.
 - Dec 11, 2026, 10:38 AM MT, in Partner's chat, relayed by Partner's mail of 10:39 AM MT, house rule 23 (whole: Decisions): "I'll go with all of them across the board" Applied: the lead's reading: the Dec 3 test sounds may be placed as placeholders, no new credits, no ElevenLabs call; 36 quality hours added, the limit 108.0; the clock rests until the lead starts it.
 - Dec 11, 2026, 10:28 PM MT, to the lead, whole, as the lead's mail of 10:41 PM MT gives it (three contraction marks restored): "Yeah, 11 labs is down right now so don't worry about that. I need to establish the API connection. I'll do that tomorrow. You can just keep working on other stuff if you're done with everything and then just get back to work on quality for another 12 hours" Applied: the lead's reading: sound unchanged, no ElevenLabs call until his word; building first; quality beside it for 12 hours, a mark at 10:28 AM MT, Dec 12; no hours added.
+- Dec 12, 2026, 9:59 AM MT, to the lead, whole, as the lead's mail of 10:01 AM MT gives it: "I’ll go with you recommendation on making new builders for the tasks" Asked, in gist: may a new builder make one try at the heart's light and one at the escape's roof light.
 
 ## Blocked turns
 
@@ -1088,7 +1089,7 @@ none
 
 ## Open items
 
-Six old lines lie whole in `kit/PROGRESS-archive.md`.
+Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
@@ -1103,11 +1104,8 @@ Six old lines lie whole in `kit/PROGRESS-archive.md`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
 - Stand-ins on `main` (the register, MEASURED Dec 11): 2 rows of 348: the murals' order in words, the escape's torrents.
 - Fault, open: the parts check does not read two things of `kit/05-ARCHITECTURE.md`, line 142; tools owes a paper.
-- The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
-- Dec 10, 2026, 9:55 PM MT: a temporary address came again at the publish of Dec 10, 9:32 PM MT; it is written nowhere.
-- Later, quality (the lead, Dec 10): the two start messages are 3 px tall at the start, by design.
 
 ## Review items not done
 
@@ -3340,6 +3338,7 @@ none
 - Dec 12, 2026, 9:58 AM MT: Landed, by addendum 019: batch 194, agent/creatures-spider-rear-place aa13461db merged into main: the reared spider's hind feet step out to a place of the rig and home again; the take the same; unreviewed.
 - Dec 12, 2026, 9:58 AM MT: Landed, by addendum 019: batch 195, agent/hands-lidform 79203ac47 merged into main: the lantern's cap lower and flatter, nearer its picture; the deputy's look alone; unreviewed.
 - Dec 12, 2026, 10:00 AM MT: Landed, by addendum 019: batch 196, agent/roomwater-thin-water 2b21255fb merged into main: escape's floor water thinner; a reader: nearer, half sure; no froth.
+- Dec 12, 2026, 11:22 AM MT: Landed, by addendum 019: batch 197, agent/deputy-paper-trim f8976154e merged into main: paper trimmed; three lines archived.
 
 ## From planning (Dec 1, 2026)
 
