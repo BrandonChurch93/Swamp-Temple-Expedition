@@ -100,3 +100,89 @@ person-coarse was not run.
 - `churn-place/main-beside-take.png`: main d8275c992 beside the take b84fb85b9.
 - `churn-place/take-beside-s13.png`: the take beside S13.
 - Stills' sha256, first 16: main c85f31bdb07d94c3, take fceb4a00030d3e46, twin f3b108ca034827e1.
+
+---
+
+# The second take (the deputy's note n4531, Dec 12, 7:55 AM MT)
+
+The first take b84fb85b9 does not ride: a reviewer read it as a smooth mirror with no pale churn and main as broken
+by pale matter and streaks that run toward the viewer.
+
+Head **63780517dc6f0c3d61ea8b346cfb1ad504fd3521** on `agent/roomwater-churn-place`: the take
+678b262b93212492dd667c0b5a2485e92b8408e5 (one commit on top of b84fb85b9) and a merge of main 1b9ffa497 on top
+(batches 187 to 189; merged, not rebased). The merge leaves `config/look.json` the only file that differs from main.
+
+## What changed (678b262b9, `water.risen` only, eight lines)
+
+| number | b84fb85b9 | take 2 | why |
+|---|---|---|---|
+| foamCover01 | 0.15 | 0.2 | more of the open water carries foam |
+| foamPatchM | 0.24 | 0.18 | narrower streaks, more of them |
+| foamStretch | 2.5 | 3 | longer streaks down the run; a foot's foam trails farther toward the eye |
+| foamFootM | 0.22 | 0.05 | with foamStretch 3 the left foot's foam ends 2.40 m down the run, 0.81 m from the camera |
+
+**What it turns back, plainly:** foamStretch went 4 to 2.5 on n4369 because at 4 the left foot's foam ran past the
+camera. 3 goes part of the way back; the standing case written for that fault still holds (0.81 m against 0.75).
+
+## MEASURED: the foam's share by rows (same measure, same twin)
+
+| | far band (the feet) | second | third | nearest the eye | whole | largest piece |
+|---|---|---|---|---|---|---|
+| main d8275c992 | 75.1% | 39.0% | 37.5% | 36.4% | 45.6% | 33,002 places, 43% of the foam |
+| take 1 b84fb85b9 | 47.0% | 4.3% | 1.5% | 4.2% | 12.7% | 17,073, 79% |
+| take 2 678b262b9 | 54.1% | 9.3% | 7.7% | 4.9% | 17.2% | 20,772, 71% |
+| S13 | 46.1% | 39.4% | 8.3% | 1.6% | 23.6% | 10,650, 70% |
+| within a quarter of S13 | 34.6-57.6 | 29.6-49.3 | 6.2-10.4 | 1.2-2.0 | 17.7-29.5 | |
+
+Within a quarter: the far band and the third band. Not within: the second band (9.3 against 39.4), the nearest (4.9
+against 1.6; it is bare beside main's 36.4), the whole by a hair (17.2 against 17.7).
+
+The four of n4505 on take 2: pale 5.9%, middle piece 659, run 13.0, mean 90.9, darkest tenth 50.5.
+
+## What stops the second band: an ask, nothing changed
+
+The second band is the water 0.66 to 1.0 m before the eye. The open water's cover is one number for the whole sheet,
+so only the foam round the falls' feet can make that band denser than the bands nearer the eye. The standing case
+
+> tests/world/risen-water.test.ts, line 306: "keep their foam round themselves and leave the near sheet of the view
+> escape.test its own tones ..."
+> line 384: `expect(Math.max(...wide)).toBeLessThan(r.foamFoot01 / 10);` (from the camera to 0.75 m before it, half
+> a metre to each side, no foot adds a tenth of what a foot adds)
+> line 389: `expect(down - ends).toBeGreaterThan(0.75);` (each foot's foam ends over 0.75 m up the run from the camera)
+
+holds the feet's foam out of all but the far edge of it. RECKONED from the sheet's own sums (`churn-place/casesim.py`;
+cover 0.2, patch 0.18, foamStretch 3; the reckoning reads a few points under the still: 50.3 / 7.4 / 2.8 / 5.0 for
+take 2 against 54.1 / 9.3 / 7.7 / 4.9 measured):
+
+| foamFootM | by rows, far to near | the left foot's foam ends | the case |
+|---|---|---|---|
+| 0.05 (take 2) | 50.3 / 7.4 / 2.8 / 5.0 | 0.81 m before the camera | holds |
+| 0.12 | 54.9 / 12.1 / 2.8 / 5.0 | 0.60 m | breaks, lines 384 and 389 |
+| 0.2 | 61.0 / 23.1 / 3.1 / 5.0 | 0.36 m | breaks |
+| 0.25 | 64.9 / 29.8 / 4.1 / 5.0 | 0.21 m | breaks |
+| 0.3 | 68.2 / 36.4 / 5.7 / 5.0 | 0.06 m | breaks |
+
+So the second band within a quarter of S13's needs the left foot's foam to end about 0.2 m before the camera or
+nearer: both lines would have to give. The case was written on n4333 and n4369, when the feet's foam covered the
+sheet before the camera from side to side in one even tone and its trail lay to the lower left of the still. That
+is the lead's to rule; I changed nothing.
+
+What the eye's height does not allow, whatever the case: S13's "middle distance" is, on the page, the water from 1 m
+to the feet at 3.2 m, and at an eye 8 cm over the water all of it lies in rows 0.75 to 0.80.
+
+## Tests and parts
+
+- On 678b262b9: the deputy's list 82 files, 724 cases, green; tsc rc 0.
+- After the merge of main: `npm run parts` rc 0 ("parts/PARTS.json (unchanged)"), `npm run parts -- --check` rc 0
+  ("The register on disk reads as the lists give it.").
+- On the merged head 63780517d: the deputy's list 82 files, 724 cases, green; tsc rc 0.
+- No test file touched. The head touches none of walk, creatures, config/showcase.json, the engine, the layout or the
+  colliders; person-coarse not run.
+
+## Pictures (unmarked, 640 wide each half)
+
+- `churn-place/main-beside-take2.png`: main d8275c992 beside take 2 (drawn on 678b262b9, before the merge). The
+  still drawn again on the merged head 63780517d is the same file to the byte (MEASURED, cmp), so the merge of main
+  1b9ffa497 moves nothing in this view of the take. Main's own still was drawn on d8275c992, not on 1b9ffa497: that
+  the two mains draw alike here is RECKONED from this, not measured.
+- `churn-place/take2-beside-s13.png`: take 2 beside S13.
