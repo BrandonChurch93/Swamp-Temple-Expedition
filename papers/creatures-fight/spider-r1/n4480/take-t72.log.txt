@@ -1,0 +1,36 @@
+head cfcaff6abf2ae9b6790385f38526bb109f7793e1, tree paths not clean: 0
+INFO Draco mesh compression is available, use library at /home/user/workspace/ste/.tools/blender-4.5.17-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+12:21:10 | INFO: Starting glTF 2.0 export
+12:21:10 | INFO: Extracting primitive: spider
+12:21:11 | INFO: Primitives created: 1
+12:21:11 | INFO: Finished glTF 2.0 export in 1.0529837608337402 s
+
+spider: /dev/shm/sp1/t72/full/spider.glb, 12642188 bytes: one skin of 147099 points and 120235 triangles over a skeleton of 28 bones (body, abdomen, leg-left-1-upper, leg-left-1-lower, leg-left-1-foot, leg-left-2-upper, leg-left-2-lower, leg-left-2-foot, leg-left-3-upper, leg-left-3-lower, leg-left-3-foot, leg-left-4-upper, leg-left-4-lower, leg-left-4-foot, leg-right-1-upper, leg-right-1-lower, leg-right-1-foot, leg-right-2-upper, leg-right-2-lower, leg-right-2-foot, leg-right-3-upper, leg-right-3-lower, leg-right-3-foot, leg-right-4-upper, leg-right-4-lower, leg-right-4-foot, fang-left, fang-right); 9448 points are held by two bones, the rest by one; points by kind: {'eye': 456, 'fang': 342, 'hair': 138052, 'jaw': 244, 'leg': 6152, 'palp': 836, 'skin': 1017}
+spider: the solid of world/layout.json is 1.2 x 0.8 x 1.7 m; the body, its jaws and its eyes span x -0.504 to +0.504, y -0.288 to +0.560, z -0.950 to +0.952 m and pass the solid by 0.000 m to a side, 0.000 m down, 0.160 m up, 0.100 m ahead and 0.102 m behind; with its legs, feelers and fangs the animal spans 2.698 x 1.535 x 2.116 m; its lowest point stands -0.006 m from the floor, which lies 0.456 m under its middle (0.144 m nearer than under the stand-in of the rig); behind its place in the webs the hall has 1.00 m, the abdomen ends 0.952 m behind its middle
+spider: hairs in the skin: 34513 (each a spike of four points and three triangles)
+spider: the coat, read back from the file: _COAT, one float a point on the file's 147223 points, 0.0 to 1.0, over nought on 8121
+spider: read back from the file: 1 skin on 1 mesh, material spider-hair-and-fangs, 28 joints, each named as built and hung on the bone built for it: True; each bone's rest place in the file lies within 0.000 mm of the head the script built
+spider: bent (abdomen 22, fangs 20, hips 18, knees -24, ankles 16 degrees): the skin as Blender bends it lies within 0.002 mm of where the code's sum puts each of its 147099 points
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit
+INFO Draco mesh compression is available, use library at /home/user/workspace/ste/.tools/blender-4.5.17-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+12:21:13 | INFO: Starting glTF 2.0 export
+12:21:13 | INFO: Extracting primitive: spider
+12:21:14 | INFO: Primitives created: 1
+12:21:14 | INFO: Finished glTF 2.0 export in 0.39600205421447754 s
+
+spider: /dev/shm/sp1/t72/thin/spider.glb, 6036992 bytes: one skin of 69391 points and 61954 triangles over a skeleton of 28 bones (body, abdomen, leg-left-1-upper, leg-left-1-lower, leg-left-1-foot, leg-left-2-upper, leg-left-2-lower, leg-left-2-foot, leg-left-3-upper, leg-left-3-lower, leg-left-3-foot, leg-left-4-upper, leg-left-4-lower, leg-left-4-foot, leg-right-1-upper, leg-right-1-lower, leg-right-1-foot, leg-right-2-upper, leg-right-2-lower, leg-right-2-foot, leg-right-3-upper, leg-right-3-lower, leg-right-3-foot, leg-right-4-upper, leg-right-4-lower, leg-right-4-foot, fang-left, fang-right); 4836 points are held by two bones, the rest by one; points by kind: {'eye': 456, 'fang': 342, 'hair': 60344, 'jaw': 244, 'leg': 6152, 'palp': 836, 'skin': 1017}
+spider: the solid of world/layout.json is 1.2 x 0.8 x 1.7 m; the body, its jaws and its eyes span x -0.504 to +0.504, y -0.288 to +0.560, z -0.950 to +0.952 m and pass the solid by 0.000 m to a side, 0.000 m down, 0.160 m up, 0.100 m ahead and 0.102 m behind; with its legs, feelers and fangs the animal spans 2.693 x 1.535 x 2.108 m; its lowest point stands -0.006 m from the floor, which lies 0.456 m under its middle (0.144 m nearer than under the stand-in of the rig); behind its place in the webs the hall has 1.00 m, the abdomen ends 0.952 m behind its middle
+spider: hairs in the skin: 15086 (each a spike of four points and three triangles)
+spider: the coat, read back from the file: _COAT, one float a point on the file's 69515 points, 0.0 to 1.0, over nought on 8121
+spider: read back from the file: 1 skin on 1 mesh, material spider-hair-and-fangs, 28 joints, each named as built and hung on the bone built for it: True; each bone's rest place in the file lies within 0.000 mm of the head the script built
+spider: bent (abdomen 22, fangs 20, hips 18, knees -24, ankles 16 degrees): the skin as Blender bends it lies within 0.002 mm of where the code's sum puts each of its 69391 points
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit
+/dev/shm/sp1/t72/full/spider.glb: 12642188 bytes before, 9697772 after; the weights of 147223 points packed, the grain's way of 147223 points written as _ALONG, 22 of them set here where it has no one way.
+/dev/shm/sp1/t72/thin/spider.glb: 6036992 bytes before, 4646740 after; the weights of 69515 points packed, the grain's way of 69515 points written as _ALONG, 22 of them set here where it has no one way.
+wrote spider.body.json: 28 bones, 8 legs, 4646740 bytes, sha256 f7bca928108d154354207be97761095410bba02ce1f16d372929e08a2f759f20
+wrote spider.body.json: 28 bones, 8 legs, 9697772 bytes, sha256 ce0c094c6d2a235fc7c804f5228005c1aa58fadf6e201a61cc30d5927e294edc
+SECONDS 10

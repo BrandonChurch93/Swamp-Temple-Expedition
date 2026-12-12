@@ -1,0 +1,20 @@
+#!/bin/bash
+# run.sh: on the pushed head of agent/creatures-spider-legs, clean tree: the site built and one still of view spider.test (rough tier,
+# 1360 by 765, unmarked), then tsc, the parts check, the spider's three slow files, src/walk/person-coarse.test.ts alone, and the
+# quick list whole. Marker /dev/shm/sp1/legs-run.rc, step in legs-run.step, seconds in legs-run.secs.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; R=$W/flood/runlog.sh; L=$W/sp1/log; D=out/work/creatures/sp1/draw; T=agent/creatures-spider-legs; cd $S
+step() { echo "$1" > /dev/shm/sp1/legs-run.step; }
+fail() { echo "failed at $(cat /dev/shm/sp1/legs-run.step)" > /dev/shm/sp1/legs-run.rc; exit 1; }
+echo running > /dev/shm/sp1/legs-run.rc; step clean; : > /dev/shm/sp1/legs-run.secs; : > /dev/shm/sp1/legs-run.still
+[ -z "$(git status --porcelain)" ] || fail; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/$T)" ] || fail
+H=$(git rev-parse --short=8 HEAD); git rev-parse HEAD > $L/legs-run.head
+step build; bash $R $L/legs-build-$H.log npm run build; grep -q "^RC 0" $L/legs-build-$H.log || fail
+step still; bash $R $L/legs-still-$H.log npm run still -- --scene world --view spider.test --tier rough --width 1360 --height 765 --out $D/spider-test-rough-legs-$H.png
+[ -s $D/spider-test-rough-legs-$H.png ] || fail
+echo stills > /dev/shm/sp1/legs-run.still
+step tsc; bash $R $L/legs-tsc.log npx tsc --noEmit
+step parts; bash $R $L/legs-parts.log node tools/parts.mjs --check
+step slow; T0=$SECONDS; bash $R $L/legs-slow.log npx vitest run tests/creatures/spider.test.ts tests/creatures/spider-late.test.ts tests/creatures/spider-mercy-person.test.ts; echo "slow $((SECONDS-T0)) s" >> /dev/shm/sp1/legs-run.secs
+step coarse; T0=$SECONDS; bash $R $L/legs-coarse.log npx vitest run src/walk/person-coarse.test.ts; echo "coarse $((SECONDS-T0)) s" >> /dev/shm/sp1/legs-run.secs
+step quick; T0=$SECONDS; bash $R $L/legs-quick.log npx vitest run $(grep -v '^#' tests/QUICK-SET.txt | grep .); echo "quick $((SECONDS-T0)) s" >> /dev/shm/sp1/legs-run.secs
+step end; echo done > /dev/shm/sp1/legs-run.rc

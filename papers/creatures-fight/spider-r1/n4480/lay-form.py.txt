@@ -1,0 +1,19 @@
+# lay-form.py <bake tree>: trial 72 of the spider's bake, the leg's profile alone (the deputy's note n4480 of Dec 12, 2026, point 1):
+# the three outlines of legs.form set anew by exact text, and one note added after the foot's row. No other number is touched.
+import sys
+p = sys.argv[1] + '/pipeline/blender/spider/proportions.json'
+s = open(p, encoding='utf-8').read()
+rows = [
+ ('      "upper01": [[0, 0.36], [0.1, 0.96], [0.3, 0.98], [0.7, 0.86], [0.86, 0.82], [0.95, 0.68], [1, 0.66]],\n',
+  '      "upper01": [[0, 0.36], [0.1, 0.8], [0.3, 0.8], [0.7, 0.62], [0.86, 0.54], [0.95, 0.6], [1, 0.66]],\n'),
+ ('      "shin01": [[0, 0.66], [0.07, 0.78], [0.13, 0.78], [0.2, 0.58], [0.27, 0.72], [0.45, 0.7], [0.55, 0.66], [0.62, 0.5], [0.69, 0.6], [0.85, 0.56], [0.94, 0.52], [1, 0.44]],\n',
+  '      "shin01": [[0, 0.66], [0.05, 0.68], [0.13, 0.58], [0.2, 0.44], [0.27, 0.5], [0.45, 0.47], [0.55, 0.43], [0.62, 0.34], [0.69, 0.39], [0.85, 0.35], [0.94, 0.31], [1, 0.3]],\n'),
+ ('      "foot01": [[0, 0.44], [0.15, 0.5], [0.6, 0.5], [0.8, 0.44], [0.93, 0.3], [1, 0.073]],\n',
+  '      "foot01": [[0, 0.3], [0.15, 0.31], [0.5, 0.25], [0.8, 0.17], [0.93, 0.11], [1, 0.073]],\n'
+  '      "slenderNote": "Trial 72 (Dec 12, 2026; the deputy\'s note n4480 of that day, point 1, on its look at the still of main 71d40e9c from S08\'s camera beside S08, phone size: a dark mass on thick even tubes, where S08\'s legs are slender chains of thigh, knee, shin and a foot run to a point. The one mend, the leg\'s profile: a thigh, a swollen knee, a thinner shin, about a tenth as thick as it is long, the foot run out to a point, the hind pairs slender enough that the space under the body opens). The three outlines above set anew, the form alone: the thigh 0.8 of the thickest radius where it was 0.98, narrowing to 0.54 before the knee; the knee 0.66 as it was, now wider than the parts on either side of it; the shin 0.5 to 0.3 where it was 0.78 to 0.44, its two necks kept where they stand; the foot from 0.3 to the tip, the tip as thin as it was (0.073), so that the foot\'s skin stands no further under the floor than before. This reads against bluntNote (trial 53d: a leg run out into a point read as a pole): the deputy\'s word of Dec 12 rules for the legs; bluntNote\'s outlines stay for the feelers. No bone, no joint, no hair\'s number, no tone and no number of the coat is touched; radiusThick stands.",\n'),
+]
+for old, new in rows:
+    assert s.count(old) == 1, old[:30]
+    s = s.replace(old, new)
+open(p, 'w', encoding='utf-8').write(s)
+print('laid')

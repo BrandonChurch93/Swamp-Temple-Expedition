@@ -1,0 +1,40 @@
+Fra:1 Mem:61.41M (Peak 70.38M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:63.10M (Peak 70.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:63.10M (Peak 70.38M) | Time:00:00.03 | Mem:1.69M, Peak:1.69M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:63.10M (Peak 70.38M) | Time:00:00.03 | Mem:1.69M, Peak:1.69M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:63.10M (Peak 70.38M) | Time:00:00.03 | Mem:5.36M, Peak:5.36M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:63.10M (Peak 70.38M) | Time:00:00.04 | Mem:9.73M, Peak:13.40M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:63.10M (Peak 70.38M) | Time:00:00.04 | Mem:9.73M, Peak:13.40M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:9.73M, Peak:13.40M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:14.94M, Peak:14.94M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:14.94M, Peak:14.94M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:14.94M, Peak:14.94M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:14.94M, Peak:14.94M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:14.94M, Peak:14.94M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:15.02M, Peak:15.02M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:15.02M, Peak:15.02M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:15.02M, Peak:15.02M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:15.02M, Peak:15.02M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:14.94M, Peak:15.02M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:15.02M, Peak:15.02M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:68.30M (Peak 70.38M) | Time:00:00.04 | Mem:15.02M, Peak:15.02M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:68.31M (Peak 70.38M) | Time:00:00.04 | Mem:15.02M, Peak:15.02M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:68.31M (Peak 70.38M) | Time:00:00.05 | Mem:15.02M, Peak:15.02M | Scene, ViewLayer | Sample 0/48
+Fra:1 Mem:143.76M (Peak 143.76M) | Time:00:00.75 | Remaining:00:32.92 | Mem:90.43M, Peak:90.43M | Scene, ViewLayer | Sample 1/48
+Fra:1 Mem:143.76M (Peak 143.76M) | Time:00:20.62 | Remaining:00:09.35 | Mem:90.43M, Peak:90.43M | Scene, ViewLayer | Sample 33/48
+Fra:1 Mem:175.51M (Peak 223.14M) | Time:00:33.90 | Mem:90.43M, Peak:90.43M | Scene, ViewLayer | Sample 48/48
+Fra:1 Mem:175.51M (Peak 223.14M) | Time:00:33.90 | Mem:90.43M, Peak:90.43M | Scene, ViewLayer | Finished
+Saved: '/dev/shm/sp1/t72a/sheet-side.png'
+Time: 00:34.11 (Saving: 00:00.20)
+
+
+spider: /dev/shm/sp1/t72a/spider.glb, 12642188 bytes: one skin of 147099 points and 120235 triangles over a skeleton of 28 bones (body, abdomen, leg-left-1-upper, leg-left-1-lower, leg-left-1-foot, leg-left-2-upper, leg-left-2-lower, leg-left-2-foot, leg-left-3-upper, leg-left-3-lower, leg-left-3-foot, leg-left-4-upper, leg-left-4-lower, leg-left-4-foot, leg-right-1-upper, leg-right-1-lower, leg-right-1-foot, leg-right-2-upper, leg-right-2-lower, leg-right-2-foot, leg-right-3-upper, leg-right-3-lower, leg-right-3-foot, leg-right-4-upper, leg-right-4-lower, leg-right-4-foot, fang-left, fang-right); 9448 points are held by two bones, the rest by one; points by kind: {'eye': 456, 'fang': 342, 'hair': 138052, 'jaw': 244, 'leg': 6152, 'palp': 836, 'skin': 1017}
+spider: the solid of world/layout.json is 1.2 x 0.8 x 1.7 m; the body, its jaws and its eyes span x -0.504 to +0.504, y -0.288 to +0.560, z -0.950 to +0.952 m and pass the solid by 0.000 m to a side, 0.000 m down, 0.160 m up, 0.100 m ahead and 0.102 m behind; with its legs, feelers and fangs the animal spans 2.698 x 1.535 x 2.116 m; its lowest point stands -0.006 m from the floor, which lies 0.456 m under its middle (0.144 m nearer than under the stand-in of the rig); behind its place in the webs the hall has 1.00 m, the abdomen ends 0.952 m behind its middle
+spider: hairs in the skin: 34513 (each a spike of four points and three triangles)
+spider: the coat, read back from the file: _COAT, one float a point on the file's 147223 points, 0.0 to 1.0, over nought on 8121
+spider: read back from the file: 1 skin on 1 mesh, material spider-hair-and-fangs, 28 joints, each named as built and hung on the bone built for it: True; each bone's rest place in the file lies within 0.000 mm of the head the script built
+spider: bent (abdomen 22, fangs 20, hips 18, knees -24, ankles 16 degrees): the skin as Blender bends it lies within 0.002 mm of where the code's sum puts each of its 147099 points
+spider: render /dev/shm/sp1/t72a/sheet-side.png
+
+Blender quit
+SECONDS 40

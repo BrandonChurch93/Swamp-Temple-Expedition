@@ -1,0 +1,15 @@
+// feet-sum.mjs: one sum over the whole run of the test hall (6,000 ticks, he steps back and hits; then he stands), by code: at every
+// tick the spider's action, its body's place and turn, and the place of each of its eight feet. Draws nothing; prints the sums.
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { runnerImport } from 'vite';
+const root = resolve('.');
+const load = async (file) => (await runnerImport(resolve(root, file), { root, configFile: false })).module;
+const hall = await load('tests/creatures/hall.ts');
+for (const [name, back, hits] of [['he steps back and hits', true, true], ['he stands', false, false]]) {
+  const world = hall.hallWorld(back);
+  const ticks = hall.run(world, hall.atCutWebs(world, hall.sources.config.seed), 6000, hall.fighter(world, { hits, stepsBack: back }));
+  const h = createHash('sha256'); let feet = 0;
+  for (const t of ticks) { const s = t.spider; h.update(JSON.stringify([s.action, s.body, s.feet.map((f) => f.p)])); feet += s.feet.length; }
+  console.log(`${name}: ${ticks.length} ticks, ${feet} places of feet, sha256 ${h.digest('hex')}`);
+}

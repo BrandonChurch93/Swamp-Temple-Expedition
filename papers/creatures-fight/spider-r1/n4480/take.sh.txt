@@ -1,0 +1,11 @@
+#!/bin/bash
+# take.sh <name>: the two files of a take of the spider from the bake tree's head (clean), into /dev/shm/sp1/<name>/full and /thin,
+# each packed and recorded as the recipe has it. Logs alone on the work disk.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; B=/home/user/workspace/ste-bake; N=$1; D=/dev/shm/sp1/$N; BL=$S/.tools/blender-4.5.17-linux-x64/blender
+mkdir -p $D/full $D/thin; cd $B; L=$W/sp1/log/take-$N.log; T0=$SECONDS
+{ echo "head $(git rev-parse HEAD), tree paths not clean: $(git status --porcelain | wc -l)"
+  $BL -b --python pipeline/blender/spider/build.py -- --out $D/full && $BL -b --python pipeline/blender/spider/build.py -- --out $D/thin --thin \
+  && python3 pipeline/blender/spider/pack.py $D/full && python3 pipeline/blender/spider/pack.py $D/thin \
+  && python3 pipeline/blender/spider/record.py $D/thin && python3 pipeline/blender/spider/record.py $D/full --thin $D/thin; RC=$?
+  echo "SECONDS $((SECONDS - T0))"; } > $L 2>&1
+echo $RC > $D/rc

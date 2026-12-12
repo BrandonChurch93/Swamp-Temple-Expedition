@@ -1,0 +1,13 @@
+points 146319 with coat over 0: 8121 bones 28
+leg-left-1-upper       points   2736  long 1.238 m  thick (2 x radius, m) in fifths along it: 0.294 0.299 0.289 0.264 0.243
+leg-left-1-lower       points   3040  long 1.358 m  thick (2 x radius, m) in fifths along it: 0.250 0.229 0.247 0.208 0.203
+leg-left-1-foot        points   1997  long 0.315 m  thick (2 x radius, m) in fifths along it: 0.141 0.157 0.157 0.150 0.145
+leg-left-2-upper       points   2736  long 1.255 m  thick (2 x radius, m) in fifths along it: 0.293 0.298 0.289 0.263 0.245
+leg-left-2-lower       points   3040  long 1.356 m  thick (2 x radius, m) in fifths along it: 0.249 0.227 0.245 0.209 0.202
+leg-left-2-foot        points   2001  long 0.313 m  thick (2 x radius, m) in fifths along it: 0.143 0.157 0.156 0.151 0.144
+leg-left-3-upper       points   2736  long 1.241 m  thick (2 x radius, m) in fifths along it: 0.294 0.299 0.290 0.263 0.245
+leg-left-3-lower       points   3040  long 1.361 m  thick (2 x radius, m) in fifths along it: 0.249 0.229 0.247 0.207 0.203
+leg-left-3-foot        points   1993  long 0.314 m  thick (2 x radius, m) in fifths along it: 0.144 0.156 0.156 0.149 0.145
+leg-left-4-upper       points   2736  long 1.236 m  thick (2 x radius, m) in fifths along it: 0.293 0.299 0.290 0.262 0.247
+leg-left-4-lower       points   3040  long 1.355 m  thick (2 x radius, m) in fifths along it: 0.203 0.208 0.248 0.230 0.249
+leg-left-4-foot        points   2005  long 0.316 m  thick (2 x radius, m) in fifths along it: 0.141 0.157 0.156 0.148 0.141

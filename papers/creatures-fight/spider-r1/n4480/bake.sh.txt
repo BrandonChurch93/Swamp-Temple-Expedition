@@ -1,0 +1,7 @@
+#!/bin/bash
+# bake.sh <name> [more flags]: a trial bake of the spider from the bake tree as it stands, into /dev/shm/sp1/<name>/ (the memory disk),
+# with the working render of the thing alone as its sheet (sheet-side). Writes nothing on the work disk but its log.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; B=/home/user/workspace/ste-bake; N=$1; shift
+mkdir -p /dev/shm/sp1/$N; cd $B; T0=$SECONDS
+$S/.tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out /dev/shm/sp1/$N --render /dev/shm/sp1/$N/sheet-side.png "$@" > $W/sp1/log/bake-$N.log 2>&1
+RC=$?; echo "SECONDS $((SECONDS - T0))" >> $W/sp1/log/bake-$N.log; echo $RC > /dev/shm/sp1/$N/rc

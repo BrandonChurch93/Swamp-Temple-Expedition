@@ -1,0 +1,34 @@
+# legs.py: how thick each part of a leg of the spider's built body is along its length, by code from the file.
+# Reads the file named in src/creatures/spider/body.json; draws nothing; prints a table.
+import json, struct, sys, numpy as np
+S='/home/user/workspace/ste'
+body=json.load(open(S+'/src/creatures/spider/body.json'))
+path='%s/%s/models/%s/%s.glb'%(S,body['under'],body['skin'],body['skin'])
+d=open(path,'rb').read(); n=struct.unpack_from('<I',d,12)[0]; g=json.loads(d[20:20+n]); bin0=d[20+n+8:]
+CT={5126:('f',4),5123:('H',2),5121:('B',1),5125:('I',4)}; NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}
+def acc(i):
+    a=g['accessors'][i]; bv=g['bufferViews'][a['bufferView']]; f,sz=CT[a['componentType']]; c=NC[a['type']]
+    off=bv.get('byteOffset',0)+a.get('byteOffset',0); st=bv.get('byteStride',sz*c)
+    raw=np.frombuffer(bin0,dtype=np.uint8,count=st*(a['count']-1)+sz*c,offset=off)
+    if st==sz*c: return np.frombuffer(bin0,dtype='<'+f,count=a['count']*c,offset=off).reshape(a['count'],c)
+    out=np.zeros((a['count'],c),dtype='<'+f)
+    for k in range(a['count']): out[k]=np.frombuffer(bin0,dtype='<'+f,count=c,offset=off+k*st)
+    return out
+skin=g['skins'][0]; names=[g['nodes'][j]['name'] for j in skin['joints']]
+P=[];J=[];Wt=[];C=[]
+for m in g['meshes']:
+    for p in m['primitives']:
+        at=p['attributes']
+        if 'JOINTS_0' not in at: continue
+        P.append(acc(at['POSITION'])); J.append(acc(at['JOINTS_0'])); Wt.append(acc(at['WEIGHTS_0'])); C.append(acc(at['_COAT']) if '_COAT' in at else np.zeros((len(P[-1]),1)))
+P=np.vstack(P).astype(float); J=np.vstack(J); Wt=np.vstack(Wt).astype(float); C=np.vstack(C)[:,0]
+top=J[np.arange(len(J)),Wt.argmax(1)]
+print('points',len(P),'with coat over 0:',int((C>0).sum()),'bones',len(names))
+for leg in body['legs'][:4]:
+    for part in ('upper','lower','foot'):
+        b=leg[part]; idx=(top==names.index(b))&(C<=0)
+        Q=P[idx]; c=Q.mean(0); u,s,vt=np.linalg.svd(Q-c,full_matrices=False); ax=vt[0]; t=(Q-c)@ax; r=np.linalg.norm((Q-c)-np.outer(t,ax),axis=1)
+        L=t.max()-t.min(); tn=(t-t.min())/L; row=[]
+        for k in range(5):
+            sel=(tn>=k/5)&(tn<(k+1)/5); row.append(np.percentile(r[sel],90) if sel.sum()>5 else float('nan'))
+        print('%-22s points %6d  long %.3f m  thick (2 x radius, m) in fifths along it: %s'%(b,idx.sum(),L,' '.join('%.3f'%(2*x) for x in row)))

@@ -1,0 +1,20 @@
+# lay-legs-texts.py: the words of model.json's note and of the recipe for trial 72 (the leg's profile), after lay-take.py.
+import json
+S = '/home/user/workspace/ste'
+body = json.load(open(f'{S}/src/creatures/spider/body.json', encoding='utf8')); model = json.load(open(f'{S}/src/creatures/spider/model.json', encoding='utf8'))
+short = model['script']['commit'][:8]; branch = model['script']['branch']
+pts, thin = body['coat']['count'], body['thin']['coat']['count']
+p = f'{S}/src/creatures/spider/model.json'; t = open(p, encoding='utf8').read()
+old = 'The take is the body of 80564f3c of the bake branch agent/creatures-bake-spider-slim, packed by its pack.py (trial 71 of the bake, a take for the deputy\'s look and no hand-in,'
+new = (f'The take is the body of {short} of the bake branch {branch}, packed by its pack.py (trial 72 of the bake, on the deputy\'s note n4480 of Dec 12, 2026, point 1, after its look at the still of main 71d40e9c from the camera of S08 beside S08: the leg\'s profile alone, a thigh, a swollen knee, a thinner shin and the foot run out to a point, set in legs.form of the bake\'s table; the first leg\'s skin, by code, 0.25 to 0.17 m thick along the thigh where it was 0.30 to 0.25, 0.21 at the knee, 0.17 to 0.10 along the shin where it was 0.23 to 0.17, 0.11 to 0.035 along the foot where it was 0.15 to 0.09; no bone and no joint added or moved, 28 bones as before, no number of the hair, the tone or the coat changed; {pts:,} points in the skin and {thin:,} in the thinner file; on the take of 80564f3c of the bake branch agent/creatures-bake-spider-slim, of which the rest of this sentence tells: trial 71 of the bake, a take for the deputy\'s look and no hand-in,')
+assert t.count(old) == 1; open(p, 'w', encoding='utf8').write(t.replace(old, new))
+p = f'{S}/pipeline/blender/spider/RECIPE.md'; t = open(p, encoding='utf8').read()
+a = 'for the take of `80564f3c` of the branch `agent/creatures-bake-spider-slim` (trial 71, a take for the deputy\'s look and no hand-in), packed by `pack.py`'
+b = f'for the take of `{short}` of the branch `{branch}` (trial 72, the leg\'s profile), packed by `pack.py`'
+c = 'it holds the takes before it: `07eddffd`'; d = 'it holds the takes before it: `80564f3c`, `07eddffd`'
+e = '- branch `agent/creatures-bake-spider-slim`, commit `80564f3c`: trial 71, a take for the deputy\'s look and no hand-in'
+f = (f'- branch `{branch}`, commit `{short}`: trial 72 (the leg\'s profile alone, `legs.form` in `proportions.json`: its three outlines set anew, a thigh, a swollen knee, a thinner shin and the foot run out to a point; the first leg\'s skin 0.25 to 0.17 m thick along the thigh, 0.21 at the knee, 0.17 to 0.10 along the shin, 0.11 to 0.035 along the foot; `radiusThick` stands; no bone and no joint added or moved, no number of the hair, the tone or the coat changed), laid on the deputy\'s note n4480 of Dec 12, 2026, point 1, as a commit of its own that one revert takes back, on the take of the next line.\n' + e)
+for x, y in ((a, b), (c, d), (e, f)):
+    assert t.count(x) == 1, x; t = t.replace(x, y)
+open(p, 'w', encoding='utf8').write(t)
+print(short, branch, pts, thin)

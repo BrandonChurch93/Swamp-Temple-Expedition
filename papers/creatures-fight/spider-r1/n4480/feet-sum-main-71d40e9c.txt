@@ -1,0 +1,2 @@
+he steps back and hits: 1023 ticks, 8184 places of feet, sha256 529dce011efea32cfd6d61037f0fbfd213121212d0c5c0ba293441fdd4287171
+he stands: 6000 ticks, 48000 places of feet, sha256 93a2c478db810bf0bd194c3c960a37aec9c77c2c1b0cd28cd0d9af026dfb4abe
