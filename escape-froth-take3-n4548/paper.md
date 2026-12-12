@@ -25,7 +25,7 @@ Take 2 for comparison: 0.309 m, 0.876 m, 5.40 %, 191 171 140, 167.430 s. One dra
 
 `fold.py`, new: the angle between two triangles of the heaps that share an edge, weighed by the edge's length (`fold.out`; its three lines "a file" are 3a, 3b, 3c in that order). Share of the length folded over 60 degrees: main 15.2 %, take 2 13.7 %, 3a 9.8 %, 3b 6.7 %, 3c 7.1 %. Over 30 degrees: main 28.2, take 2 35.2, 3a 23.5, 3b 22.1, 3c 21.8 %. By the lead's word no number qualifies a mend here; these only say the folds are fewer than in take 2 and in main.
 
-`where.py` (`where.out`): the two sheets meet the floor 0.88 to 1.77 m from the hall's middle line; heaps lie on both sides of that, 0.45 to 2.5 m out, half of them lower than 0.14 to 0.21 m in main, which is under the water (0.197 m) and under the eye (0.275 m).
+`where.py` (`where.out`): the two sheets meet the floor 0.88 to 1.77 m from the hall's middle line; heaps lie on both sides of that, 0.45 to 2.5 m out, half of them lower than 0.13 to 0.21 m in main, which is under the water (0.197 m) and under the eye (0.275 m).
 
 ## My look (not a score)
 
@@ -46,3 +46,7 @@ In the worktree that holds the copy and its built site, MEASURED, logs in `logs/
 ## Files here
 
 `pair-3c/`, `pair-3a/`: take 2 beside the copy, the copy beside S13, 640 px each, unmarked (the file names say before and after: before is take 2). `stills/`: 960 px copies of 3a, 3b, 3c, unmarked. Scripts, their prints, `froth-*.txt` by the same code as reports 121 and 123, raw logs.
+
+## Added after note n4578: the reading (not mine)
+
+Neither copy rides; neither is committed or pushed. The deputy's reader, shown both copies, take 2 and S13 unmarked at phone size, put take 2 nearest (half sure), then 3a, then 3c. Its words as passed to me: 3c "like sand drifts or whipped cream, a solid"; 3a "only a low smooth pale lip, the falls just stop at the floor"; take 2 alone has broken, flecked white. `agent/hero-escape-froth` stays at 3c6808673. Mended in this paper: "0.14 to 0.21 m" read wrongly; `where.out` says 0.13 to 0.21 m.
