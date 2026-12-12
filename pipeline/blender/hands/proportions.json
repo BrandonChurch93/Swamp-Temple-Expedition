@@ -87,8 +87,9 @@
    "marks": {"nailTip": {"share": 0.9, "tint": [1.25, 1.45, 1.6], "note": "Hand take 55 (the lead's note n3047 of Dec 6, 2026, line 2): the nail's free edge in the sheet, paler and whiter than its plate. The build's starting number."}, "nailMoon": {"share": 0.7, "tint": [1.1, 1.16, 1.2], "note": "Hand take 55 (the lead's note n3047 of Dec 6, 2026, line 2): the half-moon at the nail's root in the sheet, a little paler than its plate. The build's starting number."}, "nailSheen": {"share": 0.75, "tint": [1.22, 1.3, 1.38], "note": "Hand take 62: the pale streak down the nail's plate (detail.nail.sheen) in the sheet. The build's starting number."}, "nail": {"share": 1.0, "tint": [1.82, 1.96, 2.09], "smooth": 0.9, "flat": 0.9, "take62Note": "Hand take 62: the plate a little paler and pinker; its lower half stood near the skin's orange (tint was [1.16, 1.2, 1.26]).", "note": "The nail's plate in the sheet (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): its colour times this tint, and the sheet's height brought toward `flat` by `smooth`, so that the plate has no pores. The build's starting numbers."}, "between": {"share": 0.55, "tint": [0.8, 0.68, 0.64], "take63Note": "Hand take 63 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: creases that hold shade): held up from his eyes the fist read as one lump of one tone. The slots between the fingers a little darker (share was 0.4), the hollows between the knuckles and the tendons too (hollow.share was 0.65), and the skin over the bone of a knuckle at a finger's root paler (root.share was 0.55, root.tint [1.13, 1.06, 1.02]). The colour alone."}, 
     "note": "The larger, uneven marks over the fine pattern of the sheet (the lead's note n2040 of Dec 3, 2026, 8:44 PM MT, point 1 (i)). A share is how much of a tint is laid on (0 none, 1 all); a tint multiplies the colour, channel by channel; deep and rise are shares of the height's whole range. The builder's starting numbers, by eye from the page's frames at the walker's eye; no picture of the kit shows the walker's skin to hold them against. Take 25: the crease's tint is laid on thinner and paler (share 0.6 to 0.25): at the walker's eye the creases at the base of the thumb and at the wrist read as dark strokes drawn on, since the points' own tone darkens a crease already. Take 27 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1, the veins): the veins read faint, so they are laid on fuller, cooler, wider and higher, and more of each is drawn (share 0.5 to 0.9, wide01 0.1 to 0.15, rise 0.35 to 0.6, breakFrom and breakTo 0.42 and 0.58 to 0.38 and 0.52).",
     "crease": {
+     "take83Note": "Hand take 83 (the deputy's note n4445 of Dec 12, 2026, point 3; written 3:40 AM MT, Dec 12, 2026): on the still at the phone's size the fingers' backs read smooth, the creases at the knuckles hardly at all. One mend in the sheet alone: this share 0.5 to 1.0, so that a crease takes the whole of its tint. The form and the skin's own colour stay.",
      "deep": 0.8,
-     "share": 0.5,
+     "share": 1.0,
      "tint": [
       0.62,
       0.48,
@@ -105,10 +106,11 @@
     },
     "root": {"share": 0.75, "tint": [1.08, 1.13, 1.15], "take67Note": "Hand take 67 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): on the open hand the first and the last root knuckle glowed orange. The tint was [1.17, 1.1, 1.06], which made the skin over the bone redder as well as paler; skin drawn tight over a bone is paler and less red. The build's starting number.", "note": "Hand take 58 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the knuckles at the fingers' roots, and with them the fist's knuckles, were of one tone with the back of the hand. Over the bone's head the skin is drawn thin and is paler: the sheet's colour is multiplied by this tint, by this share, where the knuckle's dome was raised. The build's starting numbers."},
     "wrinkle": {
-     "stepM": 0.0024,
-     "wide01": 0.2,
-     "deep": 0.45,
-     "share": 0.5,
+     "take83Note": "Hand take 83 (the same note, written 3:40 AM MT, Dec 12, 2026): a line of 0.2 of a 2.4 mm step is under one dot of the phone's still and half of its tint, so no line reads. stepM 0.0024 to 0.0036, wide01 0.2 to 0.35, deep 0.45 to 0.8, share 0.5 to 1.0: fewer lines, each wider than a dot, of the whole tint and deeper in the height sheet.",
+     "stepM": 0.0036,
+     "wide01": 0.35,
+     "deep": 0.8,
+     "share": 1.0,
      "bendOfStep01": 0.3,
      "bendM": 0.006,
      "uneven01": 0.5,
