@@ -1,6 +1,6 @@
 # The spider, before the deputy's first look: what stands furthest from `T-E` and `S08`
 
-Written 10:38 PM MT, Dec 11, 2026, by `creatures_builder`, on the deputy's note n4300 (point 4). This is a builder's list for working, largest first. It is no score and it closes nothing: the deputy looks and scores, a reviewer closes.
+Written 10:24 PM MT, Dec 11, 2026 (from the clock), by `creatures_builder`, on the deputy's note n4300 (point 4). This is a builder's list for working, largest first. It is no score and it closes nothing: the deputy looks and scores, a reviewer closes.
 
 ## What I hold
 
