@@ -1,0 +1,31 @@
+WHO: scenes_near_builder
+HEAD: f266cbd41722d5e3951dde3549eb6710b928593c + working tree (apply4.py), branch agent/scenes-near-strand-view
+COMMAND: npx vitest run src/scenes/crossing/models.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | src/scenes/crossing/models.test.ts[2m > [22m[2mthe built way down off the broken end[2m > [22m[2mhangs the moss of the crossing's and the landing's trunks in a sheet of its own, of lighter strands than the folder's that run no wider than S03's moss through each trunk's measured view, and a copy that wears the folder's sheet is found
+[22m[39mthe hung moss through each trunk's measured view (S03's middle run: 2 px):
+crossing-trunk-behind-the-platform-left.glb: 10 by 4 texels a pixel of 03 The crossing (12184 triangles), run 2 px
+crossing-trunk-crossing-left.glb: 12 by 2 texels a pixel of 03 The crossing (64 triangles), run 2 px
+crossing-trunk-crossing-left-far.glb: 6 by 2 texels a pixel of 03 The crossing (18 triangles), run 2 px
+crossing-trunk-crossing-right-1.glb: 7 by 3 texels a pixel of 03 The crossing (1914 triangles), run 2 px
+crossing-trunk-crossing-right-2.glb: 9 by 2 texels a pixel of 03 The crossing (44 triangles), run 2 px
+crossing-trunk-crossing-right-far.glb: no moss in its picture, no run asked
+landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb: 5 by 6 texels a pixel of 01 The landing (805 triangles), run 2 px
+landing-trunk-far-left.glb: 7 by 4 texels a pixel of 01 The landing (332 triangles), run 2 px
+landing-trunk-far-right.glb: 12 by 6 texels a pixel of 01 The landing (7053 triangles), run 2 px
+landing-trunk-left.glb: 9 by 5 texels a pixel of 01 The landing (5912 triangles), run 2 px
+landing-trunk-left-far.glb: 7 by 4 texels a pixel of 01 The landing (148 triangles), run 2 px
+landing-trunk-right-near.glb: no moss in its picture, no run asked
+landing-trunk-right-of-the-boardwalk.glb: 6 by 6 texels a pixel of 01 The landing (1137 triangles), run 2 px
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/crossing/models.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1631[2mms[22m[39m
+     [33m[2m✓[22m[39m hangs the moss of the crossing's and the landing's trunks in a sheet of its own, of lighter strands than the folder's that run no wider than S03's moss through each trunk's measured view, and a copy that wears the folder's sheet is found [33m 937[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 16:50:09
+[2m   Duration [22m 3.35s[2m (transform 886ms, setup 0ms, import 1.55s, tests 1.63s, environment 0ms)[22m
+
+RC: 0
