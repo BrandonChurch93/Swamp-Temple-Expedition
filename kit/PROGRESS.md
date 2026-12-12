@@ -3232,6 +3232,9 @@ none
 - Dec 11, 2026, 8:07 PM MT: Fault 94's mend, an index refresh before the trial script's merge abort, stands UNPROVEN: the stale entry was not made again; the script's record copy lands with this record.
 - Dec 11, 2026, 8:07 PM MT: On the lead's leave of 6:49 PM engine removed the b111ee8da build from its memory disk; sound's runs 14 and 19 stand in its private clone at 8a17d66b5, not pushed.
 - Dec 11, 2026, 8:07 PM MT: Not held: four git fetches of the sound line are not bound to the allow list; the tool says so before each; an end list line; placed and packed are held by tests/sound/promises.test.mjs.
+- Dec 11, 2026, 8:10 PM MT: Round 1, the alligator: two reviewers of the lead, reused, each alone, looked at its still under neutral names; by rule 41 two faults rise to severe, one to major; two are new.
+- Dec 11, 2026, 8:10 PM MT: On the same still the blade, the hands and the lantern open the list of hands: two severe, one major. The frame's light, reeds and a floating wire wait for the boardwalk's round.
+- Dec 11, 2026, 8:10 PM MT: The deputy's readings at phone size beside the approved pictures, no scores: flooded 4, sideroom 4, crossing 4, landing 4, boardwalk 4, heart 3; notes in each unit's folder under out/work/in/rounds.
 
 ## From planning (Dec 1, 2026)
 
