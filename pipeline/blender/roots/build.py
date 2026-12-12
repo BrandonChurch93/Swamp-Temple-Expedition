@@ -171,6 +171,10 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             moon = min(soft(G['moonM'] - math.hypot(u - G['moonUpM'], v)), 1.0 - soft(G['moonM'] * G['moonInner01'] - math.hypot(u - G['moonUpM'] - G['moonBiteUpM'], v)))
             return max(disc, moon) if G.get('sunk') else field * (1.0 - max(disc, moon))   # the hall's take 54: a figure named `sunk` is cut into the face, with no field round it; an absent key: left standing in a sunk field, as before
         wave = 0.5 - 0.5 * math.cos(2 * math.pi * rho / carve['pitchM']) if rho < carve['rings'] * carve['pitchM'] else 0.0
+        LS = carve.get('lost')
+        if LS and wave:   # the heart's take 73 (the wall; the deputy's note n4284, point 3: "dark drawn rings"; S12 has "carved spirals half lost"): rings named `lost` are worn away in patches: a noise of the point's place on the face (scaleM, its own for each carving by the carving's middle) leaves the cut whole over to01, none of it under from01, and a share of it between; an absent key: every ring whole, as before
+            keep = 0.5 + 0.5 * noise.noise(Vector(((c[b] + q[b]) / LS['scaleM'] + 3.1 * carve['centre'][b], (c[d] + q[d]) / LS['scaleM'] + 7.7 * carve['centre'][d], LS['seed'])))
+            wave *= max(0.0, min(1.0, (keep - LS['from01']) / (LS['to01'] - LS['from01'])))
         if not carve.get('groove01'): return wave
         lo, hi = carve['groove01']; return max(0.0, min(1.0, (wave - lo) / (hi - lo)))   # flat bands with a narrow groove between: the wave is cut off under `lo` and over `hi`
     def masks(q, w, a, sgn):

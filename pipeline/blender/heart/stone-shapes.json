@@ -212,9 +212,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.075,
+      "deepM": 0.05,
       "cellM": 0.035,
-      "moss01": 0.4
+      "moss01": 0.4, "lost": {"scaleM": 0.6, "from01": 0.4, "to01": 0.52, "seed": 5.3}
      },
      "jointM": [
       0.004,
@@ -265,9 +265,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.075,
+      "deepM": 0.05,
       "cellM": 0.035,
-      "moss01": 0.4
+      "moss01": 0.4, "lost": {"scaleM": 0.6, "from01": 0.4, "to01": 0.52, "seed": 5.3}
      },
      "jointM": [
       0.004,
@@ -318,9 +318,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.075,
+      "deepM": 0.05,
       "cellM": 0.035,
-      "moss01": 0.4
+      "moss01": 0.4, "lost": {"scaleM": 0.6, "from01": 0.4, "to01": 0.52, "seed": 5.3}
      },
      "jointM": [
       0.004,
@@ -371,9 +371,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.075,
+      "deepM": 0.05,
       "cellM": 0.035,
-      "moss01": 0.4
+      "moss01": 0.4, "lost": {"scaleM": 0.6, "from01": 0.4, "to01": 0.52, "seed": 5.3}
      },
      "jointM": [
       0.004,
@@ -424,9 +424,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.075,
+      "deepM": 0.05,
       "cellM": 0.035,
-      "moss01": 0.4
+      "moss01": 0.4, "lost": {"scaleM": 0.6, "from01": 0.4, "to01": 0.52, "seed": 5.3}
      },
      "jointM": [
       0.004,
@@ -477,9 +477,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.075,
+      "deepM": 0.05,
       "cellM": 0.035,
-      "moss01": 0.4
+      "moss01": 0.4, "lost": {"scaleM": 0.6, "from01": 0.4, "to01": 0.52, "seed": 5.3}
      },
      "jointM": [
       0.004,
@@ -530,9 +530,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.075,
+      "deepM": 0.05,
       "cellM": 0.035,
-      "moss01": 0.4
+      "moss01": 0.4, "lost": {"scaleM": 0.6, "from01": 0.4, "to01": 0.52, "seed": 5.3}
      },
      "jointM": [
       0.004,
@@ -875,7 +875,7 @@
     0.95
    ]
   },
-  "wallRings": {"take46Note": "Take 46 of the heart (written 6:49 AM MT, Dec 7, 2026, before its bake; the deputy's note n3050 of Dec 7, 2026: 'the altar and idol cannot be found in the frame; S12 has them lit at the tree's foot, middle right. The right pillar is pale flat blocks where S12 has dark fluted stone and carved spirals on the walls'; SEEN by the builder at twice the size beside S12, unmarked: my wall's rings are there and faint, S12's are deep with dark lines): the rings 0.075 m deep (0.05 before) with more green in their grooves (moss01 0.4; 0.15 before), in the seven runs' rows and here alike. The build's own numbers; nothing here is judged.",
+  "wallRings": {"take73Note": "Take 73 of the heart, the wall's rings alone (written 4:12 AM MT, Dec 12, 2026, before its bake; why: the deputy's note n4284, point 3: the walls read as 'hard grey blocks with dark drawn rings', where 'S12 has a worn, mossed, lower wall with carved spirals half lost'; n4355, point 3: one named fault against S12; the wall's: its rings are cut whole and deep on every run. MEASURED by code in the still of main beside S12 (out/work/walls/ring-measure.py: the light read by distance from a relief's middle, the half height of its swing at the rings' own spacing over the mean light): the right wall's relief in shade 0.79 and 0.46, the left wall's in the rays 0.10; S12's four reliefs 0.02 to 0.07): the rings 0.05 m deep (0.075 before) and worn away in patches (the new key `lost` of a carving, read by the hall's script: a noise of the place on the face, 0.6 m to a patch, leaves the cut whole over 0.52, none of it under 0.40), in the seven runs' rows and here alike. Three trial bakes before it (t73a: 0.04 m, 0.5 m, 0.42 to 0.58; t73b: 0.045 m, 0.45 m, 0.46 to 0.54; t73c: these figures), each seen as a small trial draw beside S12, unmarked. The light, the air, the look, the stones' courses, the moss, the pillar: untouched.", "take46Note": "Take 46 of the heart (written 6:49 AM MT, Dec 7, 2026, before its bake; the deputy's note n3050 of Dec 7, 2026: 'the altar and idol cannot be found in the frame; S12 has them lit at the tree's foot, middle right. The right pillar is pale flat blocks where S12 has dark fluted stone and carved spirals on the walls'; SEEN by the builder at twice the size beside S12, unmarked: my wall's rings are there and faint, S12's are deep with dark lines): the rings 0.075 m deep (0.05 before) with more green in their grooves (moss01 0.4; 0.15 before), in the seven runs' rows and here alike. The build's own numbers; nothing here is judged.",
    "runs": [
     5,
     6,
@@ -888,9 +888,9 @@
    "centreOverFloorM": 1.75,
    "rings": 7,
    "pitchM": 0.14,
-   "deepM": 0.075,
+   "deepM": 0.05,
    "cellM": 0.035,
-   "moss01": 0.4,
+   "moss01": 0.4, "lost": {"scaleM": 0.6, "from01": 0.4, "to01": 0.52, "seed": 5.3},
    "note": "Take 2 of the chamber's wall (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a, and world/layout.json's note on the wall: 'Large ripple-ring reliefs 1.4 to 2 across on the runs behind the tree'): one relief of ripple rings on the face of each run behind the tree (runs), about the middle of the run and centreOverFloorM over the paving; rings rings of pitchM (1.7 m across), deepM deep, cut into the stones' own faces and running on over the joints. The rows of `faces` that name those runs are written from these numbers and from the layout's centres by this builder's hand-written step, and stand before the rule for every run. The build's own starting numbers, by eye beside S12; nothing here is judged. Take 2 of the rings (Dec 4, 2026, after the first pair beside S12: the rings of take 1, 0.04 m deep, read only in a few stones under the chamber's flat light): five rings of 0.17 m, 0.075 m deep. Take 3 (after take 2's pair: the grooves read near black, like drawn lines): 0.06 m deep, and less green gathered in them (moss01 0.3, from 0.6). Take 4 (after take 3's pair: less depth alone did not lighten the grooves): four rings of 0.21 m (1.68 m across), 0.05 m deep, so that each groove is wider and more open to the light. Take 5 (after take 4's pair: wider rings were no gain, the joints broke them into arcs): back to take 3's five rings of 0.17 m, 0.06 m deep. Take 6 (the lead's note n2610, point 4: the joints closed across each relief, then the near-black grooves): the stones of the seven carved runs are laid tight (`tight`: joints of 4 to 8 mm, faces within 4 mm of one plane, fine edges, no knocked-off corner and no broken edge; written into each run's row of `faces` under `of`), so that the rings run whole from stone to stone; the grooves 0.045 m deep with less green in them (moss01 0.15). Take 7 (written 10:14 PM MT, Dec 5, 2026, before its bake; why: in the still of `heart.test` beside S12, seen by the builder at full size, each relief reads as a small faint figure in the middle of its run, where S12's reliefs fill their runs nearly from edge to edge and stand as high as most of the wall, with seven and more rings): seven rings of 0.14 m (1.96 m across, under the 2 m of the layout's note; each run is 2.228 m wide), 0.05 m deep; written into wallRings and into the seven rows of `faces` alike. The build's own starting numbers; nothing here is judged.",
    "tight": {
     "jointM": [
