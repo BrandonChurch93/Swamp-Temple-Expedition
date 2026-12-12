@@ -1,0 +1,4 @@
+S04 by code: picture_size [2720, 1530] -> counted at (640, 360) (x 0.2353)
+(a) the build, by the layout cast at 640x360: first met a sheet of water: 87 pixels of 230400 (0.04 percent); by area: {np.str_('3'): 84, np.str_('4'): 3}
+    rows 211..230, columns 172..443; left of the middle 59, right of it 28
+(b) S04, the two sheets beside the way at 640x360: 14095 pixels (left 6268, right 7826), 6.12 percent of the frame; with every edge 2 pixels in: 12285; 2 pixels out: 15965

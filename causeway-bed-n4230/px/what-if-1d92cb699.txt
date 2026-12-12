@@ -1,0 +1,14 @@
+(a) the build, by the layout cast at 640x360: first met a sheet of water: 87 pixels of 230400 (0.04 percent); by area: {np.str_('3'): 84, np.str_('4'): 3}
+    rows 211..230, columns 172..443; left of the middle 59, right of it 28
+WHAT-IF, in memory only, nothing written to the layout: sheets of water of the outside lifted by 0.00 m; wings left out
+(a) the build, by the layout cast at 640x360: first met a sheet of water: 8280 pixels of 230400 (3.59 percent); by area: {np.str_('3'): 8277, np.str_('4'): 3}
+    rows 211..291, columns 0..639; left of the middle 4311, right of it 3969
+WHAT-IF, in memory only, nothing written to the layout: sheets of water of the outside lifted by 0.80 m; wings kept
+(a) the build, by the layout cast at 640x360: first met a sheet of water: 9480 pixels of 230400 (4.11 percent); by area: {np.str_('3'): 9274, np.str_('4'): 206}
+    rows 198..359, columns 55..596; left of the middle 4723, right of it 4757
+WHAT-IF, in memory only, nothing written to the layout: sheets of water of the outside lifted by 1.00 m; wings kept
+(a) the build, by the layout cast at 640x360: first met a sheet of water: 17249 pixels of 230400 (7.49 percent); by area: {np.str_('2a'): 3806, np.str_('3'): 13230, np.str_('4'): 213}
+    rows 195..359, columns 0..639; left of the middle 8574, right of it 8675
+WHAT-IF, in memory only, nothing written to the layout: sheets of water of the outside lifted by 1.00 m; wings left out
+(a) the build, by the layout cast at 640x360: first met a sheet of water: 25440 pixels of 230400 (11.04 percent); by area: {np.str_('2a'): 3806, np.str_('3'): 21421, np.str_('4'): 213}
+    rows 195..359, columns 0..639; left of the middle 12809, right of it 12631
