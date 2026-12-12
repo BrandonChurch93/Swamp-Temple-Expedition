@@ -232,8 +232,8 @@
     "bark-of-the-heart-tree"
    ],
    "triangles": 7680,
-   "bytes": 281432,
-   "sha256": "5788f482db5985904bb0d0adb693ba1f9f1b857480768daef6af30450776aff0"
+   "bytes": 298268,
+   "sha256": "2036b5730d04a0b14efc76e044b6056138a1a42f789463bac054d0c3047f9608"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -241,9 +241,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 81600,
-   "bytes": 2810236,
-   "sha256": "7ca0c6304249a4d89ee471e9a4e8678521632604642025cff9e3664b0225e81c"
+   "triangles": 116160,
+   "bytes": 4223424,
+   "sha256": "a908cf935f47681693f8e75e750ee283ec2843001f7fc841e79f4b805b52f33c"
   },
   {
    "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
@@ -737,7 +737,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 558840,
+ "triangles": 593400,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1047,7 +1047,7 @@
   "tree": {
    "sides": 320,
    "flareRings": 13,
-   "trunkRings": 128,
+   "trunkRings": 182,
    "lying": 3,
    "roots": {
     "thick": 4,

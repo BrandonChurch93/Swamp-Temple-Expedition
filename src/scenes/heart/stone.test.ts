@@ -353,3 +353,165 @@ describe('the wall\'s rings are worn and half lost, as its made files have them'
     expect(none.keptLeast).toBeLessThan(KEPT_01);
   });
 });
+
+// The trunk's bark is broken into short plates (the deputy's notes n4284, point 2, n4397, point 4, and n4405,
+// point 3, of Dec 11 and 12, 2026: the trunk read as "smooth grey-tan ridges like poured wax"; its one named
+// fault: its ridges run unbroken down it, where S12's bark is cracked across into short plates). Held here by
+// code, with no picture, on the full set's file of the trunk: its points lie in rings; a point's relief is its
+// distance from the middle line of the layout's solid, less the mean of that distance over ROUND_M of the ring to
+// either side of it (the trunk's great shape and its nine ribs taken off). On the side the camera of S12 sees,
+// between the heights that picture shows over the idol, the relief of every ring is laid beside the relief at the
+// same angle of the ring that lies nearest LOWER_M under it: their likeness (the correlation of the two) is 1 where
+// every ridge runs on unbroken and 0 where what lies lower has nothing to do with what lies above. At most LIKE_01.
+// Read: the layout, the table, the file. Not read: the smaller set (it carries no bark), the tone, the look's
+// colour, the light; whether the bark reads as bark is seen in a still, not here.
+describe('the trunk\'s bark is broken into short plates, as its made file has it', () => {
+  const LIKE_01 = 0.4;
+  const LOWER_M = 0.12;
+  const WITHIN_M = 0.03;
+  const HEIGHTS_M = [0.7, 2.2];
+  const ROUND_M = 0.06;
+  const RING_POINTS = 64;
+  const PLACES = 2000;
+  const TRUNK = 'Giant tree of the heart, trunk';
+  interface Ring { y: number; angle: number[]; relief: number[] }
+  const layoutOf = json<{ areas: { unit?: string; cameras?: { scene: string; p: number[] }[] }[] }>('world', 'layout.json');
+  const eye = layoutOf.areas.find((a) => a.unit === UNIT)!.cameras!.find((c) => c.scene.startsWith('12 '))!.p;
+  const trunk = solids.find((solid) => solid.name === TRUNK)!;
+  const row = bake.parts.find((made) => made.part === partOf(UNIT, TRUNK))!;
+  /** The rings of the skin, lowest first: each ring's points by their angle about the solid's middle line, with the relief of each. */
+  const ringsOf = (points: number[][]): Ring[] => {
+    const byHeight = new Map<number, number[][]>();
+    for (const p of points) {
+      const y = Math.round(p[1] * 1e4) / 1e4;
+      if (!byHeight.has(y)) byHeight.set(y, []);
+      byHeight.get(y)!.push(p);
+    }
+    return [...byHeight.entries()].filter(([, ring]) => ring.length >= RING_POINTS).sort((a, b) => a[0] - b[0]).map(([y, ring]) => {
+      const at = ring.map((p) => ({ a: Math.atan2(p[2] - trunk.centre[2], p[0] - trunk.centre[0]), r: Math.hypot(p[0] - trunk.centre[0], p[2] - trunk.centre[2]) }))
+        .sort((p, q) => p.a - q.a).filter((p, i, all) => i === 0 || p.a - all[i - 1].a > 1e-9);
+      const n = at.length;
+      const mean = at.reduce((sum, p) => sum + p.r, 0) / n;
+      const w = Math.max(1, Math.round(ROUND_M / ((2 * Math.PI * mean) / n)));
+      const relief = at.map((p, i) => {
+        let sum = 0;
+        for (let k = -w; k <= w; k += 1) sum += at[(i + k + n) % n].r;
+        return p.r - sum / (2 * w + 1);
+      });
+      return { y, angle: at.map((p) => p.a), relief };
+    });
+  };
+  /** A ring's relief at an angle: between its two points to either side of that angle, round the ring. */
+  const reliefAt = (ring: Ring, a: number): number => {
+    const n = ring.angle.length;
+    const found = ring.angle.findIndex((v) => v >= a);
+    const i1 = found === -1 ? 0 : found;
+    const i0 = (i1 - 1 + n) % n;
+    let a0 = ring.angle[i0];
+    let a1 = ring.angle[i1];
+    if (i1 === 0) {
+      if (a >= a0) a1 += 2 * Math.PI; else a0 -= 2 * Math.PI;
+    }
+    const t = a1 === a0 ? 0 : (a - a0) / (a1 - a0);
+    return ring.relief[i0] + (ring.relief[i1] - ring.relief[i0]) * t;
+  };
+  /** How like itself the relief is LOWER_M lower, on the seen side between the two heights, and over how many places. */
+  const likeness = (rings: Ring[]): { like: number; places: number } => {
+    const above: number[] = [];
+    const under: number[] = [];
+    for (const ring of rings) {
+      if (ring.y < HEIGHTS_M[0] || ring.y > HEIGHTS_M[1]) continue;
+      const lower = rings.reduce((best, other) => (Math.abs(other.y - (ring.y - LOWER_M)) < Math.abs(best.y - (ring.y - LOWER_M)) ? other : best));
+      if (Math.abs(lower.y - (ring.y - LOWER_M)) > WITHIN_M) continue;
+      ring.angle.forEach((a, i) => {
+        if (Math.sin(a) * (eye[2] - trunk.centre[2]) <= 0) return;
+        above.push(ring.relief[i]);
+        under.push(reliefAt(lower, a));
+      });
+    }
+    const mean = (v: number[]): number => v.reduce((sum, x) => sum + x, 0) / v.length;
+    const [ma, mu] = [mean(above), mean(under)];
+    let both = 0;
+    let aa = 0;
+    let uu = 0;
+    above.forEach((x, i) => {
+      both += (x - ma) * (under[i] - mu);
+      aa += (x - ma) ** 2;
+      uu += (under[i] - mu) ** 2;
+    });
+    return { like: both / Math.sqrt(aa * uu), places: above.length };
+  };
+
+  it('has a relief that is no more like itself a hand\'s width lower than a bark of short plates is; a skin whose ridges run on unbroken is caught', () => {
+    const rings = ringsOf(allPoints(readGlb(resolve(ROOT, dirname(stone.models), row.file))));
+    const got = likeness(rings);
+    expect(got.places).toBeGreaterThanOrEqual(PLACES);
+    expect(got.like).toBeLessThanOrEqual(LIKE_01);
+    const middle = rings[Math.floor(rings.length / 2)];
+    const unbroken = likeness(rings.map((ring) => ({ y: ring.y, angle: middle.angle, relief: middle.relief })));
+    expect(unbroken.places).toBeGreaterThanOrEqual(PLACES);
+    expect(unbroken.like).toBeGreaterThan(0.99);
+    expect(unbroken.like).toBeGreaterThan(LIKE_01);
+  });
+});
+
+// The hollow behind the figure (the deputy's notes n4289, point 3, of Dec 11, 2026: "a dark hollow behind the figure
+// so it reads by value", and n4423, point 2, of Dec 12: "the hollow with it", with the trunk). Held here by code,
+// with no picture, on the full set's file of the trunk: on the side the camera of S12 sees, between the heights of
+// the layout's Idol, the points of the skin that lie behind the figure (no farther to either side of its middle than
+// half its width) are laid beside the points at the same heights that lie BESIDE_M[0] to BESIDE_M[1] round the skin
+// to either side of it: behind the figure the skin lies at least HOLLOW_M nearer the trunk's middle line than beside
+// it, and at least BACK_M behind the figure's back. Read: the layout, the table, the file. Not read: the smaller set
+// (made without it), the skin's masks, the look, the light; whether the hollow reads dark is seen in a still, not here.
+describe('the trunk\'s skin stands back in a hollow behind the figure, as its made file has it', () => {
+  const HOLLOW_M = 0.15;
+  const BACK_M = 0.1;
+  const BESIDE_M = [0.5, 0.7];
+  const POINTS = 60;
+  const TRUNK = 'Giant tree of the heart, trunk';
+  const FIGURE = 'Idol';
+  const layoutOf = json<{ areas: { unit?: string; cameras?: { scene: string; p: number[] }[]; solids?: Solid[]; things?: Solid[] }[] }>('world', 'layout.json');
+  const area = layoutOf.areas.find((a) => a.unit === UNIT)!;
+  const eye = area.cameras!.find((c) => c.scene.startsWith('12 '))!.p;
+  const figure = [...(area.solids ?? []), ...(area.things ?? [])].find((thing) => thing.name === FIGURE)!;
+  const trunk = solids.find((solid) => solid.name === TRUNK)!;
+  const row = bake.parts.find((made) => made.part === partOf(UNIT, TRUNK))!;
+  const mean = (v: number[]): number => v.reduce((sum, x) => sum + x, 0) / v.length;
+  /** The skin's distance from the trunk's middle line behind the figure and beside it, and how far behind the figure's back it lies. */
+  const hollow = (points: number[][]): { behind: number[]; beside: number[]; back: number } => {
+    const toEye = Math.sign(eye[2] - trunk.centre[2]);
+    const size = figure.size!;
+    const [low, high] = [figure.centre[1] - size[1] / 2, figure.centre[1] + size[1] / 2];
+    const backOfFigure = figure.centre[2] - (toEye * size[2]) / 2;
+    const behind: number[] = [];
+    const beside: number[] = [];
+    const backs: number[] = [];
+    for (const p of points) {
+      if (p[1] < low || p[1] > high || (p[2] - trunk.centre[2]) * toEye <= 0) continue;
+      const r = Math.hypot(p[0] - trunk.centre[0], p[2] - trunk.centre[2]);
+      const round = Math.abs(Math.atan2(p[0] - figure.centre[0], (p[2] - trunk.centre[2]) * toEye)) * r;
+      if (Math.abs(p[0] - figure.centre[0]) <= size[0] / 2) {
+        behind.push(r);
+        backs.push((backOfFigure - p[2]) * toEye);
+      } else if (round >= BESIDE_M[0] && round <= BESIDE_M[1]) beside.push(r);
+    }
+    return { behind, beside, back: mean(backs) };
+  };
+
+  it('lies nearer the trunk\'s middle line behind the figure than beside it, and behind the figure\'s back; a skin that runs on round the trunk is caught', () => {
+    expect(figure.centre[0]).toBeCloseTo(trunk.centre[0], 6);
+    const points = allPoints(readGlb(resolve(ROOT, dirname(stone.models), row.file)));
+    const got = hollow(points);
+    expect(got.behind.length).toBeGreaterThanOrEqual(POINTS);
+    expect(got.beside.length).toBeGreaterThanOrEqual(POINTS);
+    expect(mean(got.beside) - mean(got.behind)).toBeGreaterThanOrEqual(HOLLOW_M);
+    expect(got.back).toBeGreaterThanOrEqual(BACK_M);
+    const runsOn = hollow(points.map((p) => {
+      const r = Math.hypot(p[0] - trunk.centre[0], p[2] - trunk.centre[2]);
+      const k = mean(got.beside) / r;
+      return [trunk.centre[0] + (p[0] - trunk.centre[0]) * k, p[1], trunk.centre[2] + (p[2] - trunk.centre[2]) * k];
+    }));
+    expect(runsOn.behind.length).toBeGreaterThanOrEqual(POINTS);
+    expect(mean(runsOn.beside) - mean(runsOn.behind)).toBeLessThan(HOLLOW_M);
+  });
+});
