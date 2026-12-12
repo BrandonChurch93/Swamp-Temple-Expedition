@@ -3218,6 +3218,9 @@ none
 - Dec 11, 2026, 6:35 PM MT: Walk's stills: escape.test and escape.walker were cut at the runner's 2,400 s, never drawn; I ruled each once under 5,400 s, no third try, a cut spider still likewise; else NOT MADE.
 - Dec 11, 2026, 6:35 PM MT: Batch 137: far's gap-sideways.test.ts ran once on the merged tree in the trial g140, green; it stands in the slow list, not in the named head 2f62d0b37 or its staged folder.
 - Dec 11, 2026, 6:35 PM MT: Fault 94: mine: the trial g140's merge abort failed on a stale index entry of tests/SLOW-SET.txt; the clone stood mid-merge under a minute; mended by an index refresh and the abort; nothing landed.
+- Dec 11, 2026, 7:07 PM MT: The lead's mail of 7:02 PM lifted the stop on look rounds, trial draws and polish: first round escape and the alligator, the heart's waters as building beside; the deputy looks and scores.
+- Dec 11, 2026, 7:07 PM MT: The quality clock was set running at 7:07 PM by its command as the first round opened: 70.9 of 108.0 hours used, 37.1 left; no time added.
+- Dec 11, 2026, 7:07 PM MT: The lead published the head 2f62d0b37 at about 6:25 PM, one try, the hosting check on: uploaded, not blocked; the same private address; main since adds tests and records only.
 
 ## From planning (Dec 1, 2026)
 
