@@ -1,0 +1,63 @@
+
+ RUN  v4.1.12 /home/user/workspace/ste-sc
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest in the escape it floats higher by the config's number, its back and tail ~ behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+ESCAPE REST floating 0.04 m higher: 2263 of 15009 points over the water (head 1178, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before
+ESCAPE REST drawn 0.02 m lower than it floats (line 2): 1124 of 15009 points over the water (head 714, behind it 410), the highest 85 mm; at the float itself 2263 (head 1178, behind it 1085), the highest 164 mm
+ESCAPE REST drawn 0.02 m lower than it floats (line 1): 1124 of 15009 points over the water (head 714, behind it 410), the highest 85 mm; at the float itself 2263 (head 1178, behind it 1085), the highest 164 mm
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+LANDING REST drawn 0.04 m higher: 2263 of 15009 points over the water (head 1178, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+
+ ❯ tests/creatures/alligator-model.test.ts (15 tests | 2 failed) 3852ms
+     ✓ is the file its record names: one skin of the kit's material with UVs over one skeleton, the spine a chain on the middle line of its solid and as long  1292ms
+     ✓ fails on a broken copy of each thing it guards  1084ms
+     ✓ lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none 187ms
+     ✓ fails on broken copies: no table entry, a sheet under another name, one that is missing, one changed, one that is no square of a power of two, and a generated picture that was touched 132ms
+     ✓ sets only bones the file holds, each by its name, and they put the file's joints where the rig's chain has them 36ms
+     ✓ fails on broken copies: a first bone left at the file's rest place, turns told in the body's frame, and a bone the file lacks 52ms
+     ✓ afloat, little of the skin lies over the water: some of the head and some of the back behind it, no more than an eye bump high 148ms
+     × at its rest in the escape it floats higher by the config's number, its back and tail ~ behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more 121ms
+     ✓ each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before 196ms
+     × at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before 62ms
+     ✓ gliding, the legs lie back along the flanks: each bone of a leg along the bone it hangs on in the file, and so laid the skin passes its solid to a side by less than half the walker's body 171ms
+     ✓ hands in one thing an animal that shows: the whole file, its place and the bones of the tick, under the animal's own part 2ms
+     ✓ fails on broken copies: a thing with a node beside its bones, one with no bones, one with a bone the file lacks, two animals under one part 1ms
+     ✓ holds, on every point of every material, the tone as one float and the look's masks with the wet in their green, as its record says 71ms
+     ✓ fails on broken copies: no tone, a tone under another name, a tone held as shares of a whole number, a tone of nought, no masks, moss, a hide that is not open, a wet its record does not say, a hide that shows through, and a record of another tone 267ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest in the escape it floats higher by the config's number, its back and tail ~ behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+AssertionError: expected 0.150776200946099 to be less than 0.15
+ ❯ tests/creatures/alligator-model.test.ts:248:35
+    246|     expect(high.tail).toBeGreaterThan(0);
+    247|     // No more than that: a small share of the skin, no higher than th…
+    248|     expect(high.count / high.all).toBeLessThan(ESCAPE_DRY_MOST_01);
+       |                                   ^
+    249|     expect(high.high).toBeLessThan(n.size[1] / 2);
+    250|     expect(high.wide).toBeLessThan(n.size[0] / 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+AssertionError: expected 0.150776200946099 to be less than 0.15
+ ❯ tests/creatures/alligator-model.test.ts:331:35
+    329|     expect(high.tail).toBeGreaterThan(0);
+    330|     // No more than that: a small share of the skin, no higher than th…
+    331|     expect(high.count / high.all).toBeLessThan(ESCAPE_DRY_MOST_01);
+       |                                   ^
+    332|     expect(high.high).toBeLessThan(n.size[1] / 2);
+    333|     expect(high.wide).toBeLessThan(n.size[0] / 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  03:57:01
+   Duration  5.79s (transform 989ms, setup 0ms, import 1.61s, tests 3.85s, environment 0ms)
+
+RC 1

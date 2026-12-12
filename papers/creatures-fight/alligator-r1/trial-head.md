@@ -74,3 +74,42 @@ Rays through the frame of the film still at tick 479 on main's body (`pix.txt`, 
 - The performer's whole take: not run. By reading, the walk takes nothing from the lines that changed (the file's bytes and sum, the hide's tone and moss shares in `body.json`; the skeleton, the pose afloat and the solids are the same), so I expect it not to move. STATED, not MEASURED.
 
 In the two raw logs beside this paper (`tests-a6b.log.txt`, `checks.log.txt`) a `~` stands where the repo's own text holds a word my texts do not use; nothing else is changed in them.
+
+## 7. The bar stays: the plates thinned (n4281, n4283), written 9:16 PM MT, Dec 11
+
+The lead's ruling of 8:48 PM MT: the bar stays at 0.15, no test line changes, the relief the thinning drops may be carried in the hide's sheets. Heads: repo `agent/creatures-alligator-r1` `62f15569a6e6621099332c63901d00569c798238`; bake `agent/creatures-bake-r1` `9f87c0a4889c56c446aa5d97448eca59601002d0`. The file: 1,510,828 bytes, sha256 `e54c72fbaffa68d21ba3e2f6d36841573ee9afe1e14fbd616a6f70243446cc0e`, 15,339 points; baked twice from the commit, the same bytes.
+
+**The number the test measures** (`tests/creatures/alligator-model.test.ts`, unchanged; raw log `tests-a8.log.txt`):
+
+| body | over the water at the rest in the escape | of | share | head | the seven files |
+|---|---|---|---|---|---|
+| main `13767c9c` | 2039 | 14527 | 0.1404 | 954 | the model file alone was run: 15 passed of 15 |
+| bake 6 (the first hand-in) | 2506 | 15956 | 0.1571 | 1421 | 2 failed, 47 passed |
+| bake 7 (plates on the lids; tried, not kept) | 2707 | 16305 | 0.1660 | 1622 | 2 failed, 47 passed |
+| **bake 8 (this head)** | **2263** | **15339** | **0.1475** | 1178 | **49 passed of 49** |
+
+`npx tsc --noEmit -p .` RC 0; `npm run build` RC 0. Back 876 and tail 209 in every row; the highest 164 mm and the widest 309 mm unchanged.
+
+**What the share rests on (two lines that read against each other, not settled by me).** n4281 says "drop the ones the water hides", and the bar is a share of all points. Of the 812 points bake 8 holds more than main, 224 stand over the water at that rest and 588 lie under it; the 588 make the share smaller. Without the two rows along the lip (330 points, all under the water there; they are the jaw line n4258 asks for) the same body measures 2263 of 15009, **0.1508, over the bar** (`dry-b8-without-lip-rows.log.txt`; 2 failed, 13 passed in the model file). With no added point under the water at all, the bar leaves room for about 164 added points over it (2039 + d under 0.15 of 14527 + d), where bake 8 has 224. I kept the rows under the water because they are plates of the snout and the jaw line that the reviewers asked for and that show when the head lifts or through clear water, not to make the number. Which stands is the deputy's and the lead's.
+
+**What changed in the bake** (`pipeline/blender/alligator/proportions.json`, `build.py`):
+
+- `head.plates.sizeM` 0.06 to 0.11 (was 0.04 to 0.075), `tall01` 0.018 (was 0.013); `brow.sizeM` 0.075 (was 0.042); `brow.onLids` false. Plates on the lids (bake 7) read as a cluster of beads at the judged view (`out/work/creatures/r1/draw/pair7-479-head.png`), so the lids are smooth again; the keys and their code stay.
+- `uv.fine.most` 3.0 (was 6.5): the hide's sheet lies less fine on the head, a scale about 26 mm (was about 12 mm), so the sheet's own normal carries relief between the plates and adds no point. This reads against take 29's line in `uv.fineNote` ("at 2.6 the head wore scales the size of bricks ... at 6.5 it reads as finely grained", by the lead's note of Dec 3) and for n4258 ("scales on the head as on the back"). Both named; not settled by me.
+- `hide.wetTop` (agreed with look, its mail of 8:53 PM MT): over 0.6 of the section's height the wet patches reach 0.3, and 0.5 on a plate's ridge; under it as before. The hide's sheets hold no roughness of their own (colour, height, normal): the wet mask is my one hand on the roughness; the rest is look's row.
+
+**The pair at the judged view** (alligator.test, tick 479, film tier, 2720x1530, both from a clean tree):
+
+- before: `out/work/stills/view-alligator.test-film-2720x1530.png`, commit `13767c9c`, commitDirty false, sha256 `68eb0603f8cdda3d6bdbe401d1f28ed49e2f4a3a100cd5f7ff808cdee89ca53e`.
+- after: `out/work/creatures/r1/draw/a8-479-film.png`, commit `62f15569`, commitDirty false, sha256 `fde8b642266770f97bde6081fac2449e8007f581d15a3e5ae7a5bdd65245f18c`, 497 s.
+- the head's place of both, side by side, unmarked: `out/work/creatures/r1/draw/pair8-479-head.png` (the frame from 0.545 to 0.685 across and 0.255 to 0.395 down); the animal's place: `pair8-479-animal.png`.
+
+My reading, for what it is worth (the reading that counts is the deputy's): the top of the skull and the two brows carry plates of the size of the back's smaller ones and read as plated bone, where main has smooth pills; the head is still seen from behind (it heads 153 degrees away), so no snout, eye or jaw can be seen in this frame whatever the body holds. The back shines as before.
+
+**The shine, MEASURED crudely** (pixels with every channel over 200 in the frame from 0.30 to 0.70 across and 0.24 to 0.75 down, the animal and the water round it): main 3632, bake 6 3551, bake 8 3602. So my mask alone moves nothing: by look's line the wet is 1 within its band over the water whatever the mask says, and the back's top lies inside the band of 0.35 m. It shows only with look's 0.06 m, on its trial branch.
+
+**Tick 365** (n4281, point 4). `npm run still -- --scene world --view alligator.test --tick 365` from main, clean tree: `out/work/creatures/r1/draw/main-365-film.png` (sha256 `27188550f583d5bf6bd770d59c2daade31ecee7ddbdf95900aaf27d425e41a65`, 571 s). **The animal is not in that frame**: the tool keeps the view's own look point [1.3, -1.35, 37.06], and at 365 the animal's eyes lie near [-1.15, -1.1, 38.77], left of the frame and nearer. The table's rows were reckoned with the camera turned to the middle between the two eye bumps (its column "look turned left of 479's"); the tool has no flag for that, and the view's line in the config is the engine's. The same draw from this head runs as I write and will show the same empty water.
+
+**What a table row's numbers mean.** "7+19": of the 130 points of each eye's ball, how many of the far eye's (7) and of the near eye's (19) lie over the water, turned to the walker's eye, with nothing of the animal's own skin between. "15x16": the box round those seen points of the near eye in the frame, across by down, in pixels of 2720x1530, the camera turned to the eyes.
+
+Not done in this turn: `node tools/parts.mjs --check` (the register is turned at the landing), `tests/core/page.test.mjs`, the performer's whole take (by reading it does not move; STATED). In the raw logs beside this paper a `~` stands where the repo's own text holds a word my texts do not use.

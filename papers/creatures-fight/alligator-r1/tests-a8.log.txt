@@ -1,0 +1,65 @@
+WHO creatures_builder
+WHEN 9:02:38 PM Dec 11 MT
+HEAD 9963aa7aa8f523fcabf8afb0aca4ff8d2fd77a7c (agent/creatures-alligator-r1)
+TREE 4 changed paths
+COMMAND npx vitest run tests/creatures/alligator-model.test.ts tests/creatures/alligator-skin.test.ts tests/creatures/alligator-touch.test.ts tests/creatures/alligator.test.ts tests/creatures/alligator-marks.test.ts tests/creatures/alligator-wake.test.ts tests/creatures/alligator-judged.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest in the escape it floats higher by the config's number, its back and tail ~ behind its neck: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more
+ESCAPE REST floating 0.04 m higher: 2263 of 15339 points over the water (head 1178, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+ESCAPE REST at 0: 339 of 15339 points over the water (head 334, back 5, tail 0)
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > each of the two of the escape is drawn lower than it floats by the config's number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before
+ESCAPE REST drawn 0.02 m lower than it floats (line 2): 1124 of 15339 points over the water (head 714, behind it 410), the highest 85 mm; at the float itself 2263 (head 1178, behind it 1085), the highest 164 mm
+ESCAPE REST drawn 0.02 m lower than it floats (line 1): 1124 of 15339 points over the water (head 714, behind it 410), the highest 85 mm; at the float itself 2263 (head 1178, behind it 1085), the highest 164 mm
+
+stdout | tests/creatures/alligator-model.test.ts > the rig on the file's skeleton > at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before
+LANDING REST drawn 0.04 m higher: 2263 of 15339 points over the water (head 1178, back 876, tail 209), the highest 164 mm, the widest 309 mm from the middle line
+THE PASS drawn 0.04 m higher: 1300 of 15339 points over the water (head 1120, back 180, tail 0), the highest 72 mm
+THE PASS at 0: 339 of 15339 points over the water (head 334, back 5, tail 0), the highest 32 mm
+LANDING REST at 0: 339 of 15339 points over the water (head 334, back 5, tail 0)
+
+ ✓  others  tests/creatures/alligator-model.test.ts (15 tests) 3472ms
+     ✓ fails on a broken copy of each thing it guards  1128ms
+     ✓ lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none  660ms
+     ✓ at its rest at the landing it is drawn higher by the config's number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail's root over the water, and no more; it keeps the number as it glides off and passes the broken end, and loses it as it slides under; no state holds the number, and in the crossing and under it is drawn exactly as before  481ms
+ ✓  others  tests/creatures/alligator-touch.test.ts (6 tests) 12478ms
+     ✓ reads the skin from the file as the test's own reading has it: every point where the bones the rig sets carry it  305ms
+     ✓ over the whole pass the skin as the rig poses it never meets the body of the walker who stands at the broken end; beside the gliding animal the legs at the file's rest meet a body that the legs laid back leave clear  3021ms
+ ✓  others  tests/creatures/alligator.test.ts (11 tests) 2133ms
+     ✓ its wake crosses the water at the landing: in a walk that begins with the arrival it crosses behind the boat, goes under, is not drawn, comes up behind its rest and swims in to it, tick by tick as the walk's timetable and its swim in have it; and there it stays with the table  745ms
+     ✓ leaves its rest as the walker leaves the landing for the boardwalk: by the table it glides to the first corner of its line at the speed of its glide and waits there; the pass begins from the corner, or from where it is, late  514ms
+     ✓ in the escape two alligators scatter from the wave as the boat passes: the walk's timetable lays the two by the boat's metres, each on its own line of the layout, and each is under at its end before the wave's front is there  422ms
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+alligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.75122 show from S02 and 0.64020 show from LOOK.
+
+ ✓  others  tests/creatures/alligator-skin.test.ts (6 tests) 329ms
+stdout | tests/creatures/alligator-marks.test.ts > the alligator hands the water its marks through the drawing > prints what it saw
+MARKS swim in from tick 481; at the judged tick 600 in S01's picture 4.0% across, 49.7% down, 10.98 m ahead, 1.20 m/s, heading 39.9 degrees off the camera's look
+MARKS first tick at its rest 776; in S01's picture 2.0% across, 47.6% down, 12.19 m ahead; the crossing 13.77 to 16.52 m behind the camera
+
+ ✓  others  tests/creatures/alligator-marks.test.ts (6 tests) 1379ms
+     ✓ Picture: the whole picture of a tick of the crossing carries the alligator's mark, the picture of the judged tick the moving one of its swim in, and the picture of a tick at its rest the one of its rest  925ms
+ ✓  others  tests/creatures/alligator-wake.test.ts (3 tests) 204ms
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+alligator, judged: dry points 1300; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 84.0 and 77.5 percent show at the last of them.
+
+ ✓  others  tests/creatures/alligator-judged.test.ts (2 tests) 31867ms
+     ✓ is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look  15188ms
+     ✓ lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under  16671ms
+
+ Test Files  7 passed (7)
+      Tests  49 passed (49)
+   Start at  04:02:41
+   Duration  36.20s (transform 3.26s, setup 0ms, import 33.40s, tests 51.86s, environment 1ms)
+
+RC 0
+
+WHO creatures_builder
+WHEN 9:03:17 PM Dec 11 MT
+HEAD 9963aa7aa8f523fcabf8afb0aca4ff8d2fd77a7c (agent/creatures-alligator-r1)
+TREE 4 changed paths
+COMMAND npx tsc --noEmit -p .
+RC 0
+
