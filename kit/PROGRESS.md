@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch137 is on `main`; batch138 is not cut.
+- Open step: batches: batch138 is on `main`; batch139 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -353,7 +353,7 @@ Units and their pictures: `units` in `config/showcase.json`. Judged views: `kit/
 | `sideroom` | not started | 0 | | | | |
 | `heart` | not started | 0 | | | | |
 | `escape` | not started | 0 | | | | |
-| `alligator` | not started | 0 | | | | |
+| `alligator` | round 1 open (Dec 11, 2026) | 0 | 5 (the lowest reading in hand, that of walk; the ceiling is 6: no stand-in, 2 severe faults open; never a pass; `kit/FAULTS.md`) | | | |
 | `spider` | not started | 0 | | | | |
 | `hands` | not started | 0 | | | | |
 
@@ -3218,6 +3218,20 @@ none
 - Dec 11, 2026, 6:35 PM MT: Walk's stills: escape.test and escape.walker were cut at the runner's 2,400 s, never drawn; I ruled each once under 5,400 s, no third try, a cut spider still likewise; else NOT MADE.
 - Dec 11, 2026, 6:35 PM MT: Batch 137: far's gap-sideways.test.ts ran once on the merged tree in the trial g140, green; it stands in the slow list, not in the named head 2f62d0b37 or its staged folder.
 - Dec 11, 2026, 6:35 PM MT: Fault 94: mine: the trial g140's merge abort failed on a stale index entry of tests/SLOW-SET.txt; the clone stood mid-merge under a minute; mended by an index refresh and the abort; nothing landed.
+- Dec 11, 2026, 7:07 PM MT: The lead's mail of 7:02 PM lifted the stop on look rounds, trial draws and polish: first round escape and the alligator, the heart's waters as building beside; the deputy looks and scores.
+- Dec 11, 2026, 7:07 PM MT: The quality clock was set running at 7:07 PM by its command as the first round opened: 70.9 of 108.0 hours used, 37.1 left; no time added.
+- Dec 11, 2026, 7:07 PM MT: The lead published the head 2f62d0b37 at about 6:25 PM, one try, the hosting check on: uploaded, not blocked; the same private address; main since adds tests and records only.
+- Dec 11, 2026, 7:42 PM MT: Round 1 opened with escape and the alligator. The alligator's first look, by the deputy alone on the film still of alligator.test: two severe faults, four major, one minor, in kit/FAULTS.md.
+- Dec 11, 2026, 7:42 PM MT: The alligator is recorded 5, the lowest reading in hand (walk's), on the lead's word of 7:37 PM; its ceiling is 6: no stand-in by code, two severe faults open; no clip judged.
+- Dec 11, 2026, 7:42 PM MT: Walk's look sample, a reading and no score: heart 3; landing, boardwalk, crossing, gate, logrun, roots, spider 4; causeway, alligator 5; flooded, sideroom set aside, walk built on them; escape, hands not made.
+- Dec 11, 2026, 7:42 PM MT: Rule 9 is departed from by Brandon's words of Dec 6: the lead gives no build finished word, sound is not made and stand-ins remain; rounds go on; the clock runs as started.
+- Dec 11, 2026, 8:07 PM MT: Landed, by addendum 019: batch 138, agent/tools-sound-words 163e23c75 merged into main: the pack index of S2, the page case turned, the sound tool's stop on unknown words, two new sound test files
+- Dec 11, 2026, 8:07 PM MT: Recorded: the quick list grown by tools' new test files tests/sound/words.test.mjs and tests/sound/promises.test.mjs; 313 quick files, 61 slow.
+- Dec 11, 2026, 8:07 PM MT: Batch 138: the pack index audio/packs.json (56 sounds placed, 110 cues silent), the page case turned on the lead's word, the sound tool's stop on unknown words, two new sound test files.
+- Dec 11, 2026, 8:07 PM MT: Fault 95: mine: at 6:37 PM I gave the sound tool --help, a word it did not know; it ran its dry run outside the no-network wrapper; mended in batch 138, exit 2.
+- Dec 11, 2026, 8:07 PM MT: Fault 94's mend, an index refresh before the trial script's merge abort, stands UNPROVEN: the stale entry was not made again; the script's record copy lands with this record.
+- Dec 11, 2026, 8:07 PM MT: On the lead's leave of 6:49 PM engine removed the b111ee8da build from its memory disk; sound's runs 14 and 19 stand in its private clone at 8a17d66b5, not pushed.
+- Dec 11, 2026, 8:07 PM MT: Not held: four git fetches of the sound line are not bound to the allow list; the tool says so before each; an end list line; placed and packed are held by tests/sound/promises.test.mjs.
 
 ## From planning (Dec 1, 2026)
 

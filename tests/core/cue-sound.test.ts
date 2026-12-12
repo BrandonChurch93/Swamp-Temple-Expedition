@@ -16,6 +16,8 @@
 import { describe, expect, it } from 'vitest';
 import { CueSounds, PACKS_ADDRESS, readPackIndex } from '../../src/capture/cue-sound.ts';
 import { WorldRun, type WorldSeam } from '../../src/capture/world.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { cueVoice } from '../../src/capture/cue-voice.ts';
 
 /** An index in the form of audio/packs.json, with every key the packer writes: two packs, one cue with two takes, a loop among the shots. Typed here, no file read. */
 const index = () => ({
@@ -136,5 +138,103 @@ describe('a sound at a cue', () => {
     expect(run.eventsAt(9)).toEqual([cue('T9')]);
     const sounds = new CueSounds(readPackIndex({ sampleRate: 48000, packs: [{ file: 'p.flac', sounds: [{ cue: 'T9', start: 0, seconds: 1 }, { cue: 'T3', start: 48000, seconds: 1 }] }] }));
     expect(sounds.after(run.eventsAt(9))).toEqual([{ cue: 'T9', file: 'p.flac', startSeconds: 0, seconds: 1 }]);
+  });
+});
+
+// A tree with no index (the lead's condition of Dec 11, 2026, 7:37 PM MT, in the deputy's note n4249, point 1: "A
+// tree with no index is still tested silent, by a fixture or at the loader; name the case."). The page case of the
+// world's sound (tests/core/page.test.mjs, part world.sound) stands on the repo's own index now, so this one holds
+// the tree that has none, at the loader: the lines of src/main.ts that take the index into the page and wire a cue
+// to the voice (src/capture/cue-voice.ts), with the real reader, the real `CueSounds` and the real voice. The
+// browser's two doors are counted here in their place: `fetch`, by which alone a pack is asked for, and
+// `AudioContext`, by which alone anything is played. No page is opened and no sound file is read or placed.
+describe('the loader of the page in a tree with no index', () => {
+  it('finds nothing where no index lies and makes a silent world of it: whatever happens, no address under audio/ is asked for and nothing is played; the same loader with an index asks for a pack once and plays its slices', async () => {
+    // What the build hands the loader where no file lies at the place it looks: nothing at all, and no fault.
+    expect(existsSync(new URL('../../audio/no-index-lies-here.json', import.meta.url))).toBe(false);
+    const none = import.meta.glob('../../audio/no-index-lies-here.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+    expect(Object.keys(none)).toEqual([]);
+    expect(Object.values(none)[0]).toBeUndefined();
+    // The same asking finds a file that does lie in the tree: the nothing above is the tree's, not the asking's.
+    const some = import.meta.glob('../../sound/cues.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+    expect(Object.keys(some)).toEqual(['../../sound/cues.json']);
+    // The loader's own lines, as src/main.ts holds them, each once and in this order: the index is taken where it
+    // lies; a world the build calls silent has no voice; the first index found is read (none: undefined); a world
+    // with no slice has no voice; the one voice of the page; and nothing is handed to it but the slices of a tick.
+    const main = readFileSync(new URL('../../src/main.ts', import.meta.url), 'utf8');
+    const lines = [
+      "const packIndexes = import.meta.glob('../audio/packs.json', { eager: true, import: 'default' }) as Record<string, unknown>;",
+      '  if (page.silentWorld) return undefined;',
+      '    sounds = new CueSounds(readPackIndex(Object.values(packIndexes)[0]));',
+      '  if (sounds.silent) return undefined;',
+      '  const play = cueVoice(PACKS_ADDRESS, (text) => console.warn(`showcase: ${text}`));',
+      '    for (const slice of sounds.after(events)) play(slice);',
+    ];
+    const places = lines.map((line) => main.indexOf(`\n${line}\n`));
+    for (const line of lines) expect(main.split(`\n${line}\n`).length - 1, line).toBe(1);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+    // The page's first script has no other door to a sound: one voice, and no asking and no playing of its own.
+    expect(main.split('cueVoice(').length - 1).toBe(1);
+    expect(main.split('PACKS_ADDRESS').length - 1).toBe(2);
+    expect(main).not.toMatch(/\bfetch\(|AudioContext|new Audio\b|<audio/);
+
+    // The two doors, counted. Both are put back as they were, whatever the case finds.
+    const asked: string[] = [];
+    const played: [number, number][] = [];
+    let contexts = 0;
+    const said: string[] = [];
+    const doors = globalThis as unknown as { fetch: unknown; AudioContext: unknown };
+    const before = { fetch: doors.fetch, AudioContext: doors.AudioContext };
+    doors.fetch = (address: unknown) => {
+      asked.push(String(address));
+      return Promise.resolve({ ok: true, status: 200, arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) });
+    };
+    doors.AudioContext = class {
+      state = 'running';
+      destination = {};
+      constructor() { contexts += 1; }
+      decodeAudioData(): Promise<object> { return Promise.resolve({}); }
+      createBufferSource(): object {
+        return { buffer: null, connect: () => undefined, start: (_when: number, from: number, seconds: number) => { played.push([from, seconds]); } };
+      }
+    };
+    /** The loader, as those lines make it: what a tick's events are handed to, or nothing in a silent world. */
+    const loader = (found: Record<string, unknown>): ((events: readonly unknown[]) => void) | undefined => {
+      const sounds = new CueSounds(readPackIndex(Object.values(found)[0]));
+      if (sounds.silent) return undefined;
+      const play = cueVoice(PACKS_ADDRESS, (text) => said.push(text));
+      return (events) => {
+        for (const slice of sounds.after(events)) play(slice);
+      };
+    };
+    const settled = async (): Promise<void> => { for (let n = 0; n < 4; n += 1) await new Promise((done) => setTimeout(done, 0)); };
+    try {
+      // No index: the loader hands the walk nothing to tell, so nothing of a tick ever reaches a voice.
+      expect(loader(none)).toBeUndefined();
+      // And were the voice wired all the same, with every cue of the sound list happening, twice over, among other
+      // things that happen: no slice, so no address is asked for and nothing is played.
+      const cues = (JSON.parse(readFileSync(new URL('../../sound/cues.json', import.meta.url), 'utf8')) as { cues: { id: string }[] }).cues.map((one) => one.id);
+      expect(cues.length).toBeGreaterThan(100);
+      const silent = new CueSounds(readPackIndex(Object.values(none)[0]));
+      const voice = cueVoice(PACKS_ADDRESS, (text) => said.push(text));
+      const happened = [...cues.map(cue), { kind: 'step' }, { kind: 'setBack', cue: cues[0] }, ...cues.map(cue)];
+      for (const slice of silent.after(happened)) voice(slice);
+      await settled();
+      expect(asked).toEqual([]);
+      expect([contexts, played.length, said.length]).toEqual([0, 0, 0]);
+      // The same loader on an index: it asks, once for a pack, under audio/, and plays the slice of each cue. So the
+      // counting above counts.
+      const tell = loader({ '../audio/packs.json': index() });
+      expect(tell).toBeDefined();
+      tell!([cue('E07'), cue('S01'), cue('S01'), { kind: 'step' }]);
+      await settled();
+      expect(asked).toEqual([`${PACKS_ADDRESS}pack-01.flac`]);
+      expect(asked.every((address) => address.startsWith('audio/'))).toBe(true);
+      expect([contexts, said.length]).toEqual([1, 0]);
+      expect(played).toEqual([[0, 1.25], [1.5, 0.4], [2, 0.5]]);
+    } finally {
+      doors.fetch = before.fetch;
+      doors.AudioContext = before.AudioContext;
+    }
   });
 });
