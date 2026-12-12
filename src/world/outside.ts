@@ -1025,6 +1025,47 @@ export const swampWaterLines = (w: { rippleCount: number; ringMax: number; wakeM
 export const NO_UPPER = -1e30;
 
 /**
+ * The part of a higher water's mirror that any of its sheets can read, in the mirror's own pixels [x, y, wide, high]:
+ * the box on the screen of the sheets' triangles (`triangles`, nine numbers each; each cut at the camera's own plane
+ * first; `clip` is the camera's projection times its view, column by column), widened by `bend01`, the furthest a
+ * ripple bends the reading as a share of the screen, and two pixels for the filter. The mirror is drawn inside it and
+ * nowhere else: no pixel outside it is ever read.
+ */
+export function upperPartOf(triangles: ArrayLike<number>, clip: ArrayLike<number>, bend01: number, mw: number, mh: number): [number, number, number, number] {
+  const m = clip;
+  let x0 = 1, x1 = -1, y0 = 1, y1 = -1;
+  const take = (x: number, y: number, w: number): void => {
+    const u = Math.min(1, Math.max(-1, x / w));
+    const v = Math.min(1, Math.max(-1, y / w));
+    x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v);
+  };
+  const NEAR = 1e-4;
+  const c: number[][] = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (let i = 0; i + 8 < triangles.length; i += 9) {
+    for (let j = 0; j < 3; j += 1) {
+      const x = triangles[i + j * 3], y = triangles[i + j * 3 + 1], z = triangles[i + j * 3 + 2];
+      c[j][0] = m[0] * x + m[4] * y + m[8] * z + m[12];
+      c[j][1] = m[1] * x + m[5] * y + m[9] * z + m[13];
+      c[j][2] = m[3] * x + m[7] * y + m[11] * z + m[15];
+    }
+    for (let j = 0; j < 3; j += 1) {
+      const a = c[j], b = c[(j + 1) % 3];
+      if (a[2] > NEAR) take(a[0], a[1], a[2]);
+      if ((a[2] > NEAR) !== (b[2] > NEAR)) {
+        const t = (NEAR - a[2]) / (b[2] - a[2]);
+        take(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, NEAR);
+      }
+    }
+  }
+  if (x1 < x0 || y1 < y0) return [0, 0, 0, 0];
+  const px0 = Math.max(0, Math.floor(((x0 + 1) / 2 - bend01) * mw) - 2);
+  const py0 = Math.max(0, Math.floor(((y0 + 1) / 2 - bend01) * mh) - 2);
+  const px1 = Math.min(mw, Math.ceil(((x1 + 1) / 2 + bend01) * mw) + 2);
+  const py1 = Math.min(mh, Math.ceil(((y1 + 1) / 2 + bend01) * mh) + 2);
+  return [px0, py0, Math.max(0, px1 - px0), Math.max(0, py1 - py0)];
+}
+
+/**
  * The water of the outside that stands higher than the open water, of the things of a picture: the built sheets of
  * water (never a stand-in) that lie flat, higher than the open water by more than `nearM`, with every corner in an
  * area of the outside (of the boxes that hold a corner the smallest decides, as ./water-drawn.ts has it). They are
@@ -1112,6 +1153,7 @@ export class OutsideLook implements DrawableScene {
   private readonly upperCut: THREE.Plane[] = [this.upperClip];
   private readonly seen = new THREE.Frustum();
   private readonly seenBy = new THREE.Matrix4();
+  private readonly eye = new THREE.Vector3();
   /** The areas of the layout, by which a sheet is known to stand in the outside (./water-drawn.ts). None: no sheet has a mirror of its own. */
   private areas: WaterFacts['areas'] = [];
   private readonly fogMaterial: THREE.RawShaderMaterial;
@@ -1399,6 +1441,13 @@ export class OutsideLook implements DrawableScene {
     camera.updateMatrixWorld();
     this.seen.setFromProjectionMatrix(this.seenBy.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     return this.seen.intersectsBox(this.upperBox);
+  }
+
+  /** The part of the higher water's mirror its sheets can read from this camera (`upperPartOf`), at the bend the water's own line gives at the nearest the camera stands to them. */
+  private upperPart(camera: THREE.Camera, mw: number, mh: number): [number, number, number, number] {
+    const w = this.facts.look.water;
+    const bend = w.rippleBend / (1 + this.upperBox.distanceToPoint(this.eye.setFromMatrixPosition(camera.matrixWorld)) * w.bendFadePerM);
+    return upperPartOf((this.upper.geometry.getAttribute('position') as THREE.BufferAttribute).array, this.seenBy.elements, bend, mw, mh);
   }
 
   /**
@@ -1706,7 +1755,10 @@ export class OutsideLook implements DrawableScene {
       this.world.updateMatrixWorld(true);
       this.sun.shadow.matrix.copy(this.shadowMatrix).multiply(this.upperMatrix);
       r.clippingPlanes = this.upperCut;
-      r.setRenderTarget(this.upperMirror);
+      const mirror = this.upperMirror as THREE.WebGLRenderTarget;
+      mirror.scissor.set(...this.upperPart(camera, mirror.width, mirror.height));
+      mirror.scissorTest = true;
+      r.setRenderTarget(mirror);
       r.clear();
       r.render(this.scene, camera);
       this.sky.position.y = this.facts.waterY;

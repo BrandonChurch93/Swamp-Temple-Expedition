@@ -12,7 +12,8 @@ import { upperWaters } from '../../src/scenes/causeway/draw.ts';
 import { makeState } from '../../src/walk/state.ts';
 import { areasOf, waterFactsOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { NO_UPPER, UPPER_SIDES, standInTriangles, upperOf } from '../../src/world/outside.ts';
+import * as THREE from 'three';
+import { NO_UPPER, UPPER_SIDES, standInTriangles, upperOf, upperPartOf } from '../../src/world/outside.ts';
 import { waterDrawnOf } from '../../src/world/water-drawn.ts';
 import type { WorldPicture } from '../../src/core/standins.ts';
 import { drawn, SEED, world } from '../scenes/checks.ts';
@@ -99,5 +100,53 @@ describe('a water of the outside that stands higher than the open water', () => 
     expect(Array.from(a.water)).toEqual(Array.from(b.water));
     expect(Array.from(a.solid)).toEqual(Array.from(b.solid));
     expect(standInTriangles({ things: found.things } as unknown as WorldPicture, sides).water.length).toBe(2 * 2 * 9);
+  });
+});
+
+describe('the part of the higher water\'s mirror that is drawn', () => {
+  const sides = config.engine.standInRoundSidesCount;
+  const sheets = standInTriangles({ things: upper } as unknown as WorldPicture, sides).water;
+  const clipOf = (p: [number, number, number], at: [number, number, number], vfov: number): number[] => {
+    const camera = new THREE.PerspectiveCamera(vfov, 16 / 9, 0.05, 400);
+    camera.position.set(...p);
+    camera.lookAt(...at);
+    camera.updateMatrixWorld();
+    return new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).toArray();
+  };
+  const MW = 640, MH = 360;
+
+  it('holds every point of the sheets the camera sees, the bend and the filter\'s two pixels round it, and is less than the whole', () => {
+    const clip = clipOf([-0.066, 0.947, 24.553], [-0.03, 0.91, 19.554], 45.03);
+    const bend = 0.05;
+    const [x, y, w, h] = upperPartOf(sheets, clip, bend, MW, MH);
+    const m = new THREE.Matrix4().fromArray(clip);
+    for (let i = 0; i < sheets.length; i += 9) {
+      const [a, b, c] = [0, 3, 6].map((j) => new THREE.Vector3(sheets[i + j], sheets[i + j + 1], sheets[i + j + 2]));
+      for (let s = 0; s <= 20; s += 1) for (let t = 0; s + t <= 20; t += 1) {
+        const q = new THREE.Vector4().copy(new THREE.Vector4(...a.clone().multiplyScalar(1 - (s + t) / 20).addScaledVector(b, s / 20).addScaledVector(c, t / 20).toArray(), 1)).applyMatrix4(m);
+        if (q.w <= 0.05 || Math.abs(q.x) > q.w || Math.abs(q.y) > q.w) continue;
+        for (const [du, dv] of [[-bend, -bend], [bend, bend], [-bend, bend], [bend, -bend]]) {
+          const px = Math.min(MW - 1, Math.max(0, ((q.x / q.w + 1) / 2 + du) * MW));
+          const py = Math.min(MH - 1, Math.max(0, ((q.y / q.w + 1) / 2 + dv) * MH));
+          expect(px).toBeGreaterThanOrEqual(x === 0 ? 0 : x + 1);
+          expect(px).toBeLessThanOrEqual(x + w === MW ? MW : x + w - 1);
+          expect(py).toBeGreaterThanOrEqual(y === 0 ? 0 : y + 1);
+          expect(py).toBeLessThanOrEqual(y + h === MH ? MH : y + h - 1);
+        }
+      }
+    }
+    expect(w).toBe(MW);
+    expect(h).toBeLessThan(MH / 2);
+  });
+
+  it('is nothing where every sheet lies behind the camera, and reaches the picture\'s edge where a sheet runs under it', () => {
+    expect(upperPartOf(sheets, clipOf([0, 1, 30], [0, 1, 40], 45), 0.05, MW, MH)).toEqual([0, 0, 0, 0]);
+    const [, y, , h] = upperPartOf(sheets, clipOf([-4, 1, 12], [-4, 0.9, 6], 45), 0.05, MW, MH);
+    expect(y).toBe(0);
+    expect(h).toBeGreaterThan(MH / 4);
+  });
+
+  it('is the whole mirror for a bend as wide as the picture', () => {
+    expect(upperPartOf(sheets, clipOf([-0.066, 0.947, 24.553], [-0.03, 0.91, 19.554], 45.03), 1, MW, MH)).toEqual([0, 0, MW, MH]);
   });
 });
