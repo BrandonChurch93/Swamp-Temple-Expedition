@@ -1286,11 +1286,16 @@ export class OutsideLook implements DrawableScene {
     }
     this.water.frustumCulled = false;
     this.scene.add(this.water);
-    // The higher water: the same lines and the same numbers (every uniform is the open water's own), but for its mirror.
+    // The higher water: the same lines and the same numbers (every uniform is the open water's own), but for its mirror and its shore.
+    const noShore = new THREE.DataTexture(new Uint8Array(1), 1, 1, THREE.RedFormat, THREE.UnsignedByteType);
+    noShore.needsUpdate = true;
     this.upperMaterial = new THREE.ShaderMaterial({
       vertexShader: WATER_VERT, fragmentShader: this.waterMaterial.fragmentShader, fog: false, side: THREE.DoubleSide,
       transparent: true, depthWrite: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
-      uniforms: { ...this.waterMaterial.uniforms, tMirror: { value: null } },
+      // No shore is drawn to it: the shore's map is of what stands in the open water (./shore.ts, by the layout's one level), and
+      // the floor that lies a hand under the higher water is no foot in it. With an empty map the weed, the scum and the leaves
+      // lie on it as on open water far from any foot.
+      uniforms: { ...this.waterMaterial.uniforms, tMirror: { value: null }, tShore: { value: noShore } },
     });
     this.upper = new THREE.Mesh(new THREE.BufferGeometry(), this.upperMaterial);
     this.upper.frustumCulled = false;
