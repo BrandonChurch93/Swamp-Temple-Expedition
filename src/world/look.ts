@@ -226,6 +226,13 @@ export interface SurfaceNumbers {
    * or holds `tear01` at 0, is drawn by the same lines as before the keys stood.
    */
   tear?: { tear01: number; tearM: readonly [number, number]; overM: number; foam01: number };
+  /**
+   * `puffSoft01`, a key a surface may leave out: with it, a particle that flies in this surface (./flying.ts) is drawn
+   * round and not square, and the key says how much of its half width, from its rim inward, thins to nothing: 0 a
+   * round disc with a hard rim, 1 soft from its middle out. A surface that leaves the key out has its particles
+   * drawn as the squares they were before the key stood. It is read by what flies alone: no surface of a shape reads it.
+   */
+  puffSoft01?: number;
   /** What a maker's colour sheet is multiplied by on this surface. */
   sheetTint: Triple;
   /** How much of the light on the far face of a thin surface comes through to the near one. */
@@ -781,6 +788,14 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!(foam01 >= 0) || !(foam01 <= 1)) throw new Error(`\`surfaces.byName.${name}.tearFoam01\` of the look file is ${foam01}: it is a share, 0 to 1.`);
     return { ...numbers, tear: { tear01, tearM, overM, foam01 } };
   };
+  // Round particles (`puffSoft01`): a key a row may leave out, and a row without it carries no field of it.
+  const withPuff = (name: string, numbers: SurfaceNumbers): SurfaceNumbers => {
+    const s = byName.child(name);
+    if (!s.has('puffSoft01')) return numbers;
+    const soft = s.number('puffSoft01');
+    if (!(soft >= 0) || !(soft <= 1)) throw new Error(`\`surfaces.byName.${name}.puffSoft01\` of the look file is ${soft}: it is a share of a particle's half width, 0 to 1 (leave the key out for squares).`);
+    return { ...numbers, puffSoft01: soft };
+  };
   // The light a room's water throws up: a share, and two lengths that must be over nothing.
   const share = (r: Reader, key: string): number => {
     const n = r.number(key);
@@ -892,7 +907,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       wearByUnit: Object.fromEntries(wears.names().map((unit) => [unit, wearRow(unit)])),
       pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
       mossRunsByName: Object.fromEntries(runs.names().map((name) => [name, runRow(runs.child(name))])),
-      byName: Object.fromEntries(byName.names().map((name) => [name, withTear(name, withGlowCore(name, surface(name)))])),
+      byName: Object.fromEntries(byName.names().map((name) => [name, withPuff(name, withTear(name, withGlowCore(name, surface(name))))])),
     },
   };
 }

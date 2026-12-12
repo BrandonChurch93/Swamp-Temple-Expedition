@@ -42,6 +42,77 @@ export function flyingToneOf(surface: string, look: FlyingLook): FlyingTone | nu
   return null;
 }
 
+// Round particles (`puffSoft01` of a surface's row, a key a row may leave out; the lead's ruling of Dec 12, 2026,
+// 3:12 PM MT, on the escape: "the spray reads as square confetti: soft round puffs"; the deputy's note n4651 of that
+// day: "by a row that only the torrents' surfaces name, off everywhere else"). The drawer's mesh is not touched: a
+// particle stays the square of two triangles the drawer lays (src/core/standins.ts, particleTriangles), and the
+// look's material of a surface whose row holds the key leaves out the pixels of each square that lie outside the
+// circle in it, and thins the circle toward its rim. The mesh has no number that says where in its square a point
+// lies, so the vertex shader reads it from the corner's number in the mesh: the drawer writes six corners a
+// particle, always in the one order of FLYING_CORNERS (the case of this key holds the drawer's triangles to it).
+// The rim is thinned by laying the particle over what stands behind it, as a clear surface of a shape is laid
+// (./surfaces.ts, clear01): drawn after everything that is not clear, by how much of it stands at each pixel, and
+// it writes no depth, so the air's pass reads what stands behind it there. A pixel drawn whole or not at all by a
+// number of its place in the picture was tried first (Dec 12, 2026, 3:36 PM MT) and read at the rough tier as
+// ragged stars, not puffs. A surface without the key, foam, and the white of the
+// view of the light wear the plain material of before the key stood: no line, no uniform, the same program.
+/** The corners of a particle's square in the order the drawer writes them: across and up, each -1 or 1 from its middle. */
+export const FLYING_CORNERS: readonly (readonly [number, number])[] = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
+const ROUND_KEY = 'look-flying-round';
+const ROUND_VERTEX_PARS = /* glsl */ `
+varying vec2 vFlyCorner;`;
+const ROUND_VERTEX = /* glsl */ `
+  int flyCorner = gl_VertexID - 6 * (gl_VertexID / 6);
+  vFlyCorner = vec2((flyCorner == 0 || flyCorner == 3 || flyCorner == 5) ? -1.0 : 1.0, (flyCorner == 0 || flyCorner == 1 || flyCorner == 3) ? -1.0 : 1.0);`;
+const ROUND_PARS = /* glsl */ `
+varying vec2 vFlyCorner;
+uniform float uFlySoft;`;
+const ROUND = /* glsl */ `
+  float flyFromMiddle = length(vFlyCorner);
+  if (flyFromMiddle > 1.0) discard;
+  diffuseColor.a *= 1.0 - smoothstep(1.0 - max(uFlySoft, 0.0001), 1.0, flyFromMiddle);`;
+const ROUND_AT = { vertexPars: '#include <common>', vertex: '#include <begin_vertex>', pars: '#include <common>', lines: '#include <clipping_planes_fragment>' } as const;
+/** The lines of the two shaders that draw a particle round, the places they are laid after, and the program's key of a material that holds them. */
+export const flyingRoundLines: { vertexPars: string; vertex: string; pars: string; lines: string; at: typeof ROUND_AT; key: string } = { vertexPars: ROUND_VERTEX_PARS, vertex: ROUND_VERTEX, pars: ROUND_PARS, lines: ROUND, at: ROUND_AT, key: ROUND_KEY };
+/** How soft the rim of a surface's round particles is, by the look file's row for its name; null where the look has no row of the name or the row leaves the key out: squares, as before the key stood. */
+export function flyingRoundOf(surface: string, look: FlyingLook): number | null {
+  const row = Object.prototype.hasOwnProperty.call(look.surfaces.byName, surface) ? look.surfaces.byName[surface] : null;
+  return row && row.puffSoft01 !== undefined ? row.puffSoft01 : null;
+}
+/**
+ * How much of a round particle is drawn at a point of its square, as the lines above count it: `across` and `up`
+ * are the point's place from the square's middle, each -1 to 1. None outside the circle; whole inside the soft rim;
+ * from there less toward the rim, evenly both ways (a smooth step).
+ */
+export function flyingRoundShare(across: number, up: number, soft01: number): number {
+  const from = Math.hypot(across, up);
+  if (from > 1) return 0;
+  const soft = Math.max(soft01, 0.0001);
+  const t = Math.min(1, Math.max(0, (from - (1 - soft)) / soft));
+  return 1 - t * t * (3 - 2 * t);
+}
+function layRound(material: THREE.MeshStandardMaterial, soft01: number): void {
+  const uniform = { value: soft01 };
+  const once = (text: string, at: string): void => {
+    const times = text.split(at).length - 1;
+    if (times !== 1) throw new Error(`Round particles (puffSoft01 of the look file) find the line "${at}" ${times} times in the shader, not once: they are laid nowhere rather than in a wrong place.`);
+  };
+  material.onBeforeCompile = (shader) => {
+    once(shader.vertexShader, ROUND_AT.vertexPars);
+    once(shader.vertexShader, ROUND_AT.vertex);
+    once(shader.fragmentShader, ROUND_AT.pars);
+    once(shader.fragmentShader, ROUND_AT.lines);
+    shader.uniforms.uFlySoft = uniform;
+    shader.vertexShader = shader.vertexShader.replace(ROUND_AT.vertexPars, () => `${ROUND_AT.vertexPars}${ROUND_VERTEX_PARS}`).replace(ROUND_AT.vertex, () => `${ROUND_AT.vertex}${ROUND_VERTEX}`);
+    shader.fragmentShader = shader.fragmentShader.replace(ROUND_AT.pars, () => `${ROUND_AT.pars}${ROUND_PARS}`).replace(ROUND_AT.lines, () => `${ROUND_AT.lines}${ROUND}`);
+  };
+  // Laid over what stands behind it by how much of it is drawn at each pixel, after everything that is not clear, and it writes no depth, as a clear surface of a shape does (./surfaces.ts, clear01).
+  material.transparent = true;
+  material.depthWrite = false;
+  // A program of its own: no other standard material shares it.
+  material.customProgramCacheKey = () => ROUND_KEY;
+}
+
 /** A source of particles of a list, as far as the look reads one: the kind, the part, the piece and the surface's name. */
 const sourceOf = (thing: unknown): { part: string; piece: string | null; surface: string } | null => {
   if (!isRecord(thing) || thing.is !== 'particles' || typeof thing.part !== 'string' || typeof thing.surface !== 'string') return null;
@@ -114,6 +185,9 @@ export class FlyingWater {
     const tone = flyingToneOf(surface, this.look);
     if (!tone) return null;
     const material = this.make(tone);
+    // Round where the surface's row holds `puffSoft01`; the plain material of before the key stood where it does not.
+    const round = flyingRoundOf(surface, this.look);
+    if (round !== null) layRound(material, round);
     this.byName.set(surface, material);
     return material;
   }
