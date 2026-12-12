@@ -35,9 +35,49 @@ view hands.test
   light, read by code and not by eye: mean 62.4 of 255; 0.0 % of the pixels under 8
   seconds: 197.98 to draw, 5.62 to load (the tool's own line)
   command: npm run still -- --scene world --view hands.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/hands.test.png
+view roots.test
+  file views-1b9ffa497/roots.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1490197 bytes
+  tick 0 (preset roots); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 a67ba70aae3d2f466cab438e65e07c04e1a718f44344d5eedb20d40973df5c44 (the same as the record's)
+  light, read by code and not by eye: mean 74.9 of 255; 0.7 % of the pixels under 8
+  seconds: 121.22 to draw, 16.35 to load (the tool's own line)
+  command: npm run still -- --scene world --view roots.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/roots.test.png
+view spider.test
+  file views-1b9ffa497/spider.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1371655 bytes
+  tick 60 (preset roots.rears); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 75c03876c7961d9000e46c6a00782e675ecb5516c721bb6549b362c506694fd4 (the same as the record's)
+  light, read by code and not by eye: mean 64.2 of 255; 0.9 % of the pixels under 8
+  seconds: 116.97 to draw, 13.58 to load (the tool's own line)
+  command: npm run still -- --scene world --view spider.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/spider.test.png
+view sideroom.test
+  file views-1b9ffa497/sideroom.test.png
+  size 1280x720 pixels (read from the PNG header by code); 997758 bytes
+  tick 0 (preset sideroom); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 bd4e3b805b91ff7376cc25f357c8914b4cecc70a585ec6565e21ffb9c3815cdd (the same as the record's)
+  light, read by code and not by eye: mean 39.9 of 255; 1.2 % of the pixels under 8
+  seconds: 67.65 to draw, 11.86 to load (the tool's own line)
+  command: npm run still -- --scene world --view sideroom.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/sideroom.test.png
+view logrun.test
+  file views-1b9ffa497/logrun.test.png
+  size 1280x720 pixels (read from the PNG header by code); 1237435 bytes
+  tick 135 (preset logrun); tier preview; stand-in flag of the record: False
+  head 1b9ffa497ae222e081f311b3d978131ecf45120b (dirty: False)
+  sha256 c8c747cb0b5d904f977b5d207996175d3eeb9108bf88e583ffbcca617704471a (the same as the record's)
+  light, read by code and not by eye: mean 60.8 of 255; 6.7 % of the pixels under 8
+  seconds: 112.18 to draw, 9.63 to load (the tool's own line)
+  command: npm run still -- --scene world --view logrun.test --tier preview --width 1280 --height 720 --out out/work/views-1b9ffa497/logrun.test.png
 
 The rows of the script (seconds by the clock, the tool's start and end with it):
 ROW heart.test RC 0 seconds 124 bytes 1361421 ended 08:09:55
 ROW escape.test RC 0 seconds 179 bytes 1336916 ended 08:12:54
 ROW flooded.test RC 0 seconds 132 bytes 1100823 ended 08:15:06
 ROW hands.test RC 0 seconds 210 bytes 1409557 ended 08:18:36
+ROW roots.test RC 0 seconds 144 bytes 1490197 ended 08:21:00
+ROW spider.test RC 0 seconds 137 bytes 1371655 ended 08:23:17
+ROW sideroom.test RC 0 seconds 85 bytes 997758 ended 08:24:42
+ROW logrun.test RC 0 seconds 128 bytes 1237435 ended 08:26:50
