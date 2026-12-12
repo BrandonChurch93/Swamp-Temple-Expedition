@@ -43,10 +43,19 @@
 // NOT held here: a person's machine at the config's own most ticks of a frame, a headset, the look of anything.
 // Nor that the alligator's giving way is what lets him through: on a copy of the site whose alligator gives way to
 // no one the first case stayed green (Dec 10, 2026); tests/creatures/alligator-gives-way.test.ts holds the giving way.
+//
+// Each case has a browser of its own, launched before it and closed after it (CHANGED Dec 12, 2026; before, one
+// browser was launched for the file and both cases loaded the world in it). MEASURED Dec 12, 2026 on a machine of
+// 4 processors and 7,957 MB that draws by software: with one browser for both cases the second case reached its
+// 900,000 ms behind the first, twice, the browser's largest process holding 6,079 MB the second time; alone in a
+// fresh browser it came through in 36.7 s, the browser at 3,552 MB in all, and the largest process still held
+// 2,056 MB after its page was closed. That the memory kept is why it stood is NOT PROVEN.
+// NOT held here since then, and OPEN: what a browser keeps of one load of the world when the world is loaded in
+// it a second time (a person who loads the page again). This file no longer holds it.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
@@ -100,11 +109,17 @@ beforeAll(async () => {
   // Another test file may build the site at the same time, into a folder of its own.
   execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '-l', 'error', '--bypass-lock'], { cwd: rootPath(), stdio: 'pipe' });
   server = await serveDist({ dir });
+}, TEST_MS);
+
+// A browser of its own for each case: what one load of the world leaves in a browser does not stand behind the next.
+beforeEach(async () => {
   launched = await launchBrowser();
 }, TEST_MS);
 
 afterEach(async () => {
   for (const context of contexts.splice(0)) await context.close().catch(() => undefined);
+  await launched?.browser.close().catch(() => undefined);
+  launched = undefined;
 }, TEST_MS);
 
 afterAll(async () => {
