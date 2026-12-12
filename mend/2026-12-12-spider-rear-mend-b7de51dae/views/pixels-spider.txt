@@ -1,0 +1,3 @@
+spider.test-rough.png                    2720x1530: 179770 of 4161600 pixels differ (4.320%), the largest step in a channel 180 of 255; they lie from x 720 to 2094, y 634 to 1217; the records' pixel sums differ
+spider.walker-rough.png                  2720x1530: 349543 of 4161600 pixels differ (8.399%), the largest step in a channel 171 of 255; they lie from x 468 to 2358, y 821 to 1529; the records' pixel sums differ
+2 view(s) compared
