@@ -36,3 +36,36 @@ MEASURED:
 - Free disk at the hand-in: over 9,000 MB.
 
 UNKNOWN: whether a row of `ASSETS.md` is wanted for this take (the file is not in the builder's list; asked of the deputy).
+
+## Round 2, handed in Dec 12, 2026, 3:05 PM MT
+
+The fault taken first: the water's left half, a flat dark sheet. Not closed by numbers: six sets of `config/look.json` `water.*` were tried on a scratch tree and none kept (the counts and what was seen went to the deputy at 2:31 PM MT; the lead's ruling of 2:56 PM MT takes it and allows a row by place for area 1, which is the next round's work). The fault closed in part instead: the sky, burnt-out white where S01 is gold.
+
+Head. `agent/landing-quality` at `ada8a63d` (one commit over round 1's `9db12c98`): `config/look.json`, row 1 of `fog.byArea` alone (the deputy's yes n4641).
+
+Pictures in this folder, unmarked:
+
+- `r2-landing.test-preview-1280x720-pair.png`: the pair at the judged view's own command. The left side is p1, the right side is p2. One is main `8f77a8ff6`, the other the build at `ada8a63d`.
+- `r2-landing.test-preview-1280x720-beside-S01.png`: the build at `ada8a63d` (left) beside the approved picture S01, scaled to 1280x720 (right).
+
+What changed, in ten lines:
+
+1. `fog.byArea.1.skyScatter` 0.52 to 0.4.
+2. `fog.byArea.1.sunScatter` 0.8 to 0.5.
+3. `fog.byArea.1.sunPale01` 0.1 to 0.
+4. `fog.byArea.1.ambientTint` [1.5, 1.1, 0.7] to [1.75, 1.06, 0.6].
+5. Each of the four notes has its LOG line, with the measure and the reach. No other row; `sky.byArea` is untouched. No code, no test, no view changed.
+6. Seen beside S01: the white wall of mist at the right is cream-gold, the shafts stay, the mist between the trunks is warm.
+7. Not closed: no sun's disc; no far trunks standing in the gold; the right is still paler than S01's.
+8. A thing a reader may call worse: the left mist is warmer than S01's grey. The cause by code: the air's own light has one colour to all sides (`src/world/outside.ts`, the fog's `uAmbient`), so gold at the right warms the left too.
+9. What a sided tint would need, not built: a second triple in the row of `fog.byArea` (the tint away from the sun) read in `src/world/look.ts`; and in `src/world/outside.ts` the fog's line `vec3 S = uSunColor * (phase * lit) + uAmbient` mixing the two by the way looked against the sun's. With no second triple the lines stand as they are.
+10. The cap of the hands' reading test, from the row's own notes (STATED there): `tests/hands/reading.test.mjs`, case `machete.take.past`, letters at 4.5 to 1 against the dark round them; at skyScatter 0.47 with sunScatter 0.5 it stood at 4.558 (LOG 12:13 AM MT, Dec 5), before the words' deeper shadow let the row rise to 0.52 with 0.8. By the rows (computed, not run): the air's own light here is lower than main's in each channel, (0.34, 0.23, 0.15) against (0.38, 0.31, 0.23) of the sky's strength, and the sun's share lower, so the case stands farther from its cap than on main. The file was not run (the deputy's note n4641).
+
+MEASURED:
+
+- Tests on the edit, one at a time, all green: `npx tsc --noEmit -p .` (exit 0); `tests/world/by-place.test.ts` 10; `tests/world/look.test.ts` 8; `tests/world/outside.test.ts` 22.
+- Other places, rough tier, 1280x720, main `8f77a8ff6` against `ada8a63d`, pixels differing: `boardwalk.test` 0, `boardwalk.look` 0, `crossing.test` 0, `causeway.test` 0, `gate.test` 0, `escape.test` 0, `hands.test` 0.
+- The judged view, preview, against main: 918,797 of 921,600 pixels differ (the air lies over the whole frame).
+- Means of the upper third of the frame, preview, of 255: right third, main (215,204,183), the build (205,186,156), S01 (210,175,132); middle, (127,110,88), (121,97,70), S01 (155,130,101); left, (118,101,80), (113,88,63), S01 (129,121,112). The middle and the left are darker than S01 and stay so. These are means, not a score.
+- The frame's cost, preview, 1280x720, by the still's own line: main 111.20 s to draw; the build 109.99 s to draw and 1.26 s to load. No triangle and no byte of a model changed.
+- Free disk at the hand-in: over 9,000 MB.
