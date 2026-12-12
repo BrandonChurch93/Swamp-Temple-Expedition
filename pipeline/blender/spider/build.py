@@ -350,7 +350,7 @@ def hairs(sh, rows, row, across, over=None, parts=1, more=None):
     spike of three sides that stands out of the skin and leans toward the foot. A bristle is held by the bones of the ring it stands on, so it bends with
     its part of the leg and with nothing else; it is part of the one skin and takes the leg's place on the sheet. None at the hip's cap or at the toe."""
     H0, kind = dict(LG['hair'], **(over or {}), **(more or {})), sh.tag  # a feeler may carry numbers of its own over the legs' (palps.hair); a leg built by legs.form its own count of rounds between two rings
-    # A part of a leg may carry numbers of its own over the leg's (legs.hair.byPart, one table a part from the hip on): the foot's part is slim and its hair short.
+    # A part of a leg may carry numbers of its own over the leg's (legs.hair.byPart, one table a part from the hip on).
     by = H0.get('byPart') if over is None else None
     sh.tag = 'hair'
     thick = BUILD['legThickM'] * LG['radiusThick']
@@ -450,6 +450,8 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_
     outlines: for each part its radius along it. round_all: a limb held by one bone (a feeler) has the band and its round bend at each joint too,
     each ring held whole by that bone (palps.roundJoints). hair: numbers laid over legs.hair for this limb (palps.hair)."""
     M, parts = (form or LG)['rings'], len(joints) - 1
+    # A leg built by legs.form may carry its own numbers for its joints over the legs' (form.bandMost01, form.bandRadii, form.kneeRound01): the feelers keep the legs'.
+    JOINT = {k: (form or {}).get(k, LG.get(k, 0)) for k in ('bandMost01', 'bandRadii', 'kneeRound01')}
     hinge = (joints[1] - joints[0]).cross(joints[2] - joints[1]).normalized()  # the line the joints fold about
     # The last part of a limb of two parts (a feeler) is bowed a little away from the body; a leg has its own third part instead.
     last = joints[-1] - joints[-2]
@@ -464,7 +466,7 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_
         if arch.dot(joints[1] - (joints[0] + joints[-1]) / 2) < 0: arch = -arch
         line = form['lines'][i] if form and form.get('lines') and i < len(form['lines']) else None
         # The band at each end of the part, as a share of its length: none where the part beyond is held by the same bone, or where the limb ends.
-        band = lambda u, other: min(LG['bandMost01'], LG['bandRadii'] * eased(outlines[i], u) * thick / long_m) if 0 <= other < parts and (names[other] != names[i] or round_all) else 0.0
+        band = lambda u, other: min(JOINT['bandMost01'], JOINT['bandRadii'] * eased(outlines[i], u) * thick / long_m) if 0 <= other < parts and (names[other] != names[i] or round_all) else 0.0
         b0, b1 = band(0, i - 1), band(1, i + 1)
         inner = M - (1 if b0 else 0) - (1 if b1 else 0)
         us = ([0.0, b0 / 2] if b0 else []) + [lerp(b0, 1 - b1, m / inner) for m in range(inner + (1 if b1 else 0))] + ([1 - b1 / 2] if b1 else []) + ([1.0] if i == parts - 1 else [])
@@ -476,7 +478,7 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_
             # A round knee (legs.kneeRound01; the lead's note n2680 of Dec 4, 2026, point 5): within the band the skin leaves the straight line of its part and
             # runs through the joint on a curve that meets both parts' lines at the band's ends, so that the limb bends there as an arch and not as a kink.
             # The bones and the joints stand where they stood; the skin of a part's middle is not moved.
-            R01 = LG.get('kneeRound01', 0)
+            R01 = JOINT['kneeRound01']
             if R01 and b0 and u < b0:
                 before = joints[i] - joints[i - 1]
                 reach_a, reach_b = min(R01 * b0 * long_m, before.length / 2), R01 * b0 * long_m
