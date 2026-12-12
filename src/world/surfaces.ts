@@ -1822,7 +1822,54 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
   material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${wetFloor ? '-wetfloor' : ''}${roomTint ? '-roomtint' : ''}${roomRoof ? '-roomroof' : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}${thrown ? '-thrown' : ''}${glow ? '-glow' : ''}${lampBack ? '-lampback' : ''}${wetLine ? '-wetline' : ''}`;
   material.name = name ?? '';
+  // The pale middle of the surface's own glow (`glowCore01` of its row): laid over the lines above only where the row holds the key over 0.
+  const glowCore = glowCoreOf(look, name);
+  if (glowCore !== null) layGlowCore(material, glowCore);
   return material;
+}
+
+// A surface's own glow with a pale middle (`glowCore01` under surfaces.byName, a key a row may leave out): where the
+// face looks at the eye the glow goes toward the pale of its own strongest share, by the key's share times the
+// square of how far the face looks at the eye; where the face turns away, at the shape's edge, it keeps the row's
+// colour. It is the surface's own glow alone: no light that falls on the surface is changed and none is thrown, and
+// the air, the sky and the water do not read it. The two lines and their uniform are laid only for a surface whose
+// row holds the key over 0, after the surface's own lines and with a name of their own in the program's key; every
+// other surface is drawn by the lines, the uniforms and the key of before the key stood.
+const GLOW_CORE_AT = ['#include <common>', '#include <emissivemap_fragment>'] as const;
+const GLOW_CORE_PARS = /* glsl */ `
+uniform float uSfGlowCore;`;
+const GLOW_CORE = /* glsl */ `
+  float sfCoreFace = abs(dot(nonPerturbedNormal, normalize(vViewPosition)));
+  totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(max(totalEmissiveRadiance.r, max(totalEmissiveRadiance.g, totalEmissiveRadiance.b))), uSfGlowCore * sfCoreFace * sfCoreFace);`;
+/** The lines of the shader that turn a surface's own glow pale at its middle, the uniform they read, and the name they add to the program's key. */
+export const glowCoreLines: { pars: string; glow: string; key: string } = { pars: GLOW_CORE_PARS, glow: GLOW_CORE, key: '-glowcore' };
+/** How far a surface's own glow goes pale at its middle, by the look file's row for its name; null where the row leaves the key out or holds it at 0. */
+export const glowCoreOf = (look: LookNumbers, name: string | null): number | null => {
+  const row = name !== null && Object.hasOwn(look.surfaces.byName, name) ? look.surfaces.byName[name] : null;
+  return row && row.glowCore01 !== undefined && row.glowCore01 > 0 ? row.glowCore01 : null;
+};
+/**
+ * A surface's own glow as the lines above count it: `glow` is the row's colour times its glow, `core01` the key, and
+ * `cosFaceEye` how far the face looks at the eye (1: straight at it; 0: turned away, the shape's edge).
+ */
+export function glowCoreGlow(glow: readonly [number, number, number], core01: number, cosFaceEye: number): [number, number, number] {
+  const share = core01 * Math.abs(cosFaceEye) ** 2;
+  const top = Math.max(glow[0], glow[1], glow[2]);
+  return [glow[0] + (top - glow[0]) * share, glow[1] + (top - glow[1]) * share, glow[2] + (top - glow[2]) * share];
+}
+function layGlowCore(material: THREE.MeshStandardMaterial, core01: number): void {
+  const before = material.onBeforeCompile;
+  const keyBefore = material.customProgramCacheKey;
+  const uniform = { value: core01 };
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer);
+    for (const at of GLOW_CORE_AT) {
+      if (shader.fragmentShader.split(at).length !== 2) throw new Error(`The pale middle of a glow (glowCore01 of the look file) finds the line "${at}" ${shader.fragmentShader.split(at).length - 1} times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.`);
+    }
+    shader.uniforms.uSfGlowCore = uniform;
+    shader.fragmentShader = shader.fragmentShader.replace(GLOW_CORE_AT[0], () => `${GLOW_CORE_AT[0]}${GLOW_CORE_PARS}`).replace(GLOW_CORE_AT[1], () => `${GLOW_CORE_AT[1]}${GLOW_CORE}`);
+  };
+  material.customProgramCacheKey = () => `${keyBefore.call(material)}${glowCoreLines.key}`;
 }
 
 /**

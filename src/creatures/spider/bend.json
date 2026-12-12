@@ -1,19 +1,42 @@
 {
-  "note": "How the built body carries a leg that the rig holds up while the body is reared: numbers of the drawing alone. The rig's hip and the rig's tip stay where they are; the state is not read and not written. One row for each pair that the rig raises, from the front. Ways are told as [out to the leg's own side, up, ahead] of the body's heading; they need no length. `tipM`, where a row has it, is told in the same ways, in metres: the drawn tip of the held leg is carried by it from the rig's held tip, by the same share as the bend (the body's pitch of its reared pitch, times the foot's lift), so that a foot on the floor is never carried and the rig's own tip is not changed.",
+  "note": "How the built body carries a leg that the rig holds up while the body is reared: numbers of the drawing alone. The rig's hip and the rig's tip stay where they are; the state is not read and not written. One row for each pair that the rig raises, from the front. Ways are told as [out to the leg's own side, up, ahead] of the body's heading; they need no length. `tipM`, where a row has it, is told in the same ways, in metres: the drawn tip of the held leg is carried by it from the rig's held tip, by the same share as the bend (the body's pitch of its reared pitch, times the foot's lift), so that a foot on the floor is never carried and the rig's own tip is not changed. `abdomen` tells how the abdomen of the reared body hangs: `hangDeg` degrees down on its joint under the body's own line at the whole reared pitch, by the share of that pitch before; added to the rig's own degrees in the drawing alone.",
   "pairs": [
     {
-      "kneeWay": [-0.6, 1, 0],
-      "curlWay": [0.7, -0.5, 0],
-      "curlDeg": 30,
-      "tipM": [0.15, -0.1, 0],
-      "note": "The first pair, raised over the walker: the knee is carried up and in, so that the thigh rises steeply to one elbow; the foot's part is turned at the ankle so that its tip goes toward out and down, which lays it into the shin's own line: the lower leg runs on from the elbow as one straight length, out and up to a blunt end (picture S08 has its forelegs so: a thigh steeply up, one elbow, a straight lower leg toward the frame's upper corner). The drawn tip is carried a little out and down (`tipM`): a turn at the ankle and a carried tip spend the leg's slack, and what is left bends the knee. MEASURED at the rear's hold: the knee stands open 143 degrees, the ankle 172. Before it the foot's part was turned 10 degrees toward in and ahead (knee 145, ankle 136), and the leg's end stood up as a small hook that the picture does not have."
+      "kneeWay": [
+        -0.15,
+        0.2,
+        -1
+      ],
+      "curlWay": [
+        1,
+        0,
+        0.85
+      ],
+      "curlDeg": 35,
+      "note": "The first pair, raised wide over the walker (picture S08 has its forelegs so: a thigh up to one elbow, a straight lower leg to the frame's upper corner, the two legs a wide V). The knee is carried back and a little up and in, round the line from hip to held foot: from S08's camera, which looks at the body from before and below, that brings the elbow OUT to the side, clear of the second pair's thigh which rises before it, so that the thigh is seen to run from the shoulder to the elbow. The foot's part is turned at the ankle toward out and ahead, nearly into the shin's own line. The drawn tip is the rig's held tip: no `tipM`. MEASURED Dec 12, 2026, in S08's camera at the rear's hold: the knee stands open 116 degrees, the ankle 166; the elbow at 0.595 of the frame's width and 0.359 of its height, 0.077 of the frame's height beside the second pair's thigh; the tip at 0.733 and 0.077, 2.94 m over the floor. Since the deputy's note n4416 of Dec 12, 2026, 2:03 AM MT (the reviewer's words on the high pair: \"not seen to join the body\"). Before it (note n4383) the knee was carried up and a little out and back (`kneeWay` [0.45, 1, -0.5]) and the drawn tip a little in and up (`tipM` [-0.1, 0.1, 0]): the elbow stood at 0.579 and 0.334, behind the second pair's thigh, 0.037 of the frame's height beside it. Tried and dropped on Dec 12: a `tipM` that carries this pair's tip further from the hip (the leg is then too short for its foot at the strike's first tick, and tests/creatures/spider-skin.test.ts is red there)."
     },
     {
-      "kneeWay": [0, -0.3, -1],
-      "curlWay": [-0.3, -0.9, 0.3],
-      "curlDeg": 70,
-      "tipM": [-0.9, 0.6, -0.6],
-      "note": "The second pair, held as a short arch between the forelegs over the head (picture S08 has two short inner arches there): the knee is carried back and a little down, so that the thigh lies back over the body's top, behind the forelegs; the drawn tip is carried from the rig's held place in, up and back (`tipM`), to stand between the forelegs' thighs over the head; the shin comes forward and up from the knee to the ankle, the leg's highest point, and the foot's part is turned down and in from it. So from the front the leg, as long as every other, shows as a slim short arch with its end hooked in. MEASURED at the rear's hold: the knee 53 degrees, the ankle 67. Before it the knee was carried up and ahead and the foot's part turned down and out: from the front two stumps that pointed outward. Tried and dropped: a knee carried nearer the body's middle (the two thighs meet), and a turn of 40 degrees (the thigh then lies at the hip's own height)."
+      "kneeWay": [
+        -0.05,
+        1,
+        -0.04
+      ],
+      "curlWay": [
+        0.45,
+        -0.5,
+        -0.73
+      ],
+      "curlDeg": 80,
+      "note": "The second pair, held as an open crook over the head (picture S08 has two inner arches there, each rising beside the head, turning over above it and ending at the foreleg's elbow). The knee is carried straight up, so that the thigh rises to the crook's top; the drawn tip is carried up and far back over the body (`tipM`), so that the shin runs from the top away from the camera, out toward the foreleg's elbow, and the foot's part is turned down from it. The rig's own held foot of this pair lies low before the head: a leg drawn to it folds shut and comes at the camera. MEASURED Dec 12, 2026, in S08's camera at the rear's hold: the knee stands open 115 degrees, the ankle 123; the knee at 0.548 of the frame's width and 0.265 of its height, the ankle at 0.588 and 0.295, the tip at 0.600 and 0.335, 2.46 m over the floor; the ankle lies 1.16 m and the tip 1.28 m further from the camera than the knee. Since the deputy's note n4416 of Dec 12, 2026, 2:03 AM MT (the reviewer's words on this pair: \"closed lumps like fists\" where the picture has \"open arches above the head\"). Before it (note n4383) the knee was carried up and a little back and the tip left on the rig's held foot (no `tipM`; `curlWay` [1, -1, 0], 40 degrees): the knee stood open 42 degrees and the shin came down toward the camera, its tip 2.49 m from the camera's plane where the hip lies 3.38 m from it, at 0.603 and 0.408, under the face. Tried and dropped on Dec 12: a held foot nearer the body's middle line with the knee straight up (the shin then points at the camera and the leg shows as a stump); a crook a little higher, its knee at 0.542 and 0.217 (further over the head than the picture's).",
+      "tipM": [
+        0.42,
+        1.32,
+        -2.39
+      ]
     }
-  ]
+  ],
+  "abdomen": {
+    "hangDeg": 30,
+    "note": "The abdomen of the reared body hangs down from the fore body (picture S08 has it so: round, low over the floor under a fore body tipped up). The rig turns it by its own degrees and stays as it is; the drawing adds this hang to them, by the share of the reared pitch. MEASURED Dec 12, 2026, on the skin of the built body's file at the rear's hold: the abdomen's lowest point stands 0.115 m over the floor, and 0.203 m without the hang; through a rear, its strike and the stand-off in the test hall it comes no nearer the floor than 0.087 m. At 45 degrees it stands 0.087 m over the floor at the hold. Since the deputy's note n4416 of Dec 12, 2026, 2:03 AM MT (the reviewer's words on the abdomen: \"not a hanging ball\"). The hang lowers it; how wide and how round it is are the bake's (pipeline/blender/spider/proportions.json, `body.abdomen`), not this file's."
+  }
 }

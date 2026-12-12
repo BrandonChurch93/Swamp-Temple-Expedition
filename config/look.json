@@ -1547,16 +1547,16 @@
       "runToNote": "Where the flood runs to, in plan (x, z): toward the way out, which world/layout.json lays along z. Made one long by the reader. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237), from S13 by eye on trial stills; free to tune.",
       "runMps": 1.2,
       "runMpsNote": "How fast the flood runs, in metres a second: its small ripples and its foam go with it. 0: it stands. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237), from S13 by eye on trial stills; free to tune.",
-      "foamColour": [0.66, 0.56, 0.42],
-      "foamColourNote": "The colour of the foam the flood carries: the share of the light on it that comes back, red, green and blue. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237) and set again the same day (the deputy's note n4305: the sheet is to read as water at phone size), by eye on trial stills beside S13; free to tune.",
-      "foamCover01": 0.12,
-      "foamCover01Note": "The share of open flood water that foam covers: 0 to 1. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237) and set again the same day (the deputy's note n4305: the sheet is to read as water at phone size), by eye on trial stills beside S13; free to tune.",
-      "foamPatchM": 0.6,
-      "foamPatchMNote": "The length of a patch of foam across the run, in metres. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237) and set again the same day (the deputy's note n4305: the sheet is to read as water at phone size), by eye on trial stills beside S13; free to tune.",
+      "foamColour": [0.8, 0.72, 0.58],
+      "foamColourNote": "The colour of the foam the flood carries: the share of the light on it that comes back, red, green and blue. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237) and set again the same day (the deputy's note n4305: the sheet is to read as water at phone size), by eye on trial stills beside S13; free to tune. Taken from 0.66, 0.56, 0.42 to 0.8, 0.72, 0.58 by the same on Dec 12, 2026 (the deputy's notes n4389 and n4398): pale tan, under cream; the deputy's bound is that no channel goes over 0.9, 0.84, 0.72, and of the two colours tried on trial stills this is the lower.",
+      "foamCover01": 0.4,
+      "foamCover01Note": "The share of open flood water that foam covers: 0 to 1. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237) and set again the same day (the deputy's note n4305: the sheet is to read as water at phone size), by eye on trial stills beside S13; free to tune. Taken from 0.12 to 0.4 by the same on Dec 12, 2026 (the deputy's notes n4389 and n4398): against S13 at phone size the water before the camera of the view escape.test was next to bare of foam. By the sum of the sheet's own field of patches about 0.29 of the open water is foam at 0.4 with foamSoft01 0.12, and 0.13 at 0.3; S13's water is pale on 0.27 to 0.30 of it.",
+      "foamPatchM": 0.15,
+      "foamPatchMNote": "The length of a patch of foam across the run, in metres. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237) and set again the same day (the deputy's note n4305: the sheet is to read as water at phone size), by eye on trial stills beside S13; free to tune. Taken from 0.6 to 0.15 by the same on Dec 12, 2026 (the deputy's notes n4389 and n4398): the eye of the view escape.test stands a hand over the water, where the picture is about 1 m wide at half a metre, so a patch of 0.6 m filled six tenths of it and the water read as smooth folds; tests/world/risen-water.test.ts holds a patch under a quarter of that width.",
       "foamStretch": 2.5,
       "foamStretchNote": "How many times longer a patch of foam is along the run than across it: 1 or more. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237), from S13 by eye on trial stills; free to tune. Taken from 4 to 2.5 by the same on the deputy's note n4369 (Dec 12, 2026): a foot's foam trails foamStretch times as far down the run as it is wide, so at 4 the larger foot's ran 3.6 m, past the camera of the view escape.test, and at 3 it still lay on the three quarters of a metre before it; at 2.5 it ends 0.95 m up the run of the camera. Every patch of the sheet's own foam is shorter by the same share.",
-      "foamSoft01": 0.3,
-      "foamSoft01Note": "How soft the rim of a patch of foam is: over 0 and at most 1. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237) and set again the same day (the deputy's note n4305: the sheet is to read as water at phone size), by eye on trial stills beside S13; free to tune.",
+      "foamSoft01": 0.12,
+      "foamSoft01Note": "How soft the rim of a patch of foam is: over 0 and at most 1. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237) and set again the same day (the deputy's note n4305: the sheet is to read as water at phone size), by eye on trial stills beside S13; free to tune. Taken from 0.3 to 0.12 by the same on Dec 12, 2026 (the deputy's notes n4389 and n4398): hard rims, so the small patches read as broken water at phone size.",
       "foamSideM": 0.7,
       "foamSideMNote": "How far from a side of the room that the flood runs along its froth reaches, in metres. The build's starting number, set by the builder of the room waters on Dec 11, 2026 (the deputy's note n4237), from S13 by eye on trial stills; free to tune.",
       "foamSide01": 0.4,
@@ -1707,6 +1707,12 @@
           "wearsNote": "The build's starting number (here a name: the surface worn), set by the quality team at 10:38 PM MT, Dec 6, 2026 (the lead's note n3045, point 2: by my own recommendation, on my branch, where it can be taken back): the roots that the giant tree sends down over the gate's front are dark warm brown and wet beside S05, never the pale grey of the temple's inner roots."
         }
       },
+      "heart": {
+        "leaf-litter": {
+          "wears": "heart-leaf-litter",
+          "wearsNote": "The build's starting number (here a name: the surface worn), set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: one row for fallen leaves, worn by the heart alone, the shared row unchanged; leaf colour only): the leaves and twigs of the heart's two floors (chamber paving, stepping slabs in front of the altar) wear a row of the heart's own, laid after gate and before hands as the quality team asked (the deputy's note n4368)."
+        }
+      },
       "hands": {
         "lantern-tin": {
           "wears": "hands-lantern-tin",
@@ -1725,6 +1731,10 @@
         "wet-wall-block-stone": {
           "wears": "flooded-wall-stone",
           "wearsNote": "The build's starting number (here a name: the surface worn), set by the look's builder at 11:50 PM MT, Dec 11, 2026 (the helper's notes n4328 and n4331 of that day, its look at phone size beside S09: \"the walls are soft grey blocks, one pattern repeating, no moss, no wet streaks, no depth in the joints; S09's stone is dark, worn, mossed low down and streaked where it is wet\"; a trial on the branch agent/look-flooded-walls, where it can be taken back; the helper looks and scores): a shared row is not changed, the room's stone gets a row of its own."
+        },
+        "causeway-head-stone-pitted-with-lichen": {
+          "wears": "flooded-head-stone",
+          "wearsNote": "The build's starting number (here a name: the surface worn), set by the look's builder at 2:24 AM MT, Dec 12, 2026 (the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores): a shared row is not changed, the stone of the room's heads gets a row of its own."
         }
       }
     },
@@ -1852,6 +1862,14 @@
         "runAcrossMNote": "The build's starting number, set by the quality team at 9:13 AM MT, Dec 6, 2026 (the lead's note n3045, point 2: by the quality team's own recommendation, named in report.md of the branch agent/look-report; one word of the lead and it is taken back); it is tuned by measuring, and every change is logged. A run's width in metres on the log run's two walls. Four rough trials at logrun.test beside S06 (1280 wide, one sample, on a scratch tree with the builders' newest shapes), share / width / length: 0.6 / 0.12 m / 1.2 m: SEEN hard olive bands half a block wide over half the wall, as a striped paper (the right wall's window, MEASURED: mean 41.9 to 38.3, the coarse number 14.1 to 12.1); 0.35 / 0.045 m / 1.0 m: narrower, broken streaks (39.9, 12.8); 0.5 / 0.03 m / 0.8 m with the surface's moss01 at 0.6: thin runs as of seeping water, the nearest of the four to S06's wall by eye (40.8, 13.3; the fine number 4.72 to 5.26; S06: 46.8, 30.0, 10.93). Said as it is: the runs make the wall read as wet, mossed stone; they do not bring the light and dark that S06's wall has at the width of a block.",
         "runDownM": 0.8,
         "runDownMNote": "The build's starting number, set by the quality team at 9:13 AM MT, Dec 6, 2026 (the lead's note n3045, point 2: by the quality team's own recommendation, named in report.md of the branch agent/look-report; one word of the lead and it is taken back); it is tuned by measuring, and every change is logged. A run's length down the wall in metres on the log run's two walls. Four rough trials at logrun.test beside S06 (1280 wide, one sample, on a scratch tree with the builders' newest shapes), share / width / length: 0.6 / 0.12 m / 1.2 m: SEEN hard olive bands half a block wide over half the wall, as a striped paper (the right wall's window, MEASURED: mean 41.9 to 38.3, the coarse number 14.1 to 12.1); 0.35 / 0.045 m / 1.0 m: narrower, broken streaks (39.9, 12.8); 0.5 / 0.03 m / 0.8 m with the surface's moss01 at 0.6: thin runs as of seeping water, the nearest of the four to S06's wall by eye (40.8, 13.3; the fine number 4.72 to 5.26; S06: 46.8, 30.0, 10.93). Said as it is: the runs make the wall read as wet, mossed stone; they do not bring the light and dark that S06's wall has at the width of a block."
+      },
+      "flooded-head-stone": {
+        "run01": 0.6,
+        "run01Note": "The build's starting number, set by the look's builder at 2:24 AM MT, Dec 12, 2026 (the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores); it is tuned by measuring, and every change is logged. How much a run adds to the moss's field, 0 to 1. The runs of moss down the room's carved heads: S09's heads have moss in streaks down the face.",
+        "runAcrossM": 0.03,
+        "runAcrossMNote": "The build's starting number, set by the look's builder at 2:24 AM MT, Dec 12, 2026 (the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores); it is tuned by measuring, and every change is logged. A run's width in metres. The runs of moss down the room's carved heads: S09's heads have moss in streaks down the face.",
+        "runDownM": 0.6,
+        "runDownMNote": "The build's starting number, set by the look's builder at 2:24 AM MT, Dec 12, 2026 (the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores); it is tuned by measuring, and every change is logged. A run's length down the face in metres, twice its width at the least. The runs of moss down the room's carved heads: S09's heads have moss in streaks down the face."
       }
     },
     "byName": {
@@ -4246,6 +4264,70 @@
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
       },
+      "heart-leaf-litter": {
+        "note": "Fallen leaves on the heart's paving: the leaves and twigs the heart's two floors carry, dry, matte. A row of the heart's own, worn by the heart alone through surfaces.wearByUnit in place of leaf-litter, which stays as it is for every other unit (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026). A full copy of leaf-litter as it stood on Dec 12, 2026; only colour and darkColour are its own. No glow, no light term and no value of light, sky or air is touched.",
+        "colour": [
+          0.255,
+          0.174,
+          0.102
+        ],
+        "colourNote": "The build's starting number, set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: one row for fallen leaves, worn by the heart alone, the shared row unchanged; leaf colour only). The colour of the surface where it is lightest. leaf-litter has [0.085, 0.058, 0.034]: at that colour a leaf on the heart's paving reads as the stone it lies on. The hue is leaf-litter's own, kept; the lightness is set by measuring a leaf against the stone beside it in the heart's test view and in S12, each in the same light, never against S12's sunlit patches (agent/hero-report, heart-leaves-n4365). Free to tune.",
+        "darkColour": [
+          0.066,
+          0.045,
+          0.027
+        ],
+        "darkColourNote": "The build's starting number, set by the builder of the heart's ground on Dec 12, 2026 (the lead's word on ask 59, in the deputy's note n4365 of Dec 11, 2026: one row for fallen leaves, worn by the heart alone, the shared row unchanged; leaf colour only). The colour in its grain, cracks and furrows. leaf-litter has [0.022, 0.015, 0.009]; made lighter by the same share as colour, the hue kept. Free to tune.",
+        "roughness01": 0.6,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. Darker, less red and wetter since 6:30 AM MT, Dec 4, 2026 (scenes_far_builder's finding on its take 32: the leaves read orange against the grey stone, where S07's litter is wet and dark; the file carries no sheet, so the colour is this row's): from [0.15, 0.095, 0.045] over [0.035, 0.022, 0.012] at roughness 0.95. MEASURED on the litter's own pixels at roots.test (rough tier, 1280 by 720, mean red, green, blue of 255): 124, 96, 60 (red to blue 2.08) before, 107, 87, 63 (1.70) after; the paving round it 98, 87, 68 (1.44).",
+        "grainM": [
+          0.08,
+          0.05
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
+        "furrow01": 0.5,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
+        "reliefM": 0.006,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
+        "mossMaskTimes": 1,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
       "core": {
         "note": "Core: the fill inside the hall of roots' walls and piers, seen only at a break; bare dark stone, nothing grows on it. A working name, as the hall's files give it: the lead's note names four surfaces and the files hold this fifth (named to the lead and to the hall's builder on Dec 3, 2026).",
         "colour": [
@@ -5903,6 +5985,70 @@
         "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
         "wetGloss01": 1,
         "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
+      "flooded-head-stone": {
+        "note": "The flooded room's own row for the stone of its carved heads, whose files name \"causeway-head-stone-pitted-with-lichen\", the stone of the causeway's standing heads: a copy of that row as it stood on main 927cb45db, with the numbers changed that its notes log, set by the look's builder on Dec 12, 2026 (the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores). Worn through surfaces.wearByUnit.flooded by every file of that unit that names \"causeway-head-stone-pitted-with-lichen\"; the causeway's row is not changed.",
+        "colour": [
+          0.26,
+          0.255,
+          0.25
+        ],
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. Blue raised at 11:52 PM MT, Dec 3, 2026 ([0.14, 0.146, 0.13] and [0.04, 0.042, 0.037] before): hero_builder MEASURED the cheek from its candidate camera at blue 24 against 30 in S04; MEASURED here in batch 15's world, preview tier: the cheek in shade (35, 35, 26) -> (35, 35, 27), blue to green 0.77 as S04's (38, 39, 30); roots to stone 1.41 and 1.21; the sunlit stone (190, 171, 128) -> (190, 171, 132). Raised and greyer at 12:26 AM MT, Dec 4, 2026 ([0.14, 0.146, 0.138] and [0.04, 0.042, 0.0395] before), the lead's note of 11:53 PM MT, point 6 (\"olive-brown and darker than the grey of S04 and of T-G\"): MEASURED on batch 16's world under the curve, the light off; the numbers are in the commit's message and the lead's mail. Darker and cooler at 12:06 PM MT, Dec 4, 2026 ([0.162, 0.168, 0.163] before; the lead's note n2450, point 5: the stone read sand-brown where S04 and T-G show charcoal, wet stone): MEASURED at the ruled close camera (causeway.head, preset causeway, tick 0, film tier, with the head's take v92): the cheek's median (59,51,37) before, (39,39,29) after, against S04's cheek (38,39,30) by hero_builder's measure. LOG 2:24 AM MT, Dec 12, 2026, in the flooded room's own row only (the stone of its carved heads): [0.085, 0.105, 0.11] to [0.26, 0.255, 0.25]: the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores.",
+        "darkColour": [
+          0.06,
+          0.059,
+          0.056
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. Moved with the colour at 12:06 PM MT, Dec 4, 2026 ([0.046, 0.048, 0.0465] before), in the same share. LOG 2:24 AM MT, Dec 12, 2026, in the flooded room's own row only (the stone of its carved heads): [0.024, 0.03, 0.032] to [0.06, 0.059, 0.056]: the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores.",
+        "roughness01": 0.9,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. Lowered at 12:06 PM MT, Dec 4, 2026 (0.97 before), with the wet's gloss, toward the wet stone of S04 and T-G.",
+        "grainM": [
+          0.12,
+          0.12
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
+        "furrow01": 0.32,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
+        "reliefM": 0.015,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0.36,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it. LOG 2:24 AM MT, Dec 12, 2026, in the flooded room's own row only (the stone of its carved heads): 0.8 to 0.36: the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores.",
+        "lichen01": 1,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
+        "mossMaskTimes": 2,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface. LOG 2:24 AM MT, Dec 12, 2026, in the flooded room's own row only (the stone of its carved heads): 3 to 2: the helper's note n4400 of Dec 12, 2026, point 4 (the flooded room against S09, one named fault): the carved heads stood olive and dim under a full coat of moss and lichen where S09's are pale grey stone with moss in streaks; a trial on the branch agent/look-flooded-heads, where it can be taken back; the helper looks and scores.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "lichenSizeTimes": 0.3,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
+        "lichenMore": 0.045,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
+        "wetGloss01": 0.6,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte. Raised at 12:06 PM MT, Dec 4, 2026 (0.3 before; the lead's note n2450, point 5: wetter): no sheen is seen on the face in shade at the ruled close camera; it shows where the sun or the sky's light meets a wet run.",
         "secondTint": [
           1,
           1,

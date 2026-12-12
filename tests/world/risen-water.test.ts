@@ -390,3 +390,35 @@ describe('the feet of falling water on a room\'s water', () => {
     }
   });
 });
+
+// Added Dec 12, 2026 (the deputy's notes n4388, n4389 and n4398). Against S13 at phone size the water before the
+// camera of the view escape.test was dark, smooth and next to bare of foam (MEASURED at 390 across: 7.0% of it
+// pale against 26.5 to 30.0% in S13, half the fine detail). The eye of that view stands a hand over the water, so
+// at half a metre before it the picture is about a metre wide, and one turn of the sheet's foam across the run
+// was foamPatchM 0.6 m: six tenths of the picture's width. The case holds the sheet's own line of the foam's
+// field and makes the sum at the view's state: there the water shows at least four turns of its foam side by side.
+describe('the sheet\'s own foam before the camera of the view escape.test', () => {
+  it('is broken water there: the camera looks up the run, and at half a metre before it one turn of the foam across the run is under a quarter of the picture\'s width', () => {
+    const shader = new RoomWater(look, sides, 2).over.fragmentShader;
+    for (const line of [
+      'vec2 across = vec2(-uRun.y, uRun.x);',
+      'vec2 f = vec2(dot(ran, uRun.xy) / uFoam.z, dot(ran, across)) * (6.2831853 * uFoam.y);',
+    ]) expect(shader, line).toContain(line);
+    const r = look.water.risen!;
+    const state = config.views['escape.test'].state!;
+    const picture = worldAt(state.preset!, state.tick!);
+    const pool = wetRoomOf(picture, sides, hall, nearM)!;
+    expect(risenOf(picture, sides, pool, hall, areas, nearM)).toBe(true);
+    const camera = viewCameras(readRawConfig(root), read(config.world.layout.path)).cameras['escape.test'];
+    const over = camera.p[1] - pool.waterY;
+    expect(over).toBeGreaterThan(0);
+    // The camera looks up the run, so across the run is across the picture.
+    const to = [camera.lookAt[0] - camera.p[0], camera.lookAt[2] - camera.p[2]];
+    expect((to[0] * r.runTo[0] + to[1] * r.runTo[1]) / Math.hypot(to[0], to[1])).toBeLessThan(-0.99);
+    // The picture's width in metres at the water half a metre before the camera, by the view's angle and the film's shape.
+    const film = (readRawConfig(root) as unknown as { formats: { film: { width: number; height: number } } }).formats.film;
+    const wide = 2 * Math.hypot(0.5, over) * Math.tan((camera.vfovDeg * Math.PI) / 360) * (film.width / film.height);
+    expect(wide).toBeGreaterThan(0.5);
+    expect(r.foamPatchM / wide).toBeLessThan(0.25);
+  });
+});
