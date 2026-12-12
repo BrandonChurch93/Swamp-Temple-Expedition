@@ -5,7 +5,9 @@
 // file is played and no clock is read: the same pose gives the same bones.
 //
 // The body's bone goes with the file's frame: the middle of the body, turned as the rig turns it. The abdomen is
-// turned on its own joint by the rig's degrees, from its rest. Each fang is spread to its side by the rig's degrees
+// turned on its own joint by the rig's degrees, from its rest; where the body is reared it hangs further down by the
+// degrees of ./bend.json (`abdomen`), by the share of the reared pitch: a number of the drawing alone, the rig's
+// abdomen is not changed. Each fang is spread to its side by the rig's degrees
 // and hangs as the bake hung it, down and a little back under the head. Where the body comes down over the floor (a
 // strike, a fall) the fang is folded back under the body by the least turn that keeps its tip as far over the floor
 // as it hangs at the stand: the rig's grey fang is longer and folds ahead by a rule of its own, which the file's
@@ -51,6 +53,9 @@ export interface LegBend { kneeWay: Vec3; curlWay: Vec3; curlDeg: number; share0
 
 /** A row of ./bend.json: the ways as [out to the leg's own side, up, ahead] of the body's heading. `tipM`, where a row has it, is told in the same ways, in metres: by it the drawn tip of the held leg is carried from the rig's held tip, by the share of the bend. */
 export interface BendRow { kneeWay: readonly number[]; curlWay: readonly number[]; curlDeg: number; tipM?: readonly number[] }
+
+/** How the abdomen of a reared body hangs (./bend.json, `abdomen`): by how many degrees it is turned down on its joint under the body's own line when the body stands at its whole reared pitch; by the share of that pitch before. The drawing alone: the rig's own degrees are added to it and are not changed. */
+export interface AbdomenHang { hangDeg: number }
 
 /** A fang of the built body at a tick, in the world: its joint, its tip, and by how many degrees it is folded back under the body. */
 export interface BuiltFang { head: Vec3; tail: Vec3; foldDeg: number }
@@ -176,7 +181,7 @@ export function builtLeg(hip: Vec3, kneeOfRig: Vec3, tip: Vec3, pole: Vec3, midd
  * The skeleton at a pose of the rig. Every bone of the record but the body's is set: the abdomen, the two fangs,
  * and the three bones of each of the eight legs.
  */
-export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRecord, world: World, bends: readonly BendRow[] = bendOf.pairs): SpiderSkin {
+export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRecord, world: World, bends: readonly BendRow[] = bendOf.pairs, hang: AbdomenHang = bendOf.abdomen): SpiderSkin {
   const byName = new Map<string, RestBone>();
   for (const bone of record.bones) {
     if (!NAME.test(bone.name)) fail(`the bone "${bone.name}" has a name the page's drawer does not keep: letters, digits, _ and - only.`);
@@ -202,8 +207,9 @@ export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRec
     if (bone.on !== body.name) fail(`the bone "${name}" hangs on "${bone.on}", not on the body's bone.`);
     set(name, quatTimes(fromBody, quatTimes(turn, quatTimes(bodyRest, quat(bone.q)))));
   };
-  // The abdomen on its joint, by the rig's degrees, from its rest.
-  turnedFromRest(record.abdomen, quatAbout('x', pose.abdomenDeg));
+  // The abdomen on its joint, by the rig's degrees, from its rest; and by the hang of the reared body, by the share of its pitch.
+  const reared01 = n.rearPitchDeg <= 0 ? 0 : Math.min(1, Math.max(0, pose.carry.pitchDeg / n.rearPitchDeg));
+  turnedFromRest(record.abdomen, quatAbout('x', pose.abdomenDeg + hang.hangDeg * reared01));
   const intoBody = back(pose.q);
   // The fangs: spread as the rig spreads them; folded back under the body by the least turn that keeps the tip as
   // far over the floor as it hangs at the stand.
@@ -247,7 +253,6 @@ export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRec
   const into = (at: Vec3): Vec3 => turned(intoBody, sub(at, pose.p));
   const legs: BuiltLeg[] = [];
   const heading = bodyTurn(pose.yawDeg, 0, 0);
-  const reared01 = n.rearPitchDeg <= 0 ? 0 : Math.min(1, Math.max(0, pose.carry.pitchDeg / n.rearPitchDeg));
   record.legs.forEach((names, leg) => {
     const hip = add(pose.p, turned(pose.q, [names.hip[0], names.hip[1], names.hip[2]]));
     const heldTip = pose.legs[leg].tip;
