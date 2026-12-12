@@ -1,0 +1,4 @@
+after, the row at glow 2.5, preview: flame box 23 by 26 px at (352, 544); bright points 346; flame mean [240, 202, 156] hue 33 strength 0.349; white points (every channel 250 or over) 0.000; brightest point [244, 210, 166]
+   glass round it: mean [70, 59, 40] hue 37 strength 0.424 value 0.276
+T-B: flame box 138 by 158 px at (1295, 820); bright points 7560; flame mean [239, 201, 155] hue 33 strength 0.348; white points (every channel 250 or over) 0.217; brightest point [255, 255, 255]
+   glass round it: mean [136, 117, 105] hue 22 strength 0.226 value 0.534

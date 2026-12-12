@@ -1,0 +1,2 @@
+before, main 1dff1468c, preview: flame box 23 by 26 px at (352, 544); bright points 346; flame mean [250, 240, 176] hue 52 strength 0.297; white points (every channel 250 or over) 0.000; brightest point [252, 244, 185]
+   glass round it: mean [70, 59, 40] hue 37 strength 0.424 value 0.276

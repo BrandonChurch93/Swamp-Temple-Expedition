@@ -1,0 +1,14 @@
+#!/bin/bash
+# trial.sh <tag>: one working build of the tree as it stands, then one small preview still of hands.test (1360 by 765); nothing removed.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+T=$1; D=out/work/hands/n4395
+free() { df -m --output=avail . | tail -1 | tr -d ' '; }
+[ "$(free)" -lt 600 ] && { echo "not drawn: free $(free) MB" > $D/trial-$T.done; exit 3; }
+S=$(date +%s)
+npm run build -- --mode working > $D/trial-build-$T.raw 2>&1; BRC=$?
+echo "tag $T build rc $BRC seconds $(( $(date +%s) - S )) free MB $(free) memory MB $(df -m --output=avail /dev/shm | tail -1 | tr -d ' ')" > $D/trial-$T.log
+if [ $BRC -eq 0 ]; then S=$(date +%s)
+  npm run still -- --scene world --view hands.test --tier preview --width 1360 --height 765 --out $D/trial-$T.png > $D/trial-still-$T.raw 2>&1
+  echo "still rc $? seconds $(( $(date +%s) - S )) free MB $(free) at $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/trial-$T.log
+fi
+echo done > $D/trial-$T.done

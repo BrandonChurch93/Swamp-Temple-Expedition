@@ -1,0 +1,48 @@
+# t395-row.py <look file> <glow> <colour r g b> <dark r g b>: gives the hands a row of their own for the lantern's flame in the look file
+# (surfaces.byName.hands-lantern-flame, worn through surfaces.wearByUnit.hands), the rest of the file byte for byte. The shared row is read, never written.
+import sys, json, subprocess
+path = sys.argv[1]; glow = float(sys.argv[2]); colour = [float(x) for x in sys.argv[3:6]]; dark = [float(x) for x in sys.argv[6:9]]
+text = open(path).read(); before = json.loads(text)
+tidy = lambda x: int(x) if x == int(x) else x
+glow = tidy(glow); colour = [tidy(x) for x in colour]; dark = [tidy(x) for x in dark]
+when = subprocess.run(['date', '+%-I:%M %p MT, %b %-d, %Y'], env={'TZ': 'America/Boise'}, capture_output=True, text=True).stdout.strip()
+SHARED, OWN, GLASS = 'lantern-flame', 'hands-lantern-flame', 'hands-lantern-glass'
+def block_end(at):
+    i = text.index('{', at); depth = 0; ins = False; j = i
+    while True:
+        c = text[j]
+        if ins:
+            if c == '\\': j += 1
+            elif c == '"': ins = False
+        elif c == '"': ins = True
+        elif c == '{': depth += 1
+        elif c == '}':
+            depth -= 1
+            if depth == 0: return j + 1
+        j += 1
+shared = before['surfaces']['byName'][SHARED]
+row = json.loads(json.dumps(shared))
+why = "the flame the hands hold stood a pale yellow drop beside the picture's orange flame (the bright points of the flame on the film still of hands.test: mean 250, 241, 178, hue 52; T-B's: 239, 201, 155, hue 33): its light (colour times glow) stood far over what the frame holds in red and in green alike, so less glow and less green in the colour; in this row only, the shared row \\\"%s\\\" stays as it is (the deputy's note n4395 of Dec 12, 2026); by the hands builder's measure of that hour on stills of hands.test beside T-B (STATED by it; not measured by the quality team); what it does in another light than the landing's is UNKNOWN." % SHARED
+why = why.replace('\\"', '"')
+row['note'] = "The hands' own row of the surface \"%s\", which is a shared row: a copy of that row as it stood on main %s, with `colour`, `darkColour` and `glow` changed on Dec 12, 2026 (the deputy's note n4395: a row of the hands' own, the shared row unchanged). Worn through surfaces.wearByUnit.hands. The light the lantern throws on the world is not this row's: it is the light group of the carried light (lightGroups.lantern) and the numbers of inside that go with it." % (SHARED, subprocess.run(['git', 'rev-parse', '--short=9', 'origin/main'], capture_output=True, text=True).stdout.strip())
+for key, new in (('colour', colour), ('darkColour', dark), ('glow', glow)):
+    row[key + 'Note'] = shared[key + 'Note'] + ' LOG %s: %s to %s: %s' % (when, json.dumps(shared[key]), json.dumps(new), why)
+    row[key] = new
+names = before['surfaces']['byName']
+by = text.index('"byName": {')
+body = json.dumps(row, indent=2, ensure_ascii=False).replace('\n', '\n      ')
+if OWN in names:
+    at = text.index('"%s": {' % OWN, by); end = block_end(at)
+    text = text[:at] + '"%s": %s' % (OWN, body) + text[end:]
+else:
+    end = block_end(text.index('"%s": {' % GLASS, by))
+    text = text[:end] + ',\n      "%s": %s' % (OWN, body) + text[end:]
+    wear = text.index('"hands": {', text.index('"wearByUnit": {'))
+    end = block_end(text.index('"lantern-glass": {', wear))
+    note = "The build's starting number (here a name: the surface worn), set by the hands builder at %s (the deputy's note n4395 of that day: a row of the hands' own for the flame, the shared row unchanged)." % when
+    text = text[:end] + ',\n        "%s": %s' % (SHARED, json.dumps({'wears': OWN, 'wearsNote': note}, indent=2, ensure_ascii=False).replace('\n', '\n        ')) + text[end:]
+after = json.loads(text)
+assert after['surfaces']['byName'][SHARED] == shared and after['surfaces']['wearByUnit']['hands'][SHARED]['wears'] == OWN
+gone = json.loads(json.dumps(after)); del gone['surfaces']['byName'][OWN]; del gone['surfaces']['wearByUnit']['hands'][SHARED]
+assert gone == before or OWN in names
+open(path, 'w').write(text); print('set', glow, colour, dark, when)

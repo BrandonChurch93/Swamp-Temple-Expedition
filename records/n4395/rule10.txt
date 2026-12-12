@@ -1,0 +1,3 @@
+rule 10, draw 1 (before, main 1dff1468c): writes the build over dist (344 MB over itself), one preview still about 1.6 MB, logs under 0.1 MB; free work 666 MB, memory 2465 MB; vitest 0
+rule 10, draw 2 (after, the row at glow 2.5, colour [1, 0.33, 0.17], dark [1, 0.26, 0.14]): writes the build over dist, one preview still about 1.6 MB, logs under 0.1 MB; free work 664 MB, memory 2465 MB; vitest 0
+rule 10, the quick files (38): writes logs under 1 MB; free work 662 MB, memory 2465 MB; vitest 0
