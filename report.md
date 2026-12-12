@@ -1,5 +1,10 @@
 # tools_builder: report
 
+Time: 11:02 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4332. By code, NOT RUN: a
+run under the flag ended in the middle (SIGTERM to the node process alone), what it leaves, what the next run
+does, what to report; what changes in the six commands for perform on main 27ce076aa; seconds a frame at the preview
+and the film tier: seq-floor/n4332-ending-a-run.md. Mail 212 went to room waters and the deputy.
+
 Time: 10:35 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4320. The commands of the
 first true run under the flag, for room waters' machine, on main 03d3dd398: seq-floor/n4320-the-first-true-run.md.
 NOT RUN by me. The tick is the escape's first in the take (areas, unit escape), printed there by code; the run is
