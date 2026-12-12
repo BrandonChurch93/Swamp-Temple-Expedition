@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
+import { viewCameras } from '../../src/build/view-cameras.ts';
 import { drawAll, gatherDrawings } from '../../src/capture/world.ts';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { WorldPicture } from '../../src/core/standins.ts';
@@ -295,5 +296,74 @@ describe('the feet of falling water on a room\'s water', () => {
       expect(foot.halfM).toBeLessThan(1.5);
     }
     for (const id of ['5', '7', '7a', '8']) expect(feetOf(picture, wetRoomOf(picture, sides, areaOf(id), nearM)!, nearM), id).toEqual([]);
+  });
+
+  // Added Dec 11, 2026 (the deputy's note n4333 of 10:59 PM MT, points 3 and 4). Since the torrents' numbers of
+  // batch 145 the falls come down nearer the middle of the hall, and the foam the look's numbers laid round their
+  // feet reached down the run to the camera of the view escape.test: the sheet before it was foam from side to
+  // side, one even pale tone (the spread of its luma in the still fell from 11.6 to 1.7, MEASURED). The case
+  // holds the sheet's own lines of the foam's cover word for word and makes the same sum at the view's state.
+  it('keep their foam round themselves and leave the near sheet of the view escape.test its own tones: at the view\'s state each foot has more foam than water at its middle; the sheet in the half metre before the camera is more water than foam, and somewhere on it the feet add next to nothing, so that the near sheet is not one even tone', () => {
+    const shader = new RoomWater(look, sides, 2).over.fragmentShader;
+    for (const line of [
+      'vec2 across = vec2(-uRun.y, uRun.x);',
+      'vec4 toSide = vec4(vWorld.x - uSides.x, uSides.y - vWorld.x, vWorld.z - uSides.z, uSides.w - vWorld.z);',
+      'vec2 runsAlong = max(abs(across), vec2(0.001));',
+      'float side = max(min(min(toSide.x, toSide.y) / runsAlong.x, min(toSide.z, toSide.w) / runsAlong.y), 0.0);',
+      'float more = uFoamAt.y * (1.0 - smoothstep(0.0, 1.0, side * uFoamAt.x));',
+      'vec2 off = vWorld.xz - foot.xy;',
+      'float down = dot(off, uRun.xy);',
+      'float far = length(vec2(down > 0.0 ? down / uFoam.z : down, dot(off, across)));',
+      'more = max(more, uFoamFoot.y * (1.0 - smoothstep(foot.z, foot.z + 1.0 / uFoamFoot.x, far)));',
+      'float cover = clamp(uFoam.x + more, 0.0, 1.0);',
+    ]) expect(shader, line).toContain(line);
+    const r = look.water.risen!;
+    const state = config.views['escape.test'].state!;
+    const picture = worldAt(state.preset!, state.tick!);
+    const pool = wetRoomOf(picture, sides, hall, nearM)!;
+    expect(risenOf(picture, sides, pool, hall, areas, nearM)).toBe(true);
+    const feet = feetOf(picture, pool, nearM);
+    expect(feet.length).toBe(2);
+    const smoothstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const across = [-r.runTo[1], r.runTo[0]];
+    const { min, max } = pool.bounds;
+    /** The share of the sheet that foam covers at a place in plan, as the sheet's lines above make it. */
+    const coverAt = (x: number, z: number): number => {
+      const side = Math.max(Math.min(Math.min(x - min[0], max[0] - x) / Math.max(Math.abs(across[0]), 0.001), Math.min(z - min[2], max[2] - z) / Math.max(Math.abs(across[1]), 0.001)), 0);
+      let more = r.foamSide01 * (1 - smoothstep(0, 1, side / r.foamSideM));
+      for (const foot of feet) {
+        const off = [x - foot.x, z - foot.z];
+        const down = off[0] * r.runTo[0] + off[1] * r.runTo[1];
+        const far = Math.hypot(down > 0 ? down / r.foamStretch : down, off[0] * across[0] + off[1] * across[1]);
+        more = Math.max(more, r.foamFoot01 * (1 - smoothstep(foot.halfM, foot.halfM + r.foamFootM, far)));
+      }
+      return Math.min(Math.max(r.foamCover01 + more, 0), 1);
+    };
+    // Round the feet: at each one's middle the whole of what a foot adds, and more foam than water.
+    for (const foot of feet) {
+      expect(coverAt(foot.x, foot.z)).toBeCloseTo(Math.min(r.foamCover01 + r.foamFoot01, 1), 9);
+      expect(coverAt(foot.x, foot.z)).toBeGreaterThan(0.5);
+    }
+    // The near sheet: the half metre of the hall's water before the camera of the view, a quarter of a metre to
+    // each side of its line of sight. The camera stands over the water, down the run of both feet.
+    const camera = viewCameras(readRawConfig(root), read(config.world.layout.path)).cameras['escape.test'];
+    expect(camera.p[1]).toBeGreaterThan(pool.waterY);
+    const to = [camera.lookAt[0] - camera.p[0], camera.lookAt[2] - camera.p[2]];
+    const long = Math.hypot(to[0], to[1]);
+    const near: number[] = [];
+    for (let i = 0; i <= 8; i += 1) {
+      for (let j = 0; j <= 8; j += 1) {
+        const [ahead, aside] = [0.25 + (0.5 * i) / 8, 0.25 * (j / 4 - 1)];
+        const [x, z] = [camera.p[0] + (to[0] * ahead - to[1] * aside) / long, camera.p[2] + (to[1] * ahead + to[0] * aside) / long];
+        expect(x > min[0] && x < max[0] && z > min[2] && z < max[2]).toBe(true);
+        for (const foot of feet) expect((x - foot.x) * r.runTo[0] + (z - foot.z) * r.runTo[1]).toBeGreaterThan(0);
+        near.push(coverAt(x, z));
+      }
+    }
+    expect(near.length).toBe(81);
+    // More water than foam on the whole of it, and a place where the feet add under a tenth of what a foot adds:
+    // there the sheet shows its own patches and the water between them.
+    expect(near.reduce((sum, cover) => sum + cover, 0) / near.length).toBeLessThan(0.5);
+    expect(Math.min(...near) - r.foamCover01).toBeLessThan(r.foamFoot01 / 10);
   });
 });
