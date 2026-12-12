@@ -1,0 +1,36 @@
+{
+ "boardwalk.test": {
+  "preset": "setback.boardwalk.end",
+  "tick": 479,
+  "stateTick": 479,
+  "walker": [
+   0,
+   -0.7,
+   40.6
+  ],
+  "things": 340,
+  "kinds": {
+   "model": 329,
+   "water": 11
+  },
+  "flagged": [],
+  "words": []
+ },
+ "boardwalk.look": {
+  "preset": "setback.boardwalk.end",
+  "tick": 479,
+  "stateTick": 479,
+  "walker": [
+   0,
+   -0.7,
+   40.6
+  ],
+  "things": 340,
+  "kinds": {
+   "model": 329,
+   "water": 11
+  },
+  "flagged": [],
+  "words": []
+ }
+}
