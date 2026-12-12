@@ -185,6 +185,7 @@ tests/creatures/alligator.test.ts
 tests/creatures/fish.test.ts
 tests/creatures/passes.test.ts
 tests/creatures/spider-flood.test.ts
+tests/creatures/spider-legs.test.ts
 tests/creatures/spider-mercy.test.ts
 tests/creatures/spider-model.test.ts
 tests/creatures/spider-person.test.ts
@@ -204,6 +205,7 @@ tests/scenes/ground-kinds.test.ts
 tests/scenes/hands-on-back.test.ts
 tests/scenes/hands-on-desk.test.ts
 tests/scenes/hands-on-strays.test.ts
+tests/scenes/hero-escape-torrents.test.ts
 tests/scenes/hero-fallen.test.ts
 tests/scenes/hero-files.test.ts
 tests/scenes/hero-heart-water.test.ts
@@ -284,6 +286,7 @@ tests/world/by-place.test.ts
 tests/world/coat-mirror.test.ts
 tests/world/exposure-blend.test.ts
 tests/world/flood.test.ts
+tests/world/flooded-walls.test.ts
 tests/world/flying-water.test.ts
 tests/world/glow.test.ts
 tests/world/heart-way.test.ts

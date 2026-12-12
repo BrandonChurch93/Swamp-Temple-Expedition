@@ -365,5 +365,28 @@ describe('the feet of falling water on a room\'s water', () => {
     // there the sheet shows its own patches and the water between them.
     expect(near.reduce((sum, cover) => sum + cover, 0) / near.length).toBeLessThan(0.5);
     expect(Math.min(...near) - r.foamCover01).toBeLessThan(r.foamFoot01 / 10);
+    // Widened Dec 12, 2026 (the deputy's note n4369 of Dec 11, 11:54 PM MT, point 2). The whole of what a foot
+    // adds lies within its half, and down the run every length is foamStretch times as long: at foamStretch 4 the
+    // left foot's foam still ran 3.6 m down the run, past the camera, whatever foamFootM was, and its trail lay
+    // to the lower left of the still. So, beside the above, the wider band that the lower part of the picture
+    // sees: from the camera's place to three quarters of a metre before it, half a metre to each side. Nowhere
+    // on it does a foot add a tenth of what a foot adds, and each foot's foam ends up the run of it.
+    const wide: number[] = [];
+    for (let i = 0; i <= 12; i += 1) {
+      for (let j = 0; j <= 16; j += 1) {
+        const [ahead, aside] = [(0.75 * i) / 12, 0.5 * (j / 8 - 1)];
+        const [x, z] = [camera.p[0] + (to[0] * ahead - to[1] * aside) / long, camera.p[2] + (to[1] * ahead + to[0] * aside) / long];
+        expect(x > min[0] && x < max[0] && z > min[2] && z < max[2]).toBe(true);
+        wide.push(coverAt(x, z) - r.foamCover01);
+      }
+    }
+    expect(wide.length).toBe(221);
+    expect(Math.max(...wide)).toBeLessThan(r.foamFoot01 / 10);
+    for (const foot of feet) {
+      // Where the foot's foam ends, in metres down the run from its middle, and how far down the run the camera stands.
+      const ends = (foot.halfM + r.foamFootM) * r.foamStretch;
+      const down = (camera.p[0] - foot.x) * r.runTo[0] + (camera.p[2] - foot.z) * r.runTo[1];
+      expect(down - ends).toBeGreaterThan(0.75);
+    }
   });
 });

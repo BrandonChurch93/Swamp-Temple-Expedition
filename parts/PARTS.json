@@ -14147,8 +14147,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/creatures-bake",
-              "commit": "71785dba067c50fbb24e643e56f29ae1fadac198",
+              "branch": "agent/creatures-bake-spider-r1",
+              "commit": "07eddffd877c6806a6550aa25fc8c37037746e6f",
               "path": "pipeline/blender/spider/build.py"
             },
             "planned": null,
@@ -14169,19 +14169,19 @@
             },
             {
               "path": "src/creatures/spider/body.json",
-              "sha256": "81e2f5248658245ae4ab6b8b9290a1b5f6ddfa3e27d10b64fede1de91f22a7ef"
+              "sha256": "12c0913e40f5e00798cb84d95ae26f08b1f229a9cbefc37b0004ae93e8a826ed"
             },
             {
               "path": "src/creatures/spider/model.json",
-              "sha256": "5bd0f5c210345dd7c4afd79cfdfee54522be7a0916c06ec81a2213b614728fce"
+              "sha256": "03cf65cbdab5f6b2622cb87d9fa929e04c76451422053f239d29e1ded1a5e552"
             },
             {
               "path": "public/models/spider/spider.glb",
-              "sha256": "d29f2e552d1e5cda066d31d79934a85d9ef4d9e9fba03d3aec12dc4a21fc277b"
+              "sha256": "b470d02b2562d8e65c34d37910e0dfe27c47ba2097869275cf53993770eb5fe9"
             },
             {
               "path": "public/models/spider/spider.rough.glb",
-              "sha256": "8a2b981200080f37cfe0c33d378df93b8beed23ebb09395545d33092c02ec3c6"
+              "sha256": "365d1c1132633b58d2fda07a95a83b0f27af3f05864fe15b839414d27b99eb8c"
             }
           ],
           "standInSha256": {
@@ -14202,8 +14202,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/creatures-bake",
-              "commit": "71785dba067c50fbb24e643e56f29ae1fadac198",
+              "branch": "agent/creatures-bake-spider-r1",
+              "commit": "07eddffd877c6806a6550aa25fc8c37037746e6f",
               "path": "pipeline/blender/spider/build.py"
             },
             "planned": null,
@@ -14224,19 +14224,19 @@
             },
             {
               "path": "src/creatures/spider/body.json",
-              "sha256": "81e2f5248658245ae4ab6b8b9290a1b5f6ddfa3e27d10b64fede1de91f22a7ef"
+              "sha256": "12c0913e40f5e00798cb84d95ae26f08b1f229a9cbefc37b0004ae93e8a826ed"
             },
             {
               "path": "src/creatures/spider/model.json",
-              "sha256": "5bd0f5c210345dd7c4afd79cfdfee54522be7a0916c06ec81a2213b614728fce"
+              "sha256": "03cf65cbdab5f6b2622cb87d9fa929e04c76451422053f239d29e1ded1a5e552"
             },
             {
               "path": "public/models/spider/spider.glb",
-              "sha256": "d29f2e552d1e5cda066d31d79934a85d9ef4d9e9fba03d3aec12dc4a21fc277b"
+              "sha256": "b470d02b2562d8e65c34d37910e0dfe27c47ba2097869275cf53993770eb5fe9"
             },
             {
               "path": "public/models/spider/spider.rough.glb",
-              "sha256": "8a2b981200080f37cfe0c33d378df93b8beed23ebb09395545d33092c02ec3c6"
+              "sha256": "365d1c1132633b58d2fda07a95a83b0f27af3f05864fe15b839414d27b99eb8c"
             }
           ],
           "standInSha256": {
@@ -14257,8 +14257,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/creatures-bake",
-              "commit": "71785dba067c50fbb24e643e56f29ae1fadac198",
+              "branch": "agent/creatures-bake-spider-r1",
+              "commit": "07eddffd877c6806a6550aa25fc8c37037746e6f",
               "path": "pipeline/blender/spider/build.py"
             },
             "planned": null,
@@ -14279,19 +14279,19 @@
             },
             {
               "path": "src/creatures/spider/body.json",
-              "sha256": "81e2f5248658245ae4ab6b8b9290a1b5f6ddfa3e27d10b64fede1de91f22a7ef"
+              "sha256": "12c0913e40f5e00798cb84d95ae26f08b1f229a9cbefc37b0004ae93e8a826ed"
             },
             {
               "path": "src/creatures/spider/model.json",
-              "sha256": "5bd0f5c210345dd7c4afd79cfdfee54522be7a0916c06ec81a2213b614728fce"
+              "sha256": "03cf65cbdab5f6b2622cb87d9fa929e04c76451422053f239d29e1ded1a5e552"
             },
             {
               "path": "public/models/spider/spider.glb",
-              "sha256": "d29f2e552d1e5cda066d31d79934a85d9ef4d9e9fba03d3aec12dc4a21fc277b"
+              "sha256": "b470d02b2562d8e65c34d37910e0dfe27c47ba2097869275cf53993770eb5fe9"
             },
             {
               "path": "public/models/spider/spider.rough.glb",
-              "sha256": "8a2b981200080f37cfe0c33d378df93b8beed23ebb09395545d33092c02ec3c6"
+              "sha256": "365d1c1132633b58d2fda07a95a83b0f27af3f05864fe15b839414d27b99eb8c"
             }
           ],
           "standInSha256": {
