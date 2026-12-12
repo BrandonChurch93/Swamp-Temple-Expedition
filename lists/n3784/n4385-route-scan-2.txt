@@ -1,0 +1,28 @@
+stillInputs: grip {"main":false,"other":false}; hands {"main":{"p":[0.22,1.3499999999999999,-0.3],"q":[0,0,0,1]},"other":{"p":[-0.22,1.3499999999999999,-0.3],"q":[0,0,0,1]}}
+preset crossing: SET BACK x17: The crossing (the alligator; falling in off the path) cause 0 by a fall off the broken end; first: heading 90, tick 264, put back to [0.000, -0.700, 40.600]
+preset logrun: SET BACK x29: The spiked logs cause 1 by Spiked log 1; first: heading 0, tick 68, put back to [0.000, 0.000, -0.600]
+preset heart: at heart.chamber; table {"at":"heart.chamber","tools":{"machete":"hand","lantern":"rides","disc":"done","idol":"found"},"seconds":{"machete":0,"lantern":0,"disc":0,"idol":0},"lies":{},"hits":0,"fight":0,"seed":1936}
+  tick 300 feet [0.000, -0.940, -44.955]: {"kind":"table","act":"heart.chamber:walk","event":{"kind":"moved","from":"heart.chamber","to":"heart.altar"}}
+  tick 300: heart.chamber -> heart.altar at feet [0.000, -0.940, -44.955]
+  tick 331 feet [0.000, -1.000, -45.627]: {"kind":"table","act":"heart.altar:cut:roots","event":{"kind":"mechanism","id":"Idol and the flood","area":"8"}}
+  tick 331 feet [0.000, -1.000, -45.627]: {"kind":"table","act":"heart.altar:cut:roots","event":{"kind":"moved","from":"heart.altar","to":"heart.freed"}}
+  tick 331: heart.altar -> heart.freed at feet [0.000, -1.000, -45.627]
+  after 12 s of W: at heart.freed, feet [0.000, -1.000, -45.995]
+preset gate: at gate.vines; table {"at":"gate.vines","tools":{"machete":"rides","lantern":"rides","disc":"hand","idol":"found"},"seconds":{"machete":0,"lantern":0,"disc":0,"idol":0},"lies":{},"hits":0,"fight":0,"seed":1936}
+  after 12 s of W: at gate.vines, feet [0.000, 0.000, 0.658]
+preset roots: at roots.curtains; table {"at":"roots.curtains","tools":{"machete":"hand","lantern":"hand","disc":"done","idol":"found"},"seconds":{"machete":0,"lantern":0,"disc":0,"idol":0},"lies":{},"hits":0,"fight":0,"seed":1936}
+  tick 160 feet [1.494, 0.000, -17.610]: {"kind":"table","act":"roots.curtains:walk","event":{"kind":"mechanism","id":"Small reactions","area":"6"}}
+  tick 160 feet [1.494, 0.000, -17.610]: {"kind":"table","act":"roots.curtains:walk","event":{"kind":"beat","creature":"bats","does":-1,"part":"They burst out once, from over the near end of the hall, at the walker's first cut into the hanging roots there (the path stop at z -14.6) or when he passes z -17.0, whichever comes first (cue L11), and leave through the roof holes."}}
+  tick 160 feet [1.494, 0.000, -17.610]: {"kind":"table","act":"roots.curtains:walk","event":{"kind":"moved","from":"roots.curtains","to":"roots.thin"}}
+  tick 160 feet [1.494, 0.000, -17.610]: {"kind":"table","act":"roots.curtains:walk","event":{"kind":"beat","creature":"bats","does":-1,"part":"After that one bat now and then crosses high up, in the hall of roots or the log run (cue L12)."}}
+  tick 160: roots.curtains -> roots.thin at feet [1.494, 0.000, -17.610]
+  after 12 s of W: at roots.thin, feet [2.290, 0.000, -18.889]
+preset boardwalk: at boardwalk.curtain; table {"at":"boardwalk.curtain","tools":{"machete":"hand","lantern":"hand","disc":"found","idol":"found"},"seconds":{"machete":0,"lantern":0,"disc":0,"idol":0},"lies":{},"hits":0,"fight":0,"seed":1936}
+  after 12 s of W: at boardwalk.curtain, feet [-0.700, -0.700, 44.853]
+preset causeway: at causeway.flight; table {"at":"causeway.flight","tools":{"machete":"rides","lantern":"rides","disc":"hand","idol":"found"},"seconds":{"machete":0,"lantern":0,"disc":0,"idol":0},"lies":{},"hits":0,"fight":0,"seed":1936}
+  tick 81 feet [0.000, 0.000, 19.995]: {"kind":"table","act":"causeway.flight:walk","event":{"kind":"mechanism","id":"Small reactions","area":"3"}}
+  tick 81 feet [0.000, 0.000, 19.995]: {"kind":"table","act":"causeway.flight:walk","event":{"kind":"beat","creature":"snake","does":-1}}
+  tick 81 feet [0.000, 0.000, 19.995]: {"kind":"table","act":"causeway.flight:walk","event":{"kind":"moved","from":"causeway.flight","to":"causeway.vines"}}
+  tick 81: causeway.flight -> causeway.vines at feet [0.000, 0.000, 19.995]
+  after 12 s of W: at causeway.vines, feet [0.000, 0.000, 16.810]
+DONE

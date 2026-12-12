@@ -1,0 +1,50 @@
+// A scratch probe, not for git (n4385), second part: what sets him back on a W-only walk at the crossing and in
+// the log run; and how the heart's table comes to heart.freed with W alone.
+import { it } from 'vitest';
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+
+const OUT = 'out/work/scratch/route-scan-2.txt';
+it('scratch: set-backs and the heart', () => {
+  const sources = readWalkSources(resolve(__dirname, '..', '..'));
+  const world = makeWorld(sources, gatherSystems());
+  const seed = sources.config.seed;
+  const hz = Math.round(1 / world.tickSeconds);
+  const f = (p: readonly number[]): string => `[${p.map((c) => c.toFixed(3)).join(', ')}]`;
+  const W = (fw = 1): TickInputs => ({ ...stillInputs(world), move: { forward: fw, right: 0, run: false } });
+  const turn = (s: WorldState, deg: number): WorldState => stepState(world, s, { ...W(0), turnDeg: deg }).state;
+  writeFileSync(OUT, `stillInputs: grip ${JSON.stringify(stillInputs(world).grip)}; hands ${JSON.stringify(stillInputs(world).hands)}\n`);
+  for (const preset of ['crossing', 'logrun']) {
+    const first = makeState(world, seed, preset);
+    const by = new Map<string, { n: number; first: string }>();
+    for (let h = 0; h < 360; h += 5) {
+      let s = turn(first, h);
+      for (let i = 0; i < 12 * hz; i += 1) {
+        const r = stepState(world, s, W()); s = r.state;
+        const sb = r.events.find((e) => e.kind === 'setBack');
+        if (sb && sb.kind === 'setBack') {
+          const key = `${sb.id} cause ${sb.cause} by ${sb.by}`;
+          const k = by.get(key) ?? { n: 0, first: `heading ${h}, tick ${s.tick}, put back to ${f(sb.point)}` };
+          k.n += 1; by.set(key, k); break;
+        }
+      }
+    }
+    for (const [key, k] of by) appendFileSync(OUT, `preset ${preset}: SET BACK x${k.n}: ${key}; first: ${k.first}\n`);
+  }
+  for (const preset of ['heart', 'gate', 'roots', 'boardwalk', 'causeway']) {
+    let s = makeState(world, seed, preset);
+    appendFileSync(OUT, `preset ${preset}: at ${s.walker.table.at}; table ${JSON.stringify(s.walker.table).slice(0, 700)}\n`);
+    let last = s.walker.table.at;
+    for (let i = 0; i < 12 * hz; i += 1) {
+      const r = stepState(world, s, W()); s = r.state;
+      for (const e of r.events) if (e.kind === 'table' || e.kind === 'refused') appendFileSync(OUT, `  tick ${s.tick} feet ${f(s.walker.feet)}: ${JSON.stringify(e).slice(0, 420)}\n`);
+      if (s.walker.table.at !== last) { appendFileSync(OUT, `  tick ${s.tick}: ${last} -> ${s.walker.table.at} at feet ${f(s.walker.feet)}\n`); last = s.walker.table.at; }
+    }
+    appendFileSync(OUT, `  after 12 s of W: at ${s.walker.table.at}, feet ${f(s.walker.feet)}\n`);
+  }
+  appendFileSync(OUT, 'DONE\n');
+}, 1200000);

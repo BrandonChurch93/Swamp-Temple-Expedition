@@ -1,0 +1,152 @@
+tickHz 60; halfM 0.2; riseM 0.25; headM 1.65; solids 143; floors 155
+ITEM 3: the stop: [3.514, -0.900, 64.579], tick 655, at landing.boat, rig yaw 315.0; held by: solid landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern
+  turn left: the smallest turn that moves him over 0.05 m in 1 s of W: 41 deg (1.042 m); m in 1 s by deg: 1:0.000 2:0.000 3:0.000 4:0.000 5:0.000 6:0.000 7:0.000 8:0.000 9:0.000 10:0.000 11:0.000 12:0.000 15:0.000 30:0.002 45:1.153 60:1.282 75:1.279 90:1.105 105:0.882 120:0.680 135:0.696 150:0.860 165:0.940 180:1.131
+  turn right: the smallest turn that moves him over 0.05 m in 1 s of W: 50 deg (0.319 m); m in 1 s by deg: 1:0.000 2:0.000 3:0.000 4:0.000 5:0.000 6:0.000 7:0.000 8:0.000 9:0.000 10:0.000 11:0.000 12:0.000 15:0.000 30:0.000 45:0.003 60:0.352 75:0.559 90:0.731 105:0.740 120:0.727 135:0.696 150:1.300 165:1.300 180:1.131
+  back (S) 1 s: 1.131 m to [2.855, -1.100, 65.498]; then W 3 s at the same heading: at [3.820, -0.900, 64.686], 0.325 m from the stop
+  side step right (D) 1 s: 0.731 m to [3.721, -0.900, 65.280]; then W 3 s: at [3.820, -0.900, 64.689], 0.325 m from the stop
+  side step left (A) 1 s: 1.105 m to [2.901, -0.700, 63.659]; then W 3 s: at [5.400, -0.700, 60.903], 4.132 m from the stop
+  with the mend, W 3 s: at [5.386, -0.700, 61.875], 3.289 m on
+preset landing: at landing.boat, feet [3.100, -1.100, 75.611]
+  WALL END: heading 320: stands at [3.514, -0.900, 64.579] in landing.boat, tick 655; held by: solid landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern; with the mend 0.975 m on in 1 s
+  WALL END: heading 325: stands at [3.493, -0.900, 64.523] in landing.boat, tick 656; held by: solid landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern; with the mend 1.147 m on in 1 s
+  OTHER x30: landing.boat | no floor ahead; first at [2.865, -1.100, 69.450]; headings 105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,195,200,205,210,215,220,225,230,235,240,245,250,255,260,265; least he gets away in 0.5 s: turning 0.650 m, back 0.483 m
+  OTHER x4: landing.boat | solid landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern and no floor ahead; first at [3.807, -0.900, 64.681]; headings 290,295,300,305; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x2: landing.boat | solid landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern; first at [3.595, -0.900, 64.658]; headings 310,315; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  preset landing: 72 headings: 2 at a wall's end, 36 stand otherwise, 34 walk 12 s free, 0 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 29327 ms
+preset boardwalk: at boardwalk.curtain, feet [1.500, -0.700, 49.000]
+  WALL END: heading 165: stands at [3.403, -0.700, 58.319] in landing.run, tick 470; held by: solid landing.dock-post-centre-far; with the mend 1.020 m on in 1 s
+  OTHER x16: boardwalk.curtain | solid boardwalk.vine-curtain-across-the-boardwalk and no floor ahead; first at [-0.700, -0.700, 44.853]; headings 0,5,10,285,290,295,300,305,310,315,320,325,330,345,350,355; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x41: boardwalk.curtain | no floor ahead; first at [-0.651, -0.700, 46.261]; headings 15,20,25,30,35,40,45,50,55,60,65,70,75,100,105,110,115,120,125,130,135,140,145,150,155,160,180,185,190,195,200,205,210,215,220,225,230,235,260,265,270; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x2: landing.run | solid landing.dock-post-centre-far and no floor ahead; first at [3.565, -0.700, 58.294]; headings 170,175; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  preset boardwalk: 72 headings: 1 at a wall's end, 59 stand otherwise, 12 walk 12 s free, 0 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 22754 ms
+preset crossing: at crossing.climb, feet [0.000, -2.013, 39.400]
+  WALL END: heading 205: stands at [0.307, -0.888, 39.943] in crossing.climb, tick 78; held by: solid boardwalk.loose-plank-standing-on-end-at-the-break; with the mend 1.179 m on in 1 s
+  WALL END: heading 210: stands at [0.334, -1.075, 39.871] in crossing.climb, tick 77; held by: solid boardwalk.loose-plank-standing-on-end-at-the-break; with the mend 1.055 m on in 1 s
+  WALL END: heading 215: stands at [0.365, -1.263, 39.844] in crossing.climb, tick 78; held by: solid boardwalk.loose-plank-standing-on-end-at-the-break; with the mend 0.309 m on in 1 s
+  OTHER x6: crossing.climb | no floor ahead; first at [-0.700, -0.700, 46.038]; headings 140,145,150,155,160,165; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  preset crossing: 72 headings: 3 at a wall's end, 6 stand otherwise, 63 walk 12 s free, 17 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 21160 ms
+preset causeway: at causeway.flight, feet [0.000, -1.200, 21.750]
+  WALL END: heading 30: stands at [-0.932, -0.200, 20.118] in causeway.flight, tick 118; held by: solid causeway.kerb-left; with the mend 1.193 m on in 1 s
+  WALL END: heading 50: stands at [-2.207, 0.000, 19.661] in causeway.vines, tick 181; held by: solid causeway.plinth-of-the-near-left-head; with the mend 0.818 m on in 1 s
+  WALL END: heading 55: stands at [-2.219, 0.000, 19.687] in causeway.vines, tick 197; held by: solid causeway.plinth-of-the-near-left-head; with the mend 0.674 m on in 1 s
+  WALL END: heading 60: stands at [-2.252, 0.000, 19.735] in causeway.vines, tick 217; held by: solid causeway.plinth-of-the-near-left-head; with the mend 0.974 m on in 1 s
+  WALL END: heading 65: stands at [-2.297, 0.000, 19.772] in causeway.vines, tick 248; held by: solid causeway.plinth-of-the-near-left-head; with the mend 1.145 m on in 1 s
+  WALL END: heading 145: stands at [-3.467, -2.200, 26.702] in causeway.flight, tick 532; held by: solid crossing.old-post-left-2; with the mend 0.407 m on in 1 s
+  WALL END: heading 150: stands at [-4.103, -2.200, 28.866] in causeway.flight, tick 719; held by: solid crossing.old-post-left-1; with the mend 0.630 m on in 1 s
+  WALL END: heading 210: stands at [2.860, -2.200, 26.704] in causeway.flight, tick 505; held by: solid crossing.old-post-right-2; with the mend 0.340 m on in 1 s
+  WALL END: heading 220: stands at [2.001, -2.200, 24.126] in causeway.flight, tick 279; held by: solid crossing.old-post-right-1; with the mend 0.368 m on in 1 s
+  WALL END: heading 295: stands at [2.297, 0.000, 19.772] in causeway.vines, tick 248; held by: solid causeway.plinth-of-the-near-right-head; with the mend 1.145 m on in 1 s
+  WALL END: heading 300: stands at [2.252, 0.000, 19.735] in causeway.vines, tick 217; held by: solid causeway.plinth-of-the-near-right-head; with the mend 0.974 m on in 1 s
+  WALL END: heading 305: stands at [2.219, 0.000, 19.687] in causeway.vines, tick 197; held by: solid causeway.plinth-of-the-near-right-head; with the mend 0.674 m on in 1 s
+  WALL END: heading 310: stands at [2.207, 0.000, 19.661] in causeway.vines, tick 181; held by: solid causeway.plinth-of-the-near-right-head; with the mend 0.818 m on in 1 s
+  WALL END: heading 330: stands at [0.932, -0.200, 20.118] in causeway.flight, tick 118; held by: solid causeway.kerb-right; with the mend 1.193 m on in 1 s
+  OTHER x1: causeway.vines | solid causeway.thick-vines-that-close-the-way; first at [0.000, 0.000, 16.810]; headings 0; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x4: causeway.vines | solid causeway.thick-vines-that-close-the-way and no floor ahead; first at [-1.400, 0.000, 16.778]; headings 10,15,345,350; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x10: causeway.vines | no floor ahead; first at [-4.995, 0.000, 17.006]; headings 20,25,35,40,45,315,320,325,335,340; least he gets away in 0.5 s: turning 0.650 m, back 0.639 m
+  OTHER x1: causeway.flight | solid causeway.flight-side-wall-left; first at [-1.798, -1.200, 21.750]; headings 90; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x1: causeway.flight | solid crossing.fallen-head-lying-in-the-water-left-of-the-steps; first at [-2.017, -2.200, 23.154]; headings 105; least he gets away in 0.5 s: turning 0.350 m, back 0.349 m
+  OTHER x1: causeway.flight | solid causeway.flight-side-wall-right; first at [1.798, -1.200, 21.750]; headings 270; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  preset causeway: 72 headings: 14 at a wall's end, 18 stand otherwise, 40 walk 12 s free, 0 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 26768 ms
+preset gate: at gate.vines, feet [0.000, 0.000, 1.200]
+  WALL END: heading 70: stands at [-1.323, 0.000, 0.696] in gate.vines, tick 99; held by: solid gate.door-jamb-left; with the mend 0.957 m on in 1 s
+  WALL END: heading 290: stands at [1.323, 0.000, 0.696] in gate.vines, tick 99; held by: solid gate.door-jamb-right; with the mend 0.957 m on in 1 s
+  OTHER x1: gate.vines | solid gate.leafy-vines-and-hanging-roots-over-the-door; first at [0.000, 0.000, 0.658]; headings 0; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x12: gate.vines | solid gate.door-jamb-left+gate.leafy-vines-and-hanging-roots-over-the-door; first at [-1.309, 0.000, 0.667]; headings 10,15,20,25,30,35,40,45,50,55,60,65; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x28: gate.vines | no floor ahead; first at [-5.483, 0.000, 0.555]; headings 75,80,85,90,105,110,115,120,125,130,135,140,145,150,210,215,220,225,230,235,240,245,250,255,270,275,280,285; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x13: gate.vines | solid gate.door-jamb-right+gate.round-stone-door; first at [1.296, 0.000, 0.202]; headings 295,300,305,310,315,320,325,330,335,340,345,350,355; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  preset gate: 72 headings: 2 at a wall's end, 54 stand otherwise, 16 walk 12 s free, 0 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 19767 ms
+preset logrun: at logrun.sill, feet [0.000, 0.000, -0.600]
+  OTHER x2: logrun.sill | solid Left wall; first at [-1.067, 0.000, -0.914]; headings 75,80; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x1: logrun.sill | solid Left wall+gate.door-jamb-left; first at [-1.295, 0.000, -0.798]; headings 85; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x1: logrun.sill | solid gate.door-jamb-left; first at [-1.278, 0.000, -0.600]; headings 90; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x20: logrun.sill | no floor ahead; first at [-5.497, 0.000, 4.046]; headings 110,115,120,125,130,135,140,145,150,155,205,210,215,220,225,230,235,240,245,250; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x1: logrun.sill | solid gate.door-jamb-right; first at [1.278, 0.000, -0.600]; headings 270; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x1: logrun.sill | solid Right wall+gate.door-jamb-right; first at [1.295, 0.000, -0.798]; headings 275; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x2: logrun.sill | solid Right wall; first at [1.195, 0.000, -0.807]; headings 280,285; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  preset logrun: 72 headings: 0 at a wall's end, 28 stand otherwise, 44 walk 12 s free, 29 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 17473 ms
+preset roots: at roots.curtains, feet [0.000, 0.000, -14.600]
+  WALL END: heading 5: stands at [2.022, 0.000, -19.008] in roots.thin, tick 255; held by: solid Square pier, right 2; with the mend 1.079 m on in 1 s
+  WALL END: heading 170: stands at [-1.164, 0.000, -13.184] in roots.curtains, tick 116; held by: solid Entry wall, left of the way in+Left wall; with the mend 0.786 m on in 1 s
+  WALL END: heading 175: stands at [-1.062, 0.000, -13.069] in roots.curtains, tick 117; held by: solid Entry wall, left of the way in+Left wall; with the mend 1.052 m on in 1 s
+  WALL END: heading 200: stands at [-1.049, 0.000, -7.895] in roots.curtains, tick 345; held by: solid Left wall+Wall pier, left; with the mend 0.769 m on in 1 s
+  WALL END: heading 245: stands at [1.063, 0.000, -13.078] in roots.curtains, tick 117; held by: solid Entry wall, right of the way in+Right wall; with the mend 1.042 m on in 1 s
+  WALL END: heading 250: stands at [1.190, 0.000, -13.194] in roots.curtains, tick 116; held by: solid Entry wall, right of the way in+Right wall; with the mend 0.828 m on in 1 s
+  OTHER x9: roots.thin | solid Right wall, lower+Square pier, right 2; first at [2.290, 0.000, -18.889]; headings 0,320,325,330,335,340,345,350,355; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x3: roots.thin | solid Hanging roots, thin, across the hall+Square pier, right 2; first at [2.123, 0.000, -20.086]; headings 10,15,20; least he gets away in 0.5 s: turning 0.650 m, back 0.463 m
+  OTHER x4: roots.thin | solid Hanging roots, thin, across the hall+Square pier, left 2; first at [-2.110, 0.000, -20.079]; headings 40,45,50,55; least he gets away in 0.5 s: turning 0.650 m, back 0.224 m
+  OTHER x1: roots.thin | solid Square pier, left 2; first at [-2.151, 0.000, -18.905]; headings 60; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x8: roots.thin | solid Left wall+Square pier, left 2; first at [-2.289, 0.000, -18.899]; headings 65,70,75,80,85,90,95,100; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x6: roots.murals | solid Entry wall, left of the way in+Left wall; first at [-2.281, 0.000, -13.204]; headings 130,135,140,145,150,155; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x2: roots.curtains | solid Entry wall, left of the way in+Left wall; first at [-2.298, 0.000, -13.214]; headings 160,165; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x4: roots.curtains | solid Left wall+Wall pier, left; first at [-1.043, 0.000, -7.903]; headings 180,185,190,195; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x5: roots.curtains | solid Right wall+Wall pier, right; first at [1.049, 0.000, -7.905]; headings 220,225,230,235,240; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x8: roots.curtains | solid Entry wall, right of the way in+Right wall, lower; first at [2.293, 0.000, -13.212]; headings 255,260,265,270,275,280,285,290; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  preset roots: 72 headings: 6 at a wall's end, 50 stand otherwise, 16 walk 12 s free, 0 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 24303 ms
+preset flooded: at flooded.foot, feet [0.000, -2.200, -32.200]
+  WALL END: heading 10: stands at [1.520, -2.200, -35.409] in flooded.foot, tick 668; held by: solid Carved head on the right wall, near (no ring); with the mend 0.660 m on in 1 s
+  WALL END: heading 120: stands at [-1.062, -2.200, -32.045] in flooded.foot, tick 124; held by: solid Entry wall, left of the stair mouth+Stair side wall, left; with the mend 0.637 m on in 1 s
+  WALL END: heading 125: stands at [-1.011, -2.200, -31.966] in flooded.foot, tick 120; held by: solid Entry wall, left of the stair mouth+Stair side wall, left; with the mend 0.341 m on in 1 s
+  WALL END: heading 280: stands at [1.016, -2.200, -31.980] in flooded.foot, tick 123; held by: solid Entry wall, right of the stair mouth+Stair side wall, right; with the mend 0.459 m on in 1 s
+  WALL END: heading 285: stands at [1.089, -2.200, -32.067] in flooded.foot, tick 127; held by: solid Entry wall, right of the stair mouth+Stair side wall, right; with the mend 0.651 m on in 1 s
+  OTHER x11: flooded.foot | solid Carved head on the right wall, near (no ring)+Right wall; first at [1.846, -2.200, -35.298]; headings 0,5,315,320,325,330,335,340,345,350,355; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x14: flooded.foot | solid Deep pool, main part, with its kerb+Left wall, near part; first at [-1.847, -2.200, -32.743]; headings 40,45,50,55,60,65,70,75,80,85,90,95,100,105; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x1: flooded.foot | solid Entry wall, left of the stair mouth+Left wall, near part+Stair side wall, left; first at [-1.840, -2.200, -32.100]; headings 115; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x2: flooded.foot | solid Entry wall, left of the stair mouth+Stair side wall, left and no floor ahead; first at [-0.997, -2.200, -31.901]; headings 130,135; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x11: flooded.foot | solid Far wall, left of the way on+Stair side wall, left and no floor ahead; first at [-0.997, -0.200, -28.606]; headings 140,145,150,155,160,165,170,175,180,185,190; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x10: flooded.foot | solid Far wall, right of the way on+Stair side wall, right and no floor ahead; first at [0.997, -0.200, -28.601]; headings 215,220,225,230,235,240,245,250,255,260; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x3: flooded.foot | solid Entry wall, right of the stair mouth+Stair side wall, right and no floor ahead; first at [1.000, -2.200, -31.900]; headings 265,270,275; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x1: flooded.foot | solid Entry wall, right of the stair mouth+Right wall+Stair side wall, right; first at [1.842, -2.200, -32.100]; headings 290; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  preset flooded: 72 headings: 5 at a wall's end, 53 stand otherwise, 14 walk 12 s free, 0 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 23715 ms
+preset sideroom: at sideroom.cell, feet [-4.700, -1.000, -36.700]
+  WALL END: heading 15: stands at [-6.404, -1.000, -36.537] in sideroom.cell, tick 110; held by: solid Skeleton sitting against the back wall; with the mend 1.085 m on in 1 s
+  WALL END: heading 40: stands at [-5.148, -1.000, -36.447] in sideroom.cell, tick 55; held by: solid Jamb, left of the camera; with the mend 1.133 m on in 1 s
+  WALL END: heading 45: stands at [-5.088, -1.000, -36.423] in sideroom.cell, tick 53; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 1.020 m on in 1 s
+  WALL END: heading 50: stands at [-5.062, -1.000, -36.404] in sideroom.cell, tick 53; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 0.839 m on in 1 s
+  WALL END: heading 55: stands at [-5.064, -1.000, -36.406] in sideroom.cell, tick 55; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 0.684 m on in 1 s
+  WALL END: heading 60: stands at [-5.086, -1.000, -36.416] in sideroom.cell, tick 59; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 0.670 m on in 1 s
+  WALL END: heading 145: stands at [-2.182, -2.200, -36.305] in flooded.open, tick 300; held by: solid Deep pool, main part, with its kerb+Left wall, near part; with the mend 0.317 m on in 1 s
+  WALL END: heading 150: stands at [-2.179, -2.200, -36.307] in flooded.open, tick 280; held by: solid Deep pool, main part, with its kerb+Left wall, near part; with the mend 0.426 m on in 1 s
+  WALL END: heading 155: stands at [-2.188, -2.200, -36.300] in flooded.open, tick 263; held by: solid Deep pool, main part, with its kerb+Left wall, near part; with the mend 0.462 m on in 1 s
+  WALL END: heading 160: stands at [-2.187, -2.200, -36.304] in flooded.open, tick 251; held by: solid Deep pool, main part, with its kerb+Left wall, near part; with the mend 0.506 m on in 1 s
+  WALL END: heading 165: stands at [-2.188, -2.200, -36.301] in flooded.open, tick 241; held by: solid Deep pool, main part, with its kerb+Left wall, near part; with the mend 0.547 m on in 1 s
+  WALL END: heading 170: stands at [-2.184, -2.200, -36.301] in flooded.open, tick 234; held by: solid Deep pool, main part, with its kerb+Left wall, near part; with the mend 0.602 m on in 1 s
+  WALL END: heading 175: stands at [-2.182, -2.200, -36.301] in flooded.open, tick 229; held by: solid Deep pool, main part, with its kerb+Left wall, near part; with the mend 0.631 m on in 1 s
+  WALL END: heading 180: stands at [-2.158, -2.200, -36.319] in flooded.open, tick 229; held by: solid Deep pool, main part, with its kerb+Left wall, near part; with the mend 0.658 m on in 1 s
+  WALL END: heading 210: stands at [0.683, -2.200, -38.426] in flooded.open, tick 576; held by: solid Carved head on the back wall, right (ring); with the mend 0.533 m on in 1 s
+  WALL END: heading 225: stands at [0.502, -2.200, -38.868] in flooded.open, tick 549; held by: solid Back wall, right of the far door; with the mend 0.681 m on in 1 s
+  WALL END: heading 325: stands at [-5.071, -0.845, -36.988] in sideroom.cell, tick 55; held by: solid Jamb, right of the camera+Side passage wall, south; with the mend 0.811 m on in 1 s
+  WALL END: heading 330: stands at [-5.068, -0.845, -36.989] in sideroom.cell, tick 53; held by: solid Jamb, right of the camera+Side passage wall, south; with the mend 0.935 m on in 1 s
+  WALL END: heading 335: stands at [-5.111, -0.845, -36.970] in sideroom.cell, tick 54; held by: solid Jamb, right of the camera; with the mend 1.110 m on in 1 s
+  OTHER x5: sideroom.cell | solid Cell back wall+Cell wall, right of the camera; first at [-7.500, -1.000, -38.648]; headings 0,340,345,350,355; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x1: sideroom.cell | solid Cell back wall+Skeleton sitting against the back wall; first at [-7.495, -1.000, -36.560]; headings 10; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x4: sideroom.cell | solid Cell wall, left of the camera+Skeleton sitting against the back wall; first at [-6.298, -1.000, -36.252]; headings 20,25,30,35; least he gets away in 0.5 s: turning 0.650 m, back 0.629 m
+  OTHER x7: sideroom.cell | solid Jamb, left of the camera+Side passage wall, north; first at [-5.080, -1.000, -36.414]; headings 65,70,75,80,85,90,95; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x5: flooded.open | solid Deep pool, main part, with its kerb+Left wall, near part; first at [-2.176, -2.200, -36.307]; headings 120,125,130,135,140; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x1: flooded.open | solid Deep pool, far part, with its kerb+Deep pool, main part, with its kerb; first at [-1.001, -2.200, -36.351]; headings 185; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x1: flooded.open | solid Carved head on the back wall, right (ring)+Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water); first at [1.402, -2.200, -38.350]; headings 205; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x2: flooded.open | solid Back wall, right of the far door+Carved head on the back wall, right (ring); first at [0.633, -2.200, -38.710]; headings 215,220; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x8: sideroom.cell | solid Jamb, right of the camera+Side passage wall, south; first at [-5.093, -0.845, -36.980]; headings 285,290,295,300,305,310,315,320; least he gets away in 0.5 s: turning 0.650 m, back 0.564 m
+  preset sideroom: 72 headings: 19 at a wall's end, 34 stand otherwise, 19 walk 12 s free, 0 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 21539 ms
+preset heart: at heart.chamber, feet [0.000, -2.000, -39.500]
+  WALL END: heading 115: stands at [-5.051, -1.000, -36.400] in heart.chamber, tick 709; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 1.062 m on in 1 s
+  WALL END: heading 120: stands at [-5.062, -1.000, -36.402] in heart.chamber, tick 655; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 1.040 m on in 1 s
+  WALL END: heading 125: stands at [-5.060, -1.000, -36.401] in heart.chamber, tick 624; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 0.946 m on in 1 s
+  WALL END: heading 130: stands at [-5.064, -1.000, -36.404] in heart.chamber, tick 610; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 0.856 m on in 1 s
+  WALL END: heading 135: stands at [-5.069, -1.000, -36.403] in heart.chamber, tick 611; held by: solid Jamb, left of the camera+Side passage wall, north; with the mend 0.712 m on in 1 s
+  WALL END: heading 205: stands at [1.546, -2.200, -36.533] in heart.chamber, tick 318; held by: solid Carved head on the right wall, near (no ring); with the mend 0.552 m on in 1 s
+  WALL END: heading 315: stands at [2.134, -1.000, -43.324] in heart.chamber, tick 348; held by: solid Fallen fragment carved with ripple rings, near right; with the mend 0.326 m on in 1 s
+  WALL END: heading 320: stands at [2.065, -1.000, -43.547] in heart.chamber, tick 337; held by: solid Fallen fragment carved with ripple rings, near right; with the mend 1.284 m on in 1 s
+  WALL END: heading 335: stands at [2.970, -1.000, -46.930] in heart.altar, tick 463; held by: solid Pier with roots, near right; with the mend 0.632 m on in 1 s
+  OTHER x1: heart.freed | solid Altar under the tree; first at [0.000, -1.000, -45.995]; headings 0; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x1: heart.chamber | solid Fallen slab carved with ripple rings, near left; first at [-1.887, -1.000, -43.650]; headings 35; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x6: heart.chamber | solid Chamber wall, run 14+Fallen slab carved with ripple rings, near left; first at [-3.050, -1.000, -42.864]; headings 45,50,55,60,65,70; least he gets away in 0.5 s: turning 0.650 m, back 0.627 m
+  OTHER x1: heart.chamber | solid Back wall, left of the far door+Passage wall, left; first at [-0.490, -2.000, -39.500]; headings 90; least he gets away in 0.5 s: turning 0.640 m, back 0.350 m
+  OTHER x5: heart.chamber | solid Left wall, near part+Side passage wall, north; first at [-2.475, -2.200, -36.302]; headings 140,145,150,155,160; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x1: heart.chamber | solid Deep pool, far part, with its kerb; first at [-0.000, -2.200, -37.855]; headings 180; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x9: heart.chamber | solid Carved head on the right wall, near (no ring)+Right wall; first at [1.846, -2.200, -36.606]; headings 210,215,220,225,230,235,240,245,250; least he gets away in 0.5 s: turning 0.350 m, back 0.350 m
+  OTHER x1: heart.chamber | solid Back wall, right of the far door+Passage wall, right; first at [0.490, -2.000, -39.500]; headings 270; least he gets away in 0.5 s: turning 0.640 m, back 0.350 m
+  OTHER x5: heart.chamber | solid Chamber wall, run 2+Fallen fragment carved with ripple rings, near right; first at [3.003, -1.000, -42.814]; headings 290,295,300,305,310; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x2: heart.altar | solid Chamber wall, run 5+Chamber wall, run 6; first at [4.070, -1.000, -49.319]; headings 325,330; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  OTHER x2: heart.altar | solid Chamber wall, run 6+Chamber wall, run 7; first at [2.718, -1.000, -50.670]; headings 340,345; least he gets away in 0.5 s: turning 0.650 m, back 0.650 m
+  preset heart: 72 headings: 9 at a wall's end, 34 stand otherwise, 29 walk 12 s free, 0 set back; no floor under the feet: 0 readings; in a solid: 0 readings; 29207 ms
+DONE

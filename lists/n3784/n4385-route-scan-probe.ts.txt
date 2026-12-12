@@ -1,0 +1,129 @@
+// A scratch probe, not for git (n4385): the scan carried on through the presets after the start, in the order a
+// person meets them, to the heart. Node only. The ends of walls are counted and skipped; every other stand is
+// sorted by what holds him there, by code; and from the stop at the near mooring post, how he gets on.
+import { it } from 'vitest';
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { Shape, TickInputs, WorldState } from '../../src/walk/contract.ts';
+import { bottomOf, gapOrDepth, inside, topOf } from '../../src/walk/geometry.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, movingOf, stepState, stillInputs } from '../../src/walk/state.ts';
+import { stepState as stepMended } from '../../src/walk/zz-scratch-state-wallend.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+
+const OUT = 'out/work/scratch/route-scan.txt';
+it('scratch: the scan to the heart', () => {
+  const sources = readWalkSources(resolve(__dirname, '..', '..'));
+  const world = makeWorld(sources, gatherSystems());
+  const seed = sources.config.seed;
+  const hz = Math.round(1 / world.tickSeconds);
+  const halfM = sources.config.walk.bodyWidthM / 2;
+  const riseM = sources.config.walk.build.stepRiseM;
+  const headM = stillInputs(world).head.p[1];
+  writeFileSync(OUT, `tickHz ${hz}; halfM ${halfM}; riseM ${riseM}; headM ${headM}; solids ${world.ground.solids.length}; floors ${world.ground.floors.length}\n`);
+  const flat = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
+  const f = (p: readonly number[]): string => `[${p.map((c) => c.toFixed(3)).join(', ')}]`;
+  const W = (fw = 1, rt = 0): TickInputs => ({ ...stillInputs(world), move: { forward: fw, right: rt, run: false } });
+  const turn = (s: WorldState, deg: number): WorldState => stepState(world, s, { ...W(0), turnDeg: deg }).state;
+  const go = (s: WorldState, inp: TickInputs, n: number): WorldState => { let x = s; for (let i = 0; i < n; i += 1) x = stepState(world, x, inp).state; return x; };
+  const solidsAt = (s: WorldState): { id: string; shape: Shape }[] => [...world.ground.solids, ...movingOf(world, s).flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => ({ id: x.id, shape: x.shape })))];
+  const floorsAt = (s: WorldState): { id: string; shape: Shape }[] => [...world.ground.floors, ...movingOf(world, s).flatMap((m) => m.moving.floors)];
+  const topFloor = (s: WorldState, x: number, z: number): number | null => { let t: number | null = null; for (const fl of floorsAt(s)) if (inside(fl.shape, x, z)) { const y = topOf(fl.shape); if (t === null || y > t) t = y; } return t; };
+  const inBand = (sh: Shape, y: number): boolean => topOf(sh) > y + riseM + 1e-9 && bottomOf(sh) < y + headM;
+  const why = (s: WorldState): string => {
+    const [x, y, z] = s.walker.feet;
+    const near = solidsAt(s).filter((o) => inBand(o.shape, y) && gapOrDepth(o.shape, x, z) <= halfM + 0.03).map((o) => o.id).sort();
+    const yaw = (s.walker.rig.yawDeg * Math.PI) / 180;
+    const ax = x - Math.sin(yaw) * 0.1; const az = z - Math.cos(yaw) * 0.1;
+    const here = topFloor(s, x, z); const ahead = topFloor(s, ax, az);
+    const edge = ahead === null ? 'no floor ahead' : here !== null && ahead - y > riseM + 1e-9 ? `a rise of ${(ahead - y).toFixed(2)} m ahead` : here !== null && y - ahead > riseM + 1e-9 ? `a drop of ${(y - ahead).toFixed(2)} m ahead` : '';
+    if (near.length && edge) return `solid ${near.join('+')} and ${edge}`;
+    if (near.length) return `solid ${near.join('+')}`;
+    return edge || 'NOTHING FOUND IN HIS WAY';
+  };
+  const freedBy = (s: WorldState): { bestM: number; backM: number } => {
+    let bestM = 0;
+    for (let d = 0; d < 360; d += 15) bestM = Math.max(bestM, flat(s.walker.feet, go(turn(s, d), W(), hz / 2).walker.feet));
+    return { bestM, backM: flat(s.walker.feet, go(s, W(-1), hz / 2).walker.feet) };
+  };
+
+  // Item 3 first: from the stop at the near mooring post.
+  {
+    let s = turn(makeState(world, seed, 'start'), 320);
+    let still = 0;
+    for (let i = 0; i < 12 * hz && still < hz / 2; i += 1) { const b = s.walker.feet; s = stepState(world, s, W()).state; still = flat(b, s.walker.feet) < 1e-9 ? still + 1 : 0; }
+    appendFileSync(OUT, `ITEM 3: the stop: ${f(s.walker.feet)}, tick ${s.tick}, at ${s.walker.table.at}, rig yaw ${s.walker.rig.yawDeg.toFixed(1)}; held by: ${why(s)}\n`);
+    for (const sign of [1, -1]) {
+      let found = 0; let foundM = 0; const row: string[] = [];
+      for (let d = 1; d <= 180; d += 1) {
+        const m = flat(s.walker.feet, go(turn(s, sign * d), W(), hz).walker.feet);
+        if (d <= 12 || d % 15 === 0) row.push(`${d}:${m.toFixed(3)}`);
+        if (!found && m > 0.05) { found = d; foundM = m; }
+      }
+      appendFileSync(OUT, `  turn ${sign > 0 ? 'left' : 'right'}: the smallest turn that moves him over 0.05 m in 1 s of W: ${found || 'NONE to 180'} deg (${foundM.toFixed(3)} m); m in 1 s by deg: ${row.join(' ')}\n`);
+    }
+    const back = go(s, W(-1), hz);
+    const again = go(back, W(), 3 * hz);
+    appendFileSync(OUT, `  back (S) 1 s: ${flat(s.walker.feet, back.walker.feet).toFixed(3)} m to ${f(back.walker.feet)}; then W 3 s at the same heading: at ${f(again.walker.feet)}, ${flat(s.walker.feet, again.walker.feet).toFixed(3)} m from the stop\n`);
+    for (const [name, rt] of [['right (D)', 1], ['left (A)', -1]] as const) {
+      const side = go(s, W(0, rt), hz); const on = go(side, W(), 3 * hz);
+      appendFileSync(OUT, `  side step ${name} 1 s: ${flat(s.walker.feet, side.walker.feet).toFixed(3)} m to ${f(side.walker.feet)}; then W 3 s: at ${f(on.walker.feet)}, ${flat(s.walker.feet, on.walker.feet).toFixed(3)} m from the stop\n`);
+    }
+    const mend = go(s, W(), 0); let m2 = mend; for (let i = 0; i < 3 * hz; i += 1) m2 = stepMended(world, m2, W()).state;
+    appendFileSync(OUT, `  with the mend, W 3 s: at ${f(m2.walker.feet)}, ${flat(s.walker.feet, m2.walker.feet).toFixed(3)} m on\n`);
+  }
+
+  for (const preset of ['landing', 'boardwalk', 'crossing', 'causeway', 'gate', 'logrun', 'roots', 'flooded', 'sideroom', 'heart']) {
+    let first: WorldState;
+    try { first = makeState(world, seed, preset); } catch (e) { appendFileSync(OUT, `preset ${preset}: NOT MADE: ${String(e).slice(0, 160)}\n`); continue; }
+    const t0 = Date.now(); let ends = 0; let free = 0; let others = 0; let setBacks = 0;
+    appendFileSync(OUT, `preset ${preset}: at ${first.walker.table.at}, feet ${f(first.walker.feet)}\n`);
+    const startIn = new Set(solidsAt(first).filter((o) => gapOrDepth(o.shape, first.walker.feet[0], first.walker.feet[2]) < halfM).map((o) => o.id));
+    const kinds = new Map<string, { n: number; at: string; heads: number[]; bestM: number; backM: number }>();
+    const seen = new Map<string, { bestM: number; backM: number }>();
+    let noFloor = ''; let noFloorN = 0; let through = ''; let throughN = 0;
+    for (let h = 0; h < 360; h += 5) {
+      let state = turn(first, h);
+      let still = 0; let stood = false;
+      for (let i = 0; i < 12 * hz; i += 1) {
+        const before = state.walker.feet;
+        const r = stepState(world, state, W());
+        state = r.state;
+        if (r.events.some((e) => e.kind === 'setBack')) { setBacks += 1; break; }
+        const [x, y, z] = state.walker.feet;
+        if (i % 6 === 0) {
+          const top = topFloor(state, x, z);
+          if (top === null || y - top > 0.011) { noFloorN += 1; if (!noFloor) noFloor = `heading ${h}, tick ${state.tick}, feet ${f(state.walker.feet)}, top floor there ${top === null ? 'NONE' : top.toFixed(3)}`; }
+          for (const o of solidsAt(state)) {
+            if (startIn.has(o.id) || !inBand(o.shape, y)) continue;
+            const depth = halfM - gapOrDepth(o.shape, x, z);
+            if (depth > 0.02) { throughN += 1; if (!through) through = `heading ${h}, tick ${state.tick}, feet ${f(state.walker.feet)}, ${depth.toFixed(3)} m into ${o.id}`; break; }
+          }
+        }
+        still = flat(before, state.walker.feet) < 1e-9 ? still + 1 : 0;
+        if (still >= hz / 2) { stood = true; break; }
+      }
+      if (!stood) { free += 1; continue; }
+      let mended = state;
+      for (let i = 0; i < hz; i += 1) mended = stepMended(world, mended, W()).state;
+      const goesM = flat(state.walker.feet, mended.walker.feet);
+      const plain = go(state, W(), hz);
+      if (goesM > 0.3 && flat(state.walker.feet, plain.walker.feet) < 1e-6) {
+        ends += 1;
+        appendFileSync(OUT, `  WALL END: heading ${h}: stands at ${f(state.walker.feet)} in ${state.walker.table.at}, tick ${state.tick}; held by: ${why(state)}; with the mend ${goesM.toFixed(3)} m on in 1 s\n`);
+        continue;
+      }
+      others += 1;
+      const key = `${state.walker.table.at} | ${why(state)}`;
+      const spot = state.walker.feet.map((c) => c.toFixed(1)).join(',');
+      let fr = seen.get(spot);
+      if (!fr) { fr = freedBy(state); seen.set(spot, fr); }
+      const k = kinds.get(key) ?? { n: 0, at: f(state.walker.feet), heads: [], bestM: Infinity, backM: Infinity };
+      k.n += 1; k.heads.push(h); k.bestM = Math.min(k.bestM, fr.bestM); k.backM = Math.min(k.backM, fr.backM);
+      kinds.set(key, k);
+    }
+    for (const [key, k] of kinds) appendFileSync(OUT, `  OTHER x${k.n}: ${key}; first at ${k.at}; headings ${k.heads.join(',')}; least he gets away in 0.5 s: turning ${k.bestM.toFixed(3)} m, back ${k.backM.toFixed(3)} m${k.bestM < 0.05 && k.backM < 0.05 ? '  <<< HELD FAST' : ''}\n`);
+    appendFileSync(OUT, `  preset ${preset}: 72 headings: ${ends} at a wall's end, ${others} stand otherwise, ${free} walk 12 s free, ${setBacks} set back; no floor under the feet: ${noFloorN} readings${noFloor ? ` (first: ${noFloor})` : ''}; in a solid: ${throughN} readings${through ? ` (first: ${through})` : ''}; ${Date.now() - t0} ms\n`);
+  }
+  appendFileSync(OUT, 'DONE\n');
+}, 3600000);
