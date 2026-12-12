@@ -1,0 +1,457 @@
+{
+ "frame": [
+  2720,
+  1530
+ ],
+ "stonesInTheFile": 3,
+ "views": {
+  "roots.murals": {
+   "p": [
+    0.8,
+    1.65,
+    -16
+   ],
+   "look_at": [
+    2.475,
+    1.7,
+    -16.1
+   ],
+   "vfov_deg": 42.996,
+   "stones": [
+    {
+     "stone": 1,
+     "figure": "disc over crescent",
+     "z": [
+      -17.511,
+      -16.806
+     ],
+     "y": [
+      1.249,
+      2.15
+     ],
+     "acrossM": 0.705,
+     "highM": 0.901,
+     "fromTheEyeM": 2.037,
+     "shareOfTheFrame": 0.1357,
+     "shareOfItInTheFrame": 0.725,
+     "allBeforeTheCamera": true
+    },
+    {
+     "stone": 2,
+     "figure": "rings",
+     "z": [
+      -16.806,
+      -16.1
+     ],
+     "y": [
+      1.25,
+      2.151
+     ],
+     "acrossM": 0.705,
+     "highM": 0.902,
+     "fromTheEyeM": 1.736,
+     "shareOfTheFrame": 0.2017,
+     "shareOfItInTheFrame": 1.0,
+     "allBeforeTheCamera": true
+    },
+    {
+     "stone": 3,
+     "figure": "patches",
+     "z": [
+      -16.1,
+      -15.395
+     ],
+     "y": [
+      1.249,
+      2.15
+     ],
+     "acrossM": 0.705,
+     "highM": 0.9,
+     "fromTheEyeM": 1.696,
+     "shareOfTheFrame": 0.217,
+     "shareOfItInTheFrame": 1.0,
+     "allBeforeTheCamera": true
+    }
+   ],
+   "signs": [
+    {
+     "ring": "Ring under the surface",
+     "turn": 1,
+     "dots": 1,
+     "at": [
+      2.471,
+      1.52,
+      -15.749
+     ],
+     "acrossM": 0.114,
+     "highM": 0.119,
+     "paintPoints": 780,
+     "shareOfTheFrame": 0.00461,
+     "pxAt2720": [
+      137.3,
+      141.5
+     ],
+     "pxAt640": [
+      32.3,
+      33.3
+     ],
+     "fromTheEyeM": 1.694
+    },
+    {
+     "ring": "Ring, right wall far head (half in the water)",
+     "turn": 2,
+     "dots": 2,
+     "at": [
+      2.471,
+      1.745,
+      -15.488
+     ],
+     "acrossM": 0.14,
+     "highM": 0.12,
+     "paintPoints": 729,
+     "shareOfTheFrame": 0.00578,
+     "pxAt2720": [
+      170.8,
+      142.6
+     ],
+     "pxAt640": [
+      40.2,
+      33.6
+     ],
+     "fromTheEyeM": 1.749
+    },
+    {
+     "ring": "Ring, back wall right head",
+     "turn": 3,
+     "dots": 3,
+     "at": [
+      2.471,
+      1.88,
+      -15.564
+     ],
+     "acrossM": 0.142,
+     "highM": 0.14,
+     "paintPoints": 382,
+     "shareOfTheFrame": 0.00672,
+     "pxAt2720": [
+      171.8,
+      165.7
+     ],
+     "pxAt640": [
+      40.4,
+      39.0
+     ],
+     "fromTheEyeM": 1.741
+    },
+    {
+     "ring": "Ring, back wall left head",
+     "turn": 4,
+     "dots": 4,
+     "at": [
+      2.471,
+      1.88,
+      -16.008
+     ],
+     "acrossM": 0.114,
+     "highM": 0.112,
+     "paintPoints": 816,
+     "shareOfTheFrame": 0.00414,
+     "pxAt2720": [
+      133.2,
+      130.5
+     ],
+     "pxAt640": [
+      31.3,
+      30.7
+     ],
+     "fromTheEyeM": 1.686
+    }
+   ]
+  },
+  "roots.test (the camera of S07)": {
+   "p": [
+    0.075,
+    0.275,
+    -15.086
+   ],
+   "look_at": [
+    -0.107,
+    1.506,
+    -19.928
+   ],
+   "vfov_deg": 58.84,
+   "stones": [
+    {
+     "stone": 1,
+     "figure": "disc over crescent",
+     "z": [
+      -17.511,
+      -16.806
+     ],
+     "y": [
+      1.249,
+      2.15
+     ],
+     "acrossM": 0.705,
+     "highM": 0.901,
+     "fromTheEyeM": 3.476,
+     "shareOfTheFrame": 0.0094,
+     "shareOfItInTheFrame": 0.156,
+     "allBeforeTheCamera": true
+    },
+    {
+     "stone": 2,
+     "figure": "rings",
+     "z": [
+      -16.806,
+      -16.1
+     ],
+     "y": [
+      1.25,
+      2.151
+     ],
+     "acrossM": 0.705,
+     "highM": 0.902,
+     "fromTheEyeM": 3.109,
+     "shareOfTheFrame": 0.0,
+     "shareOfItInTheFrame": 0.0,
+     "allBeforeTheCamera": true
+    },
+    {
+     "stone": 3,
+     "figure": "patches",
+     "z": [
+      -16.1,
+      -15.395
+     ],
+     "y": [
+      1.249,
+      2.15
+     ],
+     "acrossM": 0.705,
+     "highM": 0.9,
+     "fromTheEyeM": 2.87,
+     "shareOfTheFrame": 0.0,
+     "shareOfItInTheFrame": 0.0,
+     "allBeforeTheCamera": true
+    }
+   ],
+   "signs": [
+    {
+     "ring": "Ring under the surface",
+     "turn": 1,
+     "dots": 1,
+     "at": [
+      2.471,
+      1.52,
+      -15.749
+     ],
+     "acrossM": 0.114,
+     "highM": 0.119,
+     "paintPoints": 780,
+     "shareOfTheFrame": 0.0,
+     "pxAt2720": null,
+     "pxAt640": null,
+     "fromTheEyeM": 2.779
+    },
+    {
+     "ring": "Ring, right wall far head (half in the water)",
+     "turn": 2,
+     "dots": 2,
+     "at": [
+      2.471,
+      1.745,
+      -15.488
+     ],
+     "acrossM": 0.14,
+     "highM": 0.12,
+     "paintPoints": 729,
+     "shareOfTheFrame": 0.0,
+     "pxAt2720": null,
+     "pxAt640": null,
+     "fromTheEyeM": 2.839
+    },
+    {
+     "ring": "Ring, back wall right head",
+     "turn": 3,
+     "dots": 3,
+     "at": [
+      2.471,
+      1.88,
+      -15.564
+     ],
+     "acrossM": 0.142,
+     "highM": 0.14,
+     "paintPoints": 382,
+     "shareOfTheFrame": 0.0,
+     "pxAt2720": null,
+     "pxAt640": null,
+     "fromTheEyeM": 2.922
+    },
+    {
+     "ring": "Ring, back wall left head",
+     "turn": 4,
+     "dots": 4,
+     "at": [
+      2.471,
+      1.88,
+      -16.008
+     ],
+     "acrossM": 0.114,
+     "highM": 0.112,
+     "paintPoints": 816,
+     "shareOfTheFrame": 0.0,
+     "pxAt2720": null,
+     "pxAt640": null,
+     "fromTheEyeM": 3.027
+    }
+   ]
+  },
+  "roots.walker": {
+   "p": [
+    0.075,
+    1.65,
+    -15.086
+   ],
+   "look_at": [
+    -0.107,
+    1.65,
+    -19.928
+   ],
+   "vfov_deg": 42.996,
+   "stones": [
+    {
+     "stone": 1,
+     "figure": "disc over crescent",
+     "z": [
+      -17.511,
+      -16.806
+     ],
+     "y": [
+      1.249,
+      2.15
+     ],
+     "acrossM": 0.705,
+     "highM": 0.901,
+     "fromTheEyeM": 3.171,
+     "shareOfTheFrame": 0.0,
+     "shareOfItInTheFrame": 0.0,
+     "allBeforeTheCamera": true
+    },
+    {
+     "stone": 2,
+     "figure": "rings",
+     "z": [
+      -16.806,
+      -16.1
+     ],
+     "y": [
+      1.25,
+      2.151
+     ],
+     "acrossM": 0.705,
+     "highM": 0.902,
+     "fromTheEyeM": 2.763,
+     "shareOfTheFrame": 0.0,
+     "shareOfItInTheFrame": 0.0,
+     "allBeforeTheCamera": true
+    },
+    {
+     "stone": 3,
+     "figure": "patches",
+     "z": [
+      -16.1,
+      -15.395
+     ],
+     "y": [
+      1.249,
+      2.15
+     ],
+     "acrossM": 0.705,
+     "highM": 0.9,
+     "fromTheEyeM": 2.491,
+     "shareOfTheFrame": 0.0,
+     "shareOfItInTheFrame": 0.0,
+     "allBeforeTheCamera": true
+    }
+   ],
+   "signs": [
+    {
+     "ring": "Ring under the surface",
+     "turn": 1,
+     "dots": 1,
+     "at": [
+      2.471,
+      1.52,
+      -15.749
+     ],
+     "acrossM": 0.114,
+     "highM": 0.119,
+     "paintPoints": 780,
+     "shareOfTheFrame": 0.0,
+     "pxAt2720": null,
+     "pxAt640": null,
+     "fromTheEyeM": 2.488
+    },
+    {
+     "ring": "Ring, right wall far head (half in the water)",
+     "turn": 2,
+     "dots": 2,
+     "at": [
+      2.471,
+      1.745,
+      -15.488
+     ],
+     "acrossM": 0.14,
+     "highM": 0.12,
+     "paintPoints": 729,
+     "shareOfTheFrame": 0.0,
+     "pxAt2720": null,
+     "pxAt640": null,
+     "fromTheEyeM": 2.43
+    },
+    {
+     "ring": "Ring, back wall right head",
+     "turn": 3,
+     "dots": 3,
+     "at": [
+      2.471,
+      1.88,
+      -15.564
+     ],
+     "acrossM": 0.142,
+     "highM": 0.14,
+     "paintPoints": 382,
+     "shareOfTheFrame": 0.0,
+     "pxAt2720": null,
+     "pxAt640": null,
+     "fromTheEyeM": 2.453
+    },
+    {
+     "ring": "Ring, back wall left head",
+     "turn": 4,
+     "dots": 4,
+     "at": [
+      2.471,
+      1.88,
+      -16.008
+     ],
+     "acrossM": 0.114,
+     "highM": 0.112,
+     "paintPoints": 816,
+     "shareOfTheFrame": 0.0,
+     "pxAt2720": null,
+     "pxAt640": null,
+     "fromTheEyeM": 2.577
+    }
+   ]
+  }
+ },
+ "order": [
+  "Ring under the surface",
+  "Ring, right wall far head (half in the water)",
+  "Ring, back wall right head",
+  "Ring, back wall left head"
+ ],
+ "dotM": 0.011
+}
