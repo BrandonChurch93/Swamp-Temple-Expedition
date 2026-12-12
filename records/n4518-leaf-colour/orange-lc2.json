@@ -1,0 +1,140 @@
+{
+ "camera": {
+  "p": [
+   -0.301,
+   0.225,
+   -39.8
+  ],
+  "lookAt": [
+   -0.175,
+   0.179,
+   -44.798
+  ],
+  "vfovDeg": 34.62
+ },
+ "floorTopY": -0.9999999999999999,
+ "innerRingM": 5.0,
+ "pictures": {
+  "lc2": {
+   "file": "out/work/wt-far2/out/work/trunk/lc2.png",
+   "sizePx": [
+    1280,
+    720
+   ],
+   "floorPixels": 157616,
+   "floorShareOfPicture": 0.171,
+   "orangeShareOfFloor": {
+    "leaf": 0.1827,
+    "leafNarrow": 0.1683,
+    "leafWide": 0.1897,
+    "gold": 0.0792
+   },
+   "floorMeanColourBytes": [
+    73.3,
+    65.0,
+    41.6
+   ],
+   "orangeMeanColourBytes": [
+    102.0,
+    62.8,
+    31.4
+   ],
+   "byPlace": {
+    "roots": {
+     "shareOfFloorPixels": 0.2061,
+     "orangeShareThere": 0.1904,
+     "shareOfAllOrange": 0.2148
+    },
+    "block": {
+     "shareOfFloorPixels": 0.1105,
+     "orangeShareThere": 0.2472,
+     "shareOfAllOrange": 0.1496
+    },
+    "wall": {
+     "shareOfFloorPixels": 0.0164,
+     "orangeShareThere": 0.0,
+     "shareOfAllOrange": 0.0
+    },
+    "open": {
+     "shareOfFloorPixels": 0.6669,
+     "orangeShareThere": 0.1741,
+     "shareOfAllOrange": 0.6356
+    }
+   },
+   "fromAbove": {
+    "cellM": 0.05,
+    "floorSeenM2": 18.24,
+    "orangeM2": 2.16,
+    "orangeShareOfSeenFloor": 0.1185,
+    "inDriftsM2": 1.5,
+    "scatterM2": 0.67,
+    "drifts": 2
+   },
+   "fullestSquareMetres": [
+    {
+     "middleXZ": [
+      1.68,
+      -43.62
+     ],
+     "fromTheEyeM": 4.31,
+     "orangeShare": 0.82,
+     "seenM2": 0.5
+    },
+    {
+     "middleXZ": [
+      1.03,
+      -46.23
+     ],
+     "fromTheEyeM": 6.56,
+     "orangeShare": 0.7,
+     "seenM2": 0.53
+    },
+    {
+     "middleXZ": [
+      1.18,
+      -44.67
+     ],
+     "fromTheEyeM": 5.09,
+     "orangeShare": 0.487,
+     "seenM2": 1.0
+    }
+   ],
+   "drifts": [
+    {
+     "middleXZ": [
+      1.33,
+      -44.22
+     ],
+     "fromTheEyeM": 4.71,
+     "areaM2": 0.98,
+     "lengthM": 1.85,
+     "widthM": 1.13,
+     "longOverWide": 1.63,
+     "longAxisDegFromX": 74.0,
+     "orangeShareInside": 0.76,
+     "toRootsM": 1.86,
+     "toBlockOrPierM": 1.17,
+     "toWallM": 2.27,
+     "place": "open"
+    },
+    {
+     "middleXZ": [
+      1.1,
+      -45.98
+     ],
+     "fromTheEyeM": 6.34,
+     "areaM2": 0.52,
+     "lengthM": 1.4,
+     "widthM": 0.74,
+     "longOverWide": 1.91,
+     "longAxisDegFromX": 144.0,
+     "orangeShareInside": 0.75,
+     "toRootsM": 0.31,
+     "toBlockOrPierM": 2.26,
+     "toWallM": 3.73,
+     "place": "roots"
+    }
+   ]
+  }
+ }
+}

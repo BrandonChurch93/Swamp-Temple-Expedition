@@ -1,0 +1,241 @@
+{
+ "S12": {
+  "floorPixels": 712036,
+  "leafShareOfFloor": 0.0322,
+  "leaf": {
+   "pixels": 22914,
+   "meanLinear": [
+    0.21476,
+    0.09646,
+    0.03021
+   ],
+   "meanBytes": [
+    111.6,
+    75.0,
+    39.8
+   ],
+   "bytesOfMeanLinear": [
+    127.7,
+    87.5,
+    48.6
+   ],
+   "hueDeg": [
+    27.9,
+    30.0,
+    31.8
+   ],
+   "fullness": [
+    0.568,
+    0.636,
+    0.732
+   ],
+   "light": [
+    0.255,
+    0.396,
+    0.573
+   ]
+  },
+  "stoneBeside": {
+   "pixels": 87013,
+   "meanLinear": [
+    0.20729,
+    0.16139,
+    0.08235
+   ],
+   "meanBytes": [
+    95.8,
+    85.6,
+    59.0
+   ],
+   "bytesOfMeanLinear": [
+    125.6,
+    111.8,
+    81.0
+   ],
+   "hueDeg": [
+    37.2,
+    41.5,
+    50.0
+   ],
+   "fullness": [
+    0.328,
+    0.403,
+    0.476
+   ],
+   "light": [
+    0.157,
+    0.29,
+    0.502
+   ]
+  }
+ },
+ "page": {
+  "row": [
+   0.255,
+   0.174,
+   0.102
+  ],
+  "floorPixels": 157616,
+  "leafPixelsShareOfFloor": 0.2217,
+  "inTheLeafBandShareOfFloor": 0.0,
+  "leafPixelsInTheBand01": 0.0,
+  "leaf": {
+   "pixels": 34940,
+   "meanLinear": [
+    0.13195,
+    0.09177,
+    0.03299
+   ],
+   "meanBytes": [
+    89.2,
+    73.7,
+    42.9
+   ],
+   "bytesOfMeanLinear": [
+    101.7,
+    85.4,
+    50.9
+   ],
+   "hueDeg": [
+    37.9,
+    38.7,
+    40.0
+   ],
+   "fullness": [
+    0.527,
+    0.548,
+    0.562
+   ],
+   "light": [
+    0.259,
+    0.302,
+    0.357
+   ]
+  },
+  "leafWithTheRowBlack": {
+   "pixels": 34940,
+   "meanLinear": [
+    0.05065,
+    0.036,
+    0.01284
+   ],
+   "meanBytes": [
+    36.2,
+    29.7,
+    16.6
+   ],
+   "bytesOfMeanLinear": [
+    63.6,
+    53.3,
+    29.8
+   ],
+   "hueDeg": [
+    30.0,
+    35.5,
+    40.0
+   ],
+   "fullness": [
+    0.5,
+    0.636,
+    0.7
+   ],
+   "light": [
+    0.027,
+    0.067,
+    0.153
+   ]
+  },
+  "stoneBeside": {
+   "pixels": 40141,
+   "meanLinear": [
+    0.09001,
+    0.07969,
+    0.03427
+   ],
+   "meanBytes": [
+    63.7,
+    63.7,
+    41.8
+   ],
+   "bytesOfMeanLinear": [
+    84.6,
+    79.7,
+    51.9
+   ],
+   "hueDeg": [
+    45.0,
+    60.0,
+    85.7
+   ],
+   "fullness": [
+    0.262,
+    0.404,
+    0.447
+   ],
+   "light": [
+    0.153,
+    0.196,
+    0.333
+   ]
+  }
+ },
+ "row": {
+  "toS12sLeafPixels": [
+   0.5147,
+   0.1886,
+   0.0879
+  ],
+  "toS12sLeafOverItsStoneBeside": [
+   0.1336,
+   0.0363,
+   -0.0014
+  ],
+  "S12LeafOverStone": [
+   1.036,
+   0.598,
+   0.367
+  ],
+  "pageLeafOverStone": [
+   1.466,
+   1.152,
+   0.963
+  ]
+ },
+ "lc1": {
+  "leaf": {
+   "pixels": 34940,
+   "meanLinear": [
+    0.22471,
+    0.09743,
+    0.02958
+   ],
+   "meanBytes": [
+    122.7,
+    76.7,
+    39.6
+   ],
+   "bytesOfMeanLinear": [
+    130.4,
+    87.9,
+    48.0
+   ],
+   "hueDeg": [
+    23.2,
+    24.3,
+    27.2
+   ],
+   "fullness": [
+    0.681,
+    0.731,
+    0.75
+   ],
+   "light": [
+    0.396,
+    0.451,
+    0.51
+   ]
+  },
+  "inTheLeafBandShareOfFloor": 0.1885,
+  "leafPixelsInTheBand01": 0.8505
+ }
+}
