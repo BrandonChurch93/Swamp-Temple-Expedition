@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch136 is on `main`; batch137 is not cut.
+- Open step: batches: batch137 is on `main`; batch138 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3211,6 +3211,13 @@ none
 - Dec 11, 2026, 5:33 PM MT: The old check's 19 saved runs, 11:24:14 AM to 1:34:41 PM, exit 0 each: agent/sound-report b6fc07812, records/n4215/old-check-runs-2026-12-11.txt; the network up at each is STATED by sound.
 - Dec 11, 2026, 5:33 PM MT: The band hunt ended (the lead, 5:21 PM): no solid band on rows 694 to 746 in my captures or near's 141 pictures; a soft one under a half, tilted 19 degrees.
 - Dec 11, 2026, 5:33 PM MT: Batch 136: the new case of tests/core/page.test.mjs (part window) is UNRUN on this machine, which runs no page test; its runs are engine's and perform's, in the gate mail.
+- Dec 11, 2026, 6:35 PM MT: Landed, by addendum 019: batch 137, agent/scenes-far-gap-sideways 94ebb95e8 merged into main: far's measure of the gap walked sideways: one new test file, four cases; end list item 12, build 1
+- Dec 11, 2026, 6:35 PM MT: Recorded: the slow list grown by far's new test file src/scenes/escape/gap-sideways.test.ts, 44 s by far's own run; 61 slow files, 311 quick.
+- Dec 11, 2026, 6:35 PM MT: The light gate of 2f62d0b37 (gate mail, 6:18 PM): 30 slow files RC 0, 240 cases, six builders' machines; quick set whole here, 311 files RC 0; the other 30 not rerun.
+- Dec 11, 2026, 6:35 PM MT: On the lead's leave of 5:21 PM the staged folder site-f4be589b9-w was removed, 342 MB, free 691 to 1,032 MB; four differing files and its lists kept (out/work/in/root/ask38-removal-dec11.md).
+- Dec 11, 2026, 6:35 PM MT: Walk's stills: escape.test and escape.walker were cut at the runner's 2,400 s, never drawn; I ruled each once under 5,400 s, no third try, a cut spider still likewise; else NOT MADE.
+- Dec 11, 2026, 6:35 PM MT: Batch 137: far's gap-sideways.test.ts ran once on the merged tree in the trial g140, green; it stands in the slow list, not in the named head 2f62d0b37 or its staged folder.
+- Dec 11, 2026, 6:35 PM MT: Fault 94: mine: the trial g140's merge abort failed on a stale index entry of tests/SLOW-SET.txt; the clone stood mid-merge under a minute; mended by an index refresh and the abort; nothing landed.
 
 ## From planning (Dec 1, 2026)
 
