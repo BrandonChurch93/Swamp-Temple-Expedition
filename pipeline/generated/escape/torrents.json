@@ -14,15 +14,15 @@
     "note": "The three arcs each wall's water falls on: the speed it leaves the wall with, flat, toward the middle of the hall, then the pull. The first is the fall of the particles (units.escape.build.torrents.fall.speedMps); the second and the third are the further falls of the branch agent/hero-escape-torrents (more[2] and more[3] there), so the made water and the water in the air run on the same arcs. speedWithinMps: how near the speed measured from a sheet's own points (the middle one of them) must be to its arc's."
   },
   "sheets": {
-    "aWall": 9,
+    "aWall": 6,
     "fan01": [0.35, 0.65],
     "strayMps01": 0.04,
     "tossM": 0.14,
     "strands": 24,
     "tornFrom01": [0.12, 0.6],
     "slitM": 0.006,
-    "endWidth01": 0.3,
-    "narrowPow": 0.8,
+    "endWidth01": 0.22,
+    "narrowPow": 0.6,
     "swayM": 0.03,
     "ridgeM": [0.02, 0.06],
     "round": 1.4,
@@ -31,7 +31,7 @@
     "raggedEnd01": 0.05,
     "wrapFrom01": 0.72,
     "wrap01": 0.9,
-    "note": "The layers of one wall's water: aWall sheets, three on each arc, each leaving the lip at a height of its own (the lip's height in aWall - 1 equal steps, the slowest arc lowest in each three), so that the fastest water from the top of the lip is the outside of the mass and the slowest from its foot the inside. fan01: how much wider than its lip a sheet is at the floor, least (the inmost) and most (the outmost), as a share. strayMps01: how far a strand's own speed strays from its arc's, as a share. tossM: how far a sheet's face is thrown in and out of its arc, in broad streaks along the flow, nothing at the lip and little at the floor. strands: the strands one sheet is torn into, side by side and of unlike widths, whole across the lip. tornFrom01: between these shares of the fall the slit beside a strand opens, each at a place of its own; slitM: how wide a slit is where it opens; from there each strand grows thin to endWidth01 of its width at its end (narrowPow: how soon) and strays sideways by swayM at most, so the slits widen toward the floor. ridgeM: how far a strand's crest stands proud of its sheet, least and most, as a rope of water does; round and roundFine: how far the face leans off a crest toward its edges, and by the fine streaks, so the light draws the streaks. tip01: how much sooner a strand's edges end than its crest. raggedEnd01: the most a strand ends short of the floor, as a share of the fall; a strand also ends before the walker's way (wayClearM). wrapFrom01 and wrap01: from that share of its half width outward a sheet bends in toward the inmost arc, by wrap01 of the way at its very edge, nothing at the wall, so the layers close into one round body seen from the hall's end. Each sheet is one piece from its lip: the strands hold together above their slits."
+    "note": "The layers of one wall's water: aWall sheets, as many on each arc, each leaving the lip at a height of its own (the lip's height in aWall - 1 equal steps, the slowest arc lowest in each three), so that the fastest water from the top of the lip is the outside of the mass and the slowest from its foot the inside. fan01: how much wider than its lip a sheet is at the floor, least (the inmost) and most (the outmost), as a share. strayMps01: how far a strand's own speed strays from its arc's, as a share. tossM: how far a sheet's face is thrown in and out of its arc, in broad streaks along the flow, nothing at the lip and little at the floor. strands: the strands one sheet is torn into, side by side and of unlike widths, whole across the lip. tornFrom01: between these shares of the fall the slit beside a strand opens, each at a place of its own; slitM: how wide a slit is where it opens; from there each strand grows thin to endWidth01 of its width at its end (narrowPow: how soon) and strays sideways by swayM at most, so the slits widen toward the floor. ridgeM: how far a strand's crest stands proud of its sheet, least and most, as a rope of water does; round and roundFine: how far the face leans off a crest toward its edges, and by the fine streaks, so the light draws the streaks. tip01: how much sooner a strand's edges end than its crest. raggedEnd01: the most a strand ends short of the floor, as a share of the fall; a strand also ends before the walker's way (wayClearM). wrapFrom01 and wrap01: from that share of its half width outward a sheet bends in toward the inmost arc, by wrap01 of the way at its very edge, nothing at the wall, so the layers close into one round body seen from the hall's end. Each sheet is one piece from its lip: the strands hold together above their slits."
   },
   "tongues": {
     "aWall": 40,
