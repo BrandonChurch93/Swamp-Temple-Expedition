@@ -32,8 +32,8 @@ RISER_Z0, TREAD_M, RISER_M, RISERS = 20.0, 0.35, 0.2, 6
 HALF_FLIGHT = 2.0
 LOWER_WATER = -1.2
 # The wings of the head platform end at z 20.0 with their top at 0.0; the flight's walls are 0.4 m thick (outer
-# faces at x -2.4 and 2.4); the near plinths stand on the wings from z 17.6 to 19.6.
-WING_FRONT, WING_TOP, WALL_OUT, PLINTH_FRONT = 20.0, 0.0, 2.4, 19.6
+# faces at x -2.4 and 2.4).
+WING_FRONT, WING_TOP, WALL_OUT = 20.0, 0.0, 2.4
 # The front of the causeway's own area (world/layout.json, area 3): beyond it the water is the crossing's.
 AREA_FRONT = 21.75
 G = 9.81
@@ -145,7 +145,7 @@ def stream(mesh, draw, x, lip_z, top, foot, strong):
         at = x + spread * (k / max(threads - 1, 1) - 0.5) + draw.between(-0.006, 0.006)
         whole = draw.one() < (0.8 if strong else 0.6)
         wide = draw.between(0.006, 0.018 if strong else 0.012)
-        end = thread(mesh, draw, at, lip_z, top, foot, wide, draw.between(0.08, 0.24), draw.between(0.03, 0.14), draw.between(0.6, 0.85), 1.0, share=1.0 if whole else draw.between(0.45, 0.85), sway_m=0.02)
+        end = thread(mesh, draw, at, lip_z, top, foot, wide, draw.between(0.08, 0.24), draw.between(0.03, 0.14), draw.between(0.82, 1.0), 1.0, share=1.0 if whole else draw.between(0.45, 0.85), sway_m=0.02)
         if whole:
             for _ in range(2):
                 blob(mesh, (end[0] + draw.between(-0.025, 0.025), foot + 0.005 + draw.between(0, 0.002), end[2] + draw.between(-0.005, 0.04)), draw.between(0.008, 0.022), draw, 6)
@@ -162,21 +162,22 @@ def side_of(sign, draw):
         stream(mesh, draw, sign * (HALF_FLIGHT - draw.between(0.28, 0.5)), lip_z, top, foot, False)
         for k in range(2 + (r + (sign < 0)) % 2):
             stream(mesh, draw, sign * draw.between(0.1, 1.4), lip_z, top, foot, draw.one() < 0.35)
-    # The fall beside the flight: from under the front of the near plinth over the wing's lip, down to the site's water:
+    # The fall beside the flight: over the wing's lip in front of the near plinth, down to the site's water:
     # many threads of their own widths, a few broad, with gaps between them.
     foot_y = LOWER_WATER + 0.008
     x = WALL_OUT + 0.05
     k = 0
     while x < WALL_OUT + 1.0:
-        broad = draw.one() < 0.22
+        # More of the broad ones near the flight's wall, where S04 has the body of the fall.
+        broad = draw.one() < (0.5 if x < WALL_OUT + 0.55 else 0.15)
         wide = draw.between(0.035, 0.07) if broad else draw.between(0.008, 0.028)
         whole = broad or draw.one() < 0.8
-        end = thread(mesh, draw, sign * (x + wide / 2), WING_FRONT, WING_TOP, LOWER_WATER, wide, draw.between(0.4, 0.9), WING_FRONT - PLINTH_FRONT - 0.02, draw.between(0.55, 0.75) if broad else draw.between(0.7, 0.95), 1.0,
+        end = thread(mesh, draw, sign * (x + wide / 2), WING_FRONT, WING_TOP, LOWER_WATER, wide, draw.between(0.4, 0.9), draw.between(0.05, 0.12), draw.between(0.8, 0.95) if broad else draw.between(0.85, 1.0), 1.0,
                      steps=18, lift=0.006 + 0.0004 * (k % 9), proud=0.02, share=1.0 if whole else draw.between(0.5, 0.9), sway_m=0.03)
         if whole:
             for _ in range(3):
                 blob(mesh, (end[0] + draw.between(-0.08, 0.08), foot_y + draw.between(0, 0.004), end[2] + draw.between(-0.08, 0.14)), draw.between(0.02, 0.06), draw, 7)
-        x += wide + draw.between(0.004, 0.05)
+        x += wide + (draw.between(0.002, 0.02) if x < WALL_OUT + 0.55 else draw.between(0.01, 0.07))
         k += 1
     # The foam it throws out over the water at its foot, smaller and thinner the further from it; none past the
     # front of the causeway's own area (z 21.75) and none in the flight's wall.
@@ -185,7 +186,7 @@ def side_of(sign, draw):
         a = draw.between(-0.15 * math.pi, 1.15 * math.pi)
         radius = draw.between(0.015, 0.06) * (1.0 - 0.6 * far)
         c = (sign * (WALL_OUT + 0.5 + math.cos(a) * (0.3 + 0.9 * far)), foot_y + draw.between(0.004, 0.008), WING_FRONT + 0.3 + abs(math.sin(a)) * (0.2 + 1.0 * far))
-        if abs(c[0]) < WALL_OUT + 0.12 or c[2] > AREA_FRONT - 0.12:
+        if abs(c[0]) < WALL_OUT + 0.12 or c[2] > AREA_FRONT - 0.1:
             continue
         blob(mesh, c, radius, draw, 7, 1.0 - 0.3 * far)
     return mesh
