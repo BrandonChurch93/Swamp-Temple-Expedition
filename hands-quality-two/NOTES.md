@@ -18,7 +18,7 @@ Cut from: code `cd121b2a` (round 2's head, agent/hands-quality), report `6653406
 - Waiting on the deputy's word before any bake (asked 5:21 PM MT): which sheets may be handed in; the steel sheet of the carried tool is held, round 2's bytes stay.
 - Then (59.3 b): the lesser turn of the hand on the lantern's ring, a pair of its own on round 3's head, on a side branch.
 
-## 6:20 PM MT, Dec 12, 2026: the round's step handed in
+## 6:15 PM MT, Dec 12, 2026: the round's step handed in
 
 - Done: one bake on `agent/hands-quality-two-bake` (head `67e394c05`), handed into `agent/hands-quality-two` (head `e08179883`); six files taken, four sheets kept as round 2's bytes; a second take for the lid's red. Paper: `PAPER.md`. Stills: `singles/` (the key is with the deputy).
 - For the lead's ruling: the branch named in the hands' records (deputy's note n4751, way A); see the paper.

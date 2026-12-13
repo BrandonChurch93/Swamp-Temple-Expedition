@@ -1,6 +1,6 @@
 # The hands' quality, the round after cd121b2a: the lantern's metal, rust, brass, pits, sheen and flame
 
-Written 6:20 PM MT, December 12, 2026 (read from the machine), by builder two. The builder gives no score. Each claim is marked MEASURED, STATED or UNKNOWN.
+Written 6:15 PM MT, December 12, 2026 (read from the machine), by builder two. The builder gives no score. Each claim is marked MEASURED, STATED or UNKNOWN.
 
 ## Heads (all pushed)
 
