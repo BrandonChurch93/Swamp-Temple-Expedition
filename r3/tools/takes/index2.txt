@@ -1,0 +1,3 @@
+forecourt-right-down: preset gate; feet 5.267,0,3.486 yaw -122.7 eyeY 1.65 depth 0.00; ticks 267; frame 135
+forecourt-mid-down: preset gate; feet 3.952,0,1.99 yaw -124.2 eyeY 1.65 depth 0.00; ticks 188; frame 95
+deck-side-down: preset causeway; feet 1.2,0,16.804 yaw -45.0 eyeY 1.65 depth 0.00; ticks 6002; frame 3002
