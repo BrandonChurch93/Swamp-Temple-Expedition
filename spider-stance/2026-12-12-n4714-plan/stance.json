@@ -1,0 +1,3586 @@
+[
+ {
+  "cand": {
+   "rearStandRadiusM": [
+    2,
+    1.85
+   ]
+  },
+  "tick": 60,
+  "action": "rear",
+  "ticksIntoRear": 60,
+  "rearTicks": 90,
+  "body": [
+   0,
+   0.896,
+   -18.5
+  ],
+  "yawDeg": -180,
+  "drawnSpanAtViewM": 3.804,
+  "lastRearTick": 89,
+  "drawnSpanAtLastRearTickM": 3.804,
+  "feetFromBodyAtView": [
+   1.714,
+   1.161,
+   2,
+   1.85,
+   1.697,
+   1.16,
+   2,
+   1.85
+  ],
+  "feetFromBodyAtLast": [
+   1.716,
+   1.164,
+   2,
+   1.85,
+   1.7,
+   1.163,
+   2,
+   1.85
+  ],
+  "rearedSpanOfTheLimitM": 3.399,
+  "limitShare": 0.8668475960528915,
+  "shareAtStrikeReachAtLast": 0.9701676469381004,
+  "views": {
+   "spider.test": {
+    "cam": {
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfovDeg": 58.84
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.902,
+       0,
+       -19.118
+      ],
+      "worldKnee": [
+       1.431,
+       1.416,
+       -18.713
+      ],
+      "worldAnkle": [
+       1.812,
+       0.262,
+       -19.087
+      ],
+      "tipToWallFaceM": 0.598,
+      "kneePx": [
+       894,
+       322
+      ],
+      "anklePx": [
+       956,
+       524
+      ],
+      "tipPx": [
+       975,
+       570
+      ],
+      "leanKneeToTipDeg": 17.926,
+      "leanAnkleToTipDeg": 22.194,
+      "leanKneeToAnkleDeg": 16.931,
+      "tipOutOfKneePx": 80,
+      "wallFloorLinePxFromTip": 101,
+      "pierFaceFloorLinePxFromTip": 50,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.298,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       868,
+       341
+      ],
+      "anklePx": [
+       859,
+       524
+      ],
+      "tipPx": [
+       871,
+       564
+      ],
+      "leanKneeToTipDeg": 0.749,
+      "leanAnkleToTipDeg": 16.32,
+      "leanKneeToAnkleDeg": -2.775,
+      "tipOutOfKneePx": 3,
+      "wallFloorLinePxFromTip": 155,
+      "pierFaceFloorLinePxFromTip": 110,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.902,
+       0,
+       -19.118
+      ],
+      "worldKnee": [
+       -1.432,
+       1.417,
+       -18.715
+      ],
+      "worldAnkle": [
+       -1.812,
+       0.262,
+       -19.088
+      ],
+      "tipToWallFaceM": 0.598,
+      "kneePx": [
+       413,
+       327
+      ],
+      "anklePx": [
+       359,
+       524
+      ],
+      "tipPx": [
+       342,
+       569
+      ],
+      "leanKneeToTipDeg": 16.333,
+      "leanAnkleToTipDeg": 20.877,
+      "leanKneeToAnkleDeg": 15.284,
+      "tipOutOfKneePx": 71,
+      "wallFloorLinePxFromTip": 98,
+      "pierFaceFloorLinePxFromTip": 49,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.298,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       439,
+       346
+      ],
+      "anklePx": [
+       453,
+       524
+      ],
+      "tipPx": [
+       442,
+       563
+      ],
+      "leanKneeToTipDeg": -0.792,
+      "leanAnkleToTipDeg": 15.049,
+      "leanKneeToAnkleDeg": -4.346,
+      "tipOutOfKneePx": -3,
+      "wallFloorLinePxFromTip": 151,
+      "pierFaceFloorLinePxFromTip": 108,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   },
+   "spider.walker": {
+    "cam": {
+     "p": [
+      0.075,
+      1.65,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.65,
+      -19.928
+     ],
+     "vfovDeg": 42.99566141876367
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.902,
+       0,
+       -19.118
+      ],
+      "worldKnee": [
+       1.431,
+       1.416,
+       -18.713
+      ],
+      "worldAnkle": [
+       1.812,
+       0.262,
+       -19.087
+      ],
+      "tipToWallFaceM": 0.598,
+      "kneePx": [
+       1021,
+       420
+      ],
+      "anklePx": [
+       1078,
+       682
+      ],
+      "tipPx": [
+       1096,
+       741
+      ],
+      "leanKneeToTipDeg": 13.128,
+      "leanAnkleToTipDeg": 17.256,
+      "leanKneeToAnkleDeg": 12.19,
+      "tipOutOfKneePx": 75,
+      "wallFloorLinePxFromTip": 138,
+      "pierFaceFloorLinePxFromTip": 69,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.298,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       979,
+       429
+      ],
+      "anklePx": [
+       944,
+       646
+      ],
+      "tipPx": [
+       956,
+       695
+      ],
+      "leanKneeToTipDeg": -5.13,
+      "leanAnkleToTipDeg": 13.15,
+      "leanKneeToAnkleDeg": -9.31,
+      "tipOutOfKneePx": -24,
+      "wallFloorLinePxFromTip": 212,
+      "pierFaceFloorLinePxFromTip": 151,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.902,
+       0,
+       -19.118
+      ],
+      "worldKnee": [
+       -1.432,
+       1.417,
+       -18.715
+      ],
+      "worldAnkle": [
+       -1.812,
+       0.262,
+       -19.088
+      ],
+      "tipToWallFaceM": 0.598,
+      "kneePx": [
+       300,
+       418
+      ],
+      "anklePx": [
+       250,
+       672
+      ],
+      "tipPx": [
+       234,
+       728
+      ],
+      "leanKneeToTipDeg": 12.103,
+      "leanAnkleToTipDeg": 16.618,
+      "leanKneeToAnkleDeg": 11.087,
+      "tipOutOfKneePx": 66,
+      "wallFloorLinePxFromTip": 133,
+      "pierFaceFloorLinePxFromTip": 66,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.298,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       342,
+       427
+      ],
+      "anklePx": [
+       381,
+       639
+      ],
+      "tipPx": [
+       370,
+       687
+      ],
+      "leanKneeToTipDeg": -6.145,
+      "leanAnkleToTipDeg": 12.496,
+      "leanKneeToAnkleDeg": -10.344,
+      "tipOutOfKneePx": -28,
+      "wallFloorLinePxFromTip": 207,
+      "pierFaceFloorLinePxFromTip": 147,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "cand": {
+   "rearStandRadiusM": [
+    1.8,
+    1.85
+   ]
+  },
+  "tick": 60,
+  "action": "rear",
+  "ticksIntoRear": 60,
+  "rearTicks": 90,
+  "body": [
+   0,
+   0.896,
+   -18.5
+  ],
+  "yawDeg": -180,
+  "drawnSpanAtViewM": 3.424,
+  "lastRearTick": 89,
+  "drawnSpanAtLastRearTickM": 3.424,
+  "feetFromBodyAtView": [
+   1.714,
+   1.161,
+   1.8,
+   1.85,
+   1.697,
+   1.16,
+   1.8,
+   1.85
+  ],
+  "feetFromBodyAtLast": [
+   1.716,
+   1.164,
+   1.8,
+   1.85,
+   1.7,
+   1.163,
+   1.8,
+   1.85
+  ],
+  "rearedSpanOfTheLimitM": 3.399,
+  "limitShare": 0.8668475960528915,
+  "shareAtStrikeReachAtLast": 0.8731508822442905,
+  "views": {
+   "spider.test": {
+    "cam": {
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfovDeg": 58.84
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.712,
+       0,
+       -19.056
+      ],
+      "worldKnee": [
+       1.404,
+       1.469,
+       -18.69
+      ],
+      "worldAnkle": [
+       1.622,
+       0.262,
+       -19.026
+      ],
+      "tipToWallFaceM": 0.788,
+      "kneePx": [
+       890,
+       312
+      ],
+      "anklePx": [
+       928,
+       524
+      ],
+      "tipPx": [
+       946,
+       571
+      ],
+      "leanKneeToTipDeg": 12.281,
+      "leanAnkleToTipDeg": 21.866,
+      "leanKneeToAnkleDeg": 10.069,
+      "tipOutOfKneePx": 56,
+      "wallFloorLinePxFromTip": 135,
+      "pierFaceFloorLinePxFromTip": 84,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.49,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       868,
+       341
+      ],
+      "anklePx": [
+       859,
+       524
+      ],
+      "tipPx": [
+       871,
+       564
+      ],
+      "leanKneeToTipDeg": 0.749,
+      "leanAnkleToTipDeg": 16.32,
+      "leanKneeToAnkleDeg": -2.775,
+      "tipOutOfKneePx": 3,
+      "wallFloorLinePxFromTip": 155,
+      "pierFaceFloorLinePxFromTip": 110,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.712,
+       0,
+       -19.056
+      ],
+      "worldKnee": [
+       -1.405,
+       1.469,
+       -18.692
+      ],
+      "worldAnkle": [
+       -1.622,
+       0.262,
+       -19.026
+      ],
+      "tipToWallFaceM": 0.788,
+      "kneePx": [
+       417,
+       317
+      ],
+      "anklePx": [
+       385,
+       524
+      ],
+      "tipPx": [
+       368,
+       569
+      ],
+      "leanKneeToTipDeg": 10.901,
+      "leanAnkleToTipDeg": 20.618,
+      "leanKneeToAnkleDeg": 8.683,
+      "tipOutOfKneePx": 49,
+      "wallFloorLinePxFromTip": 131,
+      "pierFaceFloorLinePxFromTip": 81,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.49,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       439,
+       346
+      ],
+      "anklePx": [
+       453,
+       524
+      ],
+      "tipPx": [
+       442,
+       563
+      ],
+      "leanKneeToTipDeg": -0.792,
+      "leanAnkleToTipDeg": 15.049,
+      "leanKneeToAnkleDeg": -4.346,
+      "tipOutOfKneePx": -3,
+      "wallFloorLinePxFromTip": 151,
+      "pierFaceFloorLinePxFromTip": 108,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   },
+   "spider.walker": {
+    "cam": {
+     "p": [
+      0.075,
+      1.65,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.65,
+      -19.928
+     ],
+     "vfovDeg": 42.99566141876367
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.712,
+       0,
+       -19.056
+      ],
+      "worldKnee": [
+       1.404,
+       1.469,
+       -18.69
+      ],
+      "worldAnkle": [
+       1.622,
+       0.262,
+       -19.026
+      ],
+      "tipToWallFaceM": 0.788,
+      "kneePx": [
+       1017,
+       407
+      ],
+      "anklePx": [
+       1039,
+       687
+      ],
+      "tipPx": [
+       1058,
+       746
+      ],
+      "leanKneeToTipDeg": 6.896,
+      "leanAnkleToTipDeg": 17.486,
+      "leanKneeToAnkleDeg": 4.577,
+      "tipOutOfKneePx": 41,
+      "wallFloorLinePxFromTip": 185,
+      "pierFaceFloorLinePxFromTip": 114,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.49,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       979,
+       429
+      ],
+      "anklePx": [
+       944,
+       646
+      ],
+      "tipPx": [
+       956,
+       695
+      ],
+      "leanKneeToTipDeg": -5.13,
+      "leanAnkleToTipDeg": 13.15,
+      "leanKneeToAnkleDeg": -9.31,
+      "tipOutOfKneePx": -24,
+      "wallFloorLinePxFromTip": 212,
+      "pierFaceFloorLinePxFromTip": 151,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.712,
+       0,
+       -19.056
+      ],
+      "worldKnee": [
+       -1.405,
+       1.469,
+       -18.692
+      ],
+      "worldAnkle": [
+       -1.622,
+       0.262,
+       -19.026
+      ],
+      "tipToWallFaceM": 0.788,
+      "kneePx": [
+       304,
+       405
+      ],
+      "anklePx": [
+       286,
+       677
+      ],
+      "tipPx": [
+       269,
+       734
+      ],
+      "leanKneeToTipDeg": 6.096,
+      "leanAnkleToTipDeg": 16.893,
+      "leanKneeToAnkleDeg": 3.761,
+      "tipOutOfKneePx": 35,
+      "wallFloorLinePxFromTip": 178,
+      "pierFaceFloorLinePxFromTip": 111,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.49,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       342,
+       427
+      ],
+      "anklePx": [
+       381,
+       639
+      ],
+      "tipPx": [
+       370,
+       687
+      ],
+      "leanKneeToTipDeg": -6.145,
+      "leanAnkleToTipDeg": 12.496,
+      "leanKneeToAnkleDeg": -10.344,
+      "tipOutOfKneePx": -28,
+      "wallFloorLinePxFromTip": 207,
+      "pierFaceFloorLinePxFromTip": 147,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "cand": {
+   "rearStandRadiusM": [
+    1.84,
+    1.85
+   ]
+  },
+  "tick": 60,
+  "action": "rear",
+  "ticksIntoRear": 60,
+  "rearTicks": 90,
+  "body": [
+   0,
+   0.896,
+   -18.5
+  ],
+  "yawDeg": -180,
+  "drawnSpanAtViewM": 3.5,
+  "lastRearTick": 89,
+  "drawnSpanAtLastRearTickM": 3.5,
+  "feetFromBodyAtView": [
+   1.714,
+   1.161,
+   1.84,
+   1.85,
+   1.697,
+   1.16,
+   1.84,
+   1.85
+  ],
+  "feetFromBodyAtLast": [
+   1.716,
+   1.164,
+   1.84,
+   1.85,
+   1.7,
+   1.163,
+   1.84,
+   1.85
+  ],
+  "rearedSpanOfTheLimitM": 3.399,
+  "limitShare": 0.8668475960528915,
+  "shareAtStrikeReachAtLast": 0.8925542351830524,
+  "views": {
+   "spider.test": {
+    "cam": {
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfovDeg": 58.84
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.75,
+       0,
+       -19.069
+      ],
+      "worldKnee": [
+       1.409,
+       1.46,
+       -18.694
+      ],
+      "worldAnkle": [
+       1.66,
+       0.262,
+       -19.038
+      ],
+      "tipToWallFaceM": 0.75,
+      "kneePx": [
+       891,
+       313
+      ],
+      "anklePx": [
+       934,
+       524
+      ],
+      "tipPx": [
+       952,
+       571
+      ],
+      "leanKneeToTipDeg": 13.416,
+      "leanAnkleToTipDeg": 21.932,
+      "leanKneeToAnkleDeg": 11.447,
+      "tipOutOfKneePx": 61,
+      "wallFloorLinePxFromTip": 128,
+      "pierFaceFloorLinePxFromTip": 77,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.451,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       868,
+       341
+      ],
+      "anklePx": [
+       859,
+       524
+      ],
+      "tipPx": [
+       871,
+       564
+      ],
+      "leanKneeToTipDeg": 0.749,
+      "leanAnkleToTipDeg": 16.32,
+      "leanKneeToAnkleDeg": -2.775,
+      "tipOutOfKneePx": 3,
+      "wallFloorLinePxFromTip": 155,
+      "pierFaceFloorLinePxFromTip": 110,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.75,
+       0,
+       -19.069
+      ],
+      "worldKnee": [
+       -1.41,
+       1.461,
+       -18.696
+      ],
+      "worldAnkle": [
+       -1.66,
+       0.262,
+       -19.038
+      ],
+      "tipToWallFaceM": 0.75,
+      "kneePx": [
+       416,
+       319
+      ],
+      "anklePx": [
+       380,
+       524
+      ],
+      "tipPx": [
+       363,
+       569
+      ],
+      "leanKneeToTipDeg": 11.992,
+      "leanAnkleToTipDeg": 20.671,
+      "leanKneeToAnkleDeg": 10.007,
+      "tipOutOfKneePx": 53,
+      "wallFloorLinePxFromTip": 124,
+      "pierFaceFloorLinePxFromTip": 75,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.451,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       439,
+       346
+      ],
+      "anklePx": [
+       453,
+       524
+      ],
+      "tipPx": [
+       442,
+       563
+      ],
+      "leanKneeToTipDeg": -0.792,
+      "leanAnkleToTipDeg": 15.049,
+      "leanKneeToAnkleDeg": -4.346,
+      "tipOutOfKneePx": -3,
+      "wallFloorLinePxFromTip": 151,
+      "pierFaceFloorLinePxFromTip": 108,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   },
+   "spider.walker": {
+    "cam": {
+     "p": [
+      0.075,
+      1.65,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.65,
+      -19.928
+     ],
+     "vfovDeg": 42.99566141876367
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.75,
+       0,
+       -19.069
+      ],
+      "worldKnee": [
+       1.409,
+       1.46,
+       -18.694
+      ],
+      "worldAnkle": [
+       1.66,
+       0.262,
+       -19.038
+      ],
+      "tipToWallFaceM": 0.75,
+      "kneePx": [
+       1017,
+       409
+      ],
+      "anklePx": [
+       1047,
+       686
+      ],
+      "tipPx": [
+       1065,
+       745
+      ],
+      "leanKneeToTipDeg": 8.127,
+      "leanAnkleToTipDeg": 17.439,
+      "leanKneeToAnkleDeg": 6.073,
+      "tipOutOfKneePx": 48,
+      "wallFloorLinePxFromTip": 175,
+      "pierFaceFloorLinePxFromTip": 105,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.451,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       979,
+       429
+      ],
+      "anklePx": [
+       944,
+       646
+      ],
+      "tipPx": [
+       956,
+       695
+      ],
+      "leanKneeToTipDeg": -5.13,
+      "leanAnkleToTipDeg": 13.15,
+      "leanKneeToAnkleDeg": -9.31,
+      "tipOutOfKneePx": -24,
+      "wallFloorLinePxFromTip": 212,
+      "pierFaceFloorLinePxFromTip": 151,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.75,
+       0,
+       -19.069
+      ],
+      "worldKnee": [
+       -1.41,
+       1.461,
+       -18.696
+      ],
+      "worldAnkle": [
+       -1.66,
+       0.262,
+       -19.038
+      ],
+      "tipToWallFaceM": 0.75,
+      "kneePx": [
+       304,
+       407
+      ],
+      "anklePx": [
+       279,
+       676
+      ],
+      "tipPx": [
+       262,
+       733
+      ],
+      "leanKneeToTipDeg": 7.28,
+      "leanAnkleToTipDeg": 16.837,
+      "leanKneeToAnkleDeg": 5.197,
+      "tipOutOfKneePx": 42,
+      "wallFloorLinePxFromTip": 169,
+      "pierFaceFloorLinePxFromTip": 102,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.451,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       342,
+       427
+      ],
+      "anklePx": [
+       381,
+       639
+      ],
+      "tipPx": [
+       370,
+       687
+      ],
+      "leanKneeToTipDeg": -6.145,
+      "leanAnkleToTipDeg": 12.496,
+      "leanKneeToAnkleDeg": -10.344,
+      "tipOutOfKneePx": -28,
+      "wallFloorLinePxFromTip": 207,
+      "pierFaceFloorLinePxFromTip": 147,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "cand": {
+   "rearStandRadiusM": [
+    1.86,
+    1.85
+   ]
+  },
+  "tick": 60,
+  "action": "rear",
+  "ticksIntoRear": 60,
+  "rearTicks": 90,
+  "body": [
+   0,
+   0.896,
+   -18.5
+  ],
+  "yawDeg": -180,
+  "drawnSpanAtViewM": 3.538,
+  "lastRearTick": 89,
+  "drawnSpanAtLastRearTickM": 3.538,
+  "feetFromBodyAtView": [
+   1.714,
+   1.161,
+   1.86,
+   1.85,
+   1.697,
+   1.16,
+   1.86,
+   1.85
+  ],
+  "feetFromBodyAtLast": [
+   1.716,
+   1.164,
+   1.86,
+   1.85,
+   1.7,
+   1.163,
+   1.86,
+   1.85
+  ],
+  "rearedSpanOfTheLimitM": 3.399,
+  "limitShare": 0.8668475960528915,
+  "shareAtStrikeReachAtLast": 0.9022559116524334,
+  "views": {
+   "spider.test": {
+    "cam": {
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfovDeg": 58.84
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.769,
+       0,
+       -19.075
+      ],
+      "worldKnee": [
+       1.411,
+       1.455,
+       -18.696
+      ],
+      "worldAnkle": [
+       1.679,
+       0.262,
+       -19.044
+      ],
+      "tipToWallFaceM": 0.731,
+      "kneePx": [
+       891,
+       314
+      ],
+      "anklePx": [
+       936,
+       524
+      ],
+      "tipPx": [
+       955,
+       571
+      ],
+      "leanKneeToTipDeg": 13.981,
+      "leanAnkleToTipDeg": 21.966,
+      "leanKneeToAnkleDeg": 12.134,
+      "tipOutOfKneePx": 64,
+      "wallFloorLinePxFromTip": 125,
+      "pierFaceFloorLinePxFromTip": 74,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.432,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       868,
+       341
+      ],
+      "anklePx": [
+       859,
+       524
+      ],
+      "tipPx": [
+       871,
+       564
+      ],
+      "leanKneeToTipDeg": 0.749,
+      "leanAnkleToTipDeg": 16.32,
+      "leanKneeToAnkleDeg": -2.775,
+      "tipOutOfKneePx": 3,
+      "wallFloorLinePxFromTip": 155,
+      "pierFaceFloorLinePxFromTip": 110,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.769,
+       0,
+       -19.075
+      ],
+      "worldKnee": [
+       -1.413,
+       1.456,
+       -18.698
+      ],
+      "worldAnkle": [
+       -1.679,
+       0.262,
+       -19.044
+      ],
+      "tipToWallFaceM": 0.731,
+      "kneePx": [
+       416,
+       320
+      ],
+      "anklePx": [
+       377,
+       524
+      ],
+      "tipPx": [
+       360,
+       569
+      ],
+      "leanKneeToTipDeg": 12.536,
+      "leanAnkleToTipDeg": 20.697,
+      "leanKneeToAnkleDeg": 10.667,
+      "tipOutOfKneePx": 55,
+      "wallFloorLinePxFromTip": 121,
+      "pierFaceFloorLinePxFromTip": 71,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.432,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       439,
+       346
+      ],
+      "anklePx": [
+       453,
+       524
+      ],
+      "tipPx": [
+       442,
+       563
+      ],
+      "leanKneeToTipDeg": -0.792,
+      "leanAnkleToTipDeg": 15.049,
+      "leanKneeToAnkleDeg": -4.346,
+      "tipOutOfKneePx": -3,
+      "wallFloorLinePxFromTip": 151,
+      "pierFaceFloorLinePxFromTip": 108,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   },
+   "spider.walker": {
+    "cam": {
+     "p": [
+      0.075,
+      1.65,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.65,
+      -19.928
+     ],
+     "vfovDeg": 42.99566141876367
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.769,
+       0,
+       -19.075
+      ],
+      "worldKnee": [
+       1.411,
+       1.455,
+       -18.696
+      ],
+      "worldAnkle": [
+       1.679,
+       0.262,
+       -19.044
+      ],
+      "tipToWallFaceM": 0.731,
+      "kneePx": [
+       1018,
+       410
+      ],
+      "anklePx": [
+       1051,
+       686
+      ],
+      "tipPx": [
+       1069,
+       744
+      ],
+      "leanKneeToTipDeg": 8.744,
+      "leanAnkleToTipDeg": 17.416,
+      "leanKneeToAnkleDeg": 6.824,
+      "tipOutOfKneePx": 51,
+      "wallFloorLinePxFromTip": 170,
+      "pierFaceFloorLinePxFromTip": 100,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.432,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       979,
+       429
+      ],
+      "anklePx": [
+       944,
+       646
+      ],
+      "tipPx": [
+       956,
+       695
+      ],
+      "leanKneeToTipDeg": -5.13,
+      "leanAnkleToTipDeg": 13.15,
+      "leanKneeToAnkleDeg": -9.31,
+      "tipOutOfKneePx": -24,
+      "wallFloorLinePxFromTip": 212,
+      "pierFaceFloorLinePxFromTip": 151,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.769,
+       0,
+       -19.075
+      ],
+      "worldKnee": [
+       -1.413,
+       1.456,
+       -18.698
+      ],
+      "worldAnkle": [
+       -1.679,
+       0.262,
+       -19.044
+      ],
+      "tipToWallFaceM": 0.731,
+      "kneePx": [
+       303,
+       408
+      ],
+      "anklePx": [
+       276,
+       675
+      ],
+      "tipPx": [
+       258,
+       732
+      ],
+      "leanKneeToTipDeg": 7.874,
+      "leanAnkleToTipDeg": 16.809,
+      "leanKneeToAnkleDeg": 5.919,
+      "tipOutOfKneePx": 45,
+      "wallFloorLinePxFromTip": 165,
+      "pierFaceFloorLinePxFromTip": 97,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.432,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       342,
+       427
+      ],
+      "anklePx": [
+       381,
+       639
+      ],
+      "tipPx": [
+       370,
+       687
+      ],
+      "leanKneeToTipDeg": -6.145,
+      "leanAnkleToTipDeg": 12.496,
+      "leanKneeToAnkleDeg": -10.344,
+      "tipOutOfKneePx": -28,
+      "wallFloorLinePxFromTip": 207,
+      "pierFaceFloorLinePxFromTip": 147,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "cand": {
+   "rearStandRadiusM": [
+    1.88,
+    1.85
+   ]
+  },
+  "tick": 60,
+  "action": "rear",
+  "ticksIntoRear": 60,
+  "rearTicks": 90,
+  "body": [
+   0,
+   0.896,
+   -18.5
+  ],
+  "yawDeg": -180,
+  "drawnSpanAtViewM": 3.576,
+  "lastRearTick": 89,
+  "drawnSpanAtLastRearTickM": 3.576,
+  "feetFromBodyAtView": [
+   1.714,
+   1.161,
+   1.88,
+   1.85,
+   1.697,
+   1.16,
+   1.88,
+   1.85
+  ],
+  "feetFromBodyAtLast": [
+   1.716,
+   1.164,
+   1.88,
+   1.85,
+   1.7,
+   1.163,
+   1.88,
+   1.85
+  ],
+  "rearedSpanOfTheLimitM": 3.399,
+  "limitShare": 0.8668475960528915,
+  "shareAtStrikeReachAtLast": 0.9119575881218146,
+  "views": {
+   "spider.test": {
+    "cam": {
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfovDeg": 58.84
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.788,
+       0,
+       -19.081
+      ],
+      "worldKnee": [
+       1.414,
+       1.45,
+       -18.698
+      ],
+      "worldAnkle": [
+       1.698,
+       0.262,
+       -19.05
+      ],
+      "tipToWallFaceM": 0.712,
+      "kneePx": [
+       892,
+       315
+      ],
+      "anklePx": [
+       939,
+       524
+      ],
+      "tipPx": [
+       958,
+       571
+      ],
+      "leanKneeToTipDeg": 14.545,
+      "leanAnkleToTipDeg": 21.998,
+      "leanKneeToAnkleDeg": 12.819,
+      "tipOutOfKneePx": 66,
+      "wallFloorLinePxFromTip": 122,
+      "pierFaceFloorLinePxFromTip": 70,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.412,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       868,
+       341
+      ],
+      "anklePx": [
+       859,
+       524
+      ],
+      "tipPx": [
+       871,
+       564
+      ],
+      "leanKneeToTipDeg": 0.749,
+      "leanAnkleToTipDeg": 16.32,
+      "leanKneeToAnkleDeg": -2.775,
+      "tipOutOfKneePx": 3,
+      "wallFloorLinePxFromTip": 155,
+      "pierFaceFloorLinePxFromTip": 110,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.788,
+       0,
+       -19.081
+      ],
+      "worldKnee": [
+       -1.415,
+       1.451,
+       -18.701
+      ],
+      "worldAnkle": [
+       -1.698,
+       0.262,
+       -19.05
+      ],
+      "tipToWallFaceM": 0.712,
+      "kneePx": [
+       415,
+       321
+      ],
+      "anklePx": [
+       375,
+       524
+      ],
+      "tipPx": [
+       358,
+       569
+      ],
+      "leanKneeToTipDeg": 13.078,
+      "leanAnkleToTipDeg": 20.723,
+      "leanKneeToAnkleDeg": 11.326,
+      "tipOutOfKneePx": 58,
+      "wallFloorLinePxFromTip": 117,
+      "pierFaceFloorLinePxFromTip": 68,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.412,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       439,
+       346
+      ],
+      "anklePx": [
+       453,
+       524
+      ],
+      "tipPx": [
+       442,
+       563
+      ],
+      "leanKneeToTipDeg": -0.792,
+      "leanAnkleToTipDeg": 15.049,
+      "leanKneeToAnkleDeg": -4.346,
+      "tipOutOfKneePx": -3,
+      "wallFloorLinePxFromTip": 151,
+      "pierFaceFloorLinePxFromTip": 108,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   },
+   "spider.walker": {
+    "cam": {
+     "p": [
+      0.075,
+      1.65,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.65,
+      -19.928
+     ],
+     "vfovDeg": 42.99566141876367
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.788,
+       0,
+       -19.081
+      ],
+      "worldKnee": [
+       1.414,
+       1.45,
+       -18.698
+      ],
+      "worldAnkle": [
+       1.698,
+       0.262,
+       -19.05
+      ],
+      "tipToWallFaceM": 0.712,
+      "kneePx": [
+       1018,
+       411
+      ],
+      "anklePx": [
+       1055,
+       685
+      ],
+      "tipPx": [
+       1073,
+       744
+      ],
+      "leanKneeToTipDeg": 9.363,
+      "leanAnkleToTipDeg": 17.393,
+      "leanKneeToAnkleDeg": 7.579,
+      "tipOutOfKneePx": 55,
+      "wallFloorLinePxFromTip": 166,
+      "pierFaceFloorLinePxFromTip": 96,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.412,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       979,
+       429
+      ],
+      "anklePx": [
+       944,
+       646
+      ],
+      "tipPx": [
+       956,
+       695
+      ],
+      "leanKneeToTipDeg": -5.13,
+      "leanAnkleToTipDeg": 13.15,
+      "leanKneeToAnkleDeg": -9.31,
+      "tipOutOfKneePx": -24,
+      "wallFloorLinePxFromTip": 212,
+      "pierFaceFloorLinePxFromTip": 151,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.788,
+       0,
+       -19.081
+      ],
+      "worldKnee": [
+       -1.415,
+       1.451,
+       -18.701
+      ],
+      "worldAnkle": [
+       -1.698,
+       0.262,
+       -19.05
+      ],
+      "tipToWallFaceM": 0.712,
+      "kneePx": [
+       303,
+       410
+      ],
+      "anklePx": [
+       272,
+       675
+      ],
+      "tipPx": [
+       255,
+       731
+      ],
+      "leanKneeToTipDeg": 8.47,
+      "leanAnkleToTipDeg": 16.782,
+      "leanKneeToAnkleDeg": 6.644,
+      "tipOutOfKneePx": 48,
+      "wallFloorLinePxFromTip": 160,
+      "pierFaceFloorLinePxFromTip": 93,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.412,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       342,
+       427
+      ],
+      "anklePx": [
+       381,
+       639
+      ],
+      "tipPx": [
+       370,
+       687
+      ],
+      "leanKneeToTipDeg": -6.145,
+      "leanAnkleToTipDeg": 12.496,
+      "leanKneeToAnkleDeg": -10.344,
+      "tipOutOfKneePx": -28,
+      "wallFloorLinePxFromTip": 207,
+      "pierFaceFloorLinePxFromTip": 147,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "cand": {
+   "rearStandRadiusM": [
+    1.9,
+    1.85
+   ]
+  },
+  "tick": 60,
+  "action": "rear",
+  "ticksIntoRear": 60,
+  "rearTicks": 90,
+  "body": [
+   0,
+   0.896,
+   -18.5
+  ],
+  "yawDeg": -180,
+  "drawnSpanAtViewM": 3.614,
+  "lastRearTick": 89,
+  "drawnSpanAtLastRearTickM": 3.614,
+  "feetFromBodyAtView": [
+   1.714,
+   1.161,
+   1.9,
+   1.85,
+   1.697,
+   1.16,
+   1.9,
+   1.85
+  ],
+  "feetFromBodyAtLast": [
+   1.716,
+   1.164,
+   1.9,
+   1.85,
+   1.7,
+   1.163,
+   1.9,
+   1.85
+  ],
+  "rearedSpanOfTheLimitM": 3.399,
+  "limitShare": 0.8668475960528915,
+  "shareAtStrikeReachAtLast": 0.9216592645911952,
+  "views": {
+   "spider.test": {
+    "cam": {
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfovDeg": 58.84
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.807,
+       0,
+       -19.087
+      ],
+      "worldKnee": [
+       1.417,
+       1.445,
+       -18.7
+      ],
+      "worldAnkle": [
+       1.717,
+       0.262,
+       -19.056
+      ],
+      "tipToWallFaceM": 0.693,
+      "kneePx": [
+       892,
+       316
+      ],
+      "anklePx": [
+       942,
+       524
+      ],
+      "tipPx": [
+       961,
+       571
+      ],
+      "leanKneeToTipDeg": 15.109,
+      "leanAnkleToTipDeg": 22.031,
+      "leanKneeToAnkleDeg": 13.504,
+      "tipOutOfKneePx": 69,
+      "wallFloorLinePxFromTip": 118,
+      "pierFaceFloorLinePxFromTip": 67,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.393,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       868,
+       341
+      ],
+      "anklePx": [
+       859,
+       524
+      ],
+      "tipPx": [
+       871,
+       564
+      ],
+      "leanKneeToTipDeg": 0.749,
+      "leanAnkleToTipDeg": 16.32,
+      "leanKneeToAnkleDeg": -2.775,
+      "tipOutOfKneePx": 3,
+      "wallFloorLinePxFromTip": 155,
+      "pierFaceFloorLinePxFromTip": 110,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.807,
+       0,
+       -19.087
+      ],
+      "worldKnee": [
+       -1.418,
+       1.446,
+       -18.703
+      ],
+      "worldAnkle": [
+       -1.717,
+       0.262,
+       -19.057
+      ],
+      "tipToWallFaceM": 0.693,
+      "kneePx": [
+       415,
+       322
+      ],
+      "anklePx": [
+       372,
+       524
+      ],
+      "tipPx": [
+       355,
+       569
+      ],
+      "leanKneeToTipDeg": 13.62,
+      "leanAnkleToTipDeg": 20.749,
+      "leanKneeToAnkleDeg": 11.985,
+      "tipOutOfKneePx": 60,
+      "wallFloorLinePxFromTip": 114,
+      "pierFaceFloorLinePxFromTip": 65,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.393,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       439,
+       346
+      ],
+      "anklePx": [
+       453,
+       524
+      ],
+      "tipPx": [
+       442,
+       563
+      ],
+      "leanKneeToTipDeg": -0.792,
+      "leanAnkleToTipDeg": 15.049,
+      "leanKneeToAnkleDeg": -4.346,
+      "tipOutOfKneePx": -3,
+      "wallFloorLinePxFromTip": 151,
+      "pierFaceFloorLinePxFromTip": 108,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   },
+   "spider.walker": {
+    "cam": {
+     "p": [
+      0.075,
+      1.65,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.65,
+      -19.928
+     ],
+     "vfovDeg": 42.99566141876367
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.807,
+       0,
+       -19.087
+      ],
+      "worldKnee": [
+       1.417,
+       1.445,
+       -18.7
+      ],
+      "worldAnkle": [
+       1.717,
+       0.262,
+       -19.056
+      ],
+      "tipToWallFaceM": 0.693,
+      "kneePx": [
+       1019,
+       413
+      ],
+      "anklePx": [
+       1059,
+       685
+      ],
+      "tipPx": [
+       1077,
+       743
+      ],
+      "leanKneeToTipDeg": 9.983,
+      "leanAnkleToTipDeg": 17.37,
+      "leanKneeToAnkleDeg": 8.336,
+      "tipOutOfKneePx": 58,
+      "wallFloorLinePxFromTip": 161,
+      "pierFaceFloorLinePxFromTip": 91,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.393,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       979,
+       429
+      ],
+      "anklePx": [
+       944,
+       646
+      ],
+      "tipPx": [
+       956,
+       695
+      ],
+      "leanKneeToTipDeg": -5.13,
+      "leanAnkleToTipDeg": 13.15,
+      "leanKneeToAnkleDeg": -9.31,
+      "tipOutOfKneePx": -24,
+      "wallFloorLinePxFromTip": 212,
+      "pierFaceFloorLinePxFromTip": 151,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.807,
+       0,
+       -19.087
+      ],
+      "worldKnee": [
+       -1.418,
+       1.446,
+       -18.703
+      ],
+      "worldAnkle": [
+       -1.717,
+       0.262,
+       -19.057
+      ],
+      "tipToWallFaceM": 0.693,
+      "kneePx": [
+       302,
+       411
+      ],
+      "anklePx": [
+       268,
+       674
+      ],
+      "tipPx": [
+       251,
+       731
+      ],
+      "leanKneeToTipDeg": 9.068,
+      "leanAnkleToTipDeg": 16.754,
+      "leanKneeToAnkleDeg": 7.372,
+      "tipOutOfKneePx": 51,
+      "wallFloorLinePxFromTip": 156,
+      "pierFaceFloorLinePxFromTip": 88,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.393,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       342,
+       427
+      ],
+      "anklePx": [
+       381,
+       639
+      ],
+      "tipPx": [
+       370,
+       687
+      ],
+      "leanKneeToTipDeg": -6.145,
+      "leanAnkleToTipDeg": 12.496,
+      "leanKneeToAnkleDeg": -10.344,
+      "tipOutOfKneePx": -28,
+      "wallFloorLinePxFromTip": 207,
+      "pierFaceFloorLinePxFromTip": 147,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "cand": {
+   "rearStandRadiusM": [
+    1.91,
+    1.85
+   ]
+  },
+  "tick": 60,
+  "action": "rear",
+  "ticksIntoRear": 60,
+  "rearTicks": 90,
+  "body": [
+   0,
+   0.896,
+   -18.5
+  ],
+  "yawDeg": -180,
+  "drawnSpanAtViewM": 3.633,
+  "lastRearTick": 89,
+  "drawnSpanAtLastRearTickM": 3.633,
+  "feetFromBodyAtView": [
+   1.714,
+   1.161,
+   1.91,
+   1.85,
+   1.697,
+   1.16,
+   1.91,
+   1.85
+  ],
+  "feetFromBodyAtLast": [
+   1.716,
+   1.164,
+   1.91,
+   1.85,
+   1.7,
+   1.163,
+   1.91,
+   1.85
+  ],
+  "rearedSpanOfTheLimitM": 3.399,
+  "limitShare": 0.8668475960528915,
+  "shareAtStrikeReachAtLast": 0.9265101028258859,
+  "views": {
+   "spider.test": {
+    "cam": {
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfovDeg": 58.84
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.817,
+       0,
+       -19.09
+      ],
+      "worldKnee": [
+       1.418,
+       1.442,
+       -18.702
+      ],
+      "worldAnkle": [
+       1.726,
+       0.262,
+       -19.06
+      ],
+      "tipToWallFaceM": 0.683,
+      "kneePx": [
+       892,
+       317
+      ],
+      "anklePx": [
+       943,
+       524
+      ],
+      "tipPx": [
+       962,
+       571
+      ],
+      "leanKneeToTipDeg": 15.39,
+      "leanAnkleToTipDeg": 22.048,
+      "leanKneeToAnkleDeg": 13.846,
+      "tipOutOfKneePx": 70,
+      "wallFloorLinePxFromTip": 117,
+      "pierFaceFloorLinePxFromTip": 65,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.384,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       868,
+       341
+      ],
+      "anklePx": [
+       859,
+       524
+      ],
+      "tipPx": [
+       871,
+       564
+      ],
+      "leanKneeToTipDeg": 0.749,
+      "leanAnkleToTipDeg": 16.32,
+      "leanKneeToAnkleDeg": -2.775,
+      "tipOutOfKneePx": 3,
+      "wallFloorLinePxFromTip": 155,
+      "pierFaceFloorLinePxFromTip": 110,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.817,
+       0,
+       -19.09
+      ],
+      "worldKnee": [
+       -1.419,
+       1.443,
+       -18.704
+      ],
+      "worldAnkle": [
+       -1.726,
+       0.262,
+       -19.06
+      ],
+      "tipToWallFaceM": 0.683,
+      "kneePx": [
+       415,
+       322
+      ],
+      "anklePx": [
+       371,
+       524
+      ],
+      "tipPx": [
+       354,
+       569
+      ],
+      "leanKneeToTipDeg": 13.891,
+      "leanAnkleToTipDeg": 20.762,
+      "leanKneeToAnkleDeg": 12.314,
+      "tipOutOfKneePx": 61,
+      "wallFloorLinePxFromTip": 112,
+      "pierFaceFloorLinePxFromTip": 63,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.384,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       439,
+       346
+      ],
+      "anklePx": [
+       453,
+       524
+      ],
+      "tipPx": [
+       442,
+       563
+      ],
+      "leanKneeToTipDeg": -0.792,
+      "leanAnkleToTipDeg": 15.049,
+      "leanKneeToAnkleDeg": -4.346,
+      "tipOutOfKneePx": -3,
+      "wallFloorLinePxFromTip": 151,
+      "pierFaceFloorLinePxFromTip": 108,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   },
+   "spider.walker": {
+    "cam": {
+     "p": [
+      0.075,
+      1.65,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.65,
+      -19.928
+     ],
+     "vfovDeg": 42.99566141876367
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.817,
+       0,
+       -19.09
+      ],
+      "worldKnee": [
+       1.418,
+       1.442,
+       -18.702
+      ],
+      "worldAnkle": [
+       1.726,
+       0.262,
+       -19.06
+      ],
+      "tipToWallFaceM": 0.683,
+      "kneePx": [
+       1019,
+       413
+      ],
+      "anklePx": [
+       1061,
+       685
+      ],
+      "tipPx": [
+       1079,
+       743
+      ],
+      "leanKneeToTipDeg": 10.294,
+      "leanAnkleToTipDeg": 17.359,
+      "leanKneeToAnkleDeg": 8.716,
+      "tipOutOfKneePx": 60,
+      "wallFloorLinePxFromTip": 159,
+      "pierFaceFloorLinePxFromTip": 89,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.384,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       979,
+       429
+      ],
+      "anklePx": [
+       944,
+       646
+      ],
+      "tipPx": [
+       956,
+       695
+      ],
+      "leanKneeToTipDeg": -5.13,
+      "leanAnkleToTipDeg": 13.15,
+      "leanKneeToAnkleDeg": -9.31,
+      "tipOutOfKneePx": -24,
+      "wallFloorLinePxFromTip": 212,
+      "pierFaceFloorLinePxFromTip": 151,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.817,
+       0,
+       -19.09
+      ],
+      "worldKnee": [
+       -1.419,
+       1.443,
+       -18.704
+      ],
+      "worldAnkle": [
+       -1.726,
+       0.262,
+       -19.06
+      ],
+      "tipToWallFaceM": 0.683,
+      "kneePx": [
+       302,
+       411
+      ],
+      "anklePx": [
+       266,
+       674
+      ],
+      "tipPx": [
+       250,
+       730
+      ],
+      "leanKneeToTipDeg": 9.367,
+      "leanAnkleToTipDeg": 16.74,
+      "leanKneeToAnkleDeg": 7.738,
+      "tipOutOfKneePx": 53,
+      "wallFloorLinePxFromTip": 153,
+      "pierFaceFloorLinePxFromTip": 86,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.384,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       342,
+       427
+      ],
+      "anklePx": [
+       381,
+       639
+      ],
+      "tipPx": [
+       370,
+       687
+      ],
+      "leanKneeToTipDeg": -6.145,
+      "leanAnkleToTipDeg": 12.496,
+      "leanKneeToAnkleDeg": -10.344,
+      "tipOutOfKneePx": -28,
+      "wallFloorLinePxFromTip": 207,
+      "pierFaceFloorLinePxFromTip": 147,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "cand": {
+   "rearStandRadiusM": [
+    1.915,
+    1.85
+   ]
+  },
+  "tick": 60,
+  "action": "rear",
+  "ticksIntoRear": 60,
+  "rearTicks": 90,
+  "body": [
+   0,
+   0.896,
+   -18.5
+  ],
+  "yawDeg": -180,
+  "drawnSpanAtViewM": 3.642,
+  "lastRearTick": 89,
+  "drawnSpanAtLastRearTickM": 3.643,
+  "feetFromBodyAtView": [
+   1.714,
+   1.161,
+   1.915,
+   1.85,
+   1.697,
+   1.16,
+   1.915,
+   1.85
+  ],
+  "feetFromBodyAtLast": [
+   1.716,
+   1.164,
+   1.915,
+   1.85,
+   1.7,
+   1.163,
+   1.915,
+   1.85
+  ],
+  "rearedSpanOfTheLimitM": 3.399,
+  "limitShare": 0.8668475960528915,
+  "shareAtStrikeReachAtLast": 0.928935521943231,
+  "views": {
+   "spider.test": {
+    "cam": {
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfovDeg": 58.84
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.821,
+       0,
+       -19.092
+      ],
+      "worldKnee": [
+       1.419,
+       1.441,
+       -18.702
+      ],
+      "worldAnkle": [
+       1.731,
+       0.262,
+       -19.061
+      ],
+      "tipToWallFaceM": 0.679,
+      "kneePx": [
+       892,
+       317
+      ],
+      "anklePx": [
+       944,
+       524
+      ],
+      "tipPx": [
+       963,
+       571
+      ],
+      "leanKneeToTipDeg": 15.531,
+      "leanAnkleToTipDeg": 22.056,
+      "leanKneeToAnkleDeg": 14.017,
+      "tipOutOfKneePx": 70,
+      "wallFloorLinePxFromTip": 116,
+      "pierFaceFloorLinePxFromTip": 64,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.379,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       868,
+       341
+      ],
+      "anklePx": [
+       859,
+       524
+      ],
+      "tipPx": [
+       871,
+       564
+      ],
+      "leanKneeToTipDeg": 0.749,
+      "leanAnkleToTipDeg": 16.32,
+      "leanKneeToAnkleDeg": -2.775,
+      "tipOutOfKneePx": 3,
+      "wallFloorLinePxFromTip": 155,
+      "pierFaceFloorLinePxFromTip": 110,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.821,
+       0,
+       -19.092
+      ],
+      "worldKnee": [
+       -1.42,
+       1.442,
+       -18.705
+      ],
+      "worldAnkle": [
+       -1.731,
+       0.262,
+       -19.061
+      ],
+      "tipToWallFaceM": 0.679,
+      "kneePx": [
+       415,
+       322
+      ],
+      "anklePx": [
+       370,
+       524
+      ],
+      "tipPx": [
+       353,
+       569
+      ],
+      "leanKneeToTipDeg": 14.027,
+      "leanAnkleToTipDeg": 20.768,
+      "leanKneeToAnkleDeg": 12.479,
+      "tipOutOfKneePx": 62,
+      "wallFloorLinePxFromTip": 112,
+      "pierFaceFloorLinePxFromTip": 62,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.379,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       439,
+       346
+      ],
+      "anklePx": [
+       453,
+       524
+      ],
+      "tipPx": [
+       442,
+       563
+      ],
+      "leanKneeToTipDeg": -0.792,
+      "leanAnkleToTipDeg": 15.049,
+      "leanKneeToAnkleDeg": -4.346,
+      "tipOutOfKneePx": -3,
+      "wallFloorLinePxFromTip": 151,
+      "pierFaceFloorLinePxFromTip": 108,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   },
+   "spider.walker": {
+    "cam": {
+     "p": [
+      0.075,
+      1.65,
+      -15.086
+     ],
+     "lookAt": [
+      -0.107,
+      1.65,
+      -19.928
+     ],
+     "vfovDeg": 42.99566141876367
+    },
+    "legs": [
+     {
+      "leg": 2,
+      "pair": 3,
+      "side": 1,
+      "worldTip": [
+       1.821,
+       0,
+       -19.092
+      ],
+      "worldKnee": [
+       1.419,
+       1.441,
+       -18.702
+      ],
+      "worldAnkle": [
+       1.731,
+       0.262,
+       -19.061
+      ],
+      "tipToWallFaceM": 0.679,
+      "kneePx": [
+       1019,
+       414
+      ],
+      "anklePx": [
+       1062,
+       684
+      ],
+      "tipPx": [
+       1080,
+       743
+      ],
+      "leanKneeToTipDeg": 10.45,
+      "leanAnkleToTipDeg": 17.353,
+      "leanKneeToAnkleDeg": 8.907,
+      "tipOutOfKneePx": 61,
+      "wallFloorLinePxFromTip": 158,
+      "pierFaceFloorLinePxFromTip": 88,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.379,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 3,
+      "pair": 4,
+      "side": 1,
+      "worldTip": [
+       1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       1.344,
+       1.362,
+       -18.942
+      ],
+      "worldAnkle": [
+       1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       979,
+       429
+      ],
+      "anklePx": [
+       944,
+       646
+      ],
+      "tipPx": [
+       956,
+       695
+      ],
+      "leanKneeToTipDeg": -5.13,
+      "leanAnkleToTipDeg": 13.15,
+      "leanKneeToAnkleDeg": -9.31,
+      "tipOutOfKneePx": -24,
+      "wallFloorLinePxFromTip": 212,
+      "pierFaceFloorLinePxFromTip": 151,
+      "piers": [
+       {
+        "pier": "Square pier, right 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     },
+     {
+      "leg": 6,
+      "pair": 3,
+      "side": -1,
+      "worldTip": [
+       -1.821,
+       0,
+       -19.092
+      ],
+      "worldKnee": [
+       -1.42,
+       1.442,
+       -18.705
+      ],
+      "worldAnkle": [
+       -1.731,
+       0.262,
+       -19.061
+      ],
+      "tipToWallFaceM": 0.679,
+      "kneePx": [
+       302,
+       412
+      ],
+      "anklePx": [
+       266,
+       674
+      ],
+      "tipPx": [
+       249,
+       730
+      ],
+      "leanKneeToTipDeg": 9.518,
+      "leanAnkleToTipDeg": 16.734,
+      "leanKneeToAnkleDeg": 7.921,
+      "tipOutOfKneePx": 53,
+      "wallFloorLinePxFromTip": 152,
+      "pierFaceFloorLinePxFromTip": 85,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.379,
+        "besideItsFace": false
+       }
+      ]
+     },
+     {
+      "leg": 7,
+      "pair": 4,
+      "side": -1,
+      "worldTip": [
+       -1.458,
+       0,
+       -19.639
+      ],
+      "worldKnee": [
+       -1.345,
+       1.363,
+       -18.944
+      ],
+      "worldAnkle": [
+       -1.384,
+       0.262,
+       -19.579
+      ],
+      "tipToWallFaceM": 1.042,
+      "kneePx": [
+       342,
+       427
+      ],
+      "anklePx": [
+       381,
+       639
+      ],
+      "tipPx": [
+       370,
+       687
+      ],
+      "leanKneeToTipDeg": -6.145,
+      "leanAnkleToTipDeg": 12.496,
+      "leanKneeToAnkleDeg": -10.344,
+      "tipOutOfKneePx": -28,
+      "wallFloorLinePxFromTip": 207,
+      "pierFaceFloorLinePxFromTip": 147,
+      "piers": [
+       {
+        "pier": "Square pier, left 2",
+        "planM": 0.742,
+        "besideItsFace": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+]
