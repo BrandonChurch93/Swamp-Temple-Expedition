@@ -64,6 +64,6 @@ Numbers in metres. "Before the box" = set-back + lean + wear at their utmost (fo
 
 ## 7. What I do not know
 
-- Whether other cuts of the heart stand behind the box now. By the numbers alone they may: the pier with roots has channels 0.08 deep, the passage walls 0.1 (worn to less in patches), run 15's end 0.07, the wall rings of runs 5 to 11 are 0.05 with up to 0.044 before the box. I have not looked for it in the files or the stills (the word was scripts and tables alone).
+- Whether other cuts of the heart stand behind the box now. By the numbers alone they may: the pier with roots has channels 0.08 deep, the passage walls 0.1 (worn to less in patches), run 15's end 0.07, the wall rings of runs 5 to 11 are 0.05 with up to 0.044 before the box. The altar's rings of frame 3 (0.045 with up to 0.050 before the box) and the slab's of frame 6 (0.034 with up to 0.080) pass 0.06 too if all stands at its utmost; none drew black in frame 6's still for the slab (MEASURED there: no pixel of it under 12 of 255), and the altar I did not check for it. I have not looked for it in the files or the stills (the word was scripts and tables alone).
 - How the joints would read with the box further in. No bake, no still.
 - Whether deeper channels and rings would lift a reader's line at all: in frame 6 the left side's tone hardly moved.
