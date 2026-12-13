@@ -118,7 +118,7 @@ By the deputy's notes n4753 and n4779 (option b, terms 1 to 5). Not judged, not 
 - MY FAULTS: (1) frame 3 left the table's count stone.tree.lying at 3 while the laid root has 2 strands; put right in this commit (no test reads it). (2) The first still of this frame was refused by the tool (dist built from the commit before); I rebuilt from the head and drew again; no check was changed.
 - Tools added: tools/try-stone.sh, tools/set-rule.py, tools/front.py, tools/world.py; tools/lay-shape.py now carries named counts (FACTS=) and a laid dressing file's box.
 
-## The right pier (7:31 to 7:48 PM MT, Dec 12, 2026): two tries, NO frame; stopped by what is not mine
+## The right pier (7:31 to 7:38 PM MT, Dec 12, 2026; the clock read at the end): two tries, NO frame; stopped by what is not mine
 
 - STATED by the deputy (n4792): go on to the right pier as a try, same terms.
 - MEASURED on frame 4 (id buffer): the pier is x 1086-1257, y 44-536 (7.9 of 100 of the frame), 8.3 m off, mean colour 124,109,72 of 255; the walls behind it at 11 m are 43,43,33. The thin dark strip at the frame's right edge (x 1256-1279, all the height, 69,59,39) is passage-wall-right.glb at 2.0 m, not the pier.
