@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { placeRipples, placeShare, ripples, swampWaterLines, waterAtOf } from '../../src/world/outside.ts';
+import { placeRipples, placeShare, ripples, swampWaterLines, washOf, waterAtOf } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; views: Record<string, { beside?: string; unit: string }> };
@@ -167,16 +167,73 @@ describe('the open water by place', () => {
       return text.slice(0, from) + text.slice(to + '\n  }\n'.length);
     };
     const pieces = lines.slice(lines.indexOf(guard));
-    expect(pieces).toContain('col = mix(col, uPlaceGlint.rgb, min(placeGlint, 1.0));');
+    expect(pieces).toContain('col = mix(col, uPlaceGlint.rgb, min(placeGlint, 1.0) * wash);');
     expect(lines).not.toMatch(/col\s*\+=[^;]*[Gg]lint/);
     // Without the two pieces and the four lines that name their numbers, the water's lines name nothing of a place.
-    const bare = cut(cut(lines)).split('\n').filter((line) => !/^uniform vec4 uPlace(Waves\[\d+\]|Glint|Lean|Mirror);$/.test(line)).join('\n');
+    const bare = cut(cut(lines)).split('\n').filter((line) => !/^uniform vec4 uPlace(Waves\[\d+\]|Glint|Lean|Mirror);$/.test(line) && line !== 'uniform float uPlaceBend;' && !line.startsWith('  if (uPlaceGlint.w > 0.0) ')).join('\n');
     expect(bare).not.toContain('uPlace');
     expect(lines.split('\n').length - bare.split('\n').length).toBeGreaterThan(10);
     // The guard's number is the share times the row's glint, and the bend is the place's own: the look's source says so.
     const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
     expect(source).toContain('(u.uPlaceGlint.value as THREE.Vector4).set(at.glintColour[0], at.glintColour[1], at.glintColour[2], at.share * at.glint01);');
-    expect(source).toContain('(u.uBend.value as THREE.Vector2).x = at.bend;');
+    expect(source).toContain('u.uPlaceBend.value = at.bend;');
+    expect(source).not.toContain('(u.uBend.value as THREE.Vector2).x = at.bend;');
     expect(readFileSync(resolve(root, 'src/world/index.ts'), 'utf8')).toContain('outside.setWaterPlace(waterAtOf(look, areas, picture.eyes.p, seed));');
+  });
+});
+
+// The try by cause (the deputy's note n4654 of Dec 12, 2026: ripples have a cause and die away with distance; an
+// even glinting ripple laid over the whole area like a filter does not pass). The place's ripples, its bend of the
+// mirror and its glint are drawn by the wash alone: the sum of the rings that have run over a place.
+describe('the place\'s water is drawn by the wash alone', () => {
+  const lines = swampWaterLines(look.water);
+  const w = look.water;
+  const ring = (x: number, z: number, bornSeconds: number, strength: number) => ({ x, z, bornSeconds, strength });
+
+  it('lays the place\'s ripples, bend and glint on the water only times the wash, and the wash is read in the rings\' own loop', () => {
+    expect(lines).toContain('  float wash = 0.0;\n');
+    expect(lines).toContain('    wash += min(ring.w, 1.0) * exp(-age / uRing.w) * (1.0 - smoothstep(-uRing.z, uRing.z, u));\n');
+    expect(lines).toContain('  wash = min(wash, 1.0);\n');
+    expect(lines).toContain('  if (uPlaceGlint.w > 0.0) g += gPlace * wash;\n');
+    expect(lines).toContain('  if (uPlaceGlint.w > 0.0) bend = mix(uBend.x, uPlaceBend, wash);\n');
+    expect(lines).toContain('n.xz * (bend / (1.0 + dist * uBend.y))');
+    // The place's ripples never reach the water's slope but through the wash: one line names them, times the wash.
+    expect(lines.split('gPlace').length - 1).toBe(3);
+    expect(lines).not.toMatch(/\bg \+= w\.xy[^\n]*\n[^\n]*\n\s*\}\n\s*float calm[\s\S]*uPlaceWaves\[i\];[\s\S]{0,200}\n\s*g \+= w\.xy/);
+    const piece = lines.slice(lines.indexOf('vec4 w = uPlaceWaves[i];'), lines.indexOf('float calm'));
+    expect(piece).toContain('gPlace += w.xy');
+    expect(piece).not.toMatch(/(^|\s)g \+=/);
+    // The wash is summed after the ring is known to live and before the place's ripples are laid.
+    expect(lines.indexOf('wash += ')).toBeGreaterThan(lines.indexOf('if (ring.w <= 0.0 || age < 0.0) continue;'));
+    expect(lines.indexOf('g += gPlace * wash;')).toBeGreaterThan(lines.indexOf('wash = min(wash, 1.0);'));
+    expect(lines.indexOf('wash = min(wash, 1.0);')).toBeGreaterThan(lines.indexOf('wash += '));
+  });
+
+  it('has no wash where no ring has run, the whole of it under rings enough, and less the older a ring and the farther from it', () => {
+    expect(washOf(0, 0, 10, [], w)).toBe(0);
+    // A ring not yet born, and one of no strength, stir nothing.
+    expect(washOf(0, 0, 10, [ring(0, 0, 11, 1), ring(0, 0, 5, 0)], w)).toBe(0);
+    // Far outside the round a ring has run over: nothing, to the last bit.
+    const one = [ring(0, 0, 6, 1)];
+    const reach = w.ringSpeedMps * 4 + w.ringWidthM;
+    expect(washOf(reach + 0.01, 0, 10, one, w)).toBe(0);
+    expect(washOf(0, reach + 5, 10, one, w)).toBe(0);
+    // Well inside it: the ring's strength, less by its age.
+    expect(washOf(0.1, 0, 10, one, w)).toBeCloseTo(Math.exp(-4 / w.ringLifeSeconds), 12);
+    expect(washOf(0.1, 0, 10, [ring(0, 0, 6, 0.5)], w)).toBeCloseTo(0.5 * Math.exp(-4 / w.ringLifeSeconds), 12);
+    // It falls across the ring's front and never rises with distance.
+    let last = Infinity;
+    for (let d = 0; d <= reach + 1; d += 0.05) {
+      const at = washOf(d, 0, 10, one, w);
+      expect(at, `at ${d.toFixed(2)} m`).toBeLessThanOrEqual(last + 1e-12);
+      last = at;
+    }
+    // It dies with the ring's age at one place.
+    expect(washOf(0.1, 0, 20, one, w)).toBeLessThan(washOf(0.1, 0, 12, one, w));
+    expect(washOf(0.1, 0, 12, one, w)).toBeLessThan(washOf(0.1, 0, 10, one, w));
+    // Rounds over one another add up, and never past the whole.
+    const two = [ring(0, 0, 6, 0.4), ring(0.2, 0, 7, 0.4)];
+    expect(washOf(0.1, 0, 10, two, w)).toBeCloseTo(0.4 * Math.exp(-4 / w.ringLifeSeconds) + 0.4 * Math.exp(-3 / w.ringLifeSeconds), 12);
+    expect(washOf(0.1, 0, 10, Array.from({ length: 8 }, () => ring(0, 0, 9, 1)), w)).toBe(1);
   });
 });

@@ -320,6 +320,7 @@ uniform vec4 uPlaceWaves[${waves}];
 uniform vec4 uPlaceGlint;
 uniform vec4 uPlaceLean;
 uniform vec4 uPlaceMirror;
+uniform float uPlaceBend;
 uniform vec4 uWeedShape;
 uniform vec4 uWeedSpeck;
 uniform vec2 uWeedSlant;
@@ -371,20 +372,25 @@ void main() {
     float turn = abs(dot(dx, w.xy)) + abs(dot(dy, w.xy));
     g += w.xy * (w.w * cos(ph) * (1.0 - smoothstep(uFade.x, uFade.y, turn)));
   }
-  // The place's own fine ripples (the look file's water.byArea, by where the eyes stand): laid over the water's
-  // own, which stay as they are, so nothing slides as a place comes in; their height grows with the place's share.
+  // The place's own fine ripples (the look file's water.byArea, by where the eyes stand): the chop a wash leaves.
+  // They are kept apart here and laid over the water's own, which stay as they are, only as far as the wash lies
+  // (below, after the rings): no ripple of the place where nothing has stirred the water.
+  vec2 gPlace = vec2(0.0);
   if (uPlaceGlint.w > 0.0) {
     for (int i = 0; i < ${waves}; i++) {
       vec4 w = uPlaceWaves[i];
       float ph = dot(vWorld.xz, w.xy) + uTime * w.z;
       float turn = abs(dot(dx, w.xy)) + abs(dot(dy, w.xy));
-      g += w.xy * (w.w * cos(ph) * (1.0 - smoothstep(uFade.x, uFade.y, turn)));
+      gPlace += w.xy * (w.w * cos(ph) * (1.0 - smoothstep(uFade.x, uFade.y, turn)));
     }
   }
   float calm = texture(tNoise, vec3(vWorld.xz * uCalm.x, 0.31) + vec3(uTime * uCalm.y, 0.0, 0.0)).r;
   g *= uCalm.z + uCalm.w * calm;
   // The parting (./afloat.ts, partOpen): how far the water lies open here, where a ring or a wake has passed.
   float open = 0.0;
+  // The wash: how stirred the water lies here by the rings that have run over it, each by its strength and as long
+  // as it lives; rounds that lie over one another add up, to the whole at the most. Nothing where no ring has run.
+  float wash = 0.0;
   // Rings: from each place where something met the water a band of crests runs outward and fades.
   for (int i = 0; i < ${rings}; i++) {
     vec4 ring = uRings[i];
@@ -395,10 +401,14 @@ void main() {
     float u = d - uRing.x * age;
     // Inside the round the ring has run over, what rides the water is pushed aside; it closes again as the ring dies.
     open = max(open, uPart * min(ring.w, 1.0) * exp(-age / uRing.w) * (1.0 - smoothstep(-uRing.z, uRing.z, u)));
+    wash += min(ring.w, 1.0) * exp(-age / uRing.w) * (1.0 - smoothstep(-uRing.z, uRing.z, u));
     float band = exp(-(u * u) / (uRing.z * uRing.z)) * exp(-age / uRing.w) / (1.0 + d);
     float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uRing.y;
     g += (off / d) * (uRingSlope.x * ring.w * band * cos(6.2831853 * u / uRing.y) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
   }
+  wash = min(wash, 1.0);
+  // The place's ripples, by the wash alone: where no ring has run they add nothing, and the water is the file's own.
+  if (uPlaceGlint.w > 0.0) g += gPlace * wash;
   // Wakes: behind each thing that moves through the water two arms of crests open as a V and fade with the way
   // it has come. The mark gives the place, the heading, the speed and the strength; the water draws the rest.
   float glint = 0.0;
@@ -428,7 +438,10 @@ void main() {
   vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
   float cosV = max(dot(n, V), 0.0);
   float fres = uFresnel.x + (1.0 - uFresnel.x) * pow(1.0 - cosV, uFresnel.y);
-  vec2 uv = gl_FragCoord.xy / uResolution + n.xz * (uBend.x / (1.0 + dist * uBend.y));
+  // How far a ripple bends the mirror: the file's own, and the place's own only as far as the wash lies.
+  float bend = uBend.x;
+  if (uPlaceGlint.w > 0.0) bend = mix(uBend.x, uPlaceBend, wash);
+  vec2 uv = gl_FragCoord.xy / uResolution + n.xz * (bend / (1.0 + dist * uBend.y));
   vec3 refl = texture(tMirror, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
   vec4 sc = uShadowMatrix * vec4(vWorld, 1.0);
   float lit = 1.0;
@@ -458,7 +471,8 @@ void main() {
     float fineR = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uPlaceMirror.w;
     float placeGlint = uPlaceGlint.w * pow(1.0 - V.y, uPlaceLean.z) * mix(sharp, uPlaceLean.w, smoothstep(uFade.x, uFade.y, fineR));
     placeGlint *= uPlaceMirror.z + (1.0 - uPlaceMirror.z) * smoothstep(uPlaceMirror.x, uPlaceMirror.y, dot(refl, vec3(0.2126, 0.7152, 0.0722)));
-    col = mix(col, uPlaceGlint.rgb, min(placeGlint, 1.0));
+    // Only stirred water glints so: the wash weighs it, and still water keeps its dark mirror.
+    col = mix(col, uPlaceGlint.rgb, min(placeGlint, 1.0) * wash);
   }
   // Scum (./afloat.ts, scumShare): a thin pale skin in patches, drawn to every waterline by the shore, open where
   // something has passed. It lies under the duckweed and hides the black water and its mirror by the look file's share.
@@ -1026,6 +1040,26 @@ export interface WaterAt {
   glintMirror: readonly [number, number]; glintMirrorFloor01: number;
 }
 
+/**
+ * The wash at one place, 0 to 1: how stirred the water lies there by the rings that have run over it (the water's
+ * lines above read the same sum). Each ring counts inside the round it has run over, by its strength and
+ * for as long as it lives; rounds that lie over one another add up, to the whole at the most. Nothing where no ring
+ * has run: a place's own ripples and glint (`water.byArea`) are drawn by this share alone, so still water stays the
+ * file's own. No number of its own: the ring's speed, width and life are the look file's.
+ */
+export function washOf(x: number, z: number, seconds: number, rings: readonly Ring[], water: LookNumbers['water']): number {
+  let wash = 0;
+  for (const ring of rings) {
+    const age = seconds - ring.bornSeconds;
+    if (ring.strength <= 0 || age < 0) continue;
+    const u = Math.max(Math.hypot(x - ring.x, z - ring.z), 0.0001) - water.ringSpeedMps * age;
+    // The soft front of the round, as the water's lines have it (smoothstep).
+    const t = Math.min(1, Math.max(0, (u + water.ringWidthM) / (2 * water.ringWidthM)));
+    wash += Math.min(ring.strength, 1) * Math.exp(-age / water.ringLifeSeconds) * (1 - t * t * (3 - 2 * t));
+  }
+  return Math.min(wash, 1);
+}
+
 /** The place's own ripples: made as the water's own are, from a stream of their own, so the water's own stay as they are. */
 export function placeRipples(seed: number, count: number, row: LookNumbers['water']['byArea'][string]): [number, number, number, number][] {
   const s = new Random(seed).stream('world.look.ripples.place');
@@ -1261,7 +1295,7 @@ export class OutsideLook implements DrawableScene {
         uFade: { value: new THREE.Vector2(...w.rippleFade) }, uCalm: { value: new THREE.Vector4(1 / w.calmPatchM, w.calmDriftPerSecond, w.calmFloor01, w.calmGain) },
         uBend: { value: new THREE.Vector2(w.rippleBend, w.bendFadePerM) },
         // The water by place: nothing until a place is handed (setWaterPlace); a share of 0 draws the file's own water alone.
-        uPlaceWaves: { value: Array.from({ length: w.rippleCount }, () => new THREE.Vector4()) }, uPlaceGlint: { value: new THREE.Vector4() }, uPlaceLean: { value: new THREE.Vector4(0, 1, 0, 0) }, uPlaceMirror: { value: new THREE.Vector4(0, 1, 1, 0) },
+        uPlaceWaves: { value: Array.from({ length: w.rippleCount }, () => new THREE.Vector4()) }, uPlaceGlint: { value: new THREE.Vector4() }, uPlaceLean: { value: new THREE.Vector4(0, 1, 0, 0) }, uPlaceMirror: { value: new THREE.Vector4(0, 1, 1, 0) }, uPlaceBend: { value: w.rippleBend },
         uWeedShape: { value: new THREE.Vector4(1 / w.weedPatchM, 1 / w.weedFineM, w.weedFineShare01, 1 - w.weedCover01) },
         uWeedSpeck: { value: new THREE.Vector4(w.weedEdge01, 1 / w.weedSpeckM, w.weedSpeckShare01, w.weedMirror01) },
         uWeedSlant: { value: new THREE.Vector2(...w.weedSlant) },
@@ -1436,7 +1470,7 @@ export class OutsideLook implements DrawableScene {
   setWaterPlace(at: WaterAt): void {
     const u = this.waterMaterial.uniforms;
     (u.uPlaceWaves.value as THREE.Vector4[]).forEach((slot, i) => { const wave = at.waves[i]; if (wave) slot.set(...wave); else slot.set(0, 0, 0, 0); });
-    (u.uBend.value as THREE.Vector2).x = at.bend;
+    u.uPlaceBend.value = at.bend;
     (u.uPlaceGlint.value as THREE.Vector4).set(at.glintColour[0], at.glintColour[1], at.glintColour[2], at.share * at.glint01);
     (u.uPlaceLean.value as THREE.Vector4).set(at.glintLean[0], at.glintLean[1], at.glintGraze, at.glintFar01);
     (u.uPlaceMirror.value as THREE.Vector4).set(at.glintMirror[0], at.glintMirror[1], at.glintMirrorFloor01, at.glintFarTurnsPerM);
