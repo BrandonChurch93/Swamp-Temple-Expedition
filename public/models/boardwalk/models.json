@@ -69,8 +69,8 @@
     "broken-plank-wood",
     "swamp-trunk-bark"
    ],
-   "triangles": 2064,
-   "bytes": 143308
+   "triangles": 3706,
+   "bytes": 155876
   },
   {
    "part": "boardwalk.hanging-moss",
@@ -4408,6 +4408,17 @@
     "colour": "boardwalk-plank-wood.colour.png",
     "normal": "dock-and-boardwalk-wood.normal.png",
     "height": "dock-and-boardwalk-wood.height.png"
+   }
+  },
+  "fallen-branch-across-the-planks.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png",
+    "second": {
+     "colour": "fallen-branch-bare-wood.colour.png",
+     "normal": "cut-vine-wood.normal.png"
+    }
    }
   }
  }

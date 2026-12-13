@@ -1,0 +1,146 @@
+{
+  "note": "The numbers of pipeline/blender/boardwalk/weather_branch.py: a step on the laid file of the boardwalk's fallen branch (no bake run). Lengths in metres, angles in degrees, shares from 0 to 1. line: `stepM` the step at which the laid line is read, `smoothM` the width of the bell that eases its middles in plan, `smoothBottomM` the one that eases its underside's height. body: `rings` along the limb, `sides` round it, `radiusM` pairs of (share of the way from the thin end, radius), `swell` and `swellM` how much and over what length the limb is thicker and thinner, `dent`, `dentAround`, `dentAlongM` how much and how finely its round is uneven, `vPerM` the sheet's turns a metre along it. end (the thin end): `jagM` how far the last ring's points stand out and back, `bareM` the length of bare wood, `ragM` the length of the rags of its border, `hollowM` how deep the torn face's middle lies. strips (bare wood where the bark came off): `at` from where to where of the way, `side` the middle of the strip round the limb (0 its underside, 180 its top; the angle turns round the limb's own line), `wide` its width round the limb, `edgeM` and `edgeDeg` the width of its borders, `rag` and `ragM` how ragged they are. stubs: `at` share of the way, `side` as above, `lean` the angle to the limb's line (toward the thin end, or the foot with `toFoot`), `lengthM`, `radiusM` (at the limb, at the end), `sunk` how deep in the limb it starts (share of the limb's radius from its middle), `bareM`, `jagM`, `hollowM` as the end's, `bendM` how far its end is lifted. tone (times the look's colour, `_TONE`): `bark`, `bare`, `endFace`, `streak` and `streakM` long streaks, `patch` and `patchM` wide patches, `lipDark` the darker lip of bark round a strip. wet (the look's mask, green): `deck` on the deck, 1 from `at`[1] down, eased from `at`[0]. sheet: the bare wood's colour sheet out of `from`.",
+  "take": 1,
+  "seed": 2012,
+  "file": "fallen-branch-across-the-planks.glb",
+  "bark": "swamp-trunk-bark",
+  "endsMaterial": "broken-plank-wood",
+  "faceTileM": 0.25,
+  "line": {
+    "stepM": 0.01,
+    "smoothM": 0.2,
+    "smoothBottomM": 0.1
+  },
+  "body": {
+    "rings": 110,
+    "sides": 16,
+    "radiusM": [
+      [
+        0,
+        0.036
+      ],
+      [
+        0.2,
+        0.045
+      ],
+      [
+        0.45,
+        0.05
+      ],
+      [
+        1,
+        0.08
+      ]
+    ],
+    "swell": 0.05,
+    "swellM": 0.3,
+    "dent": 0.035,
+    "dentAround": 1.2,
+    "dentAlongM": 0.12,
+    "vPerM": 2.2
+  },
+  "end": {
+    "jagM": 0.02,
+    "bareM": 0.1,
+    "ragM": 0.05,
+    "hollowM": 0.012
+  },
+  "strips": [
+    {
+      "at": [
+        0.17,
+        0.28
+      ],
+      "side": 150,
+      "wide": 120,
+      "edgeM": 0.012,
+      "edgeDeg": 8,
+      "rag": 0.12,
+      "ragM": 0.06
+    },
+    {
+      "at": [
+        0.345,
+        0.385
+      ],
+      "side": 200,
+      "wide": 60,
+      "edgeM": 0.01,
+      "edgeDeg": 8,
+      "rag": 0.15,
+      "ragM": 0.04
+    }
+  ],
+  "stubs": [
+    {
+      "at": 0.07,
+      "side": 100,
+      "lean": 38,
+      "lengthM": 0.2,
+      "radiusM": [
+        0.03,
+        0.022
+      ],
+      "sunk": 0.3,
+      "rings": 7,
+      "sides": 10,
+      "bareM": 0.06,
+      "jagM": 0.012,
+      "hollowM": 0.006,
+      "bendM": 0.0
+    },
+    {
+      "at": 0.24,
+      "side": 215,
+      "lean": 60,
+      "lengthM": 0.07,
+      "radiusM": [
+        0.022,
+        0.017
+      ],
+      "sunk": 0.5,
+      "rings": 4,
+      "sides": 8,
+      "bareM": 0.03,
+      "jagM": 0.008,
+      "hollowM": 0.004,
+      "bendM": 0.0
+    }
+  ],
+  "tone": {
+    "bark": 1.7,
+    "bare": 2.8,
+    "endFace": 3.0,
+    "streak": 0.12,
+    "streakM": 0.25,
+    "patch": 0.15,
+    "patchM": 0.4,
+    "lipDark": 0.35,
+    "least": 0.6,
+    "most": 3.2
+  },
+  "wet": {
+    "deck": 0.1,
+    "at": [
+      -0.8,
+      -1.05
+    ]
+  },
+  "sheet": {
+    "from": "cut-vine-wood.colour.png",
+    "file": "fallen-branch-bare-wood.colour.png",
+    "sizePx": 512,
+    "grey": 0.85,
+    "cast": [
+      1.0,
+      0.96,
+      0.9
+    ],
+    "gain": 1.15,
+    "levels": 256
+  },
+  "maps": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "secondNormal": "cut-vine-wood.normal.png"
+  }
+}

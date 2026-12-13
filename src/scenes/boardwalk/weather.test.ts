@@ -301,3 +301,114 @@ describe('the weathering of the boardwalk\'s planks', () => {
     for (const [material, entry] of Object.entries(table.maps as Record<string, { colour?: string }>)) for (const name of own) expect(entry.colour, material).not.toBe(name);
   });
 });
+
+// The fallen branch (pipeline/blender/boardwalk/weather_branch.py, a step on the laid file): the limb is round and runs
+// without going from side to side, lies where the layout has it, carries a tone a point inside the step's bounds, bare
+// wood in places by a field of its own, the look's moss mask at nought, wet only at the water, and wears sheets of the
+// unit's own folder by its own row of the table.
+interface BranchNumbers {
+  take: number; file: string; bark: string; endsMaterial: string;
+  body: { rings: number; sides: number; radiusM: [number, number][] };
+  tone: { least: number; most: number };
+  wet: { deck: number; at: [number, number] };
+  sheet: { file: string };
+  maps: { colour: string; secondNormal: string };
+}
+const branch = json<BranchNumbers>('pipeline/blender/boardwalk/weather_branch.json');
+
+describe('the fallen branch drawn anew along its laid line', () => {
+  const glb = readGlb(resolve(ROOT, folder, branch.file));
+  const shapeOf = (material: string): number => glb.json.meshes.findIndex((mesh) => (glb.json.materials ?? [])[mesh.primitives[0].material ?? -1]?.name === material);
+
+  it('is one file of the unit\'s table in its two surfaces, marked with the step\'s take, as the table\'s row has it', () => {
+    const part = table.parts.filter((p) => p.file === branch.file);
+    expect(part.length, branch.file).toBe(1);
+    expect([...part[0].materials].sort(), branch.file).toEqual([branch.bark, branch.endsMaterial].sort());
+    expect((glb.json as unknown as { asset: { extras?: { weatherBranch?: number } } }).asset.extras?.weatherBranch, branch.file).toBe(branch.take);
+    let triangles = 0;
+    for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) triangles += glb.json.accessors[prim.indices ?? 0].count / 3;
+    expect(triangles, branch.file).toBe(part[0].triangles);
+    expect(statSync(resolve(ROOT, folder, branch.file)).size, branch.file).toBe(part[0].bytes);
+  });
+
+  it('is a round limb that runs in one bend: no ring dented, no step of its line turned sharply, and all its turns together under twice its bend from end to end', () => {
+    const at = shapeOf(branch.bark);
+    expect(at).toBeGreaterThanOrEqual(0);
+    const points = (numbersOf(branch.file, 'POSITION')[at] ?? []);
+    const { rings, sides } = branch.body;
+    expect(points.length).toBeGreaterThanOrEqual(rings * (sides + 1));
+    const middles: number[][] = [];
+    for (let r = 0; r < rings; r += 1) {
+      const ring = points.slice(r * (sides + 1), r * (sides + 1) + sides);
+      const c = [0, 1, 2].map((k) => ring.reduce((sum, p) => sum + p[k], 0) / sides);
+      middles.push(c);
+      // The first ring is the torn end: its points stand out and back along the limb.
+      if (r === 0) continue;
+      const radii = ring.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]));
+      expect(Math.max(...radii) / Math.min(...radii), `ring ${r}: widest over narrowest`).toBeLessThan(1.15);
+      const [least, most] = [Math.min(...branch.body.radiusM.map((pair) => pair[1])), Math.max(...branch.body.radiusM.map((pair) => pair[1]))];
+      expect(Math.min(...radii), `ring ${r}`).toBeGreaterThan(0.8 * least);
+      expect(Math.max(...radii), `ring ${r}`).toBeLessThan(1.2 * most);
+    }
+    const ways = middles.slice(1).map((m, i) => { const d = [0, 1, 2].map((k) => m[k] - middles[i][k]); const n = Math.hypot(d[0], d[1], d[2]); return d.map((v) => v / n); });
+    const angle = (a: number[], b: number[]): number => (Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) * 180) / Math.PI;
+    let all = 0; let sharpest = 0;
+    for (let i = 1; i < ways.length; i += 1) { const turn = angle(ways[i - 1], ways[i]); all += turn; sharpest = Math.max(sharpest, turn); }
+    const bend = angle(ways[0], ways[ways.length - 1]);
+    // MEASURED on the file as the bake laid it: 822 degrees of turns for a bend of 107, the sharpest step 34.
+    expect(sharpest, 'the sharpest turn between two steps, in degrees').toBeLessThan(10);
+    expect(all, 'all its turns, in degrees').toBeLessThan(2 * bend);
+  });
+
+  it('lays a tone on every point inside the step\'s bounds, and bare wood in places: most of the bark whole, some of it off', () => {
+    const tones = tonesOf(branch.file).flat();
+    expect(tones.length).toBeGreaterThan(0);
+    for (const t of tones) { expect(t).toBeGreaterThanOrEqual(branch.tone.least - 1e-6); expect(t).toBeLessThanOrEqual(branch.tone.most + 1e-6); }
+    const fields = numbersOf(branch.file, '_FIELD');
+    const bark = (fields[shapeOf(branch.bark)] ?? []).map((v) => v[0]);
+    expect(bark.length).toBeGreaterThan(0);
+    for (const f of bark) { expect(f).toBeGreaterThanOrEqual(0); expect(f).toBeLessThanOrEqual(1); }
+    const bare = bark.filter((f) => f > 0.5).length / bark.length;
+    const whole = bark.filter((f) => f < 0.05).length / bark.length;
+    expect(bare, 'the share of points in bare wood').toBeGreaterThan(0.03);
+    expect(bare, 'the share of points in bare wood').toBeLessThan(0.3);
+    expect(whole, 'the share of points in whole bark').toBeGreaterThan(0.6);
+    // The torn faces have no second set.
+    expect(fields[shapeOf(branch.endsMaterial)]).toBeNull();
+  });
+
+  it('has the look\'s moss mask at nought, and is wet only at the water: dry on the deck, wet under the water\'s level', () => {
+    const colours = numbersOf(branch.file, 'COLOR_0'); const places = numbersOf(branch.file, 'POSITION');
+    let deck = 0; let under = 0;
+    colours.forEach((shape, s) => {
+      expect(shape, 'a shape without COLOR_0').not.toBeNull();
+      (shape ?? []).forEach((colour, i) => {
+        expect(colour[0], 'the look\'s moss mask').toBe(0);
+        const y = (places[s] ?? [])[i][1];
+        if (y >= branch.wet.at[0]) { deck += 1; expect(colour[1], `wet at height ${y}`).toBeCloseTo(branch.wet.deck, 3); }
+        if (y <= branch.wet.at[1]) { under += 1; expect(colour[1], `wet at height ${y}`).toBeCloseTo(1, 3); }
+      });
+    });
+    expect(deck).toBeGreaterThan(0);
+    expect(under).toBeGreaterThan(0);
+    expect(deck).toBeGreaterThan(under);
+  });
+
+  it('wears the folder\'s grey bark by a row of its own with the bare wood as its second set, and no other file wears the bare wood\'s sheet', () => {
+    const rows = (table as unknown as { mapsByFile?: PlankRows }).mapsByFile ?? {};
+    const sheet = resolve(ROOT, folder, branch.sheet.file);
+    expect(existsSync(sheet), branch.sheet.file).toBe(true);
+    expect(statSync(sheet).size, branch.sheet.file).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+    for (const name of [branch.maps.colour, branch.maps.secondNormal]) expect(existsSync(resolve(ROOT, folder, name)), name).toBe(true);
+    const of = (table.maps as Record<string, { normal?: string; height?: string }>)[branch.bark];
+    expect(rows[branch.file]).toEqual({ [branch.bark]: { colour: branch.maps.colour, normal: of.normal, height: of.height, second: { colour: branch.sheet.file, normal: branch.maps.secondNormal } } });
+    for (const [file, row] of Object.entries(rows)) {
+      if (file === branch.file) continue;
+      for (const [material, entry] of Object.entries(row)) {
+        expect(entry.colour, `${file}: ${material}`).not.toBe(branch.sheet.file);
+        expect(entry.second?.colour, `${file}: ${material}`).not.toBe(branch.sheet.file);
+      }
+    }
+    for (const [material, entry] of Object.entries(table.maps as Record<string, { colour?: string }>)) expect(entry.colour, material).not.toBe(branch.sheet.file);
+  });
+});
