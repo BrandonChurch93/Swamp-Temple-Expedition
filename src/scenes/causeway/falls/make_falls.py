@@ -234,7 +234,11 @@ def churn(mesh, draw, land, foot_y, count, reach, r_lo, r_hi, keep=None):
         c = (at[0] + draw.between(-0.04, 0.04) * (1 + 3 * far), foot_y + draw.between(0.003, 0.007), at[2] + draw.between(-0.03, 0.03) + reach * far)
         if keep is not None and not keep(c):
             continue
-        blob(mesh, c, draw.between(r_lo, r_hi) * (1.0 - 0.5 * far), draw, 7, 1.0 - 0.25 * far)
+        radius = draw.between(r_lo, r_hi) * (1.0 - 0.5 * far)
+        blob(mesh, c, radius, draw, 7, 1.0 - 0.25 * far)
+        if far < 0.4:
+            # Thicker where the water comes down: a second, smaller patch on the first (the surface is see-through).
+            blob(mesh, (c[0], c[1] + 0.002, c[2]), radius * 0.7, draw, 7, 1.0)
 
 
 def side_of(sign, draw):
@@ -242,15 +246,13 @@ def side_of(sign, draw):
     # The water over each riser, as S04 has it: a sheet where the tread meets the flight's wall, broad on some steps
     # and narrower on others, and one or two narrow ones apart from it on the way to the middle, at other places on
     # each riser. Between them the riser is bare wet stone.
-    # First the wet: a film on each tread and down each riser's face, from the middle to the flight's wall, as S04 has
-    # the whole flight dark and shining under its sheets. It stands first in the file, so the sheets are drawn over it.
-    for r in range(RISERS):
+    # First the wet: a film on each tread, from the middle to the flight's wall, as S04 has the treads shining under
+    # their sheets; the risers' faces stay bare stone (a film on them hid the stone: seen at causeway.test, Dec 12).
+    # It stands first in the file, so the sheets are drawn over it.
+    for r in range(1, RISERS):
         lip_z = RISER_Z0 + TREAD_M * r
-        top, foot = -RISER_M * r, -RISER_M * (r + 1)
-        x0, x1 = sign * 0.0, sign * (HALF_FLIGHT - 0.01)
-        if r > 0:
-            film(mesh, draw, x0, x1, (top + 0.004, lip_z - TREAD_M + 0.006), (top + 0.004, lip_z + 0.004))
-        film(mesh, draw, x0, x1, (top + 0.004, lip_z + 0.005), (max(foot, LOWER_WATER) + 0.004, lip_z + 0.005))
+        top = -RISER_M * r
+        film(mesh, draw, sign * 0.0, sign * (HALF_FLIGHT - 0.01), (top + 0.004, lip_z - TREAD_M + 0.006), (top + 0.004, lip_z + 0.004))
     for r in range(RISERS):
         lip_z = RISER_Z0 + TREAD_M * r
         top, foot = -RISER_M * r, -RISER_M * (r + 1)
