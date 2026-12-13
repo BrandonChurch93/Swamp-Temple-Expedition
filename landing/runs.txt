@@ -1,0 +1,13 @@
+What ran on the head c42023c4a9f95d0a5bf073800b83cd6c7ce38967, on the look builder's machine, each alone (Dec 12, 2026, 6:08 to 6:16 PM MT). MEASURED.
+npx tsc --noEmit -p . : rc 0
+node tools/parts.mjs --check : rc 0; parts: 2 stand-in, 344 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+npx vitest run src/walk/person-coarse.test.ts : rc 0, 5 of 5, 299 s (slow: 97 s, 59 s, 54 s, 12 s for four of its cases; the case of the three sums passes)
+npx vitest run tests/world/sun-tint.test.ts : rc 0, Tests 5 passed (5)
+npx vitest run tests/world/by-place.test.ts : rc 0, Tests 10 passed (10)
+npx vitest run tests/world/look.test.ts : rc 0, Tests 8 passed (8)
+npx vitest run tests/world/outside.test.ts : rc 0, Tests 22 passed (22)
+npx vitest run tests/world/index.test.ts : rc 0, Tests 37 passed (37)
+npx vitest run tests/world/air.test.ts : rc 0, Tests 27 passed (27)
+npx vitest run tests/world/tables.test.ts : rc 0, Tests 2 passed (2)
+Sum of the seven world files: 111 cases, all pass. The whole suite and tests/core/page.test.mjs were not run (barred). No build and no still on this machine.
+Stills by the drawing machine: job 1 c8fcb396b (build rc 0, still rc 0, 115 s), job 2 67966f892 (rc 0, 108 s), job 3 c42023c4a (build rc 0 in 4 s, still rc 0, 108.60 s; 15 drawings handed in, no stand-in piece, 325 built models, 11 built sheets of water).
