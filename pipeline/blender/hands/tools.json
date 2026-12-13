@@ -31,18 +31,18 @@
  "swatches": {
   "steel": {
    "colour": [
-    0.155,
-    0.149,
-    0.22
+    0.1769,
+    0.1734,
+    0.2526
    ],
    "metal": 1.0,
    "rough": 0.45,
    "wear": [
     {
      "colour": [
-      0.25,
-      0.24,
-      0.355
+      0.2455,
+      0.2407,
+      0.3504
      ],
      "rough": 0.45,
      "perMetre": 55.0,
@@ -53,9 +53,9 @@
     },
     {
      "colour": [
-      0.095,
-      0.092,
-      0.135
+      0.1211,
+      0.1187,
+      0.1729
      ],
      "rough": 0.55,
      "perMetre": 38.0,
@@ -66,9 +66,9 @@
     },
     {
      "colour": [
-      0.098,
-      0.094,
-      0.139
+      0.124,
+      0.1217,
+      0.1772
      ],
      "rough": 0.5,
      "perMetre": 14.0,
@@ -79,9 +79,9 @@
     },
     {
      "colour": [
-      0.116,
-      0.111,
-      0.165
+      0.1467,
+      0.1438,
+      0.2094
      ],
      "rough": 0.5,
      "perMetre": 6.0,
@@ -96,9 +96,9 @@
     },
     {
      "colour": [
-      0.4,
-      0.39,
-      0.5
+      0.291,
+      0.2851,
+      0.4159
      ],
      "rough": 0.4,
      "perMetre": 30.0,
@@ -114,9 +114,9 @@
     },
     {
      "colour": [
-      0.03,
-      0.034,
-      0.045
+      0.0536,
+      0.0525,
+      0.0765
      ],
      "rough": 0.7,
      "metal": 0.8,
@@ -129,8 +129,8 @@
     {
      "colour": [
       0.62,
-      0.62,
-      0.66
+      0.589,
+      0.8712
      ],
      "rough": 0.32,
      "perMetre": 900.0,
@@ -145,9 +145,9 @@
     },
     {
      "colour": [
-      0.04,
-      0.045,
-      0.06
+      0.0712,
+      0.0697,
+      0.1017
      ],
      "rough": 0.6,
      "perMetre": 420.0,
@@ -163,9 +163,9 @@
     {
      "by": "worn",
      "colour": [
-      0.11,
-      0.118,
-      0.14
+      0.1865,
+      0.1827,
+      0.2662
      ],
      "rough": 0.6,
      "metal": 0.9,
@@ -207,9 +207,9 @@
     },
     {
      "colour": [
-      0.1,
-      0.1,
-      0.11
+      0.163,
+      0.155,
+      0.2365
      ],
      "rough": 0.6,
      "metal": 0.9,
@@ -225,16 +225,16 @@
     },
     {
      "colour": [
-      0.3,
-      0.21,
-      0.17
+      0.2,
+      0.11,
+      0.07
      ],
      "rough": 0.9,
      "metal": 0.15,
      "perMetre": 45.0,
      "detail": 9.0,
-     "from": 0.62,
-     "to": 0.7,
+     "from": 0.57,
+     "to": 0.65,
      "alongBlade01": [
       0.5,
       0.14
@@ -243,9 +243,9 @@
     },
     {
      "colour": [
-      0.2,
-      0.14,
-      0.1
+      0.12,
+      0.075,
+      0.05
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -257,9 +257,9 @@
     {
      "by": "worn",
      "colour": [
-      0.27,
       0.19,
-      0.14
+      0.1,
+      0.06
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -273,9 +273,9 @@
     {
      "by": "worn",
      "colour": [
-      0.285,
-      0.275,
-      0.39
+      0.3249,
+      0.3185,
+      0.464
      ],
      "rough": 0.4,
      "metal": 1.0,
@@ -289,9 +289,9 @@
     {
      "by": "worn",
      "colour": [
-      0.69,
-      0.63,
-      0.8
+      0.6354,
+      0.6222,
+      0.9079
      ],
      "rough": 0.3,
      "metal": 1.0,
@@ -310,9 +310,9 @@
     {
      "by": "worn",
      "colour": [
-      0.42,
-      0.385,
-      0.49
+      0.8,
+      0.8,
+      1.1
      ],
      "rough": 0.45,
      "metal": 1.0,
@@ -323,16 +323,16 @@
       0.3,
       1.0
      ],
-     "from": 1.0,
-     "to": 1.25,
-     "scuff": 2.2,
+     "from": 0.5,
+     "to": 0.62,
+     "scuff": 0.45,
      "note": "the band duller and a little warmer toward the very edge, in patches, as T-A has it (227 of 255 at its line, 187 and 164 at the edge)"
     },
     {
      "by": "worn",
      "colour": [
       0.95,
-      0.87,
+      0.8265,
       1.0
      ],
      "rough": 0.25,
@@ -352,9 +352,9 @@
     {
      "by": "worn",
      "colour": [
-      0.3,
-      0.2,
-      0.13
+      0.22,
+      0.12,
+      0.07
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -367,9 +367,9 @@
     },
     {
      "colour": [
-      0.07,
-      0.072,
-      0.08
+      0.1141,
+      0.1116,
+      0.172
      ],
      "rough": 0.6,
      "metal": 0.8,
@@ -382,9 +382,9 @@
     {
      "by": "worn",
      "colour": [
-      0.26,
-      0.19,
-      0.14
+      0.2,
+      0.11,
+      0.065
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -401,9 +401,9 @@
     },
     {
      "colour": [
-      0.2,
-      0.14,
-      0.1
+      0.12,
+      0.075,
+      0.05
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -547,13 +547,141 @@
    "note153": "Dec 7, 2026, 12:19 PM MT, beside T-A in the judged view hands.test, by strips read by code along the flat (the numbers stand at the head of the recipe of k153): under the open sky the steel read sky blue, short of red by about 12 of 255 where T-A is a grey with hardly a tint; so the flat, its darker clouds, its paler patches, its fine scratches and the ground band each take more red and a little less blue; the paler worn patches a little lighter and a little more of them, the fine scratches lighter, since T-A has 2.5 to 13 of 100 of its flat lighter than 150 and ours 0.3. The ground band, by cross cuts read by code (light of 255): T-A 185 to 230 over 0.15 to 0.28 of the blade's height, ours 139 to 173 over 0.12 with teeth along its inner rim where the streaks crossed the bevel's line onto the flat; so the streaks are held to the bevel (scuff 1.0 to 0.35, whole from 0.68 of the worn number), lighter, and the duller patches toward the very edge begin later (0.8) and are lighter, so the band is a bright clean line and wider",
    "note154": "Dec 7, 2026, 12:40 PM MT, beside T-A in the judged view hands.test (the numbers stand at the head of the recipe of k154): k153 took the whole tint out of the flat (blue over red 0 to 1 of 255, T-A 7 to 9), so the steel, its clouds, its paler patches and the bevel's grey take half of the blue back (by the two takes' own numbers 0.01 of the sheet's blue over red moves the view by about 3 of 255: 0.08 to 0.105 aims at 8) and give a little red and green; the flat read as even as a plate from rim to rim (113 to 116 where T-A runs 90 to 140), so the paler worn patches are lighter and more of them and the darker clouds end in a harder rim",
    "note155": "Dec 7, 2026, 1:06 PM MT, beside T-A in the judged view hands.test (the numbers stand at the head of the recipe of k155): the ground band read a pale mint, (179 to 181, 183 to 185, 171 to 172) of 255 where T-A's is a silver without a tint, because that view's light is yellow-green (read from the flat: as 0.73 : 0.756 : 0.577): the band's colour 0.7, 0.7, 0.75 to 0.69, 0.63, 0.8 and its duller patches 0.42, 0.41, 0.42 to 0.42, 0.385, 0.49, the patches spread over the band's breadth (from 0.8 to 1.0, to 1.1 to 1.25, scuff 0.6 to 2.2); two layers more, 19 to 21: fine bright marks of the stone across the band and brown rust in small blots on it; the pale scratches of the flat were even dashes of one way: fewer of them (from 0.63 to 0.67, to 0.71 to 0.75)",
-   "note156": "Dec 8, 2026, 1:25 AM MT, beside T-A in the judged view hands.test (the numbers stand at the head of the recipe of k156): the flat read lighter than T-A's by about 20 of 255 at its middle (127 to 141 against 112 to 117) and as one pale tone with a few lone dark smudges: the flat's colour 0.25, 0.24, 0.355 times 0.62; two layers more at the head of the list, 21 to 23: paler clouds of the old colour and darker clouds between them, both soft; the pale smears of the third layer 0.58, 0.57, 0.66 to 0.4, 0.39, 0.5, which would stand too bright on the darker flat. The ground band and its layers are as they were."
+   "note156": "Dec 8, 2026, 1:25 AM MT, beside T-A in the judged view hands.test (the numbers stand at the head of the recipe of k156): the flat read lighter than T-A's by about 20 of 255 at its middle (127 to 141 against 112 to 117) and as one pale tone with a few lone dark smudges: the flat's colour 0.25, 0.24, 0.355 times 0.62; two layers more at the head of the list, 21 to 23: paler clouds of the old colour and darker clouds between them, both soft; the pale smears of the third layer 0.58, 0.57, 0.66 to 0.4, 0.39, 0.5, which would stand too bright on the darker flat. The ground band and its layers are as they were.",
+   "was_q3": {
+    "colour": [
+     0.155,
+     0.149,
+     0.22
+    ],
+    "wear": [
+     [
+      0.25,
+      0.24,
+      0.355
+     ],
+     [
+      0.095,
+      0.092,
+      0.135
+     ],
+     [
+      0.098,
+      0.094,
+      0.139
+     ],
+     [
+      0.116,
+      0.111,
+      0.165
+     ],
+     [
+      0.4,
+      0.39,
+      0.5
+     ],
+     [
+      0.03,
+      0.034,
+      0.045
+     ],
+     [
+      0.62,
+      0.62,
+      0.66
+     ],
+     [
+      0.04,
+      0.045,
+      0.06
+     ],
+     [
+      0.11,
+      0.118,
+      0.14
+     ],
+     [
+      0.05,
+      0.045,
+      0.04
+     ],
+     [
+      0.055,
+      0.048,
+      0.04
+     ],
+     [
+      0.1,
+      0.1,
+      0.11
+     ],
+     [
+      0.3,
+      0.21,
+      0.17
+     ],
+     [
+      0.2,
+      0.14,
+      0.1
+     ],
+     [
+      0.27,
+      0.19,
+      0.14
+     ],
+     [
+      0.285,
+      0.275,
+      0.39
+     ],
+     [
+      0.69,
+      0.63,
+      0.8
+     ],
+     [
+      0.42,
+      0.385,
+      0.49
+     ],
+     [
+      0.95,
+      0.87,
+      1.0
+     ],
+     [
+      0.3,
+      0.2,
+      0.13
+     ],
+     [
+      0.07,
+      0.072,
+      0.08
+     ],
+     [
+      0.26,
+      0.19,
+      0.14
+     ],
+     [
+      0.2,
+      0.14,
+      0.1
+     ]
+    ]
+   },
+   "noteQ3": "Round 3 of agent/hands-quality (Dec 12, 2026). The lead's blind reading of round 1 (3:12 PM MT): 'the blade a flat lavender-grey blotched slab like painted plastic with no steel shine'. The swatch's colours were lilac (blue over red 1.4) and the look lays its own blue over the sheet besides (machete-steel, sheetTint [1, 1.05, 1.35]): every lilac colour is now a near neutral steel grey of the same brightness or a share of it (the body 0.72, the pale cloud 0.62, the dark clouds 0.8, the pale streaks 0.75), as T-A's blade is a dark grey patina with a bright ground edge, and the sheet is laid under the look's tint (sheets.laidUnder.steel).",
+   "noteQ3b": "Round 3, second trial (Dec 12, 2026): in the page (hands.test, tick 0) the equal grey of the first trial stood olive (52, 50, 36 of 255 at the blade's middle) where main stood violet (64, 62, 73): the page's light and grade take blue from a dark grey by a power of about 1.6. The grey layers are therefore lifted by 1.63, 1.55, 2.15 (dark ones) and turned by 1, 0.95, 1.32 (pale ones) so that the blade's middle is seen near 75, 72, 70 as T-A's patina; the rust layers are as they were.",
+   "noteQ3c": "Round 3, third trial: the ground band. On the blade's points worn runs from 0.5 at the line where the bevel meets the flat to 1 at the edge; the band's layer stood from 1.0 to 1.25 with a noise of 2.2, so it lay in patches at the very edge and was not seen in the page. It now begins at the bevel's line (0.5 to 0.62, noise 0.45: a ragged rim) and is paler (0.62, 0.62, 0.86 as seen), as T-A's bright ground band; the rust by the grip begins lower (0.57 to 0.65).",
+   "noteQ3d": "Round 3, fifth trial: in the page the rust stood a pale tan-orange like paint (about 200, 160, 100 of 255) and the ground band 150 where T-A's reads near 200: the six rust layers (12, 13, 14, 19, 21, 22) are a darker red-brown (before: 0.3, 0.21, 0.17; 0.2, 0.14, 0.1; 0.27, 0.19, 0.14; 0.3, 0.2, 0.13; 0.26, 0.19, 0.14; 0.2, 0.14, 0.1) and the band's layer (17) is 0.8, 0.8, 1.1 as seen (0.62, 0.62, 0.86 before)."
   },
   "wood": {
    "colour": [
-    0.14,
-    0.122,
-    0.112
+    0.07,
+    0.042,
+    0.026
    ],
    "metal": 0.0,
    "rough": 0.6,
@@ -561,9 +689,9 @@
     {
      "note": "grain along the grip",
      "colour": [
-      0.016,
-      0.011,
-      0.008
+      0.014,
+      0.009,
+      0.006
      ],
      "rough": 0.7,
      "perMetre": 520.0,
@@ -579,9 +707,9 @@
     {
      "note": "a second, pale grain along the grip, as weathered wood has it in T-A (Dec 7, 2026, 5:16 AM MT)",
      "colour": [
-      0.3,
-      0.265,
-      0.24
+      0.17,
+      0.11,
+      0.065
      ],
      "rough": 0.55,
      "perMetre": 300.0,
@@ -590,20 +718,20 @@
       0.04,
       1.0
      ],
-     "from": 0.56,
-     "to": 0.7
+     "from": 0.6,
+     "to": 0.74
     },
     {
      "note": "where the hand has worn it pale and smooth",
      "colour": [
-      0.36,
-      0.325,
-      0.295
+      0.2,
+      0.13,
+      0.075
      ],
      "rough": 0.38,
      "perMetre": 14.0,
-     "from": 0.55,
-     "to": 0.68,
+     "from": 0.6,
+     "to": 0.72,
      "note145": "Dec 7, 2026, 5:16 AM MT: greyer, in larger patches and gathered on the ridges (colour 0.2, 0.14, 0.09, from 0.57 to 0.66, 24 a metre and no edge before): T-A's grip is worn pale grey toward the blade, MEASURED 148, 133, 124 of 255 there",
      "note146": "Dec 7, 2026, 5:26 AM MT: darker, on less of the wood and no longer gathered on the ridges (colour 0.3, 0.25, 0.2, from 0.5 to 0.62, edge 0.5, 0.6, 0.35 before): the round grip read as a ridge all over and stood bone pale over nearly its whole length"
     },
@@ -621,7 +749,39 @@
     }
    ],
    "note145": "Dec 7, 2026, 5:16 AM MT: browner and lighter (0.02, 0.014, 0.011 before): beside T-A the grip stood as one plain black, MEASURED 19, 18, 11 of 255 where the picture's wood is 64, 55, 58 at its dark end",
-   "note149": "Dec 7, 2026, 7:37 AM MT, beside T-A, whose grip reads 84, 76, 80 of 255 (a weathered grey wood), ours 35, 27, 17 (read by code in the pair of k146): the bare colour and the two pale layers lighter and greyer (before: 0.06, 0.04, 0.028; 0.16, 0.12, 0.085; 0.2, 0.165, 0.13)"
+   "note149": "Dec 7, 2026, 7:37 AM MT, beside T-A, whose grip reads 84, 76, 80 of 255 (a weathered grey wood), ours 35, 27, 17 (read by code in the pair of k146): the bare colour and the two pale layers lighter and greyer (before: 0.06, 0.04, 0.028; 0.16, 0.12, 0.085; 0.2, 0.165, 0.13)",
+   "was_q3": {
+    "colour": [
+     0.14,
+     0.122,
+     0.112
+    ],
+    "wear": [
+     [
+      0.016,
+      0.011,
+      0.008
+     ],
+     [
+      0.3,
+      0.265,
+      0.24
+     ],
+     [
+      0.36,
+      0.325,
+      0.295
+     ],
+     [
+      0.025,
+      0.02,
+      0.015
+     ]
+    ],
+    "from1": 0.56,
+    "from2": 0.55
+   },
+   "noteQ3": "Round 3 of agent/hands-quality (Dec 12, 2026). The lead's blind reading of round 1: 'a striped handle stub'. The grip was a pale grey wood with dark stripes; T-A's grip is a dark brown wood worn paler in places. The body is a dark brown, the pale grain and the worn patch are tan and cover less."
   },
   "leather": {
    "colour": [
@@ -668,6 +828,21 @@
      "perMetre": 95.0,
      "from": 0.62,
      "to": 0.74
+    },
+    {
+     "by": "worn",
+     "colour": [
+      0.035,
+      0.02,
+      0.012
+     ],
+     "rough": 0.8,
+     "perMetre": 60.0,
+     "detail": 6.0,
+     "from": 0.3,
+     "to": 0.5,
+     "scuff": 0.2,
+     "note": "Round 3 of agent/hands-quality (Dec 12, 2026): the cord through the butt, which marks its points worn (machete.cord.worn), is a dark brown thong as in T-A; unmarked leather (the sheath) is as it was. The lead's blind reading of round 1: 'a plastic red cord'."
     }
    ]
   },
@@ -2208,7 +2383,8 @@
    ],
    "pathNote": "across, along and up; across and up as shares of the grip's height, along as a share of the grip's length (0 at the blade's base, -1 at the butt)",
    "knotAt": 5,
-   "knot01": 0.17
+   "knot01": 0.17,
+   "worn": 1.0
   }
  },
  "sheath": {
@@ -3043,6 +3219,11 @@
     2.6,
     3.0,
     3.9
+   ],
+   "steel": [
+    1.0,
+    1.05,
+    1.35
    ]
   },
   "laidUnderNote": "Dec 12, 2026, quality round 1: the look's own tint of the row a sheet is worn under (config/look.json, surfaces.byName.hands-lantern-tin.sheetTint and hands-rusted-tin.sheetTint, as they stand on main 8f77a8ff; tests/hands/tin-tint.test.mjs holds them leaning to the blue). A swatch named here gives its colours as they are seen; the sheet holds each colour over the tint, so that the look's product is the swatch's colour. The post's hook is not named: its sheet stays as it was made."

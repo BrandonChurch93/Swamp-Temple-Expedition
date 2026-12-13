@@ -277,8 +277,8 @@ def machete():
     # the cord of leather through the butt, knotted
     C = M['cord']; cr = gh * C['radiusOfHeight01']
     pts = [Vector((p[0] * gh, y0 + p[1] * glen, p[2] * gh)) for p in C['path']]
-    sh.tube(smooth_path(pts, 3), 'leather', cr, cr, C['sides'], up=X)
-    k = pts[C['knotAt']]; sh.lathe([(0, -gh * C['knot01'])] + [(gh * C['knot01'] * math.sin(a / 8 * math.pi), -gh * C['knot01'] * math.cos(a / 8 * math.pi)) for a in range(1, 8)] + [(0, gh * C['knot01'])], 'leather', 12, k)
+    sh.tube(smooth_path(pts, 3), 'leather', cr, cr, C['sides'], up=X, worn=C.get('worn'))       # worn: the cord's own mark, read by the leather's layer that darkens it (swatches.leather.wear, by worn)
+    k = pts[C['knotAt']]; sh.lathe([(0, -gh * C['knot01'])] + [(gh * C['knot01'] * math.sin(a / 8 * math.pi), -gh * C['knot01'] * math.cos(a / 8 * math.pi)) for a in range(1, 8)] + [(0, gh * C['knot01'])], 'leather', 12, k, worn=C.get('worn'))
     return sh.mesh('machete')
 
 def sheath():
