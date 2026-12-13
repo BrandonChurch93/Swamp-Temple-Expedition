@@ -1,0 +1,8 @@
+ON commit e48b55d23125f8e82d9b82ed82c1bb92b9f07e8f, tree c7692da883b8f27d3c79cedc776e4ba9fb7ba037, detached, clean
+BUILD START LINE (commit e48b55d23, tree c7692da88): work disk: free 954 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 164 to 168 seven times today) and the difference is 790 MB, by the largest measured dip 786 MB; memory disk: free 2623 MB, the build's peak 0 MB, difference 2623 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/pairs/wt/dist on the work disk 336 MB (old, untouched); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+1-build RC 0 seconds 38 free now 954/2623; least work 789 MB, least memory 2623 MB
+2-perform RC 0 seconds 59 free now 954/2623; least work 954 MB, least memory 2623 MB
+3-walk RC 0 seconds 31 free now 954/2623; least work 954 MB, least memory 2623 MB
+4-take RC 0 seconds 2 free now 954/2623; least work 954 MB, least memory 2623 MB
+TAKE rc 0
+PART A DONE
