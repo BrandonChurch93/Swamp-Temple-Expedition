@@ -512,3 +512,131 @@ describe('the deck mended at the break', () => {
     }
   });
 });
+
+// The vines wound in pairs (pipeline/blender/boardwalk/weather_vines.py, take 3, the numbers' `twine`; the reader's
+// lines in the deputy's note n4726: the vines had "lost" their "twist", one read "as a hose or pipe"): of each three
+// hanging tubes two are strands of one girth of skin that wind round each other all the way down, and each stem on the
+// trunks the step names is such a pair. Read from the files: every skin by itself, its rings' middles, and the turns
+// the way from one strand's middle to the other's makes round the way along them.
+interface TwineNumbers {
+  stem: { sides: number };
+  hang: { driftM: [number, number]; from: number };
+  twine: { second: [number, number]; turnEveryM: [number, number] };
+  amongStem: { sides: number; twine: { second: [number, number]; turnEveryM: [number, number] } };
+  among: { file: string; table: string }[];
+}
+const twine = json<TwineNumbers>('pipeline/blender/boardwalk/weather_vines.json');
+
+interface Skin { rings: number; middles: number[][]; radius: number; lengthM: number }
+
+/** The skins of the toned shapes of a file whose rings have `ringPoints` points: each a run of points of its own, ring after ring. */
+function skinsOf(file: string, ringPoints: number): Skin[] {
+  const glb = readGlb(resolve(ROOT, folder, file));
+  const out: Skin[] = [];
+  const places = numbersOf(file, 'POSITION');
+  let nth = -1;
+  for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+    nth += 1;
+    if (prim.attributes._TONE === undefined) continue;
+    const points = places[nth] ?? [];
+    const acc = glb.json.accessors[prim.indices ?? -1]; const view = glb.json.bufferViews[acc.bufferView];
+    const p0 = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    const corner = (i: number): number => (acc.componentType === 5125 ? glb.bin.readUInt32LE(p0 + 4 * i) : glb.bin.readUInt16LE(p0 + 2 * i));
+    // The farthest point each point shares a triangle with: a skin ends where no point before reaches past.
+    const reach = new Int32Array(points.length).map((_, i) => i);
+    const next = new Int32Array(points.length).fill(-1);
+    for (let i = 0; i < acc.count; i += 3) {
+      const tri = [corner(i), corner(i + 1), corner(i + 2)];
+      const [least, most] = [Math.min(...tri), Math.max(...tri)];
+      for (const v of tri) {
+        if (most > reach[v]) reach[v] = most;
+        // The nearest point past its neighbour in the ring that `least` shares a triangle with: one ring on.
+        if (v - least > 1 && (next[least] < 0 || v < next[least])) next[least] = v;
+      }
+    }
+    let from = 0; let far = 0;
+    for (let v = 0; v < points.length; v += 1) {
+      far = Math.max(far, reach[v]);
+      if (far !== v) continue;
+      const k = next[from] - from;
+      const count = v + 1 - from;
+      if (k === ringPoints && count % k === 0) {
+        const middles: number[][] = []; let radius = 0;
+        for (let r = 0; r < count / k; r += 1) {
+          const ring = points.slice(from + r * k, from + r * k + k - 1);
+          const c = [0, 1, 2].map((a) => ring.reduce((sum, p) => sum + p[a], 0) / ring.length);
+          middles.push(c);
+          radius += ring.reduce((sum, p) => sum + Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), 0) / ring.length;
+        }
+        let lengthM = 0;
+        for (let r = 1; r < middles.length; r += 1) lengthM += Math.hypot(...[0, 1, 2].map((a) => middles[r][a] - middles[r - 1][a]));
+        out.push({ rings: count / k, middles, radius: radius / (count / k), lengthM });
+      }
+      from = v + 1;
+    }
+  }
+  return out;
+}
+
+/** The whole turns the way from one line's points to the other's makes round the way along the two. */
+function turnsOf(a: number[][], b: number[][]): number {
+  const sub = (p: number[], q: number[]): number[] => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
+  const dot = (p: number[], q: number[]): number => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const cross = (p: number[], q: number[]): number[] => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+  let before: number[] | null = null; let all = 0;
+  for (let i = 1; i + 1 < a.length; i += 1) {
+    const along = sub([0, 1, 2].map((k) => a[i + 1][k] + b[i + 1][k]), [0, 1, 2].map((k) => a[i - 1][k] + b[i - 1][k]));
+    const n = Math.hypot(along[0], along[1], along[2]);
+    if (n < 1e-9) continue;
+    const t = along.map((v) => v / n);
+    const d = sub(b[i], a[i]);
+    const across = sub(d, t.map((v) => v * dot(d, t)));
+    if (Math.hypot(across[0], across[1], across[2]) < 1e-4) continue;
+    if (before) all += Math.atan2(dot(t, cross(before, across)), dot(before, across));
+    before = across;
+  }
+  return Math.abs(all) / (2 * Math.PI);
+}
+
+/** The pairs of a file: two skins one after the other with as many rings, that begin and end at one place. */
+function pairsOf(skins: Skin[]): [Skin, Skin][] {
+  const out: [Skin, Skin][] = [];
+  const apart = (p: number[], q: number[]): number => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+  for (let i = 0; i + 1 < skins.length; i += 1) {
+    const [a, b] = [skins[i], skins[i + 1]];
+    if (a.rings !== b.rings || apart(a.middles[0], b.middles[0]) > 1e-3 || apart(a.middles[a.rings - 1], b.middles[b.rings - 1]) > 1e-3) continue;
+    out.push([a, b]);
+    i += 1;
+  }
+  return out;
+}
+
+describe('the vines wound in pairs', () => {
+  it('lets no vine hang aside of its laid line but one the numbers name by itself', () => {
+    expect(twine.hang.driftM).toEqual([0, 0]);
+    expect(twine.hang.from).toBeGreaterThan(0);
+    expect(twine.hang.from).toBeLessThan(1);
+  });
+
+  it('winds two strands round each other in most of the hanging vines: a turn at least every most of turnEveryM, give or take a third, the second strand thinner but not a thread', () => {
+    const pairs = pairsOf(skinsOf(vines.file, twine.stem.sides + 1));
+    // MEASURED on the written file: 19 pairs, 5.3 to 9.4 m long, 5.4 to 13.4 turns each, the second strand 0.72 to 0.97 of the first. On the file of take 2: no pair.
+    expect(pairs.length, 'pairs of strands among the hanging vines').toBeGreaterThanOrEqual(12);
+    for (const [a, b] of pairs) {
+      expect(turnsOf(a.middles, b.middles), `a pair ${a.lengthM.toFixed(1)} m long`).toBeGreaterThan((a.lengthM / twine.twine.turnEveryM[1]) * (2 / 3));
+      expect(b.radius / a.radius).toBeGreaterThan(0.8 * twine.twine.second[0]);
+      expect(b.radius / a.radius).toBeLessThan(1.2 * twine.twine.second[1]);
+    }
+  });
+
+  it('makes each stem on the trunks the step names such a pair, and winds them', () => {
+    for (const row of twine.among) {
+      const pairs = pairsOf(skinsOf(row.file, twine.amongStem.sides + 1));
+      // MEASURED on the written files: 4 and 6 pairs, 3.1 to 13.3 m long, 4.0 to 19.3 turns each. On the files of take 2: no pair.
+      expect(pairs.length, row.file).toBeGreaterThanOrEqual(1);
+      let [lengthM, turns] = [0, 0];
+      for (const [a, b] of pairs) { lengthM += a.lengthM; turns += turnsOf(a.middles, b.middles); }
+      expect(turns, `${row.file}: the turns of its ${pairs.length} pairs over ${lengthM.toFixed(1)} m`).toBeGreaterThan((lengthM / twine.amongStem.twine.turnEveryM[1]) * (2 / 3));
+    }
+  });
+});

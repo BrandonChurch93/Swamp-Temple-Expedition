@@ -1,6 +1,6 @@
 {
   "note": "The numbers of pipeline/blender/boardwalk/weather_vines.py: a step on the laid file of the boardwalk's hanging vines (no bake run). Lengths in metres, shares from 0 to 1, a pair is the least and the most a draw gives. waterY is the top of the boardwalk's water in world/layout.json (area 2: centre y -1.21, 0.02 thick). `material` is the surface the laid file names and `wears` the one the written file names: the trunks' bark, which the thick vines of the curtain wear already (the look's rows are as they were). `thick` of the stem counts in the laid tube's radius; of the climber and the creeper, in the stem's. `among` names files where the vines are one shape among a trunk's others (the deputy's note n4637: the two trunks right of the break in boardwalk.test), each with the table of the folder that holds its row; `amongStem` is how their single stems are made: the line drawn `finer`, `sides` round, `thick` of the laid girth, a tone of its own a vine, held within `clamp`. `each` gives one hanging vine, by its number in the laid order from 0, numbers of its own in the place of the file's, name by name.",
-  "take": 2,
+  "take": 3,
   "seed": 1936,
   "waterY": -1.2,
   "file": "lianas.glb",
@@ -13,8 +13,10 @@
   },
   "threeWithinM": 0.2,
   "vPerM": 2.0,
-  "stem": { "finer": 2, "sides": 8, "thick": [1.9, 2.9], "thinnestM": 0.03, "wanderM": [0.03, 0.09], "wanderEveryM": [1.2, 2.4] },
+  "stem": { "finer": 2, "sides": 8, "thick": [1.3, 1.9], "thinnestM": 0.03, "wanderM": [0.03, 0.09], "wanderEveryM": [1.2, 2.4] },
   "climber": { "sides": 6, "thick": [0.38, 0.62], "turns": [1.5, 3.5], "turnWander": 0.35, "turnWanderM": 1.1, "sink": 0.75, "liftM": [0.0, 0.1], "liftLongM": [0.4, 0.9] },
+  "hang": { "driftM": [0, 0], "from": 0.2 },
+  "twine": { "second": [0.7, 0.95], "turnEveryM": [0.55, 0.95], "turnWander": 0.2, "turnWanderM": 1.1, "sink": 0.8, "partM": [0.02, 0.07], "partEveryM": 0.8, "partAt": [0.5, 0.75], "endM": 0.3 },
   "creeper": { "finer": 2, "sides": 5, "thick": [0.2, 0.34], "thinnestM": 0.007, "wanderM": [0.05, 0.14], "wanderEveryM": [0.8, 1.6], "leanM": [0.08, 0.3] },
   "girth": { "swell": 0.16, "swellM": 0.9, "ripple": 0.07, "rippleM": 0.22, "knotEveryM": 1.3, "knotShare": 0.55, "knot": 0.32, "knotM": 0.07, "closeM": 0.12 },
   "masks": { "mossPatchM": 0.45, "mossFrom": 0.52, "mossNearWater": 0.3, "mossNearWaterM": [0.2, 1.2], "wet": 0.3, "wetNearWaterM": [0.1, 0.7] },
@@ -22,9 +24,10 @@
     { "file": "crossing-trunk-crossing-right-1.glb", "table": "crossing.models.json" },
     { "file": "crossing-trunk-crossing-right-2.glb", "table": "crossing.models.json" }
   ],
-  "amongStem": { "finer": 2, "sides": 8, "thick": 1.0, "tone": [2.3, 3.0], "clamp": [0.4, 3.4] },
+  "amongStem": { "finer": 2, "sides": 8, "thick": 0.68, "tone": [1.4, 2.1], "clamp": [0.4, 3.4], "twine": { "second": [0.7, 0.95], "turnEveryM": [0.45, 0.8], "turnWander": 0.2, "turnWanderM": 1.1, "sink": 0.8, "partM": [0.0, 0.03], "partEveryM": 0.8, "partAt": [0.5, 0.75], "endM": 0.25 } },
   "each": {
-    "6": { "note": "The vine that hangs before the dark trunk right of the middle of boardwalk.test (the lead's ruling of 3:32 PM MT, Dec 12, 2026: its band read blurred and see-through). Thinner, paler than the trunk behind it, its creeper close by it.", "stem": { "thinnestM": 0.02 }, "creeper": { "leanM": [0.03, 0.07] }, "tone": { "own": [2.3, 2.5] } }
+    "3": { "note": "The vine that hangs at the left of boardwalk.test (the reader's line in the note n4726 of Dec 12, 2026: it ended on the tip of the broken board). Its lower end hangs 0.6 m aside, so that it comes down to the water beside the board, before the lit water, and not behind the board.", "hang": { "driftM": [0.6, 0] } },
+    "6": { "note": "The vine that hangs before the dark trunk right of the middle of boardwalk.test (the lead's ruling of 3:32 PM MT, Dec 12, 2026: its band read blurred and see-through; the reader's line in the note n4726: a flat ribbon). A wound pair at the girth of the others, its creeper close by it.", "creeper": { "leanM": [0.03, 0.07] } }
   },
   "tone": { "own": [1.1, 2.1], "creeper": 0.85, "band": 0.22, "bandM": 0.6, "fine": 0.1, "fineM": 0.12, "clamp": [0.4, 2.6] }
 }

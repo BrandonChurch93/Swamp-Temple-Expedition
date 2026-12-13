@@ -60,8 +60,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 27592,
-   "bytes": 1795892
+   "triangles": 31816,
+   "bytes": 1991304
   },
   {
    "part": "crossing.trunk-crossing-right-2",
@@ -71,8 +71,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 29232,
-   "bytes": 1812748
+   "triangles": 35376,
+   "bytes": 2097076
   },
   {
    "part": "crossing.trunk-crossing-right-far",

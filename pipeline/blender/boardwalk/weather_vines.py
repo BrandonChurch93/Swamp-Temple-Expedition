@@ -39,6 +39,15 @@ The numbers' `each` gives one vine of the file, by its number in the laid order,
 of the file's (the lead's ruling of 3:32 PM MT, Dec 12, 2026, on the vine that hangs before the trunk right of the
 middle of `boardwalk.test`: "mend the right vine's blurred see-through band"). Every other vine is made as before.
 
+Take 3 (the reader's lines in the deputy's note n4726: the vines "lost" their "twist"; one read "as a hose or
+pipe", one as "a flat pale featureless ribbon"; the aim "round 4's weight and dark woody tone with main's twist
+and crisp edge"). With the numbers' `twine`, of each three the stem and a second strand nearly as thick wind
+round each other, a turn every `turnEveryM`, lying against each other and parting here and there so that what is
+behind shows between them; there is no climber; the creeper hangs by them as before. With `twine` among the
+numbers of `amongStem`, each stem of a trunk's vines is such a pair too, at the laid girth shared between the
+two. The numbers' `hang` lets one vine (by `each`) hang aside of its laid line from a share of its length on:
+its hung end stays where the bake put it, its lower end comes down to the water `driftM` aside.
+
 Nothing here is drawn from a clock or from a generator of the machine: every draw is a hash of whole numbers
 with the seed of the numbers' file. A file that this step has written says so in `asset.extras`, and the step
 will not read such a file again. It prints the file's triangles, bytes and sha256.
@@ -263,6 +272,22 @@ def side_wander(s, amp, cell_m, seed, lane):
     return np.stack([(wave(s, cell_m, seed, lane) - 0.5) * 2 * amp * env, (wave(s, cell_m, seed, lane + 1) - 0.5) * 2 * amp * env], axis=1)
 
 
+def pair(mid, r_first, r_second, W, seed, lane):
+    """Two woody strands wound round one middle line and round each other (the numbers' `twine`): a turn every
+    `turnEveryM`, the two lying against each other (`sink` of the sum of their radii between their middles) and
+    parting here and there by up to `partM`, so that light shows between them. The thicker one moves the less
+    from the middle line. At both ends the two meet the middle line."""
+    ss = lengths_of(mid)
+    _, sa, sb = frames_of(mid)
+    turns = ss[-1] / between(W['turnEveryM'], draw(seed, lane, 6)) * (1 if draw(seed, lane, 7) < 0.5 else -1)
+    phase = 2 * np.pi * (draw(seed, lane, 8) + turns * ss / ss[-1] + W['turnWander'] * (wave(ss, W['turnWanderM'], seed, lane + 31) - 0.5))
+    part = between(W['partM'], draw(seed, lane, 10)) * smooth(W['partAt'][0], W['partAt'][1], wave(ss, W['partEveryM'], seed, lane + 32))
+    apart = ((r_first + r_second) * W['sink'] + part) * smooth(0, W['endM'], ss) * smooth(0, W['endM'], ss[-1] - ss)
+    way = np.cos(phase)[:, None] * sa + np.sin(phase)[:, None] * sb
+    share = r_second / np.maximum(r_first + r_second, 1e-9)
+    return mid - (apart * share)[:, None] * way, mid + (apart * (1 - share))[:, None] * way
+
+
 def three(group, g, N, seed, water_y):
     """Three laid tubes round one line, made a stem, a climber and a creeper."""
     m0 = (group[0]['centres'] + group[1]['centres'] + group[2]['centres']) / 3
@@ -270,6 +295,14 @@ def three(group, g, N, seed, water_y):
     lane = 100 * (g + 1)
     S, C, K = N['stem'], N['climber'], N['creeper']
     out = []
+    H = N.get('hang')
+    if H and any(H['driftM']):
+        # Take 3: a vine may hang aside of its laid line (`hang`: driftM the way its lower end goes, x and z, and
+        # `from` the share of its length, from the end it hangs by, where the drift begins). Its hung end stays.
+        share = lengths_of(m0) / lengths_of(m0)[-1]
+        if m0[0][1] < m0[-1][1]:
+            share = 1 - share
+        m0 = m0 + smooth(H['from'], 1, share)[:, None] * np.array([H['driftM'][0], 0, H['driftM'][1]])
 
     # The stem.
     line = finer_line(m0, S['finer'])
@@ -279,7 +312,15 @@ def three(group, g, N, seed, water_y):
     stem_line = line + w[:, :1] * a + w[:, 1:] * b
     stem_base = max(laid_r * between(S['thick'], draw(seed, lane, 3)), S['thinnestM'])
     stem_r = girth(lengths_of(stem_line), stem_base, N, seed, lane + 20)
-    out.append((tube(stem_line, stem_r, S['sides'], N['vPerM']), draw(seed, lane, 4)))
+    W = N.get('twine')
+    if W:
+        # Take 3: the stem and the second strand wind round each other; no climber.
+        second_r = girth(lengths_of(stem_line), stem_base * between(W['second'], draw(seed, lane, 5)), N, seed, lane + 30)
+        first_line, second_line = pair(stem_line, stem_r, second_r, W, seed, lane)
+        out.append((tube(first_line, stem_r, S['sides'], N['vPerM']), draw(seed, lane, 4)))
+        out.append((tube(second_line, second_r, S['sides'], N['vPerM']), draw(seed, lane, 12)))
+    else:
+        out.append((tube(stem_line, stem_r, S['sides'], N['vPerM']), draw(seed, lane, 4)))
 
     # The climber: round the stem in a few slow turns, off it for a stretch.
     ss = lengths_of(stem_line)
@@ -293,7 +334,8 @@ def three(group, g, N, seed, water_y):
     hug = stem_r + climb_r * C['sink'] + lift
     hug = hug * smooth(0, 0.3, ss) * smooth(0, 0.3, ss[-1] - ss)  # the ends meet the stem's
     climb_line = stem_line + hug[:, None] * (np.cos(phase)[:, None] * sa + np.sin(phase)[:, None] * sb)
-    out.append((tube(climb_line, climb_r, C['sides'], N['vPerM']), draw(seed, lane, 12)))
+    if not W:
+        out.append((tube(climb_line, climb_r, C['sides'], N['vPerM']), draw(seed, lane, 12)))
 
     # The creeper: thin, free beside them.
     line = finer_line(m0, K['finer'])
@@ -320,7 +362,14 @@ def single(strand, N, uneven=None, seed=0, lane=0):
     s = lengths_of(fine)
     laid = np.interp(s / s[-1], s0 / s0[-1], r)
     G = dict(N['girth'], closeM=1e-9)  # the laid girth closes its own ends
-    return tube(fine, np.maximum(laid, 0.0) * girth(s, uneven['thick'], dict(N, girth=G), seed, lane), uneven['sides'], N['vPerM'])
+    W = uneven.get('twine')
+    if not W:
+        return tube(fine, np.maximum(laid, 0.0) * girth(s, uneven['thick'], dict(N, girth=G), seed, lane), uneven['sides'], N['vPerM'])
+    # Take 3: the one stem as two strands wound round each other along the laid line.
+    r_first = np.maximum(laid, 0.0) * girth(s, uneven['thick'], dict(N, girth=G), seed, lane)
+    r_second = np.maximum(laid, 0.0) * girth(s, uneven['thick'] * between(W['second'], draw(seed, lane, 5)), dict(N, girth=G), seed, lane + 7)
+    first_line, second_line = pair(fine, r_first, r_second, W, seed, lane)
+    return [tube(first_line, r_first, uneven['sides'], N['vPerM']), tube(second_line, r_second, uneven['sides'], N['vPerM'])]
 
 
 def dress(t, own, lane, N, seed, water_y):
@@ -510,7 +559,9 @@ def do_among(src, dst, N, row, nth):
     tubes = []
     for g, st in enumerate(strands):
         lane = 100000 * (nth + 1) + 100 * (g + 1)
-        tubes.append(dress(single(st, N, U, seed, lane + 20), draw(seed, lane, 19), lane + 90, dict(N, tone=dict(N['tone'], own=U['tone'], clamp=U.get('clamp', N['tone']['clamp']))), seed, water_y))
+        made = single(st, N, U, seed, lane + 20)
+        for j, t in enumerate(made if isinstance(made, list) else [made]):
+            tubes.append(dress(t, draw(seed, lane, 19 + j), lane + 90 + 3 * j, dict(N, tone=dict(N['tone'], own=U['tone'], clamp=U.get('clamp', N['tone']['clamp']))), seed, water_y))
     p = {}
     base = 0
     parts = {k: [] for k in ('pos', 'nor', 'tan', 'uv', 'col', 'tone', 'idx')}
