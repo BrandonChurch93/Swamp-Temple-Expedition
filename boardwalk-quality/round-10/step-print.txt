@@ -1,0 +1,35 @@
+hang-00:cut-vine-wood: 1 end(s) hollowed, 71 pegs out, 56 fibres in, 0 piece(s) carried; 890 -> 1215 triangles
+fall-00:cut-vine-wood: 1 end(s) hollowed, 67 pegs out, 56 fibres in, 0 piece(s) carried; 842 -> 1215 triangles
+hang-01:cut-vine-wood: 1 end(s) hollowed, 56 pegs out, 79 fibres in, 0 piece(s) carried; 700 -> 1710 triangles
+fall-01-short:cut-vine-wood: 2 end(s) hollowed, 120 pegs out, 159 fibres in, 0 piece(s) carried; 1496 -> 3447 triangles
+fall-01:cut-vine-wood: 1 end(s) hollowed, 61 pegs out, 80 fibres in, 0 piece(s) carried; 760 -> 1737 triangles
+hang-02:cut-vine-wood: 1 end(s) hollowed, 69 pegs out, 77 fibres in, 0 piece(s) carried; 866 -> 1665 triangles
+fall-02:cut-vine-wood: 1 end(s) hollowed, 60 pegs out, 77 fibres in, 0 piece(s) carried; 758 -> 1665 triangles
+hang-03:cut-vine-wood: 1 end(s) hollowed, 73 pegs out, 84 fibres in, 0 piece(s) carried; 914 -> 1818 triangles
+fall-03:cut-vine-wood: 1 end(s) hollowed, 59 pegs out, 84 fibres in, 0 piece(s) carried; 746 -> 1818 triangles
+hang-04:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 90 triangles
+fall-04-single:cut-vine-wood: 2 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 32 -> 180 triangles
+fall-04:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 90 triangles
+hang-05:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 99 triangles
+fall-05:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 90 triangles
+hang-06:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 90 triangles
+hang-07:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 108 triangles
+fall-07:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 99 triangles
+hang-08:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 99 triangles
+fall-08:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 90 triangles
+hang-09:cut-vine-wood: 2 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 26 -> 180 triangles
+fall-09:cut-vine-wood: 2 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 26 -> 180 triangles
+hang-10:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 108 triangles
+fall-10:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 117 triangles
+hang-11:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 1 piece(s) carried; 26 -> 100 triangles
+fall-11-single:cut-vine-wood: 2 end(s) hollowed, 0 pegs out, 0 fibres in, 2 piece(s) carried; 52 -> 200 triangles
+fall-11:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 1 piece(s) carried; 26 -> 100 triangles
+hang-12:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 90 triangles
+fall-12:cut-vine-wood: 1 end(s) hollowed, 0 pegs out, 0 fibres in, 0 piece(s) carried; 16 -> 90 triangles
+hang-37:cut-vine-wood: 1 end(s) hollowed, 117 pegs out, 40 fibres in, 0 piece(s) carried; 1516 -> 864 triangles
+fall-37:cut-vine-wood: 1 end(s) hollowed, 57 pegs out, 42 fibres in, 0 piece(s) carried; 712 -> 909 triangles
+hang-38:cut-vine-wood: 1 end(s) hollowed, 137 pegs out, 27 fibres in, 0 piece(s) carried; 1756 -> 585 triangles
+fall-38:cut-vine-wood: 1 end(s) hollowed, 48 pegs out, 29 fibres in, 0 piece(s) carried; 604 -> 630 triangles
+shapes: 266 laid; 32 drawn anew; 234 carried over, every list of each with the bytes it had (sha256 of their sums in order 8e744aec8657419e2f0064a8a8adb696f7a845601679d8f5e5608caa63f980f1); stretches of the buffer 1450 laid, 1273 kept, 1497 now
+nodes: 395, every one as laid (name, place, turn, children)
+vine-curtain-across-the-boardwalk.cut.glb: 116732 triangles (as laid 108210), 8286016 bytes (as laid 8748652), sha256 85a2ca17c61bd05d61a3d3b1c2888dd119d6d21901a98a54e8285138564d88b2

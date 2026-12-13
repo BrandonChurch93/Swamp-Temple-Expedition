@@ -1,0 +1,61 @@
+ROUGH: against main | against round 9
+boardwalk.test 243176 (>8: 173736) x 0-1279 y 0-719 | 0 (>8: 0)
+landing.test 67657 (>8: 19520) x 0-1279 y 0-719 | 0 (>8: 0)
+crossing.test 10722 (>8: 315) x 0-1279 y 0-719 | 0 (>8: 0)
+causeway.test 0 (>8: 0) | 0 (>8: 0)
+gate.test 0 (>8: 0) | 0 (>8: 0)
+logrun.test 0 (>8: 0) | 0 (>8: 0)
+roots.test 0 (>8: 0) | 0 (>8: 0)
+heart.test 0 (>8: 0) | 0 (>8: 0)
+light landing.test 0 >8 0
+light crossing.test 0 >8 0
+PREVIEW in parts, against round 9
+boardwalk.test differing 0 max 0 none
+  bare ends (32 shapes, laid and anew): mask 0 px none; mirror 0 px none
+  THING the bare ends (2 px grown)                     0  >8:      0  max   0  none
+  MIRROR their image in the water (2 px grown)         0  >8:      0  max   0  none
+  rest within   4 px of the ends or their image:       0  >8:      0
+  rest within  12 px of the ends or their image:       0  >8:      0
+  rest within  40 px of the ends or their image:       0  >8:      0
+  rest within 120 px of the ends or their image:       0  >8:      0
+  REST all       0  >8:      0  max   0  none
+  neither at 1 or 2 levels: 0
+boardwalk.look differing 10507 max 223 x 0-1279, y 47-719
+  bare ends (32 shapes, laid and anew): mask 16246 px x 0-1279, y 0-719; mirror 0 px none
+  THING the bare ends (2 px grown)                 10507  >8:  10011  max 223  x 0-1279, y 47-719
+  MIRROR their image in the water (2 px grown)         0  >8:      0  max   0  none
+  rest within   4 px of the ends or their image:       0  >8:      0
+  rest within  12 px of the ends or their image:       0  >8:      0
+  rest within  40 px of the ends or their image:       0  >8:      0
+  rest within 120 px of the ends or their image:       0  >8:      0
+  REST all       0  >8:      0  max   0  none
+  neither at 1 or 2 levels: 0
+crossing.test differing 0 max 0 none
+  bare ends (32 shapes, laid and anew): mask 0 px none; mirror 0 px none
+  THING the bare ends (2 px grown)                     0  >8:      0  max   0  none
+  MIRROR their image in the water (2 px grown)         0  >8:      0  max   0  none
+  rest within   4 px of the ends or their image:       0  >8:      0
+  rest within  12 px of the ends or their image:       0  >8:      0
+  rest within  40 px of the ends or their image:       0  >8:      0
+  rest within 120 px of the ends or their image:       0  >8:      0
+  REST all       0  >8:      0  max   0  none
+  neither at 1 or 2 levels: 0
+landing.test differing 0 max 0 none
+  bare ends (32 shapes, laid and anew): mask 745 px x 323-578, y 164-284; mirror 744 px x 323-578, y 269-386
+  THING the bare ends (2 px grown)                     0  >8:      0  max   0  none
+  MIRROR their image in the water (2 px grown)         0  >8:      0  max   0  none
+  rest within   4 px of the ends or their image:       0  >8:      0
+  rest within  12 px of the ends or their image:       0  >8:      0
+  rest within  40 px of the ends or their image:       0  >8:      0
+  rest within 120 px of the ends or their image:       0  >8:      0
+  REST all       0  >8:      0  max   0  none
+  neither at 1 or 2 levels: 0
+PREVIEW against main
+boardwalk.test 257675
+boardwalk.look 269330
+COST
+mine-boardwalk.test r9 (3947, 41381639, 103.389) r10 (3947, 41390161, 99.837)
+mine-boardwalk.look r9 (4299, 41697055, 124.074) r10 (4295, 41713097, 121.24)
+mine-rough-boardwalk.test r9 (1508, 7293821, 60.544) r10 (1508, 7302343, 63.148)
+mine-crossing.test r9 (3746, 40442775, 113.954) r10 (3746, 40451297, 112.524)
+mine-landing.test r9 (4155, 43536321, 114.901) r10 (4155, 43536321, 128.832)
