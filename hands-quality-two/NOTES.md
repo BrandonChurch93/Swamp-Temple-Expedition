@@ -24,3 +24,9 @@ Cut from: code `cd121b2a` (round 2's head, agent/hands-quality), report `6653406
 - For the lead's ruling: the branch named in the hands' records (deputy's note n4751, way A); see the paper.
 - Next: the lesser turn of the hand on the lantern's ring, a pair of its own, on a side branch from the round's head (`agent/hands-quality-two-turn`), never mixed into the round.
 - Machine: a second checkout of `cd121b2a` stands at `/home/user/workspace/ste-r2` (for round 2's stills); scratch in `/home/user/workspace/hq2-takes`. Nothing removed.
+
+## 6:33 PM MT, Dec 12, 2026: the lesser turn, a pair of its own
+
+- Done: side branch `agent/hands-quality-two-turn` at `8d648f5d2` (one commit on the round's head, one file); pair and paper in `turn/`; PNGs and records now beside every single still.
+- Next: wait on the deputy's word (the readers' lines; the lead's ruling on the record rewritten). Nothing lands before.
+- Scratch kept: `/home/user/workspace/hq2-takes` (takes, counts, keys, the probe), `/home/user/workspace/ste-r2` (round 2's checkout). The code tree stands on the turn's branch; `git switch agent/hands-quality-two` for the round.
