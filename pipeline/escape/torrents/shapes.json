@@ -82,9 +82,9 @@
     "lumpOverM": 0.9,
     "lumpNote": "The lumps of the body's face: long down the fall (lumpAlongM) and short round it (lumpRoundM), lumpM deep with finer ones of fineLumpM on them; none at the lip itself, a share of them (lumpAtLip01) just under it, whole at the foot, grown in over lumpOverM of fall. lipTurnM: the fall over which the body's section turns from the wall's face to square across its arc.",
     "foamAtLip01": 0.0,
-    "foamAtFoot01": 0.2,
-    "foamOnCrest01": 0.25,
-    "foamOnEdge01": 0.35,
+    "foamAtFoot01": 0.15,
+    "foamOnCrest01": 0.15,
+    "foamOnEdge01": 0.2,
     "foamFleck01": 0.12,
     "foamNote": "How far a point is foam (_TINT): at the lip, at the foot, added in long streaks down the fall (foamStreak01; a streak streakAcrossM wide and streakAlongM long, soft at its edge by streakSoft01, the streaks covering streakAtLip01 of the face at the lip and streakAtFoot01 at the foot), added on a lump's crest, added along the body's two edges, and added or taken in flecks.",
     "ridge": {
@@ -98,8 +98,8 @@
       "boil01": 0.3,
       "fineM": 0.16,
       "fine01M": 0.025,
-      "foam01": 0.85,
-      "foamOnCrest01": 0.4,
+      "foam01": 0.6,
+      "foamOnCrest01": 0.3,
       "foamFleck01": 0.2,
       "foamAtFoot01": 0.1,
       "acrossSteps": 96,
@@ -112,9 +112,9 @@
     "lipTurnM": 0.35,
     "streakAcrossM": 0.09,
     "streakAlongM": 0.9,
-    "streakAtLip01": 0.12,
-    "streakAtFoot01": 0.5,
+    "streakAtLip01": 0.08,
+    "streakAtFoot01": 0.3,
     "streakSoft01": 0.22,
-    "foamStreak01": 0.85
+    "foamStreak01": 0.6
   }
 }
