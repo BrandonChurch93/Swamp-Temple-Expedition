@@ -64,3 +64,13 @@ By the deputy's note n4753 ("Frame 2 (boughs) and 3 (altar) after, each its own 
 - BELIEVED: the far wall's top stands lower in the frame than S12's (row 159 by my sum, S12 about 130 by eye); that is the layout's wall height, not mine.
 - UNKNOWN: what the light does now that the boughs shade less; how the boughs look from the walk.
 - MY FAULT: the record first said the frame's top is 4.5 m over the floor at the far wall; MEASURED it is 4.78. Put right in both branches by new commits.
+
+## Singles with their records (written 6:24 PM MT, Dec 12, 2026; the deputy's note n4772)
+- The stills of frames 1 and 2 were first drawn before their commits, so their records said a changed tree. DRAWN AGAIN on clean trees, one at a time, room read before each (7,965 MB work and 3,893 MB memory disk at the least): heart.test, preview, 1280x720, tick 0, seed 1936, each built first.
+  - pictures/singles/heart-shape-frames-1-and-2-a15a1ea69-heart.test-preview-1280x720-tick0-seed1936.png and .json: commit a15a1ea69, sha256 c28a5f56137520e5822ad2ad35ea19199ad6266f4b551eaad99995caf16872ca (the same bytes as the first draw).
+  - pictures/singles/heart-shape-frame-1-530ba217f-...: commit 530ba217f, sha256 2a379801c81bc53f279e88bd4f4ef706ed28faed6718b8c669165887ac1b84df (the same bytes as the first draw).
+  - pictures/singles/heart-shape-main-bd5306b05-...: commit bd5306b05, sha256 fb1262b1effccb15abdbae2057dcd02776c27221399950286578860932461f10 (MEASURED: the same bytes as the still drawn at 8f77a8ff6).
+- Each PNG is as the tool wrote it; its record is the .json of the same name, as the tool wrote it (the tool names it x.json, not x.record.json), unedited.
+- The two three-panel sheets stay on the branch (nothing is removed); they have a fixed order and no record, and are not to be judged from.
+- MY FAULT: the frame 2 mail was 1,579 characters, over the 1,500 allowed; I sent it uncounted. Every mail is counted before it goes from here on.
+- STATED by the deputy (n4772): build no forest and change no test until the lead rules; npm run budget is not run again without the deputy's word.
