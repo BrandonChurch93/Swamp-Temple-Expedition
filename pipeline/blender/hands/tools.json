@@ -1331,7 +1331,7 @@
   },
   "rust": {
    "colour": [
-    0.097,
+    0.08,
     0.095,
     0.13
    ],
@@ -1360,7 +1360,7 @@
     {
      "note": "the lid's grain, lighter: the lid on top of the hood read as one flat grey-green on the still at the phone's size; T-B's is near black and rough, a cast grain (the deputy's note n4445 of Dec 12, 2026, point 4; written Dec 12, 2026, 4:09 AM MT). Fine paler specks over the lid alone; the neck under it is below this band and stays plain.",
      "colour": [
-      0.1402,
+      0.1156,
       0.136,
       0.1879
      ],
@@ -1411,7 +1411,7 @@
     },
     {
      "colour": [
-      0.2522,
+      0.208,
       0.25,
       0.338
      ],
@@ -3682,7 +3682,7 @@
    "flameW": 0.86,
    "flameH": 0.86,
    "lidB": 1.3,
-   "lidR": 0.97,
+   "lidR": 0.8,
    "lidSpeck": 0.85,
    "sheen": 0.3,
    "upR": 1.18,

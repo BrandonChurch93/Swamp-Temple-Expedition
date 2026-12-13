@@ -19,12 +19,13 @@
 # - soot*: the chimney's wall darker again, in patches, its holes still seen.
 # - flameW, flameH: the flame's breadth and height as shares of round 2's, as a tear with its broadest low; its
 #   middle stays at 0.3457 to the last digit.
-# - lid*: the lid's dark tin away from the green it took from above.
+# - lid*: the lid's dark tin away from the green it took from above, its red held down (0.8) so that it stands no redder
+#   than the walls (MEASURED: at 0.97 the lid stood red over green 1.17 in hands.test and in the alligator's view; at 0.85, 1.08).
 # python3 q3.py <round 2's tools.json> <out tools.json> [key=value ...]
 import json, sys
 src, dst = sys.argv[1:3]
 P = dict(red=0.86, green=1.0, blue=0.955, value=1.25, pale=1.15, edge=1.2, rustR=0.72, rustG=0.95, rustB=1.25, rustCrisp=0.5, pitsFrom=0.665, pitsTo=0.7, pitsPer=230.0,
-         sootFrom=0.41, sootTo=0.72, wickWorn=0.75, flameW=0.86, flameH=0.86, lidB=1.3, lidR=0.97, lidSpeck=0.85, sheen=0.3, upR=1.18, upG=0.96, upB=1.08, flakeFrom=0.69, flakeTo=0.72, shoulderFrom=0.725, shoulderTo=0.755, lidUp=1.0)
+         sootFrom=0.41, sootTo=0.72, wickWorn=0.75, flameW=0.86, flameH=0.86, lidB=1.3, lidR=0.8, lidSpeck=0.85, sheen=0.3, upR=1.18, upG=0.96, upB=1.08, flakeFrom=0.69, flakeTo=0.72, shoulderFrom=0.725, shoulderTo=0.755, lidUp=1.0)
 for a in sys.argv[3:]:
     k, v = a.split('='); P[k] = float(v)
 t = json.load(open(src)); tin = t['swatches']['tin']; W = tin['wear']
