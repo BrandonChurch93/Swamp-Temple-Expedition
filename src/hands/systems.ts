@@ -121,7 +121,7 @@ const hands: System<HandsSlot> = {
     // gives it (Who reports an act, point 4): nobody else tells the table of it.
     tick.act({ verb: 'wait', seconds: tick.world.tickSeconds });
     // What the table did since the tick before (a scene's act on a thing, a thing that came back) comes first.
-    let slot = settle(tick.world, before, tick.walker, tick.table(), false);
+    let slot = settle(tick.world, before, tick.walker, tick.table(), false, false, tick.before.walker);
     const asked = new Set<string>();
     for (const hand of HAND_NAMES) {
       const held = slot.hands[hand].holds;
