@@ -91,9 +91,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 13279,
-   "bytes": 563992,
-   "sha256": "66c702b2816ecb9ff25553e5cdb21d598f5b662ee6cfb5cf69233a85a8785713"
+   "triangles": 4474,
+   "bytes": 209372,
+   "sha256": "eb908840cb0761473d03ec77a6fcc75faf251051ca3daa0057fcb9b5c10ed374"
   },
   {
    "part": "heart.chamber-wall-run-2",
@@ -294,9 +294,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 22356,
-   "bytes": 932672,
-   "sha256": "dfb3e61765cc1913875e58a64124fa086377e3cad19f8d8451e3e9503bf4fb0b"
+   "triangles": 19661,
+   "bytes": 823376,
+   "sha256": "83ef6b375d7d438e3fd05e2edf3da9efac49c4cd1db9e93bc266816cda6588a3"
   },
   {
    "part": "heart.passage-wall-right",
@@ -737,7 +737,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 558840,
+ "triangles": 547340,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -859,7 +859,7 @@
   "blocks": 607,
   "leftOpen": [],
   "paving": 215,
-  "endCut": 4,
+  "endCut": 8,
   "ruinGone": 21,
   "litter": {
    "pieces": 5162,
@@ -1089,6 +1089,7 @@
    "floorM": -0.53,
    "part": "heart.roots-round-the-idol",
    "lengthM": 0.45
-  }
+  },
+  "endGone": 7
  }
 }
