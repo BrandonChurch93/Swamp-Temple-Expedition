@@ -1,0 +1,13 @@
+JOINED: tree 1e25a939e18e95e535ac288b38330bcc65b0d716, merged without commit on b7de51dae
+BUILD START LINE (the joined tree 1e25a939e): work disk: free 958 MB; the build empties dist/ (346 MB) and then writes up to 510 MB, so its peak below the free figure is 164 MB (measured 164 to 168 six times today) and the difference is 794 MB, by the largest measured dip 790 MB; memory disk: free 2623 MB, the build's peak 0 MB, difference 2623 MB; built sites on the machine: dist/ on the work disk 346 MB (which this build empties first); out/work/pairs/wt/dist on the work disk 336 MB (old, untouched); out/work/test-* on the work disk: 0 folders; /dev/shm/tools-moved/dist-working-1b9ffa497 on the memory disk 345 MB
+1-build RC 0 seconds 102 free now 958/2623; least work 792 MB, least memory 2623 MB
+4-take RC 1 seconds 3 free now 958/2623; least work 958 MB, least memory 2623 MB
+ENDED AT the take (the merge stands): the take file is not that tree's kept take
+PART 2: tree 1e25a939e18e95e535ac288b38330bcc65b0d716 stands, dist/ is its build of 5:16 PM
+2-perform RC 0 seconds 85 free now 957/2623; least work 958 MB, least memory 2623 MB
+3-walk RC 0 seconds 44 free now 957/2623; least work 957 MB, least memory 2623 MB
+4b-take RC 0 seconds 2 free now 957/2623; least work 957 MB, least memory 2623 MB
+5-determinism RC 0 seconds 1030 free now 957/2623; least work 952 MB, least memory 2623 MB
+DETERMINISM rc 0
+MERGE ENDED rc 0; changed against head: 0 files; head b7de51dae
+ALL DONE
