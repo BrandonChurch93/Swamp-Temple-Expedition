@@ -417,9 +417,9 @@
           "src/scenes/landing/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-near-bake",
-          "commit": "6b46168b",
-          "path": "pipeline/blender/boardwalk/build.py"
+          "branch": "agent/landing-quality-bake",
+          "commit": "6af10954ee467571f5094ef2d617e7f4235a2459",
+          "path": "pipeline/blender/landing/build.py"
         }
       }
     }
