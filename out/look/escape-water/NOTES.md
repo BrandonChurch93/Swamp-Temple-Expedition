@@ -48,8 +48,35 @@ files; shared files asked line by line.
   ridge), bends named: own maker (Python, numpy) and the ask whether the lips may stand 0.9 to 1.6 m up against
   the layout's "2.5 to 3 m up"; 3 water.risen numbers; 4 the flying water's sizes. No draw until the deputy's word.
 
+- 5:37 to 5:55 PM (note n4744: steps 1, 4, 3 as number tries): rough tries t1 to t8 of `escape.test` (tick 900,
+  seed 1936), each one commit and one draw on `agent/escape-water`, each number with its LOG note in its row.
+  My eye, not scores: tear01 0 = whole cream cloth, no shard; darker brown and furrows down = soft tan cloth;
+  puffs of 5 to 9 cm = beads (taken back); pool foam 0.6 = flat mud, stretch 7 = flat slab (both taken back).
+- 5:53 PM: stopped on the lips: `src/scenes/escape/torrents.test.ts` line 200 holds a lip's low edge to the
+  hall's fromM. Note n4761 (the lead's mail 72): the line stays; (a) the real water at 2.5 to 3 m, then (b) a
+  picture-only trial at 0.9 to 1.6 m on a branch whose name carries "trial", never joined, landed or a base.
+- 5:56 to 6:05 PM: the maker (`pipeline/escape/torrents/make_torrents.py`, Python and numpy, no Blender;
+  `build.py` untouched; mail 69 point 4) and mesh tries m1 to m4 (rough). m4 kept: at each wall one broad body and
+  a lobe over it, closed, no hole, smooth normals, a low ridge. Full set 152,900 triangles, 7,098,304 bytes,
+  sha256 38b2715c...; rough 51,340 and 2,400,156, sha256 373df5ba...; two runs the same bytes (MEASURED).
+- 6:07 to 6:13 PM: the tests my round touches, one file at a time. RED on my own numbers of steps 1, 4 and 3
+  (I had not run these files after those steps: my fault), mended by the numbers alone, no test touched:
+  fall scatter 0.5 to 0.18 and spray scatter 0.9 back to 0.1 (`torrents.test.ts` line 252: no particle within
+  half the walker's body of his way); further falls 0.3 and 0.6 (`hero-escape-torrents.test.ts` line 112);
+  `surfaces.test.ts` lines 320, 333, 352, 365, 377, 384: roughness 0.48, furrow01 0.52, foam near grey
+  (secondTint [3.0, 4.25, 7.25]), brown [0.225, 0.135, 0.068], dark [0.077, 0.046, 0.0235];
+  `risen-water.test.ts` line 366: foamCover01 0.46. GREEN after, each file alone: torrents, torrents-top, made,
+  hero-escape-torrents, escape-waters, torn-water, flying-round, flying-water, risen-water, surfaces, draw,
+  particles, standins, world index; `tsc --noEmit` clean. Pushed head 763a83d11.
+- MEASURED by search: no line of the build rules or of a test says models come only from `build.py`
+  (`tests/tools/parts-hash.test.mjs` names a `build.py` path only as a sample). `npm run parts`: 349 entries
+  before and after, none removed (commit bac716fb0).
+
 ## Next
 
-1. On the deputy's word: steps 1, 4, 3 as numbers (rough trials, then one preview), each a commit; then the mesh.
-2. Meanwhile, no draw: write the maker (parametric lips), read `made.test.ts`, `torrents-top.test.ts`,
-   `risen-water.test.ts` for what holds the file and the rows.
+1. One preview still of (a) at 763a83d11 (running from 6:14 PM), then rough draws of `causeway.test` and
+   `causeway.head` against the base stills (does any other view move).
+2. (b): branch `agent/escape-water-trial-low-lips` from (a)'s head, only `fromY` of `shapes.json` to 0.9..1.6,
+   the maker rerun, the config's lips after the file; `torrents.test.ts` run there, every red line word for word;
+   one preview still; pushed, never joined.
+3. Hand-in to the deputy, 1,500 characters at most.
