@@ -3342,6 +3342,8 @@ none
 - Dec 12, 2026, 11:23 AM MT: Landed, by addendum 019: batch 198, agent/deputy-revert-195 a7a6ad236 merged into main: lid form 195 taken back; a reader's line.
 - Dec 12, 2026, 5:41 PM MT: Landed, by addendum 019: batch 199, agent/creatures-spider-rear-mend b7de51dae merged into main: the spider rears from 1.8 m; whole.test green again.
 - Dec 12, 2026, 5:42 PM MT: Landed, by addendum 019: batch 200, agent/walk-heart-cut c82a2f2f2 merged into main: heart cut: the carried tool cuts nothing; take 41,394.
+- Dec 12, 2026, 5:44 PM MT: Removed at 4:10 PM to make room, on the lead's word (mail 55): 45 .png stills of b96, b97, b98, 55 MB; list out/work/stills-removed-list-dec12-1611.md; papers stay; work disk 858 to 913 MB.
+- Dec 12, 2026, 5:44 PM MT: Removed at 5:36 PM to make room, on the lead's word (mails 67, 68): 246 readers' scratch pictures under /tmp, 70.26 MB; list out/work/records-readers-scratch-removed-dec12-1738.txt; two notes kept; work disk 858 to 929 MB.
 
 ## From planning (Dec 1, 2026)
 
