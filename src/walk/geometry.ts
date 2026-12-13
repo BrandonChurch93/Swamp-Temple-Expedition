@@ -10,6 +10,32 @@ export function turned(x: number, z: number, deg: number): [number, number] {
   return [x * c + z * s, -x * s + z * c];
 }
 
+/** The rig that carries the walker's head and hands at a tick, and how far they are laid lower under a low roof (./contract.ts, WalkerPart). */
+export interface Carrier { rig: { p: Vec3; yawDeg: number }; sunkM?: number }
+
+/**
+ * A point of the world in the frame of the rig that carries it: what the laying of the inputs on the rig and the
+ * lowering under a low roof (./state.ts, placed) did to a place of the inputs, undone. A hand's place comes back
+ * as the inputs gave it, wherever the rig stands, whichever way it heads and however high its floor is.
+ */
+export function inRig(p: Vec3, by: Carrier): Vec3 {
+  const [x, z] = turned(p[0] - by.rig.p[0], p[2] - by.rig.p[2], -by.rig.yawDeg);
+  return [x, p[1] - by.rig.p[1] + (by.sunkM ?? 0), z];
+}
+
+/**
+ * How far a point of the hands moved by itself from one tick to the next, in metres: its move against the body
+ * that carries it, not its move in the world. The walker's going, his run, the step of a floor or of a stair under
+ * him, a turn of the rig, a ride and a set-back move the point in the world and are no move of its own (the lead's
+ * word of Dec 12, 2026, 1:44 AM MT: "At rest or walking the carried tool cuts nothing; only a stroke cuts.").
+ * `now` and `was` are places in the world; `by` and `wasBy` the walker's part at each of the two ticks.
+ */
+export function ownMoveM(now: Vec3, by: Carrier, was: Vec3, wasBy: Carrier): number {
+  const a = inRig(now, by);
+  const b = inRig(was, wasBy);
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
 /** The direction on the floor plan that a thing faces at a heading: at 0 it is -z. */
 export const facing = (yawDeg: number): [number, number] => turned(0, -1, yawDeg);
 
