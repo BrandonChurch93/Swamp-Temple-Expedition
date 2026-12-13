@@ -136,59 +136,105 @@ def thread(mesh, draw, x, lip_z, top, foot, wide, out_mps, run_m, tint0, tint1, 
     return path[-1]
 
 
-def stream(mesh, draw, x, lip_z, top, foot, strong):
-    """One place where water comes over a riser: a few thin threads side by side, of their own widths and ways out,
-    some of them breaking before the tread; where they land, small foam."""
-    threads = 2 + int(draw.between(0, 3.999 if strong else 2.0))
-    spread = draw.between(0.03, 0.1 if strong else 0.06)
-    for k in range(threads):
-        at = x + spread * (k / max(threads - 1, 1) - 0.5) + draw.between(-0.006, 0.006)
-        whole = draw.one() < (0.8 if strong else 0.6)
-        wide = draw.between(0.006, 0.018 if strong else 0.012)
-        end = thread(mesh, draw, at, lip_z, top, foot, wide, draw.between(0.08, 0.24), draw.between(0.03, 0.14), draw.between(0.82, 1.0), 1.0, share=1.0 if whole else draw.between(0.45, 0.85), sway_m=0.02)
-        if whole:
-            for _ in range(2):
-                blob(mesh, (end[0] + draw.between(-0.025, 0.025), foot + 0.005 + draw.between(0, 0.002), end[2] + draw.between(-0.005, 0.04)), draw.between(0.008, 0.022), draw, 6)
+def veil(mesh, draw, x0, x1, lip_z, top, foot, out_lo, out_hi, steps=8, lift=0.006, proud=0.014, run_lo=0.05, run_hi=0.16, pale=0.0):
+    """A sheet of water over a lip from x0 to x1, as S04 has it at the ends of each riser: many fine runs side by side
+    that fall as one veil, each with its own way out, its own paleness and its own length, so that the sheet ripples,
+    is streaked along its fall and ends ragged at its sides and its foot. Returns where the middle of it lands."""
+    lo, hi = min(x0, x1), max(x0, x1)
+    cols = max(5, int(round((hi - lo) / 0.011)))
+    # Two slow waves and a jitter across the sheet, for the way out and for the paleness.
+    ph = [draw.between(0, 2 * math.pi) for _ in range(4)]
+    fr = [draw.between(9, 16), draw.between(28, 45), draw.between(12, 22), draw.between(40, 70)]
+    y0 = top + lift
+    fall_s = math.sqrt(2 * (y0 - (foot + lift)) / G)
+    grid, land = [], []
+    for j in range(cols + 1):
+        x = lo + (hi - lo) * j / cols
+        edge = min(j, cols - j) / max(cols * 0.18, 1.0)
+        wave = 0.5 + 0.3 * math.sin(fr[0] * x + ph[0]) + 0.2 * math.sin(fr[1] * x + ph[1])
+        out = out_lo + (out_hi - out_lo) * min(1.0, max(0.0, wave + draw.between(-0.08, 0.08)))
+        tint = min(1.0, max(0.42, 0.72 + pale + 0.2 * math.sin(fr[2] * x + ph[2]) + 0.12 * math.sin(fr[3] * x + ph[3]) + draw.between(-0.14, 0.14)))
+        # Shorter toward the two sides, where a sheet thins to runs that break; whole in its body, but for a few.
+        share = 1.0 if edge >= 1.0 and draw.one() < 0.93 else draw.between(0.35 + 0.5 * min(edge, 1.0), 1.0)
+        run = draw.between(run_lo, run_hi) * (0.4 + 0.6 * min(edge, 1.0))
+        sway = draw.between(-0.006, 0.006)
+        col = [((x, y0, lip_z - run), tint * 0.55), ((x, y0, lip_z + proud * 0.4), tint * 0.8)]
+        for k in range(1, steps + 1):
+            t = fall_s * math.sqrt(share) * k / steps
+            col.append(((x + sway * k / steps, y0 - 0.5 * G * t * t, lip_z + proud + out * t), min(1.0, tint + 0.25 * (k / steps) ** 2)))
+        grid.append(col)
+        if share >= 1.0:
+            land.append(col[-1][0])
+    rows = steps + 2
+    ids = []
+    for j, col in enumerate(grid):
+        s, line = 0.0, []
+        for k, (p, tint) in enumerate(col):
+            if k > 0:
+                q = col[k - 1][0]
+                s += math.sqrt(sum((p[a] - q[a]) ** 2 for a in range(3)))
+            up, dn = col[max(k - 1, 0)][0], col[min(k + 1, rows - 1)][0]
+            le, ri = grid[max(j - 1, 0)][k][0], grid[min(j + 1, cols)][k][0]
+            tangent = unit((dn[0] - up[0], dn[1] - up[1], dn[2] - up[2]))
+            across = unit((ri[0] - le[0], ri[1] - le[1], ri[2] - le[2]))
+            n = unit(cross(tangent, across))
+            if n[2] < 0 or (abs(n[2]) < 1e-6 and n[1] < 0):
+                n = (-n[0], -n[1], -n[2])
+            line.append(mesh.point(p, n, tangent + (1.0,), (j / cols, s), tint, (p[0], s)))
+        ids.append(line)
+    for j in range(cols):
+        for k in range(rows - 1):
+            a, b, c, d = ids[j][k], ids[j + 1][k], ids[j][k + 1], ids[j + 1][k + 1]
+            mesh.i += [a, c, b, b, c, d]
+    return land
+
+
+def churn(mesh, draw, land, foot_y, count, reach, r_lo, r_hi, keep=None):
+    """The foam where a sheet lands: patches about the places its runs come down, more and larger close to them."""
+    if not land:
+        return
+    for _ in range(count):
+        at = land[int(draw.between(0, len(land) - 0.001))]
+        far = draw.one() ** 1.8
+        c = (at[0] + draw.between(-0.04, 0.04) * (1 + 3 * far), foot_y + draw.between(0.003, 0.007), at[2] + draw.between(-0.03, 0.03) + reach * far)
+        if keep is not None and not keep(c):
+            continue
+        blob(mesh, c, draw.between(r_lo, r_hi) * (1.0 - 0.5 * far), draw, 7, 1.0 - 0.25 * far)
 
 
 def side_of(sign, draw):
     mesh = Mesh()
-    # The water over each riser: a strong place where the tread meets the flight's wall, as S04 has at both corners of
-    # every step, and two or three weaker ones apart from it on the way to the middle, at other places on each riser.
+    # The water over each riser, as S04 has it: a sheet where the tread meets the flight's wall, broad on some steps
+    # and narrower on others, and one or two narrow ones apart from it on the way to the middle, at other places on
+    # each riser. Between them the riser is bare wet stone.
     for r in range(RISERS):
         lip_z = RISER_Z0 + TREAD_M * r
         top, foot = -RISER_M * r, -RISER_M * (r + 1)
-        stream(mesh, draw, sign * (HALF_FLIGHT - draw.between(0.1, 0.2)), lip_z, top, foot, True)
-        stream(mesh, draw, sign * (HALF_FLIGHT - draw.between(0.28, 0.5)), lip_z, top, foot, False)
-        for k in range(2 + (r + (sign < 0)) % 2):
-            stream(mesh, draw, sign * draw.between(0.1, 1.4), lip_z, top, foot, draw.one() < 0.35)
-    # The fall beside the flight: over the wing's lip in front of the near plinth, down to the site's water:
-    # many threads of their own widths, a few broad, with gaps between them.
-    foot_y = LOWER_WATER + 0.008
-    x = WALL_OUT + 0.05
-    k = 0
-    while x < WALL_OUT + 1.0:
-        # More of the broad ones near the flight's wall, where S04 has the body of the fall.
-        broad = draw.one() < (0.5 if x < WALL_OUT + 0.55 else 0.15)
-        wide = draw.between(0.035, 0.07) if broad else draw.between(0.008, 0.028)
-        whole = broad or draw.one() < 0.8
-        end = thread(mesh, draw, sign * (x + wide / 2), WING_FRONT, WING_TOP, LOWER_WATER, wide, draw.between(0.4, 0.9), draw.between(0.05, 0.12), draw.between(0.8, 0.95) if broad else draw.between(0.85, 1.0), 1.0,
-                     steps=18, lift=0.006 + 0.0004 * (k % 9), proud=0.02, share=1.0 if whole else draw.between(0.5, 0.9), sway_m=0.03)
-        if whole:
-            for _ in range(3):
-                blob(mesh, (end[0] + draw.between(-0.08, 0.08), foot_y + draw.between(0, 0.004), end[2] + draw.between(-0.08, 0.14)), draw.between(0.02, 0.06), draw, 7)
-        x += wide + (draw.between(0.002, 0.02) if x < WALL_OUT + 0.55 else draw.between(0.01, 0.07))
-        k += 1
-    # The foam it throws out over the water at its foot, smaller and thinner the further from it; none past the
-    # front of the causeway's own area (z 21.75) and none in the flight's wall.
-    for _ in range(90):
-        far = draw.between(0.0, 1.0) ** 1.6
-        a = draw.between(-0.15 * math.pi, 1.15 * math.pi)
-        radius = draw.between(0.015, 0.06) * (1.0 - 0.6 * far)
-        c = (sign * (WALL_OUT + 0.5 + math.cos(a) * (0.3 + 0.9 * far)), foot_y + draw.between(0.004, 0.008), WING_FRONT + 0.3 + abs(math.sin(a)) * (0.2 + 1.0 * far))
-        if abs(c[0]) < WALL_OUT + 0.12 or c[2] > AREA_FRONT - 0.1:
-            continue
-        blob(mesh, c, radius, draw, 7, 1.0 - 0.3 * far)
+        on_step = lambda c, lip=lip_z: abs(c[0]) < HALF_FLIGHT - 0.02 and c[2] < lip + TREAD_M - 0.015
+        on_water = lambda c: abs(c[0]) < HALF_FLIGHT - 0.02 and c[2] < AREA_FRONT - 0.1
+        keep = on_water if r == RISERS - 1 else on_step
+        off = draw.between(0.02, 0.3)
+        wide = draw.between(0.28, 0.6)
+        land = veil(mesh, draw, sign * (HALF_FLIGHT - off), sign * (HALF_FLIGHT - off - wide), lip_z, top, foot, 0.1, 0.34)
+        churn(mesh, draw, land, foot, int(wide * 110), 0.16, 0.012, 0.04, keep)
+        at = HALF_FLIGHT - off - wide
+        for k in range(1 + (r + (sign < 0)) % 2):
+            at = draw.between(0.12, max(0.2, at - 0.25))
+            w = draw.between(0.05, 0.16)
+            land = veil(mesh, draw, sign * at, sign * (at + w), lip_z, top, foot, 0.08, 0.24, run_lo=0.03, run_hi=0.1)
+            churn(mesh, draw, land, foot, int(w * 120), 0.1, 0.01, 0.028, keep)
+    # The fall beside the flight: over the wing's lip in front of the near plinth, down to the site's water: one
+    # sheet by the flight's wall, where S04 has the body of the fall, and thinner ones beyond it with gaps between.
+    foot_y = LOWER_WATER
+    beside = lambda c: abs(c[0]) > WALL_OUT + 0.06 and c[2] < AREA_FRONT - 0.1 and c[2] > WING_FRONT + 0.03
+    land = veil(mesh, draw, sign * (WALL_OUT + 0.03), sign * (WALL_OUT + draw.between(0.5, 0.62)), WING_FRONT, WING_TOP, LOWER_WATER, 0.45, 0.95, steps=16, proud=0.02, run_lo=0.06, run_hi=0.14, pale=0.05)
+    churn(mesh, draw, land, foot_y, 110, 0.55, 0.025, 0.075, beside)
+    x = WALL_OUT + 0.68
+    while x < WALL_OUT + 1.15:
+        w = draw.between(0.04, 0.12)
+        land = veil(mesh, draw, sign * x, sign * (x + w), WING_FRONT, WING_TOP, LOWER_WATER, 0.35, 0.8, steps=16, proud=0.02, run_lo=0.04, run_hi=0.1)
+        churn(mesh, draw, land, foot_y, int(w * 160), 0.4, 0.02, 0.05, beside)
+        x += w + draw.between(0.04, 0.14)
     return mesh
 
 

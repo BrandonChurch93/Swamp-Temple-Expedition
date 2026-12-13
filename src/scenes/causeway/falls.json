@@ -7,38 +7,38 @@
       "side": "left",
       "of": "Flight side wall, left",
       "file": "public/models/causeway/water-over-the-steps-left.glb",
-      "bytes": 443836,
-      "sha256": "c8e457546c545a8d9bfbec98ee950c0bbd847657c9c5fb5903c7de97c2047a52",
-      "triangles": 6777,
-      "points": 6014,
+      "bytes": 667680,
+      "sha256": "d7650d322087854321efc4535094155e32b21605b8d19e38f58c0f1e183a7655",
+      "triangles": 11840,
+      "points": 8732,
       "min": [
-        -3.9694,
-        -1.195,
-        19.8622
+        -3.5637,
+        -1.197,
+        19.8428
       ],
       "max": [
-        -0.0511,
-        0.0284,
-        21.8501
+        -0.1313,
+        0.006,
+        21.8327
       ]
     },
     {
       "side": "right",
       "of": "Flight side wall, right",
       "file": "public/models/causeway/water-over-the-steps-right.glb",
-      "bytes": 435476,
-      "sha256": "5ccc54f276dab367657b42c99eaf19bb32c18d5442df155620f445431a3063e1",
-      "triangles": 6725,
-      "points": 5885,
+      "bytes": 678216,
+      "sha256": "e7a8ec1676a5a268a09081cc88c8e4a151ca7e8db9a8011edeee135e2ce97dd3",
+      "triangles": 12018,
+      "points": 8872,
       "min": [
-        0.1251,
-        -1.1949,
-        19.8641
+        0.1217,
+        -1.197,
+        19.8524
       ],
       "max": [
-        4.0908,
-        0.0292,
-        21.8469
+        3.69,
+        0.006,
+        21.8285
       ]
     }
   ]
