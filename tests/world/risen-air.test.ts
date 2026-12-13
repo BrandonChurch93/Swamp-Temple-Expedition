@@ -15,6 +15,7 @@ import { InsideAir, beamGainOf, floorsOf, risenGainOf, risenMistOf, roomMistOf }
 import { areasOf } from '../../src/world/index.ts';
 import { InsideLook, risenShaftsOf, shaftsOf } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
+import { splitShareAt } from '../../src/world/inside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; views: Record<string, { unit: string }>; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -275,5 +276,52 @@ describe('the roof light, the shafts and the mist of a room while water has rise
     const before = inside.soft.intensity;
     inside.wearRisen(hall);
     expect(inside.soft.intensity).toBe(before);
+  });
+
+  // The guard of the hall's far end with the water risen (the lead's ruling of Dec 12, 2026, by the deputy's note
+  // n4749 of 5:46 PM MT), modelled on tests/world/inside.test.ts, 'lays the light of the hall's gap and of its far
+  // hole through in gaps ...', which holds the same on the way in. Main 8f77a8ff6 has no table
+  // (`inside.risenAirByArea`) and draws the risen hall with the way in's numbers: there the far shaft's light in the
+  // air, the three colours of its `uLight` together (the light, times its tint in the air, times its gain), is 8.056.
+  // The floor is 0.99 of that, written as a number: at least 7.9755. The case above holds it under the way in's.
+  it('guards the hall\'s far end with the water risen: the far hole\'s thin rays side by side across the hall, and its light in the air at 0.99 of main\'s or over', () => {
+    const name = 'Hole in the roof above the webs';
+    const row = table[hall];
+    const shafts = shaftsOf(layout, look.inside);
+    const at = shafts.findIndex((s) => s.area === hall && s.name === name);
+    expect(at).toBeGreaterThanOrEqual(0);
+    const far = risenShaftsOf(shafts, hall, row)[at];
+    // Its shape: the risen shaft's own gaps, walked across its opening as that case walks the way in's.
+    expect(far.split, name).toBeDefined();
+    expect(far.opening, name).toBeDefined();
+    const split = far.split!;
+    const o = far.opening!;
+    const axis = split.across.map(Math.abs).indexOf(Math.max(...split.across.map(Math.abs)));
+    const width = o.size[axis];
+    const steps = 4000;
+    let passed = 0;
+    let gaps = 0;
+    let open = false;
+    for (let k = 0; k <= steps; k += 1) {
+      const share = splitShareAt(split, (k / steps - 0.5) * width);
+      passed += share / (steps + 1);
+      if (share >= 0.5 && !open) gaps += 1;
+      open = share >= 0.5;
+    }
+    expect(Math.hypot(...split.across)).toBeCloseTo(1, 12);
+    expect(split.across[o.out]).toBe(0);
+    expect(axis).toBe(0);
+    expect(gaps).toBeGreaterThanOrEqual(4);
+    expect(gaps).toBeLessThanOrEqual(8);
+    expect(passed).toBeGreaterThan(0.1);
+    expect(passed).toBeLessThan(0.5);
+    expect(split.softM).toBeLessThan(split.passM);
+    // Its light in the air, as the room's pass holds it while the water has risen.
+    const air = airOf(look);
+    const room = insideRooms.find((a) => String(a.id) === hall)!;
+    const inHall = shafts.filter((s) => s.area === hall).findIndex((s) => s.name === name);
+    air.wearRisen(room.id, room.bounds, true);
+    const light = (numbersOf(air, hall).uLight as number[][])[inHall];
+    expect(light[0] + light[1] + light[2]).toBeGreaterThanOrEqual(7.9755);
   });
 });
