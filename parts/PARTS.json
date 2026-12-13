@@ -2075,7 +2075,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-left.glb",
-              "sha256": "9b17aec98d2ac11ca0879366ccfc3e1c260bf5a17f1f428a67e4fd6164b90480"
+              "sha256": "30aee9648c3a62ea72f8c97d5edbb13516521193f239d202a393e03647bb393f"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
