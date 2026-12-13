@@ -4,14 +4,8 @@
  "endMaterial": "broken-plank-wood",
  "wood": "dock-and-boardwalk-wood",
  "lowStep": {
-  "note": "The bow step (units.landing.build.stairs.step-off) as a low step of the dock: boards square to the dock's edge on two bearers, in the stretch between the dock and the boat's bow at its rest, so that no board lies over the bow. boards: each as its middle x, the z of its dock-side edge, its length along x and its width along z; topUnderFootM: their tops under the step's footing; thickM; bearers: each as its middle x, from z to z, wide, thick, its top under the boards' undersides by underM; insideM: how far inside the step's own box every point must lie (the script stops otherwise).",
+  "note": "The bow step (units.landing.build.stairs.step-off) as a low step of the dock: boards square to the dock's edge on two bearers, in the stretch between the dock and the boat's bow at its rest, so that no board lies over the bow. boards: each as its middle x, the z of its dock-side edge, its length along x and its width along z; topUnderFootM: their tops under the step's footing; thickM; bearers: each as its middle x, from z to z, wide, thick, its top under the boards' undersides by underM; insideM: how far inside the step's own box every point must lie (the script stops otherwise). From take 3 (round 7 of the landing's quality work, Dec 12, 2026; the reader's line by the deputy's note n4722, point a: 'a leftover strip of mossy plank between boat and dock'): one board, the one nearest the boat, which the bow's board hides from the walker's first view, on bearers that begin behind the line the eye sees over the bow; less moss on its top and faces (it lies in the dock's shade, a hand over the water).",
   "boards": [
-   {
-    "x": 3.275,
-    "z": 64.24,
-    "lengthM": 0.66,
-    "widthM": 0.245
-   },
    {
     "x": 3.32,
     "z": 64.52,
@@ -27,7 +21,7 @@
    {
     "x": 3.03,
     "z": [
-     64.26,
+     64.46,
      64.74
     ],
     "wideM": 0.07,
@@ -36,7 +30,7 @@
    {
     "x": 3.5,
     "z": [
-     64.26,
+     64.46,
      64.74
     ],
     "wideM": 0.07,
@@ -47,16 +41,16 @@
   "insideM": 0.002,
   "topSkin": {
    "seamMoss": [
-    0.85,
-    1.0
+    0.25,
+    0.5
    ],
    "patchMoss": [
-    0.8,
-    1.0
+    0.2,
+    0.45
    ],
    "bareMoss": [
-    0.08,
-    0.4
+    0.0,
+    0.1
    ],
    "patchPerM": 1.6,
    "patchOver": 0.82,
@@ -76,10 +70,10 @@
    "endDeep": 0.25
   },
   "dryFace": 0.8,
-  "mossFace": 0.45
+  "mossFace": 0.15
  },
  "boatDressing": {
-  "note": "What lies in and on the flat boat (the lead's note n2620 of Dec 4, 2026, point 3: the bow, the thwart and the coil of rope in the walker's first view; the lead's rulings of Dec 12, 2026, 3:28 PM and 3:32 PM MT, by the deputy's notes n4654 and n4659: the boat's sides, a bow shape, a floor of wet planks; the deputy's yes n4666: side rails, a cross thwart, wet grey planks fore and aft, the thicker coil, inside the bounds). S01 has a square-bowed grey skiff with leaning sides, a broad wet thwart at the bow, floor planks fore and aft and a rope draped from the thwart into loose coils, its end frayed. piece: the name of the file's piece in the landing's table. overRimAtMostM: nothing of the file may stand higher over the boat's rim (the script stops; src/scenes/landing/boat.test.ts allows 0.15 m out of the boat's box on each axis). material and endMaterial: the look's rows the boards' faces and ends wear (the landing's own row boat-wood of config/look.json, the deputy's yes n4621). sideGain: the share of the moss and of the wet that every side of a board but its top keeps. strake: the top board of each side, on its edge on the hull's rim, leaning out, the whole boat long: footInM: its inner foot inside the hull's outer face; footUnderRimM; topOutM: its inner top edge outside the hull's outer face; topOverRimM; thickM; overBowM and overSternM: how far it runs past the ends of the boat's box. transom: a board on its edge across the bow and one across the stern, between the strakes: overBowM and overSternM: where its outer face stands past the box's end; topOverRimM; intoStrakeM: how far its ends run into the strakes. deck: boards planks fore and aft from the bow's board back to toM behind the bow end of the box (each shorter by up to unevenM), seamM between them, their tops topOverRimM over the rim, every second one lower by stepM; bearer: the beam under them between the hull's sides, fromBowM behind the bow end, shortM short of the box at each side. thwart: one board across on the deck against the bow's board: widthM along the boat, topOverRimM, thickM, rows by across points of its top (its puddles lie by its points). rope: thickM; fromThwart: its points from its end on the thwart over the thwart's rear edge down to the deck, each as [aside of the boat's middle line (to the walker's right is more), behind the bow end of the box, its middle over the rim]; coil: from startDeg round middle by radiiM (aside, along) for turns, each turn narrower by narrowPerTurn and moved by driftM, its middle overRimM over the rim and from riseFromTurn on higher by risePerTurnM a turn (the turns lie on one another); looseEnd: the points after the coil, as fromThwart; cutM: the length of a cut of the line; strands, strandDeep, strandTurnsPerM, strandDark: the lay of the rope; fray: at each end strands thin lines, thickM thick and lengthM long, fanned by fanDeg to each side.",
+  "note": "What lies in and on the flat boat (the lead's note n2620 of Dec 4, 2026, point 3: the bow, the thwart and the coil of rope in the walker's first view; the lead's rulings of Dec 12, 2026, 3:28 PM and 3:32 PM MT, by the deputy's notes n4654 and n4659: the boat's sides, a bow shape, a floor of wet planks; the deputy's yes n4666: side rails, a cross thwart, wet grey planks fore and aft, the thicker coil, inside the bounds). S01 has a square-bowed grey skiff with leaning sides, a broad wet thwart at the bow, floor planks fore and aft and a rope draped from the thwart into loose coils, its end frayed. piece: the name of the file's piece in the landing's table. overRimAtMostM: nothing of the file may stand higher over the boat's rim (the script stops; src/scenes/landing/boat.test.ts allows 0.15 m out of the boat's box on each axis). material and endMaterial: the look's rows the boards' faces and ends wear (the landing's own row boat-wood of config/look.json, the deputy's yes n4621). sideGain: the share of the moss and of the wet that every side of a board but its top keeps. strake: the top board of each side, on its edge on the hull's rim, leaning out, the whole boat long: footInM: its inner foot inside the hull's outer face; footUnderRimM; topOutM: its inner top edge outside the hull's outer face; topOverRimM; thickM; overBowM and overSternM: how far it runs past the ends of the boat's box. transom: a board on its edge across the bow and one across the stern, between the strakes: overBowM and overSternM: where its outer face stands past the box's end; topOverRimM; intoStrakeM: how far its ends run into the strakes. deck: boards planks fore and aft from the bow's board back to toM behind the bow end of the box (each shorter by up to unevenM), seamM between them, their tops topOverRimM over the rim, every second one lower by stepM; bearer: the beam under them between the hull's sides, fromBowM behind the bow end, shortM short of the box at each side. thwart: one board across on the deck against the bow's board: widthM along the boat, topOverRimM, thickM, rows by across points of its top (its puddles lie by its points). rope: thickM; fromThwart: its points from its end on the thwart over the thwart's rear edge down to the deck, each as [aside of the boat's middle line (to the walker's right is more), behind the bow end of the box, its middle over the rim]; coil: from startDeg round middle by radiiM (aside, along) for turns, each turn narrower by narrowPerTurn and moved by driftM, its middle overRimM over the rim and from riseFromTurn on higher by risePerTurnM a turn (the turns lie on one another); looseEnd: the points after the coil, as fromThwart; cutM: the length of a cut of the line; strands, strandDeep, strandTurnsPerM, strandDark: the lay of the rope; fray: at each end strands thin lines, thickM thick and lengthM long, fanned by fanDeg to each side. From take 3 (n4722, point a: 'cold pale blue-grey', 'a ragged pale edge at its left end', 'a bright white patch at its lower right'): the strakes lean out less (topOutM 0.095 to 0.07: the right one's inner face no longer grazes the low sun, where the shadow's dither showed as a chequer), their edges less ragged (raggedM 0.004 to 0.002), their stains fainter and their faces drier; the thwart broader (widthM 0.16 to 0.19; S01's is broad) with the rope's points and the coil's middle moved back by as much; endWet (the wet of a board's top at its two ends, 1 where a skin names none) 0.3 on every board the deck's planks drier (wet [0.65, 1.0] to [0.3, 0.65]) and its seams drier (seamWet 0.9 to 0.5) and deeper (seamDeep 0.6 to 0.8): the wet ends beside the right strake mirrored the sun as a white patch at the frame's edge.",
   "piece": "dressing",
   "overRimAtMostM": 0.145,
   "material": "boat-wood",
@@ -91,12 +85,12 @@
   "strake": {
    "footInM": 0.015,
    "footUnderRimM": 0.005,
-   "topOutM": 0.095,
+   "topOutM": 0.07,
    "topOverRimM": 0.128,
    "thickM": 0.032,
    "overBowM": 0.125,
    "overSternM": 0.02,
-   "raggedM": 0.004,
+   "raggedM": 0.002,
    "rows": 30,
    "topSkin": {
     "seamMoss": [
@@ -116,17 +110,18 @@
     "stain": {
      "deep": [
       0.0,
-      0.45
+      0.15
      ],
      "perM": 2.6
     },
     "wet": [
-     0.25,
-     0.8
+     0.05,
+     0.3
     ],
     "seamWet": 0.9,
     "seamDeep": 0.6,
-    "endDeep": 0.25
+    "endDeep": 0.25,
+    "endWet": 0.3
    },
    "dryFace": 0.8,
    "mossFace": 0.2
@@ -170,7 +165,8 @@
     ],
     "seamWet": 0.9,
     "seamDeep": 0.6,
-    "endDeep": 0.25
+    "endDeep": 0.25,
+    "endWet": 0.3
    },
    "dryFace": 0.8,
    "mossFace": 0.2
@@ -208,12 +204,13 @@
      "perM": 2.6
     },
     "wet": [
-     0.65,
-     1.0
+     0.3,
+     0.65
     ],
-    "seamWet": 0.9,
-    "seamDeep": 0.6,
-    "endDeep": 0.25
+    "seamWet": 0.5,
+    "seamDeep": 0.8,
+    "endDeep": 0.25,
+    "endWet": 0.3
    },
    "dryFace": 0.8,
    "mossFace": 0.2,
@@ -226,7 +223,7 @@
    "stepM": 0.004
   },
   "thwart": {
-   "widthM": 0.16,
+   "widthM": 0.19,
    "topOverRimM": 0.093,
    "thickM": 0.05,
    "intoStrakeM": 0.004,
@@ -260,7 +257,8 @@
     ],
     "seamWet": 0.9,
     "seamDeep": 0.6,
-    "endDeep": 0.25
+    "endDeep": 0.25,
+    "endWet": 0.3
    },
    "dryFace": 0.8,
    "mossFace": 0.2
@@ -282,29 +280,29 @@
     ],
     [
      -0.12,
-     0.04,
+     0.045,
      0.116
     ],
     [
      -0.105,
-     0.078,
-     0.108
+     0.088,
+     0.112
     ],
     [
      -0.09,
-     0.108,
-     0.076
+     0.118,
+     0.08
     ],
     [
      -0.05,
-     0.15,
+     0.16,
      0.063
     ]
    ],
    "coil": {
     "middle": [
      0.14,
-     0.19
+     0.215
     ],
     "radiiM": [
      0.16,
