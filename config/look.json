@@ -4975,17 +4975,17 @@
       "causeway-running-water": {
         "note": "Causeway running water: the clear water that runs over the lips of the causeway's flight and falls beside it (S04: grey-white strands with the dark stone seen through them, foam at each foot), built as made files by src/scenes/causeway/falls/make_falls.py. A surface of the look, not the standing water's sheet: see-through (clear01), glossy, streaked along the flow by the files' _FLOW, paler where they mark foam with _TINT. Why a row of its own: torrent-water is opaque brown water dressed from S13, and on the causeway's steps it read as cream paper. Named by the causeway's two made files and by no other.",
         "colour": [
-          0.12,
-          0.13,
-          0.135
+          0.03,
+          0.033,
+          0.035
         ],
-        "colourNote": "A try of the causeway water builder, set at 5:28 PM MT, Dec 12, 2026 under the deputy's note n4734 (yes to a row of the causeway's own, as a try on the builder's branch); tuned by draws beside S04, and every change is logged here. LOG 5:36 PM MT, Dec 12, 2026: [0.62, 0.66, 0.68] to [0.12, 0.13, 0.135]: seen at causeway.test, preview, beside S04: the strands stood as white paint; the water's own colour is now the dark of wet stone, so that a film of it (_TINT 0) reads as a wet tread, and its white is the second tint's.",
+        "colourNote": "A try of the causeway water builder, set at 5:28 PM MT, Dec 12, 2026 under the deputy's note n4734 (yes to a row of the causeway's own, as a try on the builder's branch); tuned by draws beside S04, and every change is logged here. LOG 5:36 PM MT, Dec 12, 2026: [0.62, 0.66, 0.68] to [0.12, 0.13, 0.135]: seen at causeway.test, preview, beside S04: the strands stood as white paint; the water's own colour is now the dark of wet stone, so that a film of it (_TINT 0) reads as a wet tread, and its white is the second tint's. LOG 5:43 PM MT, Dec 12, 2026: [0.12, 0.13, 0.135] to [0.03, 0.033, 0.035]: MEASURED at causeway.test, preview: a tread in shade went from (59, 58, 42) of 255 without the film to (73, 75, 60) with it: the film was paler than the stone under it and read as a grey plate. Darker, so that the film darkens the tread as wet does; the strands keep their white by the second tint (0.033 times 19 is what 0.13 times 4.5 was).",
         "darkColour": [
-          0.06,
-          0.065,
-          0.07
+          0.015,
+          0.016,
+          0.018
         ],
-        "darkColourNote": "A try of the causeway water builder, set at 5:28 PM MT, Dec 12, 2026 under the deputy's note n4734 (yes to a row of the causeway's own, as a try on the builder's branch); tuned by draws beside S04, and every change is logged here. LOG 5:36 PM MT, Dec 12, 2026: [0.3, 0.33, 0.35] to [0.06, 0.065, 0.07]: seen at causeway.test, preview, beside S04: the strands stood as white paint; the water's own colour is now the dark of wet stone, so that a film of it (_TINT 0) reads as a wet tread, and its white is the second tint's.",
+        "darkColourNote": "A try of the causeway water builder, set at 5:28 PM MT, Dec 12, 2026 under the deputy's note n4734 (yes to a row of the causeway's own, as a try on the builder's branch); tuned by draws beside S04, and every change is logged here. LOG 5:36 PM MT, Dec 12, 2026: [0.3, 0.33, 0.35] to [0.06, 0.065, 0.07]: seen at causeway.test, preview, beside S04: the strands stood as white paint; the water's own colour is now the dark of wet stone, so that a film of it (_TINT 0) reads as a wet tread, and its white is the second tint's. LOG 5:43 PM MT, Dec 12, 2026: [0.06, 0.065, 0.07] to [0.015, 0.016, 0.018]: MEASURED at causeway.test, preview: a tread in shade went from (59, 58, 42) of 255 without the film to (73, 75, 60) with it: the film was paler than the stone under it and read as a grey plate. Darker, so that the film darkens the tread as wet does; the strands keep their white by the second tint (0.033 times 19 is what 0.13 times 4.5 was).",
         "roughness01": 0.3,
         "roughness01Note": "A try of the causeway water builder, set at 5:28 PM MT, Dec 12, 2026 under the deputy's note n4734 (yes to a row of the causeway's own, as a try on the builder's branch); tuned by draws beside S04, and every change is logged here.",
         "grainM": [
@@ -5030,11 +5030,11 @@
         "wetGloss01": 1,
         "wetGloss01Note": "A try of the causeway water builder, set at 5:28 PM MT, Dec 12, 2026 under the deputy's note n4734 (yes to a row of the causeway's own, as a try on the builder's branch); tuned by draws beside S04, and every change is logged here.",
         "secondTint": [
-          4.5,
-          4.5,
-          4.5
+          19,
+          19,
+          19
         ],
-        "secondTintNote": "A try of the causeway water builder, set at 5:28 PM MT, Dec 12, 2026 under the deputy's note n4734 (yes to a row of the causeway's own, as a try on the builder's branch); tuned by draws beside S04, and every change is logged here. LOG 5:36 PM MT, Dec 12, 2026: [1.5, 1.5, 1.5] to [4.5, 4.5, 4.5]: seen at causeway.test, preview, beside S04: the strands stood as white paint; the water's own colour is now the dark of wet stone, so that a film of it (_TINT 0) reads as a wet tread, and its white is the second tint's."
+        "secondTintNote": "A try of the causeway water builder, set at 5:28 PM MT, Dec 12, 2026 under the deputy's note n4734 (yes to a row of the causeway's own, as a try on the builder's branch); tuned by draws beside S04, and every change is logged here. LOG 5:36 PM MT, Dec 12, 2026: [1.5, 1.5, 1.5] to [4.5, 4.5, 4.5]: seen at causeway.test, preview, beside S04: the strands stood as white paint; the water's own colour is now the dark of wet stone, so that a film of it (_TINT 0) reads as a wet tread, and its white is the second tint's. LOG 5:43 PM MT, Dec 12, 2026: [4.5, 4.5, 4.5] to [19, 19, 19]: MEASURED at causeway.test, preview: a tread in shade went from (59, 58, 42) of 255 without the film to (73, 75, 60) with it: the film was paler than the stone under it and read as a grey plate. Darker, so that the film darkens the tread as wet does; the strands keep their white by the second tint (0.033 times 19 is what 0.13 times 4.5 was)."
       },
       "causeway-riser-stone": {
         "note": "Causeway riser stone: the stone of the risers and side walls of the causeway's flight, dark and wet with water running over it (S04). The name is the build's, given a row of its own by the lead's note n2620, point 3, of Dec 4, 2026, 7:54 PM MT, so that the deck's paving stays pale; hero_builder lays it on the risers and the side walls.",

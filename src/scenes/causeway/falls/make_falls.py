@@ -198,7 +198,7 @@ def veil(mesh, draw, x0, x1, lip_z, top, foot, out_lo, out_hi, steps=8, lift=0.0
     return land
 
 
-def film(mesh, draw, x0, x1, a, b, cell=0.09, wet=0.1):
+def film(mesh, draw, x0, x1, a, b, cell=0.09, wet=0.035):
     """A film of water on a flat face from corner `a` to corner `b` (each y, z) between x0 and x1: the wet of a tread or
     of a riser's face, at the water's own colour (`_TINT` near 0), a little uneven. It flows from a to b."""
     lo, hi = min(x0, x1), max(x0, x1)
