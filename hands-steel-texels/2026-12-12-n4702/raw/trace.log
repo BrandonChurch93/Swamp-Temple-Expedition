@@ -1,0 +1,26 @@
+WHO: tools_builder
+HEAD: files of agent/hands-quality 460b8647 (round 1) and 824a2bb9 (round 2), read by the API into scratch; no tree
+COMMAND: python3 n4702-trace.py
+RC: 0
+
+drawn steel texels (centre in a steel face): 295826; of them under a wood or leather face of the mesh (same place both rounds): 209377; under a copper or brass face in one round and not the other: 30691
+fill texels (drawn in round 1, centre in no steel face): 25845; in round 2: 26385; differing: 1859; differing on drawn steel: 0
+  differing texels within 8 of a drawn steel texel with such a changed face over it: 1728 of 1859; fill texels NOT within 8 of one: 9579, differing among them: 22
+  differing texels within 9 of a drawn steel texel with such a changed face over it: 1858 of 1859; fill texels NOT within 9 of one: 8555, differing among them: 1
+  differing texels within 10 of a drawn steel texel with such a changed face over it: 1859 of 1859; fill texels NOT within 10 of one: 7711, differing among them: 0
+CLUSTER 1: 37 texels, x 217 to 224, y 23 to 29; touched by a steel face 2; mean light of them round 1 189, round 2 178; of the drawn steel within 3 of them 216; black in round 1 0, in round 2 1; greatest difference 59
+   steel faces beside it, in metres (the model's own axes): from [-0.001, 0.012, -0.514] to [-0.0, 0.022, -0.508]
+   tool-brass faces over the drawn steel within 3 of it: round 1 0 texels, round 2 0
+   tool-copper faces over the drawn steel within 3 of it: round 1 7 texels, round 2 16
+CLUSTER 2: 578 texels, x 367 to 377, y 465 to 536; touched by a steel face 5; mean light of them round 1 148, round 2 205; of the drawn steel within 3 of them 180; black in round 1 14, in round 2 0; greatest difference 232
+   steel faces beside it, in metres (the model's own axes): from [-0.002, -0.057, -0.31] to [0.002, 0.025, -0.263]
+   tool-brass faces over the drawn steel within 3 of it: round 1 0 texels, round 2 104
+   tool-copper faces over the drawn steel within 3 of it: round 1 5 texels, round 2 4
+CLUSTER 3: 29 texels, x 377 to 381, y 731 to 737; touched by a steel face 3; mean light of them round 1 84, round 2 101; of the drawn steel within 3 of them 95; black in round 1 0, in round 2 0; greatest difference 94
+   steel faces beside it, in metres (the model's own axes): from [-0.002, 0.025, -0.395] to [0.002, 0.025, -0.386]
+   tool-brass faces over the drawn steel within 3 of it: round 1 0 texels, round 2 0
+   tool-copper faces over the drawn steel within 3 of it: round 1 0 texels, round 2 9
+CLUSTER 4: 1215 texels, x 373 to 382, y 816 to 959; touched by a steel face 60; mean light of them round 1 47, round 2 199; of the drawn steel within 3 of them 94; black in round 1 527, in round 2 0; greatest difference 255
+   steel faces beside it, in metres (the model's own axes): from [-0.002, 0.024, -0.497] to [0.002, 0.025, -0.427]
+   tool-brass faces over the drawn steel within 3 of it: round 1 0 texels, round 2 405
+   tool-copper faces over the drawn steel within 3 of it: round 1 32 texels, round 2 26

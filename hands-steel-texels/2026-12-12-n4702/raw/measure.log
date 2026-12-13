@@ -1,0 +1,34 @@
+WHO: tools_builder
+HEAD: files of agent/hands-quality 460b8647 (round 1) and 824a2bb9 (round 2), read by the API into scratch; no tree
+COMMAND: python3 n4702-measure.py
+RC: 0
+
+MATERIALS of machete.glb, round 1: {'machete-steel': 1924, 'tool-grip-wood': 2036, 'tool-brass': 336, 'tool-copper': 10768, 'sheath-leather': 1396} triangles each
+MATERIALS of machete.glb, round 2: {'machete-steel': 1924, 'tool-grip-wood': 2036, 'tool-brass': 336, 'tool-copper': 10768, 'sheath-leather': 1396} triangles each
+  machete-steel: points and faces THE SAME; places in the sheet THE SAME
+  tool-grip-wood: points and faces THE SAME; places in the sheet THE SAME
+  tool-brass: points and faces DIFFER; places in the sheet DIFFER (462 of 462 corners moved)
+  tool-copper: points and faces DIFFER; places in the sheet DIFFER (0 of 11955 corners moved)
+  sheath-leather: points and faces THE SAME; places in the sheet THE SAME
+SHEET machete-steel.colour.png 1024x1024: texels that differ: 1859 of 1048576; greatest difference of a channel 255
+ROWS: with the sheet's rows as 1 - v: black texels on steel faces 0, drawn texels farther than 8 from a steel face 0; with rows as v: 25892 and 25320
+STEEL faces (the same in both): 295826 texels by their centre; 300094 touched by a face at all; rim (touched, centre outside) 4268
+  differing texels whose CENTRE lies in a steel face: 0
+  differing texels a steel face touches, centre outside (the rim): 70
+  differing texels no steel face touches (the ground): 1789
+  differing texels within 8 texels of a steel face (the bake's margin, marginPx 8): 1803; farther: 56
+OTHER faces of the same mesh, tool-grip-wood: texels of the STEEL sheet's square they lie on: round 1 629611, round 2 629611, on either but not both 0; differing texels within 8 of a place that changed: 0
+OTHER faces of the same mesh, tool-brass: texels of the STEEL sheet's square they lie on: round 1 37574, round 2 40683, on either but not both 65343; differing texels within 8 of a place that changed: 1793
+OTHER faces of the same mesh, tool-copper: texels of the STEEL sheet's square they lie on: round 1 69870, round 2 67536, on either but not both 111752; differing texels within 8 of a place that changed: 1554
+OTHER faces of the same mesh, sheath-leather: texels of the STEEL sheet's square they lie on: round 1 6868, round 2 6868, on either but not both 0; differing texels within 8 of a place that changed: 0
+  differing texels within 0 texels of a place where another material's face of the mesh lay in one round and not the other: 404 of 1859
+  differing texels within 1 texels of a place where another material's face of the mesh lay in one round and not the other: 665 of 1859
+  differing texels within 2 texels of a place where another material's face of the mesh lay in one round and not the other: 945 of 1859
+  differing texels within 4 texels of a place where another material's face of the mesh lay in one round and not the other: 1445 of 1859
+  differing texels within 8 texels of a place where another material's face of the mesh lay in one round and not the other: 1859 of 1859
+  differing texels within 12 texels of a place where another material's face of the mesh lay in one round and not the other: 1859 of 1859
+  differing texels within 16 texels of a place where another material's face of the mesh lay in one round and not the other: 1859 of 1859
+CONTROL: texels of the sheet farther than 16 from every such changed place: 122571, of them within the margin of steel or on it: 18209; differing among them: 0
+CONTROL: steel texels by centre: 295826; equal in both sheets: 295826
+BOX of the differing texels: x 217 to 382, y 23 to 959
+BOX of the differing texels a steel face touches: x 217 to 382, y 28 to 955; count 70
