@@ -81,7 +81,7 @@
     "note": "The exposure of each area of world/layout.json, by its id, eased between areas as the walker moves; the grade does not change (kit/04-LOOK.md, 5).",
     "byArea": {
       "1": 1,
-      "2": 1,
+      "2": 1.35,
       "3": 1,
       "4": 1,
       "5": 1,
@@ -92,7 +92,7 @@
       "2a": 1,
       "7a": 1
     },
-    "byAreaNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. One number an area, by the area id of world/layout.json: what linear light is multiplied by before the tone curve.",
+    "byAreaNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. One number an area, by the area id of world/layout.json: what linear light is multiplied by before the tone curve. LOG, 6:24 PM MT, Dec 12, 2026, the look builder (the helper's notes n4729 and n4742 of that day: the Boardwalk's light and colour; the reader's word \"dark\"): area 2, the boardwalk, 1 -> 1.35, a try. MEASURED on the base's still (1766e3bad, view boardwalk.test, preview): the whole frame reads 69,60,45 of 255 where the approved picture of S02 reads 117,102,78, and the sunlit deck 59,44,25 to 73,59,38 where S02 has 98,87,62. The air and the sky of the boardwalk stay the file's own: tests/world/by-place.test.ts holds them there.",
     "easeSeconds": 1.5,
     "easeSecondsNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How long the exposure takes to ease from one area to the next, in seconds.",
     "blendM": 0,
