@@ -26,7 +26,7 @@
   ],
   "amongStem": { "finer": 2, "sides": 8, "thick": 0.68, "tone": [1.4, 2.1], "clamp": [0.4, 3.4], "twine": { "second": [0.7, 0.95], "turnEveryM": [0.45, 0.8], "turnWander": 0.2, "turnWanderM": 1.1, "sink": 0.8, "partM": [0.0, 0.03], "partEveryM": 0.8, "partAt": [0.5, 0.75], "endM": 0.25 } },
   "each": {
-    "3": { "note": "The vine that hangs at the left of boardwalk.test (the reader's line in the note n4726 of Dec 12, 2026: it ended on the tip of the broken board). Its lower end hangs 0.6 m aside, so that it comes down to the water beside the board, before the lit water, and not behind the board.", "hang": { "driftM": [0.6, 0] } },
+    "3": { "note": "The vine that hangs at the left of boardwalk.test (the reader's line in the note n4726 of Dec 12, 2026: it ended on the tip of the broken board). Its lower end hangs half a metre aside (to -x: to +x it comes down behind the same board in boardwalk.look, MEASURED through both cameras), so that it comes down to the water beside the board in both views and not behind it.", "hang": { "driftM": [-0.5, 0] } },
     "6": { "note": "The vine that hangs before the dark trunk right of the middle of boardwalk.test (the lead's ruling of 3:32 PM MT, Dec 12, 2026: its band read blurred and see-through; the reader's line in the note n4726: a flat ribbon). A wound pair at the girth of the others, its creeper close by it.", "creeper": { "leanM": [0.03, 0.07] } }
   },
   "tone": { "own": [1.1, 2.1], "creeper": 0.85, "band": 0.22, "bandM": 0.6, "fine": 0.1, "fineM": 0.12, "clamp": [0.4, 2.6] }
