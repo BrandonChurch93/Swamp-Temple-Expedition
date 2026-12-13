@@ -101,6 +101,15 @@ files; shared files asked line by line.
   satin still; the spray two tight clusters of pale beads; the ridge pale heaps; the pool part mirror.
   (b) low fat humps like loaves, lower and browner, the wall over them open.
 
+- 6:31 PM (note n4782, the lead's rule 73.3 a: a still is proved by the draw's own record): beside each of
+  the three JPGs in `stills/` its PNG as drawn and the draw's record, copied unedited under the same name; none
+  was missing, nothing drawn again. MEASURED: each record's `sha256` is its PNG's, each names `escape.test`,
+  preview, 1280x720, tick 900, seed 1936, and its commit, not dirty. The records name the commits, so the key
+  now stands on this branch as the deputy asked.
+- Asked by the deputy, changed nothing: in `parts/PARTS.json` at d02ac1195 the torrents' entry has
+  `madeOf` = by "stand-in", script null, planned null, assets []: it names neither the new maker nor the old script.
+- The deputy's word: start nothing; the branches stand until the reader's line and the lead's word.
+
 ## Next
 
 1. Hand-in to the deputy (1,500 characters at most), then wait for the deputy's word.
