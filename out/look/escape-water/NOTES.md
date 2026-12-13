@@ -28,9 +28,28 @@ files; shared files asked line by line.
   are brown, low (from about mid-height), frothing, blurred; the pool is a mirror with cream reflections; S13's
   floor is wet flagstones with running foam.
 
+- 5:31 PM: note n4737 with the escape light builder's handover (three parts) read whole; `kit/sheets/escape.md`
+  read whole (1,024 lines); the light builder's round-3 paper read whole.
+- READ (not run): cascades and ridge = one made file `public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb`
+  (157,504 triangles, 9,612,472 bytes; rough set 52,708 and 3,287,428), surface row `torrent-water` of
+  `config/look.json`; the shards = the hard `discard` of TEAR in `src/world/surfaces.ts` (row keys tear01 0.5 ...);
+  flying water = `src/scenes/escape/torrents.ts`, numbers in `config/showcase.json` `units.escape.build.torrents`,
+  drawn by `src/world/flying.ts` (round by the row's puffSoft01); pool = `water.risen` of `config/look.json`
+  (`src/world/pool.ts`). Caps: 512 particles a source, 2,048 a list (`src/core/draw.ts`); the eight sources stand
+  at about 2,046 now, so only size, speed and life can move, not the count.
+- MEASURED from the made file by code: box x -2.7..2.7, y 0..2.993, z -20.57..-15.86; area 146.6 m2, of which
+  86.0 m2 under y 0.4 (mean _TINT 0.65) and 19.5 m2 over y 2 (mean _TINT 0.11): the falls' bodies are hardly
+  marked as foam, yet draw cream: the row's colour [0.29, 0.2, 0.11] is linear (about 148, 124, 92 of 255 on
+  screen) and the hall's light lifts it.
+- The camera (layout): y 0.275, 8 cm over the water's top (y 0.197 at tick 900); lips at x +-2.7, y 2.48..2.99,
+  z -19.05..-17.55 stand in the frame's top corners (BELIEVED from the camera's numbers: half the view is 45
+  degrees wide, the lips lie 35 to 48 degrees off its middle and 16 to 23 degrees over it).
+- 5:35 PM: plan sent to the deputy (1,497 characters): 1 tear01 to 0; 2 a new made file (lumpy jets, a boiling
+  ridge), bends named: own maker (Python, numpy) and the ask whether the lips may stand 0.9 to 1.6 m up against
+  the layout's "2.5 to 3 m up"; 3 water.risen numbers; 4 the flying water's sizes. No draw until the deputy's word.
+
 ## Next
 
-1. Read whole: `kit/sheets/escape.md` (read to line 520 of 1,024 so far), the escape light builder's papers on
-   `agent/escape-light-report` 7c9cf545b (`out/look/escape-build/`), the handover on the torrents when it comes.
-2. Read how the cascades, spray, ridge and pool are made and drawn (files, surfaces, rows).
-3. Name the first fault I take to the deputy; then round work, one draw at a time.
+1. On the deputy's word: steps 1, 4, 3 as numbers (rough trials, then one preview), each a commit; then the mesh.
+2. Meanwhile, no draw: write the maker (parametric lips), read `made.test.ts`, `torrents-top.test.ts`,
+   `risen-water.test.ts` for what holds the file and the rows.
