@@ -1,0 +1,24 @@
+# file 2: tests/tools/seq.test.mjs
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm test -- --maxWorkers=1 tests/tools/seq.test.mjs
+# start: 2026-12-12 7:16:28 PM MT; free: work 8867 MB, memory disk 3979 MB; out/work/tests stood before: yes
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/tools/seq.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/seq.test.mjs [2m([22m[2m32 tests[22m[2m)[22m[33m 249328[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened [33m 580[2mms[22m[39m
+     [33m[2m✓[22m[39m reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame [33m 65381[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0 [33m 2954[2mms[22m[39m
+     [33m[2m✓[22m[39m the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them [33m 89145[2mms[22m[39m
+     [33m[2m✓[22m[39m the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused [33m 91202[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 02:16:28
+[2m   Duration [22m 249.66s[2m (transform 263ms, setup 0ms, import 151ms, tests 249.33s, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-12 7:20:38 PM MT

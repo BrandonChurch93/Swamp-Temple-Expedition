@@ -1,0 +1,4 @@
+n	file	rc	seconds	vitest_tests_line	work_free_before	shm_free_before	start	end	out_work_tests_stood_before	note
+1	tests/tools/preset.test.mjs	0	251	Tests  19 passed (19)	8867	3979	2026-12-12 7:12:17 PM MT	2026-12-12 7:16:28 PM MT	yes	
+2	tests/tools/seq.test.mjs	0	250	Tests  32 passed (32)	8867	3979	2026-12-12 7:16:28 PM MT	2026-12-12 7:20:38 PM MT	yes	
+3	tests/tools/determinism.test.mjs	0	388	Tests  3 passed (3)	8867	3979	2026-12-12 7:20:38 PM MT	2026-12-12 7:27:06 PM MT	yes	

@@ -1,0 +1,3 @@
+tests/tools/preset.test.mjs
+tests/tools/seq.test.mjs
+tests/tools/determinism.test.mjs

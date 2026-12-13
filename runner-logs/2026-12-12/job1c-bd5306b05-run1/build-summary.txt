@@ -1,0 +1,8 @@
+job 1c (n4786): main bd5306b05, detached, clean; npm run build; du -sb dist; then three files each alone with dist standing
+worktree head before: e48b55d23125f8e82d9b82ed82c1bb92b9f07e8f; after: bd5306b0551f21230a57eeaf6c63a57edf274963; tree 1a2b9948ffee6ae0671b26dc06fb994e39804500; changed files: 0
+build start: 7:12:11 PM MT; free: work 8867M memory disk 3979M
+npm run build rc: 0; seconds: 3; end: 7:12:14 PM MT
+du -sb dist: 360658777	dist
+files in dist: 703
+changed files after build: 0
+free after build: work 8867M

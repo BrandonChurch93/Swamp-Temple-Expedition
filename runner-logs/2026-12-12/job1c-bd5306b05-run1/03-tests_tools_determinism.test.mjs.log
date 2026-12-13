@@ -1,0 +1,22 @@
+# file 3: tests/tools/determinism.test.mjs
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm test -- --maxWorkers=1 tests/tools/determinism.test.mjs
+# start: 2026-12-12 7:20:38 PM MT; free: work 8867 MB, memory disk 3979 MB; out/work/tests stood before: yes
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/tools/determinism.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/determinism.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 386808[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was [33m 328572[2mms[22m[39m
+     [33m[2m✓[22m[39m makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record [33m 54008[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses in words, before a page is opened: another scene, the world without a take, a name without the world [33m 4222[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 02:20:39
+[2m   Duration [22m 387.06s[2m (transform 51ms, setup 0ms, import 76ms, tests 386.81s, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-12 7:27:06 PM MT
