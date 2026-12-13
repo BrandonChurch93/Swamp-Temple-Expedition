@@ -183,11 +183,11 @@ def veil(mesh, draw, x0, x1, lip_z, top, foot, out_lo, out_hi, steps=8, lift=0.0
             line.append(mesh.point(p, n, tangent + (1.0,), (j / cols, s), tint, (p[0], s)))
         ids.append(line)
     # One film on the tread and over the lip; under the lip it parts into strands with the stone seen between them,
-    # as S04 has every sheet: a strand one to four runs wide, then a gap of one or two that opens a little way down.
+    # as S04 has every sheet: a strand one to three runs wide, then a gap of one to three that opens a little way down.
     part = []
     while len(part) < cols:
-        part += [0] * int(draw.between(1, 4.999))
-        for _ in range(int(draw.between(1, 2.999))):
+        part += [0] * int(draw.between(1, 3.999))
+        for _ in range(int(draw.between(1, 3.999))):
             part.append(int(draw.between(2, 4.999)))
     for j in range(cols):
         for k in range(rows - 1):
@@ -196,6 +196,32 @@ def veil(mesh, draw, x0, x1, lip_z, top, foot, out_lo, out_hi, steps=8, lift=0.0
             a, b, c, d = ids[j][k], ids[j + 1][k], ids[j][k + 1], ids[j + 1][k + 1]
             mesh.i += [a, c, b, b, c, d]
     return land
+
+
+def film(mesh, draw, x0, x1, a, b, cell=0.09, wet=0.1):
+    """A film of water on a flat face from corner `a` to corner `b` (each y, z) between x0 and x1: the wet of a tread or
+    of a riser's face, at the water's own colour (`_TINT` near 0), a little uneven. It flows from a to b."""
+    lo, hi = min(x0, x1), max(x0, x1)
+    nx = max(1, int(round((hi - lo) / cell)))
+    length = math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2)
+    ns = max(1, int(round(length / cell)))
+    along = unit((0.0, b[0] - a[0], b[1] - a[1]))
+    n = unit(cross(along, (1.0, 0.0, 0.0)))
+    if n[1] < -1e-6 or (abs(n[1]) < 1e-6 and n[2] < 0):
+        n = (-n[0], -n[1], -n[2])
+    ids = []
+    for j in range(nx + 1):
+        x = lo + (hi - lo) * j / nx
+        line = []
+        for k in range(ns + 1):
+            f = k / ns
+            p = (x, a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+            line.append(mesh.point(p, n, along + (1.0,), (j / nx, f), draw.between(0.0, wet), (x, length * f)))
+        ids.append(line)
+    for j in range(nx):
+        for k in range(ns):
+            q, r, s, u = ids[j][k], ids[j + 1][k], ids[j][k + 1], ids[j + 1][k + 1]
+            mesh.i += [q, s, r, r, s, u]
 
 
 def churn(mesh, draw, land, foot_y, count, reach, r_lo, r_hi, keep=None):
@@ -216,6 +242,15 @@ def side_of(sign, draw):
     # The water over each riser, as S04 has it: a sheet where the tread meets the flight's wall, broad on some steps
     # and narrower on others, and one or two narrow ones apart from it on the way to the middle, at other places on
     # each riser. Between them the riser is bare wet stone.
+    # First the wet: a film on each tread and down each riser's face, from the middle to the flight's wall, as S04 has
+    # the whole flight dark and shining under its sheets. It stands first in the file, so the sheets are drawn over it.
+    for r in range(RISERS):
+        lip_z = RISER_Z0 + TREAD_M * r
+        top, foot = -RISER_M * r, -RISER_M * (r + 1)
+        x0, x1 = sign * 0.0, sign * (HALF_FLIGHT - 0.01)
+        if r > 0:
+            film(mesh, draw, x0, x1, (top + 0.004, lip_z - TREAD_M + 0.006), (top + 0.004, lip_z + 0.004))
+        film(mesh, draw, x0, x1, (top + 0.004, lip_z + 0.005), (max(foot, LOWER_WATER) + 0.004, lip_z + 0.005))
     for r in range(RISERS):
         lip_z = RISER_Z0 + TREAD_M * r
         top, foot = -RISER_M * r, -RISER_M * (r + 1)
