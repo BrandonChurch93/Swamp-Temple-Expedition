@@ -1,0 +1,20 @@
+COUNTS at the rough tier, 640x360 (230,400 pixels a view), tick 0, seed 1936, against main 8f77a8ff; a pixel differs where any of its four numbers does. The PAIRS beside this file are at the preview tier, 1280x720, the view's own tick and seed, both sides.
+causeway.test: 0 of 230400 differ
+crossing.test: 28486 of 230400 differ; columns 0 to 639, rows 164 to 359; 17526 by more than 8 levels of 255
+gate.test: 0 of 230400 differ
+landing.test: 0 of 230400 differ
+boardwalk.test: 5563 of 230400 differ; columns 128 to 457, rows 83 to 155; 3872 by more than 8 levels of 255
+  no pair for boardwalk.test: a preview is missing
+boardwalk.look: 6239 of 230400 differ; columns 124 to 496, rows 127 to 207; 4803 by more than 8 levels of 255
+  no pair for boardwalk.look: a preview is missing
+hands.test: 1433 of 230400 differ; columns 394 to 639, rows 193 to 257; 998 by more than 8 levels of 255
+  no pair for hands.test: a preview is missing
+alligator.test: 859 of 230400 differ; columns 237 to 313, rows 0 to 29; 12 by more than 8 levels of 255
+  no pair for alligator.test: a preview is missing
+logrun.test: 0 of 230400 differ
+roots.test: 0 of 230400 differ
+flooded.test: 0 of 230400 differ
+heart.test: 0 of 230400 differ
+escape.test: 0 of 230400 differ
+sideroom.test: 0 of 230400 differ
+spider.test: 0 of 230400 differ
