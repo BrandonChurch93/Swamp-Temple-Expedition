@@ -39,7 +39,7 @@ THE CAP: the limit is met at a third-pair radius of 1.914 m. No number over that
 | 1.86 | 3.538 | 0.842 | 0.025 | 12.1 / 10.7 | 14.0 / 12.5 | 6.8 / 5.9 | 8.7 / 7.9 | 0.432 | 0.731 |
 | 1.88 | 3.576 | 0.851 | 0.016 | 12.8 / 11.3 | 14.5 / 13.1 | 7.6 / 6.6 | 9.4 / 8.5 | 0.412 | 0.712 |
 | 1.90 | 3.614 | 0.860 | 0.007 | 13.5 / 12.0 | 15.1 / 13.6 | 8.3 / 7.4 | 10.0 / 9.1 | 0.393 | 0.693 |
-| 1.915 (the cap is 1.914) | 3.643 | 0.8669 | over by 0.0001 | 14.0 / 12.5 | 15.5 / 14.0 | 8.9 / 7.9 | 10.4 / 9.5 | 0.379 | 0.679 |
+| 1.915 (cap 1.914) | 3.643 | 0.8669 | over | 14.0 / 12.5 | 15.5 / 14.0 | 8.9 / 7.9 | 10.4 / 9.5 | 0.379 | 0.679 |
 
 In the S08 frame the foot's tip moves 3 px outward for each 0.02 (946 px at 1.8, 958 at 1.88, 975 on main, of
 1280); the floor line of the pier's face stands 84 px outside the tip on the mend, 70 at 1.88, 50 on main; the
