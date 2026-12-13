@@ -137,3 +137,9 @@ cdb1af6a Causeway water: no shore drawn to the higher water; tests of the body a
 ## Earlier papers in this folder
 
 `counts.txt`, `wall/`, `pair/`, `for-ruling/`, `single/`, `stand/` and the two wide pictures are the threads version at `c1e49ecc`, kept as they stood when the machine answered again. `notes.md` holds what the chain was that drew three at once. `tools/` holds my scripts.
+
+## After the hand-in (the deputy's note n4781)
+
+- Beside each still in `read/` now lie its PNG as the still tool wrote it and the tool's own record, byte for byte: `NN.png`, `NN.record.json`. `read/RECORDS.txt` gives, by code, each PNG's sha256 beside the one its record holds (all the same), its size and the mean and spread of its tones. A record names the tree and the view: a blind reader does not open one.
+- Still 19 as handed in was empty (1280x720, every pixel 0): drawn while three draws ran at once, and I did not look at it before I sent it. It is kept as `19.empty.*`; 19 was drawn again alone from the same tree and `19.jpg` is now that draw (1280x720, mean 59.6, spread 39.1 of 255). No other still was drawn again.
+- A limit on the Causeway's cost at preview: UNKNOWN. `config/showcase.json` `budgets` has rows `rough`, `film` ("no live budget") and `site`, none for preview. The one preview number under the unit is `units.causeway.build.sampleHead.triangles.preview` 60000, the most triangles of the sample head's own model at that tier, not of the place. `causeway.test.ts` holds no line on cost.

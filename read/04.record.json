@@ -1,0 +1,162 @@
+{
+ "made": "2026-12-13T01:21:14.791Z",
+ "code": {
+  "commit": "4b5671af4e1e379b9c858afdda70c6e5fd1ca88d",
+  "commitDirty": false,
+  "config": "8ec5f4e5f23738d9da9e15197cf0d3878b682dccb14eb77459c6bae166d29034",
+  "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+  "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+ },
+ "versions": {
+  "app": "0.0.0",
+  "three": "0.185.0",
+  "vite": "8.4.1",
+  "typescript": "7.0.2"
+ },
+ "browser": {
+  "build": 1255,
+  "kind": "shell",
+  "version": "159.0.8154.6"
+ },
+ "graphics": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "extensionsUsed": [
+   "EXT_color_buffer_float",
+   "EXT_color_buffer_half_float"
+  ],
+  "extensionsRefused": [
+   "WEBGL_clip_cull_distance",
+   "OES_texture_float_linear",
+   "WEBGL_multisampled_render_to_texture",
+   "WEBGL_render_shared_exponent",
+   "OCULUS_multiview"
+  ]
+ },
+ "machine": {
+  "host": "space-sandbox",
+  "platform": "linux 6.1.155",
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "memoryGb": 8.3,
+  "freeMemoryGb": 5.1,
+  "node": "v20.20.2"
+ },
+ "seed": 1936,
+ "scene": "world",
+ "standIns": [],
+ "listOf": "draw",
+ "what": "one frame of a take",
+ "file": "out/work/cw/f/stand/deck-back-right.preview.png",
+ "sha256": "91d07d2876d526f7f6a0f69cc54e365ae41fd11fa7e8d425f31db60431375d71",
+ "pixelSha256": "659a49f98a7eb563eb293aba45a6edf7ebce70289c30c5a02a8932750685e1c9",
+ "width": 1280,
+ "height": 720,
+ "tier": "preview",
+ "diagnostic": null,
+ "seconds": 53.199,
+ "pageDrawSeconds": 52.802,
+ "handBackSeconds": 0.397,
+ "loadSeconds": 1.555,
+ "drawn": {
+  "kind": "frame",
+  "index": 85,
+  "tick": 170,
+  "take": "d97360d45220fc4f3f8aefe14924b5a40128da95ee451e5935e8e3893c7dd3a5",
+  "seconds": 2.8333333333333335,
+  "width": 1280,
+  "height": 720,
+  "format": "1280x720",
+  "tier": "preview",
+  "samples": 4,
+  "diagnostic": null,
+  "seed": 1936,
+  "preset": "gate",
+  "scene": "world",
+  "standIn": false,
+  "drawCalls": 1195,
+  "triangles": 13232379,
+  "modelsLeftOut": [],
+  "lookLeftOut": [
+   {
+    "file": "models/escape/made/",
+    "why": "no unit names a table of models for this folder"
+   },
+   {
+    "part": "heart.water-at-the-foot-of-the-steps",
+    "why": "the eyes stand in a room whose water does not hold it"
+   },
+   {
+    "part": "sideroom.water-in-the-side-passage",
+    "why": "the eyes stand in a room whose water does not hold it"
+   }
+  ],
+  "listOf": "opening",
+  "standInsOfDraw": {
+   "listOf": "draw",
+   "parts": 0,
+   "pieces": 0,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "openingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "joined": [],
+   "left": []
+  }
+ },
+ "take": {
+  "id": "d97360d45220fc4f3f8aefe14924b5a40128da95ee451e5935e8e3893c7dd3a5",
+  "preset": "gate",
+  "presetBuilt": true,
+  "presetLacks": null,
+  "seed": 1936,
+  "inputs": 167,
+  "inputsHandled": 167,
+  "frames": 86,
+  "standIn": false,
+  "scene": "world"
+ },
+ "view": null,
+ "drawnBy": {
+  "commit": "4b5671af4e1e379b9c858afdda70c6e5fd1ca88d",
+  "changed": false,
+  "tools": {
+   "files": 80,
+   "sha256": "cea876517e04e3e2928034c0b41db91b0d63e4fc663929da20537bf021158334"
+  }
+ },
+ "things": {
+  "listOf": "tick",
+  "standInPieces": 0,
+  "standInParts": 0,
+  "flaggedModels": 0,
+  "builtModels": 353,
+  "builtParts": 324,
+  "builtSheets": 13,
+  "builtSheetParts": 11,
+  "builtLeftOut": 0
+ },
+ "world": {
+  "address": {
+   "scene": "world"
+  },
+  "preset": "gate",
+  "presetBuilt": true,
+  "drawings": [
+   "alligator",
+   "spider",
+   "hands",
+   "boardwalk",
+   "causeway",
+   "crossing",
+   "escape",
+   "flooded",
+   "gate",
+   "heart",
+   "landing",
+   "logrun",
+   "roots",
+   "sideroom",
+   "walker on water"
+  ]
+ }
+}
