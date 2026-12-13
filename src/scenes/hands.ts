@@ -4,6 +4,7 @@
 // system (a test of the scenes alone) the hand is the one the config gives the thing.
 import { HANDS, handsWith, type HandsSlot } from '../hands/shapes.ts';
 import type { HandName, TickContext, Vec3 } from '../walk/contract.ts';
+import { ownMoveM } from '../walk/geometry.ts';
 
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
 
@@ -12,7 +13,7 @@ export interface HandNow {
   /** Where the hand is, and where it was a tick ago, in the layout's frame. */
   p: Vec3;
   was: Vec3;
-  /** How fast it moves, in metres a second. */
+  /** How fast it moves by itself, in metres a second: against the body that carries it, not in the world (../walk/geometry.ts, ownMoveM). */
   mps: number;
   grips: boolean;
   letGo: boolean;
@@ -23,7 +24,7 @@ export function handsNow(tick: TickContext): HandNow[] {
   return HAND_NAMES.map((name) => {
     const p = tick.walker.hands[name].p;
     const was = tick.before.walker.hands[name].p;
-    return { name, p, was, mps: Math.hypot(p[0] - was[0], p[1] - was[1], p[2] - was[2]) / tick.world.tickSeconds, grips: tick.walker.grip[name], letGo: tick.letGo[name] };
+    return { name, p, was, mps: ownMoveM(p, tick.walker, was, tick.before.walker) / tick.world.tickSeconds, grips: tick.walker.grip[name], letGo: tick.letGo[name] };
   });
 }
 
