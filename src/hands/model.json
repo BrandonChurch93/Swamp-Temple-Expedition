@@ -205,7 +205,7 @@
  },
  "tools": {
   "branch": "agent/hands-quality-two-bake",
-  "commit": "78735bdfe316f9d78b35f607319c1f1a40cf604d",
+  "commit": "67e394c05cbfdd6a3877703a11e116fd57cac946",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
@@ -221,7 +221,7 @@
    },
    "light": {
     "bytes": 3464060,
-    "sha256": "baeaf7afa62cdd40019a3e9ff2638e9a1f835f88799c351cfa0f0066701e7681"
+    "sha256": "c2705c5e12106e2f82a4f8071247821dd31de6081875cde7efad55ed25e9d4eb"
    },
    "beltHook": {
     "bytes": 90172,
@@ -266,8 +266,8 @@
     "sha256": "654b0e3ec0455488f91f23fd49f98b78a7ba949fda55ac6a7eb69d3b3fb34205"
    },
    "rusted-tin.colour.png": {
-    "bytes": 271137,
-    "sha256": "e5c8417807291ffa5b793a02159b3211612dc713e79ba5050d91c70e230fc411"
+    "bytes": 270441,
+    "sha256": "3f298d3c859147d89fba8aef00cdf9fda923947a20d895782519c7de7407895f"
    },
    "post-hook-iron.colour.png": {
     "bytes": 35698,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8652,
-   "sha256": "c2a383dcd6bebce53ac96d5c7097f607e08bcce13062afc752d2c921ad0dcd33",
+   "sha256": "53c3abb29fc1746388ffad44d5b44c57eafd66b45666f33ad0bb6e135e54b29d",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -446,7 +446,7 @@
      "colour": "rusted-tin.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 250123
+      "colour": 252410
      },
      "wornBy": [
       "lantern"
