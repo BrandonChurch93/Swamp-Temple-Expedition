@@ -1,0 +1,26 @@
+swamp-trunk-bark   COLOR_0      124240 bytes  1b13f6038f3eca33 -> 367f3cb422058fe6  CHANGED
+swamp-trunk-bark   NORMAL       186360 bytes  9ab3764b12c13783 -> 9ab3764b12c13783  same
+swamp-trunk-bark   POSITION     186360 bytes  90fd3f2a57b4038e -> 90fd3f2a57b4038e  same
+swamp-trunk-bark   TANGENT      248480 bytes  7476b7f67887a441 -> 7476b7f67887a441  same
+swamp-trunk-bark   TEXCOORD_0   124240 bytes  1092abc75ca5adae -> 1092abc75ca5adae  same
+swamp-trunk-bark   indices       87504 bytes  fa8f046e5e100f29 -> fa8f046e5e100f29  same
+hanging-moss       COLOR_0       52800 bytes  3cb9c2717bbd4e8b -> 3cb9c2717bbd4e8b  same
+hanging-moss       NORMAL        79200 bytes  9fb7fb8f8686d92c -> 9fb7fb8f8686d92c  same
+hanging-moss       POSITION      79200 bytes  8465a98957a86336 -> 8465a98957a86336  same
+hanging-moss       TANGENT      105600 bytes  3c8bc5fe462127cd -> 3c8bc5fe462127cd  same
+hanging-moss       TEXCOORD_0    52800 bytes  fddead3ff03d4649 -> fddead3ff03d4649  same
+hanging-moss       indices       31680 bytes  fe09ed2cfea688c0 -> fe09ed2cfea688c0  same
+leafy-door-vines   COLOR_0       14688 bytes  2a086219f5017244 -> 2a086219f5017244  same
+leafy-door-vines   NORMAL        22032 bytes  9b78e16e6800dd1b -> 9b78e16e6800dd1b  same
+leafy-door-vines   POSITION      22032 bytes  c8f080c90fb49cf8 -> c8f080c90fb49cf8  same
+leafy-door-vines   TANGENT       29376 bytes  40bda339491c8386 -> 40bda339491c8386  same
+leafy-door-vines   TEXCOORD_0    14688 bytes  5663299173bc3a4e -> 5663299173bc3a4e  same
+leafy-door-vines   indices        9792 bytes  69315b850d0491c5 -> 69315b850d0491c5  same
+bracket-fungus     COLOR_0        6520 bytes  d5d3be145e294c44 -> d5d3be145e294c44  same
+bracket-fungus     NORMAL         9780 bytes  9f4cc40822d5aeb2 -> 9f4cc40822d5aeb2  same
+bracket-fungus     POSITION       9780 bytes  8dc365c920f03df5 -> 8dc365c920f03df5  same
+bracket-fungus     TANGENT       13040 bytes  18e2073cba458e48 -> 18e2073cba458e48  same
+bracket-fungus     TEXCOORD_0     6520 bytes  7ea0032449d2179e -> 7ea0032449d2179e  same
+bracket-fungus     indices        6720 bytes  9985e07e02352b51 -> 9985e07e02352b51  same
+the red of swamp-trunk-bark: mean 0.250 -> 0.310; 2739 of 15530 points changed; none lower
+crossing-trunk-crossing-left.glb: 1529196 bytes (as laid: 1529196), sha256 30aee9648c3a62ea72f8c97d5edbb13516521193f239d202a393e03647bb393f
