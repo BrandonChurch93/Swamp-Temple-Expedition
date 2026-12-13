@@ -376,5 +376,29 @@
     "cutM": 0.02
    }
   }
+ },
+ "mossFeet": {
+  "note": "moss_feet.py beside this file (written Dec 12, 2026; the deputy's note n4722, item e: the moss at the top left of landing.test, 'one hard rectangular block ... shows as a card'). A step on the laid file with no Blender: each tress of material in file of which view's camera sees a point in its frame is stretched down from its own top by a share of its own (e to a power drawn from lengthLn), no foot under lowestYM (a height of the world; the water stands at -1.2, the dock's top at -0.7), and narrows about its own middle line from its full width at the top to footWidth of its width at the foot (by the way down to the power narrowPow). Working numbers, set by eye beside S01. Run on the file as it lay before the step, never on its own output. NOT LAID: it waits for the lead's word (the deputy's note n4776).",
+  "file": "landing-trunk-left-far.glb",
+  "material": "hanging-moss",
+  "view": "landing.test",
+  "lengthLn": [
+   -0.55,
+   0.6
+  ],
+  "lowestYM": 0.6,
+  "footWidth": 0.12,
+  "narrowPow": 1.0
+ },
+ "bearerEnds": {
+  "note": "bearer_ends.py beside this file (written Dec 12, 2026; the deputy's note n4722, item f: 'a square beam stub under the dock's front edge ... looks stuck on'). A step on the laid file with no Blender: each bearer of the platform (a piece of material no wider than widestM across the dock that reaches past pastZM, the front plank's face being at z 64.436) is drawn in along its length about its rear end so that its front end lies at frontZM, and the end board of endMaterial that closes it moves back with it. Only z of those points changes. bearers: how many the step must find, or it stops. Run on the file as it lay before the step, never on its own output. NOT LAID: it waits for the lead's word (the deputy's notes n4774 and n4776).",
+  "unit": "landing",
+  "file": "landing-landing-platform-of-the-dock.glb",
+  "material": "dock-and-boardwalk-wood",
+  "endMaterial": "broken-plank-wood",
+  "pastZM": 64.45,
+  "widestM": 0.15,
+  "frontZM": 64.0,
+  "bearers": 2
  }
 }
