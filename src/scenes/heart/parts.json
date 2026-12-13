@@ -796,8 +796,8 @@
           "src/scenes/heart/crown.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "66d78bdb",
+          "branch": "agent/heart-shape-bake",
+          "commit": "65b0bfd1",
           "path": "pipeline/blender/heart/build.py"
         }
       }

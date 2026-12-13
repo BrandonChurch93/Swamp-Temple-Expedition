@@ -23,9 +23,9 @@
     "bark-of-the-heart-tree",
     "canopy-leaf"
    ],
-   "triangles": 35463,
-   "bytes": 2683692,
-   "sha256": "c62d5e67d89675fd8cfd4d26d562da92199018f00754ad50408eb9716a27ea27"
+   "triangles": 40545,
+   "bytes": 3045576,
+   "sha256": "f5677cc4a21c1310efc061f0a15e322707d45f76a4db96ed9acb97e2fbae24a7"
   }
  ],
  "maps": {},
@@ -58,9 +58,9 @@
  "boughs": {
   "limbs": 12,
   "sprays": 48,
-  "leafPieces": 8874,
-  "hangers": 187,
-  "lowestM": 1.65,
+  "leafPieces": 9858,
+  "hangers": 200,
+  "lowestM": 2.3459978103637695,
   "clearM": 1.65
  },
  "dressing": [
@@ -148,7 +148,7 @@
   "leftOut": {
    "crown": 224,
    "crown moss": 2,
-   "boughs": 558
+   "boughs": 630
   }
  }
 }

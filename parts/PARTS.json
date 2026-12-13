@@ -13451,7 +13451,7 @@
             },
             {
               "path": "public/models/heart/models.json",
-              "sha256": "c6800afc7e9edc8cd49d260105d886c4807206cc3b2dee60c40cf8da0e8b04cc"
+              "sha256": "4e791f7f3e92cb6738c894437ef0ea874751b05ba4373005e33b22af8f1094a3"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -13479,8 +13479,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/scenes-far-bake",
-              "commit": "66d78bdb",
+              "branch": "agent/heart-shape-bake",
+              "commit": "65b0bfd1",
               "path": "pipeline/blender/heart/build.py"
             },
             "planned": null,
@@ -13489,11 +13489,11 @@
           "files": [
             {
               "path": "public/models/heart/low-boughs-of-the-giant-tree-with-their-leaves.glb",
-              "sha256": "c62d5e67d89675fd8cfd4d26d562da92199018f00754ad50408eb9716a27ea27"
+              "sha256": "f5677cc4a21c1310efc061f0a15e322707d45f76a4db96ed9acb97e2fbae24a7"
             },
             {
               "path": "public/models/heart/models.json",
-              "sha256": "c6800afc7e9edc8cd49d260105d886c4807206cc3b2dee60c40cf8da0e8b04cc"
+              "sha256": "4e791f7f3e92cb6738c894437ef0ea874751b05ba4373005e33b22af8f1094a3"
             },
             {
               "path": "src/scenes/heart/draw.ts",
