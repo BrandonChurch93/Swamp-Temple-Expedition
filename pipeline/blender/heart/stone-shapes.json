@@ -1,5 +1,6 @@
 {
  "note": "The shapes of the heart's stone, read by pipeline/blender/heart/stone.py, which runs the hall of roots' script (pipeline/blender/roots/build.py) for the unit `heart`. `only` names the solids of world/layout.json that this script builds; every other thing of the area (the tree, its crown, the roots, the idol, the waters) is another script's or stays a stand-in.",
+ "leftOutOfThisBake": {"keys": ["wallGrowth.rootTone"], "note": "The heart shape round, frame 3 (heart_shape_builder, Dec 12, 2026; the deputy's note n4779: 'root rebaked without the unlaid tone'). pipeline/blender/heart/stone.py leaves the keys named here out of the shapes it hands to the hall's script. Why: wallGrowth.rootTone (take 58) gives every root of the heart a tone a point (the attribute _TONE; MEASURED on the thick root across the altar front as the bake head made it: 0.56 to 1.85). No file with that tone was ever laid on main, and main's page tones any mesh that carries it; so a root laid from this bake would change colour, which is not this round's to bring in (its job is form). With the key left out the roots come out with the attributes main's files have. To bake the tone again, take this setting out: nothing else was changed for it, and the numbers of wallGrowth.rootTone stand as they were."},
  "only": [
   "Step up to the heart 1",
   "Step up to the heart 2",

@@ -6,10 +6,26 @@
 # stone-shapes.json: one way of laying stone for every room of the temple. Lives only on the bake branch.
 # The tree's crown is another script's (build.py in this folder; RECIPE.md names it); the tree, the roots, the idol
 # and the waters are not made here.
-import os, sys
+import json, os, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HALL = os.path.abspath(os.path.join(HERE, '..', 'roots', 'build.py'))
-if '--shapes' not in sys.argv: sys.argv += ['--shapes', os.path.join(HERE, 'stone-shapes.json')]
+if '--shapes' not in sys.argv:
+    SHAPES = os.path.join(HERE, 'stone-shapes.json')
+    # The heart shape round, frame 3 (the deputy's note n4779 of Dec 12, 2026, terms 1 to 5): the shapes file may name keys
+    # that this bake leaves out (`leftOutOfThisBake.keys`, each a path of keys with dots). The hall's script is handed the
+    # shapes without them, written beside nothing of the repo (a folder of the system's own for the run); the hall's script
+    # itself is not touched. A path that names no key stops the bake. Without the setting the file is handed on as it is.
+    LEFT = (json.load(open(SHAPES, encoding='utf8')).get('leftOutOfThisBake') or {}).get('keys') or []
+    if LEFT:
+        S = json.load(open(SHAPES, encoding='utf8'))
+        for path in LEFT:
+            o = S; keys = path.split('.')
+            for k in keys[:-1]: o = o[k]
+            if keys[-1] not in o: raise SystemExit(f'leftOutOfThisBake: no key {path} in {SHAPES}')
+            del o[keys[-1]]
+        SHAPES = os.path.join(tempfile.mkdtemp(prefix='heart-stone-shapes-'), 'stone-shapes.json')
+        open(SHAPES, 'w', encoding='utf8').write(json.dumps(S)); print('LEFT OUT OF THIS BAKE', LEFT)
+    sys.argv += ['--shapes', SHAPES]
 # The hall's script takes its unit from the folder of the file it runs as: it runs as a file of this folder.
 exec(compile(open(HALL, encoding='utf8').read(), HALL, 'exec'), {'__file__': os.path.join(HERE, 'stone.py'), '__name__': '__main__'})
