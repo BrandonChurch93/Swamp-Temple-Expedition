@@ -1477,7 +1477,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/lianas.glb",
-              "sha256": "a060950dd3e87debb9481ebd9c6978c4d5e631f1f6a78fb710ea485eab8d6dde"
+              "sha256": "c46ce5078469e9f3efa317677f806cd408797c4fbceef26217ea8d589d9b1b04"
             },
             {
               "path": "public/models/boardwalk/models.json",
