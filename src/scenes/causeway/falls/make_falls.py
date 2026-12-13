@@ -253,7 +253,7 @@ def side_of(sign, draw):
     for r in range(1, RISERS):
         lip_z = RISER_Z0 + TREAD_M * r
         top = -RISER_M * r
-        film(mesh, draw, sign * 0.0, sign * (HALF_FLIGHT - 0.01), (top + 0.004, lip_z - TREAD_M + 0.006), (top + 0.004, lip_z + 0.004))
+        film(mesh, draw, sign * 0.0005, sign * (HALF_FLIGHT - 0.01), (top + 0.004, lip_z - TREAD_M + 0.006), (top + 0.004, lip_z + 0.004))
     for r in range(RISERS):
         lip_z = RISER_Z0 + TREAD_M * r
         top, foot = -RISER_M * r, -RISER_M * (r + 1)
