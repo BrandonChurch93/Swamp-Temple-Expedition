@@ -50,7 +50,7 @@
 // Pure: the slot it is given is not changed, and the same arguments give the same slot. No key of the config is
 // added for it. Which still or view draws it is the engine's and the lead's to say; the state is never moved by it.
 import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';
-import { headingOf, quatOfYaw, turnedBy } from '../walk/geometry.ts';
+import { headingOf, quatOfYaw, quatTimes, turnedBy } from '../walk/geometry.ts';
 import { handHeld, lookOf, turnOf, type HandRestKeys } from '../capture/hand-rest.ts';
 import { HAND_NAMES, buildOf } from './numbers.ts';
 import { bladeEnds, heldPose, kindOf, onBody } from './places.ts';
@@ -69,6 +69,11 @@ const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0
 const lengthOf = (a: Vec3): number => Math.hypot(a[0], a[1], a[2]);
 /** A degree, in radians (as src/walk/geometry.ts has it). */
 const RAD = Math.PI / 180;
+/** How far the hand with the light is turned toward the hold in which the lantern faces his eyes: 0 leaves it along its arm, 1 is the whole turn. A trial's number; if it lands it belongs in the config (hands.build). */
+const LIGHT_TURN_SHARE = 1 / 3;
+/** The whole turn's two numbers, in degrees: the fingers' tilt up and the roll about the fingers' line with the lantern facing his eyes and the wrist straight. */
+const LIGHT_FACING_TILT_DEG = 31;
+const LIGHT_FACING_ROLL_DEG = 45;
 
 /** The turn that carries a thing's own right, up and back (x, y, z) onto three given directions, each of length one and square to the others, right-handed. */
 function turnOfAxes(x: Vec3, y: Vec3, z: Vec3): Quat {
@@ -177,6 +182,27 @@ export function heldUpSlot(world: World, slot: HandsSlot): HandsSlot {
     };
     lie();
     lie();
+    // A trial, on a side branch of its own (the lead's mail 59, point 3 b: a lesser turn of the hand on the lantern's
+    // ring). The lantern takes the hand's heading and no other turn (./places.ts, heldPose), and a hand laid along an
+    // arm that runs across his view shows him the lantern from its side, one tube before the globe. The hand goes
+    // LIGHT_TURN_SHARE of the way from where it lies to the hold a forearm rolls it into when the lantern faces his
+    // eyes: its heading that share of the way to the line from his eyes to the lantern, its fingers tilted up and
+    // the hand rolled about the fingers' line by the same share of LIGHT_FACING_TILT_DEG and LIGHT_FACING_ROLL_DEG
+    // (the two numbers of the first builder's trial of the whole turn, found by search for the least bend of the
+    // wrist). The hand's place, the lantern's place, the arm and the point it runs toward are not changed.
+    if (LIGHT_TURN_SHARE > 0) {
+      const lantern = things[tool.id].pose;
+      const lies = lookOf(pose.q);
+      if (lantern) {
+        const facing = headingOf(lantern.p[0] - head.p[0], lantern.p[2] - head.p[2]);
+        const by = ((((facing - lies.yawDeg) % 360) + 540) % 360) - 180;
+        // The hand on the other side of his view rolls the other way.
+        const side = dot(minus(pose.p, head.p), turnedBy([1, 0, 0], head.q)) < 0 ? 1 : -1;
+        const half = (side * LIGHT_TURN_SHARE * LIGHT_FACING_ROLL_DEG * RAD) / 2;
+        pose.q = quatTimes(turnOf(lies.yawDeg + LIGHT_TURN_SHARE * by, lies.pitchDeg + LIGHT_TURN_SHARE * (LIGHT_FACING_TILT_DEG - lies.pitchDeg)), [0, 0, -Math.sin(half), Math.cos(half)]);
+        things[tool.id] = { ...things[tool.id], pose: heldPose(world, tool, [pose]) };
+      }
+    }
   }
   return up;
 }
