@@ -42,14 +42,14 @@
    "materials": [
     "torrent-water"
    ],
-   "triangles": 50684,
-   "bytes": 2367244,
-   "sha256": "3c3733c9994527b7cc22e6d155c5fc7e60a0646e827df488d7648127f481c2ca"
+   "triangles": 52380,
+   "bytes": 2448528,
+   "sha256": "949134e3c2fed4927a7494a4871ebc7fff2127e128369a03c27c3f1a6ed93f01"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 66488,
+ "triangles": 68184,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -61,7 +61,7 @@
    ],
    "min": [
     -2.7,
-    -0.0431,
+    -0.0301,
     -20.35
    ],
    "max": [
@@ -80,9 +80,9 @@
    "maker": "pipeline/escape/torrents/make_torrents.py",
    "command": "python3 pipeline/escape/torrents/make_torrents.py",
    "shapes": "pipeline/escape/torrents/shapes.json",
-   "makerSha256": "61489c4499db860cc5c4facb9734d12d1e76b8bc7dc0cf95d955894686e88a89",
-   "shapesSha256": "4bbf1d7a13921470ee291b7db319c4c18ee6eccaf49be9d706ac281e6ddf8299",
-   "bodies": 6,
+   "makerSha256": "fae7d597d8706c3b4eb8316377ad9c391f6086ed7ddb459286a38cfc434272ad",
+   "shapesSha256": "28ccc03d0993c965ebe12ffc8da8c902a0ced96e8931aa283c2d58fd9679c3ec",
+   "bodies": 4,
    "ridges": 2,
    "each": [
     {
@@ -94,8 +94,8 @@
       3.0
      ],
      "widthM": 1.5,
-     "jets": 3,
-     "fallS": 0.791,
+     "jets": 2,
+     "fallS": 0.784,
      "footX": -1.159,
      "footHalfM": 1.25
     },
@@ -108,8 +108,8 @@
       3.0
      ],
      "widthM": 1.0,
-     "jets": 3,
-     "fallS": 0.791,
+     "jets": 2,
+     "fallS": 0.784,
      "footX": 1.196,
      "footHalfM": 1.0
     }
@@ -126,7 +126,7 @@
       2.968,
       -17.55
      ],
-     "points": 128
+     "points": 152
     },
     "right": {
      "min": [
@@ -139,12 +139,12 @@
       2.968,
       -17.55
      ],
-     "points": 128
+     "points": 152
     }
    },
    "top": {
     "isM": 2.968,
-    "pointsBroughtDown": 760,
+    "pointsBroughtDown": 829,
     "floorY": 0
    },
    "nearestToTheWayM": 0.45

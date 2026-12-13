@@ -179,9 +179,14 @@ def jet(mesh, side, t, j, k, seed, detail):
         px[1:] = np.minimum(px[1:], wall - off)
     px[0] = wall
     p = np.stack([px, py, pz], -1).reshape(-1, 3)
-    # Foam: little at the lip, more toward the foot, on the lumps' crests and along the body's two edges, in flecks.
+    # Foam: little at the lip, more toward the foot; in long streaks down the fall, more of them the further it has
+    # fallen; on the lumps' crests; along the body's two edges; in flecks.
+    streak = fbm(ex * A / t['streakAcrossM'] + 23.0 * k, ey * B / t['streakAcrossM'] + 3.0 * k, ARC / t['streakAlongM'], seed + 31, 2, 0.5)
+    cover = t['streakAtLip01'] + (t['streakAtFoot01'] - t['streakAtLip01']) * smooth01(0.0, 1.0, S)
+    streaks = smooth01(-t['streakSoft01'], t['streakSoft01'], streak * 2.0 - (1 - 2 * cover))
     fleck = fbm(lx * 4.1 + 90.0, ly * 4.1, lz * 5.0, seed + 41, 2)
     tint = (t['foamAtLip01'] + (t['foamAtFoot01'] - t['foamAtLip01']) * smooth01(0.0, 1.0, S) ** 1.5
+            + t['foamStreak01'] * streaks
             + t['foamOnCrest01'] * np.clip(lump * 2.0, -0.5, 1.0) * grow
             + t['foamOnEdge01'] * np.abs(ex) ** 6
             + t['foamFleck01'] * np.clip(fleck * 2.0, -1.0, 1.0) * grow)
@@ -223,7 +228,7 @@ def ridge(mesh, side, t, feet, k, seed, detail):
     rim = smooth01(0.0, 0.15, U) * smooth01(0.0, 0.15, 1 - U) * smooth01(0.0, 0.12, W) * smooth01(0.0, 0.12, 1 - W)
     big = fbm(X / f['boilM'] + 3.0 * k, 0 * X + 9.1 * k, Z / f['boilM'], seed + 53, 3, 0.5)
     small = fbm(X / f['fineM'] + 70.0, 0 * X + 2.0 * k, Z / f['fineM'], seed + 67, 2, 0.5)
-    h = f['heightM'] * heap * rim * np.clip(1 + f['boil01'] * 2.0 * big, 0.2, None) + f['fine01M'] * small * np.sqrt(heap) * rim
+    h = f['heightM'] * heap * rim * np.exp(f['boil01'] * 2.0 * big) + f['fine01M'] * small * np.sqrt(heap) * rim
     Y = h - f['underM'] * (1 - smooth01(0.0, 0.06, h))
     p = np.stack([X, Y, Z], -1).reshape(-1, 3)
     far = np.sqrt(dx * dx + dz * dz)
