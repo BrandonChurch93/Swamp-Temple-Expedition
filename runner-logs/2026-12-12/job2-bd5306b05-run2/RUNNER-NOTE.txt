@@ -1,0 +1,2 @@
+Launch of run 2: the driver was held in the foreground of one open command for the whole run (7:30:02 to 7:47:18 PM MT) and polled; nothing ran beside it.
+Compared by code, after the run: the runner's three frame sums (64 hex each) stand 4 times each in the tools builder's 5-determinism.txt (agent/tools-report 15c8075c4, same folder as its README): the same sums. The take hash bd04c0b9... stands in its README.

@@ -1,0 +1,10 @@
+# step 3-walk
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm run -s walk -- --inputs out/work/takes/whole.inputs.json
+# start: 2026-12-12 7:31:02 PM MT
+walk: out/work/takes/whole.inputs.json: preset `start`, seed 1936, 1 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.away` at [6.221, -1.100, 50.243] after 41394 ticks: 689.90 s (11.50 min) at 60 ticks a second.
+walk: 0 set-backs, 519 cues, 209 steps of the table, 0 refused.
+walk: take of 41394 inputs and 20698 frames; first entered: `landing` at tick 0, `boardwalk` at tick 2913, `crossing` at tick 5365, `causeway` at tick 8605, `gate` at tick 11217, `logrun` at tick 14095, `roots` at tick 16018, `flooded` at tick 24766, `sideroom` at tick 28275, `heart` at tick 31594, `escape` at tick 34502.
+walk: report in out/work/walk/whole.inputs.report.json; take and areas in out/work/walk/whole.inputs.take.json.
+# rc: 0; end: 2026-12-12 7:31:29 PM MT

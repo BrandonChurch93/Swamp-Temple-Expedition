@@ -1,0 +1,7 @@
+# step 4-take
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm run -s take -- --file out/work/walk/whole.inputs.take.json
+# start: 2026-12-12 7:31:29 PM MT
+take: out/work/walk/whole.inputs.take.json: 41394 ticks, sum eeab9203f7c7b473936bfbb3081c34805e401ac309279fe1bd1cb00e2124ca8c
+kept take: THE SAME: 41394 ticks, sum eeab9203f7c7b473936bfbb3081c34805e401ac309279fe1bd1cb00e2124ca8c, as tools/kept-take.json keeps it
+# rc: 0; end: 2026-12-12 7:31:30 PM MT

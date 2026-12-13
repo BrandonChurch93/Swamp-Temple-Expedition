@@ -1,0 +1,25 @@
+# step 5-determinism
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm run -s determinism -- --scene world --take out/work/walk/whole.inputs.take.json --frames 0,45,90 --name runner-job2
+# start: 2026-12-12 7:31:30 PM MT
+kept take: THE SAME: 41394 ticks, sum eeab9203f7c7b473936bfbb3081c34805e401ac309279fe1bd1cb00e2124ca8c, as tools/kept-take.json keeps it
+determinism: frames 0, 45, 90 at 1280x720, tier preview, in the world, the take of out/work/walk/whole.inputs.take.json, each frame alone in 2 fresh processes
+  process 1, in a run:      frame 0  acf2624ffe8f812bab873cd6bf61321ef4eb14a513cb813b767cbc4d0f2b5ce8  104.72 s
+  process 1, in a run:      frame 45  666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337  22.22 s
+  process 1, in a run:      frame 90  a3426022b9f5c42c5405555f78a048c149d1fa42e1c025fc89b9d416f3f0b931  56.04 s
+  process 1, out of order:  frame 90  a3426022b9f5c42c5405555f78a048c149d1fa42e1c025fc89b9d416f3f0b931  56.39 s
+  process 1, out of order:  frame 45  666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337  22.03 s
+  process 1, out of order:  frame 0  acf2624ffe8f812bab873cd6bf61321ef4eb14a513cb813b767cbc4d0f2b5ce8  49.63 s
+  process 2, alone:         frame 0  acf2624ffe8f812bab873cd6bf61321ef4eb14a513cb813b767cbc4d0f2b5ce8  100.46 s
+  process 3, alone:         frame 45  666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337  42.48 s
+  process 4, alone:         frame 90  a3426022b9f5c42c5405555f78a048c149d1fa42e1c025fc89b9d416f3f0b931  101.72 s
+  process 5, alone:         frame 0  acf2624ffe8f812bab873cd6bf61321ef4eb14a513cb813b767cbc4d0f2b5ce8  97.97 s
+  process 6, alone:         frame 45  666e57ac60e7e5a0b4d646b1a7e43084bcda85155a7d1acd1136eb67515c0337  43.76 s
+  process 7, alone:         frame 90  a3426022b9f5c42c5405555f78a048c149d1fa42e1c025fc89b9d416f3f0b931  103.79 s
+  frame 0: the same bytes in all 4 draws
+  frame 45: the same bytes in all 4 draws
+  frame 90: the same bytes in all 4 draws
+determinism: PASS: 12 draws in 7 fresh browser processes, every frame the same bytes alone, in a run and out of order
+take hash bd04c0b92d49981f7338f8f4d339d31a9cc03ee70c07ee542fcc1fa2e5a56136
+written: out/work/determinism/runner-job2/determinism.json
+# rc: 0; end: 2026-12-12 7:47:14 PM MT
