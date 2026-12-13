@@ -107,6 +107,14 @@ export interface LookNumbers {
      * Dec 6, 2026: warm light in the gate's far air).
      */
     byArea: Record<string, { densityPerM: number; skyScatter: number; sunScatter: number; sunPale01: number; ambientTint: Triple; fromEdgeM: readonly [number, number] }>;
+    /**
+     * `sunTintByArea` (the look file may leave the table out): what the sun's light in a place's mist is multiplied
+     * by, red, green and blue, by an area's id, with two depths as a row of `byArea` has them (`fromEdgeM`). The light
+     * of a low sun loses more of its blue than of its red on the long way through the air, and `sunPale01` only takes
+     * the colour toward grey: this takes it toward gold. Without a row the sun's light in the mist is as it was, to
+     * the last bit, and `byArea` and what `outsideAtOf` gives are not touched by it.
+     */
+    sunTintByArea?: Record<string, { tint: Triple; fromEdgeM: readonly [number, number] }>;
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
@@ -445,6 +453,13 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const skyByArea = top.child('sky').child('byArea');
   for (const id of [...fogByArea.names(), ...skyByArea.names()]) if (!areaIds.includes(id)) throw new Error(`\`fog.byArea\` or \`sky.byArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   if (!sameSet(fogByArea.names(), skyByArea.names())) throw new Error(`\`fog.byArea\` of the look file has the areas ${fogByArea.names().join(', ') || 'none'} and \`sky.byArea\` the areas ${skyByArea.names().join(', ') || 'none'}: a place has a row in both.`);
+  const sunTintRow = (id: string, r: Reader) => {
+    if (!areaIds.includes(id)) throw new Error(`\`fog.sunTintByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+    const row = { tint: r.triple('tint'), fromEdgeM: r.pair('fromEdgeM') };
+    if (row.tint.some((n) => !(n >= 0))) throw new Error('A row of `fog.sunTintByArea` of the look file has a number under 0.');
+    if (!(row.fromEdgeM[0] >= 0 && row.fromEdgeM[1] > row.fromEdgeM[0])) throw new Error('`fromEdgeM` of a row of `fog.sunTintByArea` of the look file is not two depths, the second the larger.');
+    return row;
+  };
   const fogRow = (r: Reader) => {
     const row = { densityPerM: r.number('densityPerM'), skyScatter: r.number('skyScatter'), sunScatter: r.has('sunScatter') ? r.number('sunScatter') : top.child('fog').number('sunScatter'), sunPale01: r.has('sunPale01') ? r.number('sunPale01') : top.child('fog').number('sunPale01'), ambientTint: r.triple('ambientTint'), fromEdgeM: r.pair('fromEdgeM') };
     if (!(row.densityPerM >= 0) || !(row.skyScatter >= 0) || !(row.sunScatter >= 0) || row.ambientTint.some((n) => !(n >= 0))) throw new Error('A row of `fog.byArea` of the look file has a number under 0.');
@@ -745,6 +760,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       nearClearM: fog.number('nearClearM'), nearFullM: fog.number('nearFullM'), nearShare01: fog.number('nearShare01'),
       sunPale01: fog.number('sunPale01'),
       byArea: Object.fromEntries(fogByArea.names().map((id) => [id, fogRow(fogByArea.child(id))])),
+      ...(fog.has('sunTintByArea') ? { sunTintByArea: Object.fromEntries(fog.child('sunTintByArea').names().map((id) => [id, sunTintRow(id, fog.child('sunTintByArea').child(id))])) } : {}),
     },
     shadow: { mapSize: whole(shadow, 'mapSize', 16), bias: shadow.number('bias'), normalBias: shadow.number('normalBias'), marginM: shadow.number('marginM'), fogBias: shadow.number('fogBias'), sunDistanceM: shadow.number('sunDistanceM') },
     surround: {

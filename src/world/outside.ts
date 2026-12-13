@@ -988,6 +988,24 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
   }
   return at;
 }
+/**
+ * What the sun's light in the mist is multiplied by where the eyes stand (`fog.sunTintByArea` of the look file): 1, 1, 1
+ * where no row holds, and mixed toward each row by its share at the place, as `outsideAtOf` mixes the air's rows.
+ * It stands beside `outsideAtOf`, which gives what it gave.
+ */
+export function fogSunTintAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[]): Triple {
+  let tint: Triple = [1, 1, 1];
+  const rows = look.fog.sunTintByArea ?? {};
+  for (const id of Object.keys(rows)) {
+    const area = areas.find((a) => a.id === id);
+    if (!area) continue;
+    const w = placeShare(area.bounds, rows[id].fromEdgeM, p);
+    if (w === 0) continue;
+    const mix = (a: number, b: number) => (w === 1 ? b : a + (b - a) * w);
+    tint = [mix(tint[0], rows[id].tint[0]), mix(tint[1], rows[id].tint[1]), mix(tint[2], rows[id].tint[2])] as unknown as Triple;
+  }
+  return tint;
+}
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
 /** The lines of the swamp's water as its material takes them, by the look's numbers for the water: with the carried light on a wake where the look file holds its keys, and without it the lines of before the keys stood. */
@@ -1037,6 +1055,7 @@ export class OutsideLook implements DrawableScene {
   private readonly skyMaterial: THREE.ShaderMaterial;
   /** The outside's air and sky where the eyes stand; the look file's own until a place is said. */
   private at: OutsideAt | null = null;
+  private sunTint: Triple = [1, 1, 1];
   private readonly solid: THREE.Mesh;
   private readonly water: THREE.Mesh;
   private readonly waterMaterial: THREE.ShaderMaterial;
@@ -1352,6 +1371,11 @@ export class OutsideLook implements DrawableScene {
     this.at = at;
   }
 
+  /** Says what the sun's light in the mist is multiplied by where the eyes stand now (`fogSunTintAtOf`). */
+  setSunTint(tint: Triple): void {
+    this.sunTint = tint;
+  }
+
   /** Says where the carried light is now, or that nobody carries one (null). */
   setLantern(at: Triple | null): void {
     this.lampAt = at;
@@ -1426,6 +1450,8 @@ export class OutsideLook implements DrawableScene {
     const at = this.at ?? outsideAtOf(look, [], [0, 0, 0]);
     // The sun's share in the mist and its paleness are the place's: the file's own numbers where no row moves them, to the last bit.
     fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter && at.sunPale01 === look.fog.sunPale01 ? look.fog : { ...look.fog, sunScatter: at.sunScatter, sunPale01: at.sunPale01 }), on(sun)));
+    // The place's tint of the sun's light in the mist (`fog.sunTintByArea`): 1, 1, 1 where no row holds, which changes no bit.
+    fu.uSunColor.value.multiply(vec(this.sunTint));
     fu.uAmbient.value.copy(vec(k.colour, k.strength * at.skyScatter * on(sky))).multiply(vec(at.ambientTint));
     fu.uDensity.value = at.densityPerM;
     const du = this.skyMaterial.uniforms;

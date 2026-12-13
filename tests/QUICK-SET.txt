@@ -328,6 +328,7 @@ tests/world/shafts.test.ts
 tests/world/shore.test.ts
 tests/world/silt-soft.test.ts
 tests/world/spread.test.ts
+tests/world/sun-tint.test.ts
 tests/world/surfaces.test.ts
 tests/world/tables.test.ts
 tests/world/thrown.test.ts
