@@ -50,8 +50,8 @@
    "materials": [
     "bracket-fungus"
    ],
-   "triangles": 4800,
-   "bytes": 225784
+   "triangles": 9220,
+   "bytes": 406668
   },
   {
    "part": "boardwalk.canopy",

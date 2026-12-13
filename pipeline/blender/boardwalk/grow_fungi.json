@@ -1,0 +1,175 @@
+{
+  "note": "The numbers of pipeline/blender/boardwalk/grow_fungi.py: a step on the laid file of the boardwalk's bracket fungus (no bake run). Lengths in metres, angles in degrees, shares from 0 to 1. shelf: `around` the corners of the half round, `ringsTop` and `ringsUnder` the rings of the top and of the underside, `deepOfWide` how deep a shelf is for its width, `thickOfDeep` how thick at the wood for its depth, `lip` how much of that is left at the rim, `sinkM` how far its grown line is sunk into the wood, `lobe` how wavy its rim is, `ridge` and `ridges` how high (of its thickness) and how many the rings of its top are, `droopDeg` how far it hangs (more than nought) or lifts. tone (times the surface's own colour): `heart` at the wood, `pale` and `dark` the zones outward by turns (`zones` of them, the heart counted), `margin` the rim from `marginFrom` of the way out, `under` the underside, `along` how much it changes along the rim, `each` from shelf to shelf, `least` and `most` its bounds. A pair is a least and a most, drawn for each shelf. masks: the look's, on every point. shelves: `at` the middle of the line a shelf is grown onto the wood along, `outDeg` the way it grows in plan (from +x toward +z), `wideM` its width along the wood, `droopDeg` its own hang where a row says it, `why` the wood it grows on. The deck's boards lie with their tops at y -0.7 and are 0.045 thick; the beam under their left ends reaches from y -0.92 to -0.75 and ends at z 39.92. wood: the files whose wood the shelves grow on; the step's test holds every shelf's grown line to a face of them.",
+  "take": 1,
+  "seed": 2012,
+  "file": "bracket-fungus.glb",
+  "material": "bracket-fungus",
+  "node": "boardwalk.bracket-fungus:shelves-at-the-break",
+  "wood": [
+    "boardwalk-last-run-to-the-break.glb",
+    "torn-planks-at-the-break.glb"
+  ],
+  "shelf": {
+    "around": 16,
+    "ringsTop": 10,
+    "ringsUnder": 3,
+    "deepOfWide": [
+      0.6,
+      0.78
+    ],
+    "thickOfDeep": [
+      0.26,
+      0.36
+    ],
+    "lip": 0.18,
+    "sinkM": 0.012,
+    "lobe": 0.16,
+    "ridge": 0.07,
+    "ridges": [
+      2,
+      4
+    ],
+    "droopDeg": [
+      -6,
+      4
+    ]
+  },
+  "tone": {
+    "heart": [
+      0.35,
+      0.5
+    ],
+    "pale": [
+      1.3,
+      1.8
+    ],
+    "dark": [
+      0.55,
+      0.85
+    ],
+    "zones": 5,
+    "marginFrom": 0.86,
+    "margin": [
+      2.0,
+      2.3
+    ],
+    "under": 1.7,
+    "along": 0.08,
+    "each": [
+      0.9,
+      1.1
+    ],
+    "least": 0.3,
+    "most": 2.4
+  },
+  "masks": {
+    "moss": 0.0,
+    "wet": 0.15
+  },
+  "shelves": [
+    {
+      "at": [
+        0.885,
+        -0.72,
+        40.35
+      ],
+      "outDeg": 12,
+      "wideM": 0.24,
+      "why": "the right end of the board of the row at z 40.33, which is cut aslant"
+    },
+    {
+      "at": [
+        0.856,
+        -0.72,
+        40.64
+      ],
+      "outDeg": -8,
+      "wideM": 0.17,
+      "why": "the right end of the board of the row at z 40.61"
+    },
+    {
+      "at": [
+        0.858,
+        -0.729,
+        40.525
+      ],
+      "outDeg": 4,
+      "wideM": 0.1,
+      "why": "the same end, beside it and a little lower"
+    },
+    {
+      "at": [
+        0.797,
+        -0.72,
+        40.85
+      ],
+      "outDeg": 6,
+      "wideM": 0.15,
+      "why": "the right end of the board of the row at z 40.87"
+    },
+    {
+      "at": [
+        -0.36,
+        -0.72,
+        40.002
+      ],
+      "outDeg": 262,
+      "wideM": 0.2,
+      "droopDeg": -8,
+      "why": "the far edge of the last board, over the hole"
+    },
+    {
+      "at": [
+        -0.51,
+        -0.83,
+        39.922
+      ],
+      "outDeg": 275,
+      "wideM": 0.13,
+      "droopDeg": -4,
+      "why": "the end of the beam under that board, a tier lower"
+    },
+    {
+      "at": [
+        -0.205,
+        -0.728,
+        40.003
+      ],
+      "outDeg": 280,
+      "wideM": 0.12,
+      "droopDeg": -6,
+      "why": "the far edge of the last board, beside the first and a little lower"
+    },
+    {
+      "at": [
+        -0.03,
+        -0.72,
+        40.004
+      ],
+      "outDeg": 268,
+      "wideM": 0.17,
+      "droopDeg": -8,
+      "why": "the same edge, left of the fallen branch's thin end"
+    },
+    {
+      "at": [
+        -0.728,
+        -0.72,
+        40.34
+      ],
+      "outDeg": 186,
+      "wideM": 0.16,
+      "why": "the left end of the short board of the row at z 40.33, which is torn"
+    },
+    {
+      "at": [
+        -0.74,
+        -0.726,
+        40.53
+      ],
+      "outDeg": 172,
+      "wideM": 0.1,
+      "why": "the left end of the board of the row at z 40.61"
+    }
+  ]
+}

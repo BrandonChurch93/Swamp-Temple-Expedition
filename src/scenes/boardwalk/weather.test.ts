@@ -640,3 +640,118 @@ describe('the vines wound in pairs', () => {
     }
   });
 });
+
+interface FungiNumbers {
+  take: number; file: string; material: string; node: string; wood: string[];
+  shelf: { around: number; ringsTop: number; ringsUnder: number; deepOfWide: [number, number]; sinkM: number };
+  tone: { least: number; most: number; marginFrom: number };
+  shelves: { at: [number, number, number]; outDeg: number; wideM: number }[];
+}
+const fungi = json<FungiNumbers>('pipeline/blender/boardwalk/grow_fungi.json');
+
+describe('the shelf fungi grown at the deck\'s edge', () => {
+  const glb = readGlb(resolve(ROOT, folder, fungi.file));
+  const each = (fungi.shelf.ringsTop + 1 + fungi.shelf.ringsUnder + 1) * (fungi.shelf.around + 1);
+  const places = numbersOf(fungi.file, 'POSITION');
+  const tones = numbersOf(fungi.file, '_TONE');
+
+  it('keeps the laid shape first and adds one shape in the same surface, toned, marked with the step\'s take, as the table\'s row has it', () => {
+    const part = table.parts.filter((p) => p.file === fungi.file);
+    expect(part.length, fungi.file).toBe(1);
+    expect(part[0].materials, fungi.file).toEqual([fungi.material]);
+    expect((glb.json as unknown as { asset: { extras?: { growFungi?: number } } }).asset.extras?.growFungi, fungi.file).toBe(fungi.take);
+    expect(glb.json.meshes.length, fungi.file).toBe(2);
+    for (const mesh of glb.json.meshes) expect((glb.json.materials ?? [])[mesh.primitives[0].material ?? -1]?.name, fungi.file).toBe(fungi.material);
+    // The laid shape, as the bake wrote it: 3,489 points and 4,800 triangles, no tone. The grown one after it.
+    expect(tones[0], fungi.file).toBeNull();
+    expect(places[0]?.length, fungi.file).toBe(3489);
+    expect(glb.json.accessors[glb.json.meshes[0].primitives[0].indices ?? -1].count, fungi.file).toBe(14400);
+    expect(tones[1]?.length, fungi.file).toBe(fungi.shelves.length * each);
+    expect((glb.json as unknown as { nodes: { name: string }[] }).nodes[1].name, fungi.file).toBe(fungi.node);
+    let triangles = 0;
+    for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) triangles += glb.json.accessors[prim.indices ?? 0].count / 3;
+    expect(triangles, fungi.file).toBe(part[0].triangles);
+    expect(statSync(resolve(ROOT, folder, fungi.file)).size, fungi.file).toBe(part[0].bytes);
+  });
+
+  it('grows every shelf out of the deck\'s wood: its grown line lies on a face of the files the numbers name, the shelf stands out from there over the water\'s side, and none lies on the boards\' tops', () => {
+    // The triangles of the wood the numbers name.
+    const faces: number[][][] = [];
+    for (const file of fungi.wood) {
+      expect(table.parts.some((p) => p.file === file), file).toBe(true);
+      const wood = readGlb(resolve(ROOT, folder, file));
+      const points = numbersOf(file, 'POSITION');
+      let k = 0;
+      for (const mesh of wood.json.meshes) for (const prim of mesh.primitives) {
+        const mine = points[k] as number[][]; k += 1;
+        const ia = wood.json.accessors[prim.indices as number]; const iv = wood.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (i: number): number => (ia.componentType === 5125 ? wood.bin.readUInt32LE(i0 + i * 4) : wood.bin.readUInt16LE(i0 + i * 2));
+        for (let f = 0; f < ia.count; f += 3) faces.push([mine[index(f)], mine[index(f + 1)], mine[index(f + 2)]]);
+      }
+    }
+    const sub = (a: number[], b: number[]): number[] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    /** How far a place lies from a triangle (Ericson, Real-Time Collision Detection, 5.1.5). */
+    const away = (p: number[], [a, b, c]: number[][]): number => {
+      const [ab, ac, ap] = [sub(b, a), sub(c, a), sub(p, a)];
+      const [d1, d2] = [dot(ab, ap), dot(ac, ap)];
+      const at = (v: number, w: number): number => Math.hypot(...sub(p, [a[0] + ab[0] * v + ac[0] * w, a[1] + ab[1] * v + ac[1] * w, a[2] + ab[2] * v + ac[2] * w]));
+      if (d1 <= 0 && d2 <= 0) return at(0, 0);
+      const bp = sub(p, b); const [d3, d4] = [dot(ab, bp), dot(ac, bp)];
+      if (d3 >= 0 && d4 <= d3) return at(1, 0);
+      const vc = d1 * d4 - d3 * d2;
+      if (vc <= 0 && d1 >= 0 && d3 <= 0) return at(d1 / (d1 - d3), 0);
+      const cp = sub(p, c); const [d5, d6] = [dot(ab, cp), dot(ac, cp)];
+      if (d6 >= 0 && d5 <= d6) return at(0, 1);
+      const vb = d5 * d2 - d1 * d6;
+      if (vb <= 0 && d2 >= 0 && d6 <= 0) return at(0, d2 / (d2 - d6));
+      const va = d3 * d6 - d5 * d4;
+      if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) return at(1 - (d6 - d5) / (d4 - d3 + (d5 - d6)), (d6 - d5) / (d4 - d3 + (d5 - d6)));
+      const sum = va + vb + vc;
+      return at(vb / sum, vc / sum);
+    };
+    const all = places[1] as number[][];
+    fungi.shelves.forEach((row, k) => {
+      const name = `shelf ${k} at ${row.at.join(' ')}`;
+      // MEASURED on the written file: the grown lines lie 0.000 to 0.005 m from a face of the wood.
+      const near = Math.min(...faces.map((face) => away(row.at, face)));
+      expect(near, name).toBeLessThan(0.02);
+      const turn = (row.outDeg * Math.PI) / 180; const out = [Math.cos(turn), 0, Math.sin(turn)];
+      const mine = all.slice(k * each, (k + 1) * each);
+      const reach = mine.map((p) => dot(sub(p, row.at), out));
+      // It stands out by its depth, less what is sunk in the wood, and reaches back into the wood no farther than it is sunk (and what its hang turns it).
+      expect(Math.max(...reach), name).toBeGreaterThan(row.wideM * fungi.shelf.deepOfWide[0] * 0.8 - fungi.shelf.sinkM);
+      expect(Math.min(...reach), name).toBeGreaterThan(-fungi.shelf.sinkM - 0.012);
+      // No wider than its width, and thin: a bracket, at the wood's own height.
+      for (const p of mine) {
+        expect(Math.hypot(p[0] - row.at[0], p[2] - row.at[2]), name).toBeLessThan(row.wideM * 1.1);
+        expect(Math.abs(p[1] - row.at[1]), name).toBeLessThan(row.wideM * 0.3);
+      }
+      // Its middle lies off the wood in plan: past the grown line, not on a board.
+      const middle = [row.at[0] + out[0] * row.wideM * 0.3, row.at[1], row.at[2] + out[2] * row.wideM * 0.3];
+      // MEASURED: 0.016 to 0.067 m from the nearest face of the wood.
+      expect(Math.min(...faces.map((face) => away(middle, face))), name).toBeGreaterThan(0.01);
+    });
+  });
+
+  it('rings every shelf: dark at the wood, palest at its rim, zones between, every tone inside the step\'s bounds', () => {
+    const all = (tones[1] as number[][]).map((t) => t[0]);
+    const columns = fungi.shelf.around + 1;
+    fungi.shelves.forEach((row, k) => {
+      const name = `shelf ${k}`;
+      const mine = all.slice(k * each, (k + 1) * each);
+      for (const tone of mine) {
+        expect(tone, name).toBeGreaterThanOrEqual(fungi.tone.least - 1e-6);
+        expect(tone, name).toBeLessThanOrEqual(fungi.tone.most + 1e-6);
+      }
+      // Up the middle of the top, from the wood to the rim. MEASURED on the written file: 0.32 to 0.49 at the wood, 1.84 to 2.26 at the rim, 4 turns between.
+      const line = Array.from({ length: fungi.shelf.ringsTop + 1 }, (_, i) => mine[i * columns + Math.floor(columns / 2)]);
+      expect(line[0], name).toBeLessThan(0.6);
+      expect(line[line.length - 1], name).toBeGreaterThan(1.8);
+      expect(line[line.length - 1], name).toBe(Math.max(...line));
+      let turns = 0;
+      for (let i = 2; i < line.length; i += 1) if ((line[i] - line[i - 1]) * (line[i - 1] - line[i - 2]) < 0) turns += 1;
+      expect(turns, name).toBeGreaterThanOrEqual(2);
+    });
+  });
+});
