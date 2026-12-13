@@ -1,0 +1,129 @@
+{
+  "note": "The shapes of the escape's torrents through the side walls of the hall of roots, read by pipeline/escape/torrents/make_torrents.py alone. Metres, seconds, the frame of world/layout.json (+y up). Each number is the build's own, set by the builder of the Escape's water round on Dec 12, 2026 (the lead's mail 69, point 4: a maker of its own in Python without Blender), by eye from rough draws of escape.test beside S13; nothing here is judged.",
+  "seed": 1936,
+  "torrents": {
+    "topYM": 3.0,
+    "topYNote": "The layout's upper height of the water's burst (area 6: 'about 2.5 to 3 m up'): no point of the file stands higher over the hall's floor (src/scenes/escape/torrents-top.test.ts).",
+    "wayClearM": 0.45,
+    "wayClearNote": "No point comes nearer the walker's way out (x = 0) than this; the walker's body is 0.5 m wide (src/scenes/escape/made.test.ts).",
+    "pullMps2": 9.81,
+    "endYM": 0.02,
+    "endYNote": "The height over the floor at which a jet's body ends, inside the ridge at its foot.",
+    "roughDetail": 0.58,
+    "roughDetailNote": "The share of the full set's steps, each way, that the rough set has.",
+    "each": [
+      {
+        "wall": "Left wall",
+        "through": null,
+        "wallX": -2.7,
+        "into": 1,
+        "atZ": -18.3,
+        "fromY": [
+          2.5,
+          3.0
+        ],
+        "widthM": 1.5,
+        "outMps": 2.066
+      },
+      {
+        "wall": "Right wall, lower",
+        "through": "Gap high in the right wall",
+        "wallX": 2.7,
+        "into": -1,
+        "atZ": -18.05,
+        "fromY": [
+          2.505,
+          3.0
+        ],
+        "widthM": 1.0,
+        "outMps": 2.015
+      }
+    ],
+    "eachNote": "Where each torrent leaves its wall: the wall's inner face (wallX), which way is into the hall, the middle of its lip along the wall (atZ), the lip's low and high edge over the floor (fromY), its width along the wall, and the speed at which its body leaves the wall. Wall, through, atZ, widthM and outMps as the bake before had them (pipeline/blender/escape/stone-shapes.json on agent/scenes-far-bake). The right lip's low edge stands a little over the left's (src/scenes/escape/torrents.test.ts).",
+    "jets": [
+      {
+        "name": "body",
+        "acrossShare": 0.0,
+        "upShare": 0.5,
+        "halfWidthShare": 1.0,
+        "halfThickShare": 1.0,
+        "outTimes": 1.0,
+        "upMps": 0.0,
+        "driftMps": 0.0,
+        "widen": 0.45,
+        "thicken": -0.25,
+        "square": 3.0,
+        "alongSteps": 140,
+        "roundSteps": 112
+      },
+      {
+        "name": "over",
+        "acrossShare": -0.3,
+        "upShare": 0.62,
+        "halfWidthShare": 0.42,
+        "halfThickShare": 0.62,
+        "outTimes": 1.22,
+        "upMps": 0.35,
+        "driftMps": -0.12,
+        "widen": 0.7,
+        "thicken": 0.1,
+        "square": 2.2,
+        "alongSteps": 110,
+        "roundSteps": 56
+      },
+      {
+        "name": "under",
+        "acrossShare": 0.38,
+        "upShare": 0.4,
+        "halfWidthShare": 0.36,
+        "halfThickShare": 0.6,
+        "outTimes": 0.8,
+        "upMps": 0.0,
+        "driftMps": 0.15,
+        "widen": 0.8,
+        "thicken": 0.2,
+        "square": 2.2,
+        "alongSteps": 110,
+        "roundSteps": 56
+      }
+    ],
+    "jetsNote": "The bodies of one torrent. acrossShare: where its middle leaves the lip, from -1 to 1 of the lip's half width. upShare: at what height of the lip, 0 its low edge, 1 its high one. halfWidthShare, halfThickShare: its half width and half thickness at the lip, as shares of the lip's. outTimes: its speed out of the wall as a multiple of the torrent's. upMps, driftMps: its speed up and along the wall as it leaves. widen, thicken: how much wider and thicker it is at its foot (0 the same, 1 twice). square: how square its section is (2 an ellipse, more a rounded slab). alongSteps, roundSteps: the full set's points down it and round it. Every share is clamped so that the body leaves the wall inside the lip.",
+    "goutM": 0.9,
+    "gout01": 0.14,
+    "goutNote": "The body swells and pinches down its fall, in gouts of about goutM, by gout01 of its size.",
+    "lumpAlongM": 0.55,
+    "lumpRoundM": 0.2,
+    "lumpAtLip01": 0.25,
+    "lumpOverM": 0.9,
+    "lumpNote": "The lumps of the body's face: long down the fall (lumpAlongM) and short round it (lumpRoundM), lumpM deep with finer ones of fineLumpM on them; none at the lip itself, a share of them (lumpAtLip01) just under it, whole at the foot, grown in over lumpOverM of fall. lipTurnM: the fall over which the body's section turns from the wall's face to square across its arc.",
+    "foamAtLip01": 0.05,
+    "foamAtFoot01": 0.55,
+    "foamOnCrest01": 0.5,
+    "foamOnEdge01": 0.25,
+    "foamFleck01": 0.2,
+    "foamNote": "How far a point is foam (_TINT): at the lip, at the foot, added on a lump's crest, added along the body's two edges, and added or taken in flecks.",
+    "ridge": {
+      "heightM": 0.5,
+      "runOutM": 0.95,
+      "backM": 0.55,
+      "sideM": 0.5,
+      "pastM": 1.3,
+      "offWallM": 0.03,
+      "boilM": 0.42,
+      "boil01": 0.6,
+      "fineM": 0.11,
+      "fine01M": 0.035,
+      "foam01": 0.55,
+      "foamOnCrest01": 0.45,
+      "foamFleck01": 0.2,
+      "foamAtFoot01": 0.2,
+      "acrossSteps": 90,
+      "alongSteps": 120,
+      "note": "The ridge of boiling water at a torrent's foot: one low body, heightM at its highest where the jets come down, running out runOutM toward the way and backM toward the wall, sideM wider than the lip to each side; its net reaches pastM past the lip each way and starts offWallM off the wall. boilM, boil01: the size and share of its heaps; fineM, fine01M: the size and height of the small ones on them. The foam numbers as the jets'. acrossSteps, alongSteps: the full set's points from wall to way and along the wall. underM: how far under the floor the ridge's flat skirt lies, so that it does not flicker in the floor's face.",
+      "underM": 0.03
+    },
+    "lumpM": 0.1,
+    "fineLumpM": 0.02,
+    "lipTurnM": 0.35
+  }
+}

@@ -42,14 +42,14 @@
    "materials": [
     "torrent-water"
    ],
-   "triangles": 157504,
-   "bytes": 9612472,
-   "sha256": "3ed582af3bf140d4c6e73be9ebcda83fec282527725530616612bebcd78c8327"
+   "triangles": 153468,
+   "bytes": 7120340,
+   "sha256": "e85975be80382cd7efc1e6f04f54a3bd71f6f57ad848a6aa54ed5273c0454a22"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 207010,
+ "triangles": 202974,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -61,13 +61,13 @@
    ],
    "min": [
     -2.7,
-    0,
-    -20.5718
+    -0.0431,
+    -20.35
    ],
    "max": [
     2.7,
-    2.9928,
-    -15.8583
+    2.968,
+    -16.25
    ]
   }
  ],
@@ -77,12 +77,16 @@
   "leftOpen": [],
   "torrents": {
    "torrents": 2,
-   "jets": 0,
-   "foam": 56,
+   "maker": "pipeline/escape/torrents/make_torrents.py",
+   "command": "python3 pipeline/escape/torrents/make_torrents.py",
+   "shapes": "pipeline/escape/torrents/shapes.json",
+   "makerSha256": "61489c4499db860cc5c4facb9734d12d1e76b8bc7dc0cf95d955894686e88a89",
+   "shapesSha256": "4bbf1d7a13921470ee291b7db319c4c18ee6eccaf49be9d706ac281e6ddf8299",
+   "bodies": 6,
+   "ridges": 2,
    "each": [
     {
      "wall": "Left wall",
-     "through": null,
      "into": 1,
      "atZ": -18.3,
      "fromY": [
@@ -90,37 +94,60 @@
       3.0
      ],
      "widthM": 1.5,
-     "outMps": 2.066,
-     "fallS": 0.749,
-     "footX": -1.153,
-     "footHalfM": 1.15
+     "jets": 3,
+     "fallS": 0.791,
+     "footX": -1.159,
+     "footHalfM": 1.25
     },
     {
      "wall": "Right wall, lower",
-     "through": "Gap high in the right wall",
      "into": -1,
      "atZ": -18.05,
      "fromY": [
-      2.5,
+      2.505,
       3.0
      ],
      "widthM": 1.0,
-     "outMps": 2.015,
-     "fallS": 0.749,
-     "footX": 1.192,
-     "footHalfM": 0.9
+     "jets": 3,
+     "fallS": 0.791,
+     "footX": 1.196,
+     "footHalfM": 1.0
     }
    ],
-   "ribbons": 40,
-   "drops": 13159,
+   "lips": {
+    "left": {
+     "min": [
+      -2.7,
+      2.5,
+      -19.05
+     ],
+     "max": [
+      -2.7,
+      2.968,
+      -17.55
+     ],
+     "points": 224
+    },
+    "right": {
+     "min": [
+      2.7,
+      2.505,
+      -18.55
+     ],
+     "max": [
+      2.7,
+      2.968,
+      -17.55
+     ],
+     "points": 224
+    }
+   },
    "top": {
-    "wasM": 3.203,
-    "isM": 2.993,
-    "pointsBroughtDown": 2966,
+    "isM": 2.968,
+    "pointsBroughtDown": 2258,
     "floorY": 0
    },
-   "nearestToTheWayM": 0.45,
-   "clearOfTheBodyM": 0.25
+   "nearestToTheWayM": 0.45
   },
   "boards": {
    "things": 1,
