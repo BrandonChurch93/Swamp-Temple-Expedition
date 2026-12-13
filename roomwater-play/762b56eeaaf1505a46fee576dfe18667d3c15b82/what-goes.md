@@ -38,3 +38,7 @@ Both lists lie beside them there (SUMS-before-move.txt, SUMS-after-move.txt).
 - The link `node_modules` (47 bytes, to /home/user/workspace/escape-record/node_modules) is moved beside the three files before the tree goes, so that `git worktree remove` finds no untracked file and needs no force. Its target is not touched and stays.
 - The way: `git worktree remove /home/user/workspace/five-762b56eea`, run from outside the tree. It is a worktree of the clone /home/user/workspace/Swamp-Temple-Expedition. No other tree, folder or file goes.
 - Free before, 6:02 PM MT: work disk 929 MB, memory disk 3,593 MB.
+
+## 5. The record line, after
+
+Dec 12, 6:03 PM MT, MEASURED: the tree /home/user/workspace/five-762b56eea went by `git worktree remove` (exit 0, no force; the clone's worktree list no longer names it). Free on the work disk 929 MB before, 2,302 MB after (1,373 MB freed); memory disk 3,593 MB before and after. The three take files' sha256 read a third time after the removal: the same three sums. The link's target, escape-record/node_modules, stands (80 entries, as before). The head 762b56eea is still `refs/heads/agent/tools-kept-take-175` on GitHub. Nothing else was removed.
