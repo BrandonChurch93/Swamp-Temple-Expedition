@@ -93,8 +93,8 @@
     "boat-wood",
     "hemp-rope"
    ],
-   "triangles": 6716,
-   "bytes": 411268
+   "triangles": 6736,
+   "bytes": 412616
   },
   {
    "part": "landing.giant-trunk-beside-the-dock-left-of-the-boardwalk",
@@ -201,8 +201,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 440,
-   "bytes": 28632
+   "triangles": 300,
+   "bytes": 20840
   },
   {
    "part": "landing.sunken-plank-beside-the-dock",
