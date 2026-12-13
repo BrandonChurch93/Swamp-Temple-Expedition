@@ -3,14 +3,15 @@
 n4661: water over each riser, as the approved picture S04 has it).
 
 Writes, with Python's standard library alone and no clock and no random source of the machine's:
-  public/models/causeway/water-over-the-steps-left.glb    the threads over the risers left of the middle, and the fall
+  public/models/causeway/water-over-the-steps-left.glb    the wet treads and the sheets over the risers left of the middle, the fall
   public/models/causeway/water-over-the-steps-right.glb   beside the flight on that side with the foam at its foot
   src/scenes/causeway/falls.json                          the record the drawing reads (the files, their bytes and hashes)
 
 Every point stands in the frame of world/layout.json (metres, +y up): a file is drawn with no pose. One surface,
 the look's `causeway-running-water` (config/look.json, surfaces.byName: clear running water, a row of the causeway's
-own by the deputy's note n4734 of Dec 12, 2026; `torrent-water` is opaque brown and read here as cream paper), with the maker's marks that surface reads: `_TINT` (0 the water's own colour, 1 its foam) and `_FLOW`
-(metres across the fall, metres down it along its own arc).
+own by the deputy's note n4734 of Dec 12, 2026; `torrent-water` is opaque brown and read here as cream paper), with
+the maker's marks that surface reads: `_TINT` (0 the water's own colour, 1 its foam) and `_FLOW` (metres across the
+fall, metres down it along its own arc).
 
 Run from the root of the repository:  python3 src/scenes/causeway/falls/make_falls.py
 The same numbers give the same bytes: the places are drawn from one seed by the generator below.
@@ -153,7 +154,7 @@ def veil(mesh, draw, x0, x1, lip_z, top, foot, out_lo, out_hi, steps=8, lift=0.0
         edge = min(j, cols - j) / max(cols * 0.18, 1.0)
         wave = 0.5 + 0.3 * math.sin(fr[0] * x + ph[0]) + 0.2 * math.sin(fr[1] * x + ph[1])
         out = out_lo + (out_hi - out_lo) * min(1.0, max(0.0, wave + draw.between(-0.08, 0.08)))
-        tint = min(1.0, max(0.42, 0.72 + pale + 0.2 * math.sin(fr[2] * x + ph[2]) + 0.12 * math.sin(fr[3] * x + ph[3]) + draw.between(-0.14, 0.14)))
+        tint = min(1.0, max(0.55, 0.82 + pale + 0.2 * math.sin(fr[2] * x + ph[2]) + 0.12 * math.sin(fr[3] * x + ph[3]) + draw.between(-0.14, 0.14)))
         # Shorter toward the two sides, where a sheet thins to runs that break; whole in its body, but for a few.
         share = 1.0 if edge >= 1.0 and draw.one() < 0.93 else draw.between(0.35 + 0.5 * min(edge, 1.0), 1.0)
         run = draw.between(run_lo, run_hi) * (0.4 + 0.6 * min(edge, 1.0))

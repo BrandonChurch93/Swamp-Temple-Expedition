@@ -8,7 +8,7 @@
       "of": "Flight side wall, left",
       "file": "public/models/causeway/water-over-the-steps-left.glb",
       "bytes": 719392,
-      "sha256": "a3bc79fe9e98c6cdd35ad8301b1327ab4d83bfa14bbc67ece90ec7fb8678b471",
+      "sha256": "541828bea5737553710b8e74495d671fd8a50a5a59e46d9610f21cff460f4b38",
       "triangles": 10155,
       "points": 9931,
       "min": [
@@ -27,7 +27,7 @@
       "of": "Flight side wall, right",
       "file": "public/models/causeway/water-over-the-steps-right.glb",
       "bytes": 814332,
-      "sha256": "680bdb19715dcc83b1c279d301f60092792e96fcf0b525543e9e93f9b3112d39",
+      "sha256": "d46a8793b118799ac229334e7a52b7204826dd4bc7cb75331025f5a892df13a8",
       "triangles": 11596,
       "points": 11225,
       "min": [
