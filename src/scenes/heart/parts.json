@@ -555,8 +555,8 @@
           "src/scenes/heart/stone.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "ff1c1f5c",
+          "branch": "agent/heart-shape-bake",
+          "commit": "26aed3d7",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -736,8 +736,8 @@
           "src/scenes/heart/stone.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "b673ab56",
+          "branch": "agent/heart-shape-bake",
+          "commit": "26aed3d7",
           "path": "pipeline/blender/heart/stone.py"
         }
       }

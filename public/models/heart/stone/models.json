@@ -202,8 +202,8 @@
     "ripple-ring-carved-stone"
    ],
    "triangles": 7420,
-   "bytes": 271660,
-   "sha256": "ef4f78aae0e0a10c6ef0fac78a138188f5b66e46faac44d7fd38e83ff735d446"
+   "bytes": 271664,
+   "sha256": "5bcf6a5b18db7c473191b2522af5b25f2743ae86b8b98fc360bc444cd28b64ae"
   },
   {
    "part": "heart.ferns-on-the-paving",
@@ -221,9 +221,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 8290,
-   "bytes": 315280,
-   "sha256": "3c11db625f831b1baa87c77a2f68ffc2da6f6a792e3981b5a5ae480afe3d3eef"
+   "triangles": 9732,
+   "bytes": 368000,
+   "sha256": "4e6ccc3eaa26c9493eb65647a9c6bd1ce2539cca518c0db63d86d46b57487e4e"
   },
   {
    "part": "heart.giant-tree-of-the-heart-root-flare",
@@ -737,7 +737,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 552074,
+ "triangles": 553516,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
