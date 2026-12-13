@@ -3060,7 +3060,7 @@
             },
             {
               "path": "public/models/causeway/water-over-the-steps-left.glb",
-              "sha256": "c8e457546c545a8d9bfbec98ee950c0bbd847657c9c5fb5903c7de97c2047a52"
+              "sha256": "541828bea5737553710b8e74495d671fd8a50a5a59e46d9610f21cff460f4b38"
             },
             {
               "path": "public/models/causeway/models.json",
@@ -3111,7 +3111,7 @@
             },
             {
               "path": "public/models/causeway/water-over-the-steps-right.glb",
-              "sha256": "5ccc54f276dab367657b42c99eaf19bb32c18d5442df155620f445431a3063e1"
+              "sha256": "d46a8793b118799ac229334e7a52b7204826dd4bc7cb75331025f5a892df13a8"
             },
             {
               "path": "public/models/causeway/models.json",
