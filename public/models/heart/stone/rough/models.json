@@ -10,9 +10,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1188,
-   "bytes": 59832,
-   "sha256": "846fdc60af00e2c7ad58c2c9403ae97a3857e373f634c04847747a216fb44f8b"
+   "triangles": 1190,
+   "bytes": 59620,
+   "sha256": "075cded0fdc71a1401e1660aedf38ac8e7dd15ff39543ea6ddb0eb4ab191eca0"
   },
   {
    "part": "heart.chamber-paving",
@@ -730,14 +730,14 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 1116,
-   "bytes": 52372,
-   "sha256": "3e1e1134899fa9a4c972ec1b1558a3c13a0311b51a70a99b89762b08f1e0ed83"
+   "triangles": 744,
+   "bytes": 35456,
+   "sha256": "e8801297e3ed9830c40f784e32416c9dfd6b407e2037db2248a4c04ffe81450f"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 172534,
+ "triangles": 172164,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
