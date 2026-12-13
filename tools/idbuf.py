@@ -13,7 +13,7 @@ cam = A['cameras'][0]
 p, la, vf = cam['p'], cam['look_at'], cam['vfov_deg']
 if len(a) >= 10: p = [float(x) for x in a[3:6]]; la = [float(x) for x in a[6:9]]; vf = float(a[9])
 W, H = (int(a[10]), int(a[11])) if len(a) >= 12 else (1280, 720)
-top = os.path.join(R, 'public/models/heart')
+top = os.environ.get('TOP') or os.path.join(R, 'public/models/heart')   # TOP: another folder for the crown's and the boughs' files
 files = [os.path.join(STONE, f) for f in sorted(os.listdir(STONE)) if f.endswith('.glb') and not f.endswith('.cut.glb')]
 files += [os.path.join(top, f) for f in sorted(os.listdir(top)) if f.endswith('.glb')]
 files += [os.path.join(R, 'public/models/hands/idol.glb')]
