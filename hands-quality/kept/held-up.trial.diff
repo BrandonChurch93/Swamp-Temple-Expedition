@@ -1,0 +1,31 @@
+diff --git a/src/hands/held-up.ts b/src/hands/held-up.ts
+index c85da840..fa584257 100644
+--- a/src/hands/held-up.ts
++++ b/src/hands/held-up.ts
+@@ -50,7 +50,7 @@
+ // Pure: the slot it is given is not changed, and the same arguments give the same slot. No key of the config is
+ // added for it. Which still or view draws it is the engine's and the lead's to say; the state is never moved by it.
+ import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';
+-import { headingOf, quatOfYaw, turnedBy } from '../walk/geometry.ts';
++import { headingOf, quatOfYaw, quatTimes, turnedBy } from '../walk/geometry.ts';
+ import { handHeld, lookOf, turnOf, type HandRestKeys } from '../capture/hand-rest.ts';
+ import { HAND_NAMES, buildOf } from './numbers.ts';
+ import { bladeEnds, heldPose, kindOf, onBody } from './places.ts';
+@@ -177,6 +177,17 @@ export function heldUpSlot(world: World, slot: HandsSlot): HandsSlot {
+     };
+     lie();
+     lie();
++    // TRIAL, on no branch: the hand that holds the light is turned until the lantern's broad face is toward his eyes.
++    // The lantern turns only with the hand (./places.ts, heldPose, as before). The hand is tilted, fingers up, and its
++    // forearm rolled about the fingers' line by two numbers found by search (the wrist's bend least: 0.26 degrees).
++    const hung = things[tool.id].pose;
++    if (hung) {
++      const base = turnOf(headingOf(hung.p[0] - head.p[0], hung.p[2] - head.p[2]), 31);
++      const f = turnedBy([0, 0, -1], base);
++      const half = (45 * RAD) / 2;
++      pose.q = quatTimes([f[0] * Math.sin(half), f[1] * Math.sin(half), f[2] * Math.sin(half), Math.cos(half)], base);
++      things[tool.id] = { ...things[tool.id], pose: heldPose(world, tool, [pose]) };
++    }
+   }
+   return up;
+ }
