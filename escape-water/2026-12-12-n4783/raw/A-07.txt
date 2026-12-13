@@ -1,0 +1,35 @@
+WHO: /root/tools_builder, note n4783, head A in its own worktree out/work/n4783/A-d02ac1195 (sparse, detached; public/ laid from the head)
+HEAD: d02ac1195b583b36afe8b9af674364eed9c05317
+TREE: c93f3c6dbe013927597918c53c34bcdfcb941910
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:38:43 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/scenes/escape/gap-sideways.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/A-d02ac1195
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > at 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured
+GAP-SIDEWAYS 54 walks from 27 places: 0 through, 0 set back, 54 stand: A 27, B 22, C 5, none of the three 0
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides
+GAP-SIDEWAYS 13 places where one stands, 455 walks from them: 0 not through
+
+stdout | src/scenes/escape/gap-sideways.test.ts > the walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12) > fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing
+GAP-SIDEWAYS in the copy whose side names no point: 149 not through of 455
+
+ ✓  others  src/scenes/escape/gap-sideways.test.ts (4 tests) 42651ms
+     ✓ by the keys a visitor has: facing the gap, a sidestep key held alone ends where W ends at 90 degrees  2138ms
+     ✓ nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides  16490ms
+     ✓ fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing  24017ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:38:44
+   Duration  46.63s (transform 411ms, setup 0ms, import 3.81s, tests 42.65s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 48
+FREE WHILE IT RAN, each second from outside: least work 845 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

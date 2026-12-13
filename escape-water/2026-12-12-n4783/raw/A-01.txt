@@ -1,0 +1,13 @@
+WHO: /root/tools_builder, note n4783, head A in its own worktree out/work/n4783/A-d02ac1195 (sparse, detached; public/ laid from the head)
+HEAD: d02ac1195b583b36afe8b9af674364eed9c05317
+TREE: c93f3c6dbe013927597918c53c34bcdfcb941910
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:36:10 PM MT, Dec 12, 2026
+COMMAND: npx tsc --noEmit -p .
+---- output
+---- end of output
+WALL SECONDS: 3
+FREE WHILE IT RAN, each second from outside: least work 847 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

@@ -1,0 +1,25 @@
+WHO: /root/tools_builder, note n4783, head A in its own worktree out/work/n4783/A-d02ac1195 (sparse, detached; public/ laid from the head)
+HEAD: d02ac1195b583b36afe8b9af674364eed9c05317
+TREE: c93f3c6dbe013927597918c53c34bcdfcb941910
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:41:50 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/walk/escapelists.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/A-d02ac1195
+
+ ✓  others  src/walk/escapelists.test.ts (11 tests) 88628ms
+     ✓ made twice, the lists are the same  10677ms
+     ✓ a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short  7642ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  01:41:51
+   Duration  89.79s (transform 560ms, setup 0ms, import 996ms, tests 88.63s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 91
+FREE WHILE IT RAN, each second from outside: least work 844 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

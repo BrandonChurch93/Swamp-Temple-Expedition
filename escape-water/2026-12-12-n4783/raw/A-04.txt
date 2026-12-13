@@ -1,0 +1,33 @@
+WHO: /root/tools_builder, note n4783, head A in its own worktree out/work/n4783/A-d02ac1195 (sparse, detached; public/ laid from the head)
+HEAD: d02ac1195b583b36afe8b9af674364eed9c05317
+TREE: c93f3c6dbe013927597918c53c34bcdfcb941910
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:36:59 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/scenes/escape/gap-angles.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/A-d02ac1195
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+N4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+N4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ ✓  others  src/scenes/escape/gap-angles.test.ts (5 tests) 31329ms
+     ✓ takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap  11730ms
+     ✓ takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line  2076ms
+     ✓ takes one who walks straight at the door from the hall through, as before  473ms
+     ✓ fails on a broken copy: the round end asked first everywhere; the side alone everywhere  17044ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:37:00
+   Duration  33.16s (transform 417ms, setup 0ms, import 1.60s, tests 31.33s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 35
+FREE WHILE IT RAN, each second from outside: least work 845 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

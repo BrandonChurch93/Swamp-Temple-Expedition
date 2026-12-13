@@ -1,0 +1,25 @@
+WHO: /root/tools_builder, note n4783, head B in its own worktree out/work/n4783/B-f0cbf426a (sparse, detached; public/ laid from the head)
+HEAD: f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+TREE: 619868262529ac40e6120bed2fac634660401f7e
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:51:16 PM MT, Dec 12, 2026
+COMMAND: npx vitest run tests/world/risen-water.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/B-f0cbf426a
+
+ ✓  others  tests/world/risen-water.test.ts (12 tests) 2584ms
+     ✓ in the world as it is built is the rising water of the escape and no other water: at every view's state but the escape's no area's water is risen (the heart's two waters, the flooded room's, the swamp's); at the escape's the flood is, in every room it has come over the floor of  1446ms
+     ✓ is risen water in each state of the escape where the flood is the highest water of a room off the room's own line, and in no state the water of an outside area  326ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  01:51:17
+   Duration  4.76s (transform 1.15s, setup 0ms, import 2.01s, tests 2.58s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 6
+FREE WHILE IT RAN, each second from outside: least work 840 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

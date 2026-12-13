@@ -1,0 +1,27 @@
+WHO: /root/tools_builder, note n4783, head A in its own worktree out/work/n4783/A-d02ac1195 (sparse, detached; public/ laid from the head)
+HEAD: d02ac1195b583b36afe8b9af674364eed9c05317
+TREE: c93f3c6dbe013927597918c53c34bcdfcb941910
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:41:43 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/scenes/escape/torrents-top.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/A-d02ac1195
+
+stdout | src/scenes/escape/torrents-top.test.ts > the torrents through the side walls of the hall, their top > stand no higher over the hall's floor than the layout's words have the water burst in, in the full set and in every smaller one; a point one millimetre over it is caught
+torrents-through-the-side-walls-of-the-hall.glb, the full set, MEASURED from the file: top 2.968 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.500 to 2.968 m (240 points in the wall's face); the right lip from 2.505 to 2.968 m (240 points)
+torrents-through-the-side-walls-of-the-hall.glb, the rough set, MEASURED from the file: top 2.968 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.500 to 2.968 m (140 points in the wall's face); the right lip from 2.505 to 2.968 m (140 points)
+
+ ✓  others  src/scenes/escape/torrents-top.test.ts (1 test) 108ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:41:43
+   Duration  1.46s (transform 614ms, setup 0ms, import 1.18s, tests 108ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 4
+FREE WHILE IT RAN, each second from outside: least work 844 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

@@ -1,0 +1,28 @@
+WHO: /root/tools_builder, note n4783, head B in its own worktree out/work/n4783/B-f0cbf426a (sparse, detached; public/ laid from the head)
+HEAD: f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+TREE: 619868262529ac40e6120bed2fac634660401f7e
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:45:27 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/scenes/escape/gap-leads.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/B-f0cbf426a
+
+stdout | src/scenes/escape/gap-leads.test.ts > the round door's last gap for a walker who comes at the door's side of straight (the deputy's note n4058) > takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight
+N4058 GAP the door's side: 27 places, 19 headings to 45 degrees on both sides, 513 walks, not through: 0; past 45 to 85 degrees, 432 walks, not through: 0 (counted, not held)
+
+ ✓  others  src/scenes/escape/gap-leads.test.ts (4 tests) 49034ms
+     ✓ takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight  42758ms
+     ✓ fails on a broken copy: the side with no point named  6235ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:45:28
+   Duration  50.63s (transform 422ms, setup 0ms, import 1.42s, tests 49.03s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 52
+FREE WHILE IT RAN, each second from outside: least work 845 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

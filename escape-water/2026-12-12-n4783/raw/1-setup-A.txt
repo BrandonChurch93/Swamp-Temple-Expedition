@@ -1,0 +1,15 @@
+COMMAND: git worktree add --no-checkout --detach out/work/n4783/A-d02ac1195 d02ac1195b583b36afe8b9af674364eed9c05317
+Preparing worktree (detached HEAD d02ac1195)
+RC: 0
+sparse-checkout RC: 0
+HEAD is now at d02ac1195 Parts: the register after the torrents' file was made again (npm run parts; no entry removed)
+checkout RC: 0
+COMMAND: python3 out/work/play/lay-wt.py out/work/n4783/A-d02ac1195
+of 721 files of HEAD under public/ and references/approved: 24 were there, 693 linked, 4 written from git
+RC: 0
+node_modules: 81 links to the main clone's packages (.cache, .vite not linked)
+HEAD: d02ac1195b583b36afe8b9af674364eed9c05317
+TREE: c93f3c6dbe013927597918c53c34bcdfcb941910
+CHANGED AGAINST HEAD (git status --porcelain): 0 files
+du -sm: 719 MB as du counts it (hard links to the main clone's files counted)
+FREE AFTER: work 889 MB, memory 2623 MB

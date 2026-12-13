@@ -1,0 +1,24 @@
+WHO: /root/tools_builder, note n4783, head B in its own worktree out/work/n4783/B-f0cbf426a (sparse, detached; public/ laid from the head)
+HEAD: f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+TREE: 619868262529ac40e6120bed2fac634660401f7e
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:51:07 PM MT, Dec 12, 2026
+COMMAND: npx vitest run tests/world/risen-air.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/B-f0cbf426a
+
+ ✓  others  tests/world/risen-air.test.ts (10 tests) 7548ms
+     ✓ lays the row's roof light on the cones of that room alone, moves no cone's place, way or angle, and puts every cone back as it was  7286ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  01:51:08
+   Duration  8.30s (transform 376ms, setup 0ms, import 581ms, tests 7.55s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 9
+FREE WHILE IT RAN, each second from outside: least work 844 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

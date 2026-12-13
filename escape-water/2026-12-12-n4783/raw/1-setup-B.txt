@@ -1,0 +1,15 @@
+COMMAND: git worktree add --no-checkout --detach out/work/n4783/B-f0cbf426a f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+Preparing worktree (detached HEAD f0cbf426a)
+RC: 0
+sparse-checkout RC: 0
+HEAD is now at f0cbf426a PICTURE-ONLY TRIAL, never joined, never landed, never a base: the escape's torrents with lips 0.9 to 1.6 m up
+checkout RC: 0
+COMMAND: python3 out/work/play/lay-wt.py out/work/n4783/B-f0cbf426a
+of 721 files of HEAD under public/ and references/approved: 24 were there, 693 linked, 4 written from git
+RC: 0
+node_modules: 81 links to the main clone's packages (.cache, .vite not linked)
+HEAD: f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+TREE: 619868262529ac40e6120bed2fac634660401f7e
+CHANGED AGAINST HEAD (git status --porcelain): 0 files
+du -sm: 719 MB as du counts it (hard links to the main clone's files counted)
+FREE AFTER: work 847 MB, memory 2623 MB

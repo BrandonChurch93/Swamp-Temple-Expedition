@@ -1,0 +1,49 @@
+WHO: /root/tools_builder, note n4783, head B in its own worktree out/work/n4783/B-f0cbf426a (sparse, detached; public/ laid from the head)
+HEAD: f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+TREE: 619868262529ac40e6120bed2fac634660401f7e
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:48:31 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/scenes/escape/site-config.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/B-f0cbf426a
+
+ ❯  others  src/scenes/escape/site-config.test.ts (4 tests | 1 failed) 44ms
+     ✓ is in the cut the build makes from every folder's list, and the temple goes down from it as from the whole config 26ms
+     ✓ fails on a broken copy: the lists without every path that carries the key, which leave the walk's one key of that object 11ms
+     ✓ is named by the escape's own list, whole or as the key itself 0ms
+     × is in the site as it is built, and a copy of that site's config without the key is caught 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is in the site as it is built, and a copy of that site's config without the key is caught
+AssertionError: dist/assets holds one file of the page's world: run npm run build before the full test: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/scenes/escape/site-config.test.ts:67:117
+     65|     const folder = resolve(ROOT, SITE_CODE);
+     66|     const files = existsSync(folder) ? readdirSync(folder).filter((nam…
+     67|     expect(files.length, `${SITE_CODE} holds one file of the page's wo…
+       |                                                                                                                     ^
+     68|     const built = (await import(/* @vite-ignore */ pathToFileURL(resol…
+     69|     expect(speedFaults(built.sources.config)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  01:48:32
+   Duration  1.00s (transform 343ms, setup 0ms, import 790ms, tests 44ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 2
+FREE WHILE IT RAN, each second from outside: least work 847 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 1

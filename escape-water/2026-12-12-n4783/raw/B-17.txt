@@ -1,0 +1,26 @@
+WHO: /root/tools_builder, note n4783, head B in its own worktree out/work/n4783/B-f0cbf426a (sparse, detached; public/ laid from the head)
+HEAD: f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+TREE: 619868262529ac40e6120bed2fac634660401f7e
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:51:04 PM MT, Dec 12, 2026
+COMMAND: npx vitest run tests/scenes/hero-escape-torrents.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/B-f0cbf426a
+
+stdout | tests/scenes/hero-escape-torrents.test.ts > the escape's torrents: each wall's one fall is a few along the lip > stays under what a source and a list may have in the air, counted at a tick in full flow
+MEASURED at tick 600: left.fall 163, left.spray 254, right.fall 166, right.spray 255, left.fall.2 160, left.fall.3 164, right.fall.2 166, right.fall.3 163; together 1491 of the 2048 a list may have.
+
+ ✓  others  tests/scenes/hero-escape-torrents.test.ts (4 tests) 353ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:51:04
+   Duration  2.07s (transform 892ms, setup 0ms, import 1.55s, tests 353ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 3
+FREE WHILE IT RAN, each second from outside: least work 842 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

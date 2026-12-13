@@ -1,0 +1,27 @@
+WHO: /root/tools_builder, note n4783, head A in its own worktree out/work/n4783/A-d02ac1195 (sparse, detached; public/ laid from the head)
+HEAD: d02ac1195b583b36afe8b9af674364eed9c05317
+TREE: c93f3c6dbe013927597918c53c34bcdfcb941910
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:40:55 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/scenes/escape/slow.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/A-d02ac1195
+
+ ✓  others  src/scenes/escape/slow.test.ts (6 tests) 45139ms
+     ✓ rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise  27782ms
+     ✓ sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third  8933ms
+     ✓ has a person who holds his keys a third of the time through every room by his third try  3218ms
+     ✓ fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note  5140ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:40:55
+   Duration  46.19s (transform 428ms, setup 0ms, import 891ms, tests 45.14s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 47
+FREE WHILE IT RAN, each second from outside: least work 845 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

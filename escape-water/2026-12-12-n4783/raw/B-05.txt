@@ -1,0 +1,25 @@
+WHO: /root/tools_builder, note n4783, head B in its own worktree out/work/n4783/B-f0cbf426a (sparse, detached; public/ laid from the head)
+HEAD: f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+TREE: 619868262529ac40e6120bed2fac634660401f7e
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:45:09 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/scenes/escape/gap-corner.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/B-f0cbf426a
+
+ ✓  others  src/scenes/escape/gap-corner.test.ts (4 tests) 14533ms
+     ✓ every walk of the sweep past 45 degrees on the door's side is through, set back nowhere  13933ms
+     ✓ from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through  320ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:45:10
+   Duration  16.14s (transform 459ms, setup 0ms, import 1.38s, tests 14.53s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 18
+FREE WHILE IT RAN, each second from outside: least work 845 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

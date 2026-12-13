@@ -1,0 +1,21 @@
+HEAD A d02ac1195b583b36afe8b9af674364eed9c05317 tree c93f3c6dbe013927597918c53c34bcdfcb941910 began 6:36:10 PM
+A-01 RC 0 seconds 3 least 847/2623 :: npx tsc --noEmit -p .
+A-02 RC 0 seconds 8 least 844/2623 :: npx vitest run src/scenes/escape/door.test.ts
+A-03 RC 0 seconds 38 least 843/2623 :: npx vitest run src/scenes/escape/escape.test.ts
+A-04 RC 0 seconds 35 least 845/2623 :: npx vitest run src/scenes/escape/gap-angles.test.ts
+A-05 RC 0 seconds 17 least 845/2623 :: npx vitest run src/scenes/escape/gap-corner.test.ts
+A-06 RC 0 seconds 52 least 845/2623 :: npx vitest run src/scenes/escape/gap-leads.test.ts
+A-07 RC 0 seconds 48 least 845/2623 :: npx vitest run src/scenes/escape/gap-sideways.test.ts
+A-08 RC 0 seconds 33 least 845/2623 :: npx vitest run src/scenes/escape/gap.test.ts
+A-09 RC 0 seconds 44 least 841/2623 :: npx vitest run src/scenes/escape/made.test.ts
+A-10 RC 0 seconds 4 least 844/2623 :: npx vitest run src/scenes/escape/sinking.test.ts
+A-11 RC 1 seconds 3 least 847/2623 :: npx vitest run src/scenes/escape/site-config.test.ts
+A-12 RC 0 seconds 47 least 845/2623 :: npx vitest run src/scenes/escape/slow.test.ts
+A-13 RC 0 seconds 4 least 844/2623 :: npx vitest run src/scenes/escape/torrents-top.test.ts
+A-14 RC 0 seconds 4 least 843/2623 :: npx vitest run src/scenes/escape/torrents.test.ts
+A-15 RC 0 seconds 91 least 844/2623 :: npx vitest run src/walk/escapelists.test.ts
+A-16 RC 0 seconds 3 least 844/2623 :: npx vitest run tests/scenes/escape-waters.test.ts
+A-17 RC 0 seconds 5 least 841/2623 :: npx vitest run tests/scenes/hero-escape-torrents.test.ts
+A-18 RC 0 seconds 10 least 845/2623 :: npx vitest run tests/world/risen-air.test.ts
+A-19 RC 0 seconds 6 least 840/2623 :: npx vitest run tests/world/risen-water.test.ts
+DONE A 6:43:45 PM

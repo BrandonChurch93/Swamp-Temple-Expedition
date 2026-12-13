@@ -1,0 +1,23 @@
+WHO: /root/tools_builder, note n4783, head A in its own worktree out/work/n4783/A-d02ac1195 (sparse, detached; public/ laid from the head)
+HEAD: d02ac1195b583b36afe8b9af674364eed9c05317
+TREE: c93f3c6dbe013927597918c53c34bcdfcb941910
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:43:21 PM MT, Dec 12, 2026
+COMMAND: npx vitest run tests/scenes/escape-waters.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/A-d02ac1195
+
+ ✓  others  tests/scenes/escape-waters.test.ts (5 tests) 69ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:43:22
+   Duration  1.68s (transform 753ms, setup 0ms, import 1.44s, tests 69ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 3
+FREE WHILE IT RAN, each second from outside: least work 844 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 0

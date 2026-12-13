@@ -1,0 +1,104 @@
+WHO: /root/tools_builder, note n4783, head B in its own worktree out/work/n4783/B-f0cbf426a (sparse, detached; public/ laid from the head)
+HEAD: f0cbf426a22e1b8c4a3bde45fff71aa2c90f4d19
+TREE: 619868262529ac40e6120bed2fac634660401f7e
+CHANGED AGAINST HEAD: 0 files
+FREE MB AT START: work 847, memory 2623
+TIME: 6:49:26 PM MT, Dec 12, 2026
+COMMAND: npx vitest run src/scenes/escape/torrents.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4783/B-f0cbf426a
+
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+torrents-through-the-side-walls-of-the-hall.glb, MEASURED from the file: the left lip from -2.7000, 0.9000, -19.0500 to -2.7000, 1.6000, -17.5500; the config has -2.7, 0.9, -19.05 to -2.7, 1.6, -17.55.
+
+stdout | src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract
+The torrents' sources, RECKONED from the config: left.fall 256, left.spray 255, right.fall 256, right.spray 255, left.fall.2 256, left.fall.3 256, right.fall.2 256, right.fall.3 256; 2046 in the air at once of the 2048 a list may have.
+
+ ❯  others  src/scenes/escape/torrents.test.ts (8 tests | 4 failed) 1072ms
+     ✓ is handed from the escape's first state on as four sources under the torrents' part, a fall and a spray at each side wall, and after these four each lip's further falls, beside the made file, with the config's numbers and the bake's seed, and before the escape not at all; the list has no fault of the contract at any state; a source left out, one handed before the escape, one of another seed, one turned stand-in and a list without the made file are caught  381ms
+     × is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught 62ms
+     × goes down with the room as the made file does: with the temple settled every source stands lower by what the file is lower, and so does every particle; a source left up is caught 66ms
+     × flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught 469ms
+     × falls into the rising water where its sheet stands over the hall's floor and onto the floor where it does not, and the spray is born there, under where the middle of the lip's water comes down; a side whose lip the water has reached hands nothing 44ms
+     ✓ stays under what a source and a list may have in the air, and gives the same numbers at the same tick, alone or after any other tick; a source of twice as many is caught by the contract 31ms
+     ✓ reckons the seconds of a fall by halving, with no root, and comes to the root's number: within a millionth of a millionth of a second, never over the most, 0 where there is no drop or no pull 1ms
+     ✓ wears one name of surface the look answers for, the fall and the spray alike: the look's row of the torrents, and no source the look's white of foam (S13: the foam at the foot of a fall is the fall's own tan); a source of a name the look has no line for is not answered for 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > is born in the lips the made file leaves each wall by: the config's lips are the file's, read from the file, within a millimetre, and lie between the two heights of the layout's words; a lip a centimetre off is caught
+AssertionError: left: expected 0.9 to be greater than or equal to 2.45
+ ❯ src/scenes/escape/torrents.test.ts:200:48
+    198|         expect(lip.min[0], side).toBe(lip.max[0]);
+    199|         expect((lip.min[0] - midX) * sign, side).toBeGreaterThan(0);
+    200|         expect(lip.min[1] - hall.floorY, side).toBeGreaterThanOrEqual(…
+       |                                                ^
+    201|         expect(lip.max[1] - hall.floorY, side).toBeLessThanOrEqual(hal…
+    202|         // The fall of that side is born in that lip, as the room stan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   others  src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > goes down with the room as the made file does: with the temple settled every source stands lower by what the file is lower, and so does every particle; a source left up is caught
+AssertionError: escape.stairTop, right.spray: expected [ 'right.spray is moved sideways' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "right.spray is moved sideways",
++ ]
+
+ ❯ src/scenes/escape/torrents.test.ts:234:57
+    232|         for (const piece of sides.flatMap((side) => [fallPiece(side), …
+    233|           const [a, b] = [pieceOf(up, d.part, piece)[0], pieceOf(low, …
+    234|           expect(leftUp(a, b), `${state.id}, ${piece}`).toEqual([]);
+       |                                                         ^
+    235|           // Red on a broken copy: the source of the room down left wh…
+    236|           if (m > 0) expect(leftUp(a, a), `${state.id}, ${piece}`).not…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   others  src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > flies inside the hall at every state: no particle outside it, none higher over its floor than the layout's words have the water burst in, none under what it falls into, none within half the walker's body of his way out, and the falls leave their walls toward the middle; a fall thrown out through its wall, one thrown up, one thrown across the way and one with no floor under it are caught
+AssertionError: thrown up: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/scenes/escape/torrents.test.ts:273:170
+    271|     expect(flightFaults(fall, hall, m, way, config.walk.bodyWidthM)).t…
+    272|     expect(flightFaults({ ...fall, speed: [fall.speed[0] * -1, 0, 0] }…
+    273|     expect(flightFaults({ ...fall, speed: [fall.speed[0], 3, 0] }, hal…
+       |                                                                                                                                                                          ^
+    274|     expect(flightFaults({ ...fall, speed: [fall.speed[0] * 3, 0, 0] },…
+    275|     expect(flightFaults({ ...fall, floorYM: fall.floorYM! + 1 }, hall,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL   others  src/scenes/escape/torrents.test.ts > the torrents through the side walls of the hall, their water that flies > falls into the rising water where its sheet stands over the hall's floor and onto the floor where it does not, and the spray is born there, under where the middle of the lip's water comes down; a side whose lip the water has reached hands nothing
+AssertionError: escape.stairTop, right: expected 0.2091862763628476 to be less than 0.2
+ ❯ src/scenes/escape/torrents.test.ts:309:123
+    307|           const last = placesAt(fall, 600).filter((p) => p[1] < water …
+    308|           expect(last.length, `${slot.at}, ${side}`).toBeGreaterThan(0…
+    309|           expect(Math.abs(last.reduce((sum, p) => sum + p[0], 0) / las…
+       |                                                                                                                           ^
+    310|         }
+    311|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  01:49:26
+   Duration  2.66s (transform 757ms, setup 0ms, import 1.41s, tests 1.07s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 5
+FREE WHILE IT RAN, each second from outside: least work 843 MB, least memory 2623 MB
+CHANGED AGAINST HEAD AFTER: 0 files
+RC: 1
