@@ -6,3 +6,6 @@ BUILD START LINE (commit e48b55d23, tree c7692da88): work disk: free 954 MB; the
 4-take RC 0 seconds 2 free now 954/2623; least work 954 MB, least memory 2623 MB
 TAKE rc 0
 PART A DONE
+5-determinism RC 0 seconds 993 free now 954/2623; least work 948 MB, least memory 2623 MB
+DETERMINISM rc 0
+ALL DONE
