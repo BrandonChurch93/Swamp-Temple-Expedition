@@ -1,0 +1,19 @@
+# file 21: tests/tools/hostcheck.test.mjs
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm test -- --maxWorkers=1 tests/tools/hostcheck.test.mjs
+# start: 2026-12-12 6:09:36 PM MT; free: work 9453 MB, memory disk 3979 MB; out/work/tests stood before: yes
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/tools/hostcheck.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/hostcheck.test.mjs [2m([22m[2m18 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 01:09:37
+[2m   Duration [22m 223ms[2m (transform 22ms, setup 0ms, import 39ms, tests 14ms, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-12 6:09:37 PM MT

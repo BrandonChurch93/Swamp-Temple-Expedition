@@ -1,0 +1,23 @@
+# file 16: src/scenes/boardwalk/models.test.ts
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm test -- --maxWorkers=1 src/scenes/boardwalk/models.test.ts
+# start: 2026-12-12 6:09:16 PM MT; free: work 9452 MB, memory disk 3979 MB; out/work/tests stood before: yes
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 src/scenes/boardwalk/models.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/boardwalk/models.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 4704[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks [33m 2543[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the wood of every stub clear of the walker through its whole swing: at no angle up to the one the table gives it does a point lower than his eyes come nearer to the middle line of the path than half his body [33m 331[2mms[22m[39m
+     [33m[2m✓[22m[39m stands each model where world/layout.json has its thing [33m 459[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the curtain's still sweep to the bark of the trunk right of the break: of its corners round that trunk the middle one stands under 0.05 m out of the trunk's skin and fewer than half stand further out than that (take 170; the deputy's notes n4263, point 4b, and n4351, point 1) [33m 673[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 01:09:16
+[2m   Duration [22m 5.92s[2m (transform 604ms, setup 0ms, import 1.04s, tests 4.70s, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-12 6:09:22 PM MT

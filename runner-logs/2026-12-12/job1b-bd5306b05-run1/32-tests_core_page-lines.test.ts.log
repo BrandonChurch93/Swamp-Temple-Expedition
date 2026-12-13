@@ -1,0 +1,22 @@
+# file 32: tests/core/page-lines.test.ts
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm test -- --maxWorkers=1 tests/core/page-lines.test.ts
+# start: 2026-12-12 6:10:35 PM MT; free: work 9452 MB, memory disk 3979 MB; out/work/tests stood before: yes
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/core/page-lines.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+[90mstdout[2m | tests/core/page-lines.test.ts[2m > [22m[2mthe rows the register has as a stand-in whose made file lies under public/[2m > [22m[2mon the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+[22m[39mThe register's stand-in rows with a made file under public/ as it lies: 1 (1 with a view of their unit): escape.torrents-through-the-side-walls-of-the-hall.
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/page-lines.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 01:10:36
+[2m   Duration [22m 242ms[2m (transform 34ms, setup 0ms, import 49ms, tests 19ms, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-12 6:10:36 PM MT

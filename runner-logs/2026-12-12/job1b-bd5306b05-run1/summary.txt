@@ -1,0 +1,11 @@
+job 1b: 39 test files, each alone, on main bd5306b05 (n4756, n4760, n4768), in a fresh detached worktree with no out/work
+head: bd5306b0551f21230a57eeaf6c63a57edf274963
+tree: 1a2b9948ffee6ae0671b26dc06fb994e39804500
+tree changed files at start: 0
+SOUND_CREDENTIAL set: 0
+stop lines: work disk under 2000 MB, memory disk under 2200 MB
+start: 2026-12-12 6:08:41 PM MT; free: work 9453 MB, memory disk 3979 MB
+end: 2026-12-12 6:39:13 PM MT
+least free in the run (the monitor, every 10 s): work 8511 MB, memory disk 3979 MB, memory available 4493 MB
+tree changed files at end: 0
+red or stopped: 0; red by the missing folder alone and gone past: 0

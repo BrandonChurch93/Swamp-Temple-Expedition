@@ -1,0 +1,40 @@
+n	file	rc	seconds	vitest_tests_line	work_free_before	shm_free_before	start	end	out_work_tests_stood_before	note
+1	tests/tools/clock-score.test.mjs	0	1	Tests  12 passed (12)	9453	3979	2026-12-12 6:08:41 PM MT	2026-12-12 6:08:42 PM MT	no	
+2	tests/tools/gate-phase1.test.mjs	0	1	Tests  12 passed (12)	9453	3979	2026-12-12 6:08:42 PM MT	2026-12-12 6:08:43 PM MT	no	
+3	tests/tools/gate-phase2.test.mjs	0	1	Tests  35 passed (35)	9453	3979	2026-12-12 6:08:43 PM MT	2026-12-12 6:08:44 PM MT	no	
+4	tests/tools/gate-phase3.test.mjs	0	2	Tests  41 passed (41)	9453	3979	2026-12-12 6:08:44 PM MT	2026-12-12 6:08:46 PM MT	no	
+5	tests/tools/gate.test.mjs	0	1	Tests  16 passed (16)	9453	3979	2026-12-12 6:08:46 PM MT	2026-12-12 6:08:47 PM MT	no	
+6	tests/tools/look.test.mjs	0	6	Tests  22 passed (22)	9453	3979	2026-12-12 6:08:47 PM MT	2026-12-12 6:08:53 PM MT	no	
+7	tests/tools/parts-hash.test.mjs	0	1	Tests  11 passed (11)	9452	3979	2026-12-12 6:08:53 PM MT	2026-12-12 6:08:54 PM MT	yes	
+8	tests/tools/parts.test.mjs	0	3	Tests  38 passed (38)	9452	3979	2026-12-12 6:08:54 PM MT	2026-12-12 6:08:57 PM MT	yes	
+9	tests/tools/seq-take.test.mjs	0	6	Tests  9 passed (9)	9452	3979	2026-12-12 6:08:57 PM MT	2026-12-12 6:09:03 PM MT	yes	
+10	tests/tools/status-check.test.mjs	0	2	Tests  21 passed (21)	9452	3979	2026-12-12 6:09:03 PM MT	2026-12-12 6:09:05 PM MT	yes	
+11	tests/tools/status.test.mjs	0	3	Tests  13 passed (13)	9452	3979	2026-12-12 6:09:05 PM MT	2026-12-12 6:09:08 PM MT	yes	
+12	tests/tools/working-review.test.mjs	0	2	Tests  13 passed (13)	9452	3979	2026-12-12 6:09:08 PM MT	2026-12-12 6:09:10 PM MT	yes	
+13	tests/tools/parts-planned.test.mjs	0	1	Tests  11 passed (11)	9452	3979	2026-12-12 6:09:10 PM MT	2026-12-12 6:09:11 PM MT	yes	
+14	tests/creatures/fish.test.ts	0	1	Tests  8 passed (8)	9452	3979	2026-12-12 6:09:11 PM MT	2026-12-12 6:09:12 PM MT	yes	
+15	src/scenes/boardwalk/boardwalk.test.ts	0	3	Tests  9 passed (9)	9452	3979	2026-12-12 6:09:12 PM MT	2026-12-12 6:09:15 PM MT	yes	
+16	src/scenes/boardwalk/models.test.ts	0	6	Tests  20 passed (20)	9452	3979	2026-12-12 6:09:16 PM MT	2026-12-12 6:09:22 PM MT	yes	
+17	src/scenes/gate/gate.test.ts	0	7	Tests  15 passed (15)	9453	3979	2026-12-12 6:09:22 PM MT	2026-12-12 6:09:29 PM MT	yes	
+18	src/scenes/gate/models.test.ts	0	3	Tests  8 passed (8)	9453	3979	2026-12-12 6:09:29 PM MT	2026-12-12 6:09:32 PM MT	yes	
+19	tests/tools/frame-list.test.mjs	0	2	Tests  11 passed (11)	9453	3979	2026-12-12 6:09:32 PM MT	2026-12-12 6:09:34 PM MT	yes	
+20	tests/tools/gate-phase4.test.mjs	0	2	Tests  50 passed (50)	9453	3979	2026-12-12 6:09:34 PM MT	2026-12-12 6:09:36 PM MT	yes	
+21	tests/tools/hostcheck.test.mjs	0	1	Tests  18 passed (18)	9453	3979	2026-12-12 6:09:36 PM MT	2026-12-12 6:09:37 PM MT	yes	
+22	tests/tools/judged.test.mjs	0	1	Tests  18 passed (18)	9453	3979	2026-12-12 6:09:37 PM MT	2026-12-12 6:09:38 PM MT	yes	
+23	tests/tools/page-door.test.mjs	0	1	Tests  4 passed (4)	9453	3979	2026-12-12 6:09:38 PM MT	2026-12-12 6:09:39 PM MT	yes	
+24	tests/tools/preset.test.mjs	0	1	Tests  15 passed | 4 skipped (19)	9453	3979	2026-12-12 6:09:39 PM MT	2026-12-12 6:09:40 PM MT	yes	
+25	tests/tools/record-list.test.mjs	0	1	Tests  8 passed (8)	9453	3979	2026-12-12 6:09:40 PM MT	2026-12-12 6:09:41 PM MT	yes	
+26	tests/tools/seq-floor-lines.test.mjs	0	4	Tests  25 passed (25)	9453	3979	2026-12-12 6:09:41 PM MT	2026-12-12 6:09:45 PM MT	yes	
+27	tests/tools/seq-floor-second.test.mjs	0	1	Tests  16 passed (16)	9453	3979	2026-12-12 6:09:45 PM MT	2026-12-12 6:09:46 PM MT	yes	
+28	tests/tools/seq-floor.test.mjs	0	4	Tests  41 passed (41)	9452	3979	2026-12-12 6:09:46 PM MT	2026-12-12 6:09:50 PM MT	yes	
+29	tests/tools/seq.test.mjs	0	2	Tests  28 passed | 4 skipped (32)	9452	3979	2026-12-12 6:09:50 PM MT	2026-12-12 6:09:52 PM MT	yes	
+30	tests/tools/unit-sheet.test.mjs	0	1	Tests  18 passed (18)	9452	3979	2026-12-12 6:09:52 PM MT	2026-12-12 6:09:53 PM MT	yes	
+31	src/scenes/escape/made.test.ts	0	42	Tests  9 passed (9)	9452	3979	2026-12-12 6:09:53 PM MT	2026-12-12 6:10:35 PM MT	yes	
+32	tests/core/page-lines.test.ts	0	1	Tests  9 passed (9)	9452	3979	2026-12-12 6:10:35 PM MT	2026-12-12 6:10:36 PM MT	yes	
+33	tests/tools/determinism-core.test.mjs	0	1	Tests  9 passed (9)	9452	3979	2026-12-12 6:10:36 PM MT	2026-12-12 6:10:37 PM MT	yes	
+34	tests/tools/determinism.test.mjs	0	5	Tests  1 passed | 2 skipped (3)	9452	3979	2026-12-12 6:10:37 PM MT	2026-12-12 6:10:42 PM MT	yes	
+35	tests/tools/kept-take.test.mjs	0	2	Tests  10 passed (10)	9452	3979	2026-12-12 6:10:42 PM MT	2026-12-12 6:10:44 PM MT	yes	
+36	tests/tools/redraw-core.test.mjs	0	1	Tests  7 passed (7)	9452	3979	2026-12-12 6:10:44 PM MT	2026-12-12 6:10:45 PM MT	yes	
+37	tests/tools/animatic-label.test.mjs	0	1	Tests  8 passed (8)	9452	3979	2026-12-12 6:10:45 PM MT	2026-12-12 6:10:46 PM MT	yes	
+38	tests/tools/site-head.test.mjs	0	1	Tests  10 passed (10)	9452	3979	2026-12-12 6:10:46 PM MT	2026-12-12 6:10:47 PM MT	yes	
+39	tests/core/page.test.mjs	0	1706	Tests  111 passed (111)	9452	3979	2026-12-12 6:10:47 PM MT	2026-12-12 6:39:13 PM MT	yes	

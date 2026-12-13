@@ -1,0 +1,25 @@
+# file 28: tests/tools/seq-floor.test.mjs
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm test -- --maxWorkers=1 tests/tools/seq-floor.test.mjs
+# start: 2026-12-12 6:09:46 PM MT; free: work 9452 MB, memory disk 3979 MB; out/work/tests stood before: yes
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/tools/seq-floor.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/seq-floor.test.mjs [2m([22m[2m41 tests[22m[2m)[22m[33m 3454[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses a figure under 930 MB, before a folder is touched, a note written or a page opened [33m 605[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses the film tier, before a folder is touched, a note written or a page opened [33m 555[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses more than one unit, before a folder is touched, a note written or a page opened [33m 554[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses a longer run, before a folder is touched, a note written or a page opened [33m 538[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses a handed figure beside it, before a folder is touched, a note written or a page opened [33m 564[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses the machine's own free disk under the figure, before a folder is touched, a note written or a page opened [33m 611[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m41 passed[39m[22m[90m (41)[39m
+[2m   Start at [22m 01:09:46
+[2m   Duration [22m 3.81s[2m (transform 69ms, setup 0ms, import 103ms, tests 3.45s, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-12 6:09:50 PM MT
