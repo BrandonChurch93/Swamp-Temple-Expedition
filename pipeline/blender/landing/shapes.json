@@ -391,14 +391,14 @@
   "narrowPow": 1.0
  },
  "bearerEnds": {
-  "note": "bearer_ends.py beside this file (written Dec 12, 2026; the deputy's note n4722, item f: 'a square beam stub under the dock's front edge ... looks stuck on'). A step on the laid file with no Blender: each bearer of the platform (a piece of material no wider than widestM across the dock that reaches past pastZM, the front plank's face being at z 64.436) is drawn in along its length about its rear end so that its front end lies at frontZM, and the end board of endMaterial that closes it moves back with it. Only z of those points changes. bearers: how many the step must find, or it stops. Run on the file as it lay before the step, never on its own output. NOT LAID: it waits for the lead's word (the deputy's notes n4774 and n4776).",
+  "note": "bearer_ends.py beside this file (written Dec 12, 2026; the deputy's note n4722, item f: 'a square beam stub under the dock's front edge ... looks stuck on'). A step on the laid file with no Blender: each bearer of the platform (a piece of material no wider than widestM across the dock that reaches past pastZM, the front plank's face being at z 64.436) is drawn in along its length about its rear end so that its front end lies at frontZM, and the end board of endMaterial that closes it moves back with it. Only z of those points changes. frontZM: 64.0 at the first trial left a sliver of the bearer under the front plank in the judged view at preview (SEEN); from 63.85 back the plank hides it (reckoned through the view's camera), 63.7 for room. bearers: how many the step must find, or it stops. Run on the file as it lay before the step, never on its own output. NOT LAID: it waits for the lead's word (the deputy's notes n4774 and n4776).",
   "unit": "landing",
   "file": "landing-landing-platform-of-the-dock.glb",
   "material": "dock-and-boardwalk-wood",
   "endMaterial": "broken-plank-wood",
   "pastZM": 64.45,
   "widestM": 0.15,
-  "frontZM": 64.0,
+  "frontZM": 63.7,
   "bearers": 2
  }
 }
