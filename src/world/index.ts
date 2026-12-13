@@ -20,7 +20,7 @@ import { InsideAir, floorsOf, roomMurkOf } from './air.ts';
 import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
-import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
+import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, waterAtOf, type Ring, type Wake } from './outside.ts';
 import { RoomWater, coneFactsOf, feetOf, risenOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
@@ -392,6 +392,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       if (area?.outside) exposure = exposureAt(look, areas, area, picture.eyes.p);
       // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
       outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
+      // The open water by place, as the air: the place's ripples and glint where a row of `water.byArea` holds.
+      outside.setWaterPlace(waterAtOf(look, areas, picture.eyes.p, seed));
       builtSheets = picture.things.filter((thing): thing is BuiltWater => thing.is === 'water');
       // For an eye in a room the record takes the parts of that room's water, as the room's own drawing takes them.
       builtDrawn = builtSheets.length > 0 ? waterDrawnOf(builtSheets, picture.eyes.p, waterFacts, area && !area.outside ? roomPartsOf(picture, roundSides, area, look.water.mirrorKeepUnderM) : []) : [];

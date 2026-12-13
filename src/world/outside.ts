@@ -316,6 +316,10 @@ uniform vec2 uFresnel;
 uniform vec2 uFade;
 uniform vec4 uCalm;
 uniform vec2 uBend;
+uniform vec4 uPlaceWaves[${waves}];
+uniform vec4 uPlaceGlint;
+uniform vec4 uPlaceLean;
+uniform vec4 uPlaceMirror;
 uniform vec4 uWeedShape;
 uniform vec4 uWeedSpeck;
 uniform vec2 uWeedSlant;
@@ -366,6 +370,16 @@ void main() {
     // A wave finer than the picture can hold goes out smoothly, so far water lies calm.
     float turn = abs(dot(dx, w.xy)) + abs(dot(dy, w.xy));
     g += w.xy * (w.w * cos(ph) * (1.0 - smoothstep(uFade.x, uFade.y, turn)));
+  }
+  // The place's own fine ripples (the look file's water.byArea, by where the eyes stand): laid over the water's
+  // own, which stay as they are, so nothing slides as a place comes in; their height grows with the place's share.
+  if (uPlaceGlint.w > 0.0) {
+    for (int i = 0; i < ${waves}; i++) {
+      vec4 w = uPlaceWaves[i];
+      float ph = dot(vWorld.xz, w.xy) + uTime * w.z;
+      float turn = abs(dot(dx, w.xy)) + abs(dot(dy, w.xy));
+      g += w.xy * (w.w * cos(ph) * (1.0 - smoothstep(uFade.x, uFade.y, turn)));
+    }
   }
   float calm = texture(tNoise, vec3(vWorld.xz * uCalm.x, 0.31) + vec3(uTime * uCalm.y, 0.0, 0.0)).r;
   g *= uCalm.z + uCalm.w * calm;
@@ -434,6 +448,18 @@ void main() {
   vec3 deepLit = uSkyColor + uSunColor * (lit * max(uSunDir.y, 0.0) * uDeepSun);
   vec3 col = uDeep * deepLit * (1.0 - fres) + refl * fres;
   col = mix(col, uWakeGlint.rgb, glint);
+  // The place's glint (water.byArea): a ripple's face that leans toward the eye shows the pale sky low over the
+  // water, the more the flatter the eye looks along it. Far off, where the ripples are finer than the picture can
+  // hold, it goes over into an even share. Where the mirror shows a dark thing the water stays dark. A mix toward
+  // the sky's colour, never a sum, and nothing at all where the place has no row.
+  if (uPlaceGlint.w > 0.0) {
+    vec2 toEyeFlat = V.xz / max(length(V.xz), 0.0001);
+    float sharp = smoothstep(uPlaceLean.x, uPlaceLean.y, -dot(g, toEyeFlat));
+    float fineR = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uPlaceMirror.w;
+    float placeGlint = uPlaceGlint.w * pow(1.0 - V.y, uPlaceLean.z) * mix(sharp, uPlaceLean.w, smoothstep(uFade.x, uFade.y, fineR));
+    placeGlint *= uPlaceMirror.z + (1.0 - uPlaceMirror.z) * smoothstep(uPlaceMirror.x, uPlaceMirror.y, dot(refl, vec3(0.2126, 0.7152, 0.0722)));
+    col = mix(col, uPlaceGlint.rgb, min(placeGlint, 1.0));
+  }
   // Scum (./afloat.ts, scumShare): a thin pale skin in patches, drawn to every waterline by the shore, open where
   // something has passed. It lies under the duckweed and hides the black water and its mirror by the look file's share.
   float shoreHere = texture(tShore, (vWorld.xz - uShore.xy) * uShore.zw).r;
@@ -988,6 +1014,62 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
   }
   return at;
 }
+
+/**
+ * The open water where the eyes stand (`water.byArea` of the look file). `share`: how far the place's row holds, 0
+ * where none does. `waves`: the place's own ripples, as `ripples` makes the water's own, each one's height already
+ * times the share. `bend`: how far a ripple bends the mirror. The glint's numbers are the row's own.
+ */
+export interface WaterAt {
+  share: number; waves: [number, number, number, number][]; bend: number;
+  glint01: number; glintColour: Triple; glintLean: readonly [number, number]; glintGraze: number; glintFarTurnsPerM: number; glintFar01: number;
+  glintMirror: readonly [number, number]; glintMirrorFloor01: number;
+}
+
+/** The place's own ripples: made as the water's own are, from a stream of their own, so the water's own stay as they are. */
+export function placeRipples(seed: number, count: number, row: LookNumbers['water']['byArea'][string]): [number, number, number, number][] {
+  const s = new Random(seed).stream('world.look.ripples.place');
+  const [shortest, longest] = row.rippleLengthM;
+  const [slowest, fastest] = row.rippleSpeedMps;
+  const [heading, spread] = row.rippleHeadingDeg.map((d) => (d * Math.PI) / 180);
+  const out: [number, number, number, number][] = [];
+  for (let i = 0; i < count; i += 1) {
+    const share = count === 1 ? 0 : i / (count - 1);
+    const turn = s.range(heading - spread, heading + spread);
+    const length = shortest * Math.pow(longest / shortest, share);
+    const k = (Math.PI * 2) / length;
+    const speed = slowest + (fastest - slowest) * s.next();
+    out.push([Math.cos(turn) * k, Math.sin(turn) * k, k * speed * (i % 2 ? -1 : 1), row.rippleSlope / k]);
+  }
+  return out;
+}
+
+/**
+ * The open water where the eyes stand: the row of the area that has one (`water.byArea`), by its share at the place
+ * (placeShare, as the air's rows come in). Where no row holds, the share is 0, there are no ripples of a place, the
+ * bend is the file's own to the last bit, and the water draws as the file alone has it. One set of numbers holds
+ * for a whole frame: the water of a place and of its neighbour are never drawn by two sets, so no line lies between them.
+ */
+export function waterAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[], seed: number): WaterAt {
+  const w = look.water;
+  const none: WaterAt = { share: 0, waves: [], bend: w.rippleBend, glint01: 0, glintColour: [0, 0, 0], glintLean: [0, 1], glintGraze: 0, glintFarTurnsPerM: 0, glintFar01: 0, glintMirror: [0, 1], glintMirrorFloor01: 1 };
+  let best: WaterAt = none;
+  for (const id of Object.keys(w.byArea)) {
+    const area = areas.find((a) => a.id === id);
+    if (!area) continue;
+    const row = w.byArea[id];
+    const share = placeShare(area.bounds, row.fromEdgeM, p);
+    // Where two rows hold at once the one that holds more is drawn: rows are never summed.
+    if (share === 0 || share <= best.share) continue;
+    best = {
+      share, waves: placeRipples(seed, w.rippleCount, row).map(([x, z, t, h]) => [x, z, t, h * share]),
+      bend: share === 1 ? row.rippleBend : w.rippleBend + (row.rippleBend - w.rippleBend) * share,
+      glint01: row.glint01, glintColour: row.glintColour, glintLean: row.glintLean, glintGraze: row.glintGraze, glintFarTurnsPerM: (Math.PI * 2) / row.glintFarLengthM, glintFar01: row.glintFar01,
+      glintMirror: row.glintMirror, glintMirrorFloor01: row.glintMirrorFloor01,
+    };
+  }
+  return best;
+}
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
 /** The lines of the swamp's water as its material takes them, by the look's numbers for the water: with the carried light on a wake where the look file holds its keys, and without it the lines of before the keys stood. */
@@ -1178,6 +1260,8 @@ export class OutsideLook implements DrawableScene {
         uDeep: { value: vec(w.deepColour) }, uDeepSun: { value: w.deepSun01 }, uWeed: { value: vec(w.weedColour, w.weedLight) }, uFresnel: { value: new THREE.Vector2(w.fresnelFloor01, w.fresnelPower) },
         uFade: { value: new THREE.Vector2(...w.rippleFade) }, uCalm: { value: new THREE.Vector4(1 / w.calmPatchM, w.calmDriftPerSecond, w.calmFloor01, w.calmGain) },
         uBend: { value: new THREE.Vector2(w.rippleBend, w.bendFadePerM) },
+        // The water by place: nothing until a place is handed (setWaterPlace); a share of 0 draws the file's own water alone.
+        uPlaceWaves: { value: Array.from({ length: w.rippleCount }, () => new THREE.Vector4()) }, uPlaceGlint: { value: new THREE.Vector4() }, uPlaceLean: { value: new THREE.Vector4(0, 1, 0, 0) }, uPlaceMirror: { value: new THREE.Vector4(0, 1, 1, 0) },
         uWeedShape: { value: new THREE.Vector4(1 / w.weedPatchM, 1 / w.weedFineM, w.weedFineShare01, 1 - w.weedCover01) },
         uWeedSpeck: { value: new THREE.Vector4(w.weedEdge01, 1 / w.weedSpeckM, w.weedSpeckShare01, w.weedMirror01) },
         uWeedSlant: { value: new THREE.Vector2(...w.weedSlant) },
@@ -1348,6 +1432,16 @@ export class OutsideLook implements DrawableScene {
   }
 
   /** Says what the outside's air and sky are where the eyes stand now (`outsideAtOf`). */
+  /** Hands the open water where the eyes stand (waterAtOf): the place's ripples and glint, or none of them. */
+  setWaterPlace(at: WaterAt): void {
+    const u = this.waterMaterial.uniforms;
+    (u.uPlaceWaves.value as THREE.Vector4[]).forEach((slot, i) => { const wave = at.waves[i]; if (wave) slot.set(...wave); else slot.set(0, 0, 0, 0); });
+    (u.uBend.value as THREE.Vector2).x = at.bend;
+    (u.uPlaceGlint.value as THREE.Vector4).set(at.glintColour[0], at.glintColour[1], at.glintColour[2], at.share * at.glint01);
+    (u.uPlaceLean.value as THREE.Vector4).set(at.glintLean[0], at.glintLean[1], at.glintGraze, at.glintFar01);
+    (u.uPlaceMirror.value as THREE.Vector4).set(at.glintMirror[0], at.glintMirror[1], at.glintMirrorFloor01, at.glintFarTurnsPerM);
+  }
+
   setPlace(at: OutsideAt): void {
     this.at = at;
   }
