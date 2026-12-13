@@ -1,0 +1,24 @@
+{
+  "note": "The numbers of pipeline/blender/boardwalk/mend_deck.py, take 1: a step on two laid plank files of the boardwalk, before weather_planks.py (no bake run). Lengths in metres, angles in degrees. A board is named by the middle of its box as laid (`board`). `do`: `lay` lays it level with its middle at `to`, its long side at `yawDeg` in plan (from +x toward +z); `copy` lays the named board once more (`turned`: end for end; `uv`: its place on the sheet moved by so much); `drop` takes it out of the file. The deck's boards lie with their middles at y -0.72 (their tops at the layout's -0.7, as the boards behind them); a board on the bed lies at the bed's height there.",
+  "take": 1,
+  "files": [
+    {
+      "file": "boardwalk-last-run-to-the-break.glb",
+      "boards": [
+        { "do": "drop", "board": [0.265, -0.729, 40.872], "why": "a short board that sloped, in the row before the hole; a whole board takes its row" },
+        { "do": "copy", "board": [-0.076, -0.723, 45.061], "to": [0.0, -0.72, 40.87], "yawDeg": 180, "turned": true, "uv": [0.37, 0.0], "why": "the row at z 40.87, whole" },
+        { "do": "copy", "board": [-0.043, -0.71, 43.404], "to": [0.03, -0.72, 40.61], "yawDeg": 180, "turned": true, "uv": [0.61, 0.0], "why": "the row at z 40.61, where the deck had no board and the walker stops" },
+        { "do": "lay", "board": [-0.367, -0.749, 40.33], "to": [-0.367, -0.72, 40.33], "yawDeg": 180, "why": "the short board of the row at z 40.33, level" },
+        { "do": "lay", "board": [-0.217, -0.749, 40.098], "to": [-0.217, -0.72, 40.098], "yawDeg": 180, "why": "the last board, level" }
+      ]
+    },
+    {
+      "file": "torn-planks-at-the-break.glb",
+      "boards": [
+        { "do": "lay", "board": [0.159, -0.539, 40.197], "to": [0.5, -0.72, 40.34], "yawDeg": 183, "why": "the top board of the heap, laid level into the row at z 40.33, right of its short board" },
+        { "do": "lay", "board": [0.019, -0.657, 40.299], "to": [-1.35, -2.12, 41.2], "yawDeg": 242, "why": "off the heap, onto the bed left of the deck" },
+        { "do": "lay", "board": [0.342, -0.619, 40.22], "to": [1.3, -2.2, 41.45], "yawDeg": 110, "why": "off the heap, onto the bed right of the deck" }
+      ]
+    }
+  ]
+}

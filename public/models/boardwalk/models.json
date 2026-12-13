@@ -41,8 +41,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 10588,
-   "bytes": 597544
+   "triangles": 10896,
+   "bytes": 613328
   },
   {
    "part": "boardwalk.bracket-fungus",
@@ -145,7 +145,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 45568,
-   "bytes": 1951588
+   "bytes": 1951600
   },
   {
    "part": "boardwalk.trunk-boardwalk-left",

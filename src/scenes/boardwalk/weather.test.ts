@@ -412,3 +412,103 @@ describe('the fallen branch drawn anew along its laid line', () => {
     for (const [material, entry] of Object.entries(table.maps as Record<string, { colour?: string }>)) expect(entry.colour, material).not.toBe(branch.sheet.file);
   });
 });
+
+// The deck mended at the break (pipeline/blender/boardwalk/mend_deck.py, a step before the planks' weathering; the
+// reader's words in the deputy's note n4726, d: the approved picture has "a level mossy deck"; kit/00-README.md: "the
+// boardwalk holds what S02 shows, with its broken end"). As laid, the deck had no board at the walker's stop at the
+// broken end, its last boards sloped, and three torn boards lay heaped on them.
+interface DeckNumbers { take: number; files: { file: string; boards: { do: string; board: number[]; to?: number[] }[] }[] }
+interface DeckLayout {
+  areas: {
+    unit?: string; floor_y: number; water_level_y: number; path: { p: number[]; stop_s: number }[];
+    solids: { name: string; kind: string; centre: number[]; size: number[]; turn_y_deg?: number }[];
+  }[];
+}
+const mend = json<DeckNumbers>('pipeline/blender/boardwalk/mend_deck.json');
+
+describe('the deck mended at the break', () => {
+  const area = json<DeckLayout>('world/layout.json').areas.filter((a) => a.unit === UNIT)[0];
+  const run = area.solids.filter((solid) => solid.kind === 'platform').sort((a, b) => a.centre[2] - b.centre[2])[0];
+  const top = run.centre[1] + run.size[1] / 2;
+  const [x0, x1] = [run.centre[0] - run.size[0] / 2, run.centre[0] + run.size[0] / 2];
+  const [z0, z1] = [run.centre[2] - run.size[2] / 2, run.centre[2] + run.size[2] / 2];
+  const slug = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const deckFile = table.parts.filter((p) => p.part === `${UNIT}.${slug(run.name)}`)[0].file;
+  /** The faces of a file that look up, as [the three corners, the middle's height]. */
+  const tops = (file: string): { corners: number[][]; y: number }[] => {
+    const out: { corners: number[][]; y: number }[] = [];
+    const points = numbersOf(file, 'POSITION');
+    const glb = readGlb(resolve(ROOT, folder, file));
+    let k = 0;
+    for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+      const mine = points[k] as number[][]; k += 1;
+      const ia = glb.json.accessors[prim.indices as number]; const iv = glb.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+      const index = (i: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + i * 4) : glb.bin.readUInt16LE(i0 + i * 2));
+      for (let f = 0; f < ia.count; f += 3) {
+        const [a, b, c] = [mine[index(f)], mine[index(f + 1)], mine[index(f + 2)]];
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const twice = Math.hypot(...n);
+        if (twice < 1e-12 || n[1] / twice < 0.8) continue;
+        out.push({ corners: [a, b, c], y: (a[1] + b[1] + c[1]) / 3 });
+      }
+    }
+    return out;
+  };
+  /** Whether a board's top of the deck lies under a place in plan, at the height of the layout's floor. */
+  const boardUnder = (faces: { corners: number[][]; y: number }[], x: number, z: number): boolean => faces.some(({ corners: [a, b, c], y }) => {
+    if (Math.abs(y - top) > 0.03) return false;
+    const side = (p: number[], q: number[]): number => (q[0] - p[0]) * (z - p[2]) - (q[2] - p[2]) * (x - p[0]);
+    const [s1, s2, s3] = [side(a, b), side(b, c), side(c, a)];
+    return (s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0);
+  });
+
+  it('names files of the planks\' step, each marked with this step\'s take and with the weathering\'s', () => {
+    expect(mend.files.length).toBeGreaterThan(0);
+    expect(mend.files.map((row) => row.file)).toContain(deckFile);
+    for (const row of mend.files) {
+      expect(planks.files.map((p) => p.file), row.file).toContain(row.file);
+      const extras = (readGlb(resolve(ROOT, folder, row.file)).json as unknown as { asset: { extras?: { mendDeck?: number; weatherPlanks?: number } } }).asset.extras;
+      expect(extras?.mendDeck, row.file).toBe(mend.take);
+      expect(extras?.weatherPlanks, row.file).toBe(planks.take);
+      for (const deed of row.boards) expect(['lay', 'copy', 'drop'], row.file).toContain(deed.do);
+    }
+  });
+
+  it('has a board of the deck under the walker at every point of the layout\'s path inside the last run, and at his stop at the broken end a body\'s width of it', () => {
+    const faces = tops(deckFile);
+    // Inside: a point on the seam with the run before it lies on that run's last board as much as on this one's first.
+    const onRun = area.path.filter(({ p }) => p[0] > x0 && p[0] < x1 && p[2] > z0 + 0.05 && p[2] < z1 - 0.05 && Math.abs(p[1] - top) < 1e-6);
+    expect(onRun.length).toBeGreaterThan(0);
+    for (const { p } of onRun) expect(boardUnder(faces, p[0], p[2]), `no board under [${p.join(', ')}]`).toBe(true);
+    const stop = onRun.filter(({ stop_s }) => stop_s > 0).sort((a, b) => a.p[2] - b.p[2])[0];
+    expect(stop).toBeDefined();
+    for (const dx of [-0.25, 0, 0.25]) expect(boardUnder(faces, stop.p[0] + dx, stop.p[2]), `no board at the stop, ${dx} m aside`).toBe(true);
+    // A copy with the boards of that row away: caught.
+    const without = faces.filter(({ corners }) => !corners.every((c) => Math.abs(c[2] - stop.p[2]) < 0.2));
+    expect(boardUnder(without, stop.p[0], stop.p[2])).toBe(false);
+  });
+
+  it('lays the tops of the last metre of the deck level, at the height of the layout\'s floor: none dips and none stands up', () => {
+    // MEASURED on the file before this step: tops from 0.10 m under the floor to 0.02 m over it (boards sloped 3 to 7 degrees).
+    const last = tops(deckFile).filter(({ corners, y }) => y > top - 0.15 && corners.every((c) => c[2] > z0 && c[2] < z0 + 1));
+    expect(last.length).toBeGreaterThan(100);
+    // The beams the boards lie on show their tops between the boards, a board's thickness lower.
+    for (const { y } of last) { expect(y).toBeGreaterThan(top - 0.07); expect(y).toBeLessThan(top + 0.02); }
+  });
+
+  it('leaves no torn board heaped on the deck: what of the torn boards lies over the middle of the floor lies in the deck\'s own layer', () => {
+    const torn = mend.files.filter((row) => row.file !== deckFile);
+    expect(torn.length).toBeGreaterThan(0);
+    for (const row of torn) {
+      let over = 0;
+      for (const points of numbersOf(row.file, 'POSITION')) for (const p of points ?? []) {
+        if (p[0] < x0 + 0.1 || p[0] > x1 - 0.1 || p[2] < z0 || p[2] > z1 || p[1] < area.water_level_y) continue;
+        over += 1;
+        expect(p[1], `${row.file}: a point over the floor at [${p.join(', ')}]`).toBeLessThan(top + 0.02);
+        expect(p[1], `${row.file}: a point over the floor at [${p.join(', ')}]`).toBeGreaterThan(top - 0.08);
+      }
+      // One torn board lies in the deck's last rows.
+      expect(over, row.file).toBeGreaterThan(0);
+    }
+  });
+});
