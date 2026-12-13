@@ -1,0 +1,16 @@
+COUNTS at the rough tier, 640x360 (230,400 pixels a view), tick 0, seed 1936: the quality branch at 4b5671af against main 8f77a8ff; a pixel differs where any of its four numbers does.
+causeway.test: 24304 of 230400 differ; columns 0 to 639, rows 198 to 359; 20634 by more than 8 levels of 255
+crossing.test: 39893 of 230400 differ; columns 0 to 639, rows 149 to 359; 25060 by more than 8 levels of 255
+gate.test: 10337 of 230400 differ; columns 0 to 639, rows 322 to 359; 8960 by more than 8 levels of 255
+landing.test: 104 of 230400 differ; columns 257 to 289, rows 107 to 132; 1 by more than 8 levels of 255
+boardwalk.test: 8440 of 230400 differ; columns 124 to 457, rows 80 to 155; 5385 by more than 8 levels of 255
+boardwalk.look: 9542 of 230400 differ; columns 124 to 497, rows 123 to 207; 6642 by more than 8 levels of 255
+hands.test: 3130 of 230400 differ; columns 394 to 639, rows 190 to 257; 1709 by more than 8 levels of 255
+alligator.test: 965 of 230400 differ; columns 35 to 313, rows 0 to 44; 13 by more than 8 levels of 255
+logrun.test: 0 of 230400 differ
+roots.test: 0 of 230400 differ
+flooded.test: 0 of 230400 differ
+heart.test: 0 of 230400 differ
+escape.test: 0 of 230400 differ
+sideroom.test: 0 of 230400 differ
+spider.test: 0 of 230400 differ

@@ -1,0 +1,6 @@
+causeway.test rough: draw calls 1,383 main, 1,823 head; triangles 5,779,468 main, 7,866,129 head; seconds 49.1 main, 52.5 head
+causeway.test preview: draw calls 3,457 main, 5,145 head; triangles 35,513,361 main, 53,000,223 head; seconds 112.2 main, 133.2 head
+crossing.test rough: draw calls 1,452 main, 1,939 head; triangles 6,610,667 main, 9,170,456 head; seconds 48.8 main, 51.1 head
+crossing.test preview: draw calls 3,745 main, 5,621 head; triangles 39,233,681 main, 58,701,835 head; seconds 112.0 main, 129.7 head
+gate.test rough: draw calls 1,317 main, 1,650 head; triangles 5,176,876 main, 6,610,122 head; seconds 44.1 main, 48.7 head
+gate.test preview: draw calls 3,061 main, 4,321 head; triangles 31,422,689 main, 45,484,191 head; seconds 120.8 main, 132.4 head

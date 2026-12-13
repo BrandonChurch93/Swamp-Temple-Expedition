@@ -1,0 +1,38 @@
+Raw ends, one file at a time (npx vitest run <one file>), at 4b5671af; the first line is the type check (npx tsc --noEmit -p .).
+tsc: exit 0 0 lines
+src/scenes/causeway/pond.test.ts : Test Files 1 passed (1); Tests 5 passed (5);
+src/scenes/causeway/causeway.test.ts : Test Files 1 passed (1); Tests 7 passed (7);
+src/scenes/causeway/weir.test.ts : Test Files 1 passed (1); Tests 11 passed (11);
+src/scenes/causeway/sample/bed.test.ts : Test Files 1 passed (1); Tests 5 passed (5);
+src/scenes/causeway/sample/before.test.ts : Test Files 1 passed (1); Tests 5 passed (5);
+src/scenes/causeway/sample/cover.test.ts : Test Files 1 passed (1); Tests 1 passed (1);
+src/scenes/causeway/sample/fallen.test.ts : Test Files 1 passed (1); Tests 18 passed (18);
+src/scenes/causeway/sample/head.test.ts : Test Files 1 passed (1); Tests 48 passed (48);
+src/scenes/causeway/sample/others.test.ts : Test Files 1 passed (1); Tests 14 passed (14);
+src/scenes/causeway/sample/plinth.test.ts : Test Files 1 passed (1); Tests 8 passed (8);
+src/scenes/causeway/sample/stone.test.ts : Test Files 1 passed (1); Tests 10 passed (10);
+tests/scenes/checks.test.ts : Test Files 1 passed (1); Tests 9 passed (9);
+tests/scenes/checks-parts.test.ts : Test Files 1 passed (1); Tests 11 passed (11);
+tests/scenes/hero-files.test.ts : Test Files 1 passed (1); Tests 2 passed (2);
+tests/scenes/hero-fallen.test.ts : Test Files 1 passed (1); Tests 14 passed (14);
+tests/scenes/hero-waters.test.ts : Test Files 1 passed (1); Tests 10 passed (10);
+tests/scenes/causeway-vines.test.ts : Test Files 1 passed (1); Tests 5 passed (5);
+tests/scenes/ground-kinds.test.ts : Test Files 1 passed (1); Tests 4 passed (4);
+tests/scenes/near.test.ts : Test Files 1 passed (1); Tests 5 passed (5);
+tests/world/upper-water.test.ts : Test Files 1 passed (1); Tests 8 passed (8);
+tests/world/outside.test.ts : Test Files 1 passed (1); Tests 22 passed (22);
+tests/world/water-drawn.test.ts : Test Files 1 passed (1); Tests 7 passed (7);
+tests/world/index.test.ts : Test Files 1 passed (1); Tests 37 passed (37);
+tests/world/surfaces.test.ts : Test Files 1 passed (1); Tests 71 passed (71);
+tests/world/flying-water.test.ts : Test Files 1 passed (1); Tests 6 passed (6);
+tests/world/glow-core.test.ts : Test Files 1 passed (1); Tests 10 passed (10);
+tests/world/room-tint.test.ts : Test Files 1 passed (1); Tests 5 passed (5);
+src/scenes/logrun/stone.test.ts : Test Files 1 passed (1); Tests 5 passed (5);
+src/scenes/sideroom/made.test.ts : Test Files 1 passed (1); Tests 9 passed (9);
+src/scenes/flooded/made.test.ts : Test Files 1 passed (1); Tests 10 passed (10);
+src/scenes/crossing/models.test.ts : Test Files 1 passed (1); Tests 9 passed (9);
+src/scenes/landing/models.test.ts : Test Files 1 passed (1); Tests 7 passed (7);
+tests/tools/parts-hash.test.mjs : Test Files 1 passed (1); Tests 11 passed (11);
+tests/tools/parts-planned.test.mjs : Test Files 1 passed (1); Tests 11 passed (11);
+tests/world/look.test.ts : Test Files 1 passed (1); Tests 8 passed (8);
+done
