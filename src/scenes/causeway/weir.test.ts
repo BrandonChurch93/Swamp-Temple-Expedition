@@ -194,7 +194,7 @@ describe("the rims of the causeway's own water", () => {
 });
 
 /** The look's surface for running water built as made files (config/look.json, surfaces.byName): named by the files' material alone, and here. */
-const SURFACE = 'torrent-water';
+const SURFACE = 'causeway-running-water';
 
 describe("the causeway's running water", () => {
   it('is two made files, one a side, each as the record has it byte for byte, of one surface, the look\'s for running water, with the marks that surface reads', () => {

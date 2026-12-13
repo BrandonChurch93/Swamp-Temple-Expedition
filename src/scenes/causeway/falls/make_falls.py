@@ -8,8 +8,8 @@ Writes, with Python's standard library alone and no clock and no random source o
   src/scenes/causeway/falls.json                          the record the drawing reads (the files, their bytes and hashes)
 
 Every point stands in the frame of world/layout.json (metres, +y up): a file is drawn with no pose. One surface,
-the look's `torrent-water` (config/look.json, surfaces.byName: "any other falling or running water built as made
-files"), with the maker's marks that surface reads: `_TINT` (0 the water's own colour, 1 its foam) and `_FLOW`
+the look's `causeway-running-water` (config/look.json, surfaces.byName: clear running water, a row of the causeway's
+own by the deputy's note n4734 of Dec 12, 2026; `torrent-water` is opaque brown and read here as cream paper), with the maker's marks that surface reads: `_TINT` (0 the water's own colour, 1 its foam) and `_FLOW`
 (metres across the fall, metres down it along its own arc).
 
 Run from the root of the repository:  python3 src/scenes/causeway/falls/make_falls.py
@@ -23,7 +23,7 @@ import struct
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
 SEED = 1304
-MATERIAL = 'torrent-water'
+MATERIAL = 'causeway-running-water'
 
 # The flight as world/layout.json has it (area 3; read for the hand-in of round 2 and written out here): six risers,
 # each 0.2 m tall, the first under the front of the paving at z 20.0, a tread of 0.35 m between two, between the
@@ -182,8 +182,17 @@ def veil(mesh, draw, x0, x1, lip_z, top, foot, out_lo, out_hi, steps=8, lift=0.0
                 n = (-n[0], -n[1], -n[2])
             line.append(mesh.point(p, n, tangent + (1.0,), (j / cols, s), tint, (p[0], s)))
         ids.append(line)
+    # One film on the tread and over the lip; under the lip it parts into strands with the stone seen between them,
+    # as S04 has every sheet: a strand one to four runs wide, then a gap of one or two that opens a little way down.
+    part = []
+    while len(part) < cols:
+        part += [0] * int(draw.between(1, 4.999))
+        for _ in range(int(draw.between(1, 2.999))):
+            part.append(int(draw.between(2, 4.999)))
     for j in range(cols):
         for k in range(rows - 1):
+            if part[j] and k >= part[j]:
+                continue
             a, b, c, d = ids[j][k], ids[j + 1][k], ids[j][k + 1], ids[j + 1][k + 1]
             mesh.i += [a, c, b, b, c, d]
     return land
