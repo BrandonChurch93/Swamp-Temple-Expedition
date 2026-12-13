@@ -1,0 +1,42 @@
+WHO: /root/tools_builder, note n4804, the worktree out/work/n4804/wt (sparse; a fresh checkout)
+WHAT: CONTROL: main's file, unchanged (bd5306b05), in the fresh worktree, before the mend
+BRANCH: agent/tools-film-test-scratch
+HEAD: bd5306b0551f21230a57eeaf6c63a57edf274963
+CHANGED AGAINST HEAD: 0 files
+tests/tools/film.test.mjs, git's sum of the file as it lies: 025838c494e891ba129f91810a07113b6c44ebc4
+out/work/tests BEFORE: NOT THERE (the worktree has no out/ at all)
+FREE MB AT START: work 812, memory 2623
+TIME: 4:49:18 PM MT, Dec 13, 2026
+COMMAND: npx vitest run tests/tools/film.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4804/wt
+
+ ❯  others  tests/tools/film.test.mjs (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/film.test.mjs [ tests/tools/film.test.mjs ]
+Error: ENOENT: no such file or directory, mkdtemp '/home/user/workspace/Swamp-Temple-Expedition/out/work/n4804/wt/out/work/tests/film-XXXXXX'
+ ❯ tests/tools/film.test.mjs:299:19
+    297|
+    298| describe('a film of frames made by code', () => {
+    299|   const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-'…
+       |                   ^
+    300|   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+    301|   const fresh = (name, over = {}) => filmSettings(given({ folder: `out…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  23:49:19
+   Duration  367ms (transform 120ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 2
+out/work/tests AFTER: NOT THERE (the worktree has no out/ at all)
+CHANGED AGAINST HEAD AFTER: 0 files
+FREE MB AT END: work 812
+RC: 1

@@ -1,0 +1,36 @@
+WHO: /root/tools_builder, note n4804, the worktree out/work/n4804/wt (sparse; a fresh checkout)
+WHAT: RUN 2 of the mend: the branch's head, out/work/tests STANDING (left by run 1)
+BRANCH: agent/tools-film-test-scratch
+HEAD: 884a64f6ba8060f532970cbe4229b3dfd1aa1927
+CHANGED AGAINST HEAD: 0 files
+tests/tools/film.test.mjs, git's sum of the file as it lies: cd8ba6664b779d9f690eca90d21f954cfded546c
+out/work/tests BEFORE: STANDING, 0 entries in it
+FREE MB AT START: work 812, memory 2623
+TIME: 4:49:53 PM MT, Dec 13, 2026
+COMMAND: npx vitest run tests/tools/film.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/n4804/wt
+
+ ✓  others  tests/tools/film.test.mjs (60 tests) 11192ms
+       ✓ draws nothing again where nothing changed, and gives the same film  452ms
+       ✓ draws only the chunk whose take changed  692ms
+       ✓ draws again a chunk whose file is no longer the one its record names, and one whose record is gone  735ms
+       ✓ draws every chunk again on another commit of the code that draws  893ms
+       ✓ is caught where its frames were brought to BT.601 and the file is tagged BT.709  370ms
+       ✓ is caught where the chunks were joined in another order  1598ms
+       ✓ adds the sound and still copies the picture  1159ms
+       ✓ draws in no more lanes at once than the render processes of one machine  1949ms
+     ✓ gives no film and writes no record of one where the joined file is not as its chunks are  1261ms
+
+ Test Files  1 passed (1)
+      Tests  60 passed (60)
+   Start at  23:49:54
+   Duration  11.50s (transform 98ms, setup 0ms, import 139ms, tests 11.19s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 12
+out/work/tests AFTER: STANDING, 0 entries in it
+CHANGED AGAINST HEAD AFTER: 0 files
+FREE MB AT END: work 812
+RC: 0

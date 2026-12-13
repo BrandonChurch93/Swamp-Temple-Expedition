@@ -1,0 +1,4 @@
+1-control-main RC 1 seconds 2
+2-mend-no-folder RC 0 seconds 13
+3-mend-folder-standing RC 0 seconds 12
+4-tsc RC 0 seconds 2

@@ -1,0 +1,15 @@
+WHO: /root/tools_builder, note n4804
+TIME: 4:49:00 PM MT, Dec 13, 2026
+MAIN ON GITHUB (git ls-remote origin main): bd5306b0551f21230a57eeaf6c63a57edf274963
+COMMAND: git worktree add --no-checkout -b agent/tools-film-test-scratch out/work/n4804/wt bd5306b0551f21230a57eeaf6c63a57edf274963
+Preparing worktree (new branch 'agent/tools-film-test-scratch')
+RC: 0
+sparse-checkout RC: 0
+Already on 'agent/tools-film-test-scratch'
+checkout RC: 0
+node_modules: 81 links to the main clone's packages
+BRANCH: agent/tools-film-test-scratch
+HEAD: bd5306b0551f21230a57eeaf6c63a57edf274963
+CHANGED AGAINST HEAD: 0 files
+out/ in the worktree: ls: cannot access 'out/work/n4804/wt/out': No such file or directory 
+FREE AFTER: work 812 MB

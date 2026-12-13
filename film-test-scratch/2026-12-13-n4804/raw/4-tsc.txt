@@ -1,0 +1,8 @@
+WHO: /root/tools_builder, note n4804, the worktree out/work/n4804/wt
+HEAD: 884a64f6ba8060f532970cbe4229b3dfd1aa1927
+TIME: 4:50:42 PM MT, Dec 13, 2026
+COMMAND: npx tsc --noEmit -p .
+---- output
+---- end of output
+WALL SECONDS: 2
+RC: 0
