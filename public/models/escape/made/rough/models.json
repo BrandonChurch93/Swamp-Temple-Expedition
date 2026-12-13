@@ -43,8 +43,8 @@
     "torrent-water"
    ],
    "triangles": 51340,
-   "bytes": 2400156,
-   "sha256": "2fd60507499c0488bd7b926cedeb5229988af337552e211df9c656e170f7c42e"
+   "bytes": 2400152,
+   "sha256": "6049f49c870c02b0127873fe42ff3b66e0f925d9ad272285e355dbde6d031340"
   }
  ],
  "held": [],
@@ -61,12 +61,12 @@
    ],
    "min": [
     -2.7,
-    -0.031,
+    -0.073,
     -20.65
    ],
    "max": [
     2.7,
-    2.968,
+    1.6,
     -15.95
    ]
   }
@@ -81,7 +81,7 @@
    "command": "python3 pipeline/escape/torrents/make_torrents.py",
    "shapes": "pipeline/escape/torrents/shapes.json",
    "makerSha256": "fae7d597d8706c3b4eb8316377ad9c391f6086ed7ddb459286a38cfc434272ad",
-   "shapesSha256": "ee8a788386a6dcd0aec82755b180cc0e1b0c7c7065b431e5269889e08a72d2d4",
+   "shapesSha256": "66699c24d77f2b86d3f72086e1b5afcb98212a3e98b45ebd42fc6cde134fef36",
    "bodies": 4,
    "ridges": 2,
    "each": [
@@ -90,13 +90,13 @@
      "into": 1,
      "atZ": -18.3,
      "fromY": [
-      2.5,
-      3.0
+      0.9,
+      1.6
      ],
      "widthM": 1.5,
      "jets": 2,
-     "fallS": 0.784,
-     "footX": -1.159,
+     "fallS": 0.546,
+     "footX": -1.665,
      "footHalfM": 1.55
     },
     {
@@ -104,13 +104,13 @@
      "into": -1,
      "atZ": -18.05,
      "fromY": [
-      2.505,
-      3.0
+      0.905,
+      1.6
      ],
      "widthM": 1.0,
      "jets": 2,
-     "fallS": 0.784,
-     "footX": 1.196,
+     "fallS": 0.547,
+     "footX": 1.69,
      "footHalfM": 1.3
     }
    ],
@@ -118,12 +118,12 @@
     "left": {
      "min": [
       -2.7,
-      2.5,
+      0.9,
       -19.05
      ],
      "max": [
       -2.7,
-      2.968,
+      1.6,
       -17.55
      ],
      "points": 140
@@ -131,20 +131,20 @@
     "right": {
      "min": [
       2.7,
-      2.505,
+      0.905,
       -18.55
      ],
      "max": [
       2.7,
-      2.968,
+      1.6,
       -17.55
      ],
      "points": 140
     }
    },
    "top": {
-    "isM": 2.968,
-    "pointsBroughtDown": 757,
+    "isM": 1.6,
+    "pointsBroughtDown": 0,
     "floorY": 0
    },
    "nearestToTheWayM": 0.45
