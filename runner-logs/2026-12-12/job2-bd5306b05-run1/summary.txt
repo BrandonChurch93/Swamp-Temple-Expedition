@@ -1,0 +1,26 @@
+job 2: the same-result-twice check by the tools builder's five lines (agent/tools-report 15c8075c4, determinism/README.md), on main bd5306b05
+head: bd5306b0551f21230a57eeaf6c63a57edf274963
+tree: 1a2b9948ffee6ae0671b26dc06fb994e39804500
+tree changed files at start: 0
+node v20.20.2, npm 10.8.2, 4 processors
+SOUND_CREDENTIAL set: 0
+stop lines: work disk under 2000 MB, memory disk under 2200 MB
+start: 2026-12-12 7:27:31 PM MT
+step 1-build
+  command: npm run build
+  start: 2026-12-12 7:27:31 PM MT; free before: work 8867 MB, memory disk 3979 MB, memory available 7190 MB
+  rc: 0
+  end: 2026-12-12 7:27:35 PM MT; seconds: 4; free after: work 8867 MB, memory disk 3979 MB
+  du -sb dist: 360658777 bytes
+step 2-perform
+  command: npm run -s perform -- --take whole
+  start: 2026-12-12 7:27:35 PM MT; free before: work 8867 MB, memory disk 3979 MB, memory available 7177 MB
+  rc: 143
+  end: 2026-12-12 7:27:44 PM MT; seconds: 9; free after: work 8867 MB, memory disk 3979 MB
+step 3-walk: NOT RUN (an earlier step was red or stopped)
+step 4-take: NOT RUN (an earlier step was red or stopped)
+step 5-determinism: NOT RUN (an earlier step was red or stopped)
+end: 2026-12-12 7:27:51 PM MT
+least free in the run (the monitor, every 10 s): work 8867 MB, memory disk 3979 MB, memory available 6873 MB
+tree changed files at end: 0
+red or stopped: 1

@@ -1,0 +1,6 @@
+Runner's note, measured after the run (no project command was run again):
+- step 2 (npm run -s perform -- --take whole) ended rc 143 (128+15, SIGTERM) after 9 s with no line of output; cause NOT KNOWN.
+- no STOPPED file: the runner's monitor did not end it; free room was far above both stop lines.
+- src/perform/run-perform.mjs has no kill or signal code of its own; nothing in the kernel log.
+- one trial with a stand-in script (sleep only, same launch pattern, launching command exited at 8 s) was NOT ended: the runner's guess of a sandbox kill at the launching command's exit is not reproduced.
+- out/work/takes does not exist: nothing was written. Tree changed files: 0.
