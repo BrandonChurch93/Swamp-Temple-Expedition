@@ -673,9 +673,9 @@
   },
   "tin": {
    "colour": [
-    0.2805,
-    0.2665,
-    0.3478
+    0.3015,
+    0.3331,
+    0.4152
    ],
    "metal": 1.0,
    "rough": 0.5,
@@ -683,9 +683,9 @@
    "wear": [
     {
      "colour": [
-      0.136,
-      0.1292,
-      0.1686
+      0.1462,
+      0.1615,
+      0.2013
      ],
      "rough": 0.72,
      "metal": 0.55,
@@ -695,9 +695,9 @@
     },
     {
      "colour": [
-      0.1785,
-      0.1696,
-      0.2213
+      0.1919,
+      0.212,
+      0.2642
      ],
      "rough": 0.55,
      "perMetre": 70.0,
@@ -707,9 +707,9 @@
     },
     {
      "colour": [
-      0.3655,
-      0.3472,
-      0.4532
+      0.4518,
+      0.4991,
+      0.6222
      ],
      "rough": 0.5,
      "perMetre": 55.0,
@@ -719,9 +719,9 @@
     },
     {
      "colour": [
-      0.3825,
-      0.3634,
-      0.4743
+      0.4729,
+      0.5224,
+      0.6511
      ],
      "rough": 0.5,
      "perMetre": 150.0,
@@ -736,9 +736,9 @@
     },
     {
      "colour": [
-      0.0978,
-      0.0929,
-      0.1213
+      0.1051,
+      0.1161,
+      0.1448
      ],
      "rough": 0.7,
      "metal": 0.5,
@@ -750,9 +750,9 @@
     {
      "note": "dark streaks that run down the tin",
      "colour": [
-      0.085,
-      0.0808,
-      0.1054
+      0.0914,
+      0.1009,
+      0.1258
      ],
      "rough": 0.8,
      "metal": 0.5,
@@ -770,9 +770,9 @@
     {
      "note": "dark stains in broad patches, as old handled tin has; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tin read as one clean pale coat where the picture's is blotched dark",
      "colour": [
-      0.0723,
-      0.0687,
-      0.0897
+      0.0777,
+      0.0859,
+      0.107
      ],
      "rough": 0.75,
      "metal": 0.45,
@@ -786,9 +786,9 @@
     {
      "note": "grime on the tank, from its foot to the top of its dome; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tank was the palest part of the lantern where the picture's is its darkest tin",
      "colour": [
-      0.1062,
-      0.1009,
-      0.1317
+      0.1142,
+      0.1261,
+      0.1572
      ],
      "rough": 0.7,
      "metal": 0.5,
@@ -807,9 +807,9 @@
     {
      "note": "a darker, duller skin on the faces that look up (the tank's dome, the hood's skirt and top); after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:59 AM MT): those faces stood pale and a little green under the sky's light where the picture's are as dark as the walls",
      "colour": [
-      0.17,
-      0.1615,
-      0.2108
+      0.1828,
+      0.2019,
+      0.2516
      ],
      "rough": 0.6,
      "metal": 0.6,
@@ -821,6 +821,43 @@
       0.15,
       0.75,
       0.6
+     ]
+    },
+    {
+     "note": "round 3: a soft paler sheen on the tank",
+     "colour": [
+      0.392,
+      0.433,
+      0.5398
+     ],
+     "rough": 0.4,
+     "perMetre": 12.0,
+     "detail": 3.0,
+     "from": 0.4,
+     "to": 0.7,
+     "band01": [
+      0.1,
+      0.16,
+      0.2,
+      0.235
+     ]
+    },
+    {
+     "note": "round 3: the faces that look up take the green of the light among the leaves; the tin there is tinted against it, by how far the face looks up, and keeps its own light and dark",
+     "colour": [
+      1.18,
+      0.96,
+      1.08
+     ],
+     "blend": "MULTIPLY",
+     "perMetre": 10.0,
+     "detail": 2.0,
+     "from": 0.9,
+     "to": 1.3,
+     "up": [
+      0.05,
+      0.55,
+      1.0
      ]
     },
     {
@@ -842,9 +879,9 @@
     },
     {
      "colour": [
-      0.442,
-      0.4199,
-      0.5481
+      0.5702,
+      0.6298,
+      0.7851
      ],
      "rough": 0.35,
      "perMetre": 60.0,
@@ -861,16 +898,16 @@
      "note": "rust in patches; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): fewer patches, a duller and darker brown",
      "note406": "Dec 12, 2026, 1:57 AM MT, beside T-B (the deputy's n4406, point 3): the broad patches leave the tank and stay on the rest: in T-B the tank is grey steel with a few small flakes and thin lines at its seams; measured orange share of the tank 0.423 against 0.122 (before: band01 none)",
      "colour": [
-      0.11,
-      0.058,
-      0.034
+      0.0792,
+      0.0551,
+      0.0425
      ],
      "rough": 0.92,
      "metal": 0.05,
      "perMetre": 26.0,
      "detail": 5.0,
-     "from": 0.63,
-     "to": 0.73,
+     "from": 0.655,
+     "to": 0.705,
      "notOn": "worn",
      "note3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the tin stood cleaner than the picture's, which is blotched with rust on every part; the patches are more now (from 0.555 to 0.7, were 0.58 to 0.72).",
      "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin, a little redder (before: colour [0.11, 0.058, 0.034], from 0.555, to 0.7)",
@@ -885,16 +922,16 @@
     {
      "note": "small crisp flakes of rust on the tank: in place of the broad patches there, as T-B has them (Dec 12, 2026, 1:57 AM MT, the deputy's n4406, point 3)",
      "colour": [
-      0.11,
-      0.058,
-      0.034
+      0.0792,
+      0.0551,
+      0.0425
      ],
      "rough": 0.92,
      "metal": 0.05,
      "perMetre": 60.0,
      "detail": 5.0,
-     "from": 0.66,
-     "to": 0.69,
+     "from": 0.69,
+     "to": 0.72,
      "band01": [
       -0.02,
       -0.01,
@@ -906,9 +943,9 @@
     {
      "note": "specks of rust; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): darker; after the view of the lantern held near beside T-B on Dec 6, 2026 (the built tin stood dotted dark all over, the picture's tin has stains and streaks and few dots): fewer",
      "colour": [
-      0.1,
-      0.05,
-      0.03
+      0.072,
+      0.0475,
+      0.0375
      ],
      "rough": 0.95,
      "metal": 0.05,
@@ -922,16 +959,16 @@
      "note": "rust along the seam at the foot; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown",
      "note406": "Dec 12, 2026, 2:02 AM MT, beside T-B (the deputy's n4406, point 3): thinner again after the first take (before: from 0.42, to 0.62)",
      "colour": [
-      0.2,
-      0.09,
-      0.04
+      0.144,
+      0.0855,
+      0.05
      ],
      "rough": 0.92,
      "metal": 0.05,
      "perMetre": 34.0,
      "detail": 5.0,
-     "from": 0.6,
-     "to": 0.72,
+     "from": 0.63,
+     "to": 0.69,
      "band01": [
       -0.01,
       0.0,
@@ -943,16 +980,16 @@
      "note": "rust along the tank's shoulder; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown; after the view of the lantern held near beside T-B on Dec 6, 2026 (the tank's top stood orange nearly whole, the picture's is grey with a few stains of rust): less",
      "note406": "Dec 12, 2026, 2:02 AM MT, beside T-B (the deputy's n4406, point 3): thinner again after the first take (before: from 0.56, to 0.72)",
      "colour": [
-      0.2,
-      0.09,
-      0.04
+      0.144,
+      0.0855,
+      0.05
      ],
      "rough": 0.92,
      "metal": 0.05,
      "perMetre": 34.0,
      "detail": 5.0,
-     "from": 0.68,
-     "to": 0.76,
+     "from": 0.725,
+     "to": 0.755,
      "band01": [
       0.13,
       0.16,
@@ -963,16 +1000,16 @@
     {
      "note": "rust under the hood's rim; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown",
      "colour": [
-      0.2,
-      0.09,
-      0.04
+      0.144,
+      0.0855,
+      0.05
      ],
      "rough": 0.92,
      "metal": 0.05,
      "perMetre": 34.0,
      "detail": 5.0,
-     "from": 0.5,
-     "to": 0.66,
+     "from": 0.54,
+     "to": 0.62,
      "band01": [
       0.7,
       0.735,
@@ -982,9 +1019,9 @@
     },
     {
      "colour": [
-      0.2,
-      0.09,
-      0.04
+      0.144,
+      0.0855,
+      0.05
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -997,16 +1034,16 @@
       0.29
      ],
      "notOn": "worn",
-     "from": 0.46,
-     "to": 0.62
+     "from": 0.5,
+     "to": 0.58
     },
     {
      "note": "rust in the creases; after the view of the lantern held near beside T-B on Dec 5, 2026 (the lead's note n3045: the worst fault of my part beside its picture; the built tin stood clean with small specks, the picture's steel carries orange-brown rust where its parts meet: round the tubes' feet and heads, under the hood, round the plate): gathered in the hollows of the lantern's own shape, not on its open planes; from Dec 6, 2026 held off the wires marked bare (the ring, the guard), which lie in such a hollow whole and stood rust-orange from end to end; after the same view (Dec 6, 2026) darker and less of it: the plate's rim and the tank's top read bright orange, the picture's rust is a dark red-brown and thin at those places",
      "note406": "Dec 12, 2026, 2:02 AM MT, beside T-B (the deputy's n4406, point 3): leaves the tank, where a thinner copy follows it; the rest as it stood (before: band01 none)",
      "colour": [
-      0.17,
-      0.075,
-      0.035
+      0.1224,
+      0.0712,
+      0.0438
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -1029,9 +1066,9 @@
     {
      "note": "rust in the tank's creases: a thinner copy of the layer before it, which leaves the tank (Dec 12, 2026, 2:02 AM MT, the deputy's n4406, point 3; the tank's orange share stood at 0.286 against 0.122 after the first take)",
      "colour": [
-      0.17,
-      0.075,
-      0.035
+      0.1224,
+      0.0712,
+      0.0438
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -1055,9 +1092,9 @@
      "note": "rust along the pressed edges (the tubes' rims, the hood's beads and lip, the tank's beads); After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the picture's tubes carry ragged orange-brown rust along their raised rims and the hood's lip a rusted line, where ours stood clean and pale; the layer is drawn in by how pointed the skin is, broken by its own noise, and held off the wires the hand rubs",
      "note406": "Dec 12, 2026, 2:02 AM MT, beside T-B (the deputy's n4406, point 3): leaves the tank, where a thinner copy follows it; the rest as it stood (before: band01 none)",
      "colour": [
-      0.2,
-      0.09,
-      0.04
+      0.144,
+      0.0855,
+      0.05
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -1083,9 +1120,9 @@
     {
      "note": "rust along the tank's pressed edges: a thinner copy of the layer before it, which leaves the tank (Dec 12, 2026, 2:02 AM MT, the deputy's n4406, point 3; the tank's orange share stood at 0.286 against 0.122 after the first take)",
      "colour": [
-      0.2,
-      0.09,
-      0.04
+      0.144,
+      0.0855,
+      0.05
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -1109,9 +1146,9 @@
     {
      "note": "rust flakes on the tubes: between the tank's top and the hood, crisp and lighter than the broad patches, as T-B's tubes have them (Dec 12, 2026, 2:50 AM MT, the deputy's n4425, point 2; the tube's orange share stood at 0.076 against T-B's 0.394, measured in the film still of n4372)",
      "colour": [
-      0.3,
-      0.13,
-      0.05
+      0.216,
+      0.1235,
+      0.0625
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -1137,9 +1174,9 @@
     {
      "note": "thin runs of rust along the tubes' pressed edges: T-B's tubes carry their rust in thin lines along the raised rims, not in patches on the face (written Dec 12, 2026, 5:00 AM MT). Drawn out along the length, gathered on the ridges, in the tubes' band alone.",
      "colour": [
-      0.24,
-      0.1,
-      0.04
+      0.1728,
+      0.095,
+      0.05
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -1168,9 +1205,9 @@
     {
      "note": "thin streaks of rust that run down the tin; after the same view: the picture's tubes carry rust in runs down their length",
      "colour": [
-      0.15,
-      0.07,
-      0.035
+      0.108,
+      0.0665,
+      0.0438
      ],
      "rough": 0.9,
      "metal": 0.05,
@@ -1189,9 +1226,9 @@
     {
      "note": "fine specks of rust; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the tin's wear read soft, in broad smears, where the picture's is crisp, with specks a millimetre or two across",
      "colour": [
-      0.19,
-      0.085,
-      0.04
+      0.1368,
+      0.0808,
+      0.05
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -1204,9 +1241,9 @@
     },
     {
      "colour": [
-      0.075,
-      0.032,
-      0.018
+      0.054,
+      0.0304,
+      0.0225
      ],
      "rough": 0.95,
      "metal": 0.05,
@@ -1229,10 +1266,10 @@
      ],
      "rough": 0.85,
      "metal": 0.4,
-     "perMetre": 170.0,
+     "perMetre": 230.0,
      "detail": 2.0,
-     "from": 0.7,
-     "to": 0.74
+     "from": 0.665,
+     "to": 0.7
     },
     {
      "note": "soot on the chimney: a band of the lantern's height with both its ends, the chimney's wall between the globe's collar and the hood's rim; drawn in by the mark the chimney's points carry (lantern.galleryMarked), ragged by the layer's own noise, and not by the height alone",
@@ -1244,8 +1281,8 @@
      "rough": 0.85,
      "metal": 0.3,
      "perMetre": 55.0,
-     "from": 0.47,
-     "to": 0.8,
+     "from": 0.41,
+     "to": 0.72,
      "band01": [
       0.615,
       0.63,
@@ -1294,20 +1331,38 @@
   },
   "rust": {
    "colour": [
-    0.1,
+    0.097,
     0.095,
-    0.1
+    0.13
    ],
    "metal": 0.3,
    "rough": 0.9,
    "colourNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the cap over the chimney read brown from below (colour 0.05, 0.035, 0.03) where the picture's cap is a sooty dark grey; the swatch is a dark grey now, hardly warm. It has no layer of wear, so the dark discs of the chimney's holes, which wear it too, stay plain.",
    "wear": [
     {
+     "note": "round 3: the tint of the faces that look up, as the tin has it",
+     "colour": [
+      1.18,
+      0.96,
+      1.08
+     ],
+     "blend": "MULTIPLY",
+     "perMetre": 10.0,
+     "detail": 2.0,
+     "from": 0.9,
+     "to": 1.3,
+     "up": [
+      0.05,
+      0.55,
+      1.0
+     ]
+    },
+    {
      "note": "the lid's grain, lighter: the lid on top of the hood read as one flat grey-green on the still at the phone's size; T-B's is near black and rough, a cast grain (the deputy's note n4445 of Dec 12, 2026, point 4; written Dec 12, 2026, 4:09 AM MT). Fine paler specks over the lid alone; the neck under it is below this band and stays plain.",
      "colour": [
-      0.17,
-      0.16,
-      0.17
+      0.1402,
+      0.136,
+      0.1879
      ],
      "rough": 0.8,
      "metal": 0.3,
@@ -1356,9 +1411,9 @@
     },
     {
      "colour": [
-      0.26,
+      0.2522,
       0.25,
-      0.26
+      0.338
      ],
      "rough": 0.55,
      "metal": 0.7,
@@ -2750,35 +2805,35 @@
   "flame": [
    [
     0.0,
-    0.3026
+    0.3086
    ],
    [
-    0.0778,
-    0.3084
+    0.0635,
+    0.3123
    ],
    [
-    0.1231,
-    0.3228
+    0.1059,
+    0.3249
    ],
    [
-    0.1166,
-    0.3361
+    0.0985,
+    0.3353
    ],
    [
-    0.0804,
-    0.3572
+    0.0635,
+    0.3516
    ],
    [
-    0.0415,
-    0.3744
+    0.0296,
+    0.3665
    ],
    [
-    0.0143,
-    0.384
+    0.0095,
+    0.3765
    ],
    [
     0.0,
-    0.3888
+    0.3828
    ]
   ],
   "wick": [
@@ -2913,7 +2968,7 @@
   "tankNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the tank stood as a drum with a nearly flat top; the picture's is a dome on a stepped foot, its wall short, its shoulder rounding in to the burner's collar. Then: after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the foot stepped out a twentieth of the tank's radius and the wall ran smooth; the picture's foot steps out about an eighth of it (MEASURED in the picture: the wall 0.81 and the foot 0.94 of the tank's radius as the table counts it), and its wall carries a pressed bead low and one under the shoulder.",
   "topKind": "rust",
   "topNote": "After the same view: the cap stood as a flat pale disc; the picture's is a dark dome, blackened by the heat. topKind: the cap's own metal, the dark burnt tin the chimney's neck and holes have.",
-  "wickKind": "tin",
+  "wickKind": "brass",
   "wickKindNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the burner's dome stood as a large bright gold boss under the flame, the brightest thing of the lantern after the flame; the picture's is a small dull pale cone, half hidden by the plate and the guard. wickKind: the swatch the dome wears (brass where the key is absent); wick: the same dome four fifths as wide, its slot's lip and its height as before, so that the flame stands where it stood.",
   "galleryMarked": 0.65,
   "galleryMarkedNote": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:46 PM MT): the soot of the chimney, a band of the lantern's height, lay across the two tubes and the belt's hook at the same height as a black band. galleryMarked: how far the chimney's points are marked for the layers of wear (0 to 1), as the ring's and the guard's are; the soot is drawn in by that mark inside its band, so it lies on the chimney alone, and the rust of the patches, the specks and the creases is held off it.",
@@ -2944,7 +2999,8 @@
   "flameNoteQ2": "Dec 12, 2026, 2:48 PM MT, quality round 2 (the readers' lines: 'a tiny flame that lights nothing', 'flame a tiny wedge'): the heights 1.45 times as far from the flame's middle and the breadths 1.2 times what they were. The middle stays where it was to the last digit (0.3457), so the carried light does not move; the foot goes down into the burner's dome, which hides it. Before: [[0.0, 0.316], [0.0648, 0.32], [0.1026, 0.3299], [0.0972, 0.3391], [0.067, 0.3536], [0.0346, 0.3655], [0.0119, 0.3721], [0.0, 0.3754]]",
   "wickKindNoteQ2": "Dec 12, 2026, 2:48 PM MT, quality round 2 (the readers' lines: 'a yellow ridged lump at the base reads as a shell', 'burner reads as an orange shell'): the dome wears tin (brass before); T-B's is a dull pale cone, 124, 95, 75 of 255 in the flame's light.",
   "galleryNoteQ2": "Dec 12, 2026, 2:55 PM MT, quality round 2: a ring of points at 0.729, just under the wall's top. The wall's top ring lies on the hood's first ring and is joined with it, and the joined points lose the chimney's mark (galleryMarked); the wall was one row of faces from 0.642 to 0.735, so the soot faded out up the whole wall and its bare upper half stood as pale tabs under the hood (MEASURED on the sheet: the wall's lower half one soot, its upper half 65 to 165 of 255). Now the fade lies in the top 0.006 of the height, under the hood's rim.",
-  "galleryMarkedNoteQ2": "Round 2 of agent/hands-quality (Dec 12, 2026): 1 to 0.65, so the soot's mask (swatches.tin.wear[28], by this mark) stands between its from and its to and its own noise breaks it into patches; at 1 the wall was soot all over."
+  "galleryMarkedNoteQ2": "Round 2 of agent/hands-quality (Dec 12, 2026): 1 to 0.65, so the soot's mask (swatches.tin.wear[28], by this mark) stands between its from and its to and its own noise breaks it into patches; at 1 the wall was soot all over.",
+  "wickWorn": 0.75
  },
  "render": {
   "samples": 48,
@@ -3602,6 +3658,41 @@
    "triangles": 14000,
    "note": "One stone (the lead's note n3040 of Dec 5, 2026, point 3: what is furthest from the approved picture; the fifteenth form beside T-D still read as a body with limbs laid on it as proud blocks, the picture's as one stone with its limbs cut on it). The closed forms are melted into one skin: voxel01 is the side of the cells the forms are filled into, a share of half the box across; smoothTimes and smoothBy soften that skin, so that a limb runs into the body by a round hollow and no seam stands between two forms; triangles is how many the skin keeps at most. The skin is then fitted back to the box the forms stood in, so the figure's size does not shrink. Without this key the forms stay as they are, set into one another. After the first view of the one stone beside T-D (the seams were gone, but the legs stood as soft lumps and the rings on the head's sides had melted away): finer cells and half the softening, so that a limb keeps its planes; the rings on the head's sides are no part of the skin: they are laid onto it after, as they were. After its second view (the rings stood again, the limbs kept their planes; the arm still read as a square beam laid on the side): a little more softening, with the limbs rounder and less proud in their own tables. After the same view (the limbs' planes met in soft corners): less softening, so that the creases stay. Then (k157: beside its two approved pictures and in the walker's own look the idol read as a figure put together of boxes, each form meeting the next in a hard crease; the pictures' idol is one river-worn stone, every limb a rounded band, the forms running into one another through soft valleys): the one skin softened 24 times before it is thinned, so that the creases between the forms become soft valleys. Then (k165, Dec 8, 2026: beside the anchor picture the figure read as a pile of rounded lumps; the picture has one long back, the arm as one flat band and square planes at knee and foot; and under 24 softenings a squarer cut of the limbs changed nothing the eye could tell, take k163): softened 12 times where 24 stood, half-way back toward the 4 of before k157; the cut of the limbs, the cells and the count of triangles stay. Then (the view of take k165 beside take k164 and beside the anchor picture, from the walker's close look and from the left quarter: the two read all but alike; the creases under the arm and between the legs stand a little sharper, the figure is still a pile of rounded lumps, no long back, no flat band and no square plane came of it; not plainly nearer, so not kept): 24 again. The lumps come of the forms themselves, not of the softening.",
    "smoothNote": "After the same view: the planes of knee and shin stood soft; two softenings, not four, keep their ridges. After the view of the idol where it waits (Dec 6, 2026: it read as blocks with hard edges; the picture's figure is soft-edged, worn by hands): smoothed nine times where it was smoothed twice. Then (beside the picture the built figure read as moulded from soft clay, the picture's as cut in flat planes with hard edges between them): seven times in the place of nine. Then (k123: beside the picture every edge was soft as soap; the picture's planes meet in clear ridges): four rounds where seven stood."
+  }
+ },
+ "q3": {
+  "note": "Round 3 of the hands quality (agent/hands-quality-two-bake, Dec 12, 2026): written by q3.py from the numbers of round 2 (87cf192d); the numbers of the rule are here.",
+  "numbers": {
+   "red": 0.86,
+   "green": 1.0,
+   "blue": 0.955,
+   "value": 1.25,
+   "pale": 1.15,
+   "edge": 1.2,
+   "rustR": 0.72,
+   "rustG": 0.95,
+   "rustB": 1.25,
+   "rustCrisp": 0.5,
+   "pitsFrom": 0.665,
+   "pitsTo": 0.7,
+   "pitsPer": 230.0,
+   "sootFrom": 0.41,
+   "sootTo": 0.72,
+   "wickWorn": 0.75,
+   "flameW": 0.86,
+   "flameH": 0.86,
+   "lidB": 1.3,
+   "lidR": 0.97,
+   "lidSpeck": 0.85,
+   "sheen": 0.3,
+   "upR": 1.18,
+   "upG": 0.96,
+   "upB": 1.08,
+   "flakeFrom": 0.69,
+   "flakeTo": 0.72,
+   "shoulderFrom": 0.725,
+   "shoulderTo": 0.755,
+   "lidUp": 1.0
   }
  }
 }
