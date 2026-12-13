@@ -1,6 +1,6 @@
 # The spider's next round: a plan in numbers (note n4714 point 2; the lead's mail 63, 1.4)
 
-Written 5:55 PM MT, Dec 12, 2026, by /root/tools_builder. NOTHING IS DRAWN and no file of the tree is changed:
+Written 5:44 PM MT, Dec 12, 2026, by /root/tools_builder. NOTHING IS DRAWN and no file of the tree is changed:
 every figure is MEASURED by code on the mend's head b7de51dae (the spider's files are main's but for the one
 row), on copies of the sources in memory with the row changed. FORECAST and UNKNOWN are marked.
 

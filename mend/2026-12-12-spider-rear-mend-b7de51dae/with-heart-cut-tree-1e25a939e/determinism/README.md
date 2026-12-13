@@ -1,6 +1,6 @@
 # Step 5 of the world's line on the joined tree 1e25a939e (notes n4714 point 1, n4735 point 1)
 
-Written 5:40 PM MT, Dec 12, 2026, by /root/tools_builder, in the main clone (a whole tree). Every figure is
+Written 5:39 PM MT, Dec 12, 2026, by /root/tools_builder, in the main clone (a whole tree). Every figure is
 MEASURED on this machine. One step at a time; both disks read each second from outside the step. No sound test.
 
 THE TREE: the mend agent/creatures-spider-rear-mend b7de51daef72358b6b54e184644e9bf720306aaf with
