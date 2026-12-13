@@ -30,7 +30,7 @@ Water over each riser as S04 has it; the raised water closed at sides and back, 
 - With the new row the water over the risers reads as pale see-through strands with dark stone between, and the treads read wet. That is a gain I can see.
 - Still short of S04: the strands hang straight and even, like icicles, where S04's are torn and sparkle; the foam at each foot is faint; the film on the treads is flat and even, where S04's treads shine in patches; the top edge of the paving has no wet.
 - From the crossing the wet treads show as pale bands across the flight. That changes a neighbour's view and is the lead's to rule.
-- The back of the raised water seen from the forecourt, and its side seen from the deck: see the standing-place stills. In two of them the disc the walker carries covers the lower part of the frame; I have no take without it.
+- The back of the raised water seen from the forecourt, and its side seen from the deck: see the standing-place stills. In all four the disc the walker carries shows at the foot of the frame; I have no take without it. Two show the side of the raised water from the crossing as a wall of cut stone; one shows its back from the forecourt as a low mossy line of stone with water on both sides.
 
 ## Tests (MEASURED)
 
