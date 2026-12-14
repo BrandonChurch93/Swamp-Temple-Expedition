@@ -13,6 +13,10 @@
 //      page draws them, in the film set and in the rough set, span the way from wall face to wall face with no gap,
 //      and no two made files of joined floors have top faces that lie in one plane over each other; with its own
 //      broken copies.
+//   6. the far doorway (the lead's ruling FF-15, point 2 (c)): the stone under the far door, read from its made file
+//      in both sets, with the door standing and with the door down: no face of it lies in one plane with a face of
+//      another made file of the room that looks the same way, over more than LAP_M; its top is left out over the
+//      door's plan, and beside that plan its top runs under the wall at both sides; with its own broken copies.
 // Nothing here is a typed copy of a place: the stretches, the walls and the walker's line are read from the layout,
 // the blockout and the config.
 import { readFileSync } from 'node:fs';
@@ -417,6 +421,143 @@ function movedAcross(file: MadeFile, s: Stretch, m: number): MadeFile {
   return { ...file, tris, min: file.min.map((n, i) => (i === across ? n + m : n)), max: file.max.map((n, i) => (i === across ? n + m : n)) };
 }
 
+/**
+ * Measure 6 reads whole faces, not cuts: a pair of triangles of two made files that LOOK THE SAME WAY (the greatest
+ * part of each one's normal lies along one axis, with one sign) and whose plans, seen along that axis, share a
+ * field. Over that field the depth between the two triangles' planes runs straight; the part of the field where it
+ * is under PLANE_M lies in one plane, and is a lap where its least width is over LAP_M. Faces that look at each
+ * other (a door's foot on a floor) are no such pair: neither is drawn over the other.
+ */
+interface Face { p: number[][]; n: number[]; axis: number; sign: number; min: number[]; max: number[] }
+type Flat = [number, number];
+
+/** The faces of a made file that reach into a box of the world. */
+function facesIn(file: MadeFile, min: readonly number[], max: readonly number[]): Face[] {
+  const out: Face[] = [];
+  const t = file.tris;
+  for (let i = 0; i < t.length; i += 9) {
+    const p = [[t[i], t[i + 1], t[i + 2]], [t[i + 3], t[i + 4], t[i + 5]], [t[i + 6], t[i + 7], t[i + 8]]];
+    const lo = [0, 1, 2].map((a) => Math.min(p[0][a], p[1][a], p[2][a]));
+    const hi = [0, 1, 2].map((a) => Math.max(p[0][a], p[1][a], p[2][a]));
+    if ([0, 1, 2].some((a) => hi[a] < min[a] || lo[a] > max[a])) continue;
+    const [u, v] = [[0, 1, 2].map((a) => p[1][a] - p[0][a]), [0, 1, 2].map((a) => p[2][a] - p[0][a])];
+    const cross = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const length = Math.hypot(cross[0], cross[1], cross[2]);
+    if (!(length > 0)) continue;
+    const n = cross.map((c) => c / length);
+    const axis = [0, 1, 2].reduce((most, a) => (Math.abs(n[a]) > Math.abs(n[most]) ? a : most), 0);
+    out.push({ p, n, axis, sign: Math.sign(n[axis]), min: lo, max: hi });
+  }
+  return out;
+}
+
+/** The part of a field with corners in order that lies where a * x + b * y + c is not under zero. */
+function keptOf(field: Flat[], a: number, b: number, c: number): Flat[] {
+  const out: Flat[] = [];
+  for (let i = 0; i < field.length; i += 1) {
+    const [p, q] = [field[i], field[(i + 1) % field.length]];
+    const [fp, fq] = [a * p[0] + b * p[1] + c, a * q[0] + b * q[1] + c];
+    if (fp >= 0) out.push(p);
+    if ((fp >= 0) !== (fq >= 0)) { const k = fp / (fp - fq); out.push([p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]); }
+  }
+  return out;
+}
+
+/** The least width of a field with corners in order: over its sides, the furthest corner from the side's line. */
+function leastWidth(field: Flat[]): number {
+  let least = Infinity;
+  for (let i = 0; i < field.length; i += 1) {
+    const [p, q] = [field[i], field[(i + 1) % field.length]];
+    const side = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (side < 1e-12) continue;
+    let far = 0;
+    for (const r of field) far = Math.max(far, Math.abs((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) / side);
+    least = Math.min(least, far);
+  }
+  return Number.isFinite(least) ? least : 0;
+}
+
+/** Two faces that look the same way: whether their plans share a field, and the least width of the part of it where they lie in one plane (0 where none does). */
+function lapOf(m: Face, n: Face): { shared: boolean; width: number } {
+  const none = { shared: false, width: 0 };
+  if (m.axis !== n.axis || m.sign !== n.sign) return none;
+  const d = m.axis;
+  const [e, f] = [(d + 1) % 3, (d + 2) % 3];
+  if (m.max[e] <= n.min[e] || m.min[e] >= n.max[e] || m.max[f] <= n.min[f] || m.min[f] >= n.max[f]) return none;
+  const flat = (face: Face): Flat[] => {
+    const q = face.p.map((c) => [c[e], c[f]] as Flat);
+    const turn = (q[1][0] - q[0][0]) * (q[2][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[2][0] - q[0][0]);
+    return turn < 0 ? [q[0], q[2], q[1]] : q;
+  };
+  let field = flat(m);
+  const other = flat(n);
+  for (let i = 0; i < 3 && field.length >= 3; i += 1) {
+    const [p, q] = [other[i], other[(i + 1) % 3]];
+    const [a, b] = [-(q[1] - p[1]), q[0] - p[0]];
+    field = keptOf(field, a, b, -(a * p[0] + b * p[1]));
+  }
+  if (field.length < 3 || !(leastWidth(field) > 0)) return none;
+  // The depth of a face's plane along the axis, at a place of the plan: a + b * x + c * y.
+  const depth = (face: Face): number[] => {
+    const k = face.n[0] * face.p[0][0] + face.n[1] * face.p[0][1] + face.n[2] * face.p[0][2];
+    return [k / face.n[d], -face.n[e] / face.n[d], -face.n[f] / face.n[d]];
+  };
+  const [dm, dn] = [depth(m), depth(n)];
+  const between = [dm[0] - dn[0], dm[1] - dn[1], dm[2] - dn[2]];
+  field = keptOf(field, -between[1], -between[2], PLANE_M - between[0]);
+  if (field.length >= 3) field = keptOf(field, between[1], between[2], PLANE_M + between[0]);
+  return { shared: true, width: field.length >= 3 ? leastWidth(field) : 0 };
+}
+
+/**
+ * Measure 6, no lap in one plane at a doorway: the pairs of made files, one of them `stone`, with faces inside the
+ * box that look the same way and lie in one plane over more than LAP_M. `shared` counts the pairs of faces met whose
+ * plans share a field at any depth, and `widest` is the widest part met that lies in one plane.
+ */
+function sameWayLaps(files: readonly MadeFile[], stone: MadeFile, min: readonly number[], max: readonly number[]): { faults: string[]; shared: number; widest: number } {
+  const faults: string[] = [];
+  let shared = 0; let widest = 0;
+  const own = facesIn(stone, min, max);
+  for (const file of files) {
+    if (file === stone || file.part === stone.part) continue;
+    let over = 0; let most = 0;
+    for (const m of facesIn(file, min, max)) for (const n of own) {
+      const lap = lapOf(m, n);
+      if (!lap.shared) continue;
+      shared += 1;
+      most = Math.max(most, lap.width);
+      if (lap.width > LAP_M) over += 1;
+    }
+    widest = Math.max(widest, most);
+    if (over > 0) faults.push(`${stone.path} and ${file.path}: ${over} pairs of faces that look the same way lie in one plane, the widest over ${round(most)} m`);
+  }
+  return { faults, shared, widest };
+}
+
+/**
+ * Measure 6, no bare strip beside a door: the places along a stretch, and the sides, where no up-looking face of the
+ * stone within `proudM` of the floor's top reaches past the wall face (./whole-width.test.ts, `facesAt`: the face of
+ * the layout's wall, which is the door's side there). A made wall's foot stands back from that face by its own
+ * roughness; a stone that runs under the wall leaves no strip bare before it, and one that stops at the face may.
+ */
+function shortOfWalls(w: World, stone: MadeFile, s: Stretch): string[] {
+  const faults: string[] = [];
+  for (const a of s.alongAt) {
+    const [left, right] = facesAt(w, s, a);
+    const tops = piecesOf(stone, s, a).filter((piece) => [piece.yFrom, piece.yTo].every((y) => Math.abs(y - s.top) <= madeBuild.proudM));
+    const [from, to] = [Math.min(Infinity, ...tops.map((piece) => piece.from)), Math.max(-Infinity, ...tops.map((piece) => piece.to))];
+    if (!(from < left - EPS)) faults.push(`${stone.path}: its top stops at ${round(from)} across, short of the wall face at ${round(left)}, at ${round(a)} along`);
+    if (!(to > right + EPS)) faults.push(`${stone.path}: its top stops at ${round(to)} across, short of the wall face at ${round(right)}, at ${round(a)} along`);
+  }
+  return faults;
+}
+
+/** A made file lifted by some metres: a broken copy. */
+function lifted(file: MadeFile, m: number): MadeFile {
+  const tris = Float32Array.from(file.tris, (n, i) => (i % 3 === 1 ? n + m : n));
+  return { ...file, tris, min: file.min.map((n, i) => (i === 1 ? n + m : n)), max: file.max.map((n, i) => (i === 1 ? n + m : n)) };
+}
+
 describe('the flooded room\'s joined floors, across the whole width of the way', () => {
   it('finds the stretches of the way that the layout gives no floor, each with places to measure', () => {
     const stretches = stretchesOf(world);
@@ -484,6 +625,49 @@ describe('the flooded room\'s joined floors, across the whole width of the way',
         }
       }
       expect(moved, set).toBe(beside.length);
+    }
+  });
+  it('6. at the far doorway the stone under the door lies in one plane with no other made file, door standing and door down, and its top runs under the wall at both sides of the door; the broken copies fail', () => {
+    // The doorway's stretch: the one the far door stands on while it stands.
+    const stood = standingAt(restSlot());
+    const doorways = stretchesOf(world).filter((s) => stood.some((shape) => stoodOn(shape, s, s.alongAt[0]) !== null));
+    expect(doorways.length).toBe(1);
+    const s = doorways[0];
+    const shape = s.join.shape;
+    if (shape.kind !== 'box') throw new Error(`${s.join.part}: the floor under the far door is no box`);
+    // The box of the measure: the floor's own box, wider by `proudM` on every side of the plan, from its foot up to the top of the standing door.
+    const reach = madeBuild.proudM;
+    const min = [shape.centre[0] - shape.size[0] / 2 - reach, bottomOf(shape), shape.centre[2] - shape.size[2] / 2 - reach];
+    const max = [shape.centre[0] + shape.size[0] / 2 + reach, Math.max(...stood.map((m) => topOf(m))), shape.centre[2] + shape.size[2] / 2 + reach];
+    const mine = (f: string): boolean => f.startsWith(`${s.join.part}:`);
+    for (const tier of madeSets()) {
+      const set = tier ?? 'the film set';
+      for (const [state, slot] of [['the far door standing', restSlot()], ['the far door down', downSlot()]] as const) {
+        const files = madeFilesOf(tier, slot);
+        const stone = files.find((f) => f.part === s.join.part)!;
+        const laps = sameWayLaps(files, stone, min, max);
+        expect(laps.faults, `${set}, ${state}`).toEqual([]);
+        expect(laps.widest, `${set}, ${state}`).toBeLessThanOrEqual(LAP_M);
+        // The stone alone beside the door's own plan (the standing door's run, which is the sunk door's top as well): no strip lies bare between the door and a wall face.
+        expect(bareStone(world, [stone], stood).filter(mine), `${set}, ${state}`).toEqual([]);
+        // Over the door's plan the stone's top is left out: with nothing counted there, the stone alone leaves the doorway bare.
+        expect(bareStone(world, [stone], []).filter(mine), `${set}, ${state}`).not.toEqual([]);
+        // Beside the door the stone's top runs under the wall at both sides, at every place along.
+        expect(shortOfWalls(world, stone, s), `${set}, ${state}`).toEqual([]);
+        // Broken copy 1: moved an eighth of a body's width across the way, the stone stops short of one wall face.
+        expect(shortOfWalls(world, movedAcross(stone, s, GRID_M), s), `${set}, ${state}`).not.toEqual([]);
+        expect(shortOfWalls(world, movedAcross(stone, s, -GRID_M), s), `${set}, ${state}`).not.toEqual([]);
+      }
+      // With the door down the measure met faces of the door and the stone over one field (the door's top over the stone), and none of them in one plane.
+      const down = madeFilesOf(tier, downSlot());
+      const stone = down.find((f) => f.part === s.join.part)!;
+      expect(sameWayLaps(down, stone, min, max).shared, set).toBeGreaterThan(0);
+      // Broken copy 2: the stone lifted until its top under the way's line lies at the floor's height, which is the plane of the sunk door's top.
+      const under = piecesOf(stone, s, s.alongAt[Math.floor(s.alongAt.length / 2)]).filter((piece) => piece.from <= s.middle && piece.to >= s.middle);
+      expect(under.length, set).toBeGreaterThan(0);
+      const sunkM = s.top - Math.max(...under.map((piece) => Math.max(piece.yFrom, piece.yTo)));
+      expect(sunkM, set).toBeGreaterThan(PLANE_M);
+      expect(sameWayLaps(down.map((f) => (f === stone ? lifted(f, sunkM) : f)), lifted(stone, sunkM), min, max).faults, set).not.toEqual([]);
     }
   });
 });

@@ -1114,7 +1114,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "b4476878",
+          "commit": "91648b4f",
           "path": "pipeline/blender/flooded/joined-floors.sh"
         }
       }
