@@ -177,8 +177,8 @@
     "veilLumpM": 0.07,
     "veilLumpRoundM": 0.2,
     "veilLumpAlongM": 0.8,
-    "strandAcrossM": 0.085,
-    "strandAlongM": 0.7,
+    "strandAcrossM": 0.045,
+    "strandAlongM": 1.3,
     "veilNote": "veilFromM: the fall from the lip at which a veil begins, under the body's face by veilInM (so that no veil lies in the wall's face and none flickers in the body's); veilOverM: the fall over which it comes out to its outM and its tearing grows. veilLumpM, veilLumpRoundM, veilLumpAlongM: the depth and size of a veil's own lumps. strandAcrossM, strandAlongM: the width and length of the strands it is torn into."
   }
 }
