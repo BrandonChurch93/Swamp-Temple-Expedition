@@ -140,6 +140,12 @@ export interface LookNumbers {
      * where the file leaves it out, and then such water is drawn as every other room's water is (./pool.ts, risenOf).
      */
     risen: RisenWater | null;
+    /**
+     * Shallow water that stands on a room's floor (the heart's puddle before its altar): the block `water.puddle` of
+     * the look file, or null where the file leaves it out, and then such water is drawn as every other room's water
+     * is (./pool.ts, puddleOf).
+     */
+    puddle: PuddleWater | null;
   };
   lens: { apertureM: number; focusM: number; nearM: number; farM: number };
   dust: { perCubicM: number; sizeM: number; brightness: number };
@@ -310,6 +316,48 @@ export interface RisenWater {
   foamFootM: number; foamFoot01: number;
   /** The depth of water, in metres, from which the foam shows whole: thinner water carries less. */
   foamDeepM: number;
+}
+
+/**
+ * The look of shallow water that stands on a room's floor, where it parts from the water that stands deep in a room
+ * (./pool.ts): a room's water is drawn for depth, and a film of water a finger deep is clear glass by those numbers.
+ */
+export interface PuddleWater {
+  /** The depth over the room's bed, in metres, up to which a room's water that has not risen wears this block. */
+  mostDepthM: number;
+  /** The share the surface mirrors where the eye looks straight down, and the power by which that share rises to the whole as the look grows low. */
+  mirrorFloor01: number; mirrorPower: number;
+  /** What the bed under it is multiplied by, red, green and blue: the silt that lies on the bed, over what the floor shows there. */
+  bedTint: Triple;
+  /** The silt it holds: the share of the bed that the silt hides, which is the share of the light on the top that the water's body throws back; and the silt's colour, red, green and blue. */
+  silt01: number; siltColour: Triple;
+  /** The damp floor round the rim: how far out from the water's rim the floor stands damp, in metres (inside the sheet's plan, as the rim is), and the share of its colour the damp floor keeps. */
+  dampM: number; damp01: number;
+  /** The slope of its small ripples for an eye over it. */
+  rippleSlope: number;
+  /** The sun on it: the share of a shaft's light that the rippled top throws toward the eye, and how narrow that shine is (a power, over 0). */
+  sunShine01: number; sunSharp: number;
+  /** The rim: how far in from the sheet's edge the water thins to nothing at the most, in metres; the length of the rim's wander, in metres; how soft the rim is, in metres. */
+  rimM: number; rimEveryM: number; rimSoftM: number;
+  /** The floating leaves: one at the most in a cell of `leafCellM`, by `leafSeed`; the share of cells that hold one; a leaf's length in metres, how much smaller the smallest is, its width over its length; its colour and how much darker the darkest is. */
+  leafCellM: number; leafSeed: number; leafShare01: number; leafLengthM: number; leafSmall01: number; leafWidth01: number; leafColour: Triple; leafShade01: number;
+}
+
+/** The block `water.puddle` of the look file as the pool takes it, or a loud failure. */
+function puddleWater(r: Reader): PuddleWater {
+  const seed = r.number('leafSeed');
+  if (!Number.isInteger(seed) || seed < 0) throw new Error(`\`puddle.leafSeed\` of the look file is ${seed}: the leaves' places are told by a whole number of 0 or more.`);
+  const leafLengthM = over0(r, 'leafLengthM');
+  const leafCellM = over0(r, 'leafCellM');
+  if (!(leafLengthM / 2 <= leafCellM / 2)) throw new Error(`A leaf of \`water.puddle\` of the look file is ${leafLengthM} m long: it stays inside its cell of ${leafCellM} m, so that the water asks four cells for a place and misses none.`);
+  return {
+    mostDepthM: over0(r, 'mostDepthM'), mirrorFloor01: share01(r, 'mirrorFloor01'), mirrorPower: over0(r, 'mirrorPower'), bedTint: r.triple('bedTint'),
+    silt01: share01(r, 'silt01'), siltColour: r.triple('siltColour'), dampM: least0(r, 'dampM'), damp01: share01(r, 'damp01'),
+    rippleSlope: share01(r, 'rippleSlope'), sunShine01: least0(r, 'sunShine01'), sunSharp: over0(r, 'sunSharp'),
+    rimM: least0(r, 'rimM'), rimEveryM: over0(r, 'rimEveryM'), rimSoftM: over0(r, 'rimSoftM'),
+    leafCellM, leafSeed: seed, leafShare01: share01(r, 'leafShare01'), leafLengthM, leafSmall01: share01(r, 'leafSmall01'), leafWidth01: shareOver0(r, 'leafWidth01'),
+    leafColour: r.triple('leafColour'), leafShade01: share01(r, 'leafShade01'),
+  };
 }
 
 /** The block `water.risen` of the look file as the pool takes it, or a loud failure. */
@@ -776,6 +824,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       leafCellM: over0(water, 'leafCellM'), leafShare01: share01(water, 'leafShare01'), leafShore01: share01(water, 'leafShore01'), leafLengthM: over0(water, 'leafLengthM'), leafSmall01: share01(water, 'leafSmall01'), leafWidth01: shareOver0(water, 'leafWidth01'),
       leafColour: water.triple('leafColour'), leafShade01: share01(water, 'leafShade01'), ...leafDrift(water), partShare01: share01(water, 'partShare01'),
       risen: water.has('risen') ? risenWater(water.child('risen')) : null,
+      puddle: water.has('puddle') ? puddleWater(water.child('puddle')) : null,
     },
     lens: { apertureM: lens.number('apertureM'), focusM: lens.number('focusM'), nearM: lens.number('nearM'), farM: lens.number('farM') },
     dust: { perCubicM: dust.number('perCubicM'), sizeM: dust.number('sizeM'), brightness: dust.number('brightness') },
