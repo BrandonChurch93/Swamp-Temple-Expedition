@@ -4,7 +4,8 @@ NOT TO BE READ OUT TO BRANDON, AND NOT TO BE PASSED ON IN ANY STATUS OR MAIL, BE
 
 kit/12-SOUND.md, 9. What Brandon hears: "Which model is A is picked by seed for each sound and written in `audio/records/model-test.md`. Which clip was which is told once he has answered Review stop 2, or sooner if he asks."
 
-- The video: `Swamp Temple Expedition - Sound Model Test 01 - 1280x720.mp4`, 2307991 bytes, SHA-256 `975f9b49b7f7da9577d178e2f228f5d20b23e53aca4afcf7cde774c90abfb2b4`. It lies in the private sound repo and is not in this repo. Its cards, its record and its time list name a cue and a letter and no model.
+- The video: `Swamp Temple Expedition - Sound Model Test 02 - 1280x720.mp4`, 2436890 bytes, SHA-256 `0e533432a2a2f05d8cf227c99a8633e9711715a06ed29b9727b28a05dab8d26e`. It lies in the private sound repo and is not in this repo. Its cards, its record and its time list name a cue and a letter and no model.
+- An earlier make of the same pick: `Swamp Temple Expedition - Sound Model Test 01 - 1280x720.mp4`, 2307991 bytes, SHA-256 `975f9b49b7f7da9577d178e2f228f5d20b23e53aca4afcf7cde774c90abfb2b4`. It lies in the private sound repo as well.
 - The seed: 20261214, the config's `elevenlabs.soundTest.modelTestSeed`.
 - The rule of the pick (pipeline/sound/lib/sampler.mjs, pickOfA): one number of the seeded stream for each sound, in the order of `elevenlabs.modelTest.sounds`; under a half, the first of `elevenlabs.modelTest.models` (`eleven_text_to_sound_v3`) is A; else the second (`eleven_text_to_sound_v2`) is A. The other is B.
 - Nothing was bought to make the video or this record: the six clips are those of the model test, as the ledger has them.

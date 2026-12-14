@@ -498,7 +498,21 @@ export function neverOf(config) {
  * The text of `audio/records/model-test.md`: its first row says it is not to be read out; then the video, the seed
  * and the rule of the pick; then, for each sound, which model is A and which is B, with each clip's file and sum.
  */
-export function modelTestRecord({ project, video, videoBytes, videoSha256, seed, seedPath, models, pick }) {
+/**
+ * The makes of the model test's video that a record already names, but for the one called `video`: read from the
+ * rows of the record that name a video by its bytes and its sum, and from nothing else of it. A second make with the
+ * same seed has the same pick, and the record goes on naming the make before it.
+ */
+export function earlierMakesOf(text, video) {
+  const out = [];
+  for (const line of String(text).split('\n')) {
+    const m = /^- (?:The video|An earlier make of the same pick): `([^`]+)`, (\d+) bytes, SHA-256 `([0-9a-f]{64})`/.exec(line);
+    if (m && m[1] !== video && !out.some((o) => o.video === m[1])) out.push({ video: m[1], bytes: Number(m[2]), sha256: m[3] });
+  }
+  return out;
+}
+
+export function modelTestRecord({ project, video, videoBytes, videoSha256, seed, seedPath, models, pick, earlier = [] }) {
   const cues = [...new Set(pick.map((p) => p.cue))];
   const of = (cue, letter) => pick.find((p) => p.cue === cue && p.letter === letter);
   const lines = [
@@ -509,6 +523,7 @@ export function modelTestRecord({ project, video, videoBytes, videoSha256, seed,
     'kit/12-SOUND.md, 9. What Brandon hears: "Which model is A is picked by seed for each sound and written in `audio/records/model-test.md`. Which clip was which is told once he has answered Review stop 2, or sooner if he asks."',
     '',
     `- The video: \`${video}\`, ${videoBytes} bytes, SHA-256 \`${videoSha256}\`. It lies in the private sound repo and is not in this repo. Its cards, its record and its time list name a cue and a letter and no model.`,
+    ...earlier.map((e) => `- An earlier make of the same pick: \`${e.video}\`, ${e.bytes} bytes, SHA-256 \`${e.sha256}\`. It lies in the private sound repo as well.`),
     `- The seed: ${seed}, the config's \`${seedPath}\`.`,
     `- The rule of the pick (pipeline/sound/lib/sampler.mjs, pickOfA): one number of the seeded stream for each sound, in the order of \`elevenlabs.modelTest.sounds\`; under a half, the first of \`elevenlabs.modelTest.models\` (\`${models[0]}\`) is A; else the second (\`${models[1]}\`) is A. The other is B.`,
     '- Nothing was bought to make the video or this record: the six clips are those of the model test, as the ledger has them.',
@@ -664,7 +679,8 @@ function main() {
     let record = null;
     if (model) {
       record = resolve(String(flags.record ?? rootPath('audio/records/model-test.md')));
-      writeFileSync(record, modelTestRecord({ project, video: name, videoBytes: made.record.bytes, videoSha256: made.record.sha256, seed, seedPath, models: config.elevenlabs.modelTest.models, pick: got.pick }));
+      const earlier = existsSync(record) ? earlierMakesOf(readFileSync(record, 'utf8'), name) : [];
+      writeFileSync(record, modelTestRecord({ project, video: name, videoBytes: made.record.bytes, videoSha256: made.record.sha256, seed, seedPath, models: config.elevenlabs.modelTest.models, pick: got.pick, earlier }));
     }
     // What is printed names a cue and a letter, or a cue and the plain words of its card: never which model is which.
     console.log(JSON.stringify({

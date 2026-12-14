@@ -24,7 +24,7 @@ import { wavBytes } from '../../pipeline/sound/lib/wav.mjs';
 import {
   MATCHED_WORDS, MEASURES, firstCardBlocks, matchFaults, matchSets, peakOfSound, quietSetsOf, quietWords, takeGain, withGain,
 } from '../../pipeline/sound/lib/sampler-core.mjs';
-import { MATCH_KEYS, SHAPE, clipName, decodeAt, makeVideo, matchNumbersOf } from '../../pipeline/sound/lib/sampler.mjs';
+import { MATCH_KEYS, NOT_TO_BE_READ_OUT, SHAPE, clipName, decodeAt, earlierMakesOf, makeVideo, matchNumbersOf, modelTestRecord } from '../../pipeline/sound/lib/sampler.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RATE = 48000;
@@ -401,5 +401,27 @@ describe('the tool as it is started, by node and its path, on a made-up private 
       expect(record.cards[0].lines.join(' ')).toContain(MATCHED_WORDS);
       expect(record.proofOfTheFrames.faults).toEqual([]);
     }
+  });
+});
+
+describe('the record of the pick, when the model test is made a second time', () => {
+  const pick = ['A', 'B'].map((letter, i) => ({ cue: 'X01', letter, name: 'Tone X01', model: `tone-model-${i + 1}`, found: true, file: `sfx/source/model-test/X01.1.tone-model-${i + 1}.wav`, bytes: 10 + i, sha256: String(i).repeat(64), ledgerRow: 2 + i, seconds: 1 }));
+  const ask = { project: 'Swamp Temple Expedition', seed: 7, seedPath: 'elevenlabs.soundTest.modelTestSeed', models: ['tone-model-1', 'tone-model-2'], pick };
+  const tableOf = (text) => text.split('\n').filter((l) => l.startsWith('| '));
+
+  it('goes on naming the make before it by its bytes and its sum, holds the same pick, and still begins with the row that it is not to be read out', () => {
+    const first = modelTestRecord({ ...ask, video: 'Model Test 01.mp4', videoBytes: 111, videoSha256: 'a'.repeat(64) });
+    expect(earlierMakesOf(first, 'Model Test 01.mp4')).toEqual([]);
+    const earlier = earlierMakesOf(first, 'Model Test 02.mp4');
+    expect(earlier).toEqual([{ video: 'Model Test 01.mp4', bytes: 111, sha256: 'a'.repeat(64) }]);
+    const second = modelTestRecord({ ...ask, video: 'Model Test 02.mp4', videoBytes: 222, videoSha256: 'b'.repeat(64), earlier });
+    expect(second.split('\n')[0]).toBe(NOT_TO_BE_READ_OUT);
+    expect(second).toContain('- The video: `Model Test 02.mp4`, 222 bytes, SHA-256 `' + 'b'.repeat(64) + '`');
+    expect(second).toContain('- An earlier make of the same pick: `Model Test 01.mp4`, 111 bytes, SHA-256 `' + 'a'.repeat(64) + '`');
+    expect(tableOf(second)).toEqual(tableOf(first));
+    // A third make names both that came before, each once; the same make again names itself once.
+    const third = modelTestRecord({ ...ask, video: 'Model Test 03.mp4', videoBytes: 333, videoSha256: 'c'.repeat(64), earlier: earlierMakesOf(second, 'Model Test 03.mp4') });
+    expect(earlierMakesOf(third, 'Model Test 04.mp4').map((e) => e.video)).toEqual(['Model Test 03.mp4', 'Model Test 02.mp4', 'Model Test 01.mp4']);
+    expect(earlierMakesOf(second, 'Model Test 02.mp4').map((e) => e.video)).toEqual(['Model Test 01.mp4']);
   });
 });
