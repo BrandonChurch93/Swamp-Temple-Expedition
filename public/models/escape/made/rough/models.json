@@ -44,7 +44,7 @@
    ],
    "triangles": 62220,
    "bytes": 2940892,
-   "sha256": "ff8705e351fc48452b2d9ab7bb5a4cbc5620ecce097fe4c7892806272ef5131c"
+   "sha256": "b4ce355710ff78238af616dd4f2331e5b969a60294049a3cdbc60a84130ca935"
   }
  ],
  "held": [],
@@ -81,7 +81,7 @@
    "command": "python3 pipeline/escape/torrents/make_torrents.py",
    "shapes": "pipeline/escape/torrents/shapes.json",
    "makerSha256": "9669d8a2d7a9b0426f164e53b53c4ca91cb22123c9a51e2baff86048c5f04b9d",
-   "shapesSha256": "e1e51273edc7c9bd8c78b48e2b35937a64d82858fc0e828c99de913c65f7a39a",
+   "shapesSha256": "75377df1bf57e6f337d01b783d36f1ce87a923ca3c4a98a50304bc986d120dfb",
    "bodies": 4,
    "ridges": 2,
    "each": [
