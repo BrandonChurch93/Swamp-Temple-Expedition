@@ -1,0 +1,11 @@
+job 5 (b), n4828: still of landing.test at the film tier on main bd5306b05, with its record and log. MEASURED by code; the picture was not opened.
+file: view-landing.test-film-2720x1530.png, 4855453 bytes, PNG header 2720 x 1530
+sha256 (of the copy here): d8207967c40f57207d323c685b7a80d91806c359fd90d8f557f3f47c073d023d
+sha256 (the record): d8207967c40f57207d323c685b7a80d91806c359fd90d8f557f3f47c073d023d; the same: true
+commit (the record, code.commit, the page own): bd5306b0551f21230a57eeaf6c63a57edf274963; commitDirty false; git head of the tree: bd5306b0551f21230a57eeaf6c63a57edf274963; the same: true
+tree: 1a2b9948ffee6ae0671b26dc06fb994e39804500; changed files now: 0
+dist: built from this head in this tree by npm run build at 5:43:17 PM MT Dec 13 (step 0 of the same driver); the same build as still (c). The whole driver's logs lie in the folder of (c).
+view landing.test; state preset start, tick 600; ofState true, tickAsked null; camera {"key":"S01","area":"1"}
+tier film; diagnostic null; seed 1936; scene world; stand-ins: []
+command: npm run still -- --scene world --view landing.test --tier film; drawn 5:43:25 to 5:57:58 PM MT Dec 13, 873 s; 16 samples
+graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); browser build 1255
