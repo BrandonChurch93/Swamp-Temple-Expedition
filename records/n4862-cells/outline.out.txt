@@ -1,0 +1,4 @@
+stone patches: outline of the paint 14.79 m in 1800 points; the net's lines cross it about 2355 times; about +8309 stone points (rim and floor of the cut)
+stone rings: outline of the paint 9.81 m in 1404 points; the net's lines cross it about 2083 times; about +6973 stone points (rim and floor of the cut)
+stone disc over crescent: outline of the paint 7.55 m in 1292 points; the net's lines cross it about 1602 times; about +5788 stone points (rim and floor of the cut)
+ALL: outline 32.16 m, 4496 points; about +21071 stone points, +42142 triangles; repo file 5090072 -> about 6607201 B (6.30 MB); ESTIMATE, the way is untried

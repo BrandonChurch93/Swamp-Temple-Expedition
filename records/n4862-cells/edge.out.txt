@@ -1,0 +1,18 @@
+
+THE EDGE ONLY, 6.0 mm round the paint's edge: 12037 cells made finer; stone points 39833 -> 268799 (+228966); triangles of the file 87124 -> 561095 (+473971)
+  REPO FILE, the stone in pieces under 65,536 points each, index of 16 bits: 5090072 -> 21671858 B = 20.67 MB; the check reads "under 10485760 B": FAILS by 11186098 B
+  REPO FILE, one piece of stone, index of 32 bits: 5090072 -> 24970496 B = 23.81 MB; the check reads "under 10485760 B": FAILS by 14484736 B
+  BUILT SITE, that file: 1916940 -> about 10036108 B = 9.57 MB of 10 (holds by 449651 B); the built site about 352.01 MB of 400. ESTIMATE: the stone's rows packed to 0.4875 of their bytes and an index to 1.00 B, as the build packs this stone today
+  what the repo line leaves: 5395688 B = about 74940 points more at 72 B a point with its two triangles (of the 228966 this way adds)
+
+THE EDGE ONLY, 3.0 mm round the paint's edge: 8614 cells made finer; stone points 39833 -> 204413 (+164580); triangles of the file 87124 -> 435249 (+348125)
+  REPO FILE, the stone in pieces under 65,536 points each, index of 16 bits: 5090072 -> 17053622 B = 16.26 MB; the check reads "under 10485760 B": FAILS by 6567862 B
+  REPO FILE, one piece of stone, index of 32 bits: 5090072 -> 19597184 B = 18.69 MB; the check reads "under 10485760 B": FAILS by 9111424 B
+  BUILT SITE, that file: 1916940 -> about 7775280 B = 7.42 MB of 10 (holds by 2710480 B); the built site about 349.85 MB of 400. ESTIMATE: the stone's rows packed to 0.4875 of their bytes and an index to 1.00 B, as the build packs this stone today
+  what the repo line leaves: 5395688 B = about 74940 points more at 72 B a point with its two triangles (of the 164580 this way adds)
+
+THE EDGE ONLY, 0.0 mm round the paint's edge: 4859 cells made finer; stone points 39833 -> 133373 (+93540); triangles of the file 87124 -> 294974 (+207850)
+  REPO FILE, the stone in pieces under 65,536 points each, index of 16 bits: 5090072 -> 11949572 B = 11.40 MB; the check reads "under 10485760 B": FAILS by 1463812 B
+  REPO FILE, one piece of stone, index of 32 bits: 5090072 -> 13651484 B = 13.02 MB; the check reads "under 10485760 B": FAILS by 3165724 B
+  BUILT SITE, that file: 1916940 -> about 5276535 B = 5.03 MB of 10 (holds by 5209225 B); the built site about 347.47 MB of 400. ESTIMATE: the stone's rows packed to 0.4875 of their bytes and an index to 1.00 B, as the build packs this stone today
+  what the repo line leaves: 5395688 B = about 74940 points more at 72 B a point with its two triangles (of the 93540 this way adds)
