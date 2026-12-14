@@ -235,7 +235,7 @@ def jet(mesh, side, t, j, k, seed, detail):
         vlump = fbm(vlx, vly, vlz, seed_v, 3, 0.5)
         vfine = fbm(vlx * 2.6 + 40.0, vly * 2.6, vlz * 2.0, seed_v + 5, 2, 0.5)
         vgrow = smooth01(t['veilFromM'], t['veilFromM'] + t['veilOverM'], VARC)
-        vout = vgrow * (t['veilLumpM'] * vlump + t['fineLumpM'] * vfine)
+        vout = vgrow * (t['veilLumpM'] * veil['lumpTimes'] * vlump + t['fineLumpM'] * vfine)
         vu, vw = vex * VA + vox * vout, vey * VB + voy * vout
         vpx = cx[ring0:, None] + bx[ring0:, None] * vu + nx[ring0:, None] * vw
         vpy = cy[ring0:, None] + by[ring0:, None] * vu + ny[ring0:, None] * vw
