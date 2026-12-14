@@ -21,6 +21,7 @@ tests/core/whole-take-draws.test.ts 128 s
 tests/creatures/alligator-gives-way.test.ts 119 s
 src/walk/escapelists.test.ts 93 s
 src/walk/walk.test.ts 58 s
+tests/core/first-view-page.test.mjs 49 s
 src/walk/pass.test.ts 44 s
 src/scenes/logrun/walk.test.ts 43 s
 src/scenes/escape/made.test.ts 42 s
