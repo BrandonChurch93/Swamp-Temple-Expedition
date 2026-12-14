@@ -16,7 +16,13 @@ import * as THREE from 'three';
 import { NO_UPPER, UPPER_SIDES, standInTriangles, upperOf, upperPartOf } from '../../src/world/outside.ts';
 import { waterDrawnOf } from '../../src/world/water-drawn.ts';
 import type { WorldPicture } from '../../src/core/standins.ts';
-import { drawn, SEED, world } from '../scenes/checks.ts';
+import { drawingOf, SEED, world } from '../scenes/checks.ts';
+import { drawEach } from '../../src/capture/world.ts';
+import type { DrawList } from '../../src/core/draw.ts';
+import type { WorldState } from '../../src/walk/contract.ts';
+
+/** What the engine draws of a unit as a state stands: the unit's own list and, joined after it, its list of the raised things (src/capture/world.ts, drawEach; the lead's ruling AAA3, the deputy's note n4876 of Dec 13, 2026). */
+const whole = (unit: string, state: WorldState): DrawList => drawEach([drawingOf(unit)], state.slots, state.tick, world)[0].list;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { units: Record<string, unknown>; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -49,7 +55,7 @@ describe('a water of the outside that stands higher than the open water', () => 
 
   it('is no other sheet that any unit hands in as it stands at the start: taken out of the whole list, the causeway sheets leave none', () => {
     const units = Object.keys(config.units);
-    const all = units.flatMap((unit) => { try { return drawn(unit, makeState(world, SEED, unit)) as unknown[]; } catch { return []; } });
+    const all = units.flatMap((unit) => { try { return whole(unit, makeState(world, SEED, unit)) as unknown[]; } catch { return []; } });
     const sheets = all.filter((thing) => (thing as { is?: string }).is === 'water' || ((thing as { is?: string; shape?: { kind?: string } }).is === 'standin' && (thing as { shape?: { kind?: string } }).shape?.kind === 'water'));
     expect(sheets.length).toBeGreaterThanOrEqual(9);
     const found = upperOf(all, water.areas, water.waterY, near);
@@ -90,7 +96,7 @@ describe('a water of the outside that stands higher than the open water', () => 
 
   it('is laid by itself: the triangles of the other sheets of a picture are the same with it and without it', () => {
     const units = Object.keys(config.units);
-    const all = units.flatMap((unit) => { try { return drawn(unit, makeState(world, SEED, unit)) as unknown[]; } catch { return []; } });
+    const all = units.flatMap((unit) => { try { return whole(unit, makeState(world, SEED, unit)) as unknown[]; } catch { return []; } });
     const without = all.filter((thing) => !upper.some((sheet) => JSON.stringify(sheet) === JSON.stringify(thing)));
     const found = upperOf(all, water.areas, water.waterY, near)!;
     const rest = all.filter((thing) => !found.things.includes(thing));

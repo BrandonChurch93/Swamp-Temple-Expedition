@@ -18,13 +18,18 @@ import { describe, expect, it } from 'vitest';
 import type { BuiltModel, DrawList } from '../../core/draw.ts';
 import { makeState } from '../../walk/state.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
-import { drawn, ROOT, SEED, sources, wayStates, stateIn, world } from '../../../tests/scenes/checks.ts';
+import { drawingOf, ROOT, SEED, sources, wayStates, stateIn, world } from '../../../tests/scenes/checks.ts';
 import { areaOf, partOf } from '../area.ts';
 import { falls, rims, upperWaters, weirs, type Pond } from './draw.ts';
 import fallsRecord from './falls.json';
 import pond from './pond.json';
 import { stone } from './sample/head.ts';
 import { UNIT } from './system.ts';
+import { drawEach } from '../../capture/world.ts';
+import type { WorldState } from '../../walk/contract.ts';
+
+/** What the engine draws of a unit as a state stands: the unit's own list and, joined after it, its list of the raised things (src/capture/world.ts, drawEach; the lead's ruling AAA3, the deputy's note n4876 of Dec 13, 2026). */
+const whole = (unit: string, state: WorldState): DrawList => drawEach([drawingOf(unit)], state.slots, state.tick, world)[0].list;
 
 const file = pond as Pond;
 const solidOf = (name: string) => {
@@ -88,7 +93,7 @@ describe("the weirs of the causeway's own water", () => {
   it('stand in the drawing once each in every state of the way, last with the rims and the falls after them, and each wing stands there once as before', () => {
     const made = fronts();
     const all = weirs(sources);
-    for (const list of [drawn(UNIT, makeState(world, SEED, UNIT)), ...wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)))]) {
+    for (const list of [whole(UNIT, makeState(world, SEED, UNIT)), ...wayStates().map((s) => whole(UNIT, stateIn(UNIT, s)))]) {
       const models = modelsOf(list);
       expect(models.filter((model) => model.piece === file.weirPiece)).toEqual(made);
       expect(models.slice(-all.length)).toEqual(all);
@@ -131,7 +136,7 @@ describe("the rims of the causeway's own water", () => {
       expect(Math.abs(row.turnDeg) % 90).toBe(0);
     });
     // No two things of the list have one part and piece.
-    const names = modelsOf(drawn(UNIT, makeState(world, SEED, UNIT))).map((model) => `${model.part} / ${model.piece ?? ''}`);
+    const names = modelsOf(whole(UNIT, makeState(world, SEED, UNIT))).map((model) => `${model.part} / ${model.piece ?? ''}`);
     expect(new Set(names).size).toBe(names.length);
   });
 
@@ -242,7 +247,7 @@ describe("the causeway's running water", () => {
 
   it('is the same in every state of the way: nothing of it reads a tick or a state', () => {
     const made = falls();
-    for (const list of [drawn(UNIT, makeState(world, SEED, UNIT)), ...wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)))]) {
+    for (const list of [whole(UNIT, makeState(world, SEED, UNIT)), ...wayStates().map((s) => whole(UNIT, stateIn(UNIT, s)))]) {
       expect(modelsOf(list).filter((model) => model.piece === fallsRecord.piece)).toEqual(made);
     }
   });

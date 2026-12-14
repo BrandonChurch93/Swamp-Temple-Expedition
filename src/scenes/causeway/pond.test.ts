@@ -7,12 +7,17 @@ import { describe, expect, it } from 'vitest';
 import { builtWaterOf, type BuiltWater, type DrawList } from '../../core/draw.ts';
 import { makeState } from '../../walk/state.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
-import { drawn, SEED, sources, wayStates, stateIn, world } from '../../../tests/scenes/checks.ts';
+import { drawingOf, SEED, sources, wayStates, stateIn, world } from '../../../tests/scenes/checks.ts';
 import { areaOf, partOf } from '../area.ts';
 import { stillStandIns } from '../standins.ts';
 import { upperWaters, type Pond } from './draw.ts';
 import pond from './pond.json';
 import { UNIT } from './system.ts';
+import { drawEach } from '../../capture/world.ts';
+import type { WorldState } from '../../walk/contract.ts';
+
+/** What the engine draws of a unit as a state stands: the unit's own list and, joined after it, its list of the raised things (src/capture/world.ts, drawEach; the lead's ruling AAA3, the deputy's note n4876 of Dec 13, 2026). */
+const whole = (unit: string, state: WorldState): DrawList => drawEach([drawingOf(unit)], state.slots, state.tick, world)[0].list;
 
 const file = pond as Pond;
 /** A thing of the area by the layout's own name. */
@@ -54,7 +59,7 @@ describe("the causeway's own water", () => {
   it('stands in the drawing once each in every state of the way, beside the two waters of the layout, which stand as the layout has them', () => {
     const layoutWaters = stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water').map(builtWaterOf);
     expect(layoutWaters.length).toBe(2);
-    for (const list of [drawn(UNIT, makeState(world, SEED, UNIT)), ...wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)))]) {
+    for (const list of [whole(UNIT, makeState(world, SEED, UNIT)), ...wayStates().map((s) => whole(UNIT, stateIn(UNIT, s)))]) {
       const sheets = sheetsOf(list);
       expect(sheets.filter((sheet) => sheet.piece === undefined)).toEqual(layoutWaters);
       expect(sheets.filter((sheet) => sheet.piece !== undefined)).toEqual(upperWaters());

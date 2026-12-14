@@ -14,7 +14,9 @@ import { makeState } from '../../walk/state.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
 import { bedSolids, builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
-import { builtVines, weirs } from './draw.ts';
+import { builtVines } from './draw.ts';
+import { upperWaters, weirs } from './draw.ts';
+import { drawingOf } from '../../../tests/scenes/checks.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
 const vinesOf = (slot: unknown) => (slot as CausewaySlot).vines;
@@ -35,7 +37,7 @@ describe('the causeway', () => {
     // file of the page's tier from each one's list.
     // Before the cut the vines' built files stand with them (./draw.ts, builtVines): each is the layout's vines and nothing else.
     const vines = builtVines(sources, false);
-    expect(models).toEqual([...vines, ...heads, ...weirs(sources)]);
+    expect(models).toEqual([...vines, ...heads]);
     expect(vines.length).toBeGreaterThan(0);
     expect(vines.filter((model) => model.part !== vinesPart)).toEqual([]);
     expect(heads.length).toBe(solids.length);
@@ -44,17 +46,27 @@ describe('the causeway', () => {
     // sheet its stand-in was, at the same place, and nowhere as a stand-in. Nothing else is neither a model nor a stand-in.
     const waters = stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water');
     expect(waters.length).toBe(2);
-    // Brandon's yes, Dec 12, 2026, 1:02 PM MT (the lead's ruling, 1:45 PM MT), this unit only: exactly four sheets, nothing dropped.
-    const sheets = list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin');
-    expect(sheets.length).toBe(4);
-    expect(sheets.slice(0, 2)).toEqual(waters.map(builtWaterOf));
-    const upper = [{ x: [-9, -1.4], z: [4, 20], top: -0.04 }, { x: [1.4, 9], z: [4, 20], top: -0.04 }];
+    expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual(waters.map(builtWaterOf));
+    // The causeway's own water is no thing of the layout and stands in a list of its own, by its own name (./draw.ts,
+    // drawing.raised: Brandon's yes of Dec 12, 2026, 1:02 PM MT; the lead's rulings SS4 and AAA3, the deputy's notes n4860
+    // and n4876 of Dec 13, 2026), which the engine joins after the list above (src/capture/world.ts, drawEach). In it:
+    // exactly two raised sheets, by name, each at its place; after them what holds the water and runs from it (./draw.ts,
+    // weirs), and nothing else. No thing of it stands in the unit's own list.
+    const start = makeState(world, SEED, UNIT);
+    const raised = drawingOf(UNIT).raised?.(start.slots[UNIT], start.tick, world) ?? [];
+    const raisedSheets = raised.filter((thing) => thing.is !== 'model' && thing.is !== 'standin');
+    expect(raisedSheets.length).toBe(2);
+    expect(raisedSheets).toEqual(upperWaters());
+    const upper = [{ name: 'Swamp water, causeway left', x: [-9, -1.4], z: [4, 20], top: -0.04 }, { name: 'Swamp water, causeway right', x: [1.4, 9], z: [4, 20], top: -0.04 }];
     for (const [i, own] of upper.entries()) {
-      const sheet = sheets[2 + i] as unknown as { is: string; pose: { p: number[] }; shape: { kind: string; outline: number[][] } };
-      expect([sheet.is, sheet.shape.kind]).toEqual(['water', 'water']);
+      const sheet = raisedSheets[i] as unknown as { is: string; part: string; piece: string; standIn: boolean; pose: { p: number[] }; shape: { kind: string; outline: number[][] } };
+      expect([sheet.is, sheet.shape.kind, sheet.part, sheet.piece, sheet.standIn]).toEqual(['water', 'water', partOf(UNIT, own.name), 'upper', false]);
       const [xs, zs] = [0, 1].map((k) => sheet.shape.outline.map((corner) => corner[k] + sheet.pose.p[k * 2]));
       for (const [got, want] of [[Math.min(...xs), own.x[0]], [Math.max(...xs), own.x[1]], [Math.min(...zs), own.z[0]], [Math.max(...zs), own.z[1]], [sheet.pose.p[1], own.top]]) expect(got).toBeCloseTo(want, 9);
     }
+    expect(raised.filter((thing) => thing.is === 'model')).toEqual(weirs(sources));
+    expect(raised.length).toBe(2 + weirs(sources).length);
+    expect(list.filter((thing) => raised.some((one) => JSON.stringify(one) === JSON.stringify(thing)))).toEqual([]);
     expect(standInsOf(list).filter((s) => s.shape.kind === 'water')).toEqual([]);
     expect(standInsOf(list).filter((s) => models.some((model) => model.part === s.part))).toEqual([]);
     // Each is held to its solid in ./sample/head.test.ts, ./sample/others.test.ts, ./sample/plinth.test.ts, ./sample/fallen.test.ts and ./sample/stone.test.ts (the stone floors and walls: the lead's notes n2550 and n2570). Here the layout's own stand-in

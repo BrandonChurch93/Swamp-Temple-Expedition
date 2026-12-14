@@ -135,6 +135,11 @@ export const drawing: FolderDrawing<CausewaySlot> = {
     const heads = builtHeads(world.sources);
     const vines = vinesAt(slot.vines, world);
     const built = new Set([...heads, ...vines].map((model) => model.part));
-    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...upperWaters(), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads, ...weirs(world.sources)];
+    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
   },
+  // The causeway's own water and what holds it and runs from it are no things of the layout, and they stand in a list
+  // of their own, by its own name (the lead's rulings SS4 and AAA3, the deputy's notes n4860 and n4876 of Dec 13, 2026):
+  // the two raised sheets first, then what `weirs` hands in. The engine joins it after the list above
+  // (src/capture/world.ts, drawEach), so the list above is the layout's things and nothing else, as it was.
+  raised: (_slot, _tick, world): DrawThing[] => [...upperWaters(), ...weirs(world.sources)],
 };
