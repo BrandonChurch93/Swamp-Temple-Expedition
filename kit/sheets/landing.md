@@ -1,10 +1,12 @@
 # The sheet of the unit `landing`
 
-This sheet gathers what the kit says of this one unit, each line with its file and heading. It adds nothing: where the sheet and a kit file differ, the kit file is the plan (`kit/05-ARCHITECTURE.md`, Folders; `AGENTS.md`, Memory). It is made again after any addendum that names the unit, and read at the start of every task on the unit and after a compaction (`kit/08-BUILD-ORDER.md`, Phase 4 · The remaining units). Each line was copied from its file by its number, by a script; a quoted line is the kit's own, word for word. A line is copied where it is the row of the unit's area (area 1) in a table of `kit/02-SUBJECT.md`, where it names the unit, its picture (`S01`), its things (the boat, the dock, the mooring post) or its small life (the frogs, the fireflies) by name, or where it is a rule for every unit; a row of another area that names the unit is not copied and is listed at the end.
+This sheet gathers what the kit says of this one unit, each line with its file and heading. It adds nothing: where the sheet and a kit file differ, the kit file is the plan (`kit/05-ARCHITECTURE.md`, Folders; `AGENTS.md`, Memory). It is made again after any addendum that names the unit, and read at the start of every task on the unit (`kit/08-BUILD-ORDER.md`, Phase 4 · The remaining units). Each line was copied from its file by its number, by a script; a quoted line is the kit's own, word for word. A line is copied where it is the row of the unit's area (area 1) in a table of `kit/02-SUBJECT.md`, where it names the unit, its picture (`S01`), its things (the boat, the dock, the mooring post) or its small life (the frogs, the fireflies) by name, or where it is a rule for every unit; a row of another area that names the unit is not copied and is listed at the end.
 
 Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing to the gate, `scenes_near_builder`) by `hero_second_builder`, Dec 9, 2026, 2:29 PM MT. The gathering changes no ownership and no folder.
 
 The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56 PM MT).
+
+Checked again on Dec 14, 2026, 3:41 PM MT, by the lead's helper on the lead's word of Dec 14, 2026, not by the unit's owner. Against addendum 017 (its last commit `41a59eb4f28f515cdb468f4ac3174cb43ea2e40e`) and the plan, `kit/05-ARCHITECTURE.md`, at `15b8e3cb44d52f0f6907cc69e72b1be1363adfdc`, the commit that reached main, lines 170 and 284. Found: line 71 of addendum 017 speaks of a change reaching main, not of this unit; line 170 of the plan, the one line this sheet copies from it, is unchanged; line 284 holds no word of the unit. So nothing of this sheet's content changes.
 
 ## The unit in the config
 
