@@ -34,7 +34,8 @@ Preview, 1280x720, escape.test, tick 900, seed 1936, plain means of 0 to 255, ro
 - Tests: 68 files, 603 tests passed, one file at a time, before the commit; `tsc` rc 0; build rc 0.
 - OTHER UNITS: roots.test and spider.test drawn at rough, 1360x765, at `e5c570da1` against main `8f77a8ff6`'s stills: 0 px differ of 1,040,400 each. The other eighteen views were not drawn again. Main `bd5306b05` is not merged and was not drawn.
 - HOSTED: bytes added to `public/`: 0.
-- Disk: 4,652 MB free before the draws; 4,645 MB after.
+- Disk: 4,645 MB free after the last draw, read at 5:58 PM MT. The figure before the draws was not kept.
+- The far shaft's light in the air, 8.0092 (the way in's 8.0558), and `uSoftM` 0.1 were read at 6:00 PM MT from the room's pass by a scratch copy of the test's own set-up, removed after; the tree is clean.
 
 ## What stands in the way, in numbers
 
