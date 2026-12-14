@@ -828,3 +828,33 @@ describe('the loose stones', () => {
     expect(events.some((e) => e.kind === 'setBack' || e.kind === 'touch' || (e.kind === 'refused' && e.system === HANDS))).toBe(false);
   });
 });
+
+// The stone's place against the performer's way (addendum 008, rule 15: "beside the performer's way, where his body
+// does not pass over it"; the lead's note STONE-R of Dec 14, 2026, point 4). The performer's whole take is played
+// once, in node, with no drawing: at every tick his feet, seen from above, stay farther from the middle of each
+// stone the config lays than half his body and half the stone together. No number here is this file's own.
+import { buildOf as performBuild } from '../perform/numbers.ts';
+import { worldOf } from '../perform/perform-node.ts';
+import { perform } from '../perform/take.ts';
+
+describe('where a loose stone lies, against the performer\'s whole take', () => {
+  it('his body passes over no stone: at every tick of the take his feet stand farther from each stone\'s middle than half his body and half the stone', () => {
+    const world = worldOf(new URL('../..', import.meta.url).pathname);
+    const lies = buildOf(world).stones.lie;
+    const clear = (world.sources.config as unknown as { walk: { bodyWidthM: number } }).walk.bodyWidthM / 2 + buildOf(world).stones.acrossM / 2;
+    const least = lies.map(() => ({ m: Infinity, tick: -1 }));
+    let ticks = 0;
+    const run = perform(world, performBuild(world).wholeTake, world.sources.config.seed, (_was, _inputs, state) => {
+      ticks += 1;
+      lies.forEach((lie, i) => {
+        const m = Math.hypot(state.walker.feet[0] - lie.at[0], state.walker.feet[2] - lie.at[1]);
+        if (m < least[i].m) least[i] = { m, tick: state.tick };
+      });
+    });
+    expect(lies.length).toBeGreaterThan(0);
+    expect(run.told?.stoppedAt).toBeNull();
+    expect(ticks).toBe(run.played.ticks);
+    console.log(lies.map((lie, i) => `the stone of ${lie.unit} at ${lie.at.join(', ')}: his feet come no nearer than ${least[i].m.toFixed(4)} m, at tick ${least[i].tick} of ${ticks}; clear is ${clear.toFixed(4)} m`).join('\n'));
+    for (const [i, lie] of lies.entries()) expect(least[i].m, `the stone of ${lie.unit}, at tick ${least[i].tick}`).toBeGreaterThanOrEqual(clear);
+  }, 1500000);
+});
