@@ -1,0 +1,20 @@
+// The types of ./texel-code.mjs, the one module of the code in a pixel of the `texels` view.
+export declare const TEXEL_CLASSES: readonly ['measured', 'noSurface', 'standIn', 'noPattern'];
+export declare const TEXEL_MEASURED: 0;
+export declare const TEXEL_NO_SURFACE: 1;
+export declare const TEXEL_STAND_IN: 2;
+export declare const TEXEL_NO_PATTERN: 3;
+export declare const TEXEL_LEAST: number;
+export declare const TEXEL_MOST: number;
+export declare const TEXEL_STEPS: number;
+export declare const NO_PATTERN: readonly string[];
+export declare function checkOf(data: number): number;
+export declare function stepOf(number: number): number;
+export declare function numberOfStep(step: number): number;
+export declare function bytesOf(cls: number, bits: number): [number, number, number];
+export declare function encodeNumber(number: number): [number, number, number];
+export declare function decode(r: number, g: number, b: number): { edge: true } | { edge: false; cls: number; bits: number; number?: number; end?: -1 | 0 | 1 };
+export declare function focalPx(widthPx: number, fovWidthDegrees: number): number;
+export declare function focalPxOfHeight(heightPx: number, fovHeightDegrees: number): number;
+export declare function formatTimes(drawnFocalPx: number, formatFocalPx: number): number;
+export declare const TEXEL_CODE_GLSL: string;
