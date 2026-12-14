@@ -129,6 +129,12 @@ export interface WorldPicture extends Carried {
    * slots whose part is drawn held up into the walker's own view, in place of how the state has it.
    */
   heldUp?: readonly string[];
+  /**
+   * The slots whose part is drawn where the device has the hands at this frame, in place of where the tick left
+   * them: there only in a picture of a frame of a session, and only where that folder's drawing knows how
+   * (`tracked`, src/core/draw.ts): the hands'. Left out everywhere else: the same bytes as before the field.
+   */
+  tracked?: readonly string[];
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:

@@ -86,6 +86,22 @@ export class HeadsetDevice {
     this.frames += 1;
   }
 
+  /**
+   * Where the device has each hand it tracks at the newest frame that was read, in the rig's frame, by the walk's
+   * names of the hands: the poses `take` would lay into a tick made now. A hand the session does not track is
+   * left out; null before the first frame. It reads, and changes nothing: the ticks are made by `take` alone.
+   */
+  hands(): Partial<Record<HandName, Pose>> | null {
+    const t = this.tracked;
+    if (!t) return null;
+    const out: Partial<Record<HandName, Pose>> = {};
+    for (const name of Object.keys(SIDE_OF) as HandName[]) {
+      const pose = t.hands[SIDE_OF[name]]?.pose;
+      if (pose) out[name] = { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] };
+    }
+    return out;
+  }
+
   /** A stick's push along one way, with nothing inside the dead zone. */
   private pushed(value: number): number {
     return Math.abs(value) < this.n.stickDeadZone01 ? 0 : Math.max(-1, Math.min(1, value));

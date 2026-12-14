@@ -40,13 +40,13 @@ import type { TickInputs } from '../walk/contract.ts';
 import { headingOf, yawOf } from '../walk/geometry.ts';
 import type { Standing, Vec3 } from '../core/draw.ts';
 import { endOfTake, handedText, hasEnded, isPacked, isSiteTake, TAKE_WORD, textOfTake, type Handed } from './handed.ts';
-import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
+import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type PictureLeave, type WorldSeam, type WrittenInput } from './world.ts';
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
 const HELD_UP = "The still is of a view beside no picture that names its folder's own unit: what that folder hands in is drawn held up into the walker's own view, as its drawing gives it (`heldUp`), in place of how the state has it; the state is not moved (the row's own words of its camera; the lead's note n2145, point 6: what falls outside the frame is not seen).";
 const HANDS_OUT = "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views).";
-const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. The set-back's sign alone is laid over the eyes after them, by the drawer: the flat page's cover in its own colour and at its own strength. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.";
+const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. The set-back's sign alone is laid over the eyes after them, by the drawer: the flat page's cover in its own colour and at its own strength. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. The hands, and what they hold, are drawn where the device has them at every drawn frame of a session; the walk's state reads the device at a tick alone. Not built: a switch for a left-handed walker, the grade in a session.";
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -315,9 +315,22 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   };
   /** The sentence of the next owed act while a session in a headset runs, as the tick left it; null on the flat page and where none is owed. */
   let sessionHint: string | null = null;
+  /**
+   * Where the device has the hands at its newest frame, while a session in a headset runs and the device makes the
+   * ticks: the picture then draws the hands, and what they hold, there (./world.ts, PictureLeave.tracked; the
+   * hands' folder, src/hands/tracked.ts), at every drawn frame and not only at each tick. Undefined on the flat
+   * page, under a take that autopilot plays, and in a still that leaves something out: those draw the state's own.
+   * The state is never written by it: the walk reads the device at a tick alone (clock.onTick, below). It answers
+   * nothing until the device and the session stand (below, where the headset is made).
+   */
+  let handsOfFrame: () => PictureLeave | undefined = () => undefined;
   /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
+  /** What the newest picture drew from the device's own frame: the slots drawn so, and the hands' poses it was handed, in the rig's frame. None on the flat page. */
+  let handsShown: { slots: readonly string[]; device: PictureLeave['tracked'] | null } = { slots: [], device: null };
   const showWorld = (): void => {
-    const taken = seam!.picture(run!.state, leaves());
+    const ofFrame = handsOfFrame();
+    const taken = seam!.picture(run!.state, ofFrame ?? leaves());
+    handsShown = { slots: taken.tracked ?? [], device: taken.tracked ? ofFrame?.tracked ?? null : null };
     // In a headset's session the line of the next owed act stands in the world, one more line of words (../core/hint-session.ts): no session, nothing added.
     const said = hintWordsOf(sessionHint, tableAtOf(run!.state), taken.rig ?? taken.eyes, { readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM, letterHeightM: config.engine.wordsLetterHeightM });
     const picture = said ? { ...taken, things: [...taken.things, said] } : taken;
@@ -607,6 +620,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
   /** The take autopilot was handed in the address: its file, whether it is loaded, and the tick it ends at. */
   const handed: Handed = { file: null, loaded: false, endTick: 0, fault: null, packed: null, bytes: null };
+  // From here the device, the session and the handed take stand: a frame of a session draws the hands where the device has them.
+  handsOfFrame = () => {
+    if (session === null || !headset || !headset.touched || handed.loaded || leaves() !== undefined) return undefined;
+    const tracked = headset.hands();
+    return tracked ? { tracked } : undefined;
+  };
   if (drawsWorld) {
     startRun(seed, preset);
     // A look of a part is taken where its unit starts: with a part and no preset in the address, the walker
@@ -757,7 +776,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           const m = eye.matrixWorld.elements;
           return { part: [x, y, w, h], pixels: w * h, drawn, mark: mark.toString(16), colours, at: [m[12], m[13], m[14]] };
         });
-        const answer = { eyes, passes: [...sessionShown.passes], framesDrawn: sessionShown.frames, tick: run!.tick };
+        // The hands as this frame drew them: the slots drawn where the device has the hands at this frame, the poses
+        // the device gave, and the ball each part of those slots fills as drawn (../core/standins.ts, partsOfList).
+        const hands = { slots: [...handsShown.slots], device: handsShown.device, parts: handsShown.slots.length ? grey!.partsOfList().filter((p) => handsShown.slots.includes(p.unit)).map((p) => ({ part: p.part, ball: p.ball })) : [] };
+        const answer = { eyes, passes: [...sessionShown.passes], framesDrawn: sessionShown.frames, tick: run!.tick, hands };
         for (const resolve of eyesAsked.splice(0)) resolve(answer);
       }
     } finally {

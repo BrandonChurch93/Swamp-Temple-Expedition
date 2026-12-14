@@ -16,6 +16,7 @@ import { handsHolding, type HandsSlot } from './slot.ts';
 import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
+import { trackedSlot, type Carries, type TrackedHands } from './tracked.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
@@ -84,6 +85,13 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
    * the flame as he holds them up. The state is not moved by it. Pure.
    */
   heldUp(part: HandsSlot, tick: number, world: World): HandsSlot;
+  /**
+   * The slot as it is drawn at a frame of a session in a headset (./tracked.ts): each hand the device tracks
+   * where the device has it at that frame, laid into the world as the walk lays it at a tick, and what that hand
+   * holds with it; `draw` and `light` of it are the things and the flame at that frame. With the poses of the
+   * tick itself it draws what the state's own slot draws. The state is not moved by it. Pure.
+   */
+  tracked(part: HandsSlot, tick: number, world: World, hands: TrackedHands, by: Carries): HandsSlot;
 }
 
 /** The places of the table where a thing is in the world and not on the walker: where it is found (it waits), and down (it lies where it was let go). */
@@ -135,6 +143,9 @@ export const drawing: HandsDrawing = {
   },
   heldUp(slot, _tick, world) {
     return heldUpSlot(world, slot);
+  },
+  tracked(slot, _tick, world, hands, by) {
+    return trackedSlot(world, slot, hands, by);
   },
   waiting(slot, _tick, world) {
     const ids = new Set<string>();
