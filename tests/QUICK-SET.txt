@@ -142,10 +142,12 @@ tests/core/desktop-focus.test.ts
 tests/core/desktop-return.test.ts
 tests/core/desktop.test.ts
 tests/core/eye-drawn.test.ts
+tests/core/flash-session.test.ts
 tests/core/flash.test.ts
 tests/core/font-pairs.test.mjs
 tests/core/frame-list.test.ts
 tests/core/hand-rest.test.ts
+tests/core/headset-hands.test.ts
 tests/core/headset-quiet.test.ts
 tests/core/headset.test.ts
 tests/core/hint-again.test.ts
