@@ -20,6 +20,7 @@ import type { Shaft } from './inside.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { standInTriangles, wakeLampLines, wakeLampNumbers, wakeLampOn, wakeSlots, type Wake } from './outside.ts';
 import { waterHue } from './surfaces.ts';
+import { TEXELS_KEY, noPatternMark, type TexelsMark } from './texels.ts';
 
 interface Box { min: readonly number[]; max: readonly number[] }
 
@@ -648,6 +649,25 @@ export class RoomWater {
     this.lid.frustumCulled = false;
     this.lid.name = 'the top of a room\'s water, from under it';
   }
+
+  // ---- The view of the texture detail (./texels.ts; the lead's ruling TX-1 of Dec 14, 2026). These rows stand together. ----
+  /**
+   * Says what the room's water is in the view of the texture detail, before the view is drawn. A room's water wears
+   * no sheet: its code (poolFrag) lays the small ripples over the whole of it, one each `underRippleEveryM`, and for
+   * an eye over the water a second pattern of them `roomRippleSecond[0]` times as long. The smaller is the mark of
+   * the sheets seen from over the water; the first alone of the top seen from under it. The plain tone a sheet
+   * wears that no room's water holds (wearPlain) has no pattern: it is named for the lead's ruling.
+   */
+  markTexels(): void {
+    const w = this.look.water;
+    const over: TexelsMark = { is: 'measured', pointM: w.underRippleEveryM * Math.min(1, w.roomRippleSecond[0]), from: 'water.underRippleEveryM times water.roomRippleSecond[0] of config/look.json (src/world/pool.ts, poolFrag: wave2)' };
+    const under: TexelsMark = { is: 'measured', pointM: w.underRippleEveryM, from: 'water.underRippleEveryM of config/look.json (src/world/pool.ts, poolFrag: wave)' };
+    this.under.userData[TEXELS_KEY] = over;
+    this.over.userData[TEXELS_KEY] = over;
+    this.below.userData[TEXELS_KEY] = under;
+    if (this.plain) this.plain.userData[TEXELS_KEY] = noPatternMark('the plain tone of a sheet of water');
+  }
+  // ---- The end of the rows of the view of the texture detail. ----
 
   /**
    * Says what water the room's water is at this picture: water that has risen in the room (risenOf) wears the look

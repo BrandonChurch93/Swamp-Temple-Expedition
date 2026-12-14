@@ -12,6 +12,7 @@
 // low mist and the dust are the room's air (./air.ts).
 import * as THREE from 'three';
 import type { LookNumbers, ShaftSplit, Triple } from './look.ts';
+import { TEXELS_KEY, TEXELS_STAND_IN } from './texels.ts';
 
 /** One shaft of daylight: `at` is the layout's place of it, `along` a unit direction the light travels, `halfWidthM` half its width at the opening. */
 export interface Shaft {
@@ -299,6 +300,8 @@ export class InsideLook {
     this.group = openings;
     this.standIn = look.standIn;
     this.plain = new THREE.MeshStandardMaterial({ roughness: look.standIn.roughness01, metalness: 0, side: THREE.DoubleSide });
+    // In the view of the texture detail (./texels.ts) what wears it is a stand-in.
+    this.plain.userData[TEXELS_KEY] = TEXELS_STAND_IN;
     this.strength = light.strength;
     this.share = n.bounce01;
     this.shafts = shaftsOf(layout, n);

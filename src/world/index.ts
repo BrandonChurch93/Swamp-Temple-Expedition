@@ -21,6 +21,7 @@ import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
+import { TEXELS_KEY, TEXELS_SKY, TEXELS_VIEW, TexelsPass } from './texels.ts';
 import { RoomWater, coneFactsOf, feetOf, risenOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
@@ -337,6 +338,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const roomWater = new RoomWater(look, roundSides, inside.cones.length, inside.shafts);
   // What flies (./flying.ts): the look's own line for the meshes of the sources of particles.
   const flying = new FlyingWater(look);
+  // The view of the texture detail (./texels.ts): its own pass, one for the look.
+  const texels = new TexelsPass();
   // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
   const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
@@ -364,7 +367,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   };
 
   return {
-    views: [LIGHT_VIEW],
+    views: [LIGHT_VIEW, TEXELS_VIEW],
     get grade(): GradeNumbers | undefined {
       return area?.outside ? { ...outside.grade, exposure } : undefined;
     },
@@ -432,8 +435,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         // own fixed pale greys stood unlit in the dark of a room.
         const asTheyWere = inside.lightStandIns(scene.group, ctx.diagnostic === LIGHT_VIEW);
         // The air belongs to the clean picture of a room: the dust drifts in the scene, the mist is the sample's last pass.
-        const room = area !== null && ctx.diagnostic === null ? area : null;
-        const specks = room ? air.dustOf(room.id, room.bounds, ctx) : null;
+        // The view of the texture detail (./texels.ts) shows the room as the clean picture holds it, without its air.
+        const coded = ctx.diagnostic === TEXELS_VIEW;
+        const room = area !== null && (ctx.diagnostic === null || coded) ? area : null;
+        const specks = room && !coded ? air.dustOf(room.id, room.bounds, ctx) : null;
         // The sky over a room that stands open to it belongs to the clean picture, as the air does.
         const sky = room ? openSkies.get(room.id) ?? null : null;
         scene.group.add(inside.rig);
@@ -469,10 +474,16 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           // Every other room's water is drawn by the lines it was drawn by.
           if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned, risen && room ? (mirror, into, turned) => air.onMirror(room.id, room.bounds, ctx, mirror, into, turned, pooled.waterY) : null);
           else if (sunk) dry = roomWater.beginUnder(ctx, scene.group, inside, roomMurkOf(look, openings));
-          r.setRenderTarget(ctx.sceneTarget);
-          r.setClearColor(0x000000, 1);
-          r.clear();
-          r.render(scene.group, ctx.camera);
+          if (coded) {
+            roomWater.markTexels();
+            for (const dome of openSkies.values()) (dome.material as THREE.Material).userData[TEXELS_KEY] = TEXELS_SKY;
+            texels.draw(ctx, scene.group);
+          } else {
+            r.setRenderTarget(ctx.sceneTarget);
+            r.setClearColor(0x000000, 1);
+            r.clear();
+            r.render(scene.group, ctx.camera);
+          }
         } finally {
           dry();
           if (sky) scene.group.remove(sky);
@@ -483,7 +494,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           asTheyWere();
           for (const o of dark) o.visible = true;
         }
-        if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx, sunk ? sunk.waterY : null));
+        if (coded) ctx.accumulate();
+        else if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx, sunk ? sunk.waterY : null));
         else ctx.accumulate();
         return;
       }
@@ -509,7 +521,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // What flies under the open sky is drawn by the look's own line, in the sun and the sky (./flying.ts).
       const asSourcesWere = scene.picture ? flying.wear(scene.group, scene.picture.things, ctx.diagnostic === LIGHT_VIEW) : (): void => undefined;
       try {
-        outside.drawSample(ctx);
+        if (ctx.diagnostic === TEXELS_VIEW) {
+          // The view of the texture detail (./texels.ts): the look's own scene, each shape by the view's program.
+          texels.draw(ctx, outside.texelsScene());
+          ctx.accumulate();
+        } else outside.drawSample(ctx);
       } finally {
         asSourcesWere();
         outside.setGuest(null);
