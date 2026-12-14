@@ -118,11 +118,54 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run cut` | Checks the cut list against the music map and `film`. |
 | `npm run animatic -- --number 02` | Makes the rough cut from the pictures on the cut list, with no 3D. |
 | `npm run film -- --tier preview --takes <list> --plan` | The film command. With `--plan` it says what stands and what would be drawn, and draws and writes nothing. Without `--plan` it stops before anything is written, because the film of the page is not built. |
+| `npm run stress -- --walk <take file> --spans <name:unit:first:count> --quality <number>` | For each span of frames named, measures the seconds a frame takes to draw, encodes the span, picture only, at the film's encoder settings, and says in numbers what the encoding did to it. Until the film of the page is built, a span is frames of the walk's take in a unit, not a shot of the cut list. It judges nothing: the kit names no bound for it. At a format or tier other than the film's (`--format`, `--tier`) its record is marked as a proof of the wiring and not a measure at the delivery settings. Not yet run on the film. |
+| `npm run render:local -- --test --reference <png>` | The final render on a machine with a graphics card, in that machine's own Chrome: `--test`, `--go` or `--clean`, one at a time. The steps are under Rendering on the MacBook Pro, below. Built and tested with stand-ins only; never yet run on a machine with a graphics card. |
 | `npm run sound` | The one command that buys sound. With no flag it is a dry run: it makes no call and prints every call it would make. |
 
 With `dev`, `build` and `test` above, these are all the commands of `package.json`.
 
-Not in `package.json` today: `render:local`, `mix`. The kit plans `render:local` for the final render on a machine with a graphics card, with steps for the MacBook Pro in this file (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178), and `mix` for the soundtrack (`kit/05-ARCHITECTURE.md`, line 214). Neither is built, so this file gives no steps for them.
+Not in `package.json` today: `mix`. The kit plans it for the soundtrack (`kit/05-ARCHITECTURE.md`, line 214). It is not built, so this file gives no steps for it.
+
+## Rendering on the MacBook Pro
+
+A DRAFT. These steps have never yet been run on a machine with a graphics card: the command behind them is built and is tested with stand-ins only, on machines that have none. Nothing of the film has been drawn with it, and no final render is started without Brandon's word.
+
+The kit plans the final render on a machine with a graphics card, as two steps: one still first, then the whole film (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178). Both steps run in the Chrome that is installed on that machine. The command downloads no browser. It looks for Chrome in its usual place; `--chrome <path>` names another. Both steps read what the page itself says it draws with, and refuse to draw where that names a software renderer.
+
+Before either step, on that machine: a fresh clone of this repo, Node 20 or newer, `npm ci`, and ffmpeg with ffprobe on the path.
+
+Step 1, the test. It draws one still at the film's size and tier, holds it against the same still as the cloud drew it, prints the PSNR, the seconds the frame took and the machine, and stops.
+
+```
+npm run render:local -- --test --reference <the cloud's still, a PNG>
+```
+
+- With no `--reference` it refuses at once, before anything is drawn. The reference is a still of drawn pixels, a PNG at the film's size, never a frame of an encoded file. How the cloud's still reaches the machine is not settled yet.
+- With no other flag the still is frame 45 of the heavy test scene, as `npm run budget` draws it. `--take <walk take file> --frame <n>` names another.
+- It prints `work.sharePsnrDb` of the config beside the PSNR, to be read with it. That number is not a bound of this test: the test judges nothing.
+- It writes `out/work/render-local/test.json` and the still it drew, `out/work/render-local/test/still.png`.
+
+Step 2, the go. It draws the whole film shot by shot, encodes each shot as a chunk and joins the chunks with the sound.
+
+```
+git clone <the private sound repo> audio/private
+npm run render:local -- --go --space <GB> --takes <list> --sound audio/private/<the mixed soundtrack>
+```
+
+- Today this step stops in words before anything is opened, drawn or written, and names what is not there yet: the film of the page is not built, and `tools.film.quality`, `tools.film.sound.encoder` and `tools.film.sound.bitrate` of the config are not named.
+- The sound is added at the join. The mixed soundtrack lies in the private sound repo, which is cloned at `audio/private/` on that machine before this step. A change to the sound, or to a sound setting, draws no frame and encodes no chunk again: only the join is made again.
+- `--space <GB>` must be given: the space on that machine this render may fill. The code holds no number of its own for it. The step reckons what it will write, reads the machine's free disk, and refuses where the reckoned sum passes the space given, or passes the free disk less `work.freeDiskGb`. The frames of a shot are deleted as soon as its chunk is encoded.
+- It can be stopped and run again: a chunk that stands is kept, and only what is missing is drawn.
+- `--from <shot id> --to <shot id>` runs a short range of shots first, without sound, in `out/work/render-local/range/`, and reckons the space of the whole film from the bytes it measured.
+- The film is written to `out/work/render-local/film.mp4` with its record, `film.json`, and the measures of the run to `render-local.json`. The copy into `deliver/` under the delivery names is not built yet.
+
+Afterwards, the render files are deleted:
+
+```
+npm run render:local -- --clean
+```
+
+It removes only the paths the run itself wrote into its own list, `out/work/render-local/written.list`, as it made them, all inside `out/work/render-local/`, and prints each. It leaves the joined film and the records, and it touches nothing outside that folder.
 
 ## Where the sound files live
 

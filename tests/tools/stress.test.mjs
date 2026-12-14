@@ -519,7 +519,7 @@ describe('the command as it stands in the tree', () => {
   const lib = readFileSync(rootPath('tools', 'lib', 'stress-run.mjs'), 'utf8');
 
   it('draws the site only where dist/ was built from the tree\'s head, as the other tools do', () => {
-    expect(tool).toMatch(/runStress\(\{ flags, capture: captureOfHead\(capture\), readTake \}\)/);
+    expect(tool).toMatch(/runStress\(\{ flags, capture: captureOfHead\(capture\), readTake: readWalkTake \}\)/);
   });
 
   it('encodes by the film\'s own line of arguments, and holds no encoder setting of its own', () => {

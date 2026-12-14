@@ -41,7 +41,7 @@ import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { freeDiskGb, readCodeHashes, readToolState, sha256OfFile } from './lib/record.mjs';
 import { worldFaults } from './lib/seq-core.mjs';
 import { BANDING, BANDING_WORDS, NO_BOUND_WORDS, SOUND_WORDS, SPAN_WORDS, STRESS_FOLDER, WIRING_WORDS, encodedName, filtersMissing, formatAndTier, qualitiesOf, spanKey, spansInTake, spansOf, stressSettings, summary } from './lib/stress-core.mjs';
-import { deleteFrames, filtersText, frameName, measureSpan } from './lib/stress-run.mjs';
+import { deleteFrames, filtersText, frameName, measureSpan, readWalkTake } from './lib/stress-run.mjs';
 
 const KNOWN = ['walk', 'spans', 'spans-file', 'quality', 'format', 'tier', 'fresh'];
 const round = (n, places = 3) => (typeof n === 'number' && Number.isFinite(n) ? +n.toFixed(places) : null);
@@ -167,20 +167,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   (async () => {
     const { flags, rest } = readFlags();
     if (rest.length) throw new Error(`stress takes flags alone; ${JSON.stringify(rest.join(' '))} was given`);
-    const [capture, { captureOfHead }, { walkTakeOf, takeFormatOf }, { runnerImport }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs'), import('./lib/seq-core.mjs'), import('vite')]);
-    // The walk's take file, read as `npm run seq` reads it: held to the name the walk itself gives that file (TypeScript,
-    // so through Vite's runner). It is read only once the flags are taken: a run that is refused reads no take.
-    const readTake = async (path) => {
-      const at = resolve(path);
-      if (!existsSync(at)) throw new Error(`the take of the walk is not there: ${path}`);
-      let file;
-      try { file = JSON.parse(readFileSync(at, 'utf8')); } catch (error) { throw new Error(`${path} cannot be read as JSON: ${error.message}`); }
-      const { module } = await runnerImport(rootPath('src', 'walk', 'play.ts'), { root: rootPath(), configFile: false });
-      const format = takeFormatOf(module);
-      if (format === null) throw new Error('the walk on this branch names no format for its take file (src/walk/play.ts has no TAKE_FORMAT)');
-      return { ...walkTakeOf(file, { format, name: path }), sha256: sha256OfFile(at) };
-    };
-    const done = await runStress({ flags, capture: captureOfHead(capture), readTake });
+    const [capture, { captureOfHead }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs')]);
+    const done = await runStress({ flags, capture: captureOfHead(capture), readTake: readWalkTake });
     process.exitCode = done.code;
   })().catch((error) => {
     console.error(`stress: ${error.message}`);

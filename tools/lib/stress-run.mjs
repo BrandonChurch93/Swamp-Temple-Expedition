@@ -12,8 +12,8 @@
 // - by the tool's own code: the banding count (stress-core.mjs, BANDING_WORDS).
 // A number whose filter this machine's ffmpeg lacks is not measured and is named with its reason; the rest is measured.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, rmdirSync, statSync, unlinkSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync, unlinkSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { rootPath } from './config.mjs';
 import { sha256OfFile } from './record.mjs';
 import { encodeArgs, encodeFilter, frameDifference, partDifference, secondProof, streamFaults } from './film-core.mjs';
@@ -23,6 +23,23 @@ import { bandingOf, bandingSummary, bitsASecond, blockGain, blocksOf, kindsOf, p
 const FRAME = /^frame-\d{6}\.png$/;
 export const frameName = (index) => `frame-${String(index).padStart(6, '0')}.png`;
 const run = (program, args, options = {}) => execFileSync(program, args, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 * 1024 * 1024, ...options });
+
+/**
+ * The walk's take file (out/work/walk/<list>.take.json), read as `npm run seq` reads it: held to the name the walk itself
+ * gives that file, which stands in TypeScript and so is read through Vite's runner. Gives { take, entries, list, sha256 }.
+ * It is asked only once a command's flags are taken: a run that is refused reads no take.
+ */
+export async function readWalkTake(path) {
+  const at = resolve(path);
+  if (!existsSync(at)) throw new Error(`the take of the walk is not there: ${path}`);
+  let file;
+  try { file = JSON.parse(readFileSync(at, 'utf8')); } catch (error) { throw new Error(`${path} cannot be read as JSON: ${error.message}`); }
+  const [{ walkTakeOf, takeFormatOf }, { runnerImport }] = await Promise.all([import('./seq-core.mjs'), import('vite')]);
+  const { module } = await runnerImport(rootPath('src', 'walk', 'play.ts'), { root: rootPath(), configFile: false });
+  const format = takeFormatOf(module);
+  if (format === null) throw new Error('the walk on this branch names no format for its take file (src/walk/play.ts has no TAKE_FORMAT)');
+  return { ...walkTakeOf(file, { format, name: path }), sha256: sha256OfFile(at) };
+}
 
 /** What `ffmpeg -filters` prints on this machine: the filters its ffmpeg has. */
 export function filtersText() {
