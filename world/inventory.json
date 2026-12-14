@@ -3936,7 +3936,7 @@
    "moving": [
     {
      "name": "Water bursting through the side walls of the hall",
-     "motion": "Two brown torrents, one from each wall, ESTIMATED 2.5 to 3 m high where they leave the wall, falling to a floor already awash.",
+     "motion": "Two brown torrents, one from each wall, ESTIMATED 2.5 to 3 m high where they leave the wall, falling to a floor already awash. That ESTIMATE is in doubt and not settled (addendum 021, Dec 13, 2026): a second ESTIMATE from S13 gives 1.5 to 2.0 m, bound 0.64 m; the build's lips are MEASURED at 2.48 to 2.99 m; the heights in the picture are written in no file, UNKNOWN. The note of area 6 in world/layout.json holds the three apart.",
      "trigger": "Taking the idol.",
      "picture": [
       "references/drafts/scene-round-3/Swamp Temple Expedition - SR3 13 Escape Inside - 2720x1530.png"

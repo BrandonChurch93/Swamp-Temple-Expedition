@@ -3254,7 +3254,7 @@
      -13.0
     ]
    },
-   "note": "Straight hall on the axis, 15 long, 5 wide (CHOSEN from 4 to 5.5), 6.5 to the crown. Floor y 0. Escape: blocks fall from the roof, water bursts in through both side walls about 2.5 to 3 m up, floor awash; per ruling the round door is not here.",
+   "note": "Straight hall on the axis, 15 long, 5 wide (CHOSEN from 4 to 5.5), 6.5 to the crown. Floor y 0. Escape: blocks fall from the roof, water bursts in through both side walls about 2.5 to 3 m up, floor awash; per ruling the round door is not here. The torrents' heights, three things kept apart (addendum 021, Dec 13, 2026; nothing here is settled, and the two heights in the sentence before stand as they stood): (a) BUILD, MEASURED from public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb (sha256 3ed582af3bf140d4c6e73be9ebcda83fec282527725530616612bebcd78c8327, last changed at commit 3c6808673): the left burst's box y 0.000 to 2.993 and its lip y 2.480 to 2.993; the right burst's box y 0.000 to 2.992 and its lip y 2.483 to 2.992; the lips lie on the planes x -2.7 and x 2.7. Two planes were used in the sums under (c): 2.5, the wall's face, by the builder's sum; 2.7, the lips' plane, by the deputy's sum. (b) PICTURE: the heights of the two bursts in S13 are written in no file: UNKNOWN. (c) ESTIMATE, bound 0.64 m: 1.5 to 2.0 m up, summed from where one reader placed the two bursts in S13. The doubt: the tops of the boxes that reader gave lie at 1.9 to 2.75 m, so if a lip is its burst's top, this band is too low.",
    "solids": [
     {
      "name": "Floor slabs",
@@ -7610,7 +7610,7 @@
     {
      "area": "6",
      "water_level_y": 0.5,
-     "what": "Water knee-deep (0.5 m, y 0.5) and rising. Blocks fall from the roof; new daylight breaks through it; torrents burst through both side walls 2.5 to 3 m up; hanging roots whip."
+     "what": "Water knee-deep (0.5 m, y 0.5) and rising. Blocks fall from the roof; new daylight breaks through it; torrents burst through both side walls 2.5 to 3 m up; hanging roots whip. The torrents' heights are in doubt and not settled: the note of area 6 holds the build's MEASURED heights, the picture's as UNKNOWN and an ESTIMATE of 1.5 to 2.0 m with its doubt (addendum 021)."
     },
     {
      "area": "5",
