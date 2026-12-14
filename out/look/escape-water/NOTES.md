@@ -110,7 +110,58 @@ files; shared files asked line by line.
   `madeOf` = by "stand-in", script null, planned null, assets []: it names neither the new maker nor the old script.
 - The deputy's word: start nothing; the branches stand until the reader's line and the lead's word.
 
+## Dec 13, 2026: the round after the reader's report (the deputy's notes n4807, 5:00 PM MT, and n4813, 5:07 PM MT)
+
+- The rulings: (a) d02ac1195 does not land; (b) stays a trial. Job 1: a new round on (a)'s line with the lips as
+  they are, on the reader's three faults (satin cloth with a sharp outline; beads of one size; a flat floor meeting
+  the foam in a straight line). Job 2: trial (c) on a branch of its own off job 1's head.
+- Asked and allowed (n4813, on terms, the lead may overrule): two keys of a look row, `puffMistM` and `puffMist01`,
+  in ONE commit of its own, `33be36fa3f6975191a250d450ee83cc27f2e5b3c`: `src/world/flying.ts` +69,
+  `src/world/look.ts` +19, `tests/world/flying-round.test.ts` +171, no line removed; the file's cases 4 before, 9
+  after. No shader line: a source of particles wider than the first number wears the row's round material made
+  again with three.js's own opacity. A row without the keys keeps its program word for word (an added case
+  compares the text). Only `torrent-water` holds the keys. It reverts alone.
+- Job 1, `agent/escape-water` at `cd433e3500cc6a23b2728329add74430fccac33e` (pushed 5:41 PM MT): the maker lays veils
+  (thin shells off each body's face) that the row's `tear01` tears into strands, and tears the ridge towards its
+  rim; `_FLOW`'s second number is the arc less 100 m on a body and "how torn, 0 to 1" on a veil and the ridge.
+  That bends the sentence on `_FLOW` in `src/world/surfaces.ts` (not my file, not edited): for the lead's ruling.
+  Seven sources a side (four before), three of them mist; drops of five sizes, 0.014 to 0.09 m.
+- MEASURED: the file 191,220 triangles and 8,930,656 bytes (152,900 and 7,098,304 before); two runs into empty
+  folders the same bytes, `--check` passes; 2,044 particles in the air of the 2,048 a list may have (1,980 at the
+  round's start, RECKONED by the test from the config); in the draw's records of `escape.test` at preview: 2,226
+  draw calls (2,098 before), 22,636,926 triangles drawn (22,332,958), 167.9 s to draw (149.3 s) on this machine.
+- MEASURED, n4813's term 5 as far as I can: `escape.test` at preview drawn twice at cd433e350, once before and
+  once after the walker's still, each in a command of its own: both PNGs sha256
+  `0abbc4c1029dfa3c9661ca75a31c24b669baf07b70ff2bbd54ac8ab796fde377`. NOT measured: a still drawn inside a run of
+  several stills in one command; `npm run still` draws one a command and I know no other tool.
+- Tests run one file at a time at the head, all green: torrents 8, torrents-top 1, made 9, hero-escape-torrents 4,
+  escape-waters 5, torn-water 4, flying-round 9, flying-water 6, risen-water 12, surfaces 71, world index 37,
+  draw 14, particles 13, standins 39; `tsc --noEmit` clean. Tests of mine that turned a number back on the way
+  (numbers mended, no test touched): torrents.test line 351 (the first fall's count), hero-escape-torrents line
+  112 (no further fall flies further in than the first: the mist's speed).
+- Job 2, trial (c), `agent/escape-water-trial-c-lips` at `1f6cd7ea0ffef3f978146e59ba0408f53bc0e971`: the same
+  water, `fromY` left 1.2 to 2.75 m, right 1.205 to 2.75 m: the deputy's figures "for now", no sum of mine.
+  189,988 triangles, 8,873,972 bytes. `torrents.test.ts` not edited; red in two cases, named, not mended: line
+  200 `expect(lip.min[1] - hall.floorY, side).toBeGreaterThanOrEqual(hall.fromM - 0.05);` (left: expected 1.2 to
+  be greater than or equal to 2.45) and line 234 ``expect(leftUp(a, b), `${state.id}, ${piece}`).toEqual([]);``
+  (escape.stairTop, right.spray: expected [ 'right.spray is moved sideways' ] to deeply equal []). A case stops at
+  its first red line. torrents-top, made, hero-escape-torrents, escape-waters, risen-water: green on the trial.
+- My slip: one LOG in `config/showcase.json` was stamped by a guess (5:34 PM for 5:31 PM); mended in the next
+  commit and said there.
+- My eye, not a score. Job 1 from the low camera: strands with haze over them, the hall-side outline blurred, the
+  wall-side outline still hard pale flakes; the water still starts at the frame's top (the lips are held); the
+  pool a wavy mirror, the froth over it not legible from 8 cm up. From the walker's eye: the two torrents close on
+  both sides read as thatch or straw. Trial (c): two tall rounded mounds, whole in the frame, like haystacks.
+- Stills, 1280x720, preview, tick 900, seed 1936, each with its PNG as drawn and the draw's record: which is
+  which was mailed to the deputy alone.
+
 ## Next
+
+1. Wait for the deputy's word on the hand-in of Dec 13 (job 1 and trial (c)). Nothing lands; trial (c) is never joined.
+2. Open, my belief: the torn edges are hard (alpha cut), so near to the strands read as straw; softer edges would
+   need a line in the shared shader, which I have not asked for. The wall-side flakes; the froth on the pool.
+
+## Next as it stood on Dec 12 (kept, not open any more)
 
 1. Hand-in to the deputy (1,500 characters at most), then wait for the deputy's word.
 2. Open: the bodies still read smooth (satin, wax); the spray's scatter is held by two tests; the brown's floor

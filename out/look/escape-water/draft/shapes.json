@@ -53,8 +53,8 @@
         "widen": 0.6,
         "thicken": -0.45,
         "square": 2.6,
-        "alongSteps": 110,
-        "roundSteps": 176
+        "alongSteps": 56,
+        "roundSteps": 128
       },
       {
         "name": "over",
@@ -68,8 +68,8 @@
         "widen": 0.9,
         "thicken": -0.2,
         "square": 2.2,
-        "alongSteps": 110,
-        "roundSteps": 64
+        "alongSteps": 56,
+        "roundSteps": 48
       }
     ],
     "jetsNote": "The bodies of one torrent. acrossShare: where its middle leaves the lip, from -1 to 1 of the lip's half width. upShare: at what height of the lip, 0 its low edge, 1 its high one. halfWidthShare, halfThickShare: its half width and half thickness at the lip, as shares of the lip's. outTimes: its speed out of the wall as a multiple of the torrent's. upMps, driftMps: its speed up and along the wall as it leaves. widen, thicken: how much wider and thicker it is at its foot (0 the same, 1 twice). square: how square its section is (2 an ellipse, more a rounded slab). alongSteps, roundSteps: the full set's points down it and round it. Every share is clamped so that the body leaves the wall inside the lip.",
@@ -82,9 +82,9 @@
     "lumpOverM": 0.9,
     "lumpNote": "The lumps of the body's face: long down the fall (lumpAlongM) and short round it (lumpRoundM), lumpM deep with finer ones of fineLumpM on them; none at the lip itself, a share of them (lumpAtLip01) just under it, whole at the foot, grown in over lumpOverM of fall. lipTurnM: the fall over which the body's section turns from the wall's face to square across its arc.",
     "foamAtLip01": 0.0,
-    "foamAtFoot01": 0.15,
-    "foamOnCrest01": 0.15,
-    "foamOnEdge01": 0.2,
+    "foamAtFoot01": 0.05,
+    "foamOnCrest01": 0.1,
+    "foamOnEdge01": 0.05,
     "foamFleck01": 0.12,
     "foamNote": "How far a point is foam (_TINT): at the lip, at the foot, added in long streaks down the fall (foamStreak01; a streak streakAcrossM wide and streakAlongM long, soft at its edge by streakSoft01, the streaks covering streakAtLip01 of the face at the lip and streakAtFoot01 at the foot), added on a lump's crest, added along the body's two edges, and added or taken in flecks.",
     "ridge": {
@@ -102,19 +102,83 @@
       "foamOnCrest01": 0.3,
       "foamFleck01": 0.2,
       "foamAtFoot01": 0.1,
-      "acrossSteps": 96,
-      "alongSteps": 128,
+      "acrossSteps": 80,
+      "alongSteps": 104,
       "note": "The ridge of boiling water at a torrent's foot: one low body, heightM at its highest where the jets come down, running out runOutM toward the way and backM toward the wall, sideM wider than the lip to each side; its net reaches pastM past the lip each way and starts offWallM off the wall. boilM, boil01: the size and share of its heaps; fineM, fine01M: the size and height of the small ones on them. The foam numbers as the jets'. acrossSteps, alongSteps: the full set's points from wall to way and along the wall. underM: how far under the floor the ridge's flat skirt lies, so that it does not flicker in the floor's face.",
-      "underM": 0.03
+      "underM": 0.03,
+      "tornOnHeap01": 0.1,
+      "tornAtRim01": 0.75,
+      "tornHeap01": 0.6,
+      "tornPatch01": 0.25,
+      "tornNote": "How torn the ridge is (_FLOW's second number, as a veil's): tornOnHeap01 where the heap is at least tornHeap01 of its height, tornAtRim01 at its rim, and tornPatch01 added and taken in patches of the heaps' size: froth that thins out over the water and the floor."
     },
     "lumpM": 0.08,
     "fineLumpM": 0.012,
     "lipTurnM": 0.35,
-    "streakAcrossM": 0.09,
+    "streakAcrossM": 0.06,
     "streakAlongM": 0.9,
     "streakAtLip01": 0.08,
-    "streakAtFoot01": 0.3,
+    "streakAtFoot01": 0.35,
     "streakSoft01": 0.22,
-    "foamStreak01": 0.6
+    "foamStreak01": 0.55,
+    "wholeBackM": 100.0,
+    "wholeBackNote": "How far a body's own way down (_FLOW's second number) is set back from its arc, so that it is under 0 on the whole body and the look tears nothing of it (src/world/surfaces.ts, tear01: nothing is cut where the number is 0 or under). Longer than any fall.",
+    "veils": [
+      {
+        "name": "over",
+        "jets": [
+          "over"
+        ],
+        "outM": 0.07,
+        "roundTimes": 2.3,
+        "tornAtLip01": 0.4,
+        "tornAtFoot01": 0.7,
+        "tornAtEdge01": 0.2,
+        "strand01": 0.6,
+        "foam01": 0.4,
+        "foamOnStrand01": 0.3,
+        "lumpTimes": 1.0
+      },
+      {
+        "name": "outer",
+        "jets": [
+          "body"
+        ],
+        "outM": 0.13,
+        "roundTimes": 2.2,
+        "tornAtLip01": 0.45,
+        "tornAtFoot01": 0.72,
+        "tornAtEdge01": 0.2,
+        "strand01": 0.6,
+        "foam01": 0.4,
+        "foamOnStrand01": 0.35,
+        "lumpTimes": 1.3
+      },
+      {
+        "name": "far",
+        "jets": [
+          "body"
+        ],
+        "outM": 0.28,
+        "roundTimes": 1.75,
+        "tornAtLip01": 0.78,
+        "tornAtFoot01": 0.93,
+        "tornAtEdge01": 0.1,
+        "strand01": 0.55,
+        "foam01": 0.6,
+        "foamOnStrand01": 0.2,
+        "lumpTimes": 1.7
+      }
+    ],
+    "veilsNote": "The veils of a body: shells of torn water round it (the blind reader of Dec 13, 2026 on the bodies alone: 'satin cloth or poured cream: smooth, opaque, sharp outline, no blur'; it wants see-through edges and streaks). jets: the bodies that wear it. outM: how far it stands off the body's face. roundTimes: its points round it as a multiple of its body's (down the fall it has the body's). tornAtLip01, tornAtFoot01: how torn it is where it leaves the body and at the foot, 0 whole, 1 the look's whole tear01. tornAtEdge01: added at the body's two edges. strand01: how much the strands add and take (a strand strandAcrossM wide and strandAlongM long). foam01: how far it is foam; foamOnStrand01: more on what is left between two gaps. lumpTimes: the depth of its own lumps as a multiple of veilLumpM.",
+    "veilFromM": 0.12,
+    "veilOverM": 0.6,
+    "veilInM": 0.015,
+    "veilLumpM": 0.07,
+    "veilLumpRoundM": 0.2,
+    "veilLumpAlongM": 0.8,
+    "strandAcrossM": 0.045,
+    "strandAlongM": 1.3,
+    "veilNote": "veilFromM: the fall from the lip at which a veil begins, under the body's face by veilInM (so that no veil lies in the wall's face and none flickers in the body's); veilOverM: the fall over which it comes out to its outM and its tearing grows. veilLumpM, veilLumpRoundM, veilLumpAlongM: the depth and size of a veil's own lumps. strandAcrossM, strandAlongM: the width and length of the strands it is torn into."
   }
 }
