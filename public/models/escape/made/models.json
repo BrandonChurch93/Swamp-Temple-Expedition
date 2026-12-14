@@ -42,14 +42,14 @@
    "materials": [
     "torrent-water"
    ],
-   "triangles": 157504,
-   "bytes": 9612472,
-   "sha256": "3ed582af3bf140d4c6e73be9ebcda83fec282527725530616612bebcd78c8327"
+   "triangles": 157792,
+   "bytes": 8454856,
+   "sha256": "16e60dcba592a25941ee82e5858ba69f155385e2c6da5cd3cdd7006de4c84865"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 207010,
+ "triangles": 207298,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -61,13 +61,13 @@
    ],
    "min": [
     -2.7,
-    0,
-    -20.5718
+    -0.03,
+    -20.65
    ],
    "max": [
     2.7,
-    2.9928,
-    -15.8583
+    2.993,
+    -15.95
    ]
   }
  ],
@@ -77,12 +77,21 @@
   "leftOpen": [],
   "torrents": {
    "torrents": 2,
-   "jets": 0,
-   "foam": 56,
+   "maker": "pipeline/escape/torrents/make_torrents.py",
+   "command": "python3 pipeline/escape/torrents/make_torrents.py",
+   "shapes": "pipeline/escape/torrents/shapes.json",
+   "makerSha256": "2563bfc4c78373c38e6118f0407d18203f158aeb49c4828c95b6f7a09bc651d9",
+   "shapesSha256": "6eea9a8766c8437aee0dc75edee853a99fc0e863b108377552b94abbfd9887eb",
+   "bodies": 4,
+   "ridges": 2,
+   "strands": 1437,
+   "lumps": 947,
+   "drops": 6184,
+   "mostBytes": 10000000,
+   "tornWritten": false,
    "each": [
     {
      "wall": "Left wall",
-     "through": null,
      "into": 1,
      "atZ": -18.3,
      "fromY": [
@@ -90,37 +99,66 @@
       3.0
      ],
      "widthM": 1.5,
-     "outMps": 2.066,
-     "fallS": 0.749,
-     "footX": -1.153,
-     "footHalfM": 1.15
+     "jets": 2,
+     "fallS": 0.784,
+     "footX": -1.159,
+     "footHalfM": 1.55,
+     "drops": 3083,
+     "strands": 855,
+     "lumps": 555
     },
     {
      "wall": "Right wall, lower",
-     "through": "Gap high in the right wall",
      "into": -1,
      "atZ": -18.05,
      "fromY": [
-      2.5,
+      2.505,
       3.0
      ],
      "widthM": 1.0,
-     "outMps": 2.015,
-     "fallS": 0.749,
-     "footX": 1.192,
-     "footHalfM": 0.9
+     "jets": 2,
+     "fallS": 0.784,
+     "footX": 1.196,
+     "footHalfM": 1.3,
+     "drops": 3101,
+     "strands": 582,
+     "lumps": 392
     }
    ],
-   "ribbons": 40,
-   "drops": 13159,
+   "lips": {
+    "left": {
+     "min": [
+      -2.7,
+      2.48,
+      -19.05
+     ],
+     "max": [
+      -2.7,
+      2.993,
+      -17.546
+     ],
+     "points": 104
+    },
+    "right": {
+     "min": [
+      2.7,
+      2.483,
+      -18.562
+     ],
+     "max": [
+      2.7,
+      2.992,
+      -17.55
+     ],
+     "points": 104
+    }
+   },
    "top": {
-    "wasM": 3.203,
     "isM": 2.993,
-    "pointsBroughtDown": 2966,
+    "pointsBroughtDown": 362,
     "floorY": 0
    },
-   "nearestToTheWayM": 0.45,
-   "clearOfTheBodyM": 0.25
+   "nearestToTheWayM": 0.45
   },
   "boards": {
    "things": 1,
