@@ -81,6 +81,13 @@ export interface StartOptions {
   tell?(text: string | null): void;
   /** What happened in a tick of the visitor's walk or of a take that is played (the run's events of that tick), for the page's sound (./cue-sound.ts). Called only where something happened. */
   happened?(events: readonly unknown[]): void;
+  /**
+   * What the page's live voice needs of every tick of the visitor's own walk (../sound/live.ts): the tick, the state
+   * after it (the head's pose stands in it) and the run's events of that tick. Called at every tick, also where
+   * nothing happened; never under a take that is played, which stays silent in the page (the film's sound is made by
+   * the mix). Beside `happened`, which stays as it is.
+   */
+  stepped?(tick: number, state: unknown, events: readonly unknown[]): void;
   /** The set-back's flash: how strongly the page covers the whole picture, from 0 (not at all) to 1. Where the page gives none, nothing flashes. */
   flash?(strength: number): void;
   /**
@@ -662,6 +669,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (run === null) return;
         const events = run.eventsAt(run.tick);
         if (events.length) o.happened!(events);
+      });
+    }
+    // What the live voice needs goes to the page at every tick of the visitor's own walk (../sound/live.ts): read from
+    // the run, after the tick, and nothing is written. A take that is played hands nothing: it stays silent here.
+    if (visitorMode && o.stepped) {
+      clock.onTick(() => {
+        if (handed.loaded || run === null) return;
+        o.stepped!(run.tick, run.state, run.eventsAt(run.tick));
       });
     }
     if (visitorMode) {
