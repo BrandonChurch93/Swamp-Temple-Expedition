@@ -1,3 +1,7 @@
+What this project is (Brandon's word, Dec 13, 2026)
+
+Swamp Temple Expedition is an all-ages VR adventure walk through a swamp temple, like a theme-park ride. It is not a mature game. There is no blood, no gore and no harm to people. There is no health bar, no score and no game over: a mistake sets the walker back a few seconds to the start of that one obstacle, nothing more. The walker carries a lantern and a brush-clearing tool, used on vines and webs. The animals are story creatures: the alligator is seen and never touches the walker; the giant spider takes three or four hits and then falls. The last explorer's skeleton and journal are a still prop in one room. Words such as hit, cut, swing, strike and fight in these files describe that adventure story and the timing of its animation, and nothing else.
+
 # 00 · Read me first
 
 For the Builder of Swamp Temple Expedition, who has no memory of the planning. `AGENTS.md` holds the rules of work; this folder holds the project. Where the kit is silent, make the better call and log it.
