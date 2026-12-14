@@ -70,6 +70,8 @@ export interface PageConfig {
     headsetStickDeadZone01: number;
     headsetSnapStick01: number;
     headsetGripClosed01: number;
+    /** The greatest strength of the set-back's sign in a headset's session, as a share of the flat page's own (src/core/session-flash.ts). */
+    headsetFlashStrength01: number;
     /** How many megabytes of whole frames a page at rest keeps (src/core/sampler.ts, keptFrames). */
     windowKeptFramesMostMb: number;
   };
@@ -169,6 +171,7 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.headsetStickDeadZone01': 'number',
   'engine.headsetSnapStick01': 'number',
   'engine.headsetGripClosed01': 'number',
+  'engine.headsetFlashStrength01': 'number',
   'engine.windowKeptFramesMostMb': 'number',
 };
 

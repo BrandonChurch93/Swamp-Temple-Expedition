@@ -23,6 +23,9 @@
 //     from the cover's colour than a cover of that strength leaves it: (1 - strength) of 255 in each of red, green and blue;
 //   - when the count is at nought the eyes are the world's again, and they stay so through as many ticks again as
 //     the flash lasted: one flash, never repeated. The state's count stays at nought through them.
+// The greatest strength of the sign in a session is the config's engine.headsetFlashStrength01 (the lead's ruling
+// SS-2 of Dec 14, 2026, 1a), 1 today: the case reads it. At 1 the session's sign is the flat page's own, as above;
+// were it lower, the session's strength is the flat page's times it, and the bounds here follow it.
 // Held of the flat page beside it: its cover is handed the same strengths as before (1 at the set-back, 0 at the end).
 // The clock is stepped (window.showcase.step), so no wall time is waited on; the test hands the page's display
 // frames out itself and waits for the frame the device read, never for a time. A page whose graphics context the
@@ -54,6 +57,8 @@ const PRESET = 'logrun';
 const SILL = 'logrun.sill';
 /** The ticks a set-back's flash lasts: danger.flashSeconds at the clock's rate, as the walk sets it (src/walk/state.ts). */
 const WHOLE = Math.round(config.danger.flashSeconds * config.clock.tickHz);
+/** The greatest strength of the sign in a session, as a share of the flat page's own: the config's number, 1 today (the lead's ruling SS-2 of Dec 14, 2026, 1a). */
+const MOST = config.engine.headsetFlashStrength01;
 /** How far a byte of the layer may stand from the sum of a cover laid over it: the rounding of one byte. The file's own bound. */
 const A_BYTE = 1;
 
@@ -210,8 +215,14 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
       const whole = await eyes();
       expect(whole.tick).toBe(setBackTick);
       for (const [i, eye] of sized(whole).entries()) {
-        expect(eye.colours.map((c) => c.slice(0, 3)), `at the set-back, eye ${i}: the session's own picture is one colour, the cover's`).toEqual([COVER]);
-        expect(eye.colours[0][3], `at the set-back, eye ${i}: every pixel of the eye`).toBe(eye.pixels);
+        if (MOST === 1) {
+          // The config's number at 1, as it stands today: the session's sign is the flat page's own, whole.
+          expect(eye.colours.map((c) => c.slice(0, 3)), `at the set-back, eye ${i}: the session's own picture is one colour, the cover's`).toEqual([COVER]);
+          expect(eye.colours[0][3], `at the set-back, eye ${i}: every pixel of the eye`).toBe(eye.pixels);
+        } else {
+          // Eased by the config's number: no colour stands further from the cover's than a cover of that strength leaves it.
+          for (const colour of eye.colours) for (const c of [0, 1, 2]) expect(Math.abs(colour[c] - COVER[c]), `at the set-back eased to ${MOST}, eye ${i}`).toBeLessThanOrEqual((1 - MOST) * 255 + A_BYTE);
+        }
       }
       // The flat page's cover was handed the same: whole.
       expect(Number(await coverOfPage()), 'the flat page\'s cover at the set-back').toBe(1);
@@ -225,11 +236,13 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
         expect(s.walker.flashTicks, 'the walk counts the flash down by one a tick').toBe(count);
         expect(s.tick).toBe(setBackTick + (WHOLE - count));
         const strength = flashStrength(count, WHOLE);
+        // In the session: the flat page's own strength, times the config's greatest strength of a session.
+        const inSession = strength * MOST;
         const read = await eyes();
         expect(read.tick).toBe(s.tick);
         for (const [i, eye] of sized(read).entries()) {
           for (const colour of eye.colours) {
-            for (const c of [0, 1, 2]) expect(Math.abs(colour[c] - COVER[c]), `count ${count} of ${WHOLE} (strength ${strength}), eye ${i}, the colour ${colour.slice(0, 3).join(' ')} on ${colour[3]} pixels`).toBeLessThanOrEqual((1 - strength) * 255 + A_BYTE);
+            for (const c of [0, 1, 2]) expect(Math.abs(colour[c] - COVER[c]), `count ${count} of ${WHOLE} (strength ${inSession}), eye ${i}, the colour ${colour.slice(0, 3).join(' ')} on ${colour[3]} pixels`).toBeLessThanOrEqual((1 - inSession) * 255 + A_BYTE);
           }
         }
         // The browser states an element's opacity in six digits: the flat page's cover is held to the strength to five.

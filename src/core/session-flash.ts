@@ -7,7 +7,10 @@
 // mixed in at the strength, which is the opacity of the flat page's cover: what stands there keeps (1 - strength)
 // of itself. At strength 1 every pixel is the cover's colour; at 0 nothing is drawn at all.
 // No number of its own: the colour and the strength are handed in (src/capture/flash.ts has both, the strength
-// from the walk's own count of danger.flashSeconds). It reads no clock and no state. How it looks or feels in a
+// from the walk's own count of danger.flashSeconds). The greatest strength the sign has in a session is one number
+// of the config, engine.headsetFlashStrength01 (the lead's ruling SS-2 of Dec 14, 2026, 1a): the page multiplies
+// the walk's strength by it (sessionStrength, below), so that at 1 the session's sign is the flat page's own, and
+// one number eases it after a first try in a real headset with no new build. It reads no clock and no state. How it looks or feels in a
 // headset is not said here: UNKNOWN on a real headset (kit/02-SUBJECT.md).
 import * as THREE from 'three';
 
@@ -42,6 +45,15 @@ void main() {
 /** The strength as the cover takes it: within 0 to 1, and none where it is no number. */
 export function coverStrength(strength: number): number {
   return strength > 0 ? Math.min(1, strength) : 0;
+}
+
+/**
+ * The strength of the sign in a session: the strength the walk's state has (0 to 1), times the greatest strength a
+ * session's sign may have (engine.headsetFlashStrength01, 0 to 1). At a greatest strength of 1 it is the walk's
+ * own strength, bit for bit; at 0 it is none.
+ */
+export function sessionStrength(strength: number, most01: number): number {
+  return coverStrength(strength) * coverStrength(most01);
 }
 
 /** The cover of a session: one triangle that reaches over the whole of whatever part of the layer is drawn into. */

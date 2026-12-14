@@ -20,7 +20,9 @@ interface RuledKey {
  * key that brings a new group into the cut, goes to the lead first. At a join with a side line that added rows of
  * its own, both sides' rows are kept.
  */
-const RULED_KEYS: readonly RuledKey[] = [];
+const RULED_KEYS: readonly RuledKey[] = [
+  { path: 'engine.headsetFlashStrength01', date: 'Dec 14, 2026', ruling: 'SS-2, thing 1a: the greatest strength of the set-back\'s sign in a session' },
+];
 
 /** The bound of the cut's length as it stood on Dec 5, 2026, in characters: the cut is shorter than it and what the ruled keys add. */
 const BOUND_OF_DEC_5 = 2700;
@@ -167,6 +169,17 @@ describe('the bound of the cut, tied to the keys ruled into it by name (the lead
     expect(addedBy({ engine: { before: 1, headsetFlashStrength01: 0.25 } }, 'engine.headsetFlashStrength01')).toBe(30);
     expect(addedBy({ engine: { before: 1, on: true } }, 'engine.on')).toBe(10);
     expect(addedBy({ engine: { before: 1, on: false } }, 'engine.on')).toBe(11);
+  });
+
+  it('engine.headsetFlashStrength01, at 1 in the cut the page carries, adds 27 characters: the bound stands 27 over what it is without that row', () => {
+    expect(RULED_KEYS.map((row) => row.path)).toContain('engine.headsetFlashStrength01');
+    expect(cut.engine.headsetFlashStrength01).toBe(1);
+    expect(addedBy(cut, 'engine.headsetFlashStrength01')).toBe(27);
+    expect(boundOf(cut, RULED_KEYS) - boundOf(cut, RULED_KEYS.filter((row) => row.path !== 'engine.headsetFlashStrength01'))).toBe(27);
+    // Without the key the cut is 27 characters shorter, to the character.
+    const without = JSON.parse(JSON.stringify(cut)) as { engine: Record<string, unknown> };
+    delete without.engine.headsetFlashStrength01;
+    expect(JSON.stringify(cut).length - JSON.stringify(without).length).toBe(27);
   });
 
   it('is red for a ruled key that does not stand in the cut', () => {

@@ -20,6 +20,7 @@ import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamer
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { HintWatch } from '../core/hint-line.ts';
 import { hintWordsOf, tableAtOf } from '../core/hint-session.ts';
+import { sessionStrength } from '../core/session-flash.ts';
 import { Ending } from './ending.ts';
 import { Flash, FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_LINE } from './pause.ts';
@@ -737,7 +738,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // is no part of what a session draws, so the drawer lays the same cover over the eyes, at the strength the
     // state has at this tick and in the flat page's own colour. Where the flat page is handed a strength and nowhere
     // else: on a visitor's walk, and not under a take that autopilot plays.
-    const sign = visitorMode && !handed.loaded && run !== null ? { strength: seam!.flash?.(run.state) ?? 0, colour: FLASH_COLOUR } : null;
+    // The greatest strength of the sign in a session is the config's (engine.headsetFlashStrength01): at 1, the flat page's own.
+    const sign = visitorMode && !handed.loaded && run !== null ? { strength: sessionStrength(seam!.flash?.(run.state) ?? 0, config.engine.headsetFlashStrength01), colour: FLASH_COLOUR } : null;
     const three = renderer!.renderer;
     // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
     three.xr.enabled = true;
