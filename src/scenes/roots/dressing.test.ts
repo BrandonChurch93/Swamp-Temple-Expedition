@@ -679,3 +679,296 @@ describe('the counting dots of the order are whole and round, the lowest as the 
     expect(dotsOf(pale, cutStone, { surface: paint.surface, signs: paint.signs }).faults).toEqual(['the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)']);
   });
 });
+
+// The murals as a small map of the room (the deputy's note n4825 of Dec 13, 2026, 5:25 PM, the lead's rulings:
+// "the wavy bar across the whole slab, plainly water (two or three wavy lines; nothing else on the wall drawn
+// so)"; "one dot under the water line, two on it at the right, three over it right, four over it left"; "one start
+// sign at the one-dot medallion, no letters or numbers"; "the big target cut to count plainly four rings, no
+// countable knob"; "the left slab not hidden in the murals view"). Held here by code from the made file of the
+// full set and the bake's table, with no picture: the water's lines as white pieces laid across the stone of the
+// order, the start sign's feet as cuts with red in them at the sign of the first turn, the cuts of the ring relief
+// counted along lines out of its middle, and the corners of the three carved stones in the frame of the view
+// `roots.murals`. Whether an eye reads them is seen in a still, not here.
+describe('the murals are a small map of the room (note n4825)', () => {
+  type V3 = [number, number, number];
+  type Placed = { middle: number[]; right: number[]; acrossM: number; highM: number };
+  type MapPaint = {
+    surface: string;
+    signs: { turn: number; rightM: number; upM: number }[];
+    stone?: Placed & { signM: number; cutM: number };
+    stones?: (Placed & { figure: string })[];
+    water?: { linesUpM: number[]; acrossM: number; waveM: number };
+    start?: { atTurn: number; feet: { heel: number[]; ball: number[]; toes: number }[] };
+    target?: { rings: number; fromM: number; pitchM: number; cutM: number };
+  };
+  type Piece = { at: V3[]; pale: boolean };
+  const PHONE_WIDE = 640;
+  /** The water's lines reach this near to each edge of the stone, in metres. */
+  const EDGE_M = 0.06;
+  /** No place is counted nearer than this to the rim of a sign that lies on the water. */
+  const KEEP_M = 0.035;
+  /** The lines out of the middle of the ring relief, how near a point lies to one to be on it, and how far apart two points of one cut may lie. */
+  const LINES_OUT = 16;
+  const ON_LINE_M = 0.006;
+  const ONE_CUT_M = 0.012;
+  /** The middle of the ring relief is a plain field: the first cut lies at least this many widest bands from it. */
+  const FIELD_BANDS = 1.25;
+  /** A corner of a carved stone is read this far in from its two edges, which are worn and knocked off. */
+  const CORNER_IN_M = 0.03;
+  const NO_STONE = 'the bake\'s table does not say where the stone of the order stands (stone.murals.paint.stone)';
+  const whole = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { views: Record<string, { place: { p: number[]; lookAt: number[] } }>; walk: { eyeHeightM: number }; formats: { captureFovDegrees: number; sceneStill: { width: number; height: number } } };
+  const floorY = (JSON.parse(readFileSync(resolve(ROOT, 'world/layout.json'), 'utf8')) as { areas: { unit?: string; floor_y: number }[] }).areas.find((a) => a.unit === UNIT)!.floor_y;
+  const place = whole.views[`${UNIT}.murals`].place;
+  const EYE: V3 = [place.p[0], floorY + whole.walk.eyeHeightM, place.p[1]];
+  const paint = (JSON.parse(readFileSync(resolve(ROOT, tablePath), 'utf8')) as { stone: { murals: { paint: MapPaint } } }).stone.murals.paint;
+  const STONE = 'wet-wall-block-stone';
+  const UP: V3 = [0, 1, 0];
+  const dot = (a: readonly number[], b: readonly number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a: readonly number[], b: readonly number[]): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = (a: readonly number[]): V3 => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+  /** A point of the hall in a stone's own frame: metres to the right, up, and behind its carved face. */
+  const frameOf = (st: Placed): ((p: readonly number[]) => V3) => {
+    const into = cross(UP, st.right);
+    return (p) => { const d = p.map((v, i) => v - st.middle[i]); return [dot(d, st.right), dot(d, UP), dot(d, into)]; };
+  };
+  const glb = readGlb(resolve(folder, 'murals-on-the-right-wall.glb'));
+  const stonePoints: number[][] = (glb.json.nodes ?? []).flatMap((node) => (node.name ? pointsOf(glb, node.name, (m) => m === STONE) : []));
+  /** The pieces of the murals' paint as they stand in the file: three points each, and whether all three carry the second tint (white). */
+  const paintPieces = ((): Piece[] => {
+    const out: Piece[] = [];
+    for (const node of glb.json.nodes ?? []) {
+      if (node.mesh === undefined) continue;
+      const moved = node.translation ?? [0, 0, 0];
+      for (const prim of glb.json.meshes[node.mesh].primitives) {
+        if ((glb.json.materials ?? [])[prim.material ?? -1]?.name !== paint.surface) continue;
+        const floats = (index: number, parts: number): number[][] => {
+          const acc = glb.json.accessors[index]; const view = glb.json.bufferViews[acc.bufferView];
+          const stride = view.byteStride ?? 4 * parts; const p0 = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+          return Array.from({ length: acc.count }, (_n, n) => Array.from({ length: parts }, (_o, o) => glb.bin.readFloatLE(p0 + n * stride + 4 * o)));
+        };
+        const points = floats(prim.attributes.POSITION, 3).map((p): V3 => [p[0] + moved[0], p[1] + moved[1], p[2] + moved[2]]);
+        const tint = prim.attributes._TINT === undefined ? null : floats(prim.attributes._TINT, 1).map((t) => t[0]);
+        const ia = glb.json.accessors[prim.indices!]; const iv = glb.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (i: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + i * 4) : ia.componentType === 5123 ? glb.bin.readUInt16LE(i0 + i * 2) : glb.bin.readUInt8(i0 + i));
+        for (let i = 0; i + 2 < ia.count; i += 3) {
+          const [a, b, c] = [index(i), index(i + 1), index(i + 2)];
+          out.push({ at: [points[a], points[b], points[c]], pale: tint !== null && tint[a] >= 0.5 && tint[b] >= 0.5 && tint[c] >= 0.5 });
+        }
+      }
+    }
+    return out;
+  })();
+
+  /** What is wrong with the water and with where the signs stand by it, in words: none where the stone is the room's map. */
+  const waterFaults = (of: MapPaint, pieces: readonly Piece[]): string[] => {
+    const stone = of.stone;
+    const water = of.water;
+    if (!stone) return [NO_STONE];
+    if (!water) return ['the bake\'s table names no lines of the water (stone.murals.paint.water)'];
+    const faults: string[] = [];
+    const lines = water.linesUpM;
+    if (lines.length < 2 || lines.length > 3) faults.push(`the water is ${lines.length} lines, not two or three`);
+    const [low, top] = [Math.min(...lines), Math.max(...lines)];
+    const round = stone.signM / 2;
+    const sign = (turn: number): { rightM: number; upM: number } | undefined => of.signs.find((s) => s.turn === turn);
+    const [one, two, three, four] = [sign(1), sign(2), sign(3), sign(4)];
+    if (!one || one.upM + round >= low) faults.push('the sign with one dot does not stand under the water\'s lines');
+    if (!two || Math.abs(two.upM - (low + top) / 2) >= round || two.rightM <= 0) faults.push('the sign with two dots does not lie on the water\'s lines at the right');
+    if (!three || three.upM - round <= top || three.rightM <= 0) faults.push('the sign with three dots does not stand over the water\'s lines at the right');
+    if (!four || four.upM - round <= top || four.rightM >= 0) faults.push('the sign with four dots does not stand over the water\'s lines at the left');
+    // The lines as laid: the white pieces of the paint on this stone between the lowest and the highest line, outside every sign.
+    const on = frameOf(stone);
+    const band = water.waveM / 2 + 0.03;
+    const white = pieces.filter((piece) => piece.pale).map((piece) => piece.at.map(on)).filter((at) => at.every(([a, b]) => Math.abs(a) <= stone.acrossM / 2 && b >= low - band && b <= top + band && of.signs.every((s) => Math.hypot(a - s.rightM, b - s.upM) > round)));
+    /** The white runs one over the other at a place across the stone: from, to, in metres up. */
+    const runsAt = (a: number): [number, number][] => {
+      const spans: [number, number][] = [];
+      for (const at of white) {
+        const hits: number[] = [];
+        for (let k = 0; k < 3; k += 1) {
+          const [p, q] = [at[k], at[(k + 1) % 3]];
+          if (p[0] !== q[0] && (p[0] - a) * (q[0] - a) <= 0) hits.push(p[1] + ((a - p[0]) / (q[0] - p[0])) * (q[1] - p[1]));
+        }
+        if (hits.length >= 2) spans.push([Math.min(...hits), Math.max(...hits)]);
+      }
+      spans.sort((x, y) => x[0] - y[0]);
+      const runs: [number, number][] = [];
+      for (const s of spans) {
+        const last = runs[runs.length - 1];
+        if (last && s[0] <= last[1] + 0.002) last[1] = Math.max(last[1], s[1]); else runs.push([s[0], s[1]]);
+      }
+      return runs;
+    };
+    // Places across the whole stone, 0.01 m apart, from EDGE_M inside one edge to EDGE_M inside the other; none at a sign that lies on the water.
+    const onWater = of.signs.filter((s) => s.upM + round > low - band && s.upM - round < top + band);
+    const places: number[] = [];
+    for (let k = 0; -stone.acrossM / 2 + EDGE_M + 0.01 * k <= stone.acrossM / 2 - EDGE_M + 1e-9; k += 1) {
+      const a = -stone.acrossM / 2 + EDGE_M + 0.01 * k;
+      if (onWater.every((s) => Math.abs(a - s.rightM) > round + KEEP_M)) places.push(a);
+    }
+    const laid = places.map(runsAt);
+    const short = places.filter((_a, i) => laid[i].length !== lines.length);
+    if (short.length) faults.push(`the water's ${lines.length} lines are not all laid at ${short.length} of ${places.length} places across the stone (the first ${short[0].toFixed(2)} m right of its middle, where ${runsAt(short[0]).length} lie)`);
+    lines.forEach((_line, i) => {
+      const mids = laid.filter((runs) => runs.length === lines.length).map((runs) => (runs[i][0] + runs[i][1]) / 2);
+      if (mids.length === 0 || Math.max(...mids) - Math.min(...mids) < 0.5 * water.waveM) faults.push(`line ${i + 1} of the water does not rise and fall by half of ${water.waveM} m`);
+    });
+    return faults;
+  };
+
+  /** What is wrong with the start sign, in words: none where a pair of feet is cut, red, at the sign of the first turn and nowhere else. */
+  const startFaults = (of: MapPaint, pieces: readonly Piece[], points: readonly number[][]): string[] => {
+    const stone = of.stone;
+    const start = of.start;
+    if (!stone) return [NO_STONE];
+    if (!start) return ['the bake\'s table names no start sign (stone.murals.paint.start)'];
+    const first = of.signs.find((s) => s.turn === 1);
+    if (start.atTurn !== 1 || !first) return ['the start sign does not stand at the sign of the first turn'];
+    const faults: string[] = [];
+    if (start.feet.length !== 2) faults.push(`the start sign is ${start.feet.length} feet, not a pair`);
+    const on = frameOf(stone);
+    const round = stone.signM / 2;
+    const cut = points.map(on).filter(([, , deep]) => deep >= stone.cutM / 2 && deep <= stone.cutM * 1.25);
+    const red = pieces.filter((piece) => !piece.pale).map((piece) => piece.at.map(on));
+    const white = pieces.filter((piece) => piece.pale).map((piece) => piece.at.map(on));
+    const far = (a: number, b: number, s: { rightM: number; upM: number }): number => Math.hypot(a - s.rightM, b - s.upM);
+    start.feet.forEach((foot, i) => {
+      for (const [name, [a, b, r]] of [['heel', foot.heel], ['ball', foot.ball]] as const) {
+        const inSign = of.signs.find((s) => far(a, b, s) < round + r);
+        if (inSign) faults.push(`foot ${i + 1}: its ${name} lies in the sign of turn ${inSign.turn}`);
+        const nearest = [...of.signs].sort((x, y) => far(a, b, x) - far(a, b, y))[0];
+        if (nearest.turn !== 1) faults.push(`foot ${i + 1}: its ${name} stands nearer the sign of turn ${nearest.turn} than the sign of the first`);
+        if (cut.filter(([x, y]) => Math.hypot(x - a, y - b) <= r).length < 3) faults.push(`foot ${i + 1}: its ${name} is not cut in the stone`);
+        if (!red.some((at) => at.some(([x, y]) => Math.hypot(x - a, y - b) <= r))) faults.push(`foot ${i + 1}: no red lies in its ${name}`);
+        if (white.some((at) => at.some(([x, y]) => Math.hypot(x - a, y - b) <= 2 * r))) faults.push(`foot ${i + 1}: white lies at its ${name}; white is the count's and the water's`);
+      }
+      if (far(foot.ball[0], foot.ball[1], first) >= far(foot.heel[0], foot.heel[1], first)) faults.push(`foot ${i + 1}: its toes do not look to the sign of the first turn`);
+      if (foot.toes < 1) faults.push(`foot ${i + 1}: it has no toes`);
+    });
+    return faults;
+  };
+
+  /** What is wrong with the ring relief, in words: none where every line out of its middle crosses as many cuts as the room has rings, and the middle is a plain field. */
+  const targetFaults = (of: MapPaint, points: readonly number[][]): string[] => {
+    const target = of.target;
+    const st = of.stones?.find((s) => s.figure === 'rings');
+    if (!target || !st) return ['the bake\'s table does not say where the ring relief stands or how it is cut (stone.murals.paint.stones, .target)'];
+    const faults: string[] = [];
+    if (target.rings !== of.signs.length) faults.push(`the ring relief has ${target.rings} rings, and the room ${of.signs.length}`);
+    const on = frameOf(st);
+    const reach = Math.min(st.acrossM, st.highM) / 2 - 0.02;
+    const mine = points.map(on).filter(([a, b, deep]) => Math.hypot(a, b) <= reach && deep > -0.01 && deep <= target.cutM * 1.25);
+    const counts: number[] = [];
+    let [inner, band] = [Infinity, 0];
+    for (let k = 0; k < LINES_OUT; k += 1) {
+      const [ca, sa] = [Math.cos((2 * Math.PI * k) / LINES_OUT), Math.sin((2 * Math.PI * k) / LINES_OUT)];
+      const along = mine.map(([a, b, deep]): V3 => [a * ca + b * sa, Math.abs(b * ca - a * sa), deep]).filter(([r, off]) => r >= 0 && off <= ON_LINE_M).sort((x, y) => x[0] - y[0]);
+      const runs: [number, number][] = [];
+      for (const [r, , deep] of along) {
+        if (deep < target.cutM / 2) continue;
+        const last = runs[runs.length - 1];
+        if (last && r - last[1] <= ONE_CUT_M) last[1] = r; else runs.push([r, r]);
+      }
+      counts.push(runs.length);
+      if (runs.length) inner = Math.min(inner, runs[0][0]);
+      for (let i = 1; i < runs.length; i += 1) band = Math.max(band, runs[i][0] - runs[i - 1][1]);
+    }
+    if (counts.some((n) => n !== target.rings)) faults.push(`the ring relief counts ${counts.join(', ')} cuts along ${LINES_OUT} lines out of its middle, not ${target.rings} on each`);
+    if (!(inner >= FIELD_BANDS * band)) faults.push(`the first ring is cut ${inner.toFixed(3)} m from the middle and the widest band between two rings is ${band.toFixed(3)} m: the middle is a boss that counts as one more`);
+    return faults;
+  };
+
+  /** The carved stones that the view does not see whole, in words: none where each stands in the frame and behind no solid of the hall that stands still. */
+  const frameFaults = (of: MapPaint, eye: V3 = EYE): string[] => {
+    if (!of.stones) return ['the bake\'s table does not say where the carved stones stand (stone.murals.paint.stones)'];
+    const faults: string[] = [];
+    if (of.stones.length !== 3) faults.push(`${of.stones.length} carved stones stand on the wall, not three`);
+    const fw = unit(place.lookAt.map((v, i) => v - EYE[i]));
+    const rt = unit(cross(fw, UP));
+    const upward = cross(rt, fw);
+    const focal = PHONE_WIDE / 2 / Math.tan((whole.formats.captureFovDegrees * Math.PI) / 360);
+    const high = (PHONE_WIDE * whole.formats.sceneStill.height) / whole.formats.sceneStill.width;
+    const kinds: readonly string[] = [KIND.wall, KIND.pillar, KIND.floor, KIND.ceiling, KIND.step, KIND.platform, KIND.statue, KIND.plinth, KIND.rock];
+    const boxes = areaOf(sources, UNIT).solids.filter((s) => !s.moves && kinds.includes(s.kind) && s.size).map((s) => {
+      const size = s.size!;
+      const flat = s.turn_y_deg ? Math.hypot(size[0], size[2]) : 0;
+      const half = [(flat || size[0]) / 2, size[1] / 2, (flat || size[2]) / 2];
+      return { name: s.name, min: s.centre.map((v, k) => v - half[k]), max: s.centre.map((v, k) => v + half[k]) };
+    });
+    const meets = (to: readonly number[], box: { min: number[]; max: number[] }): boolean => {
+      let [t0, t1] = [0, 1];
+      for (let k = 0; k < 3; k += 1) {
+        const d = to[k] - eye[k];
+        if (Math.abs(d) < 1e-9) { if (eye[k] < box.min[k] || eye[k] > box.max[k]) return false; continue; }
+        const [a, b] = [(box.min[k] - eye[k]) / d, (box.max[k] - eye[k]) / d];
+        t0 = Math.max(t0, Math.min(a, b));
+        t1 = Math.min(t1, Math.max(a, b));
+      }
+      return t0 <= t1;
+    };
+    for (const st of of.stones) {
+      const corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => st.middle.map((v, i) => v + x * (st.acrossM / 2 - CORNER_IN_M) * st.right[i] + y * (st.highM / 2 - CORNER_IN_M) * UP[i]));
+      const outside = corners.filter((corner) => {
+        const d = corner.map((v, i) => v - eye[i]);
+        const z = dot(d, fw);
+        const [x, y] = [PHONE_WIDE / 2 + (focal * dot(d, rt)) / z, high / 2 - (focal * dot(d, upward)) / z];
+        return z <= 0 || x < 0 || x > PHONE_WIDE || y < 0 || y > high;
+      }).length;
+      if (outside) faults.push(`the stone "${st.figure}": ${outside} of its 4 corners stand outside the frame of the view`);
+      for (const box of boxes) {
+        const behind = corners.filter((corner) => meets(corner, box)).length;
+        if (behind) faults.push(`the stone "${st.figure}": ${behind} of its 4 corners lie behind ${box.name}`);
+      }
+    }
+    return faults;
+  };
+
+  it('the water is two or three wavy white lines laid across the whole stone of the order; one dot stands under them, two lie on them at the right, three stand over them at the right and four at the left', () => {
+    expect(waterFaults(paint, paintPieces)).toEqual([]);
+  });
+  it('one start sign: a pair of feet cut into the stone with red in them, at the sign of the first turn and in no sign, their toes toward it, no white at them', () => {
+    expect(startFaults(paint, paintPieces, stonePoints)).toEqual([]);
+  });
+  it('the ring relief counts as many cuts as the room has rings on every line out of its middle, and its middle is a plain field wider than a band between two rings', () => {
+    expect(paint.signs.length).toBe(4);
+    expect(targetFaults(paint, stonePoints)).toEqual([]);
+  });
+  it('the three carved stones stand whole in the frame of the view roots.murals, behind no solid of the hall that stands still', () => {
+    expect(frameFaults(paint)).toEqual([]);
+  });
+  it('fails on broken copies: one line of the water taken away, the feet at another sign, the ball of a foot and a ring of the relief filled up, the stones 0.6 m further from the pier, a table without the new words', () => {
+    const stone = paint.stone!;
+    const water = paint.water!;
+    const on = frameOf(stone);
+    // The middle line of the water taken away: every white piece between the lines next to it.
+    const middle = [...water.linesUpM].sort((x, y) => x - y)[Math.floor(water.linesUpM.length / 2)];
+    const gone = paintPieces.filter((piece) => !(piece.pale && piece.at.every((p) => { const [a, b] = on(p); return Math.abs(a) <= stone.acrossM / 2 && Math.abs(b - middle) <= water.waveM / 2 + 0.012 && paint.signs.every((s) => Math.hypot(a - s.rightM, b - s.upM) > stone.signM / 2); })));
+    expect(waterFaults(paint, gone).join('\n')).toMatch(/the water's \d lines are not all laid at \d+ of \d+ places across the stone/);
+    expect(waterFaults({ ...paint, water: { ...water, linesUpM: [water.linesUpM[0]] } }, paintPieces).join('\n')).toContain('the water is 1 lines, not two or three');
+    // The feet at the sign of the second turn: the table's start sign moved by the way from the first sign to the second.
+    const [first, second] = [paint.signs.find((s) => s.turn === 1)!, paint.signs.find((s) => s.turn === 2)!];
+    const shift = (p: number[]): number[] => [p[0] + second.rightM - first.rightM, p[1] + second.upM - first.upM, p[2]];
+    const moved = startFaults({ ...paint, start: { atTurn: 1, feet: paint.start!.feet.map((f) => ({ ...f, heel: shift(f.heel), ball: shift(f.ball) })) } }, paintPieces, stonePoints).join('\n');
+    expect(moved).toMatch(/foot 1: its ball stands nearer the sign of turn 2 than the sign of the first/);
+    // The ball of the first foot filled up: every point of the stone's cut there is brought to the face.
+    const [ball, behind] = [paint.start!.feet[0].ball, cross(UP, stone.right)];
+    const smooth = stonePoints.map((p) => { const [a, b, deep] = on(p); return Math.hypot(a - ball[0], b - ball[1]) <= ball[2] + 0.01 && deep > 0 ? p.map((v, i) => v - deep * behind[i]) : p; });
+    expect(startFaults(paint, paintPieces, smooth)).toContain('foot 1: its ball is not cut in the stone');
+    // The innermost ring of the relief filled up: every point of the stone nearer its middle than the second ring is brought to the face.
+    const target = paint.target!;
+    const relief = paint.stones!.find((s) => s.figure === 'rings')!;
+    const [inRelief, into] = [frameOf(relief), cross(UP, relief.right)];
+    const filled = stonePoints.map((p) => { const [a, b, deep] = inRelief(p); return Math.hypot(a, b) < target.fromM + target.pitchM && deep > 0 && deep <= target.cutM * 1.25 ? p.map((v, i) => v - deep * into[i]) : p; });
+    expect(targetFaults(paint, filled).join('\n')).toMatch(/the ring relief counts 3(, 3)* cuts along 16 lines out of its middle, not 4 on each/);
+    // The stones 0.6 m further from the pier along the wall: the left ones leave the frame.
+    const further = frameFaults({ ...paint, stones: paint.stones!.map((s) => ({ ...s, middle: s.middle.map((v, i) => v - 0.6 * s.right[i]) })) }).join('\n');
+    expect(further).toMatch(/the stone "rings": \d of its 4 corners stand outside the frame of the view/);
+    expect(further).toMatch(/the stone "disc over crescent": \d of its 4 corners stand outside the frame of the view/);
+    // A table without the new words.
+    const bare: MapPaint = { surface: paint.surface, signs: paint.signs, stone };
+    expect(waterFaults(bare, paintPieces)).toEqual(['the bake\'s table names no lines of the water (stone.murals.paint.water)']);
+    expect(startFaults(bare, paintPieces, stonePoints)).toEqual(['the bake\'s table names no start sign (stone.murals.paint.start)']);
+    expect(targetFaults(bare, stonePoints)).toEqual(['the bake\'s table does not say where the ring relief stands or how it is cut (stone.murals.paint.stones, .target)']);
+    expect(frameFaults(bare)).toEqual(['the bake\'s table does not say where the carved stones stand (stone.murals.paint.stones)']);
+  });
+});

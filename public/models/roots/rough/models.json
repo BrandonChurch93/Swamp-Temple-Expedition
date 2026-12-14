@@ -192,9 +192,9 @@
     "mural-paint",
     "wet-wall-block-stone"
    ],
-   "triangles": 4487,
-   "bytes": 397388,
-   "sha256": "22c6004e62e056020e60b098e90461cfbd5e712d5a5a1ddabf02dfb913adac40"
+   "triangles": 3760,
+   "bytes": 364004,
+   "sha256": "a9ff36f8b5e5974ad1eb2abd0541c8076753c888cbaca0e58945aa532c82de2b"
   },
   {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 187603,
+ "triangles": 186876,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -1014,7 +1014,47 @@
    "stones": 3,
    "paint": {
     "surface": "mural-paint",
-    "triangles": 1309,
+    "triangles": 1280,
+    "start": {
+     "atTurn": 1,
+     "feet": [
+      {
+       "heel": [
+        -0.3857,
+        -0.305,
+        0.028
+       ],
+       "ball": [
+        -0.3007,
+        -0.301,
+        0.036
+       ],
+       "toes": 5
+      },
+      {
+       "heel": [
+        -0.3857,
+        -0.415,
+        0.028
+       ],
+       "ball": [
+        -0.3007,
+        -0.419,
+        0.036
+       ],
+       "toes": 5
+      }
+     ]
+    },
+    "water": {
+     "linesUpM": [
+      -0.06,
+      0.0,
+      0.06
+     ],
+     "acrossM": 0.9,
+     "waveM": 0.04
+    },
     "order": [
      "Ring under the surface",
      "Ring, right wall far head (half in the water)",
@@ -1027,28 +1067,28 @@
       "ring": "Ring under the surface",
       "turn": 1,
       "dots": 1,
-      "rightM": -0.0006,
+      "rightM": -0.0007,
       "upM": -0.36
      },
      {
       "ring": "Ring, right wall far head (half in the water)",
       "turn": 2,
       "dots": 2,
-      "rightM": 0.18,
+      "rightM": 0.2,
       "upM": 0.0
      },
      {
       "ring": "Ring, back wall right head",
       "turn": 3,
       "dots": 3,
-      "rightM": 0.18,
+      "rightM": 0.2,
       "upM": 0.36
      },
      {
       "ring": "Ring, back wall left head",
       "turn": 4,
       "dots": 4,
-      "rightM": -0.18,
+      "rightM": -0.2,
       "upM": 0.36
      }
     ],
@@ -1056,17 +1096,70 @@
      "middle": [
       2.455,
       1.7,
-      -15.7925
+      -15.89
      ],
      "right": [
       0.0,
       0.0,
       1.0
      ],
-     "acrossM": 0.785,
+     "acrossM": 0.98,
      "highM": 1.15,
      "signM": 0.35,
      "cutM": 0.0
+    },
+    "stones": [
+     {
+      "figure": "patches",
+      "middle": [
+       2.455,
+       1.7,
+       -15.89
+      ],
+      "right": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "acrossM": 0.98,
+      "highM": 1.15
+     },
+     {
+      "figure": "rings",
+      "middle": [
+       2.455,
+       1.455,
+       -16.7375
+      ],
+      "right": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "acrossM": 0.7,
+      "highM": 0.66
+     },
+     {
+      "figure": "disc over crescent",
+      "middle": [
+       2.455,
+       2.0338,
+       -16.7375
+      ],
+      "right": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "acrossM": 0.7,
+      "highM": 0.4825
+     }
+    ],
+    "target": {
+     "rings": 4,
+     "fromM": 0.05,
+     "pitchM": 0.062,
+     "cutM": 0.014
     }
    }
   },
