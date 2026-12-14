@@ -14811,7 +14811,7 @@
           ],
           "method": "The hands and the tools",
           "state": "stand-in",
-          "mark": null,
+          "mark": "sample",
           "madeOf": {
             "by": "stand-in",
             "script": null,
