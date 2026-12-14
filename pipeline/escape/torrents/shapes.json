@@ -53,8 +53,8 @@
         "widen": 0.6,
         "thicken": -0.45,
         "square": 2.6,
-        "alongSteps": 96,
-        "roundSteps": 112
+        "alongSteps": 56,
+        "roundSteps": 128
       },
       {
         "name": "over",
@@ -68,7 +68,7 @@
         "widen": 0.9,
         "thicken": -0.2,
         "square": 2.2,
-        "alongSteps": 96,
+        "alongSteps": 56,
         "roundSteps": 48
       }
     ],
@@ -115,28 +115,27 @@
     "lumpM": 0.08,
     "fineLumpM": 0.012,
     "lipTurnM": 0.35,
-    "streakAcrossM": 0.09,
+    "streakAcrossM": 0.06,
     "streakAlongM": 0.9,
     "streakAtLip01": 0.08,
-    "streakAtFoot01": 0.3,
+    "streakAtFoot01": 0.35,
     "streakSoft01": 0.22,
-    "foamStreak01": 0.4,
+    "foamStreak01": 0.55,
     "wholeBackM": 100.0,
     "wholeBackNote": "How far a body's own way down (_FLOW's second number) is set back from its arc, so that it is under 0 on the whole body and the look tears nothing of it (src/world/surfaces.ts, tear01: nothing is cut where the number is 0 or under). Longer than any fall.",
     "veils": [
       {
-        "name": "inner",
+        "name": "over",
         "jets": [
-          "body",
           "over"
         ],
-        "outM": 0.05,
-        "roundTimes": 0.86,
-        "tornAtLip01": 0.3,
-        "tornAtFoot01": 0.6,
+        "outM": 0.07,
+        "roundTimes": 2.3,
+        "tornAtLip01": 0.4,
+        "tornAtFoot01": 0.7,
         "tornAtEdge01": 0.2,
-        "strand01": 0.55,
-        "foam01": 0.35,
+        "strand01": 0.6,
+        "foam01": 0.4,
         "foamOnStrand01": 0.3,
         "lumpTimes": 1.0
       },
@@ -145,30 +144,30 @@
         "jets": [
           "body"
         ],
-        "outM": 0.16,
-        "roundTimes": 0.86,
-        "tornAtLip01": 0.55,
-        "tornAtFoot01": 0.78,
+        "outM": 0.13,
+        "roundTimes": 2.2,
+        "tornAtLip01": 0.45,
+        "tornAtFoot01": 0.72,
         "tornAtEdge01": 0.2,
         "strand01": 0.6,
-        "foam01": 0.6,
+        "foam01": 0.4,
         "foamOnStrand01": 0.35,
-        "lumpTimes": 1.6
+        "lumpTimes": 1.3
       },
       {
         "name": "far",
         "jets": [
           "body"
         ],
-        "outM": 0.3,
-        "roundTimes": 0.7,
-        "tornAtLip01": 0.7,
-        "tornAtFoot01": 0.86,
+        "outM": 0.28,
+        "roundTimes": 1.75,
+        "tornAtLip01": 0.72,
+        "tornAtFoot01": 0.9,
         "tornAtEdge01": 0.1,
-        "strand01": 0.6,
-        "foam01": 0.8,
+        "strand01": 0.55,
+        "foam01": 0.6,
         "foamOnStrand01": 0.2,
-        "lumpTimes": 2.6
+        "lumpTimes": 1.7
       }
     ],
     "veilsNote": "The veils of a body: shells of torn water round it (the blind reader of Dec 13, 2026 on the bodies alone: 'satin cloth or poured cream: smooth, opaque, sharp outline, no blur'; it wants see-through edges and streaks). jets: the bodies that wear it. outM: how far it stands off the body's face. roundTimes: its points round it as a multiple of its body's (down the fall it has the body's). tornAtLip01, tornAtFoot01: how torn it is where it leaves the body and at the foot, 0 whole, 1 the look's whole tear01. tornAtEdge01: added at the body's two edges. strand01: how much the strands add and take (a strand strandAcrossM wide and strandAlongM long). foam01: how far it is foam; foamOnStrand01: more on what is left between two gaps. lumpTimes: the depth of its own lumps as a multiple of veilLumpM.",
@@ -178,8 +177,8 @@
     "veilLumpM": 0.07,
     "veilLumpRoundM": 0.2,
     "veilLumpAlongM": 0.8,
-    "strandAcrossM": 0.06,
-    "strandAlongM": 1.5,
+    "strandAcrossM": 0.05,
+    "strandAlongM": 1.6,
     "veilNote": "veilFromM: the fall from the lip at which a veil begins, under the body's face by veilInM (so that no veil lies in the wall's face and none flickers in the body's); veilOverM: the fall over which it comes out to its outM and its tearing grows. veilLumpM, veilLumpRoundM, veilLumpAlongM: the depth and size of a veil's own lumps. strandAcrossM, strandAlongM: the width and length of the strands it is torn into."
   }
 }
