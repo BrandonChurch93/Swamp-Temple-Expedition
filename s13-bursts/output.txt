@@ -1,0 +1,117 @@
+CAMERA (MEASURED: read from world/layout.json, area 9, cameras)
+  picture references/drafts/scene-round-3/Swamp Temple Expedition - SR3 13 Escape Inside - 2720x1530.png
+  p [0.075, 0.275, -15.086] look_at [-0.107, 1.506, -19.928] vfov_deg 58.84 picture_size [2720, 1530]
+  fit {'same_as': '07', 'wall_shift_px': [12, 0], 'mean_px': 24.2, 'worst_px': 47.4, 'mean_pct': 0.89, 'worst_pct': 1.74, 'passes': True}
+  built (DEDUCED): ahead = unit(look_at - p) = [-0.0364, 0.2462, -0.9685]; up vector +y (the layout's "up": +y), no roll: right = unit(ahead x up) = [0.9993, 0.0, -0.0376], up of the picture = [0.0092, 0.9692, 0.2461]
+  aspect = picture_size 2720 / 1530 = 1.77778 (the panel 1280 / 720 = 1.77778: the whole picture, scaled by 0.47059); tan(vfov/2) = 0.56393, across = 1.00254; pitch up 14.25 deg, yaw 2.15 deg off -z toward -x
+HALL (MEASURED: read from world/layout.json, area 6): floor y 0; bounds {'min': [-3.3, -0.3, -28.0], 'max': [3.3, 6.9, -13.0]}
+  Left wall                        centre [-2.9, 3.25, -20.5] size [0.8, 6.5, 15.0] -> x -3.30 to -2.50, y 0.00 to 6.50, z -28.00 to -13.00
+  Right wall, lower                centre [2.9, 2.45, -20.5] size [0.8, 4.9, 15.0] -> x 2.50 to 3.30, y 0.00 to 4.90, z -28.00 to -13.00
+  Stepped vault, course 1, left    centre [-2.2, 4.415, -20.5] size [0.6, 0.83, 15.0] -> x -2.50 to -1.90, y 4.00 to 4.83, z -28.00 to -13.00
+  Stepped vault, course 1, right   centre [2.2, 4.415, -20.5] size [0.6, 0.83, 15.0] -> x 1.90 to 2.50, y 4.00 to 4.83, z -28.00 to -13.00
+  Square pier, left 1              centre [-2.35, 2.0, -15.0] size [0.3, 4.0, 0.8] -> x -2.50 to -2.20, y 0.00 to 4.00, z -15.40 to -14.60
+  Square pier, left 2              centre [-2.35, 2.0, -19.5] size [0.3, 4.0, 0.8] -> x -2.50 to -2.20, y 0.00 to 4.00, z -19.90 to -19.10
+  Square pier, left 3              centre [-2.35, 2.0, -24.0] size [0.3, 4.0, 0.8] -> x -2.50 to -2.20, y 0.00 to 4.00, z -24.40 to -23.60
+  Square pier, right 1             centre [2.35, 2.0, -15.0] size [0.3, 4.0, 0.8] -> x 2.20 to 2.50, y 0.00 to 4.00, z -15.40 to -14.60
+  Square pier, right 2             centre [2.35, 2.0, -19.5] size [0.3, 4.0, 0.8] -> x 2.20 to 2.50, y 0.00 to 4.00, z -19.90 to -19.10
+  Square pier, right 3             centre [2.35, 2.0, -24.0] size [0.3, 4.0, 0.8] -> x 2.20 to 2.50, y 0.00 to 4.00, z -24.40 to -23.60
+  wall faces taken (DEDUCED from those boxes): left x -2.50, right x 2.50; the lips' own plane (MEASURED, config): left x -2.7, right x 2.7
+CHECKS (MEASURED by this script): look_at falls at x 640.0, y 360.0 of the panel (its middle is 640, 360); a ray sent through a lip's projected place comes back to the lip: ['2.480', '-19.050']
+A. THE BOXES ON THE WALL BOXES' INNER FACES (DEDUCED)
+  left burst, box x 150 to 300, y 190 to 330, on the plane x = -2.50:
+    top left     ( 150, 190): 1.90 m up from the floor, z -17.90, 4.14 m from the camera; the first fixed box on this ray: Left wall at (-2.50, 1.90, -17.90)
+    top right    ( 300, 190): 2.57 m up from the floor, z -19.10, 5.29 m from the camera; the first fixed box on this ray: Square pier, left 2 at (-2.50, 2.57, -19.10)
+    bottom left  ( 150, 330): 1.21 m up from the floor, z -18.06, 4.05 m from the camera; the first fixed box on this ray: Left wall at (-2.50, 1.21, -18.06)
+    bottom right ( 300, 330): 1.60 m up from the floor, z -19.33, 5.14 m from the camera; the first fixed box on this ray: Square pier, left 2 at (-2.36, 1.53, -19.10)
+    middle       ( 225, 260): 1.77 m up from the floor, z -18.49, 4.52 m from the camera; the first fixed box on this ray: Left wall at (-2.50, 1.77, -18.49)
+  right burst, box x 1050 to 1180, y 190 to 330, on the plane x = 2.50:
+    top left     (1050, 190): 2.29 m up from the floor, z -18.78, 4.86 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 2.29, -18.78)
+    top right    (1180, 190): 1.78 m up from the floor, z -17.88, 3.99 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 1.78, -17.88)
+    bottom left  (1050, 330): 1.44 m up from the floor, z -19.01, 4.76 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 1.44, -19.01)
+    bottom right (1180, 330): 1.15 m up from the floor, z -18.05, 3.93 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 1.15, -18.05)
+    middle       (1115, 260): 1.64 m up from the floor, z -18.36, 4.30 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 1.64, -18.36)
+B. THE SAME ON THE PLANES OF THE CONFIG'S LIPS (DEDUCED)
+  left burst, box x 150 to 300, y 190 to 330, on the plane x = -2.70:
+    top left     ( 150, 190): 2.02 m up from the floor, z -18.11, 4.46 m from the camera; the first fixed box on this ray: Left wall at (-2.50, 1.90, -17.90)
+    top right    ( 300, 190): 2.75 m up from the floor, z -19.41, 5.70 m from the camera; the first fixed box on this ray: Square pier, left 2 at (-2.50, 2.57, -19.10)
+    bottom left  ( 150, 330): 1.28 m up from the floor, z -18.29, 4.36 m from the camera; the first fixed box on this ray: Left wall at (-2.50, 1.21, -18.06)
+    bottom right ( 300, 330): 1.70 m up from the floor, z -19.66, 5.54 m from the camera; the first fixed box on this ray: Square pier, left 2 at (-2.36, 1.53, -19.10)
+    middle       ( 225, 260): 1.89 m up from the floor, z -18.76, 4.88 m from the camera; the first fixed box on this ray: Left wall at (-2.50, 1.77, -18.49)
+  right burst, box x 1050 to 1180, y 190 to 330, on the plane x = 2.70:
+    top left     (1050, 190): 2.45 m up from the floor, z -19.09, 5.26 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 2.29, -18.78)
+    top right    (1180, 190): 1.91 m up from the floor, z -18.11, 4.32 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 1.78, -17.88)
+    bottom left  (1050, 330): 1.54 m up from the floor, z -19.34, 5.15 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 1.44, -19.01)
+    bottom right (1180, 330): 1.22 m up from the floor, z -18.29, 4.25 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 1.15, -18.05)
+    middle       (1115, 260): 1.75 m up from the floor, z -18.63, 4.65 m from the camera; the first fixed box on this ray: Right wall, lower at (2.50, 1.64, -18.36)
+C. HOW FAR THE ANSWER MOVES (DEDUCED from the same sums; the sizes of the errors are the note's)
+  the fit's worst 47.4 px is of the whole picture (1.74 percent of 2720): 22.3 px of the panel; the picture's own wall shift 12 px: 5.6 px of the panel
+  left burst top left     per px: z -0.0057 m per px across, up -0.0049 m per px down, up +0.0032 m per px across
+      box moved by up to 20.0 px: up 1.74 to 2.06 (-0.16/+0.17), z -18.04 to -17.76 (-0.14/+0.13)
+      box moved by up to 22.3 px: up 1.72 to 2.08 (-0.17/+0.19), z -18.06 to -17.75 (-0.16/+0.15)
+      box moved by up to 42.3 px: up 1.58 to 2.27 (-0.32/+0.37), z -18.21 to -17.63 (-0.32/+0.27)
+      box moved by up to 47.4 px: up 1.55 to 2.32 (-0.35/+0.42), z -18.25 to -17.60 (-0.36/+0.30)
+  left burst top right    per px: z -0.0114 m per px across, up -0.0070 m per px down, up +0.0063 m per px across
+      box moved by up to 20.0 px: up 2.32 to 2.85 (-0.25/+0.28), z -19.38 to -18.86 (-0.28/+0.25)
+      box moved by up to 22.3 px: up 2.29 to 2.89 (-0.28/+0.32), z -19.41 to -18.83 (-0.31/+0.27)
+      box moved by up to 42.3 px: up 2.07 to 3.21 (-0.50/+0.64), z -19.73 to -18.61 (-0.62/+0.49)
+      box moved by up to 47.4 px: up 2.01 to 3.30 (-0.56/+0.73), z -19.81 to -18.56 (-0.71/+0.55)
+  left burst bottom left  per px: z -0.0060 m per px across, up -0.0049 m per px down, up +0.0018 m per px across
+      box moved by up to 20.0 px: up 1.08 to 1.35 (-0.13/+0.14), z -18.21 to -17.92 (-0.15/+0.14)
+      box moved by up to 22.3 px: up 1.07 to 1.37 (-0.14/+0.16), z -18.23 to -17.91 (-0.17/+0.15)
+      box moved by up to 42.3 px: up 0.95 to 1.52 (-0.26/+0.31), z -18.39 to -17.78 (-0.33/+0.28)
+      box moved by up to 47.4 px: up 0.92 to 1.56 (-0.29/+0.35), z -18.44 to -17.75 (-0.37/+0.31)
+  left burst bottom right per px: z -0.0120 m per px across, up -0.0069 m per px down, up +0.0036 m per px across
+      box moved by up to 20.0 px: up 1.40 to 1.82 (-0.20/+0.22), z -19.62 to -19.07 (-0.29/+0.26)
+      box moved by up to 22.3 px: up 1.38 to 1.85 (-0.22/+0.25), z -19.66 to -19.05 (-0.32/+0.29)
+      box moved by up to 42.3 px: up 1.20 to 2.10 (-0.40/+0.51), z -19.98 to -18.82 (-0.65/+0.52)
+      box moved by up to 47.4 px: up 1.16 to 2.17 (-0.44/+0.58), z -20.07 to -18.76 (-0.74/+0.57)
+  left burst middle       per px: z -0.0080 m per px across, up -0.0057 m per px down, up +0.0034 m per px across
+      box moved by up to 20.0 px: up 1.60 to 1.96 (-0.18/+0.19), z -18.69 to -18.31 (-0.20/+0.18)
+      box moved by up to 22.3 px: up 1.58 to 1.99 (-0.19/+0.22), z -18.71 to -18.29 (-0.22/+0.20)
+      box moved by up to 42.3 px: up 1.42 to 2.20 (-0.35/+0.43), z -18.93 to -18.13 (-0.44/+0.36)
+      box moved by up to 47.4 px: up 1.38 to 2.26 (-0.39/+0.49), z -18.99 to -18.09 (-0.50/+0.40)
+  right burst top left     per px: z +0.0093 m per px across, up -0.0060 m per px down, up -0.0052 m per px across
+      box moved by up to 20.0 px: up 2.07 to 2.52 (-0.21/+0.24), z -19.01 to -18.58 (-0.23/+0.21)
+      box moved by up to 22.3 px: up 2.05 to 2.55 (-0.24/+0.26), z -19.04 to -18.55 (-0.26/+0.23)
+      box moved by up to 42.3 px: up 1.86 to 2.82 (-0.43/+0.53), z -19.30 to -18.37 (-0.52/+0.42)
+      box moved by up to 47.4 px: up 1.81 to 2.89 (-0.47/+0.60), z -19.37 to -18.32 (-0.59/+0.46)
+  right burst top right    per px: z +0.0052 m per px across, up -0.0045 m per px down, up -0.0029 m per px across
+      box moved by up to 20.0 px: up 1.64 to 1.94 (-0.14/+0.15), z -18.01 to -17.76 (-0.13/+0.12)
+      box moved by up to 22.3 px: up 1.62 to 1.96 (-0.16/+0.17), z -18.03 to -17.74 (-0.15/+0.14)
+      box moved by up to 42.3 px: up 1.49 to 2.12 (-0.29/+0.34), z -18.18 to -17.63 (-0.30/+0.25)
+      box moved by up to 47.4 px: up 1.46 to 2.17 (-0.32/+0.39), z -18.21 to -17.60 (-0.34/+0.28)
+  right burst bottom left  per px: z +0.0099 m per px across, up -0.0060 m per px down, up -0.0030 m per px across
+      box moved by up to 20.0 px: up 1.27 to 1.63 (-0.17/+0.19), z -19.26 to -18.79 (-0.24/+0.22)
+      box moved by up to 22.3 px: up 1.25 to 1.66 (-0.19/+0.21), z -19.29 to -18.77 (-0.27/+0.24)
+      box moved by up to 42.3 px: up 1.10 to 1.87 (-0.35/+0.43), z -19.56 to -18.57 (-0.55/+0.44)
+      box moved by up to 47.4 px: up 1.06 to 1.93 (-0.38/+0.49), z -19.64 to -18.53 (-0.62/+0.49)
+  right burst bottom right per px: z +0.0056 m per px across, up -0.0045 m per px down, up -0.0017 m per px across
+      box moved by up to 20.0 px: up 1.03 to 1.28 (-0.12/+0.13), z -18.19 to -17.92 (-0.14/+0.13)
+      box moved by up to 22.3 px: up 1.02 to 1.29 (-0.13/+0.15), z -18.21 to -17.90 (-0.16/+0.14)
+      box moved by up to 42.3 px: up 0.91 to 1.44 (-0.24/+0.29), z -18.36 to -17.78 (-0.31/+0.26)
+      box moved by up to 47.4 px: up 0.88 to 1.47 (-0.27/+0.32), z -18.40 to -17.76 (-0.35/+0.29)
+  right burst middle       per px: z +0.0070 m per px across, up -0.0052 m per px down, up -0.0030 m per px across
+      box moved by up to 20.0 px: up 1.48 to 1.81 (-0.16/+0.17), z -18.54 to -18.20 (-0.18/+0.16)
+      box moved by up to 22.3 px: up 1.46 to 1.83 (-0.17/+0.19), z -18.56 to -18.19 (-0.20/+0.18)
+      box moved by up to 42.3 px: up 1.32 to 2.02 (-0.32/+0.38), z -18.76 to -18.04 (-0.39/+0.33)
+      box moved by up to 47.4 px: up 1.29 to 2.07 (-0.35/+0.43), z -18.81 to -18.00 (-0.45/+0.36)
+C2. WATER IN THE AIR (DEDUCED): the camera stands 0.275 m over the floor and every ray of the boxes rises, so a thing nearer the hall's middle on the same ray lies lower than the wall figure. The boxes' middles at x -1.5 and +1.5:
+  left burst middle at x -1.5: 1.19 m up, z -17.17
+  right burst middle at x 1.5: 1.08 m up, z -17.01
+D. THE CONFIG'S LIPS IN THE PANEL (lips MEASURED: read from config/showcase.json; pixel places DEDUCED)
+  left lip: min [-2.7, 2.48, -19.05] max [-2.7, 2.993, -17.546] (2.480 to 2.993 m up, 1.504 m long, 0.513 m high)
+    far end  top  (-2.700, 2.993, -19.050) -> x 276.6, y 133.8 (4.61 m ahead)
+    far end  foot (-2.700, 2.480, -19.050) -> x 266.3, y 198.2 (4.48 m ahead)
+    near end top  (-2.700, 2.993, -17.546) -> x 97.2, y -45.6 (3.15 m ahead)
+    near end foot (-2.700, 2.480, -17.546) -> x 74.6, y 42.3 (3.03 m ahead)
+    middle -> x 196.5, y 97.5; the four corners span x 75 to 277, y -46 to 198
+    the reader's box: x 150 to 300, y 190 to 330; from the box's middle to the lip's middle: -28 px across, -162 px down
+    the same lip set on the wall box's face x -2.50: x 115 to 304, y -47 to 198
+  right lip: min [2.7, 2.483, -18.562] max [2.7, 2.992, -17.55] (2.483 to 2.992 m up, 1.012 m long, 0.509 m high)
+    far end  top  (2.700, 2.992, -18.562) -> x 1086.2, y 68.0 (3.94 m ahead)
+    far end  foot (2.700, 2.483, -18.562) -> x 1100.8, y 140.9 (3.81 m ahead)
+    near end top  (2.700, 2.992, -17.550) -> x 1225.7, y -82.4 (2.96 m ahead)
+    near end foot (2.700, 2.483, -17.550) -> x 1251.6, y 9.1 (2.83 m ahead)
+    middle -> x 1155.4, y 43.4; the four corners span x 1086 to 1252, y -82 to 141
+    the reader's box: x 1050 to 1180, y 190 to 330; from the box's middle to the lip's middle: +40 px across, -217 px down
+    the same lip set on the wall box's face x 2.50: x 1053 to 1205, y -81 to 142
