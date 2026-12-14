@@ -296,6 +296,7 @@ describe('the disk rule', () => {
 });
 
 describe('a film of frames made by code', () => {
+  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true }); // A clean copy has no such folder: it is made with its parents before the scratch folder below.
   const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-'));
   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
   const fresh = (name, over = {}) => filmSettings(given({ folder: `out/work/tests/${basename(scratch)}/${name}`, ...over }));
