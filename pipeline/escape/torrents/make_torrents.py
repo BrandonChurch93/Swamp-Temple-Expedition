@@ -17,11 +17,14 @@ holds the two together to a millimetre.
 
 What it makes, in the frame of world/layout.json (metres, +y up): at each side wall one torrent, a handful of
 thick bodies of water that leave the wall through one lip, each on its own arc under the earth's pull, swollen and
-pinched along its fall into gouts and lumps; and at the foot of each a low wide ridge of
-boiling water. Every point carries `_FLOW` (metres across the fall, metres down it along the arc) and `_TINT`
-(how far it is foam), as the look's surface `torrent-water` reads them (src/world/surfaces.ts). The normals are
-smooth: every point is shared by the faces round it, the seam of a jet included. No ribbon, no strand, no drop:
-what flies is the page's (src/scenes/escape/torrents.ts).
+pinched along its fall into gouts and lumps; round each body its veils, shells of torn water that stand a
+little off it; and at the foot of each a low wide ridge of boiling water. Every point carries `_FLOW` and `_TINT`
+(how far it is foam), as the look's surface `torrent-water` reads them (src/world/surfaces.ts). `_FLOW`'s first
+number is metres across the fall. Its second is what the look tears water by (tear01: nothing where it is 0 or
+under, the row's whole number where it is 1 m or over, with the row's tearOverM at 1): on a body, its arc from
+the lip set back so far that it is under 0 everywhere (a body is whole); on a veil and on the ridge, how torn
+the water is at the point, 0 to 1. The normals are smooth: every point is shared by the faces round it, the seam
+of a jet included. No ribbon, no drop: what flies is the page's (src/scenes/escape/torrents.ts).
 """
 import hashlib
 import json
@@ -192,7 +195,10 @@ def jet(mesh, side, t, j, k, seed, detail):
             + t['foamFleck01'] * np.clip(fleck * 2.0, -1.0, 1.0) * grow)
     # How open a point lies to the light (the mask's blue): less in the hollows between the lumps and under the body.
     open_ = np.clip(0.78 + 0.9 * lump * grow, 0.35, 1.0) * (1 - 0.2 * np.clip(-ey, 0.0, 1.0))
-    flow = np.stack([cz[:, None] + ex * A, ARC], -1).reshape(-1, 2)
+    # The body's own way down (_FLOW's second number) is its arc set back by wholeBackM, so that it is under 0 on the
+    # whole body: the look tears water only where that number is over 0 (src/world/surfaces.ts, tear01), and the
+    # body under the veils stays whole. The grain reads the same number and runs down the fall as before.
+    flow = np.stack([cz[:, None] + ex * A, ARC - t['wholeBackM']], -1).reshape(-1, 2)
     uv = np.stack([TH / (2 * np.pi), ARC], -1).reshape(-1, 2)
     along = np.stack([tx[:, None] + 0 * TH, ty[:, None] + 0 * TH, tz[:, None] + 0 * TH], -1).reshape(-1, 3)
     tris = grid_tris(along_n, round_n, True)
@@ -202,6 +208,57 @@ def jet(mesh, side, t, j, k, seed, detail):
     if np.dot(np.cross(b_ - a_, c_ - a_), (a_ + b_ + c_) / 3 - centre) < 0:
         tris = tris[:, ::-1]
     mesh.add(p, flow, np.clip(tint, 0.0, 1.0).reshape(-1), uv, along, np.clip(open_, 0.0, 1.0).reshape(-1), tris)
+    # The veils: torn water round the body. Each is a shell of the body's own section, a little wider than the
+    # body, that comes out of the body's face a short way under the lip and stands off it from there; its own
+    # lumps are larger than the body's. Its _FLOW's second number is not its arc but HOW TORN it is at the point,
+    # 0 (whole) to 1 (the look's whole tear01, with the look's tearOverM at 1 m): long strands down the fall, more
+    # of them torn away toward the foot and at the body's two edges, so that the water's outline is ragged and one
+    # sees through its edges to the body and to what stands behind.
+    ring0 = int(np.searchsorted(arc, t['veilFromM']))
+    for vi, veil in enumerate(t['veils']):
+        if j['name'] not in veil['jets']:
+            continue
+        vr = max(12, 4 * int(round(j['roundSteps'] * veil['roundTimes'] * detail / 4)))
+        vth = np.linspace(0.0, 2 * np.pi, vr, endpoint=False)
+        VS, VTH = np.meshgrid(s[ring0:], vth, indexing='ij')
+        VARC = arc[ring0:, None] + 0 * VTH
+        vco, vsi = np.cos(VTH), np.sin(VTH)
+        vex, vey = np.sign(vco) * np.abs(vco) ** e, np.sign(vsi) * np.abs(vsi) ** e
+        # How far it stands off the body: under the body's face where it starts, out by outM after veilOverM of fall, less again at the very foot.
+        off_m = (-t['veilInM'] + (veil['outM'] + t['veilInM']) * smooth01(t['veilFromM'], t['veilFromM'] + t['veilOverM'], VARC)) * (1 - 0.5 * smooth01(0.85, 1.0, VS))
+        VA, VB = a[ring0:, None] + off_m, b[ring0:, None] + off_m
+        vox, voy = vex * VB, vey * VA
+        vol = np.sqrt(vox * vox + voy * voy)
+        vox, voy = vox / vol, voy / vol
+        seed_v = seed + 101 + 13 * vi
+        vlx, vly, vlz = vex * VA / t['veilLumpRoundM'] + 11.0 * k + 3.0 * vi, vey * VB / t['veilLumpRoundM'] + 5.0 * k, VARC / t['veilLumpAlongM']
+        vlump = fbm(vlx, vly, vlz, seed_v, 3, 0.5)
+        vfine = fbm(vlx * 2.6 + 40.0, vly * 2.6, vlz * 2.0, seed_v + 5, 2, 0.5)
+        vgrow = smooth01(t['veilFromM'], t['veilFromM'] + t['veilOverM'], VARC)
+        vout = vgrow * (t['veilLumpM'] * vlump + t['fineLumpM'] * vfine)
+        vu, vw = vex * VA + vox * vout, vey * VB + voy * vout
+        vpx = cx[ring0:, None] + bx[ring0:, None] * vu + nx[ring0:, None] * vw
+        vpy = cy[ring0:, None] + by[ring0:, None] * vu + ny[ring0:, None] * vw
+        vpz = cz[ring0:, None] + bz[ring0:, None] * vu + nz[ring0:, None] * vw
+        vpx = np.maximum(vpx, wall + 2 * off) if into > 0 else np.minimum(vpx, wall - 2 * off)
+        vp = np.stack([vpx, vpy, vpz], -1).reshape(-1, 3)
+        # How torn: strands long down the fall and narrow round it; more toward the foot and at the two edges; none where the veil leaves the body's face.
+        strand = fbm(vex * VA / t['strandAcrossM'] + 17.0 * k + 5.0 * vi, vey * VB / t['strandAcrossM'] + 3.0 * k, VARC / t['strandAlongM'], seed_v + 9, 3, 0.5)
+        torn = (veil['tornAtLip01'] + (veil['tornAtFoot01'] - veil['tornAtLip01']) * smooth01(0.0, 1.0, VS)
+                + veil['strand01'] * 2.0 * strand + veil['tornAtEdge01'] * np.abs(vex) ** 4)
+        torn = np.clip(torn, 0.0, 1.0) * smooth01(t['veilFromM'], t['veilFromM'] + 0.5 * t['veilOverM'], VARC)
+        vfleck = fbm(vlx * 4.1 + 90.0, vly * 4.1, vlz * 5.0, seed_v + 15, 2)
+        vtint = veil['foam01'] + veil['foamOnStrand01'] * np.clip(-strand * 2.0, -1.0, 1.0) + t['foamOnCrest01'] * np.clip(vlump * 2.0, -0.5, 1.0) + t['foamFleck01'] * np.clip(vfleck * 2.0, -1.0, 1.0)
+        vopen = np.clip(0.82 + 0.9 * vlump * vgrow, 0.4, 1.0)
+        vflow = np.stack([cz[ring0:, None] + vex * VA, torn], -1).reshape(-1, 2)
+        vuv = np.stack([VTH / (2 * np.pi), VARC], -1).reshape(-1, 2)
+        valong = np.stack([tx[ring0:, None] + 0 * VTH, ty[ring0:, None] + 0 * VTH, tz[ring0:, None] + 0 * VTH], -1).reshape(-1, 3)
+        vtris = grid_tris(along_n - ring0, vr, True)
+        a_, b_, c_ = vp[vtris[0, 0]], vp[vtris[0, 1]], vp[vtris[0, 2]]
+        centre = np.array([cx[ring0], cy[ring0], cz[ring0]])
+        if np.dot(np.cross(b_ - a_, c_ - a_), (a_ + b_ + c_) / 3 - centre) < 0:
+            vtris = vtris[:, ::-1]
+        mesh.add(vp, vflow, np.clip(vtint, 0.0, 1.0).reshape(-1), vuv, valong, np.clip(vopen, 0.0, 1.0).reshape(-1), vtris)
     return {'reachX': float(cx[-1]), 'fallS': float(T), 'arcM': float(arc[-1]), 'z': float(cz[-1]), 'halfM': float(a[-1])}
 
 
@@ -235,7 +292,10 @@ def ridge(mesh, side, t, feet, k, seed, detail):
     fleck = fbm(X / 0.09 + 13.0, 0 * X + 4.0, Z / 0.09, seed + 79, 2)
     tint = f['foam01'] + f['foamOnCrest01'] * np.clip(big * 2.0, -1.0, 1.0) + f['foamFleck01'] * np.clip(fleck * 2.0, -1.0, 1.0) + f['foamAtFoot01'] * heap
     open_ = np.clip(0.8 + 0.9 * big, 0.4, 1.0)
-    flow = np.stack([Z, arc_m + far], -1).reshape(-1, 2)
+    # The ridge's _FLOW's second number is how torn it is, as a veil's: whole on the heap's middle (tornOnHeap01), more
+    # torn toward its rim (tornAtRim01), in patches of the heaps' own size: froth that thins out over the water.
+    torn = np.clip(f['tornAtRim01'] + (f['tornOnHeap01'] - f['tornAtRim01']) * smooth01(0.0, f['tornHeap01'], heap) + f['tornPatch01'] * 2.0 * big, 0.0, 1.0)
+    flow = np.stack([Z, torn], -1).reshape(-1, 2)
     uv = np.stack([W, arc_m + far], -1).reshape(-1, 2)
     fl = np.maximum(far, 1e-6)
     along = np.stack([into * dx / fl, 0 * dx, dz / fl], -1).reshape(-1, 3)

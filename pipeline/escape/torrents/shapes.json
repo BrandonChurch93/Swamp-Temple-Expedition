@@ -53,8 +53,8 @@
         "widen": 0.6,
         "thicken": -0.45,
         "square": 2.6,
-        "alongSteps": 110,
-        "roundSteps": 176
+        "alongSteps": 96,
+        "roundSteps": 112
       },
       {
         "name": "over",
@@ -68,8 +68,8 @@
         "widen": 0.9,
         "thicken": -0.2,
         "square": 2.2,
-        "alongSteps": 110,
-        "roundSteps": 64
+        "alongSteps": 96,
+        "roundSteps": 48
       }
     ],
     "jetsNote": "The bodies of one torrent. acrossShare: where its middle leaves the lip, from -1 to 1 of the lip's half width. upShare: at what height of the lip, 0 its low edge, 1 its high one. halfWidthShare, halfThickShare: its half width and half thickness at the lip, as shares of the lip's. outTimes: its speed out of the wall as a multiple of the torrent's. upMps, driftMps: its speed up and along the wall as it leaves. widen, thicken: how much wider and thicker it is at its foot (0 the same, 1 twice). square: how square its section is (2 an ellipse, more a rounded slab). alongSteps, roundSteps: the full set's points down it and round it. Every share is clamped so that the body leaves the wall inside the lip.",
@@ -102,10 +102,15 @@
       "foamOnCrest01": 0.3,
       "foamFleck01": 0.2,
       "foamAtFoot01": 0.1,
-      "acrossSteps": 96,
-      "alongSteps": 128,
+      "acrossSteps": 80,
+      "alongSteps": 104,
       "note": "The ridge of boiling water at a torrent's foot: one low body, heightM at its highest where the jets come down, running out runOutM toward the way and backM toward the wall, sideM wider than the lip to each side; its net reaches pastM past the lip each way and starts offWallM off the wall. boilM, boil01: the size and share of its heaps; fineM, fine01M: the size and height of the small ones on them. The foam numbers as the jets'. acrossSteps, alongSteps: the full set's points from wall to way and along the wall. underM: how far under the floor the ridge's flat skirt lies, so that it does not flicker in the floor's face.",
-      "underM": 0.03
+      "underM": 0.03,
+      "tornOnHeap01": 0.1,
+      "tornAtRim01": 0.75,
+      "tornHeap01": 0.6,
+      "tornPatch01": 0.25,
+      "tornNote": "How torn the ridge is (_FLOW's second number, as a veil's): tornOnHeap01 where the heap is at least tornHeap01 of its height, tornAtRim01 at its rim, and tornPatch01 added and taken in patches of the heaps' size: froth that thins out over the water and the floor."
     },
     "lumpM": 0.08,
     "fineLumpM": 0.012,
@@ -115,6 +120,49 @@
     "streakAtLip01": 0.08,
     "streakAtFoot01": 0.3,
     "streakSoft01": 0.22,
-    "foamStreak01": 0.6
+    "foamStreak01": 0.6,
+    "wholeBackM": 100.0,
+    "wholeBackNote": "How far a body's own way down (_FLOW's second number) is set back from its arc, so that it is under 0 on the whole body and the look tears nothing of it (src/world/surfaces.ts, tear01: nothing is cut where the number is 0 or under). Longer than any fall.",
+    "veils": [
+      {
+        "name": "inner",
+        "jets": [
+          "body",
+          "over"
+        ],
+        "outM": 0.045,
+        "tornAtLip01": 0.2,
+        "tornAtFoot01": 0.5,
+        "tornAtEdge01": 0.25,
+        "strand01": 0.45,
+        "foam01": 0.3,
+        "foamOnStrand01": 0.3,
+        "roundTimes": 0.86
+      },
+      {
+        "name": "outer",
+        "jets": [
+          "body"
+        ],
+        "outM": 0.13,
+        "tornAtLip01": 0.45,
+        "tornAtFoot01": 0.75,
+        "tornAtEdge01": 0.3,
+        "strand01": 0.5,
+        "foam01": 0.5,
+        "foamOnStrand01": 0.35,
+        "roundTimes": 0.86
+      }
+    ],
+    "veilsNote": "The veils of a body: shells of torn water round it (the blind reader of Dec 13, 2026 on the bodies alone: 'satin cloth or poured cream: smooth, opaque, sharp outline, no blur'; it wants see-through edges and streaks). jets: the bodies that wear it. outM: how far it stands off the body's face. roundTimes: its points round it as a multiple of its body's (down the fall it has the body's). tornAtLip01, tornAtFoot01: how torn it is where it leaves the body and at the foot, 0 whole, 1 the look's whole tear01. tornAtEdge01: added at the body's two edges. strand01: how much the strands add and take (a strand strandAcrossM wide and strandAlongM long). foam01: how far it is foam; foamOnStrand01: more on what is left between two gaps.",
+    "veilFromM": 0.12,
+    "veilOverM": 0.6,
+    "veilInM": 0.015,
+    "veilLumpM": 0.07,
+    "veilLumpRoundM": 0.2,
+    "veilLumpAlongM": 0.8,
+    "strandAcrossM": 0.09,
+    "strandAlongM": 1.2,
+    "veilNote": "veilFromM: the fall from the lip at which a veil begins, under the body's face by veilInM (so that no veil lies in the wall's face and none flickers in the body's); veilOverM: the fall over which it comes out to its outM and its tearing grows. veilLumpM, veilLumpRoundM, veilLumpAlongM: the depth and size of a veil's own lumps. strandAcrossM, strandAlongM: the width and length of the strands it is torn into."
   }
 }
