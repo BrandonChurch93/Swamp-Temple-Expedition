@@ -207,6 +207,19 @@ export function viewCameras(config: unknown, layout: unknown): ViewCameras {
     cameras[view] = back === undefined
       ? { key: named[1], area, p: [...p], lookAt: [...lookAt], vfovDeg }
       : { key: named[1], area, p: stoodBack(p, lookAt, back), lookAt: [...lookAt], vfovDeg, setBackM: back };
+    // SCRATCH, A TRIAL THAT NEVER LANDS (the deputy's note n4839 of Dec 13, 2026, 6:09 PM MT, on the lead's ruling
+    // FF4): a view may name a camera of its own in `scratchCamera` ({ p, lookAt, vfovDeg }), which stands in place of
+    // the layout's for that view alone. Nothing of the layout is changed and no other view reads the key.
+    const scratch = isRecord(described) && isRecord(described.scratchCamera) ? described.scratchCamera : undefined;
+    if (scratch && isPoint(scratch.p) && isPoint(scratch.lookAt) && typeof scratch.vfovDeg === 'number') cameras[view] = { key: named[1], area, p: [...scratch.p], lookAt: [...scratch.lookAt], vfovDeg: scratch.vfovDeg };
   }
-  return { cameras, without, states, statesWithout, handsLeftOut, ...own, ...placesOf(views, cameras, handsLeftOut, layout) };
+  const found = { cameras, without, states, statesWithout, handsLeftOut, ...own, ...placesOf(views, cameras, handsLeftOut, layout) };
+  // SCRATCH, the same trial: the walker whose carried light lights the scratch still stands where he stands for the
+  // view `scratchCamera.lightAsView` names (that view's pair, lightWalkerOf), so that the light is not moved with the camera.
+  for (const [view, described] of Object.entries(views)) {
+    const scratch = isRecord(described) && isRecord(described.scratchCamera) ? described.scratchCamera : undefined;
+    const as = scratch && typeof scratch.lightAsView === 'string' ? found.pairs?.[scratch.lightAsView] : undefined;
+    if (as !== undefined && found.pairs) found.pairs[view] = as;
+  }
+  return found;
 }

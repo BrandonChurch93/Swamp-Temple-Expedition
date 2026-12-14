@@ -1246,6 +1246,32 @@
       ],
       "note": "The walker's still of a low view. It stands at no picture's camera: lookTargets names the unit's pictures, the first of them the picture the unit's test view sits beside, read for the look of the place and of the thing in it, not for the camera. Every critic but R1 judges it; R3's crops and the texels measure read it in place of the test still. It is for the critics and is not added to a review stop."
     },
+    "escape.heights": {
+      "unit": "escape",
+      "camera": "world/layout.json, the camera of S13",
+      "beside": "S13",
+      "state": {
+        "preset": "escape",
+        "tick": 900,
+        "note": "The state of escape.test, number for number: the same preset and the same tick."
+      },
+      "scratchCamera": {
+        "p": [
+          0.14,
+          2.1,
+          -13.35
+        ],
+        "lookAt": [
+          -0.048,
+          2.1,
+          -18.346
+        ],
+        "vfovDeg": 58.84,
+        "lightAsView": "escape.test",
+        "note": "SCRATCH: the camera this view is drawn from, in place of the camera of S13 (src/build/view-cameras.ts, scratchCamera). p: where it stands; lookAt: the point it looks at; vfovDeg: the height of its view, in degrees; lightAsView: the walker whose carried light lights the still stands where he stands for that view."
+      },
+      "note": "SCRATCH, A TRIAL THAT NEVER LANDS (the deputy's note n4839 of Dec 13, 2026, 6:09 PM MT, on the lead's ruling FF4): the hall of the escape in the state of escape.test from a camera pulled back and raised, so that one frame shows the top of each burst, the line where the side wall meets the vault at that depth, and the water's line at the wall. It is judged by nobody and sits beside no sheet but the one that settles the torrents' heights."
+    },
     "alligator.test": {
       "unit": "alligator",
       "camera": "at walk.eyeHeightM, from the walker's stop at the broken end of the boardwalk (world/layout.json: the path point [0, -0.7, 40.6]), looking down at the water just past the end of the deck, at the tick the alligator glides past below with its eyes shining in the lantern",
