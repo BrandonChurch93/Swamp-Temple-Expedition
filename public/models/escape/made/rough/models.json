@@ -42,14 +42,14 @@
    "materials": [
     "torrent-water"
    ],
-   "triangles": 62220,
-   "bytes": 2940892,
-   "sha256": "d1bc30cc8e9b58d29d00fe79ccc7f7c2999d325c6d9c766e70a475ffbea47fa9"
+   "triangles": 61964,
+   "bytes": 2929100,
+   "sha256": "363722de6321cbaf947c5da432ae63c1d8e6a2e0ad7c2ec96d295263845d0017"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 78024,
+ "triangles": 77768,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -61,12 +61,12 @@
    ],
    "min": [
     -2.7,
-    -0.0694,
+    -0.1,
     -20.65
    ],
    "max": [
     2.7,
-    2.968,
+    2.75,
     -15.95
    ]
   }
@@ -81,7 +81,7 @@
    "command": "python3 pipeline/escape/torrents/make_torrents.py",
    "shapes": "pipeline/escape/torrents/shapes.json",
    "makerSha256": "9669d8a2d7a9b0426f164e53b53c4ca91cb22123c9a51e2baff86048c5f04b9d",
-   "shapesSha256": "3a93dcbd14b24e105f5c2f0d5ac8e15c5d1f072563ed90d775bd728b7c4ed738",
+   "shapesSha256": "fc450c15fd558e03b3ae95ace75e78842596e6630ec569efb8777cc362f569f8",
    "bodies": 4,
    "ridges": 2,
    "each": [
@@ -90,13 +90,13 @@
      "into": 1,
      "atZ": -18.3,
      "fromY": [
-      2.5,
-      3.0
+      1.2,
+      2.75
      ],
      "widthM": 1.5,
      "jets": 2,
-     "fallS": 0.784,
-     "footX": -1.159,
+     "fallS": 0.687,
+     "footX": -1.396,
      "footHalfM": 1.55
     },
     {
@@ -104,13 +104,13 @@
      "into": -1,
      "atZ": -18.05,
      "fromY": [
-      2.505,
-      3.0
+      1.205,
+      2.75
      ],
      "widthM": 1.0,
      "jets": 2,
-     "fallS": 0.784,
-     "footX": 1.196,
+     "fallS": 0.687,
+     "footX": 1.427,
      "footHalfM": 1.3
     }
    ],
@@ -118,12 +118,12 @@
     "left": {
      "min": [
       -2.7,
-      2.5,
+      1.2,
       -19.05
      ],
      "max": [
       -2.7,
-      2.968,
+      2.75,
       -17.55
      ],
      "points": 104
@@ -131,20 +131,20 @@
     "right": {
      "min": [
       2.7,
-      2.505,
+      1.205,
       -18.55
      ],
      "max": [
       2.7,
-      2.968,
+      2.75,
       -17.55
      ],
      "points": 104
     }
    },
    "top": {
-    "isM": 2.968,
-    "pointsBroughtDown": 521,
+    "isM": 2.75,
+    "pointsBroughtDown": 0,
     "floorY": 0
    },
    "nearestToTheWayM": 0.45
