@@ -38,6 +38,12 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
       // A sheet of water (the water at the foot of the steps, the puddle in front of the altar) is handed in by the
       // contract's built form: the same sheet at the same place, saying it is no stand-in, its surface the look's
       // under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling W3). A first pass, unjudged.
+      // TRIAL ONLY, never for landing: the puddle's drawn sheet reaches 1.2 m further toward the altar (2.3 by 1.8 m, z -45.4 to -43.6), to size an ask.
+      if (!built && thing.shape.kind === 'water' && thing.part === 'heart.puddle-in-front-of-the-altar') {
+        const w = builtWaterOf(thing);
+        things.push({ ...w, shape: { ...w.shape, outline: w.shape.outline.map(([x, z]) => [x, z * 3] as [number, number]) }, pose: { ...w.pose, p: [w.pose.p[0], w.pose.p[1], w.pose.p[2] - 0.6] } } as typeof w);
+        continue;
+      }
       if (!built) things.push(thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
       else if (!made.has(thing.part)) { made.add(thing.part); things.push(built); }
     }
