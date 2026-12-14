@@ -1,0 +1,15 @@
+src/perform/whole.test.ts
+tests/creatures/whole-take.test.ts
+tests/core/whole-take-draws.test.ts
+src/perform/person.test.ts
+tests/creatures/alligator-gives-way.test.ts
+src/hands/arm.test.ts
+src/hands/messages.test.ts
+src/hands/far-words.test.ts
+src/hands/order.test.ts
+tests/scenes/hands-on.test.ts
+tests/creatures/spider.test.ts
+tests/creatures/spider-late.test.ts
+tests/creatures/spider-mercy-person.test.ts
+tests/creatures/world.test.ts
+src/scenes/heart/held.test.ts

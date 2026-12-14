@@ -1,0 +1,7 @@
+Job 9 (n4922, n4971), Dec 13, 2026. MEASURED unless marked.
+Fresh worktree: git -C ste worktree add --detach ../wt-9 e48b55d23125f8e82d9b82ed82c1bb92b9f07e8f at 7:35:43 PM MT (no fetch); npm ci rc 0, 4 s (npm-ci.log). Before the run: 0 changed files, no out/work, no dist, out/ held keep and look only. No folder made by hand.
+Free work disk: 6,236 MB before the worktree, 4,339 MB after npm ci (wt-9: 1,897 MB by du), 3,755 MB after the build; memory disk 3,979 MB throughout.
+(a) the whole round: round.sh with BUILD_FIRST=1 GO_ON_AFTER_5=1. Step 5 rc 1: tests/tools/film.test.mjs:299:19 ENOENT mkdtemp out/work/tests/film-XXXXXX; steps 6, 7a, 7b ran, rc 0. After step 5 the folder out/work/tests stood (made by another test of the step).
+(b) blocks-tick900/: node job6.mjs wt-9 <out> escape.falling-blocks-in-the-hall escape.test 900, 8:09:30 to 8:09:37 PM MT, rc 0: one rough draw, ids view, 2720x1530; record-900.json is the page's record; no picture written, none opened. part.ownPixels 6783 of 4161600; tick 900, tickAsked 900, ofState true.
+film-test-import-closure.txt: READ, the relative imports of tests/tools/film.test.mjs followed by a small script of the runner's; none of the 8 files names any of the 8 paths that differ between bd5306b05 and e48b55d23.
+The script round.sh: one line changed before this run, the memory disk stop line 2200 to 2400 MB (n4832, n4922).

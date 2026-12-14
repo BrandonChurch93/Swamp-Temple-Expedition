@@ -1,0 +1,8 @@
+tests/tools/film.test.mjs
+tools/lib/film-run.mjs
+tools/lib/film-core.mjs
+tools/lib/animatic-core.mjs
+tools/lib/cut-core.mjs
+tools/lib/record.mjs
+tools/lib/config.mjs
+tools/lib/png.mjs
