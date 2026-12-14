@@ -1,6 +1,6 @@
 # Escape, round 6, light and air (a trial)
 
-Written by the Escape light builder, 7:45 PM MT, Dec 13, 2026. Everything here is MEASURED or READ unless it says SEEN or NOT CHECKED. Nothing is scored: the deputy looks and scores.
+Written by the Escape light builder, 7:42 PM MT, Dec 13, 2026. Everything here is MEASURED or READ unless it says SEEN or NOT CHECKED. Nothing is scored: the deputy looks and scores.
 
 Rulings: the lead's QQ3 (the deputy's note n4861), ZZ (n4872), the deputy's n4894, n4919, n4921.
 
