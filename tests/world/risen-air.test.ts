@@ -324,4 +324,31 @@ describe('the roof light, the shafts and the mist of a room while water has rise
     const light = (numbersOf(air, hall).uLight as number[][])[inHall];
     expect(light[0] + light[1] + light[2]).toBeGreaterThanOrEqual(7.9755);
   });
+
+  it('holds the gap\'s light on the stone, the water and the foam under 0.57 of its light in the air while the water has risen, and no warmer (round 6: the white patch on the water and the blown spot at lower right)', () => {
+    // The lead's ruling ZZ1 by the deputy's note n4872 of Dec 13, 2026, 6:49 PM MT: "The light builder alone mends
+    // both by the gap's stone tint (its trial 5.2 to 2.9), inside the existing look keys." Found by code (the
+    // builder's mail of 6:45 PM MT): both are this cone on the risen water and its foam. The shaft in the air
+    // keeps its own colour by `airTint`, so that the slanting shaft from the upper right is not lost with them.
+    const name = 'Gap high in the right wall';
+    const row = table[hall];
+    const shafts = shaftsOf(layout, look.inside);
+    const at = shafts.findIndex((s) => s.area === hall && s.name === name);
+    expect(at).toBeGreaterThanOrEqual(0);
+    const gap = risenShaftsOf(shafts, hall, row)[at];
+    expect(gap.airTint, name).toBeDefined();
+    const air = gap.airTint!;
+    gap.tint.forEach((c, i) => expect(c, `${name}, on the stone, colour ${i}`).toBeLessThanOrEqual(air[i] * 0.57));
+    const fromWhite = (t: readonly number[]) => (Math.max(...t) - Math.min(...t)) / Math.max(...t);
+    expect(fromWhite(gap.tint)).toBeLessThanOrEqual(fromWhite(air));
+    // The cone itself wears the stone's colour while the water has risen, and the way in's again after.
+    const inside = new InsideLook({ look, layout, openings });
+    const cone = inside.cones[at];
+    const before = cone.color.toArray();
+    inside.wearRisen(hall);
+    const light = look.lightGroups[openings].colour;
+    cone.color.toArray().forEach((c, k) => expect(c, `${name}, cone, colour ${k}`).toBeLessThanOrEqual(light[k] * air[k] * 0.57 + 1e-9));
+    inside.wearRisen(null);
+    expect(cone.color.toArray()).toEqual(before);
+  });
 });
