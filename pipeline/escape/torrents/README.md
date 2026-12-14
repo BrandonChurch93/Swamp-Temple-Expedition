@@ -55,3 +55,23 @@ MEASURED, this take: 8 attributes on the one mesh where there were 7 (`_TINT`, `
 `NORMAL`, `TEXCOORD_0`, `TANGENT`, `COLOR_0`); 191,220 triangles and 97,560 points as before; 9,321,044 bytes where
 there were 8,930,656 (4 bytes a point and 148 of the file's own table of contents), under the hosted limit of
 10,485,760 by 1,164,716; the smaller set 62,220 triangles, 32,240 points, 3,069,996 bytes (2,940,892 before).
+
+Since Dec 13, 2026, 6:40 PM MT (the deputy's notes n4840 and n4842, FF2, a fresh blind reader on the take with the
+veils, STATED: "rebuild the water as fine material (many small drops, beads and blurred streaks with soft edges and
+spray, in translucent amber with bright glints) in place of the flat outlined flakes"; and "froth and splash at the
+feet in place of the smooth mounds"). The lips and the heights are as they were. What changed (`shapes.json`):
+
+- No veil is built (`veilsMade`: none; the veils' rows are kept for the record).
+- The fine water (`spray`): beside the bodies of each torrent, small closed drops of eight faces, each on its own
+  throw under the earth's pull: out of the lip a little faster or slower than the bodies, some thrown up or aside
+  (`fall`), and up and out from where the bodies come down (`splash`). A drop is drawn as a streak as long as it
+  flies in `blurS` seconds, or as a bead. 5,596 and 5,634 of them at the two sides in the full set (1,863 and 1,885
+  in the smaller). Counted from the seed by numpy's `RandomState`: the same on every run.
+- The bodies are frayed (`fray`): `_TORN` over 0 along a body's two edges, in threads; its middle is whole. So the
+  sentence above "a body is 0 everywhere" holds of a body's middle only.
+- The ridge is lower (0.26 m where it was 0.38) and carries froth (`frothM`): round heads of foam with folds between.
+- The look (`config/look.json`, `torrent-water`): `tearM` 0.6 and 0.012 (a gap is a thread), `tearFoam01` 0.3.
+
+MEASURED, this take: 161,108 triangles and 103,732 points (191,220 and 97,560 before); 9,404,092 bytes (9,321,044
+before), under the hosted limit of 10,485,760 by 1,081,668; the smaller set 53,500 triangles, 34,664 points,
+3,139,888 bytes. 8 attributes, one mesh, one material, as before.

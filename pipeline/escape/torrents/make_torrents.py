@@ -23,8 +23,16 @@ little off it; and at the foot of each a low wide ridge of boiling water. Every 
 `_FLOW` is two numbers in metres, across the fall and down it along the body's own arc, on every point (a veil
 has its body's). `_TORN` is one number, 0 to 1, no length: how torn the water is at the point, 0 whole, 1 the
 row's tear01 in full (the lead's ruling DD3, the deputy's note n4837 of Dec 13, 2026: the number has a name of
-its own and `_FLOW` keeps its one meaning). A body is 0 everywhere (whole); a veil and the ridge are torn. The
-normals are smooth: every point is shared by the faces round it, the seam of a jet included. No ribbon, no drop: what flies is the page's (src/scenes/escape/torrents.ts).
+its own and `_FLOW` keeps its one meaning). A veil and the ridge are torn; a body is torn along its two edges
+where the shapes say so (`fray`), else whole. The normals are smooth: every point is shared by the faces round it,
+the seam of a jet included.
+
+Since the deputy's notes n4840 and n4842 of Dec 13, 2026 (FF2, a fresh blind reader on the torn veils: "flat outlined
+flakes"; it asks "fine material (many small drops, beads and blurred streaks with soft edges and spray ...)"): the
+shapes name which veils are built (`veilsMade`: none), and beside the bodies stands the fine water (`spray`): some
+thousands of small closed drops of eight faces, each on its own throw under the earth's pull out of the lip, drawn
+as a streak as long as it flies in a blink or as a bead, and the splash thrown up where the bodies come down. They
+are counted from the shapes' seed by numpy's RandomState (the same numbers on every run); the ridge carries froth. No ribbon, no drop: what flies is the page's (src/scenes/escape/torrents.ts).
 """
 import hashlib
 import json
@@ -208,7 +216,15 @@ def jet(mesh, side, t, j, k, seed, detail):
     centre = np.array([cx[0], cy[0], cz[0]])
     if np.dot(np.cross(b_ - a_, c_ - a_), (a_ + b_ + c_) / 3 - centre) < 0:
         tris = tris[:, ::-1]
-    mesh.add(p, flow, np.clip(tint, 0.0, 1.0).reshape(-1), uv, along, np.clip(open_, 0.0, 1.0).reshape(-1), tris)
+    # How torn the body is (_TORN): none at the lip; from there more toward the foot, most along its two edges, in
+    # fine threads down the fall, so that its outline frays and is no cloth's hem. Left out of the shapes: whole.
+    fray = t.get('fray')
+    body_torn = None
+    if fray:
+        thread = fbm(ex * A / fray['threadAcrossM'] + 29.0 * k, ey * B / fray['threadAcrossM'] + 7.0 * k, ARC / fray['threadAlongM'], seed + 201, 2, 0.5)
+        body_torn = np.clip((fray['atLip01'] + (fray['atFoot01'] - fray['atLip01']) * smooth01(0.0, 1.0, S) + fray['atEdge01'] * np.abs(ex) ** fray['edgePower']
+                             + fray['thread01'] * 2.0 * thread) * smooth01(fray['fromM'], fray['fromM'] + fray['overM'], ARC), 0.0, 1.0).reshape(-1)
+    mesh.add(p, flow, np.clip(tint, 0.0, 1.0).reshape(-1), uv, along, np.clip(open_, 0.0, 1.0).reshape(-1), tris, body_torn)
     # The veils: torn water round the body. Each is a shell of the body's own section, a little wider than the
     # body, that comes out of the body's face a short way under the lip and stands off it from there; its own
     # lumps are larger than the body's. Its _FLOW is its body's (the arc in metres); HOW TORN it is at the point stands
@@ -217,7 +233,7 @@ def jet(mesh, side, t, j, k, seed, detail):
     # sees through its edges to the body and to what stands behind.
     ring0 = int(np.searchsorted(arc, t['veilFromM']))
     for vi, veil in enumerate(t['veils']):
-        if j['name'] not in veil['jets']:
+        if j['name'] not in veil['jets'] or veil['name'] not in t.get('veilsMade', [v['name'] for v in t['veils']]):
             continue
         vr = max(12, 4 * int(round(j['roundSteps'] * veil['roundTimes'] * detail / 4)))
         vth = np.linspace(0.0, 2 * np.pi, vr, endpoint=False)
@@ -287,6 +303,10 @@ def ridge(mesh, side, t, feet, k, seed, detail):
     big = fbm(X / f['boilM'] + 3.0 * k, 0 * X + 9.1 * k, Z / f['boilM'], seed + 53, 3, 0.5)
     small = fbm(X / f['fineM'] + 70.0, 0 * X + 2.0 * k, Z / f['fineM'], seed + 67, 2, 0.5)
     h = f['heightM'] * heap * rim * np.exp(f['boil01'] * 2.0 * big) + f['fine01M'] * small * np.sqrt(heap) * rim
+    # Froth: round heads of foam with sharp folds between them (the size of a fist), highest on the heap, lower toward its rim.
+    if f.get('frothM', 0) > 0:
+        heads = np.abs(2.0 * fbm(X / f['frothSizeM'] + 21.0 * k, 0 * X + 6.3 * k, Z / f['frothSizeM'], seed + 91, 2, 0.5))
+        h = h + f['frothM'] * heads * rim * (f['frothAtRim01'] + (1 - f['frothAtRim01']) * np.sqrt(heap))
     Y = h - f['underM'] * (1 - smooth01(0.0, 0.06, h))
     p = np.stack([X, Y, Z], -1).reshape(-1, 3)
     far = np.sqrt(dx * dx + dz * dz)
@@ -309,6 +329,86 @@ def ridge(mesh, side, t, feet, k, seed, detail):
     return {'footX': foot_x, 'footHalfM': half_w + f['sideM']}
 
 
+def spindles(mesh, P, D, L, R, head, tint, flow_down):
+    """Small closed drops, each a spindle of eight faces: a ring of four points round its middle, a tip ahead and a tip behind. P its middle ring's centre, D the way it flies, L its length, R its ring's radius, head the share of its length ahead of the ring."""
+    n = len(P)
+    if n == 0:
+        return
+    side_way = np.where(np.abs(D[:, 1:2]) < 0.9, np.array([[0.0, 1.0, 0.0]]), np.array([[1.0, 0.0, 0.0]]))
+    U = np.cross(D, side_way)
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    V = np.cross(D, U)
+    Lc, Rc, hc = L[:, None], R[:, None], head[:, None]
+    pts = np.stack([P + D * Lc * hc, P - D * Lc * (1 - hc), P + U * Rc, P + V * Rc, P - U * Rc, P - V * Rc], 1)  # ahead, behind, the ring
+    base = 6 * np.arange(n)[:, None]
+    faces = np.array([[0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 2], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 2, 5]])
+    tris = (base[:, :, None] + faces[None]).reshape(-1, 3)
+    down = flow_down[:, None] + np.stack([Lc[:, 0] * hc[:, 0], -Lc[:, 0] * (1 - hc[:, 0]), 0 * R, 0 * R, 0 * R, 0 * R], 1)
+    flow = np.stack([pts[:, :, 2], down], -1).reshape(-1, 2)
+    uv = np.stack([np.tile(np.array([0.5, 0.5, 0.0, 0.25, 0.5, 0.75]), (n, 1)), down], -1).reshape(-1, 2)
+    along = np.repeat(D, 6, axis=0)
+    mesh.add(pts.reshape(-1, 3), flow, np.repeat(np.clip(tint, 0.0, 1.0), 6), uv, along, np.ones(6 * n), tris)
+
+
+def spray(mesh, side, t, feet, k, seed, detail, box):
+    """The fine water of a torrent: drops and streaks that leave the lip beside its bodies, each on its own throw under the earth's pull, and the splash thrown up where the bodies come down. What it says of itself is counted from the throw: where a drop is, how fast, and so how long its streak."""
+    f = t.get('spray')
+    if not f:
+        return {'drops': 0}
+    into, wall, g = side['into'], side['wallX'], t['pullMps2']
+    y0, y1 = side['fromY']
+    half_w = side['widthM'] / 2
+    made = 0
+    for which, row in (('fall', f['fall']), ('splash', f['splash'])):
+        n = int(round(row['count'] * detail * detail))  # as the nets: fewer both ways
+        u = np.random.RandomState(seed + 1009 * (k + 1) + (0 if which == 'fall' else 500)).random_sample((n, 14))
+        bell = (u[:, 9] + u[:, 10] + u[:, 11] - 1.5) * 2.0  # about -3 to 3, most near 0
+        if which == 'fall':
+            # Out of the lip: anywhere in it, a little faster or slower than the bodies, some thrown up, some aside.
+            sx = np.full(n, wall + into * 0.02)
+            sy = y0 + 0.03 + (y1 - y0 - 0.1) * u[:, 0]
+            sz = side['atZ'] + (2 * u[:, 1] - 1) * half_w * 0.97
+            vx = into * side['outMps'] * (row['outTimes'][0] + (row['outTimes'][1] - row['outTimes'][0]) * u[:, 2])
+            vy = row['upMps'][0] + (row['upMps'][1] - row['upMps'][0]) * u[:, 3] ** 2
+            vz = row['asideMps'] * bell + row['fanMps'] * (2 * u[:, 1] - 1)
+            hit = (vy + np.sqrt(vy * vy + 2 * g * (sy - t['endYM']))) / g
+            tau = hit * (row['fromShare'] + (1 - row['fromShare']) * u[:, 4])
+        else:
+            # Thrown up from the foot: from the place the bodies come down, up and out, most of it into the hall and along the wall.
+            foot_x = feet[0]['reachX']
+            sx = foot_x + into * row['spreadM'] * (2 * u[:, 0] - 1)
+            sy = np.full(n, row['fromYM'])
+            sz = side['atZ'] + (2 * u[:, 1] - 1) * (half_w + row['spreadM'])
+            turn = np.radians(row['turnDeg']) * (2 * u[:, 2] - 1)
+            rise = np.radians(row['riseDeg'][0] + (row['riseDeg'][1] - row['riseDeg'][0]) * u[:, 3])
+            speed0 = row['mps'][0] + (row['mps'][1] - row['mps'][0]) * u[:, 5] ** 1.5
+            vx, vy, vz = into * speed0 * np.cos(rise) * np.cos(turn), speed0 * np.sin(rise), speed0 * np.cos(rise) * np.sin(turn)
+            hit = 2 * vy / g
+            tau = hit * (0.03 + 0.95 * u[:, 4])
+        P = np.stack([sx + vx * tau, sy + vy * tau - g * tau * tau / 2, sz + vz * tau], -1)
+        Vel = np.stack([vx, vy - g * tau, vz], -1)
+        speed = np.linalg.norm(Vel, axis=1)
+        D = Vel / np.maximum(speed, 1e-6)[:, None]
+        R = row['radiusM'][0] + (row['radiusM'][1] - row['radiusM'][0]) * u[:, 6] ** 2
+        # A streak as long as its drop flies while the eye is open (blurM seconds); a bead where it is slow or the row makes it one.
+        L = np.clip(speed * row['blurS'] * (0.6 + 0.8 * u[:, 7]), 2.2 * R, row['longestM'])
+        bead = u[:, 8] < row['bead01']
+        # A bead: round, of its own size and its own foam (the bright points of the spray).
+        R = np.where(bead, row['beadRadiusM'][0] + (row['beadRadiusM'][1] - row['beadRadiusM'][0]) * u[:, 6], R)
+        L = np.where(bead, 2.2 * R, L)
+        tint = row['foam01'][0] + (row['foam01'][1] - row['foam01'][0]) * u[:, 12] ** row['foamPower']
+        tint = np.where(bead, row['beadFoam01'][0] + (row['beadFoam01'][1] - row['beadFoam01'][0]) * u[:, 13], tint)
+        reach = np.maximum(L, R)
+        ok = ((P[:, 1] + reach < t['topYM'] - 0.09) & (P[:, 1] - reach > row['leastYM'])
+              & (np.abs(P[:, 0]) - reach > t['wayClearM'] + 0.01) & (np.abs(P[:, 0]) + reach < abs(wall) - 0.01)
+              & (P[:, 2] - reach > box[0]) & (P[:, 2] + reach < box[1]))
+        # The way it has come (the flow's second number, metres): its throw's length so far; a splash runs on from the fall's foot.
+        down = tau * (np.sqrt(vx * vx + vy * vy + vz * vz) + speed) / 2 + (feet[0]['arcM'] if which == 'splash' else 0.0)
+        spindles(mesh, P[ok], D[ok], L[ok], R[ok], np.where(bead, 0.5, row['head01'])[ok], tint[ok], down[ok])
+        made += int(ok.sum())
+    return {'drops': made}
+
+
 def normals_of(p, tris):
     a, b, c = p[tris[:, 0]], p[tris[:, 1]], p[tris[:, 2]]
     fn = np.cross(b - a, c - a)
@@ -327,8 +427,10 @@ def build(shapes, detail):
     for k, side in enumerate(t['each']):
         feet = [jet(mesh, side, t, j, 10 * k + i, shapes['seed'], detail) for i, j in enumerate(t['jets'])]
         r = ridge(mesh, side, t, feet, k, shapes['seed'], detail)
+        half_ = side['widthM'] / 2 + t['ridge']['pastM']
+        r['drops'] = spray(mesh, side, t, feet, k, shapes['seed'], detail, (side['atZ'] - half_, side['atZ'] + half_))['drops']
         told.append({'wall': side['wall'], 'into': side['into'], 'atZ': side['atZ'], 'fromY': side['fromY'], 'widthM': side['widthM'],
-                     'jets': len(feet), 'fallS': round(max(q['fallS'] for q in feet), 3), 'footX': round(r['footX'], 3), 'footHalfM': round(r['footHalfM'], 3)})
+                     'jets': len(feet), 'fallS': round(max(q['fallS'] for q in feet), 3), 'footX': round(r['footX'], 3), 'footHalfM': round(r['footHalfM'], 3), 'drops': r['drops']})
     p, flow, tint, uv, along, open_, tris, torn = mesh.done()
     # Held in the hall: never over the top (brought down softly, so that no crest is cut flat), never far under the floor.
     top, soft = t['topYM'] - 0.004, 0.08
@@ -351,8 +453,9 @@ def build(shapes, detail):
         own = p[(p[:, 0] < 0) == (side['wallX'] < 0)]
         face = own[np.abs(own[:, 0]) >= np.abs(own[:, 0]).max() - 1e-3]
         lips['left' if side['wallX'] < 0 else 'right'] = {'min': [round(float(v), 4) for v in face.min(0)], 'max': [round(float(v), 4) for v in face.max(0)], 'points': int(len(face))}
+    # (A number of no water torn is written as 0, never as -0: 0 plus it.)
     return {'p': p, 'n': n.astype(np.float32), 'flow': flow.astype(np.float32), 'tint': tint.astype(np.float32), 'uv': uv.astype(np.float32),
-            'along': along.astype(np.float32), 'open': open_.astype(np.float32), 'torn': np.clip(torn, 0.0, 1.0).astype(np.float32), 'tris': tris.astype(np.uint32), 'each': told, 'broughtDown': brought, 'lips': lips}
+            'along': along.astype(np.float32), 'open': open_.astype(np.float32), 'torn': (np.clip(torn, 0.0, 1.0) + 0.0).astype(np.float32), 'tris': tris.astype(np.uint32), 'each': told, 'broughtDown': brought, 'lips': lips}
 
 
 # ---------------------------------------------------------------------------------------------------------------
