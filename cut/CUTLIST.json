@@ -121,7 +121,7 @@
       "picture": "T-A",
       "bars": 2,
       "sp1": "before",
-      "does": "Walks the boardwalk to the first vine curtain, which hangs across the way and hides the swamp behind it. The main hand brings the machete up; the other hand holds the lantern low.",
+      "does": "Walks the boardwalk to the first vine curtain, which hangs across the way and hides the swamp behind it. The main hand brings the machete up; the other hand holds the lantern up.",
       "move": {
         "kind": "drift",
         "from": {
@@ -168,7 +168,7 @@
       "picture": "LOOK",
       "bars": 3,
       "sp1": "state",
-      "does": "Lowers the machete as the cut vines fall, and stands still while the swamp opens up: black water, rays through the canopy, the stone heads and the temple far off.",
+      "does": "The third stroke opens the curtain. Lowers the machete as the cut vines fall, and stands still while the swamp opens up: black water, rays through the canopy, the stone heads and the temple far off.",
       "hit": {
         "bar": 0
       },
@@ -327,7 +327,7 @@
       "picture": "S05",
       "bars": 3,
       "sp1": "action",
-      "does": "Sets the disc down on the paving, within reach. Hacks the vines off the door with two strokes of the machete; they fall to the paving. Sheathes the machete.",
+      "does": "Sets the disc down on the paving, within reach. Hacks the vines off the door with four strokes of the machete; they fall to the paving. Sheathes the machete.",
       "move": {
         "kind": "drift",
         "from": {
@@ -371,7 +371,7 @@
       "picture": "S05",
       "bars": 2,
       "sp1": "state",
-      "does": "Lets go of the disc and steps back, the lantern on the belt, as the door starts to roll aside.",
+      "does": "Lets go of the disc and stands, the lantern on the belt, as the door starts to roll aside.",
       "hit": {
         "bar": 0
       },
@@ -418,7 +418,7 @@
       "picture": "S06",
       "bars": 1,
       "sp1": "action",
-      "does": "Steps to the wall and cuts the rope of the first log with one stroke of the machete.",
+      "does": "From the middle of the corridor, just inside the sill, cuts the rope of the first log with one stroke of the machete.",
       "move": {
         "kind": "push in",
         "from": {
@@ -440,7 +440,7 @@
       "picture": "S06",
       "bars": 2,
       "sp1": "state",
-      "does": "Leans back as the log hits the floor, then walks round the fallen log, along the wall.",
+      "does": "Looks down as the log hits the floor, then goes to the wall and walks round the fallen log along it.",
       "hit": {
         "bar": 0
       },
@@ -487,7 +487,7 @@
       "picture": "S07",
       "bars": 2,
       "sp1": "action",
-      "does": "Cuts the hanging roots away from the wall with two strokes and holds the lantern to the mural they covered.",
+      "does": "Cuts the hanging roots away from the wall with one stroke and holds the lantern to the mural they covered.",
       "move": {
         "kind": "drift",
         "from": {
@@ -668,7 +668,7 @@
       "picture": "S12b",
       "bars": 2,
       "sp1": "action",
-      "does": "Cuts the roots away from the idol with short strokes of the machete.",
+      "does": "Cuts the roots away from the idol with one stroke of the machete.",
       "move": {
         "kind": "drift",
         "from": {
@@ -712,7 +712,7 @@
       "picture": "S13",
       "bars": 2,
       "sp1": "state",
-      "does": "Turns from the tree as it groans and the water bursts in from every side, and starts to run, the idol in the main hand and the lantern in the other.",
+      "does": "Turns from the tree as it groans and the water bursts in from every side, and starts to run, the idol in the main hand, the lantern on the belt and the other hand free.",
       "hit": {
         "bar": 0
       },
@@ -736,7 +736,7 @@
       "unit": "escape",
       "picture": "S13",
       "bars": 2,
-      "does": "Runs back through the hall of roots as it comes down: blocks fall ahead, torrents cross the floor, and the head stays on the way out.",
+      "does": "Runs back through the hall of roots as it comes down: blocks fall ahead, torrents cross the floor, and the head turns back to the temple once on the way out.",
       "move": {
         "kind": "drift",
         "from": {
@@ -781,7 +781,7 @@
       ],
       "picture": "S14",
       "bars": 2,
-      "does": "At the foot of the causeway flight, where the boat waits, steps into it and turns to look back as the wave rolls out over the water.",
+      "does": "At the foot of the causeway flight, where the boat waits, steps into it and turns to look back as the wave rolls out over the water; two alligators scatter from the wave in the water of the crossing as the boat passes.",
       "move": {
         "kind": "drift",
         "from": {
@@ -802,7 +802,7 @@
       "unit": "escape",
       "picture": "S14",
       "bars": 3,
-      "does": "Stands in the boat as it drifts away, looking back, the idol in the main hand: two alligators scatter from the wave in the water of the crossing as the boat passes, and the temple front goes under the water.",
+      "does": "Stands in the boat as it drifts away, looking back, the idol in the main hand, as the temple front goes under the water.",
       "hit": {
         "bar": 0
       },
