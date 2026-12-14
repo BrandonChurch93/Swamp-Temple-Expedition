@@ -58,5 +58,5 @@ No other file of main 1b9ffa497 names the row or its code (git grep of `roots.mu
 
 - UNKNOWN: whether the built murals read by themselves. I am not a blind reader (I made them) and I do not score.
 - Worse: the murals on main are take 61. Take 62, which was to make the signs larger and plainer, is half done on `agent/scenes-far-bake` cb507b4de and was never baked.
-- Worse: the view shows the wall from 1.65 m, the first place the walk turns the walker to it. From there the signs are small in the frame; a blind reader given this one still reads the hardest case.
+- UNKNOWN: how large the signs stand in the frame. The view's note says the wall's face is 1.65 m from the place; I did not open the still or measure the signs in it for this note.
 - The stand-in does not show in the view, so no still of the view has ever shown the line; the line's own look has only been tested by node.
