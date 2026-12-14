@@ -1,0 +1,88 @@
+the stone as the bake would lay it with the cuts' lines in its net: 55293 points, 106722 triangles (take 63: 39833, 75802)
+
+the stone of the order: net of 144 by 123 points, cell 8.0 mm; 4960 squares on a cut's wall; points laid in: 8126; px a metre 1191
+  depth 0.25, before, rule to net: 9854 places; middle 0.47 px, 95 of 100 within 2.04 px, 99 of 100 within 2.52 px, most 7.74 mm = 9.22 px; over 2 px: 543
+  depth 0.25, before, net to rule: 4176 places; middle 0.51 px, 95 of 100 within 1.98 px, 99 of 100 within 5.42 px, most 8.00 mm = 9.53 px; over 2 px: 201
+  depth 0.25, after, rule to net: 9854 places; middle 0.04 px, 95 of 100 within 0.40 px, 99 of 100 within 0.95 px, most 7.04 mm = 8.39 px; over 2 px: 34
+  depth 0.25, after, net to rule: 5996 places; middle 0.03 px, 95 of 100 within 0.35 px, 99 of 100 within 0.74 px, most 8.00 mm = 9.53 px; over 2 px: 12
+  depth 0.50, before, rule to net: 9690 places; middle 0.15 px, 95 of 100 within 0.91 px, 99 of 100 within 1.39 px, most 5.42 mm = 6.45 px; over 2 px: 36
+  depth 0.50, before, net to rule: 4112 places; middle 0.21 px, 95 of 100 within 0.79 px, 99 of 100 within 1.21 px, most 3.30 mm = 3.93 px; over 2 px: 10
+  depth 0.50, after, rule to net: 9690 places; middle 0.05 px, 95 of 100 within 0.45 px, 99 of 100 within 1.07 px, most 5.42 mm = 6.45 px; over 2 px: 29
+  depth 0.50, after, net to rule: 5873 places; middle 0.03 px, 95 of 100 within 0.37 px, 99 of 100 within 0.94 px, most 3.75 mm = 4.47 px; over 2 px: 18
+  depth 0.75, before, rule to net: 9522 places; middle 0.53 px, 95 of 100 within 2.17 px, 99 of 100 within 2.75 px, most 3.17 mm = 3.78 px; over 2 px: 666
+  depth 0.75, before, net to rule: 4064 places; middle 0.54 px, 95 of 100 within 2.12 px, 99 of 100 within 9.53 px, most 8.00 mm = 9.53 px; over 2 px: 285
+  depth 0.75, after, rule to net: 9522 places; middle 0.04 px, 95 of 100 within 0.44 px, 99 of 100 within 1.05 px, most 3.27 mm = 3.90 px; over 2 px: 13
+  depth 0.75, after, net to rule: 5911 places; middle 0.03 px, 95 of 100 within 0.38 px, 99 of 100 within 0.93 px, most 8.00 mm = 9.53 px; over 2 px: 10
+  depth 0.90, before, rule to net: 9368 places; middle 1.80 px, 95 of 100 within 3.96 px, 99 of 100 within 4.57 px, most 5.06 mm = 6.02 px; over 2 px: 4075
+  depth 0.90, before, net to rule: 3996 places; middle 9.53 px, 95 of 100 within 9.53 px, 99 of 100 within 9.53 px, most 8.00 mm = 9.53 px; over 2 px: 2573
+  depth 0.90, after, rule to net: 9368 places; middle 0.03 px, 95 of 100 within 0.38 px, 99 of 100 within 0.88 px, most 2.33 mm = 2.77 px; over 2 px: 9
+  depth 0.90, after, net to rule: 5987 places; middle 0.02 px, 95 of 100 within 0.32 px, 99 of 100 within 0.78 px, most 8.00 mm = 9.53 px; over 2 px: 28
+
+the ring relief: net of 104 by 104 points, cell 6.0 mm; 3572 squares on a cut's wall; points laid in: 6316; px a metre 1156
+  depth 0.25, before, rule to net: 7400 places; middle 0.50 px, 95 of 100 within 1.71 px, 99 of 100 within 1.94 px, most 1.92 mm = 2.21 px; over 2 px: 56
+  depth 0.25, before, net to rule: 3156 places; middle 0.58 px, 95 of 100 within 1.66 px, 99 of 100 within 1.91 px, most 1.79 mm = 2.07 px; over 2 px: 16
+  depth 0.25, after, rule to net: 7400 places; middle 0.02 px, 95 of 100 within 0.06 px, 99 of 100 within 0.08 px, most 0.12 mm = 0.14 px; over 2 px: 0
+  depth 0.25, after, net to rule: 4779 places; middle 0.02 px, 95 of 100 within 0.06 px, 99 of 100 within 0.07 px, most 0.12 mm = 0.14 px; over 2 px: 0
+  depth 0.50, before, rule to net: 7400 places; middle 0.14 px, 95 of 100 within 0.74 px, 99 of 100 within 0.89 px, most 0.86 mm = 0.99 px; over 2 px: 0
+  depth 0.50, before, net to rule: 3156 places; middle 0.24 px, 95 of 100 within 0.58 px, 99 of 100 within 0.64 px, most 0.57 mm = 0.66 px; over 2 px: 0
+  depth 0.50, after, rule to net: 7400 places; middle 0.05 px, 95 of 100 within 0.11 px, 99 of 100 within 0.12 px, most 0.12 mm = 0.14 px; over 2 px: 0
+  depth 0.50, after, net to rule: 4777 places; middle 0.05 px, 95 of 100 within 0.12 px, 99 of 100 within 0.12 px, most 0.12 mm = 0.14 px; over 2 px: 0
+  depth 0.75, before, rule to net: 7400 places; middle 0.50 px, 95 of 100 within 1.64 px, 99 of 100 within 2.06 px, most 1.95 mm = 2.25 px; over 2 px: 100
+  depth 0.75, before, net to rule: 3148 places; middle 0.50 px, 95 of 100 within 1.64 px, 99 of 100 within 1.81 px, most 1.63 mm = 1.88 px; over 2 px: 0
+  depth 0.75, after, rule to net: 7400 places; middle 0.07 px, 95 of 100 within 0.13 px, 99 of 100 within 0.13 px, most 0.14 mm = 0.16 px; over 2 px: 0
+  depth 0.75, after, net to rule: 4769 places; middle 0.07 px, 95 of 100 within 0.13 px, 99 of 100 within 0.13 px, most 0.14 mm = 0.17 px; over 2 px: 0
+  depth 0.90, before, rule to net: 7400 places; middle 1.38 px, 95 of 100 within 2.96 px, 99 of 100 within 3.22 px, most 3.06 mm = 3.53 px; over 2 px: 2116
+  depth 0.90, before, net to rule: 3164 places; middle 6.96 px, 95 of 100 within 6.96 px, 99 of 100 within 6.96 px, most 6.02 mm = 6.96 px; over 2 px: 2162
+  depth 0.90, after, rule to net: 7400 places; middle 0.05 px, 95 of 100 within 0.08 px, 99 of 100 within 0.09 px, most 0.11 mm = 0.12 px; over 2 px: 0
+  depth 0.90, after, net to rule: 4821 places; middle 0.05 px, 95 of 100 within 0.08 px, 99 of 100 within 0.09 px, most 0.11 mm = 0.12 px; over 2 px: 0
+
+the disc over the crescent: net of 79 by 79 points, cell 6.0 mm; 936 squares on a cut's wall; points laid in: 1018; px a metre 1133
+  depth 0.25, before, rule to net: 1262 places; middle 0.04 px, 95 of 100 within 0.47 px, 99 of 100 within 0.71 px, most 4.77 mm = 5.41 px; over 2 px: 3
+  depth 0.25, before, net to rule: 538 places; middle 0.04 px, 95 of 100 within 0.43 px, 99 of 100 within 0.62 px, most 1.55 mm = 1.76 px; over 2 px: 0
+  depth 0.25, after, rule to net: 1262 places; middle 0.03 px, 95 of 100 within 0.08 px, 99 of 100 within 0.66 px, most 4.77 mm = 5.41 px; over 2 px: 3
+  depth 0.25, after, net to rule: 658 places; middle 0.02 px, 95 of 100 within 0.07 px, 99 of 100 within 0.60 px, most 1.55 mm = 1.76 px; over 2 px: 0
+  depth 0.50, before, rule to net: 1184 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 2.18 px, most 6.03 mm = 6.83 px; over 2 px: 13
+  depth 0.50, before, net to rule: 502 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 0.47 px, most 6.03 mm = 6.83 px; over 2 px: 1
+  depth 0.50, after, rule to net: 1184 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 2.18 px, most 6.03 mm = 6.83 px; over 2 px: 13
+  depth 0.50, after, net to rule: 512 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 0.47 px, most 6.03 mm = 6.83 px; over 2 px: 1
+  depth 0.75, before, rule to net: 1100 places; middle 0.04 px, 95 of 100 within 0.50 px, 99 of 100 within 1.88 px, most 6.03 mm = 6.83 px; over 2 px: 10
+  depth 0.75, before, net to rule: 470 places; middle 0.04 px, 95 of 100 within 0.44 px, 99 of 100 within 0.67 px, most 2.44 mm = 2.76 px; over 2 px: 2
+  depth 0.75, after, rule to net: 1100 places; middle 0.03 px, 95 of 100 within 0.08 px, 99 of 100 within 1.88 px, most 6.03 mm = 6.83 px; over 2 px: 10
+  depth 0.75, after, net to rule: 564 places; middle 0.02 px, 95 of 100 within 0.07 px, 99 of 100 within 0.38 px, most 2.44 mm = 2.76 px; over 2 px: 2
+  depth 0.90, before, rule to net: 1054 places; middle 0.60 px, 95 of 100 within 1.82 px, 99 of 100 within 2.26 px, most 6.03 mm = 6.83 px; over 2 px: 27
+  depth 0.90, before, net to rule: 448 places; middle 0.66 px, 95 of 100 within 2.91 px, 99 of 100 within 6.83 px, most 6.03 mm = 6.83 px; over 2 px: 43
+  depth 0.90, after, rule to net: 1054 places; middle 0.02 px, 95 of 100 within 0.07 px, 99 of 100 within 0.12 px, most 6.03 mm = 6.83 px; over 2 px: 8
+  depth 0.90, after, net to rule: 627 places; middle 0.02 px, 95 of 100 within 0.07 px, 99 of 100 within 0.11 px, most 6.03 mm = 6.83 px; over 2 px: 2
+
+MOST, all three stones, all depths: before 9.53 px, after 9.53 px (the target: 2 px or less)
+over 2 px, before: 12938 of 103564 places (12.49 of 100)
+over 2 px, after: 192 of 117908 places (0.16 of 100)
+stone 0, after, rule to net over 2 px: 85 places in 19 spots
+   spot at 0.046, 0.373 m (cell 77, 107; corners' kinds [1, 1, 1, 1]): 8 places, most 7.04 mm at depth 0.25
+   spot at -0.464, -0.248 m (cell 13, 29; corners' kinds [2, 1, 1, 1]): 7 places, most 5.42 mm at depth 0.50
+   spot at -0.071, 0.037 m (cell 62, 65; corners' kinds [1, 1, 1, 1]): 2 places, most 4.76 mm at depth 0.25
+   spot at -0.464, -0.247 m (cell 13, 30; corners' kinds [1, 1, 2, 1]): 10 places, most 4.68 mm at depth 0.50
+   spot at -0.318, -0.227 m (cell 31, 32; corners' kinds [2, 1, 1, 1]): 9 places, most 4.66 mm at depth 0.50
+   spot at -0.318, -0.223 m (cell 31, 33; corners' kinds [1, 1, 1, 0]): 2 places, most 4.52 mm at depth 0.25
+   spot at -0.067, 0.035 m (cell 63, 65; corners' kinds [1, 1, 1, 1]): 10 places, most 4.46 mm at depth 0.25
+   spot at -0.294, -0.233 m (cell 34, 31; corners' kinds [1, 1, 1, 2]): 6 places, most 3.91 mm at depth 0.50
+   spot at -0.448, -0.235 m (cell 15, 31; corners' kinds [2, 1, 2, 1]): 8 places, most 3.77 mm at depth 0.50
+   spot at 0.028, 0.381 m (cell 74, 108; corners' kinds [1, 1, 1, 0]): 3 places, most 3.07 mm at depth 0.25
+   spot at 0.029, 0.379 m (cell 75, 108; corners' kinds [1, 1, 2, 1]): 4 places, most 2.98 mm at depth 0.25
+   spot at -0.258, -0.251 m (cell 39, 29; corners' kinds [1, 2, 1, 1]): 1 places, most 2.84 mm at depth 0.50
+   spot at 0.009, 0.022 m (cell 72, 63; corners' kinds [1, 1, 1, 1]): 2 places, most 2.77 mm at depth 0.25
+   spot at -0.404, -0.233 m (cell 20, 31; corners' kinds [1, 1, 1, 2]): 4 places, most 2.65 mm at depth 0.50
+stone 1, after, rule to net over 2 px: 0 places in 0 spots
+stone 2, after, rule to net over 2 px: 34 places in 8 spots
+   spot at -0.042, -0.123 m (cell 32, 18; corners' kinds [1, 1, 1, 1]): 9 places, most 6.03 mm at depth 0.90
+   spot at -0.042, 0.123 m (cell 32, 59; corners' kinds [1, 1, 1, 1]): 5 places, most 6.03 mm at depth 0.90
+   spot at -0.032, -0.123 m (cell 33, 18; corners' kinds [1, 1, 1, 1]): 6 places, most 6.03 mm at depth 0.75
+   spot at -0.032, 0.123 m (cell 33, 59; corners' kinds [1, 1, 1, 1]): 7 places, most 6.03 mm at depth 0.75
+   spot at -0.014, -0.121 m (cell 36, 18; corners' kinds [1, 1, 1, 1]): 2 places, most 6.03 mm at depth 0.50
+   spot at -0.014, 0.121 m (cell 36, 59; corners' kinds [1, 1, 1, 1]): 3 places, most 6.03 mm at depth 0.50
+   spot at 0.001, 0.118 m (cell 39, 58; corners' kinds [1, 1, 0, 1]): 1 places, most 4.77 mm at depth 0.25
+   spot at 0.001, -0.118 m (cell 39, 19; corners' kinds [1, 0, 1, 1]): 1 places, most 4.77 mm at depth 0.25
+
+real	1m36.836s
+user	1m36.536s
+sys	0m0.196s
