@@ -38,3 +38,52 @@ render, no picture written, drawn or opened.
 - The script writes its tables beside the files; of the take only the three floors' files and rows go to main.
 - No solid moves and no floor changes: what carries the walker is the walk's joined floor, the box, as it was. The
   stones are drawn only.
+
+## The four floors beside them (Dec 14, 2026): a first take, each a worn slab of the room's floor and a bed under its joint
+
+The lead's ruling FF-4 of Dec 14, 2026 (flooded-1: the joined floors across the whole width of the way). A first pass.
+Nobody has looked at it: no render, no picture written, drawn or opened.
+
+- Since that ruling `joinsOf` lays a joined floor out to the walls: beside floor 1 (the sill) the floors 4 (left) and 5
+  (right), beside floor 2 (the stair foot) the floors 6 (left) and 7 (right), each the box of its floor moved by its
+  width across the way. Floor 3 (the far door) has none. The four boxes stand as rows in `joined-floors-beside.json`,
+  the walk's own numbers as `joinsOf` gives them on `agent/flooded-floor`.
+- The script and the two commits it reads are the ones named above, unchanged. `joined-floors.sh` runs the script a
+  second time with the shapes `joined-floors-shapes.py` writes when it is given `joined-floors-beside.json`. The first
+  run is as it was. MEASURED (Blender 4.5.17 headless, RC 0): the three floors' six files are the bytes they were
+  (film 1 `67ebfcd74db44c7e590623f10aa205a560d832a88989178c04711c2dec82a285`, 2
+  `439239ecb8a1960e35e8133e7ce4add92b529095b1b45e934738abffaacc25a3`, 3
+  `435393c7ed36440bf2041b08b25a6b97d63a7d463989dd5cc5b9c299e8d22158`).
+- How a floor beside is laid (the ruling's point 5 d: no two made stones have top faces lying over each other in one
+  plane). The script lays floors 1 to 3 wider by 0.034 m on either side (`sidesOutM`), so their faces stand at x -0.634
+  and 0.634. Each floor beside is two rows of one name, written as one part and one file:
+  - the slab: the floor's own box, cut back across the way to that face less one joint of the room's paving
+    (`stone.floor.jointM`, its narrowest, 0.006 m): from x 0.640 to 1.8 (and its mirror). Its top is the floor's. It
+    does not lap the stone beside it;
+  - the bed: under the joint, 0.07 m under the floor (`bed.underM`), 0.18 m deep, from 0.06 m under the stone beside it
+    to 0.12 m under the slab: x 0.574 to 0.760 (and its mirror).
+  - `of`: no knocked-off corner and no broken edge on these rows (the note in the file says what was MEASURED with them).
+- MEASURED (the same run):
+
+  | Floor | Film: bytes, triangles | Rough: bytes, triangles | Bounds of the film file, m (x; y; z) |
+  |---|---|---|---|
+  | 4 | 28,600, 556 | 14,688, 228 | -1.8009 to -0.5744; -2.5004 to 0.0041; -28.6754 to -27.9936 |
+  | 5 | 28,596, 556 | 14,684, 228 | 0.5711 to 1.8034; -2.4965 to 0.0026; -28.6754 to -27.9930 |
+  | 6 | 16,500, 270 | 12,476, 180 | -1.7972 to -0.5727; -2.4976 to -1.9957; -31.9210 to -31.5265 |
+  | 7 | 16,496, 270 | 12,472, 180 | 0.5746 to 1.8001; -2.4992 to -1.9967; -31.9191 to -31.5275 |
+
+  - sha256, film: 4 `9a283757de9ff0951053dca93698dd9a11794dc730a2e578a06a4f788774a536`, 5
+    `4f5ebe9720e2056affd1b8ae85da7426fdc4b338ebb32f8381801bb617ac34e0`, 6
+    `2f8c12ce664e1df7901212d16b8f8952904aa3feb977008584e90633c06273ab`, 7
+    `d70bb642208f43e3576c22390d22ed2c577f0665d57e7555fc701c06c7be67a1`.
+  - sha256, rough: 4 `0a2c23790611fae2d504889126762663db260423eca993edc5fb23f7ebeb3761`, 5
+    `3d337d215aeb11017d72b15822d2d6e641733985323b656681456544c1e5ac77`, 6
+    `c15f5584b994d8ab9046111544de0e436b3860b7939dc06fbc62c55bb76f170b`, 7
+    `10d0461b29d200bce7f6d82bdfcc99619b8beedb1800f6b8d95cc7adc1dcb5bb`.
+  - Material `wet-wall-block-stone`.
+  - By rays straight down on a grid between the wall faces (x -1.2 to 1.2), 0.012 m inside the ends of each floor's
+    length: stone lies under every point, nowhere more than 0.1 m under the floor. Where two files both have a face
+    that looks up (its normal's y over 0.9) over one point, the least height between them is 0.0156 m at the sill
+    (floor 4's bed under the knocked-off corner of floor 1) and 0.0665 m at the stair foot; no lap in one plane.
+- No solid moves and no floor changes: what carries the walker is the walk's joined floor, the box. The stones are
+  drawn only.

@@ -1,0 +1,73 @@
+{
+ "note": "The floors the walk lays beside a joined floor of the flooded room, out to the walls on both sides (src/scenes/logrun/blockout.ts, `joinsOf`, since the lead's ruling FF-4 of Dec 14, 2026): 4 and 5 lie left and right of floor 1 (the sill), 6 and 7 left and right of floor 2 (the stair foot); floor 3 (the far door) has none, its walls stand at the doorway's width. They are no solids of world/layout.json. `centre` and `size` are the walk's own numbers, as `joinsOf` gives them on agent/flooded-floor (read by a probe, not typed by hand); the unit's test (src/scenes/flooded/made.test.ts) holds each made file to the box the walk makes that day. Each is built as one worn stone of the room's floor, the slab, and a bed under the joint between it and the stone beside it (joined-floors-shapes.py says how the two rows are cut). The lead's ruling FF-4, point 5 (d): no two made stones have top faces lying over each other in one plane. The slab meets the stone beside it across one joint of the room's paving and does not lap it; the bed lies under the joint and under both stones' worn edges and knocked-off corners, so that no joint shows what is under the floor. A first pass, judged by no eye.",
+ "of": {
+  "chipShare01": 0,
+  "brokenShare01": 0
+ },
+ "ofNote": "Laid over the room's `stone.floor` for these rows alone, as `things.joins.of` is: no corner is knocked off and no edge broken away. A corner is knocked off up to 0.07 m deep and an edge broken away up to 0.2 m (`stone.chipM`, `stone.brokenM`), which is more than half a bed is wide: MEASURED in the first try with the room's shares, the bed of floor 6 was turned inside out and left a hole in the joint (x -0.64, z -31.64 to -31.56), and the bed of floor 4 lay 0.21 m under the floor at the knocked-off corner of floor 1. A slab and its bed are drawn from one name, so they share the draw: the slabs' corners are whole too.",
+ "bed": {
+  "underM": 0.07,
+  "deepM": 0.18,
+  "intoM": 0.06,
+  "underSlabM": 0.12,
+  "note": "Metres. `underM`: how far the bed's top lies under the floor: the room's `stone.chipM` (0.07, how deep a corner is knocked off), so that it lies under a knocked-off corner of the stone beside it too (floor 1's left near corner stands 0.055 under the floor). `deepM`: the bed's own height. `intoM`: how far it runs under the stone beside it, past that stone's face. `underSlabM`: how far it runs under the slab, past the joint. The build's own starting numbers."
+ },
+ "rows": [
+  {
+   "name": "Floor joined where the layout lists none, 4",
+   "beside": "Floor joined where the layout lists none, 1",
+   "centre": [
+    -1.2,
+    -1.25,
+    -28.33409090909091
+   ],
+   "size": [
+    1.2,
+    2.5,
+    0.6772727272727301
+   ]
+  },
+  {
+   "name": "Floor joined where the layout lists none, 5",
+   "beside": "Floor joined where the layout lists none, 1",
+   "centre": [
+    1.2,
+    -1.25,
+    -28.33409090909091
+   ],
+   "size": [
+    1.2,
+    2.5,
+    0.6772727272727301
+   ]
+  },
+  {
+   "name": "Floor joined where the layout lists none, 6",
+   "beside": "Floor joined where the layout lists none, 2",
+   "centre": [
+    -1.2,
+    -2.25,
+    -31.722727272727276
+   ],
+   "size": [
+    1.2,
+    0.5,
+    0.3909090909090914
+   ]
+  },
+  {
+   "name": "Floor joined where the layout lists none, 7",
+   "beside": "Floor joined where the layout lists none, 2",
+   "centre": [
+    1.2,
+    -2.25,
+    -31.722727272727276
+   ],
+   "size": [
+    1.2,
+    0.5,
+    0.3909090909090914
+   ]
+  }
+ ]
+}
