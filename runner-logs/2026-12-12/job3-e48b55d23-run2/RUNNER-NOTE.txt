@@ -1,0 +1,6 @@
+Run 2 of job 3, made on Dec 13, 2026 (the folder stands beside run 1's under 2026-12-12).
+What stood in wt-1b before the run, MEASURED 4:48 PM MT: head bd5306b0551f21230a57eeaf6c63a57edf274963, changed files 0, out/work/tests stands (0 entries), dist stands (360658777 B), out/work: determinism parts scratch seq sound takes test-notices tests tmp walk
+Then: git checkout --detach e48b55d23 in wt-1b; 0 changed files; out/work/tests stood. Nothing was made or removed by hand.
+Unlike run 1's start: dist/ stood (built from bd5306b05 in job 1c and job 2; npm run build made it anew), and out/work also held takes, walk, determinism, seq from jobs 1c and 2.
+The driver was held in the foreground of one open command and polled; nothing ran beside it.
+A fresh worktree wt-3r2 at e48b55d23 (git worktree add, npm ci) was made before n4805 came; nothing was run in it; it stands, untouched.
