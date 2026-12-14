@@ -1337,3 +1337,22 @@ The lead's note n3030 of Dec 5, 2026, point 2: the lantern's body keeps its plac
 - Beside `T-C` the disc's three largest gaps: (1) the boss stays low and flat in this light and dark blots of the stone's sheet lie on it, where the picture's is a high round knob; (2) the stone is smooth and dark green-brown, where the picture's is grey, pitted, cracked and wet; (3) the lugs are low small blocks, where the picture's stand as heavy blocks over the rim.
 - The whole take does not move, MEASURED at 12:30 PM MT with the files of the bake `2a10597d` in the tree: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the same file as before. The bake `f3e63c4c` after it adds the record's one number; its `disc.glb` has the same length and other bytes than `2a10597d`'s from the same table, cause UNKNOWN; the look of the disc was drawn from `2a10597d`'s file.
 - `src/hands`: 12 files, 72 tests green; `tsc` 0 (12:33 PM MT). The four have not run on this head as this is written.
+
+## The loose stone (the lead's ruling of Dec 14, 2026, 2:25 PM MT, and its notes after), written 3:00 PM MT, Dec 14, 2026
+
+Written by the builder of the loose stone on `agent/loose-stone`, not by the builder of the hands. Each line is STATED by that builder from its own reading and its own tests (`src/hands/stones.test.ts`); nothing here is called approved or finished, and no picture was made or seen.
+
+- What stands: one stone on the boardwalk's deck (`hands.build.stones.lie`, a list of one, its entry names its unit). An empty hand that closes within the reach takes it; it is carried at a hold point under the palm of the shut hand, the hand drawn shut as it is drawn today; an opened hand lets it go with the hand's own speed over the last ticks. The flight is swept along its path tick by tick (`kit/03-METHOD.md`, The hands and the tools). It lands by the rows of the floors and the waters; on water it is gone and a ring's mark stands for `walk.ringKeepSeconds`. The drawing gives the marks by a list of givers (`MARK_GIVERS` in `./draw.ts`): a second kind of mark is added there as one more entry.
+- It is a STAND-IN: one plain box, flagged, of the part `hands.stone` (`./parts.json`, state `stand-in`). No script has made its body.
+
+### Open
+
+- A solid names no ground kind, so a stone gives no cue at a wall: a stone that meets a solid from above comes to rest on its top with no cue; one that meets a solid's side falls straight down outside it and lands by the rows of the floors and the waters.
+- The pick-up is reported (cue `P01`) and nothing sounds: the tree holds no sound file for it. Of the landing's cues `P04`, `P05` and `P18` stand among the silent cues of `audio/packs.json` too. No sound file was made and no pack was changed.
+- The stand-in is not named by `waiting`: `tests/hands/all-drawn.test.ts` holds every id of that list to a built file of the drawing's. So a still that leaves the hands out leaves the stand-in stone out with them, where it lies as well. Once a script has made the body, a stone that lies or flies is to be named there.
+- The grip: the stone has no authored grip of its own. It is held at one hold point and the hand stays shut as drawn; the fingers are not laid round it, and whether anything passes through the hand is not tested. The grip has no row of its own in `./parts.json`, as no other grip of the hands has one: `./draw.test.ts` holds the rows to the parts that are drawn, the messages apart.
+- A stone that has come to rest on a floor that moves is not carried by it: it stays where it landed.
+- The hand's speed is read in the room the walker really stands in: his own going, a boat that carries him, a turn of the stick and a set-back add nothing to a throw; on a floor that moves, a hand held still in the world reads as moving.
+- Where two sheets of water of two units lie over each other at one height (the boardwalk's and the landing's do at the stone's place), the ring's mark takes the unit the table stands in if it is one of them, else the first in the ground's order. Nothing in `src/world/` reads a mark's unit today.
+- The water of a room draws no ring (`src/world/pool.ts` says so itself): a stone thrown into it is gone and its mark stands, and nothing is seen of it there.
+- Gone stays gone until the world is made anew, after a set-back too; a stone that lies or is in a hand at a set-back stays as it is.
