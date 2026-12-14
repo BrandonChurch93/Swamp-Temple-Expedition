@@ -311,3 +311,52 @@ What I read and how:
   (`drawnNow.filter(water)` equals `greyWaters.map(builtWaterOf)`) and tests/scenes/hero-heart-water.test.ts (its header and its each-name case). A larger drawn sheet
   with the layout untouched fails them. I loosen none; my answer to (e) is no as asked.
 - The right-hand frame (n4859): two try bakes (rf-a, rf-b) were made before n4904 arrived; nothing of them is committed. After n4904's rule (JJJ3) I start no bake until the deputy's yes.
+
+
+## Stopped at three rounds; the sheet's fields (the deputy's notes n4916 and n4918, the lead's NNN4 and OOO4), written 7:24 PM MT, Dec 13, 2026
+
+Frames 7, 8, 9 and 10 are four rounds on the judged view (heart.test) with no sheet that I know of holding main's own still and a fresh reader's read.
+I stop: no bake, no draw, no maker run until the deputy's written yes names the one run.
+
+The line: agent/heart-shape, cut from main at bd5306b05 (git merge-base, read locally; no fetch), head 9e15736ea. Every commit it has ahead of main, by title, oldest first:
+
+- 530ba217f heart shape round, frame 1, a try: the ends of wall run 15 and of the left passage wall broken lower
+- 67e8fd85f heart shape round, frame 2, a try: the low boughs fork and end higher, out of the judged view's top
+- a15a1ea69 heart shape round, frame 2: one number of the record put right (the frame's top at the far wall is 4.8 m over the floor, not 4.5)
+- 0690c83d4 heart shape round, frame 3, a try: the altar's body up to its cap's face with broad rings; the thick root down at its ends, rebaked without the unlaid tone
+- 310f729ed heart shape round, frame 3: one number of the record put right (the altar had 49 of 100 of its front before, not 50)
+- ccbf69aac heart shape round, frame 4, a try: the paving's stones close and level under the stepping slabs, its joints dark and not black; the slabs' sides seen; slabs baked from main's shapes by the named setting
+- 755d92c46 heart shape round, frame 5, a try: the fallen block at the left a broken slab, wider than high and steeper, with seven rings; baked from main's shapes by the named setting (no unlaid tone); one file in both sets; tests unchanged
+- f9e755a92 heart shape round, frame 6, a try: the fluted pier at the left of whole courses with five broad channels, and the slab at the left edge mossed with four rings; baked from main's shapes by the named setting (no unlaid tone); two files in both sets
+- 5a19fcfe9 Heart shape round, frame 7, a try: the low boughs and their leaves back into the top of the judged view, on both sides of the trunk
+- 0938af961 Heart shape round, frame 8, a try: the near block at the left edge back in the judged view as a mossed frame
+- 9cc93233d Heart shape round, frame 9, a try: the tree a near-straight barked trunk with a few fat roots
+- 9e15736ea The heart shape round, frame 10, a try: three low rounded mossy stepping stones and a flatter paving round them
+
+The stills (report line agent/heart-shape-report, each PNG as drawn beside its record, unedited):
+
+- pictures/singles/heart-shape-frames-1-and-2-a15a1ea69-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit a15a1ea69, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frame-1-530ba217f-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit 530ba217f, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-main-bd5306b05-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit bd5306b05, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frames-1-2-and-3-0690c83d4-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit 0690c83d4, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frame-4-ccbf69aac-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit ccbf69aac, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frame-5-755d92c46-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit 755d92c46, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frame-6-f9e755a92-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit f9e755a92, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frame-7-5a19fcfe9-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit 5a19fcfe9, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frame-8-0938af961-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit 0938af961, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frame-9-9cc93233d-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit 9cc93233d, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+- pictures/singles/heart-shape-frame-10-9e15736ea-heart.test-preview-1280x720-tick0-seed1936.png (record: the same name, .json): commit 9e15736ea, view heart.test, tier preview, tick 0, seed 1936, 1280x720, clean tree
+
+Told to the deputy under n4916 (runs today that no note named singly; MEASURED from file times, Mountain Time, Dec 13): 33 bakes between 5:07 and 7:10 PM
+(logs /tmp/bake-*.log; 7 bake folders kept under out/work/bakes, 247 MB), 24 preview stills (20 tries under out/work/tries, 4 frame stills under out/work/stills),
+16 ray passes (Blender, an id buffer, nothing drawn; out/work/measure-shape/id-*.npz). None removed.
+
+The right-hand frame (n4859, way 2), where it stands, tries only, nothing committed:
+- The bake worktree (agent/heart-shape-bake, head c78dfce07) is DIRTY: a second entry of claspRoots in the heart's stone-shapes.json, and in the shared
+  pipeline/blender/roots/build.py two guarded keys of build_clasp_roots (`startRad`, `masks`; an absent key: as before). MEASURED for `startRad` alone (bake rf-a against
+  r10-one): the other 86 files byte for byte the same. NOT MEASURED yet for `masks`: no bake has run with it.
+- SEEN (tries rf-a, rf-b at the judged view, beside S12): three fat roots at the wall's end fill the right edge (MEASURED 9.2 of 100 of the frame, columns 1137 to 1279,
+  the whole height) but draw bright and flat: mean colour 117, 105, 79 in "Cracked grey root bark" (rf-b), pale orange in "Hanging root curtain" (rf-a); S12's right
+  frame is dark (32, 32, 20 over columns 1180 to 1279). Worse than main there as drawn. BELIEVED: the look's masks (wet, shut) on these roots would darken them
+  (src/world/surfaces.ts: a surface loses wetDarken01 of its light where wet and hollowDarken01 where shut); not tried.
+- The clone is clean again at 9e15736ea: the try's two files were moved to out/work/tries/rf-b-clone-copies/ (the same bytes as out/work/bakes/rf-b), the try's parts row kept there as parts.json.try.
