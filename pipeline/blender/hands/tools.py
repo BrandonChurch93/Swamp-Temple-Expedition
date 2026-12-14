@@ -550,8 +550,10 @@ def idol():
     """The idol the walker lifts out of the roots at the heart and carries out in a hand: its first built form. A
     squat figure crouched with its head bowed on its knees: a hunched body, the head, a knob on the crown, a
     ring on each side of the head, two arms down to the knees, two legs folded with the feet out in front. Closed
-    forms set into one another, one material. +Z up, facing -Y (the file's +z), its origin the middle of the box
-    of its solid in the layout, which it stands inside."""
+    forms set into one another, one material. +Z up, built facing -Y (the file's +z), its origin the middle of the box
+    of its solid in the layout, which it stands inside. With `turnDeg` the finished figure is turned by that many
+    degrees about the upright axis before it is measured and written: 90 turns its face from the file's +z to the
+    file's +x, so that it sits side-on to one who stands before it, as the approved picture of the heart has it."""
     N = T['idol']; sx, sy, sz = solid_size(at(T['config']['idolName'])); hx, hy, hz = sx / 2, sz / 2, sy / 2; sh = Shape(); A = N['around']
     def tilt_of(part):
         """A part's `tilt`, where it has one: its rings, built upright one over the other, are turned about the axis
@@ -619,6 +621,10 @@ def idol():
                     if m > wa.data[k].value: wa.data[k].value = m; round_it += 1
             print('the idol: %d points of its rings marked, %d points of the skin round them' % (ring, round_it))
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=rad(66), island_margin=0.003); bpy.ops.object.mode_set(mode='OBJECT')
+    if N.get('turnDeg'):                                                  # the whole figure turned about the upright axis, its points alone: the unwrapping and the marks stay each point's own
+        m = Matrix.Rotation(rad(N['turnDeg']), 3, 'Z')
+        for v in ob.data.vertices: v.co = m @ v.co
+        ob.data.update()
     lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
     for i, half in enumerate((hx, hy, hz)):
         if lo[i] < -half - 1e-9 or hi[i] > half + 1e-9: raise SystemExit('the idol stands out of its box on axis %d: %.5f to %.5f of %.5f' % (i, lo[i], hi[i], half))
