@@ -1,0 +1,184 @@
+{
+ "note": "The numbers of the misty jungle beyond the heart's wall (pipeline/blender/heart/jungle_beyond.py reads them; pipeline/blender/heart/RECIPE.md, The misty jungle beyond the wall). Metres, in the frame of world/layout.json. Each is the build's starting number, set by the builder on Dec 13, 2026 beside the unit's picture S12 (the deputy's note n4818); none is a number of the kit.",
+ "unit": "heart",
+ "part": "heart.misty-jungle-beyond-the-wall",
+ "name": "Misty jungle beyond the wall",
+ "file": "misty-jungle-beyond-the-wall.glb",
+ "take": 1,
+ "seed": 4818,
+ "area": "8",
+ "wall": "Chamber wall, run",
+ "footM": -2.0,
+ "clearOfWallM": 3.6,
+ "temple": {
+  "note": "Where no trunk stands: the temple's own body in front of the heart, the boxes of the areas 4 to 7a of the layout, wider by this margin.",
+  "areas": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "7a"
+  ],
+  "marginM": 2.5,
+  "noneFromZ": -30.0,
+  "noneFromZNote": "No trunk stands nearer the temple's front than this z: beside the gate and the causeway the trees are the outside's own.",
+  "bodyHalfWidthM": 6.5,
+  "bodyNote": "In front of the heart's area nothing stands nearer the walk's middle line than this: the temple's front is 11 m wide (world/layout.json, area 4, note), and its body behind the front is taken as wide, with a metre to spare."
+ },
+ "surfaces": {
+  "bark": "swamp-trunk-bark",
+  "leaf": "canopy-leaf",
+  "pale": "hanging-moss",
+  "paleNote": "The far crowns' soft masses wear the look's pale grey-green row of the hanging moss, as a far crown hung with moss: the canopy's leaf under a high tone stands olive and not pale, and the look has no paler leaf. A row of this part's own would be the look's to add."
+ },
+ "layers": [
+  {
+   "name": "near",
+   "fromM": 11.2,
+   "toM": 15.0,
+   "trunks": 14,
+   "radiusM": [
+    0.55,
+    0.9
+   ],
+   "heightM": [
+    27,
+    36
+   ],
+   "sides": 10,
+   "buttress": 0.8,
+   "crownM": [
+    4.5,
+    6.0
+   ],
+   "cards": 200,
+   "cardM": 0.45,
+   "sprays": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "middle",
+   "fromM": 14.5,
+   "toM": 24,
+   "trunks": 38,
+   "radiusM": [
+    0.22,
+    0.45
+   ],
+   "heightM": [
+    18,
+    30
+   ],
+   "sides": 8,
+   "buttress": 0.5,
+   "crownM": [
+    3.0,
+    4.5
+   ],
+   "cards": 150,
+   "cardM": 0.5,
+   "sprays": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "far",
+   "fromM": 25,
+   "toM": 44,
+   "trunks": 110,
+   "radiusM": [
+    0.16,
+    0.36
+   ],
+   "heightM": [
+    16,
+    28
+   ],
+   "sides": 6,
+   "buttress": 0.0,
+   "crownM": [
+    3.0,
+    5.0
+   ],
+   "cards": 110,
+   "cardM": 0.65,
+   "sprays": [
+    0,
+    1
+   ]
+  }
+ ],
+ "understory": {
+  "note": "The small trees under the giants, whose crowns stand at the heights the eye sees over the wall's top.",
+  "count": 170,
+  "fromM": 10.5,
+  "toM": 42,
+  "radiusM": [
+   0.05,
+   0.13
+  ],
+  "heightM": [
+   4.5,
+   11
+  ],
+  "sides": 5,
+  "crownM": [
+   1.4,
+   2.8
+  ],
+  "cards": 90,
+  "cardM": [
+   0.26,
+   0.5
+  ]
+ },
+ "round01": 0.75,
+ "tone": {
+  "note": "The maker's tone by how far a trunk stands from the wall's middle: at nearM and nearer the first number, at farM and farther the second, evenly between. Pale with the distance: the air of the room does not pale a far thing by itself.",
+  "nearM": 10.0,
+  "farM": 44.0,
+  "bark": [
+   1.6,
+   4.4
+  ],
+  "leaf": [
+   4.4,
+   8.0
+  ],
+  "leafVary01": 0.12,
+  "pale": [
+   1.25,
+   2.6
+  ]
+ },
+ "sprays": {
+  "note": "Leafy sprays on a trunk's side, at the heights the eye sees over the wall's top: how high, how wide, how many cards.",
+  "heightM": [
+   3.5,
+   15.0
+  ],
+  "crownM": [
+   0.7,
+   1.5
+  ],
+  "cards": 40
+ },
+ "mass": {
+  "note": "A crown that stands this far from the wall's middle, or farther, is one soft lumpy shape under its leaf cards: far off a crown reads as one pale mass and no leaf is told from the next. Rings and sides of the shape, how far its lumps swell it, and the share of the crown's width the shape takes. From paleFromM on the shape wears the pale surface.",
+  "fromM": 15.0,
+  "rings": 7,
+  "sides": 12,
+  "lump01": 0.32,
+  "share01": 0.86,
+  "cardShare01": 0.35,
+  "paleFromM": 12.0
+ },
+ "lightGaps": {
+  "note": "The openings for the light in the giant tree's crown (public/models/heart/models.json, lightGaps: a point each and the light's way): a tree whose crown or sprays would stand in the line of one, on the side the light comes from, is not stood at all. marginM is kept clear beyond the opening's own half width.",
+  "table": "public/models/heart/models.json",
+  "marginM": 0.5
+ }
+}
