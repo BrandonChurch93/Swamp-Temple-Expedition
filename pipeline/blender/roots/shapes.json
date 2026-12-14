@@ -99,7 +99,7 @@
    0.02,
    0.05
   ],
-  "facesNote": "The hall's take 62 (the deputy's note n4407, point 2, a fault of the murals: 'the wall blocks at the right plain pale boxes'; they are the pier that stands at the right of the stone of the order). What the shapes say of one solid by its name; the first row whose match finds the name holds. The pier named here is laid in lower courses (courseM; its kind has 0.7 to 1.0, which gave five stones as tall as a door is wide), its stones are more often chipped and broken, more worn, and carry the maker's tone: each stone a number of its own (stone01), darker in broad patches (patch01 over patchM) and low on the pier (low01, gone at lowOverM over the floor); deep in the joints behind01. seedStones: the pier counts as the five stones it had, so that what grows in the joints of the solids laid after it stays the same bytes. No other pier is touched: this one alone stands in the view of the murals. The build's own starting numbers.", "faces": [{"match": "^Square pier, right 1$", "courseM": [0.36, 0.56], "seedStones": {"Square pier, right 1": 5}, "of": {"chipShare01": 0.55, "brokenShare01": 0.3, "wearM": 0.03, "tone": {"stone01": [0.5, 0.82], "patchM": 0.9, "patch01": 0.35, "low01": 0.25, "lowOverM": 2.5, "behind01": 0.15}}}], "jointNote": "The open joint between two blocks.",
+  "jointNote": "The open joint between two blocks.",
   "proudM": [
    -0.04,
    0.02
@@ -888,6 +888,7 @@
   "take56Note": "Take 56 (written 2:01 PM MT, Dec 7, 2026, before its bake). SEEN in take 54b beside S07: the ring relief shallow and blurred where S07's rings are cut deep; the faces smooth; no cracks; the paint one clean orange-red inside each piece. So: (1) toneCut: the maker's tone of a stone is darker the further a point lies behind the stone's face (dark01 at overM and deeper): a cut lies in its own shade under any light, and the pits read; (2) cracks: one to two cracks a stone, each a wandering line from the stone's top toward its foot, some ending on the way, darker by dark01 on the line and fading out over halfM (by the tone alone: no shape is cut); drawn from a seed of their own, so that no other number of the stone moves; (3) in the full set the cuts deeper and steeper: the rings 0.022 m (proudM less wearM: no cut reaches the wall's face), their flanks between 0.35 and 0.7 of the wave; the disc and the crescent 0.02 m; the order's signs 0.012 m; (4) paintOn.fade.fineM, fine01: the paint's tone differs from point to point inside a piece, by a fine noise of the place. Each key absent: as before.",
   "take60Note": "The hall's take 60, the murals (written Dec 11, 2026; the deputy's note n4324, saved 10:39 PM MT; an earlier writing of this note and the two commits of this take say 10:38, a time not read from the clock). Take 59 was not handed in: its stone of the order, 1.0 m across, ran 0.30 m into the layout's 'Square pier, right 1' (z -15.4 to -14.6; its made file from z -15.398), and the pier hid the signs of turns 2 and 3 from the stop (seen in the trial still of take 59; the reading by code counted the cut alone). The free wall for the three stones is z -17.6 (the end of the layout's box) to -15.394, 2.206 m. So: the stone of the order is 0.785 m across (1.0) and 1.15 m high, its edge at the pier's side (z -15.400; take 58's stood at -15.395) (along01 0.66833 -> 0.6025); the other two stones keep their size and stand 0.09 m nearer the box's end (along01 0.3825 -> 0.3525, 0.14667 -> 0.11667). A first bake of this take (commit 4a7337cc: signs 0.33 m across, the stone 0.78 by 1.06 m) was read by code and not kept: the cuts of two signs read 87 to 90 px at 640 wide, under the 90 asked for. So the signs stay 0.35 m across as in take 59 (markM 0.175, 0.13), and they find room on the narrower stone by a new key, order.rowEnds: two signs that stand at one height (the two rings of the back wall) stand at the two ends of the field across, the left one left (build.py, order_signs; an absent key: each where its ring lies across, as before). The field is 0.36 m across between the signs' middles and 0.72 m up (fieldHalfM 0.285, 0.36 -> 0.18, 0.36); two signs may stand 0.006 m apart (clearM 0.012 -> 0.006). The ring of the back wall, right, then stands over the ring of the right wall, which is half in the water. The counting cups, the water's line, the cut's depth and the paint are take 59's.",
   "take59Note": "The hall's take 59, the murals (written Dec 11, 2026, before its bake; the deputy's note n4299 of 9:39 PM MT: \"a walker who stops at roots.murals reads the order of the four rings from the stone alone, at phone size, without the words\"; \"the four signs larger on that stone, in the order of the turns, each with its count in marks a phone shows (aim: a counting mark no smaller than 14 px at 640 wide, each sign no smaller than 90 px), cut as relief like the rest, no letters and no numerals\"). MEASURED before it, by code from the made file at the view roots.murals: each sign 31 to 40 px at 640 wide, a counting dot about 6 px (0.022 m), 283 px a metre on the stone there. So: each ring sign is 0.35 m across (markM 0.06, 0.04 -> 0.175, 0.13: about 97 px, so that the cut, read at half its depth on a net of 0.008 m, is still over 90); each counting cup 0.066 m across (film.sunk.dots.roundM 0.013 -> 0.033: about 18 px), its white 0.06 m (order.dotM 0.011 -> 0.03), the cups of one sign 0.11 m apart from middle to middle, or 0.088 m where four stand in a square (order.dotOffM 0.018 -> 0.055); the cut deeper and its edge softer in step (film.sunk.deepM 0.02 -> 0.028, edgeM 0.005 -> 0.006, the cups' edgeM 0.003 -> 0.005); the water's line as much heavier (order.water 0.012, 0.014, 0.08 -> 0.03, 0.035, 0.2; film.sunk.water.halfM 0.009 -> 0.02, edgeM 0.004 -> 0.006). Four signs of that width do not stand on a stone 0.7 m across: the stone of the order is 1.0 m across and 1.15 m high (world/inventory.json, area 6: \"0.7 to 1.0 across\"), its far edge where it was, beside the stone of the rings (along01 0.61833 -> 0.66833). The signs stand as before where one who faces the far end of the room of the rings sees each ring, and count their turns as before; their field is 0.57 m across and 0.72 m up (order.fieldHalfM 0.26, 0.18 -> 0.285, 0.36), and a new key order.waterAt01 0.5 puts the water's line at the field's middle and stretches the heights each way from it, so that the ring half in the water and the ring of the back wall over it do not touch (build.py, order_signs; an absent key: as before). film.sunk.cellM 0.006 -> 0.008: the signs are wider, and the stone's face is 2.2 times the size; orderSegments 72 -> 144 and order.dotSides 10 -> 20 so that the wider rounds stay round. The paint, its flaking and its colours are as they were.",
+  "take63Note": "The hall's take 63, the murals as a small map of the room (written 5:43 PM MT, Dec 13, 2026, before its bake; the deputy's note n4825 of 5:25 PM, the lead's rulings: \"the mural stays a small map of the room\"; \"the wavy bar across the whole slab, plainly water (two or three wavy lines; nothing else on the wall drawn so)\"; \"one dot under the water line, two on it at the right, three over it right, four over it left, as now; no root, crack or frame hiding any\"; \"each medallion a plain ring round its dots\"; \"one start sign at the one-dot medallion, no letters or numbers\"; \"flecks and moss off the dots and off the water line\"; \"the big target cut to count plainly four rings, no countable knob\"; \"the left slab not hidden in the murals view\"; \"Signs stay 0.35 m, dots unflaked\"). It starts from take 61's numbers (the bake branch's aba5421e4, the state on main); take 62's band, pier faces, hand, groove and doorway are not in it (they stay in cb507b4de). MEASURED by code before this take: from the view's eye (config/showcase.json, roots.murals; 70 degrees across) the frame sees the stones' face from 0.307 to 2.602 m along the layout's box and from 1.063 to 2.350 m up; the pier fills the box from 2.2 m. Take 61's left stone (0 to 0.70 m along) stood more than half outside the frame. What changes. (1) THE STONES: the stone of the order 0.98 m across (0.785) and 1.15 high, its edge at the pier as before; the other two 0.7 m across as before, one over the other beside it with a joint of 7.5 mm, their foot and top on the order stone's lines: the ring relief 0.66 m high below, the disc over the crescent 0.4825 m high above (S07's right wall has its carved blocks one over the other). The column begins 0.5125 m along: all three stand whole in the frame. All three stay within the inventory's 0.7 to 1.0 across. (2) THE WATER: three smooth wavy lines one over the other (order.water.upsM), 0.9 m across the stone (acrossM), each stopping keepM before the rim of the sign that lies on the water; white, whole (flake01 0), nothing else on the wall is wavy. (3) THE SIGNS: where they were by the room (fieldHalfM 0.2 across on the wider stone), 0.35 m, each a whole red ring (orderFlake01 0, wornShare01 0) round whole white dots; no crack on this stone (noCracks); no green and no pit at the dots, the water's lines and the start sign (sunk.clean), little green in the rings (sunk.moss01 0.2). (4) THE START SIGN (order.start): a pair of feet, red in their cuts, that stand at the left of the sign with one dot, their toes toward it: the place to stand at first; no letter, no numeral, no arrow (a first form, three small footprints walking up to it, read as dashes in the builder's sketch and was not kept). The foot of that sign stands 0.04 m over the stone's foot, so a mark for the sunken head under it finds no room and is left out. (5) THE RING RELIEF: four rings of a pitch of 0.062 m that begin 0.05 m from the middle (rings.fromM): the middle is a plain field 0.13 m across with no boss in it; lands and grooves near equal (film.rings.groove01), the red in the grooves mostly whole (grooves.flake01 0.3, worn01 0.04), less green (moss01 0.3, in patches: film.mossPatch). (6) The disc over the crescent, smaller by 0.66 for its lower block; the crescent's white and the disc's red flake less (moonFlake01, discFlake01); no crack on the ring relief (noCracks). The build's starting numbers; nothing here is judged.",
   "take57Note": "The hall's take 57, the murals (written 7:15 PM MT, Dec 7, 2026, before its bake; the deputy's line of 4:31 PM MT beside S07: \"the third slab's four dotted circles and the zigzag still read as printed signs, and the rings as crisp orange arcs; S07's wall beside it has one deep ring relief, a red disc with a white crescent and worn red squares under moss\"). READ in the builder: the white dots and the white water line of the third stone lay flat, paintOn.proudM before the stone's face, whole, with a ruled edge, where the red ring signs lie in a cut; the red of the first stone's rings lay as a band narrower than its groove's floor, so that a ruled edge of paint showed on the stone. In the full set alone (paintOn.film): sunk.dots = each dot of a ring's turn is a round cup cut into the stone (roundM its radius, edgeM its soft edge), its white in the cup, flaked by flake01; sunk.water = the water's line is a cut too (halfM, edgeM), its white in the cut in `pieces` pieces a stroke, flaked by flake01; green gathers in both as in every cut (sunk.moss01). The count of dots and their places stay: the order reads as before. sunk.paintDepth01 0.5 -> 0.75 and sunk.dull = the sign's red lies deeper in its cut and duller, so that the cut's own walls end it; sunk.cellM 0.008 -> 0.006 so that a cup has a shape. orderLanes, grooves.lanes = a band of paint is laid in so many lanes side by side, each flaking for itself, so that it ends ragged; film.flake = the full set's own patch of flaking, finer. grooves.halfWidthOfPitch 0.14 -> 0.2 = the red fills its groove's floor to the foot of the walls; grooves.dull = duller there, in the groove's shade. For both sets: fade.tint01 [0, 0.34] -> [0, 0.2] and fade.tone01 [0.35, 0.8] -> [0.25, 0.65] = the red less pale and darker; fade.whiteTone01 = the white's own tone. Each new key absent: as before. Not built: S07's third stone carries worn red squares; this one carries the order of the rings (the lead's note n2400, point 4): named in the report.", "take58Note": "The hall's take 58, the murals (written 1:27 AM MT, Dec 8, 2026, before its bake; the deputy's line of 12:44 AM MT, Dec 8, on take 57: \"the three slabs read as flat plates with soft edges hung on a clean smooth wall, a sign board more than carved relief; nothing of Picture 07's roots, damp or moss touches them\"; its line of 8:29 PM MT, Dec 7: \"the third slab's four buttons and white zigzag still read as clean signs\"). The shapes alone, no line of the builder. READ in the builder: a stone's soft edge is its knocked-off corners, which draw the stone's rim in smoothly over four times their depth (chipM 0.045, brokenM 0.08 on a stone 0.7 m wide: a pillow); the stone was 0.026 m thick (proudM), so no cut could be deeper than 0.022 m; and it carried the wall's own masks, which leave a face at its height almost bare of green. The stones: proudM 0.026 -> 0.045 (the layout's box is 0.05 m deep) and the cuts deeper in it: film.rings.deepM 0.022 -> 0.036, film.discOverCrescent.deepM 0.02 -> 0.032, paintOn.film.sunk.deepM 0.012 -> 0.02, film.pit.deepM 0.004 -> 0.006; toneCut dark01 0.55 -> 0.7 over 0.03 m = a cut lies darker in its own shade; chipM 0.045 -> 0.02 and brokenM 0.08 -> 0.035 = the stone keeps its square rim, with small knocks, like a block of the wall's course and not a cushion; leanM 0.002 -> 0.004, wearM 0.004 -> 0.005 = its face a little less true; stoneMasks (the murals' own masks over the stone's, a key the builder has had since the gate's tiers) = green in patches of 0.3 m over the face (faceLow01, lowOverM), green along the rim (jointHigh01), damp stains of 0.5 m that run down it (stainM, stainFrom01), wet low on it. The paint, in the full set alone (paintOn.film): orderFlake01 0.75 -> 1.0 and orderLanes 2 -> 3 = most of a sign's red has flaked out of its cut; sunk.dull 0.85 -> 0.65; sunk.dots.flake01 0.3 -> 0.8 = most of a dot's white is gone, the cup stays (the count of cups and their places stay: the order reads as before); sunk.water.flake01 0.6 -> 1.0, pieces 3 -> 4 = the water's line is its cut with rests of white; sunk.moss01 0.6 -> 0.9; film.flake patchM 0.045 -> 0.06, fine01 0.5 -> 0.25 = larger, rounder flakes, less fine speckle; film.worn01 0.04 -> 0.1. Not built: roots across the stones (the layout's five thick strands before them are cut away to uncover them; what is left of them after the cut is not this file's) and the wall round them (the hall's wall stones, a later take).", "take56bNote": "Take 56, second form (written 2:04 PM MT, Dec 7, 2026, before its bake). SEEN in the first form's look at roots.murals: the rings read as cut, dark in their beds (a gain); but the steeper flanks show the points' rows as short strokes across each groove; the cracks hardly read; the paint inside a piece is still one clean orange-red. So: the rings' flanks gentler again (groove01 0.25 to 0.75) on finer points (filmCellM 0.006); the tone falls over the cut's whole depth (overM 0.02); the cracks wider and darker (halfM 0.012, dark01 0.75); the paint duller (fade.tone01 0.35 to 0.8) and more uneven inside a piece (fineM 0.02, fine01 0.6).",
   "tone01": [
    0.6,
@@ -912,7 +913,6 @@
     1.0
    ]
   },
-  "band": {"note": "The hall's take 62 (the deputy's note n4407, point 2, a fault of the murals: 'the carved stones as plates laid before the wall, not cut into its blocks'). The carved stones stand in a band of plain blocks of their own stone, as far before the wall as they: one course under them from the foot of the layout's solid and one over them to its top, of courses courseM high and blocks blockM long with jointM between, from a seed of the band's own. Stones side by side (no more than gapM apart) with one foot or one top share a course; a strip lower than leastM is left out. The layout's solid is filled where the stones stand, and no further: nothing is laid before the pier. No carved stone moves. Metres; the build's own starting numbers.", "courseM": [0.4, 0.62], "blockM": [0.42, 0.78], "jointM": 0.012, "gapM": 0.02, "leastM": 0.15},
   "proudM": 0.045,
   "chipM": 0.02,
   "chipShare01": 0.6,
@@ -921,70 +921,70 @@
   "stoneMasks": {"lowOverM": 3.2, "faceLow01": 2.5, "patchM": 0.3, "jointHigh01": 0.9, "stainM": 0.5, "stainFrom01": 0.12, "wallLowWet01": 1.0},
   "film": {
    "rings": {
-    "deepM": 0.036,
+    "deepM": 0.032,
     "groove01": [
-     0.25,
+     0.4,
      0.75
     ],
-    "moss01": 0.8,
+    "moss01": 0.3,
     "filmCellM": 0.006
    },
+   "mossPatch": {"scaleM": 0.12, "from01": 0.45, "to01": 0.6},
    "discOverCrescent": {
     "sunk": true,
-    "deepM": 0.032,
-    "moss01": 0.7,
-    "filmCellM": 0.008
+    "deepM": 0.03,
+    "moss01": 0.5,
+    "filmCellM": 0.006
    },
    "pit": {
     "deepM": 0.006,
     "scaleM": 0.045,
     "from01": 0.5
-   },
-   "mossPatch": {"scaleM": 0.12, "from01": 0.45, "to01": 0.6}
+   }
   },
   "rings": {
    "rings": 4,
-   "pitchM": 0.075,
+   "pitchM": 0.062, "fromM": 0.05,
    "deepM": 0.014,
    "cellM": 0.022,
    "moss01": 0.3
   },
   "discOverCrescent": {
-   "fieldHalfM": 0.36,
-   "edgeM": 0.012,
+   "fieldHalfM": 0.215,
+   "edgeM": 0.008,
    "deepM": 0.014,
    "cellM": 0.022,
    "moss01": 0.3,
-   "discM": 0.13,
-   "discUpM": 0.16,
-   "moonM": 0.2,
-   "moonUpM": -0.1,
+   "discM": 0.086,
+   "discUpM": 0.106,
+   "moonM": 0.132,
+   "moonUpM": -0.066,
    "moonInner01": 0.92,
-   "moonBiteUpM": 0.09
+   "moonBiteUpM": 0.0594
   },
   "on": {
    "Murals on the right wall": {
     "stones": [
      {
-      "figure": "patches",
-      "along01": 0.6025,
+      "figure": "patches", "noCracks": true,
+      "along01": 0.57,
       "up01": 0.5,
-      "acrossM": 0.785,
+      "acrossM": 0.98,
       "highM": 1.15
      },
      {
-      "figure": "rings",
-      "along01": 0.3525,
-      "up01": 0.5,
+      "figure": "rings", "noCracks": true,
+      "along01": 0.2875,
+      "up01": 0.36389,
       "acrossM": 0.7,
-      "highM": 0.9
+      "highM": 0.66
      },
      {
       "figure": "disc over crescent",
-      "along01": 0.11667,
-      "up01": 0.5,
+      "along01": 0.2875,
+      "up01": 0.68542,
       "acrossM": 0.7,
-      "highM": 0.9
+      "highM": 0.4825
      }
     ]
    }
@@ -1013,26 +1013,17 @@
    },
    "film": {
     "liftM": 0.003,
-    "worn01": 0.3,
+    "worn01": 0.04,
     "grooves": {
      "liftM": 0.003,
-     "halfWidthOfPitch": 0.2, "segments": 320, "lanes": 6, "dull": 0.8
+     "halfWidthOfPitch": 0.2, "segments": 160, "lanes": 3, "dull": 0.9, "flake01": 0.3
     },
-    "orderSegments": 288, "orderFlake01": 1.0, "orderLanes": 6, "flake": {"patchM": 0.035, "fine01": 0.5}, "moonFlake01": 0.35,
+    "orderSegments": 144, "orderFlake01": 0.0, "orderLanes": 3, "flake": {"patchM": 0.06, "fine01": 0.25}, "moonFlake01": 0.35, "discFlake01": 0.5,
     "sunk": {
      "deepM": 0.028,
      "edgeM": 0.006,
-     "moss01": 0.9,
-     "cellM": 0.008, "marginM": 0.02, "paintDepth01": 0.75, "dull": 0.65, "dots": {"roundM": 0.036, "edgeM": 0.005, "flake01": 0.75, "dull": 0.6}, "water": {"halfM": 0.013, "edgeM": 0.005, "flake01": 1.0, "pieces": 1, "widthM": 0.014, "dull": 0.6},
-     "mossPatch": {"scaleM": 0.12, "from01": 0.45, "to01": 0.6},
-     "way": {
-      "note": "The hall's take 62, the murals (written Dec 12, 2026, 6:07 AM MT; the deputy's note n4473, saved 5:12 AM MT, point 1: 'yes, the three new shapes: the hand with its forearm closed on one ring; the groove from sign to sign; the open doorway with its head. No word, no arrow, no numeral, no new reference picture'). Three shapes cut into the stone of the order, as deep as its signs and by the same cutter, so that a reader alone may be sure of the starting end and of the act: `hand`: a forearm (armM long, armHalfM wide at the elbow and at the wrist) and a palm of palmM with `fingers` fingers of fingerM, each spreadM beside the last, and a thumb apart, laid on the rim of the sign of the first turn; it comes to that sign from atDeg about the sign's middle (degrees from the stone's across-way toward up) and its fingers lie over the rim onto the sign's field: a hand closed on a ring. Which sign is the first is read from the walk's order (the file given by --order), never written here. `groove`: one cut of halfM from each sign to the next of the order, rim to rim, intoM into each rim: a path to be followed from the hand onward. `door`: an open doorway (wideM by highM, its opening cut away whole, a frame of two posts and a lintel offM about it) under a head (roundM, two eyes and a mouth) at `at` on the stone, and one groove from the sign of the last turn up to the head: the path ends where one walks out. The water's line of the order runs through the open doorway. edgeM is the cut's worn edge; marginM is how near a shape may come to the stone's edge: the bake stops if a shape leaves the stone or lies in a sign. Only the full set cuts them: the rough set paints its signs proud of an uncut stone and has no cut to carry them.",
-      "edgeM": 0.005, "marginM": 0.012,
-      "groove": {"halfM": 0.011, "intoM": 0.004},
-      "door": {"at": [-0.2, -0.21], "wideM": 0.15, "highM": 0.2, "strokeHalfM": 0.02, "clearM": 0.01, "frame": {"offM": 0.02, "halfM": 0.007, "overM": 0.0},
-       "head": {"upM": 0.084, "roundM": 0.055, "halfM": 0.011, "eyeOffM": 0.022, "eyeUpM": 0.012, "eyeM": 0.011, "mouthDownM": 0.024, "mouthM": 0.014}},
-      "hand": {"atDeg": 200, "palmOffM": 0.036, "palmM": 0.042, "armDeg": 197, "armM": 0.165, "armHalfM": [0.03, 0.021], "fingers": 4, "fanDeg": 5, "spreadM": 0.021, "fingerM": 0.085, "fingerHalfM": 0.0085, "thumb": {"deg": 62, "lengthM": 0.062, "halfM": 0.011}}
-     }
+     "moss01": 0.2, "clean": {"offM": 0.012},
+     "cellM": 0.008, "marginM": 0.02, "paintDepth01": 0.75, "dull": 0.65, "dots": {"roundM": 0.036, "edgeM": 0.005, "flake01": 0.0}, "water": {"halfM": 0.015, "edgeM": 0.005, "flake01": 0.0, "pieces": 1, "widthM": 0.018}
     }
    },
    "grooves": {
@@ -1043,26 +1034,26 @@
    "order": {
     "fieldHalfM": [
      0.2,
-     0.39
+     0.36
     ],
-    "waterAt01": 0.36,
+    "waterAt01": 0.5,
     "rowEnds": true,
     "markM": [
-     0.15,
-     0.11
+     0.175,
+     0.13
     ],
     "segments": 28,
-    "wornShare01": 0.5,
+    "wornShare01": 0.0,
     "dotM": 0.03,
     "dotOffM": 0.055,
     "dotSides": 20,
     "clearM": 0.006,
     "water": {
-     "widthM": 0.03,
+     "widthM": 0.02,
      "waveM": 0.04,
-     "lengthM": 0.16,
-     "strokeM": 0.012
-    }
+     "lengthM": 0.18, "strokeM": 0.015, "upsM": [-0.06, 0.0, 0.06], "acrossM": 0.9, "keepM": 0.02
+    },
+    "start": {"fromDeg": 180, "gapM": 0.04, "apartM": 0.055, "edgeM": 0.004, "marginM": 0.02, "sides": 16, "dull": 1.0, "foot": {"lengthM": 0.2, "heel": [0.03, 0.0, 0.028], "ball": [0.115, 0.004, 0.036], "neckM": 0.02, "toes": [[0.181, -0.026, 0.015], [0.188, 0.0, 0.012], [0.184, 0.022, 0.011], [0.174, 0.041, 0.01], [0.16, 0.056, 0.01]]}}
    }
   }
  },

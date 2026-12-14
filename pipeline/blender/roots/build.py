@@ -112,7 +112,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             p[a] -= (1 if q[a] > 0 else -1) * abs(lean[a]) * t * (abs(q[a]) / h[a])
         if carve and q[carve['axis']] * carve['sgn'] >= h[carve['axis']] - 1e-9: p[carve['axis']] -= carve['sgn'] * carve['deepM'] * groove(q)
         if carve and carve.get('pit') and q[carve['axis']] * carve['sgn'] >= h[carve['axis']] - 1e-9:   # the hall's take 54b (the murals): a carved face is pitted between its cuts, by a noise of the place, the stone's own; none in a groove; no number is drawn for it. A carving without the key: as before
-            Pt = carve['pit']; p[carve['axis']] -= carve['sgn'] * Pt['deepM'] * (1.0 - groove(q)) * max(0.0, (0.5 + 0.5 * noise.noise(Vector(((c[0] + q[0]) / Pt['scaleM'], (c[1] + q[1]) / Pt['scaleM'], (c[2] + q[2]) / Pt['scaleM'] + off))) - Pt['from01']) / (1 - Pt['from01']))
+            Pt = carve['pit']; p[carve['axis']] -= carve['sgn'] * Pt['deepM'] * (1.0 - groove(q)) * max(0.0, (0.5 + 0.5 * noise.noise(Vector(((c[0] + q[0]) / Pt['scaleM'], (c[1] + q[1]) / Pt['scaleM'], (c[2] + q[2]) / Pt['scaleM'] + off))) - Pt['from01']) / (1 - Pt['from01'])) * ((1.0 - marked(q)) if CL else 1.0)
         if flute:   # the heart's fluted pier: nothing of the stone stands past a groove's bed, on either of the two faces it is cut into
             for a in (0, 2): reach = h[a] - flute['deepM'] * fluted(q, a); p[a] = max(-reach, min(reach, p[a]))
             if flute.get('rough'):   # a fluted face seen from near is no ruled board: on the faces that carry flutes every point stands in by a noise of its place, each stone its own (an absent key: as before)
@@ -150,6 +150,19 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     def roughed(q, a):
         """How far a point of a fluted face stands in, in metres: the sum of the layers `rough.layers` names (ampM, scaleM), each a noise of the point's place, the stone's own."""
         return sum(amp * (0.5 + 0.5 * noise.noise(Vector(((c[0] + q[0]) / scale + off, (c[1] + q[1]) / scale, (c[2] + q[2]) / scale + 9.1 * a)))) for amp, scale in flute['rough']['layers'])
+    CL = (carve or {}).get('signs', {}).get('clean')
+    def marked(q):
+        """The hall's take 63 (the deputy's note n4825 of Dec 13, 2026: "flecks and moss off the dots and off the water line"): how near a point of the carved face
+        lies to a cup or a stroke cut beside the ring signs, 0 to 1: 1 in the cut and within `clean.offM` of it. There the face gathers no green and is not pitted.
+        The ring signs' own grooves are not counted. An absent key: as before."""
+        b, d = (carve['axis'] + 1) % 3, (carve['axis'] + 2) % 3; u, v = c[b] + q[b] - carve['centre'][b], c[d] + q[d] - carve['centre'][d]; SGN = carve['signs']; grow = CL['offM']; g = 0.0
+        if axis_up(carve['axis']) != b: u, v = v, u
+        a2 = v / SGN['rs']
+        for ca, cb, rm, em in SGN.get('dots', ()): g = max(g, max(0.0, min(1.0, 0.5 + (rm + grow - math.hypot(a2 - ca, u - cb)) / (2 * em))))
+        for xa, ya, xb, yb, hw, em in SGN.get('lines', ()):
+            if g >= 1.0: break
+            ex, ey = xb - xa, yb - ya; f = max(0.0, min(1.0, ((a2 - xa) * ex + (u - ya) * ey) / (ex * ex + ey * ey + 1e-12))); g = max(g, max(0.0, min(1.0, 0.5 + (hw + grow - math.hypot(a2 - xa - f * ex, u - ya - f * ey)) / (2 * em))))
+        return g
     def groove(q):
         """How deep the carving is at a point of the carved face, 0 to 1: rings of one pitch about the carving's middle, none beyond the last ring."""
         b, d = (carve['axis'] + 1) % 3, (carve['axis'] + 2) % 3; u, v = c[b] + q[b] - carve['centre'][b], c[d] + q[d] - carve['centre'][d]; rho = math.hypot(u, v)
@@ -170,7 +183,8 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             disc = soft(G['discM'] - math.hypot(u - G['discUpM'], v))
             moon = min(soft(G['moonM'] - math.hypot(u - G['moonUpM'], v)), 1.0 - soft(G['moonM'] * G['moonInner01'] - math.hypot(u - G['moonUpM'] - G['moonBiteUpM'], v)))
             return max(disc, moon) if G.get('sunk') else field * (1.0 - max(disc, moon))   # the hall's take 54: a figure named `sunk` is cut into the face, with no field round it; an absent key: left standing in a sunk field, as before
-        wave = 0.5 - 0.5 * math.cos(2 * math.pi * rho / carve['pitchM']) if rho < carve['rings'] * carve['pitchM'] else 0.0
+        f0 = carve.get('fromM', 0.0)   # the hall's take 63 (the deputy's note n4825 of Dec 13, 2026: "the big target cut to count plainly four rings, no countable knob"): with fromM the first ring begins that far from the carving's middle, and the middle stays a plain field of the face: no boss stands inside the first ring to be counted as one more; an absent key: rings from the middle, as before
+        wave = 0.5 - 0.5 * math.cos(2 * math.pi * (rho - f0) / carve['pitchM']) if f0 <= rho < f0 + carve['rings'] * carve['pitchM'] else 0.0
         LS = carve.get('lost')
         if LS and wave:   # the heart's take 73 (the wall; the deputy's note n4284, point 3: "dark drawn rings"; S12 has "carved spirals half lost"): rings named `lost` are worn away in patches: a noise of the point's place on the face (scaleM, its own for each carving by the carving's middle) leaves the cut whole over to01, none of it under from01, and a share of it between; an absent key: every ring whole, as before
             keep = 0.5 + 0.5 * noise.noise(Vector(((c[b] + q[b]) / LS['scaleM'] + 3.1 * carve['centre'][b], (c[d] + q[d]) / LS['scaleM'] + 7.7 * carve['centre'][d], LS['seed'])))
@@ -194,12 +208,13 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         if 'stainM' in M and not up:    # a wall is stained at every height: broad damp patches that run down it, dark, with green in them
             stain = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['stainM'], w[1] / (M['stainM'] * M['stainLong']), w[2] / M['stainM'] + 47.9)))
             wet += max(0.0, stain - M['stainFrom01']) * 2 * M['stainWet01']; moss += (1 - edge) * M['stainMoss01'] * max(0.0, 2 * stain - 1.0) * min(1.0, 2 * n)
+        if CL and a == carve['axis'] and sgn == carve['sgn']: moss *= 1.0 - marked(q)   # the hall's take 63: no green at the counting cups and the strokes of the stone of the order (clean)
         return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, wet)), 1.0 - M['shut01'] * edge)
     def along(axis, a):
         if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], -deep[1] * h[axis]] if TIER.get('jointNoEdgeRow') else [deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])   # the hall's take 50: a smaller set may leave out, on a joint face, the line where the worn edge begins (tiers.<set>.jointNoEdgeRow): the face runs from its seen edge, which lies on the rounded edge as the seen face's rim does, straight to its far end, and stays shut with the seen face; six triangles less on each joint face; an absent key: as before
         t = ticks(h[axis], r, TIER.get('cellM', ST['cellM']))
         if carve and axis != carve['axis']:   # finer where the rings lie, and the same on every face that shares the edge
-            reach = carve['rings'] * carve['pitchM']; a0 = max(-(h[axis] - r), carve['centre'][axis] - reach - c[axis]); a1 = min(h[axis] - r, carve['centre'][axis] + reach - c[axis])
+            reach = carve.get('fromM', 0.0) + carve['rings'] * carve['pitchM']; a0 = max(-(h[axis] - r), carve['centre'][axis] - reach - c[axis]); a1 = min(h[axis] - r, carve['centre'][axis] + reach - c[axis])
             if a1 > a0:
                 n = max(1, round((a1 - a0) / carve['cellM'])); fine = [a0 + (a1 - a0) * i / n for i in range(n + 1)]
                 t = sorted([v for v in t if not (a0 - carve['cellM'] * 0.5 < v < a1 + carve['cellM'] * 0.5)] + fine)
@@ -1381,15 +1396,39 @@ def build_murals():
         return {'names': names, 'at': at, 'r0': r0, 'r1': r1, 'DOTS': DOTS, 'room': room, 'bm': bm, 'sb': sb, 'wb': wb}
     def water_line(G2):
         """The hall's take 57: the strokes of the water's wavy line on the stone of the order, (from across, from up, to across, to up) each, none where a ring's sign lies on the line: the numbers the paint's own lines draw."""
-        O = P['order']; Wl = O['water']; wb = G2['wb']; half = O['fieldHalfM'][0] + G2['r1']; n = max(2, round(2 * half / (Wl['lengthM'] / 2))); got = []
+        O = P['order']; Wl = O['water']; wb = G2['wb']; half = Wl['acrossM'] / 2 if Wl.get('acrossM') else O['fieldHalfM'][0] + G2['r1']; n = max(2, round(2 * half / (Wl['lengthM'] / 2))); got = []
+        # The hall's take 63 (the deputy's note n4825 of Dec 13, 2026: "the wavy bar across the whole slab, plainly water (two or three wavy lines; nothing else on the wall drawn so)"):
+        # with upsM the water is as many wavy lines as it names, one over the other, each that far over or under the water's height; with acrossM they run that far across
+        # the stone, edge to edge, and not only between the outermost signs; keepM: how far past a sign's rim a line stops, so that its cut does not run into the ring's.
+        # Absent keys: one line between the outermost signs, as before.
         SM = Wl.get('strokeM'); KP = G2.get('keepOff', ())   # the hall's take 62 (the deputy's note n4407, point 2: "the wavy sign a white hard-cornered strip like a sticker"): with strokeM the line is a smooth wave, one wave to lengthM, in strokes strokeM long; an absent key: straight strokes up and down, as before. And no stroke lies where the way's doorway stands (keepOff: boxes)
         if SM: n = max(2, round(2 * half / SM))
-        for k in range(n):
-            x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + Wl['waveM'] * (-1 if k % 2 else 1) / 2
-            if SM: y0, y1 = (wb + Wl['waveM'] / 2 * math.sin(2 * math.pi * (x_ + half) / Wl['lengthM']) for x_ in (x0, x1))
-            if any(math.hypot((x0 + x1) / 2 - ca, wb - cb) < G2['r1'] + O['clearM'] for ca, cb in G2['at']): continue
-            if any(ka0 < (x0 + x1) / 2 < ka1 and kb0 < wb < kb1 for ka0, kb0, ka1, kb1 in KP): continue
-            got.append((x0, y0, x1, y1))
+        for o in Wl.get('upsM', (0.0,)):
+            for k in range(n):
+                x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + o + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + o + Wl['waveM'] * (-1 if k % 2 else 1) / 2
+                if SM: y0, y1 = (wb + o + Wl['waveM'] / 2 * math.sin(2 * math.pi * (x_ + half) / Wl['lengthM']) for x_ in (x0, x1))
+                ym = (y0 + y1) / 2 if Wl.get('upsM') else wb
+                if any(math.hypot((x0 + x1) / 2 - ca, ym - cb) < G2['r1'] + O['clearM'] + Wl.get('keepM', 0.0) for ca, cb in G2['at']): continue
+                if any(ka0 < (x0 + x1) / 2 < ka1 and kb0 < wb + o < kb1 for ka0, kb0, ka1, kb1 in KP): continue
+                got.append((x0, y0, x1, y1))
+        return got
+    def start_feet(G2, half_a, half_b):
+        """The hall's take 63 (the deputy's note n4825 of Dec 13, 2026: "one start sign at the one-dot medallion, no letters or numbers"): a pair of feet that stand
+        before the sign of the first turn, their toes toward it (paintOn.order.start): the place to stand at first. They stand at the side `fromDeg` names
+        (180: at the stone's left), the toes' tips gapM before the sign's rim, the two feet apartM to each side of the line to the sign's middle. A foot (start.foot)
+        is a round heel, a round ball, a neck between them and five toes, each (forward from the heel's back, to the side from the foot's middle line, radius), the
+        great toe at the inner side. Returns for each foot its cups (across, up, radius) and its neck (from, to, half width). The turn is the walk's (G2['at'][0]);
+        none of it is written here. Nothing may leave the stone (half_a, half_b: its half width and half height) or lie in a sign."""
+        Sx = P['order']['start']; Ft = Sx['foot']; ca, cb = G2['at'][0]; t = math.radians(Sx['fromDeg']); ux, uy = math.cos(t), math.sin(t); got = []
+        at_ = lambda x, y, k: (ca + ux * (G2['r1'] + Sx['gapM'] + Ft['lengthM'] - x) - uy * k * (Sx['apartM'] + y), cb + uy * (G2['r1'] + Sx['gapM'] + Ft['lengthM'] - x) + ux * k * (Sx['apartM'] + y))
+        for k in (-1, 1):
+            heel, ball = at_(Ft['heel'][0], Ft['heel'][1], k), at_(Ft['ball'][0], Ft['ball'][1], k)
+            got.append({'cups': [heel + (Ft['heel'][2],), ball + (Ft['ball'][2],)] + [at_(x, y, k) + (rr,) for x, y, rr in Ft['toes']], 'neck': heel + ball + (Ft['neckM'],)})
+        for foot in got:
+            for x, y, rr in foot['cups']:
+                if abs(x) + rr + Sx['edgeM'] > half_a - Sx['marginM'] or abs(y) + rr + Sx['edgeM'] > half_b - Sx['marginM']: raise SystemExit(f'the start sign on the stone of the order: a foot\'s cut at ({x:.3f}, {y:.3f}) would leave the stone ({half_a:.3f} by {half_b:.3f} from its middle, margin {Sx["marginM"]})')
+                for j, (sa, sb_) in enumerate(G2['at']):
+                    if math.hypot(x - sa, y - sb_) < G2['r1'] + rr + Sx['edgeM']: raise SystemExit(f'the start sign on the stone of the order: a foot\'s cut at ({x:.3f}, {y:.3f}) would lie in the sign of turn {j + 1}')
         return got
     def way_shapes(G2, half_a, half_b):
         """The hall's take 62 (the deputy's note n4473, point 1: three new shapes, each a part of the wall; no word, no arrow, no numeral): what the stone of the
@@ -1472,6 +1511,11 @@ def build_murals():
                 if S2.get('mossPatch'): carve['mossPatch'] = S2['mossPatch']
                 if S2.get('dots'): carve['signs']['dots'] = [(ca + da, cb + db, S2['dots']['roundM'], S2['dots']['edgeM']) for turn, (ca, cb) in enumerate(SG['at'], 1) for da, db in SG['DOTS'][turn]]   # the hall's take 57: each dot of a ring's turn is a cup cut into the stone, and the water's line a cut (paintOn.film.sunk.dots, .water); absent keys: as before
                 if S2.get('water'): carve['signs']['lines'] = [(x0, y0, x1, y1, S2['water']['halfM'], S2['water']['edgeM']) for x0, y0, x1, y1 in water_line(SG)]
+                if P['order'].get('start'):   # the hall's take 63: the start sign, a pair of feet before the sign of the first turn, cut as the cups are; an absent key: none, as before
+                    Sx = P['order']['start']; SG['start'] = start_feet(SG, (h2[run] - l2[run]) / 2, (h2[1] - l2[1]) / 2)
+                    carve['signs']['dots'] = list(carve['signs'].get('dots', [])) + [(x, y, rr, Sx['edgeM']) for foot in SG['start'] for x, y, rr in foot['cups']]
+                    carve['signs']['lines'] = list(carve['signs'].get('lines', [])) + [foot['neck'] + (Sx['edgeM'],) for foot in SG['start']]
+                if S2.get('clean'): carve['signs']['clean'] = S2['clean']   # the hall's take 63: no green and no pit at the cups and the strokes (block, `marked`)
                 if WY: carve['signs']['rings'] = carve['signs']['rings'] + WY['rounds']; carve['signs']['dots'] = list(carve['signs'].get('dots', [])) + WY['cups']; carve['signs']['lines'] = list(carve['signs'].get('lines', [])) + WY['lines']
             if carve and FM.get('mossPatch') and 'mossPatch' not in carve: carve['mossPatch'] = FM['mossPatch']   # the hall's take 62: the full set's carvings hold their green in patches (murals.film.mossPatch)
             if carve and FM.get('pit'): carve['pit'] = FM['pit']   # the hall's take 54b: the full set's carved faces are pitted (murals.film.pit)
@@ -1489,7 +1533,7 @@ def build_murals():
                 tone0 = rng.uniform(*U['tone01']); TC, CR = U.get('toneCut'), U.get('cracks'); tones = [tone0] * (len(sh.v) - v0)
                 if TC or CR:   # the hall's take 56: the tone is darker the further a point lies behind the stone's face (toneCut: a cut lies in its own shade), and along a crack (cracks: wandering lines from the stone's top toward its foot, from a seed of their own; the tone alone, no shape is cut). Both keys absent: one number for the whole stone, as before
                     face0 = h2[thin] if inner > 0 else l2[thin]; segs = []
-                    if CR:
+                    if CR and not K.get('noCracks'):   # the hall's take 63 (the deputy's note n4825: "no root, crack or frame hiding any" dot): a stone named noCracks has none; an absent key: as before
                         rc = rng_for(f"{s['name']}:stone:{i}:cracks")
                         for _ in range(rc.randint(*CR['each'])):
                             cx0 = rc.uniform(l2[run], h2[run]); cx1 = cx0 + rc.uniform(-CR['leanM'], CR['leanM']); cy0 = h2[1]; cy1 = lerp(h2[1], l2[1], rc.uniform(*CR['end01'])); cn = max(2, round((cy0 - cy1) / CR['stepM']))
@@ -1558,12 +1602,13 @@ def build_murals():
                             if abs((t3[1][0] - t3[0][0]) * (t3[2][1] - t3[0][1]) - (t3[2][0] - t3[0][0]) * (t3[1][1] - t3[0][1])) > 1e-9: tri(t3, tint, out)
             if K['figure'] == 'rings':                                  # red in the grooves: a band in each groove, set behind the face at a share of the groove's depth
                 R = RI; Gp = {**P['grooves'], **PF.get('grooves', {})}   # the hall's take 54: in the full set the band lies just over the groove's flat floor (liftM), finer, and flakes in patches
-                for k in range(R['rings']): annulus(0.0, 0.0, R['pitchM'] * (k + 0.5 - Gp['halfWidthOfPitch']), R['pitchM'] * (k + 0.5 + Gp['halfWidthOfPitch']), Gp['segments'], 0.0, (-R['deepM'] + Gp['liftM']) if 'liftM' in Gp else -R['deepM'] * Gp['depth01'], PF.get('worn01', P['worn01']), 1.0, Gp.get('lanes', 1), Gp.get('dull', 1.0))
+                for k in range(R['rings']): annulus(0.0, 0.0, R.get('fromM', 0.0) + R['pitchM'] * (k + 0.5 - Gp['halfWidthOfPitch']), R.get('fromM', 0.0) + R['pitchM'] * (k + 0.5 + Gp['halfWidthOfPitch']), Gp['segments'], 0.0, (-R['deepM'] + Gp['liftM']) if 'liftM' in Gp else -R['deepM'] * Gp['depth01'], PF.get('worn01', P['worn01']), Gp.get('flake01', 1.0), Gp.get('lanes', 1), Gp.get('dull', 1.0))   # the hall's take 63: the bands begin where the rings do (fromM) and may flake less than wholly (grooves.flake01); absent keys: as before
+                facts['paint']['target'] = {'rings': R['rings'], 'fromM': R.get('fromM', 0.0), 'pitchM': R['pitchM'], 'cutM': R['deepM']}
             elif K['figure'] == 'disc over crescent':                   # the red disc and, under it, the white crescent, on the figure that is left standing
                 F = FI; rd = F['discM'] - F['edgeM']; ro = F['moonM'] - F['edgeM']; ri = F['moonM'] * F['moonInner01'] + F['edgeM']
                 if P.get('strips'):   # the hall's take 54: true round edges; where the figure is cut in (the full set), the paint lies just over the cut's flat floor
                     out_ = (-F['deepM'] + PF['liftM']) if (F.get('sunk') and 'liftM' in PF) else P['proudM']; hd = lambda x, r_: math.sqrt(max(0.0, r_ * r_ - x * x))
-                    strips(lambda x: F['discUpM'] - hd(x, rd), lambda x: F['discUpM'] + hd(x, rd), -rd, rd, 0.0, out_, 1.0)
+                    strips(lambda x: F['discUpM'] - hd(x, rd), lambda x: F['discUpM'] + hd(x, rd), -rd, rd, 0.0, out_, PF.get('discFlake01', 1.0))   # the hall's take 63: the red disc may flake less than wholly (paintOn.film.discFlake01); an absent key: 1, as before
                     strips(lambda x: F['moonUpM'] - hd(x, ro), lambda x: min(F['moonUpM'] + hd(x, ro), F['moonUpM'] + F['moonBiteUpM'] - hd(x, ri)), -ro, ro, 1.0, out_, PF.get('moonFlake01', 1.0))   # the hall's take 62: the crescent's white may flake less than the rest (paintOn.film.moonFlake01); an absent key: 1, as before
                 else:
                     cells(lambda a, b: math.hypot(a, b - F['discUpM']) < rd, -rd, rd, F['discUpM'] - rd, F['discUpM'] + rd, 0.0, P['proudM'], P['worn01'])
@@ -1583,17 +1628,30 @@ def build_murals():
                             xa, ya, xb, yb = lerp(x0, x1, j / WS['pieces']), lerp(y0, y1, j / WS['pieces']), lerp(x0, x1, (j + 1) / WS['pieces']), lerp(y0, y1, (j + 1) / WS['pieces'])
                             if gone((xa + xb) / 2, (ya + yb) / 2, WS['flake01']): continue
                             tri([(xa, ya - hw_), (xb, yb - hw_), (xb, yb + hw_)], 1.0, dep, wd_); tri([(xa, ya - hw_), (xb, yb + hw_), (xa, ya + hw_)], 1.0, dep, wd_)
+                elif Wl.get('upsM'):   # the hall's take 63: the smaller set lays the same lines flat on the face
+                    for x0, y0, x1, y1 in water_line(G2):
+                        tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2)], 1.0, P['proudM']); tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2), (x0, y0 + Wl['widthM'] / 2)], 1.0, P['proudM'])
                 else:
                     for k in range(n):                                      # the water's surface as a white wavy line, broken where a ring's sign lies on it
                         x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + Wl['waveM'] * (-1 if k % 2 else 1) / 2
                         if any(math.hypot((x0 + x1) / 2 - ca, wb - cb) < r1 + O['clearM'] for ca, cb in at): continue
                         tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2)], 1.0, P['proudM']); tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2), (x0, y0 + Wl['widthM'] / 2)], 1.0, P['proudM'])
+                if O.get('start'):   # the hall's take 63: the start sign's red, just over the floors of its cuts in the full set and flat on the face in the smaller one; the neck lies a hair under the rounds, so that no two pieces lie in one plane
+                    Sx = O['start']; feet = G2.get('start') or start_feet(G2, (h2[run] - l2[run]) / 2, (h2[1] - l2[1]) / 2); dep = (-PF['sunk']['deepM'] + PF['liftM']) if SG else P['proudM']
+                    for foot in feet:
+                        for x, y, rr in foot['cups']: disc(x, y, rr - Sx['edgeM'], Sx['sides'], 0.0, dep, 0.0, Sx.get('dull', 1.0))
+                        xa, ya, xb, yb, hw = foot['neck']; Ln = math.hypot(xb - xa, yb - ya); nx, ny = -(yb - ya) / Ln * (hw - Sx['edgeM']), (xb - xa) / Ln * (hw - Sx['edgeM'])
+                        tri([(xa - nx, ya - ny), (xb - nx, yb - ny), (xb + nx, yb + ny)], 0.0, dep - 0.0005, Sx.get('dull', 1.0)); tri([(xa - nx, ya - ny), (xb + nx, yb + ny), (xa + nx, ya + ny)], 0.0, dep - 0.0005, Sx.get('dull', 1.0))
+                    facts['paint']['start'] = {'atTurn': 1, 'feet': [{'heel': [round(v, 4) for v in foot['cups'][0]], 'ball': [round(v, 4) for v in foot['cups'][1]], 'toes': len(foot['cups']) - 2} for foot in feet]}
+                if Wl.get('upsM'): facts['paint']['water'] = {'linesUpM': [round(wb + o, 4) for o in Wl['upsM']], 'acrossM': Wl.get('acrossM', 2 * half), 'waveM': Wl['waveM']}
                 facts['paint']['order'] = names; facts['paint']['waterLineUpM'] = round(wb, 4)
                 if G2.get('way'): facts['paint']['way'] = G2['way']
                 facts['paint']['signs'] = [{'ring': names[k], 'turn': k + 1, 'dots': k + 1, 'rightM': round(at[k][0], 4), 'upM': round(at[k][1], 4)} for k in range(len(at))]
                 rv = [0.0, 0.0, 0.0]; rv[run] = float(rs); mv = [0.0, 0.0, 0.0]; mv[run] = round(centre[run], 4); mv[1] = round(centre[1], 4); mv[thin] = round(face, 4)
                 facts['paint']['stone'] = {'middle': mv, 'right': rv, 'acrossM': round(h2[run] - l2[run], 4), 'highM': round(h2[1] - l2[1], 4), 'signM': round(2 * r1, 4), 'cutM': round(PF['sunk']['deepM'], 4) if SG else 0.0}   # the hall's take 59: where the stone of the order stands (the middle of its carved face, the right hand of one who faces it), so that a reader of the table can find each sign in the made file: a sign's middle is `middle` + rightM * `right` + upM up
             facts['paint']['triangles'] += len(psh.f) - n0
+            sv = [0.0, 0.0, 0.0]; sv[run] = round(centre[run], 4); sv[1] = round(centre[1], 4); sv[thin] = round(face, 4); sr = [0.0, 0.0, 0.0]; sr[run] = float(rs)
+            facts['paint'].setdefault('stones', []).append({'figure': K['figure'], 'middle': sv, 'right': sr, 'acrossM': round(h2[run] - l2[run], 4), 'highM': round(h2[1] - l2[1], 4)})   # the hall's take 63: where each carved stone stands (the middle of its carved face, the right hand of one who faces it), so that a reader of the table can tell whether a view sees it whole
     return facts
 
 def ring_order():
