@@ -13,7 +13,7 @@ own by the deputy's note n4734 of Dec 12, 2026; `torrent-water` is opaque brown 
 the maker's marks that surface reads: `_TINT` (0 the water's own colour, 1 its foam) and `_FLOW` (metres across the
 fall, metres down it along its own arc).
 
-Run from the root of the repository:  python3 src/scenes/causeway/falls/make_falls.py
+Run from the root of the repository:  python3 pipeline/blender/causeway/falls/make_falls.py
 The same numbers give the same bytes: the places are drawn from one seed by the generator below.
 """
 import hashlib
@@ -303,7 +303,7 @@ def glb_of(mesh, name):
         accessors.append(acc)
         blob_bytes += data + b'\0' * (-len(data) % 4)
     doc = {
-        'asset': {'version': '2.0', 'generator': 'src/scenes/causeway/falls/make_falls.py'},
+        'asset': {'version': '2.0', 'generator': 'pipeline/blender/causeway/falls/make_falls.py'},
         'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
         'materials': [{'name': MATERIAL, 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [0.8, 0.8, 0.8, 1], 'metallicFactor': 0, 'roughnessFactor': 0.4}}],
         'meshes': [{'name': name, 'primitives': [{'attributes': {'_TINT': 0, '_FLOW': 1, 'POSITION': 2, 'NORMAL': 3, 'TEXCOORD_0': 4, 'TANGENT': 5}, 'indices': 6, 'material': 0}]}],
@@ -319,7 +319,7 @@ def main():
     # The surface's name stands in the made files alone, as the name of their material: a surface of the look is found
     # by that name and by no other way (tests/world/surfaces.test.ts), so the record does not repeat it.
     record = {
-        'note': 'Written by src/scenes/causeway/falls/make_falls.py; not edited by hand. The causeway\'s running water as made files: the threads over each riser of the flight and the fall beside it on each side, in the frame of world/layout.json, drawn with no pose (./draw.ts, falls). `of` is the thing of the layout whose part a file is drawn as a piece of: the flight\'s wall on its side, since src/scenes/causeway/causeway.test.ts holds the parts of the causeway\'s models to the vines\' and the built stone\'s; a part of the water\'s own is the lead\'s to rule.',
+        'note': 'Written by pipeline/blender/causeway/falls/make_falls.py; not edited by hand. The causeway\'s running water as made files: the threads over each riser of the flight and the fall beside it on each side, in the frame of world/layout.json, drawn with no pose (./draw.ts, falls). `of` is the thing of the layout whose part a file is drawn as a piece of: the flight\'s wall on its side, since src/scenes/causeway/causeway.test.ts holds the parts of the causeway\'s models to the vines\' and the built stone\'s; the lead\'s ruling MM2, 2.3, as the deputy\'s note n4852 of Dec 13, 2026 has it: yes, with the line in the parts list that names each file under its wall (src/scenes/causeway/parts.json).',
         'seed': SEED, 'piece': 'falls', 'files': [],
     }
     for side, sign, of in (('left', -1, 'Flight side wall, left'), ('right', 1, 'Flight side wall, right')):

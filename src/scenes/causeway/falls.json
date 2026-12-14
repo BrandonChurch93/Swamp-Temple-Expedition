@@ -1,5 +1,5 @@
 {
-  "note": "Written by src/scenes/causeway/falls/make_falls.py; not edited by hand. The causeway's running water as made files: the threads over each riser of the flight and the fall beside it on each side, in the frame of world/layout.json, drawn with no pose (./draw.ts, falls). `of` is the thing of the layout whose part a file is drawn as a piece of: the flight's wall on its side, since src/scenes/causeway/causeway.test.ts holds the parts of the causeway's models to the vines' and the built stone's; a part of the water's own is the lead's to rule.",
+  "note": "Written by pipeline/blender/causeway/falls/make_falls.py; not edited by hand. The causeway's running water as made files: the threads over each riser of the flight and the fall beside it on each side, in the frame of world/layout.json, drawn with no pose (./draw.ts, falls). `of` is the thing of the layout whose part a file is drawn as a piece of: the flight's wall on its side, since src/scenes/causeway/causeway.test.ts holds the parts of the causeway's models to the vines' and the built stone's; the lead's ruling MM2, 2.3, as the deputy's note n4852 of Dec 13, 2026 has it: yes, with the line in the parts list that names each file under its wall (src/scenes/causeway/parts.json).",
   "seed": 1304,
   "piece": "falls",
   "files": [
@@ -7,8 +7,8 @@
       "side": "left",
       "of": "Flight side wall, left",
       "file": "public/models/causeway/water-over-the-steps-left.glb",
-      "bytes": 719408,
-      "sha256": "25279cd11faaac127023fd70e70adcaf8c97333a4a91b8fa888199d2612e2ce1",
+      "bytes": 719416,
+      "sha256": "4d243d8d48a58c8e4e89a390369259a4fddf9e0b9173741a3ceb063aa9ae6a81",
       "triangles": 10155,
       "points": 9931,
       "min": [
@@ -26,8 +26,8 @@
       "side": "right",
       "of": "Flight side wall, right",
       "file": "public/models/causeway/water-over-the-steps-right.glb",
-      "bytes": 814348,
-      "sha256": "2a7eee11152a48ec732ff22f0225ac92232f88f38e4eefcb15c7b14e6a8a00de",
+      "bytes": 814356,
+      "sha256": "e745a1dbbb4a890c91848e6ebc5f4329689dab312263d65064a98d7313495808",
       "triangles": 11596,
       "points": 11225,
       "min": [

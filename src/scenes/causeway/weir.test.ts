@@ -12,6 +12,7 @@
 // their own below.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { BuiltModel, DrawList } from '../../core/draw.ts';
@@ -243,6 +244,34 @@ describe("the causeway's running water", () => {
     const made = falls();
     for (const list of [drawn(UNIT, makeState(world, SEED, UNIT)), ...wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)))]) {
       expect(modelsOf(list).filter((model) => model.piece === fallsRecord.piece)).toEqual(made);
+    }
+  });
+
+  // The lead's rulings MM2, 2.3 and 2.4 (the deputy's note n4852, Dec 13, 2026).
+  it('is made by a script under pipeline/ and by none in the unit\'s folder: each file names its maker, the maker stands there, the record names the same one, and the folder holds no script', () => {
+    const makers = fallsRecord.files.map((row) => {
+      const bytes = readFileSync(resolve(ROOT, row.file));
+      return (JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8')) as { asset: { generator: string } }).asset.generator;
+    });
+    expect(new Set(makers).size).toBe(1);
+    const [maker] = makers;
+    expect(maker.startsWith('pipeline/')).toBe(true);
+    expect(maker.endsWith('.py')).toBe(true);
+    expect(existsSync(resolve(ROOT, maker))).toBe(true);
+    expect(fallsRecord.note.startsWith(`Written by ${maker};`)).toBe(true);
+    const scripts = (readdirSync(resolve(ROOT, 'src', 'scenes', UNIT), { recursive: true }) as string[]).filter((name) => name.endsWith('.py'));
+    expect(scripts).toEqual([]);
+  });
+
+  it('stands in the parts list as a piece of the flight\'s wall of its side: that wall\'s row names the file, once, and no other row of the list names it', () => {
+    const rows = (JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', UNIT, 'parts.json'), 'utf8')) as { parts: { id: string; name: string; state: string; madeOf: { files?: string[] } }[] }).parts;
+    expect(fallsRecord.files.map((row) => row.of)).toEqual(['Flight side wall, left', 'Flight side wall, right']);
+    for (const row of fallsRecord.files) {
+      const naming = rows.filter((part) => (part.madeOf.files ?? []).includes(row.file));
+      expect(naming.map((part) => part.id), row.file).toEqual([partOf(UNIT, row.of)]);
+      expect(naming[0].name).toBe(row.of);
+      expect(naming[0].state).toBe('built');
+      expect((naming[0].madeOf.files ?? []).filter((path) => path === row.file).length).toBe(1);
     }
   });
 });

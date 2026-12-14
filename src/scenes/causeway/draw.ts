@@ -116,7 +116,7 @@ export function rims(sources: WalkSources, file: Pond = pond): BuiltModel[] {
 }
 
 /**
- * The causeway's running water (./falls.json, the record ./falls/make_falls.py writes beside its files): the threads
+ * The causeway's running water (./falls.json, the record pipeline/blender/causeway/falls/make_falls.py writes beside its files): the threads
  * over each riser of the flight and the fall beside the flight on each side, with the foam at its foot, as the approved
  * picture S04 has them (the lead's words of Dec 12, 2026, 3:32 PM MT; the deputy's note n4661). One made file a side,
  * its points in the layout's own frame, so it is drawn with no pose and no turn, the same file at every tier; its one
