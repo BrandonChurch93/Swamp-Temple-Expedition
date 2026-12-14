@@ -33,6 +33,16 @@ shapes name which veils are built (`veilsMade`: none), and beside the bodies sta
 thousands of small closed drops of eight faces, each on its own throw under the earth's pull out of the lip, drawn
 as a streak as long as it flies in a blink or as a bead, and the splash thrown up where the bodies come down. They
 are counted from the shapes' seed by numpy's RandomState (the same numbers on every run); the ridge carries froth. No ribbon, no drop: what flies is the page's (src/scenes/escape/torrents.ts).
+
+Since the lead's EEE2 of Dec 13, 2026 (the deputy's notes n4883 and n4888; step A, "the shapes only (strap, edge, mound,
+drops and threads as meshed geometry)", on a line cut from main, whose surfaces read no `_TORN`): the shape itself
+carries what the tear carried. A body may run out toward a point at its foot (`endAt01`), so that no flat strap stands
+to the floor; its two edges are pushed out and drawn in along the fall (`rag`); beside and through the bodies fly
+closed pointed tongues and threads, each on its own throw (`strands`), and a crown of them is thrown up at the foot;
+where the bodies come down lie many small lumps of froth (`froth`) over the ridge. A side's lip may be held to a box
+of its own (`lip`), for a line whose config holds lips of its own. `tornWritten` false leaves `_TORN` out of the file.
+The maker stops itself: with `mostBytes` in the shapes it makes both files in memory first and, if either is
+larger, prints the figure, writes nothing and ends with 2.
 """
 import hashlib
 import json
@@ -164,6 +174,10 @@ def jet(mesh, side, t, j, k, seed, detail):
     gout = fbm(arc / t['goutM'] + 31.7 * k, 0 * arc + 7.3 * k, 0 * arc + 1.9, seed + 3, 3) * smooth01(0.0, t['lumpOverM'], arc)
     a = a0 * (1 + j['widen'] * s) * (1 + 0.4 * t['gout01'] * gout)
     b = b0 * (1 + j['thicken'] * s) * (1 + t['gout01'] * gout)
+    # A body may run out to a point (`endAt01` under 1: its section is that share of itself at the foot, from `endFrom01` of its way on).
+    if 'endAt01' in j:
+        run_out = 1 - (1 - j['endAt01']) * smooth01(j.get('endFrom01', 0.0), 1.0, s)
+        a, b = a * run_out, b * run_out
     th = np.linspace(0.0, 2 * np.pi, round_n, endpoint=False)
     S, TH = np.meshgrid(s, th, indexing='ij')
     A, B, ARC = a[:, None] + 0 * TH, b[:, None] + 0 * TH, arc[:, None] + 0 * TH
@@ -181,6 +195,12 @@ def jet(mesh, side, t, j, k, seed, detail):
     grow = smooth01(0.0, t['lumpOverM'], ARC) * (t['lumpAtLip01'] + (1 - t['lumpAtLip01']) * smooth01(0.0, 1.0, S))
     out = grow * (t['lumpM'] * lump + t['fineLumpM'] * fine)
     u, w = ex * A + ox * out, ey * B + oy * out
+    # The body's two edges are no hem: each is pushed out and drawn in along the fall (`rag`), as geometry, more toward the foot.
+    rag = t.get('rag')
+    if rag:
+        edge = np.sign(ex) * np.abs(ex) ** rag['edgePower']
+        tooth = fbm(ARC / rag['alongM'] + 13.0 * k, np.sign(ex) * 3.7 + 0 * ARC, 0 * ARC + 5.1 * k, seed + 301, 3, 0.55)
+        u = u + edge * A * np.clip(rag['share01'] * 2.0 * tooth, -0.95, 2.0) * smooth01(rag['fromM'], rag['fromM'] + rag['overM'], ARC)
     px = cx[:, None] + bx[:, None] * u + nx[:, None] * w
     py = cy[:, None] + by[:, None] * u + ny[:, None] * w
     pz = cz[:, None] + bz[:, None] * u + nz[:, None] * w
@@ -409,6 +429,169 @@ def spray(mesh, side, t, feet, k, seed, detail, box):
     return {'drops': made}
 
 
+def strands(mesh, side, t, feet, k, seed, detail, box):
+    """The torn water of a torrent as geometry: long thin tongues and threads, each a closed tube that runs out to a point at both ends, on a throw of its own under the earth's pull: out of the lip beside and through the bodies (`fall`), and up from the foot (`splash`). Each is swollen and pinched along its way and wavers a little off its throw. What a strand says of itself (where, how thick) is counted from the throw."""
+    rows = t.get('strands')
+    if not rows:
+        return {'strands': 0}
+    into, wall, g = side['into'], side['wallX'], t['pullMps2']
+    y0, y1 = side['fromY']
+    half_w = side['widthM'] / 2
+    made = 0
+    for ri, row in enumerate(rows):
+        n = int(round(row['count'] * detail * detail * side['widthM'] / 1.5))
+        if n == 0:
+            continue
+        rings = max(4, int(round(row['rings'] * detail)))
+        m = row['round']
+        u = np.random.RandomState(seed + 7001 * (k + 1) + 97 * ri).random_sample((n, 16))
+        bell = (u[:, 9] + u[:, 10] + u[:, 11] - 1.5) * 2.0
+        if row['from'] == 'fall':
+            across = 2 * u[:, 1] - 1
+            if row.get('atEdge01', 0) > 0:  # more of them at the lip's two ends, where the body's edge is
+                at_edge = u[:, 12] < row['atEdge01']
+                across = np.where(at_edge, np.sign(across) * (1 - 0.25 * np.abs(across) ** 2), across)
+            sx = np.full(n, wall + into * 0.03)
+            sy = y0 + 0.04 + (y1 - y0 - 0.14) * u[:, 0]
+            sz = side['atZ'] + across * half_w * 0.96
+            vx = into * side['outMps'] * (row['outTimes'][0] + (row['outTimes'][1] - row['outTimes'][0]) * u[:, 2])
+            vy = row['upMps'][0] + (row['upMps'][1] - row['upMps'][0]) * u[:, 3] ** 2
+            vy = np.minimum(vy, np.sqrt(np.maximum(2 * g * (t['topYM'] - 0.16 - sy), 0.0)))  # its crest stays under the top
+            vz = row['asideMps'] * bell + row['fanMps'] * across
+            hit = (vy + np.sqrt(vy * vy + 2 * g * (sy - row['endYM']))) / g
+            t0 = hit * (row['fromShare'][0] + (row['fromShare'][1] - row['fromShare'][0]) * u[:, 4])
+            t1 = np.minimum(hit, t0 + hit * (row['lengthShare'][0] + (row['lengthShare'][1] - row['lengthShare'][0]) * u[:, 5]))
+            before = 0.0
+        else:
+            foot_x = feet[0]['reachX']
+            sx = foot_x + into * row['spreadM'] * (2 * u[:, 0] - 1)
+            sy = np.full(n, row['fromYM'])
+            sz = side['atZ'] + (2 * u[:, 1] - 1) * (half_w + row['spreadM'])
+            turn = np.radians(row['turnDeg']) * (2 * u[:, 2] - 1)
+            rise = np.radians(row['riseDeg'][0] + (row['riseDeg'][1] - row['riseDeg'][0]) * u[:, 3])
+            speed0 = row['mps'][0] + (row['mps'][1] - row['mps'][0]) * u[:, 5] ** 1.5
+            vx, vy, vz = into * speed0 * np.cos(rise) * np.cos(turn), speed0 * np.sin(rise), speed0 * np.cos(rise) * np.sin(turn)
+            hit = 2 * vy / g
+            t0 = hit * row['fromShare'][0] * u[:, 4]
+            t1 = hit * (row['lengthShare'][0] + (row['lengthShare'][1] - row['lengthShare'][0]) * u[:, 12])
+            t1 = np.maximum(t1, t0 + 0.02)
+            before = feet[0]['arcM']
+        sh = np.linspace(0.0, 1.0, rings)[None, :]
+        tau = t0[:, None] + (t1 - t0)[:, None] * sh
+        C = np.stack([sx[:, None] + vx[:, None] * tau, sy[:, None] + vy[:, None] * tau - g * tau * tau / 2, sz[:, None] + vz[:, None] * tau], -1)  # n, rings, 3
+        Vel = np.stack([vx[:, None] + 0 * tau, vy[:, None] - g * tau, vz[:, None] + 0 * tau], -1)
+        speed = np.linalg.norm(Vel, axis=2)
+        D = Vel / np.maximum(speed, 1e-6)[:, :, None]
+        way = tau * (np.sqrt(vx * vx + vy * vy + vz * vz)[:, None] + speed) / 2 + before  # metres flown, about
+        # Across the strand: level and square to its way, and the third way square to both.
+        level = np.cross(D, np.array([0.0, 1.0, 0.0]))
+        ll = np.linalg.norm(level, axis=2, keepdims=True)
+        level = np.where(ll > 1e-3, level / np.maximum(ll, 1e-9), np.array([0.0, 0.0, 1.0]))
+        third = np.cross(D, level)
+        # It wavers off its throw, more the further it has flown; and is swollen and pinched.
+        own = u[:, 13][:, None] * 97.0
+        wav1 = fbm(way / row['waverAlongM'] + own, 0 * way + 3.1 * k + ri, 0 * way + 1.7, seed + 401, 2, 0.5)
+        wav2 = fbm(way / row['waverAlongM'] + own + 50.0, 0 * way + 3.1 * k + ri, 0 * way + 9.2, seed + 409, 2, 0.5)
+        grown = smooth01(0.0, 1.0, sh) + 0 * way
+        C = C + (level * wav1[:, :, None] + third * wav2[:, :, None]) * (2.0 * row['waverM'] * grown)[:, :, None]
+        R = row['radiusM'][0] + (row['radiusM'][1] - row['radiusM'][0]) * u[:, 6] ** row['radiusPower']
+        gout = fbm(way / row['goutM'] + own, 0 * way + 7.7, 0 * way + 2.0 * k, seed + 419, 2, 0.5)
+        thick = R[:, None] * np.sin(np.pi * np.clip(sh, 0.0, 1.0) ** row['fullAt']) ** row['pointed'] * np.clip(1 + 2.0 * row['gout01'] * gout, 0.25, 2.0)
+        th = (np.arange(m) / m * 2 * np.pi)[None, None, :] + (u[:, 14] * 6.2832)[:, None, None]
+        ring = (C[:, :, None, :] + (level[:, :, None, :] * (np.cos(th) * row['wideTimes'])[..., None] + third[:, :, None, :] * np.sin(th)[..., None]) * thick[:, :, None, None])  # n, rings, m, 3
+        reach = R * max(1.0, row['wideTimes']) * 2.0 + 2.0 * row['waverM']
+        lo, hi = C.min(1), C.max(1)
+        ok = ((hi[:, 1] + reach < t['topYM'] - 0.09) & (lo[:, 1] - reach > row['leastYM'])
+              & (np.minimum(np.abs(lo[:, 0]), np.abs(hi[:, 0])) - reach > t['wayClearM'] + 0.01) & (np.maximum(np.abs(lo[:, 0]), np.abs(hi[:, 0])) + reach < abs(wall) - 0.01)
+              & (lo[:, 0] * hi[:, 0] > 0) & (lo[:, 2] - reach > box[0]) & (hi[:, 2] + reach < box[1]))
+        q = int(ok.sum())
+        if q == 0:
+            continue
+        # The points of one strand: its tip behind, the rings between, its tip ahead.
+        inner = ring[ok][:, 1:-1]  # q, rings - 2, m, 3
+        per = (rings - 2) * m + 2
+        pts = np.concatenate([C[ok][:, 0:1], inner.reshape(q, -1, 3), C[ok][:, -1:]], 1)
+        way_ok = way[ok]
+        down = np.concatenate([way_ok[:, 0:1], np.repeat(way_ok[:, 1:-1], m, axis=1), way_ok[:, -1:]], 1)
+        round_share = np.concatenate([[0.5], np.tile(np.arange(m) / m, rings - 2), [0.5]])
+        along = np.concatenate([D[ok][:, 0:1], np.repeat(D[ok][:, 1:-1], m, axis=1), D[ok][:, -1:]], 1)
+        foam = row['foam01'][0] + (row['foam01'][1] - row['foam01'][0]) * u[:, 15] ** row['foamPower']
+        tint = np.clip(foam[ok][:, None] + row['foamAhead01'] * np.concatenate([[0.0], np.repeat(np.linspace(0.0, 1.0, rings)[1:-1], m), [1.0]])[None, :], 0.0, 1.0)
+        faces = []
+        for c in range(m):
+            d = (c + 1) % m
+            faces.append([0, 1 + c, 1 + d])
+            last = 1 + (rings - 3) * m
+            faces.append([per - 1, last + d, last + c])
+            for r in range(rings - 3):
+                a_, b_ = 1 + r * m + c, 1 + r * m + d
+                faces.append([a_, a_ + m, b_])
+                faces.append([b_, a_ + m, b_ + m])
+        faces = np.array(faces, np.int64)
+        # Faces look out of the strand: turned if the first strand's first face looks in.
+        f0 = pts[0][faces[0]]
+        if np.dot(np.cross(f0[1] - f0[0], f0[2] - f0[0]), f0.mean(0) - C[ok][0, 1]) < 0:
+            faces = faces[:, ::-1]
+        tris = (per * np.arange(q)[:, None, None] + faces[None]).reshape(-1, 3)
+        flow = np.stack([pts[:, :, 2], down], -1).reshape(-1, 2)
+        uv = np.stack([np.tile(round_share, (q, 1)), down], -1).reshape(-1, 2)
+        mesh.add(pts.reshape(-1, 3), flow, tint.reshape(-1), uv, along.reshape(-1, 3), np.ones(q * per), tris)
+        made += q
+    return {'strands': made}
+
+
+ICO_T = (1 + 5 ** 0.5) / 2
+ICO_P = np.array([[-1, ICO_T, 0], [1, ICO_T, 0], [-1, -ICO_T, 0], [1, -ICO_T, 0], [0, -1, ICO_T], [0, 1, ICO_T], [0, -1, -ICO_T], [0, 1, -ICO_T], [ICO_T, 0, -1], [ICO_T, 0, 1], [-ICO_T, 0, -1], [-ICO_T, 0, 1]]) / (1 + ICO_T * ICO_T) ** 0.5
+ICO_F = np.array([[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]])
+
+
+def froth(mesh, side, t, feet, k, seed, detail, box):
+    """The froth where a torrent comes down: many small round lumps of foam, each a closed lump of twenty faces, a little flattened and uneven, thick where the bodies come down and thinner outward, some of them heaped on each other: in place of one smooth mound."""
+    f = t.get('froth')
+    if not f:
+        return {'lumps': 0}
+    into, wall = side['into'], side['wallX']
+    half_w = side['widthM'] / 2
+    n = int(round(f['count'] * detail * detail * side['widthM'] / 1.5))
+    u = np.random.RandomState(seed + 9001 * (k + 1)).random_sample((n, 12))
+    bell_x = (u[:, 0] + u[:, 1] + u[:, 2] - 1.5) * 2.0 / 3.0  # about -1 to 1, most near 0
+    bell_z = (u[:, 3] + u[:, 4] + u[:, 5] - 1.5) * 2.0 / 3.0
+    foot_x = feet[0]['reachX']
+    x = foot_x + into * (np.where(bell_x > 0, f['runOutM'], f['backM']) * bell_x * 2.0)
+    z = side['atZ'] + bell_z * 2.0 * (half_w + f['sideM'])
+    near = np.exp(-(bell_x * 2.0) ** 2 - (bell_z * 2.0) ** 2)  # 1 at the foot, less outward
+    R = (f['radiusM'][0] + (f['radiusM'][1] - f['radiusM'][0]) * u[:, 6] ** f['radiusPower']) * (0.6 + 0.4 * near)
+    y = f['fromYM'] + (f['heapM'] * near * u[:, 7] ** 1.5)
+    squash = f['squash'][0] + (f['squash'][1] - f['squash'][0]) * u[:, 8]
+    ok = ((np.abs(x) - R > t['wayClearM'] + 0.01) & (np.abs(x) + R < abs(wall) - 0.01) & (z - R > box[0]) & (z + R < box[1]))
+    x, y, z, R, squash, near = x[ok], y[ok], z[ok], R[ok], squash[ok], near[ok]
+    q = len(x)
+    if q == 0:
+        return {'lumps': 0}
+    # Each lump's twelve points, each pushed in or out a little, the lump turned by its own angle about the upright.
+    bump = 1 + f['uneven01'] * (2 * np.random.RandomState(seed + 9101 * (k + 1)).random_sample((q, 12)) - 1)
+    ang = u[ok][:, 9] * 6.2832
+    co, si = np.cos(ang)[:, None], np.sin(ang)[:, None]
+    lx = ICO_P[None, :, 0] * co - ICO_P[None, :, 2] * si
+    lz = ICO_P[None, :, 0] * si + ICO_P[None, :, 2] * co
+    ly = ICO_P[None, :, 1] + 0 * co
+    pts = np.stack([x[:, None] + lx * R[:, None] * bump, y[:, None] + ly * (R * squash)[:, None] * bump, z[:, None] + lz * R[:, None] * bump], -1)
+    tris = (12 * np.arange(q)[:, None, None] + ICO_F[None]).reshape(-1, 3)
+    f0 = pts[0][ICO_F[0]]
+    if np.dot(np.cross(f0[1] - f0[0], f0[2] - f0[0]), f0.mean(0) - np.array([x[0], y[0], z[0]])) < 0:
+        tris = tris[:, ::-1]
+    far = np.sqrt((pts[:, :, 0] - foot_x) ** 2 + (pts[:, :, 2] - side['atZ']) ** 2)
+    down = feet[0]['arcM'] + far
+    tint = np.clip(f['foam01'][0] + (f['foam01'][1] - f['foam01'][0]) * u[ok][:, 10], 0.0, 1.0)
+    tint = np.clip(tint[:, None] + f['foamOnTop01'] * np.clip(ly, 0.0, 1.0), 0.0, 1.0)
+    flow = np.stack([pts[:, :, 2], down], -1).reshape(-1, 2)
+    uv = np.stack([np.tile(np.arange(12) / 12.0, (q, 1)), down], -1).reshape(-1, 2)
+    out_way = np.stack([into * (pts[:, :, 0] - foot_x), 0 * far, pts[:, :, 2] - side['atZ']], -1) / np.maximum(far, 1e-6)[:, :, None]
+    open_ = np.clip(0.7 + 0.3 * ly, 0.4, 1.0)
+    mesh.add(pts.reshape(-1, 3), flow, tint.reshape(-1), uv, out_way.reshape(-1, 3), open_.reshape(-1), tris)
+    return {'lumps': q}
+
+
 def normals_of(p, tris):
     a, b, c = p[tris[:, 0]], p[tris[:, 1]], p[tris[:, 2]]
     fn = np.cross(b - a, c - a)
@@ -428,9 +611,12 @@ def build(shapes, detail):
         feet = [jet(mesh, side, t, j, 10 * k + i, shapes['seed'], detail) for i, j in enumerate(t['jets'])]
         r = ridge(mesh, side, t, feet, k, shapes['seed'], detail)
         half_ = side['widthM'] / 2 + t['ridge']['pastM']
-        r['drops'] = spray(mesh, side, t, feet, k, shapes['seed'], detail, (side['atZ'] - half_, side['atZ'] + half_))['drops']
+        box = (side['atZ'] - half_, side['atZ'] + half_)
+        r['drops'] = spray(mesh, side, t, feet, k, shapes['seed'], detail, box)['drops']
+        r['strands'] = strands(mesh, side, t, feet, k, shapes['seed'], detail, box)['strands']
+        r['lumps'] = froth(mesh, side, t, feet, k, shapes['seed'], detail, box)['lumps']
         told.append({'wall': side['wall'], 'into': side['into'], 'atZ': side['atZ'], 'fromY': side['fromY'], 'widthM': side['widthM'],
-                     'jets': len(feet), 'fallS': round(max(q['fallS'] for q in feet), 3), 'footX': round(r['footX'], 3), 'footHalfM': round(r['footHalfM'], 3), 'drops': r['drops']})
+                     'jets': len(feet), 'fallS': round(max(q['fallS'] for q in feet), 3), 'footX': round(r['footX'], 3), 'footHalfM': round(r['footHalfM'], 3), 'drops': r['drops'], 'strands': r['strands'], 'lumps': r['lumps']})
     p, flow, tint, uv, along, open_, tris, torn = mesh.done()
     # Held in the hall: never over the top (brought down softly, so that no crest is cut flat), never far under the floor.
     top, soft = t['topYM'] - 0.004, 0.08
@@ -445,6 +631,16 @@ def build(shapes, detail):
             p[own, 0] = np.clip(p[own, 0], side['wallX'], -t['wayClearM'])
         else:
             p[own, 0] = np.clip(p[own, 0], t['wayClearM'], side['wallX'])
+    # A side's lip may be held to a box of its own (`lip`: its least and greatest y and z in the wall's face): the points
+    # in the wall's face, and they alone, are laid evenly into it. (On a line whose config holds lips of its own.)
+    for side in t['each']:
+        if 'lip' not in side:
+            continue
+        own = (p[:, 0] < 0) == (side['wallX'] < 0)
+        face = own & (np.abs(p[:, 0]) >= np.abs(p[own, 0]).max() - 1e-3)
+        for axis, (least, most) in ((1, side['lip']['y']), (2, side['lip']['z'])):
+            was0, was1 = p[face, axis].min(), p[face, axis].max()
+            p[face, axis] = least + (p[face, axis] - was0) * (most - least) / (was1 - was0)
     p = p.astype(np.float32)
     n = normals_of(p.astype(np.float64), tris)
     # The lips, as the tests read them from the file: the box of each side's points in its wall's face, to a millimetre.
@@ -455,7 +651,7 @@ def build(shapes, detail):
         lips['left' if side['wallX'] < 0 else 'right'] = {'min': [round(float(v), 4) for v in face.min(0)], 'max': [round(float(v), 4) for v in face.max(0)], 'points': int(len(face))}
     # (A number of no water torn is written as 0, never as -0: 0 plus it.)
     return {'p': p, 'n': n.astype(np.float32), 'flow': flow.astype(np.float32), 'tint': tint.astype(np.float32), 'uv': uv.astype(np.float32),
-            'along': along.astype(np.float32), 'open': open_.astype(np.float32), 'torn': (np.clip(torn, 0.0, 1.0) + 0.0).astype(np.float32), 'tris': tris.astype(np.uint32), 'each': told, 'broughtDown': brought, 'lips': lips}
+            'along': along.astype(np.float32), 'open': open_.astype(np.float32), 'torn': (np.clip(torn, 0.0, 1.0) + 0.0).astype(np.float32), 'tris': tris.astype(np.uint32), 'each': told, 'broughtDown': brought, 'lips': lips, 'tornWritten': bool(t.get('tornWritten', True))}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -478,6 +674,9 @@ def glb_of(m):
         ('COLOR_0', colour, 5123, 'VEC4', 34962),
         (None, m['tris'].reshape(-1, 1), 5125, 'SCALAR', 34963),
     ]
+    # `_TORN` is written unless the shapes say not (`tornWritten` false: a line whose surfaces read no such name).
+    if not m.get('tornWritten', True):
+        blocks = [b for b in blocks if b[0] != '_TORN']
     views, accessors, attributes, chunks, offset = [], [], {}, [], 0
     for i, (name, data, kind, shape, target) in enumerate(blocks):
         raw = np.ascontiguousarray(data).tobytes()
@@ -527,6 +726,8 @@ def tables(folder, shapes, m, data, sums):
         'shapes': 'pipeline/escape/torrents/shapes.json',
         'makerSha256': sums['maker'], 'shapesSha256': sums['shapes'],
         'bodies': len(m['each']) * len(shapes['torrents']['jets']), 'ridges': len(m['each']),
+        'strands': sum(e.get('strands', 0) for e in m['each']), 'lumps': sum(e.get('lumps', 0) for e in m['each']), 'drops': sum(e.get('drops', 0) for e in m['each']),
+        'mostBytes': shapes['torrents'].get('mostBytes'), 'tornWritten': m.get('tornWritten', True),
         'each': m['each'], 'lips': m['lips'],
         'top': {'isM': round(float(m['p'][:, 1].max()), 3), 'pointsBroughtDown': m['broughtDown'], 'floorY': 0},
         'nearestToTheWayM': round(float(np.abs(m['p'][:, 0]).min()), 3),
@@ -541,6 +742,16 @@ def main():
     check = '--check' in sys.argv
     to = Path(sys.argv[sys.argv.index('--to') + 1]) if '--to' in sys.argv else None
     same = True
+    # The made file may not be larger than the shapes' `mostBytes` (the lead's EEE2 of Dec 13, 2026: it stops itself at
+    # 10,000,000; the hosted limit of 10,485,760 stands beside it, word for word, in src/scenes/escape/made.test.ts):
+    # both files are made in memory first, and if either is larger nothing is written at all.
+    most = shapes['torrents'].get('mostBytes')
+    if most is not None:
+        for label, detail in (('full', 1.0), ('rough', shapes['torrents']['roughDetail'])):
+            size = len(glb_of(build(shapes, detail)))
+            if size > most:
+                print(json.dumps({'stopped': True, 'set': label, 'bytes': size, 'mostBytes': most, 'written': 'nothing'}))
+                sys.exit(2)
     for label, folder, detail in (('full', OUT, 1.0), ('rough', OUT / 'rough', shapes['torrents']['roughDetail'])):
         m = build(shapes, detail)
         data = glb_of(m)

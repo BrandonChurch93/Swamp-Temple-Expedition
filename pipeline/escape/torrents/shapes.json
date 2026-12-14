@@ -23,7 +23,8 @@
           3.0
         ],
         "widthM": 1.5,
-        "outMps": 2.066
+        "outMps": 2.066,
+        "lip": {"y": [2.48, 2.993], "z": [-19.05, -17.546]}
       },
       {
         "wall": "Right wall, lower",
@@ -36,7 +37,8 @@
           3.0
         ],
         "widthM": 1.0,
-        "outMps": 2.015
+        "outMps": 2.015,
+        "lip": {"y": [2.483, 2.992], "z": [-18.562, -17.55]}
       }
     ],
     "eachNote": "Where each torrent leaves its wall: the wall's inner face (wallX), which way is into the hall, the middle of its lip along the wall (atZ), the lip's low and high edge over the floor (fromY), its width along the wall, and the speed at which its body leaves the wall. Wall, through, atZ, widthM and outMps as the bake before had them (pipeline/blender/escape/stone-shapes.json on agent/scenes-far-bake). The right lip's low edge stands a little over the left's (src/scenes/escape/torrents.test.ts).",
@@ -53,8 +55,10 @@
         "widen": 0.6,
         "thicken": -0.45,
         "square": 2.6,
-        "alongSteps": 56,
-        "roundSteps": 128
+        "alongSteps": 40,
+        "roundSteps": 72,
+        "endAt01": 0.8,
+        "endFrom01": 0.25
       },
       {
         "name": "over",
@@ -68,8 +72,10 @@
         "widen": 0.9,
         "thicken": -0.2,
         "square": 2.2,
-        "alongSteps": 56,
-        "roundSteps": 48
+        "alongSteps": 40,
+        "roundSteps": 32,
+        "endAt01": 0.6,
+        "endFrom01": 0.2
       }
     ],
     "jetsNote": "The bodies of one torrent. acrossShare: where its middle leaves the lip, from -1 to 1 of the lip's half width. upShare: at what height of the lip, 0 its low edge, 1 its high one. halfWidthShare, halfThickShare: its half width and half thickness at the lip, as shares of the lip's. outTimes: its speed out of the wall as a multiple of the torrent's. upMps, driftMps: its speed up and along the wall as it leaves. widen, thicken: how much wider and thicker it is at its foot (0 the same, 1 twice). square: how square its section is (2 an ellipse, more a rounded slab). alongSteps, roundSteps: the full set's points down it and round it. Every share is clamped so that the body leaves the wall inside the lip.",
@@ -102,8 +108,8 @@
       "foamOnCrest01": 0.3,
       "foamFleck01": 0.2,
       "foamAtFoot01": 0.1,
-      "acrossSteps": 80,
-      "alongSteps": 104,
+      "acrossSteps": 48,
+      "alongSteps": 64,
       "note": "The ridge of boiling water at a torrent's foot: one low body, heightM at its highest where the jets come down, running out runOutM toward the way and backM toward the wall, sideM wider than the lip to each side; its net reaches pastM past the lip each way and starts offWallM off the wall. boilM, boil01: the size and share of its heaps; fineM, fine01M: the size and height of the small ones on them. The foam numbers as the jets'. acrossSteps, alongSteps: the full set's points from wall to way and along the wall. underM: how far under the floor the ridge's flat skirt lies, so that it does not flicker in the floor's face.",
       "underM": 0.03,
       "frothM": 0.07,
@@ -179,7 +185,17 @@
     "veilsMadeNote": "The veils of the list above that the maker builds, by name; none since the deputy's note n4840 of Dec 13, 2026 (FF2, a fresh blind reader on the torn veils: 'flat outlined flakes'; it asks 'fine material (many small drops, beads and blurred streaks with soft edges and spray ...)'). The rows are kept for the record. Left out, every veil is built.",
     "fray": {"fromM": 0.1, "overM": 0.7, "atLip01": 0.0, "atFoot01": 0.0, "atEdge01": 0.7, "edgePower": 4, "thread01": 0.12, "threadAcrossM": 0.03, "threadAlongM": 0.9},
     "frayNote": "How torn a body is (_TORN, 0 to 1 of the look's tear01): none down to fromM of fall, growing over overM; atLip01 to atFoot01 down the fall, atEdge01 more along the body's two edges (by the power edgePower of how far across), thread01 added and taken in threads threadAcrossM wide and threadAlongM long. The body's outline frays into threads; its middle stays water. Left out, a body is whole.",
-    "spray": {"note": "The fine water: closed drops of eight faces, each on its own throw under the earth's pull, drawn as a streak as long as it flies in blurS seconds (never longer than longestM), or as a bead (bead01 of them). count is the number thrown at a side in the full set (the smaller set: times roughDetail twice, as a net has fewer points both ways); those that would stand over the hall's top, under leastYM, nearer the way than it may come, in the wall or past the ridge's ends are left out. radiusM the least and the most of a drop's half thickness; foam01 the least and the most of how far it is foam (_TINT); head01 the share of a streak ahead of its thickest place.", "fall": {"count": 3600, "outTimes": [0.6, 1.45], "upMps": [-0.4, 1.3], "asideMps": 0.22, "fanMps": 0.45, "fromShare": 0.05, "radiusM": [0.0025, 0.008], "blurS": 0.035, "longestM": 0.4, "bead01": 0.35, "foam01": [0.05, 1.0], "head01": 0.3, "leastYM": 0.1, "foamPower": 2.5, "beadRadiusM": [0.003, 0.0065], "beadFoam01": [0.6, 1.0]}, "fallNote": "Out of the lip beside the bodies: outTimes of the side's own speed out, upMps thrown up (most near the first number), asideMps aside (a bell), fanMps more aside the nearer the lip's end; from fromShare of its time to the floor on.", "splash": {"count": 2600, "spreadM": 0.45, "fromYM": 0.1, "turnDeg": 110, "riseDeg": [35, 82], "mps": [1.2, 4.2], "radiusM": [0.0025, 0.008], "blurS": 0.022, "longestM": 0.3, "bead01": 0.6, "foam01": [0.1, 1.0], "head01": 0.3, "leastYM": 0.1, "foamPower": 2.0, "beadRadiusM": [0.003, 0.007], "beadFoam01": [0.6, 1.0]}, "splashNote": "Thrown up where the bodies come down: from within spreadM of the foot (and of the lip's width along the wall), at fromYM; turned up to turnDeg to either side of the way into the hall, risen riseDeg, at mps (most near the first number)."},
+    "spray": {"note": "The fine water: closed drops of eight faces, each on its own throw under the earth's pull, drawn as a streak as long as it flies in blurS seconds (never longer than longestM), or as a bead (bead01 of them). count is the number thrown at a side in the full set (the smaller set: times roughDetail twice, as a net has fewer points both ways); those that would stand over the hall's top, under leastYM, nearer the way than it may come, in the wall or past the ridge's ends are left out. radiusM the least and the most of a drop's half thickness; foam01 the least and the most of how far it is foam (_TINT); head01 the share of a streak ahead of its thickest place.", "fall": {"count": 2000, "outTimes": [0.6, 1.45], "upMps": [-0.4, 1.3], "asideMps": 0.22, "fanMps": 0.45, "fromShare": 0.05, "radiusM": [0.004, 0.012], "blurS": 0.012, "longestM": 0.12, "bead01": 0.5, "foam01": [0.05, 1.0], "head01": 0.3, "leastYM": 0.1, "foamPower": 2.5, "beadRadiusM": [0.003, 0.0065], "beadFoam01": [0.6, 1.0]}, "fallNote": "Out of the lip beside the bodies: outTimes of the side's own speed out, upMps thrown up (most near the first number), asideMps aside (a bell), fanMps more aside the nearer the lip's end; from fromShare of its time to the floor on.", "splash": {"count": 1300, "spreadM": 0.45, "fromYM": 0.1, "turnDeg": 110, "riseDeg": [35, 82], "mps": [1.2, 4.2], "radiusM": [0.004, 0.012], "blurS": 0.012, "longestM": 0.1, "bead01": 0.6, "foam01": [0.1, 1.0], "head01": 0.3, "leastYM": 0.1, "foamPower": 2.0, "beadRadiusM": [0.003, 0.007], "beadFoam01": [0.6, 1.0]}, "splashNote": "Thrown up where the bodies come down: from within spreadM of the foot (and of the lip's width along the wall), at fromYM; turned up to turnDeg to either side of the way into the hall, risen riseDeg, at mps (most near the first number)."},
+    "mostBytes": 10000000,
+    "mostBytesNote": "The most bytes either made file may have (the lead's EEE2 of Dec 13, 2026: 'it stops itself at 10,000,000'). The maker makes both in memory first; if either is larger it prints the figure, writes nothing and ends with 2. The hosted limit of 10,485,760 stands beside it, untouched (src/scenes/escape/made.test.ts).",
+    "tornWritten": false,
+    "tornWrittenNote": "Whether the file carries _TORN. False on this line: cut from main, whose surfaces read no such name; what the tear carried is in the shape itself (rag, strands, froth). Left out, it is written.",
+    "rag": {"fromM": 0.15, "overM": 0.8, "alongM": 0.5, "share01": 0.18, "edgePower": 3},
+    "ragNote": "The body's two edges as geometry, no hem: from fromM of fall, growing over overM, each edge is pushed out and drawn in by up to share01 of the body's half width (twice that at the most), in teeth alongM long down the fall; edgePower: how near the edge a point must lie to be moved (the power of how far across it lies). Left out, the edges are straight.",
+    "strands": [{"name": "tongues", "from": "fall", "count": 110, "rings": 12, "round": 8, "outTimes": [0.9, 1.2], "upMps": [-0.1, 0.4], "asideMps": 0.08, "fanMps": 0.25, "atEdge01": 0.5, "endYM": 0.0, "fromShare": [0.05, 0.6], "lengthShare": [0.25, 0.6], "radiusM": [0.03, 0.1], "radiusPower": 1.6, "wideTimes": 2.0, "fullAt": 1.6, "pointed": 0.8, "gout01": 0.3, "goutM": 0.35, "waverM": 0.02, "waverAlongM": 0.7, "foam01": [0.0, 0.5], "foamPower": 1.5, "foamAhead01": 0.25, "leastYM": -0.05}, {"name": "threads", "from": "fall", "count": 700, "rings": 6, "round": 4, "outTimes": [0.6, 1.5], "upMps": [-0.4, 1.2], "asideMps": 0.2, "fanMps": 0.5, "atEdge01": 0.4, "endYM": 0.0, "fromShare": [0.1, 0.9], "lengthShare": [0.03, 0.14], "radiusM": [0.005, 0.014], "radiusPower": 1.5, "wideTimes": 1.0, "fullAt": 1.5, "pointed": 0.7, "gout01": 0.3, "goutM": 0.2, "waverM": 0.005, "waverAlongM": 0.5, "foam01": [0.1, 0.9], "foamPower": 1.5, "foamAhead01": 0.2, "leastYM": -0.05}, {"name": "crown", "from": "splash", "count": 150, "rings": 7, "round": 4, "spreadM": 0.45, "fromYM": 0.12, "turnDeg": 120, "riseDeg": [40, 80], "mps": [1.5, 3.6], "fromShare": [0.1, 0.1], "lengthShare": [0.12, 0.35], "radiusM": [0.008, 0.028], "radiusPower": 1.5, "wideTimes": 1.5, "fullAt": 1.5, "pointed": 0.7, "gout01": 0.5, "goutM": 0.15, "waverM": 0.02, "waverAlongM": 0.3, "foam01": [0.4, 1.0], "foamPower": 1.0, "foamAhead01": 0.2, "leastYM": 0.05}],
+    "strandsNote": "The torn water as geometry: closed tubes that run out to a point at both ends, each on a throw of its own under the earth's pull. from 'fall': out of the lip (outTimes: its speed out as a multiple of the torrent's, least and most; upMps: its speed up; asideMps, fanMps: along the wall, by chance and by where it leaves the lip; atEdge01: the share that leaves at the lip's two ends; endYM: the height its throw ends at). from 'splash': up from the foot (spreadM round the foot, fromYM its height, turnDeg to each side of the way in, riseDeg and mps its rise and speed). fromShare, lengthShare: where on its throw a strand starts and how much of the throw it is long (least and most, shares of the throw's time). count: thrown at a side 1.5 m wide in the full set (the smaller set: times roughDetail twice); rings, round: its points along and round. radiusM (least and most, by the power radiusPower), wideTimes: its half thickness and how much wider it lies than thick. fullAt, pointed: where it is thickest and how sharply it ends. gout01 over goutM: how swollen and pinched; waverM over waverAlongM: how far it wavers off its throw. foam01 (by foamPower), foamAhead01: how far it is foam (_TINT), and more so at its fore end. leastYM: none lower. Those over the hall's top, nearer the way than it may come, in the wall or out of the dressing's box are left out. tongues: the thick ones that break up the bodies; threads: short thin ones; crown: thrown up where the bodies come down.",
+    "froth": {"count": 650, "runOutM": 0.9, "backM": 0.5, "sideM": 0.6, "fromYM": 0.14, "heapM": 0.2, "radiusM": [0.012, 0.04], "radiusPower": 1.6, "squash": [0.55, 0.9], "uneven01": 0.3, "foam01": [0.55, 1.0], "foamOnTop01": 0.2},
+    "frothNote": "The froth where a torrent comes down, in place of one smooth mound: count closed lumps of twenty faces at a side 1.5 m wide in the full set, thickest at the foot and thinner outward (runOutM toward the way, backM toward the wall, sideM past the lip each way); fromYM the height of the lowest, heapM how high they are heaped at the foot; radiusM least and most (by the power radiusPower), squash how flat (least and most), uneven01 how far each of a lump's twelve points is pushed in or out; foam01 least and most of how far it is foam, foamOnTop01 more on a lump's top.",
     "veilFromM": 0.12,
     "veilOverM": 0.6,
     "veilInM": 0.015,
