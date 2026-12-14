@@ -1,0 +1,203 @@
+{
+ "what": "Lantern cuts, deputy note n5046 (lead rulings E2, G3, I3). MEASURED by code; no picture was opened; no draw, no fetch.",
+ "heads": {
+  "main": "6c004863e655e3fff411ef5870c16b4f779564c6",
+  "parent": "bd5306b0551f21230a57eeaf6c63a57edf274963",
+  "trial": "44ff2c5ae6ee77f5634aa5628282539b0bc007f2"
+ },
+ "stills": "landing.test, preview tier, 4 samples, tick 600, seed 1936, 2720x1530; drawn Dec 13 9:07 to 9:24 PM MT",
+ "sources": {
+  "ref": {
+   "file": "/home/user/workspace/runner/wt-10/references/approved/Swamp Temple Expedition - SR1 01 Landing - 2720x1530.png",
+   "bytes": 7554110,
+   "sha256": "33ced7cddd514acf8f57525eb78e4fca2c5f3c9c5471753301e553cbded2a6d4",
+   "mode": "RGB",
+   "size": [
+    2720,
+    1530
+   ],
+   "infoKeys": [
+    "Description",
+    "Software",
+    "Title"
+   ]
+  },
+  "main": {
+   "file": "/home/user/workspace/runner/scratch/lantern-2026-12-13/still-1.png",
+   "bytes": 5404254,
+   "sha256": "da71cc4e868a7169e33ef78cbed92f59e7b506136d6afb3b2b2e29b134bd1865",
+   "mode": "RGB",
+   "size": [
+    2720,
+    1530
+   ],
+   "infoKeys": [
+    "srgb"
+   ]
+  },
+  "parent": {
+   "file": "/home/user/workspace/runner/scratch/lantern-2026-12-13/still-2.png",
+   "bytes": 5118045,
+   "sha256": "2e1aaad3d3f498e20fc9fa4024c95e5cad88434c90b23323db811c222a09d925",
+   "mode": "RGB",
+   "size": [
+    2720,
+    1530
+   ],
+   "infoKeys": [
+    "srgb"
+   ]
+  },
+  "trial": {
+   "file": "/home/user/workspace/runner/scratch/lantern-2026-12-13/still-3.png",
+   "bytes": 5118497,
+   "sha256": "3531e685a6400e874d51cf5e53a9bcacf61240503a8a4499e9897e46840f2182",
+   "mode": "RGB",
+   "size": [
+    2720,
+    1530
+   ],
+   "infoKeys": [
+    "srgb"
+   ]
+  }
+ },
+ "parentAgainstTrialWholeFrame": {
+  "shape": [
+   1530,
+   2720,
+   3
+  ],
+  "pixels": 4161600,
+  "pixelsThatDiffer": 2663,
+  "largestChannelDifference": 140,
+  "largestPerChannel": [
+   140,
+   138,
+   130
+  ],
+  "boxOfAnyDifference": {
+   "x0": 1795,
+   "y0": 770,
+   "x1": 1854,
+   "y1": 831
+  },
+  "pixelsOver32": 2269,
+  "boxOfOver32": {
+   "x0": 1795,
+   "y0": 770,
+   "x1": 1854,
+   "y1": 828
+  },
+  "pixelsDifferingByMoreThan": {
+   "1": 2655,
+   "2": 2654,
+   "4": 2631,
+   "8": 2600,
+   "16": 2505,
+   "32": 2269,
+   "64": 329,
+   "128": 15
+  },
+  "over32BoxWithin_x1530to2410_yFrom610": true,
+  "cutBox": {
+   "left": 1330,
+   "top": 410,
+   "right": 2610,
+   "bottom": 1530,
+   "width": 1280,
+   "height": 1120
+  },
+  "inside": {
+   "pixels": 1433600,
+   "pixelsThatDiffer": 2663,
+   "largestChannelDifference": 140,
+   "pixelsOver32": 2269
+  },
+  "outside": {
+   "pixels": 2728000,
+   "pixelsThatDiffer": 0,
+   "largestChannelDifference": 0,
+   "pixelsOver32": 0
+  }
+ },
+ "cutRule": "same box from all four; PIL crop, no resampling, no sharpening, no tone change, no mark; PNG lossless; the source colour tag (sRGB chunk) carried where the source has one; each cut read back and equal to its source box",
+ "box": {
+  "left": 1330,
+  "top": 410,
+  "right": 2610,
+  "bottom": 1530
+ },
+ "cuts": [
+  {
+   "file": "cut-ref.png",
+   "from": "/home/user/workspace/runner/wt-10/references/approved/Swamp Temple Expedition - SR1 01 Landing - 2720x1530.png",
+   "fromSha256": "33ced7cddd514acf8f57525eb78e4fca2c5f3c9c5471753301e553cbded2a6d4",
+   "bytes": 2740020,
+   "sha256": "913b69bf2007d874b965731b99dbc93fb651a3b6b9d1d3dc0efe75efe30c4d9f",
+   "mode": "RGB",
+   "size": [
+    1280,
+    1120
+   ],
+   "infoKeys": [],
+   "pixelsEqualToSourceBox": true
+  },
+  {
+   "file": "cut-main.png",
+   "from": "/home/user/workspace/runner/scratch/lantern-2026-12-13/still-1.png",
+   "fromSha256": "da71cc4e868a7169e33ef78cbed92f59e7b506136d6afb3b2b2e29b134bd1865",
+   "bytes": 1858813,
+   "sha256": "948d246a3dc991a779e9c24054218e008a936fb734c245955df726f3bd51c0bd",
+   "mode": "RGB",
+   "size": [
+    1280,
+    1120
+   ],
+   "infoKeys": [
+    "srgb"
+   ],
+   "pixelsEqualToSourceBox": true
+  },
+  {
+   "file": "cut-parent.png",
+   "from": "/home/user/workspace/runner/scratch/lantern-2026-12-13/still-2.png",
+   "fromSha256": "2e1aaad3d3f498e20fc9fa4024c95e5cad88434c90b23323db811c222a09d925",
+   "bytes": 1694896,
+   "sha256": "45dd457d33b3c398551b03fec9816b20a56cb62476c9f0e6f217d10101047579",
+   "mode": "RGB",
+   "size": [
+    1280,
+    1120
+   ],
+   "infoKeys": [
+    "srgb"
+   ],
+   "pixelsEqualToSourceBox": true
+  },
+  {
+   "file": "cut-trial.png",
+   "from": "/home/user/workspace/runner/scratch/lantern-2026-12-13/still-3.png",
+   "fromSha256": "3531e685a6400e874d51cf5e53a9bcacf61240503a8a4499e9897e46840f2182",
+   "bytes": 1695457,
+   "sha256": "4a97f51be73523d984317a2e04a6a26a4354f9bf473b79df23db7bf08095e3d1",
+   "mode": "RGB",
+   "size": [
+    1280,
+    1120
+   ],
+   "infoKeys": [
+    "srgb"
+   ],
+   "pixelsEqualToSourceBox": true
+  }
+ ],
+ "lanternOwnPixelCount": "NOT MEASURED: the still records hold no count by part; the ids draw would be a new draw",
+ "clockMountain": {
+  "compareStart": "10:03:18 PM",
+  "compareEnd": "10:03:19 PM",
+  "cutStart": "10:03:26 PM",
+  "cutEnd": "10:03:29 PM",
+  "date": "2026-12-13"
+ }
+}
