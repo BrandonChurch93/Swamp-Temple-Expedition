@@ -237,6 +237,41 @@ files; shared files asked line by line.
   wait (EEE3). `src/world/pool.ts` is the look builder's: before any foam mend, the diff and what else its lines draw
   go to the deputy. Further work on the old line waits (EEE4).
 
+## Dec 13, 2026, 7:24 PM MT: step A of RR4 (a) baked on `agent/escape-water-rr4` (EEE2, GGG3; the deputy's yes n4906)
+
+- Line `agent/escape-water-rr4`, cut from main at bd5306b0551f. Ahead of main: e73f3aa98 (the maker's three files
+  laid from 6a8ea2350), 5d7fb37c0 (the maker and shapes as they bake), 1c23a1f3c (the made files, the maker's paper,
+  one added test `src/scenes/escape/torrents-shapes.test.ts`). Pushed; nothing lands.
+- What changed: shapes only. Bodies run out toward a point, ragged edges as geometry, tongues, threads and a crown
+  as closed tubes, froth lumps at the foot, fewer fine drops. Lips are main's config lips to the point; no `_TORN`;
+  no config, layout, look, parts-list or existing test line touched (`npm run parts` NOT run: the parts list holds
+  main's sums for the two files; BELIEVED a parts check is red on that until the lead's word).
+- MEASURED: full set 8,454,856 B, 157,792 triangles, 96,462 points, sha256 16e60dcb…4865 (main's: 9,612,472 B,
+  157,504 triangles); smaller set 2,338,564 B, 41,912 triangles, sha256 6b88cf65…f11d. `--check` 0; two `--to` runs
+  the same sums. The maker stops itself over 10,000,000 (MEASURED once: stopped at 13,683,444 B, nothing written).
+- MEASURED, tests one file at a time, all green: torrents (8), torrents-top (1), made (9), torrents-shapes (3, added),
+  hero-escape-torrents (4), escape-waters (5), flying-water (6), risen-water (12), surfaces (71), world index (37),
+  core draw (14), particles (13), standins (39); tsc clean.
+- Still: `stills/still-hazel.png` (+ `.record.json`, `.jpg` for the eye): view escape.test, preview (4 samples),
+  tick 900, seed 1936, 1280x720, record's commit 1c23a1f3c, clean tree; PNG sha256
+  e92847271425cfc64c300ce0287ae1fd468f3664dd4faf962c68026fd29d7a72; 2,034 draw calls, 22,342,110 triangles, 157.9 s.
+  Room read before the draw: work 10,103 MB, memory disk 3,979 MB; built site 344 MB.
+- My eye, not a judgement (BELIEVED): no flat strap and no tidy hem any more; the tongues read as stiff blades or
+  feathers, hard edged; the bodies are still opaque cream (main's look, untouched); thin froth at the foot, mostly
+  under the water at tick 900; main's square flying particles stay. Haze and soft edges are step B's ground.
+- THE SLIP, in my words of 7:17 PM: between 7:05 and 7:14 PM I ran 5 tries (a1 to a5), each a maker run and one
+  rough draw (1280x720, one at a time), in my working tree only, none committed, none pushed; beside them 1 make
+  that stopped itself and wrote nothing, and 1 rough draw of main's own files. I read GGG3's "ONE bake" as the
+  committed file and its sheet still, and should have asked. From n4916 on: no maker run, bake or rough draw
+  without the deputy's written yes naming that one run. The 18 paths (12 under out/work/escape-water/tries, ignored
+  by main's own .gitignore, 9,878,863 B; 6 JPG under /tmp/look/esc, 2,115,512 B) lie on the work disk, kept, not
+  staged, not committed, never a panel. The made files of try a5 are copied to /tmp/tools/kept/a5-made.
+- Facts sent 7:15 PM (n4899): the leaving height is set in the maker's shapes, in config lips and in two layout
+  sentences; a lower lip cannot be made in the maker alone (torrents.test line 200). The lead: no change (n4906).
+- Next: wait for the deputy's ruling on the sheet. Step B (cut-out edges, mist in place of the mound) is a new ask.
+  Foam mend (DDD2): first the diff and what else the lines draw, to the deputy. Three rounds at most on a judged
+  view without a sheet (OOO4).
+
 ## Open words (Dec 13, 6:42 PM, n4863 and n4865)
 
   RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
