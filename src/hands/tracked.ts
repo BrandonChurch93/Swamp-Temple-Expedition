@@ -14,7 +14,7 @@
 //     waits or lies, the body, the blade's speed and whether it swings, whether the light is held up, the messages.
 //     Those are measures of the walk, made at a tick, and no frame makes them anew.
 // With the poses of the tick itself the slot it gives draws the same list as the state's own, number for number
-// (./tracked.test.ts). Pure: the slot it is given is not changed, the state is never written, and the same
+// (tests/core/headset-hands.test.ts). Pure: the slot it is given is not changed, the state is never written, and the same
 // arguments give the same slot. No key of the config is added for it.
 import type { Pose, Vec3, World } from '../walk/contract.ts';
 import { quatOfYaw, quatTimes, turned } from '../walk/geometry.ts';
