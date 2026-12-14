@@ -10,7 +10,7 @@
 // B, in the order of the list. The bracket test plays the speech model's clip first and then the clip of the
 // sound-effects model the config names, and says each in plain words. The lists set every take of the test list in
 // its group of the sound list, once. How anything sounds is not said: it is UNKNOWN until Brandon has listened.
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, afterAll, beforeAll } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -24,7 +24,7 @@ import { FACE_FILE, SHAPE, decodeAt, makeVideo, shapeFor } from '../../pipeline/
 import {
   BY_SOUND_MODEL, BY_SPEECH_MODEL, LETTERS, NOT_TO_BE_READ_OUT, bracketTestSounds, clipName, modelTestRecord, modelTestSounds, neverOf, pickOfA, seededStream,
   testSamplerLists,
-} from '../../pipeline/sound/lib/sound-test.mjs';
+} from '../../pipeline/sound/lib/sampler.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RATE = 48000;
@@ -34,6 +34,13 @@ const KBPS = 256;
 const LEVELS = { aimDb: -3, maxTurnUpDb: 20 };
 const SEED = 7;
 const db = (v) => 20 * Math.log10(v);
+
+// The tool makes its scratch folders (`sound-sampler-...`) in the system's scratch folder. For this file that is a
+// folder of the file's own, also for the tool started by node: tests/sound/sampler.test.mjs runs beside this file and
+// holds that no such folder stands in the system's at its end. It is put back when the file's tests have ended.
+const SCRATCH_WAS = process.env.TMPDIR;
+process.env.TMPDIR = fileDir();
+afterAll(() => { if (SCRATCH_WAS === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = SCRATCH_WAS; });
 
 // A config of the test's own: two sound models and a speech model with made-up names, so that no test here says
 // anything of the models that were bought from.

@@ -2932,7 +2932,7 @@
       "reviewPeakDb": -3,
       "reviewPeakDbNote": "The build's starting number, the manager's (addendum 005, rule 49): in the videos and in the audio file of the sound test each take plays with one gain, the same for the whole take, that puts its highest peak at this many dB under full scale. No file under sfx/ changes.",
       "modelTestSeed": 20261214,
-      "modelTestSeedNote": "The lead's number (Dec 14, 2026): the seed by which it is picked, anew for each sound of the model test, which model's clip is marked A in the video of the model test (kit/12-SOUND.md, 9: \"Which model is A is picked by seed for each sound and written in `audio/records/model-test.md`.\"). Read by pipeline/sound/lib/sampler.mjs and handed to pipeline/sound/lib/sound-test.mjs. The pick itself stands in that record and nowhere else, and is told to Brandon once he has answered Review stop 2, or sooner if he asks.",
+      "modelTestSeedNote": "The lead's number (Dec 14, 2026): the seed by which it is picked, anew for each sound of the model test, which model's clip is marked A in the video of the model test (kit/12-SOUND.md, 9: \"Which model is A is picked by seed for each sound and written in `audio/records/model-test.md`.\"). Read by pipeline/sound/lib/sampler.mjs (pickOfA). The pick itself stands in that record and nowhere else, and is told to Brandon once he has answered Review stop 2, or sooner if he asks.",
       "cues": [
         "A04",
         "A07",
