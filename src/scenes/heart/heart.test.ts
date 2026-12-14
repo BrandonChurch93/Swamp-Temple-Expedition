@@ -17,6 +17,7 @@ import { crown, crownStandIns, handedInOfCrown, hung } from './crown.ts';
 import { drawing } from './draw.ts';
 import { builtSheetsOf } from '../../../tests/scenes/checks.ts';
 import { partOf } from '../area.ts';
+import { beyondHandedIn, beyondOwn } from './beyond.ts';
 import { handedInPieces } from './roots.ts';
 import { bake, handedIn } from './stone.ts';
 import { mechanism, system, UNIT } from './system.ts';
@@ -105,7 +106,7 @@ describe('the heart, drawn', () => {
     const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
     const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
     const builtFaults = (rows: typeof onDisk.parts, admitted: readonly string[] = builtAlone): string[] => rows.flatMap((row) => {
-      const made = [...handedIn, ...handedInOfCrown, ...handedInPieces()].find((r) => r.part === row.id);
+      const made = [...handedIn, ...handedInOfCrown, ...handedInPieces(), ...beyondHandedIn].find((r) => r.part === row.id);
       // The one exception (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is drawn as a built sheet of water and nowhere
       // as a stand-in has no made file and may read built; it names no script.
       if (!made && admitted.includes(row.id) && !row.madeOf.script) return [];
@@ -132,9 +133,9 @@ describe('the heart, drawn', () => {
     // The tree's dressing is the heart's own too, and no thing of the layout (./stone.ts): its row stands under the
     // heading of the thing it clings to, and it has no stand-in to be drawn at rest.
     const things = partRows(sources, UNIT, [crown], idol);
-    const own = [crown, ...hung, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method }))];
+    const own = [crown, ...hung, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method })), beyondOwn];
     const asked = partRows(sources, UNIT, own, idol) as { parts: { id: string }[] };
-    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPieces()].some((r) => r.part === row.id) || builtAlone.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPieces(), ...beyondHandedIn].some((r) => r.part === row.id) || builtAlone.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     const list = greyAt();
     expect(partsFaults(sources, UNIT, file, list, own, idol)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own, idol)).not.toEqual([]);

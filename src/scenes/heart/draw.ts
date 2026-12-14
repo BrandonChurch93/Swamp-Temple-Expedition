@@ -11,6 +11,7 @@
 // where they are not, the thing is a grey box until the cut and is gone from it on, as before.
 import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
 import { goneDrawing } from '../logrun/takes.ts';
+import { beyondOf } from './beyond.ts';
 import { crownStandIns, hungOf, madeOf } from './crown.ts';
 import { ROOTS, rootsModels, rootsOf } from './roots.ts';
 import { dressingOf, stoneOf } from './stone.ts';
@@ -43,7 +44,8 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
     }
     // The tree's dressing (the roots down its trunk and over the altar) has no stand-in: it is drawn with the stone, lower by what the temple took it down.
     // So have the low boughs that hang under the crown (./crown.ts).
-    return [...things, ...rooted, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM)];
+    // Beyond the wall stands the jungle (./beyond.ts): outside the temple, so it does not go down with it.
+    return [...things, ...rooted, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM), ...beyondOf(world.sources)];
   },
 });
 
