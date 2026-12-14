@@ -23,7 +23,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { rootPath } from '../../tools/lib/config.mjs';
 
 /** The file the kept answers came from. One place to move, by the lead's word. */
-export const FROM = { commit: '591606c928b4fc0045fe1d905c71d352b5992bae', file: 'tools/lib/gate-core.mjs', blob: 'd859016a22c7ca36de38227fac8f68488ea87abe' };
+export const FROM = { commit: '65ccb543da5f2bc3ab48e54a5c4e4c4a561f9f1d', file: 'tools/lib/gate-core.mjs', blob: 'd859016a22c7ca36de38227fac8f68488ea87abe' };
 const KEPT = 'tests/tools/fixtures/gate-answers-0-4.json';
 /** The test files whose made-up trees are asked, in this order. */
 const FILES = ['gate.test.mjs', 'gate-phase1.test.mjs', 'gate-phase2.test.mjs', 'gate-phase3.test.mjs', 'gate-phase4.test.mjs'];
