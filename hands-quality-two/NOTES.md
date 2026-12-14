@@ -45,3 +45,16 @@ Cut from: code `cd121b2a` (round 2's head, agent/hands-quality), report `6653406
 - Not done: `out/look/hands-idol-close-preview.jpg` on the code branch still shows the idol before; the material's name still says green; the hooks and the disc are not of this take.
 - Next: wait on the deputy's word. The lantern and the lesser turn still wait as before (n4784).
 - Scratch kept: `/home/user/workspace/hq2-takes/idol` (every bake, the probes `see.py`, `seen.py`, `edit.py`, `merge.py`); the stills' own folder `out/work/idol` in the code tree. Nothing removed. A local tag `hq2-idol-first-try` and a loose commit `acf54c020` in the bake tree are not pushed and not needed.
+
+## 6:58 PM MT, Dec 13, 2026: the lantern's flame and glass, one try in code (the deputy's notes n4848, n4856, n4858; the lead's rulings KK3, LL1, TT3)
+
+- Asked: soft glow and halo, smoke stain at the top of the globe, reflections; the crack only if cheap. Code only, no bake, no sheet or model of the hands touched.
+- Done: one commit on `agent/hands-quality-two`, `3bfde4992` (parent `e08179883`), pushed. New keys a row may leave out, read in `src/world/look.ts`, laid in `src/world/surfaces.ts`, set in the hands' own two rows of `config/look.json` alone: `soot01`, `sootM`, `sootRagM`, `sootColour`, `clearMirror01`, `lampHalo`, `lampHaloM`, `lampHaloUp`, `lampHaloUpM` (glass); `glowEdge01` (flame). One added test file, `tests/world/lamp-glass.test.ts` (13 cases), one added line in `tests/QUICK-SET.txt`. No test changed.
+- The look builder (whose files look.ts and surfaces.ts are) was sent the commit; its yes or no goes to the deputy. Nothing lands before that.
+- MEASURED, the hands' view (preview, 1280 x 720, tick 0, seed 1936), `e08179883` beside `3bfde4992`, both clean: 14,144 px of 921,600 differ, all inside x 273 to 396, y 422 to 561 (the globe). Top of the globe 74, 66, 53 to 47, 40, 33; round the flame 112, 99, 71 to 158, 135, 97; the whole frame's mean the same (73, 61, 47).
+- MEASURED: the two lantern rows on this line do not hold main's numbers in eight standing keys (they hold the first builder's round 2, commit `b93db0cca`: glass colour, darkColour, rim01, clear01; flame colour, darkColour, glow, glowCore01). My commit changes none of them; the new keys were set by eye against the round 2 numbers, not main's.
+- Tests run, each alone: `tsc` 0; 79 files green (all of `tests/world`, `src/hands`, part of `tests/hands`, `tests/core/look-gather`, `tests/tools/look`). Not run: `tests/hands/page`, `reading`, `reading-places`, `route-emulator`, `route-hands` (page tests; the hands' emulator tests I did run left 2,076 MB of scratch in `out/work/test-hands-*`, which took the work disk from 4,262 to 1,835 MB free).
+- Still: `singles/frame-nd.png` with its record unedited; the key is with the deputy.
+- Not done: the crack (not cheap: a drawn line by the shape's own place, under a pixel wide at preview). The flame is the same size and still a pale teardrop.
+- BELIEF, what got worse: the globe's lower half reads a little milkier round the flame; the soot's streaks are regular and may read as a painted band; the flame's own outline is softened by the glow only, not changed.
+- Next: wait on the deputy's word.
