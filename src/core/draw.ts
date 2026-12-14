@@ -399,6 +399,7 @@ export interface FolderDrawing<Part = unknown> {
    * the whole walk (its `sources`: the config, the layout, the inventory, the sound list) to the things to draw. Pure.
    */
   draw(part: Part, tick: number, world: World): DrawList;
+  raised?(part: Part, tick: number, world: World): DrawList; // A second list, left out by every folder but one that needs it: joined after draw's list under the same contract check (../capture/world.ts, drawEach). Pure, like draw.
   /**
    * Left out by every folder but the one whose thing gives the light the walker carries (the hands'). Where the
    * flame of that light is in the world at this part of the state, in metres; null where none is carried or lit.
