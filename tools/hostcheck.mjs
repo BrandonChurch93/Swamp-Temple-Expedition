@@ -11,19 +11,20 @@
 // at the address; where that browser cannot reach the world there (a sign-in wall, no network), the line
 // reads UNKNOWN and never passes by silence. It is also read at a local server, named as that.
 // kit/05-ARCHITECTURE.md, Hosting and the live address; kit/07-QUALITY-BAR.md, Machine checks; addendum 001, Part A, rule 10.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { makeRecord, sha256OfFile, writeJson, writeText } from './lib/record.mjs';
 import { liveAddress } from './lib/status-core.mjs';
 import { launchBrowser, openPage } from './lib/browser.mjs';
 import { serveDist } from './lib/serve.mjs';
-import { FAIL, IGNORE_FILE, PASS, buildCall, hostcheckEnd, hostcheckSettings, ignoreRules, ignoredLine, listedFiles, siteLines, xrLine } from './lib/hostcheck-core.mjs';
+import { FAIL, IGNORE_FILE, PASS, buildCall, hostcheckEnd, hostcheckSettings, ignoreRules, ignoredLine, listedFiles, siteCopiesOf, siteLines, xrLine } from './lib/hostcheck-core.mjs';
 
 const { flags } = readFlags();
 const config = readConfig();
 let settings;
-try { settings = hostcheckSettings(config); } catch (error) { console.error(`hostcheck: ${error.message}`); process.exit(1); }
+let siteCopies;
+try { settings = hostcheckSettings(config); siteCopies = siteCopiesOf(config); } catch (error) { console.error(`hostcheck: ${error.message}`); process.exit(1); }
 const dist = rootPath('dist');
 // The build it runs: as today with no argument, with the mode handed on where --mode names one.
 let call;
@@ -74,6 +75,13 @@ const listed = ignoreText === null ? [] : listedFiles({
   bytes: (path) => { try { return statSync(rootPath(path)).size; } catch { return null; } },
 });
 const sumAt = (file) => { try { return sha256OfFile(file); } catch { return null; } };
+// The files the store tracks, as they lie on this machine: a file of dist/ that is one of them, outside what the
+// ignore file lists, is a file of the public tree. Where git gives no answer, none is tracked and no twin is let through.
+const trackedFiles = () => {
+  const got = spawnSync('git', ['ls-files', '-z'], { cwd: rootPath(), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  if (got.status !== 0) return [];
+  return got.stdout.split('\0').filter(Boolean).map((path) => { try { const stat = statSync(rootPath(path)); return stat.isFile() ? { path, bytes: stat.size } : null; } catch { return null; } }).filter(Boolean);
+};
 const soundRepo = config.elevenlabs?.sourceRepo ?? {};
 let packIndex = [];
 try { const index = JSON.parse(readFileSync(rootPath(soundRepo.packIndex ?? 'audio/packs.json'), 'utf8')); if (Array.isArray(index.packs)) packIndex = index.packs.filter((p) => p && typeof p.file === 'string' && typeof p.sha256 === 'string').map((p) => ({ file: p.file, sha256: p.sha256 })); } catch { /* no index: no pack is named, so none is taken for one */ }
@@ -82,6 +90,7 @@ site.push(ignoredLine({
   sumOfBuilt: (path) => sumAt(`${dist}/${path}`), sumOfListed: (path) => sumAt(rootPath(path)),
   must: typeof soundRepo.path === 'string' ? [soundRepo.path] : [],
   packs: typeof soundRepo.path === 'string' ? { index: packIndex, builtDir: 'audio', sourceDir: `${soundRepo.path}/${soundRepo.folders?.packs ?? 'packs'}` } : null,
+  siteCopies, tracked: trackedFiles(), sumOfTracked: (path) => sumAt(rootPath(path)),
 }));
 lines.push(...site);
 

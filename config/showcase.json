@@ -3306,6 +3306,10 @@
     },
     "hostcheck": {
       "addressWaitSeconds": 30,
+      "siteCopies": [
+        "out/work/deploy/site"
+      ],
+      "siteCopiesNote": "A starting value of the lead's ruling GC-3 of Dec 14, 2026. The folders of the tree that are kept copies of a built site: the machine that publishes holds one under out/. npm run hostcheck (tools/hostcheck.mjs), in its line site.ignored, lets a file of dist/ through whose twin lies inside one of these folders at the same path within that copy as the file's own path within dist/; a twin at any other path fails as before.",
       "note": "The build's starting number (Dec 3, 2026) for npm run hostcheck (tools/hostcheck.mjs): how long its browser waits at an address for the world to answer before the line on the headset feature (host.xrCheck) reads UNKNOWN."
     },
     "judged": {

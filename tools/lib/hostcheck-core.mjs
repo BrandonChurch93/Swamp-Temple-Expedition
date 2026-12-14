@@ -27,6 +27,19 @@ export function hostcheckSettings(config) {
 }
 
 /**
+ * The kept copies of a built site (`tools.hostcheck.siteCopies`): folders of the tree, each written from the root
+ * with `/` between its names. No key is no kept copy. A key that is no list of folder names throws: the check does
+ * not guess which twins are let through.
+ */
+export function siteCopiesOf(config) {
+  const got = config?.tools?.hostcheck?.siteCopies;
+  if (got === undefined) return [];
+  const names = Array.isArray(got) ? got.map((dir) => (typeof dir === 'string' ? dir.replace(/^\/+|\/+$/g, '') : '')) : null;
+  if (!names || names.some((dir) => dir === '' || dir.split('/').some((part) => part === '' || part === '.' || part === '..'))) throw new Error('config/showcase.json holds no list of folders in tools.hostcheck.siteCopies');
+  return names;
+}
+
+/**
  * The files of the site that a page, a script or a style sheet names: src and href of the tags, the imports of
  * a script, the url() of a style sheet. With `later`, the files a script fetches by `import(...)` count too.
  */
@@ -258,12 +271,21 @@ export function listedFiles({ rules, entries, bytes, skip = ['.git', 'dist'] }) 
  *                 rule. So one file of dist/ is no failure here, and only this one: a file at builtDir/<file>, with
  *                 the sum the index holds for <file>, whose twin under the rules is sourceDir/<file>. It is named
  *                 in the line. Any other file of dist/ that is a listed file byte for byte fails, by both names.
+ *   siteCopies    folders of the tree that are kept copies of a built site (`tools.hostcheck.siteCopies`; the lead's
+ *                 ruling GC-3 of Dec 14, 2026: the machine that publishes holds a kept copy of a built site under
+ *                 out/). A twin that lies inside one, at the same path within that copy as the file's own path
+ *                 within dist/, is the same file of the same site and no failure. At any other path it fails.
+ *   tracked       every file the store tracks, as { path, bytes }, and `sumOfTracked` (path) its sha256 or null. A
+ *                 file of dist/ that is, byte for byte, a tracked file OUTSIDE what the ignore file lists is a file
+ *                 of the public tree, shipped rightly, whatever twins it has (the same ruling). A tracked file that
+ *                 a rule lists lets nothing through.
+ * A twin let through is counted in the line by its kind: pack, site copy, tracked. Every other twin fails.
  * It holds two things: no file of dist/ lies at a path a rule lists, read with dist/ as the root; and no file of
  * dist/ is, byte for byte, a file that a rule lists on this machine (first by size, then by sha256). An empty file
  * is a copy of nothing and is not held. What it cannot hold it says: a rule it cannot read, or a sum it could
  * not take, reads UNKNOWN, never a pass; a rule under which nothing lies on this machine is named as that.
  */
-export function ignoredLine({ text, built, listed = [], sumOfBuilt, sumOfListed, must = [], packs = null }) {
+export function ignoredLine({ text, built, listed = [], sumOfBuilt, sumOfListed, must = [], packs = null, siteCopies = [], tracked = [], sumOfTracked = () => null }) {
   const id = 'site.ignored';
   const few = (list, n = 6) => `${list.slice(0, n).join('; ')}${list.length > n ? `; and ${list.length - n} more` : ''}`;
   if (typeof text !== 'string') return { id, result: FAIL, text: `the tree holds no ${IGNORE_FILE}: nothing says what must not ship (kit/05-ARCHITECTURE.md, Hosting and the live address)` };
@@ -282,6 +304,17 @@ export function ignoredLine({ text, built, listed = [], sumOfBuilt, sumOfListed,
   const sumOf = (kind, path, ask) => { const key = `${kind}:${path}`; if (!sums.has(key)) sums.set(key, ask(path) ?? null); return sums.get(key); };
   const copies = [];
   const shippedPacks = [];
+  const inSiteCopy = [];
+  const asTracked = [];
+  const kept = siteCopies.map((dir) => String(dir).replace(/^\/+|\/+$/g, '')).filter(Boolean);
+  // The tracked files outside what the rules list, by size: read for their sums only where a file of dist/ has a twin.
+  const trackedBySize = new Map();
+  for (const t of tracked) { if (t.bytes === 0 || listedBy(rules, t.path)) continue; if (!trackedBySize.has(t.bytes)) trackedBySize.set(t.bytes, []); trackedBySize.get(t.bytes).push(t); }
+  const publicTwin = new Map();
+  const trackedTwinOf = (f, mine) => {
+    if (!publicTwin.has(f.path)) publicTwin.set(f.path, (trackedBySize.get(f.bytes) ?? []).find((t) => sumOf('tracked', t.path, sumOfTracked) === mine) ?? null);
+    return publicTwin.get(f.path);
+  };
   const noSum = [];
   const empty = built.filter((f) => f.bytes === 0).length;
   for (const f of built) {
@@ -296,16 +329,20 @@ export function ignoredLine({ text, built, listed = [], sumOfBuilt, sumOfListed,
       if (theirs !== mine) continue;
       const pack = packs && f.path.startsWith(`${packs.builtDir}/`) ? packs.index.find((p) => `${packs.builtDir}/${p.file}` === f.path) : null;
       if (pack && pack.sha256 === mine && l.path === `${packs.sourceDir}/${pack.file}`) shippedPacks.push(f.path);
+      else if (kept.some((dir) => l.path === `${dir}/${f.path}`)) inSiteCopy.push(`dist/${f.path} (${l.path})`);
+      else if (trackedTwinOf(f, mine)) asTracked.push(`dist/${f.path} (the tracked ${trackedTwinOf(f, mine).path}; twin ${l.path})`);
       else copies.push(`dist/${f.path} is ${l.path} (listed by "${l.rule}")`);
     }
   }
+  const letThrough = [[shippedPacks.length, 'pack'], [inSiteCopy.length, 'site copy'], [asTracked.length, 'tracked']].filter(([n]) => n > 0).map(([n, kind]) => `${n} ${kind}`).join(', ');
   const faults = [];
   if (atPath.length) faults.push(`${atPath.length} file(s) of dist/ lie at a path ${IGNORE_FILE} lists: ${few(atPath.map((x) => `dist/${x.f.path} (rule "${x.rule.text}")`))}`);
   if (copies.length) faults.push(`${copies.length} file(s) of dist/ are, byte for byte, a file ${IGNORE_FILE} lists: ${few(copies)}`);
-  if (faults.length) return { id, result: FAIL, text: faults.join('. ') };
+  if (faults.length) return { id, result: FAIL, text: `${faults.join('. ')}${inSiteCopy.length || asTracked.length ? `. Twins let through, by kind: ${letThrough}` : ''}` };
   if (noSum.length) return { id, result: UNKNOWN, text: `${[...new Set(noSum)].length} file(s) could not be read for their sha256, so whether dist/ holds a listed file is not known: ${few([...new Set(noSum)])}` };
 
   const listing = rules.filter((r) => !r.negated).map((r) => { const n = listed.filter((l) => l.rule === r.text).length; return `${r.text} ${n === 0 ? '(nothing lies there on this machine)' : `(${n} files)`}`; });
   const packWords = shippedPacks.length ? `; ${shippedPacks.length} sound pack(s) the index names lie in dist/ as the kit has them ship (kit/12-SOUND.md, 10), each with the index's sum: ${few(shippedPacks.map((p) => `dist/${p}`))}` : '';
-  return { id, result: PASS, text: `${IGNORE_FILE} lists ${listing.join(', ')}; of the ${built.length} files of dist/ none lies at a path it lists, and none is byte for byte one of the ${listed.length} files it lists on this machine${empty ? ` (${empty} empty file(s) of dist/ are a copy of nothing and are not held)` : ''}${packWords}` };
+  const ruledWords = inSiteCopy.length || asTracked.length ? `; let through by the lead's ruling GC-3 of Dec 14, 2026${inSiteCopy.length ? `: ${inSiteCopy.length} twin(s) inside a kept copy of a built site (${kept.join(', ')}), each at the file's own path within dist/: ${few(inSiteCopy, 3)}` : ''}${asTracked.length ? `: ${asTracked.length} twin(s) of a file of dist/ that is byte for byte a tracked file outside what ${IGNORE_FILE} lists: ${few(asTracked, 3)}` : ''}; twins let through, by kind: ${letThrough}` : '';
+  return { id, result: PASS, text: `${IGNORE_FILE} lists ${listing.join(', ')}; of the ${built.length} files of dist/ none lies at a path it lists, and none is byte for byte one of the ${listed.length} files it lists on this machine${empty ? ` (${empty} empty file(s) of dist/ are a copy of nothing and are not held)` : ''}${packWords}${ruledWords}` };
 }
