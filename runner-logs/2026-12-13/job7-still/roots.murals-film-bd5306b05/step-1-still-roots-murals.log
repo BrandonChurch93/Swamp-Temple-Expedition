@@ -1,0 +1,15 @@
+# step 1-still-roots-murals
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm run still -- --scene world --view roots.murals --tier film
+# start: 2026-12-13 6:40:56 PM MT
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.murals --tier film
+
+still: out/work/stills/view-roots.murals-film-2720x1530.png
+  the world, the view roots.murals in the state it names: the preset setback.roots.cutWebs at tick 0; from the eyes of a walker who stands at the place the view names (x 0.8, z -16, facing -86.58 degrees), looking at the point [2.475,1.7,-16.1]; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 1303.22 s to draw, 2.44 s to load
+  of the 1303.223 s to draw: 1302.471 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.751 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 786e57aeab1d184052ff1e8baa3475d6ed066325241e7927776fea424055ff01
+  No stand-in piece is in the list the picture is drawn from: it names 325 built models of 321 parts and 11 built sheets of water of 11 parts.
+# rc: 0; end: 2026-12-13 7:02:45 PM MT

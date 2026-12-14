@@ -1,0 +1,11 @@
+job 7, n4850: still of roots.murals at the film tier on main bd5306b05, the config's seed 1936, with its record and log. MEASURED by code; the picture was not opened.
+file: view-roots.murals-film-2720x1530.png, 4440112 bytes, PNG header 2720 x 1530
+sha256 (of the copy here): 786e57aeab1d184052ff1e8baa3475d6ed066325241e7927776fea424055ff01
+sha256 (the record): 786e57aeab1d184052ff1e8baa3475d6ed066325241e7927776fea424055ff01; the same: true
+commit (the record, code.commit, the page own): bd5306b0551f21230a57eeaf6c63a57edf274963; commitDirty false; git head of the tree: bd5306b0551f21230a57eeaf6c63a57edf274963; the same: true
+tree: 1a2b9948ffee6ae0671b26dc06fb994e39804500; changed files now: 0
+dist: built from this head in this tree by npm run build at 5:43:17 PM MT Dec 13; the same build as stills (b) and (c) of job 5.
+view roots.murals; state preset setback.roots.cutWebs, tick 0; ofState true, tickAsked null; camera null
+tier film; diagnostic null; seed 1936; scene world; stand-ins: []
+command: npm run still -- --scene world --view roots.murals --tier film (no --seed given: the config's seed, which the record names); drawn 6:40:56 to 7:02:45 PM MT Dec 13, 1,309 s; 16 samples
+graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); browser build 1255

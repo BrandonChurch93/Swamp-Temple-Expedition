@@ -1,0 +1,17 @@
+job 7, n4850: one still of the view roots.murals at the film tier, by npm run still, on main bd5306b05 in wt-3r2 (clean; dist built there from that head at 5:43:17 PM MT Dec 13, the build of stills (b) and (c)); the config's seed, 1936
+head: bd5306b0551f21230a57eeaf6c63a57edf274963
+tree: 1a2b9948ffee6ae0671b26dc06fb994e39804500
+tree changed files at start: 0
+node v20.20.2, npm 10.8.2, 4 processors
+SOUND_CREDENTIAL set: 0
+stop lines: work disk under 2000 MB, memory disk under 2200 MB
+start: 2026-12-13 6:40:56 PM MT
+step 1-still-roots-murals
+  command: npm run still -- --scene world --view roots.murals --tier film
+  start: 2026-12-13 6:40:56 PM MT; free before: work 6254 MB, memory disk 3979 MB, memory available 7197 MB
+  rc: 0
+  end: 2026-12-13 7:02:45 PM MT; seconds: 1309; free after: work 6250 MB, memory disk 3979 MB
+end: 2026-12-13 7:02:53 PM MT
+least free in the run (the monitor, every 10 s): work 6249 MB, memory disk 3979 MB, memory available 5337 MB
+tree changed files at end: 0
+red or stopped: 0
