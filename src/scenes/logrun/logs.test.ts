@@ -159,6 +159,41 @@ describe('the log run\'s made logs', () => {
     });
   });
 
+  it('holds the drawn spikes of each log near the walk\'s shape of that log, on each of its four sides across the log, by the bound of the config; the broken copies are found', () => {
+    // What the walker sees and what the walk meets agree: the walk stops the walker at the faces of a log's box
+    // (src/walk/logline.ts, `logShape`), and there he sees air between that face and the nearest drawn spike. The
+    // test above holds one half (no drawn point stands out of the box); this one holds the other: on no side across
+    // the log is that air more than units.logrun.build.logSpikeAirMaxM, in metres. The bound is the config's own.
+    const maxAirM = buildOf<StoneBuild & { logSpikeAirMaxM?: unknown }>(sources, UNIT).logSpikeAirMaxM;
+    expect(typeof maxAirM === 'number' && maxAirM > 0, 'units.logrun.build.logSpikeAirMaxM is no number above zero').toBe(true);
+    const bound = maxAirM as number;
+    /** The air on each of the four sides across a log (x and y, both ways), in metres: from the point of the drawn log that reaches farthest to that side, the tip of a spike, to the face of the walk's shape on that side. */
+    const airOf = (points: ArrayLike<number>, shape: { centre: readonly number[]; size: readonly number[] }): number[] => {
+      const { min, max } = boundsOf(points);
+      return [0, 1].flatMap((k) => [min[k] - (shape.centre[k] - shape.size[k] / 2), shape.centre[k] + shape.size[k] / 2 - max[k]]);
+    };
+    const rest = mechanism.rest(world);
+    logs.forEach((log, i) => {
+      const file = trianglesOf(readGlb(pathOf(rowOf(log.part, PIECES.log)!.file)));
+      expect(file.length, log.part).toBeGreaterThan(0);
+      for (const tick of [0, 37, 135]) {
+        // The drawn log: the points of its file, moved as the page's list moves the file at this tick (never turned: the second test). The walk's shape: the one the walk meets the log with at the same tick.
+        const body = drawing.draw(rest, tick, world).find((t): t is BuiltModel => t.is === 'model' && t.part === log.part && t.piece === PIECES.log)!;
+        const drawn = Array.from(file, (v, n) => v + body.pose.p[n % 3]);
+        const { shape } = logAt(rest, i, tick, world);
+        const air = airOf(drawn, shape);
+        expect(Math.max(...air), `${log.part}, tick ${tick}: ${Math.max(...air).toFixed(4)} m of air between the walk's shape and the farthest drawn spike on a side (x-, x+, y-, y+: ${air.map((a) => a.toFixed(4)).join(', ')})`).toBeLessThanOrEqual(bound);
+        // The broken copies, against the same shape: the bare log of the layout, without a spike; the made log drawn
+        // thinner, its spikes pulled in toward its axis; the made log drawn aside from where the walk has it, by twice the bound.
+        const c = shape.centre; const half = log.solid.size![0] / 2; const thinner = 1 - (4 * bound) / shape.size[0];
+        const bare = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].flatMap((z) => [c[0] + x * half, c[1] + y * half, c[2] + (z * log.solid.length!) / 2])));
+        expect(Math.max(...airOf(bare, shape)), log.part).toBeGreaterThan(bound);
+        expect(Math.max(...airOf(drawn.map((v, n) => (n % 3 === 2 ? v : c[n % 3] + (v - c[n % 3]) * thinner)), shape)), log.part).toBeGreaterThan(bound);
+        expect(Math.max(...airOf(drawn.map((v, n) => (n % 3 === 0 ? v + 2 * bound : v)), shape)), log.part).toBeGreaterThan(bound);
+      }
+    });
+  });
+
   it('wears on each log a colour sheet of its own for its bark, with the folder\'s own relief; a copy with a log\'s row lost wears the folder\'s colour again and is found', () => {
     // The lead's note n2590 (Dec 4, 2026, 5:14 PM MT), point 2a: "the logs are bright orange ... Bring the logs to the
     // picture's dark wet wood". The folder's bark sheet is the swamp's red-brown; the logs' files wear the grey one the
