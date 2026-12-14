@@ -1,0 +1,134 @@
+// The new files of pipeline/sound make no network call: the tool of the samplers and of the listening file
+// (pipeline/sound/lib/sampler.mjs) and its lists (pipeline/sound/lib/sampler-core.mjs). Beside
+// tests/sound/no-network.test.mjs, which holds the placing; that file and its trap are not changed.
+//
+// Three ways: (1) by reading: every new file, and every file it loads, names no module that opens an address,
+// holds no fetch, no address and no word of git, and starts two programs by name, ffmpeg and ffprobe; the file that
+// calls the service, the file whose question fetches first, the buying and sound.mjs are not among them; (2) by
+// running the tool in a child process in which every way to open an address throws and is written down
+// (./no-network-trap.cjs); (3) the same run where no network is (`unshare -rn`) gives the same file, byte for byte.
+// Every sound is a tone made by sums; no file of the private sound repo is read or written; nothing is bought.
+import { describe, it, expect } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { rootPath } from '../../tools/lib/config.mjs';
+import { tonePcm, workDir } from './helpers.mjs';
+import { wavBytes } from '../../pipeline/sound/lib/wav.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const TRAP = join(HERE, 'no-network-trap.cjs');
+// Every new file of pipeline/sound. A file added there later is named here, or the first test fails.
+const NEW_FILES = ['pipeline/sound/lib/sampler.mjs', 'pipeline/sound/lib/sampler-core.mjs'];
+// The files of pipeline/sound that stood before them, as the tree held them when these were written.
+const STOOD_BEFORE = ['lib/buy.mjs', 'lib/cause.mjs', 'lib/checks.mjs', 'lib/code.mjs', 'lib/fix.mjs', 'lib/format.mjs', 'lib/ledger.mjs', 'lib/onmain.mjs', 'lib/pack.mjs', 'lib/place.mjs', 'lib/plan.mjs', 'lib/prompts.mjs', 'lib/records.mjs', 'lib/service.mjs', 'lib/wav.mjs'];
+// The modules a new file or a file it loads may name beside files of the repo. None opens an address.
+const NODE_MODULES_ALLOWED = ['node:child_process', 'node:crypto', 'node:fs', 'node:os', 'node:path', 'node:url', 'node:zlib'];
+// The files that reach out, or that start what reaches out: no new file loads one.
+const REACH_OUT = ['pipeline/sound/sound.mjs', 'pipeline/sound/lib/service.mjs', 'pipeline/sound/lib/code.mjs', 'pipeline/sound/lib/buy.mjs', 'pipeline/sound/lib/format.mjs', 'pipeline/sound/lib/onmain.mjs', 'pipeline/sound/placing.mjs'];
+const GIT_REACHES_OUT = ['fetch', 'pull', 'push', 'clone', 'ls-remote', 'remote', 'submodule', 'archive', 'bundle', 'request-pull', 'send-email', 'credential'];
+
+/** Every file a root loads, by the import lines of each, with the modules they name that are no file of the repo. */
+function closure(roots) {
+  const files = new Map();
+  const outside = new Set();
+  const visit = (path) => {
+    if (files.has(path)) return;
+    const text = readFileSync(rootPath(path), 'utf8');
+    files.set(path, text);
+    for (const m of text.matchAll(/(?:^|\n)\s*(?:import|export)\s[^;]*?from\s+['"]([^'"]+)['"]|(?:^|\n)\s*import\s+['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)|\brequire\(\s*['"]([^'"]+)['"]\s*\)/g)) {
+      const name = m[1] ?? m[2] ?? m[3] ?? m[4];
+      if (name.startsWith('.')) visit(join(dirname(path), name)); else outside.add(name);
+    }
+  };
+  roots.forEach(visit);
+  return { files, outside: [...outside].sort() };
+}
+const codeOf = (text) => text.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n');
+
+describe('the new files of pipeline/sound make no network call', () => {
+  it('the new files are the two named here: a file added to pipeline/sound is held by this test or by the placing\'s', () => {
+    const all = [];
+    const walk = (dir) => { for (const e of readdirSync(rootPath(dir), { withFileTypes: true })) { if (e.isDirectory()) walk(`${dir}/${e.name}`); else all.push(`${dir}/${e.name}`); } };
+    walk('pipeline/sound');
+    const stood = ['pipeline/sound/sound.mjs', 'pipeline/sound/placing.mjs', ...STOOD_BEFORE.map((f) => `pipeline/sound/${f}`)];
+    for (const path of NEW_FILES) expect(all).toContain(path);
+    for (const path of all.filter((p) => /\.(mjs|cjs|js|ts)$/.test(p))) expect([...stood, ...NEW_FILES], `${path} is a file of pipeline/sound that no list of this test names`).toContain(path);
+  });
+
+  it('by reading: the files they load name no module that opens an address, hold no fetch and no address, and start ffmpeg and ffprobe alone', () => {
+    const { files, outside } = closure(NEW_FILES);
+    for (const path of NEW_FILES) expect([...files.keys()]).toContain(path);
+    for (const name of outside) expect(NODE_MODULES_ALLOWED, `a file the tool loads names ${name}`).toContain(name);
+    for (const path of REACH_OUT) {
+      expect(existsSync(rootPath(path)), path).toBe(true);
+      expect([...files.keys()], `the tool loads ${path}`).not.toContain(path);
+    }
+    for (const [path, text] of files) {
+      const code = codeOf(text);
+      expect(code, path).not.toMatch(/\bfetch\b|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bimport\s*\(|\brequire\s*\(/);
+      expect(code, path).not.toMatch(/https?:\/\/|wss?:\/\//);
+      for (const word of GIT_REACHES_OUT) expect(code, `${path} names git ${word}`).not.toMatch(new RegExp(`['"\`]${word}['"\`]`));
+      expect(code, path).not.toMatch(/\bexecSync\b|\bexecFileSync\b|\bexecFile\b|(?<!\.)\bexec\(|(?<!\.)\bfork\(|(?<!\.)\bspawn\(|shell:\s*true/);
+    }
+    // The programs named to be started, in every file of the closure: ffmpeg and ffprobe, each by its name.
+    const started = [...files.values()].flatMap((text) => [...text.matchAll(/\bspawnSync\(\s*'([^']+)'/g)].map((m) => m[1]));
+    expect([...new Set(started)].sort()).toEqual(['ffmpeg', 'ffprobe']);
+    const byAName = [...files.values()].flatMap((text) => [...text.matchAll(/\bspawnSync\(\s*([a-zA-Z_]\w*)\s*,/g)].map((m) => m[1]));
+    expect(byAName).toEqual([]);
+    // The lists themselves load one module of node, which packs and unpacks bytes, and nothing else.
+    expect(closure(['pipeline/sound/lib/sampler-core.mjs'])).toMatchObject({ outside: ['node:zlib'] });
+    expect([...closure(['pipeline/sound/lib/sampler-core.mjs']).files.keys()]).toEqual(['pipeline/sound/lib/sampler-core.mjs']);
+    // No word of buying: no credential is read and no credit is named in a new file.
+    for (const path of NEW_FILES) expect(codeOf(files.get(path)), path).not.toMatch(/SOUND_CREDENTIAL|process\.env|credits?\b|elevenlabs\.(cap|order|list)\b/);
+    // The control: the same reading sees the file that calls the service for what it is.
+    const service = codeOf(readFileSync(rootPath('pipeline/sound/lib/service.mjs'), 'utf8'));
+    expect(/\bfetch\b|https?:\/\//.test(service)).toBe(true);
+  });
+
+  it('by running: the tool asks nothing of the network and starts only ffmpeg and ffprobe; where no network is, the file is the same byte for byte', () => {
+    const dir = workDir();
+    const files = [220, 440].map((hz, i) => { const p = join(dir, `tone-${i + 1}.wav`); writeFileSync(p, wavBytes(tonePcm({ seconds: 0.5, sampleRate: 48000, channels: 1, hz, peak: 0.3 }), { channels: 1, sampleRate: 48000 })); return p; });
+    const list = join(dir, 'list.json');
+    writeFileSync(list, JSON.stringify({ sounds: files.map((file, i) => ({ cue: `T0${i + 1}`, take: `T0${i + 1}.1`, takeNumber: 1, name: `Tone ${i + 1}`, description: 'A plain tone made by sums.', file, checks: { passed: true, failed: [] }, placed: 'placeholder' })) }));
+    const once = (name, noNet) => {
+      const log = join(dir, `${name}.jsonl`);
+      const env = { ...process.env, NO_NETWORK_LOG: log, GIT_ALLOW_PROTOCOL: 'file', GIT_TERMINAL_PROMPT: '0' };
+      delete env.SOUND_CREDENTIAL;
+      delete env.NODE_OPTIONS;
+      const args = ['--require', TRAP, rootPath('pipeline/sound/lib/sampler.mjs'), '--sampler', '--list', list, '--number', '01', '--group', 'Tones', '--audio-kbps', '256', '--out', join(dir, name)];
+      const run = noNet ? spawnSync('unshare', ['-rn', process.execPath, ...args], { cwd: rootPath(), env, encoding: 'utf8' }) : spawnSync(process.execPath, args, { cwd: rootPath(), env, encoding: 'utf8' });
+      expect(run.status, run.stderr).toBe(0);
+      const entries = readFileSync(log, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+      expect(entries[0]).toEqual({ kind: 'trap', laid: true, credential: 'unset' });
+      expect(entries.filter((e) => e.kind === 'network')).toEqual([]);
+      const spawns = entries.filter((e) => e.kind === 'spawn');
+      expect(spawns.length).toBeGreaterThanOrEqual(5);
+      for (const s of spawns) {
+        expect(['ffmpeg', 'ffprobe'], `${s.command} ${s.args.join(' ')}`).toContain(s.command);
+        for (const arg of s.args) expect(arg, `${s.command} ${s.args.join(' ')}`).not.toMatch(/:\/\/|^[\w.-]+@[\w.-]+:/);
+        expect(s.by).toBe('spawnSync');
+        expect(s).not.toHaveProperty('started');
+      }
+      const made = readdirSync(join(dir, name)).filter((f) => f.endsWith('.mp4'));
+      expect(made).toEqual(['Swamp Temple Expedition - Sound Sampler 01 - Tones - 1280x720.mp4']);
+      return createHash('sha256').update(readFileSync(join(dir, name, made[0]))).digest('hex');
+    };
+    const withNet = once('with', false);
+    const without = once('without', true);
+    expect(without).toBe(withNet);
+  });
+
+  it('the control: the trap traps, and the tool with an address handed to it reaches nothing', () => {
+    const dir = workDir();
+    const log = join(dir, 'trap.jsonl');
+    const env = { ...process.env, NO_NETWORK_LOG: log };
+    delete env.NODE_OPTIONS;
+    const run = spawnSync(process.execPath, ['--require', TRAP, '-e', "try { fetch('http://127.0.0.1:9/') } catch (e) { process.exitCode = 7 }"], { env, encoding: 'utf8' });
+    expect(run.status).toBe(7);
+    const entries = readFileSync(log, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    expect(entries.filter((e) => e.kind === 'network')).toEqual([{ kind: 'network', what: 'fetch' }]);
+  });
+});
