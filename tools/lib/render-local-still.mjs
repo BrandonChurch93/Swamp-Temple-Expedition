@@ -47,26 +47,29 @@ export const stillWords = (read) => (read ? 'the world, a frame of a take of the
  * Draws the still on an open page. `capture` is the capture module; `read` the take as stillTake gave it, or null.
  * Gives `drawn` (the frame as the capture module hands it back) and `first` (the first frame after the load, drawn and
  * timed apart, where the heavy test scene is drawn; else null). Throws where the still is not of the format's size.
+ * Where the session carries a writer of rows (`session.step`, tools/lib/page-rows.mjs: the step that writes the
+ * reference), each load and each frame is handed to it as a step, and it says a row of words before the call.
  */
 export async function drawStill({ session, capture, config, read, frame, format }) {
   let drawn; let first = null;
+  const step = session.step ?? ((_words, run) => run());
   if (read) {
     const query = WORLD_ADDRESS;
     const before = worldFaults({ world: session.info?.world ?? null, query });
     if (before.length) throw new Error(`the page cannot play the take: ${before.join('; ')}`);
-    const loaded = await capture.loadTake(session, read.take);
+    const loaded = await step('the load of the take', () => capture.loadTake(session, read.take));
     await mayRecord(session, loaded, { given: true });
     const after = worldFaults({ world: session.info.world, query, loaded, take: read.take });
     if (after.length) throw new Error(`the page did not play the take: ${after.join('; ')}`);
-    drawn = await capture.drawFrame(session, frame);
+    drawn = await step(`the drawing of frame ${frame}`, () => capture.drawFrame(session, frame));
     await mayKeep(session, loaded, frame, { given: true });
   } else {
-    const loaded = await mayRecord(session, await capture.loadTake(session, capture.standInTake(config)), { given: false });
+    const loaded = await mayRecord(session, await step('the load of the take', () => capture.loadTake(session, capture.standInTake(config))), { given: false });
     // The first frame after a load pays for compiling the programs: it is drawn and timed apart, as budget does.
-    first = await capture.drawFrame(session, 0);
+    first = await step('the drawing of frame 0', () => capture.drawFrame(session, 0));
     await mayKeep(session, loaded, 0, { given: false });
     await session.page.evaluate((t) => window.showcase.setTier(t), STILL_TIER);
-    drawn = await capture.drawFrame(session, frame);
+    drawn = await step(`the drawing of frame ${frame}`, () => capture.drawFrame(session, frame));
     await mayKeep(session, loaded, frame, { given: false });
   }
   if (drawn.width !== format.width || drawn.height !== format.height) throw new Error(`the still came out ${drawn.width}x${drawn.height}, not ${format.width}x${format.height}`);

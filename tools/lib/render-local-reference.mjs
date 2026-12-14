@@ -87,7 +87,9 @@ export async function runReference({ flags = {}, config, say = console.log, load
   const side = await load();
   const opened = await side.open(opening);
   next(`the page is open after ${round(opened?.loadSeconds) ?? 'unmeasured'} s`);
-  const { capture, session } = telling({ capture: side.capture, session: opened, say: next });
+  const capture = side.capture;
+  // The session carries the writer of the rows: drawStill hands it each load and each frame as a step (tools/lib/page-rows.mjs).
+  const session = telling({ session: opened, say: next });
   try {
     const graphics = session?.info?.graphics ?? null;
     if (typeof graphics?.renderer !== 'string' || graphics.renderer.trim() === '') throw new Error('the page gave no words on its renderer: the record of a reference holds them, so nothing was drawn or written');
