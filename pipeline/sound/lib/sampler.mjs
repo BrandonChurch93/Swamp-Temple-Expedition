@@ -57,7 +57,7 @@ export const SHAPE = Object.freeze({
   // The proof on the drawn frames: how far a pixel of the ground may stand from the ground's colour, from where a
   // pixel is ink, the room around a line's box, the longest straight run of ink along a row as a part of the largest
   // letter size, and how far a line's ink may be from its planned width, as a part of its letter size.
-  proof: Object.freeze({ groundTolerance: 6, inkThreshold: 60, boxPadPx: 8, maxRunOfSize: 1.5, widthToleranceOfSize: 0.75 }),
+  proof: Object.freeze({ groundTolerance: 6, inkThreshold: 60, boxPadPx: 8, maxRunOfSize: 1.5, widthToleranceOfSize: 0.3 }),
   // A sampler: how far the one gain is lowered when the encoded file's true peak passes the bound, and how often.
   sampler: Object.freeze({ stepDb: 0.1, tries: 4 }),
 });

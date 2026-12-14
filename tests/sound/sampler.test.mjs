@@ -59,7 +59,7 @@ describe('the listening file, made from tones', () => {
   const sounds = [
     row(1, { sound: tone({ hz: 220, seconds: 1.2, peak: 0.5 }) }),
     row(2, { sound: tone({ hz: 440, seconds: 0.8, peak: 0.02 }), checks: { passed: false, failed: ['loop ends loudness'] }, placed: 'not placed' }),
-    row(3, { sound: tone({ hz: 660, seconds: 2.5, peak: 0.9, channels: 2 }) }),
+    row(3, { sound: tone({ hz: 660, seconds: 2.5, peak: 0.9, channels: 2 }), description: 'AVAVAVAV To Ty Wa: pairs the face draws together. The office waffle, fi fl ff: letters the face joins. The line drawn is the line planned.' }),
     row(4, { found: false, checks: null, placed: 'not placed' }),
   ];
   const LEVELS = { aimDb: -3, maxTurnUpDb: 20 };

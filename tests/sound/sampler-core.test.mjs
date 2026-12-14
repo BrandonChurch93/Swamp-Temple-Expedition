@@ -25,11 +25,29 @@ describe('the face and the breaking of lines', () => {
     expect(face.ascender).toBeGreaterThan(0);
     expect(face.descender).toBeLessThan(0);
     expect(widthOf('', 30, face)).toBe(0);
-    expect(widthOf('ab', 30, face)).toBeCloseTo(widthOf('a', 30, face) + widthOf('b', 30, face), 9);
     expect(widthOf('ab', 60, face)).toBeCloseTo(2 * widthOf('ab', 30, face), 9);
     expect(widthOf('W', 30, face)).toBeGreaterThan(widthOf('i', 30, face));
     expect(() => widthOf('a\u4e2db', 30, face)).toThrow(/has no letter/);
     expect(() => readFace(Buffer.from('wOF2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'latin1'))).toThrow(/WOFF2/);
+  });
+
+  it('measures a line as it is drawn: a pair the face draws together is narrower than its two letters, and letters the face joins are one shape', () => {
+    const alone = (text) => [...text].reduce((sum, ch) => sum + widthOf(ch, 30, face), 0);
+    // Pairs drawn together (the face's own kerning): narrower than the letters alone, by more than a pixel at this size.
+    expect(widthOf('AV', 30, face)).toBeLessThan(alone('AV') - 1);
+    expect(widthOf('To', 30, face)).toBeLessThan(alone('To') - 1);
+    expect(widthOf('AVAVAVAV', 30, face)).toBeLessThan(alone('AVAVAVAV') - 7);
+    // Letters joined into one shape: narrower than the two alone.
+    expect(widthOf('Th', 30, face)).toBeLessThan(alone('Th') - 1);
+    expect(widthOf('fi', 30, face)).toBeLessThan(alone('fi'));
+    // A face of plain measures (a test's own, with no table of pairs) is the sum of its letters.
+    const plain = { unitsPerEm: 1000, advanceOf: (code) => (code === 0x41 ? 700 : 500) };
+    expect(widthOf('AVA', 10, plain)).toBeCloseTo(19, 9);
+    // The measures of this test, MEASURED against ffmpeg's drawing on Dec 14, 2026 (the ink of the line, by code, at
+    // 28 px): the first of these lines 802 px drawn, the second 1156 px drawn.
+    expect(widthOf('A dull blow and the world drops away. The log and the spider.', 28, face)).toBeGreaterThan(802);
+    expect(widthOf('A dull blow and the world drops away. The log and the spider.', 28, face)).toBeLessThan(802 + 7);
+    expect(Math.abs(widthOf('Each card shows the number of the sound, its cue, its name and its description. You may', 28, face) - 1156)).toBeLessThan(7);
   });
 
   it('has every letter of every name and description of the sound list', () => {
@@ -71,6 +89,8 @@ describe('the cards', () => {
     expect(text.split('\n').slice(0, 3)).toEqual(['Sound 7 of 60', 'Cue T01, take 1', 'A tone']);
     expect(text).toContain('A plain tone made by sums.');
     expect(text).toContain('Length: 1.50 seconds');
+    // A cue the sound list gives no description: the card says so, on a line of its own, and leaves no line out.
+    for (const none of ['', '   ', undefined]) expect(textOfCard(soundCardBlocks(sound({ description: none }), 7, 60)).split('\n')[3]).toBe('No description in the sound list.');
     expect(text).toContain('Machine checks: passed');
     expect(text).toContain(`In the world: ${PLACEHOLDER}`);
     // Which checks failed is said; a take that is not placed does not carry the word.

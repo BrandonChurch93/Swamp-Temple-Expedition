@@ -86,7 +86,165 @@ function glyphMap(cmap) {
   };
 }
 
-/** The measures of a face from its file's bytes: the units of its square, how high and how low it reaches, and how far each letter carries the pen. */
+// Which letters the face joins into one shape (its table `GSUB`, the features `liga`, `clig` and `rlig`, joined
+// letters alone), as a drawing program that shapes the text applies it: each lookup once along the line, at each
+// place the first joining that fits. A face with no such table joins nothing.
+function joiningOf(gsub) {
+  if (!gsub) return (glyphs) => glyphs;
+  const u16 = (at) => gsub.readUInt16BE(at);
+  const featureList = u16(6);
+  const lookupList = u16(8);
+  const wanted = new Set();
+  for (let i = 0; i < u16(featureList); i += 1) {
+    const rec = featureList + 2 + i * 6;
+    if (!['liga', 'clig', 'rlig'].includes(gsub.subarray(rec, rec + 4).toString('latin1'))) continue;
+    const feature = featureList + u16(rec + 4);
+    for (let k = 0; k < u16(feature + 2); k += 1) wanted.add(u16(feature + 4 + k * 2));
+  }
+  const lookups = [];
+  for (const index of [...wanted].sort((a, b) => a - b)) {
+    const lookup = lookupList + u16(lookupList + 2 + index * 2);
+    const subs = [];
+    for (let k = 0; k < u16(lookup + 4); k += 1) {
+      let at = lookup + u16(lookup + 6 + k * 2);
+      let type = u16(lookup);
+      if (type === 7) { type = u16(at + 2); at += gsub.readUInt32BE(at + 4); }
+      if (type !== 4 || u16(at) !== 1) continue;
+      const coverage = at + u16(at + 2);
+      const sets = new Map();
+      const setOf = (i) => {
+        const set = at + u16(at + 6 + i * 2);
+        const list = [];
+        for (let n = 0; n < u16(set); n += 1) {
+          const lig = set + u16(set + 2 + n * 2);
+          const rest = [];
+          for (let c = 0; c < u16(lig + 2) - 1; c += 1) rest.push(u16(lig + 4 + c * 2));
+          list.push({ glyph: u16(lig), rest });
+        }
+        return list;
+      };
+      if (u16(coverage) === 1) for (let i = 0; i < u16(coverage + 2); i += 1) sets.set(u16(coverage + 4 + i * 2), setOf(i));
+      else for (let i = 0; i < u16(coverage + 2); i += 1) {
+        const r = coverage + 4 + i * 6;
+        for (let g = u16(r); g <= u16(r + 2); g += 1) sets.set(g, setOf(u16(r + 4) + (g - u16(r))));
+      }
+      subs.push(sets);
+    }
+    if (subs.length > 0) lookups.push(subs);
+  }
+  return (glyphs) => {
+    let line = [...glyphs];
+    for (const subs of lookups) {
+      const out = [];
+      for (let i = 0; i < line.length;) {
+        let joined = null;
+        for (const sets of subs) {
+          joined = (sets.get(line[i]) ?? []).find((l) => l.rest.every((g, k) => line[i + 1 + k] === g)) ?? null;
+          if (joined) break;
+        }
+        if (joined) { out.push(joined.glyph); i += 1 + joined.rest.length; } else { out.push(line[i]); i += 1; }
+      }
+      line = out;
+    }
+    return line;
+  };
+}
+
+// How the face draws two letters closer or wider than their own measures (its table `GPOS`, the feature `kern`, pairs
+// by name and pairs by class), as a drawing program that shapes the text applies it. A face with no such table kerns
+// nothing. Read for the width of a line alone: nothing is drawn here.
+function kerningOf(gpos) {
+  if (!gpos) return () => 0;
+  const u16 = (at) => gpos.readUInt16BE(at);
+  const s16 = (at) => gpos.readInt16BE(at);
+  const bits = (v) => { let n = 0; for (let b = v; b; b >>= 1) n += b & 1; return n; };
+  const featureList = u16(6);
+  const lookupList = u16(8);
+  const wanted = new Set();
+  for (let i = 0; i < u16(featureList); i += 1) {
+    const rec = featureList + 2 + i * 6;
+    if (gpos.subarray(rec, rec + 4).toString('latin1') !== 'kern') continue;
+    const feature = featureList + u16(rec + 4);
+    for (let k = 0; k < u16(feature + 2); k += 1) wanted.add(u16(feature + 4 + k * 2));
+  }
+  const coverageOf = (at) => {
+    const format = u16(at);
+    const count = u16(at + 2);
+    return (glyph) => {
+      if (format === 1) { for (let i = 0; i < count; i += 1) if (u16(at + 4 + i * 2) === glyph) return i; return -1; }
+      for (let i = 0; i < count; i += 1) {
+        const r = at + 4 + i * 6;
+        if (glyph >= u16(r) && glyph <= u16(r + 2)) return u16(r + 4) + (glyph - u16(r));
+      }
+      return -1;
+    };
+  };
+  const classOf = (at) => {
+    const format = u16(at);
+    return (glyph) => {
+      if (format === 1) { const start = u16(at + 2); return glyph >= start && glyph < start + u16(at + 4) ? u16(at + 6 + (glyph - start) * 2) : 0; }
+      for (let i = 0; i < u16(at + 2); i += 1) {
+        const r = at + 4 + i * 6;
+        if (glyph >= u16(r) && glyph <= u16(r + 2)) return u16(r + 4);
+      }
+      return 0;
+    };
+  };
+  // The way the pen is moved by a value record: its x advance alone (a pair kerns along the line).
+  const advanceIn = (at, format) => (format & 0x4 ? s16(at + bits(format & 0x3) * 2) : 0);
+  const lookups = [];
+  for (const index of [...wanted].sort((a, b) => a - b)) {
+    const lookup = lookupList + u16(lookupList + 2 + index * 2);
+    let type = u16(lookup);
+    const subs = [];
+    for (let k = 0; k < u16(lookup + 4); k += 1) {
+      let at = lookup + u16(lookup + 6 + k * 2);
+      if (type === 9 || u16(lookup) === 9) { type = u16(at + 2); at += gpos.readUInt32BE(at + 4); }
+      if (type !== 2) continue;
+      const format = u16(at);
+      const covered = coverageOf(at + u16(at + 2));
+      const f1 = u16(at + 4);
+      const f2 = u16(at + 6);
+      const size = (bits(f1) + bits(f2)) * 2;
+      if (format === 1) {
+        subs.push((a, b) => {
+          const i = covered(a);
+          if (i < 0) return null;
+          const set = at + u16(at + 10 + i * 2);
+          for (let n = 0; n < u16(set); n += 1) {
+            const rec = set + 2 + n * (2 + size);
+            if (u16(rec) === b) return advanceIn(rec + 2, f1) + advanceIn(rec + 2 + bits(f1) * 2, f2);
+          }
+          return null;
+        });
+      } else if (format === 2) {
+        const first = classOf(at + u16(at + 8));
+        const second = classOf(at + u16(at + 10));
+        const n1 = u16(at + 12);
+        const n2 = u16(at + 14);
+        subs.push((a, b) => {
+          if (covered(a) < 0) return null;
+          const c1 = first(a);
+          const c2 = second(b);
+          if (c2 === 0 || c1 >= n1 || c2 >= n2) return null;
+          const rec = at + 16 + (c1 * n2 + c2) * size;
+          return advanceIn(rec, f1) + advanceIn(rec + bits(f1) * 2, f2);
+        });
+      }
+    }
+    if (subs.length > 0) lookups.push(subs);
+  }
+  // Each lookup once; in a lookup the first of its parts that holds the pair.
+  return (a, b) => {
+    let units = 0;
+    for (const subs of lookups) {
+      for (const sub of subs) { const v = sub(a, b); if (v !== null) { units += v; break; } }
+    }
+    return units;
+  };
+}
+
+/** The measures of a face from its file's bytes: the units of its square, how high and how low it reaches, how far each letter carries the pen, and how far a pair of letters is drawn together or apart. */
 export function readFace(bytes) {
   const tables = tablesOf(bytes);
   for (const name of ['head', 'hhea', 'hmtx', 'cmap']) if (!tables.has(name)) throw new Error(`the face has no table \`${name}\``);
@@ -94,6 +252,9 @@ export function readFace(bytes) {
   const hmtx = tables.get('hmtx');
   const metrics = hhea.readUInt16BE(34);
   const glyphOf = glyphMap(tables.get('cmap'));
+  const kern = kerningOf(tables.get('GPOS'));
+  const join = joiningOf(tables.get('GSUB'));
+  const advanceOfGlyph = (glyph) => hmtx.readUInt16BE(Math.min(glyph, metrics - 1) * 4);
   return {
     unitsPerEm: tables.get('head').readUInt16BE(18),
     ascender: hhea.readInt16BE(4),
@@ -104,17 +265,31 @@ export function readFace(bytes) {
       if (glyph === 0) return null;
       return hmtx.readUInt16BE(Math.min(glyph, metrics - 1) * 4);
     },
+    /**
+     * The pen's way for a whole line of letters, in the units of the square, as a program that shapes the text draws
+     * it: letters the face joins are one shape, and each pair of shapes side by side is drawn together or apart as the
+     * face says. Null where the face lacks a letter of the line.
+     */
+    lineOf(codes) {
+      const glyphs = codes.map((code) => glyphOf(code));
+      if (glyphs.includes(0)) return null;
+      const shapes = join(glyphs);
+      let units = 0;
+      shapes.forEach((glyph, i) => { units += advanceOfGlyph(glyph) + (i > 0 ? kern(shapes[i - 1], glyph) : 0); });
+      return units;
+    },
   };
 }
 
-/** How wide a line of text stands at a size, in pixels, by the face's own measures. A letter the face lacks is refused. */
+/** How wide a line of text stands at a size, in pixels, by the face's own measures, as it is drawn. A letter the face lacks is refused. */
 export function widthOf(text, sizePx, face) {
-  let units = 0;
-  for (const ch of String(text)) {
-    const advance = face.advanceOf(ch.codePointAt(0));
-    if (advance === null) throw new Error(`the face has no letter for ${JSON.stringify(ch)} (U+${ch.codePointAt(0).toString(16)}) in ${JSON.stringify(text)}`);
-    units += advance;
+  const codes = [...String(text)].map((ch) => ch.codePointAt(0));
+  for (const code of codes) {
+    if (face.advanceOf(code) === null) throw new Error(`the face has no letter for ${JSON.stringify(String.fromCodePoint(code))} (U+${code.toString(16)}) in ${JSON.stringify(text)}`);
   }
+  // A face read from a file measures the line as it is drawn (joined letters, pairs drawn together); a face of plain
+  // measures (a test's own) is the sum of its letters.
+  const units = typeof face.lineOf === 'function' ? face.lineOf(codes) : codes.reduce((sum, code) => sum + face.advanceOf(code), 0);
   return (units / face.unitsPerEm) * sizePx;
 }
 
@@ -169,6 +344,9 @@ export function checksLine(checks) {
   return checks.note ? `${base}. ${checks.note}` : base;
 }
 
+/** What a card says where the sound list gives a cue no description: said, never left out. */
+export const NO_DESCRIPTION = 'No description in the sound list.';
+
 /** The words of one sound's card. `FILE_NOT_FOUND` stands on the card of a sound whose file is missing or unlike. */
 export const FILE_NOT_FOUND = 'file not found';
 export const PLACEHOLDER = 'placeholder';
@@ -177,7 +355,7 @@ export function soundCardBlocks(sound, n, of) {
     { style: 'small', text: `Sound ${n} of ${of}` },
     { style: 'body', text: `Cue ${sound.cue}, take ${sound.takeNumber}` },
     { style: 'title', gap: true, text: sound.name },
-    { style: 'body', gap: true, text: sound.description },
+    { style: 'body', gap: true, text: String(sound.description ?? '').trim() === '' ? NO_DESCRIPTION : sound.description },
   ];
   if (sound.found) blocks.push({ style: 'body', gap: true, text: `Length: ${sound.seconds.toFixed(2)} seconds` });
   else blocks.push({ style: 'body', gap: true, text: sound.notFoundWhy ? `${FILE_NOT_FOUND}: ${sound.notFoundWhy}` : FILE_NOT_FOUND });
@@ -376,7 +554,8 @@ export const dbOf = db;
  *   outside the boxes of the card's lines a pixel is not of the ground (a thing drawn that is no line of the card);
  *   ink stands inside the margin of `marginPx` on any side;
  *   a line of the card has no ink in its box, or its ink is narrower or wider than the line by more than
- *   `widthToleranceOfSize` times the size of its letters (one letter lost or one too many is seen);
+ *   `widthToleranceOfSize` times the size of its letters (a word lost or a word too many is seen; the line's width is
+ *   the face's own, as it is drawn: letters joined and pairs drawn together);
  *   a straight run of ink along a row is longer than `maxRunPx`, or one down a column is longer than a line is high.
  */
 export function frameFacts(rgb, card, { width, height, ground }, proof) {
