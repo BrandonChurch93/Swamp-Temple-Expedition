@@ -272,6 +272,33 @@ files; shared files asked line by line.
   Foam mend (DDD2): first the diff and what else the lines draw, to the deputy. Three rounds at most on a judged
   view without a sheet (OOO4).
 
+## Dec 13, 2026, 7:39 PM MT: the read of step A (TTT1, n4926) and my answer; stopped, waiting
+
+- The lead's ruling TTT1: step A read 3.3, main's own still 2.8, both "no". 1c23a1f3c stays a TRIAL on its line and is
+  the base of the next water trial. Next trial: ONE commit over it, "the water's surface look only: muddy brown, partly
+  see-through, soft blurred streaks in place of the hard pointed slivers and square flecks"; no change of shapes or of
+  the leaving point; no maker run, bake or draw without the deputy's written yes naming that one run (n4916).
+  Round 1 of the new count (OOO4: three rounds at most on a judged view before a sheet).
+- My answer, sent 7:38 PM: NO commit made, nothing changed. The look lies in `config/look.json`, row
+  `surfaces.byName.torrent-water` (the look builder's file), in no file of mine.
+  - Brown, values wanted (BELIEVED, reckoned inside tests/world/surfaces.test.ts, not drawn): colour
+    [0.225, 0.135, 0.068], darkColour [0.165, 0.098, 0.049], secondTint [1.55, 1.85, 3.7].
+  - See-through: the row's fields are held by surfaces.test.ts line 360 `expect(torrent.through01).toBe(0);` and
+    line 370 `expect(torrent.clear01).toBe(0);`. Not touched.
+  - Soft edges: no field on main; EEE3's waiting commits 33be36fa3 and 5d9ef161c carry them.
+  - BELIEVED, not sent for want of room: the cream is my file's `_TINT` marks times the row's secondTint; fewer
+    marks would need a maker run (the same points and bytes), which needs a written yes.
+- Facts sent (C): (a) MEASURED: `agent/escape-water` at a34c82db6 reaches 1f7fd2de9. (b) READ: the round door is not
+  in S13's frame by the layout (row gate.round-stone-door, built); the falling blocks are (row
+  escape.falling-blocks-in-the-hall, built); in the air or fallen at tick 900: UNKNOWN. The torrents' own row is
+  "stand-in" in main's parts list (READ). (c) READ: the square flecks are the flying particles
+  (src/scenes/escape/torrents.ts hands them, src/world/flying.ts draws flat squares). BELIEVED: the sandy patches at
+  the front corners are the rising water's mirror of the cream bodies (src/world/pool.ts), not its foam.
+- A slip of mine at 7:36 PM, for my eye only: I laid two crops in one scratch picture with a black band between
+  them (/tmp/look/esc/front-pair.jpg). Kept, shown to nobody, on no branch, never a panel. Crops go side by side
+  with nothing between them.
+- Next: wait for the deputy's word. Nothing starts without it.
+
 ## Open words (Dec 13, 6:42 PM, n4863 and n4865)
 
   RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
