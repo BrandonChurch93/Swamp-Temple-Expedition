@@ -39,6 +39,7 @@ const drawn = (w: Walk) => shapesOf(drawing.draw(w.hands, w.state.tick, w.world)
 describe('where each thing of the hands is', () => {
   it('waits where the layout has it: the machete stuck in the top of the mooring post, the lantern hung at its side', () => {
     const w = new Walk();
+    Object.assign(w, new Walk({ sources: { ...w.world.sources, config: JSON.parse(JSON.stringify(w.world.sources.config), (k, v) => (k === 'postHookHeadingDeg' ? undefined : v)) } })); // this test's world is built without hands.build.postHookHeadingDeg: the side toward the path, the rule where the key is not there
     const n = buildOf(w.world);
     for (const tool of carried(w)) {
       const area = sources.layout.areas.find((a) => a.id === tool.foundArea);

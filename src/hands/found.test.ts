@@ -5,6 +5,7 @@
 // nearer place for it, and the test says so. Nothing of the layout is moved. Each test here fails on a broken
 // copy of what it guards.
 import { describe, expect, it } from 'vitest';
+import { facing, headingOf } from '../creatures/math.ts';
 import type { Pose } from '../walk/contract.ts';
 import { quatOfYaw } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
@@ -42,6 +43,7 @@ describe('each thing of the hands lies found where world/layout.json gives it', 
   });
 
   it('the blade and the light, which the layout names at one post and gives no solid, are at that post: the blade in its top, the light hung at its side', () => {
+    Object.assign(w, new Walk({ sources: { ...w.world.sources, config: JSON.parse(JSON.stringify(w.world.sources.config), (k, v) => (k === 'postHookHeadingDeg' ? undefined : v)) } })); // this test's world is built without hands.build.postHookHeadingDeg: the side toward the path, the rule where the key is not there
     const n = buildOf(w.world);
     // Every thing is either its own solid or named at exactly one: none is placed by the hands alone.
     expect(atAnother.map((t) => t.id).sort()).toEqual([n.bladeThing, n.lightThing].sort());
@@ -71,5 +73,46 @@ describe('each thing of the hands lies found where world/layout.json gives it', 
     const near = [...areaIn(light).path].sort((a, b) => Math.hypot(a.p[0] - post.centre[0], a.p[2] - post.centre[2]) - Math.hypot(b.p[0] - post.centre[0], b.p[2] - post.centre[2]))[0];
     expect(pose.p[1] - body[1] / 2).toBeGreaterThan(near.p[1]);
     expect(dx * (near.p[0] - post.centre[0]) + dz * (near.p[2] - post.centre[2])).toBeGreaterThan(0);
+  });
+});
+
+// The side the light hangs at on its post is a key of its own, hands.build.postHookHeadingDeg: a heading out of
+// the post in degrees, as the code reckons a heading (headingOf and facing of src/creatures/math.ts: 0 looks to
+// -z, 90 to -x). Where the key is not there or is null the light hangs toward the path, which the test above holds
+// on a world built without the key. A TRIAL (the lead's rulings QQQQQQ and RRRRRR of Dec 13, 2026).
+describe('the side of its post the light hangs at is hands.build.postHookHeadingDeg, where that key holds a number', () => {
+  /** A walk on the config as it is shipped, or with the key set to a test's own number. */
+  const walkAt = (deg?: number): Walk => {
+    const fresh = new Walk();
+    if (deg === undefined) return fresh;
+    const config = fresh.world.sources.config as unknown as { hands: { build: object } };
+    return new Walk({ sources: { ...fresh.world.sources, config: { ...config, hands: { ...config.hands, build: { ...config.hands.build, postHookHeadingDeg: deg } } } as unknown as typeof fresh.world.sources.config } });
+  };
+  const shipped = (at: Walk): unknown => (buildOf(at.world) as unknown as { postHookHeadingDeg?: unknown }).postHookHeadingDeg;
+
+  it('a set heading is the side the light hangs at: out of the post along that heading, as far out and as high as before', () => {
+    const numbers = [shipped(walkAt()) as number, 0, 90, 135, -37.5];
+    expect(new Set(numbers).size).toBeGreaterThan(1);
+    for (const deg of numbers) {
+      const at = walkAt(deg);
+      const n = buildOf(at.world);
+      const light = at.world.table.tools.find((t) => t.id === n.lightThing) as ToolRow;
+      const post = (at.world.sources.layout.areas.find((a) => a.id === areaOf(at.world, light)) as (typeof layout.areas)[number]).solids.find((s) => s.name.toLowerCase().includes(lastWord(light))) as { centre: number[]; size: number[] };
+      const pose = at.hands.things[light.id].pose as Pose;
+      const [dx, dz] = [pose.p[0] - post.centre[0], pose.p[2] - post.centre[2]];
+      // The heading out of the post is the key's number, and the light is turned to it.
+      expect(headingOf(dx, dz), String(deg)).toBeCloseTo(deg, 9);
+      const [fx, , fz] = facing(deg);
+      const out = Math.max(post.size[0], post.size[2]) / 2 + n.postHookOutM;
+      expect(dx, String(deg)).toBeCloseTo(fx * out, 9);
+      expect(dz, String(deg)).toBeCloseTo(fz * out, 9);
+      pose.q.forEach((v, i) => expect(v, String(deg)).toBeCloseTo(quatOfYaw(deg)[i], 9));
+      // The height is no matter of the side: it is the height of the light on a world without the key.
+      expect(pose.p[1], String(deg)).toBeCloseTo(found(light).p[1], 9);
+    }
+  });
+
+  it('the shipped setting is -90: the right face of the post as the camera of the landing sees it', () => {
+    expect(shipped(walkAt())).toBe(-90);
   });
 });

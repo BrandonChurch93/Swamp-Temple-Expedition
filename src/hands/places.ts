@@ -65,7 +65,9 @@ export function isRound(world: World, tool: ToolRow): boolean {
 
 /**
  * Where a thing waits before it is taken. The blade: stuck into the top of its solid, grip up. The light: hung
- * at the side of its solid that looks at the nearest point of the area's path, below the top: the place it hangs
+ * at a side of its solid, the one hands.build.postHookHeadingDeg looks to where that key holds a number (a heading
+ * out of the solid, in degrees: 0 looks to -z, 90 to -x), and where the key is not there or is null the one that
+ * looks at the nearest point of the area's path, as before the key, to the last bit; below the top: the place it hangs
  * by, its ring or the eye of its bail, stands hands.build.postHookBelowTopM under the solid's top as it did, and
  * its body hangs under that by the bail's rise (the lead's note n3030 of Dec 5, 2026, point 2: on the post the
  * hook keeps its place and the body hangs lower, as the landing's picture has it). A plain thing is its solid.
@@ -84,7 +86,9 @@ export function foundPose(world: World, tool: ToolRow): Pose {
   if (how === 'hook') {
     let near: number[] | null = null;
     for (const point of area.path) if (near === null || Math.hypot(point.p[0] - c[0], point.p[2] - c[2]) < Math.hypot(near[0] - c[0], near[2] - c[2])) near = point.p;
-    const yaw = near === null ? 0 : headingOf(near[0] - c[0], near[2] - c[2]);
+    const side = (n as { postHookHeadingDeg?: unknown }).postHookHeadingDeg;
+    if (side !== undefined && side !== null && !(typeof side === 'number' && Number.isFinite(side))) throw new Error('The hands: `hands.build.postHookHeadingDeg` of config/showcase.json is no number of degrees; leave it out, or null, for the side toward the path.');
+    const yaw = typeof side === 'number' ? side : near === null ? 0 : headingOf(near[0] - c[0], near[2] - c[2]);
     const [fx, fz] = facing(yaw);
     const out = Math.max(size[0], size[2]) / 2 + n.postHookOutM;
     return { p: [c[0] + fx * out, top - n.postHookBelowTopM - hangRiseM() - n.lanternBodyM[1] / 2, c[2] + fz * out], q: quatOfYaw(yaw) };
@@ -97,7 +101,7 @@ export interface PostHook { centre: Vec3; size: Vec3; turnYDeg: number }
 
 /**
  * The hook on the solid of a thing that waits hung at its side (hands.build.foundAt, `hook`), or null for a
- * thing that waits otherwise. It reaches out from the side of the solid toward the nearest point of the path,
+ * thing that waits otherwise. It reaches out from the side of the solid the thing hangs at (foundPose, above),
  * hands.build.postHookM long, and its underside is where the top of the thing hangs: the thing's ring hangs on
  * it. A stand-in: the landing's builder sets the hook's size when the landing is built.
  */
