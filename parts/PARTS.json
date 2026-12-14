@@ -26,7 +26,7 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 2,
+    "stand-in": 3,
     "built": 344,
     "fallback": 0,
     "ended": 2
@@ -11863,7 +11863,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -11905,7 +11905,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -11947,7 +11947,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -11989,7 +11989,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12031,7 +12031,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12073,7 +12073,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12115,7 +12115,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12157,7 +12157,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12199,7 +12199,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12241,7 +12241,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12281,7 +12281,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             }
           ],
           "standInSha256": {
@@ -12319,7 +12319,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12361,7 +12361,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12403,7 +12403,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12445,7 +12445,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12487,7 +12487,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12529,7 +12529,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12571,7 +12571,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12613,7 +12613,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12655,7 +12655,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12697,7 +12697,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12739,7 +12739,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12781,7 +12781,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12823,7 +12823,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12865,7 +12865,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12907,7 +12907,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12949,7 +12949,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -12991,7 +12991,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13033,7 +13033,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13075,7 +13075,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13117,7 +13117,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13159,7 +13159,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13205,7 +13205,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/roots.ts",
@@ -13251,7 +13251,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13293,7 +13293,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13333,7 +13333,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             }
           ],
           "standInSha256": {
@@ -13371,7 +13371,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13413,7 +13413,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13455,7 +13455,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/crown.ts",
@@ -13497,7 +13497,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/crown.ts",
@@ -13537,7 +13537,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13577,7 +13577,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13622,7 +13622,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13667,7 +13667,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13707,7 +13707,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13752,7 +13752,7 @@
             },
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "ebc899a46c46f94cfacc9994e4406739fbe20c6d5c8f53b70fa95947bb1b2bf4"
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
             },
             {
               "path": "src/scenes/heart/stone.ts",
@@ -13765,6 +13765,42 @@
             "src/scenes/heart/draw.ts": "a023efc43bbd8c2b3b4987d54274163ca3f3da7cb5c08a6d84c9856dd5a52703",
             "src/scenes/heart/stone.ts": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
           },
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "heart.misty-jungle-beyond-the-wall",
+          "name": "Misty jungle beyond the wall",
+          "unit": "heart",
+          "usedBy": [],
+          "method": "The places",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/heart/beyond/misty-jungle-beyond-the-wall.glb",
+              "sha256": "51c33b68dafb066e200a9b2de7d592f54e581a5d3033c88520ae85c7feb40666"
+            },
+            {
+              "path": "public/models/heart/beyond/models.json",
+              "sha256": "0b5d3d3ffa46d65aa6d35698423a70bb1484b0b7ca261118d8c82c7b03c99327"
+            },
+            {
+              "path": "src/scenes/heart/draw.ts",
+              "sha256": "c7dcefbfb2edc128cd60723cbfbd5a58230454a74ed2a60473454faff457bbf0"
+            },
+            {
+              "path": "src/scenes/heart/beyond.ts",
+              "sha256": "5b90b86d2835294e6912e189d8c40db0f69a53e716a9cb7c205346e6c6dbf358"
+            }
+          ],
+          "standInSha256": null,
           "light": null,
           "fallback": null
         }
