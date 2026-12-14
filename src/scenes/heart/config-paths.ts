@@ -5,8 +5,11 @@ export const configPaths: readonly string[] = [
   'units.heart.area',
   'units.heart.build',
   'units.logrun.build',
+  // The escape's cues at its events: a shudder rattles this folder's dressing (../escape/shudder.ts).
+  'units.escape.build.eventCues',
   'clock.tickHz',
   'walk.bodyWidthM',
+  'walk.eyeHeightM',
   'walk.build.stepRiseM',
   'hands.items.machete.hand',
   'creatures.spider.unit',
