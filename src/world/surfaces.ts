@@ -1825,7 +1825,81 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   // The pale middle of the surface's own glow (`glowCore01` of its row): laid over the lines above only where the row holds the key over 0.
   const glowCore = glowCoreOf(look, name);
   if (glowCore !== null) layGlowCore(material, glowCore);
+  // Torn water (`tear01` and its three keys of the row): laid over the lines above only where the row holds the keys, `tear01` over 0, and the mesh carries the maker's flow.
+  const tear = grain === 'flow' ? tearOf(look, name) : null;
+  if (tear !== null) layTear(material, tear);
   return material;
+}
+
+// Torn water (`tear01`, `tearM`, `tearOverM`, `tearFoam01` under surfaces.byName, keys a row may leave out; the
+// lead's ruling of Dec 12, 2026, 3:12 PM MT, on the escape's torrents: "the floods read as stiff draped sheets ...
+// make broken water, with gaps, streaks, foam and mist at the foot, not one sheet"; the deputy's note n4651 of that
+// day). A sheet of running water is cut away in gaps that run along its flow: the made grain is read once more, at a
+// gap's own length down the fall (the flow's second number, as the streaks are) and a gap's own width across the
+// ground plan, and where it stands under the cut the pixel is not drawn: what stands behind the water is seen. The
+// cut grows from nothing at the lip to the row's `tear01` over `tearOverM` down the fall, so the water leaves its
+// lip whole and breaks as it falls; it goes back to nothing where a pixel is wider than a gap, so far water is whole
+// and does not flicker. At a gap's edge the water goes toward its foam (the row's colour times its second tint) by
+// `tearFoam01`. Nothing moves: the surface's shader has no time, and the gaps stand where the streaks stand.
+// The lines, their two uniforms and a define of the material are laid only for a surface whose row holds the keys
+// with `tear01` over 0 and whose mesh carries the maker's flow (the grain 'flow'); every other surface is drawn by
+// the lines, the uniforms, the key and the defines of before the keys stood. The lines stand right before the one
+// line of the surface's body where a wall's wear darkens its colour (TEAR_BEFORE): after the surface's own colour
+// and its foam are found, before lichen, moss, wet and the light. A text that does not hold the surface's body takes
+// no line; one that holds the place more than once is a loud failure.
+const TEAR_AT = '#include <common>';
+const TEAR_BEFORE = 'sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);';
+const TEAR_DEFINE = 'LOOK_TORN';
+/** A surface's torn water, as the look file's row holds it. */
+type Tear = NonNullable<LookNumbers['surfaces']['byName'][string]['tear']>;
+/** How far over the cut the grain stands where the foam of a gap's edge ends. */
+export const TEAR_EDGE = 0.08;
+const TEAR_PARS = /* glsl */ `
+uniform vec4 uSfTear;
+uniform float uSfTearFoam;`;
+const TEAR = /* glsl */ `
+  float sfTearGrain = sfFbm(vec3(sfP.x / uSfTear.z, vLookFlow.y / uSfTear.y, sfP.z / uSfTear.z) + 113.0);
+  float sfTearDown = smoothstep(0.0, uSfTear.w, vLookFlow.y);
+  float sfTearCut = uSfTear.x * sfTearDown * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfTear.z));
+  if (sfTearGrain < sfTearCut) discard;
+  sfAlbedo = mix(sfAlbedo, uSfColour * uSfSecondTint, uSfTearFoam * sfTearDown * (1.0 - smoothstep(0.0, ${TEAR_EDGE.toFixed(2)}, sfTearGrain - sfTearCut)));
+  `;
+/** The lines of the shader that tear running water, the uniforms they read, the line they stand before, and the define of the material that tells the program apart. */
+export const tornLines: { pars: string; torn: string; before: string; define: string } = { pars: TEAR_PARS, torn: TEAR, before: TEAR_BEFORE, define: TEAR_DEFINE };
+/** A surface's torn water, by the look file's row for its name; null where the row leaves the keys out or holds `tear01` at 0. */
+export const tearOf = (look: LookNumbers, name: string | null): Tear | null => {
+  const row = name !== null && Object.hasOwn(look.surfaces.byName, name) ? look.surfaces.byName[name] : null;
+  return row && row.tear !== undefined && row.tear.tear01 > 0 ? row.tear : null;
+};
+const smooth01 = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+/**
+ * The cut as the lines above count it: the number of the grain under which the water is gone, `downM` metres down
+ * the fall from its lip, where a pixel is `pixelM` wide on the water. None at the lip, the row's `tear01` from
+ * `overM` on; whole up to a pixel half as wide as a gap, none from a pixel twice as wide.
+ */
+export function tearCut(tear: Tear, downM: number, pixelM: number): number {
+  return tear.tear01 * smooth01(0, tear.overM, downM) * (1 - smooth01(0.5, 2, pixelM / tear.tearM[1]));
+}
+/** Where the made grain is read for a gap (the shader's own line): the place on the ground plan by a gap's width, the way down the fall by a gap's length. */
+export function tearGrainPlace(place: readonly [number, number, number], flow: readonly [number, number], tearM: readonly [number, number]): [number, number, number] {
+  return [place[0] / tearM[1] + 113, flow[1] / tearM[0] + 113, place[2] / tearM[1] + 113];
+}
+function layTear(material: THREE.MeshStandardMaterial, tear: Tear): void {
+  const before = material.onBeforeCompile;
+  const uniforms = { uSfTear: { value: new THREE.Vector4(tear.tear01, tear.tearM[0], tear.tearM[1], tear.overM) }, uSfTearFoam: { value: tear.foam01 } };
+  const times = (text: string, piece: string): number => text.split(piece).length - 1;
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer);
+    // A text without the surface's body: no colour of the surface is found in it, and nothing is torn.
+    if (times(shader.fragmentShader, TEAR_BEFORE) === 0) return;
+    for (const at of [TEAR_AT, TEAR_BEFORE]) {
+      if (times(shader.fragmentShader, at) !== 1) throw new Error(`Torn water (tear01 of the look file) finds the line "${at}" ${times(shader.fragmentShader, at)} times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.`);
+    }
+    Object.assign(shader.uniforms, uniforms);
+    shader.fragmentShader = shader.fragmentShader.replace(TEAR_AT, () => `${TEAR_AT}${TEAR_PARS}`).replace(TEAR_BEFORE, () => `${TEAR}${TEAR_BEFORE}`);
+  };
+  // The program's key is left as it is; the define tells the program with the lines from the one without.
+  material.defines = { ...(material.defines ?? {}), [TEAR_DEFINE]: '' };
 }
 
 // A surface's own glow with a pale middle (`glowCore01` under surfaces.byName, a key a row may leave out): where the
