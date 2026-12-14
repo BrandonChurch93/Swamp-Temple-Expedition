@@ -1,0 +1,15 @@
+# step 1-still-landing
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm run still -- --scene world --view landing.test --tier film
+# start: 2026-12-13 5:43:25 PM MT
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view landing.test --tier film
+
+still: out/work/stills/view-landing.test-film-2720x1530.png
+  the world, the view landing.test in the state it names: the preset start at tick 600; from the camera of S01 in area 1; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 867.80 s to draw, 2.53 s to load
+  of the 867.795 s to draw: 867.110 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.685 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 d8207967c40f57207d323c685b7a80d91806c359fd90d8f557f3f47c073d023d
+  No stand-in piece is in the list the picture is drawn from: it names 325 built models of 320 parts and 11 built sheets of water of 11 parts.
+# rc: 0; end: 2026-12-13 5:57:58 PM MT

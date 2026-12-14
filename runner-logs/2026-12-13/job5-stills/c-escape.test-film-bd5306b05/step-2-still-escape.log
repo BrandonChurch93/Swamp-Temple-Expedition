@@ -1,0 +1,15 @@
+# step 2-still-escape
+# head bd5306b0551f21230a57eeaf6c63a57edf274963 tree 1a2b9948ffee6ae0671b26dc06fb994e39804500
+# command: npm run still -- --scene world --view escape.test --tier film
+# start: 2026-12-13 5:57:58 PM MT
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.test --tier film
+
+still: out/work/stills/view-escape.test-film-2720x1530.png
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 2537.55 s to draw, 2.44 s to load
+  of the 2537.551 s to draw: 2536.789 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 0.763 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 0c90059af5fa62177afdd740b14888e89da9b67bd476e366432f6a31a3bb6348
+  STAND-IN in part: the list the picture is drawn from names 316 built models of 313 parts and 12 built sheets of water of 12 parts, and 1 stand-in piece of 1 part beside them (0 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.
+# rc: 0; end: 2026-12-13 6:40:21 PM MT

@@ -1,0 +1,11 @@
+job 5 (c), n4830: still of escape.test at the film tier on main bd5306b05, with its record and log. MEASURED by code; the picture was not opened.
+file: view-escape.test-film-2720x1530.png, 5077518 bytes, PNG header 2720 x 1530
+sha256 (of the copy here): 0c90059af5fa62177afdd740b14888e89da9b67bd476e366432f6a31a3bb6348
+sha256 (the record): 0c90059af5fa62177afdd740b14888e89da9b67bd476e366432f6a31a3bb6348; the same: true
+commit (the record, code.commit, the page own): bd5306b0551f21230a57eeaf6c63a57edf274963; commitDirty false; git head of the tree: bd5306b0551f21230a57eeaf6c63a57edf274963; the same: true
+tree: 1a2b9948ffee6ae0671b26dc06fb994e39804500; changed files now: 0
+dist: built from this head in this tree by npm run build at 5:43:17 PM MT Dec 13 (step 0 of the same driver); the same build as still (b).
+view escape.test; state preset escape, tick 900; ofState true, tickAsked null; camera {"key":"S13","area":"9"}
+tier film; diagnostic null; seed 1936; scene world; stand-ins: [{"part":"escape.torrents-through-the-side-walls-of-the-hall","unit":"escape","pieces":1}]
+command: npm run still -- --scene world --view escape.test --tier film; drawn 5:57:58 to 6:40:21 PM MT Dec 13, 2,543 s; 16 samples
+graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); browser build 1255
