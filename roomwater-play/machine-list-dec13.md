@@ -25,7 +25,7 @@ Free, read by df at 6:00 PM: work disk 830 MB, memory disk (/dev/shm) 3,593 MB. 
 | /home/user/workspace/phase4-bd5306b05/node_modules | 287,442,547 | none | the tree of n4816 and n4826; the deputy said it stands |
 | in all | 2,495,184,752 | 1,057,933,124 | |
 
-CORRECTION, Dec 13, 6:30 PM MST: this table first said "none" for the packed models of packet2 and packet3, and 572,293,284 in all. That was my error: my command did not look there. Each holds 242,819,920 bytes of them (MEASURED, du -sb). The bytes of each node_modules, and their sum, were right and are unchanged.
+CORRECTION, Dec 13, 6:29 PM MST: this table first said "none" for the packed models of packet2 and packet3, and 572,293,284 in all. That was my error: my command did not look there. Each holds 242,819,920 bytes of them (MEASURED, du -sb). The bytes of each node_modules, and their sum, were right and are unchanged.
 
 ## C. Whole trees that are clean worktrees of a commit on GitHub: made again by `git worktree add`, then B and A
 

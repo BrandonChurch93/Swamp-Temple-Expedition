@@ -1,6 +1,6 @@
 # Proof for the two clean trees packet2 and packet3 (the deputy's note n4854)
 
-Every line read by command on Dec 13, 2026, 6:27 to 6:30 PM MST, on my own machine. Nothing was removed, moved or changed in either tree. They stand until the deputy's written yes.
+Every line read by command on Dec 13, 2026, 6:27 to 6:29 PM MST, on my own machine. Nothing was removed, moved or changed in either tree. They stand until the deputy's written yes.
 
 | Line | packet2 | packet3 |
 |---|---|---|
@@ -48,4 +48,4 @@ In my list of 6:01 PM (machine-list-dec13.md) the column of packed models said "
 
 ## After the written yes, and not before
 
-`git -C /home/user/workspace/Swamp-Temple-Expedition worktree remove /home/user/workspace/packet2`, then the same for packet3; never rm; no force. Git refuses a tree that holds files it does not track and does not ignore; here there are none. Then the two free figures by df. Free now: work 829 MB, memory disk 3,593 MB.
+`git -C /home/user/workspace/Swamp-Temple-Expedition worktree remove /home/user/workspace/packet2`, then the same for packet3; never rm; no force. Git refuses a tree that holds files it does not track and does not ignore; here there are none. Then the two free figures by df. Free now: work 830 MB, memory disk 3,593 MB.
