@@ -1,0 +1,7 @@
+Job 11 (n5035, n5039, n5040; the lead's QQQQQ1, X2), Dec 13, 2026. MEASURED.
+The one fetch (BBB1): ref refs/heads/agent/deputy-joined-g178, id 591606c928b4fc0045fe1d905c71d352b5992bae, 9:25:03 PM MT; .git grown 19,263 B; equal to the named id; no ref of the clone changed (fetch-and-clean.txt).
+READ: one parent, 6c004863e (main on GitHub then, by ls-remote); three paths, all under kit/, 30 lines in, 0 out.
+No new working copy: wt-10, shown clean by command (0 changed, 0 untracked, 0 staged), moved detached to the head at 9:25:09 PM MT (move-and-build-question.txt).
+The build: the standing dist named 6c004863e and not the new head (rg -c: 0 and 1), so it was made anew in place as step 0; after it dist names 591606c92.
+wt-10 was a USED tree: out/work/tests stood, out/work held 7,009,188 B, of them four files of two stills drawn there at 6c004863e.
+The whole round: round.sh with BUILD_FIRST=1 GO_ON_AFTER_5=1; every step rc 0. Nothing staged or committed in wt-10.

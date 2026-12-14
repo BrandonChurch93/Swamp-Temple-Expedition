@@ -1,0 +1,22 @@
+0
+free before the fetch: 3662M 3979M
+fetch 9:25:03 PM MT
+$ git -C ste fetch --no-tags --refmap= origin refs/heads/agent/deputy-joined-g178
+ * branch                agent/deputy-joined-g178 -> FETCH_HEAD
+FETCH_HEAD 591606c928b4fc0045fe1d905c71d352b5992bae
+EQUAL to the named id
+.git bytes 4981158457 -> 4981177720, grown 19263
+refs of the clone unchanged: yes
+parents: 6c004863e655e3fff411ef5870c16b4f779564c6
+against 6c004863e (numstat):
+4	0	kit/00-README.md
+25	0	kit/addenda/020-what-this-project-is.md
+1	0	kit/addenda/README.md
+main on GitHub: 6c004863e655e3fff411ef5870c16b4f779564c6
+== the clean check of wt-10 before the move
+$ git -C wt-10 rev-parse HEAD
+6c004863e655e3fff411ef5870c16b4f779564c6
+$ git -C wt-10 status --porcelain --untracked-files=all | wc -l
+0
+$ git -C wt-10 diff --cached --name-only | wc -l
+0

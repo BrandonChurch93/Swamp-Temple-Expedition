@@ -1,0 +1,12 @@
+move 9:25:09 PM MT
+$ git -C wt-10 checkout --detach 591606c928b4fc0045fe1d905c71d352b5992bae
+HEAD is now at 591606c92 Addendum 020: what this project is, at the top of kit/00-README.md (Brandon's word, Dec 13)
+head 591606c928b4fc0045fe1d905c71d352b5992bae; tree 39c3362de7ac98ceba3b996fdab5e9de73d3c0a3; changed/untracked 0
+== must the build be made anew? by command:
+$ rg -c 591606c928b4fc0045fe1d905c71d352b5992bae wt-10/dist/assets/index-*.js   (the new head named in the built page)
+0 (no match)
+$ rg -c 6c004863e655e3fff411ef5870c16b4f779564c6 wt-10/dist/assets/index-*.js   (the old head)
+1
+So: the standing dist names 6c004863e, not the head; the tools that draw the page refuse such a dist (tools/lib/site-head.mjs). The build is made anew in place, as step 0 of the run.
+what stands in wt-10 before the run: out/work/tests stands; out/work 7009188 B; dist 360852182 B
+free: 3662M 3979M

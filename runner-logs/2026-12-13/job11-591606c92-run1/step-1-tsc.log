@@ -1,0 +1,5 @@
+# step 1-tsc
+# head 591606c928b4fc0045fe1d905c71d352b5992bae tree 39c3362de7ac98ceba3b996fdab5e9de73d3c0a3
+# command: npx tsc --noEmit
+# start: 2026-12-13 9:25:17 PM MT
+# rc: 0; end: 2026-12-13 9:25:19 PM MT
