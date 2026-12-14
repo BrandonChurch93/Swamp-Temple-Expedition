@@ -463,3 +463,38 @@ own still, the approved S12 (1280 wide). Code run inline, not kept as a file. Pl
   same pixels (88,77,51).
 - BELIEVED: the reader's "dark hollow under thin slabs" is the plinth's own front, uncarved and darkened, under
   its paler top course and the root. The plinth stands; its carving does not. Not tried.
+
+## S12's camera place and the near wall, for the lead (note n4954), written 7:57 PM MT, Dec 13, 2026
+
+Reading and camera maths only: no change, no draw, no bake. Main bd5306b05. Built points from main's files
+(/tmp/main-heart, git archive). Code run inline, not kept as a file.
+
+### (a) Where the place comes from; is the wall laid
+- READ: the camera's place is world/layout.json lines 7125-7129 (p [-0.301,0.225,-39.8]), in the cameras row of
+  area 8 that opens at line 7118 (picture, line 7119; look_at 7130-7134; vfov 7135; fit 7136). The judged view
+  takes it by name: config/showcase.json line 1208, "world/layout.json, the camera of S12".
+- READ: whose choice: the plan's. The lines were last written by commit 1a99bcc39, "Kit draft", Dec 2, 2026 (git
+  blame); the file's head says "written_by: A helper of the Desert/Swamp VR manager. Planning data, not the
+  build." It is a camera solved from picture 12 over 9 points (fit line 7136). No builder has changed it since.
+- READ: the near wall: "Chamber wall, run 15", world/layout.json line 6783, same commit, basis CHOSEN ("Picked in
+  this step where the sources give a range, disagree or say nothing"), note empty; one of 15 runs, all CHOSEN,
+  that ring the chamber. Laid by the layout: YES.
+- MEASURED: built as laid (x -3.16..-0.90, z -42.42..-41.01, top y 2.2), 1.6..1.9 m from the camera.
+
+### (b) How far each would have to differ (pillar free of the wall)
+As it stands (MEASURED): run 15's edge at column 207; the laid pier face columns 64..211.
+- THE WALL, camera as it stands (MEASURED): cut back from its passage end 0.33 m of its 2.28 m (edge at the pier
+  face's left edge) or 0.51 m (edge out of the frame); or slid along its run away from the passage 0.31 m or
+  0.46 m; or its top lowered from 3.2 m to 0.97 m over the floor.
+- THE CAMERA, wall as built (MEASURED): 0.28 m to its right (0.31 m to put the wall out of the frame); the altar
+  then stands 63 columns left of where S12 has it (447..744 against 510..790) unless the camera also turns. Or
+  0.53 m forward along its aim (0.56 m); the altar's top then at row 498, columns 485..809 (S12: 485, 510..790).
+  Moving back never frees it. Turning alone never frees it: wall and pier lie on the same sight lines.
+- READ: the solve's own error is 55 px mean, 100 worst; the left pier foot was placed from the picture, so it is
+  no check on the camera.
+- SEEN: the painting shows no wall at all between the eye and the left pillar.
+- BELIEVED: the layout (run 15, CHOSEN with no source) rather than the camera, because the altar agrees with S12
+  within about 12 px where the camera stands. UNKNOWN: a small move with a turn cannot be ruled out by me.
+- UNKNOWN: what a cut or slid run 15 would open to beside the passage mouth. MEASURED: the left passage wall
+  covers a further 14.9% of the pier face, low (rows 350 down); its built top falls from y 0.9 to -0.95 toward
+  the chamber.
