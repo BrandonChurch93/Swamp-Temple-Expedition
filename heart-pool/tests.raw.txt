@@ -1,0 +1,167 @@
+head 3905bc9cbc964abdf4f7de48034a5a8fa8339057, tree clean: yes
+== npx vitest run tests/world/puddle.test.ts
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+== npx vitest run tests/world/afloat.test.ts
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+== npx vitest run tests/world/air.test.ts
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+== npx vitest run tests/world/alligator-trial.test.ts
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+== npx vitest run tests/world/built-rooms.test.ts
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+== npx vitest run tests/world/by-place.test.ts
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+== npx vitest run tests/world/coat-mirror.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+== npx vitest run tests/world/exposure-blend.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+== npx vitest run tests/world/flood.test.ts
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+== npx vitest run tests/world/flooded-heads.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== npx vitest run tests/world/flooded-rings.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+== npx vitest run tests/world/flooded-walls.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+== npx vitest run tests/world/flying-water.test.ts
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+== npx vitest run tests/world/glow-core.test.ts
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+== npx vitest run tests/world/glow.test.ts
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+== npx vitest run tests/world/heart-way.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+== npx vitest run tests/world/hollow.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+== npx vitest run tests/world/index.test.ts
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+== npx vitest run tests/world/inside.test.ts
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+== npx vitest run tests/world/judged-wakes.test.ts
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+== npx vitest run tests/world/laid.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+== npx vitest run tests/world/lamp-follow.test.ts
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+== npx vitest run tests/world/look.test.ts
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+== npx vitest run tests/world/low-mist.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== npx vitest run tests/world/maps.test.ts
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+== npx vitest run tests/world/mirror-mist.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== npx vitest run tests/world/open-sky.test.ts
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+== npx vitest run tests/world/outside.test.ts
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+== npx vitest run tests/world/over-air.test.ts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+== npx vitest run tests/world/pits.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== npx vitest run tests/world/plain-water.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+== npx vitest run tests/world/pool.test.ts
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+== npx vitest run tests/world/rim-cone.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== npx vitest run tests/world/risen-water.test.ts
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+== npx vitest run tests/world/roofed-waters.test.ts
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+== npx vitest run tests/world/room-roof.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== npx vitest run tests/world/room-tint.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== npx vitest run tests/world/runs.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+== npx vitest run tests/world/shafts.test.ts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+== npx vitest run tests/world/shore.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+== npx vitest run tests/world/silt-soft.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+== npx vitest run tests/world/spread.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+== npx vitest run tests/world/surfaces.test.ts
+ Test Files  1 passed (1)
+      Tests  71 passed (71)
+== npx vitest run tests/world/tables.test.ts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+== npx vitest run tests/world/thrown.test.ts
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+== npx vitest run tests/world/water-drawn.test.ts
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+== npx vitest run tests/world/wear.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+== npx vitest run tests/world/wet-floor.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== npx vitest run tests/scenes/hero-heart-water.test.ts
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+== npx vitest run tests/scenes/hero-waters.test.ts
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+== npx vitest run src/scenes/heart/crown.test.ts
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+== npx vitest run src/scenes/heart/heart.test.ts
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+== npx vitest run src/scenes/heart/held.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+== npx vitest run src/scenes/heart/roots.test.ts
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+== npx vitest run src/scenes/heart/stone.test.ts
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+ALLDONE

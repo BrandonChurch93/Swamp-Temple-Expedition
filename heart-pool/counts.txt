@@ -1,0 +1,33 @@
+The 14 other views at rough, 640x360, main bd5306b0551f21230a57eeaf6c63a57edf274963 against agent/heart-pool-surface 3905bc9cbc964abdf4f7de48034a5a8fa8339057, both trees clean, drawn on the same machine one after another; pixels that differ in any channel (count.py):
+causeway.test: 0 of 230400 differ 
+crossing.test: 0 of 230400 differ 
+gate.test: 0 of 230400 differ 
+landing.test: 0 of 230400 differ 
+boardwalk.test: 0 of 230400 differ 
+boardwalk.look: 0 of 230400 differ 
+hands.test: 0 of 230400 differ 
+alligator.test: 0 of 230400 differ 
+logrun.test: 0 of 230400 differ 
+roots.test: 0 of 230400 differ 
+flooded.test: 0 of 230400 differ 
+escape.test: 0 of 230400 differ 
+sideroom.test: 0 of 230400 differ 
+spider.test: 0 of 230400 differ 
+
+heart.test at preview, 1280x720, the same two heads: 28,944 of 921,600 pixels differ, all inside columns 383 to 1039 and rows 665 to 719 (the sheet's own place in the frame, read from a view of the parts' ids at rough: 28,636 pixels, columns 384 to 1038, rows 665 to 718).
+
+sha256 of each rough still, main then the branch:
+causeway.test d62ae8f37b88b958ad2c5a545d3deae414361644b184a535780d668563f505fe d62ae8f37b88b958ad2c5a545d3deae414361644b184a535780d668563f505fe
+crossing.test 238a68082493c81af20d2337ad34a2ea57cde811a927b124fe214084438b8f82 238a68082493c81af20d2337ad34a2ea57cde811a927b124fe214084438b8f82
+gate.test 31f89bd1ca884421755a2957b5e51f8166f91dcd333960dc70664d33368256df 31f89bd1ca884421755a2957b5e51f8166f91dcd333960dc70664d33368256df
+landing.test d12d2b34dee9ba0fffee0b7557061ff08d942e0fd157b6421449594b3bb757c5 d12d2b34dee9ba0fffee0b7557061ff08d942e0fd157b6421449594b3bb757c5
+boardwalk.test 4a9607d917083dc4f2d1708564a0bb7e8ced1e0a920db0f3cebc895a75964d0e 4a9607d917083dc4f2d1708564a0bb7e8ced1e0a920db0f3cebc895a75964d0e
+boardwalk.look 6443fe19d3484c7dcbccd5ee060b1cafb9d29201d615e47e3605ef0ed830ee3f 6443fe19d3484c7dcbccd5ee060b1cafb9d29201d615e47e3605ef0ed830ee3f
+hands.test 3fa78deff6e69fbdbba72a0411841cc90cb48a50ced14dbeadd97ec1cb0656c9 3fa78deff6e69fbdbba72a0411841cc90cb48a50ced14dbeadd97ec1cb0656c9
+alligator.test a2ce232de3d2e0257228552e4f7721904609d9399afb9aa6aafbe5d20255ad7c a2ce232de3d2e0257228552e4f7721904609d9399afb9aa6aafbe5d20255ad7c
+logrun.test 5b572d27037082f22b413d8a032073a9533a2566e8beb28055cea4783391f1b9 5b572d27037082f22b413d8a032073a9533a2566e8beb28055cea4783391f1b9
+roots.test 0616d2cac070d43afe66ef86f0d22b185a4b74deb76b01c81993be203c7b8563 0616d2cac070d43afe66ef86f0d22b185a4b74deb76b01c81993be203c7b8563
+flooded.test 2b78d5a65e4b318fef43b36cca5edc41ae2b17b7a00fc846cee5a26a08fcc213 2b78d5a65e4b318fef43b36cca5edc41ae2b17b7a00fc846cee5a26a08fcc213
+escape.test 640762c8ba4e46f70d32d2a479d4df9a5d1bf3643d64ac80ac5f5067c1231917 640762c8ba4e46f70d32d2a479d4df9a5d1bf3643d64ac80ac5f5067c1231917
+sideroom.test ecb809ddd4e214936c46720de04cc458d446a33911a1cae25d7340d7731f6259 ecb809ddd4e214936c46720de04cc458d446a33911a1cae25d7340d7731f6259
+spider.test b38cc7d6fb7af385deb31b85608c0ed05ec7d8a888a60588f219da297d16485e b38cc7d6fb7af385deb31b85608c0ed05ec7d8a888a60588f219da297d16485e
