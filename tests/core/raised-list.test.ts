@@ -3,8 +3,9 @@
 // joined after `draw`'s list and the two are checked as one list under the one drawing contract.
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DrawList, FolderDrawing, World } from '../../src/core/draw.ts';
+import type { DrawList, FolderDrawing } from '../../src/core/draw.ts';
 import { drawAll, drawEach, DrawingRefused } from '../../src/capture/world.ts';
+import type { World } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { SMALL_RIG, smallRig, smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
 import { smallSources } from './small-world/system.ts';
