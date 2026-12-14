@@ -177,6 +177,40 @@ files; shared files asked line by line.
   9f1d784e7. My eye, not a score: the torn veils are blotchier than alder's (larger pale flakes with hard edges),
   so I believe it a little worse than alder; alder is no longer the head's picture.
 
+## Dec 13, 2026, 6:49 PM MT: FF2's first sentence built and pushed (as work, not for main)
+
+  `agent/escape-water` 6a8ea2350 (the fine water) and 1f7fd2de9 (parts), pushed. Maker and its numbers only
+  (`pipeline/escape/torrents/make_torrents.py`, `shapes.json`), the made files, their papers, and two numbers of
+  `torrent-water` in `config/look.json` (tearM 1.3, 0.045 to 0.6, 0.012; tearFoam01 0.7 to 0.3). No test edited, no
+  shared source touched, mist keys as they were. The maker builds no veil (`veilsMade: []`); in their place about
+  11,200 small closed drops (8 faces each) on throws of their own out of the lips and up from the feet, drawn as
+  streaks or beads (`spray.fall`, `spray.splash`); the bodies' edges frayed into threads by `_TORN` (`fray`); the
+  ridge 0.38 m to 0.26 m with froth. Lips, heights and the two bursts unchanged (lips left y 2.5 to 2.968, right
+  2.505 to 2.968).
+  MEASURED: full file 9,321,044 to 9,404,092 B (limit 10,485,760), 161,108 triangles, 103,732 points, sha256
+  d8affd64...; smaller set 3,139,888 B, 53,500 triangles; two makes the same bytes. At escape.test, preview: draw
+  calls 2,226 (as before), triangles drawn 22,636,926 to 22,396,030, 160.2 s to draw (169.3 before).
+  Tests one file at a time, green: torrents 8, torrents-top 1, made 9, hero-escape-torrents 4, escape-waters 5,
+  torn-water 11, flying-round 9, flying-water 6, risen-water 12, surfaces 71, index 37, draw 14, particles 13,
+  standins 39; tsc clean.
+  Stills (PNG as drawn, record beside, unedited): aspen = escape.test, preview, tick 900, seed 1936, head
+  1f7fd2de9, sha256 723de851...; rowan = escape.walker, same tier, tick, seed, head, sha256 f5026f19....
+  Linden is no longer the head's picture.
+  My eye, not a score: nearer to fine falling water than linden or alder (soft amber mass, fine streaks, small
+  bright drops, haze at the feet). Worse or still wrong, my belief: the streaks are hard straight needles; the
+  frayed edge of the bodies shows small hard flakes (left torrent, lower half); the foot has haze but little
+  froth and no real splash; in the walker's view the eye stands inside the spray and the fall fills the frame;
+  the white patch on the floor water at the lower right is unchanged (not the torrents' mesh, my belief).
+
+## Open words (Dec 13, 6:42 PM, n4863 and n4865)
+
+  RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
+  second panel; sheet on view escape.heights. Do NOT start (a) before the lead answers from which line (the head of
+  agent/escape-water, or a fresh line from main). UU3: opacity is not the fault; the faults are the flat strap
+  shape, the tidy curtain edge, the hard foam mound, the missing spray and haze. Two bursts stay.
+  WW1: no git fetch, pull, merge or rebase by any builder; read GitHub by ls-remote of one ref or gh api only.
+  VV4 owed: are the torn veils the dark floor flakes, yes or no, with a line of proof by code.
+
 ## Next
 
 1. FF2's first sentence on `agent/escape-water` (as work): many small drops, beads and blurred streaks with soft
