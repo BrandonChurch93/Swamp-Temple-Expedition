@@ -190,7 +190,7 @@ export function drawAll(drawings: readonly FolderDrawing[], slots: Record<string
 export function drawEach(drawings: readonly FolderDrawing[], slots: Record<string, unknown>, tick: number, world: World, units?: readonly string[]): { slot: string; list: DrawList }[] {
   const out = [];
   for (const d of drawings) {
-    const list = d.draw(slots[d.slot], tick, world);
+    const list = d.raised ? [...d.draw(slots[d.slot], tick, world), ...d.raised(slots[d.slot], tick, world)] : d.draw(slots[d.slot], tick, world);
     if (units) {
       const faults = faultsOf(list, units);
       if (faults.length) throw new DrawingRefused(`The drawing of the slot "${d.slot}" hands over a list the drawing contract finds fault in at tick ${tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`, d.slot, tick, partsAtFault(list, faults));
