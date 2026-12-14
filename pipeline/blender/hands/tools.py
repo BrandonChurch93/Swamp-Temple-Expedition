@@ -553,7 +553,8 @@ def idol():
     forms set into one another, one material. +Z up, built facing -Y (the file's +z), its origin the middle of the box
     of its solid in the layout, which it stands inside. With `turnDeg` the finished figure is turned by that many
     degrees about the upright axis before it is measured and written: 90 turns its face from the file's +z to the
-    file's +x, so that it sits side-on to one who stands before it, as the approved picture of the heart has it."""
+    file's +x, so that it sits side-on to one who stands before it, as the approved picture of the heart has it.
+    With `aside01` the figure is then moved along the file's x by that share of half the box, inside the box."""
     N = T['idol']; sx, sy, sz = solid_size(at(T['config']['idolName'])); hx, hy, hz = sx / 2, sz / 2, sy / 2; sh = Shape(); A = N['around']
     def tilt_of(part):
         """A part's `tilt`, where it has one: its rings, built upright one over the other, are turned about the axis
@@ -624,6 +625,9 @@ def idol():
     if N.get('turnDeg'):                                                  # the whole figure turned about the upright axis, its points alone: the unwrapping and the marks stay each point's own
         m = Matrix.Rotation(rad(N['turnDeg']), 3, 'Z')
         for v in ob.data.vertices: v.co = m @ v.co
+        ob.data.update()
+    if N.get('aside01'):                                                  # the finished figure moved along the file's x inside its box, by a share of half the box: its origin stays the middle of its solid
+        for v in ob.data.vertices: v.co.x += N['aside01'] * hx
         ob.data.update()
     lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
     for i, half in enumerate((hx, hy, hz)):
