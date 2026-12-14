@@ -303,19 +303,25 @@ export function bandingOf({ drawn, encoded, width, height, across, down, darkBel
     return { levels, mean: sum / (partWidth * partHeight), span: most - least, meanRun: (partWidth * partHeight) / runs, longestRun: longest };
   };
   const picked = [];
+  // What the rule read on the frame as drawn, beside its two bounds: kept so that a frame with no part picked says why.
+  const seen = { darkBelow, spanAtMost, partsDark: 0, partsSmooth: 0, leastMean: Infinity, mostMean: 0, leastSpan: Infinity, leastSpanOfDark: null, leastMeanOfSmooth: null };
   for (let row = 0; row < down; row += 1) for (let col = 0; col < across; col += 1) {
     const b = read(before, col, row);
-    if (b.mean < darkBelow && b.span <= spanAtMost) picked.push({ before: b, after: read(after, col, row) });
+    const dark = b.mean < darkBelow; const smooth = b.span <= spanAtMost;
+    if (dark) { seen.partsDark += 1; if (seen.leastSpanOfDark === null || b.span < seen.leastSpanOfDark) seen.leastSpanOfDark = b.span; }
+    if (smooth) { seen.partsSmooth += 1; if (seen.leastMeanOfSmooth === null || b.mean < seen.leastMeanOfSmooth) seen.leastMeanOfSmooth = b.mean; }
+    seen.leastMean = Math.min(seen.leastMean, b.mean); seen.mostMean = Math.max(seen.mostMean, b.mean); seen.leastSpan = Math.min(seen.leastSpan, b.span);
+    if (dark && smooth) picked.push({ before: b, after: read(after, col, row) });
   }
-  if (picked.length === 0) return { parts: 0, of: across * down, before: null, after: null };
+  if (picked.length === 0) return { parts: 0, of: across * down, before: null, after: null, read: seen };
   const side = (key) => ({ levels: picked.reduce((s, p) => s + p[key].levels, 0) / picked.length, meanRun: picked.reduce((s, p) => s + p[key].meanRun, 0) / picked.length, longestRun: Math.max(...picked.map((p) => p[key].longestRun)) });
-  return { parts: picked.length, of: across * down, before: side('before'), after: side('after') };
+  return { parts: picked.length, of: across * down, before: side('before'), after: side('after'), read: seen };
 }
 
 /** The banding counts of several frames as one: the means of the levels and of the mean run, the longest run of all, and the frames that held a dark smooth part. */
 export function bandingSummary(frames) {
   const held = (frames ?? []).filter((f) => f && f.parts > 0);
-  if (held.length === 0) return { frames: 0, framesRead: (frames ?? []).length, before: null, after: null, note: 'no frame read held a dark smooth part: the banding count has nothing to count on these frames' };
+  if (held.length === 0) return { frames: 0, framesRead: (frames ?? []).length, before: null, after: null, note: 'no frame read held a dark smooth part: the banding count has nothing to count on these frames', read: (frames ?? []).map((f) => f?.read ?? null), readIs: 'for each frame read, what the rule read on the frame as drawn: a part is dark where its mean luma is below darkBelow and smooth where the span of its luma (most less least) is at most spanAtMost; a part is counted where it is both' };
   const side = (key) => ({ levels: held.reduce((s, f) => s + f[key].levels, 0) / held.length, meanRun: held.reduce((s, f) => s + f[key].meanRun, 0) / held.length, longestRun: Math.max(...held.map((f) => f[key].longestRun)) });
   return { frames: held.length, framesRead: frames.length, partsAFrame: summary(held.map((f) => f.parts)), before: side('before'), after: side('after') };
 }

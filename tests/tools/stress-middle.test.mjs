@@ -2,7 +2,7 @@
 // --middle of npm run stress (the lead's ruling of Dec 14, 2026): units and a count of frames, and for each unit the
 // span round the middle frame of its stretch in the take, the lower middle on an even count. A made-up take; no browser.
 import { describe, expect, it } from 'vitest';
-import { middleSpans, spansInTake, spansOf } from '../../tools/lib/stress-core.mjs';
+import { bandingOf, bandingSummary, middleSpans, spansInTake, spansOf } from '../../tools/lib/stress-core.mjs';
 import { runStress } from '../../tools/stress.mjs';
 import { readConfig } from '../../tools/lib/config.mjs';
 
@@ -51,5 +51,28 @@ describe('--middle of stress: the middle span of a unit', () => {
     await expect(run({ middle: 'cellar:3' })).rejects.toThrow(/the take never enters the unit cellar/);
     await expect(run({ middle: 'near:6' })).rejects.toThrow(/near holds 5 frames/);
     expect(opened).toBe(0);
+  });
+});
+
+describe('the banding count of stress, where it picks no part', () => {
+  // A frame of 16 by 12 as 2 by 2 parts of 8 by 6: three bright flat parts, and one dark part whose luma runs over 100 levels.
+  const W = 16; const H = 12;
+  const frame = Buffer.alloc(W * H * 3);
+  for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) { const v = x < 8 && y < 6 ? (x % 2 ? 110 : 10) : 200; frame.fill(v, (y * W + x) * 3, (y * W + x) * 3 + 3); }
+
+  it('says what its rule read beside its two bounds, which stand as they were', () => {
+    const got = bandingOf({ drawn: frame, encoded: frame, width: W, height: H, across: 2, down: 2 });
+    expect(got).toMatchObject({ parts: 0, of: 4, before: null, after: null });
+    expect(got.read).toEqual({ darkBelow: 64, spanAtMost: 48, partsDark: 1, partsSmooth: 3, leastMean: 60, mostMean: 200, leastSpan: 0, leastSpanOfDark: 100, leastMeanOfSmooth: 200 });
+    const sum = bandingSummary([got, got]);
+    expect(sum).toMatchObject({ frames: 0, framesRead: 2, read: [got.read, got.read] });
+    expect(sum.readIs).toMatch(/dark where its mean luma is below darkBelow and smooth where the span of its luma .* is at most spanAtMost/);
+  });
+
+  it('says the same of a frame it counts on, and counts as before', () => {
+    const dark = Buffer.alloc(W * H * 3, 20);
+    const got = bandingOf({ drawn: dark, encoded: dark, width: W, height: H, across: 2, down: 2 });
+    expect(got).toMatchObject({ parts: 4, of: 4, before: { levels: 1, longestRun: 8 }, read: { partsDark: 4, partsSmooth: 4, leastMean: 20, leastSpan: 0 } });
+    expect(bandingSummary([got]).read).toBeUndefined();
   });
 });
