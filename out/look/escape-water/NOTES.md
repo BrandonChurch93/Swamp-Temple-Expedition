@@ -220,6 +220,23 @@ files; shared files asked line by line.
   and 33be36fa3 for mist. I BUILD NOTHING on that line until the lead rules.
   WW1: no git fetch, pull, merge or rebase; ls-remote of one ref or gh api only.
 
+## Dec 13, 2026, 7:01 PM MT: a file to be taken out of tracking (the lead's DDD4), listed before it is done
+
+  Path: `pipeline/escape/torrents/__pycache__/make_torrents.cpython-314.pyc`. Size: 66,710 bytes. Brought by commit
+  6a8ea2350 of `agent/escape-water` (my slip: `git add -A` over the maker's folder). What it is: Python's own cache of
+  the maker, written when a tool imports `make_torrents.py`; Python writes it again by itself. The kit's reading
+  (addendum 004, rule 10; addendum 002, Part A, rule 5): it is none of the protected kinds (no folder of the planning
+  days, no note or index, no unpushed commit, no bought sound, nothing that exists on this machine alone and takes
+  long to make again). Main's ignore file does not cover the folder (`git check-ignore` gives no rule), and I change
+  no ignore file. To be done: ONE new commit on `agent/escape-water` that takes the file out of tracking; no history
+  rewritten, no force push; the file on my disk is moved aside, not deleted.
+  Also since 7:02 PM: the lead's EEE1 to EEE4, DDD2 to DDD4 (the deputy's n4883). Step A on `agent/escape-water-rr4`:
+  the maker's own three files laid from 6a8ea2350 as e73f3aa98 (pushed); shapes only, with what main has; expected
+  made file about 9,400,000 B, the maker stops itself over 10,000,000; main's lips kept (left y 2.48 to 2.993, right
+  2.483 to 2.992), no config touched, `_TORN` not written; ONE bake; nothing lands. The four shared-source commits
+  wait (EEE3). `src/world/pool.ts` is the look builder's: before any foam mend, the diff and what else its lines draw
+  go to the deputy. Further work on the old line waits (EEE4).
+
 ## Open words (Dec 13, 6:42 PM, n4863 and n4865)
 
   RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
