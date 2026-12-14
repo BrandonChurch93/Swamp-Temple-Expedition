@@ -16,4 +16,12 @@ Nothing is moved out first: no picture, sheet, key or hand-in lies in either tre
 
 ## Record
 
-(written after the step)
+Written after the step, from the step's own output (`removal.txt`; the script `remove.sh`). Dec 13, 2026, MST.
+
+| Tree | Bytes | Head | Conditions read | Taken off | Free before, work / memory | Free after |
+|---|---|---|---|---|---|---|
+| /home/user/workspace/packet2 | 2,519,084,707 | 84ce1ac3fe0236814453c25856a3d290815c04e0 | 6:47:51 PM: status 0 lines; nothing outside dist/ and node_modules/; no process, lsof 0 lines | 6:47:53 to 6:47:55 PM, `git worktree remove`, RC 0, no --force | 830 / 3,593 MB | 3,287 / 3,593 MB |
+| /home/user/workspace/packet3 | 2,519,087,905 | 2b7517b29343aa8218da6d9027010ff68d08be91 | 6:47:55 PM: the same three, all true | 6:47:57 to 6:47:58 PM, `git worktree remove`, RC 0, no --force | 3,287 / 3,593 MB | 5,743 / 3,593 MB |
+
+Paths, bytes and heads are the same as in the list above, written before the step.
+Nothing was moved out first: there was nothing to move. Branches of the clone: 66 before, 66 after, the same names and heads. Worktrees: 7 before, 5 after (the clone, escape-record, phase4-bd5306b05, roomwater-play-report, roomwater-report). No prune, no gc, no fetch, nothing else removed.

@@ -1,0 +1,23 @@
+START 6:47:51 PM MST; free: work 830 MB, memory disk 3593 MB
+branches of the clone before: 66; worktrees: 7
+== /home/user/workspace/packet2, 6:47:51 PM MST
+head 84ce1ac3fe0236814453c25856a3d290815c04e0; bytes 2519084707; free before: work 830 MB, memory disk 3593 MB
+(1) status --porcelain: 0 lines; changed 0; untracked 0
+(2) not held by git: !! dist/ !! node_modules/ ; files outside dist/ and node_modules/: 0; out/work: none; files changed since the sha256 reading of 6:28 PM: 0
+(3) processes with a folder, command or open file in it: 0; lsof +D: 0 lines
+$ git -C /home/user/workspace/Swamp-Temple-Expedition worktree remove /home/user/workspace/packet2    (6:47:53 PM MST)
+RC: 0; 6:47:55 PM MST; the path is gone; free after: work 3287 MB, memory disk 3593 MB
+== /home/user/workspace/packet3, 6:47:55 PM MST
+head 2b7517b29343aa8218da6d9027010ff68d08be91; bytes 2519087905; free before: work 3287 MB, memory disk 3593 MB
+(1) status --porcelain: 0 lines; changed 0; untracked 0
+(2) not held by git: !! dist/ !! node_modules/ ; files outside dist/ and node_modules/: 0; out/work: none; files changed since the sha256 reading of 6:28 PM: 0
+(3) processes with a folder, command or open file in it: 0; lsof +D: 0 lines
+$ git -C /home/user/workspace/Swamp-Temple-Expedition worktree remove /home/user/workspace/packet3    (6:47:57 PM MST)
+RC: 0; 6:47:58 PM MST; the path is gone; free after: work 5743 MB, memory disk 3593 MB
+branches of the clone after: 66; the same list of branches and heads: yes; worktrees: 5
+/home/user/workspace/Swamp-Temple-Expedition 9ebc9653a (detached HEAD)
+/home/user/workspace/escape-record           2b21255fb [agent/roomwater-thin-water]
+/home/user/workspace/phase4-bd5306b05        1dde24c03 [agent/roomwater-phase4-keep]
+/home/user/workspace/roomwater-play-report   4fcc95679 [agent/roomwater-play-report]
+/home/user/workspace/roomwater-report        ac61fa3e4 [agent/roomwater-report]
+END 6:47:59 PM MST; free: work 5743 MB, memory disk 3593 MB
