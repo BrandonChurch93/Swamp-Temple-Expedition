@@ -227,11 +227,14 @@ tests/sound/buy.test.mjs
 tests/sound/cause.test.mjs
 tests/sound/code.test.mjs
 tests/sound/events.test.ts
+tests/sound/faces.test.ts
 tests/sound/files.test.mjs
 tests/sound/fix.test.mjs
 tests/sound/format.test.mjs
 tests/sound/ledger.test.mjs
 tests/sound/life.test.ts
+tests/sound/live-pure.test.ts
+tests/sound/live.test.ts
 tests/sound/loops.test.ts
 tests/sound/mixing.test.ts
 tests/sound/numbers.test.ts
@@ -247,6 +250,8 @@ tests/sound/sampler-core.test.mjs
 tests/sound/setback.test.ts
 tests/sound/texts.test.mjs
 tests/sound/tracked.test.mjs
+tests/sound/triggers.test.ts
+tests/sound/voice.test.ts
 tests/sound/weigh.test.mjs
 tests/sound/words.test.mjs
 tests/tools/animatic-label.test.mjs

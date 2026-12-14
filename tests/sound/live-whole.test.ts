@@ -1,0 +1,170 @@
+// The live voice through the first whole take (src/sound/live.ts, voice.ts, of-walk.ts), against the made-up output
+// that only writes down what is asked of it. The take is played here in node, once, by the performer; after each of
+// its ticks the voice is handed what the page would be handed (the state after the tick and what happened in it).
+// Nothing is drawn and no sound is made. What is held:
+//   what is asked is what the sums give, tick for tick, through the whole walk;
+//   every sound that is started is ended, the loops among them, and nothing is left sounding after the last tick;
+//   the beds follow the lead's ruling of Dec 14, 2026, 3:57 PM MT: A06 at the landing and from the state
+//   escape.flight on, at the boat's place of the tick; A08 where the walker stands outside; A13 while the walk says
+//   his head is under; A19 from its start to the last tick;
+//   in the escape a room's floor counts as water from the tick the level stands over it, and is never water there
+//   before.
+// The counts are printed, not pinned: the walk and its cues are other builders', and may change.
+import { resolve } from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { Stream } from '../../src/core/random.ts';
+import { names, worldOf } from '../../src/perform/perform-node.ts';
+import { perform } from '../../src/perform/take.ts';
+import type { Performer } from '../../src/perform/performer.ts';
+import type { TickEvent, WorldState } from '../../src/walk/contract.ts';
+import { floorUnderWater } from '../../src/sound/faces.ts';
+import { LiveVoice } from '../../src/sound/live.ts';
+import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
+import { BOAT_STATES, isOutside } from '../../src/sound/triggers.ts';
+import { voiceAfter, voiceStart, type VoiceKept } from '../../src/sound/voice.ts';
+import { Written, heldTo } from './live-output.ts';
+
+const ROOT = resolve(import.meta.dirname, '..', '..');
+const NO_CLOCK = 0;
+const STREAM = 'sound/voice';
+const world = worldOf(ROOT);
+const voiceWorld = voiceWorldOf(world);
+const out = new Written();
+/** What each tick came to, as far as the tests below read it. */
+interface Row { tick: number; at: string; unit: string; room?: string; beds: string[]; headUnder: boolean; outside: boolean; lit: boolean; boat: boolean; floor: string | null; levelYM: number | null; atTheEnd: boolean }
+const rows: Row[] = [];
+const faults = new Map<string, number>();
+let atEnd = 0;
+let cueEvents = 0;
+let allCues = 0;
+let started: string[] = [];
+let ended: string[] = [];
+let loops: string[] = [];
+
+beforeAll(() => {
+  const seed = world.sources.config.seed;
+  const voice = new LiveVoice(voiceWorld, new Stream(seed, STREAM), out);
+  const sums = new Stream(seed, STREAM);
+  let kept: VoiceKept = voiceStart();
+  let performer: Performer | null = null;
+  let seen = 0;
+  let waits: WorldState | null = null;
+  // The performer writes a tick's events down after it has shown the tick's state (src/perform/performer.ts): so a
+  // state waits here until its events are written, and is handed to the voice with them, as the page hands them.
+  const hand = (state: WorldState): void => {
+    const events = performer!.events.slice(seen) as (TickEvent & { tick: number })[];
+    seen = performer!.events.length;
+    for (const e of events) if (e.tick !== state.tick) throw new Error(`an event of tick ${e.tick} is handed with the state of tick ${state.tick}`);
+    const tick = voiceTickOf(world, state, events);
+    const voiced = voice.after(tick);
+    const due = voiceAfter(voiceWorld, kept, tick, sums);
+    kept = due.kept;
+    expect(voiced).toEqual(due);
+    heldTo(out, due.asks, due.room, `tick ${tick.tick}`);
+    cueEvents += events.filter((e) => e.kind === 'cue').length;
+    for (const f of due.faults) { const kind = f.replace(/tick \d+/, 'tick N'); faults.set(kind, (faults.get(kind) ?? 0) + 1); }
+    rows.push({
+      tick: tick.tick, at: tick.stands.at, unit: tick.stands.unit, room: tick.stands.room, beds: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => a.cue),
+      headUnder: tick.headUnder, outside: isOutside(tick.stands), lit: tick.lantern !== null, boat: tick.places.A06 !== undefined, floor: due.room?.floor ?? null, levelYM: tick.levelYM, atTheEnd: due.kept.atTheEnd,
+    });
+  };
+  const run = perform(world, names(ROOT).wholeTake, seed, (_was, _inputs, state) => {
+    if (waits !== null) hand(waits);
+    waits = state;
+  }, (made) => { performer = made; });
+  if (waits !== null) hand(waits);
+  allCues = run.played.events.filter((e) => e.kind === 'cue').length;
+  atEnd = out.sounding.size;
+  voice.end();
+  started = out.calls.filter((c) => c.what === 'start').map((c) => c.id!);
+  ended = out.calls.filter((c) => c.what === 'end').map((c) => c.id!);
+  loops = out.calls.filter((c) => c.what === 'start' && c.ask!.loop).map((c) => c.id!);
+}, NO_CLOCK);
+
+describe('the live voice through the first whole take', () => {
+  it('the walk came to its end, and the voice was asked at every tick of it', () => {
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.map((r) => r.tick)).toEqual(rows.map((_, i) => i + 1));
+    expect(rows[rows.length - 1].at).toBe(BOAT_STATES[BOAT_STATES.length - 1]);
+  });
+
+  it('every cue event of the take was handed to the voice, each with the state of its own tick', () => {
+    expect(allCues).toBeGreaterThan(0);
+    expect(cueEvents).toBe(allCues);
+  });
+
+  it('every sound that is started is ended, the loops among them, as often as it was started; nothing is left sounding after the last tick', () => {
+    expect(atEnd).toBeGreaterThan(0);
+    expect(out.sounding.size).toBe(0);
+    expect(out.roomNow).toBeNull();
+    expect([...ended].sort()).toEqual([...started].sort());
+    expect(loops.length).toBeGreaterThan(0);
+    for (const id of loops) expect(ended, id).toContain(id);
+  });
+
+  it('A06 runs at the landing and from the state escape.flight on, wherever a boat\'s place is within hearing, and in no other state of the escape', () => {
+    const escape = rows.filter((r) => r.unit === 'escape');
+    for (const r of escape.filter((x) => !BOAT_STATES.includes(x.at))) expect(r.beds, `tick ${r.tick}`).not.toContain('A06');
+    for (const at of BOAT_STATES) expect(escape.some((r) => r.at === at && r.beds.includes('A06')), at).toBe(true);
+    const away = escape.filter((r) => r.at === BOAT_STATES[BOAT_STATES.length - 1]);
+    for (const r of away) expect(r.beds, `tick ${r.tick}`).toContain('A06');
+    for (const r of rows.filter((x) => x.unit === 'landing')) expect(r.boat, `tick ${r.tick}`).toBe(true);
+    expect(rows[0].beds).toContain('A06');
+  });
+
+  it('A08 runs where the walker stands outside and the lantern lights, and at no tick where he stands inside once the cross-over is done', () => {
+    let inside = 0;
+    rows.forEach((r, i) => {
+      if (r.outside && r.lit) expect(r.beds, `tick ${r.tick}`).toContain('A08');
+      // Inside for a second and more: no cross-over is still running.
+      const settled = i >= 60 && rows.slice(i - 60, i + 1).every((x) => !x.outside);
+      if (settled) { inside += 1; expect(r.beds, `tick ${r.tick}`).not.toContain('A08'); }
+    });
+    expect(inside).toBeGreaterThan(0);
+    // In the escape he comes outside again, and it runs again.
+    expect(rows.some((r) => r.unit === 'escape' && r.outside && r.beds.includes('A08'))).toBe(true);
+  });
+
+  it('A13 runs at every tick the walk says his head is under, in the two units the table gives it', () => {
+    const under = rows.filter((r) => r.headUnder);
+    expect(under.length).toBeGreaterThan(0);
+    for (const r of under.filter((x) => x.unit === 'crossing' || x.unit === 'flooded')) expect(r.beds, `tick ${r.tick}`).toContain('A13');
+    // With the head up, and no cross-over, it does not run: nowhere in the first ticks of the walk.
+    expect(rows.slice(0, 60).some((r) => r.beds.includes('A13'))).toBe(false);
+  });
+
+  it('A19 starts once, in the escape, and holds from there to the last tick', () => {
+    const first = rows.findIndex((r) => r.atTheEnd);
+    expect(first).toBeGreaterThan(0);
+    expect(rows[first].unit).toBe('escape');
+    for (const r of rows.slice(first)) { expect(r.atTheEnd, `tick ${r.tick}`).toBe(true); expect(r.beds, `tick ${r.tick}`).toContain('A19'); }
+    for (const r of rows.slice(0, first)) expect(r.beds, `tick ${r.tick}`).not.toContain('A19');
+  });
+
+  it('in the escape a room\'s floor counts as water at every tick the level stands over it, and is as the room has it before', () => {
+    let wet = 0;
+    for (const r of rows.filter((x) => x.unit === 'escape' && x.room !== undefined && x.floor !== null)) {
+      const floorYM = voiceWorld.floorYM.get(r.room!);
+      if (floorYM === undefined) continue;
+      const own = voiceWorld.faces.get(r.room!)!.faces.find((f) => f.face === 'floor')!.is;
+      const under = floorUnderWater(r.levelYM, floorYM);
+      expect(r.floor, `tick ${r.tick}`).toBe(under ? 'water' : own);
+      if (under && own !== 'water') wet += 1;
+    }
+    expect(wet).toBeGreaterThan(0);
+  });
+
+  it('the counts, printed and not pinned', () => {
+    const calls = (what: string) => out.calls.filter((c) => c.what === what).length;
+    const end = rows.findIndex((r) => r.atTheEnd);
+    const spans = new Map<string, [number, number]>();
+    for (const r of rows) for (const id of r.beds) { const s = spans.get(id); if (s) s[1] = r.tick; else spans.set(id, [r.tick, r.tick]); }
+    console.log([
+      `THE LIVE VOICE, the first whole take: ${rows.length} ticks, ${allCues} cue events; asked: start ${calls('start')}, set ${calls('set')}, end ${calls('end')}, room ${calls('room')}; loops started ${loops.length}; the most at once ${out.most}; sounding at the last tick ${atEnd}, after the end ${out.sounding.size}`,
+      `  A19 from tick ${rows[end].tick} at ${rows[end].at}; the cue of the wave that has passed the boat is ${voiceWorld.passedCue}`,
+      `  beds, first and last tick asked: ${[...spans].map(([id, [a, b]]) => `${id} ${a}-${b}`).join(', ')}`,
+      ...[...faults].map(([kind, ticks]) => `  left out, ${ticks} ticks: ${kind}`),
+    ].join('\n'));
+    expect(calls('start')).toBe(calls('end'));
+  });
+});
