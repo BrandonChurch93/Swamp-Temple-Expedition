@@ -346,14 +346,17 @@ uniform vec4 uSides;
 uniform vec4 uFeet[${FEET_MOST}];
 // Shallow water on a room's floor (the look file's block water.puddle; all at nothing for every other water):
 // whether the water is such water, the share its top mirrors seen from straight above and the power by which
-// that rises, the slope of nothing (kept free); the sun's shine on it and how narrow it is; what the wet bed
-// shows of its colour; the sheet's plan (middle x and z, half sizes); the rim (how far in it wanders at the most,
-// one turn over its wander's length, its softness); the leaves (one over a cell, a cell, the share of cells that
-// hold one, the seed), a leaf's size (length, width over length, how much smaller the smallest is, how much darker
-// the darkest is), and its colour.
+// that rises, the share of the bed its silt hides; the sun's shine on it and how narrow it is; what the wet bed
+// shows of its colour; the silt's colour; the damp floor round the rim (how far out it stands, what it keeps of its
+// colour); the sheet's plan (middle x and z, half sizes); the rim (how far in it wanders at the most, one turn over
+// its wander's length, its softness); the leaves (one over a cell, a cell, the share of cells that hold one, the
+// seed), a leaf's size (length, width over length, how much smaller the smallest is, how much darker the darkest
+// is), and its colour.
 uniform vec4 uPuddle;
 uniform vec2 uPuddleSun;
 uniform vec3 uPuddleBed;
+uniform vec3 uPuddleSilt;
+uniform vec2 uPuddleDamp;
 uniform vec4 uPuddlePlan;
 uniform vec3 uPuddleRim;
 uniform vec4 uPuddleLeaf;
@@ -474,6 +477,7 @@ ${lamp ? wakeLampLines.sum : ''}  }
   // Inside it the top mirrors by the puddle's own share, and leaves float on it: one at the most in a cell, placed
   // by the seed and the cell, lying still.
   float pud = 0.0;
+  float damp = 0.0;
   float leaves = 0.0;
   float leafShade = 1.0;
   if (uPuddle.x > 0.5) {
@@ -482,6 +486,8 @@ ${lamp ? wakeLampLines.sum : ''}  }
     vec2 rim = vWorld.xz * uPuddleRim.y;
     float wander = 0.5 + 0.25 * (cos(rim.x + 1.7 * sin(0.6 * rim.y)) + cos(1.3 * rim.y + 1.3 * sin(0.8 * rim.x + 1.0)));
     pud = smoothstep(0.0, uPuddleRim.z, inM - uPuddleRim.x * wander);
+    // Round the rim the floor stands damp, out to the damp's reach and no further than the sheet's plan.
+    damp = smoothstep(0.0, uPuddleRim.z, inM - uPuddleRim.x * wander + uPuddleDamp.x) * smoothstep(0.0, uPuddleRim.z, inM);
     fres = mix(fres, uPuddle.y + (1.0 - uPuddle.y) * pow(1.0 - cosV, uPuddle.z), pud);
     float pixelM = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 0.5;
     ivec2 leafBase = ivec2(floor(vWorld.xz * uPuddleLeaf.x - 0.5));
@@ -514,9 +520,10 @@ ${lamp ? wakeLampLines.sum : ''}  }
   if (uAdds < 0.5) {
     // Foam lets nothing of what lies under it through.
     if (uRun.w > 0.5) through *= 1.0 - foam;
-    // A puddle: the wet bed is darker and warmer than the dry floor, a leaf hides it, and outside the rim the floor is as it stands.
+    // A puddle: the wet bed is darker and warmer than the dry floor, the silt and a leaf hide it, round the rim the
+    // floor stands damp, and outside that the floor is as it stands.
     if (uPuddle.x > 0.5) {
-      gl_FragColor = vec4(mix(vec3(1.0), through * uPuddleBed * ((1.0 - fres) * (1.0 - leaves)), pud), 1.0);
+      gl_FragColor = vec4(mix(mix(vec3(1.0), vec3(uPuddleDamp.y), damp), through * uPuddleBed * ((1.0 - fres) * (1.0 - leaves) * (1.0 - uPuddle.w)), pud), 1.0);
       return;
     }
     gl_FragColor = vec4(through * (1.0 - fres), 1.0);
@@ -561,7 +568,8 @@ ${lamp ? wakeLampLines.sum : ''}  }
   // Foam mirrors nothing and hides the water under it: a matte pale skin, lit as the top is lit.
   if (uRun.w > 0.5) shown = mix(shown, uFoamTone * onTop * 0.3183098862, foam);
   // A puddle: the sun's shine on its top; a leaf is a matte thing lit as the top is lit, and mirrors nothing; outside the rim the top adds nothing.
-  if (uPuddle.x > 0.5) shown = pud * mix(shown + shine * uPuddleSun.x, uPuddleLeafTone * leafShade * onTop * 0.3183098862, leaves);
+  // The silt in it throws back its share of the light on the top, under what the top mirrors.
+  if (uPuddle.x > 0.5) shown = pud * mix(shown + uPuddleSilt * onTop * (0.3183098862 * uPuddle.w * (1.0 - fres)) + shine * uPuddleSun.x, uPuddleLeafTone * leafShade * onTop * 0.3183098862, leaves);
   gl_FragColor = vec4(shown, 1.0);
 ${lamp ? wakeLampLines.light('gl_FragColor.rgb') : ''}}
 `;
@@ -723,6 +731,7 @@ export class RoomWater {
       uFeet: { value: Array.from({ length: FEET_MOST }, () => new THREE.Vector4(0, 0, 0, 0)) },
       // Shallow water on a room's floor: all at nothing until `wear` says the room's water is such water.
       uPuddle: { value: new THREE.Vector4(0, 0, 1, 0) }, uPuddleSun: { value: new THREE.Vector2(0, 1) }, uPuddleBed: { value: new THREE.Vector3(1, 1, 1) },
+      uPuddleSilt: { value: new THREE.Vector3() }, uPuddleDamp: { value: new THREE.Vector2(0, 1) },
       uPuddlePlan: { value: new THREE.Vector4(0, 0, 0, 0) }, uPuddleRim: { value: new THREE.Vector3(0, 1, 1) },
       uPuddleLeaf: { value: new THREE.Vector4(1, 1, 0, 0) }, uPuddleLeafSize: { value: new THREE.Vector4(1, 1, 0, 0) }, uPuddleLeafTone: { value: new THREE.Vector3() },
     };
@@ -778,7 +787,9 @@ export class RoomWater {
     this.shallow = p !== null;
     (u.uTop.value as THREE.Vector2).x = r ? r.rippleSlope : p ? p.rippleSlope : w.roomRippleSlope;
     if (p) {
-      (u.uPuddle.value as THREE.Vector4).set(1, p.mirrorFloor01, p.mirrorPower, 0);
+      (u.uPuddle.value as THREE.Vector4).set(1, p.mirrorFloor01, p.mirrorPower, p.silt01);
+      (u.uPuddleSilt.value as THREE.Vector3).set(p.siltColour[0], p.siltColour[1], p.siltColour[2]);
+      (u.uPuddleDamp.value as THREE.Vector2).set(p.dampM, p.damp01);
       (u.uPuddleSun.value as THREE.Vector2).set(p.sunShine01, p.sunSharp);
       (u.uPuddleBed.value as THREE.Vector3).set(p.bedTint[0], p.bedTint[1], p.bedTint[2]);
       (u.uPuddlePlan.value as THREE.Vector4).set(...this.plan);

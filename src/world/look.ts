@@ -329,6 +329,10 @@ export interface PuddleWater {
   mirrorFloor01: number; mirrorPower: number;
   /** What the wet bed under it shows of its own colour, red, green and blue: a wet floor is darker and warmer than a dry one. */
   bedTint: Triple;
+  /** The silt it holds: the share of the bed that the silt hides, which is the share of the light on the top that the water's body throws back; and the silt's colour, red, green and blue. */
+  silt01: number; siltColour: Triple;
+  /** The damp floor round the rim: how far out from the water's rim the floor stands damp, in metres (inside the sheet's plan, as the rim is), and the share of its colour the damp floor keeps. */
+  dampM: number; damp01: number;
   /** The slope of its small ripples for an eye over it. */
   rippleSlope: number;
   /** The sun on it: the share of a shaft's light that the rippled top throws toward the eye, and how narrow that shine is (a power, over 0). */
@@ -348,6 +352,7 @@ function puddleWater(r: Reader): PuddleWater {
   if (!(leafLengthM / 2 <= leafCellM / 2)) throw new Error(`A leaf of \`water.puddle\` of the look file is ${leafLengthM} m long: it stays inside its cell of ${leafCellM} m, so that the water asks four cells for a place and misses none.`);
   return {
     mostDepthM: over0(r, 'mostDepthM'), mirrorFloor01: share01(r, 'mirrorFloor01'), mirrorPower: over0(r, 'mirrorPower'), bedTint: r.triple('bedTint'),
+    silt01: share01(r, 'silt01'), siltColour: r.triple('siltColour'), dampM: least0(r, 'dampM'), damp01: share01(r, 'damp01'),
     rippleSlope: share01(r, 'rippleSlope'), sunShine01: least0(r, 'sunShine01'), sunSharp: over0(r, 'sunSharp'),
     rimM: least0(r, 'rimM'), rimEveryM: over0(r, 'rimEveryM'), rimSoftM: over0(r, 'rimSoftM'),
     leafCellM, leafSeed: seed, leafShare01: share01(r, 'leafShare01'), leafLengthM, leafSmall01: share01(r, 'leafSmall01'), leafWidth01: shareOver0(r, 'leafWidth01'),
