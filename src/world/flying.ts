@@ -113,6 +113,46 @@ function layRound(material: THREE.MeshStandardMaterial, soft01: number): void {
   material.customProgramCacheKey = () => ROUND_KEY;
 }
 
+// Mist (`puffMistM` and `puffMist01` of a surface's row, keys a row may leave out, read only where `puffSoft01`
+// stands; the deputy's note n4813 of Dec 13, 2026, 5:07 PM MT, on the blind reader's word of the escape's spray:
+// "a clump of same-size round beads, like polystyrene balls": it wants mist and loose drops of unlike sizes). A
+// source has one size for all its particles (src/core/draw.ts, sizeM), so the unlike sizes are unlike sources; and
+// a source whose particles are wider than the row's `fromM` is laid thinner over what stands behind it, the wider
+// the thinner, down to `mist01` of a particle at `toM`: a few wide thin puffs lie over one another as mist. No line
+// of a shader is added and none changed: the thinner material is the row's own round one made again (the same
+// lines, the same uniform, the same program) with three.js's own opacity under 1, which the round lines multiply
+// as they did. A source at `fromM` or under wears the row's one material, the very object, as before the keys
+// stood; so does every source of a row without the keys, whatever its size.
+/** A row's mist: the side of a particle from which it is laid thinner, the side at which it is thinnest, and how much of it is laid there. Null where the look has no row of the name, or the row leaves out the keys or `puffSoft01`. */
+export function flyingMistOf(surface: string, look: FlyingLook): { fromM: number; toM: number; mist01: number } | null {
+  const row = Object.prototype.hasOwnProperty.call(look.surfaces.byName, surface) ? look.surfaces.byName[surface] : null;
+  return row && row.puffSoft01 !== undefined && row.puffMist !== undefined ? row.puffMist : null;
+}
+/**
+ * How much of a particle of a source is laid, by the side of the source's particles: whole (1) at `fromM` and
+ * under, `mist01` at `toM` and over, and between them evenly both ways (a smooth step).
+ */
+export function flyingMistShare(sizeM: number, mist: { fromM: number; toM: number; mist01: number }): number {
+  const t = Math.min(1, Math.max(0, (sizeM - mist.fromM) / (mist.toM - mist.fromM)));
+  return 1 + (mist.mist01 - 1) * (t * t * (3 - 2 * t));
+}
+/** The sources of a list that the look draws with its own line (sourcesDrawnOf): for the key of each one's part and piece, the side of its particles in metres. */
+export function sizesDrawnOf(things: readonly unknown[], look: FlyingLook): Map<string, number> {
+  const sizes = new Map<string, number>();
+  for (const thing of things) {
+    const source = sourceOf(thing);
+    const sizeM = isRecord(thing) ? thing.sizeM : undefined;
+    if (source && typeof sizeM === 'number' && flyingToneOf(source.surface, look) !== null) sizes.set(keyOf(source.part, source.piece), sizeM);
+  }
+  return sizes;
+}
+/** The side of the particles of the source a mesh of the drawer's group is the mesh of, by `sizes` (sizesDrawnOf); null for every other thing. */
+export function flyingSizeOf(userData: unknown, sizes: ReadonlyMap<string, number>): number | null {
+  if (!isSourceMesh(userData)) return null;
+  const data = userData as { part: string; piece?: unknown };
+  return sizes.get(keyOf(data.part, typeof data.piece === 'string' ? data.piece : null)) ?? null;
+}
+
 /** A source of particles of a list, as far as the look reads one: the kind, the part, the piece and the surface's name. */
 const sourceOf = (thing: unknown): { part: string; piece: string | null; surface: string } | null => {
   if (!isRecord(thing) || thing.is !== 'particles' || typeof thing.part !== 'string' || typeof thing.surface !== 'string') return null;
@@ -192,6 +232,30 @@ export class FlyingWater {
     return material;
   }
 
+  /** The thinner materials of mist, one for a surface and a share. */
+  private readonly thin = new Map<string, THREE.MeshStandardMaterial>();
+
+  /**
+   * The material of a surface's mist for a source whose particles are `sizeM` wide: the row's round material made
+   * again and laid thinner (flyingMistShare), one for a surface and a share. Null where the row has no mist or the
+   * source's particles are not over the row's `fromM`: such a source wears the row's own material (materialOf).
+   */
+  mistOf(surface: string, sizeM: number): THREE.MeshStandardMaterial | null {
+    const mist = flyingMistOf(surface, this.look);
+    const [tone, round] = [flyingToneOf(surface, this.look), flyingRoundOf(surface, this.look)];
+    if (!mist || !tone || round === null) return null;
+    const share = flyingMistShare(sizeM, mist);
+    if (!(share < 1)) return null;
+    const key = `${surface}\u0000${share}`;
+    const made = this.thin.get(key);
+    if (made) return made;
+    const material = this.make(tone);
+    layRound(material, round);
+    material.opacity = share;
+    this.thin.set(key, material);
+    return material;
+  }
+
   /**
    * Puts the look's material on the mesh of every source of the picture that the look draws (sourceDrawn): the
    * material of its surface, or the white one in the view that shows the light alone. It answers what puts back
@@ -200,6 +264,7 @@ export class FlyingWater {
    */
   wear(group: THREE.Object3D, things: readonly unknown[], lightAlone = false): () => void {
     const drawn = sourcesDrawnOf(things, this.look);
+    const sizes = sizesDrawnOf(things, this.look);
     const were: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
     if (drawn.size > 0) {
       group.traverse((o) => {
@@ -209,6 +274,10 @@ export class FlyingWater {
         if (!material) return;
         were.push([mesh, mesh.material]);
         mesh.material = material;
+        // Mist: a source of wide particles wears its row's thinner material (mistOf); never in the view of the light alone.
+        const sizeM = lightAlone || surface === null ? null : flyingSizeOf(o.userData, sizes);
+        const thin = sizeM === null || surface === null ? null : this.mistOf(surface, sizeM);
+        if (thin) mesh.material = thin;
       });
     }
     return () => {

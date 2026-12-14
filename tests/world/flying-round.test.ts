@@ -173,3 +173,174 @@ describe('round particles (puffSoft01 of a surface\'s row in the look file)', ()
     expect(flyingRoundLines.lines).toContain('diffuseColor.a *= 1.0 - smoothstep(1.0 - max(uFlySoft, 0.0001), 1.0, flyFromMiddle);');
   });
 });
+
+// Mist (`puffMistM`, `puffMist01` under surfaces.byName of the look file; the deputy's note n4813 of Dec 13, 2026,
+// 5:07 PM MT, on the blind reader's word of the escape's spray: "a clump of same-size round beads, like polystyrene
+// balls": it wants mist). Two keys a row may leave out, both or neither, read only where `puffSoft01` stands. A
+// source whose particles are wider than the row's first number is laid thinner, down to `puffMist01` of a particle
+// at the second; no line of a shader is added: the thinner material is the row's round one made again with
+// three.js's own opacity. Added below the cases of before and changing no line of them: every look here is built
+// from the file with all three keys taken out of every row and set by the case itself.
+// A stand-in: nothing here says how mist reads; fresh readers look and score.
+import { flyingMistOf, flyingMistShare, flyingSizeOf, sizesDrawnOf } from '../../src/world/flying.ts';
+
+const MIST_KEYS = ['puffMistM', 'puffMist01'] as const;
+type MistRow = { puffSoft01?: number; puffMistM?: unknown; puffMist01?: unknown };
+const rawMist = (rows: Record<string, MistRow> = {}, note = true): Raw => {
+  const raw = read(config.look.file) as Raw;
+  for (const row of Object.values(raw.surfaces.byName)) if (row !== null && typeof row === 'object' && !Array.isArray(row)) for (const key of [KEY, ...MIST_KEYS]) { delete row[key]; delete row[`${key}Note`]; }
+  for (const [name, keys] of Object.entries(rows)) for (const [key, value] of Object.entries(keys)) { raw.surfaces.byName[name][key] = value; if (note) raw.surfaces.byName[name][`${key}Note`] = 'A number of the test.'; }
+  return raw;
+};
+const mistLook = (rows: Record<string, MistRow> = {}, note = true) => readLook(rawMist(rows, note), config.look.lightGroups, areaIds);
+const MIST = { puffMistM: [0.1, 0.3], puffMist01: 0.2 };
+const noKeys = mistLook();
+const roundOnly = mistLook({ [WATER]: { puffSoft01: SOFT } });
+const misty = mistLook({ [WATER]: { puffSoft01: SOFT, ...MIST } });
+const UNIT_OF_TEST = 'a-unit-of-the-test';
+/** A source of particles as far as the look reads one, and the mesh the drawer lays for it, in a material of its own. */
+const sourceAndMesh = (piece: string, surface: string, sizeM: number): { source: Record<string, unknown>; mesh: THREE.Mesh; own: THREE.Material } => {
+  const own = new THREE.MeshBasicMaterial();
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), own);
+  mesh.userData = { part: `${UNIT_OF_TEST}.a-torrent`, unit: UNIT_OF_TEST, piece, standIn: false, particles: true };
+  return { source: { is: 'particles', part: `${UNIT_OF_TEST}.a-torrent`, piece, surface, sizeM }, mesh, own };
+};
+
+describe('mist (puffMistM and puffMist01 of a surface\'s row in the look file)', () => {
+  it('is read from a row that holds both keys and puffSoft01, leaves every other row with no field of it, and refuses one key alone, numbers out of range and a key without its note', () => {
+    for (const name of surfaceNames(noKeys)) expect(Object.hasOwn(noKeys.surfaces.byName[name], 'puffMist'), name).toBe(false);
+    for (const name of surfaceNames(roundOnly)) expect(Object.hasOwn(roundOnly.surfaces.byName[name], 'puffMist'), name).toBe(false);
+    expect(misty.surfaces.byName[WATER].puffMist).toEqual({ fromM: 0.1, toM: 0.3, mist01: 0.2 });
+    // Nothing else of the row and no other row is changed by the keys.
+    const { puffMist: _mist, ...rest } = misty.surfaces.byName[WATER];
+    expect(rest).toEqual(roundOnly.surfaces.byName[WATER]);
+    for (const name of surfaceNames(misty)) if (name !== WATER) expect(misty.surfaces.byName[name], name).toEqual(noKeys.surfaces.byName[name]);
+    // Without puffSoft01 the row carries the keys' numbers and nothing else new, and what flies reads no mist of it.
+    const alone = mistLook({ [WATER]: { ...MIST } });
+    const { puffMist: held, ...bareRest } = alone.surfaces.byName[WATER];
+    expect(held).toEqual({ fromM: 0.1, toM: 0.3, mist01: 0.2 });
+    expect(bareRest).toEqual(noKeys.surfaces.byName[WATER]);
+    expect(flyingMistOf(WATER, alone)).toBeNull();
+    for (const sizeM of [0.05, 0.3, 2]) expect(new FlyingWater(alone).mistOf(WATER, sizeM), String(sizeM)).toBeNull();
+    for (const name of [...surfaceNames(alone), FOAM]) isPlain(new FlyingWater(alone).materialOf(name)!, name);
+    // Both keys or neither; the first side over 0 and the second over the first; the share 0 to 1; each key with its note.
+    expect(() => mistLook({ [WATER]: { puffSoft01: SOFT, puffMistM: [0.1, 0.3] } })).toThrow(/puffMistM and not puffMist01/);
+    expect(() => mistLook({ [WATER]: { puffSoft01: SOFT, puffMist01: 0.2 } })).toThrow(/puffMist01 and not puffMistM/);
+    for (const bad of [[0, 0.3], [-0.1, 0.3], [0.3, 0.3], [0.3, 0.1]]) expect(() => mistLook({ [WATER]: { puffSoft01: SOFT, puffMistM: bad, puffMist01: 0.2 } }), String(bad)).toThrow(/puffMistM/);
+    for (const bad of [-0.1, 1.1]) expect(() => mistLook({ [WATER]: { puffSoft01: SOFT, puffMistM: [0.1, 0.3], puffMist01: bad } }), String(bad)).toThrow(/puffMist01/);
+    expect(() => mistLook({ [WATER]: { puffSoft01: SOFT, ...MIST } }, false)).toThrow(/Note/);
+    expect(mistLook({ [WATER]: { puffSoft01: SOFT, puffMistM: [0.1, 0.3], puffMist01: 0 } }).surfaces.byName[WATER].puffMist!.mist01).toBe(0);
+    expect(mistLook({ [WATER]: { puffSoft01: SOFT, puffMistM: [0.1, 0.3], puffMist01: 1 } }).surfaces.byName[WATER].puffMist!.mist01).toBe(1);
+    expect(flyingMistOf(WATER, misty)).toEqual({ fromM: 0.1, toM: 0.3, mist01: 0.2 });
+    for (const look of [noKeys, roundOnly]) expect(flyingMistOf(WATER, look)).toBeNull();
+    for (const name of [STONE, FOAM, 'toString']) expect(flyingMistOf(name, misty), name).toBeNull();
+  });
+
+  it('lays a particle whole up to the first side, the row\'s share from the second side on, and evenly less between them', () => {
+    const mist = flyingMistOf(WATER, misty)!;
+    for (const sizeM of [0.001, 0.05, 0.1]) expect(flyingMistShare(sizeM, mist), String(sizeM)).toBe(1);
+    for (const sizeM of [0.3, 0.5, 40]) expect(flyingMistShare(sizeM, mist), String(sizeM)).toBeCloseTo(0.2, 12);
+    expect(flyingMistShare(0.2, mist)).toBeCloseTo(0.6, 12);
+    expect(flyingMistShare(0.15, mist) + flyingMistShare(0.25, mist)).toBeCloseTo(1.2, 12);
+    let last = 1;
+    for (const sizeM of [0.12, 0.16, 0.2, 0.24, 0.28]) {
+      const share = flyingMistShare(sizeM, mist);
+      expect(share, String(sizeM)).toBeLessThan(last);
+      expect(share, String(sizeM)).toBeGreaterThan(0.2);
+      last = share;
+    }
+    // A share of 1 thins nothing at any size.
+    for (const sizeM of [0.05, 0.2, 9]) expect(flyingMistShare(sizeM, { fromM: 0.1, toM: 0.3, mist01: 1 })).toBe(1);
+  });
+
+  it('leaves the program of a row without the keys as it was, word for word, at every size of source; and adds no line, no uniform and no program for a row with them: the mist\'s material is the row\'s round one with three.js\'s own opacity', () => {
+    // A row without the keys: the material of the look with the keys in no row and the one with puffSoft01 alone are the round material of before, text for text, key for key.
+    const [before, after, withMist] = [new FlyingWater(roundOnly), new FlyingWater(misty), new FlyingWater(noKeys)];
+    const L = flyingRoundLines;
+    const was = compiled(before.materialOf(WATER)!);
+    expect(was.vertexShader.replace(L.vertexPars, '').replace(L.vertex, '')).toBe(THREE.ShaderLib.standard.vertexShader);
+    expect(was.fragmentShader.replace(L.pars, '').replace(L.lines, '')).toBe(THREE.ShaderLib.standard.fragmentShader);
+    expect([was.key, Object.keys(was.uniforms)]).toEqual([L.key, ['uFlySoft']]);
+    // No size of a source finds a thinner material where the row has not the keys, with puffSoft01 or without it.
+    for (const sizeM of [0.001, 0.05, 0.12, 0.3, 2, 40]) {
+      expect(before.mistOf(WATER, sizeM), String(sizeM)).toBeNull();
+      expect(withMist.mistOf(WATER, sizeM), String(sizeM)).toBeNull();
+      for (const name of [STONE, FOAM, 'no-row-of-the-look']) expect(after.mistOf(name, sizeM), `${name}, ${sizeM}`).toBeNull();
+    }
+    // A row with the keys: its own material is the round material of the row without them, in every word of both shaders, its key, its uniform and every number of the material.
+    const own = after.materialOf(WATER)!;
+    const now = compiled(own);
+    expect([now.vertexShader, now.fragmentShader, now.key, Object.keys(now.uniforms), now.uniforms.uFlySoft.value]).toEqual([was.vertexShader, was.fragmentShader, was.key, Object.keys(was.uniforms), was.uniforms.uFlySoft.value]);
+    const numbersOf = (m: THREE.MeshStandardMaterial) => [m.color.toArray(), m.roughness, m.metalness, m.side, m.flatShading, m.alphaTest, m.transparent, m.depthWrite, m.depthTest, m.defines];
+    expect([...numbersOf(own), own.opacity]).toEqual([...numbersOf(before.materialOf(WATER)!), 1]);
+    // A source at the first side or under it: no thinner material. Over it: the same shaders, key and uniform as the row's own, and nothing unlike but the opacity, which is the share.
+    for (const sizeM of [0.001, 0.05, 0.1]) expect(after.mistOf(WATER, sizeM), String(sizeM)).toBeNull();
+    const mist = flyingMistOf(WATER, misty)!;
+    for (const sizeM of [0.15, 0.2, 0.3, 0.6]) {
+      const thin = after.mistOf(WATER, sizeM)!;
+      expect(thin, String(sizeM)).not.toBe(own);
+      const c = compiled(thin);
+      expect([c.vertexShader, c.fragmentShader, c.key, Object.keys(c.uniforms), c.uniforms.uFlySoft.value], String(sizeM)).toEqual([was.vertexShader, was.fragmentShader, was.key, ['uFlySoft'], SOFT]);
+      expect(numbersOf(thin), String(sizeM)).toEqual(numbersOf(own));
+      expect(thin.opacity, String(sizeM)).toBe(flyingMistShare(sizeM, mist));
+      expect(thin.opacity, String(sizeM)).toBeLessThan(1);
+      // One material for a surface and a share: asked again, the same object; two sizes of one share, the same object.
+      expect(after.mistOf(WATER, sizeM), String(sizeM)).toBe(thin);
+    }
+    expect(after.mistOf(WATER, 0.3)).toBe(after.mistOf(WATER, 0.6));
+    expect(after.mistOf(WATER, 0.15)).not.toBe(after.mistOf(WATER, 0.3));
+    // The row's own material is not touched by the making of the thinner ones.
+    expect(own.opacity).toBe(1);
+    expect(after.materialOf(WATER)).toBe(own);
+  });
+
+  it('puts the thinner material on the mesh of a source of wide particles and the row\'s own on every other, puts back what each wore, and thins nothing in the view of the light alone or in a look without the keys', () => {
+    const things = [sourceAndMesh('left.fall', WATER, 0.03), sourceAndMesh('left.fall.wide', WATER, 0.2), sourceAndMesh('left.fall.wider', WATER, 0.5), sourceAndMesh('left.fall.at', WATER, 0.1), sourceAndMesh('right.foam', FOAM, 0.5), sourceAndMesh('right.none', 'no-row-of-the-look', 0.5)];
+    const group = new THREE.Group();
+    for (const t of things) group.add(t.mesh);
+    const sources = things.map((t) => t.source);
+    // The sizes the look reads: of the sources it draws, by part and piece; none for a source it has no line for, or a thing that is no source.
+    const sizes = sizesDrawnOf([...sources, { is: 'standin', part: 'x', piece: 'y', sizeM: 3 }, null], misty);
+    expect([...sizes.values()]).toEqual([0.03, 0.2, 0.5, 0.1, 0.5]);
+    expect(things.map((t) => flyingSizeOf(t.mesh.userData, sizes))).toEqual([0.03, 0.2, 0.5, 0.1, 0.5, null]);
+    expect(flyingSizeOf({ ...things[0].mesh.userData, particles: false }, sizes)).toBeNull();
+    expect(flyingSizeOf(null, sizes)).toBeNull();
+    const flying = new FlyingWater(misty);
+    const back = flying.wear(group, sources);
+    const worn = things.map((t) => t.mesh.material);
+    expect(worn[0]).toBe(flying.materialOf(WATER));
+    expect(worn[3]).toBe(flying.materialOf(WATER));
+    expect(worn[1]).toBe(flying.mistOf(WATER, 0.2));
+    expect(worn[2]).toBe(flying.mistOf(WATER, 0.5));
+    expect((worn[1] as THREE.Material).opacity).toBeCloseTo(0.6, 12);
+    expect((worn[2] as THREE.Material).opacity).toBeCloseTo(0.2, 12);
+    expect(worn[4]).toBe(flying.materialOf(FOAM));
+    isPlain(worn[4] as THREE.Material, 'foam, wide');
+    expect(worn[5]).toBe(things[5].own);
+    back();
+    for (const t of things) expect(t.mesh.material).toBe(t.own);
+    // The view of the light alone: white for every source the look draws, wide or not.
+    const light = flying.wear(group, sources, true);
+    for (const t of things.slice(0, 5)) expect(t.mesh.material).toBe(flying.white);
+    light();
+    for (const t of things) expect(t.mesh.material).toBe(t.own);
+    // A look without the keys, with puffSoft01 or without: every source of the row wears the row's one material, whatever its size.
+    for (const look of [roundOnly, noKeys]) {
+      const plain = new FlyingWater(look);
+      const off = plain.wear(group, sources);
+      for (const t of things.slice(0, 4)) expect(t.mesh.material).toBe(plain.materialOf(WATER));
+      off();
+      for (const t of things) expect(t.mesh.material).toBe(t.own);
+    }
+  });
+
+  it('stands in the look file in no row but the torrents\', and there only beside its puffSoft01', () => {
+    const file = read(config.look.file) as Raw;
+    const holders = Object.entries(file.surfaces.byName).filter(([, row]) => row !== null && typeof row === 'object' && MIST_KEYS.some((key) => key in row)).map(([name]) => name);
+    expect(holders.filter((name) => name !== WATER)).toEqual([]);
+    if (holders.length > 0) expect(KEY in file.surfaces.byName[WATER]).toBe(true);
+    const real = readLook(file, config.look.lightGroups, areaIds);
+    expect(flyingMistOf(WATER, real) !== null).toBe(holders.length > 0);
+    for (const name of surfaceNames(real)) if (name !== WATER) expect(flyingMistOf(name, real), name).toBeNull();
+  });
+});

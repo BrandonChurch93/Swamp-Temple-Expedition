@@ -233,6 +233,15 @@ export interface SurfaceNumbers {
    * drawn as the squares they were before the key stood. It is read by what flies alone: no surface of a shape reads it.
    */
   puffSoft01?: number;
+  /**
+   * `puffMistM` and `puffMist01`, keys a surface may leave out, both or neither, read by what flies only where `puffSoft01` stands
+   * (the deputy's note n4813 of Dec 13, 2026, 5:07 PM MT, on the blind reader's word of the escape's spray: "a clump
+   * of same-size round beads, like polystyrene balls": it wants mist): the particles of a source of this surface
+   * whose side is over `fromM` are laid thinner over what stands behind them, down to `mist01` of a particle at
+   * `toM` and over: mist. A source whose particles are `fromM` wide or less wears the row's own material, as before
+   * the keys stood, and so does every source of a row without the keys (./flying.ts, flyingMistShare).
+   */
+  puffMist?: { fromM: number; toM: number; mist01: number };
   /** What a maker's colour sheet is multiplied by on this surface. */
   sheetTint: Triple;
   /** How much of the light on the far face of a thin surface comes through to the near one. */
@@ -791,9 +800,19 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   // Round particles (`puffSoft01`): a key a row may leave out, and a row without it carries no field of it.
   const withPuff = (name: string, numbers: SurfaceNumbers): SurfaceNumbers => {
     const s = byName.child(name);
+    // Mist (`puffMistM`, `puffMist01`): keys a row may leave out, both or neither; a row without them carries no field of them. What flies reads them only beside `puffSoft01` (./flying.ts, flyingMistOf).
+    const MIST_KEYS = ['puffMistM', 'puffMist01'] as const;
+    const held = MIST_KEYS.filter((key) => s.has(key));
+    if (held.length > 0 && held.length !== MIST_KEYS.length) throw new Error(`\`surfaces.byName.${name}\` of the look file holds ${held.join(', ')} and not ${MIST_KEYS.filter((key) => !s.has(key)).join(', ')}: mist is both keys or neither.`);
+    const [mistM, mist01] = held.length > 0 ? [s.pair('puffMistM'), s.number('puffMist01')] : [null, null];
+    if (mistM && (!(mistM[0] > 0) || !(mistM[1] > mistM[0]))) throw new Error(`\`surfaces.byName.${name}.puffMistM\` of the look file is ${mistM.join(', ')}: the side of a particle from which it is laid thinner is over 0, and the side at which it is thinnest is over that.`);
+    if (mist01 !== null && (!(mist01 >= 0) || !(mist01 <= 1))) throw new Error(`\`surfaces.byName.${name}.puffMist01\` of the look file is ${mist01}: it is a share of a particle, 0 to 1 (leave the keys out for none).`);
+    const mist = mistM && mist01 !== null ? { fromM: mistM[0], toM: mistM[1], mist01 } : null;
+    if (mist && !s.has('puffSoft01')) return { ...numbers, puffMist: mist };
     if (!s.has('puffSoft01')) return numbers;
     const soft = s.number('puffSoft01');
     if (!(soft >= 0) || !(soft <= 1)) throw new Error(`\`surfaces.byName.${name}.puffSoft01\` of the look file is ${soft}: it is a share of a particle's half width, 0 to 1 (leave the key out for squares).`);
+    if (mist) return { ...numbers, puffSoft01: soft, puffMist: mist };
     return { ...numbers, puffSoft01: soft };
   };
   // The light a room's water throws up: a share, and two lengths that must be over nothing.
