@@ -9,7 +9,7 @@
 #   sheath:  the same axes, its origin at its mouth.
 #   lantern: +Z up, its origin at its top, where it hangs.
 import bpy, bmesh, json, math, os, random, sys
-from mathutils import Vector, Matrix, Quaternion
+from mathutils import Vector, Matrix, Quaternion, Euler
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -266,7 +266,7 @@ def machete():
     for v in Pn['at01']:
         y = y0 - glen * v; mid = -gh * lerp(G['drop01'], v) / 2; r = gh * Pn['radiusOfHeight01']; x = half + gh * Pn['proud01']
         rot = Matrix.Rotation(math.pi / 2, 3, 'Y')
-        sh.lathe([(0, -x), (r * 0.8, -x), (r, -x + gh * 0.02), (r, x - gh * 0.02), (r * 0.8, x), (0, x)], 'brass', Pn['around'], Vector((0, y, mid)), rot)
+        sh.lathe([(0, -x), (r * 0.8, -x), (r, -x + gh * 0.02), (r, x - gh * 0.02), (r * 0.8, x), (0, x)], 'brass', Pn['around'], Vector((0, y, mid)), rot, worn=Pn.get('worn'))       # worn: the pins' own mark, read by the brass's layer that lays them clean (swatches.brass.wear, by worn)
     # two wraps of copper wire
     W = M['wraps']; wire = gh * W['wireOfHeight01']
     for v in W['at01']:
@@ -275,12 +275,24 @@ def machete():
             a = i / W['around'] * 2 * math.pi; vv = v + (i / W['around'] - W['turns'] / 2) * wire * 2.05 / glen
             ring = grip_ring(vv, 1.0); hh = gh * lerp(G['height01'], vv) / 2 + wire; mid = -gh * lerp(G['drop01'], vv) / 2; e = 2.0 / G['square']; c, s = math.cos(a), math.sin(a)
             path.append(Vector(((half + wire) * math.copysign(abs(c) ** e, c), y0 - glen * vv, mid + hh * math.copysign(abs(s) ** e, s))))
-        sh.tube(path, 'copper', wire, wire, W['sides'], up=Y)
-    # the cord of leather through the butt, knotted
+        sh.tube(path, 'copper', wire, wire, W['sides'], up=Y, worn=W.get('worn'))       # worn: the wraps' own mark, read by the copper's layer that lays them clean (swatches.copper.wear, by worn)
+    # the thong of leather through the butt, knotted
     C = M['cord']; cr = gh * C['radiusOfHeight01']
-    pts = [Vector((p[0] * gh, y0 + p[1] * glen, p[2] * gh)) for p in C['path']]
-    sh.tube(smooth_path(pts, 3), 'leather', cr, cr, C['sides'], up=X, worn=C.get('worn'))       # worn: the cord's own mark, read by the leather's layer that darkens it (swatches.leather.wear, by worn)
-    k = pts[C['knotAt']]; sh.lathe([(0, -gh * C['knot01'])] + [(gh * C['knot01'] * math.sin(a / 8 * math.pi), -gh * C['knot01'] * math.cos(a / 8 * math.pi)) for a in range(1, 8)] + [(0, gh * C['knot01'])], 'leather', 12, k, worn=C.get('worn'))
+    if 'thong' not in C:       # the cord as it was before the thong: one loop as a round tube with a ball on it
+        pts = [Vector((p[0] * gh, y0 + p[1] * glen, p[2] * gh)) for p in C['path']]
+        sh.tube(smooth_path(pts, 3), 'leather', cr, cr, C['sides'], up=X, worn=C.get('worn'))       # worn: the cord's own mark, read by the leather's layer that darkens it (swatches.leather.wear, by worn)
+        k = pts[C['knotAt']]; sh.lathe([(0, -gh * C['knot01'])] + [(gh * C['knot01'] * math.sin(a / 8 * math.pi), -gh * C['knot01'] * math.cos(a / 8 * math.pi)) for a in range(1, 8)] + [(0, gh * C['knot01'])], 'leather', 12, k, worn=C.get('worn'))
+        return sh.mesh('machete')
+    Th = C['thong']; place = lambda p: Vector((p[0] * gh, y0 + p[1] * glen, p[2] * gh)); wide, deep = cr * Th['wideOfRadius'], cr * Th['deepOfRadius']
+    # the strap: from the knot to one side of the butt, through the hole and back from the other side to the knot again; its flat lies to the butt's sides (thin across, broad along the grip)
+    sh.tube(smooth_path([place(p) for p in Th['strap']], 3), 'leather', deep, wide, C['sides'], up=Y, square=Th['square'], worn=C.get('worn'))
+    # the knot: the strap wound round its own two parts, each turn lying on the last, a little askew
+    K = place(Th['knotAt']); turns = Th['knotTurns']; n = int(turns * Th['knotAround']); R = cr * Th['knotRadiusOfRadius']; rise = 2 * wide * Th['knotPitchOfWide']       # a turn lies flat on the two parts: thin outward, its breadth along them
+    turn = Euler([rad(v) for v in Th['knotTurnDeg']]).to_matrix()       # the coil is wound round its own up and then turned to lie round the two parts
+    coil = [K + turn @ Vector((R * (1 + Th['knotUneven01'] * math.sin(1.5 * a)) * math.cos(a), R * (1 + Th['knotUneven01'] * math.sin(1.5 * a)) * math.sin(a), rise * (turns / 2 - a / (2 * math.pi)))) for a in [i / Th['knotAround'] * 2 * math.pi for i in range(n + 1)]]
+    sh.tube(coil, 'leather', deep, wide, C['sides'], up=turn @ Z, square=Th['square'], worn=C.get('worn'))
+    # the two ends past the knot, cut to a point
+    for tail in Th['tails']: sh.tube(smooth_path([place(p) for p in tail], 2), 'leather', deep, wide, C['sides'], up=Y, square=Th['square'], worn=C.get('worn'), taper=(1.0, Th['tailEnd01']))
     return sh.mesh('machete')
 
 def sheath():
@@ -703,6 +715,7 @@ def sheets(objs, folder, worn_only=False):
     S = T['sheets']; sc = bpy.context.scene; made = {}; images = {}
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 1; sc.cycles.use_denoising = False
     sc.render.bake.margin = S['marginPx']; sc.render.bake.use_clear = False
+    sc.render.bake.margin_type = S.get('marginKind', 'ADJACENT_FACES')       # marginKind: EXTEND fills the ground beside a face with that face's own edge colour, so a sheet's fill no longer moves when another thing's faces are laid anew (the tools' road 2, agent/tools-report 482cfe566)
     undo = []
     for kind, mat in MATS.items():
         if worn_only and not any(mat in [k.material for k in o.material_slots] for o in objs): continue       # a material none of these things wears gets no sheet from them

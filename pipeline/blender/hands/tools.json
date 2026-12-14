@@ -31,57 +31,44 @@
  "swatches": {
   "steel": {
    "colour": [
-    0.1769,
-    0.1734,
-    0.2526
+    0.09,
+    0.082,
+    0.115
    ],
    "metal": 1.0,
    "rough": 0.45,
    "wear": [
     {
      "colour": [
-      0.2455,
-      0.2407,
-      0.3504
+      0.135,
+      0.124,
+      0.168
      ],
-     "rough": 0.45,
-     "perMetre": 55.0,
-     "detail": 7.0,
-     "from": 0.48,
-     "to": 0.66,
-     "note": "paler clouds on the flat, a finger's breadth each, soft at their rims: the old colour of the flat, over about a third of it (T-A's flat is clouded all over, not one tone)"
+     "rough": 0.42,
+     "perMetre": 9.0,
+     "detail": 3.0,
+     "from": 0.5,
+     "to": 0.8,
+     "note": "one broad paler stretch where the flat is worn, soft and wide: a slow change along the blade, no cloud"
     },
     {
      "colour": [
-      0.1211,
-      0.1187,
-      0.1729
+      0.052,
+      0.046,
+      0.062
      ],
      "rough": 0.55,
-     "perMetre": 38.0,
-     "detail": 8.0,
+     "perMetre": 190.0,
+     "detail": 10.0,
      "from": 0.5,
-     "to": 0.68,
-     "note": "darker clouds on the flat between the paler ones, soft at their rims, so that the lone dark smudges of the layers after them no longer stand alone"
-    },
-    {
-     "colour": [
-      0.124,
-      0.1217,
-      0.1772
-     ],
-     "rough": 0.5,
-     "perMetre": 14.0,
-     "detail": 6.0,
-     "from": 0.55,
      "to": 0.6,
-     "note": "soft darker clouds in the grey, as T-A has them (its flat stands between 108 and 130 of 255)"
+     "note": "the patina: a fine darker mottle over the whole flat"
     },
     {
      "colour": [
-      0.1467,
-      0.1438,
-      0.2094
+      0.066,
+      0.06,
+      0.082
      ],
      "rough": 0.5,
      "perMetre": 6.0,
@@ -92,124 +79,27 @@
       0.3,
       0.85
      ],
-     "note": "darker toward the tip, as T-A is (about 90 of 255 past its middle, 125 near the grip)"
+     "note": "darker toward the tip, as T-A is"
     },
     {
      "colour": [
-      0.291,
-      0.2851,
-      0.4159
-     ],
-     "rough": 0.4,
-     "perMetre": 30.0,
-     "detail": 8.0,
-     "from": 0.56,
-     "to": 0.68,
-     "note": "paler worn patches in the grey",
-     "stretch": [
-      1.0,
-      0.25,
-      1.0
-     ]
-    },
-    {
-     "colour": [
-      0.0536,
-      0.0525,
-      0.0765
+      0.034,
+      0.03,
+      0.038
      ],
      "rough": 0.7,
      "metal": 0.8,
-     "perMetre": 14.0,
-     "detail": 8.0,
-     "from": 0.62,
-     "to": 0.72,
-     "note": "a few small dark stains"
-    },
-    {
-     "colour": [
-      0.62,
-      0.589,
-      0.8712
-     ],
-     "rough": 0.32,
-     "perMetre": 900.0,
-     "stretch": [
-      1.0,
-      0.02,
-      1.0
-     ],
-     "from": 0.67,
-     "to": 0.75,
-     "note": "fine pale scratches run along the blade"
-    },
-    {
-     "colour": [
-      0.0712,
-      0.0697,
-      0.1017
-     ],
-     "rough": 0.6,
-     "perMetre": 420.0,
-     "stretch": [
-      1.0,
-      0.012,
-      1.0
-     ],
-     "from": 0.66,
-     "to": 0.72,
-     "note": "a few long dark scratches along the blade, as T-A has them in its middle"
-    },
-    {
-     "by": "worn",
-     "colour": [
-      0.1865,
-      0.1827,
-      0.2662
-     ],
-     "rough": 0.6,
-     "metal": 0.9,
-     "perMetre": 45.0,
+     "perMetre": 26.0,
      "detail": 9.0,
-     "from": -0.55,
-     "to": -0.95,
-     "scuff": 0.7,
-     "note": "darker and a little warmer toward the spine, in patches, as T-A has it (86, 84, 82 in the first eighth of its height against 113, 113, 120 on the flat); the pair from and to stands turned round: whole at the spine, nothing a third of the way down the flat"
+     "from": 0.63,
+     "to": 0.66,
+     "note": "dark stains with a hard rim, a thumb's breadth and less"
     },
     {
      "colour": [
-      0.05,
       0.045,
-      0.04
-     ],
-     "rough": 0.85,
-     "metal": 0.5,
-     "perMetre": 280.0,
-     "from": 0.72,
-     "to": 0.8,
-     "note": "pits"
-    },
-    {
-     "by": "worn",
-     "colour": [
-      0.055,
-      0.048,
-      0.04
-     ],
-     "rough": 0.9,
-     "metal": 0.4,
-     "perMetre": 420.0,
-     "detail": 9.0,
-     "from": -1.1,
-     "to": -1.3,
-     "scuff": 2.5,
-     "note": "small dark pits gathered along the spine, as T-A has them (19 of 100 dark in the first eighth of its height, 5 in the second, none below); turned round as the layer before"
-    },
-    {
-     "colour": [
-      0.163,
-      0.155,
-      0.2365
+      0.04,
+      0.052
      ],
      "rough": 0.6,
      "metal": 0.9,
@@ -221,121 +111,189 @@
       0.22,
       0.03
      ],
-     "note": "a dark stain beside the grip, in patches, fading out along the first fifth of the length, as T-A has it; the pair alongBlade01 stands turned round: whole near the grip"
+     "note": "a dark stain beside the grip, in patches, fading out along the blade"
+    },
+    {
+     "by": "worn",
+     "colour": [
+      0.055,
+      0.049,
+      0.062
+     ],
+     "rough": 0.6,
+     "metal": 0.9,
+     "perMetre": 45.0,
+     "detail": 9.0,
+     "from": -0.55,
+     "to": -0.95,
+     "scuff": 0.7,
+     "note": "darker toward the spine, in patches"
     },
     {
      "colour": [
-      0.2,
-      0.11,
-      0.07
+      0.17,
+      0.158,
+      0.21
+     ],
+     "rough": 0.35,
+     "perMetre": 900.0,
+     "stretch": [
+      1.0,
+      0.02,
+      1.0
+     ],
+     "from": 0.58,
+     "to": 0.64,
+     "note": "many faint pale scratches along the blade: the grind's own lines"
+    },
+    {
+     "colour": [
+      0.42,
+      0.4,
+      0.52
+     ],
+     "rough": 0.3,
+     "perMetre": 700.0,
+     "stretch": [
+      1.0,
+      0.02,
+      1.0
+     ],
+     "from": 0.72,
+     "to": 0.76,
+     "note": "a few bright scratches along the blade"
+    },
+    {
+     "colour": [
+      0.03,
+      0.026,
+      0.033
+     ],
+     "rough": 0.6,
+     "perMetre": 420.0,
+     "stretch": [
+      1.0,
+      0.012,
+      1.0
+     ],
+     "from": 0.66,
+     "to": 0.72,
+     "note": "a few long dark scratches along the blade, as T-A has them"
+    },
+    {
+     "colour": [
+      0.32,
+      0.3,
+      0.39
+     ],
+     "rough": 0.3,
+     "perMetre": 520.0,
+     "stretch": [
+      1.0,
+      1.0,
+      0.03
+     ],
+     "from": 0.73,
+     "to": 0.76,
+     "note": "a few pale scratches across the blade, from the cut"
+    },
+    {
+     "colour": [
+      0.028,
+      0.025,
+      0.022
+     ],
+     "rough": 0.85,
+     "metal": 0.5,
+     "perMetre": 280.0,
+     "from": 0.72,
+     "to": 0.8,
+     "note": "pits"
+    },
+    {
+     "by": "worn",
+     "colour": [
+      0.03,
+      0.026,
+      0.022
+     ],
+     "rough": 0.9,
+     "metal": 0.4,
+     "perMetre": 420.0,
+     "detail": 9.0,
+     "from": -1.1,
+     "to": -1.3,
+     "scuff": 2.5,
+     "note": "small dark pits gathered along the spine, as T-A has them"
+    },
+    {
+     "colour": [
+      0.115,
+      0.058,
+      0.034
+     ],
+     "rough": 0.9,
+     "metal": 0.15,
+     "perMetre": 24.0,
+     "detail": 9.0,
+     "from": 0.6,
+     "to": 0.7,
+     "note": "rust blooms over the whole flat: the brown halo"
+    },
+    {
+     "colour": [
+      0.05,
+      0.028,
+      0.02
+     ],
+     "rough": 0.95,
+     "metal": 0.1,
+     "perMetre": 24.0,
+     "detail": 9.0,
+     "from": 0.7,
+     "to": 0.75,
+     "note": "the dark core of each bloom, on the halo's own field"
+    },
+    {
+     "colour": [
+      0.125,
+      0.064,
+      0.036
      ],
      "rough": 0.9,
      "metal": 0.15,
      "perMetre": 45.0,
      "detail": 9.0,
-     "from": 0.57,
-     "to": 0.65,
+     "from": 0.55,
+     "to": 0.66,
      "alongBlade01": [
       0.5,
       0.14
      ],
-     "note": "rust in tan patches on the flat near the grip, where T-A has it"
+     "note": "more rust on the flat near the grip, where T-A has its most"
     },
     {
      "colour": [
-      0.12,
-      0.075,
-      0.05
+      0.14,
+      0.07,
+      0.035
      ],
      "rough": 0.9,
      "metal": 0.15,
-     "perMetre": 110.0,
-     "from": 0.74,
-     "to": 0.8,
-     "note": "rare specks of rust"
-    },
-    {
-     "by": "worn",
-     "colour": [
-      0.19,
-      0.1,
-      0.06
-     ],
-     "rough": 0.9,
-     "metal": 0.15,
-     "perMetre": 40.0,
+     "perMetre": 260.0,
      "detail": 9.0,
-     "from": 0.56,
-     "to": 0.6,
-     "scuff": 0.3,
-     "note": "rust in patches on the line where the ground band begins, as T-A has it; the band, laid after it, covers what falls on the band"
+     "from": 0.71,
+     "to": 0.77,
+     "note": "specks of rust"
     },
     {
      "by": "worn",
      "colour": [
-      0.3249,
-      0.3185,
-      0.464
+      0.17,
+      0.158,
+      0.215
      ],
      "rough": 0.4,
-     "metal": 1.0,
-     "perMetre": 55.0,
-     "detail": 8.0,
-     "from": 0.5,
-     "to": 0.54,
-     "scuff": 0.06,
-     "note": "the ground bevel under its bright streaks: a grey a little paler than the flat (T-A: 110 to 123 in the middle of the last quarter of its height, hardly over its flat), laid over the rust of the line so that the rust stays on the line"
-    },
-    {
-     "by": "worn",
-     "colour": [
-      0.6354,
-      0.6222,
-      0.9079
-     ],
-     "rough": 0.3,
-     "metal": 1.0,
-     "perMetre": 500.0,
-     "detail": 6.0,
-     "stretch": [
-      1.0,
-      0.03,
-      1.0
-     ],
-     "from": 0.6,
-     "to": 0.68,
-     "scuff": 0.35,
-     "note": "the bright ground band along the edge, in streaks that run along the blade: thin and broken at the line where the bevel meets the flat, close in the middle of the bevel, reaching a little over the line onto the flat; between the streaks the grey bevel shows as scratches"
-    },
-    {
-     "by": "worn",
-     "colour": [
-      0.8,
-      0.8,
-      1.1
-     ],
-     "rough": 0.45,
-     "metal": 1.0,
-     "perMetre": 34.0,
-     "detail": 8.0,
-     "stretch": [
-      1.0,
-      0.3,
-      1.0
-     ],
-     "from": 0.5,
-     "to": 0.62,
-     "scuff": 0.45,
-     "note": "the band duller and a little warmer toward the very edge, in patches, as T-A has it (227 of 255 at its line, 187 and 164 at the edge)"
-    },
-    {
-     "by": "worn",
-     "colour": [
-      0.95,
-      0.8265,
-      1.0
-     ],
-     "rough": 0.25,
      "metal": 1.0,
      "perMetre": 600.0,
      "detail": 4.0,
@@ -344,17 +302,67 @@
       1.0,
       0.05
      ],
-     "from": 1.12,
-     "to": 1.2,
-     "scuff": 2.0,
-     "note": "fine bright marks of the stone across the ground band, from the edge inward, most of them at the very edge: the brightest of the blade (T-A's band reaches 218 to 228 of 255 at its 95th hundredth, ours 196)"
+     "from": 0.55,
+     "to": 0.9,
+     "scuff": 0.5,
+     "alongBlade01": [
+      0.05,
+      0.3
+     ],
+     "note": "the ground bevel: only a little paler than the flat, growing toward the edge, in the stone's marks across it; no plain band"
     },
     {
      "by": "worn",
      "colour": [
-      0.22,
+      0.8,
+      0.78,
+      1.0
+     ],
+     "rough": 0.28,
+     "metal": 1.0,
+     "perMetre": 300.0,
+     "detail": 6.0,
+     "stretch": [
+      1.0,
+      0.05,
+      1.0
+     ],
+     "from": 0.86,
+     "to": 0.95,
+     "scuff": 0.42,
+     "alongBlade01": [
+      0.06,
+      0.26
+     ],
+     "note": "the bright steel of the cutting edge itself: a thin broken line"
+    },
+    {
+     "by": "worn",
+     "colour": [
+      0.04,
+      0.035,
+      0.04
+     ],
+     "rough": 0.7,
+     "metal": 0.8,
+     "perMetre": 55.0,
+     "detail": 3.0,
+     "stretch": [
+      1.0,
+      3.0,
+      0.2
+     ],
+     "from": 1.14,
+     "to": 1.2,
+     "scuff": 1.0,
+     "note": "nicks: dark notches through the bright line"
+    },
+    {
+     "by": "worn",
+     "colour": [
       0.12,
-      0.07
+      0.062,
+      0.036
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -363,28 +371,14 @@
      "from": 1.3,
      "to": 1.38,
      "scuff": 3.0,
-     "note": "brown rust in small blots on the ground band, more toward the edge, hardly any past the bevel's line, as T-A has it"
-    },
-    {
-     "colour": [
-      0.1141,
-      0.1116,
-      0.172
-     ],
-     "rough": 0.6,
-     "metal": 0.8,
-     "perMetre": 170.0,
-     "detail": 9.0,
-     "from": 0.66,
-     "to": 0.76,
-     "note": "dark flecks left in the bare band"
+     "note": "brown rust in small blots on the bevel, more toward the edge"
     },
     {
      "by": "worn",
      "colour": [
-      0.2,
-      0.11,
-      0.065
+      0.115,
+      0.06,
+      0.036
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -393,25 +387,11 @@
      "from": 0.95,
      "to": 1.1,
      "scuff": 0.9,
-     "note": "rust in a broken brown line along the very edge, as T-A has it",
      "alongBlade01": [
       0.35,
       0.8
-     ]
-    },
-    {
-     "colour": [
-      0.12,
-      0.075,
-      0.05
      ],
-     "rough": 0.9,
-     "metal": 0.15,
-     "perMetre": 75.0,
-     "detail": 9.0,
-     "from": 0.7,
-     "to": 0.78,
-     "note": "specks of rust over the bare band too"
+     "note": "rust in a broken brown line along the very edge, toward the tip"
     }
    ],
    "note145": "Dec 7, 2026, 5:16 AM MT: darker (0.11, 0.115, 0.125 before): from his own eyes the blade's flat stood as a pale clean plate, MEASURED 144, 138, 122 of 255 where T-A's flat is 114, 115, 122 with dark blotches down to 34",
@@ -675,7 +655,134 @@
    "noteQ3": "Round 3 of agent/hands-quality (Dec 12, 2026). The lead's blind reading of round 1 (3:12 PM MT): 'the blade a flat lavender-grey blotched slab like painted plastic with no steel shine'. The swatch's colours were lilac (blue over red 1.4) and the look lays its own blue over the sheet besides (machete-steel, sheetTint [1, 1.05, 1.35]): every lilac colour is now a near neutral steel grey of the same brightness or a share of it (the body 0.72, the pale cloud 0.62, the dark clouds 0.8, the pale streaks 0.75), as T-A's blade is a dark grey patina with a bright ground edge, and the sheet is laid under the look's tint (sheets.laidUnder.steel).",
    "noteQ3b": "Round 3, second trial (Dec 12, 2026): in the page (hands.test, tick 0) the equal grey of the first trial stood olive (52, 50, 36 of 255 at the blade's middle) where main stood violet (64, 62, 73): the page's light and grade take blue from a dark grey by a power of about 1.6. The grey layers are therefore lifted by 1.63, 1.55, 2.15 (dark ones) and turned by 1, 0.95, 1.32 (pale ones) so that the blade's middle is seen near 75, 72, 70 as T-A's patina; the rust layers are as they were.",
    "noteQ3c": "Round 3, third trial: the ground band. On the blade's points worn runs from 0.5 at the line where the bevel meets the flat to 1 at the edge; the band's layer stood from 1.0 to 1.25 with a noise of 2.2, so it lay in patches at the very edge and was not seen in the page. It now begins at the bevel's line (0.5 to 0.62, noise 0.45: a ragged rim) and is paler (0.62, 0.62, 0.86 as seen), as T-A's bright ground band; the rust by the grip begins lower (0.57 to 0.65).",
-   "noteQ3d": "Round 3, fifth trial: in the page the rust stood a pale tan-orange like paint (about 200, 160, 100 of 255) and the ground band 150 where T-A's reads near 200: the six rust layers (12, 13, 14, 19, 21, 22) are a darker red-brown (before: 0.3, 0.21, 0.17; 0.2, 0.14, 0.1; 0.27, 0.19, 0.14; 0.3, 0.2, 0.13; 0.26, 0.19, 0.14; 0.2, 0.14, 0.1) and the band's layer (17) is 0.8, 0.8, 1.1 as seen (0.62, 0.62, 0.86 before)."
+   "noteQ3d": "Round 3, fifth trial: in the page the rust stood a pale tan-orange like paint (about 200, 160, 100 of 255) and the ground band 150 where T-A's reads near 200: the six rust layers (12, 13, 14, 19, 21, 22) are a darker red-brown (before: 0.3, 0.21, 0.17; 0.2, 0.14, 0.1; 0.27, 0.19, 0.14; 0.3, 0.2, 0.13; 0.26, 0.19, 0.14; 0.2, 0.14, 0.1) and the band's layer (17) is 0.8, 0.8, 1.1 as seen (0.62, 0.62, 0.86 before).",
+   "was_n4847": {
+    "colour": [
+     0.1769,
+     0.1734,
+     0.2526
+    ],
+    "wear": [
+     [
+      0.2455,
+      0.2407,
+      0.3504
+     ],
+     [
+      0.1211,
+      0.1187,
+      0.1729
+     ],
+     [
+      0.124,
+      0.1217,
+      0.1772
+     ],
+     [
+      0.1467,
+      0.1438,
+      0.2094
+     ],
+     [
+      0.291,
+      0.2851,
+      0.4159
+     ],
+     [
+      0.0536,
+      0.0525,
+      0.0765
+     ],
+     [
+      0.62,
+      0.589,
+      0.8712
+     ],
+     [
+      0.0712,
+      0.0697,
+      0.1017
+     ],
+     [
+      0.1865,
+      0.1827,
+      0.2662
+     ],
+     [
+      0.05,
+      0.045,
+      0.04
+     ],
+     [
+      0.055,
+      0.048,
+      0.04
+     ],
+     [
+      0.163,
+      0.155,
+      0.2365
+     ],
+     [
+      0.2,
+      0.11,
+      0.07
+     ],
+     [
+      0.12,
+      0.075,
+      0.05
+     ],
+     [
+      0.19,
+      0.1,
+      0.06
+     ],
+     [
+      0.3249,
+      0.3185,
+      0.464
+     ],
+     [
+      0.6354,
+      0.6222,
+      0.9079
+     ],
+     [
+      0.8,
+      0.8,
+      1.1
+     ],
+     [
+      0.95,
+      0.8265,
+      1.0
+     ],
+     [
+      0.22,
+      0.12,
+      0.07
+     ],
+     [
+      0.1141,
+      0.1116,
+      0.172
+     ],
+     [
+      0.2,
+      0.11,
+      0.065
+     ],
+     [
+      0.12,
+      0.075,
+      0.05
+     ]
+    ],
+    "note": "the colours of the trial before (agent/hands-quality-bake 37c72567, never handed in), layer by layer; the layers themselves stand in that commit"
+   },
+   "noteN4847": "The lead's rulings KK1 to KK4 (the helper's note n4847, Dec 13, 2026, 6:17 PM MT). A fresh blind reader of main's hands.test at the film tier: 'the carried tool's blade is flat lavender-blue with soft cloudy blotches, no steel shine, no dark patina, almost no rust, a plain pale band along its upper edge ending in a hard square step near the hand'. Asked: a dark warm-grey patinated steel with rust blooms, scratches and a bright nicked cutting edge; no plain pale band and no square step. The colours here are as seen (the sheet holds them over the look's tint, sheets.laidUnder.steel 1, 1.05, 1.35), so a colour whose blue is under 1.35 times its red is no bluer than red on the sheet: the guide of the note. The layers are written anew: the body a dark warm grey; no soft clouds, in their place one broad paler worn stretch, a fine darker mottle and a few dark stains with a hard rim; scratches along the blade (many faint, few bright, a few dark and long) and a few across it; rust as blooms (a brown halo with a dark core on the same field, specks beside it) over the whole flat and thicker by the grip; the ground bevel only a little paler than the flat, in the stone's marks across it, and the bright steel held to the cutting edge itself as a thin broken line with dark nicks in it; every layer of the edge fades in along the first quarter of the blade (alongBlade01), so the band has no square end by the hand. The layers of the trial before stand in was_n4847 by their colours.",
+   "noteN4847b": "Second trial of n4847 (Dec 13, 2026): in the page (hands.test, tick 0, preview) the flat of the first trial stood 67, 59, 53 of 255, as light as the hand's skin beside it (75, 53, 37), and the rust a bright orange with a hard rim: the flat and its grey layers are about 0.55 of what they were (first trial: the body 0.165, 0.15, 0.205), the rust a darker brown with a softer rim, the bevel's grey follows the flat down so that it is no band, and the bright line of the edge is a little broader and more broken."
   },
   "wood": {
    "colour": [
@@ -689,9 +796,9 @@
     {
      "note": "grain along the grip",
      "colour": [
-      0.014,
-      0.009,
-      0.006
+      0.026,
+      0.016,
+      0.01
      ],
      "rough": 0.7,
      "perMetre": 520.0,
@@ -707,9 +814,9 @@
     {
      "note": "a second, pale grain along the grip, as weathered wood has it in T-A (Dec 7, 2026, 5:16 AM MT)",
      "colour": [
-      0.17,
-      0.11,
-      0.065
+      0.118,
+      0.08,
+      0.052
      ],
      "rough": 0.55,
      "perMetre": 300.0,
@@ -724,9 +831,9 @@
     {
      "note": "where the hand has worn it pale and smooth",
      "colour": [
-      0.2,
-      0.13,
-      0.075
+      0.128,
+      0.085,
+      0.052
      ],
      "rough": 0.38,
      "perMetre": 14.0,
@@ -781,7 +888,30 @@
     "from1": 0.56,
     "from2": 0.55
    },
-   "noteQ3": "Round 3 of agent/hands-quality (Dec 12, 2026). The lead's blind reading of round 1: 'a striped handle stub'. The grip was a pale grey wood with dark stripes; T-A's grip is a dark brown wood worn paler in places. The body is a dark brown, the pale grain and the worn patch are tan and cover less."
+   "noteQ3": "Round 3 of agent/hands-quality (Dec 12, 2026). The lead's blind reading of round 1: 'a striped handle stub'. The grip was a pale grey wood with dark stripes; T-A's grip is a dark brown wood worn paler in places. The body is a dark brown, the pale grain and the worn patch are tan and cover less.",
+   "was_n4847": [
+    [
+     0.014,
+     0.009,
+     0.006
+    ],
+    [
+     0.17,
+     0.11,
+     0.065
+    ],
+    [
+     0.2,
+     0.13,
+     0.075
+    ],
+    [
+     0.025,
+     0.02,
+     0.015
+    ]
+   ],
+   "noteN4847": "n4847 (Dec 13, 2026): the reader of main: 'grip bleached grey-white with black streaks reading as bristles'. Asked: weathered dark brown wood. The two pale layers are a worn mid brown and no grey (at the base of this line, 87cf192d: 0.3, 0.265, 0.24 and 0.36, 0.325, 0.295; in trial b5: 0.17, 0.11, 0.065 and 0.2, 0.13, 0.075; in this round's first trial 0.15, 0.105, 0.07 and 0.17, 0.115, 0.07, which stood in the page about as light as the hand's skin: 63, 45, 29 of 255 beside 75, 53, 37), and the darkest grain is a dark brown and no black (0.014, 0.009, 0.006 before)."
   },
   "leather": {
    "colour": [
@@ -832,9 +962,9 @@
     {
      "by": "worn",
      "colour": [
-      0.035,
-      0.02,
-      0.012
+      0.024,
+      0.017,
+      0.013
      ],
      "rough": 0.8,
      "perMetre": 60.0,
@@ -842,7 +972,12 @@
      "from": 0.3,
      "to": 0.5,
      "scuff": 0.2,
-     "note": "Round 3 of agent/hands-quality (Dec 12, 2026): the cord through the butt, which marks its points worn (machete.cord.worn), is a dark brown thong as in T-A; unmarked leather (the sheath) is as it was. The lead's blind reading of round 1: 'a plastic red cord'."
+     "note": "Round 3 of agent/hands-quality (Dec 12, 2026): the cord through the butt, which marks its points worn (machete.cord.worn), is a dark brown thong as in T-A; unmarked leather (the sheath) is as it was. The lead's blind reading of round 1: 'a plastic red cord'.",
+     "was_n4847": [
+      0.035,
+      0.02,
+      0.012
+     ]
     }
    ]
   },
@@ -1732,6 +1867,20 @@
      "by": "worn",
      "scuff": 0.5,
      "note148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose filler cap reads 135, 105, 71 of 255 on its top and 39, 28, 16 on its side (medians read by code in the pair of k147), ours 83, 61, 27 and 20, 12, 4: the dulled layer 1.6 times as light (0.115, 0.08, 0.042 before); the cap alone is marked for it"
+    },
+    {
+     "by": "worn",
+     "colour": [
+      0.6,
+      0.44,
+      0.19
+     ],
+     "rough": 0.4,
+     "metal": 1.0,
+     "perMetre": 60.0,
+     "from": 1.5,
+     "to": 1.8,
+     "note": "n4847 (Dec 13, 2026), brass pins: the three pins of the grip (marked 2 by the machete, over every mark of the lantern's) laid as clean yellow brass, as T-A's pins are"
     }
    ],
    "dullNote": "After the same view: the filler cap stood a bright clean yellow; the picture's is a dull brass, dark with tarnish between its knurls. The brass is a fifth darker and less smooth and its tarnish covers more. The sheet is the machete's and the sheath's brass too: their small brass parts go duller with it.",
@@ -1758,6 +1907,36 @@
      "perMetre": 90.0,
      "from": 0.42,
      "to": 0.66
+    },
+    {
+     "by": "worn",
+     "colour": [
+      0.64,
+      0.3,
+      0.155
+     ],
+     "rough": 0.4,
+     "metal": 1.0,
+     "perMetre": 90.0,
+     "from": 0.4,
+     "to": 0.6,
+     "note": "n4847 (Dec 13, 2026), clear copper wraps: the wire of the grip's two wraps (the points the machete marks worn) laid clean, over the tarnish that all copper shares; the lantern's copper marks no point and keeps its own"
+    },
+    {
+     "by": "worn",
+     "colour": [
+      0.24,
+      0.12,
+      0.07
+     ],
+     "rough": 0.6,
+     "metal": 0.7,
+     "perMetre": 400.0,
+     "detail": 6.0,
+     "from": 1.28,
+     "to": 1.4,
+     "scuff": 1.0,
+     "note": "a few dark flecks of tarnish left on the wraps"
     }
    ]
   },
@@ -2363,7 +2542,8 @@
    ],
    "radiusOfHeight01": 0.1,
    "proud01": 0.03,
-   "around": 14
+   "around": 14,
+   "worn": 2.0
   },
   "wraps": {
    "at01": [
@@ -2373,7 +2553,8 @@
    "turns": 16,
    "wireOfHeight01": 0.024,
    "around": 28,
-   "sides": 6
+   "sides": 6,
+   "worn": 1.0
   },
   "cord": {
    "radiusOfHeight01": 0.06,
@@ -2439,7 +2620,133 @@
    "pathNote": "across, along and up; across and up as shares of the grip's height, along as a share of the grip's length (0 at the blade's base, -1 at the butt)",
    "knotAt": 5,
    "knot01": 0.17,
-   "worn": 1.0
+   "worn": 1.0,
+   "thong": {
+    "note": "n4847 (Dec 13, 2026): the reader of main: 'cord a smooth bright orange-red tube with a blob, no knot'. Asked: a knotted dark leather thong. A flat strap in place of the round tube: from the knot up one side of the butt, through the hole and down the other side; the knot is the strap wound round its own two parts, each turn on the last, a little askew; two ends hang under it, cut to a point. Places are across, along and up as in path (shares of the grip's height, of its length from the blade's base, of its height). It stays inside the box the old cord filled. The old numbers (path, knotAt, knot01) stand above and draw nothing while this key stands.",
+    "wideOfRadius": 1.5,
+    "deepOfRadius": 0.8,
+    "square": 2.6,
+    "strap": [
+     [
+      -0.31,
+      -1.07,
+      1.24
+     ],
+     [
+      -0.27,
+      -1.055,
+      1.1
+     ],
+     [
+      0.03,
+      -1.02,
+      0.92
+     ],
+     [
+      0.38,
+      -0.975,
+      0.62
+     ],
+     [
+      0.49,
+      -0.945,
+      0.32
+     ],
+     [
+      0.49,
+      -0.93,
+      0.05
+     ],
+     [
+      0.0,
+      -0.93,
+      0.05
+     ],
+     [
+      -0.49,
+      -0.93,
+      0.05
+     ],
+     [
+      -0.5,
+      -0.945,
+      0.32
+     ],
+     [
+      -0.52,
+      -0.975,
+      0.62
+     ],
+     [
+      -0.43,
+      -1.02,
+      0.92
+     ],
+     [
+      -0.36,
+      -1.055,
+      1.1
+     ],
+     [
+      -0.33,
+      -1.07,
+      1.24
+     ]
+    ],
+    "knotAt": [
+     -0.32,
+     -1.062,
+     1.175
+    ],
+    "knotTurns": 1.75,
+    "knotAround": 14,
+    "knotRadiusOfRadius": 2.2,
+    "knotPitchOfWide": 0.95,
+    "knotUneven01": 0.1,
+    "tails": [
+     [
+      [
+       -0.3,
+       -1.075,
+       1.26
+      ],
+      [
+       -0.29,
+       -1.115,
+       1.6
+      ],
+      [
+       -0.19,
+       -1.15,
+       1.9
+      ]
+     ],
+     [
+      [
+       -0.34,
+       -1.075,
+       1.26
+      ],
+      [
+       -0.46,
+       -1.1,
+       1.55
+      ],
+      [
+       -0.63,
+       -1.135,
+       1.8
+      ]
+     ]
+    ],
+    "tailEnd01": 0.55,
+    "knotTurnDeg": [
+     24.3,
+     -16.4,
+     0.0
+    ],
+    "pathNote": "across, along and up as the cord's path: across and up as shares of the grip's height, along as a share of the grip's length (0 at the blade's base, -1 at the butt). The thong hangs from the hole's two mouths toward the spine and a little toward the butt: in the hands' own view (hands.test, tick 0) the edge is held up and the ground lies that way from the blade, MEASURED from the pose the drawing hands the page (down, in the machete's own frame: -0.42 across, -0.37 along, 0.83 toward the spine)"
+   }
   }
  },
  "sheath": {
@@ -3282,7 +3589,9 @@
     1.35
    ]
   },
-  "laidUnderNote": "Dec 12, 2026, quality round 1: the look's own tint of the row a sheet is worn under (config/look.json, surfaces.byName.hands-lantern-tin.sheetTint and hands-rusted-tin.sheetTint, as they stand on main 8f77a8ff; tests/hands/tin-tint.test.mjs holds them leaning to the blue). A swatch named here gives its colours as they are seen; the sheet holds each colour over the tint, so that the look's product is the swatch's colour. The post's hook is not named: its sheet stays as it was made."
+  "laidUnderNote": "Dec 12, 2026, quality round 1: the look's own tint of the row a sheet is worn under (config/look.json, surfaces.byName.hands-lantern-tin.sheetTint and hands-rusted-tin.sheetTint, as they stand on main 8f77a8ff; tests/hands/tin-tint.test.mjs holds them leaning to the blue). A swatch named here gives its colours as they are seen; the sheet holds each colour over the tint, so that the look's product is the swatch's colour. The post's hook is not named: its sheet stays as it was made.",
+  "marginKind": "EXTEND",
+  "marginKindNote": "n4847 (Dec 13, 2026), the tools' road 2 (agent/tools-report 482cfe566, hands-steel-texels/2026-12-12-n4702/ROADS-2026-12-12-n4769.md): the ground beside a face is filled with that face's own edge colour (Blender's margin type EXTEND) and no longer with what the neighbouring faces hold (ADJACENT_FACES, the kind every bake before this one had). So a sheet's fill does not move when another thing's faces are laid anew, as the steel's 1,859 texels did in round 2. The drawn texels are what they were."
  },
  "beltHook": {
   "note": "The hook on the walker's belt, where the lantern rides (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey box). A strap of leather looped over the belt, a brass rivet on each of its faces, and a hook of brass wire under it. Every length is a share of the box the config gives the hook (hands.build.beltHookM: across, up, deep), measured from the box's middle; the shape stays inside that box, and the file's origin is the box's middle. The builder's starting numbers.",
