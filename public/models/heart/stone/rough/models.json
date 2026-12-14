@@ -233,7 +233,7 @@
    ],
    "triangles": 672,
    "bytes": 28024,
-   "sha256": "b0913037f2446b5a1bdf42725728ee06bca58728ceebd4067107d2a82f937eb8"
+   "sha256": "eb6be8207dff0257f257e328adf2fff4e9a8e95a252c03548b88169d2f3ad1ce"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -243,7 +243,7 @@
    ],
    "triangles": 7224,
    "bytes": 255728,
-   "sha256": "0b957f30b27eeebfda77d789079e3a1ba0ff5fdc761866fbcbb2de230883a69b"
+   "sha256": "17b9f62bac5dc88b630bc54f0479db83b210afb60dbeff404ebe40217a14e2c8"
   },
   {
    "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
@@ -324,9 +324,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 2664,
-   "bytes": 146908,
-   "sha256": "f6204b0a7f795f1de96d48ddd39922fae2f6124d6c60f2241c7f3e0bf72f60e9"
+   "triangles": 1504,
+   "bytes": 81704,
+   "sha256": "9e5ac244dc8643b951db55c34460b39a56e206cffda17da062e87c65192ab61a"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -737,7 +737,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 175673,
+ "triangles": 174513,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -805,14 +805,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -3.5409,
-    -1.05,
-    -49.9856
+    -2.5568,
+    -1.0327,
+    -49.8258
    ],
    "max": [
-    3.0542,
-    3.3807,
-    -45.6499
+    2.9315,
+    3.3843,
+    -45.9466
    ]
   },
   {
