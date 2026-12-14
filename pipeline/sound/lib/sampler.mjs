@@ -3,18 +3,24 @@
 // and its path:
 //
 //   node pipeline/sound/lib/sampler.mjs --listening --private <folder of the private sound repo> --audio-kbps <n> [--out <folder>]
-//   node pipeline/sound/lib/sampler.mjs --sampler --list <file.json> --number <NN> --group <name> --audio-kbps <n> --out <folder>
+//   node pipeline/sound/lib/sampler.mjs --sampler --list <file.json> --number <NN> --group <name> --audio-kbps <n> --out <folder> [--of-the-test]
+//   node pipeline/sound/lib/sampler.mjs --model-test --number <NN> --private <folder> --audio-kbps <n> [--out <folder>] [--record <file.md>]
+//   node pipeline/sound/lib/sampler.mjs --bracket-test --number <NN> --private <folder> --audio-kbps <n> [--out <folder>]
+//   node pipeline/sound/lib/sampler.mjs --test-lists --private <folder> --out <folder>
 //
 // It reads files of this machine and starts ffmpeg and ffprobe on files of this machine. It opens no address, calls
 // no service, buys nothing, loads no file of the sound code that fetches, and writes nothing into the private sound
 // repo's sfx folders: a gain here is a number for listening, and no bought file changes. It writes the video, its
-// record (JSON) and its time list beside it, in a folder git ignores; none of the three is ever committed.
+// record (JSON) and its time list beside it, in a folder this repo's git ignores; none of the three is ever
+// committed to this repo. The model test writes one text more, `audio/records/model-test.md`, which alone says which
+// model's clip is A; this tool prints that nowhere (./sound-test.mjs).
 //
 // THE LEVELS. The listening file (addendum 005, rule 49; `elevenlabs.soundTest.reviewPeakDb`): each take by one gain
 // of its own, the same for the whole take, that puts its highest peak at that number, and never more turn-up than
 // `elevenlabs.checks.maxTurnUpDb`. A sampler (kit/12-SOUND.md, 8: "The sound of a finished video"): the whole file by
 // one gain to `mix.programLufs` with the true peak under `mix.truePeakMaxDb`; where one gain cannot reach both, the
-// peak bound wins and the record says the loudness reached. No limiter, no compressor, no gain that moves.
+// peak bound wins and the record says the loudness reached. No limiter, no compressor, no gain that moves. The model
+// test and the bracket test (the lead, Dec 14, 2026): the listening file's rule, so that a take plays there as here.
 //
 // THE NUMBERS. The size and the frame rate are the config's (`formats.preview`), the levels are the config's keys
 // above, the sample rate is that of the first of `elevenlabs.soundFormats`. The bit rate of the sound has no key: it
@@ -32,9 +38,10 @@ import { listeningGain, sourceOf } from './fix.mjs';
 import { parseLedger } from './ledger.mjs';
 import { decodeFile } from './wav.mjs';
 import {
-  dbOf, filterOf, floatWavBytes, frameFacts, loudnessOf, peakOfSound, planOf, PLACEHOLDER, proofFrames, readFace, samplesOf, takeGain, textFilesOf,
+  dbOf, filterOf, floatWavBytes, frameFacts, loudnessOf, PAIR_KINDS, peakOfSound, planOf, PLACEHOLDER, proofFrames, readFace, samplesOf, takeGain, textFilesOf,
   timeListOf, wholeGain, withGain,
 } from './sampler-core.mjs';
+import { bracketTestSounds, modelTestRecord, modelTestSounds, testSamplerLists } from './sound-test.mjs';
 
 /** The face of the cards: the project's own, as the installed package holds it in a form ffmpeg reads. */
 export const FACE_FILE = 'node_modules/@fontsource/literata/files/literata-latin-400-normal.woff';
@@ -179,12 +186,18 @@ export function proveFrames(path, plan, paint, proof, scratch) {
  * path } and, where found, the decoded `sound`. `levels`: for a listening file { aimDb, maxTurnUpDb }, for a sampler
  * { programLufs, truePeakMaxDb }. Returns the record; writes the video, the record and the time list into `outDir`.
  */
-export function makeVideo({ kind, sounds, project, number, group, name, outDir, size, levels, audioKbps, shape = SHAPE, faceFile = rootPath(FACE_FILE), faceName = FACE_NAME, config = null }) {
+export function makeVideo({ kind, sounds, project, number, group, name, outDir, size, levels, audioKbps, shape = SHAPE, faceFile = rootPath(FACE_FILE), faceName = FACE_NAME, config = null, never = [] }) {
   if (!Number.isInteger(audioKbps) || audioKbps <= 0) throw new Error('the bit rate of the sound is handed in by flag (--audio-kbps), a whole number of thousand bits a second: no key holds it');
   const face = readFace(readFileSync(faceFile));
   const { layout, timing, proof } = shapeFor(size, shape);
   const laid = sounds.map((s) => ({ ...s, frames: s.found ? s.sound.frames : 0, seconds: s.found ? s.sound.frames / size.sampleRate : 0 }));
   const plan = planOf({ kind, sounds: laid, project, number, group }, layout, timing, face);
+  // `never`: words that may stand nowhere in this video's cards, its record or its time list (a model's name, a
+  // take's file name). Held before anything is drawn, and again on the record before it is written.
+  const mayNotHold = (text, where) => { for (const word of never) if (String(text).includes(word)) throw new Error(`${where} holds words it may not hold: nothing more is written`); };
+  for (const card of plan.cards) { for (const line of card.lines) mayNotHold(line.text, `card ${card.n}`); if (!card.first) mayNotHold(`${card.take} ${card.name} ${card.cue}`, `card ${card.n}`); }
+  // The level of each take by a gain of its own: the listening file, and the videos whose sounds come two by two.
+  const eachByItsOwn = kind === 'listening' || PAIR_KINDS.includes(kind);
   const scratch = mkdtempSync(join(tmpdir(), 'sound-sampler-'));
   try {
     for (const file of textFilesOf(plan)) writeFileSync(join(scratch, file.name), file.text);
@@ -195,7 +208,7 @@ export function makeVideo({ kind, sounds, project, number, group, name, outDir, 
     const rows = laid.map((s) => {
       if (!s.found) return { take: s.take, found: false, peakDb: null, gainDb: null, peakAfterDb: null, note: s.notFoundWhy ? `file not found: ${s.notFoundWhy}` : 'file not found' };
       const peakDb = dbOf(peakOfSound(s.sound));
-      if (kind !== 'listening') return { take: s.take, found: true, peakDb, gainDb: 0, peakAfterDb: peakDb, note: '' };
+      if (!eachByItsOwn) return { take: s.take, found: true, peakDb, gainDb: 0, peakAfterDb: peakDb, note: '' };
       if (!(peakDb > Number.NEGATIVE_INFINITY)) return { take: s.take, found: true, peakDb: null, gainDb: 0, peakAfterDb: null, note: 'the take is silent: no gain puts its peak anywhere' };
       const gain = takeGain(peakDb, levels);
       // Where the config is handed in, the kit's own number for this gain is held against it (lib/fix.mjs, listeningGain).
@@ -207,6 +220,19 @@ export function makeVideo({ kind, sounds, project, number, group, name, outDir, 
     });
     const dry = samplesOf(plan, laid.map((s) => (s.found ? s.sound : null)), rows.map((r) => r.gainDb ?? 0), shape.channels);
     const wav = join(scratch, 'sound.wav');
+    // Two by two: the loudness of each take as it plays here, after its gain, by two measures; nothing is changed by them.
+    if (PAIR_KINDS.includes(kind)) {
+      const one = join(scratch, 'one.wav');
+      plan.cards.filter((c) => !c.first).forEach((card, i) => {
+        if (!rows[i].found || card.soundSamples === 0) return;
+        const part = dry.subarray(card.soundStartSample * shape.channels, (card.soundStartSample + card.soundSamples) * shape.channels);
+        let squares = 0;
+        for (let k = 0; k < part.length; k += 1) squares += part[k] * part[k];
+        writeFileSync(one, floatWavBytes(part, { channels: shape.channels, sampleRate: size.sampleRate }));
+        const lufs = measureFile(one).loudnessLufs;
+        rows[i].loudnessAfterGain = { integratedLufs: Number.isFinite(lufs) ? lufs : null, rmsDb: dbOf(Math.sqrt(squares / part.length)) };
+      });
+    }
     const out = join(outDir, name);
     mkdirSync(outDir, { recursive: true });
     const encode = (samples) => {
@@ -245,17 +271,17 @@ export function makeVideo({ kind, sounds, project, number, group, name, outDir, 
     const frames = proveFrames(out, plan, shape.paint, proof, scratch);
     const bytes = readFileSync(out);
     const record = {
-      what: kind === 'listening' ? 'the listening file of the sound test' : `sound sampler ${number}, the group ${group}`,
+      what: kind === 'listening' ? 'the listening file of the sound test' : kind === 'modelTest' ? `the model test of the sound test, ${number}` : kind === 'bracketTest' ? `the bracket test of the sound test, ${number}` : `sound sampler ${number}, the group ${group}`,
       file: name, bytes: bytes.length, sha256: sha256(bytes), seconds: plan.seconds, frames: plan.frames,
       picture: { width: plan.width, height: plan.height, fps: plan.fps, codec: probe.video.codec, pixFmt: probe.video.pixFmt, framesRead: probe.video.frames, face: faceName, faceFile: FACE_FILE, ground: shape.paint.ground, ink: shape.paint.ink, crf: shape.video.crf },
       sound: {
         codec: probe.audio.codec, bitRateAsked: audioKbps * 1000, bitRateAskedBy: 'the flag --audio-kbps; the lead\'s number for these files (Dec 14, 2026); no config key holds it', bitRateRead: probe.audio.bitRate,
         sampleRate: probe.audio.sampleRate, channels: probe.audio.channels,
       },
-      levels: kind === 'listening'
+      levels: eachByItsOwn
         ? { rule: 'each take by one gain of its own, the same for the whole take, that puts its highest peak at aimDb; never more turn-up than maxTurnUpDb; no limiter, no compressor, no moving gain', ...levels }
         : { rule: 'the whole file by one gain to programLufs with the true peak under truePeakMaxDb; the peak bound wins', ...whole },
-      measuredOfTheWholeFile: { loudnessLufs: measured.loudnessLufs, truePeakDb: measured.truePeakDb, judgedAgainst: kind === 'listening' ? 'nothing' : 'mix.programLufs and mix.truePeakMaxDb' },
+      measuredOfTheWholeFile: { loudnessLufs: measured.loudnessLufs, truePeakDb: measured.truePeakDb, judgedAgainst: eachByItsOwn ? 'nothing' : 'mix.programLufs and mix.truePeakMaxDb' },
       cards: plan.cards.map((card) => (card.first
         ? { n: 0, first: true, startSeconds: card.startSeconds, seconds: card.seconds, lines: card.lines.map((l) => l.text) }
         : { n: card.n, cue: card.cue, take: card.take, name: card.name, startSeconds: card.startSeconds, seconds: card.seconds, soundStartSeconds: card.soundStartSeconds, soundSeconds: card.soundSeconds, ...rows[card.n - 1], checks: laid[card.n - 1].checks ?? null, placed: laid[card.n - 1].placed ?? null, resampledFrom: laid[card.n - 1].sound?.resampledFrom ?? null, lines: card.lines.map((l) => l.text) })),
@@ -264,6 +290,8 @@ export function makeVideo({ kind, sounds, project, number, group, name, outDir, 
       howItSounds: 'UNKNOWN until Brandon has listened',
     };
     const timeList = timeListOf(plan, rows);
+    mayNotHold(JSON.stringify(record), 'the record');
+    mayNotHold(timeList, 'the time list');
     writeFileSync(`${out}.record.json`, `${JSON.stringify(record, null, 1)}\n`);
     writeFileSync(`${out}.times.txt`, timeList);
     return { record, plan, rows, timeList, path: out };
@@ -363,10 +391,63 @@ function main() {
       if (!existsSync(path)) return { ...s, found: false };
       return { ...s, found: true, path, sound: decodeAt(path, size.sampleRate) };
     });
-    const name = String(config.export.files.soundSampler).replace('<NN>', flags.number).replace('<Group>', flags.group);
+    // A sampler of the sound test (kit/12-SOUND.md, 9: one for each group of the test list) has a name of its own.
+    const name = String(flags['of-the-test'] ? config.export.files.soundTestSampler : config.export.files.soundSampler).replace('<NN>', flags.number).replace('<Group>', flags.group);
     const made = makeVideo({ kind: 'sampler', sounds, project, number: flags.number, group: flags.group, name, outDir: resolve(flags.out), size, levels: { programLufs: config.mix.programLufs, truePeakMaxDb: config.mix.truePeakMaxDb }, audioKbps });
     console.log(JSON.stringify({ file: made.path, bytes: made.record.bytes, sha256: made.record.sha256, seconds: made.record.seconds, levels: made.record.levels, measuredOfTheWholeFile: made.record.measuredOfTheWholeFile, proofOfTheFrames: made.record.proofOfTheFrames }, null, 1));
     console.log(made.timeList);
+    return;
+  }
+  if (flags['model-test'] || flags['bracket-test']) {
+    if (typeof flags.number !== 'string' || flags.number === '') throw new Error('the video needs --number');
+    const privateDir = resolve(String(flags.private ?? rootPath(config.elevenlabs.sourceRepo.path)));
+    const cues = JSON.parse(readFileSync(rootPath('sound/cues.json'), 'utf8'));
+    const ledgerRows = parseLedger(readFileSync(rootPath('audio/LEDGER.csv'), 'utf8'));
+    const decode = (path) => decodeAt(path, size.sampleRate);
+    const outDir = resolve(String(flags.out ?? join(privateDir, config.elevenlabs.sourceRepo.folders.videos)));
+    const levels = { aimDb: config.elevenlabs.soundTest.reviewPeakDb, maxTurnUpDb: config.elevenlabs.checks.maxTurnUpDb };
+    const model = Boolean(flags['model-test']);
+    const seedPath = 'elevenlabs.soundTest.modelTestSeed';
+    const seed = config.elevenlabs.soundTest.modelTestSeed;
+    if (model && !Number.isInteger(seed)) throw new Error(`the key \`${seedPath}\` is missing or is no whole number: no pick is made`);
+    const got = model ? modelTestSounds({ privateDir, config, cues, ledgerRows, seed, decode }) : bracketTestSounds({ privateDir, config, cues, ledgerRows, decode });
+    if (got.held.found !== got.held.asked) throw new Error(`${got.held.found} of ${got.held.asked} clips are there with a kept row of the ledger: no video is made`);
+    const name = String(model ? config.export.files.soundModelTest : config.export.files.soundBracketTest).replace('<NN>', flags.number);
+    const made = makeVideo({ kind: model ? 'modelTest' : 'bracketTest', sounds: got.sounds, project, number: flags.number, name, outDir, size, levels, audioKbps, config, never: got.never });
+    writeFileSync(`${made.path}.held.json`, `${JSON.stringify(got.held, null, 1)}\n`);
+    let record = null;
+    if (model) {
+      record = resolve(String(flags.record ?? rootPath('audio/records/model-test.md')));
+      writeFileSync(record, modelTestRecord({ project, video: name, videoBytes: made.record.bytes, videoSha256: made.record.sha256, seed, seedPath, models: config.elevenlabs.modelTest.models, pick: got.pick }));
+    }
+    // What is printed names a cue and a letter, or a cue and the plain words of its card: never which model is which.
+    console.log(JSON.stringify({
+      file: made.path, bytes: made.record.bytes, sha256: made.record.sha256, seconds: made.record.seconds, heldAgainstTheLedger: got.held,
+      measuredOfTheWholeFile: made.record.measuredOfTheWholeFile, proofOfTheFrames: made.record.proofOfTheFrames, sound: made.record.sound, picture: made.record.picture,
+      loudnessAfterTheGain: made.record.cards.filter((c) => !c.first).map((c) => ({ card: c.n, take: c.take, seconds: c.soundSeconds, peakAfterDb: c.peakAfterDb, turnUpHeld: Boolean(c.held), ...c.loudnessAfterGain })),
+      ...(model ? { thePick: `made by the seed of ${seedPath}; ${record} holds it; it is printed nowhere` } : {}),
+    }, null, 1));
+    console.log(made.timeList.split('\n').map((l) => { const c = l.split(' | '); return c.length > 6 ? [...c.slice(0, 5), c[7], c[8]].join(' | ') : l; }).join('\n'));
+    return;
+  }
+  if (flags['test-lists']) {
+    if (typeof flags.out !== 'string' || flags.out === '') throw new Error('the lists need --out');
+    const privateDir = resolve(String(flags.private ?? rootPath(config.elevenlabs.sourceRepo.path)));
+    const cues = JSON.parse(readFileSync(rootPath('sound/cues.json'), 'utf8'));
+    const ledgerRows = parseLedger(readFileSync(rootPath('audio/LEDGER.csv'), 'utf8'));
+    const packs = JSON.parse(readFileSync(rootPath('audio/packs.json'), 'utf8'));
+    const allowRows = parseAllowList(readFileSync(rootPath('audio/ALLOW-LIST.csv'), 'utf8'));
+    const recordOf = (id, take) => { const p = rootPath('audio/records', `${id}.md`); return existsSync(p) ? recordSumOf(readFileSync(p, 'utf8'), take) : null; };
+    const { sounds, held } = listeningSounds({ privateDir, config, cues, ledgerRows, packs, allowRows, recordOf, sampleRate: size.sampleRate });
+    const lists = testSamplerLists({ sounds, cues });
+    const outDir = resolve(flags.out);
+    mkdirSync(outDir, { recursive: true });
+    const written = lists.map((list) => {
+      const file = join(outDir, `sound-test-list-${list.number}.json`);
+      writeFileSync(file, `${JSON.stringify(list, null, 1)}\n`);
+      return { number: list.number, section: list.section, group: list.group, sounds: list.sounds.length, file };
+    });
+    console.log(JSON.stringify({ lists: written, heldAgainstTheLedger: held }, null, 1));
     return;
   }
   console.log('node pipeline/sound/lib/sampler.mjs --listening --private <folder> --audio-kbps <n> [--out <folder>]\nnode pipeline/sound/lib/sampler.mjs --sampler --list <file.json> --number <NN> --group <name> --audio-kbps <n> --out <folder>');

@@ -333,7 +333,46 @@ export function firstCardBlocks({ kind, count, project, number = '', group = '' 
       { style: 'body', gap: true, text: 'The whole video plays with one gain: the levels of the sounds against each other are as the files hold them.' },
     ];
   }
-  throw new Error(`a first card is of a listening file or of a sampler, not of ${JSON.stringify(kind)}`);
+  if (kind === 'modelTest') {
+    return [
+      { style: 'title', text: project },
+      { style: 'title', text: `Sound test: the model test ${number}`.trim() },
+      { style: 'body', gap: true, text: `This video holds ${count / PAIR === 1 ? '1 sound' : `${count / PAIR} sounds`}. Each plays twice, first as A and then as B, each on a card of its own.` },
+      { style: 'body', gap: true, text: 'A and B are the same sound asked of two sound models, with the same words and the same length. Which model is A is picked anew for each sound. Each card shows the cue, its name and the letter. You may answer by cue and letter.' },
+      { style: 'body', gap: true, text: 'Every sound plays at one peak level for listening. The mix sets the levels in the world later.' },
+    ];
+  }
+  if (kind === 'bracketTest') {
+    return [
+      { style: 'title', text: project },
+      { style: 'title', text: `Sound test: the bracket test ${number}`.trim() },
+      { style: 'body', gap: true, text: `This video holds ${count / PAIR === 1 ? '1 sound' : `${count / PAIR} sounds`}. Each plays twice, each time on a card of its own: first as the speech model made it from words in brackets, then as the sound-effects model made it.` },
+      { style: 'body', gap: true, text: 'Each card shows the cue, its name and how the sound was made. You may answer by cue.' },
+      { style: 'body', gap: true, text: 'Every sound plays at one peak level for listening. The mix sets the levels in the world later.' },
+    ];
+  }
+  throw new Error(`a first card is of a listening file or of a sampler, of the model test or of the bracket test, not of ${JSON.stringify(kind)}`);
+}
+
+/** The kinds of video whose sounds come two by two: the same cue made in two ways, one card each. */
+export const PAIR_KINDS = Object.freeze(['modelTest', 'bracketTest']);
+/** A pair is two cards. */
+const PAIR = 2;
+
+/**
+ * The words of one card of a pair (the model test, the bracket test): the cue's id, its name, and `mark`, which is
+ * the letter of the card or the plain words that say how the sound was made. Nothing else: no take, no file's name,
+ * no model's name, no prompt, no result of a check.
+ */
+export function pairCardBlocks(sound) {
+  if (typeof sound.mark !== 'string' || sound.mark.trim() === '') throw new Error(`${sound.cue}: a card of a pair needs its mark, a letter or plain words`);
+  const blocks = [
+    { style: 'body', text: `Cue ${sound.cue}` },
+    { style: 'title', gap: true, text: sound.name },
+    { style: 'title', gap: true, text: sound.mark },
+  ];
+  if (!sound.found) blocks.push({ style: 'body', gap: true, text: FILE_NOT_FOUND });
+  return blocks;
 }
 
 /** The words of the line that says whether a sound passed its machine checks, and which failed. */
@@ -406,6 +445,8 @@ export function planOf({ kind, sounds, project, number, group }, layout, timing,
   const cards = [];
   let startFrame = 0;
   const add = (card, frames) => { cards.push({ ...card, startFrame, frames, startSeconds: startFrame / timing.fps, seconds: frames / timing.fps }); startFrame += frames; };
+  const pairs = PAIR_KINDS.includes(kind);
+  if (pairs && sounds.length % PAIR !== 0) throw new Error(`${kind}: its sounds come two by two, and ${sounds.length} were handed in`);
   add({ n: 0, first: true, lines: layoutCard(firstCardBlocks({ kind, count: sounds.length, project, number, group }), layout, face) }, framesOf(timing.firstCardSeconds));
   const lead = Math.round(timing.leadSeconds * timing.sampleRate);
   sounds.forEach((sound, i) => {
@@ -414,7 +455,7 @@ export function planOf({ kind, sounds, project, number, group }, layout, timing,
     const startSample = startFrame * perFrame + lead;
     add({
       n: i + 1, first: false, cue: sound.cue, take: sound.take, name: sound.name, found: Boolean(sound.found),
-      lines: layoutCard(soundCardBlocks(sound, i + 1, sounds.length), layout, face),
+      lines: layoutCard(pairs ? pairCardBlocks(sound) : soundCardBlocks(sound, i + 1, sounds.length), layout, face),
       soundStartSample: startSample, soundSamples: samples, soundStartSeconds: startSample / timing.sampleRate, soundSeconds: samples / timing.sampleRate,
     }, frames);
   });
