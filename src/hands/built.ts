@@ -19,6 +19,7 @@
 import type { BuiltModel, Pose, Quat, Vec3 } from '../core/draw.ts';
 import type { World } from '../walk/contract.ts';
 import { quatOfYaw, quatTimes, turnedBy } from '../walk/geometry.ts';
+import { allActs } from '../walk/table.ts';
 import type { ToolPlace } from '../walk/types.ts';
 import { PUBLIC_DIR } from '../core/public-dir.ts';
 import { HANDS, buildOf } from './numbers.ts';
@@ -78,8 +79,30 @@ export const thingMaterials = (thing: BuiltThing): string[] => [...recordOf(thin
 
 const model = (world: World, thing: BuiltThing, part: string, pose: Pose): BuiltModel => ({ is: 'model', part, unit: HANDS, standIn: false, file: thingFile(world, thing), pose });
 
-/** Where the blade's file stands for a thing at a pose: the pose itself; let go on a floor, on its flat, its underside on the floor its box lies on. */
+/**
+ * The blade as it leans where it waits in the post's top (hands.build.bladeFoundLeanDeg, other than 0): its file turned about the point where
+ * the blade meets the post's top, in the upright plane across the level line from the camera of the picture of the area it is found in
+ * (world/layout.json, the area's first camera) to that point. Above 0 the grip leans to that picture's right; it leans neither toward the
+ * camera nor away. The drawing's alone: the state's pose, the point a hand closes on and the take stay where they are.
+ */
+function leaned(world: World, pose: Pose, deg: number): Pose {
+  const n = buildOf(world);
+  const along = turnedBy([0, 0, -1], pose.q);
+  const reach = n.macheteGripM[2] / 2 + n.macheteBladeM[2] - n.bladeInPostM;
+  const top: Vec3 = [pose.p[0] + along[0] * reach, pose.p[1] + along[1] * reach, pose.p[2] + along[2] * reach];
+  const found = allActs(world.table).find((act) => act.gives === n.bladeThing)?.area;
+  const camera = world.sources.layout.areas.find((area) => area.id === found)?.cameras?.[0]?.p;
+  const far = camera ? Math.hypot(top[0] - camera[0], top[2] - camera[2]) : 0;
+  if (!camera || far < 1e-9) throw new Error(`The hands: \`hands.build.bladeFoundLeanDeg\` of config/showcase.json is ${deg}, and world/layout.json gives area ${found} no camera of a picture beside the blade's post to lean it across.`);
+  const half = (deg * Math.PI) / 360;
+  const turn: Quat = [((top[0] - camera[0]) / far) * Math.sin(half), 0, ((top[2] - camera[2]) / far) * Math.sin(half), Math.cos(half)];
+  const from = turnedBy([pose.p[0] - top[0], pose.p[1] - top[1], pose.p[2] - top[2]], turn);
+  return { p: [top[0] + from[0], top[1] + from[1], top[2] + from[2]], q: quatTimes(turn, [pose.q[0], pose.q[1], pose.q[2], pose.q[3]]) };
+}
+
+/** Where the blade's file stands for a thing at a pose: the pose itself; where it waits in the post, leaned as the config says (0: the pose itself); let go on a floor, on its flat, its underside on the floor its box lies on. */
 export function bladePose(world: World, pose: Pose, place: ToolPlace): Pose {
+  if (place === 'found' && buildOf(world).bladeFoundLeanDeg !== 0) return leaned(world, pose, buildOf(world).bladeFoundLeanDeg);
   if (place !== 'down') return { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] };
   const box = thingBox('blade');
   // On its flat the file's x stands up or down: its underside is as far under its origin as the lower of its two sides in x then lies.

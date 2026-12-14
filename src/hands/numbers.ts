@@ -28,6 +28,8 @@ export interface HandsBuild {
   postHookBelowTopM: number;
   postHookOutM: number;
   bladeInPostM: number;
+  /** How far, in degrees, the blade leans as it is drawn where it waits in the post's top: 0 is straight, as the state has it (./built.ts, bladePose). */
+  bladeFoundLeanDeg: number;
   swingMinSpeedMps: number;
   lanternUpBelowEyesM: number;
   lanternHoldTurnDeg: number;
@@ -80,6 +82,7 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   const wrong: string[] = [];
   const number = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
   for (const key of NUMBERS) if (!(number(from[key]) && (from[key] as number) > 0)) wrong.push(key);
+  if (!(number(from.bladeFoundLeanDeg) && Math.abs(from.bladeFoundLeanDeg as number) < 90)) wrong.push('bladeFoundLeanDeg');       // a lean either way or none: 0 stands
   for (const key of SIZES) if (!(Array.isArray(from[key]) && (from[key] as unknown[]).length === 3 && (from[key] as unknown[]).every((v) => number(v) && (v as number) > 0))) wrong.push(key);
   for (const key of PLACES) if (!(Array.isArray(from[key]) && (from[key] as unknown[]).length === 3 && (from[key] as unknown[]).every(number))) wrong.push(key);
   for (const key of THINGS) if (!(typeof from[key] === 'string' && Object.hasOwn(config.hands.items, from[key] as string))) wrong.push(key);
