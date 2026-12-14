@@ -24,3 +24,16 @@ on its own arc under the earth's pull, with gouts and lumps and smooth normals, 
 its foot. Every point says by `_FLOW` where it lies down the fall and by `_TINT` how far it is foam (long streaks
 down the fall, the edges, the ridge); the blue of `COLOR_0` says how open it lies to the light. One material,
 `torrent-water` of `config/look.json`.
+
+Since Dec 13, 2026 (the deputy's note n4807, a blind reader on the bodies alone: "satin cloth or poured cream: smooth,
+opaque, sharp outline, no blur"): round each body stand veils, thin shells of the same water a little off its face
+(`shapes.json`, `veils`), which the look tears into strands down the fall, and the ridge is torn towards its rim.
+What `_FLOW` says changed with them, and the page counts on it (`config/look.json`, `torrent-water`, `tearOverM` 1.0):
+
+- on a body the second number of `_FLOW` is the way down the arc in metres less `wholeBackM` (100 m), so that the
+  look's tearing, which grows from 0 m down, leaves the bodies whole;
+- on a veil and on the ridge the second number is no length: it is how torn the point is, 0 (whole) to 1 (the row's
+  `tear01` in full), set by the maker from the fall from the lip, the veil's edge and its strands.
+
+This bends the sentence on `_FLOW` in `src/world/surfaces.ts` ("two numbers in metres ... the second down the fall
+along its own arc"), which is not this unit's file and is not edited: it waits for the lead's ruling.
