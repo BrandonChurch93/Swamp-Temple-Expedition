@@ -1,0 +1,56 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.hallDoor",
+  "what": "Escape list, the round door, place 4 of 21: -0.6 m from the middle between the corridor's walls. From the preset of `escape.hallDoor` he walks down the log run to that place at the end of the walls and, from there, heads for the middle of the last gap and out. He should come into `escape.forecourt` without coming to a stop, and no water should take him.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        -0.8800000000000001,
+        -8.1
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -0.8800000000000001,
+        -7
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -1.03,
+        -6.4
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -1.03,
+        -1.1999999999999997
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -0.6,
+        -1
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -1.25,
+        -0.15
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -1.2499999999999962,
+        0.400000000000011
+      ]
+    }
+  ]
+}

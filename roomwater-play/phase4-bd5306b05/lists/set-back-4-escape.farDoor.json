@@ -1,0 +1,18 @@
+{
+  "format": "walk-inputs/1",
+  "what": "Set-back list for cause 4 of danger.causes (the rising water in the escape: the flooded room). From the preset of `escape.farDoor`, on the set-back's point, he walks to the middle of the place of `escape.flooded` and stands until it takes him. It should end in `escape.farDoor`.",
+  "preset": "setback.escape.farDoor",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -34.05
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 34.016666666666666
+    }
+  ]
+}

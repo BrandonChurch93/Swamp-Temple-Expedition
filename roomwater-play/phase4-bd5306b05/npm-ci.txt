@@ -1,0 +1,7 @@
+START 5:13:19 PM free 1269
+
+added 118 packages in 6s
+RC 0
+SECONDS 8
+END 5:13:27 PM free 950
+ALLDONE

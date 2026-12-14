@@ -1,0 +1,14 @@
+{
+  "format": "walk-inputs/1",
+  "what": "Set-back list for cause 1 of danger.causes (a swinging log). From the preset of `logrun.sill`, on the set-back's point, he walks to the middle of the place of `logrun.logs` until it takes him. It should end in `logrun.sill`.",
+  "preset": "setback.logrun.sill",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -4.35
+      ]
+    }
+  ]
+}

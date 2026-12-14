@@ -1,0 +1,74 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.farDoor",
+  "what": "Escape list, the doorway into the room of cause 5 of danger.causes (the rising water in the escape: the hall of roots). From the preset of `escape.farDoor` he walks the way out past the point of the room beyond by a body's width, turns back past that point by a body's width into the room behind and stops there until the water takes him. It should end in `escape.stairTop`, on the point he had passed.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -38.2
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.1,
+        -37.9
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.25,
+        -35.95
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.4,
+        -32.6
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -32.2
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -28.6
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -28.200000000000003
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -28.6
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -29
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 33.28333333333333
+    }
+  ]
+}

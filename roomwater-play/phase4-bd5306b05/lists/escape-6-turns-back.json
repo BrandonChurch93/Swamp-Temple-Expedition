@@ -1,0 +1,39 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.hallDoor",
+  "what": "Escape list, a walker who turns back, in the room of cause 6 of danger.causes (the rising water in the escape: the log run). From the preset of `escape.hallDoor`, on the room's point, he walks on along the way out to the middle of the room's stretch, turns back and walks back to the room's point, where he stands if the water has not taken him. It should end in `escape.hallDoor`.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        -0.8800000000000001,
+        -8.1
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -0.8800000000000001,
+        -7.029963735637078
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -0.8800000000000001,
+        -8.1
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -13
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 17.016666666666666
+    }
+  ]
+}

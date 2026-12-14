@@ -1,0 +1,18 @@
+{
+  "format": "walk-inputs/1",
+  "what": "Set-back list for cause 5 of danger.causes (the rising water in the escape: the hall of roots). From the preset of `escape.stairTop`, on the set-back's point, he walks to the middle of the place of `escape.roots` and stands until it takes him. It should end in `escape.stairTop`.",
+  "preset": "setback.escape.stairTop",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -20.5
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 33.016666666666666
+    }
+  ]
+}

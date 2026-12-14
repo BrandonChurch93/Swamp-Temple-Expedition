@@ -1,0 +1,39 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.altar",
+  "what": "Escape list, the doorway into the room of cause 4 of danger.causes (the rising water in the escape: the flooded room). From the preset of `escape.altar` he walks the way out past the point of the room beyond by a body's width, turns back past that point by a body's width into the room behind and stops there until the water takes him. It should end in `escape.farDoor`, on the point he had passed.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -41.6
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -39.5
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -38.550000000000004
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -39.35
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 33.86666666666667
+    }
+  ]
+}

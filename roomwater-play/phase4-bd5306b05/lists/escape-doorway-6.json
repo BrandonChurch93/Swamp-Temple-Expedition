@@ -1,0 +1,39 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.stairTop",
+  "what": "Escape list, the doorway into the room of cause 6 of danger.causes (the rising water in the escape: the log run). From the preset of `escape.stairTop` he walks the way out past the point of the room beyond by a body's width, turns back past that point by a body's width into the room behind and stops there until the water takes him. It should end in `escape.hallDoor`, on the point he had passed.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -13
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -0.0707055424751505,
+        -12.606298683945186
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -13
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -13.399999999999999
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 32.53333333333333
+    }
+  ]
+}

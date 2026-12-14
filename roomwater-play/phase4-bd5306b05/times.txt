@@ -1,0 +1,13 @@
+1-escape START 5:14:01 PM free work 950 MB, memory disk 3593 MB: npm run walk -- --escape
+1-escape END RC: 0 SECONDS: 90 ENDED: 05:15:36 PM MST  free work 926 MB, memory disk 3593 MB
+3-set-backs START 5:15:36 PM free work 926 MB, memory disk 3593 MB: npm run walk -- --set-backs
+3-set-backs END RC: 0 SECONDS: 26 ENDED: 05:16:02 PM MST  free work 926 MB, memory disk 3593 MB
+4-logs START 5:16:02 PM free work 926 MB, memory disk 3593 MB: npm run walk -- --logs
+4-logs END RC: 0 SECONDS: 34 ENDED: 05:16:37 PM MST  free work 919 MB, memory disk 3593 MB
+2a-perform START 5:16:37 PM free work 919 MB, memory disk 3593 MB: npm run -s perform -- --take whole
+2a-perform END RC: 0 SECONDS: 60 ENDED: 05:17:37 PM MST  free work 883 MB, memory disk 3593 MB
+2b-walk START 5:17:37 PM free work 883 MB, memory disk 3593 MB: npm run -s walk -- --inputs out/work/takes/whole.inputs.json
+2b-walk END RC: 0 SECONDS: 30 ENDED: 05:18:07 PM MST  free work 836 MB, memory disk 3593 MB
+2c-take START 5:18:07 PM free work 836 MB, memory disk 3593 MB: npm run -s take -- --file out/work/walk/whole.inputs.take.json
+2c-take END RC: 0 SECONDS: 1 ENDED: 05:18:09 PM MST  free work 836 MB, memory disk 3593 MB
+ALLDONE

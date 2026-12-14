@@ -1,0 +1,18 @@
+{
+  "format": "walk-inputs/1",
+  "what": "Set-back list for cause 2 of danger.causes (the spider's strike). From the preset of `roots.cutWebs`, on the set-back's point, he walks on along the path of world/layout.json to its stop at [0, 0, -16] and stands until it takes him. It should end in `roots.cutWebs`.",
+  "preset": "setback.roots.cutWebs",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -16
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 2.3666666666666667
+    }
+  ]
+}

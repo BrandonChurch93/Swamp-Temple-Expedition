@@ -1,0 +1,39 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.farDoor",
+  "what": "Escape list, a walker who stops, in the room of cause 4 of danger.causes (the rising water in the escape: the flooded room). From the preset of `escape.farDoor`, on the room's point, he walks on along the way out to the middle of the room's stretch and stands until the water takes him. It should end in `escape.farDoor`.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -38.2
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.1,
+        -37.9
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.25,
+        -35.95
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.3520643567415422,
+        -33.67056269943889
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 35.016666666666666
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.altar",
+  "what": "Escape list, a walker who turns back, in the room of cause 3 of danger.causes (the rising water in the escape: the heart). From the preset of `escape.altar`, on the room's point, he walks on along the way out to the middle of the room's stretch, turns back and walks back to the room's point, where he stands if the water has not taken him. It should end in `escape.altar`.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        -0.01919437573288789,
+        -42.42535815651418
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        -0.1,
+        -45.9
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 12.65
+    }
+  ]
+}

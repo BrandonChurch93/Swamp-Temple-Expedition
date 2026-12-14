@@ -1,0 +1,18 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.stairTop",
+  "what": "Escape list, a walker who stops, in the room of cause 5 of danger.causes (the rising water in the escape: the hall of roots). From the preset of `escape.stairTop`, on the room's point, he walks on along the way out to the middle of the room's stretch and stands until the water takes him. It should end in `escape.stairTop`.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -20.799999999999997
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 33.45
+    }
+  ]
+}

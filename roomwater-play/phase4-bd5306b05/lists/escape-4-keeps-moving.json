@@ -1,0 +1,55 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.farDoor",
+  "what": "Escape list, a walker who keeps moving, in the room of cause 4 of danger.causes (the rising water in the escape: the flooded room). From the preset of `escape.farDoor`, on the room's point, he walks along the way out at a quarter of the speed the config gives for where he is, to the point of the room beyond it: he should come into `escape.stairTop` and no water should take him.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -38.2
+      ],
+      "share": 0.25
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.1,
+        -37.9
+      ],
+      "share": 0.25
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.25,
+        -35.95
+      ],
+      "share": 0.25
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.4,
+        -32.6
+      ],
+      "share": 0.25
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -32.2
+      ],
+      "share": 0.25
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -28.6
+      ],
+      "share": 0.25
+    }
+  ]
+}

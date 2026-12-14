@@ -1,0 +1,25 @@
+{
+  "format": "walk-inputs/1",
+  "what": "The three logs: a start from the sill 5.5 s into the swing, along the logged line. A log sets him back: the list ends with the step in which that comes.",
+  "preset": "setback.logrun.sill",
+  "steps": [
+    {
+      "do": "wait",
+      "seconds": 5.5
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.03,
+        -1.1999999999999997
+      ]
+    },
+    {
+      "do": "walk to",
+      "p": [
+        1.03,
+        -6.4
+      ]
+    }
+  ]
+}

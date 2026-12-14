@@ -1,0 +1,14 @@
+{
+  "format": "walk-inputs/1",
+  "what": "Set-back list for cause 0 of danger.causes (a fall off the broken end into the water beside the path). From the preset of `boardwalk.end`, on the set-back's point, he walks off the side of the place of `crossing.climb`, a body's width beside it until it takes him. It should end in `boardwalk.end`.",
+  "preset": "setback.boardwalk.end",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        -0.9,
+        39.4
+      ]
+    }
+  ]
+}

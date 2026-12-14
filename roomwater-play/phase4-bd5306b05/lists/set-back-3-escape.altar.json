@@ -1,0 +1,18 @@
+{
+  "format": "walk-inputs/1",
+  "what": "Set-back list for cause 3 of danger.causes (the rising water in the escape: the heart). From the preset of `escape.altar`, on the set-back's point, he walks to the middle of the place of `escape.heart` and stands until it takes him. It should end in `escape.altar`.",
+  "preset": "setback.escape.altar",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -42.225
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 16.966666666666665
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+head bd5306b0551f21230a57eeaf6c63a57edf274963; last state named by src/walk/WALK.md: `escape.away`; danger.causes: 7
+  cause 0: crossing: a fall off the broken end into the water beside the path
+  cause 1: logrun: a swinging log
+  cause 2: spider: the spider's strike
+  cause 3: escape: the rising water in the escape: the heart
+  cause 4: escape: the rising water in the escape: the flooded room
+  cause 5: escape: the rising water in the escape: the hall of roots
+  cause 6: escape: the rising water in the escape: the log run
+reports in out/work/walk: 105
+  105 x walk-report/1 | commit bd5306b0551f21230a57eeaf6c63a57edf274963 | changed false | standIn null
+reports not of the head, changed, or on a stand-in world: 0
+
+1 ESCAPE: 37 lists with the block escapeList; by walker: {"keeps moving":4,"stops":4,"turns back":4,"doorway":3,"round door":22}; rooms 4; doorways 3; set-backs in all 11; longest escape-5-keeps-moving 1.49 min (5348 ticks); verdict PASS 37; faults 0
+  door's roll (escape-round-door-rolls): {"system":"gate","shape":"gate.round-stone-door","runFromZ":-13,"runToZ":-1,"throughAtTick":1207,"ticksInRun":1112,"rollingTicksInRun":971,"firstRollTick":74,"firstRollFeetZ":-12.140418793280261,"lastRollTick":1044,"lastRollFeetZ":-1.1488517610451743,"rolledInRunM":2.5999999999999996,"rollingTicksBeyond":0,"rolledBeyondM":0,"backTicks":0}
+  PASS escape-3-keeps-moving | keeps moving | room 3 | ended escape.farDoor tick 2177 | set-backs 0 | inputs ed51699f71a9cc291a76e8c3ce86cfa10615e3d53e5e29bfb06370a946167dc7
+  PASS escape-3-stops | stops | room 3 | ended escape.altar tick 1192 | set-backs 1 (first tick 1192, cause 3) | inputs 5a5f04abca96a55c6a3eca1b1103b7f74c6b0d468bf71987d288b7ba153a8337
+  PASS escape-3-turns-back | turns back | room 3 | ended escape.altar tick 1192 | set-backs 1 (first tick 1192, cause 3) | inputs 035f565ab297d23ef240c2044cc1f3396085669b721c05a7e370ac11936b4d4c
+  PASS escape-4-keeps-moving | keeps moving | room 4 | ended escape.stairTop tick 4029 | set-backs 0 | inputs cda0c16f5f7969292b419ad005d7a346328fa0cb11f991501fb4ddb7b2c36d7a
+  PASS escape-4-stops | stops | room 4 | ended escape.farDoor tick 2627 | set-backs 1 (first tick 2627, cause 4) | inputs b733dbf3c5f262dc011800be7183a4a7f89c56dd2b8df759501c51dbd8e304a0
+  PASS escape-4-turns-back | turns back | room 4 | ended escape.farDoor tick 2627 | set-backs 1 (first tick 2627, cause 4) | inputs 3168e81936d46f638dba2ff7d8c89fa11f9cb469da520d5789857ea7603fa9cf
+  PASS escape-5-keeps-moving | keeps moving | room 5 | ended escape.hallDoor tick 5348 | set-backs 0 | inputs 12231231c31e4789bb7705a0d3197770aa18635be76d7e542e00bf31fcc77e97
+  PASS escape-5-stops | stops | room 5 | ended escape.stairTop tick 2675 | set-backs 1 (first tick 2675, cause 5) | inputs 40d40951aa571936e42b81b20f71a6b6fa6e7f4b1e39dbf7d5cecaf4bac21210
+  PASS escape-5-turns-back | turns back | room 5 | ended escape.stairTop tick 2675 | set-backs 1 (first tick 2675, cause 5) | inputs 786d496f18d85711274420f8ae03c28f8c943ac1e2216fda686ee7f1d1ad0bd6
+  PASS escape-6-keeps-moving | keeps moving | room 6 | ended escape.forecourt tick 4416 | set-backs 0 | inputs 7f365185c41f0726d39296ec5326df4863a5810abac66d766910d1bc44ba253a
+  PASS escape-6-stops | stops | room 6 | ended escape.hallDoor tick 2058 | set-backs 1 (first tick 2058, cause 6) | inputs f3cf08d3c4343b5f9ff408d3b1062efb1b2464fc39a94432d7748a00f93929d7
+  PASS escape-6-turns-back | turns back | room 6 | ended escape.hallDoor tick 2058 | set-backs 1 (first tick 2058, cause 6) | inputs deed98a28c89935c2ffc8de7065c9bc915add3599adf526b017b12aae67b94a5
+  PASS escape-doorway-4 | doorway | room 4 | ended escape.farDoor tick 2568 | set-backs 1 (first tick 2568, cause 4) | inputs 7c969b5438ee0374cc2b0c11078755e32b68ec898b5ce1ad4b0ec8dbe7a1bd62
+  PASS escape-doorway-5 | doorway | room 5 | ended escape.stairTop tick 3060 | set-backs 1 (first tick 3060, cause 5) | inputs 186c17033a44f8542033065be9b3411c201b47f320cd4891f20ff84ad2b32092
+  PASS escape-doorway-6 | doorway | room 6 | ended escape.hallDoor tick 3394 | set-backs 1 (first tick 3394, cause 6) | inputs 5238fa4ed6027f8c301af3a76e7d6face41065557311075f150d3728a297ed7b
+  PASS escape-round-door-00 | round door | room - | ended escape.forecourt tick 1107 | set-backs 0 | inputs 96699c062ed8b94e4340281e22eaf7e591084b8e89a432cd7dde029d1586c7ef
+  PASS escape-round-door-01 | round door | room - | ended escape.forecourt tick 1113 | set-backs 0 | inputs 3340e7073219fcb25826d80aa9a20d919193724d34ef040d4ba6705a755c6234
+  PASS escape-round-door-02 | round door | room - | ended escape.forecourt tick 1122 | set-backs 0 | inputs 5eaece71c5bf278fdeeea80ffa94f28aa07ebead31f572fd2929fda2562721aa
+  PASS escape-round-door-03 | round door | room - | ended escape.forecourt tick 1132 | set-backs 0 | inputs 83557a347f5b7b7ddb525ab8d4b5a49bbbb15a1e7cb1ded1590e3442debb6b41
+  PASS escape-round-door-04 | round door | room - | ended escape.forecourt tick 1143 | set-backs 0 | inputs c28b028463dcca33285772ac7fc49ee197661708713dfc69f87a2b191945e4ef
+  PASS escape-round-door-05 | round door | room - | ended escape.forecourt tick 1155 | set-backs 0 | inputs 602b88b32af304ade9024e4c56b8015d5d7e7f9bfdc1719f321ce0bb3b4f0449
+  PASS escape-round-door-06 | round door | room - | ended escape.forecourt tick 1166 | set-backs 0 | inputs 7b3ce952f2a63cac678d6ca19ae18c2bca5f699864054ba7744d85e531961f45
+  PASS escape-round-door-07 | round door | room - | ended escape.forecourt tick 1178 | set-backs 0 | inputs 014a1b52aa3dbe30b8424e7d1d8bdda289dd9063448a78041c325b63a6658128
+  PASS escape-round-door-08 | round door | room - | ended escape.forecourt tick 1191 | set-backs 0 | inputs 73b8de2f21442c81e91a3a658fa0fd093da810bb7b9d0bd6144a00a033fa52d0
+  PASS escape-round-door-09 | round door | room - | ended escape.forecourt tick 1204 | set-backs 0 | inputs 8370b2d9b9142cabd2401a3c11ff36467ba734c3b2e02dda62b5e1cd2b9464a8
+  PASS escape-round-door-10 | round door | room - | ended escape.forecourt tick 1216 | set-backs 0 | inputs c867ab4dbc373692c3442e11a913863919b0d6a34c2e6fc28591555fb4e96609
+  PASS escape-round-door-11 | round door | room - | ended escape.forecourt tick 1212 | set-backs 0 | inputs 1bd710a12b79cd63be97226fd2a4a89a212a1bfb00db6aa06c98c1be202adff0
+  PASS escape-round-door-12 | round door | room - | ended escape.forecourt tick 1208 | set-backs 0 | inputs 42fb63d05cc186a92111716c2c0f864c1f7f6c6298ed3f1d83f1f617483fb568
+  PASS escape-round-door-13 | round door | room - | ended escape.forecourt tick 1203 | set-backs 0 | inputs c641f42a0735e2fcb85defb4f66661e469bc7640f359ba15efc5be3c0ded5041
+  PASS escape-round-door-14 | round door | room - | ended escape.forecourt tick 1200 | set-backs 0 | inputs 475fa4530519bbce7d4a87cca67b2563daf26f535c1d444f895447417172cf05
+  PASS escape-round-door-15 | round door | room - | ended escape.forecourt tick 1196 | set-backs 0 | inputs 73cd23fff829dca8bba91b581469feaa89233434643d8fb1afc7b472c5956975
+  PASS escape-round-door-16 | round door | room - | ended escape.forecourt tick 1193 | set-backs 0 | inputs a0d01704039a557136873e120b595bf228cef38423df5f925bc1c35e5e69f640
+  PASS escape-round-door-17 | round door | room - | ended escape.forecourt tick 1190 | set-backs 0 | inputs 6d8255ce40c21636a1562ce1b2bbfda7333f1d40fb58efd4ba857424307a0bc3
+  PASS escape-round-door-18 | round door | room - | ended escape.forecourt tick 1187 | set-backs 0 | inputs 30962f18897b9966965eb22c9514906da9e54834278ed7589bbbb3f620665edb
+  PASS escape-round-door-19 | round door | room - | ended escape.forecourt tick 1186 | set-backs 0 | inputs 03b3d9d8f787eb978bc9743ddcb89189e81f1a0ebdb8c2d79974b14cd338ab02
+  PASS escape-round-door-20 | round door | room - | ended escape.forecourt tick 1187 | set-backs 0 | inputs c331f7237625b2fb9801c610a8fc6cb444e89f1f00c5e94625385150b69282fd
+  PASS escape-round-door-rolls | round door | room - | ended escape.forecourt tick 1216 | set-backs 0 | inputs 3366451f4bb14b1100da3e8b8862f036609df0875ad8764d3120c8b2b3c751ba
+
+3 SET-BACKS: 7 lists with the block setBackList; verdict PASS 7; causes with a list that takes its set-back 7 of 7
+  PASS set-back-0-boardwalk.end | ended boardwalk.end tick 35 | should "boardwalk.end" | set-backs 1 (causes 0; first tick 35) | inputs c53bc9b24dee68853525ae34dbf9391768274e15d2520b9bc8aa5a9b8b493f60
+  PASS set-back-1-logrun.sill | ended logrun.sill tick 68 | should "logrun.sill" | set-backs 1 (causes 1; first tick 68) | inputs 149e62ccce3787ce40f75db96d3e4b1444efd4c1a0978e49a51eefaf13afa747
+  PASS set-back-2-roots.cutWebs | ended roots.cutWebs tick 586 | should "roots.cutWebs" | set-backs 1 (causes 2; first tick 586) | inputs 5e8e566bde35f48e73fbccec144ee1f6ec52013f6b3d8c9309745d5642cfd987
+  PASS set-back-3-escape.altar | ended escape.altar tick 1192 | should "escape.altar" | set-backs 1 (causes 3; first tick 1192) | inputs 6efe8f35ab98c68b3f9732629e52dbbbd97ec986fef819dde025896c7bbc8e30
+  PASS set-back-4-escape.farDoor | ended escape.farDoor tick 2194 | should "escape.farDoor" | set-backs 1 (causes 4; first tick 2194) | inputs 55f71bf95238504a9df09713f570eea0e667c05f15689b1fff07bdec2cdab1ef
+  PASS set-back-5-escape.stairTop | ended escape.stairTop tick 2675 | should "escape.stairTop" | set-backs 1 (causes 5; first tick 2675) | inputs ea8888bc4a7d12e1915ad8710cfdb88360d6cac1c31477230a51533c44d9e39c
+  PASS set-back-6-escape.hallDoor | ended escape.hallDoor tick 2058 | should "escape.hallDoor" | set-backs 1 (causes 6; first tick 2058) | inputs 16f3631f260bb57d1dfff1cc89262c51f9c9c49c85c1aa0ca9ba17a721237674
+
+4 LOGS: 60 lists with the block logList (60 starts 0.1 s apart); untouched 12, hit 48; verdict PASS 60; longest row untouched 6 from start 1; a hit start outside it: logs-start-00, ended logrun.sill at tick 66; faults 0
+  in their order: xooooooxxxxxxxxxxxxxxxxxxxxxxxxooooooxxxxxxxxxxxxxxxxxxxxxxx
+  hit lists ended in: {"logrun.sill":48}; untouched ended in: {"logrun.past":12}
+
+2 WALK: reports with no set-back that end in `escape.away` and are no list of a test: 1
+  whole.inputs.report.json: list out/work/takes/whole.inputs.json; preset start; seed 1936; ended `escape.away` at [6.221,-1.1,50.243] after 41394 ticks (11.50 min); counts {"cues":519,"tableSteps":209,"setBacks":0,"touches":156,"refused":0}; cue faults 0
+  other reports that end in `escape.away`: none

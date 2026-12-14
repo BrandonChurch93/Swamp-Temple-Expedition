@@ -1,0 +1,31 @@
+{
+  "format": "walk-inputs/1",
+  "preset": "setback.escape.altar",
+  "what": "Escape list, a walker who keeps moving, in the room of cause 3 of danger.causes (the rising water in the escape: the heart). From the preset of `escape.altar`, on the room's point, he walks along the way out at a quarter of the speed the config gives for where he is, to the point of the room beyond it: he should come into `escape.farDoor` and no water should take him.",
+  "steps": [
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -41.6
+      ],
+      "share": 0.25
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -39.5
+      ],
+      "share": 0.25
+    },
+    {
+      "do": "walk to",
+      "p": [
+        0,
+        -38.95
+      ],
+      "share": 0.25
+    }
+  ]
+}
