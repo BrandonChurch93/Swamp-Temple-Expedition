@@ -4,7 +4,8 @@
 // crown, in no room of the temple, and out of the lines of the openings for the light; its trunks stand with
 // their feet under the water's line; trunks and leaves are paler the farther they stand; trunks of every ring rise
 // into the sight of the unit's judged view over the wall's top; and the page draws it once, where its row hands
-// it in, at the layout's origin in every state, also where the temple is down. Each check fails on a broken copy
+// it in, at the layout's origin, also where the temple is down, in every state that stands in the heart's own
+// room and in no other; it carries the flag of a stand-in while its row reads so. Each check fails on a broken copy
 // of what it guards. Nothing here judges how it looks: his eye judges.
 import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
@@ -17,7 +18,8 @@ import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { slotAt, statesOf } from '../logrun/blockout.ts';
 import { FAR_UNITS } from '../logrun/checks.ts';
-import { bake, beyondOf, FOLDER, handedInBy, PART, type Stood } from './beyond.ts';
+import { allStates } from '../../walk/table.ts';
+import { bake, beyondOf, FOLDER, handedInBy, PART, readsStandIn, standsInTheHeart, type Stood } from './beyond.ts';
 import { drawing } from './draw.ts';
 import rows from './parts.json';
 import { mechanism, system, UNIT } from './system.ts';
@@ -197,29 +199,66 @@ describe('the misty jungle beyond the heart\'s wall, as the bake made it', () =>
 const SEEN_AT_LEAST = 2;
 
 describe('the misty jungle beyond the heart\'s wall, as the page draws it', () => {
+  const file = `${relative(ROOT, folder).split(sep).join('/')}/${made.file}`;
+  const mine = (list: ReturnType<typeof drawing.draw>) => list.filter((t) => 'part' in t && t.part === PART);
+  const all = allStates(world.table);
+  /** The states that stand in the heart's own room, read here from the table: the heart's, and the escape's whose room is the heart. */
+  const within = all.filter((s) => (s.room ?? s.unit) === UNIT);
+  const without = all.filter((s) => (s.room ?? s.unit) !== UNIT);
+  const showcase = read('config/showcase.json') as { tools: { parts: { madeBy: Record<string, string[]> } } };
+  /** The word of a row the lead has not looked at: the first state of the config's list. */
+  const waits = Object.keys(showcase.tools.parts.madeBy)[0];
+
   it('is handed in by the row of the parts list that names its file, and by no list that does not', () => {
     expect(handedInBy()).toBe(made);
-    expect(beyondOf(sources).length).toBe(1);
+    expect(beyondOf(world, within[0].id).length).toBe(1);
     const row = rows.parts.find((r) => r.id === PART)!;
     expect(row).toBeDefined();
-    expect(row.madeOf.files).toContain(`${relative(ROOT, folder).split(sep).join('/')}/${made.file}`);
-    expect(beyondOf(sources, { parts: rows.parts.filter((r) => r.id !== PART) })).toEqual([]);
-    expect(beyondOf(sources, { parts: rows.parts.map((r) => (r.id === PART ? { ...r, madeOf: { ...r.madeOf, files: r.madeOf.files.filter((f) => !f.endsWith(made.file)) } } : r)) })).toEqual([]);
+    expect(row.madeOf.files).toContain(file);
+    expect(beyondOf(world, within[0].id, { parts: rows.parts.filter((r) => r.id !== PART) })).toEqual([]);
+    expect(beyondOf(world, within[0].id, { parts: rows.parts.map((r) => (r.id === PART ? { ...r, madeOf: { ...r.madeOf, files: r.madeOf.files.filter((f) => !f.endsWith(made.file)) } } : r)) })).toEqual([]);
   });
-  it('is drawn once at every state of the heart and of the escape, as its made file, at the layout\'s origin: it stands outside the temple and does not go down with it', () => {
-    const file = `${relative(ROOT, folder).split(sep).join('/')}/${made.file}`;
-    const mine = (list: ReturnType<typeof drawing.draw>) => list.filter((t) => 'part' in t && t.part === PART);
+  it('is drawn once in every state that stands in the heart\'s own room, as its made file, at the layout\'s origin, also where the temple is down: it stands outside the temple and does not go down with it', () => {
+    // The room's states are the heart's own and those of the escape that run through it.
+    expect(statesOf(world.table, sources, UNIT).every((s) => within.includes(s))).toBe(true);
     const escape = FAR_UNITS(sources).slice(-1)[0];
-    for (const state of [...statesOf(world.table, sources, UNIT), ...statesOf(world.table, sources, escape)]) {
+    expect(within.filter((s) => s.unit === escape).length).toBeGreaterThan(0);
+    expect(within.every((s) => s.unit === UNIT || s.unit === escape)).toBe(true);
+    for (const state of within) {
+      expect(standsInTheHeart(world, state.id), state.id).toBe(true);
       const slot = slotAt(mechanism, world, sources.config.seed, state.id);
-      const drawn = mine(drawing.draw(slot, 0, world));
-      expect(drawn.length, state.id).toBe(1);
-      expect(drawn[0], state.id).toEqual({ is: 'model', part: PART, unit: UNIT, standIn: false, file, pose: { p: [0, 0, 0], q: [0, 0, 0, 1] } });
+      for (const s of [slot, { ...slot, sink: { fromM: 0, downM: 3 } }]) {
+        const drawn = mine(drawing.draw(s, 0, world));
+        expect(drawn.length, state.id).toBe(1);
+        expect(drawn[0], state.id).toEqual({ is: 'model', part: PART, unit: UNIT, standIn: readsStandIn(PART), file, pose: { p: [0, 0, 0], q: [0, 0, 0, 1] } });
+      }
     }
-    const rest = mechanism.rest(world);
-    const down = mine(drawing.draw({ ...rest, sink: { ...(rest.sink ?? {}), downM: 3 } as NonNullable<typeof rest.sink> }, 0, world));
-    expect(down.map((t) => ('pose' in t ? t.pose.p : null))).toEqual([[0, 0, 0]]);
     // No grey box stands for it anywhere.
+    for (const state of all) expect(drawing.draw(slotAt(mechanism, world, sources.config.seed, state.id), 0, world).filter((t) => t.is === 'standin' && t.part === PART), state.id).toEqual([]);
     expect(drawing.draw(undefined, 0, world).filter((t) => t.is === 'standin' && t.part === PART)).toEqual([]);
+  });
+  it('is drawn in no other state, and not where no state is given: no view of another unit holds it (the gate, the flooded room, the side room, the escape\'s way out)', () => {
+    expect(without.length).toBeGreaterThan(0);
+    for (const unit of ['gate', 'flooded', 'sideroom']) expect(without.some((s) => s.unit === unit), unit).toBe(true);
+    const escape = FAR_UNITS(sources).slice(-1)[0];
+    expect(without.some((s) => s.unit === escape)).toBe(true);
+    for (const state of without) {
+      expect(standsInTheHeart(world, state.id), state.id).toBe(false);
+      const slot = slotAt(mechanism, world, sources.config.seed, state.id);
+      for (const s of [slot, { ...slot, sink: { fromM: 0, downM: 3 } }]) expect(mine(drawing.draw(s, 0, world)), state.id).toEqual([]);
+    }
+    expect(standsInTheHeart(world, undefined)).toBe(false);
+    expect(standsInTheHeart(world, 'no state of the table')).toBe(false);
+    expect(mine(drawing.draw(undefined, 0, world))).toEqual([]);
+    expect(beyondOf(world, undefined)).toEqual([]);
+  });
+  it('carries the flag of a stand-in while its row of the parts list reads so, and not once the row reads built: the word is the config\'s first, and the row\'s word is the lead\'s', () => {
+    expect(waits).toBe('stand-in');
+    const row = rows.parts.find((r) => r.id === PART)!;
+    expect(readsStandIn(PART)).toBe(row.state === waits);
+    const flagOf = (state: string) => beyondOf(world, within[0].id, { parts: rows.parts.map((r) => (r.id === PART ? { ...r, state } : r)) }).map((t) => t.standIn);
+    expect(flagOf(waits)).toEqual([true]);
+    expect(flagOf('built')).toEqual([false]);
+    expect(Object.keys(showcase.tools.parts.madeBy)).toContain('built');
   });
 });

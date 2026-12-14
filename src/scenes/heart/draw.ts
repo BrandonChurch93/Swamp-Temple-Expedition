@@ -44,8 +44,9 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
     }
     // The tree's dressing (the roots down its trunk and over the altar) has no stand-in: it is drawn with the stone, lower by what the temple took it down.
     // So have the low boughs that hang under the crown (./crown.ts).
-    // Beyond the wall stands the jungle (./beyond.ts): outside the temple, so it does not go down with it.
-    return [...things, ...rooted, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM), ...beyondOf(world.sources)];
+    // Beyond the wall stands the jungle (./beyond.ts): outside the temple, so it does not go down with it. It is drawn
+    // only while the walk's state stands in the heart's own room, so that no other unit's view holds it.
+    return [...things, ...rooted, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM), ...beyondOf(world, part?.at)];
   },
 });
 

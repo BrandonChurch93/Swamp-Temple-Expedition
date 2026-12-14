@@ -8,10 +8,16 @@
 // (`units.heart.build.models`), so the look dresses it by that table as it dresses the tree's crown
 // (src/world/maps.ts: the nearest table above a file). The page draws it where this folder's `parts.json` names
 // the file in the part's row, and not before. It has no stand-in. It stands on the swamp's ground outside the
-// temple, so it does not go down with the temple: it is drawn at the layout's origin in every state (the
-// builder's reading, said in the hand-in; the lead rules). Nothing here is judged: his eye judges.
+// temple, so it does not go down with the temple: it is drawn at the layout's origin (the builder's reading,
+// said in the hand-in; the lead rules). It is drawn only while the walk's state stands in the heart's own room
+// (a state of the heart, or one of the escape whose room is the heart): drawn in every state, it stood in the
+// frames of the gate's and the flooded room's views (MEASURED on the first hand of this file, Dec 13, 2026:
+// 159,430 and 6,370 pixels of the two views at the preview tier), and those views are other units'. While its
+// row of the parts list reads a stand-in, the model carries the flag of one (src/core/draw.ts, BuiltModel; the
+// lead's ruling n3635 of Dec 9, 2026). Nothing here is judged: his eye judges.
 import { NO_TURN, type BuiltModel } from '../../core/draw.ts';
-import type { WalkSources } from '../../walk/sources.ts';
+import type { World } from '../../walk/contract.ts';
+import { allStates } from '../../walk/table.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
 import table from '../../../public/models/heart/beyond/models.json';
 import rows from './parts.json';
@@ -37,8 +43,11 @@ export const bake: { unit: string; seed: number; take: number; by: string; frame
 /** The part: the one the table names. */
 export const PART = bake.beyond.part;
 
+/** A list of parts as this file reads it: each row's id, the word of its state and the files it is made of. */
+export interface PartsList { parts: readonly { id: string; state: string; madeOf: { files: readonly string[] } }[] }
+
 /** The row of the bake's table that a list of parts hands in: the one whose made file the part's row names among the files it is made of. */
-export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files: readonly string[] } }[] } = rows): Made | undefined =>
+export const handedInBy = (list: PartsList = rows): Made | undefined =>
   bake.parts.find((m) => m.part === PART && list.parts.some((row) => row.id === m.part && row.madeOf.files.some((f) => f.endsWith(`/${FOLDER}/${m.file}`))));
 
 /** The made file as this folder's own list hands it in: one row, or none. */
@@ -47,10 +56,35 @@ export const beyondHandedIn: Made[] = [handedInBy()].filter((m): m is Made => m 
 /** The part as a row of the unit's list is asked for it: no thing of the layout, under the heading of the places. */
 export const beyondOwn = { part: PART, name: bake.parts[0].name, method: 'The places' };
 
-/** The jungle beyond the wall as the page draws it, where its file is handed in: at the layout's origin, in every state. */
-export function beyondOf(sources: WalkSources, list: Parameters<typeof handedInBy>[0] = rows): BuiltModel[] {
+/**
+ * True where a part's row of a list reads a stand-in: the word of a part the lead has not yet looked at (the
+ * first state of `tools.parts.madeBy` in the config; `beyond.test.ts` holds the two together). The made file
+ * drawn for such a part carries the flag of a stand-in.
+ */
+export const readsStandIn = (part: string, list: PartsList = rows): boolean => list.parts.some((row) => row.id === part && row.state === 'stand-in');
+
+/** The states of a table that stand in the heart's own room, kept by the table: the heart's states, and the escape's whose room is the heart. */
+const inTheRoom = new WeakMap<World['table'], Set<string>>();
+
+/** True where a state of the walk's table stands in the heart's own room: there, and nowhere else, the jungle beyond the wall is drawn. */
+export function standsInTheHeart(world: Pick<World, 'table'>, at: string | undefined): boolean {
+  if (at === undefined) return false;
+  let states = inTheRoom.get(world.table);
+  if (!states) {
+    states = new Set(allStates(world.table).filter((s) => (s.room ?? s.unit) === bake.unit).map((s) => s.id));
+    inTheRoom.set(world.table, states);
+  }
+  return states.has(at);
+}
+
+/**
+ * The jungle beyond the wall as the page draws it, where its file is handed in and the walk's state `at` stands in
+ * the heart's own room: at the layout's origin, however far the temple is down. In every other state, and where
+ * no state is given, nothing.
+ */
+export function beyondOf(world: Pick<World, 'sources' | 'table'>, at: string | undefined, list: PartsList = rows): BuiltModel[] {
   const row = handedInBy(list);
-  if (!row) return [];
-  const { models } = buildOf<UnitBuild & { models: string }>(sources, bake.unit);
-  return [{ is: 'model', part: row.part, unit: bake.unit, standIn: false, file: `${models.slice(0, models.lastIndexOf('/'))}/${FOLDER}/${row.file}`, pose: { p: [0, 0, 0], q: [...NO_TURN] } }];
+  if (!row || !standsInTheHeart(world, at)) return [];
+  const { models } = buildOf<UnitBuild & { models: string }>(world.sources, bake.unit);
+  return [{ is: 'model', part: row.part, unit: bake.unit, standIn: readsStandIn(row.part, list), file: `${models.slice(0, models.lastIndexOf('/'))}/${FOLDER}/${row.file}`, pose: { p: [0, 0, 0], q: [...NO_TURN] } }];
 }
