@@ -319,6 +319,11 @@ if os.path.exists(_st):
     for _l in open(_st).read().rstrip('\n').split('\n'):
         w(_l)
     w('')
+_sh = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shafts-section.md')
+if os.path.exists(_sh):
+    for _l in open(_sh).read().rstrip('\n').split('\n'):
+        w(_l)
+    w('')
 w('## What I believe is worse or unknown')
 w('')
 w('- Worse than the pictures, by the last measures in hand: the boardwalk is darker and less warm than S02 and LOOK (R:1825; my tries of Dec 12 in section 1), and two reviewers of the lead, reused and so not fresh, found no mist, shafts or depth beside S02 (F:111; STATED).')

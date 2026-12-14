@@ -1,0 +1,10 @@
+shafts: out/work/looklock/shafts/alone/f-00479.png
+shafts: the sun stands at 0.88 of the width and -0.217 of the height (from the upper left); every shaft points at it.
+shafts: 6 found over 135 lines. Each: degrees from straight down (positive = toward the left), its light, the light beside it, the ratio.
+     -23  0.1624  0.0812  2
+   -11.5  0.0792  0.0311  2.55
+    -0.5  0.03  0.0143  2.1
+    11.5  0.0275  0.0161  1.71
+      22  0.3121  0.136  2.3
+      30  0.2998  0.2627  1.14
+shafts: mean ratio 1.97; mean direction 4.8 degrees.

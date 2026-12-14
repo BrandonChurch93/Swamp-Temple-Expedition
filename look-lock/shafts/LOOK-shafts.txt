@@ -1,0 +1,12 @@
+shafts: references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png
+shafts: the sun stands at 0.88 of the width and -0.217 of the height (from the upper left); every shaft points at it.
+shafts: 4 found over 135 lines. Each: degrees from straight down (positive = toward the left), its light, the light beside it, the ratio.
+      -3  0.3211  0.1186  2.71
+     6.5  0.3753  0.0662  5.67
+      26  0.1907  0.1286  1.48
+    37.5  0.17  0.133  1.28
+shafts: mean ratio 2.79; mean direction 16.8 degrees.
+
+real	0m0.986s
+user	0m0.364s
+sys	0m0.612s

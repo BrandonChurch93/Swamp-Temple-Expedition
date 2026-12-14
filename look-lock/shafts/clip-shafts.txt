@@ -1,0 +1,17 @@
+f-00479.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.97; mean direction 4.8 degrees.
+f-00509.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.96; mean direction 4.8 degrees.
+f-00539.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.96; mean direction 4.8 degrees.
+f-00569.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00599.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.96; mean direction 4.8 degrees.
+f-00629.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00659.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.96; mean direction 4.8 degrees.
+f-00689.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00719.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.96; mean direction 4.8 degrees.
+f-00749.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00779.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.96; mean direction 4.8 degrees.
+f-00809.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00839.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00869.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00899.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00929.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.
+f-00959.png: 6 shafts at -23 -11.5 -0.5 11.5 22 30; mean ratio 1.95; mean direction 4.8 degrees.

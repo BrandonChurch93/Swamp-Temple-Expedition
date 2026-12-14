@@ -1,6 +1,6 @@
 # Look lock: a DRAFT for `kit/PROGRESS.md`
 
-Written 6:09 PM MST, Dec 13, 2026 (the clock) by `look_builder`, on the helper's note n4815 of Dec 13, 2026, 5:08 PM MST. A draft on a report branch. It changes no file of `main`; the helper reads it against its sources and enters it. Nothing in it is called approved, built or finished.
+Written 6:46 PM MT, Dec 13, 2026 (the clock) by `look_builder`, on the helper's note n4815 of Dec 13, 2026, 5:08 PM MST. A draft on a report branch. It changes no file of `main`; the helper reads it against its sources and enters it. Nothing in it is called approved, built or finished.
 
 Its state, by the lead's ruling in the helper's note n4827 of Dec 13, 2026, 5:27 PM MST: a DRAFT. It enters what has a record, each figure with its source, and names its 17 gaps open. It is not called locked, and nothing in it is marked done.
 
@@ -579,6 +579,25 @@ Drawn by me on Dec 13, 2026, from `main` `bd5306b0551f21230a57eeaf6c63a57edf2749
 - Stand-ins: each record says no stand-in piece is in the list its picture is drawn from (`things.standInPieces` 0, `things.flaggedModels` 0; MEASURED by the tool).
 - The machine: 4 CPUs, drawn by software (`graphics.renderer` in the records). Lowest free space while they drew: work 1,027 MB, memory 2,965 MB (MEASURED, `stills/summary.txt`).
 - The place of the carried light in each still, as its record gives it (`drawn.carriedLight.at`; MEASURED by the tool): `p1` [-0.252, 0.029, 45.700], "a walker whose eyes are at the camera, facing as the camera looks"; `p2` [1.001, 0.829, 48.495], "the hands' part of the state, held up into the walker's own view: the lantern that is seen". This is a record on this branch, not a line of `kit/PROGRESS.md`: gap 13 stays open.
+
+## Gap 7 (fog and shafts), the numbers and the check clip of n4831, X2 step 1
+
+Taken by me on Dec 13, 2026, from `main` `bd5306b0551f21230a57eeaf6c63a57edf274963` in a clean tree (0 lines of `git status`), `dist` built from it. The gap STAYS OPEN (X4): these are working records, not the film; no clip here is final; nothing here is judged. All under `look-lock/shafts/`.
+
+- Count and direction (MEASURED by `node tests/world/shafts.mjs --view boardwalk.look --still <png>`; the tool reads lines from the sun's place, at 0.88 of the width and -0.217 of the height; degrees from straight down, positive toward the left):
+  - the film still `stills/p1.png`: 7 shafts over 135 lines at -23.5, -11.5, -0.5, 8.5, 22, 30, 36.5; mean direction 8.8 (`p1-shafts.txt`);
+  - the picture `LOOK`: 4 shafts at -3, 6.5, 26, 37.5; mean direction 16.8 (`LOOK-shafts.txt`);
+  - the preview frame at tick 479: 6 shafts at -23, -11.5, -0.5, 11.5, 22, 30; mean direction 4.8 (`preview-479-shafts.txt`).
+- Brightness against the fog (MEASURED by the same tool as the light on a shaft's line over the light on the lines beside it; BY LINES, NOT BY SQUARE PATCHES: the kit's words are "measured patches", and no tool on `main` measures a shaft on a patch, a gap named here): `p1` 1.99, 2.47, 1.61, 1.95, 2.23, 1.15, 1.04, mean 1.78; `LOOK` 2.71, 5.67, 1.48, 1.28, mean 2.79; preview frame mean 1.97. The world's shafts are more and fainter than the picture's; its two leftmost and steepest shafts have no like in the picture.
+- The 15 fixed patches of the view against `LOOK` (MEASURED by `npm run measure -- --view boardwalk.look --still stills/p1.png`; `patches-p1-against-LOOK.json`): light, mean difference -0.02288, mean unsigned 0.05537 (of 1); from darkest to brightest patch 0.38142 in the still against 0.31187 in the picture; colour, mean distance 43.13 sRGB bytes, largest 111.74. The tool says the unsigned light difference ROSE from 0.04406 at its last record (Dec 4, 2026, 6:38 PM MT). Told plainly: the tool wrote its record over the one it read at `out/work/measure/patches-boardwalk.look.json` (ignored by git); I did not expect that and have no copy of the older file.
+- The `light` view with `sun` alone (`sun-alone/f-00479.png` with `sun-alone/record.json`; preview tier, 1 sample as that view draws, 1280x720, tick 479): 5 shafts at -23.5, -11.5, 4.5, 22, 30, mean ratio 3.47 (MEASURED, `sun-alone-479-shafts.txt`). SEEN by me, whole and unmarked: shafts from the upper right across the heads and the deck; the deck's boards lit in stripes.
+- A frame drawn alone against the same frame drawn in a run (MEASURED): tick 479 on a fresh page alone (`alone/`) and as the third of ticks 449, 464, 479 on another page (`run/`): the two files are the same, 0 bytes differ (`cmp`), sha256 `da4048e02c3cff5610e6c70ab419bcfe2afe022987e0373edf23efba6eae9277`; the first frame of the clip, a third page, has the same sum.
+- The check clip (`clip/` with `clip/record.json`): `boardwalk.look`, preview tier (4 samples), 1280x720, 8 seconds (`quality.clipSeconds`, S:133) as 17 frames 30 ticks (0.5 s) apart, ticks 479 to 959, each frame by the page's `still(view, { tick })`. NOT 240 frames at 30 a second: counted before the start, those are about 360 MB of PNG, the same again as git objects, and five hours here, under the lines of the disk. 1,317.3 s; 25,719,566 bytes; no sound.
+  - Edges (MEASURED, `clip-shafts.txt`): in all 17 frames 6 shafts at the same six directions; mean ratio 1.95 to 1.97.
+  - Motion (MEASURED, `clip-motion.txt`): between frames 0.5 s apart the upper half of the frame (fog, shafts, crowns) differs by 0.32 to 0.35 of 255 on the mean and about 2 in 100 of its pixels move by more than 2; over the 8 s it differs by 1.79 and 33 in 100 of its pixels move by more than 2. The lower half (water, deck) differs by 0.92 to 1.79 a step.
+  - What I believe is worse: the fog's motion through a shaft is faint (three fixed places in the air change by under 1 of 255 in 8 s, but for the dark air at left, 59.5 to 55.3); a reader of a sheet may see no motion in the fog at all. UNKNOWN: how it reads in motion at 30 frames a second.
+- The driver: `world-view.mjs` (mine; it refuses a tree that is not clean and a `dist` not built from the head; it reads both disks before every frame).
+- Free space: lowest while the numbers and the clip drew, work 974 MB, memory 2,964 MB (MEASURED by the driver before each frame).
 
 ## What I believe is worse or unknown
 

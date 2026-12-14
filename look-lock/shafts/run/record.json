@@ -1,0 +1,280 @@
+{
+ "what": "frames of one judged view of the world at a list of ticks; each frame by the page's call still(view, { tick }), which makes the world anew from the preset of the view's state and steps it to the tick; a working record, not the film",
+ "tool": "out/work/looklock/world-view.mjs (the look builder's; on the report branch beside this record)",
+ "command": "--view boardwalk.look --tier preview --ticks 449,464,479 --out out/work/looklock/shafts/run",
+ "commit": "bd5306b0551f21230a57eeaf6c63a57edf274963",
+ "cleanTree": true,
+ "statusLines": 0,
+ "view": "boardwalk.look",
+ "tier": "preview",
+ "samples": 4,
+ "width": 1280,
+ "height": 720,
+ "diagnostic": null,
+ "lightGroup": null,
+ "freshPageForEveryFrame": false,
+ "ticks": [
+  449,
+  464,
+  479
+ ],
+ "ticksAsked": [
+  449,
+  464,
+  479
+ ],
+ "tickHz": 60,
+ "secondsBetweenFrames": 0.25,
+ "ticksBetweenFrames": 15,
+ "framesDrawn": 3,
+ "framesAsked": 3,
+ "stopped": null,
+ "secondsOfTheWholeRun": 286.6,
+ "freeBefore": {
+  "workMb": 1009,
+  "memoryMb": 2964
+ },
+ "freeLeastReadBeforeAFrame": {
+  "workMb": 1000,
+  "memoryMb": 2964
+ },
+ "freeAfter": {
+  "workMb": 1004,
+  "memoryMb": 2964
+ },
+ "lines": {
+  "start": {
+   "workMb": 800,
+   "memoryMb": 2400
+  },
+  "stop": {
+   "workMb": 500,
+   "memoryMb": 2300
+  }
+ },
+ "bytesOfTheFrames": 4515793,
+ "made": "2026-12-14T01:17:07.644Z",
+ "code": {
+  "commit": "bd5306b0551f21230a57eeaf6c63a57edf274963",
+  "commitDirty": false,
+  "config": "64182971b4ffccf762ecb911b51c4f3c26d91539ef8fefd105ba6390437c1e74",
+  "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+  "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+ },
+ "versions": {
+  "app": "0.0.0",
+  "three": "0.185.0",
+  "vite": "8.4.1",
+  "typescript": "7.0.2"
+ },
+ "browser": {
+  "build": 1255,
+  "kind": "shell",
+  "version": "159.0.8154.6"
+ },
+ "graphics": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "extensionsUsed": [
+   "EXT_color_buffer_float",
+   "EXT_color_buffer_half_float"
+  ],
+  "extensionsRefused": [
+   "WEBGL_clip_cull_distance",
+   "OES_texture_float_linear",
+   "WEBGL_multisampled_render_to_texture",
+   "WEBGL_render_shared_exponent",
+   "OCULUS_multiview"
+  ]
+ },
+ "machine": {
+  "host": "space-sandbox",
+  "platform": "linux 6.1.155",
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "memoryGb": 8.3,
+  "freeMemoryGb": 5.5,
+  "node": "v20.20.2"
+ },
+ "seed": 1936,
+ "scene": "world",
+ "standIns": [],
+ "listOf": "opening",
+ "frames": [
+  {
+   "file": "f-00449.png",
+   "tick": 449,
+   "secondsOfTheRun": 0,
+   "sha256": "5876230d7180e29291f3191d25bdf8acc1a898f271436bae0a5eb6256a5638f2",
+   "pixelSha256": "cb238bc7fba09fe235551261f80841bf01be27cf40e2f923321f45f8821bf8e3",
+   "bytes": 1504116,
+   "width": 1280,
+   "height": 720,
+   "seconds": 125.593,
+   "pageDrawSeconds": 124.921,
+   "page": {
+    "view": "boardwalk.look",
+    "tick": 449,
+    "state": {
+     "preset": "setback.boardwalk.end",
+     "tick": 479
+    },
+    "tickAsked": 449,
+    "ofState": false,
+    "tier": "preview",
+    "samples": 4,
+    "diagnostic": null,
+    "lightGroup": null,
+    "standIn": false,
+    "standIns": 0,
+    "carriedLight": {
+     "at": [
+      -0.25193968192421906,
+      0.028710000000000013,
+      45.69995577606781
+     ],
+     "from": "a walker whose eyes are at the camera, facing as the camera looks",
+     "standing": {
+      "x": -0.032,
+      "z": 46,
+      "yawDeg": -0.011519054833359728,
+      "eyesY": 0.55
+     },
+     "by": "eyes"
+    },
+    "camera": {
+     "key": "LOOK",
+     "area": "2",
+     "p": [
+      -0.032,
+      0.55,
+      46
+     ],
+     "lookAt": [
+      -0.031,
+      0.044,
+      41.026
+     ],
+     "vfovDeg": 31.07
+    }
+   }
+  },
+  {
+   "file": "f-00464.png",
+   "tick": 464,
+   "secondsOfTheRun": 0.25,
+   "sha256": "05a3df10559d5b86280fbbc9d3f7a67d5b6cdffdd6f4ee71ba50624c000d57b8",
+   "pixelSha256": "52ca7ebab5f594153745a25933b8a7e39cd656ce9707a311bf3a30e9fbd99f85",
+   "bytes": 1505517,
+   "width": 1280,
+   "height": 720,
+   "seconds": 75.739,
+   "pageDrawSeconds": 75.293,
+   "page": {
+    "view": "boardwalk.look",
+    "tick": 464,
+    "state": {
+     "preset": "setback.boardwalk.end",
+     "tick": 479
+    },
+    "tickAsked": 464,
+    "ofState": false,
+    "tier": "preview",
+    "samples": 4,
+    "diagnostic": null,
+    "lightGroup": null,
+    "standIn": false,
+    "standIns": 0,
+    "carriedLight": {
+     "at": [
+      -0.25193968192421906,
+      0.028710000000000013,
+      45.69995577606781
+     ],
+     "from": "a walker whose eyes are at the camera, facing as the camera looks",
+     "standing": {
+      "x": -0.032,
+      "z": 46,
+      "yawDeg": -0.011519054833359728,
+      "eyesY": 0.55
+     },
+     "by": "eyes"
+    },
+    "camera": {
+     "key": "LOOK",
+     "area": "2",
+     "p": [
+      -0.032,
+      0.55,
+      46
+     ],
+     "lookAt": [
+      -0.031,
+      0.044,
+      41.026
+     ],
+     "vfovDeg": 31.07
+    }
+   }
+  },
+  {
+   "file": "f-00479.png",
+   "tick": 479,
+   "secondsOfTheRun": 0.5,
+   "sha256": "da4048e02c3cff5610e6c70ab419bcfe2afe022987e0373edf23efba6eae9277",
+   "pixelSha256": "50c0a8d0ff2155c803008799abc7e3ba52dbf60d4ba0e554067b7e55d920524e",
+   "bytes": 1506160,
+   "width": 1280,
+   "height": 720,
+   "seconds": 74.778,
+   "pageDrawSeconds": 74.504,
+   "page": {
+    "view": "boardwalk.look",
+    "tick": 479,
+    "state": {
+     "preset": "setback.boardwalk.end",
+     "tick": 479
+    },
+    "tickAsked": 479,
+    "ofState": true,
+    "tier": "preview",
+    "samples": 4,
+    "diagnostic": null,
+    "lightGroup": null,
+    "standIn": false,
+    "standIns": 0,
+    "carriedLight": {
+     "at": [
+      -0.25193968192421906,
+      0.028710000000000013,
+      45.69995577606781
+     ],
+     "from": "a walker whose eyes are at the camera, facing as the camera looks",
+     "standing": {
+      "x": -0.032,
+      "z": 46,
+      "yawDeg": -0.011519054833359728,
+      "eyesY": 0.55
+     },
+     "by": "eyes"
+    },
+    "camera": {
+     "key": "LOOK",
+     "area": "2",
+     "p": [
+      -0.032,
+      0.55,
+      46
+     ],
+     "lookAt": [
+      -0.031,
+      0.044,
+      41.026
+     ],
+     "vfovDeg": 31.07
+    }
+   }
+  }
+ ]
+}
