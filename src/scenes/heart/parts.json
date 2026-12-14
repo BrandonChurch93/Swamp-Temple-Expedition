@@ -536,7 +536,7 @@
         ],
         "script": {
           "branch": "agent/heart-shape-bake",
-          "commit": "f69e1a0b",
+          "commit": "59bc4f22",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
