@@ -8,6 +8,8 @@ export const configPaths: readonly string[] = [
   'units.logrun.build',
   // The escape's cues at its events: a shudder rattles this folder's dressing (../escape/shudder.ts).
   'units.escape.build.eventCues',
+  // The escape's grit: a burst falls in this room with the escape's small debris (../escape/grit.ts).
+  'units.escape.build.grit',
   'clock.tickHz',
   'walk.bodyWidthM',
   'walk.eyeHeightM',

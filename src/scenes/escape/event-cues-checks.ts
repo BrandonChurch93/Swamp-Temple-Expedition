@@ -272,8 +272,13 @@ export function again(world: World, seed: number, inputs: readonly TickInputs[],
   return walked;
 }
 
-/** The keys that the cues at events write into the slots: the escape's two, and the rooms' mark of a rattle. */
-const OWN_KEYS = ['owed', 'shook', 'rattle'];
+/**
+ * The keys that the cues at events write into the slots: the escape's two, the rooms' mark of a rattle, and the
+ * marks of the grit that falls with the small debris (./grit.ts), in the escape's slot and in the rooms'. That the
+ * grit writes that one key and nothing else is held from the other side in ./grit.test.ts, which also holds the
+ * world without the grit against the world with the cues off by the three keys alone.
+ */
+const OWN_KEYS = ['owed', 'shook', 'rattle', 'grit'];
 
 /** A state's slots without what the cues at events write into them, as text: all else of the world, to hold against a world with the cues off. */
 export function restOf(state: WorldState): string {

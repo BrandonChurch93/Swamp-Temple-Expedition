@@ -11,6 +11,7 @@ import { actsOn, areaOf, kept, thingsOf, type OwnPart } from '../logrun/blockout
 import { goneDrawing, takesOf } from '../logrun/takes.ts';
 import { bake, builtOf, muralPaint, type MuralPaint } from './dressing.ts';
 import { UNIT, type RootsSlot } from './system.ts';
+import { withGrit } from '../escape/grit.ts';
 import { withRattle } from '../escape/shudder.ts';
 
 /** The hall as stand-ins alone, as the state has it: what is cut is gone, what the temple took down is lower. */
@@ -119,6 +120,7 @@ export const drawing: FolderDrawing<RootsSlot | undefined> = {
     const order = part?.lit && litIn(world).includes(part.at) ? orderWords(world) : null;
     if (order) list.push({ is: 'words', id: orderPart.part, unit: UNIT, text: order.text, at: [order.at[0], order.at[1] - downM, order.at[2]], letterHeightM: order.letterHeightM, why: 'the murals are lit' });
     // At a shudder of the escape the hall's named things rattle off their places for a while (../escape/shudder.ts).
-    return withRattle(list, UNIT, part, tick, world);
+    // After them the bursts of grit that fall in the hall with the escape's small debris (../escape/grit.ts).
+    return withGrit(withRattle(list, UNIT, part, tick, world), part, tick, world);
   },
 };

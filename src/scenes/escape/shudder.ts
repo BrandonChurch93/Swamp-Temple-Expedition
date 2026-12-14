@@ -1,9 +1,12 @@
-// The shudder of the escape as the world shows it (kit/03-METHOD.md, The escape: "The shaking is in the world:
-// things rattle, grit falls, cracks run"; the lead's rulings EC-2 and EC-3 of Dec 14, 2026): from the tick the
+// The shudder of the escape as the world shows it. For the view: kit/02-SUBJECT.md row 376, "Nothing shakes the
+// walker's view: the flood shakes things in the world, not the view", and kit/04-LOOK.md row 67, "No camera path,
+// no zoom, no added shake" (the lead's rulings EC-2, EC-3 and EC-6 of Dec 14, 2026). From the tick the
 // escape's system gives the shudder's cue (E11) in a run of a room, named made things of that room rattle for
 // `units.escape.build.eventCues.rattleSeconds`, each a few millimetres off its place, fading. Drawn things are
-// moved and none is added; nothing is turned; no solid, no floor and no water is touched, and nothing of the
-// walker is read or moved: his view never answers. The flooded room has no such thing: its shudder is heard and
+// moved and none is added; nothing is turned; no solid, no floor and no water is touched. A rattling thing is
+// drawn only: it has no solid and moves `rattleM` (0.008 m) at most, so a walker who is off the line of the way
+// and stands at one meets nothing new. The escape's system reads his feet for the two places of its cues and
+// writes nothing of him: his view never answers. The flooded room has no such thing: its shudder is heard and
 // not seen. This file holds what the rooms' folders share: the numbers of the config, what the escape's slot says
 // of its last shudder, the mark a room's slot keeps of it, which things may rattle, and how far each stands off
 // its place at a tick. It reads the rooms' bake tables through the rooms' own modules and is read by the rooms'
@@ -182,8 +185,9 @@ export const headOverFloorM = (sources: WalkSources): number => sources.config.w
  * Whether a named thing may rattle (the plan's row 19, which the lead's ruling EC-3, point 3 (d), lets decide):
  * its box in the layout's frame, grown on every side by the most a rattle moves it, lies wholly over the walker's
  * head on the highest floor of the way in its room, or at least half a body's width beside the line of the way
- * out. So no rattling thing ever comes to the walker, to his head or across his way. A thing whose table gives no
- * box cannot be held to this and stays still.
+ * out. So no rattling thing lies on the line of the way or under the height of a head on it. A walker who is off
+ * that line can stand at one: it is drawn only, has no solid and moves `rattleM` (0.008 m) at most. A thing
+ * whose table gives no box cannot be held to this and stays still.
  */
 export function mayRattle(sources: WalkSources, thing: Pick<Rattler, 'unit' | 'min' | 'max'>, numbers: Pick<EventCues, 'rattleM'> | undefined = eventCuesOf(sources)): boolean {
   if (numbers === undefined || thing.min === undefined || thing.max === undefined) return false;

@@ -1,5 +1,6 @@
-// The shudder in the world (kit/03-METHOD.md, The escape: "The shaking is in the world: things rattle, grit falls,
-// cracks run"; the lead's rulings EC-2 and EC-3 of Dec 14, 2026): from the tick of the escape's shudder (E11) the
+// The shudder in the world (for the view, kit/02-SUBJECT.md row 376: "Nothing shakes the walker's view: the flood
+// shakes things in the world, not the view", and kit/04-LOOK.md row 67: "No camera path, no zoom, no added shake";
+// the lead's rulings EC-2, EC-3 and EC-6 of Dec 14, 2026): from the tick of the escape's shudder (E11) the
 // named made things of its room rattle for a while, a few millimetres off their places, and nothing else of the
 // world answers. Which things may rattle (the plan's row 19: over the walker's head, or beside his way); how far
 // each stands off its place at a tick; the mark a room's slot keeps, which runs out as it would where he leaves
