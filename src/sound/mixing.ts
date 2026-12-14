@@ -4,8 +4,8 @@
 // how each play is shifted by seed, and how the speed of a thing chooses its file and its level.
 //
 // It is sums alone. It plays nothing and opens no device; it reads no clock of the machine; chance comes only from a
-// seeded stream handed in (src/core/random.ts); and it holds no number of its own: every number is an argument, to
-// be handed from the config's `mix` once its keys are ruled. It names no music and no file of a video: the world's
+// seeded stream handed in (src/core/random.ts); and it holds no number of its own: every number is an argument,
+// read from the config's `mix` by src/sound/numbers.ts. It names no music and no file of a video: the world's
 // sound is worked out here by itself, so the world's sound, his music and the joined soundtrack can stay three files.
 //
 // THE FRAME is the walk's (src/walk/contract.ts): metres, +y up, -z ahead at a heading of 0, +x to the right; a

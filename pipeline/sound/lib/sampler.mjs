@@ -19,7 +19,7 @@
 // THE NUMBERS. The size and the frame rate are the config's (`formats.preview`), the levels are the config's keys
 // above, the sample rate is that of the first of `elevenlabs.soundFormats`. The bit rate of the sound has no key: it
 // is handed in by flag and written in the record. The numbers of the cards (margins, sizes, pauses, the proof's
-// bounds) stand in SHAPE below, one object, until the lead rules keys for them; every function takes them as
+// bounds) are the config's block `sampler.card`, read into SHAPE below, one object; every function takes them as
 // arguments and holds none.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -42,25 +42,44 @@ export const FACE_NAME = 'Literata, weight 400, upright (the file of the install
 /** The name of the listening file (the lead, Dec 14, 2026: `export.files` gives a listening file no name). */
 export const LISTENING_NAME = 'Swamp Temple Expedition - Sound Test Listening File - 1280x720.mp4';
 
-/** The numbers of the cards and of their proof, in one place, handed to every function that needs one. */
-export const SHAPE = Object.freeze({
-  // The margin on every side, as a part of the width. The lead's bound is a twentieth; this stands inside it.
-  marginFraction: 1 / 16,
-  // Kept free at the right end of a line, and between the blocks of a card, in pixels.
-  slackPx: 16,
-  gapPx: 12,
-  styles: Object.freeze({ title: Object.freeze({ sizePx: 40, pitchPx: 60 }), body: Object.freeze({ sizePx: 28, pitchPx: 42 }), small: Object.freeze({ sizePx: 24, pitchPx: 36 }) }),
-  paint: Object.freeze({ ground: Object.freeze([16, 20, 24]), ink: Object.freeze([232, 228, 218]) }),
-  timing: Object.freeze({ firstCardSeconds: 8, leadSeconds: 1.5, tailSeconds: 1.5, minCardSeconds: 5 }),
-  channels: 2,
-  video: Object.freeze({ crf: 18, preset: 'medium', keyframeSeconds: 1, threads: 1 }),
-  // The proof on the drawn frames: how far a pixel of the ground may stand from the ground's colour, from where a
-  // pixel is ink, the room around a line's box, the longest straight run of ink along a row as a part of the largest
-  // letter size, and how far a line's ink may be from its planned width, as a part of its letter size.
-  proof: Object.freeze({ groundTolerance: 6, inkThreshold: 60, boxPadPx: 8, maxRunOfSize: 1.5, widthToleranceOfSize: 0.3 }),
-  // A sampler: how far the one gain is lowered when the encoded file's true peak passes the bound, and how often.
-  sampler: Object.freeze({ stepDb: 0.1, tries: 4 }),
+/** The keys of the block `sampler.card` of the config, and what each holds: a number, words, or a list of three numbers from 0 to 255. */
+const CARD_KEYS = Object.freeze({
+  marginFraction: 'number', slackPx: 'number', gapPx: 'number', channels: 'number',
+  styles: Object.freeze({ title: Object.freeze({ sizePx: 'number', pitchPx: 'number' }), body: Object.freeze({ sizePx: 'number', pitchPx: 'number' }), small: Object.freeze({ sizePx: 'number', pitchPx: 'number' }) }),
+  paint: Object.freeze({ ground: 'colour', ink: 'colour' }),
+  timing: Object.freeze({ firstCardSeconds: 'number', leadSeconds: 'number', tailSeconds: 'number', minCardSeconds: 'number' }),
+  video: Object.freeze({ crf: 'number', preset: 'words', keyframeSeconds: 'number', threads: 'number' }),
+  proof: Object.freeze({ groundTolerance: 'number', inkThreshold: 'number', boxPadPx: 'number', maxRunOfSize: 'number', widthToleranceOfSize: 'number' }),
+  sampler: Object.freeze({ stepDb: 'number', tries: 'number' }),
 });
+
+/**
+ * The numbers of the cards and of their proof, read from the block `sampler.card` of the config handed in and
+ * frozen. A key the block lacks, or one that holds what it should not, is refused with its path; this file holds
+ * none of the numbers itself.
+ */
+export function shapeOf(config) {
+  const read = (keys, from, path) => {
+    if (from === null || typeof from !== 'object' || Array.isArray(from)) throw new Error(`the config lacks the block \`${path}\``);
+    const out = {};
+    for (const [key, kind] of Object.entries(keys)) {
+      const v = from[key];
+      const here = `${path}.${key}`;
+      if (typeof kind === 'object') out[key] = read(kind, v, here);
+      else if (kind === 'number') { if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`the config lacks the number \`${here}\``); out[key] = v; }
+      else if (kind === 'words') { if (typeof v !== 'string' || v === '') throw new Error(`the config lacks the words \`${here}\``); out[key] = v; }
+      else {
+        if (!Array.isArray(v) || v.length !== 3 || !v.every((c) => Number.isInteger(c) && c >= 0 && c <= 255)) throw new Error(`the config lacks the colour \`${here}\` (three whole numbers from 0 to 255)`);
+        out[key] = Object.freeze([...v]);
+      }
+    }
+    return Object.freeze(out);
+  };
+  return read(CARD_KEYS, config?.sampler?.card, 'sampler.card');
+}
+
+/** The numbers of the cards and of their proof as the config has them (`sampler.card`), handed to every function that needs one. */
+export const SHAPE = shapeOf(readConfig());
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 

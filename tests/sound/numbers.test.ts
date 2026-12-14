@@ -1,0 +1,266 @@
+// The numbers of the world's sound as the config holds them (config/showcase.json, `mix` and `sampler.card`) and as
+// the code reads them (src/sound/numbers.ts, pipeline/sound/lib/sampler.mjs). What is held:
+//   every key the reading names stands in the config, and each new one has a note beside it that says it is the
+//   build's starting number and gives its ground; the two shares that come from a published table name the table,
+//   its address and the band taken;
+//   the reading gives each pure file of src/sound its numbers in the shape it asks for, and the pure files take them;
+//   a key that is missing is refused with its path, never filled in;
+//   the drop of the world's sound at a set-back takes `danger.flashSeconds`, and `mix.setBack` holds no second key;
+//   the reading holds no number of its own, and the sampler's one object is the config's block and nothing else.
+// Nobody in the build can hear: these are starting numbers, kept by measurement and settled by Brandon's ear.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { Stream } from '../../src/core/random.ts';
+import { bedsFor, bedShares, crossAt, BED_ASKS } from '../../src/sound/beds.ts';
+import { lifePlays } from '../../src/sound/life.ts';
+import { mechanismPlays } from '../../src/sound/loops.ts';
+import { bedDb, distanceDb, forceOf, heardPlay, muffleHz, roomOf, variationOf } from '../../src/sound/mixing.ts';
+import { SOUND_PATHS, soundNumbers } from '../../src/sound/numbers.ts';
+import { setBackPlays, worldDropDb } from '../../src/sound/setback.ts';
+// @ts-expect-error a plain module of the pipeline, with no types of its own
+import { SHAPE, shapeOf } from '../../pipeline/sound/lib/sampler.mjs';
+
+const ROOT = resolve(import.meta.dirname, '..', '..');
+const TEXT = readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8');
+const config = JSON.parse(TEXT) as Record<string, any>;
+const copy = (): Record<string, any> => JSON.parse(TEXT);
+const at = (root: unknown, path: string): unknown => path.split('.').reduce((v: any, part) => (v !== null && typeof v === 'object' ? v[part] : undefined), root);
+const STARTING = "The build's starting number (addendum 005, rule 23)";
+
+/** The keys added for the world's sound on Dec 14, 2026, each with the block that holds it. */
+const NEW_KEYS: [block: string, key: string][] = [
+  ['mix.distance', 'nearM'], ['mix.distance', 'rolloff'], ['mix.distance', 'farM'],
+  ['mix.room', 'speedOfSoundMs'], ['mix.room', 'sabine'], ['mix.room', 'absorptionStone'], ['mix.room', 'absorptionWater'], ['mix.room', 'absorptionOpen'],
+  ['mix', 'bedCrossM'],
+  ['mix.force', 'quietSpeedMs'], ['mix.force', 'fullSpeedMs'], ['mix.force', 'quietDb'],
+  ['mix.mechanism', 'joinSeconds'], ['mix.mechanism', 'stillSeconds'],
+  ['mix.setBack', 'dropDb'], ['mix.setBack', 'returnSeconds'],
+];
+
+describe('the keys of the world\'s sound in the config', () => {
+  it('every key the reading names stands in the config', () => {
+    for (const path of SOUND_PATHS) expect(at(config, path), path).not.toBeUndefined();
+    expect([...SOUND_PATHS]).toEqual([...SOUND_PATHS].sort());
+    expect(new Set(SOUND_PATHS).size).toBe(SOUND_PATHS.length);
+  });
+
+  it('each new key is a number with a note beside it that says it is the build\'s starting number and gives its ground', () => {
+    for (const [block, key] of NEW_KEYS) {
+      const holder = at(config, block) as Record<string, unknown>;
+      expect(typeof holder[key], `${block}.${key}`).toBe('number');
+      const note = String(holder[`${key}Note`] ?? '');
+      expect(note.startsWith(STARTING), `${block}.${key}Note`).toBe(true);
+      // The ground: words after the opening, a sentence of its own.
+      expect(note.length - STARTING.length, `${block}.${key}Note`).toBeGreaterThan(40);
+      expect(SOUND_PATHS, `${block}.${key}`).toContain(`${block}.${key}`);
+    }
+    // The new blocks hold those keys, their notes, one note of their own, and nothing else.
+    for (const block of ['mix.distance', 'mix.room', 'mix.force', 'mix.mechanism', 'mix.setBack']) {
+      const keys = NEW_KEYS.filter(([b]) => b === block).map(([, k]) => k);
+      expect(Object.keys(at(config, block) as object).sort(), block).toEqual([...keys, ...keys.map((k) => `${k}Note`), 'note'].sort());
+      expect(String((at(config, block) as { note: string }).note).length, block).toBeGreaterThan(40);
+    }
+  });
+
+  it('the two shares from a published table name the table, its address and the band taken', () => {
+    for (const key of ['absorptionStone', 'absorptionWater']) {
+      const note = String(config.mix.room[`${key}Note`]);
+      expect(note, key).toMatch(/https:\/\/[^\s,]+/);
+      expect(note, key).toContain('taken at the 1 kHz octave band');
+      expect(note, key).toMatch(/from the row [A-Z][a-z]+/);
+      // The number of the key stands in the row the note quotes.
+      expect(note, key).toContain(`, ${config.mix.room[key]},`);
+    }
+    for (const key of ['absorptionStone', 'absorptionWater', 'absorptionOpen']) {
+      expect(config.mix.room[key], key).toBeGreaterThan(0);
+      expect(config.mix.room[key], key).toBeLessThanOrEqual(1);
+    }
+    expect(config.mix.room.absorptionOpen).toBe(1);
+  });
+
+  it('the drop at a set-back takes danger.flashSeconds: mix.setBack holds no second key for it', () => {
+    expect(Object.keys(config.mix.setBack)).not.toContain('dropSeconds');
+    expect(soundNumbers(config).setBack.dropSeconds).toBe(config.danger.flashSeconds);
+    const longer = copy();
+    longer.danger.flashSeconds = 0.75;
+    expect(soundNumbers(longer).setBack.dropSeconds).toBe(0.75);
+  });
+
+  it('the keys that stood before stand as they stood, with mix.note last of the block', () => {
+    expect(Object.keys(config.mix).slice(0, 9)).toEqual(['programLufs', 'truePeakMaxDb', 'bedsBelowEventsDb', 'soundUnderMusicDb', 'lifeGapSeconds', 'variation', 'rooms', 'roomsNote', 'muffle']);
+    expect(Object.keys(config.mix).at(-1)).toBe('note');
+    expect(String(config.mix.note)).toContain("settled by Brandon's ear at Review stop 3");
+  });
+});
+
+describe('the reading of the numbers', () => {
+  const n = soundNumbers(config);
+
+  it('gives every number as the config has it, moved by the config and by nothing else', () => {
+    expect(n.distance).toEqual({ nearM: config.mix.distance.nearM, rolloff: config.mix.distance.rolloff, farM: config.mix.distance.farM });
+    expect(n.room).toEqual({ speedOfSoundMs: config.mix.room.speedOfSoundMs, sabine: config.mix.room.sabine });
+    expect(n.absorption).toEqual({ stone: config.mix.room.absorptionStone, water: config.mix.room.absorptionWater, open: config.mix.room.absorptionOpen });
+    expect(n.muffle).toEqual({ shutDoorHz: config.mix.muffle.shutDoorHz, underWaterHz: config.mix.muffle.underWaterHz });
+    expect(n.variation).toEqual(config.mix.variation);
+    expect(n.force).toEqual({ quietSpeedMs: config.mix.force.quietSpeedMs, fullSpeedMs: config.mix.force.fullSpeedMs, quietDb: config.mix.force.quietDb });
+    expect(n.beds).toEqual({ bedsBelowEventsDb: config.mix.bedsBelowEventsDb });
+    expect(n.bedCross).toEqual({ crossM: config.mix.bedCrossM });
+    expect(n.lifeGap).toEqual(config.mix.lifeGapSeconds);
+    expect(n.mechanism).toEqual({ stillSeconds: config.mix.mechanism.stillSeconds, joinSeconds: config.mix.mechanism.joinSeconds });
+    expect(n.setBack).toEqual({ dropDb: config.mix.setBack.dropDb, dropSeconds: config.danger.flashSeconds, returnSeconds: config.mix.setBack.returnSeconds });
+    // Each number of the config moves its number of the reading: every one is put up by 1 and read again.
+    for (const path of SOUND_PATHS.filter((p) => typeof at(config, p) === 'number')) {
+      const moved = copy();
+      const parts = path.split('.');
+      const holder = at(moved, parts.slice(0, -1).join('.')) as Record<string, number>;
+      holder[parts.at(-1)!] += 1;
+      expect(JSON.stringify(soundNumbers(moved)), path).not.toBe(JSON.stringify(n));
+    }
+  });
+
+  it('gives the rooms as the config has them, a row with no size as a room with none', () => {
+    expect(n.rooms.map((r) => r.unit)).toEqual(config.mix.rooms.map((r: { unit: string }) => r.unit));
+    for (const [i, room] of n.rooms.entries()) {
+      const row = config.mix.rooms[i];
+      expect(room.space).toBe(row.space);
+      if (row.widthM === undefined) expect(room.size, room.unit).toBeNull();
+      else expect(room.size, room.unit).toEqual({ widthM: row.widthM, lengthM: row.lengthM, heightM: row.heightM });
+    }
+    expect(n.rooms.filter((r) => r.size === null).map((r) => r.unit)).toEqual(['escape']);
+  });
+
+  it('gives the cue of every cause of a set-back by the config\'s own words for the cause, and the return\'s cue', () => {
+    expect(Object.keys(n.setBackCues.causes)).toEqual(config.danger.causes.map((c: { what: string }) => c.what));
+    for (const cause of config.danger.causes) expect(n.setBackCues.causes[cause.what]).toBe(cause.cue);
+    expect(n.setBackCues.returnCue).toBe(config.danger.returnCue);
+  });
+
+  it('refuses a config that lacks a key, with the key\'s path, and fills nothing in', () => {
+    for (const path of SOUND_PATHS) {
+      const less = copy();
+      const parts = path.split('.');
+      delete (at(less, parts.slice(0, -1).join('.')) as Record<string, unknown>)[parts.at(-1)!];
+      expect(() => soundNumbers(less), path).toThrow(path);
+    }
+    const words = copy();
+    words.mix.distance.farM = '42';
+    expect(() => soundNumbers(words)).toThrow('mix.distance.farM');
+    const half = copy();
+    delete half.mix.rooms[0].heightM;
+    expect(() => soundNumbers(half)).toThrow('mix.rooms.0.heightM');
+    const twice = copy();
+    twice.danger.causes[1].what = twice.danger.causes[0].what;
+    expect(() => soundNumbers(twice)).toThrow(/twice/);
+    expect(() => soundNumbers({})).toThrow(/the config lacks/);
+    expect(() => soundNumbers(null)).toThrow(/the config lacks/);
+  });
+
+  it('the pure files take the numbers as the reading gives them', () => {
+    expect(distanceDb(n.distance.nearM, n.distance)).toBe(0);
+    expect(distanceDb(n.distance.farM + 1, n.distance)).toBeNull();
+    expect(distanceDb(n.distance.farM, n.distance)!).toBeLessThan(0);
+    const open = { behindShutDoor: false, headUnderWater: false, sourceAboveSurface: true };
+    expect(heardPlay({ p: [0, 1.6, 0], q: [0, 0, 0, 1] }, [0, 1.6, -2 * n.distance.nearM], [0], open, n).levelDb!).toBeLessThan(0);
+    expect(muffleHz({ ...open, behindShutDoor: true }, n.muffle)).toBe(config.mix.muffle.shutDoorHz);
+    // Every room with a size rings for a time that is a number over 0, whatever its faces are of.
+    for (const room of n.rooms.filter((r) => r.size !== null)) {
+      for (const face of [n.absorption.stone, n.absorption.water, n.absorption.open]) {
+        const rung = roomOf(room.size!, { floor: face, walls: n.absorption.stone, top: n.absorption.open }, n.room);
+        expect(rung.ringSeconds, room.unit).toBeGreaterThan(0);
+        expect(Number.isFinite(rung.ringSeconds), room.unit).toBe(true);
+      }
+    }
+    // A room of stone and water rings longer than the same room with its top open.
+    const flooded = n.rooms.find((r) => r.unit === 'flooded')!.size!;
+    expect(roomOf(flooded, { floor: n.absorption.water, walls: n.absorption.stone, top: n.absorption.stone }, n.room).ringSeconds)
+      .toBeGreaterThan(roomOf(flooded, { floor: n.absorption.water, walls: n.absorption.stone, top: n.absorption.open }, n.room).ringSeconds);
+    const v = variationOf(new Stream(config.seed, 'sound/numbers-test'), n.variation);
+    expect(Math.abs(v.pitchCents)).toBeLessThanOrEqual(config.mix.variation.pitchCents);
+    expect(forceOf(n.force.fullSpeedMs, 3, n.force).file).toBe(2);
+    expect(forceOf(0, 3, n.force).levelDb).toBe(-config.mix.force.quietDb);
+    expect(bedDb(0, n.beds)).toBe(-config.mix.bedsBelowEventsDb);
+    const none = Object.fromEntries(Object.values(BED_ASKS).map((a) => [a, false]));
+    const cross = crossAt(0, n.bedCross);
+    expect(cross.share).toBe(0.5);
+    expect(bedShares(bedsFor({ unit: 'gate', holds: none }), bedsFor({ unit: 'logrun', holds: none }), cross).length).toBeGreaterThan(0);
+    const life = lifePlays(new Stream(config.seed, 'sound/numbers-test'), [{ name: 'somewhere', p: [0, 0, 0], cues: ['L01'] }], n.lifeGap, 0, 600);
+    expect(life.length).toBeGreaterThanOrEqual(Math.floor(600 / config.mix.lifeGapSeconds.max) - 1);
+    expect(mechanismPlays([{ fromSeconds: 1, toSeconds: 9 }], { startSeconds: 1, loopSeconds: 2 }, n.mechanism).map((p) => p.part)).toEqual(['start', 'loop', 'stop']);
+    const cause = config.danger.causes[0].what;
+    const setBacks = [{ atSeconds: 10, cause, returnSeconds: 13 }];
+    expect(setBackPlays(setBacks, n.setBackCues).map((p) => p.cue)).toEqual([config.danger.causes[0].cue, config.danger.returnCue]);
+    expect(worldDropDb(10 + config.danger.flashSeconds, setBacks, n.setBack)).toBe(-config.mix.setBack.dropDb);
+    expect(worldDropDb(13 + config.mix.setBack.returnSeconds, setBacks, n.setBack)).toBe(0);
+  });
+
+  it('holds no number of its own, opens no file, reads no clock, and reaches for the pure files as types alone', () => {
+    const text = readFileSync(resolve(ROOT, 'src/sound/numbers.ts'), 'utf8');
+    const code = text.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map((l) => l.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/ .*$/, '')).join('\n');
+    const bare = code.replace(/'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`|"(?:[^"\\\n]|\\.)*"/g, "''");
+    expect([...bare.matchAll(/(?<![A-Za-z_$.\d])\d+(?:\.\d+)?(?![A-Za-z_$\d])/g)].map((m) => m[0])).toEqual([]);
+    const imports = [...code.matchAll(/^\s*import\s+(type\s+)?[^;]*?from\s+'([^']+)';/gm)];
+    expect(imports.map((m) => m[2])).toEqual(['./life.ts', './loops.ts', './mixing.ts', './setback.ts']);
+    for (const m of imports) expect(Boolean(m[1]), m[2]).toBe(true);
+    for (const word of [/\bDate\b/, /\bperformance\b/, /Math\.random/, /node:/, /readFile|writeFile/, /\bprocess\b/, /\bwindow\b/, /\bdocument\b/, /\bfetch\b/, /AudioContext/]) expect(code, String(word)).not.toMatch(word);
+  });
+});
+
+describe('the numbers of the sampler\'s cards', () => {
+  it('the tool\'s one object is the config\'s block sampler.card, key for key, and cannot be changed by one who reads it', () => {
+    expect(SHAPE).toEqual(config.sampler.card);
+    expect(shapeOf(config)).toEqual(config.sampler.card);
+    expect(Object.isFrozen(SHAPE)).toBe(true);
+    expect(Object.isFrozen(SHAPE.proof)).toBe(true);
+    expect(Object.isFrozen(SHAPE.paint.ground)).toBe(true);
+    expect(Object.keys(config.sampler).sort()).toEqual(['card', 'note']);
+    expect(String(config.sampler.note)).toContain(STARTING.replace('The build', 'the build'));
+    for (const key of Object.keys(config.sampler.card)) expect(String(config.sampler.note), key).toContain(key);
+  });
+
+  it('the block holds the margin inside the lead\'s bound of a twentieth, the bound of the widths as it was drawn in, and no bit rate of the sound', () => {
+    expect(config.sampler.card.marginFraction).toBeGreaterThan(1 / 20);
+    expect(config.sampler.card.proof.widthToleranceOfSize).toBeLessThanOrEqual(0.3);
+    expect(JSON.stringify(config.sampler)).not.toMatch(/kbps|bitRate/i);
+    expect(String(config.sampler.note)).toContain('The bit rate of the sound has no key');
+  });
+
+  it('moves with the config and refuses a block that lacks a key, with the key\'s path', () => {
+    const moved = copy();
+    moved.sampler.card.timing.leadSeconds = 2.5;
+    moved.sampler.card.paint.ink = [1, 2, 3];
+    expect(shapeOf(moved).timing.leadSeconds).toBe(2.5);
+    expect(shapeOf(moved).paint.ink).toEqual([1, 2, 3]);
+    const paths: string[] = [];
+    const walk = (v: unknown, path: string) => {
+      if (v !== null && typeof v === 'object' && !Array.isArray(v)) for (const [k, inner] of Object.entries(v)) walk(inner, `${path}.${k}`);
+      else paths.push(path);
+    };
+    walk(config.sampler.card, 'sampler.card');
+    expect(paths.length).toBe(27);
+    for (const path of paths) {
+      const less = copy();
+      const parts = path.split('.');
+      delete (at(less, parts.slice(0, -1).join('.')) as Record<string, unknown>)[parts.at(-1)!];
+      expect(() => shapeOf(less), path).toThrow(path);
+    }
+    const noBlock = copy();
+    delete noBlock.sampler;
+    expect(() => shapeOf(noBlock)).toThrow('sampler.card');
+    const odd = copy();
+    odd.sampler.card.paint.ground = [16, 20, 300];
+    expect(() => shapeOf(odd)).toThrow('sampler.card.paint.ground');
+  });
+
+  it('the tool writes none of the card\'s numbers itself: its text holds the keys with what each is, and no value', () => {
+    const text = readFileSync(resolve(ROOT, 'pipeline/sound/lib/sampler.mjs'), 'utf8');
+    expect(text).toContain('export const SHAPE = shapeOf(readConfig());');
+    const from = text.indexOf('const CARD_KEYS = Object.freeze({');
+    const to = text.indexOf('export const SHAPE = shapeOf(readConfig());');
+    expect(from).toBeGreaterThan(0);
+    expect(to).toBeGreaterThan(from);
+    const block = text.slice(from, to).split('\n').filter((l) => !/^\s*(\/\/|\/?\*)/.test(l)).join('\n');
+    // Between the table of keys and the reading of the config: 3 (a colour has three numbers), 0 and 255 (their range), and no other number.
+    expect([...new Set([...block.matchAll(/(?<![A-Za-z_$.\d])\d+(?:\.\d+)?(?![A-Za-z_$\d])/g)].map((m) => m[0]))].sort()).toEqual(['0', '255', '3']);
+  });
+});

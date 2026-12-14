@@ -234,6 +234,7 @@ tests/sound/ledger.test.mjs
 tests/sound/life.test.ts
 tests/sound/loops.test.ts
 tests/sound/mixing.test.ts
+tests/sound/numbers.test.ts
 tests/sound/no-network-new.test.mjs
 tests/sound/no-network.test.mjs
 tests/sound/onmain.test.mjs

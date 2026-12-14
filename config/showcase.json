@@ -3262,7 +3262,73 @@
       "underWaterHz": 600,
       "note": "A shut door muffles what is behind it: nothing above shutDoorHz comes through. With the walker's head under the water, nothing above underWaterHz comes through from above the surface. Starting numbers, the planner's call (Dec 1, 2026)."
     },
+    "distance": {
+      "nearM": 1,
+      "nearMNote": "The build's starting number (addendum 005, rule 23), free to tune: the distance in metres at or inside which a take plays at its own level; the free sound builder's word (Dec 14, 2026).",
+      "rolloff": 1,
+      "rolloffNote": "The build's starting number (addendum 005, rule 23), free to tune: how fast the level falls past nearM; at 1 it is the inverse law of a small source in open air, 6 dB less with each doubling of the distance.",
+      "farM": 42,
+      "farMNote": "The build's starting number (addendum 005, rule 23), free to tune: the distance in metres past which a sound is not played; it starts at the largest size in mix.rooms (landing, widthM 42).",
+      "note": "How a sound falls with its distance from the walker's head (kit/12-SOUND.md, 8: the engine adds the room, the distance and the direction). Read by src/sound/numbers.ts and handed to src/sound/mixing.ts, which holds no number of its own."
+    },
+    "room": {
+      "speedOfSoundMs": 343,
+      "speedOfSoundMsNote": "The build's starting number (addendum 005, rule 23), free to tune: the speed of sound in air at 20 degrees C, in metres a second; with a room's size it gives the delay of the first echo.",
+      "sabine": 0.161,
+      "sabineNote": "The build's starting number (addendum 005, rule 23), free to tune: Sabine's rule, by which a room rings for this number times its volume over the area that keeps the sound, in seconds, cubic metres and square metres.",
+      "absorptionStone": 0.04,
+      "absorptionStoneNote": "The build's starting number (addendum 005, rule 23), free to tune: the share of a sound a face of bare stone keeps, from the row Limestone walls (0.02, 0.02, 0.03, 0.04, 0.05, 0.05, 0.05 at 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 4 kHz, 8 kHz) of the table Massive constructions and hard surfaces in the Materials Database of the Pyroomacoustics documentation, https://pyroomacoustics.readthedocs.io/en/latest/pyroomacoustics.materials.database.html, taken at the 1 kHz octave band (the free sound builder read the page on Dec 14, 2026).",
+      "absorptionWater": 0.015,
+      "absorptionWaterNote": "The build's starting number (addendum 005, rule 23), free to tune: the share of a sound a face of water keeps, from the row Water or ice surface (0.008, 0.008, 0.013, 0.015, 0.02, 0.025 at 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 4 kHz) of the table Absorption coefficients of common building materials and finishes, https://www.angelofarina.it/Public/Acoustics-Course/WAV-2022/Absorption_coeffs.pdf, taken at the 1 kHz octave band (the free sound builder read the table on Dec 14, 2026).",
+      "absorptionOpen": 1,
+      "absorptionOpenNote": "The build's starting number (addendum 005, rule 23), free to tune: an opening gives no sound back, so it keeps all of it (Sabine's open window); for the open sides and tops of the outside units and the open top of the heart.",
+      "note": "How a room rings, worked out from its size in mix.rooms and from what its faces keep of a sound. Read by src/sound/numbers.ts and handed to src/sound/mixing.ts, which holds no number of its own. Which face of which room is stone, water or open is not set here."
+    },
+    "bedCrossM": 3,
+    "bedCrossMNote": "The build's starting number (addendum 005, rule 23), free to tune: the width in metres, half on each side of the edge of two areas, over which the beds of the one go out and the beds of the other come in by equal power; kit/12-SOUND.md, 8: \"Beds cross over at the edges of areas with no cut.\"",
+    "force": {
+      "quietSpeedMs": 0.5,
+      "quietSpeedMsNote": "The build's starting number (addendum 005, rule 23), free to tune: the speed in metres a second at or under which a thing that sounds by its force plays its quietest; the free sound builder's word (Dec 14, 2026).",
+      "fullSpeedMs": 6,
+      "fullSpeedMsNote": "The build's starting number (addendum 005, rule 23), free to tune: the speed in metres a second at or over which a thing that sounds by its force plays at its own level; the free sound builder's word (Dec 14, 2026).",
+      "quietDb": 12,
+      "quietDbNote": "The build's starting number (addendum 005, rule 23), free to tune: how many dB under its own level the quietest play sits; the free sound builder's word (Dec 14, 2026).",
+      "note": "How the speed of a thing chooses the file and the level of its sound, from the softest to the hardest. Read by src/sound/numbers.ts and handed to src/sound/mixing.ts, which holds no number of its own."
+    },
+    "mechanism": {
+      "joinSeconds": 0.05,
+      "joinSecondsNote": "The build's starting number (addendum 005, rule 23), free to tune: how long the start and the loop, and the loop and the stop, cross at their join; it starts equal to elevenlabs.checks.loopJoinWindowSeconds, the window the loop check already uses at a join.",
+      "stillSeconds": 0.25,
+      "stillSecondsNote": "The build's starting number (addendum 005, rule 23), free to tune: how long the walker's hands must be still before a moving loop plays its stop; the free sound builder's word (Dec 14, 2026).",
+      "note": "A big move plays its start, then its moving loop for as long as the walker's hands keep it moving, then its stop (kit/12-SOUND.md, 8). Read by src/sound/numbers.ts and handed to src/sound/loops.ts, which holds no number of its own."
+    },
+    "setBack": {
+      "dropDb": 60,
+      "dropDbNote": "The build's starting number (addendum 005, rule 23), free to tune: how many dB the world's sound drops at a set-back; kit/12-SOUND.md, 8: \"the world's sound drops away\".",
+      "returnSeconds": 1.48,
+      "returnSecondsNote": "The build's starting number (addendum 005, rule 23), free to tune: how long the world's sound takes to come back from the return; it starts at the measured length of the bought take U05.1, the return's own sound.",
+      "note": "The world's sound at a set-back. The drop takes danger.flashSeconds, which has no second key here (the lead's ruling, Dec 14, 2026): the set-back's sound plays at the walker's head with the flash. Read by src/sound/numbers.ts and handed to src/sound/setback.ts, which holds no number of its own."
+    },
     "note": "Starting numbers, the planner's (Dec 1, 2026). Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 3, in the whole-film preview, the first mix he hears; the videos of the sound test and the samplers are single sounds, not a mix. programLufs is the loudness of a finished video's sound: previews, samplers and the film. bedsBelowEventsDb is how far the beds sit under a near event. soundUnderMusicDb is how far the world's sound sits under his music in the film; it leaves the live mix unchanged. lifeGapSeconds is the least and the most time between two sounds of life in one place, picked by seed. variation is the most each play is shifted in pitch and in level, by seed. Full text: kit/12-SOUND.md, 8. In the world."
+  },
+  "sampler": {
+    "card": {
+      "marginFraction": 0.0625,
+      "slackPx": 16,
+      "gapPx": 12,
+      "styles": {
+        "title": { "sizePx": 40, "pitchPx": 60 },
+        "body": { "sizePx": 28, "pitchPx": 42 },
+        "small": { "sizePx": 24, "pitchPx": 36 }
+      },
+      "paint": { "ground": [16, 20, 24], "ink": [232, 228, 218] },
+      "timing": { "firstCardSeconds": 8, "leadSeconds": 1.5, "tailSeconds": 1.5, "minCardSeconds": 5 },
+      "channels": 2,
+      "video": { "crf": 18, "preset": "medium", "keyframeSeconds": 1, "threads": 1 },
+      "proof": { "groundTolerance": 6, "inkThreshold": 60, "boxPadPx": 8, "maxRunOfSize": 1.5, "widthToleranceOfSize": 0.3 },
+      "sampler": { "stepDb": 0.1, "tries": 4 }
+    },
+    "note": "The numbers of the cards of a listening file and of a sampler, and of the proof on their drawn frames, read by pipeline/sound/lib/sampler.mjs as its one object SHAPE. Each is the build's starting number (addendum 005, rule 23), free to tune, the free sound builder's word (Dec 14, 2026) but where said. marginFraction is the margin on every side as a part of the width; a sixteenth stands inside the lead's bound of a twentieth, which the proof holds. slackPx is kept free at the right end of a line and gapPx between the blocks of a card, in pixels. styles gives each kind of line its letter size and the pitch of its rows, in pixels. paint is the colour of the ground and of the ink, as red, green and blue from 0 to 255. timing: how long the first card stands, how long a card stands before and after its sound, and the least a card stands, in seconds. channels is the count of channels of the file's sound. video: the quality number, the preset, the seconds between whole pictures and the threads handed to the encoder of the picture. proof: how far a pixel of the ground may stand from the ground's colour, from where a pixel is ink, the room around a line's box in pixels, the longest straight run of ink along a row as a part of the largest letter size, and how far a line's ink may be from its planned width as a part of its letter size (drawn in from 0.75 to 0.3 on Dec 14, 2026). sampler: how many dB the one gain is lowered when the encoded file's true peak passes mix.truePeakMaxDb, and how many times. The bit rate of the sound has no key: it is handed in by flag and written in the record (the lead's ruling, Dec 14, 2026)."
   },
   "budgets": {
     "rough": {
