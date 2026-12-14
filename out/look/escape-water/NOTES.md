@@ -202,6 +202,24 @@ files; shared files asked line by line.
   froth and no real splash; in the walker's view the eye stands inside the spray and the fall fills the frame;
   the white patch on the floor water at the lower right is unchanged (not the torrents' mesh, my belief).
 
+## Dec 13, 2026, 6:57 PM MT: FF2 handed in; RR4's line cut; stopped before building, waiting on the lead
+
+  FF2 hand-in sent 6:53 PM (head 1f7fd2de9, stills aspen and rowan). A slip named there: 6a8ea2350 carries
+  `pipeline/escape/torrents/__pycache__/make_torrents.cpython-314.pyc` (66,710 B); taken out only on the deputy's word.
+  VV4 answered: NO, the torn veils are not the floor flakes (the tear is laid only for a row with tear01; the flakes'
+  part is drawn by `src/world/pool.ts`, foam at lines 417 and 466). MEASURED at rough, escape.test, the three foam
+  shares of water.risen at 0 (a scratch draw, not kept): nothing above row 520 of 720 moves; the white patch at the
+  lower right goes with the foam (foam under the shaft). ZZ1: the patch is the light builder's alone; I leave it.
+  ZZ2: the dark flakes are the rising water's foam and are mine inside RR4: the mend in the foam itself (take the
+  shaft's light, or thinner and lighter where the shaft crosses), soft light stays 0.25; a trial on its own line on
+  the RR4 sheet; count as the light builder counted (11 as is, 2 with foam at 0, 640x360, pool's centre) and say
+  the count's rule.
+  AAA2: RR4 (a) on a fresh line from main. Line `agent/escape-water-rr4` cut from main bd5306b0551f and pushed,
+  nothing on it. Main has no maker of the torrents I may run, no tear, flat square particles. Sent 6:56 PM: RR4
+  needs (1) my maker's own files as at 6a8ea2350, (2) ee3d8abdd and c3be97b62 for any cut-out edge, (3) 5d9ef161c
+  and 33be36fa3 for mist. I BUILD NOTHING on that line until the lead rules.
+  WW1: no git fetch, pull, merge or rebase; ls-remote of one ref or gh api only.
+
 ## Open words (Dec 13, 6:42 PM, n4863 and n4865)
 
   RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
