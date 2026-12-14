@@ -82,6 +82,29 @@ def ticks(h, r, cell):
 
 def axis_up(axis): return 1                                                                # of a carved face's two ways, the one that is up: y, for a face of a wall
 
+def cut_in(nb, nd, kind, cross):
+    """The hall's take 64 (the deputy's note n4881 of Dec 13, 2026, the lead's ruling CCC1: "the paint's outline cut into the stone's net"): the faces of a carved
+    face's net of `nb` by `nd` points (point i, j is the number i * nd + j) with the cut's own lines laid into it. `kind` says of each point where it lies:
+    0 on the face (no cut), 1 on a cut's wall, 2 on a cut's floor. A square whose four corners are of one kind stays one face of four corners. Every other square
+    is split along its diagonal, and each of its two triangles along the line where the wall leaves the face (line 0) and the line where it meets the floor
+    (line 1): `cross(p, q, line)` gives the number of the point where that line crosses the edge from p to q, the same point for both squares that share the edge,
+    so the net stays closed. What comes back: the faces, as lists of point numbers, turned as the net's squares are. Plain numbers in, plain numbers out."""
+    out = []
+    for i in range(nb - 1):
+        for j in range(nd - 1):
+            k = (i * nd + j, (i + 1) * nd + j, (i + 1) * nd + j + 1, i * nd + j + 1)
+            if len({kind[x] for x in k}) == 1: out.append(list(k)); continue
+            for tri in ((k[0], k[1], k[2]), (k[0], k[2], k[3])):
+                loop = []   # round the triangle: each corner with the one part it lies in, each crossing with the two parts it parts
+                for e in range(3):
+                    p, q = tri[e], tri[(e + 1) % 3]; loop.append((p, (kind[p],)))
+                    lines = [l for l in (0, 1) if min(kind[p], kind[q]) <= l < max(kind[p], kind[q])]
+                    loop += [(cross(p, q, l), (l, l + 1)) for l in (lines if kind[p] < kind[q] else lines[::-1])]
+                for part in (0, 1, 2):   # the face's share, the wall's and the floor's: each a piece with no corner turned in, laid as a fan
+                    piece = [v for v, parts in loop if part in parts]
+                    out += [[piece[0], piece[t], piece[t + 1]] for t in range(1, len(piece) - 1)]
+    return out
+
 def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None, flute=None, broke=None, ended=None):
     """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there,
     an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core, or under the stone above, and is not made.
@@ -241,6 +264,22 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                     q = [0, 0, 0]; q[a] = sgn * h[a]; q[b] = i; q[d] = j
                     w = place(q); V.append(w); UV.append(((c[b] + i) / tile, (c[d] + j) / tile)); C.append(masks(q, w, a, sgn))
             nb, nd = len(tb), len(td)
+            CI = carve.get('cutIn') if carve and a == carve['axis'] and sgn == carve['sgn'] else None
+            if CI:   # the hall's take 64 (note n4881, CCC1): a carving named `cutIn` has the lines of its cuts laid into the net (cut_in): where a cut's wall leaves the face and where it meets the floor, a point stands on every edge of the net the line crosses, found by halving (`halvings` times) and placed, masked and unwrapped as every other point of the face; no nearer an end of its edge than `nearEnd01` of it, so that no face is a sliver. The wall then stands where the rule has it and not where the net's squares fall. An absent key: the plain net, as before
+                QS = [[sgn * h[a] if x == a else (i if x == b else j) for x in range(3)] for i in tb for j in td]; kind = [0 if g <= 1e-9 else 2 if g >= 1 - 1e-9 else 1 for g in (groove(q_) for q_ in QS)]; met = {}
+                def cross(p_, q_, line):
+                    key = (min(p_, q_), max(p_, q_), line)
+                    if key not in met:
+                        out_, in_ = (p_, q_) if kind[p_] <= line else (q_, p_); t0, t1 = 0.0, 1.0   # from the end on the line's shallow side to the end on its deep side
+                        for _ in range(CI['halvings']):
+                            tm = (t0 + t1) / 2; g = groove([lerp(QS[out_][x], QS[in_][x], tm) for x in range(3)])
+                            if (g > 1e-9 if line == 0 else g >= 1 - 1e-9): t1 = tm
+                            else: t0 = tm
+                        t_ = max(CI['nearEnd01'], min(1 - CI['nearEnd01'], t0 if line == 0 else t1)); x_ = [lerp(QS[out_][x], QS[in_][x], t_) for x in range(3)]
+                        w_ = place(x_); met[key] = len(V) - base; V.append(w_); UV.append(((c[b] + x_[b]) / tile, (c[d] + x_[d]) / tile)); C.append(masks(x_, w_, a, sgn))
+                    return met[key]
+                for f_ in cut_in(nb, nd, kind, cross): F.append([base + k_ for k_ in (f_ if sgn > 0 else f_[::-1])])
+                continue
             for i in range(nb - 1):
                 for j in range(nd - 1):
                     k0, k1, k2, k3 = base + i * nd + j, base + (i + 1) * nd + j, base + (i + 1) * nd + j + 1, base + i * nd + j + 1
@@ -1519,6 +1558,7 @@ def build_murals():
                 if WY: carve['signs']['rings'] = carve['signs']['rings'] + WY['rounds']; carve['signs']['dots'] = list(carve['signs'].get('dots', [])) + WY['cups']; carve['signs']['lines'] = list(carve['signs'].get('lines', [])) + WY['lines']
             if carve and FM.get('mossPatch') and 'mossPatch' not in carve: carve['mossPatch'] = FM['mossPatch']   # the hall's take 62: the full set's carvings hold their green in patches (murals.film.mossPatch)
             if carve and FM.get('pit'): carve['pit'] = FM['pit']   # the hall's take 54b: the full set's carved faces are pitted (murals.film.pit)
+            if carve and FM.get('outlineCut'): carve['cutIn'] = FM['outlineCut']   # the hall's take 64 (note n4881, CCC1): in the full set the lines of the cuts are laid into each carved stone's net (murals.film.outlineCut; block, `cutIn`); an absent key: the plain net, as before
             v0 = len(sh.v)
             block(sh, l2, h2, rng, of=U, unseen=((thin, -inner),), seen=((thin, inner), (1, -1), (1, 1), (run, -1), (run, 1)), carve=carve); facts['band' if K.get('box') else 'stones'] = facts.get('band' if K.get('box') else 'stones', 0) + 1
             FL = U.get('flare')
