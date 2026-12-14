@@ -22,6 +22,9 @@ interface RuledKey {
  */
 const RULED_KEYS: readonly RuledKey[] = [
   { path: 'engine.headsetFlashStrength01', date: 'Dec 14, 2026', ruling: 'SS-2, thing 1a: the greatest strength of the set-back\'s sign in a session' },
+  { path: 'messages.headsetLineLowestM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the lowest height of the line of words in a session' },
+  { path: 'messages.headsetLineHighestM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the highest height of the line of words in a session' },
+  { path: 'messages.headsetLineDropM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the drop of the line of words under the head in a session' },
 ];
 
 /** The bound of the cut's length as it stood on Dec 5, 2026, in characters: the cut is shorter than it and what the ruled keys add. */

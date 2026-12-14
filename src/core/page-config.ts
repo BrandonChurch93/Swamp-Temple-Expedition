@@ -23,7 +23,7 @@ export interface PageConfig {
   tiers: { rough: { samples: number }; preview: { samples: number }; film: { samples: number } };
   film: { fps: number; shutterDegrees: number; finalResolution: string };
   walk: { eyeHeightM: number; bodyWidthM: number; turn: { headset: string; snapDegrees: number; smoothDegreesPerSecond: number } };
-  messages: { readDistanceM: number };
+  messages: { readDistanceM: number; headsetLineLowestM: number; headsetLineHighestM: number; headsetLineDropM: number };
   /** The engine's own numbers (addendum 005, rule 23). */
   engine: {
     standInGreyMiddle01: number;
@@ -127,6 +127,9 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'walk.turn.snapDegrees': 'number',
   'walk.turn.smoothDegreesPerSecond': 'number',
   'messages.readDistanceM': 'number',
+  'messages.headsetLineLowestM': 'number',
+  'messages.headsetLineHighestM': 'number',
+  'messages.headsetLineDropM': 'number',
   'engine.standInGreyMiddle01': 'number',
   'engine.standInGreyUp01': 'number',
   'engine.standInGreyRight01': 'number',

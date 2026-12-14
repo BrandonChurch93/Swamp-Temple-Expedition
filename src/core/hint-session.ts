@@ -6,6 +6,12 @@
 // No number of its own: the line stands before the walker's rig, the way it is turned, as far as the world's
 // words are read from (messages.readDistanceM), at the height of a walker's eyes over the rig (walk.eyeHeightM),
 // its letters as tall as the world's words (engine.wordsLetterHeightM). It reads no clock and writes no state.
+// The height in a session (the lead's ruling SS-3 of Dec 14, 2026, thing 5): the page hands in, in the place of
+// walk.eyeHeightM, the height of the wearer's own head over the rig's floor as the device had it at the moment the
+// line appeared, held between a lowest and a highest height, less a drop (sessionWordsHeightM, below; the keys
+// messages.headsetLineLowestM, headsetLineHighestM and headsetLineDropM). It does not follow the head afterwards.
+// With the keys' starting numbers a head at walk.eyeHeightM has the line where it stood before, to the last bit.
+// Whether a line at that height is comfortable to read in a real headset is UNKNOWN.
 import type { Pose, Vec3, Words } from './draw.ts';
 
 /** The id of the line among the words the drawer draws: no message of the config has it. */
@@ -18,10 +24,29 @@ export const HINT_WORDS_WHY = 'the next owed act, said in a session';
 export interface HintWordsNumbers {
   /** messages.readDistanceM. */
   readDistanceM: number;
-  /** walk.eyeHeightM. */
+  /** walk.eyeHeightM; in a headset's session, the height read from the wearer's own head (sessionWordsHeightM). */
   eyeHeightM: number;
   /** engine.wordsLetterHeightM. */
   letterHeightM: number;
+}
+
+/** The three numbers of the config the height of a line of words is taken by in a session. */
+export interface SessionHeightNumbers {
+  /** messages.headsetLineLowestM. */
+  lowestM: number;
+  /** messages.headsetLineHighestM. */
+  highestM: number;
+  /** messages.headsetLineDropM. */
+  dropM: number;
+}
+
+/**
+ * The height of a line of words over the rig's floor in a headset's session: the height of the wearer's own head
+ * over that floor, no lower than the lowest and no higher than the highest, less the drop. The page reads the
+ * head once, at the moment the line appears, and hands the answer to hintWordsAt as its `eyeHeightM`.
+ */
+export function sessionWordsHeightM(headHeightM: number, numbers: SessionHeightNumbers): number {
+  return Math.min(numbers.highestM, Math.max(numbers.lowestM, headHeightM)) - numbers.dropM;
 }
 
 /** The unit a state of the table lies in: the part of its id before the first dot (`landing.dock`: landing). */

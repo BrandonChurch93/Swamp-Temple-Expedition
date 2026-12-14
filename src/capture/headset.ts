@@ -102,6 +102,15 @@ export class HeadsetDevice {
     return out;
   }
 
+  /**
+   * The head as the device has it at the newest frame that was read, in the session's floor space: its height over
+   * the floor is the wearer's own. Null before the first frame. It reads, and changes nothing.
+   */
+  head(): Pose | null {
+    const t = this.tracked;
+    return t ? { p: [t.head.p[0], t.head.p[1], t.head.p[2]], q: [t.head.q[0], t.head.q[1], t.head.q[2], t.head.q[3]] } : null;
+  }
+
   /** A stick's push along one way, with nothing inside the dead zone. */
   private pushed(value: number): number {
     return Math.abs(value) < this.n.stickDeadZone01 ? 0 : Math.max(-1, Math.min(1, value));

@@ -19,7 +19,7 @@ import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { HintWatch } from '../core/hint-line.ts';
-import { hintWordsOf, tableAtOf } from '../core/hint-session.ts';
+import { hintWordsOf, sessionWordsHeightM, tableAtOf } from '../core/hint-session.ts';
 import { sessionStrength } from '../core/session-flash.ts';
 import { Ending } from './ending.ts';
 import { Flash, FLASH_COLOUR } from './flash.ts';
@@ -317,6 +317,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /** The sentence of the next owed act while a session in a headset runs, as the tick left it; null on the flat page and where none is owed. */
   let sessionHint: string | null = null;
   /**
+   * The height of that line over the rig's floor, in a session: the wearer's own head's, as the device had it at the
+   * tick the line appeared or its sentence changed, held between the config's lowest and highest, less its drop
+   * (../core/hint-session.ts, sessionWordsHeightM; the lead's ruling SS-3 of Dec 14, 2026, thing 5). It is read
+   * once and does not follow the head. Null while no session's line shows: the line's height is then walk.eyeHeightM.
+   */
+  let sessionHintHeightM: number | null = null;
+  /**
    * Where the device has the hands at its newest frame, while a session in a headset runs and the device makes the
    * ticks: the picture then draws the hands, and what they hold, there (./world.ts, PictureLeave.tracked; the
    * hands' folder, src/hands/tracked.ts), at every drawn frame and not only at each tick. Undefined on the flat
@@ -333,7 +340,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const taken = seam!.picture(run!.state, ofFrame ?? leaves());
     handsShown = { slots: taken.tracked ?? [], device: taken.tracked ? ofFrame?.tracked ?? null : null };
     // In a headset's session the line of the next owed act stands in the world, one more line of words (../core/hint-session.ts): no session, nothing added.
-    const said = hintWordsOf(sessionHint, tableAtOf(run!.state), taken.rig ?? taken.eyes, { readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM, letterHeightM: config.engine.wordsLetterHeightM });
+    const said = hintWordsOf(sessionHint, tableAtOf(run!.state), taken.rig ?? taken.eyes, { readDistanceM: config.messages.readDistanceM, eyeHeightM: sessionHintHeightM ?? config.walk.eyeHeightM, letterHeightM: config.engine.wordsLetterHeightM });
     const picture = said ? { ...taken, things: [...taken.things, said] } : taken;
     // From the camera of the judged view; or from the eyes of a walker at the view's place, turned to the point the place names; or from the walker's eyes.
     grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : placeLook ? { ...picture, eyes: eyesLookingAt(picture.eyes.p, placeLook) } : picture);
@@ -621,6 +628,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
   /** The take autopilot was handed in the address: its file, whether it is loaded, and the tick it ends at. */
   const handed: Handed = { file: null, loaded: false, endTick: 0, fault: null, packed: null, bytes: null };
+  /** The height a line of words that appears in a session now stands at over the rig's floor: by the wearer's own head, as the device has it at its newest frame. */
+  const sessionHeightNow = (): number => {
+    const head = headset?.head() ?? null;
+    return head ? sessionWordsHeightM(head.p[1], { lowestM: config.messages.headsetLineLowestM, highestM: config.messages.headsetLineHighestM, dropM: config.messages.headsetLineDropM }) : config.walk.eyeHeightM;
+  };
   // From here the device, the session and the handed take stand: a frame of a session draws the hands where the device has them.
   handsOfFrame = () => {
     if (session === null || !headset || !headset.touched || handed.loaded || leaves() !== undefined) return undefined;
@@ -667,7 +679,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       clock.onTick(() => {
         const onPage = hint !== null && document.getElementById('keys')?.hidden === false;
         const words = handed.loaded || run === null || !(onPage || session !== null) ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
+        const before = sessionHint;
         sessionHint = session !== null ? words : null;
+        // The line's height is read from the wearer's head at the tick the line appears or says another sentence, and at no other.
+        if (sessionHint === null) sessionHintHeightM = null;
+        else if (sessionHint !== before) sessionHintHeightM = sessionHeightNow();
         if (hint) {
           const line = onPage ? words : null;
           hint.textContent = line ?? '';
