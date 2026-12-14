@@ -299,6 +299,32 @@ files; shared files asked line by line.
   with nothing between them.
 - Next: wait for the deputy's word. Nothing starts without it.
 
+## Dec 13, 2026, 7:57 PM MT: the brown's way (n4940), the blocks and the drops (n4955); waiting
+
+- n4940, the lead's ruling on my answer: brown alone, as a relay by the look builder of the row's colours only;
+  see-through NO (the two test lines stand); soft edges not now. The way, with no fetch: the look builder commits
+  the row on a new line of its own cut from main; the deputy sends me its commit id and blob id; I take that ONE
+  file by gh api, check its git blob id, lay it as config/look.json, ONE commit over 1c23a1f3c by named path; then
+  the tests that read the look file, one at a time, untouched; then STOP and mail head, blob id, tests, both disks.
+  The one still starts only on the deputy's written yes after that mail. n4955: the row has a second reader, the
+  wave; the lead: brown on the wave too is inside his yes.
+- n4955, two facts by reading only, sent 7:57 PM:
+  - The falling blocks at tick 900: NOT YET LET GO (MEASURED by code: the state made from the preset `escape`,
+    seed 1936, no inputs, stepped 900 ticks; the escape's slot stands at `escape.altar`, fell [] and fallen [],
+    the water's top at y 0.197). They hang in the roof's hole (READ). They start to fall at the act that leads the
+    walker into the hall (src/scenes/escape/system.ts line 542; src/walk/areas/09-escape.ts line 67).
+    The scratch script is /tmp/tools/count-blocks.ts (run by /tmp/tools/count-run.mjs), outside the tree.
+  - The drops (READ): eight sources handed by src/scenes/escape/torrents.ts from config/showcase.json
+    units.escape.build.torrents (fall, spray, more; 11 to 15 mm); squares by src/core/standins.ts; material by
+    src/world/flying.ts; look row torrent-water. Smallest way to round and soft: 5d9ef161c (flying.ts +74,
+    look.ts +17, a new tests/world/flying-round.test.ts) and one key in the row, puffSoft01. MEASURED by a dry run
+    on a scratch copy (/tmp/x): its flying.ts lays on main clean; 2 of its 3 look.ts hunks do not (they lean on
+    ee3d8abdd's tear keys). 33be36fa3 is mist only and needs 5d9ef161c. BELIEVED worse: soft drops are laid
+    see-through; at 11 to 15 mm they may all but vanish.
+- No change, no draw, no maker run. Head 1c23a1f3c, tree clean.
+- Next: wait for the deputy's note with the look builder's commit and blob. The flecks' step comes after the
+  brown trial's read, on the lead's word.
+
 ## Open words (Dec 13, 6:42 PM, n4863 and n4865)
 
   RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
