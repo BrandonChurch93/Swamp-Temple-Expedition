@@ -25,6 +25,27 @@ export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAt
  */
 export interface ShaftSplit { across: Triple; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number; crossEveryM?: number; crossPassM?: number; /** How far the shaft's glow in the mist thins as its light spreads below its opening: 0 not at all, 1 by the square of the way. */ spread01?: number; haze01?: number }
 
+/**
+ * One shaft of a room while water has risen in it (`shafts` of a row of `inside.risenAirByArea`), by the name of its
+ * entry of `fires` in world/layout.json. Each key the row names stands in place of the shaft's own number of the
+ * way in: `tint` in place of `shaftTintByFire` (its light on the stone), `airTint` in place of the tint of its air,
+ * `mistTimes` in place of its row of `shaftMistTimesByFire`, `split` in place of its row of `shaftSplitByFire`.
+ * A key the row leaves out stands as on the way in.
+ */
+export interface RisenShaft { tint?: Triple; airTint?: Triple; mistTimes?: number; split?: ShaftSplit }
+
+/**
+ * The roof light, the shafts and the mist of one room while water has risen in it (a row of
+ * `inside.risenAirByArea`): the flood of the escape (./pool.ts, risenOf). `mistTimes` is what the room's thin mist
+ * is taken times (the spray and dust of the water that bursts in); `lowMistTimes` stands in place of the room's
+ * row of `lowMistTimesByArea`; `backTimes` and `backTint` are what the light the room throws back is taken times
+ * in the mist alone (the spray sends the shafts' light on round the room); `shafts` are the room's shafts.
+ * `softTimes`, where the row names it, is the share that stands of the daylight thrown back on what the eye sees
+ * (`bounce01`, the soft light from all round) while the eye stands in the room: 0 to 1, never more than on the way
+ * in (kit/04-LOOK.md, the escape: "inside, the last daylight, paler than on the way in"); left out, the whole.
+ */
+export interface RisenAir { mistTimes: number; lowMistTimes: number; backTimes: number; backTint: Triple; shafts: Record<string, RisenShaft>; softTimes?: number }
+
 export interface LookNumbers {
   /** One entry for each name of `look.lightGroups`, and no other. */
   lightGroups: Record<string, GroupNumbers>;
@@ -66,6 +87,12 @@ export interface LookNumbers {
      * the common low mist, as before the key stood.
      */
     lowMistTimesByArea: Record<string, number>;
+    /**
+     * `risenAirByArea`: the roof light, the shafts and the mist of one room while water has risen in it (the flood
+     * of the escape; ./pool.ts, risenOf), by its area's id in world/layout.json. A room with no row, a room whose
+     * water has not risen, and a file without the key are lit and misted as before the key stood.
+     */
+    risenAirByArea?: Record<string, RisenAir>;
     /**
      * `bounceTimesByArea`: the daylight one room throws back (`bounce01`) on what stands in it, by its area's id in
      * world/layout.json, times this number, and the length beyond the room's bounds over which that eases back to
@@ -189,6 +216,23 @@ export interface SurfaceNumbers {
    * by the same lines as before the key stood (./surfaces.ts, glowCoreLines).
    */
   glowCore01?: number;
+  /**
+   * `tear`, four keys a surface of running water may leave out, all four or none (`tear01`, `tearM`, `tearOverM`,
+   * `tearFoam01`): the water is cut away in gaps that run along its flow (./surfaces.ts, tornLines). `tear01` is the
+   * number of the made grain under which the water is gone, 0 to 1 (the grain lies mostly between 0.3 and 0.7: at 0.5
+   * about half is gone); `tearM` is how long and how wide a gap is, in metres, along the flow and across it;
+   * `tearOverM` is how far down from the lip the tearing grows from none to whole; `tearFoam01` is how far the water at
+   * a gap's edge goes to its foam (the row's colour times its second tint), 0 to 1. A surface that leaves the keys out,
+   * or holds `tear01` at 0, is drawn by the same lines as before the keys stood.
+   */
+  tear?: { tear01: number; tearM: readonly [number, number]; overM: number; foam01: number };
+  /**
+   * `puffSoft01`, a key a surface may leave out: with it, a particle that flies in this surface (./flying.ts) is drawn
+   * round and not square, and the key says how much of its half width, from its rim inward, thins to nothing: 0 a
+   * round disc with a hard rim, 1 soft from its middle out. A surface that leaves the key out has its particles
+   * drawn as the squares they were before the key stood. It is read by what flies alone: no surface of a shape reads it.
+   */
+  puffSoft01?: number;
   /** What a maker's colour sheet is multiplied by on this surface. */
   sheetTint: Triple;
   /** How much of the light on the far face of a thin surface comes through to the near one. */
@@ -464,6 +508,51 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!areaIds.includes(id)) throw new Error(`\`inside.lanternTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
     if (!(lampByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.lanternTimesByArea\` of the look file gives the area "${id}" a number under 0: the carried light burns 0 times or more.`);
   }
+  // The rows of a room while water has risen in it: a file may leave the whole table out.
+  const risenAir: Record<string, RisenAir> = {};
+  if (inside.has('risenAirByArea')) {
+    const table = inside.child('risenAirByArea');
+    const lit = (t: Triple, what: string): Triple => {
+      if (!t.every((c) => c >= 0) || !t.some((c) => c > 0)) throw new Error(`${what} of the look file is ${t.join(', ')}: a light's share is 0 or more, and one of the three is over 0.`);
+      return t;
+    };
+    for (const id of table.names()) {
+      if (!areaIds.includes(id)) throw new Error(`\`inside.risenAirByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+      const row = table.child(id);
+      const mistTimes = row.number('mistTimes');
+      const lowMistTimes = row.number('lowMistTimes');
+      const backTimes = row.number('backTimes');
+      if (!(mistTimes >= 0) || !(lowMistTimes >= 0) || !(backTimes >= 0)) throw new Error(`\`inside.risenAirByArea\` of the look file gives the area "${id}" a number under 0: a room holds 0 times a mist or more, and its mist sends on 0 times the thrown-back light or more.`);
+      const shafts: Record<string, RisenShaft> = {};
+      const byFire = row.child('shafts');
+      for (const name of byFire.names()) {
+        const r = byFire.child(name);
+        const shaft: RisenShaft = {};
+        if (r.has('tint')) shaft.tint = lit(r.triple('tint'), `\`inside.risenAirByArea.${id}.shafts.${name}.tint\``);
+        if (r.has('airTint')) shaft.airTint = lit(r.triple('airTint'), `\`inside.risenAirByArea.${id}.shafts.${name}.airTint\``);
+        if (r.has('mistTimes')) {
+          shaft.mistTimes = r.number('mistTimes');
+          if (!(shaft.mistTimes >= 0)) throw new Error(`\`inside.risenAirByArea\` of the look file gives the shaft "${name}" a number under 0: the mist sends 0 times or more of a shaft's light toward the eyes.`);
+        }
+        if (r.has('split')) {
+          const g = r.child('split');
+          const split: ShaftSplit = { across: g.triple('across'), everyM: g.number('everyM'), passM: g.number('passM'), softM: g.number('softM'), wanderM: g.number('wanderM'), wanderEveryM: g.number('wanderEveryM'), ...(g.has('haze01') ? { haze01: g.number('haze01') } : {}), ...(g.has('spread01') ? { spread01: g.number('spread01') } : {}) };
+          const where = `\`inside.risenAirByArea.${id}.shafts.${name}.split\` of the look file`;
+          if (!(Math.hypot(...split.across) > 0)) throw new Error(`${where} has a way across with no length: the gaps follow one another along a direction.`);
+          if (!(split.everyM > 0) || !(split.passM > 0) || !(split.passM <= split.everyM)) throw new Error(`${where} has a gap ${split.passM} m wide every ${split.everyM} m: a gap is over 0 wide and no wider than the step to the next.`);
+          if (split.haze01 !== undefined && (!(split.haze01 >= 0) || !(split.haze01 <= 1))) throw new Error(`${where} has a haze of ${split.haze01}: what the mist between the rays holds is a share, 0 to 1.`);
+          if (split.spread01 !== undefined && (!(split.spread01 >= 0) || !(split.spread01 <= 1))) throw new Error(`${where} has a spread of ${split.spread01}: how far its glow thins as the light spreads is a share, 0 to 1.`);
+          if (!(split.softM > 0)) throw new Error(`${where} has an edge ${split.softM} m soft: an edge fades over a length over 0.`);
+          if (!(split.wanderM >= 0) || !(split.wanderEveryM > 0)) throw new Error(`${where} has a wander of ${split.wanderM} m over ${split.wanderEveryM} m: the wander is 0 or more, and it swings over a length over 0.`);
+          shaft.split = split;
+        }
+        shafts[name] = shaft;
+      }
+      const softTimes = row.has('softTimes') ? row.number('softTimes') : undefined;
+      if (softTimes !== undefined && (!(softTimes >= 0) || !(softTimes <= 1))) throw new Error(`\`inside.risenAirByArea\` of the look file gives the area "${id}" ${softTimes} times its thrown-back daylight: while water has risen the room keeps a share of it, 0 to 1, never more than on the way in.`);
+      risenAir[id] = { mistTimes, lowMistTimes, backTimes, backTint: lit(row.triple('backTint'), `\`inside.risenAirByArea.${id}.backTint\``), shafts, ...(softTimes !== undefined ? { softTimes } : {}) };
+    }
+  }
   const lowMistByArea = inside.child('lowMistTimesByArea');
   for (const id of lowMistByArea.names()) {
     if (!areaIds.includes(id)) throw new Error(`\`inside.lowMistTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
@@ -685,6 +774,28 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!(core >= 0) || !(core <= 1)) throw new Error(`\`surfaces.byName.${name}.glowCore01\` of the look file is ${core}: it is a share, 0 to 1 (leave the key out for none).`);
     return { ...numbers, glowCore01: core };
   };
+  // Torn water (`tear01`, `tearM`, `tearOverM`, `tearFoam01`): keys a row may leave out, all four or none; a row without them carries no field of them.
+  const TEAR_KEYS = ['tear01', 'tearM', 'tearOverM', 'tearFoam01'] as const;
+  const withTear = (name: string, numbers: SurfaceNumbers): SurfaceNumbers => {
+    const s = byName.child(name);
+    const held = TEAR_KEYS.filter((key) => s.has(key));
+    if (held.length === 0) return numbers;
+    if (held.length !== TEAR_KEYS.length) throw new Error(`\`surfaces.byName.${name}\` of the look file holds ${held.join(', ')} and not ${TEAR_KEYS.filter((key) => !s.has(key)).join(', ')}: torn water is all four keys or none.`);
+    const [tear01, tearM, overM, foam01] = [s.number('tear01'), s.pair('tearM'), s.number('tearOverM'), s.number('tearFoam01')];
+    if (!(tear01 >= 0) || !(tear01 <= 1)) throw new Error(`\`surfaces.byName.${name}.tear01\` of the look file is ${tear01}: it is a number of the grain, 0 to 1 (leave the keys out for none).`);
+    if (!(tearM[0] > 0) || !(tearM[1] > 0)) throw new Error(`\`surfaces.byName.${name}.tearM\` of the look file is ${tearM.join(', ')}: a gap's length and its width are over 0.`);
+    if (!(overM > 0)) throw new Error(`\`surfaces.byName.${name}.tearOverM\` of the look file is ${overM}: the way over which the tearing grows is over 0.`);
+    if (!(foam01 >= 0) || !(foam01 <= 1)) throw new Error(`\`surfaces.byName.${name}.tearFoam01\` of the look file is ${foam01}: it is a share, 0 to 1.`);
+    return { ...numbers, tear: { tear01, tearM, overM, foam01 } };
+  };
+  // Round particles (`puffSoft01`): a key a row may leave out, and a row without it carries no field of it.
+  const withPuff = (name: string, numbers: SurfaceNumbers): SurfaceNumbers => {
+    const s = byName.child(name);
+    if (!s.has('puffSoft01')) return numbers;
+    const soft = s.number('puffSoft01');
+    if (!(soft >= 0) || !(soft <= 1)) throw new Error(`\`surfaces.byName.${name}.puffSoft01\` of the look file is ${soft}: it is a share of a particle's half width, 0 to 1 (leave the key out for squares).`);
+    return { ...numbers, puffSoft01: soft };
+  };
   // The light a room's water throws up: a share, and two lengths that must be over nothing.
   const share = (r: Reader, key: string): number => {
     const n = r.number(key);
@@ -725,6 +836,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
       lowMistTimesByArea: Object.fromEntries(lowMistByArea.names().map((id) => [id, lowMistByArea.child(id).number('times')])),
+      ...(inside.has('risenAirByArea') ? { risenAirByArea: risenAir } : {}),
       bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
       wetFloorByArea: Object.fromEntries(wetFloors.names().map((id) => [id, { wet01: wetFloors.child(id).number('wet01') }])),
       bounceTintByArea: Object.fromEntries(bounceTints.names().map((id) => [id, { tint: bounceTints.child(id).triple('tint') }])),
@@ -795,7 +907,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       wearByUnit: Object.fromEntries(wears.names().map((unit) => [unit, wearRow(unit)])),
       pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
       mossRunsByName: Object.fromEntries(runs.names().map((name) => [name, runRow(runs.child(name))])),
-      byName: Object.fromEntries(byName.names().map((name) => [name, withGlowCore(name, surface(name))])),
+      byName: Object.fromEntries(byName.names().map((name) => [name, withPuff(name, withTear(name, withGlowCore(name, surface(name))))])),
     },
   };
 }
