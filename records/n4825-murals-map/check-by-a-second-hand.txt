@@ -1,0 +1,12 @@
+water: white pieces 204 places 45 [-0.43, -0.42] … [-0.02, -0.01, 0.42, 0.43] runs [3] short at []
+ line 1 rise and fall 0.0382 asked 0.02
+ line 2 rise and fall 0.0382 asked 0.02
+ line 3 rise and fall 0.0382 asked 0.02
+ foot 1 heel cut points 36 red True white near False nearest turn 1 in sign []
+ foot 1 ball cut points 64 red True white near False nearest turn 1 in sign []
+ foot 2 heel cut points 36 red True white near False nearest turn 1 in sign []
+ foot 2 ball cut points 64 red True white near False nearest turn 1 in sign []
+target: points 8271 counts [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] inner 0.0656 widest band 0.0422 ok True
+ stone patches [2.455, 1.7, -15.89] 0.98 1.15 [(251, 330), (510, 335), (252, 33), (507, 27)] frame 640 x 360.0
+ stone rings [2.455, 1.455, -16.7375] 0.7 0.66 [(63, 327), (232, 330), (65, 166), (233, 165)] frame 640 x 360.0
+ stone disc over crescent [2.455, 2.0338, -16.7375] 0.7 0.4825 [(66, 148), (234, 147), (67, 37), (234, 33)] frame 640 x 360.0

@@ -1,0 +1,116 @@
+
+ RUN  v4.1.12 /home/user/workspace/ste/out/work/wt-far2
+
+ ❯  others  src/scenes/roots/dressing.test.ts (22 tests | 5 failed) 3058ms
+     ✓ is drawn as the made file of each part where the bake built it, against the solid it names or in the opening it names, and clear of the walker's way 11ms
+     ✓ fails on a broken copy: a part left out, one drawn twice, one drawn elsewhere than built, one from another file, one drawn grey, one off its wall, one in the wall, one in the walker's way, one outside the hall that does not meet what it names, one against a solid the layout has not 35ms
+     ✓ lets a part of the dressing wait for a surface the look does not hold yet, and no other part: the table names the surface, its made file wears it, the file is handed in only where the look holds it, and a part that stands in groups stands on its floor, clear of the walker's way 17ms
+     ✓ shows on the murals the order of the rings as the walk pulls them: each ring of the walk once, in its turn, its sign counting that turn; another order, a ring left out, a sign that miscounts and a paint no file wears are caught 1ms
+     ✓ is no solid, no floor and nothing a hand reaches: nothing of the walk is named for it, at rest or at any state, and it is drawn the same at every state 29ms
+     ✓ hands in no made file that the look does not dress: every material of a handed-in file is a surface of the look, and a made file with a material that is none keeps its stand-in 5ms
+     ✓ has every made file of the full set beside its table as the table names it, byte for byte, and no file beside it that neither the table nor a smaller set names  712ms
+     ✓ has for each tier that the config names a smaller set of the same things in the same places, its files beside its table byte for byte, inside that tier's budget 95ms
+     ✓ carries a cover on the gauze of the webs and on nothing else, in every set: nothing at the torn edge, whole along a strand; one value everywhere, or a second material thinned, is caught 56ms
+     ✓ fails on a broken copy of a smaller set: a tier the config has not, the budget passed, a thing left out, one added, another file, another material, a heavier row, a part of the dressing left out or set elsewhere, and bytes that are not the table's 76ms
+     ✓ reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught 2ms
+     ✓ each ring sign is cut at least 90 px wide and whole in the frame, with as many counting marks as its turn, each at least 14 px 50ms
+     ✓ fails on a broken copy: a table that does not place the stone, the eye 3 m further back, a counting mark filled up 88ms
+     ✓ no ring sign lies behind a solid of the hall that stands still, seen from the stop 5ms
+     ✓ fails on a broken copy: the stone of the order 0.3 m nearer the pier, the eye beyond the pier, a table that does not place the stone 6ms
+     ✓ ten dots, one to four a sign; of each dot's disc at least 0.95 is pale as laid and as seen from the stop  768ms
+     ✓ fails on a broken copy: every fourth piece of the lowest dot gone, the eye far along the hall, a table that does not place the stone  1075ms
+     × the water is two or three wavy white lines laid across the whole stone of the order; one dot stands under them, two lie on them at the right, three stand over them at the right and four at the left 16ms
+     × one start sign: a pair of feet cut into the stone with red in them, at the sign of the first turn and in no sign, their toes toward it, no white at them 1ms
+     × the ring relief counts as many cuts as the room has rings on every line out of its middle, and its middle is a plain field wider than a band between two rings 1ms
+     × the three carved stones stand whole in the frame of the view roots.murals, behind no solid of the hall that stands still 1ms
+     × fails on broken copies: one line of the water taken away, the feet at another sign, a ring of the relief filled up, the stones 0.6 m further from the pier, a table without the new words 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/roots/dressing.test.ts > the murals are a small map of the room (note n4825) > the water is two or three wavy white lines laid across the whole stone of the order; one dot stands under them, two lie on them at the right, three stand over them at the right and four at the left
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the bake's table names no lines of the water (stone.murals.paint.water)",
++ ]
+
+ ❯ src/scenes/roots/dressing.test.ts:927:45
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL   others  src/scenes/roots/dressing.test.ts > the murals are a small map of the room (note n4825) > one start sign: a pair of feet cut into the stone with red in them, at the sign of the first turn and in no sign, their toes toward it, no white at them
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the bake's table names no start sign (stone.murals.paint.start)",
++ ]
+
+ ❯ src/scenes/roots/dressing.test.ts:930:58
+    928|   });
+    929|   it('one start sign: a pair of feet cut into the stone with red in th…
+    930|     expect(startFaults(paint, paintPieces, stonePoints)).toEqual([]);
+       |                                                          ^
+    931|   });
+    932|   it('the ring relief counts as many cuts as the room has rings on eve…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL   others  src/scenes/roots/dressing.test.ts > the murals are a small map of the room (note n4825) > the ring relief counts as many cuts as the room has rings on every line out of its middle, and its middle is a plain field wider than a band between two rings
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the bake's table does not say where the ring relief stands or how it is cut (stone.murals.paint.stones, .target)",
++ ]
+
+ ❯ src/scenes/roots/dressing.test.ts:934:46
+    932|   it('the ring relief counts as many cuts as the room has rings on eve…
+    933|     expect(paint.signs.length).toBe(4);
+    934|     expect(targetFaults(paint, stonePoints)).toEqual([]);
+       |                                              ^
+    935|   });
+    936|   it('the three carved stones stand whole in the frame of the view roo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL   others  src/scenes/roots/dressing.test.ts > the murals are a small map of the room (note n4825) > the three carved stones stand whole in the frame of the view roots.murals, behind no solid of the hall that stands still
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the bake's table does not say where the carved stones stand (stone.murals.paint.stones)",
++ ]
+
+ ❯ src/scenes/roots/dressing.test.ts:937:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL   others  src/scenes/roots/dressing.test.ts > the murals are a small map of the room (note n4825) > fails on broken copies: one line of the water taken away, the feet at another sign, a ring of the relief filled up, the stones 0.6 m further from the pier, a table without the new words
+TypeError: Cannot read properties of undefined (reading 'linesUpM')
+ ❯ src/scenes/roots/dressing.test.ts:944:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 17 passed (22)
+   Start at  00:51:02
+   Duration  4.89s (transform 468ms, setup 0ms, import 1.60s, tests 3.06s, environment 0ms)
+
