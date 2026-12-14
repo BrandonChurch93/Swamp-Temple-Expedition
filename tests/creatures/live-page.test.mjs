@@ -5,7 +5,7 @@
 // desktop device makes the inputs from the keys held and the mouse moved, and the frame is drawn. That is the
 // loop a person's machine runs, and here it is run through the alligators' crossing and through the fight.
 //
-// No case here waits on wall time (kit/05-ARCHITECTURE.md, Tests). The file hands the display's frames out
+// No wait of the world is waited out here (kit/05-ARCHITECTURE.md, Tests). The file hands the display's frames out
 // itself, as tests/core/page.test.mjs does for its pages: from the page's first script on, a frame the page asks
 // for waits in a list, and `window.frame(ms)` runs that list once with a time `ms` after the frame before. The
 // page's clock runs the ticks of just that long; the file reads the tick the page says and never a time.
@@ -13,6 +13,12 @@
 // frame to that for the load by the proofs' switch (src/capture/catch-up.ts): this machine draws by its
 // processors alone and a frame takes it a second and more. People get the config's `clock.maxCatchUpTicks`; what
 // the page took is read from `info().catchUp` and held.
+//
+// One wait this file does make, and it is told here plainly: after each frame it hands, the file waits until the
+// drawing side has drawn that frame, and only then hands the next (`drawn`, below). The wait asks a fence of the
+// page's own drawing context; it steps no tick, changes no state, and the world's clock never reads it. It is
+// bounded by DRAWN_MOST_MS of the machine's clock, and a wait that runs out fails the case in words of its own
+// that name the frame and the bound.
 //
 // The follower is this file's own and a plain one: he sees the state once a frame and holds his keys until the
 // next. At the alligators he walks the points of the layout's path from the set-back point before the water to
@@ -55,6 +61,15 @@ const TEST_MS = 900000;
 const FRAME_TICKS = 12;
 /** The most frames a case hands out before it says the follower did not come through. The file's own bound. */
 const MOST_FRAMES = 500;
+/**
+ * The most one wait for the drawing side may take, in milliseconds of the machine's clock, and how long the file
+ * stands between two askings of the fence. The file's own bounds, no numbers of the world. The reason of the
+ * figure: on a machine that draws by its processors alone the longest wait seen was 39,767 ms, after a page's
+ * first frame, and about 2,000 ms after each later frame (a look of Dec 14, 2026, not a run of record; it ran
+ * under this same bound and asked every 25 ms). The bound is about three times the longest wait seen.
+ */
+const DRAWN_MOST_MS = 120000;
+const DRAWN_ASK_MS = 25;
 /** How near a point of the path counts as reached, and how far off its line he lets himself be, in metres: the follower's own, for one look in FRAME_TICKS ticks. */
 const REACH_M = 0.3;
 const OFF_LINE_M = 0.12;
@@ -112,6 +127,51 @@ const framesHeld = () => {
   window.framesWaiting = () => waiting.size;
 };
 
+/** The frames each page has been handed so far, the first one of `openLive` counted: for the words of a failed wait. */
+const handedOf = new WeakMap();
+
+/** A call of the wait that cannot hang: what it gives, or the failure `late` makes, after `ms`. */
+const within = (promise, ms, late) => {
+  let timer;
+  const ranOut = new Promise((_, no) => { timer = setTimeout(() => no(late()), Math.max(1, ms)); });
+  return Promise.race([promise, ranOut]).finally(() => clearTimeout(timer));
+};
+
+/**
+ * The wait for the drawing side after frame `handed` of a page: a fence laid behind everything the page has asked
+ * drawn so far, asked until it is through. No tick is stepped and no state is changed by it. The whole wait is
+ * bounded by DRAWN_MOST_MS; a run-out, or a fence that cannot be laid or asked, fails the case loudly.
+ */
+async function drawn(page, handed) {
+  const began = Date.now();
+  const left = () => DRAWN_MOST_MS - (Date.now() - began);
+  const ranOut = () => new Error(`THE WAIT FOR THE DRAWING SIDE RAN OUT after frame ${handed} of this page: that frame was not drawn within ${DRAWN_MOST_MS} ms, this file's bound on one wait (DRAWN_MOST_MS)`);
+  const fence = await within(page.evaluateHandle(() => {
+    const gl = document.getElementById('view')?.getContext('webgl2') ?? null;
+    if (!gl || gl.isContextLost()) return null;
+    const laid = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    return laid;
+  }), left(), ranOut);
+  for (;;) {
+    const answer = await within(page.evaluate((laid) => {
+      const gl = document.getElementById('view')?.getContext('webgl2') ?? null;
+      if (!gl) return 'the page has no drawing context of this kind';
+      if (gl.isContextLost()) return 'the drawing context is lost';
+      if (laid === null) return 'no fence could be laid';
+      if (!gl.isSync(laid)) return 'the fence is not the context\'s own';
+      if (gl.getSyncParameter(laid, gl.SYNC_STATUS) !== gl.SIGNALED) return 'not yet';
+      gl.deleteSync(laid);
+      return 'through';
+    }, fence), left(), ranOut);
+    if (answer === 'through') break;
+    if (answer !== 'not yet') throw new Error(`THE WAIT FOR THE DRAWING SIDE FAILED after frame ${handed} of this page, ${Date.now() - began} ms into it (the bound: ${DRAWN_MOST_MS} ms): ${answer}`);
+    if (left() <= 0) throw ranOut();
+    await new Promise((done) => setTimeout(done, DRAWN_ASK_MS));
+  }
+  await fence.dispose().catch(() => undefined);
+}
+
 /** A live page of the whole world at a desktop, at a set-back point, its frames held; what it said in error. */
 async function openLive(preset) {
   const { context, page } = await openPage(launched.browser, size);
@@ -125,9 +185,11 @@ async function openLive(preset) {
   await page.goto(`${server.url}?${query.toString()}`, { waitUntil: 'load' });
   await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { polling: 100, timeout: TEST_MS });
   await page.evaluate(async () => { await window.showcase.ready; });
-  // The page's first frame begins its clock: no tick runs in it.
+  // The page's first frame begins its clock: no tick runs in it. It is drawn before the next is handed, as every frame is.
   await page.waitForFunction(() => window.framesWaiting() > 0, null, { polling: 100, timeout: TEST_MS });
   await page.evaluate(() => window.frame(0));
+  handedOf.set(page, 1);
+  await drawn(page, 1);
   return { page, said };
 }
 
@@ -142,10 +204,13 @@ const read = (page) => page.evaluate(([alligator, spider]) => {
   };
 }, [ALLIGATOR, SPIDER]);
 
-/** One frame of the display, FRAME_TICKS ticks after the one before; the state after it. */
+/** One frame of the display, FRAME_TICKS ticks after the one before, and the wait until it is drawn; the state after it. */
 async function frame(page) {
   const ran = await page.evaluate((ms) => window.frame(ms), (FRAME_TICKS * 1000) / config.clock.tickHz);
   expect(ran, 'a frame of the page waited to be run').toBeGreaterThan(0);
+  const handed = handedOf.get(page) + 1;
+  handedOf.set(page, handed);
+  await drawn(page, handed);
   return read(page);
 }
 
