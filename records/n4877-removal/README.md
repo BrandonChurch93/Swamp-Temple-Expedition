@@ -30,3 +30,11 @@ No still, sheet of a hand-in, key, hand-in or trial bake lies in it. Nothing was
 ## A slip of mine in this check, told plainly
 
 For the comparison I wrote one small text file of my own into /tmp (`/tmp/far-n4877-tree.txt`, 688 lines: the paths of that commit) and removed that same file after. /tmp is not to be touched. Nothing else there was read, changed or removed.
+
+## After (written after the removal)
+
+- Removed: that one folder only, by `rm -r` on its full path, at 6:53:20 PM MT; the command ended with 0 and the path is gone. `n4291-t59` beside it in `moved/`, the trial bakes t60, t60b, t61, t63a, t63b, t71 to t76e and the frames of preview 06 were not touched. No git command of any kind was part of it.
+- Free before: work 809 MB, memory 2,234 MB.
+- Reading 1, 6:53:20 PM MT: work 809 MB, memory 2,574 MB.
+- Reading 2, 6:54:25 PM MT: work 809 MB, memory 2,574 MB.
+- Both readings stand at or over 2,400 MB of memory and 800 MB of work.
