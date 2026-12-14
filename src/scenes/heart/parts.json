@@ -196,7 +196,7 @@
         ],
         "script": {
           "branch": "agent/heart-shape-bake",
-          "commit": "048cb759",
+          "commit": "c78dfce0",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -236,7 +236,7 @@
         ],
         "script": {
           "branch": "agent/heart-shape-bake",
-          "commit": "048cb759",
+          "commit": "c78dfce0",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -697,7 +697,7 @@
         ],
         "script": {
           "branch": "agent/heart-shape-bake",
-          "commit": "048cb759",
+          "commit": "c78dfce0",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -817,7 +817,7 @@
         ],
         "script": {
           "branch": "agent/heart-shape-bake",
-          "commit": "048cb759",
+          "commit": "c78dfce0",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -837,7 +837,7 @@
         ],
         "script": {
           "branch": "agent/heart-shape-bake",
-          "commit": "048cb759",
+          "commit": "c78dfce0",
           "path": "pipeline/blender/heart/stone.py"
         }
       }

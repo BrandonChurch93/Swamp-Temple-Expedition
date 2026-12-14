@@ -21,9 +21,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 33525,
-   "bytes": 2703176,
-   "sha256": "f6357193e4cf960a880a3b1b13bc707709575fd0da12526c82c49ff4a86312d2"
+   "triangles": 32293,
+   "bytes": 2627344,
+   "sha256": "8f70ac346505befba67d7a075fa59e5baf043dfa64fa1693bfcec49b3c150fa7"
   },
   {
    "part": "heart.chamber-wall-run-1",
@@ -212,8 +212,8 @@
     "fern"
    ],
    "triangles": 9688,
-   "bytes": 1687324,
-   "sha256": "b8ab6812e64e059bab07cc40ae4f2cd22ba268dbac24c8538695604e21523816"
+   "bytes": 1687320,
+   "sha256": "cc5406878129bfb8099753a473f8ba634cf868350baf751a6395f401aa87a91e"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -265,7 +265,7 @@
    ],
    "triangles": 9144,
    "bytes": 792496,
-   "sha256": "f2f04338d8fea41f1b9282da1088252f03a3e916f8ac0214a65dc7eb8835d5d7"
+   "sha256": "841dbc5db27890986a59c912044412854f0cd39111fe831e450fec354b17e829"
   },
   {
    "part": "heart.passage-landing",
@@ -276,7 +276,7 @@
    ],
    "triangles": 324,
    "bytes": 23160,
-   "sha256": "79ec1698a61c1e6e6af59b5189930140b32638f2dad422c85408b85afe6784e8"
+   "sha256": "ed81e87e810a33c32394dd261482eb6b44e67f77594f9b827deffc7c9f007bf6"
   },
   {
    "part": "heart.passage-roof",
@@ -720,9 +720,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 1157,
-   "bytes": 86896,
-   "sha256": "83ebdc981b459e53aac90ec7b3c66e99779576a10d7a6f7ae9265c66dacd6d98"
+   "triangles": 1067,
+   "bytes": 82040,
+   "sha256": "272f9b6f2e99a89a219143d1b9fe23f43a7daa35fe18e4cfe0473eb279f61595"
   },
   {
    "part": "heart.thick-root-across-the-altar-front",
@@ -737,7 +737,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 174513,
+ "triangles": 173191,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -749,12 +749,12 @@
    ],
    "min": [
     -3.7142,
-    -1.0202,
+    -1.009,
     -50.2223
    ],
    "max": [
     3.7822,
-    -0.4785,
+    -0.4669,
     -42.4742
    ]
   },
@@ -768,12 +768,12 @@
    ],
    "min": [
     -2.4014,
-    -1.0153,
+    -1.0072,
     -50.0421
    ],
    "max": [
     2.2922,
-    -0.4906,
+    -0.4779,
     -45.5073
    ]
   },
