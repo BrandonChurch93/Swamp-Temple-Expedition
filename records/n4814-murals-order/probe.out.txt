@@ -1,0 +1,7 @@
+the act that lights: {"id":"roots.murals:light:murals","from":"roots.murals","to":"roots.murals"}
+view state: {"preset":"setback.roots.cutWebs","tick":0}
+set-back presets of the hall: [{"name":"setback.roots.cutWebs","to":"roots.cutWebs"}]
+the view's state, made anew: {"tick":0,"tableAt":"roots.cutWebs","slotAt":"roots.cutWebs","lit":true,"words":[]}
+after 120 ticks with no inputs: {"tick":120,"tableAt":"roots.cutWebs","slotAt":"roots.cutWebs","lit":true,"words":[]}
+way to the preset passes the lighting: true
+part row: {"part":"roots.murals.order","name":"STAND-IN at 4: the order of the rings in words at the murals, shown once they are lit; departs from the interface sentence (kit/03-METHOD.md, The interface); out when the built murals read or if the project's owner says no","method":"Words in the world"}

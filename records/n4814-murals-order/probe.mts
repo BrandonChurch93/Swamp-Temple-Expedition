@@ -1,0 +1,28 @@
+// A reading only: in which states of the table the line of the order is drawn, and what the view roots.murals' state has.
+import { readFileSync } from 'node:fs';
+const ROOT = process.argv[2];
+import { readWalkSources } from '/home/user/workspace/ste/out/work/wt-far2/src/walk/sources-node.ts';
+import { makeState, makeWorld, setBackPresets, slotOf, stepState, stillInputs } from '/home/user/workspace/ste/out/work/wt-far2/src/walk/state.ts';
+import { allActs } from '/home/user/workspace/ste/out/work/wt-far2/src/walk/table.ts';
+import { actsOn, areaOf, wayTo } from '/home/user/workspace/ste/out/work/wt-far2/src/scenes/logrun/blockout.ts';
+import { takesOf } from '/home/user/workspace/ste/out/work/wt-far2/src/scenes/logrun/takes.ts';
+import { drawing, orderLine, orderPart } from '/home/user/workspace/ste/out/work/wt-far2/src/scenes/roots/draw.ts';
+import { system, UNIT } from '/home/user/workspace/ste/out/work/wt-far2/src/scenes/roots/system.ts';
+const sources = readWalkSources(ROOT);
+const world = makeWorld(sources, [system]);
+const seed = sources.config.seed;
+const area = areaOf(sources, UNIT);
+const stays = takesOf(sources, world.table, UNIT).filter((t: any) => !t.gone);
+const row = allActs(world.table).find((r: any) => r.area === area.id && stays.some((t: any) => actsOn(r, t.verb, t.thing)));
+console.log('the act that lights:', JSON.stringify({ id: row.id, from: row.from, to: row.to }));
+const view = JSON.parse(readFileSync(`${ROOT}/config/showcase.json`, 'utf8')).views['roots.murals'];
+console.log('view state:', JSON.stringify({ preset: view.state.preset, tick: view.state.tick }));
+console.log('set-back presets of the hall:', JSON.stringify(setBackPresets(world).filter((x: any) => x.row.to.split('.')[0] === UNIT).map((x: any) => ({ name: x.name, to: x.row.to }))));
+let st = makeState(world, seed, view.state.preset);
+const say = (label: string, s: any) => { const slot = slotOf(s, UNIT) as any; const w = drawing.draw(slot, s.tick, world).filter((t: any) => t.is === 'words'); console.log(label, JSON.stringify({ tick: s.tick, tableAt: s.walker.table.at, slotAt: slot?.at, lit: slot?.lit ?? null, words: w.map((x: any) => ({ id: x.id, text: x.text, at: x.at.map((v: number) => +v.toFixed(3)), letterHeightM: x.letterHeightM })) })); };
+say('the view\'s state, made anew:', st);
+const rest = stillInputs(world);
+for (let i = 0; i < 120; i++) st = stepState(world, st, rest).state;
+say('after 120 ticks with no inputs:', st);
+console.log('way to the preset passes the lighting:', wayTo(world.table, seed, st.walker.table.at).map((r: any) => r.id).includes(row.id));
+console.log('part row:', JSON.stringify(orderPart).slice(0, 400));
