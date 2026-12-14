@@ -509,7 +509,7 @@
       "picture": "S07",
       "bars": 2,
       "sp1": "action",
-      "does": "Walks to the far end and cuts into the webs with one stroke.",
+      "does": "Cuts through the thin roots that hang across the hall with one stroke, walks on to the far end and cuts into the webs with one stroke.",
       "move": {
         "kind": "push in",
         "from": {
@@ -579,7 +579,7 @@
       "unit": "flooded",
       "picture": "S09",
       "bars": 3,
-      "does": "Comes down the stair into the dark water and wades along the ledge, waist-deep, past the stone heads, the machete in its sheath and the lantern in the other hand; the main hand pulls the first ring, in the order read off the murals.",
+      "does": "Comes down the stair into the dark water and wades to the foot of the stair, waist-deep, the machete in the main hand and the lantern in the other. There hooks the lantern on the belt, so that the other hand is free for the rings.",
       "move": {
         "kind": "pull back",
         "from": {
@@ -600,7 +600,7 @@
       "unit": "flooded",
       "picture": "S09",
       "bars": 1,
-      "does": "At the edge of the landing, bends down for the ring that is under the water, the lantern held clear in the other hand, and holds with the face at the surface.",
+      "does": "Wades to the kerb of the pool at the edge of the landing and bends down toward the ring that is under the water, the lantern on the belt and the machete in the main hand, and holds with the face at the surface.",
       "move": {
         "kind": "push in",
         "from": {
@@ -621,7 +621,7 @@
       "unit": "flooded",
       "picture": "S10",
       "bars": 4,
-      "does": "The head goes under the surface. Under it: green murk lit from above, small fish that turn together and scatter from the hand, sunken statues and glints of gold. The main hand reaches the ring of the head under the surface and closes on it.",
+      "does": "The head goes under the surface. Under it: green murk lit from above, small fish that turn together and scatter from the hand, sunken statues and glints of gold. The other hand reaches the ring of the head under the surface, closes on it and pulls it, the first ring; the machete stays in the main hand.",
       "hit": {
         "bar": 0
       },
