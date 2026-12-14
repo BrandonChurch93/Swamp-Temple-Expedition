@@ -20,10 +20,12 @@ Free, read by df at 6:00 PM: work disk 830 MB, memory disk (/dev/shm) 3,593 MB. 
 |---|---|---|---|
 | /home/user/workspace/Swamp-Temple-Expedition/node_modules | 582,330,054 | 294,877,920 | no job of mine runs there now |
 | /home/user/workspace/escape-record/node_modules | 564,886,969 | 277,415,364 | my working tree for the escape's water |
-| /home/user/workspace/packet2/node_modules | 530,262,595 | none | no |
-| /home/user/workspace/packet3/node_modules | 530,262,587 | none | no |
+| /home/user/workspace/packet2/node_modules | 530,262,595 | 242,819,920 | no |
+| /home/user/workspace/packet3/node_modules | 530,262,587 | 242,819,920 | no |
 | /home/user/workspace/phase4-bd5306b05/node_modules | 287,442,547 | none | the tree of n4816 and n4826; the deputy said it stands |
-| in all | 2,495,184,752 | 572,293,284 | |
+| in all | 2,495,184,752 | 1,057,933,124 | |
+
+CORRECTION, Dec 13, 6:30 PM MST: this table first said "none" for the packed models of packet2 and packet3, and 572,293,284 in all. That was my error: my command did not look there. Each holds 242,819,920 bytes of them (MEASURED, du -sb). The bytes of each node_modules, and their sum, were right and are unchanged.
 
 ## C. Whole trees that are clean worktrees of a commit on GitHub: made again by `git worktree add`, then B and A
 

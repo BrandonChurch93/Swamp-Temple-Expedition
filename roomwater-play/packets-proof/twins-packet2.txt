@@ -1,0 +1,21 @@
+/home/user/workspace/packet2: tracked files 3263, read 3219 distinct contents
+node_modules/.cache: 546 distinct contents (569 files); same bytes as a tracked file: 1; named by the sha256 of a tracked file (<sha256 of the source>-1.glb): 546
+dist, by ending: files | same bytes as a tracked file | same bytes as a packed model of the cache | neither
+   .glb: 569 | 24 | 545 | 0
+   .html: 1 | 0 | 0 | 1
+   .js: 7 | 0 | 0 | 7
+   .json: 24 | 24 | 0 | 0
+   .png: 95 | 95 | 0 | 0
+   .txt: 1 | 0 | 0 | 1
+dist, neither (the build writes these from tracked files):
+    dist/THIRD-PARTY-NOTICES.txt 151828
+    dist/assets/_virtual_showcase-world-B-ZtJDLu.js 1418099
+    dist/assets/index-BtA8RrYS.js 8768
+    dist/assets/interface-Wop0O1bt.js 59575
+    dist/assets/random-Cx10-bVT.js 605167
+    dist/assets/testscene-pYW6jMUV.js 28530
+    dist/assets/walked-5gh6Cxp-.js 222879
+    dist/assets/world-Cy-fBuT-.js 1470179
+    dist/index.html 2755
+node_modules/.vite: ['node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json']
+node_modules/.vite-temp: []

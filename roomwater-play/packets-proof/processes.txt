@@ -1,0 +1,94 @@
+process list, 6:28:59 PM MST
+  PID  PPID     ELAPSED COMMAND
+    1     0  3-21:50:11 /sbin/init
+    2     0  3-21:50:11 [kthreadd]
+    3     2  3-21:50:11 [rcu_gp]
+    4     2  3-21:50:11 [rcu_par_gp]
+    5     2  3-21:50:11 [slub_flushwq]
+    6     2  3-21:50:11 [netns]
+    8     2  3-21:50:11 [kworker/0:0H-kblockd]
+   10     2  3-21:50:11 [mm_percpu_wq]
+   11     2  3-21:50:11 [rcu_tasks_kthread]
+   12     2  3-21:50:11 [rcu_tasks_trace_kthread]
+   13     2  3-21:50:11 [ksoftirqd/0]
+   14     2  3-21:50:11 [rcu_preempt]
+   15     2  3-21:50:11 [migration/0]
+   17     2  3-21:50:11 [cpuhp/0]
+   18     2  3-21:50:11 [cpuhp/1]
+   19     2  3-21:50:11 [migration/1]
+   20     2  3-21:50:11 [ksoftirqd/1]
+   22     2  3-21:50:11 [kworker/1:0H-events_highpri]
+   23     2  3-21:50:11 [cpuhp/2]
+   24     2  3-21:50:11 [migration/2]
+   25     2  3-21:50:11 [ksoftirqd/2]
+   27     2  3-21:50:11 [kworker/2:0H-kblockd]
+   28     2  3-21:50:11 [cpuhp/3]
+   29     2  3-21:50:11 [migration/3]
+   30     2  3-21:50:11 [ksoftirqd/3]
+   32     2  3-21:50:11 [kworker/3:0H-events_highpri]
+   37     2  3-21:50:11 [kdevtmpfs]
+   38     2  3-21:50:11 [inet_frag_wq]
+   39     2  3-21:50:11 [kauditd]
+   40     2  3-21:50:11 [khungtaskd]
+   41     2  3-21:50:11 [oom_reaper]
+   42     2  3-21:50:11 [writeback]
+   43     2  3-21:50:11 [kcompactd0]
+   44     2  3-21:50:11 [ksmd]
+   46     2  3-21:50:11 [kintegrityd]
+   47     2  3-21:50:11 [kblockd]
+   48     2  3-21:50:11 [blkcg_punt_bio]
+   50     2  3-21:50:11 [watchdogd]
+   51     2  3-21:50:11 [rpciod]
+   52     2  3-21:50:11 [kworker/3:1H-kblockd]
+   53     2  3-21:50:11 [xprtiod]
+   67     2  3-21:50:11 [kswapd0]
+   89     2  3-21:50:11 [nfsiod]
+   91     2  3-21:50:11 [xfsalloc]
+   92     2  3-21:50:11 [xfs_mru_cache]
+   95     2  3-21:50:11 [kthrotld]
+  102     2  3-21:50:11 [irq/24-ACPI:Ged]
+  103     2  3-21:50:11 [irq/25-ACPI:Ged]
+  149     2  3-21:50:11 [kworker/0:1H-kblockd]
+  162     2  3-21:50:11 [iscsi_conn_clea]
+  196     2  3-21:50:11 [mld]
+  197     2  3-21:50:11 [ipv6_addrconf]
+  198     2  3-21:50:11 [kworker/1:1H-kblockd]
+  209     2  3-21:50:11 bpfilter_umh
+  210     2  3-21:50:11 [kstrp]
+  222     2  3-21:50:11 [zswap-shrink]
+  223     2  3-21:50:11 [kworker/u9:0]
+  293     2  3-21:50:11 [jbd2/vda-8]
+  294     2  3-21:50:11 [ext4-rsv-conver]
+  297     2  3-21:50:11 [kworker/2:1H-kblockd]
+  312     1  3-21:50:11 /usr/local/bin/spaced-svc --hold-cgroup
+  318     2  3-21:50:11 [khugepaged]
+  319     1  3-21:50:11 /usr/local/bin/spaced-svc
+  503     1  3-20:38:13 /opt/CrowdStrike/falcond
+  505   503  3-20:38:13 falcon-sensor-bpf
+  578     2  3-20:38:12 [kworker/3:2-mm_percpu_wq]
+  631     1  3-20:38:09 /home/user/.cache/dotslash/c8/1224c24d9d1905ba80cbccf3b41634d0002fda/bin/asi_exec --daemon
+  875   631       00:06 /home/user/.cache/dotslash/c8/1224c24d9d1905ba80cbccf3b41634d0002fda/bin/asi_exec --guardian <argument cut>
+  880   875       00:06 /bin/bash -lc export -n __ASI_EXEC_COMMAND; eval "$__ASI_EXEC_COMMAND"
+ 2194     2  1-11:37:28 [kworker/2:2]
+ 3172   319       00:00 sh -c export PATH=<cut>
+ 3173   880       00:00 ps -eo pid,ppid,etime,args
+ 3174   880       00:00 cut -c1-200
+ 3175  3172       00:00 /home/user/.perplexity/binaries/dynamic/945fc7d419da61d98a5030dd0e45289cc5e6870f5465e00337be3647fe5d67f3/bin/asi_exec request <argument cut>
+ 4187     2    01:43:24 [kworker/0:0-events]
+ 6065     2    01:24:46 [kworker/1:2-mm_percpu_wq]
+11412     2  1-10:55:34 [kworker/0:1]
+24891     2  1-22:17:08 [kworker/3:1-events]
+25478     2  1-22:15:57 [kworker/2:0-mm_percpu_wq]
+31109     2       49:46 [kworker/u8:1-cpuset_migrate_mm]
+31468     2       29:01 [kworker/u8:2-flush-254:0]
+32238     2       18:31 [kworker/1:0-virtio_vsock]
+32485     2       02:07 [kworker/u8:0-events_unbound]
+32585     1       01:32 /usr/local/bin/python3 /usr/local/bin/asi-cli-telemetry flush
+
+cwd of every process:
+      1 /
+      8 /home/user/workspace
+
+processes whose cwd, command line or open files name packet2 or packet3:
+(end of that list)
+lsof +D packet2: 0 lines; packet3: 0 lines
