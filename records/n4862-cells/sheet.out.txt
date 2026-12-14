@@ -1,0 +1,8 @@
+placed (x, wide, y, stone, high): [(0, 584, 0, 'patches', 685), (586, 417, 0, 'rings', 393), (586, 417, 395, 'disc over crescent', 288)] fits: True
+sheet 1024 x 1024 at 1.68 mm a texel, cover and red-or-white, two numbers a texel (LA): 31154 B as PNG
+sheet 1024 x 1024 at 1.68 mm a texel, colour and cover, four numbers a texel (RGBA): 39494 B as PNG
+share of the sheet under paint: 0.128
+placed (x, wide, y, stone, high): [(0, 1167, 0, 'patches', 1370), (1169, 834, 0, 'rings', 786), (1169, 834, 788, 'disc over crescent', 575)] fits: True
+sheet 2048 x 2048 at 0.84 mm a texel, cover and red-or-white, two numbers a texel (LA): 71835 B as PNG
+sheet 2048 x 2048 at 0.84 mm a texel, colour and cover, four numbers a texel (RGBA): 96016 B as PNG
+share of the sheet under paint: 0.127

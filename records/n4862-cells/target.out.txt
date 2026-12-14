@@ -1,0 +1,26 @@
+pieces of the file (thing, surface, points, triangles): [('roots.murals-on-the-right-wall:wet-wall-block-stone', 'wet-wall-block-stone', 39833, 75802), ('roots.murals-on-the-right-wall:mural-paint', 'mural-paint', 33966, 11322)]
+the paint: 11322 triangles; side of a triangle: middle 8.3 mm, 10th and 90th of 100: 3.4, 16.4 mm
+
+stone patches: 1163 px across at 2720 wide (0.98 m), 1191 px a metre at its middle; cell now 8.0 mm = 9.5 px; cut in 5: 1.60 mm = 1.91 px
+  the painted bands whole (under the paint and 6 mm round its edge): 6719 cells of 17609 on the face (0.430 m2) -> +329236 triangles (25.5 times the 13438 there now), +161256 points
+  the paint's edge and 6 mm round it only: 5379 cells of 17609 on the face (0.344 m2) -> +268732 triangles (26.0 times the 10758 there now), +129096 points
+
+stone rings: 785 px across at 2720 wide (0.70 m), 1156 px a metre at its middle; cell now 6.0 mm = 6.9 px; cut in 4: 1.50 mm = 1.73 px
+  the painted bands whole (under the paint and 6 mm round its edge): 5758 cells of 12833 on the face (0.207 m2) -> +176688 triangles (16.3 times the 11516 there now), +86370 points
+  the paint's edge and 6 mm round it only: 5558 cells of 12833 on the face (0.200 m2) -> +171288 triangles (16.4 times the 11116 there now), +83370 points
+
+stone disc over crescent: 778 px across at 2720 wide (0.70 m), 1133 px a metre at its middle; cell now 6.0 mm = 6.8 px; cut in 4: 1.50 mm = 1.70 px
+  the painted bands whole (under the paint and 6 mm round its edge): 1290 cells of 9382 on the face (0.046 m2) -> +39327 triangles (16.2 times the 2580 there now), +19350 points
+  the paint's edge and 6 mm round it only: 1100 cells of 9382 on the face (0.040 m2) -> +33951 triangles (16.4 times the 2200 there now), +16500 points
+
+THE PAINTED BANDS WHOLE; one piece of stone, index of 32 bits:
+  stone points 39833 -> 306809; triangles of the file 87124 -> 632375; repo file 5090072 -> 28106456 B (+23016384 B, 26.80 MB); in the built site about 10584996 B (10.09 MB of the 10 a file); the built site about 369658924 B = 352.53 MB of 400
+
+THE PAINTED BANDS WHOLE; the stone in pieces under 65,536 points each, index of 16 bits:
+  stone points 39833 -> 306809; triangles of the file 87124 -> 632375; repo file 5090072 -> 24380138 B (+19290066 B, 23.25 MB); in the built site about 9181650 B (8.76 MB of the 10 a file); the built site about 368255578 B = 351.20 MB of 400
+
+THE EDGE ONLY; one piece of stone, index of 32 bits:
+  stone points 39833 -> 268799; triangles of the file 87124 -> 561095; repo file 5090072 -> 24970496 B (+19880424 B, 23.81 MB); in the built site about 9403981 B (8.97 MB of the 10 a file); the built site about 368477909 B = 351.41 MB of 400
+
+THE EDGE ONLY; the stone in pieces under 65,536 points each, index of 16 bits:
+  stone points 39833 -> 268799; triangles of the file 87124 -> 561095; repo file 5090072 -> 21671858 B (+16581786 B, 20.67 MB); in the built site about 8161702 B (7.78 MB of the 10 a file); the built site about 367235630 B = 350.22 MB of 400
