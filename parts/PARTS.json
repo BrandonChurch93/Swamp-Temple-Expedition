@@ -14318,7 +14318,7 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
+              "branch": "agent/hands-quality-bake-2",
               "commit": "89076570",
               "path": "pipeline/blender/hands/build.py"
             },
@@ -14340,7 +14340,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/hand-right.glb",
@@ -14368,7 +14368,7 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
+              "branch": "agent/hands-quality-bake-2",
               "commit": "89076570",
               "path": "pipeline/blender/hands/build.py"
             },
@@ -14390,7 +14390,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/hand-left.glb",
@@ -14418,8 +14418,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
-              "commit": "67e394c05cbfdd6a3877703a11e116fd57cac946",
+              "branch": "agent/hands-quality-bake-2",
+              "commit": "9ef8e990f481820162526a0a79a4cfe2a6680e91",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -14436,15 +14436,15 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "5d842a6f88e21ced1ce0523ca3d70afb93b4ef7968cc3c565b90fa016d47a106"
+              "sha256": "31ec7a9a0966ac1ff63b782aa00027d48473a0ec7f9f833463fe4fddb824ac6b"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/machete.glb",
-              "sha256": "aaf80499ebb559825ed0044d714191b05df2a4f1fda659d275d84c6e30030ada"
+              "sha256": "59283d058bdcb9d9becbc7a48b64297fcb6ca190ada3f86149cab4b08e5194a0"
             }
           ],
           "standInSha256": {
@@ -14465,8 +14465,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
-              "commit": "67e394c05cbfdd6a3877703a11e116fd57cac946",
+              "branch": "agent/hands-quality-bake-2",
+              "commit": "9ef8e990f481820162526a0a79a4cfe2a6680e91",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -14483,15 +14483,15 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "5d842a6f88e21ced1ce0523ca3d70afb93b4ef7968cc3c565b90fa016d47a106"
+              "sha256": "31ec7a9a0966ac1ff63b782aa00027d48473a0ec7f9f833463fe4fddb824ac6b"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/sheath.glb",
-              "sha256": "5f1ef6816265cb202c616e6967469f933edb620c5d64002341c19d1838cdf7da"
+              "sha256": "9ba0c168571bcea2bc001c1e886cb3eb11b25a73fd55f2dd64d0db25c65cb11b"
             }
           ],
           "standInSha256": {
@@ -14512,8 +14512,8 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
-              "commit": "67e394c05cbfdd6a3877703a11e116fd57cac946",
+              "branch": "agent/hands-quality-bake-2",
+              "commit": "9ef8e990f481820162526a0a79a4cfe2a6680e91",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -14530,11 +14530,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "5d842a6f88e21ced1ce0523ca3d70afb93b4ef7968cc3c565b90fa016d47a106"
+              "sha256": "31ec7a9a0966ac1ff63b782aa00027d48473a0ec7f9f833463fe4fddb824ac6b"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/lantern.glb",
@@ -14559,7 +14559,7 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
+              "branch": "agent/hands-quality-bake-2",
               "commit": "06c2db59",
               "path": "pipeline/blender/hands/tools.py"
             },
@@ -14581,11 +14581,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "5d842a6f88e21ced1ce0523ca3d70afb93b4ef7968cc3c565b90fa016d47a106"
+              "sha256": "31ec7a9a0966ac1ff63b782aa00027d48473a0ec7f9f833463fe4fddb824ac6b"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/belt-hook.glb",
@@ -14612,7 +14612,7 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
+              "branch": "agent/hands-quality-bake-2",
               "commit": "06c2db59",
               "path": "pipeline/blender/hands/tools.py"
             },
@@ -14634,11 +14634,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "5d842a6f88e21ced1ce0523ca3d70afb93b4ef7968cc3c565b90fa016d47a106"
+              "sha256": "31ec7a9a0966ac1ff63b782aa00027d48473a0ec7f9f833463fe4fddb824ac6b"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/post-hook.glb",
@@ -14666,7 +14666,7 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
+              "branch": "agent/hands-quality-bake-2",
               "commit": "06c2db59",
               "path": "pipeline/blender/hands/tools.py"
             },
@@ -14688,11 +14688,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "5d842a6f88e21ced1ce0523ca3d70afb93b4ef7968cc3c565b90fa016d47a106"
+              "sha256": "31ec7a9a0966ac1ff63b782aa00027d48473a0ec7f9f833463fe4fddb824ac6b"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/disc.glb",
@@ -14720,7 +14720,7 @@
           "madeOf": {
             "by": "script",
             "script": {
-              "branch": "agent/hands-quality-two-bake",
+              "branch": "agent/hands-quality-bake-2",
               "commit": "06c2db59",
               "path": "pipeline/blender/hands/tools.py"
             },
@@ -14742,11 +14742,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "5d842a6f88e21ced1ce0523ca3d70afb93b4ef7968cc3c565b90fa016d47a106"
+              "sha256": "31ec7a9a0966ac1ff63b782aa00027d48473a0ec7f9f833463fe4fddb824ac6b"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "0a7a4461b2571833e554b76372d59f65f12b2a362447f852c948c869f49362b2"
+              "sha256": "507af62310aa9e05da8b6e95838f324a3ea50f29a887ffd0f5eb42525b84d478"
             },
             {
               "path": "public/models/hands/idol.glb",
