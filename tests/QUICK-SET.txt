@@ -253,10 +253,13 @@ tests/tools/film-command.test.mjs
 tests/tools/film-proof.test.mjs
 tests/tools/film.test.mjs
 tests/tools/frame-list.test.mjs
+tests/tools/gate-answers-0-4.test.mjs
 tests/tools/gate-phase1.test.mjs
 tests/tools/gate-phase2.test.mjs
 tests/tools/gate-phase3.test.mjs
 tests/tools/gate-phase4.test.mjs
+tests/tools/gate-phase5.test.mjs
+tests/tools/gate-phase6.test.mjs
 tests/tools/gate.test.mjs
 tests/tools/hostcheck.test.mjs
 tests/tools/judged.test.mjs

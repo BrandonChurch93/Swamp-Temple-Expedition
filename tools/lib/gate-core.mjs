@@ -20,6 +20,7 @@ import { ADDENDA, gatherParts, isEnded, partsSettings, registerText, standInStat
 import { judgedCheck, judgedList } from './judged-core.mjs';
 import { besideNone } from './judge-core.mjs';
 import { WORLD_ADDRESS } from './preset-core.mjs';
+import { laterChecks } from './gate-later.mjs';
 
 export const PASS = 'pass';
 export const FAIL = 'fail';
@@ -1453,7 +1454,15 @@ const phase4 = [
   { match: /^the log lists green again on the built `logrun`\.?$/, run: logListsLine },
 ];
 
-export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways }, 3: { gate: phase3, machine: machineAlways }, 4: { gate: phase4, machine: machineAlways } };
+// ---- Phases 5 and 6 --------------------------------------------------------------------------------------------------
+// Their checks stand in tools/lib/gate-later.mjs, which is handed this file's own helpers and writes no check of an
+// earlier phase a second time. Phase 7 has no check yet: its lines read "no check is written for this line yet".
+const later = laterChecks({ pass, fail, notThere, short, section, statusLine, runTool, committedKept, keptUnderKeep, walkLine, partsLine, worldDeterminismLine, WORLD_DETERMINISM_LINE, KEPT_RECORDS });
+
+export const CHECKS = {
+  0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways }, 3: { gate: phase3, machine: machineAlways }, 4: { gate: phase4, machine: machineAlways },
+  5: { gate: later[5], machine: machineAlways }, 6: { gate: later[6], machine: machineAlways },
+};
 
 /** Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }. */
 export function runGate(ctx, phase) {
