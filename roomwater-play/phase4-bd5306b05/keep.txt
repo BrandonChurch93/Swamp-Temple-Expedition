@@ -1,0 +1,488 @@
+HEAD bd5306b0551f21230a57eeaf6c63a57edf274963 (branch agent/roomwater-phase4-keep); 2026-12-13 05:29:09 PM MST
+$ npm run -s keep -- --file out/work/walk/escape-3-keeps-moving.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-3-keeps-moving.report.json -> out/keep/phase-4/escape-3-keeps-moving.report.json (23896 bytes, sha256 e7ba17c4188e)
+keep: its record -> out/keep/phase-4/escape-3-keeps-moving.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-3-stops.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-3-stops.report.json -> out/keep/phase-4/escape-3-stops.report.json (23145 bytes, sha256 c8f07feb2da8)
+keep: its record -> out/keep/phase-4/escape-3-stops.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-3-turns-back.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-3-turns-back.report.json -> out/keep/phase-4/escape-3-turns-back.report.json (24608 bytes, sha256 5d6e2fc75660)
+keep: its record -> out/keep/phase-4/escape-3-turns-back.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-4-keeps-moving.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-4-keeps-moving.report.json -> out/keep/phase-4/escape-4-keeps-moving.report.json (23464 bytes, sha256 c88f022aa872)
+keep: its record -> out/keep/phase-4/escape-4-keeps-moving.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-4-stops.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-4-stops.report.json -> out/keep/phase-4/escape-4-stops.report.json (23197 bytes, sha256 07030f2cc752)
+keep: its record -> out/keep/phase-4/escape-4-stops.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-4-turns-back.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-4-turns-back.report.json -> out/keep/phase-4/escape-4-turns-back.report.json (23589 bytes, sha256 b9d448f77865)
+keep: its record -> out/keep/phase-4/escape-4-turns-back.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-5-keeps-moving.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-5-keeps-moving.report.json -> out/keep/phase-4/escape-5-keeps-moving.report.json (23550 bytes, sha256 f37d58e28b7f)
+keep: its record -> out/keep/phase-4/escape-5-keeps-moving.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-5-stops.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-5-stops.report.json -> out/keep/phase-4/escape-5-stops.report.json (22785 bytes, sha256 3e9e12c09617)
+keep: its record -> out/keep/phase-4/escape-5-stops.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-5-turns-back.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-5-turns-back.report.json -> out/keep/phase-4/escape-5-turns-back.report.json (22945 bytes, sha256 b5c62dc1edb8)
+keep: its record -> out/keep/phase-4/escape-5-turns-back.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-6-keeps-moving.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-6-keeps-moving.report.json -> out/keep/phase-4/escape-6-keeps-moving.report.json (24248 bytes, sha256 090d9537e652)
+keep: its record -> out/keep/phase-4/escape-6-keeps-moving.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-6-stops.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-6-stops.report.json -> out/keep/phase-4/escape-6-stops.report.json (22810 bytes, sha256 b4454ac14f76)
+keep: its record -> out/keep/phase-4/escape-6-stops.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-6-turns-back.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-6-turns-back.report.json -> out/keep/phase-4/escape-6-turns-back.report.json (23542 bytes, sha256 003f0815daab)
+keep: its record -> out/keep/phase-4/escape-6-turns-back.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-doorway-4.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-doorway-4.report.json -> out/keep/phase-4/escape-doorway-4.report.json (23272 bytes, sha256 1103f4fe3b09)
+keep: its record -> out/keep/phase-4/escape-doorway-4.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-doorway-5.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-doorway-5.report.json -> out/keep/phase-4/escape-doorway-5.report.json (23377 bytes, sha256 55ee3433f2e3)
+keep: its record -> out/keep/phase-4/escape-doorway-5.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-doorway-6.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-doorway-6.report.json -> out/keep/phase-4/escape-doorway-6.report.json (23054 bytes, sha256 472d1511a95f)
+keep: its record -> out/keep/phase-4/escape-doorway-6.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-00.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-00.report.json -> out/keep/phase-4/escape-round-door-00.report.json (27674 bytes, sha256 a3075ffb9bfd)
+keep: its record -> out/keep/phase-4/escape-round-door-00.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-01.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-01.report.json -> out/keep/phase-4/escape-round-door-01.report.json (27685 bytes, sha256 3d39ad7e65f8)
+keep: its record -> out/keep/phase-4/escape-round-door-01.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-02.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-02.report.json -> out/keep/phase-4/escape-round-door-02.report.json (27688 bytes, sha256 e3dff52bb6d7)
+keep: its record -> out/keep/phase-4/escape-round-door-02.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-03.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-03.report.json -> out/keep/phase-4/escape-round-door-03.report.json (27701 bytes, sha256 d14e9045edf3)
+keep: its record -> out/keep/phase-4/escape-round-door-03.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-04.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-04.report.json -> out/keep/phase-4/escape-round-door-04.report.json (27409 bytes, sha256 526522a5423a)
+keep: its record -> out/keep/phase-4/escape-round-door-04.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-05.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-05.report.json -> out/keep/phase-4/escape-round-door-05.report.json (27423 bytes, sha256 dab9cf673212)
+keep: its record -> out/keep/phase-4/escape-round-door-05.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-06.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-06.report.json -> out/keep/phase-4/escape-round-door-06.report.json (27435 bytes, sha256 76c41faa246b)
+keep: its record -> out/keep/phase-4/escape-round-door-06.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-07.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-07.report.json -> out/keep/phase-4/escape-round-door-07.report.json (27699 bytes, sha256 c247e69c7953)
+keep: its record -> out/keep/phase-4/escape-round-door-07.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-08.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-08.report.json -> out/keep/phase-4/escape-round-door-08.report.json (27688 bytes, sha256 0fbeacb25c36)
+keep: its record -> out/keep/phase-4/escape-round-door-08.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-09.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-09.report.json -> out/keep/phase-4/escape-round-door-09.report.json (27431 bytes, sha256 be171f791573)
+keep: its record -> out/keep/phase-4/escape-round-door-09.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-10.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-10.report.json -> out/keep/phase-4/escape-round-door-10.report.json (27425 bytes, sha256 55ab2af5ea8c)
+keep: its record -> out/keep/phase-4/escape-round-door-10.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-11.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-11.report.json -> out/keep/phase-4/escape-round-door-11.report.json (27403 bytes, sha256 9e0f6a175a1a)
+keep: its record -> out/keep/phase-4/escape-round-door-11.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-12.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-12.report.json -> out/keep/phase-4/escape-round-door-12.report.json (27418 bytes, sha256 fc67e2929d0f)
+keep: its record -> out/keep/phase-4/escape-round-door-12.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-13.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-13.report.json -> out/keep/phase-4/escape-round-door-13.report.json (27403 bytes, sha256 724dce761a22)
+keep: its record -> out/keep/phase-4/escape-round-door-13.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-14.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-14.report.json -> out/keep/phase-4/escape-round-door-14.report.json (27403 bytes, sha256 729af5900c1d)
+keep: its record -> out/keep/phase-4/escape-round-door-14.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-15.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-15.report.json -> out/keep/phase-4/escape-round-door-15.report.json (27421 bytes, sha256 824dd3a65ead)
+keep: its record -> out/keep/phase-4/escape-round-door-15.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-16.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-16.report.json -> out/keep/phase-4/escape-round-door-16.report.json (27419 bytes, sha256 372378daf5f1)
+keep: its record -> out/keep/phase-4/escape-round-door-16.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-17.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-17.report.json -> out/keep/phase-4/escape-round-door-17.report.json (27421 bytes, sha256 05e59f8712ee)
+keep: its record -> out/keep/phase-4/escape-round-door-17.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-18.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-18.report.json -> out/keep/phase-4/escape-round-door-18.report.json (27418 bytes, sha256 97887c7443b2)
+keep: its record -> out/keep/phase-4/escape-round-door-18.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-19.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-19.report.json -> out/keep/phase-4/escape-round-door-19.report.json (27417 bytes, sha256 b0d715adce07)
+keep: its record -> out/keep/phase-4/escape-round-door-19.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-20.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-20.report.json -> out/keep/phase-4/escape-round-door-20.report.json (27415 bytes, sha256 532afbdef7ab)
+keep: its record -> out/keep/phase-4/escape-round-door-20.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/escape-round-door-rolls.report.json --to out/keep/phase-4 --replace
+keep: out/work/walk/escape-round-door-rolls.report.json -> out/keep/phase-4/escape-round-door-rolls.report.json (27925 bytes, sha256 a290ccea61e7)
+keep: its record -> out/keep/phase-4/escape-round-door-rolls.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-00.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-00.report.json -> out/keep/phase-4/logs-start-00.report.json (21310 bytes, sha256 3a3f9500323c)
+keep: its record -> out/keep/phase-4/logs-start-00.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-01.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-01.report.json -> out/keep/phase-4/logs-start-01.report.json (21054 bytes, sha256 a0580eb8cffd)
+keep: its record -> out/keep/phase-4/logs-start-01.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-02.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-02.report.json -> out/keep/phase-4/logs-start-02.report.json (21056 bytes, sha256 1d3e9f2c9e90)
+keep: its record -> out/keep/phase-4/logs-start-02.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-03.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-03.report.json -> out/keep/phase-4/logs-start-03.report.json (21072 bytes, sha256 9d14c27a2c8e)
+keep: its record -> out/keep/phase-4/logs-start-03.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-04.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-04.report.json -> out/keep/phase-4/logs-start-04.report.json (21056 bytes, sha256 e41a2f2d4886)
+keep: its record -> out/keep/phase-4/logs-start-04.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-05.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-05.report.json -> out/keep/phase-4/logs-start-05.report.json (21056 bytes, sha256 66e2d44a0cdb)
+keep: its record -> out/keep/phase-4/logs-start-05.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-06.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-06.report.json -> out/keep/phase-4/logs-start-06.report.json (21071 bytes, sha256 e72929846bbf)
+keep: its record -> out/keep/phase-4/logs-start-06.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-07.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-07.report.json -> out/keep/phase-4/logs-start-07.report.json (21496 bytes, sha256 3bb3eb6aaa6f)
+keep: its record -> out/keep/phase-4/logs-start-07.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-08.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-08.report.json -> out/keep/phase-4/logs-start-08.report.json (21302 bytes, sha256 0e41adfedda5)
+keep: its record -> out/keep/phase-4/logs-start-08.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-09.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-09.report.json -> out/keep/phase-4/logs-start-09.report.json (21302 bytes, sha256 564a5d877ed3)
+keep: its record -> out/keep/phase-4/logs-start-09.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-10.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-10.report.json -> out/keep/phase-4/logs-start-10.report.json (21301 bytes, sha256 4269a6161c93)
+keep: its record -> out/keep/phase-4/logs-start-10.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-11.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-11.report.json -> out/keep/phase-4/logs-start-11.report.json (21303 bytes, sha256 b9cf442b01e0)
+keep: its record -> out/keep/phase-4/logs-start-11.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-12.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-12.report.json -> out/keep/phase-4/logs-start-12.report.json (21318 bytes, sha256 e78b27f8f6c0)
+keep: its record -> out/keep/phase-4/logs-start-12.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-13.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-13.report.json -> out/keep/phase-4/logs-start-13.report.json (21303 bytes, sha256 44ae71d50d6d)
+keep: its record -> out/keep/phase-4/logs-start-13.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-14.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-14.report.json -> out/keep/phase-4/logs-start-14.report.json (21318 bytes, sha256 7bc98c83475c)
+keep: its record -> out/keep/phase-4/logs-start-14.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-15.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-15.report.json -> out/keep/phase-4/logs-start-15.report.json (21303 bytes, sha256 0e69ffee85f6)
+keep: its record -> out/keep/phase-4/logs-start-15.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-16.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-16.report.json -> out/keep/phase-4/logs-start-16.report.json (21303 bytes, sha256 91e01b636e92)
+keep: its record -> out/keep/phase-4/logs-start-16.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-17.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-17.report.json -> out/keep/phase-4/logs-start-17.report.json (21319 bytes, sha256 16527cd52bd3)
+keep: its record -> out/keep/phase-4/logs-start-17.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-18.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-18.report.json -> out/keep/phase-4/logs-start-18.report.json (21304 bytes, sha256 446f33221d81)
+keep: its record -> out/keep/phase-4/logs-start-18.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-19.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-19.report.json -> out/keep/phase-4/logs-start-19.report.json (21319 bytes, sha256 40f84ffaebd5)
+keep: its record -> out/keep/phase-4/logs-start-19.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-20.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-20.report.json -> out/keep/phase-4/logs-start-20.report.json (21302 bytes, sha256 3eb51d98177a)
+keep: its record -> out/keep/phase-4/logs-start-20.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-21.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-21.report.json -> out/keep/phase-4/logs-start-21.report.json (21304 bytes, sha256 367d74665bbd)
+keep: its record -> out/keep/phase-4/logs-start-21.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-22.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-22.report.json -> out/keep/phase-4/logs-start-22.report.json (21333 bytes, sha256 3c6de3ba1d15)
+keep: its record -> out/keep/phase-4/logs-start-22.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-23.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-23.report.json -> out/keep/phase-4/logs-start-23.report.json (21334 bytes, sha256 d9e6354290db)
+keep: its record -> out/keep/phase-4/logs-start-23.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-24.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-24.report.json -> out/keep/phase-4/logs-start-24.report.json (21334 bytes, sha256 f2f38f86cd28)
+keep: its record -> out/keep/phase-4/logs-start-24.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-25.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-25.report.json -> out/keep/phase-4/logs-start-25.report.json (21319 bytes, sha256 998dc2e1f576)
+keep: its record -> out/keep/phase-4/logs-start-25.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-26.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-26.report.json -> out/keep/phase-4/logs-start-26.report.json (21333 bytes, sha256 934ce7868f46)
+keep: its record -> out/keep/phase-4/logs-start-26.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-27.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-27.report.json -> out/keep/phase-4/logs-start-27.report.json (21318 bytes, sha256 ada4d8553329)
+keep: its record -> out/keep/phase-4/logs-start-27.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-28.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-28.report.json -> out/keep/phase-4/logs-start-28.report.json (21319 bytes, sha256 598ab2ca503f)
+keep: its record -> out/keep/phase-4/logs-start-28.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-29.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-29.report.json -> out/keep/phase-4/logs-start-29.report.json (21331 bytes, sha256 d0010c3e7b0b)
+keep: its record -> out/keep/phase-4/logs-start-29.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-30.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-30.report.json -> out/keep/phase-4/logs-start-30.report.json (21316 bytes, sha256 cdcddcb011a9)
+keep: its record -> out/keep/phase-4/logs-start-30.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-31.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-31.report.json -> out/keep/phase-4/logs-start-31.report.json (21058 bytes, sha256 96edf9e0621b)
+keep: its record -> out/keep/phase-4/logs-start-31.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-32.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-32.report.json -> out/keep/phase-4/logs-start-32.report.json (21058 bytes, sha256 f99a85884dfc)
+keep: its record -> out/keep/phase-4/logs-start-32.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-33.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-33.report.json -> out/keep/phase-4/logs-start-33.report.json (21073 bytes, sha256 9180c6f94265)
+keep: its record -> out/keep/phase-4/logs-start-33.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-34.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-34.report.json -> out/keep/phase-4/logs-start-34.report.json (21072 bytes, sha256 8d8c4345f422)
+keep: its record -> out/keep/phase-4/logs-start-34.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-35.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-35.report.json -> out/keep/phase-4/logs-start-35.report.json (21058 bytes, sha256 170c8ff98fc5)
+keep: its record -> out/keep/phase-4/logs-start-35.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-36.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-36.report.json -> out/keep/phase-4/logs-start-36.report.json (21058 bytes, sha256 7f58ffb00e0c)
+keep: its record -> out/keep/phase-4/logs-start-36.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-37.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-37.report.json -> out/keep/phase-4/logs-start-37.report.json (21483 bytes, sha256 c4c51e890467)
+keep: its record -> out/keep/phase-4/logs-start-37.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-38.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-38.report.json -> out/keep/phase-4/logs-start-38.report.json (21319 bytes, sha256 f315c476eaea)
+keep: its record -> out/keep/phase-4/logs-start-38.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-39.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-39.report.json -> out/keep/phase-4/logs-start-39.report.json (21319 bytes, sha256 ca0abb1d2468)
+keep: its record -> out/keep/phase-4/logs-start-39.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-40.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-40.report.json -> out/keep/phase-4/logs-start-40.report.json (21302 bytes, sha256 03a4444172cc)
+keep: its record -> out/keep/phase-4/logs-start-40.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-41.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-41.report.json -> out/keep/phase-4/logs-start-41.report.json (21319 bytes, sha256 279650800a8c)
+keep: its record -> out/keep/phase-4/logs-start-41.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-42.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-42.report.json -> out/keep/phase-4/logs-start-42.report.json (21304 bytes, sha256 7a0a65f94338)
+keep: its record -> out/keep/phase-4/logs-start-42.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-43.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-43.report.json -> out/keep/phase-4/logs-start-43.report.json (21304 bytes, sha256 abc309101909)
+keep: its record -> out/keep/phase-4/logs-start-43.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-44.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-44.report.json -> out/keep/phase-4/logs-start-44.report.json (21304 bytes, sha256 9b87fad7ac3a)
+keep: its record -> out/keep/phase-4/logs-start-44.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-45.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-45.report.json -> out/keep/phase-4/logs-start-45.report.json (21304 bytes, sha256 9034a0272333)
+keep: its record -> out/keep/phase-4/logs-start-45.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-46.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-46.report.json -> out/keep/phase-4/logs-start-46.report.json (21319 bytes, sha256 3d8950c02e51)
+keep: its record -> out/keep/phase-4/logs-start-46.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-47.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-47.report.json -> out/keep/phase-4/logs-start-47.report.json (21304 bytes, sha256 aa3184a54b6b)
+keep: its record -> out/keep/phase-4/logs-start-47.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-48.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-48.report.json -> out/keep/phase-4/logs-start-48.report.json (21318 bytes, sha256 098195eada63)
+keep: its record -> out/keep/phase-4/logs-start-48.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-49.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-49.report.json -> out/keep/phase-4/logs-start-49.report.json (21304 bytes, sha256 53781dd26768)
+keep: its record -> out/keep/phase-4/logs-start-49.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-50.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-50.report.json -> out/keep/phase-4/logs-start-50.report.json (21302 bytes, sha256 8c05d18144d9)
+keep: its record -> out/keep/phase-4/logs-start-50.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-51.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-51.report.json -> out/keep/phase-4/logs-start-51.report.json (21319 bytes, sha256 c294e28f0035)
+keep: its record -> out/keep/phase-4/logs-start-51.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-52.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-52.report.json -> out/keep/phase-4/logs-start-52.report.json (21332 bytes, sha256 88f367981b6a)
+keep: its record -> out/keep/phase-4/logs-start-52.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-53.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-53.report.json -> out/keep/phase-4/logs-start-53.report.json (21332 bytes, sha256 4880db0c96a9)
+keep: its record -> out/keep/phase-4/logs-start-53.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-54.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-54.report.json -> out/keep/phase-4/logs-start-54.report.json (21318 bytes, sha256 b013f03911d7)
+keep: its record -> out/keep/phase-4/logs-start-54.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-55.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-55.report.json -> out/keep/phase-4/logs-start-55.report.json (21303 bytes, sha256 0a6ce78c151a)
+keep: its record -> out/keep/phase-4/logs-start-55.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-56.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-56.report.json -> out/keep/phase-4/logs-start-56.report.json (21333 bytes, sha256 d756f89bbfcb)
+keep: its record -> out/keep/phase-4/logs-start-56.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-57.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-57.report.json -> out/keep/phase-4/logs-start-57.report.json (21318 bytes, sha256 9300a5786c71)
+keep: its record -> out/keep/phase-4/logs-start-57.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-58.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-58.report.json -> out/keep/phase-4/logs-start-58.report.json (21347 bytes, sha256 36d531fa712a)
+keep: its record -> out/keep/phase-4/logs-start-58.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run -s keep -- --file out/work/walk/logs-start-59.report.json --to out/keep/phase-4
+keep: out/work/walk/logs-start-59.report.json -> out/keep/phase-4/logs-start-59.report.json (21316 bytes, sha256 4cb5675c3295)
+keep: its record -> out/keep/phase-4/logs-start-59.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+keeps made: 97; failed: 0; seconds 44; ended 05:29:53 PM MST
+ALLDONE
