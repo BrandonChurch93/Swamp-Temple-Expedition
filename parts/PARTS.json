@@ -26,7 +26,7 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 2,
+    "stand-in": 6,
     "built": 344,
     "fallback": 0,
     "ended": 2
@@ -10658,6 +10658,102 @@
           "standInSha256": {
             "src/scenes/flooded/draw.ts": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
           },
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "flooded.floor-joined-where-the-layout-lists-none-4",
+          "name": "Floor joined where the layout lists none, 4",
+          "unit": "flooded",
+          "usedBy": [],
+          "method": "The places",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/scenes/flooded/draw.ts",
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "flooded.floor-joined-where-the-layout-lists-none-5",
+          "name": "Floor joined where the layout lists none, 5",
+          "unit": "flooded",
+          "usedBy": [],
+          "method": "The places",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/scenes/flooded/draw.ts",
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "flooded.floor-joined-where-the-layout-lists-none-6",
+          "name": "Floor joined where the layout lists none, 6",
+          "unit": "flooded",
+          "usedBy": [],
+          "method": "The places",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/scenes/flooded/draw.ts",
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "flooded.floor-joined-where-the-layout-lists-none-7",
+          "name": "Floor joined where the layout lists none, 7",
+          "unit": "flooded",
+          "usedBy": [],
+          "method": "The places",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/scenes/flooded/draw.ts",
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
+            }
+          ],
+          "standInSha256": null,
           "light": null,
           "fallback": null
         }

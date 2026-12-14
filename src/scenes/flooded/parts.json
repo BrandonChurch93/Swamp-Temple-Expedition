@@ -1118,6 +1118,54 @@
           "path": "pipeline/blender/flooded/joined-floors.sh"
         }
       }
+    },
+    {
+      "id": "flooded.floor-joined-where-the-layout-lists-none-4",
+      "name": "Floor joined where the layout lists none, 4",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/flooded/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "flooded.floor-joined-where-the-layout-lists-none-5",
+      "name": "Floor joined where the layout lists none, 5",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/flooded/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "flooded.floor-joined-where-the-layout-lists-none-6",
+      "name": "Floor joined where the layout lists none, 6",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/flooded/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "flooded.floor-joined-where-the-layout-lists-none-7",
+      "name": "Floor joined where the layout lists none, 7",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/flooded/draw.ts"
+        ]
+      }
     }
   ]
 }
