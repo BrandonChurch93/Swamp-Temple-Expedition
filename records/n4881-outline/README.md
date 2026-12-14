@@ -57,3 +57,46 @@ target (at most 2 px) they are a miss, so no bake was started.
 
 The net stays a plain grid if whole lines are added to it: through each of the 27 spots two to three more lines each way (squares of 2 mm there).
 COUNTED, not made: about 5,000 to 9,000 more points, the file about 6.6 to 6.9 MB, still a 16-bit index if under 65,536 points. Then the same measure again.
+
+## The mend (n4902, LLL1): one pass, by code, nothing baked
+
+Bake line `agent/scenes-far-bake` 28fe6587c: `cut_fine` in `build.py`. Every square of a carved face's net is read along its four sides and both
+diagonals on a lattice eight times finer (1 mm on the order's stone, 0.75 mm on the two others). It is split in four, and each quarter again down to one
+step, where the rule goes in and out between two points of one kind by more than 0.06 of the cut's depth, turns back between two points of different kinds,
+or bends in a wall by more than 0.03 from one step to the next (two cuts' walls meeting). A square beside finer ones gets a point in its middle and is laid
+as a fan, so the net stays closed. The key: `murals.film.outlineCut.fine = {deep 3, missG 0.06, kinkG 0.03}`; `shapes.json` is still unchanged.
+
+One pass means: these three numbers were set once from the rule's own widths and the measure was run once (`edgepx2.py`, print `edgepx2-1.txt`,
+figures `after-mend.json`). Before the measure the points were counted for deep 3 (61,831) and deep 2 (64,669: at 2 steps the bend's reading takes the
+ring relief's round walls for bends); deep 3 was kept. No number was changed after the measure.
+
+| What | Take 63 | Cut only (7:13 PM) | Cut and mend | Line |
+|---|---|---|---|---|
+| Stone's points | 39,833 | 55,293 | 61,831 (21,998 added in all) | 65,536 |
+| Stone's triangles | 75,802 | 106,722 | 119,798 | |
+| File by code | 5,090,072 B MEASURED | 6,203,192 B | 6,673,928 B COUNTED | 7,000,000 B |
+| Places over 2 px (this wider measure: 16 lines a square, every square within one of a wall) | 20,643 of 176,270 | not run again | 4 of 195,193 | 0 |
+| Worst | 9.53 px | 9.53 px | 3.43 px | 2 px |
+
+Points laid into each face: the order's stone 13,719, the ring relief 6,316 (as with the cut alone: nothing made finer there), the disc over the crescent 1,963.
+At the paint's own depths (0.75 and 0.90) nothing is over 2 px: the worst there is 0.65 px on the order's stone, 0.17 px on the ring relief, 1.21 px on the disc.
+
+### The 27 spots of the first measure (n4901)
+
+They are gone but for the four below: the 8 at the crescent's horns now read 1.21 px at most, the necks and tips on the order's stone 1.36 px at most
+(rule to net). Their places as first printed are in `edgepx-1.txt` (stone, place on the face, squares, miss); the first print named 14 of the 19 on the
+order's stone and all 8 on the disc, by place only, not by sign: that print cannot name a sign, the second can.
+
+### The four places still over 2 px (the lead's list)
+
+Right and up are from the middle of the carved face of the order's stone, for one who faces it.
+
+| No. | Stone | Place | Sign | Miss | Depth of the wall | Way |
+|---|---|---|---|---|---|---|
+| 1 | the order | 236 mm left, 273 mm down | a toe of foot 1 (the upper foot of the start sign) | 2.88 mm = 3.43 px | 0.50 | net to rule |
+| 2 | the order | 247 mm left, 465 mm down | a toe of foot 2 (the lower foot) | 2.28 mm = 2.72 px | 0.50 | net to rule |
+| 3 | the order | 372 mm right, 44 mm up | where the water's line meets the ring of turn 2 | 1.96 mm = 2.34 px | 0.25 | rule to net |
+| 4 | the order | 240 mm left, 446 mm down | a toe of foot 2 | 1.80 mm = 2.14 px | 0.50 | net to rule |
+
+Each is one place in one square. "Net to rule" is read by the rule's own slope at the net's line; where two toes' walls meet that slope is small, so
+the three toe figures may read too high: UNKNOWN by how much. No second pass was made.
