@@ -1,0 +1,17 @@
+windows x,y,w,h on the 1280x720 preview frame, tick 479; mean rgb, hue, saturation, value; main bd5306b05 then the try fa5728981
+  end upper left   (252, 118, 40, 22) main rgb 127.4  64.5  21.6 hue  24.3 sat 0.83 val 0.50
+  end upper left   (252, 118, 40, 22) try  rgb  82.9  43.9  18.4 hue  23.7 sat 0.78 val 0.33
+  end upper right  (965, 92, 40, 20) main rgb 123.5  62.0  20.1 hue  24.3 sat 0.84 val 0.48
+  end upper right  (965, 92, 40, 20) try  rgb  80.6  42.2  17.2 hue  23.7 sat 0.79 val 0.32
+  deck log end     (822, 612, 32, 26) main rgb 109.4  59.7  25.3 hue  24.5 sat 0.77 val 0.43
+  deck log end     (822, 612, 32, 26) try  rgb  71.8  42.9  22.3 hue  25.0 sat 0.69 val 0.28
+  chip on the deck (722, 678, 16, 10) main rgb 183.8 118.8  50.6 hue  30.7 sat 0.72 val 0.72
+  chip on the deck (722, 678, 16, 10) try  rgb 136.1  87.1  44.3 hue  28.0 sat 0.67 val 0.53
+pixels that differ at all: 10968 of 921600 (1.19 in 100); by more than 8 of 255: 10711
+mean light of the whole frame (0-255): main 68.84, try 68.60
+pixels that are bright orange (red over 90, red over 1.6 green, green over 1.6 blue): main 6209, try 1896
+the pixels moved by more than 8 lie in x 0-1279, y 65-719
+  moved by more than 8 in the upper left quarter: 2886
+  moved by more than 8 in the upper right quarter: 2545
+  moved by more than 8 in the lower left quarter: 1163
+  moved by more than 8 in the lower right quarter: 4117
