@@ -110,7 +110,7 @@
       "tornAtRim01": 0.75,
       "tornHeap01": 0.6,
       "tornPatch01": 0.25,
-      "tornNote": "How torn the ridge is (_FLOW's second number, as a veil's): tornOnHeap01 where the heap is at least tornHeap01 of its height, tornAtRim01 at its rim, and tornPatch01 added and taken in patches of the heaps' size: froth that thins out over the water and the floor."
+      "tornNote": "How torn the ridge is (_TORN, as a veil's; until the lead's ruling DD3 of Dec 13, 2026 it stood in _FLOW's second number): tornOnHeap01 where the heap is at least tornHeap01 of its height, tornAtRim01 at its rim, and tornPatch01 added and taken in patches of the heaps' size: froth that thins out over the water and the floor."
     },
     "lumpM": 0.08,
     "fineLumpM": 0.012,
@@ -122,7 +122,7 @@
     "streakSoft01": 0.22,
     "foamStreak01": 0.55,
     "wholeBackM": 100.0,
-    "wholeBackNote": "How far a body's own way down (_FLOW's second number) is set back from its arc, so that it is under 0 on the whole body and the look tears nothing of it (src/world/surfaces.ts, tear01: nothing is cut where the number is 0 or under). Longer than any fall.",
+    "wholeBackNote": "How far a body's own way down (_FLOW's second number) is set back from its arc, so that it is under 0 on the whole body and the look tears nothing of it (src/world/surfaces.ts, tear01: nothing is cut where the number is 0 or under). Longer than any fall. NOT READ since 6:13 PM MT, Dec 13, 2026 (the lead's ruling DD3, the deputy's note n4837): how torn a point is has its own name, _TORN, a body's is 0, and _FLOW's second number is the arc in metres again on every point; the number is kept here for the record only.",
     "veils": [
       {
         "name": "over",

@@ -21,6 +21,7 @@ import { leafMeanCover } from './afloat.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
 import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, glowUniforms, surfaceMaterial, thrownUniforms, wornName } from './surfaces.ts';
 import type { Glow, RoomSoft, SidePlace, SoftPlace, Thrown } from './surfaces.ts';
+import { TORN_ATTRIBUTE, layTornShare } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -1336,6 +1337,8 @@ export class OutsideLook implements DrawableScene {
       const hasCoat = Boolean(mesh.geometry.getAttribute(COAT_ATTRIBUTE));
       const coatIs = (own: THREE.Material) => hasCoat && coatOf(this.facts.look, wornName(wear, own.name)) !== null;
       mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves, tone, field, tint, thinOf(own), coatIs(own))) : dressed(mesh.material, grain, masks, moves, tone, field, tint, thinOf(mesh.material), coatIs(mesh.material));
+      // Torn water whose maker says point by point how torn it is (./surfaces.ts, TORN_ATTRIBUTE): the mesh's surface is told whether the mesh carries the number; a surface that is not torn takes nothing.
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) layTornShare(material as THREE.MeshStandardMaterial, Boolean(mesh.geometry.getAttribute(TORN_ATTRIBUTE)));
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     });

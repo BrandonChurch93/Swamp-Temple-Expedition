@@ -43,8 +43,8 @@
     "torrent-water"
    ],
    "triangles": 191220,
-   "bytes": 8930656,
-   "sha256": "711513e336f1104cfd09e0e523b43f23ad699168c8f9cf9471e2d0605a940d23"
+   "bytes": 9321044,
+   "sha256": "9bc970f247b4bc15c4a7da97ec36f87b78deb30235042797d382859c3868e94f"
   }
  ],
  "held": [],
@@ -80,8 +80,8 @@
    "maker": "pipeline/escape/torrents/make_torrents.py",
    "command": "python3 pipeline/escape/torrents/make_torrents.py",
    "shapes": "pipeline/escape/torrents/shapes.json",
-   "makerSha256": "9669d8a2d7a9b0426f164e53b53c4ca91cb22123c9a51e2baff86048c5f04b9d",
-   "shapesSha256": "3a93dcbd14b24e105f5c2f0d5ac8e15c5d1f072563ed90d775bd728b7c4ed738",
+   "makerSha256": "0c4879040cbdda2dbf36f71d03bef0bd6328bad9a05846bb662f7bf1c2978bea",
+   "shapesSha256": "8ad151f9f1467e4ded31baa34e86118cd62ef49a7a33e5be4aecd5b50653686a",
    "bodies": 4,
    "ridges": 2,
    "each": [

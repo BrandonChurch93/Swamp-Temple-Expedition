@@ -172,3 +172,224 @@ describe('torn water (tear01, tearM, tearOverM, tearFoam01 of a surface\'s row i
     expect(TEAR_EDGE).toBeGreaterThan(0);
   });
 });
+
+// ---------------------------------------------------------------------------------------------------------------------
+// How torn, by the maker (`_torn`, TORN_ATTRIBUTE of src/world/surfaces.ts; the lead's rulings DD3 and II2, the
+// deputy's notes n4837 and n4843 of Dec 13, 2026: "The _FLOW sentence in src/world/surfaces.ts stays word for word and
+// _FLOW keeps its one meaning everywhere. The 'how torn, 0 to 1' number gets its own name and its own sentence beside
+// it, added lines only"; "a mesh without the name must draw byte for byte as before, and the added test must prove
+// that"). Added below the cases above; no line above is changed.
+// A stand-in: nothing here says how torn water reads; a fresh reader looks and scores.
+// ---------------------------------------------------------------------------------------------------------------------
+import { FLOW_ATTRIBUTE, TINT_ATTRIBUTE, TORN_ATTRIBUTE, layTornShare, tearCutShare, tornShareLines } from '../../src/world/surfaces.ts';
+import { makeLook } from '../../src/world/index.ts';
+
+/** A surface as the drawer is handed it after its mesh was asked for the maker's number (`has`), or was never asked (null). */
+const asked = (look: typeof bare, name: string | null, grain: GrainFrom, tint: boolean, has: boolean | null) => {
+  const m = surfaceMaterial(name, look, facts, grain, null, false, false, false, tint);
+  const [was, defines] = [m.onBeforeCompile, m.defines];
+  if (has !== null) layTornShare(m, has);
+  const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+  m.onBeforeCompile(shader as never, null as never);
+  return { ...shader, key: m.customProgramCacheKey(), material: m, untouched: m.onBeforeCompile === was && m.defines === defines };
+};
+const SHARE_TRACES = ['vLookTorn', TORN_ATTRIBUTE, tornShareLines.define];
+
+describe('how torn, by the maker (`_torn`: one number a point beside the flow)', () => {
+  it('has a name of its own, and the flow keeps its name and its two numbers', () => {
+    expect(TORN_ATTRIBUTE).toBe('_torn');
+    expect(FLOW_ATTRIBUTE).toBe('_flow');
+    expect(TORN_ATTRIBUTE).not.toBe(FLOW_ATTRIBUTE);
+    expect(tornShareLines.define).not.toBe(tornLines.define);
+    // The tear's own lines are those of before the name stood: the way down the fall is read twice in them, the maker's number nowhere.
+    for (const trace of SHARE_TRACES) expect(tornLines.torn.includes(trace) || tornLines.pars.includes(trace), trace).toBe(false);
+    expect(tornLines.torn.split(tornShareLines.down)).toHaveLength(2);
+    expect(tornLines.torn.split('vLookFlow.y')).toHaveLength(3);
+  });
+
+  it('draws a mesh without the number byte for byte as before the name stood: every surface of the look file, by every way its grain is found, torn or not; and a surface that is not torn the same on a mesh that carries the number', () => {
+    for (const look of [bare, torn]) for (const name of [...surfaceNames(look), null]) for (const grain of GRAINS) for (const tint of name === WATER ? [false, true] : [false]) {
+      const never = asked(look, name, grain, tint, null);
+      // What the cases above prove of a surface, they prove of this one: it is the one they compile.
+      expect(whole(never), `${name}, ${grain}`).toBe(whole(compiled(look, name, grain, tint)));
+      const isTorn = look === torn && name === WATER && grain === 'flow';
+      for (const has of isTorn ? [false] : [false, true]) {
+        const told = asked(look, name, grain, tint, has);
+        expect(whole(told), `${name}, ${grain}, ${has}`).toBe(whole(never));
+        // Not one field of the material is set: the function the drawer calls and the defines are the very objects of before.
+        expect(told.untouched, `${name}, ${grain}, ${has}`).toBe(true);
+        for (const trace of SHARE_TRACES) expect(told.vertexShader.includes(trace) || told.fragmentShader.includes(trace) || Object.hasOwn(told.material.defines ?? {}, trace), `${name}, ${grain}, ${has}, ${trace}`).toBe(false);
+      }
+    }
+  });
+
+  it('on torn water whose mesh carries the number, lays one line of the tear otherwise, hands the number from the points to the pixels, and sets one define more; nothing else changes', () => {
+    for (const tint of [false, true]) {
+      const down = asked(torn, WATER, 'flow', tint, false);
+      const by = asked(torn, WATER, 'flow', tint, true);
+      expect(by.untouched).toBe(false);
+      // The fragment's text: the one line otherwise, one varying more. Put back, it is the text of the tear by the way down the fall.
+      expect(by.fragmentShader.split(tornShareLines.by)).toHaveLength(2);
+      expect(by.fragmentShader.split(tornShareLines.down)).toHaveLength(1);
+      expect(by.fragmentShader.split(tornShareLines.pars)).toHaveLength(2);
+      expect(by.fragmentShader.replace(tornShareLines.pars, '').replace(tornShareLines.by, tornShareLines.down)).toBe(down.fragmentShader);
+      // The gaps' grain is read down the flow as before; the tear's uniforms stand; the pixel is left out by the same line.
+      expect(by.fragmentShader).toContain('float sfTearGrain = sfFbm(vec3(sfP.x / uSfTear.z, vLookFlow.y / uSfTear.y, sfP.z / uSfTear.z) + 113.0);');
+      expect(by.fragmentShader).toContain('float sfTearCut = uSfTear.x * sfTearDown * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfTear.z));');
+      expect(by.fragmentShader).toContain('if (sfTearGrain < sfTearCut) discard;');
+      expect(by.fragmentShader.split('discard')).toHaveLength(down.fragmentShader.split('discard').length);
+      // The vertex's text: the attribute and its varying declared once, handed on once. Taken out, it is the text of before.
+      expect(by.vertexShader.split(tornShareLines.vertexPars)).toHaveLength(2);
+      expect(by.vertexShader.split(tornShareLines.vertex)).toHaveLength(2);
+      expect(by.vertexShader.replace(tornShareLines.vertexPars, '').replace(tornShareLines.vertex, '')).toBe(down.vertexShader);
+      expect(tornShareLines.vertexPars).toContain(`attribute float ${TORN_ATTRIBUTE};`);
+      expect(tornShareLines.vertex).toContain(`vLookTorn = ${TORN_ATTRIBUTE};`);
+      // No uniform more, none less, none changed; the program's key the surface's own; one define more.
+      expect(plain(by.uniforms)).toBe(plain(down.uniforms));
+      expect(by.key).toBe(down.key);
+      const { [tornShareLines.define]: _define, ...defines } = by.material.defines as Record<string, unknown>;
+      expect(Object.hasOwn(by.material.defines ?? {}, tornShareLines.define)).toBe(true);
+      expect(defines).toEqual(down.material.defines ?? {});
+      expect([by.material.transparent, by.material.opacity, by.material.depthWrite, by.material.side, by.material.alphaTest]).toEqual([down.material.transparent, down.material.opacity, down.material.depthWrite, down.material.side, down.material.alphaTest]);
+    }
+    // The line laid: the number of the point, held in 0 to 1; no light, no air, no uniform.
+    expect(tornShareLines.by).toBe('float sfTearDown = clamp(vLookTorn, 0.0, 1.0);');
+    for (const word of ['uSf', 'uLook', 'vLookFlow', 'reflectedLight', 'gl_FragColor', 'discard']) expect(tornShareLines.by.includes(word), word).toBe(false);
+  });
+
+  it('is asked once for each mesh a material is worn by: the same answer again changes nothing, another answer is a loud failure, and a text that holds a place twice is one', () => {
+    for (const first of [false, true]) {
+      const m = surfaceMaterial(WATER, torn, facts, 'flow');
+      layTornShare(m, first);
+      const [was, defines] = [m.onBeforeCompile, m.defines];
+      layTornShare(m, first);
+      expect(m.onBeforeCompile).toBe(was);
+      expect(m.defines).toBe(defines);
+      expect(() => layTornShare(m, !first), String(first)).toThrow(/worn by a mesh that carries _torn and by a mesh that does not/);
+      expect(m.onBeforeCompile).toBe(was);
+      expect(m.defines).toBe(defines);
+    }
+    // A surface that is not torn may be worn by both: it reads neither.
+    const dry = surfaceMaterial(WATER, bare, facts, 'flow');
+    expect(() => { layTornShare(dry, true); layTornShare(dry, false); }).not.toThrow();
+    // A vertex text that holds a place twice: laid nowhere.
+    const m = surfaceMaterial(WATER, torn, facts, 'flow');
+    layTornShare(m, true);
+    const twice = { uniforms: {}, vertexShader: `${THREE.ShaderLib.standard.vertexShader}\n#include <project_vertex>`, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    expect(() => m.onBeforeCompile(twice as never, null as never)).toThrow(/_torn.*2 times/);
+    // A text without the surface's body: the tear is not laid in it, and the number is not read.
+    const none = { uniforms: {}, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <opaque_fragment>' };
+    expect(() => m.onBeforeCompile(none as never, null as never)).not.toThrow();
+    for (const trace of SHARE_TRACES) expect(none.vertexShader.includes(trace) || none.fragmentShader.includes(trace), trace).toBe(false);
+  });
+
+  it('cuts by the number of the point: nothing at 0, the row\'s number at 1, in step between, held in 0 to 1, whatever the way down the fall; far water is whole as before', () => {
+    const tear = torn.surfaces.byName[WATER].tear!;
+    const near = tear.tearM[1] / 10;
+    expect(tearCutShare(tear, 0, near)).toBe(0);
+    expect(tearCutShare(tear, 1, near)).toBeCloseTo(tear.tear01, 12);
+    expect(tearCutShare(tear, 0.5, near)).toBeCloseTo(tear.tear01 / 2, 12);
+    expect(tearCutShare(tear, 0.25, near)).toBeCloseTo(tear.tear01 / 4, 12);
+    expect(tearCutShare(tear, -3, near)).toBe(0);
+    expect(tearCutShare(tear, 7, near)).toBeCloseTo(tear.tear01, 12);
+    // Where the number is 1 the cut is the one of water `tearOverM` and more down its fall.
+    expect(tearCutShare(tear, 1, near)).toBeCloseTo(tearCut(tear, tear.overM, near), 12);
+    for (const pixel of [0.5, 1, 2, 50]) expect(tearCutShare(tear, 1, pixel * tear.tearM[1]), String(pixel)).toBeCloseTo(tearCut(tear, 10 * tear.overM, pixel * tear.tearM[1]), 12);
+    expect(tearCutShare(tear, 1, 2 * tear.tearM[1])).toBe(0);
+  });
+
+  it('is asked by the dresser of a built model for every mesh: torn water without the number is dressed as before, with it by the number, and no other surface reads it', () => {
+    const cfg = readRawConfig(root) as unknown as Record<string, unknown>;
+    const layout = read(config.world.layout.path);
+    const lookFile = read(config.look.file) as Raw;
+    for (const [key, v] of Object.entries(TEAR)) { lookFile.surfaces.byName[WATER][key] = v; lookFile.surfaces.byName[WATER][`${key}Note`] = 'A number of the test.'; }
+    const other = surfaceNames(torn).find((name) => name !== WATER) as string;
+    const mesh = (name: string, torn01: boolean) => {
+      const g = new THREE.BoxGeometry(1, 1, 1);
+      const count = g.getAttribute('position').count;
+      g.setAttribute(FLOW_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(2 * count), 2));
+      g.setAttribute(TINT_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(count), 1));
+      if (torn01) g.setAttribute(TORN_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(count), 1));
+      return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ name }));
+    };
+    const drawn = (m: THREE.Mesh) => {
+      const material = m.material as THREE.MeshStandardMaterial;
+      const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      material.onBeforeCompile(shader as never, null as never);
+      return { ...shader, key: material.customProgramCacheKey(), defines: material.defines ?? {}, names: Object.keys(shader.uniforms).sort() };
+    };
+    const hook = makeLook({ config: cfg, layout, inventory: null, lookFile }, null);
+    const [down, by, dry, dryWith] = [mesh(WATER, false), mesh(WATER, true), mesh(other, false), mesh(other, true)];
+    for (const m of [down, by, dry, dryWith]) hook.dressModel(null, m);
+    const [a, b, c, d] = [drawn(down), drawn(by), drawn(dry), drawn(dryWith)];
+    // Torn water without the number: the tear by the way down the fall, no trace of the number.
+    expect(a.fragmentShader.split(tornLines.torn)).toHaveLength(2);
+    expect(Object.hasOwn(a.defines, tornLines.define)).toBe(true);
+    for (const trace of SHARE_TRACES) expect(a.vertexShader.includes(trace) || a.fragmentShader.includes(trace) || Object.hasOwn(a.defines, trace), trace).toBe(false);
+    // With the number: the same texts but for the one line, the varying and the attribute; the same uniforms and key; one define more.
+    expect(b.fragmentShader.replace(tornShareLines.pars, '').replace(tornShareLines.by, tornShareLines.down)).toBe(a.fragmentShader);
+    expect(b.fragmentShader).not.toBe(a.fragmentShader);
+    expect(b.vertexShader.replace(tornShareLines.vertexPars, '').replace(tornShareLines.vertex, '')).toBe(a.vertexShader);
+    expect(b.vertexShader).not.toBe(a.vertexShader);
+    expect(b.names).toEqual(a.names);
+    expect(b.key).toBe(a.key);
+    const { [tornShareLines.define]: _define, ...defines } = b.defines as Record<string, unknown>;
+    expect(Object.hasOwn(b.defines, tornShareLines.define)).toBe(true);
+    expect(defines).toEqual(a.defines);
+    // Another surface: the same with the number on its mesh as without.
+    expect([d.vertexShader, d.fragmentShader, d.names, d.key, d.defines]).toEqual([c.vertexShader, c.fragmentShader, c.names, c.key, c.defines]);
+    for (const trace of SHARE_TRACES) expect(d.vertexShader.includes(trace) || d.fragmentShader.includes(trace) || Object.hasOwn(d.defines, trace), trace).toBe(false);
+    // One material of a file worn by a mesh with the number and by one without: the dresser fails loudly.
+    const shared = new THREE.MeshStandardMaterial({ name: WATER });
+    const [first, second] = [mesh(WATER, true), mesh(WATER, false)];
+    first.material = shared;
+    second.material = shared;
+    expect(() => makeLook({ config: cfg, layout, inventory: null, lookFile }, null).dressModel(null, new THREE.Group().add(first, second))).toThrow(/carries _torn/);
+  });
+
+  it('stands in the torrents\' made files as the maker writes it: `_TORN` one number a point in 0 to 1, whole bodies and torn veils; `_FLOW` two numbers in metres, the second the way down the fall, never under 0', () => {
+    const table = read('public/models/escape/made/models.json') as { parts: { part: string; file: string }[]; dressing: { part: string }[] };
+    const row = table.parts.find((part) => part.part === table.dressing[0].part)!;
+    for (const folder of ['public/models/escape/made', 'public/models/escape/made/rough']) {
+      const bytes = readFileSync(resolve(root, folder, row.file));
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const jsonLength = view.getUint32(12, true);
+      const doc = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { meshes: { primitives: { attributes: Record<string, number> }[] }[]; accessors: { bufferView: number; componentType: number; count: number; type: string }[]; bufferViews: { byteOffset: number; byteLength: number }[]; materials: { name: string }[] };
+      const bin = 20 + jsonLength + 8;
+      expect(doc.meshes).toHaveLength(1);
+      expect(doc.meshes[0].primitives).toHaveLength(1);
+      expect(doc.materials.map((m) => m.name)).toEqual([WATER]);
+      const attributes = doc.meshes[0].primitives[0].attributes;
+      // The names the loader hands on as the look's (`_flow`, `_tint`, `_torn`).
+      for (const name of [FLOW_ATTRIBUTE, TINT_ATTRIBUTE, TORN_ATTRIBUTE]) expect(Object.keys(attributes), name).toContain(name.toUpperCase());
+      const floats = (name: string, type: string): Float32Array => {
+        const accessor = doc.accessors[attributes[name]];
+        expect([accessor.componentType, accessor.type], name).toEqual([5126, type]);
+        const at = doc.bufferViews[accessor.bufferView];
+        return new Float32Array(bytes.buffer.slice(bytes.byteOffset + bin + at.byteOffset, bytes.byteOffset + bin + at.byteOffset + at.byteLength));
+      };
+      const [tornOf, flow] = [floats('_TORN', 'SCALAR'), floats('_FLOW', 'VEC2')];
+      const points = doc.accessors[attributes.POSITION].count;
+      expect(tornOf).toHaveLength(points);
+      expect(flow).toHaveLength(2 * points);
+      let [least, most, whole01, torn01, leastDown, mostDown] = [Infinity, -Infinity, 0, 0, Infinity, -Infinity];
+      for (let i = 0; i < points; i += 1) {
+        least = Math.min(least, tornOf[i]);
+        most = Math.max(most, tornOf[i]);
+        if (tornOf[i] === 0) whole01 += 1;
+        if (tornOf[i] > 0.5) torn01 += 1;
+        leastDown = Math.min(leastDown, flow[2 * i + 1]);
+        mostDown = Math.max(mostDown, flow[2 * i + 1]);
+      }
+      expect(least, folder).toBe(0);
+      expect(most, folder).toBeLessThanOrEqual(1);
+      // Whole water (the bodies) and torn water (the veils and the froth) both stand in the file.
+      expect(whole01 / points, folder).toBeGreaterThan(0.1);
+      expect(torn01 / points, folder).toBeGreaterThan(0.1);
+      // The way down the fall in metres from the lip: from 0, and no longer than a fall from the hall's top and its run over the floor.
+      expect(leastDown, folder).toBe(0);
+      expect(mostDown, folder).toBeGreaterThan(1);
+      expect(mostDown, folder).toBeLessThan(10);
+    }
+  });
+});

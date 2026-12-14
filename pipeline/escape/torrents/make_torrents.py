@@ -18,13 +18,13 @@ holds the two together to a millimetre.
 What it makes, in the frame of world/layout.json (metres, +y up): at each side wall one torrent, a handful of
 thick bodies of water that leave the wall through one lip, each on its own arc under the earth's pull, swollen and
 pinched along its fall into gouts and lumps; round each body its veils, shells of torn water that stand a
-little off it; and at the foot of each a low wide ridge of boiling water. Every point carries `_FLOW` and `_TINT`
-(how far it is foam), as the look's surface `torrent-water` reads them (src/world/surfaces.ts). `_FLOW`'s first
-number is metres across the fall. Its second is what the look tears water by (tear01: nothing where it is 0 or
-under, the row's whole number where it is 1 m or over, with the row's tearOverM at 1): on a body, its arc from
-the lip set back so far that it is under 0 everywhere (a body is whole); on a veil and on the ridge, how torn
-the water is at the point, 0 to 1. The normals are smooth: every point is shared by the faces round it, the seam
-of a jet included. No ribbon, no drop: what flies is the page's (src/scenes/escape/torrents.ts).
+little off it; and at the foot of each a low wide ridge of boiling water. Every point carries `_FLOW`, `_TINT`
+(how far it is foam) and `_TORN`, as the look's surface `torrent-water` reads them (src/world/surfaces.ts).
+`_FLOW` is two numbers in metres, across the fall and down it along the body's own arc, on every point (a veil
+has its body's). `_TORN` is one number, 0 to 1, no length: how torn the water is at the point, 0 whole, 1 the
+row's tear01 in full (the lead's ruling DD3, the deputy's note n4837 of Dec 13, 2026: the number has a name of
+its own and `_FLOW` keeps its one meaning). A body is 0 everywhere (whole); a veil and the ridge are torn. The
+normals are smooth: every point is shared by the faces round it, the seam of a jet included. No ribbon, no drop: what flies is the page's (src/scenes/escape/torrents.ts).
 """
 import hashlib
 import json
@@ -91,17 +91,19 @@ def smooth01(a, b, x):
 # ---------------------------------------------------------------------------------------------------------------
 class Mesh:
     def __init__(self):
-        self.p, self.flow, self.tint, self.uv, self.along, self.open, self.tris = [], [], [], [], [], [], []
+        self.p, self.flow, self.tint, self.uv, self.along, self.open, self.tris, self.torn = [], [], [], [], [], [], [], []
         self.count = 0
 
-    def add(self, p, flow, tint, uv, along, open_, tris):
+    def add(self, p, flow, tint, uv, along, open_, tris, torn=None):
         self.p.append(p); self.flow.append(flow); self.tint.append(tint); self.uv.append(uv); self.along.append(along); self.open.append(open_)
+        # How torn (_TORN): none where a shape hands none (a body).
+        self.torn.append(np.zeros(len(p)) if torn is None else torn)
         self.tris.append(tris + self.count)
         self.count += len(p)
 
     def done(self):
         return (np.concatenate(self.p), np.concatenate(self.flow), np.concatenate(self.tint), np.concatenate(self.uv),
-                np.concatenate(self.along), np.concatenate(self.open), np.concatenate(self.tris))
+                np.concatenate(self.along), np.concatenate(self.open), np.concatenate(self.tris), np.concatenate(self.torn))
 
 
 def grid_tris(rows, cols, wrap):
@@ -195,10 +197,9 @@ def jet(mesh, side, t, j, k, seed, detail):
             + t['foamFleck01'] * np.clip(fleck * 2.0, -1.0, 1.0) * grow)
     # How open a point lies to the light (the mask's blue): less in the hollows between the lumps and under the body.
     open_ = np.clip(0.78 + 0.9 * lump * grow, 0.35, 1.0) * (1 - 0.2 * np.clip(-ey, 0.0, 1.0))
-    # The body's own way down (_FLOW's second number) is its arc set back by wholeBackM, so that it is under 0 on the
-    # whole body: the look tears water only where that number is over 0 (src/world/surfaces.ts, tear01), and the
-    # body under the veils stays whole. The grain reads the same number and runs down the fall as before.
-    flow = np.stack([cz[:, None] + ex * A, ARC - t['wholeBackM']], -1).reshape(-1, 2)
+    # The body's own way down (_FLOW's second number) is its arc from the lip, in metres. The body hands no _TORN
+    # (0 on every point): the look tears nothing of it, and the body under the veils stays whole.
+    flow = np.stack([cz[:, None] + ex * A, ARC], -1).reshape(-1, 2)
     uv = np.stack([TH / (2 * np.pi), ARC], -1).reshape(-1, 2)
     along = np.stack([tx[:, None] + 0 * TH, ty[:, None] + 0 * TH, tz[:, None] + 0 * TH], -1).reshape(-1, 3)
     tris = grid_tris(along_n, round_n, True)
@@ -210,8 +211,8 @@ def jet(mesh, side, t, j, k, seed, detail):
     mesh.add(p, flow, np.clip(tint, 0.0, 1.0).reshape(-1), uv, along, np.clip(open_, 0.0, 1.0).reshape(-1), tris)
     # The veils: torn water round the body. Each is a shell of the body's own section, a little wider than the
     # body, that comes out of the body's face a short way under the lip and stands off it from there; its own
-    # lumps are larger than the body's. Its _FLOW's second number is not its arc but HOW TORN it is at the point,
-    # 0 (whole) to 1 (the look's whole tear01, with the look's tearOverM at 1 m): long strands down the fall, more
+    # lumps are larger than the body's. Its _FLOW is its body's (the arc in metres); HOW TORN it is at the point stands
+    # in _TORN, 0 (whole) to 1 (the look's whole tear01): long strands down the fall, more
     # of them torn away toward the foot and at the body's two edges, so that the water's outline is ragged and one
     # sees through its edges to the body and to what stands behind.
     ring0 = int(np.searchsorted(arc, t['veilFromM']))
@@ -250,7 +251,7 @@ def jet(mesh, side, t, j, k, seed, detail):
         vfleck = fbm(vlx * 4.1 + 90.0, vly * 4.1, vlz * 5.0, seed_v + 15, 2)
         vtint = veil['foam01'] + veil['foamOnStrand01'] * np.clip(-strand * 2.0, -1.0, 1.0) + t['foamOnCrest01'] * np.clip(vlump * 2.0, -0.5, 1.0) + t['foamFleck01'] * np.clip(vfleck * 2.0, -1.0, 1.0)
         vopen = np.clip(0.82 + 0.9 * vlump * vgrow, 0.4, 1.0)
-        vflow = np.stack([cz[ring0:, None] + vex * VA, torn], -1).reshape(-1, 2)
+        vflow = np.stack([cz[ring0:, None] + vex * VA, VARC], -1).reshape(-1, 2)
         vuv = np.stack([VTH / (2 * np.pi), VARC], -1).reshape(-1, 2)
         valong = np.stack([tx[ring0:, None] + 0 * VTH, ty[ring0:, None] + 0 * VTH, tz[ring0:, None] + 0 * VTH], -1).reshape(-1, 3)
         vtris = grid_tris(along_n - ring0, vr, True)
@@ -258,7 +259,7 @@ def jet(mesh, side, t, j, k, seed, detail):
         centre = np.array([cx[ring0], cy[ring0], cz[ring0]])
         if np.dot(np.cross(b_ - a_, c_ - a_), (a_ + b_ + c_) / 3 - centre) < 0:
             vtris = vtris[:, ::-1]
-        mesh.add(vp, vflow, np.clip(vtint, 0.0, 1.0).reshape(-1), vuv, valong, np.clip(vopen, 0.0, 1.0).reshape(-1), vtris)
+        mesh.add(vp, vflow, np.clip(vtint, 0.0, 1.0).reshape(-1), vuv, valong, np.clip(vopen, 0.0, 1.0).reshape(-1), vtris, smooth01(0.0, 1.0, torn).reshape(-1))
     return {'reachX': float(cx[-1]), 'fallS': float(T), 'arcM': float(arc[-1]), 'z': float(cz[-1]), 'halfM': float(a[-1])}
 
 
@@ -292,10 +293,11 @@ def ridge(mesh, side, t, feet, k, seed, detail):
     fleck = fbm(X / 0.09 + 13.0, 0 * X + 4.0, Z / 0.09, seed + 79, 2)
     tint = f['foam01'] + f['foamOnCrest01'] * np.clip(big * 2.0, -1.0, 1.0) + f['foamFleck01'] * np.clip(fleck * 2.0, -1.0, 1.0) + f['foamAtFoot01'] * heap
     open_ = np.clip(0.8 + 0.9 * big, 0.4, 1.0)
-    # The ridge's _FLOW's second number is how torn it is, as a veil's: whole on the heap's middle (tornOnHeap01), more
-    # torn toward its rim (tornAtRim01), in patches of the heaps' own size: froth that thins out over the water.
+    # The ridge's _TORN is how torn it is, as a veil's: whole on the heap's middle (tornOnHeap01), more torn toward
+    # its rim (tornAtRim01), in patches of the heaps' own size: froth that thins out over the water. Its _FLOW's
+    # second number is the fall's arc and on from the foot, in metres.
     torn = np.clip(f['tornAtRim01'] + (f['tornOnHeap01'] - f['tornAtRim01']) * smooth01(0.0, f['tornHeap01'], heap) + f['tornPatch01'] * 2.0 * big, 0.0, 1.0)
-    flow = np.stack([Z, torn], -1).reshape(-1, 2)
+    flow = np.stack([Z, arc_m + far], -1).reshape(-1, 2)
     uv = np.stack([W, arc_m + far], -1).reshape(-1, 2)
     fl = np.maximum(far, 1e-6)
     along = np.stack([into * dx / fl, 0 * dx, dz / fl], -1).reshape(-1, 3)
@@ -303,7 +305,7 @@ def ridge(mesh, side, t, feet, k, seed, detail):
     a_, b_, c_ = p[tris[0, 0]], p[tris[0, 1]], p[tris[0, 2]]
     if np.cross(b_ - a_, c_ - a_)[1] < 0:
         tris = tris[:, ::-1]
-    mesh.add(p, flow, np.clip(tint, 0.0, 1.0).reshape(-1), uv, along, open_.reshape(-1), tris)
+    mesh.add(p, flow, np.clip(tint, 0.0, 1.0).reshape(-1), uv, along, open_.reshape(-1), tris, smooth01(0.0, 1.0, torn).reshape(-1))
     return {'footX': foot_x, 'footHalfM': half_w + f['sideM']}
 
 
@@ -327,7 +329,7 @@ def build(shapes, detail):
         r = ridge(mesh, side, t, feet, k, shapes['seed'], detail)
         told.append({'wall': side['wall'], 'into': side['into'], 'atZ': side['atZ'], 'fromY': side['fromY'], 'widthM': side['widthM'],
                      'jets': len(feet), 'fallS': round(max(q['fallS'] for q in feet), 3), 'footX': round(r['footX'], 3), 'footHalfM': round(r['footHalfM'], 3)})
-    p, flow, tint, uv, along, open_, tris = mesh.done()
+    p, flow, tint, uv, along, open_, tris, torn = mesh.done()
     # Held in the hall: never over the top (brought down softly, so that no crest is cut flat), never far under the floor.
     top, soft = t['topYM'] - 0.004, 0.08
     over = p[:, 1] > top - soft
@@ -350,7 +352,7 @@ def build(shapes, detail):
         face = own[np.abs(own[:, 0]) >= np.abs(own[:, 0]).max() - 1e-3]
         lips['left' if side['wallX'] < 0 else 'right'] = {'min': [round(float(v), 4) for v in face.min(0)], 'max': [round(float(v), 4) for v in face.max(0)], 'points': int(len(face))}
     return {'p': p, 'n': n.astype(np.float32), 'flow': flow.astype(np.float32), 'tint': tint.astype(np.float32), 'uv': uv.astype(np.float32),
-            'along': along.astype(np.float32), 'open': open_.astype(np.float32), 'tris': tris.astype(np.uint32), 'each': told, 'broughtDown': brought, 'lips': lips}
+            'along': along.astype(np.float32), 'open': open_.astype(np.float32), 'torn': np.clip(torn, 0.0, 1.0).astype(np.float32), 'tris': tris.astype(np.uint32), 'each': told, 'broughtDown': brought, 'lips': lips}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -365,6 +367,7 @@ def glb_of(m):
     blocks = [
         ('_TINT', m['tint'].reshape(-1, 1), 5126, 'SCALAR', 34962),
         ('_FLOW', m['flow'], 5126, 'VEC2', 34962),
+        ('_TORN', m['torn'].reshape(-1, 1), 5126, 'SCALAR', 34962),
         ('POSITION', m['p'], 5126, 'VEC3', 34962),
         ('NORMAL', m['n'], 5126, 'VEC3', 34962),
         ('TEXCOORD_0', m['uv'], 5126, 'VEC2', 34962),

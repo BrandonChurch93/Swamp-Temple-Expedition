@@ -1626,6 +1626,17 @@ export const ALONG_ATTRIBUTE = '_along';
 export const FLOW_ATTRIBUTE = '_flow';
 
 /**
+ * The attribute a maker of torn water writes on each point beside its flow: one number, no length, how torn the
+ * water is at the point, from 0 (whole: nothing of it is cut away) to 1 (the row's `tear01` in full). On a mesh
+ * that carries it the cut is the row's `tear01` times this number, and the row's `tearOverM` is not read: the maker
+ * says where the water breaks, point by point; the gaps' grain is read down the flow's second number as on every
+ * running water. A mesh without it is torn by its way down the fall, as before the name stood (see layTornShare).
+ * The loader hands a file's `_TORN` over under this name. (The lead's ruling DD3, the deputy's note n4837 of
+ * Dec 13, 2026: the number has a name of its own, and the flow's two numbers keep their one meaning everywhere.)
+ */
+export const TORN_ATTRIBUTE = '_torn';
+
+/**
  * Where the grain of a built mesh runs: by the maker's flow coordinates where the file has them, else along the
  * maker's own direction where the file has one, else along its tangents, else up.
  */
@@ -1900,6 +1911,67 @@ function layTear(material: THREE.MeshStandardMaterial, tear: Tear): void {
   };
   // The program's key is left as it is; the define tells the program with the lines from the one without.
   material.defines = { ...(material.defines ?? {}), [TEAR_DEFINE]: '' };
+}
+
+// How torn, by the maker (`_torn`, TORN_ATTRIBUTE; the lead's ruling DD3, the deputy's note n4837 of Dec 13, 2026).
+// The tear's lines above grow the cut by the way down the fall alone. A maker that knows where its water breaks
+// (a whole body under torn veils, froth that thins out at a rim) says it point by point in an attribute of its own,
+// and for a mesh that carries it one line of the tear is laid otherwise: the cut's growth is the attribute, not
+// the way down the fall. The gaps' grain, the cut's falling away with the pixel's width, the foam at a gap's edge
+// and the two uniforms are as above. Whether a mesh carries the attribute is known where the mesh is dressed, not
+// where its surface is made, so this is asked for each mesh after its surface is made (layTornShare). A surface
+// that is not torn takes nothing, whatever its mesh carries; a torn surface on a mesh without the attribute takes
+// nothing either and is drawn by the lines, the uniforms, the key and the defines of before the name stood. One
+// material worn by a mesh with the attribute and by a mesh without it is a loud failure: one program cannot read
+// both. A text that does not hold the tear takes no line; one that holds a place not exactly once is a loud failure.
+const TORN_SHARE_DEFINE = 'LOOK_TORN_SHARE';
+const TORN_SHARE_AT = ['#include <common>', '#include <project_vertex>'] as const;
+const TORN_SHARE_PARS = /* glsl */ `
+varying float vLookTorn;`;
+const TORN_SHARE_DOWN = 'float sfTearDown = smoothstep(0.0, uSfTear.w, vLookFlow.y);';
+const TORN_SHARE_DOWN_BY = 'float sfTearDown = clamp(vLookTorn, 0.0, 1.0);';
+/**
+ * The lines that tear running water by the maker's own number: what the fragment's text declares more, the one line
+ * of the tear that is taken out (`down`) and the line laid in its place (`by`), what the vertex's text declares and
+ * hands on, and the define of the material that tells the program apart.
+ */
+export const tornShareLines: { pars: string; down: string; by: string; vertexPars: string; vertex: string; define: string } = {
+  pars: TORN_SHARE_PARS, down: TORN_SHARE_DOWN, by: TORN_SHARE_DOWN_BY,
+  vertexPars: `\nattribute float ${TORN_ATTRIBUTE};\nvarying float vLookTorn;`, vertex: `\nvLookTorn = ${TORN_ATTRIBUTE};`, define: TORN_SHARE_DEFINE,
+};
+/** The cut on a mesh that carries the maker's number: the row's `tear01` times it (held in 0 to 1), whole up to a pixel half as wide as a gap, none from a pixel twice as wide. */
+export function tearCutShare(tear: Tear, torn01: number, pixelM: number): number {
+  return tear.tear01 * Math.min(1, Math.max(0, torn01)) * (1 - smooth01(0.5, 2, pixelM / tear.tearM[1]));
+}
+const tornShareAsked = new WeakMap<THREE.Material, boolean>();
+/**
+ * Says of one mesh's dressed material whether the mesh carries the maker's number of how torn it is (`has`). Asked
+ * once for every mesh a material is worn by, after the surface is made. Not torn: nothing. Torn and `has`: the one
+ * line, the attribute and one define more. Torn, worn by one mesh with the number and one without: it throws.
+ */
+export function layTornShare(material: THREE.MeshStandardMaterial, has: boolean): void {
+  if (!Object.hasOwn(material.defines ?? {}, TEAR_DEFINE)) return;
+  const asked = tornShareAsked.get(material);
+  if (asked !== undefined) {
+    if (asked !== has) throw new Error(`Torn water: the surface "${material.name}" is worn by a mesh that carries ${TORN_ATTRIBUTE} and by a mesh that does not; one material cannot read both. Give the two meshes materials of their own.`);
+    return;
+  }
+  tornShareAsked.set(material, has);
+  if (!has) return;
+  const before = material.onBeforeCompile;
+  const times = (text: string, piece: string): number => text.split(piece).length - 1;
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer);
+    // A text the tear was not laid in: nothing is torn, and nothing is read.
+    if (times(shader.fragmentShader, TEAR) === 0) return;
+    for (const [text, at] of [[shader.fragmentShader, TORN_SHARE_AT[0]], [shader.fragmentShader, TORN_SHARE_DOWN], [shader.vertexShader, TORN_SHARE_AT[0]], [shader.vertexShader, TORN_SHARE_AT[1]]] as const) {
+      if (times(text, at) !== 1) throw new Error(`Torn water by the maker's number (${TORN_ATTRIBUTE}) finds the line "${at}" ${times(text, at)} times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.`);
+    }
+    shader.vertexShader = shader.vertexShader.replace(TORN_SHARE_AT[0], () => `${TORN_SHARE_AT[0]}${tornShareLines.vertexPars}`).replace(TORN_SHARE_AT[1], () => `${TORN_SHARE_AT[1]}${tornShareLines.vertex}`);
+    shader.fragmentShader = shader.fragmentShader.replace(TORN_SHARE_AT[0], () => `${TORN_SHARE_AT[0]}${TORN_SHARE_PARS}`).replace(TORN_SHARE_DOWN, () => TORN_SHARE_DOWN_BY);
+  };
+  // The program's key is left as it is; the define tells the program that reads the number from the one that does not.
+  material.defines = { ...(material.defines ?? {}), [TORN_SHARE_DEFINE]: '' };
 }
 
 // A surface's own glow with a pale middle (`glowCore01` under surfaces.byName, a key a row may leave out): where the
