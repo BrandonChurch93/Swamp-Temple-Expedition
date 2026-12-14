@@ -159,10 +159,32 @@ files; shared files asked line by line.
   escape.walker). Answered the deputy's note n4832 (a new rule: no clip or film-tier still under 2,400 MB free
   memory or 800 MB free work disk; a measured list of what could be made again; /dev/shm/prev06 is not mine).
   Measured only, nothing removed. The clone stands on agent/escape-water, tree clean. Started nothing after.
+- 6:24 PM MT, Dec 13: the deputy's notes n4837 (DD2: mist keys stay as commit 33be36fa3 alone on this line; DD3: the
+  "how torn" number takes a name of its own, `_FLOW` keeps its one meaning), n4840 (one reader: job 1 3.4 of 10,
+  trial (c) 2.9; FF2: next water work is fine material, soft edges, spray, translucent amber with glints, froth and
+  splash at the feet; no height changes), n4842 (stand on job 1's line as work), n4843 (II2: yes to `_TORN` and to
+  three added lines in `src/world/outside.ts`; before any landing the built site's total against 400 MB).
+  DD3 done on `agent/escape-water`: c3be97b62 (the name) and 9f1d784e7 (parts), pushed. The maker writes `_TORN`
+  (one float a point; bodies 0) and `_FLOW` is metres again; `src/world/surfaces.ts` +72 lines, none changed
+  (`TORN_ATTRIBUTE`, `layTornShare`, `tearCutShare`, `tornShareLines`); `src/world/outside.ts` +3 lines;
+  `tests/world/torn-water.test.ts` 4 cases to 11, none changed; `tearM` 0.08, 0.3 to 1.3, 0.045.
+  MEASURED: attributes 7 to 8; the made file 8,930,656 to 9,321,044 B (limit 10,485,760), the smaller set 2,940,892
+  to 3,069,996 B; draw calls 2,226 and 22,636,926 triangles drawn at escape.test, preview, as the head before;
+  169.3 s to draw (167.9 before). Tests one file at a time, green: torrents 8, torrents-top 1, made 9,
+  hero-escape-torrents 4, escape-waters 5, torn-water 11, flying-round 9, flying-water 6, risen-water 12, surfaces
+  71, index 37, draw 14, particles 13, standins 39, wear 4, thrown 11, flooded-walls 3, flooded-heads 5, outside 22,
+  alligator-trial 15, glow 9, maps 21; tsc clean. Still linden: escape.test, preview, tick 900, seed 1936, head
+  9f1d784e7. My eye, not a score: the torn veils are blotchier than alder's (larger pale flakes with hard edges),
+  so I believe it a little worse than alder; alder is no longer the head's picture.
 
 ## Next
 
-1. Wait for the deputy's word on the hand-in of Dec 13 (job 1 and trial (c)). Nothing lands; trial (c) is never joined.
+1. FF2's first sentence on `agent/escape-water` (as work): many small drops, beads and blurred streaks with soft
+   edges and spray, translucent amber with bright glints, froth and splash at the feet in place of the smooth
+   mounds. Lips as they are; no test edited; mist keys neutral by default; shared files asked line by line.
+   Tries not meant to keep go on a trial line. Nothing lands; trial (c) is never joined.
+1a. If measurable: whose are the pale scrap bottom-left and the white patch on the water lower right (draw main's
+   escape.test in a worktree of its own and compare, unmarked).
 2. Open, my belief: the torn edges are hard (alpha cut), so near to the strands read as straw; softer edges would
    need a line in the shared shader, which I have not asked for. The wall-side flakes; the froth on the pool.
 
