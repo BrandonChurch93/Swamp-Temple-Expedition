@@ -9,6 +9,7 @@ import { softwareWords } from './local-browser.mjs';
 import { sha256Of } from './record.mjs';
 import { LOCAL_FOLDER, REFERENCE, referenceRecord, referenceRecordPath } from './render-local-core.mjs';
 import { STILL_TIER, drawStill, stillFormat, stillFrame, stillOpening, stillTake, stillWords } from './render-local-still.mjs';
+import { contextWords } from './page-context.mjs';
 import { telling } from './page-rows.mjs';
 
 const round = (n, places = 3) => (typeof n === 'number' && Number.isFinite(n) ? +n.toFixed(places) : null);
@@ -93,7 +94,8 @@ export async function runReference({ flags = {}, config, say = console.log, load
   try {
     const graphics = session?.info?.graphics ?? null;
     if (typeof graphics?.renderer !== 'string' || graphics.renderer.trim() === '') throw new Error('the page gave no words on its renderer: the record of a reference holds them, so nothing was drawn or written');
-    const { drawn, first } = await drawStill({ session, capture, config, read, frame, format });
+    const { drawn, first, context } = await drawStill({ session, capture, config, read, frame, format });
+    if (context?.asked) say(`render:reference: the page's drawing context behind frame ${frame}: ${contextWords(context)}`);
     next('the still is drawn; next: the writing of the still and its record');
     const written = writeReference({
       still, png: drawn.png, commit: code.commit, graphics, over: flags.over === true, pixelSha256: drawn.pixelSha256 ?? null,

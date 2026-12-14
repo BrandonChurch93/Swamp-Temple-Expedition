@@ -131,6 +131,12 @@ Not in `package.json` today: `mix`. The kit plans it for the soundtrack (`kit/05
 
 A DRAFT. These steps have never yet been run on a machine with a graphics card: the command behind them is built and is tested with stand-ins only, on machines that have none. Nothing of the film has been drawn with it, and no final render is started without Brandon's word.
 
+UNKNOWN until they are measured on the machine that renders, once Brandon has given his word for a render:
+
+- how the opening of the machine's own Chrome behaves there (`npm run render:local`, the test step and the go step): every test of it uses a stand-in browser or the cloud's headless one;
+- how `npm run render:local` and `npm run stress` behave on a graphics card: neither has run on one, and every second and every number they have printed so far is of software drawing;
+- whether that Chrome obeys the two switches that ease or turn off its watch over the graphics process, `--gpu-watchdog-timeout-seconds` and `--disable-gpu-watchdog`: no command of this repo passes either switch.
+
 The kit plans the final render on a machine with a graphics card, as two steps: one still first, then the whole film (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178). After them come the copy into `deliver/` and the two steps that delete. Both steps that draw run in the Chrome that is installed on that machine. The command downloads no browser. It looks for Chrome in its usual place; `--chrome <path>` names another. Both steps read what the page itself says it draws with, and refuse to draw where that names a software renderer.
 
 Before either step, on that machine: a fresh clone of this repo, Node 20 or newer, `npm ci`, and ffmpeg with ffprobe on the path.
@@ -147,6 +153,8 @@ It writes two files, which travel together with the hand-off and are not committ
 - `out/work/render-local/reference/reference.json`, its record: the commit, the format, the tier, the frame, the PNG's length and sha256, and the page's own words on its renderer. The cloud has no graphics card, so this one step may draw in software, and the record says so in words.
 
 On the machine with the graphics card the test step expects the two at the same two paths, inside the clone, which stands at the same commit. Copy both there, side by side, under the same names. `--out <file.png>` writes them elsewhere under `out/work/` or outside the tree, never under `deliver/`; the record always lies beside the still, under the same name ending `.json`. A reference that lies there is written over only with `--over`.
+
+Both this step and the test step ask the page, behind the reading of the hands after each frame and before anything is written, whether its drawing context was lost: the canvas's own answer, and a count of the times it was lost and given back since the tool's first question. A context that fell ends the step in words with a code that is not 0, and neither a still nor a record is written. A still whose pixels are all of one value is refused the same way. `npm run stress` and `npm run budget` ask the same question behind every frame. On Dec 14, 2026, before these checks, the cloud wrote a reference that was black in every pixel; no such still is a reference.
 
 Step 1, the test. It draws one still at the film's size and tier, holds it against the same still as the cloud drew it, prints the PSNR, the seconds the frame took and the machine, and stops.
 

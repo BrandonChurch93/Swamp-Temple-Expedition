@@ -71,6 +71,7 @@ import { filmRunSettings, takesOfShots } from './lib/film-command.mjs';
 import { chunkPlan, reuse, secondProof, shotsOf } from './lib/film-core.mjs';
 import { readStanding, runFilm } from './lib/film-run.mjs';
 import { softwareWords } from './lib/local-browser.mjs';
+import { contextWords } from './lib/page-context.mjs';
 import { decodePng, pngSize } from './lib/png.mjs';
 import { WORLD_ADDRESS } from './lib/preset-core.mjs';
 import { freeDiskGb, readCommit, readMachine, sha256OfFile, writeJson } from './lib/record.mjs';
@@ -166,7 +167,8 @@ async function testStep({ flags, config, say: tell, folder, load, readTake, mach
   const session = await openChecked(open, stillOpening({ format, read, chrome: flags.chrome }));
   try {
     const say = sayer(folder, tell);
-    const { drawn, first } = await drawStill({ session, capture, config, read, frame, format });
+    const { drawn, first, context } = await drawStill({ session, capture, config, read, frame, format });
+    if (context?.asked) say(`render:local --test: the page's drawing context behind frame ${frame}: ${contextWords(context)}`);
     const psnr = psnrOfStills({ drawn: decodePng(drawn.png), reference });
     const note = listOf(folder);
     note('folder', 'test'); note('file', 'test/still.png');

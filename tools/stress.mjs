@@ -39,6 +39,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { diskFault } from './lib/film-core.mjs';
+import { contextHolds } from './lib/page-context.mjs';
 import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { freeDiskGb, readCodeHashes, readToolState, sha256OfFile } from './lib/record.mjs';
 import { worldFaults } from './lib/seq-core.mjs';
@@ -110,6 +111,8 @@ export async function runStress({ flags, config = readConfig(), capture, readTak
     const after = worldFaults({ world: session.info.world, query, loaded, take: read.take });
     if (after.length) throw new Error(`the page did not play the take: ${after.join('; ')}`);
     result.record = capture.recordOf(session, { drawnBy: readToolState() });
+    // The question to the page whether its drawing context fell (tools/lib/page-context.mjs): here once, and behind every frame.
+    await contextHolds(session, 'before the first frame');
 
     for (const span of spans) {
       const key = spanKey({ hashes: session.info.hashes, code, browser: session.browser?.version, host, take: read.sha256, span, tier: run.tier, width: run.width, height: run.height, settings });
@@ -132,6 +135,8 @@ export async function runStress({ flags, config = readConfig(), capture, readTak
         const drawn = await capture.drawFrame(session, index);
         // The hands are read again at this frame's tick, before the frame is written.
         await mayKeep(session, loaded, index, { given: true });
+        // Behind the reading of the hands: a frame drawn while the drawing context fell is not written.
+        await contextHolds(session, `behind frame ${index}`);
         if (drawn.width !== run.width || drawn.height !== run.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${run.width}x${run.height}`);
         writeFileSync(rootPath(framesFolder, frameName(i)), drawn.png);
         seconds.push(drawn.seconds); pageDraw.push(drawn.pageDrawSeconds ?? null); handBack.push(drawn.handBackSeconds ?? null);
