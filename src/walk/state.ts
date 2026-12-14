@@ -177,6 +177,9 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
   // The hold under a low roof (sunkOf): its margin is a length of the config, and so is the room the eye needs under the stone.
   if (!(sources.config.walk.build.lowRoofMarginM > 0)) throw new Error('The walk: walk.build.lowRoofMarginM is no length, and a head is laid lower beside a low roof over it.');
   if (!(sources.config.engine.cameraNearM >= 0)) throw new Error('The walk: engine.cameraNearM is no length, and a head is held that far under a low roof.');
+  // The stand after a set-back (WalkerPart.stands): its two counts are numbers of the config.
+  if (!(Number.isInteger(sources.config.walk.build.setBackRestTicks) && sources.config.walk.build.setBackRestTicks >= 1)) throw new Error('The walk: walk.build.setBackRestTicks is no count of ticks, and a walker who was set back stands till his push has rested that long.');
+  if (!(Number.isFinite(sources.config.walk.build.setBackStandSeconds) && sources.config.walk.build.setBackStandSeconds >= 0)) throw new Error('The walk: walk.build.setBackStandSeconds is no time, and a walker who was set back and holds his push stands that long after the flash.');
   return { sources, table, systems, ground, tickSeconds: 1 / hz };
 }
 
@@ -843,10 +846,11 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   let dx = hx - wasX;
   let dz = hz - wasZ;
   const length = Math.hypot(inputs.move.forward, inputs.move.right);
-  // After a set-back the move of the inputs is taken as none while the flash runs, and after it till the push has
-  // been let go once (WalkerPart.pushHeld): a push held through a set-back walks him into no second one. His turn,
-  // his head and his hands are taken as ever, and what carries him carries him on.
-  const stands = before.walker.flashTicks > 0 || before.walker.pushHeld === true;
+  // After a set-back the move of the inputs is taken as none while the flash runs, and after it till his push has
+  // read at rest for a count of ticks or a count of seconds has passed (WalkerPart.stands): a push held through a
+  // set-back walks him into no second one. His turn, his head and his hands are taken as ever, and what carries
+  // him carries him on.
+  const stands = before.walker.flashTicks > 0 || before.walker.stands !== undefined;
   const share = stands ? 0 : Math.min(1, length);
   let gait: WalkerPart['gait'] = 'still';
   if (share > 0) {
@@ -1010,8 +1014,14 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     if (head.cue) events.push({ kind: 'cue', ...head.cue, p: [at.head.p[0], at.head.p[1], at.head.p[2]] });
     state = { ...state, walker: { ...at, ...(trod.trodM > 0 ? { trodM: trod.trodM } : {}), ...(head.under ? { headUnder: true as const } : {}) } };
   }
-  // The push after a set-back (WalkerPart.pushHeld): a set-back sets it, and it stands till a tick whose inputs hold no move.
-  if (events.some((e) => e.kind === 'setBack') || (before.walker.pushHeld === true && length > 0)) state = { ...state, walker: { ...state.walker, pushHeld: true } };
+  // The stand after a set-back (WalkerPart.stands): a set-back begins it; it ends when his push has read at rest for
+  // walk.build.setBackRestTicks in a row, or walk.build.setBackStandSeconds after the flash went out, whichever comes first.
+  if (events.some((e) => e.kind === 'setBack')) state = { ...state, walker: { ...state.walker, stands: { restTicks: 0, outTicks: 0 } } };
+  else if (before.walker.stands) {
+    const restTicks = length > 0 ? 0 : before.walker.stands.restTicks + 1;
+    const outTicks = before.walker.flashTicks > 0 ? 0 : before.walker.stands.outTicks + 1;
+    if (restTicks < cfg.walk.build.setBackRestTicks && outTicks < Math.round(cfg.walk.build.setBackStandSeconds / world.tickSeconds)) state = { ...state, walker: { ...state.walker, stands: { restTicks, outTicks } } };
+  }
   // 7. His mark on the water and the rings he leaves behind (./marks.ts): the walk's own slot. The mark is there
   // only while his body cuts a water's surface: it is read from him as he stands now and from his own moving in
   // this tick; a set-back put him where he stands. A ring is born with a mark and leaves by its age alone, so the

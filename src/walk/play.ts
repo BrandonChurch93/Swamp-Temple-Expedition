@@ -137,8 +137,8 @@ export function playList(world: World, list: InputList, endAtSetBack = false): P
       let best = awayFrom(state, step.p);
       let since = 0;
       while (best > REACHED_M) {
-        // After a set-back he lets go for one tick, as a person would: a push held through it is taken as none (WalkerPart.pushHeld).
-        if (tick(state.walker.pushHeld ? held : { ...held, move: moveToward(world, state, held, step.p, step.share ?? 1, step.run ?? false) })) { end = 'set back'; break; }
+        // After a set-back he lets go till his push has rested long enough, as a person would: a push held through it is taken as none (WalkerPart.stands).
+        if (tick(state.walker.stands ? held : { ...held, move: moveToward(world, state, held, step.p, step.share ?? 1, step.run ?? false) })) { end = 'set back'; break; }
         const away = awayFrom(state, step.p);
         if (away < best - REACHED_M) { best = away; since = 0; } else if ((since += 1) >= hz) { end = 'stopped'; break; }
       }
