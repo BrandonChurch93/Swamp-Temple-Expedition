@@ -555,3 +555,61 @@ true: it wears one surface, the wall's.
   looks stamped."
 - READ: silent: the parts row (src/scenes/heart/parts.json line 625 on) and the layout row (world/layout.json line
   6880 on: "1.65 wide, 0.47 high"). No file names a hollow in the altar.
+
+## The heart's near wall: who reads it, the three ways, the painting (note n4967), written 8:13 PM MT, Dec 13, 2026
+
+Reading and counting by code only: no change, no draw, no bake, no trial of the wall or the camera. Main bd5306b05
+(ls-remote). Line numbers are main's. Sight lines were cast by code over the layout's boxes (inline, not kept);
+built heights from main's files (/tmp/main-heart); the judged view from the ray buffers already on disk.
+
+### (i) Who reads "Chamber wall, run 15" (world/layout.json line 6783)
+- READ, collision: src/scenes/logrun/blockout.ts line 317 makes every thing of kind wall a walk solid (a turned box,
+  line 161); the heart hands it in by src/scenes/logrun/takes.ts line 215; src/walk/state.ts line 862 stops the
+  body at it (line 160: one ground for all units, so the escape meets the same box).
+- READ, the film's capture: src/capture/walked.ts line 110 hands the ground's solids on with every frame.
+- READ, drawing: the built file public/models/heart/stone/chamber-wall-run-15.glb (parts row, heart parts.json
+  line 525), baked into the layout's box. No dressing of main sits on run 15 (models.json, dressing: 6 rows, none
+  near it; MEASURED from their boxes).
+- READ, tests: src/scenes/heart/heart.test.ts line 62 (drawn at the layout's size and place; tests/scenes/checks.ts
+  190-222) and line 149 (the walk); src/scenes/heart/stone.test.ts line 123 (the file in its thing's box, no more
+  than proudM 0.15 m out of it or short of it), line 239 (the smaller sets), lines 289-296 (the mean of the 15
+  runs' centres gives the inward side for the ring test of runs 5-11); tests/scenes/hero-waters.test.ts 77-78 (the
+  heart's path walked); the parts check (tools/lib/parts-core.mjs 164-172).
+- READ: config/look.json and config/showcase.json do not name run 15 (0 hits).
+- MEASURED, judged views: heart.test alone. S09 and S10 look through the far door but their sight lines past the
+  way in's left corner stay at x > -0.77 where run 15 begins at x -0.88; 12b looks away; S13 (escape.test,
+  escape.walker) stands in the hall of roots, 26 m off behind walls. whole.film: the take passes it both ways.
+- READ, the escape: its path runs back through this chamber and passage (area 9 path: [-0.1,-1,-45.9] ->
+  [0,-1,-41.6] -> [0,-2.2,-39.5]); for 4.3 m the walker faces the way in with run 15 ahead on his left.
+- UNKNOWN: whether the light builder's shafts or shadows read it; I did not open its code.
+
+### (ii) The three ways
+- MEASURED, all three: the walk is untouched. The path's centre line passes 0.88 m from run 15 as laid (0.68 m
+  beside a 0.4 m body); cut 1.19 m, slid 1.17 m, lowered 0.88 m. A 0.97 m wall still stops the body (step rise
+  0.25 m). No floor changes.
+- READ, all three: each is more than proudM 0.15 m, so stone.test.ts line 123 is red until run 15's file is
+  rebaked into the new box (full set and the smaller sets), with its parts rows.
+- CUT BACK 0.33 m: overlap with the left passage wall 0.176 -> 0.007 m2 (still touching in plan); run 14's joint
+  as it is; the mean of the centres moves 0.011 m. From the walker's eyes at four places in the chamber (eye y
+  0.65), of the face it now shows: 3-4% opens to nothing, 8% to the left passage wall, 1-2% to the passage roof's
+  end, 1% to the flooded room's roof slabs.
+- SLID 0.31 m: the same opening, and it goes 0.31 m into run 14 (overlap 0.071 -> 0.238 m2); the mean moves
+  0.021 m. Touches more than the cut.
+- TOP LOWERED to 0.97 m: nothing changes in plan (no joint, no mean), but the walker (eyes 0.68 m above its top)
+  sees out over it: about 30% of its former face opens to nothing and 12-16% to the backs of the side room's
+  walls (7a: "Cell wall, right of the camera", "Jamb, right of the camera", "Side passage wall, south").
+- MEASURED, built: the left passage wall's top steps down over its last 0.6 m (y 0.89 until z -41.0, then -0.09,
+  then -0.94 at z -41.6); run 15's end stands over just that stretch (z -41.55..-41.0). A cut or slide uncovers
+  that notch, 0.30 m wide.
+- MEASURED, the judged view with run 15 wholly away (ray buffer on disk; the most any way can show): it covers
+  8.04% of the frame; behind it the left pier 52.3%, run 11 13.5%, nothing 12.6%, moss on the wall 8.5%, low
+  boughs 7.5%, the fallen ring block 2.1%, ferns 1.9%.
+- BELIEVED: the lowered top touches the fewest readers and is the worst for the eyes; of the two that keep the
+  ring's height the cut touches fewest. Sight lines are of the layout's boxes, not of a drawn picture.
+
+### (iii) The painting
+- SEEN (references/approved, SR3 12 Heart Fix, opened once, whole, unmarked): no wall stands between the eye and
+  the left pillar. The pillar is the nearest standing thing at the left edge; before it lie only a fallen ring
+  block and ferns; beside and above it the far curved wall and the trees show.
+- UNKNOWN: a dark sloped sliver in the very top left corner; I cannot tell whether it is the pillar's cap or
+  something nearer.
