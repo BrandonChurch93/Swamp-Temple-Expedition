@@ -1,0 +1,6 @@
+Job 8 (n4878, n4879, n4891), Dec 13, 2026. MEASURED.
+The one fetch (the lead's BBB1): ref refs/heads/agent/deputy-joined-g177, id d88115dc7a7873ac0f8f59498a18d111f8e22ae0, 7:03:04 PM MT, git fetch --no-tags --refmap= origin <ref>; the clone's .git 4,980,325,201 to 4,980,515,022 B, grown 189,821 B; the fetched id equal to the named id; free before: work 6,241 MB, memory disk 3,979 MB.
+What stood in wt-1b before the run: head e48b55d23125f8e82d9b82ed82c1bb92b9f07e8f, changed files 0, out/work/tests stands (0 entries), dist stands (360852182 B, built from e48b55d23 in job 3 run 2), out/work: determinism parts scratch seq sound stills takes test-notices tests tmp walk
+Then: git checkout --detach d88115dc7 in wt-1b; 0 changed files; out/work/tests stood. Nothing was made or removed by hand. package.json and package-lock.json identical to e48b55d23: no npm ci.
+GO_ON_AFTER_5=1 was set (n4879); step 5 was green, so it did nothing.
+The three new tests of tests/world/ are not named in tests/QUICK-SET.txt at this head; they ran as the added step, each alone (npm test -- --maxWorkers=1 <file>), folder added-three-alone/.

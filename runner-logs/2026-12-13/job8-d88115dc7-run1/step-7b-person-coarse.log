@@ -1,0 +1,19 @@
+# step 7b-person-coarse
+# head d88115dc7a7873ac0f8f59498a18d111f8e22ae0 tree 063a715e27ed9edb93fc1841ea89796871fb9d07
+# command: npx vitest run src/walk/person-coarse.test.ts --reporter=verbose
+# start: 2026-12-13 7:29:34 PM MT
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts[2m > [22ma coarse person at the desktop, who looks and presses once in so many ticks, beside the whole take[2m > [22mat 12 ticks a look he comes to the last state of the take, and no obstacle stops him[33m 58881[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts[2m > [22ma coarse person at the desktop, who looks and presses once in so many ticks, beside the whole take[2m > [22ma broken copy fails: at 20 ticks a look he does not come to the last state of the take[33m 97991[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts[2m > [22ma coarse person at the desktop, who looks and presses once in so many ticks, beside the whole take[2m > [22mrefuses a number that is no count of ticks, and a pace that is no share[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts[2m > [22mthe follower as he was, beside the whole take, with no number given[2m > [22mgives the same inputs, the same calls at the device and stands in the same places as before the number was there[33m 54732[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts[2m > [22mthe follower as he was, beside the whole take, with no number given[2m > [22ma broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums[33m 11595[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 02:29:35
+[2m   Duration [22m 300.82s[2m (transform 836ms, setup 0ms, import 1.43s, tests 299.21s, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-13 7:34:36 PM MT

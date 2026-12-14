@@ -1,0 +1,36 @@
+# step 0-build
+# head d88115dc7a7873ac0f8f59498a18d111f8e22ae0 tree 063a715e27ed9edb93fc1841ea89796871fb9d07
+# command: npm run build
+# start: 2026-12-13 7:03:18 PM MT
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 213 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 425167996 bytes before, 248587244 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.18 kB │ gzip:   1.25 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-MrFbnYD5.js                       24.17 kB │ gzip:   9.67 kB
+dist/assets/testscene-DFCXnMNQ.js                   28.53 kB │ gzip:  10.91 kB
+dist/assets/interface-D_PMxnjK.js                   61.88 kB │ gzip:  22.57 kB
+dist/assets/walked-CIGSZDC9.js                     254.02 kB │ gzip:  80.27 kB
+dist/assets/random-yIZoK0Vk.js                     605.22 kB │ gzip: 155.28 kB
+dist/assets/world-FgSKKvl2.js                    1,494.59 kB │ gzip: 395.70 kB
+dist/assets/_virtual_showcase-world-DOLygSKg.js  1,575.04 kB │ gzip: 235.79 kB
+
+✓ built in 7.45s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 7.2s of the 7.4s build (96%).
+
+  total  %build  calls   avg   max  callback
+   3.9s     52%      1  3.9s  3.9s  plugin showcase-packed-models · writeBundle
+   2.0s     27%      1  2.0s  2.0s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+# rc: 0; end: 2026-12-13 7:03:26 PM MT

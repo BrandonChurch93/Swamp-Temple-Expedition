@@ -1,0 +1,22 @@
+# step 7a-person
+# head d88115dc7a7873ac0f8f59498a18d111f8e22ae0 tree 063a715e27ed9edb93fc1841ea89796871fb9d07
+# command: npx vitest run src/walk/person.test.ts --reporter=verbose
+# start: 2026-12-13 7:27:23 PM MT
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts[2m > [22ma person at the desktop beside the whole take[2m > [22mfollows a take that is the whole route: it starts in the first state of the table and ends in its last[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts[2m > [22ma person at the desktop beside the whole take[2m > [22mcomes to every state the take stands in by the inputs of the device alone, in the take's order, and ends where it ends[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts[2m > [22ma person at the desktop beside the whole take[2m > [22mis never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts[2m > [22ma person at the desktop beside the whole take[2m > [22mstays by the take: his feet are never as far from the take's as a walker walks in one second[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts[2m > [22ma person at the desktop beside the whole take[2m > [22mgives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps[33m 4001[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts[2m > [22ma person at the desktop beside the whole take[2m > [22ma broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named[33m 15013[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts[2m > [22ma person at the desktop beside the whole take[2m > [22ma broken copy fails: a person with no keys to walk never leaves the boat[33m 3736[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts[2m > [22ma person at the desktop beside the whole take[2m > [22ma broken copy fails: a person with no mouse turns nowhere and aims no hand[33m 15917[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 02:27:23
+[2m   Duration [22m 130.72s[2m (transform 808ms, setup 0ms, import 1.62s, tests 128.78s, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-13 7:29:34 PM MT

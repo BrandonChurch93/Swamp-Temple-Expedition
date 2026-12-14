@@ -1,0 +1,20 @@
+# file 2: tests/world/risen-air.test.ts
+# head d88115dc7a7873ac0f8f59498a18d111f8e22ae0 tree 063a715e27ed9edb93fc1841ea89796871fb9d07
+# command: npm test -- --maxWorkers=1 tests/world/risen-air.test.ts
+# start: 2026-12-13 7:35:05 PM MT; free: work 6237 MB, memory disk 3979 MB; out/work/tests stood before: yes
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/world/risen-air.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/world/risen-air.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 7345[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the row's roof light on the cones of that room alone, moves no cone's place, way or angle, and puts every cone back as it was [33m 7095[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 02:35:06
+[2m   Duration [22m 8.05s[2m (transform 338ms, setup 0ms, import 538ms, tests 7.35s, environment 0ms)[22m
+
+# rc: 0; end: 2026-12-13 7:35:14 PM MT

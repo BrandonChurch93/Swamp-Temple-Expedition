@@ -1,0 +1,11 @@
+job 8, the added step (n4891): three test files of tests/world/, each alone, on g177 d88115dc7 in wt-1b after the seven steps
+head: d88115dc7a7873ac0f8f59498a18d111f8e22ae0
+tree: 063a715e27ed9edb93fc1841ea89796871fb9d07
+tree changed files at start: 0
+SOUND_CREDENTIAL set: 0
+stop lines: work disk under 2000 MB, memory disk under 2200 MB
+start: 2026-12-13 7:35:03 PM MT; free: work 6237 MB, memory disk 3979 MB
+end: 2026-12-13 7:35:24 PM MT
+least free in the run (the monitor, every 10 s): work 6235 MB, memory disk 3979 MB, memory available 6703 MB
+tree changed files at end: 0
+red or stopped: 0; red by the missing folder alone and gone past: 0

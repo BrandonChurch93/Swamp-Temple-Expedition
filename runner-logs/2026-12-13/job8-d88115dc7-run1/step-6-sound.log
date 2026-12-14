@@ -1,0 +1,117 @@
+# step 6-sound
+# head d88115dc7a7873ac0f8f59498a18d111f8e22ae0 tree 063a715e27ed9edb93fc1841ea89796871fb9d07
+# command: env -u SOUND_CREDENTIAL unshare -rn npx vitest run src/build/sound-packs.test.ts tests/core/cue-sound.test.ts tests/sound/allow-list.test.mjs tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/place.test.mjs tests/sound/promises.test.mjs tests/sound/ruled.test.mjs tests/sound/texts.test.mjs tests/sound/tracked.test.mjs tests/sound/weigh.test.mjs tests/sound/words.test.mjs tests/tools/sound-scratch.test.mjs --maxWorkers=2 --reporter=default
+# start: 2026-12-13 7:26:13 PM MT
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/runner/wt-1b[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/no-network.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[33m 34988[2mms[22m[39m
+     [33m[2m✓[22m[39m by running: both commands, dry and with --write, ask nothing of the network and start only git, ffmpeg and ffprobe on files [33m 28469[2mms[22m[39m
+     [33m[2m✓[22m[39m where no network is (unshare -rn), both commands give the same result, byte for byte [33m 5538[2mms[22m[39m
+     [33m[2m✓[22m[39m npm run sound -- --place, as it is started in this repo with no --write, asks nothing of the network and changes no file git knows [33m 416[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/sound-scratch.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 42493[2mms[22m[39m
+     [33m[2m✓[22m[39m are gone after a run of the sound's tests [33m 41746[2mms[22m[39m
+     [33m[2m✓[22m[39m are gone after a test that fails, and after one that made its folder before any test ran [33m 739[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/place.test.mjs [2m([22m[2m51 tests[22m[2m)[22m[33m 8265[2mms[22m[39m
+     [33m[2m✓[22m[39m with write: each take copied byte for byte, the takes as bought untouched and still there, the mended copy left as it is [33m 394[2mms[22m[39m
+     [33m[2m✓[22m[39m a second run copies nothing, writes over nothing and leaves the same bytes [33m 337[2mms[22m[39m
+     [33m[2m✓[22m[39m a private tree whose head is not the head the list names [33m 404[2mms[22m[39m
+     [33m[2m✓[22m[39m a stamp with a status of final is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing [33m 343[2mms[22m[39m
+     [33m[2m✓[22m[39m a stamp with a status of passed is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing [33m 387[2mms[22m[39m
+     [33m[2m✓[22m[39m a stamp with a fix of approved is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing [33m 341[2mms[22m[39m
+     [33m[2m✓[22m[39m a stamp with a line at its top that says final is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing [33m 379[2mms[22m[39m
+     [33m[2m✓[22m[39m packs the placed takes and no other: the index traces each to its row and its sum, calls each a placeholder, and lists what stays silent [33m 469[2mms[22m[39m
+     [33m[2m✓[22m[39m an index of placeholders that says approved or final of itself or of a sound is no index [33m 373[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/pack.test.mjs [2m([22m[2m49 tests[22m[2m)[22m[33m 5291[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps one pack and an index in which each sound is its source folded, sample for sample [33m 527[2mms[22m[39m
+     [33m[2m✓[22m[39m writes the form the reader takes: these keys, in this order, and no other [33m 336[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the same index text and the same packs, byte for byte, from the same input twice [33m 1182[2mms[22m[39m
+     [33m[2m✓[22m[39m a loop between two shots still passes the checks of a loop on its slice of the decoded pack [33m 446[2mms[22m[39m
+     [33m[2m✓[22m[39m splits over several packs where one would be over the limit: none over it and none of one sound [33m 551[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves a take of a FAILED line and the clips of a test out of the pack [33m 331[2mms[22m[39m
+     [33m[2m✓[22m[39m a loop that does not join, and a sound the fold empties, are found on the decoded pack [33m 622[2mms[22m[39m
+     [33m[2m✓[22m[39m passes a good index and one a run wrote [33m 334[2mms[22m[39m
+     [33m[2m✓[22m[39m with the hold lifted, on tones: dry by default, written with --write, stopped where the code is not on main [33m 385[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/buy.test.mjs [2m([22m[2m57 tests[22m[2m)[22m[33m 4956[2mms[22m[39m
+     [33m[2m✓[22m[39m the command stops with a plain line when it has none, before anything is bought or read [33m 400[2mms[22m[39m
+     [33m[2m✓[22m[39m a run buys each cue of the list once, in its order, each cue committed and pushed before the next call, and the ledger ends at the planned credits [33m 635[2mms[22m[39m
+     [33m[2m✓[22m[39m a kept take is not bought twice: not in a second run, not after a run that was cut short [33m 1228[2mms[22m[39m
+     [33m[2m✓[22m[39m goes on where the charge is less than one credit from the counted price [33m 381[2mms[22m[39m
+     [33m[2m✓[22m[39m gives one line where the clip on the model in use fails a check that the other model's clip passes, and goes on [33m 338[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/promises.test.mjs [2m([22m[2m8 tests[22m[2m)[22m[33m 5495[2mms[22m[39m
+     [33m[2m✓[22m[39m originals untouched: the weighing, the place line with --write and the pack line with --write leave every take as bought where it lay, with the bytes it had [33m 2293[2mms[22m[39m
+     [33m[2m✓[22m[39m edits on copies only: the fold and the encoding are in the pack alone; each copy in ship is still the take as bought, and the mended copy is as it was [33m 801[2mms[22m[39m
+     [33m[2m✓[22m[39m a take that came into the private tree after the list was made, as a fetch and a merge bring one, is not placed, not weighed and not packed: the tree is not at the head the list names [33m 425[2mms[22m[39m
+     [33m[2m✓[22m[39m and with the head let by, the list still holds each take: other bytes for a take it names stop the run, and a take it does not name, in the ledger or not, goes nowhere [33m 1836[2mms[22m[39m
+[90mstdout[2m | tests/sound/onmain.test.mjs[2m > [22m[2mthe code and the allow list against the build's own branch as last fetched (lib/onmain.mjs)[2m > [22m[2ma newer commit on the remote is NOT seen: nothing is fetched, and the question of a paid call, which fetches, sees it
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/format.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[33m 3989[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the sounds of the model test end to end, the loop between two shots, the same every time [33m 3913[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/onmain.test.mjs [2m([22m[2m12 tests[22m[2m)[22m[33m 3716[2mms[22m[39m
+     [33m[2m✓[22m[39m a clean clone of the branch is the code and the list on it, and nothing was fetched to say so [33m 561[2mms[22m[39m
+     [33m[2m✓[22m[39m a new file that git does not know yet is counted, and a list that git does not know is no list of the branch [33m 347[2mms[22m[39m
+     [33m[2m✓[22m[39m a newer commit on the remote is NOT seen: nothing is fetched, and the question of a paid call, which fetches, sees it [33m 700[2mms[22m[39m
+     [33m[2m✓[22m[39m a change outside the sound code and the list does not count [33m 307[2mms[22m[39m
+     [33m[2m✓[22m[39m each test has a remote, a first repo and a clone of its own: what one pushes, no other holds (note n4208) [33m 395[2mms[22m[39m
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma clean clone of the branch is the code on it
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma changed file of the sound code, not committed, is not the code on the branch
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma commit that the branch does not hold is not the code on the branch
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma new file that git does not know yet is counted
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma newer commit on the branch is seen: the question fetches first
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2ma change outside the sound code does not count
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+[90mstdout[2m | tests/sound/code.test.mjs[2m > [22m[2mthe sound code against the build's own branch (addendum 005, rule 26)[2m > [22m[2mwhere the branch cannot be read, the answer is no
+[22m[39mFETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+FETCHING from this repo: what this fetch brings is not bound to the allow list: that promise is not held; what is fetched is never placed or packed unless the list names it
+
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/code.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[33m 3646[2mms[22m[39m
+     [33m[2m✓[22m[39m a clean clone of the branch is the code on it [33m 471[2mms[22m[39m
+     [33m[2m✓[22m[39m a changed file of the sound code, not committed, is not the code on the branch [33m 565[2mms[22m[39m
+     [33m[2m✓[22m[39m a commit that the branch does not hold is not the code on the branch [33m 544[2mms[22m[39m
+     [33m[2m✓[22m[39m a new file that git does not know yet is counted [33m 424[2mms[22m[39m
+     [33m[2m✓[22m[39m a newer commit on the branch is seen: the question fetches first [33m 721[2mms[22m[39m
+     [33m[2m✓[22m[39m a change outside the sound code does not count [33m 513[2mms[22m[39m
+     [33m[2m✓[22m[39m where the branch cannot be read, the answer is no [33m 405[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/fix.test.mjs [2m([22m[2m27 tests[22m[2m)[22m[33m 3914[2mms[22m[39m
+     [33m[2m✓[22m[39m a check compares the number as it is, not as it is written: a take a hair past a limit fails though both round to the same [33m 520[2mms[22m[39m
+     [33m[2m✓[22m[39m joins two takes into one bed that is checked as one loop against both lengths [33m 303[2mms[22m[39m
+     [33m[2m✓[22m[39m is a number that puts the peak at elevenlabs.soundTest.reviewPeakDb, read from the config, and changes no sample and no file [33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m a trim refuses while its key holds no number, whatever the cut and the row, and is made when it does [33m 479[2mms[22m[39m
+     [33m[2m✓[22m[39m a join refuses while its key holds no number, with a crossfade named by the caller as without, and is made when it does [33m 1061[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/weigh.test.mjs [2m([22m[2m6 tests[22m[2m)[22m[33m 2060[2mms[22m[39m
+     [33m[2m✓[22m[39m before the placing: says the bytes and the sum of the pack the two lines would make, and writes nothing anywhere [33m 1093[2mms[22m[39m
+     [33m[2m✓[22m[39m after the placing: weighs what stands in ship by its stamp, the same bytes and sum, and again writes nothing [33m 733[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/words.test.mjs [2m([22m[2m49 tests[22m[2m)[22m[33m 2940[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown flag: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line [33m 560[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown plain word: it exits with a code that is not 0, says the word and the words it knows, and makes no plan line [33m 579[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/tracked.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 455[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/files.test.mjs [2m([22m[2m20 tests[22m[2m)[22m[33m 416[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/texts.test.mjs [2m([22m[2m19 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/build/sound-packs.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/ruled.test.mjs [2m([22m[2m15 tests[22m[2m)[22m[33m 2520[2mms[22m[39m
+     [33m[2m✓[22m[39m with the count that was ruled, the place line places and the pack line packs [33m 745[2mms[22m[39m
+     [33m[2m✓[22m[39m a ruling of another list does not hold for this one: the tree of the test is placed by its own list [33m 395[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/allow-list.test.mjs [2m([22m[2m5 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/cause.test.mjs [2m([22m[2m11 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/sound/ledger.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/core/cue-sound.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m      Tests [22m [1m[32m386 passed[39m[22m[90m (386)[39m
+[2m   Start at [22m 02:26:14
+[2m   Duration [22m 68.42s[2m (transform 1.47s, setup 0ms, import 7.06s, tests 125.35s, environment 2ms)[22m
+
+# rc: 0; end: 2026-12-13 7:27:23 PM MT

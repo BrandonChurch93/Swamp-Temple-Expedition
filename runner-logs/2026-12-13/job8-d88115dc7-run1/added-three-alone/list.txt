@@ -1,0 +1,3 @@
+tests/world/flying-round.test.ts
+tests/world/risen-air.test.ts
+tests/world/torn-water.test.ts
