@@ -261,6 +261,7 @@ tests/tools/gate-phase4.test.mjs
 tests/tools/gate-phase5.test.mjs
 tests/tools/gate-phase6.test.mjs
 tests/tools/gate.test.mjs
+tests/tools/hostcheck-ignored.test.mjs
 tests/tools/hostcheck.test.mjs
 tests/tools/judged.test.mjs
 tests/tools/kept-take-held.test.mjs

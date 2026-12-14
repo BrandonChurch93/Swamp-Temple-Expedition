@@ -5,6 +5,8 @@
 //   npm run hostcheck -- --delivery         at delivery: anything but a measured "allowed" at the address fails
 //   npm run hostcheck -- --no-build         measures dist/ as it stands (for a second look; the build is not clean)
 //   npm run hostcheck -- --mode <name>      builds that mode (npm run build -- --mode <name>), as the working address is built
+// The built site is also held against the Vercel ignore file, `.vercelignore` (kit/09-QA-GAUNTLET.md, Machine checks:
+// "nothing the Vercel ignore file, `.vercelignore`, lists is in `dist/`"): the line `site.ignored`, one of the site's lines.
 // The site is measured from dist/. The feature is read by a browser of the build from the world's own info()
 // at the address; where that browser cannot reach the world there (a sign-in wall, no network), the line
 // reads UNKNOWN and never passes by silence. It is also read at a local server, named as that.
@@ -12,11 +14,11 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
-import { makeRecord, writeJson, writeText } from './lib/record.mjs';
+import { makeRecord, sha256OfFile, writeJson, writeText } from './lib/record.mjs';
 import { liveAddress } from './lib/status-core.mjs';
 import { launchBrowser, openPage } from './lib/browser.mjs';
 import { serveDist } from './lib/serve.mjs';
-import { FAIL, PASS, buildCall, hostcheckEnd, hostcheckSettings, siteLines, xrLine } from './lib/hostcheck-core.mjs';
+import { FAIL, IGNORE_FILE, PASS, buildCall, hostcheckEnd, hostcheckSettings, ignoreRules, ignoredLine, listedFiles, siteLines, xrLine } from './lib/hostcheck-core.mjs';
 
 const { flags } = readFlags();
 const config = readConfig();
@@ -61,6 +63,26 @@ const countIn = (name) => {
   return null;
 };
 const site = siteLines({ settings, files, read: (path) => readFileSync(`${dist}/${path}`, 'utf8'), packs: sounds.map((f) => ({ path: f.path, sounds: countIn(f.path) })) });
+
+// 2b. The Vercel ignore file against dist/: no file of the built site lies at a path it lists, and none is, byte for
+// byte, a file it lists on this machine. The listed files are found by a walk of the tree (not of .git/, and not of
+// dist/ itself); only a listed file as large as a file of dist/ is ever read for its sum.
+const ignoreText = existsSync(rootPath(IGNORE_FILE)) ? readFileSync(rootPath(IGNORE_FILE), 'utf8') : null;
+const listed = ignoreText === null ? [] : listedFiles({
+  rules: ignoreRules(ignoreText).rules,
+  entries: (dir) => { try { return readdirSync(rootPath(dir), { withFileTypes: true }).map((e) => ({ name: e.name, folder: e.isDirectory(), file: e.isFile() })); } catch { return []; } },
+  bytes: (path) => { try { return statSync(rootPath(path)).size; } catch { return null; } },
+});
+const sumAt = (file) => { try { return sha256OfFile(file); } catch { return null; } };
+const soundRepo = config.elevenlabs?.sourceRepo ?? {};
+let packIndex = [];
+try { const index = JSON.parse(readFileSync(rootPath(soundRepo.packIndex ?? 'audio/packs.json'), 'utf8')); if (Array.isArray(index.packs)) packIndex = index.packs.filter((p) => p && typeof p.file === 'string' && typeof p.sha256 === 'string').map((p) => ({ file: p.file, sha256: p.sha256 })); } catch { /* no index: no pack is named, so none is taken for one */ }
+site.push(ignoredLine({
+  text: ignoreText, built: files, listed,
+  sumOfBuilt: (path) => sumAt(`${dist}/${path}`), sumOfListed: (path) => sumAt(rootPath(path)),
+  must: typeof soundRepo.path === 'string' ? [soundRepo.path] : [],
+  packs: typeof soundRepo.path === 'string' ? { index: packIndex, builtDir: 'audio', sourceDir: `${soundRepo.path}/${soundRepo.folders?.packs ?? 'packs'}` } : null,
+}));
 lines.push(...site);
 
 // 3. The headset feature: at a local server, and at the live address.

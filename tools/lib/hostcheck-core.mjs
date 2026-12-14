@@ -150,3 +150,162 @@ export function buildCall(mode) {
   if (typeof mode !== 'string' || !/^[a-z0-9][a-z0-9-]*$/i.test(mode)) throw new Error('--mode names no mode of the build: write it as --mode <name>');
   return { mode, args: ['run', 'build', '--', '--mode', mode], text: `npm run build -- --mode ${mode}` };
 }
+
+// ---- The Vercel ignore file against the built site ---------------------------------------------------------------------
+// kit/09-QA-GAUNTLET.md, Machine checks, `npm run hostcheck`: "nothing the Vercel ignore file, `.vercelignore`, lists
+// is in `dist/`." kit/05-ARCHITECTURE.md, Hosting and the live address: "`.vercelignore` lists what must not ship;
+// `/audio/private/` is one of its lines, so that a deploy made from a workspace never uploads the source sounds."
+
+/** The name of the file, at the root of the tree. */
+export const IGNORE_FILE = '.vercelignore';
+
+/**
+ * The rules of an ignore file, read as such files are written: one rule a row; a row that is empty or begins with
+ * `#` is no rule; `!` before a rule takes back what an earlier rule listed; a rule that ends in `/` lists folders
+ * alone, and so everything under them; a rule that begins with `/`, or holds a `/` inside, is read from the root,
+ * any other at every depth; `*` and `?` stand for letters of one name, `**` for any run of folders.
+ * A rule written with `\` or with `[` `]` is not read here: it comes back under `unread`, by its row, and the
+ * check that asked does not pass by guessing what it lists.
+ * Returns { rules: [{ row, text, negated, folders, match(path) }], unread: [{ row, text }] }.
+ */
+export function ignoreRules(text) {
+  const rules = [];
+  const unread = [];
+  String(text ?? '').split('\n').forEach((raw, at) => {
+    const row = at + 1;
+    const whole = raw.replace(/\r$/, '').replace(/\s+$/, '');
+    if (whole === '' || whole.startsWith('#')) return;
+    let rule = whole;
+    const negated = rule.startsWith('!');
+    if (negated) rule = rule.slice(1);
+    const folders = rule.endsWith('/');
+    if (folders) rule = rule.replace(/\/+$/, '');
+    const rooted = rule.startsWith('/') || rule.includes('/');
+    if (rule.startsWith('/')) rule = rule.slice(1);
+    if (rule === '' || /[\\[\]]/.test(rule) || rule.split('/').some((part) => part === '' || (part.includes('**') && part !== '**'))) { unread.push({ row, text: whole }); return; }
+    const parts = rule.split('/');
+    let source = rooted ? '^' : '^(?:.*/)?';
+    parts.forEach((part, i) => {
+      const last = i === parts.length - 1;
+      if (part === '**') { source += last ? '.*' : '(?:.*/)?'; return; }
+      source += part.replace(/[.+^${}()|]/g, '\\$&').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]');
+      if (!last) source += '/';
+    });
+    const pattern = new RegExp(`${source}$`);
+    rules.push({ row, text: whole, negated, folders, match: (path) => pattern.test(path) });
+  });
+  return { rules, unread };
+}
+
+/**
+ * The rule that lists a file, or null. `path` is a file's path from the root, with `/` between its names. A file
+ * is listed where the last rule that names it lists it, or where a folder above it is listed: what stands under a
+ * listed folder is listed with it, and no later rule takes a file out from under one. With `folder`, the path is
+ * a folder's own, and the answer is the rule that lists the folder, and so all under it.
+ */
+export function listedBy(rules, path, { folder = false } = {}) {
+  const names = String(path).split('/').filter(Boolean);
+  for (let depth = 1; depth <= names.length; depth += 1) {
+    const here = names.slice(0, depth).join('/');
+    const isFolder = folder || depth < names.length;
+    let last = null;
+    for (const rule of rules) if ((isFolder || !rule.folders) && rule.match(here)) last = rule;
+    if (last && !last.negated) return last;
+  }
+  return null;
+}
+
+/**
+ * Every file of a tree that the rules list, as { path, bytes, rule }, `rule` being the rule's text. The tree is
+ * walked through two functions of the caller: `entries(dir)` gives a folder's own entries as
+ * { name, folder, file } (`dir` is '' for the root; a link is neither a folder nor a file, so none is followed),
+ * and `bytes(path)` a file's size or null. `skip` names entries of the root that are not walked: the store of
+ * git, and the built site itself, which is what the listed files are held against. A folder that a rule lists
+ * carries everything under it. A file whose size cannot be read is left out: it went while the walk ran.
+ */
+export function listedFiles({ rules, entries, bytes, skip = ['.git', 'dist'] }) {
+  const found = [];
+  const walk = (dir, above) => {
+    for (const entry of [...(entries(dir) ?? [])].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+      if (dir === '' && skip.includes(entry.name)) continue;
+      const path = dir === '' ? entry.name : `${dir}/${entry.name}`;
+      if (entry.folder) walk(path, above ?? listedBy(rules, path, { folder: true }));
+      else if (entry.file) {
+        const rule = above ?? listedBy(rules, path);
+        if (!rule) continue;
+        const size = bytes(path);
+        if (typeof size === 'number') found.push({ path, bytes: size, rule: rule.text });
+      }
+    }
+  };
+  walk('', null);
+  return found;
+}
+
+/**
+ * The line on the ignore file against the built site. Plain data in, one line { id, result, text } out.
+ *   text          the ignore file's text, or null where the tree holds none
+ *   built         every file of dist/ as { path, bytes }
+ *   listed        every file of this machine's tree that a rule lists, outside dist/, as { path, bytes, rule }
+ *                 (`rule` is the rule's text): what `listedFiles` gives
+ *   sumOfBuilt    (path) the sha256 of a file of dist/, or null
+ *   sumOfListed   (path) the sha256 of a listed file, or null
+ *   must          paths of the tree the file must list, by the kit (the private sound repo's folder)
+ *   packs         { index: [{ file, sha256 }], builtDir, sourceDir }: the sound packs the public index names. The
+ *                 kit has them ship (kit/12-SOUND.md, 10. Where the sound files live: "Packs are built from
+ *                 `audio/private/sfx/ship/` and copied into `public/audio/` at build time ... The live address is
+ *                 deployed from the lead's workspace, so it carries them."), though the packs' folder lies under a
+ *                 rule. So one file of dist/ is no failure here, and only this one: a file at builtDir/<file>, with
+ *                 the sum the index holds for <file>, whose twin under the rules is sourceDir/<file>. It is named
+ *                 in the line. Any other file of dist/ that is a listed file byte for byte fails, by both names.
+ * It holds two things: no file of dist/ lies at a path a rule lists, read with dist/ as the root; and no file of
+ * dist/ is, byte for byte, a file that a rule lists on this machine (first by size, then by sha256). An empty file
+ * is a copy of nothing and is not held. What it cannot hold it says: a rule it cannot read, or a sum it could
+ * not take, reads UNKNOWN, never a pass; a rule under which nothing lies on this machine is named as that.
+ */
+export function ignoredLine({ text, built, listed = [], sumOfBuilt, sumOfListed, must = [], packs = null }) {
+  const id = 'site.ignored';
+  const few = (list, n = 6) => `${list.slice(0, n).join('; ')}${list.length > n ? `; and ${list.length - n} more` : ''}`;
+  if (typeof text !== 'string') return { id, result: FAIL, text: `the tree holds no ${IGNORE_FILE}: nothing says what must not ship (kit/05-ARCHITECTURE.md, Hosting and the live address)` };
+  const { rules, unread } = ignoreRules(text);
+  if (rules.filter((r) => !r.negated).length === 0 && unread.length === 0) return { id, result: FAIL, text: `${IGNORE_FILE} lists nothing: no rule stands in it` };
+  if (unread.length) return { id, result: UNKNOWN, text: `${IGNORE_FILE} holds ${unread.length} rule(s) this check cannot read, so what they list is not known: ${few(unread.map((u) => `row ${u.row} "${u.text}"`))}` };
+  const notListed = must.filter((path) => !listedBy(rules, `${String(path).replace(/^\/+|\/+$/g, '')}/x`));
+  if (notListed.length) return { id, result: FAIL, text: `${IGNORE_FILE} does not list ${notListed.map((p) => `/${String(p).replace(/^\/+|\/+$/g, '')}/`).join(', ')}, which the kit has as one of its lines (kit/05-ARCHITECTURE.md, Hosting and the live address)` };
+
+  // 1. By path, dist/ as the root.
+  const atPath = built.map((f) => ({ f, rule: listedBy(rules, f.path) })).filter((x) => x.rule);
+  // 2. By bytes: a file of dist/ that is a listed file of this machine.
+  const bySize = new Map();
+  for (const l of listed) { if (!bySize.has(l.bytes)) bySize.set(l.bytes, []); bySize.get(l.bytes).push(l); }
+  const sums = new Map();
+  const sumOf = (kind, path, ask) => { const key = `${kind}:${path}`; if (!sums.has(key)) sums.set(key, ask(path) ?? null); return sums.get(key); };
+  const copies = [];
+  const shippedPacks = [];
+  const noSum = [];
+  const empty = built.filter((f) => f.bytes === 0).length;
+  for (const f of built) {
+    if (f.bytes === 0) continue;
+    const sameSize = bySize.get(f.bytes);
+    if (!sameSize) continue;
+    const mine = sumOf('built', f.path, sumOfBuilt);
+    if (!mine) { noSum.push(`dist/${f.path}`); continue; }
+    for (const l of sameSize) {
+      const theirs = sumOf('listed', l.path, sumOfListed);
+      if (!theirs) { noSum.push(l.path); continue; }
+      if (theirs !== mine) continue;
+      const pack = packs && f.path.startsWith(`${packs.builtDir}/`) ? packs.index.find((p) => `${packs.builtDir}/${p.file}` === f.path) : null;
+      if (pack && pack.sha256 === mine && l.path === `${packs.sourceDir}/${pack.file}`) shippedPacks.push(f.path);
+      else copies.push(`dist/${f.path} is ${l.path} (listed by "${l.rule}")`);
+    }
+  }
+  const faults = [];
+  if (atPath.length) faults.push(`${atPath.length} file(s) of dist/ lie at a path ${IGNORE_FILE} lists: ${few(atPath.map((x) => `dist/${x.f.path} (rule "${x.rule.text}")`))}`);
+  if (copies.length) faults.push(`${copies.length} file(s) of dist/ are, byte for byte, a file ${IGNORE_FILE} lists: ${few(copies)}`);
+  if (faults.length) return { id, result: FAIL, text: faults.join('. ') };
+  if (noSum.length) return { id, result: UNKNOWN, text: `${[...new Set(noSum)].length} file(s) could not be read for their sha256, so whether dist/ holds a listed file is not known: ${few([...new Set(noSum)])}` };
+
+  const listing = rules.filter((r) => !r.negated).map((r) => { const n = listed.filter((l) => l.rule === r.text).length; return `${r.text} ${n === 0 ? '(nothing lies there on this machine)' : `(${n} files)`}`; });
+  const packWords = shippedPacks.length ? `; ${shippedPacks.length} sound pack(s) the index names lie in dist/ as the kit has them ship (kit/12-SOUND.md, 10), each with the index's sum: ${few(shippedPacks.map((p) => `dist/${p}`))}` : '';
+  return { id, result: PASS, text: `${IGNORE_FILE} lists ${listing.join(', ')}; of the ${built.length} files of dist/ none lies at a path it lists, and none is byte for byte one of the ${listed.length} files it lists on this machine${empty ? ` (${empty} empty file(s) of dist/ are a copy of nothing and are not held)` : ''}${packWords}` };
+}
