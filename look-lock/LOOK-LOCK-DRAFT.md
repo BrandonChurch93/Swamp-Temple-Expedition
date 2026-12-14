@@ -1,6 +1,6 @@
 # Look lock: a DRAFT for `kit/PROGRESS.md`
 
-Written 5:21 PM MST, Dec 13, 2026 (the clock) by `look_builder`, on the helper's note n4815 of Dec 13, 2026, 5:08 PM MST. A draft on a report branch. It changes no file of `main`; the helper reads it against its sources and enters it. Nothing in it is called approved, built or finished.
+Written 5:22 PM MST, Dec 13, 2026 (the clock) by `look_builder`, on the helper's note n4815 of Dec 13, 2026, 5:08 PM MST. A draft on a report branch. It changes no file of `main`; the helper reads it against its sources and enters it. Nothing in it is called approved, built or finished.
 
 What it answers: `kit/08-BUILD-ORDER.md`, Phase 3, line 142 (B:142): "It writes "Look lock" in `kit/PROGRESS.md`: settings, what worked and its cost, the result of every method test with its numbers, and recipes for black water, fog and rays, rotten wood, moss, trunks, roots and vines, worn stone, the lantern's light and creature skin, for the units of Phase 4."
 
@@ -226,7 +226,7 @@ The air by place, `fog.byArea` (rows for the areas 1, 2a and 3; no row for the o
 
 - Dec 4, by the kit's measure (`npm run measure`), film tier, 1280x720: `boardwalk.look` beside LOOK: light, mean difference -0.01443, unsigned 0.04365; darkest to brightest patch 0.42502 against LOOK's 0.31187; colour, mean distance 32.64, largest 99.56. `boardwalk.test` beside S02: light -0.11283; span 0.44069 against 0.65236; colour 59.91, largest 117.84 (R:1825; MEASURED by me). The frame had 240 stand-in pieces drawn grey (R:1824). No later run of that measure on these two views was found.
 - Dec 8, a status still: the boardwalk "the nearest to its picture; cold grey-green where the picture is warm" (P:290; STATED, the helper's eye, preview tier).
-- Dec 11, two reviewers on the film still of `alligator.test` and on the boardwalk's: "No mist, light shafts or depth as in p3; murky brown, hard shadow streaks" (p3 was S02), both at phone size (F:111; STATED). These words are owed as rows to the boardwalk's list at its own round (F:111).
+- Dec 11, two reviewers on the film still of `alligator.test` and on the boardwalk's: "No mist, light shafts or depth as in p3; murky brown, hard shadow streaks" (p3 was S02), both at phone size; the two were reused and so not fresh (F:111; STATED). These words are owed as rows to the boardwalk's list at its own round (F:111).
 - The carried light inside is "pale tan where S07's is deep orange" (R:1585; STATED, my eye, Dec 4).
 
 ## 3. The eight method tests
@@ -557,6 +557,6 @@ Every cell of this table: MEASURED (read) in the row that starts at the line nam
 
 ## What I believe is worse or unknown
 
-- Worse than the pictures, by the last measures in hand: the boardwalk is darker and less warm than S02 and LOOK (R:1825; my tries of Dec 12 in section 1), and the air has no depth or shafts to a fresh eye (F:111).
+- Worse than the pictures, by the last measures in hand: the boardwalk is darker and less warm than S02 and LOOK (R:1825; my tries of Dec 12 in section 1), and two reviewers of the lead, reused and so not fresh, found no mist, shafts or depth beside S02 (F:111; STATED).
 - Unknown: how any recipe here reads at the film tier beside its picture today. Most figures on stills are from Dec 4 to Dec 8; the world's models have moved since.
 - This draft is a reading of records. It is as good as my searches; where I wrote "no record found" the thing may have been done and logged under other words.
