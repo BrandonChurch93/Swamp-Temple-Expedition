@@ -356,6 +356,35 @@ files; shared files asked line by line.
 - Used still names: alder, birch, cedar, ember, heron, linden, moss, wren, aspen, rowan, hazel, juniper.
 - Next: wait. No draw, maker run or bake without a written yes naming that one run.
 
+## Dec 13, 2026, 8:19 PM MT: the brown's read (n4977) and the plan of the next round (RRRR3); waiting
+
+- n4977: reader thirty-eight on the brown's sheet: main 2.5, step A alone 3.0, the brown over it 3.3; all three
+  "no". Nothing lands; the line at 1d4564214 stays a TRIAL and is the BASE of the next round. The drops (KKKK3) wait.
+- The lead's RRRR3: the next round is ONE change, the bursts' surface (they read "solid, spiky or cloth-like";
+  wanted: "broken, partly see-through spray with torn edges, mist and froth at the foot"). First a plan by reading,
+  one mail. RRRR4: its still waits at the end of MMMM5's order, on the deputy's written yes; the sheet holds main's
+  own still (the 1,349,120 B one), the brown (still-juniper, 1,422,283 B), the new one, the painting.
+- n4981: the look builder's part, passed on: the bursts and THE WAVE wear the one row torrent-water; see-through by
+  the row's keys stays barred (surfaces.test.ts 360, 370); written and not on the base: ee3d8abdd (the torn
+  cut-out), 5d9ef161c (round soft particles), 6f0f087bf (the keys in the row).
+- My plan, sent 8:19 PM, by reading (no run, no draw, no commit):
+  - (a) ONE change: the torn cut-out, ee3d8abdd with its four keys in the row; the look builder's files, relayed by
+    me as the brown was. It needs no maker run: step A's file carries _FLOW with metres down the fall (MEASURED by
+    code: second number 0 to 6.51). Start: tear01 0.5, tearM [0.6, 0.012], tearOverM 1.0, tearFoam01 0.3. The gaps'
+    edges are hard. A guess: broken and see-through in gaps, not misty. The other (5d9ef161c) would add round soft
+    drops and leaves the bodies solid. The spikes are my maker's tongues and rag (a maker run), not in this change.
+  - THE WAVE is not moved: its mesh carries _ALONG and no _FLOW (MEASURED by code); the tear is laid only on a mesh
+    with _FLOW (READ, src/world/surfaces.ts line 1633 and the commit's own lines).
+  - (b) the three thin tests read the row's colour and secondTint alone: no move.
+  - (c) height: the layout (lines 3257, 7613, the right wall's void): no change. Sideways: the maker's shapes.json
+    and the config's lips, not the layout.
+  - (d) MEASURED by code (/tmp/tools/glbfoot.py), faces wholly under 0.75 m with a point over the water (y 0.197):
+    main 22.2 and 19.3 m2 at a mean foam mark of 0.86; step A 9.9 and 6.8 m2 at 0.66. Step A's ridge is 0.26 m
+    high, with froth lumps in place of the mounds.
+  - Also MEASURED, not sent for want of room: mean foam mark by area over the whole file: main 0.44, step A 0.39;
+    over 0.75 m up: main 0.09, step A 0.31 (step A's bodies carry more foam mark than main's).
+- Next: wait for the deputy's word. No commit, maker run or draw before a written yes.
+
 ## Open words (Dec 13, 6:42 PM, n4863 and n4865)
 
   RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
