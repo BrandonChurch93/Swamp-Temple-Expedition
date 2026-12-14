@@ -3664,11 +3664,11 @@
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          1,
-          1,
-          1
+          0.46,
+          0.56,
+          0.74
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. LOG 6:49 PM MT, Dec 13, 2026 (the lead's ruling JJ2 (b) in the helper's note n4846; ONE TRY on the line agent/look-boardwalk-jj2, not landed): [1, 1, 1] to [0.46, 0.56, 0.74], duller and greyer-brown. Why: a fresh reader of the film still of boardwalk.look at main bd5306b05 named the cut ends as bright orange and the most saturated things in the frame. MEASURED on the preview frame at main, three windows on the ends: hue 24, saturation 0.77 to 0.84; the same places of LOOK: hue 17 to 21, saturation 0.68 to 0.83, darker. The tint is laid only where a maker's colour sheet is drawn; the one sheet of this name is the boardwalk folder's (public/models/boardwalk/models.json), so the row's colour and darkColour, which a mesh without a sheet wears, do not move.",
         "through01": 0,
         "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
         "carried01": 0,
