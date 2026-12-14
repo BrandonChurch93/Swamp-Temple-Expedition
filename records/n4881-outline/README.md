@@ -100,3 +100,47 @@ Right and up are from the middle of the carved face of the order's stone, for on
 
 Each is one place in one square. "Net to rule" is read by the rule's own slope at the net's line; where two toes' walls meet that slope is small, so
 the three toe figures may read too high: UNKNOWN by how much. No second pass was made.
+
+## The second mend (n4924, SSS2 a): one pass, aimed at the four places, nothing baked
+
+Bake line `agent/scenes-far-bake` c8210c090. Within 6 mm of each of the four places the squares of the order's stone are split down to 0.5 mm whatever the
+rule says, and to 0.25 mm where the rule asks with bounds a quarter of the first (missG 0.015, kinkG 0.0075). The key, for the bake:
+
+    murals.film.outlineCut = {"halvings": 24, "nearEnd01": 0.03, "fine": {"deep": 3, "missG": 0.06, "kinkG": 0.03,
+      "more": {"deep": 5, "missG": 0.015, "kinkG": 0.0075, "withinM": 0.006,
+               "at": [[-0.2365, -0.2728], [-0.2473, -0.4648], [0.3724, 0.0443], [-0.2395, -0.4457]]}}}
+
+The first rule reads the same places with the same bounds as in the first mend, so the net is the same everywhere else: without `more` the dry run gives
+61,831 points and 119,798 triangles again. One pass means: the numbers were set once; before the measure only the points were counted (65,091, under both
+lines); the measure was run once (`edgepx2.py`, print `edgepx2-2.txt`, figures `after-mend2.json`).
+
+| What | Take 63 | First mend | Second mend | Line |
+|---|---|---|---|---|
+| Stone's points | 39,833 | 61,831 | 65,091 (25,258 added in all; 444 under the line) | 65,536 |
+| Stone's triangles | 75,802 | 119,798 | 126,318 | |
+| File by code | 5,090,072 B MEASURED | 6,673,928 B | 6,908,648 B COUNTED | 7,000,000 B |
+| Places over 2 px | 20,643 of 176,270 | 4 of 195,193 | 0 of 196,294 | 0 |
+| Worst | 9.53 px | 3.43 px | 1.67 px (the order's stone, depth 0.50, net to rule) | 2 px |
+
+No place that was under 2 px went over: none is over 2 px anywhere, on all three stones, at all four depths, both ways. The ring relief and the disc
+over the crescent read as after the first mend (most 0.17 px and 1.21 px); points laid into the three faces: 16,979, 6,316, 1,963.
+
+## What the trial would write to the work disk (n4924, SSS2 c)
+
+| Step | Writes to the work disk | Where | How known |
+|---|---|---|---|
+| The bake | about 49,800 B of text | `out/work/n4291/<name>.head`, `.end`, `.raw.log`; one line in `out/work/trunk/figures.log` | MEASURED at t63b (49,506 B); 841 MB before and after |
+| (its made files) | none: about 41 MB go to the memory disk | `/dev/shm/far-n4291/<name>/` | COUNTED: 39 MB at t63b plus 1,818,576 B |
+| Laying the file | 1,818,576 B more | `out/work/wt-far2/public/models/roots/murals-on-the-right-wall.glb` (5,090,072 to about 6,908,648 B); two table rows change by a few bytes | COUNTED |
+| The one build, at its peak | about 161 MB over its start | `out/work/wt-far2/dist` made anew in its place, and the tool's scratch | MEASURED at n4825-t63 |
+| The one build, after | 1 to 13 MB less than at its start | `out/work/wt-far2/dist` (360,990,868 B now; the larger file adds under 1 MB); about 4,000 B of text under `out/work/n4291/` | MEASURED at n4825-t63: 836 to 823 MB, of which the site grew 3 MB; where the other 10 MB went is UNKNOWN |
+| The one film still | about 4,520,000 B | `out/work/wt-far2/out/work/n4291/<name>.png` (4,459,290 B at n4825-murals) and `.json` (56,887 B); about 4,000 B of text under `out/work/n4291/`. The tool makes no JPG | MEASURED at n4825-murals: 823 to 819 MB |
+| Its record on the report line | about 9,000,000 B | a copy of the PNG and JSON under `out/work/wt-report/records/` and the commit's object in the repo's store | COUNTED (the PNG does not pack) |
+
+In all, after everything: about 16 to 28 MB. From 804 MB the work disk would read about 776 to 788 MB: UNDER 800. Lowest during the build: about 641 MB.
+
+Mine to clear and on no keep list that I hold: only `out/work/wt-far2/dist`, 360,990,868 B, 703 files, the built site of 8e159a0ef, which the one build
+makes anew; clearing it first gains nothing at the end, since the build writes it again. Not named for clearing, but it could be MOVED to the memory disk
+(n4324), if it is mine to move, which is UNKNOWN to me: `out/work/wt-far2/out/work/takes`, 62,780,173 B, four files (three JSON files of a whole take).
+With it moved the work disk would read about 864 MB before and about 836 to 848 after everything; the memory disk about 2,472 MB after the bake, above
+the still's line of 2,400. Nothing was removed or moved.

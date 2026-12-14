@@ -1,0 +1,64 @@
+the stone as the bake would lay it: 65091 points (take 63: 39833; added in all 25258), 126318 triangles (take 63: 75802); the file by code: 6908648 B (take 63's 5090072 B, 60 B a point, 6 B a triangle)
+
+the stone of the order: net of 144 by 123 points, square 8.0 mm; 8803 squares read (a wall within a square of them); points laid into this face: 16979; px a metre 1191
+  depth 0.25, before, rule to net: 19678 places; middle 0.46 px, 95 of 100 within 2.03 px, 99 of 100 within 2.60 px, most 8.00 mm = 9.53 px; over 2 px: 1050
+  depth 0.25, before, net to rule: 4176 places; middle 0.51 px, 95 of 100 within 1.98 px, 99 of 100 within 5.42 px, most 8.00 mm = 9.53 px; over 2 px: 201
+  depth 0.25, after, rule to net: 19678 places; middle 0.04 px, 95 of 100 within 0.26 px, 99 of 100 within 0.40 px, most 0.59 mm = 0.71 px; over 2 px: 0
+  depth 0.25, after, net to rule: 7289 places; middle 0.02 px, 95 of 100 within 0.21 px, 99 of 100 within 0.38 px, most 0.65 mm = 0.77 px; over 2 px: 0
+  depth 0.50, before, rule to net: 19416 places; middle 0.14 px, 95 of 100 within 0.88 px, 99 of 100 within 1.39 px, most 5.37 mm = 6.40 px; over 2 px: 63
+  depth 0.50, before, net to rule: 4112 places; middle 0.21 px, 95 of 100 within 0.79 px, 99 of 100 within 1.21 px, most 3.30 mm = 3.93 px; over 2 px: 10
+  depth 0.50, after, rule to net: 19416 places; middle 0.04 px, 95 of 100 within 0.26 px, 99 of 100 within 0.40 px, most 1.14 mm = 1.36 px; over 2 px: 0
+  depth 0.50, after, net to rule: 7372 places; middle 0.02 px, 95 of 100 within 0.21 px, 99 of 100 within 0.37 px, most 1.40 mm = 1.67 px; over 2 px: 0
+  depth 0.75, before, rule to net: 19066 places; middle 0.52 px, 95 of 100 within 2.19 px, 99 of 100 within 2.77 px, most 3.26 mm = 3.88 px; over 2 px: 1390
+  depth 0.75, before, net to rule: 4064 places; middle 0.54 px, 95 of 100 within 2.12 px, 99 of 100 within 9.53 px, most 8.00 mm = 9.53 px; over 2 px: 285
+  depth 0.75, after, rule to net: 19066 places; middle 0.04 px, 95 of 100 within 0.26 px, 99 of 100 within 0.41 px, most 0.54 mm = 0.65 px; over 2 px: 0
+  depth 0.75, after, net to rule: 7167 places; middle 0.02 px, 95 of 100 within 0.21 px, 99 of 100 within 0.38 px, most 0.53 mm = 0.63 px; over 2 px: 0
+  depth 0.90, before, rule to net: 18778 places; middle 1.78 px, 95 of 100 within 3.97 px, 99 of 100 within 4.58 px, most 5.13 mm = 6.11 px; over 2 px: 8225
+  depth 0.90, before, net to rule: 3996 places; middle 9.53 px, 95 of 100 within 9.53 px, 99 of 100 within 9.53 px, most 8.00 mm = 9.53 px; over 2 px: 2573
+  depth 0.90, after, rule to net: 18778 places; middle 0.03 px, 95 of 100 within 0.24 px, 99 of 100 within 0.44 px, most 0.50 mm = 0.59 px; over 2 px: 0
+  depth 0.90, after, net to rule: 7204 places; middle 0.02 px, 95 of 100 within 0.20 px, 99 of 100 within 0.37 px, most 0.48 mm = 0.57 px; over 2 px: 0
+
+the ring relief: net of 104 by 104 points, square 6.0 mm; 6976 squares read (a wall within a square of them); points laid into this face: 6316; px a metre 1156
+  depth 0.25, before, rule to net: 14800 places; middle 0.48 px, 95 of 100 within 1.68 px, 99 of 100 within 1.96 px, most 1.89 mm = 2.18 px; over 2 px: 104
+  depth 0.25, before, net to rule: 3156 places; middle 0.58 px, 95 of 100 within 1.66 px, 99 of 100 within 1.91 px, most 1.79 mm = 2.07 px; over 2 px: 16
+  depth 0.25, after, rule to net: 14800 places; middle 0.02 px, 95 of 100 within 0.06 px, 99 of 100 within 0.08 px, most 0.13 mm = 0.15 px; over 2 px: 0
+  depth 0.25, after, net to rule: 4779 places; middle 0.02 px, 95 of 100 within 0.06 px, 99 of 100 within 0.07 px, most 0.12 mm = 0.14 px; over 2 px: 0
+  depth 0.50, before, rule to net: 14792 places; middle 0.13 px, 95 of 100 within 0.70 px, 99 of 100 within 0.95 px, most 0.96 mm = 1.11 px; over 2 px: 0
+  depth 0.50, before, net to rule: 3156 places; middle 0.24 px, 95 of 100 within 0.58 px, 99 of 100 within 0.64 px, most 0.57 mm = 0.66 px; over 2 px: 0
+  depth 0.50, after, rule to net: 14792 places; middle 0.05 px, 95 of 100 within 0.11 px, 99 of 100 within 0.12 px, most 0.12 mm = 0.14 px; over 2 px: 0
+  depth 0.50, after, net to rule: 4777 places; middle 0.05 px, 95 of 100 within 0.12 px, 99 of 100 within 0.12 px, most 0.12 mm = 0.14 px; over 2 px: 0
+  depth 0.75, before, rule to net: 14800 places; middle 0.48 px, 95 of 100 within 1.67 px, 99 of 100 within 2.03 px, most 1.92 mm = 2.22 px; over 2 px: 192
+  depth 0.75, before, net to rule: 3148 places; middle 0.50 px, 95 of 100 within 1.64 px, 99 of 100 within 1.81 px, most 1.63 mm = 1.88 px; over 2 px: 0
+  depth 0.75, after, rule to net: 14800 places; middle 0.07 px, 95 of 100 within 0.13 px, 99 of 100 within 0.13 px, most 0.14 mm = 0.17 px; over 2 px: 0
+  depth 0.75, after, net to rule: 4769 places; middle 0.07 px, 95 of 100 within 0.13 px, 99 of 100 within 0.13 px, most 0.14 mm = 0.17 px; over 2 px: 0
+  depth 0.90, before, rule to net: 14800 places; middle 1.37 px, 95 of 100 within 2.93 px, 99 of 100 within 3.29 px, most 3.05 mm = 3.53 px; over 2 px: 4212
+  depth 0.90, before, net to rule: 3164 places; middle 6.96 px, 95 of 100 within 6.96 px, 99 of 100 within 6.96 px, most 6.02 mm = 6.96 px; over 2 px: 2162
+  depth 0.90, after, rule to net: 14800 places; middle 0.05 px, 95 of 100 within 0.08 px, 99 of 100 within 0.09 px, most 0.12 mm = 0.14 px; over 2 px: 0
+  depth 0.90, after, net to rule: 4821 places; middle 0.05 px, 95 of 100 within 0.08 px, 99 of 100 within 0.09 px, most 0.11 mm = 0.12 px; over 2 px: 0
+
+the disc over the crescent: net of 79 by 79 points, square 6.0 mm; 1514 squares read (a wall within a square of them); points laid into this face: 1963; px a metre 1133
+  depth 0.25, before, rule to net: 2528 places; middle 0.04 px, 95 of 100 within 0.43 px, 99 of 100 within 0.79 px, most 5.53 mm = 6.27 px; over 2 px: 8
+  depth 0.25, before, net to rule: 538 places; middle 0.04 px, 95 of 100 within 0.43 px, 99 of 100 within 0.62 px, most 1.55 mm = 1.76 px; over 2 px: 0
+  depth 0.25, after, rule to net: 2528 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 0.09 px, most 0.09 mm = 0.11 px; over 2 px: 0
+  depth 0.25, after, net to rule: 763 places; middle 0.02 px, 95 of 100 within 0.06 px, 99 of 100 within 0.11 px, most 1.00 mm = 1.14 px; over 2 px: 0
+  depth 0.50, before, rule to net: 2366 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 2.39 px, most 6.03 mm = 6.83 px; over 2 px: 26
+  depth 0.50, before, net to rule: 502 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 0.47 px, most 6.03 mm = 6.83 px; over 2 px: 1
+  depth 0.50, after, rule to net: 2366 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 0.09 px, most 0.22 mm = 0.25 px; over 2 px: 0
+  depth 0.50, after, net to rule: 638 places; middle 0.02 px, 95 of 100 within 0.07 px, 99 of 100 within 0.15 px, most 0.40 mm = 0.45 px; over 2 px: 0
+  depth 0.75, before, rule to net: 2198 places; middle 0.04 px, 95 of 100 within 0.44 px, 99 of 100 within 1.46 px, most 6.03 mm = 6.83 px; over 2 px: 16
+  depth 0.75, before, net to rule: 470 places; middle 0.04 px, 95 of 100 within 0.44 px, 99 of 100 within 0.67 px, most 2.44 mm = 2.76 px; over 2 px: 2
+  depth 0.75, after, rule to net: 2198 places; middle 0.03 px, 95 of 100 within 0.07 px, 99 of 100 within 0.09 px, most 1.07 mm = 1.21 px; over 2 px: 0
+  depth 0.75, after, net to rule: 673 places; middle 0.02 px, 95 of 100 within 0.07 px, 99 of 100 within 0.09 px, most 0.53 mm = 0.60 px; over 2 px: 0
+  depth 0.90, before, rule to net: 2118 places; middle 0.60 px, 95 of 100 within 1.86 px, 99 of 100 within 2.22 px, most 6.03 mm = 6.83 px; over 2 px: 64
+  depth 0.90, before, net to rule: 448 places; middle 0.66 px, 95 of 100 within 2.91 px, 99 of 100 within 6.83 px, most 6.03 mm = 6.83 px; over 2 px: 43
+  depth 0.90, after, rule to net: 2118 places; middle 0.02 px, 95 of 100 within 0.07 px, 99 of 100 within 0.11 px, most 0.79 mm = 0.89 px; over 2 px: 0
+  depth 0.90, after, net to rule: 702 places; middle 0.02 px, 95 of 100 within 0.07 px, 99 of 100 within 0.11 px, most 0.81 mm = 0.92 px; over 2 px: 0
+
+MOST, all stones, all depths, both ways: before 9.53 px, after 1.67 px (the bound: 2 px)
+places over 2 px, before: 20643 of 176270 (11.71 of 100)
+places over 2 px, after: 0 of 196294 (0.00 of 100)
+spots still over 2 px after the mend: 0
+
+real	2m47.613s
+user	2m46.942s
+sys	0m0.559s
