@@ -2,9 +2,11 @@
 // bones set from the state (./rig.ts); the machete, its sheath and the lantern, each a built file laid on the
 // place the state gives (./built.ts); the hook on the belt and the hook on the mooring post, each a built file
 // where its grey box stood; the stone disc, a built file too; the jade idol, still a grey stand-in; and the pick-up messages that show, each as its words and its place.
+// The loose stones (./stones.ts): each a plain grey stand-in box where the state has it, until a script makes its
+// body; and the rings they leave on the water, handed to the engine as marks (`marks`), of which the hands draw nothing.
 // The rows of ./parts.json say which is which: built by script, or built by code where code is the planned method
 // (the pick-up messages, kit/03-METHOD.md, Words in the world; addendum 005, rule 55).
-import { type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3 } from '../core/draw.ts';
+import { NO_TURN, type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3, type WaterMark } from '../core/draw.ts';
 import { beltHookModel, bladeModel, hasFile, lightModel, plainModel, postHookModel, sheathModel } from './built.ts';
 import { HANDS, HAND_NAMES, buildOf } from './numbers.ts';
 import { isRound, kindOf, postHook, sizeOf } from './places.ts';
@@ -16,6 +18,7 @@ import { handsHolding, type HandsSlot } from './slot.ts';
 import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
+import { STONE_PART, holdPoint, stoneMarks } from './stones.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
@@ -49,6 +52,15 @@ function carriedPose(world: World, slot: HandsSlot, tool: ToolRow, place: ToolPl
   const off = turnedBy(turnedBy([fx * Math.cos(tip) * out, up, fz * Math.cos(tip) * out], back), q);
   return { p: [pose.p[0] + off[0], pose.p[1] + off[1], pose.p[2] + off[2]], q };
 }
+
+/**
+ * The givers of the hands' marks on the water, each a plain function of the hands' part of the state at a tick:
+ * the rings of the thrown stones (./stones.ts). A second kind of mark from the hands is one more entry of this
+ * list; `marks` hands the engine every giver's marks, one giver after the other.
+ */
+const MARK_GIVERS: readonly ((part: HandsSlot, tick: number, world: World) => readonly WaterMark[])[] = [
+  (part) => stoneMarks(part.stones),
+];
 
 /** The part id of a thing of the hands, of a hand, or of a riding place: the same strings ./parts.json lists. */
 export const partOf = (name: string): string => `${HANDS}.${name}`;
@@ -84,6 +96,8 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
    * the flame as he holds them up. The state is not moved by it. Pure.
    */
   heldUp(part: HandsSlot, tick: number, world: World): HandsSlot;
+  /** The marks the hands' things leave on the water at this part of the state (src/core/draw.ts, `marks`): the rings of the thrown stones. Pure. */
+  marks(part: HandsSlot, tick: number, world: World): readonly WaterMark[];
 }
 
 /** The places of the table where a thing is in the world and not on the walker: where it is found (it waits), and down (it lies where it was let go). */
@@ -117,6 +131,16 @@ export const drawing: HandsDrawing = {
       } else list.push(box(part, sizeOf(world, tool), thing.pose));
     }
 
+    // The loose stones: each a plain grey box of its size where the state has it, a stand-in until a script makes its
+    // body (./parts.json, `hands.stone`). One in a hand is drawn under that hand's palm as the hand is drawn here
+    // (at rest on a walker who stands, or held up), turned with the hand. One that is gone is not drawn.
+    for (const stone of given.stones?.stones ?? []) {
+      if (stone.at === null) continue;
+      const across = buildOf(world).stones.acrossM;
+      const hand = stone.is === 'held' && stone.hand !== undefined ? slot.hands[stone.hand].pose : null;
+      list.push(box(STONE_PART, [across, across, across], hand ? { p: holdPoint(world, hand), q: hand.q } : { p: stone.at, q: NO_TURN }, stone.id));
+    }
+
     // One line of words for each message that shows, at the letter height its message has (the engine's, or
     // less for the words beside a thing nearer than reading distance); a message that does not show is left out.
     // With each line, how long it has stood and, where it goes, in how many ticks it is gone: the engine lets
@@ -136,6 +160,9 @@ export const drawing: HandsDrawing = {
   heldUp(slot, _tick, world) {
     return heldUpSlot(world, slot);
   },
+  marks(slot, tick, world) {
+    return MARK_GIVERS.flatMap((give) => give(slot, tick, world));
+  },
   waiting(slot, _tick, world) {
     const ids = new Set<string>();
     for (const tool of world.table.tools) {
@@ -143,6 +170,10 @@ export const drawing: HandsDrawing = {
       const thing = slot.things[tool.id];
       if (thing?.pose && OFF_THE_WALKER.includes(thing.place)) ids.add(partOf(tool.id));
     }
+    // The loose stone is named nowhere here while it is a stand-in: each id of this list is a built file of the
+    // drawing's (tests/hands/all-drawn.test.ts holds every one to a model of the list), and a still that leaves
+    // the hands out leaves the stand-in out with them. Open, and said so in ./REPORT.md: once a script has made
+    // the stone's body, a stone that lies or flies is not on the walker and is named here; one in a hand is not.
     return [...ids];
   },
 };

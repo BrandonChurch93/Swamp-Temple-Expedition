@@ -26,7 +26,7 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 2,
+    "stand-in": 3,
     "built": 344,
     "fallback": 0,
     "ended": 2
@@ -14328,7 +14328,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/rig.ts",
@@ -14378,7 +14378,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/rig.ts",
@@ -14428,7 +14428,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/built.ts",
@@ -14475,7 +14475,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/built.ts",
@@ -14522,7 +14522,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/built.ts",
@@ -14569,7 +14569,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/built.ts",
@@ -14622,7 +14622,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/built.ts",
@@ -14676,7 +14676,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/built.ts",
@@ -14730,7 +14730,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/built.ts",
@@ -14784,7 +14784,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "3f57a3880ae6fca96d35ebeaf746604aa0ee5594c1253d204c8fb95f40b84de4"
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
             },
             {
               "path": "src/hands/messages.ts",
@@ -14792,13 +14792,47 @@
             },
             {
               "path": "src/hands/systems.ts",
-              "sha256": "c2ceace4c19e536f13172bbfcccde7470a817bc3ec83dc9e1e854bb128b13244"
+              "sha256": "7ca2dfc7ace721219f19fe38ff514364a8a49c4ba3da9a257f28ef0f4419392d"
             }
           ],
           "standInSha256": {
             "src/hands/draw.ts": "9508fb7393c47fdc1996bf0febc8335eada5930c9338c834b9449ac7f372ebae",
             "src/hands/messages.ts": "54c4a72189bb236f8939da146a5ac0281899f9114c130494fe93e5095a02d56a"
           },
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "hands.stone",
+          "name": "STAND-IN: the loose stone on the boardwalk's deck, a plain shape until a script makes its body: where it lies, at the hold point under the shut hand, thrown and swept along its path, its landing, its ring on the water and its cues",
+          "unit": "hands",
+          "usedBy": [
+            "boardwalk"
+          ],
+          "method": "The hands and the tools",
+          "state": "stand-in",
+          "mark": "sample",
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/hands/draw.ts",
+              "sha256": "3b75e666dc26b3247d08a63c7268e4cca77864de7ec4fff4ee3da9497671c68d"
+            },
+            {
+              "path": "src/hands/stones.ts",
+              "sha256": "c68252604bfda5b84d6914f7236c41be16e3580b1fb5c21fbab5fc09f5becb39"
+            },
+            {
+              "path": "src/hands/systems.ts",
+              "sha256": "7ca2dfc7ace721219f19fe38ff514364a8a49c4ba3da9a257f28ef0f4419392d"
+            }
+          ],
+          "standInSha256": null,
           "light": null,
           "fallback": null
         }

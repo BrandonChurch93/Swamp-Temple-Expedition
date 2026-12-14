@@ -9,6 +9,7 @@ import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, type Body } from './places.ts';
 import { wordsOf, type FarWords, type Message } from './messages.ts';
+import type { StonesPart } from './stones.ts';
 
 export interface HandPart {
   pose: Pose;
@@ -48,6 +49,12 @@ export interface HandsSlot {
   messages: Message[];
   /** The dropped words that show once at reading distance, by thing. */
   far: Record<string, FarWords>;
+  /**
+   * The loose stones and the rings they have left on the water (./stones.ts). A stone is no thing of the table: it
+   * stands in no hand's `holds` and in no row of `things`. Left out in a world that has no stone: such a slot is
+   * the same bytes as before the stones were. ./systems.ts lays it into the slot that `settle` gives.
+   */
+  stones?: StonesPart;
 }
 
 const copyPose = (pose: Pose): Pose => ({ p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] });

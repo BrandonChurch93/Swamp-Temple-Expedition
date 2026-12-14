@@ -4,6 +4,8 @@
 // setting it down, picking it up, and losing one let go over no floor. It also tells the table the time that
 // passes for the things that lie or are out of reach (`wait`), a tick at a time. It reports no act of a scene's
 // mechanism and none on a creature. It draws nothing: ./draw.ts draws what the slot holds.
+// The loose stones are the hands' too (./stones.ts): a stone is no thing of the table, so the hands keep it in
+// their slot, and report its pick-up and its landing by the table's two rows of the thing `stone`.
 import type { Moving, System, TickContext, Vec3, World } from '../walk/contract.ts';
 import { floorAt } from '../walk/state.ts';
 import { yawOf } from '../walk/geometry.ts';
@@ -13,6 +15,7 @@ import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { apart, gapToThing, lyingPose } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
 import { handsHolding, settle, type HandsSlot } from './slot.ts';
+import { carried, flown, letGo, pickUp, ringsKept, stoneIn, stonesMade, type StonesPart } from './stones.ts';
 
 /** The act of the table that takes a thing from the state the walker is in; null where that state has no taking of it, and then the hands report none. */
 function takeOf(world: World, id: string, at: string): { verb: string; thing?: string } | null {
@@ -51,6 +54,25 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<st
   }
   return slot;
 }
+
+/** Whether a thing of the table that a hand could take, draw or pick up is within reach of a hand: then a closing hand takes no stone. */
+function thingWithinReach(slot: HandsSlot, hand: HandName, tick: TickContext): boolean {
+  const { world } = tick;
+  const n = buildOf(world);
+  const table = tick.table();
+  const at = slot.hands[hand].pose.p;
+  return world.table.tools.some((tool) => {
+    const place = table.tools[tool.id];
+    const pose = slot.things[tool.id]?.pose;
+    return pose !== null && pose !== undefined && (place === 'found' || place === 'rides' || place === 'down') && gapToThing(world, tool, pose, at) <= n.reachM;
+  });
+}
+
+/** The slot with the hands' stones laid into it; the slot as it is where the world has none. */
+const withStones = (slot: HandsSlot, stones: StonesPart | undefined): HandsSlot => (stones === undefined ? slot : { ...slot, stones });
+
+/** Of each hand, whether a thing of the table is in it. */
+const fullHands = (slot: HandsSlot): Record<HandName, boolean> => ({ main: slot.hands.main.holds !== null, other: slot.hands.other.holds !== null });
 
 /**
  * Whether a point lies over the deep pool of an area (config `messages.unreachable`, the first of its places: "in
@@ -113,7 +135,7 @@ function makeRoom(slot: HandsSlot, tick: TickContext): void {
 
 const hands: System<HandsSlot> = {
   name: HANDS,
-  make: (at) => settle(at.world, null, at.walker, at.table, true),
+  make: (at) => withStones(settle(at.world, null, at.walker, at.table, true), stonesMade(at.world)),
   step(before, tick) {
     // Before the time is told: room in the hand a thing comes back to at this tick, where both are full.
     makeRoom(before, tick);
@@ -122,17 +144,26 @@ const hands: System<HandsSlot> = {
     tick.act({ verb: 'wait', seconds: tick.world.tickSeconds });
     // What the table did since the tick before (a scene's act on a thing, a thing that came back) comes first.
     let slot = settle(tick.world, before, tick.walker, tick.table(), false, false, tick.before.walker);
+    // The stones in the air fly first, each by this one tick; one that is let go below flies from the next tick.
+    let stones = before.stones === undefined ? undefined : flown(before.stones, tick);
     const asked = new Set<string>();
     for (const hand of HAND_NAMES) {
       const held = slot.hands[hand].holds;
       if (tick.gripped[hand]) {
         // A hand that closes on what it already holds has gripped it: from now it lets go as any hand does.
         if (held !== null) slot = { ...slot, things: { ...slot.things, [held]: { ...slot.things[held], loose: false } } };
-        else slot = close(slot, hand, tick, asked);
+        else {
+          slot = close(slot, hand, tick, asked);
+          // A hand that closed on no thing of the table, with none within its reach, takes a stone that lies within reach.
+          if (stones !== undefined && slot.hands[hand].holds === null && !stoneIn(stones, hand) && !thingWithinReach(slot, hand, tick)) stones = pickUp(stones, hand, tick);
+        }
       }
       if (tick.letGo[hand] && held !== null && !slot.things[held].loose) slot = open(slot, hand, tick);
+      // An opening hand lets its stone go, with the hand's own speed.
+      if (tick.letGo[hand] && stones !== undefined) stones = letGo(stones, hand, tick);
     }
-    return settle(tick.world, slot, tick.walker, tick.table(), false, true);
+    const settled = settle(tick.world, slot, tick.walker, tick.table(), false, true);
+    return withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));
   },
   moving(slot, _tick, world): Moving {
     const shapes: Moving['shapes'] = [];
@@ -142,7 +173,11 @@ const hands: System<HandsSlot> = {
     if (light) shapes.push({ id: `${HANDS}.light`, shape: light, solid: false, touch: false });
     return { shapes, waters: [], floors: [] };
   },
-  putBack: (slot, back) => settle(back.world, slot, back.walker, back.walker.table, true),
+  // A set-back leaves every stone as it is: one in a hand stays in it, and the count of that hand's speed starts anew.
+  putBack: (slot, back) => {
+    const settled = settle(back.world, slot, back.walker, back.walker.table, true);
+    return withStones(settled, slot.stones === undefined ? undefined : carried(slot.stones, back.world, back.walker, fullHands(settled), true));
+  },
 };
 
 export const systems: readonly System[] = [hands as System];
