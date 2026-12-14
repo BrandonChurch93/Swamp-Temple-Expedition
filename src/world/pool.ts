@@ -10,10 +10,10 @@
 // straight overhead where the room above shows by its own light, and round it the surface as a mirror of the
 // murk (`beginUnder`); the murk itself, and the shafts' light in it, are the air's pass of the room (./air.ts).
 // Not here yet, and said so: a thing that drops into
-// this water leaves no ring on it; a crest has no glint (no bright bank stands low under a roof); the net of
+// this water left no ring on it (here since the lead's ruling LR-12 of Dec 14, 2026, point 6: it leaves the same ring as
+// on the swamp's water, by the tick's standing marks, `setRings`, below); a crest has no glint (no bright bank stands low
+// under a roof); the net of
 // light on the roof.
-// Since the lead's ruling LR-12 of Dec 14, 2026, point 6, the first of those three is here: a thing that drops into
-// this water leaves the same ring on it as on the swamp's water (the tick's standing marks, `setRings`, below).
 import * as THREE from 'three';
 import type { SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
@@ -551,6 +551,26 @@ export function poolRingLines(lines: string, rings: number): string {
   return before(out, '  // The top\'s own small ripples: two swells that cross and bend each other, by the look file\'s length and beat,\n', ringLines.sum(rings));
 }
 
+/**
+ * How far a place lies from sheets of water, in the ground plan, in metres (their triangles, nine numbers each):
+ * nought on a sheet, else the way to the nearest edge of one. With no sheet nothing is near: infinity.
+ */
+export function sheetGapM(sheet: ArrayLike<number>, x: number, z: number): number {
+  let least = Infinity;
+  for (let i = 0; i + 8 < sheet.length; i += 9) {
+    const t = [[sheet[i], sheet[i + 2]], [sheet[i + 3], sheet[i + 5]], [sheet[i + 6], sheet[i + 8]]];
+    const sides = t.map(([ax, az], k) => (t[(k + 1) % 3][0] - ax) * (z - az) - (t[(k + 1) % 3][1] - az) * (x - ax));
+    const flat = (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) === 0;
+    if (!flat && (sides.every((n) => n >= 0) || sides.every((n) => n <= 0))) return 0;
+    t.forEach(([ax, az], k) => {
+      const [dx, dz] = [t[(k + 1) % 3][0] - ax, t[(k + 1) % 3][1] - az];
+      const along = dx === 0 && dz === 0 ? 0 : Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+      least = Math.min(least, Math.hypot(x - ax - along * dx, z - az - along * dz));
+    });
+  }
+  return least;
+}
+
 /** The water of a room, drawn for one sample of the inside. */
 export class RoomWater {
   /** The two sheets, in the order they are drawn: what comes through, then what the surface adds. */
@@ -579,6 +599,9 @@ export class RoomWater {
   private readonly wakes: number;
   /** How many rings the sheets can take: the look file's own count for the water, one at least. */
   private readonly rings: number;
+  /** The rings last handed in and their time (`setRings`): placed anew when the room's sheets change (`set`). */
+  private ringList: readonly Ring[] = [];
+  private ringSeconds = 0;
 
   /**
    * `shafts` are the room lights' own shafts, in the order of the cones that `begin` is handed (./inside.ts keeps
@@ -731,12 +754,28 @@ export class RoomWater {
    * Hands the rings of the water at a time of the drawing, as the swamp's water takes them (outside.ts,
    * `ringSlots`): of those that have started by `seconds` the newest `water.ringMax`; the sheets' clock for the
    * rings is set to that time. With none handed in every slot is noughts and the water lies as it lay.
+   * The rings that can reach this room's water come first (`placeRings`).
    */
   setRings(rings: readonly Ring[], seconds: number): void {
+    this.ringList = [...rings];
+    this.ringSeconds = seconds;
+    this.placeRings();
+  }
+
+  /**
+   * Fills the slots from the rings last handed in. A ring can reach the room's water where it started no farther
+   * from the room's sheets, in the ground plan, than a ring runs in the look's own life of one
+   * (`water.ringSpeedMps` times `water.ringLifeSeconds`): those stand first, the newest first among them, and the
+   * slots left over go to the others, the newest first (the lead's ruling LR-14 of Dec 14, 2026, point 2a). Before
+   * a room's sheets are taken no ring is near, and the order is the swamp's own.
+   */
+  private placeRings(): void {
     const u = this.over.uniforms;
     const at = u.uRings.value as THREE.Vector4[];
-    ringSlots(rings, at.length, seconds).forEach((slot, i) => at[i].set(...slot));
-    u.uTime.value = seconds;
+    const sheet = (this.lid.geometry.getAttribute('position')?.array ?? []) as ArrayLike<number>;
+    const reachM = this.look.water.ringSpeedMps * this.look.water.ringLifeSeconds;
+    ringSlots(this.ringList, at.length, this.ringSeconds, (ring) => sheetGapM(sheet, ring.x, ring.z) <= reachM).forEach((slot, i) => at[i].set(...slot));
+    u.uTime.value = this.ringSeconds;
   }
 
   /**
@@ -782,6 +821,8 @@ export class RoomWater {
       }
       this.parts = new Set(parts);
       this.count = triangles.length / 9;
+      // Other sheets: which rings can reach them is asked again (`placeRings`).
+      this.placeRings();
     }
     return this.count > 0 && this.parts.size > 0;
   }

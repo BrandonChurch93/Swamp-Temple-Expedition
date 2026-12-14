@@ -814,7 +814,7 @@ describe('a sample of a room that holds water', () => {
 // The rings of a room's water (the lead's ruling LR-12 of Dec 14, 2026, point 6). The rows of this ruling stand
 // together from here to the end of the file.
 import { ringLines, ringNumbers, ringSlots, swampWaterLines, type Ring } from '../../src/world/outside.ts';
-import { poolRingLines } from '../../src/world/pool.ts';
+import { poolRingLines, sheetGapM } from '../../src/world/pool.ts';
 
 describe('the rings of a room\'s water', () => {
   const count = Math.max(1, w.ringMax);
@@ -951,5 +951,97 @@ describe('the rings of a room\'s water', () => {
     dry();
     // After the sample the rings stand as they were handed in: the next sample of the same frame draws the same.
     expect((u.uRings.value as THREE.Vector4[])[0].toArray()).toEqual([mid[0], mid[2], 1, 1]);
+  });
+
+  // The lead's ruling LR-14 of Dec 14, 2026, point 2a: the look gives the rings a count of slots, and rings stand
+  // wherever a thing met water; those that can reach a room's water come first on that room's sheets.
+  it('draws the ring that stands in the room\'s water though as many newer rings as the sheets can take stand far off', () => {
+    const water = new RoomWater(look, sides, 1);
+    const at = water.over.uniforms.uRings.value as THREE.Vector4[];
+    expect(water.set(pictureOf([sheetAt('room.water', mid[0], room.waterY, mid[2])], overWater), room)).toBe(true);
+    const own: Ring = { x: mid[0], z: mid[2], bornSeconds: 1, strength: 0.5 };
+    // As many newer rings as there are slots, each born after the room's and tens of metres off.
+    const far: Ring[] = Array.from({ length: count }, (_, i) => ({ x: mid[0] + 60 + i, z: mid[2] + 60, bornSeconds: 2 + i / 10, strength: 1 }));
+    water.setRings([...far, own], 5);
+    const drawn = at.map((slot) => slot.toArray());
+    expect(drawn).toContainEqual([own.x, own.z, own.bornSeconds, own.strength]);
+    expect(drawn[0]).toEqual([own.x, own.z, own.bornSeconds, own.strength]);
+    // The slots left over go to the others, the newest first, as the swamp's water places them.
+    expect(drawn.slice(1)).toEqual(ringSlots(far, count, 5).slice(0, count - 1));
+    // The same list in another order gives the same slots.
+    water.setRings([own, ...[...far].reverse()], 5);
+    expect(at.map((slot) => slot.toArray())).toEqual(drawn);
+  });
+
+  it('counts a ring as one that can reach the room\'s water by the look\'s own numbers: no farther from the room\'s sheets, in the ground plan, than a ring runs in its life; among those the newest first, and none before it has started', () => {
+    const reachM = w.ringSpeedMps * w.ringLifeSeconds;
+    expect(reachM).toBeGreaterThan(0);
+    const water = new RoomWater(look, sides, 1);
+    const at = water.over.uniforms.uRings.value as THREE.Vector4[];
+    expect(water.set(pictureOf([sheetAt('room.water', mid[0], room.waterY, mid[2])], overWater), room)).toBe(true);
+    // The sheet lies `half` each way about the room's middle: its edge toward +x stands at mid + half.
+    const edge = mid[0] + half;
+    const inside: Ring = { x: mid[0], z: mid[2], bornSeconds: 1, strength: 0.25 };
+    const within: Ring = { x: edge + reachM - 0.01, z: mid[2], bornSeconds: 2, strength: 0.5 };
+    const beyond: Ring = { x: edge + reachM + 0.01, z: mid[2], bornSeconds: 3, strength: 0.75 };
+    const unborn: Ring = { x: mid[0], z: mid[2] + 0.1, bornSeconds: 9, strength: 1 };
+    const far: Ring[] = Array.from({ length: count }, (_, i) => ({ x: mid[0] - 80, z: mid[2] - 80 - i, bornSeconds: 4 + i / 10, strength: 1 }));
+    water.setRings([...far, beyond, inside, within, unborn], 6);
+    const drawn = at.map((slot) => slot.toArray());
+    // The two that can reach the water stand first, the newer of them before the older; the one a hair too far
+    // stands among the others by its age (the oldest of them, so it falls out); the one not born yet is nowhere.
+    expect(drawn[0]).toEqual([within.x, within.z, 2, 0.5]);
+    expect(drawn[1]).toEqual([inside.x, inside.z, 1, 0.25]);
+    expect(drawn.slice(2)).toEqual(ringSlots([...far, beyond], count, 6).slice(0, count - 2));
+    expect(drawn).not.toContainEqual([beyond.x, beyond.z, 3, 0.75]);
+    expect(drawn).not.toContainEqual([unborn.x, unborn.z, 9, 1]);
+    // With slots to spare every ring that has started is drawn, near or far: none is left out for being far.
+    water.setRings([beyond, inside, within], 6);
+    expect(at.map((slot) => slot.toArray()).slice(0, 3)).toEqual([[within.x, within.z, 2, 0.5], [inside.x, inside.z, 1, 0.25], [beyond.x, beyond.z, 3, 0.75]]);
+    // The way to the sheets is the way in the ground plan: nought on a sheet, the way to an edge beside it, the way to a corner off it.
+    const sheet = water.lid.geometry.getAttribute('position').array;
+    // (The sheets' own numbers are single floats: the ways are held to a hundredth of a millimetre.)
+    expect(sheetGapM(sheet, mid[0], mid[2])).toBe(0);
+    expect(sheetGapM(sheet, edge - 0.01, mid[2] + half - 0.01)).toBe(0);
+    expect(sheetGapM(sheet, edge + 2, mid[2])).toBeCloseTo(2, 5);
+    expect(sheetGapM(sheet, edge + 3, mid[2] + half + 4)).toBeCloseTo(5, 5);
+    expect(sheetGapM(sheet, mid[0], mid[2] - half - 1.5)).toBeCloseTo(1.5, 5);
+    expect(sheetGapM([], 0, 0)).toBe(Infinity);
+    // A triangle with no ground is a line: the way to it is the way to that line's piece, never nought beside it.
+    expect(sheetGapM([0, 0, 0, 1, 0, 0, 2, 0, 0], 5, 0)).toBeCloseTo(3, 9);
+  });
+
+  it('asks again which rings can reach the water when the room\'s sheets change, and before any sheet is taken places the rings as the swamp\'s water does', () => {
+    const water = new RoomWater(look, sides, 1);
+    const at = water.over.uniforms.uRings.value as THREE.Vector4[];
+    const own: Ring = { x: mid[0], z: mid[2], bornSeconds: 1, strength: 0.5 };
+    const far: Ring[] = Array.from({ length: count }, (_, i) => ({ x: mid[0] + 60 + i, z: mid[2] + 60, bornSeconds: 2 + i / 10, strength: 1 }));
+    // No sheet yet: nothing is near, the newest fill the slots, and the room's ring, the oldest, is not among them.
+    water.setRings([...far, own], 5);
+    expect(at.map((slot) => slot.toArray())).toEqual(ringSlots([...far, own], count, 5));
+    expect(at.map((slot) => slot.toArray())).not.toContainEqual([own.x, own.z, 1, 0.5]);
+    // The room's sheets are taken after the rings were handed in (as a frame does: src/world/index.ts): the same rings are placed anew.
+    expect(water.set(pictureOf([sheetAt('room.water', mid[0], room.waterY, mid[2])], overWater), room)).toBe(true);
+    expect(at[0].toArray()).toEqual([own.x, own.z, 1, 0.5]);
+    expect(water.over.uniforms.uTime.value).toBe(5);
+    // Sheets that lie where the far rings stand: now those are the near ones, and the first ring is the far one.
+    const there = { bounds: { min: [mid[0] + 50, room.bounds.min[1], mid[2] + 50], max: [mid[0] + 80, room.bounds.max[1], mid[2] + 70] }, waterY: room.waterY, bedY: room.bedY } as typeof room;
+    expect(water.set(pictureOf([sheetAt('room.water', mid[0] + 63, room.waterY, mid[2] + 60)], overWater), there)).toBe(true);
+    expect(at.map((slot) => slot.toArray())).toEqual(ringSlots([...far, own], count, 5));
+  });
+
+  it('leaves the swamp\'s own choice as it stands: with no word of what is near the placing is the newest first, and a word of what is near changes the order alone, never a ring', () => {
+    const rings: Ring[] = Array.from({ length: 5 }, (_, i) => ({ x: i, z: 10 * i, bornSeconds: i, strength: (i + 1) / 5 }));
+    expect(ringSlots(rings, 3, 10)).toEqual([[4, 40, 4, 1], [3, 30, 3, 0.8], [2, 20, 2, 0.6]]);
+    expect(ringSlots(rings, 3, 10, () => false)).toEqual(ringSlots(rings, 3, 10));
+    expect(ringSlots(rings, 3, 10, () => true)).toEqual(ringSlots(rings, 3, 10));
+    expect(ringSlots(rings, 3, 10, (ring) => ring.x === 0)).toEqual([[0, 0, 0, 0.2], [4, 40, 4, 1], [3, 30, 3, 0.8]]);
+    expect(ringSlots(rings, 3, 10, (ring) => ring.x <= 1)).toEqual([[1, 10, 1, 0.4], [0, 0, 0, 0.2], [4, 40, 4, 1]]);
+    // A near ring that has not started is not drawn, and takes no slot.
+    expect(ringSlots(rings, 3, 3.5, (ring) => ring.x === 4)).toEqual([[3, 30, 3, 0.8], [2, 20, 2, 0.6], [1, 10, 1, 0.4]]);
+    // The swamp's water hands its own rings no such word: its placing is the rows it was (outside.ts, `setRings`, `placeRings`).
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source).toContain('this.rings = [...rings].sort((x, y) => y.bornSeconds - x.bornSeconds || x.x - y.x || x.z - y.z);');
+    expect(source.split('ringSlots(').length).toBe(2);
   });
 });
