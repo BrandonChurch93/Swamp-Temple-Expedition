@@ -520,8 +520,8 @@ ${lamp ? wakeLampLines.sum : ''}  }
   if (uAdds < 0.5) {
     // Foam lets nothing of what lies under it through.
     if (uRun.w > 0.5) through *= 1.0 - foam;
-    // A puddle: the wet bed is darker and warmer than the dry floor, the silt and a leaf hide it, round the rim the
-    // floor stands damp, and outside that the floor is as it stands.
+    // A puddle: the bed takes the tint of the silt that lies on it, the silt in the water and a leaf hide it, round
+    // the rim the floor stands damp, and outside that the floor is as it stands.
     if (uPuddle.x > 0.5) {
       gl_FragColor = vec4(mix(mix(vec3(1.0), vec3(uPuddleDamp.y), damp), through * uPuddleBed * ((1.0 - fres) * (1.0 - leaves) * (1.0 - uPuddle.w)), pud), 1.0);
       return;
@@ -658,8 +658,6 @@ export class RoomWater {
   private count = 0;
   /** The plan of the room's sheets (puddlePlanOf): a puddle's rim is drawn inside it. */
   private plan: [number, number, number, number] = [0, 0, 0, 0];
-  /** Whether the room's water wears the look file's block `water.puddle` since the last `wear` (puddleOf): its mirror takes the room's mist, as risen water's does. */
-  shallow = false;
   /** The carried light's own light at this tick (red, green, blue, with its strength), and whether its shine on a wake is shown. */
   private lampLight: [number, number, number] = [0, 0, 0];
   private lampShown = true;
@@ -784,7 +782,6 @@ export class RoomWater {
     u.uDeepSoft.value = r ? r.siltSoft01 : w.roomSiltSoft01;
     // Shallow water on the room's floor wears the block `water.puddle` (puddleOf): its own mirror, rim, sun and leaves.
     const p = puddleOf(w, risen, room);
-    this.shallow = p !== null;
     (u.uTop.value as THREE.Vector2).x = r ? r.rippleSlope : p ? p.rippleSlope : w.roomRippleSlope;
     if (p) {
       (u.uPuddle.value as THREE.Vector4).set(1, p.mirrorFloor01, p.mirrorPower, p.silt01);

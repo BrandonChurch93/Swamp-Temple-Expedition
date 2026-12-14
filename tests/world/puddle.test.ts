@@ -105,7 +105,7 @@ describe('the water that wears the block', () => {
     expect(puddleOf({ puddle: null }, false, room(-0.99, -1))).toBeNull();
   });
 
-  it('in the world as it is built is the heart\'s puddle and no other water: at every view\'s state the heart\'s water wears the block unless it is risen water, and no other area\'s water wears it', () => {
+  it('in the world as it is built is the heart\'s puddle and no other water: at every view\'s state the heart\'s water wears the block unless it is risen water, and wherever an area\'s water wears it (the heart; the escape\'s area, whose plan holds the heart\'s) that water is the one sheet of the part heart.puddle-in-front-of-the-altar', () => {
     const presets = new Set<string>();
     for (const view of Object.values(config.views)) if (typeof view.state?.preset === 'string') presets.add(view.state.preset);
     expect([...presets]).toEqual(expect.arrayContaining(['heart', 'flooded', 'sideroom', 'roots', 'logrun']));
@@ -115,10 +115,14 @@ describe('the water that wears the block', () => {
       for (const area of areas) {
         const pool = wetRoomOf(picture, sides, area, nearM);
         if (!pool) continue;
+        const name = `${preset}, area ${area.id}`;
         const risen = risenOf(picture, sides, pool, area, areas, nearM);
         const is = puddleOf(look.water, risen, pool) !== null;
-        expect(is, `${preset}, area ${area.id}`).toBe(area.id === '8' && !risen);
-        if (is) worn += 1;
+        if (area.id === '8') expect(is, name).toBe(!risen);
+        if (!is) continue;
+        worn += 1;
+        expect(roomSheetsOf(picture, sides, pool, nearM).parts, name).toEqual(['heart.puddle-in-front-of-the-altar']);
+        expect(pool.waterY, name).toBeCloseTo(-0.99, 6);
       }
     }
     expect(worn).toBeGreaterThan(0);
@@ -161,23 +165,19 @@ describe('the pool\'s sheets, by shallow water', () => {
     expect((fresh.uPuddle as number[])[0]).toBe(0);
     const told = new RoomWater(look, sides, 2);
     told.wear(false, deep);
-    expect(told.shallow).toBe(false);
     expect(numbersOf(told)).toEqual(fresh);
     const without = new RoomWater(lookWithout, sides, 2);
     expect(numbersOf(without)).toEqual(fresh);
     without.wear(false, shallow);
-    expect(without.shallow).toBe(false);
     expect(numbersOf(without)).toEqual(fresh);
     const risen = new RoomWater(look, sides, 2);
     risen.wear(true, shallow);
-    expect(risen.shallow).toBe(false);
     expect((numbersOf(risen).uPuddle as number[])[0]).toBe(0);
     // A pool that wore the block and took it off: the block's own numbers are read by no line while its first is 0, and every other number stands as it stood.
     const worn = new RoomWater(look, sides, 2);
     worn.wear(false, shallow);
-    expect(worn.shallow).toBe(true);
+    expect((numbersOf(worn).uPuddle as number[])[0]).toBe(1);
     worn.wear(false, deep);
-    expect(worn.shallow).toBe(false);
     const after = numbersOf(worn);
     expect((after.uPuddle as number[])[0]).toBe(0);
     for (const [name, value] of Object.entries(fresh)) if (!PUDDLE_ONLY.includes(name)) expect(after[name], name).toEqual(value);

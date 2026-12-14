@@ -327,7 +327,7 @@ export interface PuddleWater {
   mostDepthM: number;
   /** The share the surface mirrors where the eye looks straight down, and the power by which that share rises to the whole as the look grows low. */
   mirrorFloor01: number; mirrorPower: number;
-  /** What the wet bed under it shows of its own colour, red, green and blue: a wet floor is darker and warmer than a dry one. */
+  /** What the bed under it is multiplied by, red, green and blue: the silt that lies on the bed, over what the floor shows there. */
   bedTint: Triple;
   /** The silt it holds: the share of the bed that the silt hides, which is the share of the light on the top that the water's body throws back; and the silt's colour, red, green and blue. */
   silt01: number; siltColour: Triple;

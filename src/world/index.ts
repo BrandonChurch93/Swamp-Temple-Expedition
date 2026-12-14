@@ -467,7 +467,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           // The mirror of risen water takes the room's mist before the sheets read it: the picture's own mist is the
           // sample's last pass, and a mirror without it is black where the picture shows a place by its mist alone.
           // Every other room's water is drawn by the lines it was drawn by.
-          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned, (risen || roomWater.shallow) && room ? (mirror, into, turned) => air.onMirror(room.id, room.bounds, ctx, mirror, into, turned, pooled.waterY) : null);
+          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned, risen && room ? (mirror, into, turned) => air.onMirror(room.id, room.bounds, ctx, mirror, into, turned, pooled.waterY) : null);
           else if (sunk) dry = roomWater.beginUnder(ctx, scene.group, inside, roomMurkOf(look, openings));
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
