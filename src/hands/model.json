@@ -1,6 +1,6 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
- "branch": "agent/hands-quality-two-bake",
+ "branch": "agent/hands-quality-bake-2",
  "commit": "89076570",
  "scripts": [
   "pipeline/blender/hands/build.py",
@@ -204,20 +204,20 @@
   "note": "The skin's own sheet (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py with the full file, one sheet for every file of the two hands, which all lie on the same places of it. files: each picture as it lies in the folder of the hands' files; its row stands in that folder's table under maps, by the material's name, and the look reads it there. fill01: the share of the sheet's square the faces of each file fill, as the bake measured it."
  },
  "tools": {
-  "branch": "agent/hands-quality-two-bake",
-  "commit": "67e394c05cbfdd6a3877703a11e116fd57cac946",
+  "branch": "agent/hands-quality-bake-2",
+  "commit": "9ef8e990f481820162526a0a79a4cfe2a6680e91",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1062916,
-    "sha256": "aaf80499ebb559825ed0044d714191b05df2a4f1fda659d275d84c6e30030ada"
+    "bytes": 1092440,
+    "sha256": "59283d058bdcb9d9becbc7a48b64297fcb6ca190ada3f86149cab4b08e5194a0"
    },
    "sheath": {
-    "bytes": 605784,
-    "sha256": "5f1ef6816265cb202c616e6967469f933edb620c5d64002341c19d1838cdf7da"
+    "bytes": 607184,
+    "sha256": "9ba0c168571bcea2bc001c1e886cb3eb11b25a73fd55f2dd64d0db25c65cb11b"
    },
    "light": {
     "bytes": 3464060,
@@ -242,32 +242,32 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 311141,
-    "sha256": "2c073a8cc3080962efa98445fa5a6dfcedb5d8ba6601aa11d0a8672797192df6"
+    "bytes": 373671,
+    "sha256": "fc4e7aa3c73c24113d01a0975d1bca06fe1810365b180626ecb092582daef59a"
    },
    "tool-grip-wood.colour.png": {
-    "bytes": 696361,
-    "sha256": "cb8866c998516cf3987de50c3760a8ae397d3a9502b558b25496746114c9780d"
+    "bytes": 459671,
+    "sha256": "c64c8732a007aefd54af0d6dcf82b5ab67317df3c193cd16285b2323b65f0886"
    },
    "tool-brass.colour.png": {
-    "bytes": 46861,
-    "sha256": "eb2a56046ece88558fa8c4ed02ec7dafc94386a92618dc40f933f683e11efa02"
+    "bytes": 39352,
+    "sha256": "176bc1ce8af5a847ef27302a644958ef39e53daebc703173ace363d48330257f"
    },
    "tool-copper.colour.png": {
-    "bytes": 245498,
-    "sha256": "cce4d357ac971d282a6cecad3f3eef2dd60b6ae94341989a2b2c6328ee9a3c3d"
+    "bytes": 13602,
+    "sha256": "231b54540f0de8e2fe2880d52a4d0cd81135f61d829a960eab9a0a0193309791"
    },
    "sheath-leather.colour.png": {
-    "bytes": 201270,
-    "sha256": "86efe95b235bb2d54b4f2bb00fe488f9485a7050c9975df1dc0b439c6717ba46"
+    "bytes": 183798,
+    "sha256": "255f2985508ebcc646837c0543bf78d8bd49ad583010e87d20e35c0f2594887e"
    },
    "lantern-tin.colour.png": {
-    "bytes": 841861,
-    "sha256": "654b0e3ec0455488f91f23fd49f98b78a7ba949fda55ac6a7eb69d3b3fb34205"
+    "bytes": 745710,
+    "sha256": "e6b3f6f2dc198a3dbaeaf3a6d04c8299b7df92f8e947ab18fa184b5b9cbb4e11"
    },
    "rusted-tin.colour.png": {
-    "bytes": 270441,
-    "sha256": "3f298d3c859147d89fba8aef00cdf9fda923947a20d895782519c7de7407895f"
+    "bytes": 261719,
+    "sha256": "c225801b8c9022d0b9d529ee3cccf410c0a335cbf54d0815b93c6b230a2b588a"
    },
    "post-hook-iron.colour.png": {
     "bytes": 35698,
@@ -291,17 +291,17 @@
    }
   },
   "table": {
-   "bytes": 8652,
-   "sha256": "53c3abb29fc1746388ffad44d5b44c57eafd66b45666f33ad0bb6e135e54b29d",
+   "bytes": 8651,
+   "sha256": "c1d2e722b9b3c1a351b4b7208e6b859d6a90da8bfeb122f3f2f227535b11683b",
    "file": "public/models/hands/models.json"
   },
   "record": {
    "machete": {
-    "triangles": 16460,
+    "triangles": 17190,
     "boxM": [
-     0.0335,
-     0.6078,
-     0.085
+     0.0417,
+     0.6126,
+     0.1273
     ],
     "materials": [
      "machete-steel",
@@ -310,7 +310,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1062916
+    "bytes": 1092440
    },
    "sheath": {
     "triangles": 8432,
@@ -323,7 +323,7 @@
      "sheath-leather",
      "tool-brass"
     ],
-    "bytes": 605784
+    "bytes": 607184
    },
    "lantern": {
     "triangles": 63876,
@@ -376,7 +376,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 376753
+      "colour": 442624
      },
      "wornBy": [
       "machete"
@@ -387,7 +387,7 @@
      "colour": "tool-grip-wood.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 823028
+      "colour": 603763
      },
      "wornBy": [
       "machete"
@@ -398,7 +398,7 @@
      "colour": "tool-brass.colour.png",
      "sizePx": 256,
      "bytes": {
-      "colour": 56392
+      "colour": 48647
      },
      "wornBy": [
       "machete",
@@ -411,7 +411,7 @@
      "colour": "tool-copper.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 270768
+      "colour": 26491
      },
      "wornBy": [
       "machete",
@@ -423,7 +423,7 @@
      "colour": "sheath-leather.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 243379
+      "colour": 224423
      },
      "wornBy": [
       "machete",
@@ -435,7 +435,7 @@
      "colour": "lantern-tin.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 933635
+      "colour": 872718
      },
      "wornBy": [
       "lantern"
@@ -446,7 +446,7 @@
      "colour": "rusted-tin.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 252410
+      "colour": 247307
      },
      "wornBy": [
       "lantern"
@@ -552,7 +552,7 @@
    }
   },
   "more": {
-   "branch": "agent/hands-quality-two-bake",
+   "branch": "agent/hands-quality-bake-2",
    "commit": "06c2db59",
    "things": [
     "beltHook",
@@ -565,17 +565,6 @@
     "python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>"
    ],
    "note": "The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above."
-  },
-  "kept": {
-   "branch": "agent/hands-quality-bake",
-   "commit": "87cf192d",
-   "sheets": [
-    "machete-steel.colour.png",
-    "sheath-leather.colour.png",
-    "tool-grip-wood.colour.png",
-    "tool-copper.colour.png"
-   ],
-   "note": "Quality round 3 (Dec 12, 2026): these four colour sheets stay the bytes of round 2's hand-in, of the commit named here; the three model files and the three other sheets (lantern-tin, rusted-tin, tool-brass) are of the commit named above. The steel's sheet is held by the deputy's note n4715; the leather's and the wood's from the newer bake differ from these in the bake's margin fill and at the rims of faces alone, and the copper's in no texel (MEASURED by code); no face of those four materials changed its place in its sheet."
   }
  }
 }
