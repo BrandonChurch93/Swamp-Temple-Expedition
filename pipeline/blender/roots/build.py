@@ -313,7 +313,8 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                     return met[key]
                 FN = CI.get('fine')
                 if FN:   # the mend (note n4902, LLL1; cut_fine): `deep` halvings of a square at most; a square is split where the rule, read on the finer lattice along its four sides and both its diagonals, goes in and out between two points of one kind by more than `missG` of the cut's depth, turns back between two points of different kinds, or has a bend in a wall of more than `kinkG` from one step to the next (two cuts' walls meeting). An absent key: cut_in's net, as before
-                    nL_ = 1 << FN['deep']; GV = {}; num = {}; kind_of = lambda g_: 0 if g_ <= 1e-9 else 2 if g_ >= 1 - 1e-9 else 1
+                    MO = FN.get('more') if carve.get('signs') else None   # the second mend (note n4924, SSS2 a: "aimed at those four places only"): within `withinM` of each place named in `at` (to the right and up from the carving's middle, for one who faces the stone; a carving of signs only) the squares are split down to two steps of a lattice of `deep` halvings whatever the rule says, and once more where the rule, read there with `more`'s own missG and kinkG, asks for it. The first rule reads the same places as before with the same bounds, so the net is the same everywhere else. An absent key: the first mend alone
+                    deepL_ = MO['deep'] if MO else FN['deep']; st_ = 1 << (deepL_ - FN['deep']); nL_ = 1 << deepL_; GV = {}; num = {}; kind_of = lambda g_: 0 if g_ <= 1e-9 else 2 if g_ >= 1 - 1e-9 else 1
                     def spot(I, J):
                         if I % nL_ == 0 and J % nL_ == 0: return QS[(I // nL_) * nd + J // nL_]
                         i0, j0 = min(I // nL_, nb - 2), min(J // nL_, nd - 2); return [sgn * h[a] if x == a else (lerp(tb[i0], tb[i0 + 1], I / nL_ - i0) if x == b else lerp(td[j0], td[j0 + 1], J / nL_ - j0)) for x in range(3)]
@@ -326,16 +327,29 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                             x_ = spot(I, J); w_ = place(x_); num[(I, J)] = len(V) - base; V.append(w_); UV.append(((c[b] + x_[b]) / tile, (c[d] + x_[d]) / tile)); C.append(masks(x_, w_, a, sgn)); QS.append(x_); kind.append(kind_of(depth(I, J)))
                         return num[(I, J)]
                     cut = [[any(kind[i_ * nd + j_] for i_ in range(max(0, i - 1), min(nb, i + 3)) for j_ in range(max(0, j - 1), min(nd, j + 3))) for j in range(nd - 1)] for i in range(nb - 1)]   # no cut within a square of this one: it is not asked
+                    def asked(I, J, s, st, miss, kink):   # the rule, read every `st` steps along the square's four sides and both its diagonals
+                        m_ = s // st
+                        for line in ([(I + t * st, J) for t in range(m_ + 1)], [(I + t * st, J + s) for t in range(m_ + 1)], [(I, J + t * st) for t in range(m_ + 1)], [(I + s, J + t * st) for t in range(m_ + 1)], [(I + t * st, J + t * st) for t in range(m_ + 1)], [(I + t * st, J + s - t * st) for t in range(m_ + 1)]):
+                            gs = [depth(*P) for P in line]; ks = [0 if g_ < miss else 2 if g_ > 1 - miss else 1 for g_ in gs]
+                            if kind_of(gs[0]) == kind_of(gs[m_]):
+                                if any(abs(gs[t] - lerp(gs[0], gs[m_], t / m_)) > miss for t in range(1, m_)): return True
+                            elif any(ks[t] < ks[t + 1] for t in range(m_)) and any(ks[t] > ks[t + 1] for t in range(m_)): return True
+                            if any(ks[t - 1] == ks[t] == ks[t + 1] == 1 and abs(gs[t - 1] - 2 * gs[t] + gs[t + 1]) > kink for t in range(1, m_)): return True
+                        return False
+                    def face_of(right, up):   # a place named as the signs are (to the right, up) as a place of the face's own two ways: `groove`'s own reading, turned round
+                        u_, v_ = up, right * carve['signs']['rs']
+                        if axis_up(carve['axis']) != b: u_, v_ = v_, u_
+                        return u_ - c[b] + carve['centre'][b], v_ - c[d] + carve['centre'][d]
+                    named = [face_of(*at_) for at_ in MO['at']] if MO else []
+                    def close(I, J, s):   # is the square within withinM of a named place
+                        lo_, hi_ = spot(I, J), spot(I + s, J + s); b0, b1, d0, d1 = min(lo_[b], hi_[b]), max(lo_[b], hi_[b]), min(lo_[d], hi_[d]), max(lo_[d], hi_[d])
+                        return any(math.hypot(pb - max(b0, min(b1, pb)), pd - max(d0, min(d1, pd))) <= MO['withinM'] for pb, pd in named)
                     def rough(I, J, s):
                         if not cut[min(I // nL_, nb - 2)][min(J // nL_, nd - 2)]: return False
-                        for line in ([(I + t, J) for t in range(s + 1)], [(I + t, J + s) for t in range(s + 1)], [(I, J + t) for t in range(s + 1)], [(I + s, J + t) for t in range(s + 1)], [(I + t, J + t) for t in range(s + 1)], [(I + t, J + s - t) for t in range(s + 1)]):
-                            gs = [depth(*P) for P in line]; ks = [0 if g_ < FN['missG'] else 2 if g_ > 1 - FN['missG'] else 1 for g_ in gs]
-                            if kind_of(gs[0]) == kind_of(gs[s]):
-                                if any(abs(gs[t] - lerp(gs[0], gs[s], t / s)) > FN['missG'] for t in range(1, s)): return True
-                            elif any(ks[t] < ks[t + 1] for t in range(s)) and any(ks[t] > ks[t + 1] for t in range(s)): return True
-                            if any(ks[t - 1] == ks[t] == ks[t + 1] == 1 and abs(gs[t - 1] - 2 * gs[t] + gs[t + 1]) > FN['kinkG'] for t in range(1, s)): return True
-                        return False
-                    for f_ in cut_fine(nb, nd, FN['deep'], point, kind, cross, rough): F.append([base + k_ for k_ in (f_ if sgn > 0 else f_[::-1])])
+                        if s > st_ and asked(I, J, s, st_, FN['missG'], FN['kinkG']): return True
+                        if not named or not close(I, J, s): return False
+                        return s > 2 or asked(I, J, s, 1, MO['missG'], MO['kinkG'])
+                    for f_ in cut_fine(nb, nd, deepL_, point, kind, cross, rough): F.append([base + k_ for k_ in (f_ if sgn > 0 else f_[::-1])])
                     continue
                 for f_ in cut_in(nb, nd, kind, cross): F.append([base + k_ for k_ in (f_ if sgn > 0 else f_[::-1])])
                 continue
