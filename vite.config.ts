@@ -14,6 +14,8 @@ import { PUBLIC_DIR } from './src/core/public-dir.ts';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from './src/build/page-cut.ts';
 import { unitBoxes, viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
+import { creditsForPage } from './src/build/credits.ts';
+import { stillOf } from './src/build/page-still.ts';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { packSite } from './src/build/pack-site.ts';
 import { soundStepOfTheBuild } from './src/build/sound-packs.ts';
@@ -70,6 +72,9 @@ function showcaseFacts(): Plugin {
         warnings: loaded.warnings.map((w) => ({ code: w.code, message: w.message })),
         silentWorld: loaded.silentWorld,
         hashes: { layout: facts.files[world.layout.path] ?? null, inventory: facts.files[world.inventory.path] ?? null },
+        // The first view (src/capture/first-view.ts): its still, where the config names one, and its Credits, cut from CREDITS.md.
+        still: stillOf(raw, (path) => existsSync(resolve(root, PUBLIC_DIR, path))),
+        credits: creditsForPage(readFileSync(resolve(root, 'CREDITS.md'), 'utf8')),
       };
       return `export const page = ${JSON.stringify(page)};\nexport const build = ${JSON.stringify(build)};\n`;
     },
