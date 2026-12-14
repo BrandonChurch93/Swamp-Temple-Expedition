@@ -360,3 +360,63 @@ The right-hand frame (n4859, way 2), where it stands, tries only, nothing commit
   frame is dark (32, 32, 20 over columns 1180 to 1279). Worse than main there as drawn. BELIEVED: the look's masks (wet, shut) on these roots would darken them
   (src/world/surfaces.ts: a surface loses wetDarken01 of its light where wet and hollowDarken01 where shut); not tried.
 - The clone is clean again at 9e15736ea: the try's two files were moved to out/work/tries/rf-b-clone-copies/ (the same bytes as out/work/bakes/rf-b), the try's parts row kept there as parts.json.try.
+
+## Three facts for the lead (note n4929), written 7:39 PM MT, Dec 13, 2026
+
+No change, no draw, no bake, no maker run. Read from main bd5306b05 (ls-remote of the one ref), from the ray buffer
+already kept (out/work/measure-shape/id-main.npz, main's 45 files, the layout's S12 camera) and from main's own still
+already on this line. The counting code was run inline and is not kept as a file.
+
+### 1. Above and behind the wall top
+- MEASURED: no built file stands in 4.82% of the frame (rows 0..203). There main's still is mean (124,133,91), spread
+  of brightness 25; S12 at the same pixels is (138,130,98), spread 50.
+- READ: what is drawn there is the sky's dome, a shader: src/world/outside.ts lines 200-237 (SkyCrowns 201,
+  crownCoverAt 208, skyDomeOf 220). Its numbers: config/look.json inside.openSkyByArea."8" (line 504), its crowns
+  row (line 531): topUp01 0.2, lowShare01 0.3, softUp01 0.03, perTurn 40, farUp01 0.3, farPale01 0.5. The crowns of
+  trees beyond the wall are a painted band of that shader, not models.
+- READ: a parts row for far jungle in the heart: NONE (src/scenes/heart/parts.json holds no row for jungle, canopy,
+  sky or anything beyond the wall; parts/PARTS.json, 348 rows, the same). The only such row is the gate's:
+  gate.far-canopy (src/scenes/gate/parts.json line 507), built.
+- The two read-only lines agent/scenes-far-heart-leafcolour and agent/scenes-far-heart-trunk are not main; UNKNOWN to
+  me what they hold (not read).
+
+### 2. The puddle
+- READ: row heart.puddle-in-front-of-the-altar, src/scenes/heart/parts.json line 706, state "built", by code (no
+  model file): a sheet of water from the layout row (world/layout.json line 6975), x -1.10..1.20, z -44.20..-43.60,
+  top y -0.99. Not a stand-in. Its name says "first pass, unjudged".
+- MEASURED: it lies INSIDE the frame: corners at (367,720) (1062,714) (1001,665) (401,669); columns 367..1061,
+  rows 664..719, the lowest 56 rows, 3.53% of the frame.
+- MEASURED: what covers it: nothing over 88.0% of it; the fallen block before the passage wall 7.9%; paving stones
+  that rise through it 3.7%; ferns 0.4%.
+- MEASURED: where it is uncovered main draws (50,47,33); paving in the same rows beside it (69,57,34). So it draws
+  as darker paving. S12 at the same pixels (75,64,40).
+- SEEN + MEASURED: S12's pool lies higher in the frame, about columns 470..890, rows 620..700, mean (120,97,56);
+  main there (51,48,33).
+- READ (the pool builder's words, commit 3905bc9c): "clear glass: about an eighth of its top mirrors, nothing
+  shines, nothing floats, and no reader saw water".
+- BELIEVED: why no pool shows: it is drawn, in frame and uncovered, but as clear glass over dark paving at the
+  frame's foot, with no bright thing mirrored. Not tried.
+
+### 3. The left pillar
+- READ: layout row "Fluted pier, near left", world/layout.json line 6802: centre [-3.26,0.4,-47.56], size
+  [0.9,2.8,0.9], basis ESTIMATED, "Placed from picture 12 by its solved camera, so it is not a check on that camera."
+- MEASURED: as built on main (public/models/heart/stone/fluted-pier-near-left.glb): x -3.713..-2.806 (0.907 wide),
+  y -0.986..1.794, z -48.019..-47.110 (0.909 deep). It stands where the layout says.
+- MEASURED: the layout's front face projects to columns 66..211, rows 98..545 (145 px wide, 160 px a metre at
+  7.23 m). Of that rectangle the pier is seen in 15.6%; "Chamber wall, run 15" covers 67.5% and the left passage
+  wall 14.9%. The pier is seen only in columns 162..253 (2.67% of the frame), 7.7..8.7 m away.
+- MEASURED: run 15 (layout line 6783, basis CHOSEN, centre [-2.028,0.6,-41.703], size [2.228,3.2,0.6], turned
+  337.5; built x -3.16..-0.90, z -42.42..-41.01) stands 1.63..1.92 m from the camera and fills columns 0..203,
+  rows 0..636, 8.04% of the frame. It is the big stone at main's left edge.
+- SEEN (approved copy of S12, 1280 wide): the fluted pillar fills the left edge, columns 0 to about 210, its drums
+  rows about 200..440, a mossy block above (columns 0..95, rows 75..185), cut by the frame's edge, with no nearer
+  wall before it. Its right edge agrees with the layout's (210/211), as it must: the pier was placed from it.
+- MEASURED: at the laid depth 210 px or more is 1.31 m or more, against 0.9 laid. UNKNOWN whether the painted
+  pillar is wider or nearer: one picture cannot tell.
+- READ: the camera row (line 7119): p [-0.301,0.225,-39.8], look_at [-0.175,0.179,-44.798], vfov 34.62; fit
+  "MEASURED over 9 points: mean 55 px (2.0 percent of width), worst 100 px (3.7 percent) at wall top right of the
+  trunk"; left pier foot and right pier edge placed from the picture, no check on it. heart.test takes "world/
+  layout.json, the camera of S12" (config/showcase.json line 1208).
+- UNKNOWN: the painting's own camera. It has none on record; only this solved one, 55 px off on average.
+- MEASURED: the approved S12 and the planning-era file are the same bytes (blob 3db8c7c069d7); only the approved
+  copy was opened.
