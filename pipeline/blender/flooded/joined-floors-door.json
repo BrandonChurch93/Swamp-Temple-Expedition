@@ -1,0 +1,19 @@
+{
+ "note": "Floor 3 of the flooded room's joined floors, the stone under the far door, made again (the lead's ruling FF-15 of Dec 14, 2026, point 2). The far door is a block of world/layout.json that sinks its own height: once it is down its top IS the floor of the doorway, in the plane of this stone's top. So the stone's top is left out over the door's plan: there the stone is a sill whose top lies `sunkM` under the floor, inside the door's block when the door is down and under its foot while it stands. At the floor's height the stone keeps two cheeks, one at each side of the door's plan under the foot of the wall beside it, so that no strip lies bare between the door and a wall face. The sill and the two cheeks are three rows of one name: the script writes them as one part and one file. No number of a place is typed here: the floor's box is the row of the room's shapes (`things.joins`, the walk's own numbers), the door's box and travel are read from world/layout.json, the joint is the narrowest of the room's paving (`stone.floor.jointM`). No `sidesOutM` is written: the rows are laid as they stand.",
+ "floor": "Floor joined where the layout lists none, 3",
+ "door": "Far door (the block that carries the middle head)",
+ "unit": "flooded",
+ "of": {
+  "chipShare01": 0,
+  "brokenShare01": 0
+ },
+ "ofNote": "Laid over the room's `stone.floor` for these rows alone, as `things.joins.of` is: no corner is knocked off and no edge broken away. A corner is knocked off up to 0.07 m deep and an edge broken away up to 0.2 m (`stone.chipM`, `stone.brokenM`): more than a cheek is wide.",
+ "underWallM": 0.04,
+ "underWallNote": "Metres: how far a cheek runs under the wall, past the door's side (the wall face of the layout, 0.7 from the middle): to 0.74. The lead's ruling asked 0.76 (0.06); the walk's box is 0.6 to each side and does not move, and main's config holds a made file of the room to LESS than 0.15 m out of its box (`units.flooded.build.proudM`, src/scenes/flooded/made.test.ts), so 0.76 would stand 0.16 out. joined-floors-door-shapes.py stops if a cheek would stand that far out.",
+ "sunkM": 0.17,
+ "sunkNote": "Metres: how far the sill's top lies under the floor. More than `units.flooded.build.proudM` (0.15): main's measure of the made stones (src/scenes/flooded/whole-width.test.ts, `bareStone`) reads an up-looking face within `proudM` of the floor's top as the floor's stone, and holds that the run under the standing door is bare where nothing is counted as standing. So the sill is no floor by that measure: over the door's plan the stone's top is left out, and the door's top alone is the floor there once it is down. joined-floors-door-shapes.py stops if the sill's top lies nearer.",
+ "sillUnderWallM": 0.02,
+ "sillUnderWallNote": "Metres: how far the sill runs under the wall, past the door's side. Less than a cheek does, so that no side face of a cheek lies in the plane of a side face of the sill.",
+ "cheekIntoM": 0.02,
+ "cheekIntoNote": "Metres: how deep a cheek stands in the sill, under the sill's top."
+}
