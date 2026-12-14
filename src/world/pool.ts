@@ -12,6 +12,8 @@
 // Not here yet, and said so: a thing that drops into
 // this water leaves no ring on it; a crest has no glint (no bright bank stands low under a roof); the net of
 // light on the roof.
+// Since the lead's ruling LR-12 of Dec 14, 2026, point 6, the first of those three is here: a thing that drops into
+// this water leaves the same ring on it as on the swamp's water (the tick's standing marks, `setRings`, below).
 import * as THREE from 'three';
 import type { SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
@@ -19,6 +21,7 @@ import { BEAM_SHARE, beamOf, gapOf, secondOf, splitOf, type Beam } from './air.t
 import type { Shaft } from './inside.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { standInTriangles, wakeLampLines, wakeLampNumbers, wakeLampOn, wakeSlots, type Wake } from './outside.ts';
+import { ringLines, ringNumbers, ringSlots, type Ring } from './outside.ts';
 import { waterHue } from './surfaces.ts';
 
 interface Box { min: readonly number[]; max: readonly number[] }
@@ -532,6 +535,22 @@ export function thrownPoolsOf(cones: readonly ConeFact[], room: WetRoom, share01
   return pools;
 }
 
+/**
+ * The lines of a room's water with the rings of the swamp's water laid in (outside.ts, `ringLines`; the lead's ruling
+ * LR-12 of Dec 14, 2026, point 6): the clock, the slots and the ring's numbers before the sheets' own `uFade`, and
+ * the loop of the rings after the wakes' loop, before the top's own small ripples, so that a ring tilts the same
+ * slope the wakes tilt and the mirror moves with it. Each piece is laid before a line that stands once in the
+ * lines; a line that is gone or doubled is an error, never a guess. A slot of noughts adds nothing to the slope.
+ */
+export function poolRingLines(lines: string, rings: number): string {
+  const before = (text: string, line: string, piece: string): string => {
+    if (text.split(line).length !== 2) throw new Error(`pool: the rings find the line "${line.trim()}" ${text.split(line).length - 1} times in the lines of a room's water, not once`);
+    return text.replace(line, () => piece + line);
+  };
+  const out = before(lines, 'uniform vec2 uFade;\n', ringLines.pars(rings));
+  return before(out, '  // The top\'s own small ripples: two swells that cross and bend each other, by the look file\'s length and beat,\n', ringLines.sum(rings));
+}
+
 /** The water of a room, drawn for one sample of the inside. */
 export class RoomWater {
   /** The two sheets, in the order they are drawn: what comes through, then what the surface adds. */
@@ -558,6 +577,8 @@ export class RoomWater {
   private readonly cones: number;
   /** How many wakes the sheets can take: the look file's own count for the water, one at least. */
   private readonly wakes: number;
+  /** How many rings the sheets can take: the look file's own count for the water, one at least. */
+  private readonly rings: number;
 
   /**
    * `shafts` are the room lights' own shafts, in the order of the cones that `begin` is handed (./inside.ts keeps
@@ -647,6 +668,15 @@ export class RoomWater {
     this.lid = new THREE.Mesh(geometry, this.below);
     this.lid.frustumCulled = false;
     this.lid.name = 'the top of a room\'s water, from under it';
+    // The rings, by the same numbers as the swamp's water has them (outside.ts, `ringLines`, `ringNumbers`): the
+    // clock they run by, each ring's place, birth and strength, and the ring's speed, crest, band, life and slope.
+    // The three sheets read the same slots; every slot is noughts, and adds nothing, until `setRings` fills it.
+    this.rings = Math.max(1, w.ringMax);
+    const ringed = { uTime: { value: 0 }, uRings: { value: Array.from({ length: this.rings }, () => new THREE.Vector4(0, 0, 0, 0)) }, uRing: { value: new THREE.Vector4(...ringNumbers(w).ring) }, uRingSlope: { value: new THREE.Vector2(...ringNumbers(w).slope) } };
+    for (const material of [this.under, this.over, this.below]) {
+      material.fragmentShader = poolRingLines(material.fragmentShader, this.rings);
+      Object.assign(material.uniforms, ringed);
+    }
   }
 
   /**
@@ -695,6 +725,18 @@ export class RoomWater {
       at[i].set(...slot.at);
       run[i].set(...slot.run);
     });
+  }
+
+  /**
+   * Hands the rings of the water at a time of the drawing, as the swamp's water takes them (outside.ts,
+   * `ringSlots`): of those that have started by `seconds` the newest `water.ringMax`; the sheets' clock for the
+   * rings is set to that time. With none handed in every slot is noughts and the water lies as it lay.
+   */
+  setRings(rings: readonly Ring[], seconds: number): void {
+    const u = this.over.uniforms;
+    const at = u.uRings.value as THREE.Vector4[];
+    ringSlots(rings, at.length, seconds).forEach((slot, i) => at[i].set(...slot));
+    u.uTime.value = seconds;
   }
 
   /**

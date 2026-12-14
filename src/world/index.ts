@@ -406,6 +406,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void {
       // The one thing the tier's name changes in the look, inside as outside: how many steps the air's march takes.
       air.setSteps(marchStepsOf(look.fog, tier));
+      // The water of a room takes the same rings at the same time, wherever the eye stands (the lead's ruling LR-12
+      // of Dec 14, 2026, point 6): a ring that lies far from it has died away before it reaches the room.
+      roomWater.setRings(tickHz === null ? [] : ringsAt(ringMarks, seconds, tickHz), seconds);
       if (!area?.outside) return;
       // The rings are handed in before the time: the water places them at the time it is given.
       outside.setRings(tickHz === null ? [] : ringsAt(ringMarks, seconds, tickHz));

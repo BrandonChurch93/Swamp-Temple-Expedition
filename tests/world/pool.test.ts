@@ -810,3 +810,146 @@ describe('a sample of a room that holds water', () => {
     expect(group.children).not.toContain(water.sheets);
   });
 });
+
+// The rings of a room's water (the lead's ruling LR-12 of Dec 14, 2026, point 6). The rows of this ruling stand
+// together from here to the end of the file.
+import { ringLines, ringNumbers, ringSlots, swampWaterLines, type Ring } from '../../src/world/outside.ts';
+import { poolRingLines } from '../../src/world/pool.ts';
+
+describe('the rings of a room\'s water', () => {
+  const count = Math.max(1, w.ringMax);
+  const sheetsOf = (water: RoomWater) => [water.under, water.over, water.below];
+  const rowsOf = (text: string) => text.split('\n').filter((row) => row.trim() !== '');
+
+  it('takes the rings by the look file\'s own numbers for the water, the same on its three sheets, and before a ring is handed in every slot is noughts', () => {
+    const water = new RoomWater(look, sides, 1);
+    const [under, over, below] = sheetsOf(water);
+    for (const m of [under, below]) for (const name of ['uTime', 'uRings', 'uRing', 'uRingSlope']) expect(m.uniforms[name]).toBe(over.uniforms[name]);
+    const u = over.uniforms;
+    const at = u.uRings.value as THREE.Vector4[];
+    expect(at).toHaveLength(count);
+    for (const slot of at) expect(slot.toArray()).toEqual([0, 0, 0, 0]);
+    expect((u.uRing.value as THREE.Vector4).toArray()).toEqual([w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds]);
+    expect((u.uRingSlope.value as THREE.Vector2).toArray()).toEqual([w.ringSlope, 0]);
+    expect(ringNumbers(w)).toEqual({ ring: [w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds], slope: [w.ringSlope, 0] });
+    expect(u.uTime.value).toBe(0);
+  });
+
+  it('fills a slot for each standing mark that has started by the time of the drawing, the newest first, sets the rings\' clock to that time, and empties the slots again when none is handed in', () => {
+    const water = new RoomWater(look, sides, 1);
+    const u = water.over.uniforms;
+    const at = u.uRings.value as THREE.Vector4[];
+    const rings: Ring[] = [
+      { x: 1, z: 2, bornSeconds: 3, strength: 0.5 },
+      { x: 4, z: 5, bornSeconds: 6, strength: 0.75 },
+      { x: 7, z: 8, bornSeconds: 9.5, strength: 1 },
+    ];
+    water.setRings(rings, 9);
+    // The newest of those that have started stands first; the one born after the time is not drawn yet.
+    expect(at.map((slot) => slot.toArray())).toEqual([[4, 5, 6, 0.75], [1, 2, 3, 0.5], ...Array.from({ length: count - 2 }, () => [0, 0, 0, 0])]);
+    expect(at.map((slot) => slot.toArray())).toEqual(ringSlots(rings, count, 9));
+    expect(u.uTime.value).toBe(9);
+    // Each ring is as old on the sheets as its mark is at the time: the clock less its birth.
+    expect((u.uTime.value as number) - at[0].z).toBe(3);
+    expect((u.uTime.value as number) - at[1].z).toBe(6);
+    // The same list in another order gives the same slots: the order never rests on the order of the list.
+    water.setRings([...rings].reverse(), 9);
+    expect(at.map((slot) => slot.toArray())).toEqual(ringSlots(rings, count, 9));
+    // More rings than the sheets can take: the newest stay.
+    const many: Ring[] = Array.from({ length: count + 3 }, (_, i) => ({ x: i, z: -i, bornSeconds: i, strength: 1 }));
+    water.setRings(many, count + 10);
+    expect(at.map((slot) => slot.z)).toEqual(Array.from({ length: count }, (_, i) => count + 2 - i));
+    // No mark in the water: every slot is noughts again, and only the clock has moved.
+    water.setRings([], 11);
+    for (const slot of at) expect(slot.toArray()).toEqual([0, 0, 0, 0]);
+    expect(u.uTime.value).toBe(11);
+  });
+
+  it('places the rings by the rule of the swamp\'s water: the newest first, then by place, of those that have started the first that fit, and an empty slot is noughts', () => {
+    const a = { x: 2, z: 1, bornSeconds: 4, strength: 0.25 };
+    const b = { x: 1, z: 9, bornSeconds: 4, strength: 0.5 };
+    const c = { x: 1, z: 3, bornSeconds: 4, strength: 0.75 };
+    const d = { x: 0, z: 0, bornSeconds: 8, strength: 1 };
+    expect(ringSlots([a, b, c, d], 3, 5)).toEqual([[1, 3, 4, 0.75], [1, 9, 4, 0.5], [2, 1, 4, 0.25]]);
+    expect(ringSlots([a, b, c, d], 3, 8)).toEqual([[0, 0, 8, 1], [1, 3, 4, 0.75], [1, 9, 4, 0.5]]);
+    expect(ringSlots([a, d], 3, 3.9)).toEqual([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]);
+    expect(ringSlots([], 2, 100)).toEqual([[0, 0, 0, 0], [0, 0, 0, 0]]);
+    // The list handed in stands as it stood.
+    const list = [a, b, c, d];
+    ringSlots(list, 3, 8);
+    expect(list).toEqual([a, b, c, d]);
+    // The swamp's water places its own by the same words (outside.ts, `setRings` and `placeRings`).
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source).toContain('this.rings = [...rings].sort((x, y) => y.bornSeconds - x.bornSeconds || x.x - y.x || x.z - y.z);');
+    expect(source).toContain('const started = this.rings.filter((ring) => ring.bornSeconds <= this.seconds);');
+    expect(source).toContain('if (ring) slot.set(ring.x, ring.z, ring.bornSeconds, ring.strength); else slot.set(0, 0, 0, 0);');
+  });
+
+  it('draws them by the lines of the swamp\'s water: every line of the rings stands in the swamp\'s lines, in the swamp\'s order, and the swamp\'s loop holds nothing more than the parting of what rides its water', () => {
+    const swamp = swampWaterLines(w);
+    const pars = rowsOf(ringLines.pars(count));
+    const sum = rowsOf(ringLines.sum(count));
+    expect(pars).toEqual(['uniform float uTime;', `uniform vec4 uRings[${count}];`, 'uniform vec4 uRing;', 'uniform vec2 uRingSlope;']);
+    const swampRows = swamp.split('\n');
+    for (const row of [...pars, ...sum]) expect(swampRows.filter((r) => r === row).length, row).toBeGreaterThanOrEqual(1);
+    // The swamp's loop of the rings, from its first row to the row that closes it.
+    const from = swampRows.indexOf(sum[0]);
+    expect(from).toBeGreaterThan(0);
+    const to = swampRows.indexOf('  }', from);
+    const loop = swampRows.slice(from, to + 1);
+    const more = loop.filter((row) => !sum.includes(row));
+    expect(loop.filter((row) => sum.includes(row))).toEqual(sum);
+    // What the swamp's loop holds beside: the opening under a ring of what rides the water, and the row that says so.
+    expect(more).toHaveLength(2);
+    expect(more[0].trim().startsWith('//')).toBe(true);
+    expect(more[1].trim().startsWith('open = max(open, uPart')).toBe(true);
+    // A room's water has nothing that rides it: no word of the parting in the rings' lines.
+    for (const word of ['open', 'uPart', 'glint']) expect(ringLines.pars(count) + ringLines.sum(count)).not.toContain(word);
+  });
+
+  it('lays the lines once into each of the three sheets and changes no other letter of a room\'s water; a line that is gone or doubled is an error', () => {
+    const water = new RoomWater(look, sides, 1);
+    const pars = ringLines.pars(count);
+    const sum = ringLines.sum(count);
+    const texts = sheetsOf(water).map((m) => m.fragmentShader);
+    for (const text of texts) {
+      expect(text.split(pars).length).toBe(2);
+      expect(text.split(sum).length).toBe(2);
+      // The slots and the numbers stand before the sheets' own fade; the loop after the wakes' loop and before the top's own ripples.
+      expect(text).toContain(`${pars}uniform vec2 uFade;\n`);
+      expect(text).toContain(`${sum}  // The top's own small ripples:`);
+      expect(text.indexOf('vec4 wake = uWakes[i];')).toBeGreaterThan(0);
+      expect(text.indexOf(sum)).toBeGreaterThan(text.indexOf('vec4 wake = uWakes[i];'));
+      expect(text.indexOf(sum)).toBeGreaterThan(text.indexOf('vec2 dy = dFdy(vWorld.xz);'));
+      expect(text.indexOf('vec2 dy = dFdy(vWorld.xz);')).toBeGreaterThan(text.indexOf('  vec2 g = '));
+      expect(text).not.toContain('glint');
+      // Less the two pieces the text names no ring, and with them laid again it is the same text, letter for letter.
+      const bare = text.replace(pars, '').replace(sum, '');
+      for (const word of ['uRings', 'uRing', 'uRingSlope', 'uTime']) expect(bare).not.toContain(word);
+      expect(poolRingLines(bare, count)).toBe(text);
+      expect(() => poolRingLines(text.replace('uniform vec2 uFade;\n', ''), count)).toThrow(/uniform vec2 uFade;.* 0 times/);
+      expect(() => poolRingLines(bare.replace('uniform vec2 uFade;\n', 'uniform vec2 uFade;\nuniform vec2 uFade;\n'), count)).toThrow(/uniform vec2 uFade;.* 2 times/);
+      expect(() => poolRingLines(bare.replace('  // The top\'s own small ripples:', '  // The top\'s small ripples:'), count)).toThrow(/small ripples.* 0 times/);
+    }
+    // The three sheets hold the same lines of the rings; the eye's side of the sheet changes nothing of them.
+    expect(new Set(texts.map((text) => text.slice(text.indexOf(sum), text.indexOf(sum) + sum.length))).size).toBe(1);
+  });
+
+  it('is handed the rings and their time while a sample is drawn, and the sample\'s own time stays the sheets\' time for their ripples', () => {
+    const water = new RoomWater(look, sides, 2);
+    const picture = pictureOf([sheetAt('room.water', mid[0], room.waterY, mid[2])], overWater);
+    expect(water.set(picture, room)).toBe(true);
+    water.setRings([{ x: mid[0], z: mid[2], bornSeconds: 1, strength: 1 }], 2.5);
+    const renderer = { clippingPlanes: [], setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined, render: () => undefined };
+    const ctx = { frame: { renderer }, camera: new THREE.PerspectiveCamera(), time: 2.5, width: 64, height: 36 } as unknown as SampleContext;
+    const group = new THREE.Group();
+    const dry = water.begin(ctx, group, room, { cones: [], soft: new THREE.HemisphereLight(0xffffff, 0x000000, 0.5) }, { uLookSee: { value: w.seeIntoM } });
+    const u = water.under.uniforms;
+    expect((u.uRipple.value as THREE.Vector4).w).toBe(2.5);
+    expect(u.uTime.value).toBe(2.5);
+    expect((u.uRings.value as THREE.Vector4[])[0].toArray()).toEqual([mid[0], mid[2], 1, 1]);
+    dry();
+    // After the sample the rings stand as they were handed in: the next sample of the same frame draws the same.
+    expect((u.uRings.value as THREE.Vector4[])[0].toArray()).toEqual([mid[0], mid[2], 1, 1]);
+  });
+});

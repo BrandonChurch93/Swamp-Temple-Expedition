@@ -991,3 +991,30 @@ describe('the places where the sun\'s light comes round to a thing from the side
     expect(sb.vertexShader).toBe(plain.vertexShader);
   });
 });
+
+// The rings of a room's water (the lead's ruling LR-12 of Dec 14, 2026, point 6). The rows of this ruling stand
+// together from here to the end of the file.
+describe('the rings of the water of a room', () => {
+  it('are handed by the page before each frame, the same rings at the same time as the swamp\'s water takes, wherever the eye stands: before the row that leaves the frame to the inside', () => {
+    const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src/world/index.ts'), 'utf8');
+    const row = 'roomWater.setRings(tickHz === null ? [] : ringsAt(ringMarks, seconds, tickHz), seconds);';
+    expect(source.split(row).length).toBe(2);
+    const frame = source.indexOf('    beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void {');
+    expect(frame).toBeGreaterThan(0);
+    const hands = source.indexOf(row);
+    const leaves = source.indexOf('if (!area?.outside) return;', frame);
+    const swamp = source.indexOf('outside.setRings(tickHz === null ? [] : ringsAt(ringMarks, seconds, tickHz));');
+    expect(hands).toBeGreaterThan(frame);
+    expect(leaves).toBeGreaterThan(hands);
+    expect(swamp).toBeGreaterThan(leaves);
+    // The marks are gathered for every picture, before the row that leaves a picture of the inside to the inside.
+    const gathers = source.indexOf('ringMarks = ringMarksOf(picture.waterMarks, picture.tick);');
+    const picture = source.indexOf('    setPicture(picture: WorldPicture): void {');
+    expect(picture).toBeGreaterThan(0);
+    expect(gathers).toBeGreaterThan(picture);
+    expect(frame).toBeGreaterThan(gathers);
+    expect(source.slice(picture, gathers)).not.toMatch(/\breturn\b/);
+    // Without the config's ticks a second no mark's age is known: no ring is handed, to either water.
+    expect(ringsAt(ringMarksOf([], 0), 1, 60)).toEqual([]);
+  });
+});

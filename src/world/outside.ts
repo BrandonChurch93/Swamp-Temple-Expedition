@@ -137,6 +137,55 @@ export interface Ring {
   strength: number;
 }
 
+// The rings, given out to a water that is not the swamp's (the water of a room, ./pool.ts; the lead's ruling LR-12
+// of Dec 14, 2026, point 6). The swamp's own water keeps its lines and its placing as they stand (`waterFrag`,
+// Rings; `setRings`, `placeRings`): what follows is the same rule and the same lines under names, and
+// tests/world/pool.test.ts holds every line of the pieces to a line of the swamp's water, so that the two cannot
+// part unseen. What rides the swamp's water and opens under a ring (`open`, `uPart`) is the swamp's alone.
+
+/** One ring as a water's shader takes it: where it started (x, z), when it was born in seconds of the clock, and how strong. An empty slot is all noughts. */
+export type RingSlot = readonly [number, number, number, number];
+
+/**
+ * The rings a water draws of those handed in, at a time of the clock, as the swamp's water places its own
+ * (`setRings`, `placeRings`): the newest first (then by place, so that the order never rests on the order of the
+ * list), of those the ones that have started by that time, the first `max`. An empty slot is all noughts.
+ */
+export function ringSlots(rings: readonly Ring[], max: number, seconds: number): RingSlot[] {
+  const started = [...rings].sort((x, y) => y.bornSeconds - x.bornSeconds || x.x - y.x || x.z - y.z).filter((ring) => ring.bornSeconds <= seconds);
+  return Array.from({ length: max }, (_, i): RingSlot => {
+    const ring = started[i];
+    return ring ? [ring.x, ring.z, ring.bornSeconds, ring.strength] : [0, 0, 0, 0];
+  });
+}
+
+/** A ring's numbers as a water's shader takes them, from the look's own numbers for the water: `uRing` (its speed, the length of a crest, the width of its band, its life) and `uRingSlope` (the crests' slope). */
+export const ringNumbers = (w: { ringSpeedMps: number; ringLengthM: number; ringWidthM: number; ringLifeSeconds: number; ringSlope: number }): { ring: [number, number, number, number]; slope: [number, number] } =>
+  ({ ring: [w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds], slope: [w.ringSlope, 0] });
+
+/**
+ * The rings' lines of a water's shader, for `rings` slots. `pars`: the clock, the slots and the ring's numbers.
+ * `sum`: the loop that adds each ring's crests to the surface's slope; it stands where the shader holds its slope
+ * so far in `g` (a vec2), the picture's steps over the water in `dx` and `dy` (the dFdx and dFdy of `vWorld.xz`)
+ * and `uFade` (where a crest too fine for the picture goes out). A slot of noughts adds nothing.
+ */
+export const ringLines: { pars: (rings: number) => string; sum: (rings: number) => string } = {
+  pars: (rings) => `uniform float uTime;\nuniform vec4 uRings[${rings}];\nuniform vec4 uRing;\nuniform vec2 uRingSlope;\n`,
+  sum: (rings) => /* glsl */ `  // Rings: from each place where something met the water a band of crests runs outward and fades.
+  for (int i = 0; i < ${rings}; i++) {
+    vec4 ring = uRings[i];
+    float age = uTime - ring.z;
+    if (ring.w <= 0.0 || age < 0.0) continue;
+    vec2 off = vWorld.xz - ring.xy;
+    float d = max(length(off), 0.0001);
+    float u = d - uRing.x * age;
+    float band = exp(-(u * u) / (uRing.z * uRing.z)) * exp(-age / uRing.w) / (1.0 + d);
+    float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uRing.y;
+    g += (off / d) * (uRingSlope.x * ring.w * band * cos(6.2831853 * u / uRing.y) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
+  }
+`,
+};
+
 /** A camera of a judged view, as world/layout.json gives it. */
 export interface ViewCamera {
   p: Triple;
