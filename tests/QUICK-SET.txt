@@ -284,6 +284,7 @@ tests/tools/still-says.test.mjs
 tests/tools/still-sheets.test.mjs
 tests/tools/still.test.mjs
 tests/tools/test-builds.test.mjs
+tests/tools/texels.test.mjs
 tests/tools/unit-sheet.test.mjs
 tests/tools/working-review.test.mjs
 tests/tools/world.test.mjs

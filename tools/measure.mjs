@@ -1,6 +1,10 @@
 // npm run measure: takes the measures of kit/07-QUALITY-BAR.md, Measures, to out/work/measure/.
 //   npm run measure -- --view boardwalk.test --still <png>   the patches of the view's still against the same patches of its picture
 //   npm run measure -- --list                               the measures of the kit's table and which command takes each
+//   npm run measure -- --texels --view boardwalk.look        the texture detail of a judged view, read in the `texels` view of the built
+//                                                           page at the film tier for the format of the scene stills: text only, no file
+//                                                           (tools/lib/texels-core.mjs; the lead's ruling TX-1 of Dec 14, 2026). It is no
+//                                                           gate of the whole test run: it says truly what the world holds today
 // Every measure is read by code from unmarked files. Nothing is drawn on a picture or on a render to measure it:
 // the places of the patches are numbers in the record. A measure has no opinion in it and decides nothing.
 import { existsSync, readFileSync } from 'node:fs';
@@ -18,6 +22,7 @@ export function measuresTable(text) {
   const rows = text.slice(at, end < 0 ? undefined : end).split('\n').filter((r) => r.startsWith('| ') && !/^\| (Measure|---)/.test(r)).map((r) => r.split(' | ')[0].replace(/^\| /, ''));
   const takenBy = [
     [/^Patches of each test still/, 'npm run measure -- --view <view> --still <png>'],
+    [/^Texture detail/, 'npm run measure -- --texels --view <view>'],
     [/^The shipped site/, 'npm run hostcheck'],
     [/^Frame time per tier/, 'npm run budget'],
     [/^The length of the performer's whole unhurried play/, 'npm run walk (it reports the length of a take)'],
@@ -53,7 +58,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const config = readConfig();
     const { flags } = readFlags();
-    if (flags.list === true) {
+    if (flags.texels !== undefined) {
+      const [{ runTexels }, capture] = await Promise.all([import('./lib/texels-run.mjs'), import('./lib/capture.mjs')]);
+      const { lines, got } = await runTexels({ flags, config, capture });
+      for (const line of lines) console.log(line);
+      if (!got.pass) process.exitCode = 1;
+    } else if (flags.list === true) {
       for (const row of measuresTable(readFileSync(rootPath('kit/07-QUALITY-BAR.md'), 'utf8'))) console.log(`measure: ${row.measure.slice(0, 90)}${row.measure.length > 90 ? '…' : ''}\n  ${row.takenBy ? `taken by ${row.takenBy}` : `NOT TAKEN YET, waits for ${row.waitsFor}`}`);
     } else {
       if (typeof flags.view !== 'string') throw new Error('Give --view <view> --still <png>, or --list. Example: npm run measure -- --view boardwalk.test --still out/work/stills/view-boardwalk.test.png');
