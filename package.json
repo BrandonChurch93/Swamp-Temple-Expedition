@@ -30,6 +30,7 @@
     "film": "node tools/film.mjs",
     "stress": "node tools/stress.mjs",
     "render:local": "node tools/render-local.mjs",
+    "render:reference": "node tools/render-reference.mjs",
     "parts": "node tools/parts.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
     "lockcheck": "node tools/lockcheck.mjs",

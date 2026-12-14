@@ -35,6 +35,16 @@ export const LOCAL_FOLDER = 'out/work/render-local';
 export const LIST_NAME = 'written.list';
 /** What the clean step never removes, though it lies in the folder: the film, and the records of what was measured. They are never written into the list. */
 export const KEPT = Object.freeze(['film.mp4', 'film.json', 'render-local.json', 'test.json', 'render-local.log']);
+/** The With Prompt cut in the folder: its film and its record, beside the body's (film.mp4 and film.json, which is the Without Prompt cut: cut/CUTLIST.json, `what`). */
+export const WITH_PROMPT = Object.freeze({ film: 'with-prompt.mp4', record: 'with-prompt.json' });
+/** The folder of the films for Brandon (kit/05-ARCHITECTURE.md, the tree: "deliver/ files for Brandon; large films ignored by git"; the config names it among tools.keep.folders and nowhere as a key of its own). */
+export const DELIVER_FOLDER = 'deliver';
+/** The record of the copies under deliver/, written by the deliver step. */
+export const DELIVER_RECORD = 'deliver.json';
+/** What stays beside KEPT, as surely: the With Prompt cut and its record, the record of the copies, and the reference still with its record where they lie here. Never written into the list, never removed by the clean step. */
+export const KEPT_TOO = Object.freeze([WITH_PROMPT.film, WITH_PROMPT.record, DELIVER_RECORD, 'reference', 'reference/reference.png', 'reference/reference.json']);
+/** The joined films the folder keeps: removed only by --clean-films, and only where their copies under deliver/ stand proven. */
+export const KEPT_FILMS = Object.freeze(['film.mp4', WITH_PROMPT.film]);
 /** The frame of the heavy test scene `npm run budget` measures where none is named (tools/budget.mjs: `flags.frame ?? 45`). */
 export const BUDGET_FRAME = 45;
 /** A drawn frame as a file in a chunk's folder of frames. */
@@ -42,15 +52,16 @@ export const FRAME_NAME = /^frame-\d{6}\.png$/;
 /** Said beside the PSNR of the test step. */
 export const sharePsnrWords = (db) => `work.sharePsnrDb of the config reads ${db} dB. It stands beside the PSNR to be read with it; it is not a bound of this test, and this test judges nothing.`;
 
-const KNOWN = ['test', 'go', 'clean', 'reference', 'take', 'frame', 'chrome', 'space', 'takes', 'sound', 'from', 'to'];
-const OF_STEP = { test: ['reference', 'take', 'frame', 'chrome'], go: ['space', 'takes', 'sound', 'from', 'to', 'chrome'], clean: [] };
+const KNOWN = ['test', 'go', 'clean', 'deliver', 'clean-films', 'reference', 'take', 'frame', 'chrome', 'space', 'takes', 'sound', 'from', 'to'];
+const OF_STEP = { test: ['reference', 'take', 'frame', 'chrome'], go: ['space', 'takes', 'sound', 'from', 'to', 'chrome'], clean: [], deliver: [], 'clean-films': [] };
+const STEPS = Object.keys(OF_STEP);
 
-/** The step of a run: exactly one of --test, --go, --clean, with the flags of that step alone. Throws in words. */
+/** The step of a run: exactly one of --test, --go, --clean, --deliver, --clean-films, with the flags of that step alone. Throws in words. */
 export function stepOf(flags) {
   const strange = Object.keys(flags ?? {}).filter((name) => !KNOWN.includes(name));
   if (strange.length) throw new Error(`render:local knows no flag --${strange.join(', --')}: its flags are --${KNOWN.join(', --')}`);
-  const steps = ['test', 'go', 'clean'].filter((name) => flags[name] !== undefined);
-  if (steps.length !== 1) throw new Error(`render:local takes one step at a time: --test (one still, its PSNR against the reference, the seconds; then it stops), --go (the film, resumable) or --clean (removes the render files the run wrote). ${steps.length === 0 ? 'None was given' : `Given: --${steps.join(', --')}`}`);
+  const steps = STEPS.filter((name) => flags[name] !== undefined);
+  if (steps.length !== 1) throw new Error(`render:local takes one step at a time: --test (one still, its PSNR against the reference, the seconds; then it stops), --go (the film in its two cuts, resumable), --clean (removes the render files the run wrote), --deliver (copies the two cuts into deliver/ under their delivery names, each copy proven) or --clean-films (removes the kept joined films, only where their copies under deliver/ stand proven). ${steps.length === 0 ? 'None was given' : `Given: --${steps.join(', --')}`}`);
   const [step] = steps;
   if (flags[step] !== true) throw new Error(`--${step} takes no value; ${JSON.stringify(flags[step])} was given`);
   const others = Object.keys(flags).filter((name) => name !== step && !OF_STEP[step].includes(name));
@@ -139,9 +150,10 @@ export const frameBytesAtMost = ({ width, height }) => Math.ceil((width * 4 + 1)
  *   frame of the run. Where none stands yet it is not reckoned, and `encodedKnown` is false: no number is made up for it.
  * - film: the joined film, the chunks once more (the picture is copied), and the sound's file at its own bytes.
  * `chunks` are the chunks of the run ({ frames, reused }); `measured` what stands of this run or of a short range at
- * the same settings ({ frames, bytes } each).
+ * the same settings ({ frames, bytes } each). `films` is the count of joined films the run makes of its chunks: 1, or 2
+ * where the With Prompt cut is joined beside the body.
  */
-export function reckon({ chunks, settings, measured = [], soundBytes = 0 }) {
+export function reckon({ chunks, settings, measured = [], soundBytes = 0, films = 1 }) {
   const frames = chunks.reduce((sum, chunk) => sum + chunk.frames, 0);
   const toDraw = chunks.filter((chunk) => !chunk.reused).map((chunk) => chunk.frames).sort((a, b) => b - a);
   const framesAtOnce = toDraw.slice(0, settings.processes).reduce((sum, n) => sum + n, 0);
@@ -154,10 +166,10 @@ export function reckon({ chunks, settings, measured = [], soundBytes = 0 }) {
   return {
     frames, framesAtOnce, frameBytesAtMost: frameBytes, framesBytes: framesAtOnce * frameBytes,
     encodedKnown: bytesAFrame !== null, encodedBytesAFrame: bytesAFrame, encodedFrom: { chunks: stood.length, frames: behind },
-    chunkBytes, filmBytes, sumBytes: framesAtOnce * frameBytes + (chunkBytes ?? 0) + (filmBytes ?? 0),
+    chunkBytes, filmBytes, films, sumBytes: framesAtOnce * frameBytes + (chunkBytes ?? 0) + (filmBytes ?? 0) * films,
     words: bytesAFrame === null
       ? 'The sum holds the drawn frames alone: no chunk stands yet, so the bytes of the encoded chunks and of the joined film are not known and no number is made up for them. They are reckoned anew before every chunk from the chunks that stand.'
-      : `The sum holds the drawn frames, every chunk and the joined film: the encoded bytes are reckoned from the ${stood.length} chunk(s) that stand, ${behind} frames, at their own bytes a frame.`,
+      : `The sum holds the drawn frames, every chunk and the joined film${films === 2 ? ' in its two cuts (each cut reckoned at every chunk and the sound, the opening too: the Without Prompt cut is no larger)' : ''}: the encoded bytes are reckoned from the ${stood.length} chunk(s) that stand, ${behind} frames, at their own bytes a frame.`,
   };
 }
 
@@ -205,6 +217,7 @@ export function pathFault(path) {
   const parts = path.split('/');
   if (parts.some((part) => part === '' || part === '.' || part === '..')) return 'it steps out of the folder, or is not written plainly';
   if (KEPT.includes(path)) return 'it is the film or a record of what was measured, which the clean step never removes';
+  if (KEPT_TOO.includes(path) || path.startsWith('reference/')) return 'it is a joined film, a record or the reference still, which the clean step never removes';
   if (path === LIST_NAME) return 'it is the list itself, which goes last and by itself';
   return null;
 }
@@ -238,4 +251,185 @@ export function localSettings({ settings, folder }) {
   const why = folderFault(folder);
   if (why) throw new Error(why);
   return { ...settings, folder, processes: 1 };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The two cuts, the copies under deliver/ and the kept films (the lead's rulings of Dec 14, 2026, 3:00 PM MT):
+// - Every frame is drawn once and encoded once. The With Prompt cut is the prompt opening and then the body; the Without
+//   Prompt cut is the same film without the opening, joined from the same chunks, never drawn or encoded again. The
+//   opening ends on a chunk's edge: it is a chunk of its own. Each cut gets its sound at the join; the body's sound is
+//   the same in both, and it starts on frame 0 of the body (kit/01-BRIEF.md: "the music starts on frame 0 of the body
+//   and the prompt opening carries none").
+// - The copy into deliver/ is a step of its own after the join: both cuts under the delivery names of the config, each
+//   copy proven by length and sha256 against its source. The tool never removes anything under deliver/.
+// - The kept joined films are removed only by a flag of their own, and only where those copies stand proven.
+
+/** What film.promptText reads until Brandon's text is in (film.promptNote of the config: "his text is in when promptText no longer reads \"asked at the rough cut\": that is the test a program runs"). */
+export const PROMPT_NOT_GIVEN = 'asked at the rough cut';
+
+/**
+ * The prompt opening as the cut list names it (cut/CUTLIST.json: "the prompt opening is an entry of its own, outside the
+ * body"), or null where the cut list names none. `draw` is what draws its frames (LOCAL_OPENING_DRAW of the command).
+ * `ready` is true where it can be drawn; else `waits` says, each in words, what it waits for. Throws where the entry
+ * cannot be read at all: no id a file can carry, an id a shot of the body carries, or a cut that film.cuts does not name.
+ */
+export function openingOf({ cutList, config, draw, shots = [] }) {
+  const named = cutList?.promptOpening ?? null; const made = cutList?.byFrame?.promptOpening ?? null;
+  if (named === null && made === null) return null;
+  if (typeof named?.id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(named.id)) throw new Error(`the prompt opening of the cut list has no id a file can carry (promptOpening.id reads ${JSON.stringify(named?.id)})`);
+  if (shots.some((shot) => shot.id === named.id)) throw new Error(`the prompt opening and a shot of the body carry the same id, ${named.id}: each is a chunk of its own, named by its id`);
+  const cuts = cutsOf({ config, withPrompt: named.cut });
+  const frames = isCount(made?.frames) ? made.frames : null;
+  const text = config?.film?.promptText;
+  const waits = [];
+  if (frames === null) waits.push(`the cut list gives the prompt opening no count of frames (byFrame.promptOpening.frames reads ${JSON.stringify(made?.frames ?? null)}): npm run cut -- --keep writes it once the opening is timed`);
+  if (!isWord(text) || text === PROMPT_NOT_GIVEN) waits.push(`film.promptText reads ${JSON.stringify(text ?? null)}: the text of the opening is Brandon's, and it is not in yet`);
+  if (typeof draw !== 'function') waits.push('nothing draws the frames of the prompt opening yet: there is no drawer to name in LOCAL_OPENING_DRAW of tools/render-local.mjs');
+  // kit/01-BRIEF.md: "The prompt opening is at most `film.maxSeconds` minus `film.bodySeconds` seconds long."
+  const fps = config?.film?.fps; const most = config?.film?.maxSeconds - config?.film?.bodySeconds;
+  if (frames !== null && isCount(fps) && Number.isFinite(most) && frames > most * fps) throw new Error(`the prompt opening holds ${frames} frames, ${frames / fps} seconds at ${fps} frames a second, and it is at most film.maxSeconds less film.bodySeconds, ${most} seconds, long: the With Prompt cut is not joined`);
+  return { id: named.id, cuts, frames, text: waits.length ? null : text, ready: waits.length === 0, waits };
+}
+
+/** The two cuts by name, from film.cuts: the one the cut list gives the opening to, and the other, which is the body alone. Throws where film.cuts does not hold exactly those two. */
+export function cutsOf({ config, withPrompt }) {
+  const cuts = config?.film?.cuts;
+  if (!Array.isArray(cuts) || cuts.length !== 2 || !cuts.every(isWord) || cuts[0] === cuts[1]) throw new Error(`film.cuts of the config does not name two cuts (it reads ${JSON.stringify(cuts ?? null)}): the film is delivered in two, one with the prompt opening and one without`);
+  if (!cuts.includes(withPrompt)) throw new Error(`the cut list gives the prompt opening to the cut ${JSON.stringify(withPrompt ?? null)}, and film.cuts names ${cuts.map((c) => JSON.stringify(c)).join(' and ')}: the cut with the opening must be one of the two`);
+  return { withPrompt, withoutPrompt: cuts.find((cut) => cut !== withPrompt) };
+}
+
+/** What the With Prompt cut waits for, in the words the go step says and writes. */
+export const waitsWords = (opening) => `The ${opening.cuts.withPrompt} cut is NOT made: ${opening.waits.map((wait, i) => `(${i + 1}) ${wait}`).join('; ')}. The body, which is the ${opening.cuts.withoutPrompt} cut, does not wait for it: every chunk of it that stands is kept, and a later run draws the opening alone and joins the ${opening.cuts.withPrompt} cut from the same chunks.`;
+
+/** The chunks of the With Prompt cut in the order of the film: the opening from frame 0, then the body's own chunks, each moved on by the opening's frames. The files are the same files: nothing is drawn or encoded for it. */
+export function withPromptPlan({ opening, body }) {
+  return [{ ...opening, index: 0, first: 0, last: opening.frames - 1 }, ...body.map((chunk, i) => ({ ...chunk, index: i + 1, first: chunk.first + opening.frames, last: chunk.last + opening.frames }))];
+}
+
+/**
+ * How far the body's sound is moved on in the With Prompt cut, in samples of the sound's own rate: the opening's frames
+ * at the film's frames a second. The opening carries silence. Throws where that is no whole count of samples: the body's
+ * sound starts on frame 0 of the body exactly, or the join is refused.
+ */
+export function soundDelaySamples({ frames, fps, rate }) {
+  if (!isCount(frames) || !isCount(fps) || !isCount(rate)) throw new Error(`the delay of the body's sound is not reckoned: ${frames} frames of the opening, ${fps} frames a second, ${rate} samples a second`);
+  const samples = (frames * rate) / fps;
+  if (!Number.isInteger(samples)) throw new Error(`${frames} frames at ${fps} frames a second are ${samples} samples of a sound at ${rate} a second, no whole count: the body's sound would not start on frame 0 of the body exactly, and the With Prompt cut is not joined`);
+  return samples;
+}
+
+/** The join's own arguments with the sound moved on by `samples` of silence before it (ffmpeg's adelay, counted in samples). The picture is copied as ever. */
+export function delayedSoundArgs(args, samples) {
+  const at = args.indexOf('-c:a');
+  if (at < 0) throw new Error('the join carries no sound to move on');
+  if (!Number.isInteger(samples) || samples < 0) throw new Error(`the sound is moved on by a whole count of samples, 0 or more (${samples} was given)`);
+  return [...args.slice(0, at), '-af', `adelay=delays=${samples}S:all=1`, ...args.slice(at)];
+}
+
+/** True where the record of a joined film names the very chunks of a plan, by id and key, in order, at the same commit: the film's picture is the plan's, whatever its sound. */
+export function samePicture({ record, plan, commit }) {
+  return isBlock(record) && record.commit === commit && Array.isArray(record.chunks) && record.chunks.length === plan.length && plan.every((chunk, i) => record.chunks[i]?.id === chunk.id && record.chunks[i]?.key === chunk.key);
+}
+
+/**
+ * The delivery names of the two cuts, from `export.files` of the config and nowhere else (kit/01-BRIEF.md: "Every file
+ * is named from `export` in the config."; export.note: "withPrompt and withoutPrompt are fixed by house rule 13"). The
+ * cut with the opening is named by export.files.withPrompt, the other by export.files.withoutPrompt; `<Res>` in a name
+ * is the size, written as 3840x2160 (export.note). Throws and quotes the row where a key is missing, where its name
+ * does not hold the cut's own name as film.cuts writes it, or where it holds a blank other than one `<Res>`.
+ */
+export function deliveryNames({ config, cuts, width, height }) {
+  const files = config?.export?.files;
+  if (!isBlock(files)) throw new Error('the config holds no delivery names (export.files)');
+  if (!isCount(width) || !isCount(height)) throw new Error(`the size of the film is not known (${width} by ${height}): <Res> of the delivery name is the size`);
+  const nameOf = (key, cut) => {
+    const name = files[key];
+    if (!isWord(name)) throw new Error(`the config names no file for the ${cut} cut: export.files.${key} reads ${JSON.stringify(name ?? null)}`);
+    if (!name.includes(` - ${cut} - `)) throw new Error(`export.files.${key} reads ${JSON.stringify(name)}, and the cut is named ${JSON.stringify(cut)} (film.cuts; the cut list gives the prompt opening to ${JSON.stringify(cuts.withPrompt)}): the name does not hold the cut's own name, and which row is right is not the code's to say`);
+    const blanks = name.match(/<[^>]*>/g) ?? [];
+    if (blanks.length !== 1 || blanks[0] !== '<Res>' || !name.endsWith('.mp4') || /[\\/]/.test(name)) throw new Error(`export.files.${key} reads ${JSON.stringify(name)}: the delivery name of a cut holds one blank, <Res>, names no folder and ends in .mp4`);
+    return { key, pattern: name, name: name.replace('<Res>', `${width}x${height}`) };
+  };
+  const names = { withPrompt: nameOf('withPrompt', cuts.withPrompt), withoutPrompt: nameOf('withoutPrompt', cuts.withoutPrompt) };
+  if (names.withPrompt.name === names.withoutPrompt.name) throw new Error(`the two cuts would carry one name, ${JSON.stringify(names.withPrompt.name)}`);
+  return names;
+}
+
+/** Null where a copy is its source, by length and sha256; else the words, naming both. `source` and `copy` are { bytes, sha256 } as read from the disk now. */
+export function copyFault({ source, copy }) {
+  if (!copy) return 'no copy lies there';
+  if (copy.bytes !== source.bytes) return `the copy is ${copy.bytes} bytes long and its source ${source.bytes}`;
+  if (copy.sha256 !== source.sha256) return `the sha256 of the copy is ${copy.sha256} and its source's ${source.sha256}`;
+  return null;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The reference still and its record (the lead's ruling of Dec 14, 2026, 3:00 PM MT): `npm run render:reference` draws
+// the still exactly as the test step draws it and writes the PNG with a record beside it. The two travel together with
+// the hand-off; neither is committed. The test step refuses a reference whose record is missing, whose sha256 is not the
+// record's, or whose commit is not the tree's.
+
+/** Where the reference still and its record lie inside render:local's folder, on the machine that wrote them and on the machine that tests against them. */
+export const REFERENCE = Object.freeze({ folder: 'reference', still: 'reference/reference.png', record: 'reference/reference.json' });
+/** What the record of a reference says it is. */
+export const REFERENCE_KIND = 'render-reference/1';
+/** Said in the record of a reference that was drawn in software. */
+export const SOFTWARE_REFERENCE_WORDS = 'This still was drawn in software. npm run render:reference is the one step that may draw in software, because the cloud has no graphics card (the lead\'s ruling, Dec 14, 2026); every other step that draws for render:local refuses a software renderer.';
+/** Said in the record of a reference that the page says was not drawn in software. */
+export const CARD_REFERENCE_WORDS = 'By the page\'s own words this still was not drawn in software.';
+
+/** The record of a reference lies beside it under the same name, ending .json where the still ends .png. */
+export function referenceRecordPath(still) {
+  return /\.png$/i.test(still) ? still.replace(/\.png$/i, '.json') : `${still}.json`;
+}
+
+/**
+ * The record written beside a reference still: the one form of it, made here and nowhere else. `still` is which still
+ * was drawn ({ of, frame, format, tier, width, height, take }; `take` is null for the heavy test scene, else the take
+ * of the walk by { file, bytes, sha256, frames }); `png` the file as written ({ file, bytes, sha256, pixelSha256 });
+ * `graphics` the page's own words of what drew; `software` softwareWords of them (null where a graphics card drew).
+ * Throws where a part is missing: a record that says less is not written.
+ */
+export function referenceRecord({ commit, still, png, graphics, software, machine = null, browser = null, when = null, seconds = null, drawn = null }) {
+  if (typeof commit !== 'string' || !/^[0-9a-f]{40}$/.test(commit)) throw new Error('the record of a reference names the commit the still was drawn from, whole: 40 characters');
+  if (!isBlock(still) || !isWord(still.format) || !isWord(still.tier) || !Number.isInteger(still.frame) || still.frame < 0 || !isCount(still.width) || !isCount(still.height)) throw new Error('the record of a reference names the still: its format, its tier, its frame and its size');
+  if (still.take !== null && still.take !== undefined && !/^[0-9a-f]{64}$/.test(still.take.sha256 ?? '')) throw new Error('the record of a reference names the take of the walk by its sha256, and by its length where the file was read');
+  if (!isBlock(png) || !isCount(png.bytes) || !/^[0-9a-f]{64}$/.test(png.sha256 ?? '')) throw new Error('the record of a reference names the PNG by its length and its sha256');
+  if (!isWord(graphics?.renderer)) throw new Error('the record of a reference holds the page\'s own words on its renderer, and the page gave none');
+  const take = still.take ? { file: still.take.file ?? null, bytes: still.take.bytes ?? null, sha256: still.take.sha256, frames: still.take.frames ?? null } : null;
+  return {
+    kind: REFERENCE_KIND,
+    what: 'npm run render:reference: the reference still of npm run render:local -- --test, drawn by the same calls as that step draws its own. The still and this record travel together with the hand-off; neither is committed.',
+    commit,
+    still: still.of ?? null, format: still.format, tier: still.tier, frame: still.frame, width: still.width, height: still.height, take,
+    png: { file: png.file ?? null, bytes: png.bytes, sha256: png.sha256, pixelSha256: png.pixelSha256 ?? null },
+    renderer: { renderer: graphics.renderer, vendor: graphics.vendor ?? null, version: graphics.version ?? null, of: 'the page\'s own words of what drew' },
+    software: { drawnInSoftware: software !== null && software !== undefined, pageWords: software ?? null, words: software ? SOFTWARE_REFERENCE_WORDS : CARD_REFERENCE_WORDS },
+    seconds, drawn, machine, browser, when,
+  };
+}
+
+/**
+ * Null where a reference may be tested against; else the words of the refusal, naming both sides. `record` is the
+ * record as read from beside the still (null where none lies there or it cannot be read); `bytes` and `sha256` are the
+ * still's own, read now; `commit` is the tree's; `still` is what the test step is about to draw ({ format, tier, frame,
+ * width, height, take }, `take` null or { sha256, bytes }).
+ */
+export function referenceFault({ record, recordPath, bytes, sha256, commit, still }) {
+  if (!isBlock(record)) return `the reference has no record beside it (${recordPath} is not there, or is not read): a reference is tested against only with the record npm run render:reference wrote for it, and the two travel together`;
+  if (record.kind !== REFERENCE_KIND) return `the record beside the reference (${recordPath}) says it is ${JSON.stringify(record.kind ?? null)}, not ${JSON.stringify(REFERENCE_KIND)}: it is no record of npm run render:reference`;
+  if (record.png?.sha256 !== sha256) return `the reference is not the still its record names: the sha256 of the file is ${sha256} and the record's is ${record.png?.sha256 ?? '(none)'}`;
+  if (record.png?.bytes !== bytes) return `the reference is not the still its record names: the file is ${bytes} bytes long and the record names ${record.png?.bytes ?? '(none)'}`;
+  if (record.commit !== commit) return `the reference was drawn from another commit: its record names ${record.commit ?? '(none)'} and the tree here is at ${commit ?? '(no commit)'}. The same still is drawn from the same code on both machines`;
+  const wrong = [];
+  if (record.format !== still.format) wrong.push(`the format: the record names ${record.format ?? '(none)'} and this step draws at ${still.format}`);
+  if (record.width !== still.width || record.height !== still.height) wrong.push(`the size: the record names ${record.width} by ${record.height} and this step draws ${still.width} by ${still.height}`);
+  if (record.tier !== still.tier) wrong.push(`the tier: the record names ${record.tier ?? '(none)'} and this step draws at ${still.tier}`);
+  if (record.frame !== still.frame) wrong.push(`the frame: the record names frame ${record.frame ?? '(none)'} and this step draws frame ${still.frame}`);
+  const theirs = record.take ?? null; const mine = still.take ?? null;
+  const takeWords = (take) => (take ? `the take of the walk with the sha256 ${take.sha256}${Number.isInteger(take.bytes) ? `, ${take.bytes} bytes long` : ''}` : 'no take (the heavy test scene)');
+  if ((theirs?.sha256 ?? null) !== (mine?.sha256 ?? null) || (Number.isInteger(theirs?.bytes) && Number.isInteger(mine?.bytes) && theirs.bytes !== mine.bytes)) wrong.push(`the take: the record names ${takeWords(theirs)} and this step draws ${takeWords(mine)}`);
+  if (wrong.length) return `the reference is another still than the one this step is about to draw: ${wrong.join('; ')}. A PSNR of two unlike stills would mislead whoever reads it`;
+  return null;
 }

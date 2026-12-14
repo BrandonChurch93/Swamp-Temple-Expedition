@@ -38,7 +38,7 @@ export async function readWalkTake(path) {
   const { module } = await runnerImport(rootPath('src', 'walk', 'play.ts'), { root: rootPath(), configFile: false });
   const format = takeFormatOf(module);
   if (format === null) throw new Error('the walk on this branch names no format for its take file (src/walk/play.ts has no TAKE_FORMAT)');
-  return { ...walkTakeOf(file, { format, name: path }), sha256: sha256OfFile(at) };
+  return { ...walkTakeOf(file, { format, name: path }), sha256: sha256OfFile(at), bytes: statSync(at).size };
 }
 
 /** What `ffmpeg -filters` prints on this machine: the filters its ffmpeg has. */

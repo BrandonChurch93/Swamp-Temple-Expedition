@@ -14,6 +14,12 @@ import { chromePaths, findChrome, localFlags, openLocal, softwareWords } from '.
 import { encodePng } from '../../tools/lib/png.mjs';
 import { BUDGET_FRAME, KEPT, LIST_NAME, LOCAL_FOLDER, cleanPlan, folderFault, frameBytesAtMost, holesOf, holesWords, listRow, listRows, localSettings, pathFault, psnrOfStills, rangeOf, reckon, sharePsnrWords, spaceFault, spaceOf, stepOf } from '../../tools/lib/render-local-core.mjs';
 import { runLocal } from '../../tools/render-local.mjs';
+import { spawnSync } from 'node:child_process';
+import { pngSize } from '../../tools/lib/png.mjs';
+import { readCommit } from '../../tools/lib/record.mjs';
+import { REFERENCE_KIND, SOFTWARE_REFERENCE_WORDS, referenceRecordPath } from '../../tools/lib/render-local-core.mjs';
+import { writeReference } from '../../tools/lib/render-local-reference.mjs';
+import { STILL_TIER, stillWords } from '../../tools/lib/render-local-still.mjs';
 
 const W = 96; const H = 54;
 const sha = (data) => createHash('sha256').update(data).digest('hex');
@@ -325,9 +331,23 @@ describe('a run of render:local, on stand-ins', () => {
   }).then((done) => ({ ...done, page, said }));
   const soundOf = (name, hz) => { mkdirSync(rootPath(folderOf('sounds')), { recursive: true }); const path = `${folderOf('sounds')}/${name}.wav`; writeFileSync(rootPath(path), tone(hz)); return path; };
   const GO = { go: true, space: '0.01', takes: 'takes.json' };
+  // A reference as the cloud hands it over: the still, and beside it the record, the two written together by the writer's
+  // own function (tools/lib/render-local-reference.mjs, writeReference: the one npm run render:reference writes by), so
+  // that a change of the record's form cannot pass these tests unseen. The record is true of the test that draws
+  // against it: the commit of the run, the still's own length and sha256, formats.film, the film tier, the frame that
+  // test draws, and the take where the still is of a take of the walk. A file that is no still of the film's size is
+  // written alone, as it was: it is refused before any record is read.
+  const STILL_OF = { 'take.png': { frame: 31, take: { file: 'a.take.json', sha256: sha('a take'), frames: 60 } } };
+  const referenceWith = (name, bytes, { frame = BUDGET_FRAME, take = null, commit = COMMIT } = {}) => {
+    mkdirSync(rootPath(folderOf('references')), { recursive: true });
+    const path = rootPath(folderOf('references'), name);
+    const size = pngSize(bytes);
+    if (!size || size.width !== W || size.height !== H) { writeFileSync(path, bytes); return path; }
+    return writeReference({ still: path, png: bytes, commit, graphics: SWIFT, over: true, of: { of: stillWords(take), frame, format: 'film', tier: STILL_TIER, width: W, height: H, take } }).still;
+  };
 
   describe('the test step', () => {
-    const reference = (name, bytes) => { mkdirSync(rootPath(folderOf('references')), { recursive: true }); const path = rootPath(folderOf('references'), name); writeFileSync(path, bytes); return path; };
+    const reference = (name, bytes) => referenceWith(name, bytes, STILL_OF[name]);
 
     it('refuses at once where no reference is given, before anything is opened or drawn', async () => {
       const page = standIn();
@@ -403,6 +423,102 @@ describe('a run of render:local, on stand-ins', () => {
       expect(page.calls.frames).toEqual([]);
       expect(page.calls.closed).toBe(1);
       expect(there(`${folderOf('test-soft')}/test.json`)).toBe(false);
+    });
+
+    describe('the record beside the reference (the lead\'s ruling of Dec 14, 2026)', () => {
+      const nothingDrawn = (page, name) => { expect(page.calls).toMatchObject({ load: 0, open: [], frames: [], closed: 0 }); expect(there(folderOf(name))).toBe(false); };
+      const recordOf = (path) => JSON.parse(readFileSync(referenceRecordPath(path), 'utf8'));
+
+      it('is the writer\'s own: the still and its record are written together, in the one form of the record', () => {
+        const path = referenceWith('written.png', stillOf(BUDGET_FRAME));
+        const bytes = readFileSync(path);
+        expect(referenceRecordPath(path)).toBe(path.replace(/\.png$/, '.json'));
+        expect(recordOf(path)).toMatchObject({ kind: REFERENCE_KIND, commit: COMMIT, format: 'film', tier: 'film', frame: BUDGET_FRAME, width: W, height: H, take: null, png: { bytes: bytes.length, sha256: sha(bytes) }, renderer: { renderer: SWIFT.renderer }, software: { drawnInSoftware: true, words: SOFTWARE_REFERENCE_WORDS } });
+        expect(recordOf(referenceWith('take.png', stillOf(31), STILL_OF['take.png']))).toMatchObject({ frame: 31, take: { file: 'a.take.json', sha256: sha('a take'), frames: 60 } });
+      });
+
+      it('(a) refuses a reference with no record beside it, names the record it looked for, and draws nothing', async () => {
+        const page = standIn();
+        const path = rootPath(folderOf('references'), 'bare.png');
+        mkdirSync(rootPath(folderOf('references')), { recursive: true });
+        writeFileSync(path, stillOf(BUDGET_FRAME));
+        await expect(run('record-none', { test: true, reference: path }, { page })).rejects.toThrow(new RegExp(`^render:local --test stops: the reference has no record beside it \\(${referenceRecordPath(path).replace(/[.\\/]/g, '\\$&')} is not there, or is not read\\): .*the two travel together\\. Nothing was opened or drawn\\.$`));
+        // A record that cannot be read is no record; neither is a file of another kind under that name.
+        writeFileSync(referenceRecordPath(path), '{ not json');
+        await expect(run('record-none', { test: true, reference: path }, { page })).rejects.toThrow(/the reference has no record beside it/);
+        writeFileSync(referenceRecordPath(path), JSON.stringify({ kind: 'something/1', commit: COMMIT }));
+        await expect(run('record-none', { test: true, reference: path }, { page })).rejects.toThrow(/says it is "something\/1", not "render-reference\/1": it is no record of npm run render:reference/);
+        nothingDrawn(page, 'record-none');
+      });
+
+      it('(b) refuses a reference whose sha256 is not the record\'s, naming both, and draws nothing', async () => {
+        const page = standIn();
+        const path = referenceWith('swapped.png', stillOf(BUDGET_FRAME));
+        const was = sha(readFileSync(path));
+        // Another still of the same size is laid in its place; the record stays.
+        const other = stillOf(BUDGET_FRAME, [9, 0, 0]);
+        writeFileSync(path, other);
+        expect(sha(other)).not.toBe(was);
+        await expect(run('record-sha', { test: true, reference: path }, { page })).rejects.toThrow(new RegExp(`^render:local --test stops: the reference is not the still its record names: the sha256 of the file is ${sha(other)} and the record's is ${was}\\. Nothing was opened or drawn\\.$`));
+        nothingDrawn(page, 'record-sha');
+      });
+
+      it('(c) refuses a reference whose record names another commit than the tree\'s, naming both, and draws nothing', async () => {
+        const page = standIn();
+        const theirs = '2'.repeat(40);
+        const path = referenceWith('old.png', stillOf(BUDGET_FRAME), { commit: theirs });
+        await expect(run('record-commit', { test: true, reference: path }, { page })).rejects.toThrow(new RegExp(`^render:local --test stops: the reference was drawn from another commit: its record names ${theirs} and the tree here is at ${COMMIT}\\. .*Nothing was opened or drawn\\.$`));
+        nothingDrawn(page, 'record-commit');
+      });
+
+      it('(d) refuses a reference of another still than the one the step is about to draw: its format, tier, frame or take, naming both, and draws nothing', async () => {
+        const page = standIn();
+        const refused = async (flags, words) => { await expect(run('record-still', { test: true, ...flags }, { page })).rejects.toThrow(words); };
+        // The frame: the record's is 45 and the step is asked for 44.
+        await refused({ reference: referenceWith('frame.png', stillOf(BUDGET_FRAME)), frame: '44' }, /^render:local --test stops: the reference is another still than the one this step is about to draw: the frame: the record names frame 45 and this step draws frame 44\. A PSNR of two unlike stills would mislead whoever reads it\. Nothing was opened or drawn\.$/);
+        // The take: the record's is of the heavy test scene and the step plays a take; and the other way round; and another take.
+        await refused({ reference: referenceWith('scene.png', stillOf(31), { frame: 31 }), take: 'a.take.json', frame: '31' }, new RegExp(`the take: the record names no take \\(the heavy test scene\\) and this step draws the take of the walk with the sha256 ${sha('a take')}`));
+        await refused({ reference: referenceWith('walk.png', stillOf(31), STILL_OF['take.png']), frame: '31' }, new RegExp(`the take: the record names the take of the walk with the sha256 ${sha('a take')} and this step draws no take \\(the heavy test scene\\)`));
+        await refused({ reference: referenceWith('other-take.png', stillOf(31), { frame: 31, take: { file: 'b.take.json', sha256: sha('another take'), frames: 60 } }), take: 'a.take.json', frame: '31' }, new RegExp(`the take: the record names the take of the walk with the sha256 ${sha('another take')} and this step draws the take of the walk with the sha256 ${sha('a take')}`));
+        // The format and the tier: a record of another format or tier, made by the writer's own function.
+        const of = (over) => { const path = referenceWith('form.png', stillOf(BUDGET_FRAME)); const record = recordOf(path); writeFileSync(referenceRecordPath(path), JSON.stringify({ ...record, ...over })); return path; };
+        await refused({ reference: of({ format: 'preview' }) }, /the format: the record names preview and this step draws at film/);
+        await refused({ reference: of({ tier: 'rough' }) }, /the tier: the record names rough and this step draws at film/);
+        await refused({ reference: of({ tier: 'rough', frame: 3 }) }, /the tier: the record names rough and this step draws at film; the frame: the record names frame 3 and this step draws frame 45/);
+        nothingDrawn(page, 'record-still');
+      });
+
+      it('is read first, then the page\'s own words on the renderer, then the still is drawn', async () => {
+        // A software renderer and a reference without a record: the record is what stops the step, and no page is opened to be asked.
+        const soft = standIn({ graphics: SWIFT });
+        const bare = rootPath(folderOf('references'), 'order.png');
+        writeFileSync(bare, stillOf(BUDGET_FRAME));
+        await expect(run('record-order', { test: true, reference: bare }, { page: soft })).rejects.toThrow(/the reference has no record beside it/);
+        expect(soft.calls).toMatchObject({ load: 0, open: [], frames: [] });
+        // With its record the page is opened, asked, and refused by its own words before a frame is drawn.
+        await expect(run('record-order', { test: true, reference: referenceWith('order.png', stillOf(BUDGET_FRAME)) }, { page: soft })).rejects.toThrow(/a software renderer, not a graphics card/);
+        expect(soft.calls).toMatchObject({ load: 1, frames: [], closed: 1 });
+        // And with a graphics card the still is drawn, and the record of the test names the reference's record and what drew the reference.
+        const done = await run('record-order', { test: true, reference: referenceWith('order.png', stillOf(BUDGET_FRAME)) });
+        expect(done.page.calls.frames).toEqual([0, BUDGET_FRAME]);
+        expect(done.record.reference.record).toMatchObject({ commit: COMMIT, renderer: { renderer: SWIFT.renderer }, software: { drawnInSoftware: true } });
+      });
+
+      it('ends the command itself with a code other than 0, the words on its error output, where the record is missing or of another commit', () => {
+        // The command as it is started, on the tree's own config: a flat still of formats.film, made by code. It stops before any page is asked for.
+        const film = readConfig().formats.film;
+        const path = rootPath(folderOf('references'), 'whole.png');
+        writeFileSync(path, encodePng(film.width, film.height, () => [20, 30, 40, 255]));
+        const start = () => spawnSync(process.execPath, [rootPath('tools', 'render-local.mjs'), '--test', '--reference', path], { cwd: rootPath(), encoding: 'utf8' });
+        const none = start();
+        expect(none.status).toBe(1);
+        expect(none.stderr).toMatch(/^render:local: render:local --test stops: the reference has no record beside it .*Nothing was opened or drawn\.$/m);
+        const bytes = readFileSync(path);
+        writeReference({ still: path, png: bytes, commit: '3'.repeat(40), graphics: SWIFT, over: true, of: { of: stillWords(null), frame: BUDGET_FRAME, format: 'film', tier: STILL_TIER, width: film.width, height: film.height, take: null } });
+        const other = start();
+        expect(other.status).toBe(1);
+        expect(other.stderr).toMatch(new RegExp(`the reference was drawn from another commit: its record names ${'3'.repeat(40)} and the tree here is at ${readCommit().commit}`));
+      });
     });
   });
 
@@ -586,7 +702,7 @@ describe('a run of render:local, on stand-ins', () => {
       await run('clean', { ...GO, sound });
       await run('clean', { go: true, space: '0.01', takes: 'takes.json', from: 's01', to: 's02' });
       mkdirSync(rootPath(folderOf('references')), { recursive: true });
-      writeFileSync(rootPath(folderOf('references'), 'clean.png'), stillOf(BUDGET_FRAME));
+      referenceWith('clean.png', stillOf(BUDGET_FRAME));
       await run('clean', { test: true, reference: rootPath(folderOf('references'), 'clean.png') });
       // A chunk that broke off midway: its frames still lie in its folder. And a file of someone else's inside a listed folder.
       mkdirSync(rootPath(folder, 'frames', 's03'), { recursive: true });

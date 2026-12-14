@@ -119,7 +119,8 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run animatic -- --number 02` | Makes the rough cut from the pictures on the cut list, with no 3D. |
 | `npm run film -- --tier preview --takes <list> --plan` | The film command. With `--plan` it says what stands and what would be drawn, and draws and writes nothing. Without `--plan` it stops before anything is written, because the film of the page is not built. |
 | `npm run stress -- --walk <take file> --spans <name:unit:first:count> --quality <number>` | For each span of frames named, measures the seconds a frame takes to draw, encodes the span, picture only, at the film's encoder settings, and says in numbers what the encoding did to it. Until the film of the page is built, a span is frames of the walk's take in a unit, not a shot of the cut list. It judges nothing: the kit names no bound for it. At a format or tier other than the film's (`--format`, `--tier`) its record is marked as a proof of the wiring and not a measure at the delivery settings. Not yet run on the film. |
-| `npm run render:local -- --test --reference <png>` | The final render on a machine with a graphics card, in that machine's own Chrome: `--test`, `--go` or `--clean`, one at a time. The steps are under Rendering on the MacBook Pro, below. Built and tested with stand-ins only; never yet run on a machine with a graphics card. |
+| `npm run render:local -- --test --reference <png>` | The final render on a machine with a graphics card, in that machine's own Chrome: `--test`, `--go`, `--clean`, `--deliver` or `--clean-films`, one at a time. The steps are under Rendering on the MacBook Pro, below. Built and tested with stand-ins only; never yet run on a machine with a graphics card. |
+| `npm run render:reference` | Writes the reference still that `npm run render:local -- --test` is held against, with a record beside it: the commit, the format, the tier, the frame, the PNG's length and sha256, and the page's own words on its renderer. It draws the still by the same calls as the test step. It is the one step that may draw in software, because the cloud has no graphics card, and its record says so. Built and tested with stand-ins only; not yet run on the page. |
 | `npm run sound` | The one command that buys sound. With no flag it is a dry run: it makes no call and prints every call it would make. |
 
 With `dev`, `build` and `test` above, these are all the commands of `package.json`.
@@ -130,22 +131,36 @@ Not in `package.json` today: `mix`. The kit plans it for the soundtrack (`kit/05
 
 A DRAFT. These steps have never yet been run on a machine with a graphics card: the command behind them is built and is tested with stand-ins only, on machines that have none. Nothing of the film has been drawn with it, and no final render is started without Brandon's word.
 
-The kit plans the final render on a machine with a graphics card, as two steps: one still first, then the whole film (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178). Both steps run in the Chrome that is installed on that machine. The command downloads no browser. It looks for Chrome in its usual place; `--chrome <path>` names another. Both steps read what the page itself says it draws with, and refuse to draw where that names a software renderer.
+The kit plans the final render on a machine with a graphics card, as two steps: one still first, then the whole film (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178). After them come the copy into `deliver/` and the two steps that delete. Both steps that draw run in the Chrome that is installed on that machine. The command downloads no browser. It looks for Chrome in its usual place; `--chrome <path>` names another. Both steps read what the page itself says it draws with, and refuse to draw where that names a software renderer.
 
 Before either step, on that machine: a fresh clone of this repo, Node 20 or newer, `npm ci`, and ffmpeg with ffprobe on the path.
+
+The reference still comes first, from the cloud, in a clean copy of the tree at the commit the render is made from:
+
+```
+npm run render:reference
+```
+
+It writes two files, which travel together with the hand-off and are not committed (`out/work/` is not tracked):
+
+- `out/work/render-local/reference/reference.png`, the still, and
+- `out/work/render-local/reference/reference.json`, its record: the commit, the format, the tier, the frame, the PNG's length and sha256, and the page's own words on its renderer. The cloud has no graphics card, so this one step may draw in software, and the record says so in words.
+
+On the machine with the graphics card the test step expects the two at the same two paths, inside the clone, which stands at the same commit. Copy both there, side by side, under the same names. `--out <file.png>` writes them elsewhere under `out/work/` or outside the tree, never under `deliver/`; the record always lies beside the still, under the same name ending `.json`. A reference that lies there is written over only with `--over`.
 
 Step 1, the test. It draws one still at the film's size and tier, holds it against the same still as the cloud drew it, prints the PSNR, the seconds the frame took and the machine, and stops.
 
 ```
-npm run render:local -- --test --reference <the cloud's still, a PNG>
+npm run render:local -- --test --reference out/work/render-local/reference/reference.png
 ```
 
-- With no `--reference` it refuses at once, before anything is drawn. The reference is a still of drawn pixels, a PNG at the film's size, never a frame of an encoded file. How the cloud's still reaches the machine is not settled yet.
+- With no `--reference` it refuses at once, before anything is drawn. The reference is a still of drawn pixels, a PNG at the film's size, never a frame of an encoded file.
+- It reads the record beside the reference first, before anything is opened, and refuses in words that name both sides: a reference with no record; one whose sha256 is not the record's; one whose record names another commit than the clone's; one whose record names another format, tier, frame or take than the step is about to draw. Then it reads the page's own words on its renderer, and only then draws.
 - With no other flag the still is frame 45 of the heavy test scene, as `npm run budget` draws it. `--take <walk take file> --frame <n>` names another.
 - It prints `work.sharePsnrDb` of the config beside the PSNR, to be read with it. That number is not a bound of this test: the test judges nothing.
 - It writes `out/work/render-local/test.json` and the still it drew, `out/work/render-local/test/still.png`.
 
-Step 2, the go. It draws the whole film shot by shot, encodes each shot as a chunk and joins the chunks with the sound.
+Step 2, the go. It draws the whole film shot by shot, encodes each shot as a chunk and joins the chunks with the sound, in two cuts. Every frame is drawn once and encoded once. The prompt opening is a chunk of its own. The Without Prompt cut is joined from the chunks of the body; the With Prompt cut from the opening's chunk and the same chunks of the body. Neither join draws or encodes a frame.
 
 ```
 git clone <the private sound repo> audio/private
@@ -153,11 +168,12 @@ npm run render:local -- --go --space <GB> --takes <list> --sound audio/private/<
 ```
 
 - Today this step stops in words before anything is opened, drawn or written, and names what is not there yet: the film of the page is not built, and `tools.film.quality`, `tools.film.sound.encoder` and `tools.film.sound.bitrate` of the config are not named.
-- The sound is added at the join. The mixed soundtrack lies in the private sound repo, which is cloned at `audio/private/` on that machine before this step. A change to the sound, or to a sound setting, draws no frame and encodes no chunk again: only the join is made again.
+- The sound is added at the join, to each cut. The body's sound is the same in both and starts on frame 0 of the body; the opening is silent. The mixed soundtrack lies in the private sound repo, which is cloned at `audio/private/` on that machine before this step. A change to the sound, or to a sound setting, draws no frame and encodes no chunk again: only the joins are made again. Where the chunks are already deleted, the new sound is laid on the kept films, the picture copied.
+- Where the cut list names a prompt opening that cannot be drawn yet (no count of frames, `film.promptText` not in, or no drawer), the body is made, the step says what the With Prompt cut waits for, and it ends with a code other than 0. Today that is so.
 - `--space <GB>` must be given: the space on that machine this render may fill. The code holds no number of its own for it. The step reckons what it will write, reads the machine's free disk, and refuses where the reckoned sum passes the space given, or passes the free disk less `work.freeDiskGb`. The frames of a shot are deleted as soon as its chunk is encoded.
 - It can be stopped and run again: a chunk that stands is kept, and only what is missing is drawn.
 - `--from <shot id> --to <shot id>` runs a short range of shots first, without sound, in `out/work/render-local/range/`, and reckons the space of the whole film from the bytes it measured.
-- The film is written to `out/work/render-local/film.mp4` with its record, `film.json`, and the measures of the run to `render-local.json`. The copy into `deliver/` under the delivery names is not built yet.
+- The Without Prompt cut is written to `out/work/render-local/film.mp4` with its record, `film.json`; the With Prompt cut to `with-prompt.mp4` with `with-prompt.json`; the measures of the run to `render-local.json`.
 
 Afterwards, the render files are deleted:
 
@@ -165,7 +181,23 @@ Afterwards, the render files are deleted:
 npm run render:local -- --clean
 ```
 
-It removes only the paths the run itself wrote into its own list, `out/work/render-local/written.list`, as it made them, all inside `out/work/render-local/`, and prints each. It leaves the joined film and the records, and it touches nothing outside that folder.
+It removes only the paths the run itself wrote into its own list, `out/work/render-local/written.list`, as it made them, all inside `out/work/render-local/`, and prints each: the drawn frames and the scratch. It leaves the two joined films and the records, so that a later change of sound asks for no new drawing, and it touches nothing outside that folder.
+
+Step 3, the copy into `deliver/`, a step of its own after the join:
+
+```
+npm run render:local -- --deliver
+```
+
+It copies both cuts into `deliver/` under the delivery names of the config (`export.files.withPrompt` and `export.files.withoutPrompt`, with `<Res>` written as the film's size) and proves each copy by length and sha256 against its source. Both cuts must stand first. Where a name cannot be read from the config it refuses in words and copies nothing. It never removes and never writes over anything under `deliver/`: where a file of that name lies there and is not the film, it stops and names it.
+
+Last, and only if the space is wanted, the kept joined films are deleted by a flag of their own:
+
+```
+npm run render:local -- --clean-films
+```
+
+It removes `film.mp4` and `with-prompt.mp4` from `out/work/render-local/` only where their copies under `deliver/` stand proven by length and sha256, read anew; where one is not proven, it removes none. The records stay. After it, a change of sound asks for a new drawing.
 
 ## Where the sound files live
 
