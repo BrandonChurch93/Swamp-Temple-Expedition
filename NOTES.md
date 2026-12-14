@@ -226,3 +226,88 @@ By the deputy's notes n4753 and n4779 (option b, terms 1 to 5). Not judged, not 
 - UNKNOWN: whether a reader counts three stepping stones or still eight slabs; whether the flatter paving reads worse from the walk; whether a leaf hangs over a knocked-off corner (not measured).
 - Tools added: tools/try-stone-disk.sh (a try whose bake goes to the work disk, out/work/bakes), tools/rays-at.sh (rays through any bake folder, then the front's measures). The frame's bakes lie on the work disk (out/work/bakes, 5 folders); nothing new on the memory disk.
 - Room at the end: 7471 MB work, 2580 MB memory disk (stills' lines 800 and 2,400).
+
+
+## The asked larger pool: facts only (the deputy's note n4904, the lead's LLL2), written 7:20 PM MT, Dec 13, 2026
+
+Nothing drawn, nothing baked, nothing changed in the site. Read: world/layout.json, config/look.json, src/world/inside.ts, src/scenes/heart/draw.ts,
+two tests, main's built files (git archive of bd5306b05 into /tmp), and commit 3905bc9c by gh api (its message and its four patches; no fetch).
+
+MEASURED by `tools/pool-facts.py <folder of main's heart stone set>` (its whole output, less the nine lines of the idol's cut roots, all clear at 0.92 m or more):
+
+```
+laid  x -1.10..1.20 z -44.20..-43.60 (2.30 by 0.60 m)
+asked x -1.10..1.20 z -45.40..-43.60 (2.30 by 1.80 m)
+
+LAYOUT SOLIDS (plan distance in m; under 0: overlap by that much)
+  Passage wall, left                                       top y  0.90  laid   2.00  asked   2.00  clear
+  Passage wall, right                                      top y  0.90  laid   2.00  asked   2.00  clear
+  Passage landing                                          top y -1.00  laid   2.00  asked   2.00  clear
+  Water at the foot of the steps                           top y -1.20  laid   2.60  asked   2.60  clear
+  Chamber wall, run 1                                      top y  2.20  laid   1.60  asked   1.60  clear
+  Chamber wall, run 2                                      top y  2.20  laid   1.50  asked   1.50  clear
+  Chamber wall, run 3                                      top y  2.20  laid   2.58  asked   2.58  clear
+  Chamber wall, run 13                                     top y  2.20  laid   2.68  asked   2.68  clear
+  Chamber wall, run 14                                     top y  2.20  laid   1.60  asked   1.60  clear
+  Chamber wall, run 15                                     top y  2.20  laid   1.60  asked   1.60  clear
+  Fluted pier, near left                                   top y  1.80  laid   3.38  asked   2.42  clear
+  Pier with roots, near right                              top y  2.20  laid   3.45  asked   2.53  clear
+  Giant tree of the heart, root flare                      top y -0.10  laid   2.10  asked   0.90  clear
+  Giant tree of the heart, trunk                           top y 22.00  laid   2.75  asked   1.55  clear
+  Altar under the tree                                     top y -0.53  laid   2.00  asked   0.80  clear
+  Idol                                                     top y  0.40  laid   2.55  asked   1.35  clear
+  Roots round the idol                                     top y  0.50  laid   2.40  asked   1.20  clear
+  Thick root across the altar front                        top y -0.50  laid   1.80  asked   0.60  clear
+  Stepping slabs in front of the altar                     top y -0.94  laid   0.20  asked  -1.00  TOUCHES (overlaps)
+  Fallen slab carved with ripple rings, near left          top y  0.00  laid   0.80  asked   0.80  clear
+  Fallen fragment carved with ripple rings, near right     top y -0.40  laid   1.10  asked   1.10  clear
+
+WALKER (body 0.40 m wide)
+  way of area 8  [0, -2.2, -39.5] -> [0, -1.0, -41.3]: inside the laid sheet 0.00 m, inside the asked sheet 0.00 m
+  way of area 8  [0, -1.0, -41.3] -> [0, -1.0, -41.6]: inside the laid sheet 0.00 m, inside the asked sheet 0.00 m
+  way of area 8  [0, -1.0, -41.6] -> [0.3, -1.0, -44.0]: inside the laid sheet 0.40 m, inside the asked sheet 0.40 m
+  way of area 8  [0.3, -1.0, -44.0] -> [-0.1, -1.0, -45.9]: inside the laid sheet 0.20 m, inside the asked sheet 1.43 m
+  standing place [0, -1.0, -41.6] (3 s): from the laid sheet 2.00 m, from the asked 2.00 m
+  standing place [-0.1, -1.0, -45.9] (10 s): from the laid sheet 1.70 m, from the asked 0.50 m
+  way of area 9  [-0.1, -1.0, -45.9] -> [0, -1.0, -41.6]: inside the laid sheet 0.60 m, inside the asked sheet 1.80 m
+  way of area 9  [0, -1.0, -41.6] -> [0, -2.2, -39.5]: inside the laid sheet 0.00 m, inside the asked sheet 0.00 m
+
+BUILT FILES of /tmp/main-heart/public/models/heart/stone (corners no higher than y -0.50; plan distance of the nearest corner; corners inside)
+  altar-under-the-tree                                       wet-wall-block-stone     laid  2.00 m (    0 inside, top y   nan)  asked  0.80 m (    0 inside, top y   nan)
+  chamber-paving                                             wet-wall-block-stone     laid  0.00 m (  264 inside, top y -1.00)  asked  0.00 m (  595 inside, top y -1.00)
+  chamber-paving                                             leaf-litter              laid  0.00 m (  128 inside, top y -0.94)  asked  0.00 m (  407 inside, top y -0.89)
+  fallen-block-carved-with-ripple-rings-before-the-passage-w ripple-ring-carved-stone laid  0.00 m (  249 inside, top y -0.50)  asked  0.00 m (  258 inside, top y -0.50)
+  fallen-fragment-carved-with-ripple-rings-near-right        ripple-ring-carved-stone laid  1.09 m (    0 inside, top y   nan)  asked  1.09 m (    0 inside, top y   nan)
+  fallen-slab-carved-with-ripple-rings-near-left             ripple-ring-carved-stone laid  0.89 m (    0 inside, top y   nan)  asked  0.89 m (    0 inside, top y   nan)
+  ferns-on-the-paving                                        fern                     laid  0.00 m (  216 inside, top y -0.71)  asked  0.00 m (  216 inside, top y -0.71)
+  giant-tree-of-the-heart-root-flare                         bark-of-the-heart-tree   laid  2.05 m (    0 inside, top y   nan)  asked  0.85 m (    0 inside, top y   nan)
+  orchids-at-the-foot-of-the-tree                            vine-leaf                laid  1.31 m (    0 inside, top y   nan)  asked  0.11 m (    0 inside, top y   nan)
+  orchids-at-the-foot-of-the-tree                            orchid                   laid  1.34 m (    0 inside, top y   nan)  asked  0.14 m (    0 inside, top y   nan)
+  roots-of-the-tree-down-its-trunk-and-over-the-altar        bark-of-the-heart-tree   laid  1.56 m (    0 inside, top y   nan)  asked  0.55 m (    0 inside, top y   nan)
+  stepping-slabs-in-front-of-the-altar                       wet-wall-block-stone     laid  0.23 m (    0 inside, top y   nan)  asked  0.00 m (  248 inside, top y -0.94)
+  stepping-slabs-in-front-of-the-altar                       leaf-litter              laid  0.13 m (    0 inside, top y   nan)  asked  0.00 m (  788 inside, top y -0.93)
+  thick-root-across-the-altar-front                          bark-of-the-heart-tree   laid  1.81 m (    0 inside, top y   nan)  asked  0.61 m (    0 inside, top y   nan)
+
+SHAFT "Open sky over the heart": through [2.5, 9.0, -45.0] along [-0.421, -0.902, -0.1], starts 12.0 m behind, cone half angle 15.82 deg (half width 3.4 m); its middle line meets the floor at x -2.17, z -46.11
+  pencil of light on the floor (share of the gaps 0.5 or more): middle x -2.17, z -46.12; x -2.72..-1.62, z -47.28..-44.96; 2.15 m2; from the laid sheet 1.15 m, from the asked 0.53 m; of the asked sheet it covers 0.00 m2, of the laid 0.00 m2
+  pencil of light on the floor (share of the gaps 0.5 or more): middle x 2.77, z -46.12; x 2.34..3.22, z -47.16..-45.06; 1.63 m2; from the laid sheet 1.65 m, from the asked 1.17 m; of the asked sheet it covers 0.00 m2, of the laid 0.00 m2
+  the laid sheet: mean share of the gaps over it 0.000, most 0.002
+  the asked sheet: mean share of the gaps over it 0.000, most 0.012
+```
+
+What I read and how:
+- The asked sheet's x span: 3905bc9c changes no size (its own message: "the layout's row is not moved or resized"; its test expects size [2.3, 0.02, 0.6]). I took the
+  row's own x span, -1.10 to 1.20 (world/layout.json line 6975 on), and z -45.4 to -43.6 as the deputy's note gives it. BELIEVED, not told.
+- MEASURED: the asked sheet overlaps the layout's "Stepping slabs in front of the altar" (line 6956 on; x -1.20..1.40, z -45.60..-44.40) by 1.00 m in z over its whole
+  x span; main's built stones there have tops at y -0.94, 0.05 m over the sheet's top (y -0.99).
+- MEASURED: the walker's way in runs 1.83 m inside the asked sheet (0.60 m inside the laid one), the escape's way 1.80 m (0.60 m). The standing place at
+  [-0.1, -1, -45.9] (10 s) lies 0.50 m beyond the asked sheet's far edge (the body's edge 0.30 m); the one at [0, -1, -41.6] 2.00 m.
+- MEASURED: on main the built "Fallen block carved with ripple rings before the passage wall" (dressing, no row of the layout; x -1.77..-0.70, y -1.02..-0.26,
+  z -44.25..-43.23) already stands in the laid sheet's left end (x -1.10..-0.70 over its whole depth), with ferns on it (216 corners up to y -0.71).
+- The shaft: one in the heart ("Open sky over the heart", fires of area 8). Its floor share is worked out from config/look.json (inside.shaftAlongByFire line 113,
+  shaftSplitByFire line 377, openSkyByArea line 504) by the formulas of src/world/inside.ts (splitShareAt, crossShareAt, crownCutOf), on a 0.02 m lattice of floor
+  points in numbers only. NOT counted: the shadow of any shape (crown, trunk, wall), the cone's soft rim. UNKNOWN: what a drawn frame shows of it on the floor; none was drawn.
+- Two standing tests prove each of the heart's waters is drawn at the layout row's own place and in its shape: src/scenes/heart/heart.test.ts line 70
+  (`drawnNow.filter(water)` equals `greyWaters.map(builtWaterOf)`) and tests/scenes/hero-heart-water.test.ts (its header and its each-name case). A larger drawn sheet
+  with the layout untouched fails them. I loosen none; my answer to (e) is no as asked.
+- The right-hand frame (n4859): two try bakes (rf-a, rf-b) were made before n4904 arrived; nothing of them is committed. After n4904's rule (JJJ3) I start no bake until the deputy's yes.
