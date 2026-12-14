@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/film-test-scratch-folder-proof, HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/tools/film.test.mjs;?? dist;?? node_modules;?? references;
+when: started 8:15:55 PM MT, Dec 13; ended 8:15:58 PM MT, Dec 13
+what: tsc on 1b9ffa497 plus the one added line in tests/tools/film.test.mjs
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

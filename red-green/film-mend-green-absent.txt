@@ -1,0 +1,27 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/film-test-scratch-folder-proof, HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/tools/film.test.mjs;?? dist;?? node_modules;?? references;
+when: started 8:15:32 PM MT, Dec 13; ended 8:15:45 PM MT, Dec 13
+what: tests/tools/film.test.mjs alone with the one added line, out/work/tests moved aside (absent at the start)
+command: npx vitest run tests/tools/film.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/tools/film.test.mjs (60 tests) 11961ms
+       ✓ draws nothing again where nothing changed, and gives the same film  510ms
+       ✓ draws only the chunk whose take changed  663ms
+       ✓ draws again a chunk whose file is no longer the one its record names, and one whose record is gone  937ms
+       ✓ draws every chunk again on another commit of the code that draws  940ms
+       ✓ is caught where the chunks were joined in another order  1739ms
+       ✓ adds the sound and still copies the picture  1151ms
+       ✓ draws in no more lanes at once than the render processes of one machine  1886ms
+     ✓ gives no film and writes no record of one where the joined file is not as its chunks are  1440ms
+
+ Test Files  1 passed (1)
+      Tests  60 passed (60)
+   Start at  03:15:33
+   Duration  12.33s (transform 130ms, setup 0ms, import 186ms, tests 11.96s, environment 0ms)
+
+--- end of output ---

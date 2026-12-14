@@ -1,0 +1,34 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/film-test-scratch-folder-proof, HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 8:15:23 PM MT, Dec 13; ended 8:15:24 PM MT, Dec 13
+what: tests/tools/film.test.mjs alone as main has it (blob 025838c49), with out/work/tests moved aside: red on purpose
+command: npx vitest run tests/tools/film.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/tools/film.test.mjs (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/film.test.mjs [ tests/tools/film.test.mjs ]
+Error: ENOENT: no such file or directory, mkdtemp '/home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play/out/work/tests/film-XXXXXX'
+ ❯ tests/tools/film.test.mjs:299:19
+    297|
+    298| describe('a film of frames made by code', () => {
+    299|   const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-'…
+       |                   ^
+    300|   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+    301|   const fresh = (name, over = {}) => filmSettings(given({ folder: `out…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:15:24
+   Duration  442ms (transform 137ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+--- end of output ---
