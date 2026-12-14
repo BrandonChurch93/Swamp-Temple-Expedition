@@ -174,6 +174,7 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
   if (!(sources.config.walk.headUnderBandM >= 0)) throw new Error('The walk: walk.headUnderBandM is no length, and the head has come up from a water by it.');
   // The rings he leaves on the water (./marks.ts) are kept for a time of the config.
   if (!(sources.config.walk.ringKeepSeconds > 0)) throw new Error('The walk: walk.ringKeepSeconds is no time, and a ring of the walker leaves the state by it.');
+  if (!(sources.config.walk.handRingStrength > 0 && sources.config.walk.handRingStrength <= 1)) throw new Error('The walk: walk.handRingStrength is no strength over 0 and up to 1, and a ring of a hand of the walker is born with it.');
   // The hold under a low roof (sunkOf): its margin is a length of the config, and so is the room the eye needs under the stone.
   if (!(sources.config.walk.build.lowRoofMarginM > 0)) throw new Error('The walk: walk.build.lowRoofMarginM is no length, and a head is laid lower beside a low roof over it.');
   if (!(sources.config.engine.cameraNearM >= 0)) throw new Error('The walk: engine.cameraNearM is no length, and a head is held that far under a low roof.');
