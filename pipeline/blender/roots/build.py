@@ -94,15 +94,48 @@ def cut_in(nb, nd, kind, cross):
         for j in range(nd - 1):
             k = (i * nd + j, (i + 1) * nd + j, (i + 1) * nd + j + 1, i * nd + j + 1)
             if len({kind[x] for x in k}) == 1: out.append(list(k)); continue
-            for tri in ((k[0], k[1], k[2]), (k[0], k[2], k[3])):
-                loop = []   # round the triangle: each corner with the one part it lies in, each crossing with the two parts it parts
-                for e in range(3):
-                    p, q = tri[e], tri[(e + 1) % 3]; loop.append((p, (kind[p],)))
-                    lines = [l for l in (0, 1) if min(kind[p], kind[q]) <= l < max(kind[p], kind[q])]
-                    loop += [(cross(p, q, l), (l, l + 1)) for l in (lines if kind[p] < kind[q] else lines[::-1])]
-                for part in (0, 1, 2):   # the face's share, the wall's and the floor's: each a piece with no corner turned in, laid as a fan
-                    piece = [v for v, parts in loop if part in parts]
-                    out += [[piece[0], piece[t], piece[t + 1]] for t in range(1, len(piece) - 1)]
+            for tri in ((k[0], k[1], k[2]), (k[0], k[2], k[3])): cut_tri(tri, kind, cross, out)
+    return out
+
+def cut_tri(tri, kind, cross, out):
+    """One triangle of a carved face's net, split along the cuts' own lines (see cut_in) and added to `out`: the face's share, the wall's and the floor's."""
+    loop = []   # round the triangle: each corner with the one part it lies in, each crossing with the two parts it parts
+    for e in range(3):
+        p, q = tri[e], tri[(e + 1) % 3]; loop.append((p, (kind[p],)))
+        lines = [l for l in (0, 1) if min(kind[p], kind[q]) <= l < max(kind[p], kind[q])]
+        loop += [(cross(p, q, l), (l, l + 1)) for l in (lines if kind[p] < kind[q] else lines[::-1])]
+    for part in (0, 1, 2):   # each share a piece with no corner turned in, laid as a fan
+        piece = [v for v, parts in loop if part in parts]
+        out += [[piece[0], piece[t], piece[t + 1]] for t in range(1, len(piece) - 1)]
+
+def cut_fine(nb, nd, deep, point, kind, cross, rough):
+    """The hall's take 64, the mend (the deputy's note n4902 of Dec 13, 2026, the lead's ruling LLL1: "Mend by code first"): cut_in's net, made finer only where a
+    shape of the cut is too small for a square of it (a tip, a neck between two cuts, the line where two cuts' walls meet). Every square stands on a finer
+    lattice of 2 ** `deep` steps a square; `rough(I, J, s)` says of the square at the lattice place I, J with a side of s steps whether it must be split in
+    four, and it is asked again of each quarter down to one step. `point(I, J)` gives the number of the point at a lattice place (a point of the net itself
+    where both are whole squares), `kind` the kind of every point by its number, `cross` the crossing as in cut_in. A square that has only its four corners
+    on its rim is laid as cut_in lays it. A square beside finer ones has their points on its rim: it gets a point in its middle and is laid as a fan round
+    it, so that every edge has the same points from both sides and the net stays closed. What comes back: the faces, turned as the net's squares are."""
+    n = 1 << deep; leaves = []; out = []
+    def split(I, J, s):
+        if s > 1 and rough(I, J, s):
+            for di, dj in ((0, 0), (s // 2, 0), (s // 2, s // 2), (0, s // 2)): split(I + di, J + dj, s // 2)
+        else: leaves.append((I, J, s))
+    for i in range(nb - 1):
+        for j in range(nd - 1): split(i * n, j * n, n)
+    have = {}
+    for I, J, s in leaves:
+        for P in ((I, J), (I + s, J), (I + s, J + s), (I, J + s)):
+            if P not in have: have[P] = point(*P)
+    for I, J, s in leaves:
+        rim = [(I + t, J) for t in range(s)] + [(I + s, J + t) for t in range(s)] + [(I + s - t, J + s) for t in range(s)] + [(I, J + s - t) for t in range(s)]
+        k = [have[P] for P in rim if P in have]
+        if len(k) == 4:
+            if len({kind[x] for x in k}) == 1: out.append(k)
+            else: cut_tri((k[0], k[1], k[2]), kind, cross, out); cut_tri((k[0], k[2], k[3]), kind, cross, out)
+        else:
+            m = point(I + s // 2, J + s // 2)
+            for t in range(len(k)): cut_tri((m, k[t], k[(t + 1) % len(k)]), kind, cross, out)
     return out
 
 def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None, flute=None, broke=None, ended=None):
@@ -276,8 +309,34 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                             if (g > 1e-9 if line == 0 else g >= 1 - 1e-9): t1 = tm
                             else: t0 = tm
                         t_ = max(CI['nearEnd01'], min(1 - CI['nearEnd01'], t0 if line == 0 else t1)); x_ = [lerp(QS[out_][x], QS[in_][x], t_) for x in range(3)]
-                        w_ = place(x_); met[key] = len(V) - base; V.append(w_); UV.append(((c[b] + x_[b]) / tile, (c[d] + x_[d]) / tile)); C.append(masks(x_, w_, a, sgn))
+                        w_ = place(x_); met[key] = len(V) - base; V.append(w_); UV.append(((c[b] + x_[b]) / tile, (c[d] + x_[d]) / tile)); C.append(masks(x_, w_, a, sgn)); QS.append(x_); kind.append(1)   # the lists stay in step with the points
                     return met[key]
+                FN = CI.get('fine')
+                if FN:   # the mend (note n4902, LLL1; cut_fine): `deep` halvings of a square at most; a square is split where the rule, read on the finer lattice along its four sides and both its diagonals, goes in and out between two points of one kind by more than `missG` of the cut's depth, turns back between two points of different kinds, or has a bend in a wall of more than `kinkG` from one step to the next (two cuts' walls meeting). An absent key: cut_in's net, as before
+                    nL_ = 1 << FN['deep']; GV = {}; num = {}; kind_of = lambda g_: 0 if g_ <= 1e-9 else 2 if g_ >= 1 - 1e-9 else 1
+                    def spot(I, J):
+                        if I % nL_ == 0 and J % nL_ == 0: return QS[(I // nL_) * nd + J // nL_]
+                        i0, j0 = min(I // nL_, nb - 2), min(J // nL_, nd - 2); return [sgn * h[a] if x == a else (lerp(tb[i0], tb[i0 + 1], I / nL_ - i0) if x == b else lerp(td[j0], td[j0 + 1], J / nL_ - j0)) for x in range(3)]
+                    def depth(I, J):
+                        if (I, J) not in GV: GV[(I, J)] = groove(spot(I, J))
+                        return GV[(I, J)]
+                    def point(I, J):
+                        if I % nL_ == 0 and J % nL_ == 0: return (I // nL_) * nd + J // nL_
+                        if (I, J) not in num:
+                            x_ = spot(I, J); w_ = place(x_); num[(I, J)] = len(V) - base; V.append(w_); UV.append(((c[b] + x_[b]) / tile, (c[d] + x_[d]) / tile)); C.append(masks(x_, w_, a, sgn)); QS.append(x_); kind.append(kind_of(depth(I, J)))
+                        return num[(I, J)]
+                    cut = [[any(kind[i_ * nd + j_] for i_ in range(max(0, i - 1), min(nb, i + 3)) for j_ in range(max(0, j - 1), min(nd, j + 3))) for j in range(nd - 1)] for i in range(nb - 1)]   # no cut within a square of this one: it is not asked
+                    def rough(I, J, s):
+                        if not cut[min(I // nL_, nb - 2)][min(J // nL_, nd - 2)]: return False
+                        for line in ([(I + t, J) for t in range(s + 1)], [(I + t, J + s) for t in range(s + 1)], [(I, J + t) for t in range(s + 1)], [(I + s, J + t) for t in range(s + 1)], [(I + t, J + t) for t in range(s + 1)], [(I + t, J + s - t) for t in range(s + 1)]):
+                            gs = [depth(*P) for P in line]; ks = [0 if g_ < FN['missG'] else 2 if g_ > 1 - FN['missG'] else 1 for g_ in gs]
+                            if kind_of(gs[0]) == kind_of(gs[s]):
+                                if any(abs(gs[t] - lerp(gs[0], gs[s], t / s)) > FN['missG'] for t in range(1, s)): return True
+                            elif any(ks[t] < ks[t + 1] for t in range(s)) and any(ks[t] > ks[t + 1] for t in range(s)): return True
+                            if any(ks[t - 1] == ks[t] == ks[t + 1] == 1 and abs(gs[t - 1] - 2 * gs[t] + gs[t + 1]) > FN['kinkG'] for t in range(1, s)): return True
+                        return False
+                    for f_ in cut_fine(nb, nd, FN['deep'], point, kind, cross, rough): F.append([base + k_ for k_ in (f_ if sgn > 0 else f_[::-1])])
+                    continue
                 for f_ in cut_in(nb, nd, kind, cross): F.append([base + k_ for k_ in (f_ if sgn > 0 else f_[::-1])])
                 continue
             for i in range(nb - 1):
