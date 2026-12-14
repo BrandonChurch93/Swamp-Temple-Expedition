@@ -9,6 +9,7 @@ import { softwareWords } from './local-browser.mjs';
 import { sha256Of } from './record.mjs';
 import { LOCAL_FOLDER, REFERENCE, referenceRecord, referenceRecordPath } from './render-local-core.mjs';
 import { STILL_TIER, drawStill, stillFormat, stillFrame, stillOpening, stillTake, stillWords } from './render-local-still.mjs';
+import { telling } from './page-rows.mjs';
 
 const round = (n, places = 3) => (typeof n === 'number' && Number.isFinite(n) ? +n.toFixed(places) : null);
 
@@ -79,12 +80,19 @@ export async function runReference({ flags = {}, config, say = console.log, load
   const frame = stillFrame(flags.frame);
   const read = await stillTake({ flag: flags.take, frame, readTake });
 
-  const { capture, open } = await load();
-  const session = await open(stillOpening({ format, read }));
+  // A row of words before each step that reaches the page: where a step never comes back, the last row names it.
+  const next = (words) => say(`render:reference: ${words}`);
+  const opening = stillOpening({ format, read });
+  next(`next: the opening of the page, ${opening.width} by ${opening.height}, tier ${opening.tier}`);
+  const side = await load();
+  const opened = await side.open(opening);
+  next(`the page is open after ${round(opened?.loadSeconds) ?? 'unmeasured'} s`);
+  const { capture, session } = telling({ capture: side.capture, session: opened, say: next });
   try {
     const graphics = session?.info?.graphics ?? null;
     if (typeof graphics?.renderer !== 'string' || graphics.renderer.trim() === '') throw new Error('the page gave no words on its renderer: the record of a reference holds them, so nothing was drawn or written');
     const { drawn, first } = await drawStill({ session, capture, config, read, frame, format });
+    next('the still is drawn; next: the writing of the still and its record');
     const written = writeReference({
       still, png: drawn.png, commit: code.commit, graphics, over: flags.over === true, pixelSha256: drawn.pixelSha256 ?? null,
       of: { of: stillWords(read), frame, format: 'film', tier: STILL_TIER, width: format.width, height: format.height, take: read ? { file: flags.take, bytes: read.bytes ?? null, sha256: read.sha256, frames: read.take.frames } : null },
@@ -98,6 +106,7 @@ export async function runReference({ flags = {}, config, say = console.log, load
     say(`render:reference: the two travel together with the hand-off and are not committed. On the machine with the graphics card they lie at ${REFERENCE_STILL} and ${referenceRecordPath(REFERENCE_STILL)}, in a copy of the tree at the same commit; then: npm run render:local -- --test --reference ${REFERENCE_STILL}`);
     return { step: 'reference', still, record: value, recordPath: referenceRecordPath(still), code: 0 };
   } finally {
+    next('next: the closing of the page');
     await session.close();
   }
 }

@@ -106,6 +106,29 @@ export function spansInTake({ spans, entries, takeFrames, ticksPerFrame }) {
 }
 
 /**
+ * The spans of --middle: unit:count, several parted by commas, as in --middle boardwalk:3,heart:3. For each unit the
+ * span of `count` frames round the middle frame of the unit's stretch in the take (the lower of the two middle frames
+ * where the stretch holds an even count; in a span of an even count the unit's middle is likewise its lower middle).
+ * The span is named <unit>-mid. Gives the list as --spans gives it; spansInTake then holds it to the take as any other.
+ */
+export function middleSpans({ flag, entries, takeFrames, ticksPerFrame }) {
+  if (!isWord(flag)) throw new Error('--middle takes unit:count, several parted by commas, as in: --middle boardwalk:3,heart:3,escape:3');
+  if (!Array.isArray(entries) || !isCount(takeFrames) || !(ticksPerFrame > 0)) throw new Error('--middle needs the take: its areas with their first ticks, its count of frames and the ticks a drawn frame');
+  const frameOf = (tick) => Math.ceil(tick / ticksPerFrame);
+  return flag.split(',').map((part) => {
+    const [unit, count, ...more] = part.trim().split(':');
+    if (more.length || !isWord(unit) || !isCount(Number(count))) throw new Error(`--middle: ${JSON.stringify(part)} is not unit:count, a unit of the route and a whole count of frames above 0`);
+    const at = entries.findIndex((e) => e.unit === unit);
+    if (at < 0) throw new Error(`--middle: the take never enters the unit ${unit} (it enters: ${entries.map((e) => e.unit).join(', ')})`);
+    const from = frameOf(entries[at].tick);
+    const last = (at + 1 < entries.length ? Math.min(frameOf(entries[at + 1].tick), takeFrames) : takeFrames) - 1;
+    if (Number(count) > last - from + 1) throw new Error(`--middle: ${unit} holds ${last - from + 1} frames of the take (${from} to ${last}), and ${count} were asked for`);
+    const middle = Math.floor((from + last) / 2);
+    return { name: `${unit}-mid`, unit, first: middle - Math.floor((Number(count) - 1) / 2), count: Number(count) };
+  });
+}
+
+/**
  * The qualities of a run. `named` is `tools.film.quality` of the config; `flag` what --quality holds: one number or
  * several parted by commas. While the config names none the flag gives them; once it names one the flag is refused.
  */

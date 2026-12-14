@@ -566,6 +566,37 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
       expect(done.said.join('\n')).toMatch(/drawn by: ANGLE \(Google, Vulkan.*This still was drawn in software/);
     });
 
+    it('says a row of words before each call into the page, in the order of the calls, and changes no call by it', async () => {
+      const done = await write({ out: outOf('rows.png') });
+      const rows = done.said.filter((line) => /next|the page is open/.test(line));
+      expect(rows).toEqual([
+        `render:reference: next: the opening of the page, ${W} by ${H}, tier rough`,
+        'render:reference: the page is open after 3.5 s',
+        'render:reference: next call into the page: the load of the take',
+        'render:reference: next call into the page: the drawing of frame 0',
+        'render:reference: next call into the page: the page\'s own, with the word film (the change of the tier)',
+        'render:reference: next call into the page: the drawing of frame 45',
+        'render:reference: the still is drawn; next: the writing of the still and its record',
+        'render:reference: next: the closing of the page',
+      ]);
+      expect(done.page.calls.frames).toEqual([0, 45]);
+      expect(done.page.calls.evaluated).toEqual(['film']);
+      // With a take of the walk: the load, the page's state read where the take may be recorded, the one frame, the state again before it is kept.
+      const walked = await write({ out: outOf('rows-take.png'), take: 'a-take.json', frame: '7' }, { page: standIn({ graphics: SWIFT, world: { reachedBy: { world: 'scene=world' }, state: true, drawn: true } }) });
+      expect(walked.said.filter((line) => /next call/.test(line)).map((line) => line.split('page: ')[1])).toEqual(['the load of the take', 'the page\'s own, the reading of its state', 'the drawing of frame 7', 'the page\'s own, the reading of its state']);
+    });
+
+    it('leaves the call that never came back as its last row before the closing, where the page falls under a call', async () => {
+      const page = standIn({ graphics: SWIFT });
+      const load = async () => { const side = await page.load(); return { ...side, capture: { ...side.capture, drawFrame: async (_s, index) => { if (index === 45) throw new Error('page.evaluate: Target page, context or browser has been closed'); return side.capture.drawFrame(_s, index); } } }; };
+      const said = [];
+      await expect(write({ out: outOf('fallen.png') }, { page, said, load })).rejects.toThrow(/Target page, context or browser has been closed/);
+      expect(said.slice(-2)).toEqual(['render:reference: next call into the page: the drawing of frame 45', 'render:reference: next: the closing of the page']);
+      expect(page.calls.closed).toBe(1);
+      expect(existsSync(rootPath(outOf('fallen.png')))).toBe(false);
+      expect(existsSync(rootPath(outOf('fallen.json')))).toBe(false);
+    });
+
     it('says in its record what drew, by the page\'s own words, where a graphics card did', async () => {
       const done = await write({ out: outOf('card.png') }, { page: standIn({ graphics: APPLE }) });
       expect(done.record).toMatchObject({ renderer: { renderer: APPLE.renderer }, software: { drawnInSoftware: false, pageWords: null } });

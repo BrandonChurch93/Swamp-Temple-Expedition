@@ -11,7 +11,9 @@
 //                 the page is opened where it draws the world and the take is played through the walk's state.
 //   --spans       name:unit:first:count, several parted by commas: a name of the span's own, the unit of the route it
 //                 lies in, the frame of the take it starts on and its count of frames. Or:
-//   --spans-file  a JSON file: { "spans": [{ "name", "unit", "first", "count" }] }.
+//   --spans-file  a JSON file: { "spans": [{ "name", "unit", "first", "count" }] }. Or:
+//   --middle      unit:count, several parted by commas: for each unit the span of that many frames round the middle
+//                 frame of the unit's stretch in the take (the lower middle on an even count), named <unit>-mid.
 //                 UNTIL THE FILM DRAWS, A SPAN IS FRAMES OF THE WALK'S TAKE IN A UNIT, not a shot of the cut list. The
 //                 kit names no list of the hardest shots; the lead rules which spans are run.
 //   --quality     one number or several parted by commas, each measured. Given while tools.film.quality of the config
@@ -40,10 +42,10 @@ import { diskFault } from './lib/film-core.mjs';
 import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { freeDiskGb, readCodeHashes, readToolState, sha256OfFile } from './lib/record.mjs';
 import { worldFaults } from './lib/seq-core.mjs';
-import { BANDING, BANDING_WORDS, NO_BOUND_WORDS, SOUND_WORDS, SPAN_WORDS, STRESS_FOLDER, WIRING_WORDS, encodedName, filtersMissing, formatAndTier, qualitiesOf, spanKey, spansInTake, spansOf, stressSettings, summary } from './lib/stress-core.mjs';
+import { BANDING, BANDING_WORDS, NO_BOUND_WORDS, SOUND_WORDS, SPAN_WORDS, STRESS_FOLDER, WIRING_WORDS, encodedName, filtersMissing, formatAndTier, middleSpans, qualitiesOf, spanKey, spansInTake, spansOf, stressSettings, summary } from './lib/stress-core.mjs';
 import { deleteFrames, filtersText, frameName, measureSpan, readWalkTake } from './lib/stress-run.mjs';
 
-const KNOWN = ['walk', 'spans', 'spans-file', 'quality', 'format', 'tier', 'fresh'];
+const KNOWN = ['walk', 'spans', 'spans-file', 'middle', 'quality', 'format', 'tier', 'fresh'];
 const round = (n, places = 3) => (typeof n === 'number' && Number.isFinite(n) ? +n.toFixed(places) : null);
 
 /**
@@ -59,10 +61,15 @@ export async function runStress({ flags, config = readConfig(), capture, readTak
   // Everything that can be refused is refused before a page is opened or a folder made.
   const run = formatAndTier({ config, ...(flags.format !== undefined ? { format: flags.format } : {}), ...(flags.tier !== undefined ? { tier: flags.tier } : {}) });
   const qualities = qualitiesOf({ flag: flags.quality, named: config.tools?.film?.quality });
-  const asked = spansOf({ flag: flags.spans, file: flags['spans-file'] !== undefined ? readSpansFile(flags['spans-file']) : undefined });
+  const middle = flags.middle !== undefined;
+  if (middle && (flags.spans !== undefined || flags['spans-file'] !== undefined)) throw new Error('give the spans by --middle or by --spans or --spans-file, not by both');
+  const named = middle ? null : spansOf({ flag: flags.spans, file: flags['spans-file'] !== undefined ? readSpansFile(flags['spans-file']) : undefined });
   if (typeof flags.walk !== 'string') throw new Error('give the take of the walk with --walk <file>: the file `npm run walk` writes beside its report (out/work/walk/<list>.take.json). A span is frames of that take in a unit');
   const read = await readTake(flags.walk);
-  const spans = spansInTake({ spans: asked, entries: read.entries, takeFrames: read.take.frames, ticksPerFrame: config.clock.tickHz / config.clock.captureFps });
+  const ticksPerFrame = config.clock.tickHz / config.clock.captureFps;
+  // --middle is read once the take is: the middle of a unit is a frame of the take.
+  const asked = middle ? spansOf({ file: middleSpans({ flag: flags.middle, entries: read.entries, takeFrames: read.take.frames, ticksPerFrame }) }) : named;
+  const spans = spansInTake({ spans: asked, entries: read.entries, takeFrames: read.take.frames, ticksPerFrame });
   const settings = qualities.values.map((quality) => stressSettings({ config, width: run.width, height: run.height, tier: run.tier, quality, folder }));
   const room = () => { const fault = diskFault({ freeGb: freeGb(), needGb: config.work?.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
   room();
