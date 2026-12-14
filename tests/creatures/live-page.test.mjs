@@ -30,8 +30,8 @@
 // Nor that the alligator's giving way is what lets him through: on a copy of the site whose alligator gives way to
 // no one the first case stayed green (Dec 10, 2026); tests/creatures/alligator-gives-way.test.ts holds the giving way.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { appendFileSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
@@ -68,6 +68,64 @@ const memoryAvailable = () => {
     return -1;
   }
 };
+/** TRIAL TWO of Dec 14, 2026, NOT FOR LANDING: the record rows. No check of this file leans on any of them.
+ * Every read of the machine's memory passes through this keeper: it holds the least of all the reads and its time. */
+const memoryKept = { least: -1, leastAt: 0, reads: 0 };
+const memoryNow = () => {
+  const bytes = memoryAvailable();
+  memoryKept.reads += 1;
+  if (bytes >= 0 && (memoryKept.least < 0 || bytes < memoryKept.least)) { memoryKept.least = bytes; memoryKept.leastAt = Date.now(); }
+  return bytes;
+};
+/** The file the record rows are appended to as well: the path the environment hands in by CREATURE_WAIT_RECORD_FILE.
+ * Unset: no file. A path under the folder of the tools' and the tests' outputs is refused: the project's own
+ * reporter (tools/lib/test-builds.mjs) removes a test's own folder there when its file ends green. */
+const RECORD_GIVEN = process.env.CREATURE_WAIT_RECORD_FILE ?? '';
+const RECORD_REFUSED = RECORD_GIVEN !== '' && `${resolve(RECORD_GIVEN)}${sep}`.startsWith(`${rootPath('out', 'work')}${sep}`);
+const RECORD_FILE = RECORD_GIVEN !== '' && !RECORD_REFUSED ? resolve(RECORD_GIVEN) : null;
+let recordFault = null;
+/** A clock reading as a time of day in UTC, with its milliseconds. */
+const clockOf = (ms) => new Date(ms).toISOString();
+/** One record row: its name, the clock, the memory available (read through the keeper where none is handed in) and
+ * what the caller adds. It is printed, and appended to the record file by a write that is done before the next row
+ * of this file runs, so that no row is lost where the tool holds a case's prints back. It returns the memory. */
+const record = (name, more = {}, bytes = memoryNow()) => {
+  const at = Date.now();
+  const row = `TRIAL-RECORD ${JSON.stringify({ row: name, clock: clockOf(at), ms: at, memoryAvailable: bytes, ...more })}`;
+  console.log(row);
+  if (RECORD_FILE !== null && recordFault === null) {
+    try {
+      appendFileSync(RECORD_FILE, `${row}\n`);
+    } catch (e) {
+      recordFault = String(e?.message ?? e);
+      console.log(`TRIAL-RECORD the record file could not be written and is left alone: ${recordFault}`);
+    }
+  }
+  return bytes;
+};
+/** The least of all the memory reads, this row's own among them, with its clock time and the count of the reads. */
+const recordLeast = () => {
+  const bytes = memoryNow();
+  return record('memory at the least of all reads', { least: memoryKept.least, leastClock: clockOf(memoryKept.leastAt), leastMs: memoryKept.leastAt, reads: memoryKept.reads }, bytes);
+};
+/** The files of a folder and of all below it, and their bytes. */
+const sizeOf = (folder) => {
+  let files = 0, bytes = 0;
+  for (const entry of readdirSync(folder, { withFileTypes: true })) {
+    const path = resolve(folder, entry.name);
+    if (entry.isDirectory()) { const below = sizeOf(path); files += below.files; bytes += below.bytes; }
+    else { files += 1; bytes += statSync(path).size; }
+  }
+  return { files, bytes };
+};
+/** The built site's files and bytes; -1 and -1, with what was said, where they cannot be read. */
+const siteSize = () => {
+  try {
+    return sizeOf(dir);
+  } catch (e) {
+    return { files: -1, bytes: -1, said: String(e?.message ?? e) };
+  }
+};
 /** How near a point of the path counts as reached, and how far off its line he lets himself be, in metres: the follower's own, for one look in FRAME_TICKS ticks. */
 const REACH_M = 0.3;
 const OFF_LINE_M = 0.12;
@@ -92,6 +150,7 @@ const contexts = [];
 beforeAll(async () => {
   // Another test file may build the site at the same time, into a folder of its own.
   execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '-l', 'error', '--bypass-lock'], { cwd: rootPath(), stdio: 'pipe' });
+  record('site built', { ...siteSize(), recordFile: RECORD_FILE !== null ? 'on' : RECORD_REFUSED ? 'REFUSED: the path lies under the outputs folder' : 'off' });
   server = await serveDist({ dir });
   launched = await launchBrowser();
 }, TEST_MS);
@@ -147,16 +206,23 @@ async function openLive(preset) {
   // within LINE_MS of the world's coming ready. The row printed says the seconds, the frames and the memory.
   const readyAt = Date.now();
   const lineStands = () => page.evaluate(() => !document.getElementById('loading').hidden);
-  const memoryAtReady = memoryAvailable();
+  const memoryAtReady = memoryNow();
+  record('ready', { preset, readyAt }, memoryAtReady);
   let memoryLeast = memoryAtReady;
   let stood = 1;
+  let turn = 0;
   let stands = await lineStands();
   while (stands && Date.now() - readyAt < LINE_MS) {
     if (await page.evaluate(() => window.frame(0)) > 0) stood += 1;
     stands = await lineStands();
-    memoryLeast = Math.min(memoryLeast, memoryAvailable());
+    const turnMemory = memoryNow();
+    memoryLeast = Math.min(memoryLeast, turnMemory);
+    turn += 1;
+    record('wait turn', { preset, turn, frames: stood, stands }, turnMemory);
   }
-  const line = `at ${preset} the loading line ${stands ? 'STANDS YET' : 'went'}: it stood ${stood} frames handed out and ${((Date.now() - readyAt) / 1000).toFixed(1)} s after the world was ready; the tick then ${await page.evaluate(() => window.showcase.state().tick)}; memory available ${memoryAtReady} B at ready, ${memoryLeast} B at the least, ${memoryAvailable()} B now`;
+  const tickAfter = await page.evaluate(() => window.showcase.state().tick);
+  record(stands ? 'notice STANDS YET' : 'notice gone', { preset, turns: turn, frames: stood, tick: tickAfter, sinceReadyMs: Date.now() - readyAt });
+  const line = `at ${preset} the loading line ${stands ? 'STANDS YET' : 'went'}: it stood ${stood} frames handed out and ${((Date.now() - readyAt) / 1000).toFixed(1)} s after the world was ready; the tick then ${await page.evaluate(() => window.showcase.state().tick)}; memory available ${memoryAtReady} B at ready, ${memoryLeast} B at the least, ${memoryNow()} B now`;
   console.log(line);
   expect(stands, `the loading line goes within ${LINE_MS} ms of the world's coming ready: ${line}`).toBe(false);
   return { page, said };
@@ -254,6 +320,7 @@ describe('both creatures on a live page, the display\'s frames handed out by the
     // The big one's part: the first of the two; the second swims in the escape alone.
     const big = counter(page, ALLIGATOR_PARTS[0]);
     let leg = 0, frames = 0, mostAnimals = s.animals, mostTicks = 0;
+    record('before the first counted frame', { preset, tick: s.tick, at: s.at });
     while (leg < legs.length && frames < MOST_FRAMES) {
       const dx = legs[leg][0] - s.x, dz = legs[leg][1] - s.z;
       if (Math.hypot(dx, dz) < REACH_M) { leg += 1; continue; }
@@ -274,6 +341,8 @@ describe('both creatures on a live page, the display\'s frames handed out by the
       if (s.at === n.states.eyes) await big.ask(s);
     }
     await keys([]);
+    record('case end, before its checks', { preset, frames, steps: s.tick - from, points: leg, of: legs.length, at: s.at });
+    recordLeast();
     const events = await told(page);
     const how = `after ${frames} frames and ${s.tick - from} ticks he stands in ${s.at} at ${s.x.toFixed(2)}, ${s.z.toFixed(2)}, ${leg} of ${legs.length} points reached, through ${states.join(' > ')}`;
     expect(said, 'the page said no error').toEqual([]);
