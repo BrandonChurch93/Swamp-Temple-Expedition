@@ -50,13 +50,15 @@ By code, all MEASURED on c266e9ad1, each alone, logs in red-green/raised/:
 | src/walk/person-coarse.test.ts alone | 0 | 5 passed of 5; the sums equal the file's pins: ticks 41158, inputs b8a368bc4328c5fa91ca1eb94732bf3aa644f7f171390689cdde8a17a6529a42, calls f60dd14efed2ae956ef66439e82135b13cd6b75184270f5f9c44e395bd82051f, stood 13e9fa01ad4788db60fca01fce39446834854593a62778272126e78599e1110f | person-coarse-c266e9ad1.txt |
 | tests/core/whole-take-draws.test.ts alone (the page's seam over every real folder's drawing) | 0 | 3 passed of 3 | whole-take-draws-c266e9ad1.txt |
 | tests/core/ending.test.ts alone | 0 | 9 passed of 9 | ending-c266e9ad1.txt |
+| tests/core/page.test.mjs whole and alone, one worker (npm test -- tests/core/page.test.mjs --maxWorkers=1), started 7:15:45 PM MT, ended 7:45:03 PM MT | 0 | 111 passed of 111; 1,759 s by the wrapper (the slow list says 1,181 s; the machine's load average was 3.30 at the end, with no other job of mine beside it); least free while it ran: work 1,007 MB, memory 2,523 MB | page-c266e9ad1.txt |
 | tests/core/raised-list.test.ts (added, mine) | 0 | 5 passed of 5 | added-test-c266e9ad1.txt |
 | the same added test with main's world.ts laid back, red on purpose | 1 | 3 failed, 2 passed | red-main-world.txt |
 
 Main's tests are word for word: git diff --stat 1b9ffa497 c266e9ad1 names three files, world.ts (2), draw.ts (1) and
 the added tests/core/raised-list.test.ts (94).
 
-NOT RUN by me on this head: tests/core/page.test.mjs (the slow file a change in src/capture names), tests/core/site.test.mjs,
+The slow file a change in src/capture names, tests/core/page.test.mjs, was NOT RUN when the mail of 7:14 PM went out and
+is MEASURED since (row added 7:45 PM MT, Dec 13). NOT RUN by me on this head: tests/core/site.test.mjs,
 tests/core/hint-session-emulator.test.mjs. The whole green run at the causeway line's head is the runner's (DDD1 (g)).
 
 ## One line on fb0f296f8 (its next commit), read by gh api
@@ -66,7 +68,12 @@ raised: (_slot, _tick, world) => [...upperWaters(), ...weirs(world.sources)], a 
 and its draw hands back the rest. Its two added tests are added files and call drawEach and drawAll, the engine's own.
 
 One thing to know, not a fault of the line: the join puts the raised list after the folder's whole draw list, so the two
-raised sheets now stand after the heads where they stood third and fourth (its message says so). In the engine a built
-model's shapes take their rank from their thing's place in the list (src/core/draw-order.ts), and that rank is the last
-tie-break of a frame's draw order, after group, asked order and depth. So the move can change a picture only where
-shapes tie; whether any does is UNKNOWN to me (no picture drawn). tools/parts.mjs calls no drawing (read at 1b9ffa497).
+raised sheets now stand after the heads where they stood third and fourth (its message says so). A thing's place in the
+list feeds a frame's draw order (src/core/draw-order.ts, read at 1b9ffa497, lines 53 to 80): a built model's shapes take
+their rank from their thing's place in the list; among solid shapes that rank stands in for the material's number, before
+depth, and among shapes that are seen through it is the tie-break after depth; a shape without a rank (a stand-in, the
+look's own) keeps the numbers the drawing library gave it when it was made. Solid shapes are drawn with the depth test (STATED from memory, not read again just now),
+so as I read it the move can change a picture only where faces lie at one depth or where shapes seen through stand at one
+depth. Whether any does is UNKNOWN to me: no picture was drawn. tools/parts.mjs calls no drawing (read at 1b9ffa497).
+
+The mail of 7:14 PM said this in short ("as a tie-break"); the paragraph above is the fuller reading.
