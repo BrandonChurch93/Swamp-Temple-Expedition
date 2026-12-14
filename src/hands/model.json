@@ -1,6 +1,6 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
- "branch": "agent/hands-bake",
+ "branch": "agent/hands-quality-two-idol-bake",
  "commit": "89076570",
  "scripts": [
   "pipeline/blender/hands/build.py",
@@ -204,7 +204,7 @@
   "note": "The skin's own sheet (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py with the full file, one sheet for every file of the two hands, which all lie on the same places of it. files: each picture as it lies in the folder of the hands' files; its row stands in that folder's table under maps, by the material's name, and the look reads it there. fill01: the share of the sheet's square the faces of each file fill, as the bake measured it."
  },
  "tools": {
-  "branch": "agent/hands-bake",
+  "branch": "agent/hands-quality-two-idol-bake",
   "commit": "9b0d450e",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
@@ -237,7 +237,7 @@
    },
    "idol": {
     "bytes": 639176,
-    "sha256": "e05f1684bdd70123a6fbe983c8c612789e07a45b6432b5f6a07fbafd29e517aa"
+    "sha256": "4e3ec4061efcf145ec76eb4659291ccdf65cf8c135318ca51254c184cd3c8fcd"
    }
   },
   "sheets": {
@@ -282,17 +282,17 @@
     "sha256": "ec37e5d8f44f848cb69bcccd0b1480a02119703a799b07e76f6040c4eb8d0914"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 936334,
-    "sha256": "7178afdc739f49fc7fd6fe3c799d56ca104542a368aad44498f22782d931d2ad"
+    "bytes": 748531,
+    "sha256": "4c81b4ba0d1383ba0ec8239f950ad98010d66215203d0a67b00dc294f6f672a8"
    },
    "idol-stone-mottled-green.height.png": {
-    "bytes": 413687,
-    "sha256": "c6e4c6427eee3c31ece377357e6a44bf4fcbd338fecc6f2cae1be1f177a8499c"
+    "bytes": 410658,
+    "sha256": "2be3ac8369c646dc5687df6348e46ffe12009fc2db64d408c288b1b8a06889da"
    }
   },
   "table": {
    "bytes": 8652,
-   "sha256": "7b8c5b8d313919cad22bb5c1ec15a993e4bd3908172f1e4a1376c3aa58e976bd",
+   "sha256": "b3f5ba7ea800ee195f2d64b7eb723e983974213d58d868200b38c7c6158d398a",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -521,9 +521,9 @@
    "idol": {
     "triangles": 15024,
     "boxM": [
+     0.235,
      0.21,
-     0.2354,
-     0.2887
+     0.2934
     ],
     "materials": [
      "idol-stone-mottled-green"
@@ -535,14 +535,14 @@
       0.3
      ],
      "leastM": [
+      -0.130755,
       -0.104994,
-      -0.139647,
       -0.147
      ],
      "mostM": [
+      0.10424,
       0.104994,
-      0.09576,
-      0.141727
+      0.146407
      ],
      "ears": 2,
      "rings": 2,
@@ -552,8 +552,8 @@
    }
   },
   "more": {
-   "branch": "agent/hands-bake",
-   "commit": "06c2db59",
+   "branch": "agent/hands-quality-two-idol-bake",
+   "commit": "22f465b6",
    "things": [
     "beltHook",
     "postHook",
