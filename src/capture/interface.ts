@@ -21,7 +21,7 @@ import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sa
 import { HintWatch } from '../core/hint-line.ts';
 import { hintWordsOf, tableAtOf } from '../core/hint-session.ts';
 import { Ending } from './ending.ts';
-import { Flash } from './flash.ts';
+import { Flash, FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_LINE } from './pause.ts';
 import { listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
@@ -46,7 +46,7 @@ import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type WorldSeam,
 const DEVICES: readonly string[] = ['desktop', 'headset'];
 const HELD_UP = "The still is of a view beside no picture that names its folder's own unit: what that folder hands in is drawn held up into the walker's own view, as its drawing gives it (`heldUp`), in place of how the state has it; the state is not moved (the row's own words of its camera; the lead's note n2145, point 6: what falls outside the frame is not seen).";
 const HANDS_OUT = "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views).";
-const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.";
+const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. The set-back's sign alone is laid over the eyes after them, by the drawer: the flat page's cover in its own colour and at its own strength. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.";
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -714,6 +714,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // live and autopilot follow real time in whole ticks, by the session's own frames; capture steps only when asked.
     if (visitorMode) clock.follow(elapsedSeconds);
     showWorld();
+    // The set-back's sign in the session's own picture (./flash.ts; ../core/session-flash.ts): the flat page's cover
+    // is no part of what a session draws, so the drawer lays the same cover over the eyes, at the strength the
+    // state has at this tick and in the flat page's own colour. Where the flat page is handed a strength and nowhere
+    // else: on a visitor's walk, and not under a take that autopilot plays.
+    const sign = visitorMode && !handed.loaded && run !== null ? { strength: seam!.flash?.(run.state) ?? 0, colour: FLASH_COLOUR } : null;
     const three = renderer!.renderer;
     // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
     three.xr.enabled = true;
@@ -729,10 +734,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // colour both times; one that is drawn black does not (./eye-drawn.ts). The frame is counted once.
       let marked: Uint8Array[] | null = null;
       if (eyesAsked.length) {
-        grey!.drawInSession(renderer!, clock.seconds, tier, EYE_MARK);
+        grey!.drawInSession(renderer!, clock.seconds, tier, EYE_MARK, sign);
         marked = three.xr.getCamera().cameras.map(bytesOf);
       }
-      sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier);
+      sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier, null, sign);
       sessionShown.frames += 1;
       if (marked) {
         const eyes = three.xr.getCamera().cameras.map((eye, at) => {

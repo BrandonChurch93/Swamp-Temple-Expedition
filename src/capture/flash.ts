@@ -14,6 +14,13 @@ export function flashStrength(flashTicks: number, wholeTicks: number): number {
   return Math.min(1, flashTicks / wholeTicks);
 }
 
+/**
+ * The colour of the cover, red, green and blue of 255: the flat page's own, as the rule of `#flash` in index.html
+ * has it (held to that rule by tests/core/flash-session.test.ts). A session's own picture is covered with the same
+ * (./interface.ts hands it to the drawer with the strength; ../core/session-flash.ts lays it).
+ */
+export const FLASH_COLOUR: readonly [number, number, number] = [255, 255, 255];
+
 export class Flash {
   /** The strength the page was handed last; none before the first. */
   private shown = 0;

@@ -15,6 +15,7 @@ import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
+import { SESSION_PASS_FLASH, SessionFlash, type SessionFlashAsk } from './session-flash.ts';
 import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
@@ -424,6 +425,8 @@ export class StandInWorld implements DrawableScene {
   private readonly sessionCamera: THREE.PerspectiveCamera;
   /** The camera of each eye of a session where a look draws it: the device's own, copied whole for the look's passes. */
   private readonly eyeCameras: THREE.PerspectiveCamera[] = [];
+  /** The set-back's sign in a session's own picture: the cover laid over the eyes (./session-flash.ts). */
+  private readonly sessionFlash = new SessionFlash();
   private readonly kept = new Map<string, Kept>();
   /** The sources of particles of the picture, each with its one mesh, under its part and piece. */
   private readonly sources = new Map<string, KeptSource>();
@@ -915,8 +918,19 @@ export class StandInWorld implements DrawableScene {
    *
    * Where a look draws the sample of the flat view, it draws each eye too (drawEyesWithLook): an eye of a
    * session and the flat view show the same world in the same colours, with a look and without.
+   *
+   * `flash` is the set-back's sign for this frame, where the page hands one: the cover's colour laid over every
+   * pixel of each eye at its strength (./session-flash.ts). Without it, or at no strength, the frame is as it was.
    */
-  drawInSession(frame: FrameRenderer, seconds: number, tier: string, ground: readonly [number, number, number] | null = null): readonly string[] {
+  drawInSession(frame: FrameRenderer, seconds: number, tier: string, ground: readonly [number, number, number] | null = null, flash: SessionFlashAsk | null = null): readonly string[] {
+    const passes = this.drawEyesInSession(frame, seconds, tier, ground);
+    // The set-back's sign (./session-flash.ts): laid over the eyes after they are drawn, with a look and without, so
+    // that it is the last thing of the frame as the flat page's cover lies over the whole page. No strength, no draw.
+    return this.sessionFlash.lay(frame.renderer, this.sessionCamera, flash) ? [...passes, SESSION_PASS_FLASH] : passes;
+  }
+
+  /** The eyes of a frame of a session, as drawInSession says them: with the look where one draws, plain otherwise. */
+  private drawEyesInSession(frame: FrameRenderer, seconds: number, tier: string, ground: readonly [number, number, number] | null): readonly string[] {
     if (!this.picture.rig) throw new Error('The picture names no rig of the walker, so a session has nothing to stand its eyes on.');
     const renderer = frame.renderer;
     this.dress(null);

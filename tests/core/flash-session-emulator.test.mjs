@@ -232,7 +232,8 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
             for (const c of [0, 1, 2]) expect(Math.abs(colour[c] - COVER[c]), `count ${count} of ${WHOLE} (strength ${strength}), eye ${i}, the colour ${colour.slice(0, 3).join(' ')} on ${colour[3]} pixels`).toBeLessThanOrEqual((1 - strength) * 255 + A_BYTE);
           }
         }
-        expect(Number(await coverOfPage()), `the flat page's cover at count ${count}`).toBeCloseTo(strength, 12);
+        // The browser states an element's opacity in six digits: the flat page's cover is held to the strength to five.
+        expect(Number(await coverOfPage()), `the flat page's cover at count ${count}`).toBeCloseTo(strength, 5);
       }
 
       // The count at nought: the eyes are the world's again.
