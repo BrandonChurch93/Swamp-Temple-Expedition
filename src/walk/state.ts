@@ -843,7 +843,11 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   let dx = hx - wasX;
   let dz = hz - wasZ;
   const length = Math.hypot(inputs.move.forward, inputs.move.right);
-  const share = Math.min(1, length);
+  // After a set-back the move of the inputs is taken as none while the flash runs, and after it till the push has
+  // been let go once (WalkerPart.pushHeld): a push held through a set-back walks him into no second one. His turn,
+  // his head and his hands are taken as ever, and what carries him carries him on.
+  const stands = before.walker.flashTicks > 0 || before.walker.pushHeld === true;
+  const share = stands ? 0 : Math.min(1, length);
   let gait: WalkerPart['gait'] = 'still';
   if (share > 0) {
     const wet = before.walker.waterYM !== null;
@@ -1006,6 +1010,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     if (head.cue) events.push({ kind: 'cue', ...head.cue, p: [at.head.p[0], at.head.p[1], at.head.p[2]] });
     state = { ...state, walker: { ...at, ...(trod.trodM > 0 ? { trodM: trod.trodM } : {}), ...(head.under ? { headUnder: true as const } : {}) } };
   }
+  // The push after a set-back (WalkerPart.pushHeld): a set-back sets it, and it stands till a tick whose inputs hold no move.
+  if (events.some((e) => e.kind === 'setBack') || (before.walker.pushHeld === true && length > 0)) state = { ...state, walker: { ...state.walker, pushHeld: true } };
   // 7. His mark on the water and the rings he leaves behind (./marks.ts): the walk's own slot. The mark is there
   // only while his body cuts a water's surface: it is read from him as he stands now and from his own moving in
   // this tick; a set-back put him where he stands. A ring is born with a mark and leaves by its age alone, so the

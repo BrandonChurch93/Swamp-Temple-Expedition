@@ -202,6 +202,15 @@ export interface WalkerPart {
   setBack: { id: string; point: Vec3 } | null;
   /** The ticks of the flash that are left; 0 when no flash runs. */
   flashTicks: number;
+  /**
+   * True from the tick of a set-back till the first tick whose inputs hold no move (TickInputs.move). While it is
+   * set, and while the flash runs (`flashTicks` over 0 in the state before), the move of the inputs is taken as
+   * none: he stands where the set-back put him. The turn, the head and the hands are taken as ever, and what
+   * carries him carries him on. So a push held through a set-back walks him into no second one: he lets go once
+   * and pushes again (kit/02-SUBJECT.md, How danger works: one short flash, never a strobe; the lead's ruling
+   * VD-12 of Dec 14, 2026, 4:29 PM MT). Left out where it is not set.
+   */
+  pushHeld?: true;
   /** The state of the table of Phase 1: its state row, the tools, the fight. */
   table: Walker;
   /**
