@@ -1,0 +1,32 @@
+{
+  "tool": "keep",
+  "when": "Dec 13, 2026, 5:29 PM MT",
+  "code": {
+    "commit": "bd5306b0551f21230a57eeaf6c63a57edf274963",
+    "short": "bd5306b",
+    "branch": "agent/roomwater-phase4-keep",
+    "changed": true,
+    "hashes": {
+      "tools": {
+        "files": 80,
+        "sha256": "34fdc03dcc98a807d128813223039bbf2cb6c30bbf0cd37fafaa6f5acf73cd78"
+      },
+      "src": {
+        "files": 444,
+        "sha256": "60a33b693e116e25cdd8f67a49cc0d266a5831b5b29bac8ef8a6f5f5849ac596"
+      }
+    }
+  },
+  "machine": {
+    "platform": "linux 6.1.155 x64",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryMb": 7957,
+    "node": "v20.20.2"
+  },
+  "kept": "out/keep/phase-4/logs-start-18.report.json",
+  "from": "out/work/walk/logs-start-18.report.json",
+  "sha256": "446f33221d817bdee91da2207bb4b2ace8a578d1d5339293d79a9786cd8afe66",
+  "bytes": 21304,
+  "madeWith": "no record lay beside the output: what made it is not known to this record"
+}

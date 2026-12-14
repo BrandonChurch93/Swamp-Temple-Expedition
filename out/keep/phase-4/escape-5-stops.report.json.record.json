@@ -1,19 +1,19 @@
 {
   "tool": "keep",
-  "when": "Dec 11, 2026, 10:52 AM MT",
+  "when": "Dec 13, 2026, 5:29 PM MT",
   "code": {
-    "commit": "7f69d64115b3ddecbeeadb9af8404af6fa72fc02",
-    "short": "7f69d64",
-    "branch": "agent/roomwater-escape-record-5",
+    "commit": "bd5306b0551f21230a57eeaf6c63a57edf274963",
+    "short": "bd5306b",
+    "branch": "agent/roomwater-phase4-keep",
     "changed": true,
     "hashes": {
       "tools": {
         "files": 80,
-        "sha256": "742646c00bdac5e1563c5149b783559cd26c83f3d389424ee656c19d281c14a7"
+        "sha256": "34fdc03dcc98a807d128813223039bbf2cb6c30bbf0cd37fafaa6f5acf73cd78"
       },
       "src": {
-        "files": 441,
-        "sha256": "09d6a31a9a7840a67363b72ec5f08a75f28ae9ac57c917676970e0b4c62aeda0"
+        "files": 444,
+        "sha256": "60a33b693e116e25cdd8f67a49cc0d266a5831b5b29bac8ef8a6f5f5849ac596"
       }
     }
   },
@@ -26,7 +26,7 @@
   },
   "kept": "out/keep/phase-4/escape-5-stops.report.json",
   "from": "out/work/walk/escape-5-stops.report.json",
-  "sha256": "1209d4c06e8979d86d532791d472277c0e5f9541353af645618b5771310d7dab",
-  "bytes": 22813,
+  "sha256": "3e9e12c09617803b6de38ae6b7e3a2007ca7f62d12960930533968e4e65ce225",
+  "bytes": 22785,
   "madeWith": "no record lay beside the output: what made it is not known to this record"
 }
