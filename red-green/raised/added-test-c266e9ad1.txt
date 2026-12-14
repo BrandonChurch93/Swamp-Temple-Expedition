@@ -1,0 +1,19 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-raised-list, HEAD c266e9ad18b303fcc5ff1c8e9a33b97ce5b81c0f
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 7:14:02 PM MT, Dec 13; ended 7:14:04 PM MT, Dec 13
+what: the added test alone on the two lines
+command: npx vitest run tests/core/raised-list.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/raised-list.test.ts (5 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  02:14:03
+   Duration  1.61s (transform 770ms, setup 0ms, import 1.43s, tests 9ms, environment 0ms)
+
+--- end of output ---

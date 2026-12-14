@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-raised-list, HEAD c266e9ad18b303fcc5ff1c8e9a33b97ce5b81c0f
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 6:58:06 PM MT, Dec 13; ended 6:58:08 PM MT, Dec 13
+what: tsc on the two lines and the added test
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

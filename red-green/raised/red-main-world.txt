@@ -1,0 +1,103 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-raised-list, HEAD 1b9ffa497ae222e081f311b3d978131ecf45120b
+tree against that head (git status --short, whole; nothing listed = equal):  M src/core/draw.ts;?? dist;?? node_modules;?? references;?? tests/core/raised-list.test.ts;
+when: started 6:56:57 PM MT, Dec 13; ended 6:56:59 PM MT, Dec 13
+what: RED on purpose: the added test with main's world.ts (line 193 as main has it) and the member in draw.ts
+command: npx vitest run tests/core/raised-list.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/raised-list.test.ts (5 tests | 3 failed) 19ms
+     ✓ left out: the folder's list is the very list its draw handed over, checked or not, and draw is called once 4ms
+     × handed in: joined after draw's list, in order, each from the same part of the state, the tick and the world 11ms
+     ✓ handed in and empty: the things are draw's own 0ms
+     × is under the same contract: a fault in the second list is refused by the folder's slot, counted in the joined list 1ms
+     × is under the same contract: the two lists are checked as one, so a thing of draw's list handed in again is refused 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/raised-list.test.ts > a folder's second list > handed in: joined after draw's list, in order, each from the same part of the state, the tick and the world
+AssertionError: expected [ { is: 'standin', …(5) }, …(8) ] to deeply equal [ { is: 'standin', …(5) }, …(9) ]
+
+- Expected
++ Received
+
+(at)(at) -270,34 +270,6 (at)(at)
+      "letterHeightM": 0.06,
+      "text": "Take the box.",
+      "unit": "landing",
+      "why": "the box was never picked up",
+    },
+-   {
+-     "is": "standin",
+-     "part": "small.rig",
+-     "piece": "body",
+-     "pose": {
+-       "p": [
+-         -0.9,
+-         0.45,
+-         -3,
+-       ],
+-       "q": [
+-         0,
+-         3.6739403974420594e-16,
+-         0,
+-         -1,
+-       ],
+-     },
+-     "shape": {
+-       "kind": "box",
+-       "size": [
+-         1.2,
+-         0.9,
+-         1,
+-       ],
+-     },
+-     "standIn": true,
+-     "unit": "landing",
+-   },
+  ]
+
+ ❯ tests/core/raised-list.test.ts:51:26
+     49|     const each = drawEach([drawing], { small: PART }, TICK, UNREAD_WOR…
+     50|     expect(each.map((e) => e.slot)).toEqual(['small']);
+     51|     expect(each[0].list).toEqual([...first, ...second]);
+       |                          ^
+     52|     expect(each[0].list.slice(0, first.length).every((thing, i) => thi…
+     53|     expect(each[0].list.slice(first.length).every((thing, i) => thing …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| tests/core/raised-list.test.ts > a folder's second list > is under the same contract: a fault in the second list is refused by the folder's slot, counted in the joined list
+AssertionError: expected null to be an instance of DrawingRefused
+ ❯ tests/core/raised-list.test.ts:78:21
+     76|       refused = e;
+     77|     }
+     78|     expect(refused).toBeInstanceOf(DrawingRefused);
+       |                     ^
+     79|     const r = refused as DrawingRefused;
+     80|     expect([r.slot, r.tick, r.parts]).toEqual(['small', TICK, ['x']]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| tests/core/raised-list.test.ts > a folder's second list > is under the same contract: the two lists are checked as one, so a thing of draw's list handed in again is refused
+AssertionError: expected function to throw an error, but it didn't
+ ❯ tests/core/raised-list.test.ts:91:111
+     89|     expect(() => drawEach([kept(SMALL_RIG.slot, second).drawing], {}, …
+     90|     // The same things twice in one folder's joined list: the contract…
+     91|     expect(() => drawEach([kept('small', first, first).drawing], { sma…
+       |                                                                                                               ^
+     92|   });
+     93| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  01:56:57
+   Duration  1.43s (transform 775ms, setup 0ms, import 1.24s, tests 19ms, environment 0ms)
+
+--- end of output ---

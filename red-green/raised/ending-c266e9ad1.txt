@@ -1,0 +1,22 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-raised-list, HEAD c266e9ad18b303fcc5ff1c8e9a33b97ce5b81c0f
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 7:12:18 PM MT, Dec 13; ended 7:13:01 PM MT, Dec 13
+what: ending alone on the two lines (main's file, word for word)
+command: npx vitest run tests/core/ending.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41158 ticks; the walk has ended from tick 40499 on, in the state escape.away
+
+ ✓ |others| tests/core/ending.test.ts (9 tests) 39233ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  02:12:19
+   Duration  41.55s (transform 1.34s, setup 0ms, import 2.15s, tests 39.23s, environment 0ms)
+
+--- end of output ---

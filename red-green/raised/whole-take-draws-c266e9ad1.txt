@@ -1,0 +1,22 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-raised-list, HEAD c266e9ad18b303fcc5ff1c8e9a33b97ce5b81c0f
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 7:09:19 PM MT, Dec 13; ended 7:11:38 PM MT, Dec 13
+what: whole-take-draws alone on the two lines (main's file, word for word)
+command: npx vitest run tests/core/whole-take-draws.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41158 ticks; 41159 pictures asked (ticks 0 to 41158); 136.3 s in all, 95.4 s of it the asking
+
+ ✓ |others| tests/core/whole-take-draws.test.ts (3 tests) 136275ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  02:09:20
+   Duration  138.59s (transform 1.27s, setup 0ms, import 2.14s, tests 136.28s, environment 0ms)
+
+--- end of output ---
