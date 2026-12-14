@@ -498,3 +498,60 @@ As it stands (MEASURED): run 15's edge at column 207; the laid pier face columns
 - UNKNOWN: what a cut or slid run 15 would open to beside the passage mouth. MEASURED: the left passage wall
   covers a further 14.9% of the pier face, low (rows 350 down); its built top falls from y 0.9 to -0.95 toward
   the chamber.
+
+## The altar: its look values, its masks, and what is written of its carving (note n4963), written 8:05 PM MT, Dec 13, 2026
+
+Reading only: no change, no draw, no bake. Main bd5306b05 (ls-remote). Line numbers are main's: config/look.json,
+world/*.json, src/world/surfaces.ts and tests are the same bytes on my line as on main (git diff, quiet);
+src/scenes/heart/parts.json differs on my line, so its lines were read from main's copy (git show) and are the same
+numbers (625, 666, 686, 706, 545, 525).
+
+### A correction of my own (mail of 7:48 PM)
+I wrote "one material, wet-wall-block-stone: no ring carving". That was read off the material's name alone and is
+wrong as a statement of shape. READ: main's altar is baked from agent/scenes-far-bake 2e33eed2 (parts row's
+script), whose recipe pipeline/blender/heart/stone-shapes.json line 620 cuts rings in its front as shape:
+rings 4, pitchM 0.042, deepM 0.035, moss01 0.6, on face [2, 1], upM 0.17; with stoneMasks.shut01 0.45. What stays
+true: it wears one surface, the wall's.
+
+### (i) What gives the dark front
+- READ: config/look.json line 1635 surfaces.wetDarken01 0.5 and line 1641 surfaces.hollowDarken01 0.45. Each is one
+  number for every surface of the world, not a row's own (src/world/surfaces.ts line 936 and line 1715).
+- MEASURED: the masks are in the altar's own file (COLOR_0: moss, wet, open), laid by the bake (the recipe above,
+  through pipeline/blender/roots/build.py, masks, line 163 at 2e33eed2). Of the front as the eye meets it straight
+  on, 51% is one shut, wet plate behind the rings (open 0, wet 1, z -46.260: colour times 0.23) and the rest open
+  stone (times 0.88); mean 0.54. My "0.47" was the factor of the mean masks (wet 0.64, open 0.43).
+- MEASURED: the surface wet-wall-block-stone (byName row, look.json line 3951) is named by 121 files of main
+  (rough copies beside them): flooded 42 (dressed otherwise by its own wear row), heart 29, hall of roots 25, side
+  room 20, boardwalk 4, escape 1.
+- READ: the wear table's key is surfaces.wearByUnit.<unit>.<the name the file gives> (line 1702; src/world/index.ts
+  line 523; src/world/surfaces.ts wornName, line 1917): by unit and name, not by file or part. A heart row for the
+  wall stone would dress all 29 heart files. The altar alone: NO, unless its file names another material, and
+  that is a bake.
+- READ: a look row that reaches the altar alone already stands: surround.sideLightByPlace."Altar under the tree"
+  (line 1188): surface wet-wall-block-stone, strength 2.2, colour [1,0.6,0.3]. Guards: tests/world/surfaces.test.ts
+  line 2194 (the tree's way, colour and shade; strength over the near wall's 0.3 and no more than the tree's 2.2;
+  easeM 0.5 or less); line 1754 (every row's notes); src/world/surfaces.ts lines 119-122 (strength 0 or more).
+  Its own log: at 4.0 the altar's patch went 60/57/39 to 77/71/48 (S12 94/82/55); set to 2.2 with the tree's.
+- READ: guards on a wear row: src/world/look.ts lines 559-571 (both names in byName, not itself, no chain, not
+  empty); tests/world/flooded-walls.test.ts lines 30-46; src/scenes/heart/stone.test.ts line 113 (a file wears only
+  surfaces the look holds).
+- FOR THE LOOK BUILDER TO CONFIRM (BELIEVED by me, from reading): a heart wear row for the wall stone would take the
+  two heart side-light rows off their stone (they light what "wears the surface the row names"), and
+  tests/world/surfaces.test.ts lines 2124-2129 expect that name; whether any test bounds a byName colour; what the
+  altar's light at more than 2.2 does to the tree.
+- UNKNOWN: whether look values alone reach (88,77,51). Not drawn.
+- MEASURED from stills already on the report line (nothing new drawn; my frames 3 and 10, not landed): they bring
+  the body up to the cap's face with four broader rings; the eye then meets the shut plate over 26%, mean factor
+  0.72. The altar's laid front rectangle: main (66,64,48), frames 1-3 (74,72,56), frame 10 (74,73,56), S12
+  (89,77,52).
+
+### (ii) What is written of a hollow or a ring carving on the altar
+- READ: world/inventory.json line 3470: "material": "block stone with a ripple ring on its front and cracked top
+  slabs".
+- READ: world/inventory.json line 4962: "The same ring carving also appears on the 2 plinths, the retaining wall,
+  the altar front, 2 fallen pieces in the heart, and the inside face of the round door."
+- READ: world/inventory.json line 3697: "left_dark": "Nothing; it lifts the altar front."
+- READ: kit/04-LOOK.md line 35: "ripple rings cut by hand ... Gives it away: smooth modelled faces; carving that
+  looks stamped."
+- READ: silent: the parts row (src/scenes/heart/parts.json line 625 on) and the layout row (world/layout.json line
+  6880 on: "1.65 wide, 0.47 high"). No file names a hollow in the altar.
