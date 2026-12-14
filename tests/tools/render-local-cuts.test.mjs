@@ -127,6 +127,26 @@ describe('the prompt opening and the two cuts', () => {
     expect(openingOf({ cutList: listOf(5), config: configOf((c) => { c.film.promptText = PROMPT_NOT_GIVEN; }), draw }).waits).toHaveLength(1);
   });
 
+  // The lead's ruling of Dec 14, 2026: the mark of a text not yet given stays the config's own words, and no key is added for it.
+  it('takes the text of the config as not given only while it reads exactly the words the config holds today, letter for letter', () => {
+    const withText = (text) => openingOf({ cutList: listOf(5), config: configOf((c) => { c.film.promptText = text; }), draw });
+    // The mark is the config's own value of today, and nothing else.
+    expect(PROMPT_NOT_GIVEN).toBe('asked at the rough cut');
+    expect(readConfig().film.promptText).toBe(PROMPT_NOT_GIVEN);
+    const waiting = withText(PROMPT_NOT_GIVEN);
+    expect(waiting).toMatchObject({ ready: false, text: null });
+    expect(waiting.waits).toEqual(['film.promptText reads "asked at the rough cut": the text of the opening is Brandon\'s, and it is not in yet']);
+    // Any other words are a text that was given, however near they stand to the mark: the tool reads nothing into them.
+    const near = ['Asked at the rough cut', 'asked at the rough cut.', ' asked at the rough cut', 'asked at the rough cut ', 'asked  at the rough cut', 'asked at the rough', 'asked at the rough cut, and answered', 'It was asked at the rough cut', 'ASKED AT THE ROUGH CUT'];
+    for (const text of near) expect(withText(text), JSON.stringify(text)).toMatchObject({ ready: true, text, waits: [] });
+    // No value at all is no mark: a text that is missing or empty is not in either, and the row says what the key reads.
+    for (const none of [undefined, null, '', '   ', 7]) {
+      const opening = withText(none);
+      expect(opening, JSON.stringify(none ?? null)).toMatchObject({ ready: false, text: null });
+      expect(opening.waits).toEqual([`film.promptText reads ${JSON.stringify(none ?? null)}: the text of the opening is Brandon's, and it is not in yet`]);
+    }
+  });
+
   it('is refused where the entry cannot be read: its id, its cut, its length', () => {
     const list = (over) => { const made = listOf(5); over(made); return made; };
     expect(() => openingOf({ cutList: list((l) => { l.promptOpening.id = 'a/b'; }), config: configOf(), draw })).toThrow(/has no id a file can carry \(promptOpening\.id reads "a\/b"\)/);
