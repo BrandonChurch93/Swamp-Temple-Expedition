@@ -192,9 +192,9 @@
     "mural-paint",
     "wet-wall-block-stone"
    ],
-   "triangles": 87124,
-   "bytes": 5090072,
-   "sha256": "b01882f3eb890499dd94ff668f1b2d1386b7000eea841b02b4956e30f47a47c4"
+   "triangles": 137640,
+   "bytes": 6908652,
+   "sha256": "79e10d489307c47dd8cff500f746529ac1132465161c34c19b35b1dccd6ab608"
   },
   {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 574310,
+ "triangles": 624826,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",

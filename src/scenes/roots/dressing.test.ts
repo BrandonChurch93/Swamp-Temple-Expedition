@@ -972,3 +972,48 @@ describe('the murals are a small map of the room (note n4825)', () => {
     expect(frameFaults(bare)).toEqual(['the bake\'s table does not say where the carved stones stand (stone.murals.paint.stones)']);
   });
 });
+
+// The murals' carved rule cut into the stone's net: a TRIAL (the deputy's notes n4881, n4924 and n4966 of Dec 13,
+// 2026; the lead's rulings CCC1, LLL1 and SSS2: "The 2 px bound stands for anything that lands"; the file "at or
+// under 7,000,000 bytes"). In take 63 the carved rule runs through the squares of the stone's net and shows as a
+// stair in the still of `roots.murals`; in the trial the full set's stone is cut along the rule itself, so its net
+// holds more points than the uncut one. Held here from the made file of the full set, with no picture: the file
+// within the lead's bound, each of its pieces within what a 16-bit index holds, and the stone's net finer than the
+// uncut net of take 63. How near the net lies to the rule in the still (0 places of 196,294 over 2 px, the worst
+// 1.67 px) is measured by code before the bake and stands in the record (agent/scenes-far-report,
+// records/n4881-outline), not here; whether an eye reads the rule as one line is seen in a still.
+describe('the murals\' carved rule is cut into the stone\'s net (a trial, notes n4881 and n4924)', () => {
+  const FILE = 'murals-on-the-right-wall.glb';
+  const STONE = 'wet-wall-block-stone';
+  /** The lead's bound on the file of the full set, in bytes. */
+  const BYTES_AT_MOST = 7_000_000;
+  /** What a 16-bit index holds: a piece has fewer points than this. */
+  const INDEX_HOLDS = 65_536;
+  /** The points of the stone in take 63, whose net the rule is not cut into. */
+  const UNCUT_POINTS = 39_833;
+  type Counted = { surface: string; points: number };
+  const piecesOf = (path: string): Counted[] => {
+    const glb = readGlb(path);
+    return (glb.json.nodes ?? []).flatMap((node) => (node.mesh === undefined ? [] : glb.json.meshes[node.mesh].primitives.map((prim): Counted => (
+      { surface: (glb.json.materials ?? [])[prim.material ?? -1]?.name ?? '', points: glb.json.accessors[prim.attributes.POSITION].count }))));
+  };
+  const cutFaults = (bytes: number, pieces: Counted[]): string[] => {
+    const faults: string[] = [];
+    if (bytes > BYTES_AT_MOST) faults.push(`the file holds ${bytes} bytes, over the bound of ${BYTES_AT_MOST}`);
+    for (const piece of pieces) if (piece.points >= INDEX_HOLDS) faults.push(`the piece of ${piece.surface} has ${piece.points} points, more than a 16-bit index holds`);
+    const stone = pieces.filter((piece) => piece.surface === STONE).reduce((sum, piece) => sum + piece.points, 0);
+    if (stone <= UNCUT_POINTS) faults.push(`the stone has ${stone} points, no more than the uncut net of take 63 (${UNCUT_POINTS}): the rule is not cut into it`);
+    return faults;
+  };
+
+  it('the file of the full set stays within the lead\'s bound and a 16-bit index, and its stone is cut finer than the uncut net', () => {
+    const path = resolve(folder, FILE);
+    expect(cutFaults(readFileSync(path).length, piecesOf(path))).toEqual([]);
+    // The reading's own teeth: the uncut stone of take 63, a file over the bound, and a piece too large for the index.
+    expect(cutFaults(5_090_072, [{ surface: STONE, points: UNCUT_POINTS }, { surface: 'mural-paint', points: 33_966 }])).toEqual([`the stone has ${UNCUT_POINTS} points, no more than the uncut net of take 63 (${UNCUT_POINTS}): the rule is not cut into it`]);
+    expect(cutFaults(BYTES_AT_MOST + 1, [{ surface: STONE, points: INDEX_HOLDS }])).toEqual([
+      `the file holds ${BYTES_AT_MOST + 1} bytes, over the bound of ${BYTES_AT_MOST}`,
+      `the piece of ${STONE} has ${INDEX_HOLDS} points, more than a 16-bit index holds`,
+    ]);
+  });
+});
