@@ -385,6 +385,38 @@ files; shared files asked line by line.
     over 0.75 m up: main 0.09, step A 0.31 (step A's bodies carry more foam mark than main's).
 - Next: wait for the deputy's word. No commit, maker run or draw before a written yes.
 
+## Dec 13, 2026, 8:35 PM MT: the torn water trial (round 2 of the count): one commit on a NEW line; no still yet; waiting
+
+What I did (n4985, n4986, n4990, n4999):
+
+- NEW own line `agent/escape-water-tear-trial`, cut at 1d4564214; ONE commit
+  **00e6fa5aa1eec7f8890a1fa14c5189a4b0bed7e4**, pushed once, plain (READ back by ls-remote).
+  `agent/escape-water-rr4` stays at 1d4564214 (READ).
+- It relays, blob for blob and by named path, the look builder's one commit
+  4817e201e8c03e49af0c22d9a090ef8c148efdbb (`agent/look-torrent-tear-trial`, over its brown 6ef44f4e2). Read by gh api,
+  no fetch; hash-object equal to each sum (MEASURED):
+  - `src/world/surfaces.ts` 08fab1772a5317fb5debb55844655038165ecead (+74)
+  - `src/world/look.ts` 0d4ada0958920d63385e7c1559b5e8baba276f8b (+25 -1)
+  - `tests/world/torn-water.test.ts` ea478f6b956375ddaf8b201f53ab21808854240a (new, 174 lines)
+  - `config/look.json` f33dde6065d8d4ae7419aeeee957b1dcf21904d7 (+11): four keys in the torrent-water row alone,
+    `tear01` 0.5, `tearM` [0.6, 0.012], `tearOverM` 1.0, `tearFoam01` 0.3, each with its note.
+- My three source blobs at 1d4564214 were the same as the look builder's at 6ef44f4e2 (MEASURED), so the relay brings
+  its commit's change and nothing else.
+- No maker run, no bake, no draw, no layout value. `clear01` and `through01` stay 0; surfaces.test.ts lines 360 and
+  370 untouched (the file is not in the commit).
+- Tests, each file alone (MEASURED): the 20 files of the brown round all green (338 tests), `tests/world/torn-water.test.ts`
+  4 of 4, tsc clean.
+- Margins, unchanged by this commit (MEASURED from the row): red 0.225 against the wall's 0.22 (0.005 over); foam
+  least over greatest 0.7161 against 0.7; foam red 1.55 times the brown's against 1.5.
+- Room at 8:34 PM MT (df): work disk 10,082 MB, memory disk 3,979 MB.
+
+What is next: the still of this head (preview, tick 900, S13, seed 1936, clean tree, a new neutral name) waits at the
+END of the order on the deputy's written yes. Then the sheet: main's own still (the 1,349,120 one), the brown
+(`still-juniper.png`, the 1,422,283 one), the new one, the painting; a fresh reader reads it, not I.
+
+Noted by the lead, not to be fixed in this round: "not misty, gap edges hard"; mist and froth at the foot is a later
+round. Height and direction stay as the layout has them.
+
 ## Open words (Dec 13, 6:42 PM, n4863 and n4865)
 
   RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
