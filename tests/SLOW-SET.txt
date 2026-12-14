@@ -18,6 +18,7 @@ tests/hands/lost-emulator.test.mjs 141 s
 tests/hands/disc-emulator.test.mjs 138 s
 tests/hands/arrive-emulator.test.mjs 135 s
 tests/core/whole-take-draws.test.ts 128 s
+tests/core/first-view-world.test.mjs 120 s
 tests/creatures/alligator-gives-way.test.ts 119 s
 src/walk/escapelists.test.ts 93 s
 src/walk/walk.test.ts 58 s
