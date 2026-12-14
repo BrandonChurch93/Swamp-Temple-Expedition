@@ -220,7 +220,12 @@ async function openLive(preset) {
     turn += 1;
     record('wait turn', { preset, turn, frames: stood, stands }, turnMemory);
   }
-  const tickAfter = await page.evaluate(() => window.showcase.state().tick);
+  let tickAfter = -1;
+  try {
+    tickAfter = await page.evaluate(() => window.showcase.state().tick);
+  } catch (e) {
+    record('the read of the tick after the wait FAILED', { preset, tick: -1, said: String(e?.message ?? e) });
+  }
   record(stands ? 'notice STANDS YET' : 'notice gone', { preset, turns: turn, frames: stood, tick: tickAfter, sinceReadyMs: Date.now() - readyAt });
   const line = `at ${preset} the loading line ${stands ? 'STANDS YET' : 'went'}: it stood ${stood} frames handed out and ${((Date.now() - readyAt) / 1000).toFixed(1)} s after the world was ready; the tick then ${await page.evaluate(() => window.showcase.state().tick)}; memory available ${memoryAtReady} B at ready, ${memoryLeast} B at the least, ${memoryNow()} B now`;
   console.log(line);
