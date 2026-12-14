@@ -2386,7 +2386,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2449,7 +2449,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2512,7 +2512,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2575,7 +2575,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2638,7 +2638,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2701,7 +2701,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2748,7 +2748,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2795,7 +2795,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2842,7 +2842,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2889,7 +2889,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2926,7 +2926,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -2963,7 +2963,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3018,7 +3018,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3060,7 +3060,7 @@
             },
             {
               "path": "public/models/causeway/water-over-the-steps-left.glb",
-              "sha256": "25279cd11faaac127023fd70e70adcaf8c97333a4a91b8fa888199d2612e2ce1"
+              "sha256": "4d243d8d48a58c8e4e89a390369259a4fddf9e0b9173741a3ceb063aa9ae6a81"
             },
             {
               "path": "public/models/causeway/models.json",
@@ -3072,7 +3072,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3111,7 +3111,7 @@
             },
             {
               "path": "public/models/causeway/water-over-the-steps-right.glb",
-              "sha256": "2a7eee11152a48ec732ff22f0225ac92232f88f38e4eefcb15c7b14e6a8a00de"
+              "sha256": "e745a1dbbb4a890c91848e6ebc5f4329689dab312263d65064a98d7313495808"
             },
             {
               "path": "public/models/causeway/models.json",
@@ -3123,7 +3123,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3170,7 +3170,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3217,7 +3217,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3280,7 +3280,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3343,7 +3343,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3406,7 +3406,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3461,7 +3461,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3516,7 +3516,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3579,7 +3579,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3642,7 +3642,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3697,7 +3697,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3752,7 +3752,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3807,7 +3807,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3862,7 +3862,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3917,7 +3917,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -3972,7 +3972,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
@@ -4015,7 +4015,7 @@
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "308da8a8b34da617a37763408cc3256607b38ba2ab8943aa27978477e7aa7ba7"
+              "sha256": "512938dc7f7778e2e7be1b1b928c418e70d5009896e2e856c7eecf7ded63841f"
             }
           ],
           "standInSha256": {
