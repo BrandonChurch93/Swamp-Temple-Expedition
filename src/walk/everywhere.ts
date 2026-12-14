@@ -2,6 +2,7 @@
 // inputs, and the cues of the sound list that no act of the walker and no event of the walk sets off.
 // Sources: kit/02-SUBJECT.md, What the walker can do; kit/12-SOUND.md; the sound list (elevenlabs.list.file); hands.items.
 // A cue is named by its name in the sound list and looked up there: an id is never written here.
+import { HAND_ACT } from './marks.ts';
 import { HEAD_CUES, HEAD_VERBS, STEP_VERB, SURFACES } from './steps.ts';
 import { fail, WORKING_PICK, WORKING_PICKS, type TableBuilder } from './table.ts';
 
@@ -56,8 +57,8 @@ export function everywhere(t: TableBuilder): void {
 
   // A hand through water, in the states that stand in water (the list the areas give).
   if (t.wet.length > 0) {
-    t.free('hand through', {
-      thing: 'water', holds: [...new Set(t.wet)], kit: '| Wades', asks: 'a hand, with or without a thing in it',
+    t.free(HAND_ACT.verb, {
+      thing: HAND_ACT.thing, holds: [...new Set(t.wet)], kit: '| Wades', asks: 'a hand, with or without a thing in it',
       what: 'a hand is drawn through the water; ripples spread from it', cues: ['Hand through water'],
     });
   }
