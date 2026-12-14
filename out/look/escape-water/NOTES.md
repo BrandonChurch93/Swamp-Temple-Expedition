@@ -325,6 +325,37 @@ files; shared files asked line by line.
 - Next: wait for the deputy's note with the look builder's commit and blob. The flecks' step comes after the
   brown trial's read, on the lead's word.
 
+## Dec 13, 2026, 8:08 PM MT: the brown trial (round 1 of the new count): one commit, one still; waiting
+
+- n4961 and n4964 (the lead's KKKK1): the look builder's commit 6ef44f4e2 (agent/look-torrent-brown, one over main
+  bd5306b05, config/look.json only). I read its blob from GitHub by gh api (no fetch), git hash-object printed
+  ca5d232fd7d342227fd53194b81bc14baf1a15c4 exactly, and laid it as config/look.json: ONE commit over 1c23a1f3c on
+  agent/escape-water-rr4, that one path by name: **1d4564214d1740a26d35e19f909b9d64a7967fec**, pushed plain. A TRIAL.
+  By code the row surfaces.byName.torrent-water alone differs from main's file: colour [0.225, 0.135, 0.068],
+  darkColour [0.165, 0.098, 0.049], secondTint [1.55, 1.85, 3.7], each with its note. No test touched
+  (surfaces.test.ts lines 360 and 370 as they were).
+- Tests, MEASURED, each file alone, all green, tsc clean, 20 files (the list: /tmp/tools/brown-tests.txt):
+  surfaces 71, look 8, index 37, risen-water 12, flying-water 6, heart-way 4, lamp-follow 7, escape-waters 5,
+  hero-escape-torrents 4, standins 39, draw 14, particles 13, hands/light 2, causeway fallen 18, escape 68, made 9,
+  sinking 9, torrents 8, torrents-top 1, torrents-shapes 3.
+- The thin margins, MEASURED: red 0.225 against the wall's 0.22 (0.005 over); the foam's least part over its
+  greatest 0.7161 against 0.7 (0.0161 over); the foam's red 1.55 times the brown against 1.5.
+- n4965, the deputy's written yes for ONE still: drawn 8:04 to 8:07 PM, one build, no second draw.
+  `stills/still-juniper.png`: escape.test, preset escape, tick 900, camera S13, seed 1936, preview, 1280x720,
+  record's commit 1d4564214, clean tree; 1,422,283 B, sha256
+  8bb0fee80f66de7ff8cb0133a82a199198e521d5085082592e864a949a6f4738; record 56,439 B as drawn; 158.4 s.
+  Disks by df: before work 10,097 MB, memory 3,979 MB; after 10,096 MB and 3,979 MB. Pushed alone with its record
+  (048125dec). Opened once, whole, unmarked; no number from me. SEEN, my eye only: the bodies tan, a little browner
+  than on still-hazel, still pale, not see-through; slivers, flecks and sandy front corners as before.
+- Sent by reading (no change): KKKK2 at 8:04 PM (the painting shows three blocks in the air, SEEN; the tick of
+  today's whole take at which they are let go UNKNOWN; old record: src/scenes/logrun/REPORT-far.md line 72, tick
+  34199). KKKK3 at 8:09 PM (what laying 5d9ef161c anew touches; the key puffSoft01; the tests on the flying row;
+  drop size is sizeM of config/showcase.json, not a look value).
+- The sheet (KKKK1 c): I hold hazel (1c23a1f3c) and juniper (1d4564214), same tier, tick, camera, seed. Main's own
+  still I do not hold. I build no sheet before the deputy's word on whose main still goes in.
+- Used still names: alder, birch, cedar, ember, heron, linden, moss, wren, aspen, rowan, hazel, juniper.
+- Next: wait. No draw, maker run or bake without a written yes naming that one run.
+
 ## Open words (Dec 13, 6:42 PM, n4863 and n4865)
 
   RR4 after this job: (a) reads as water, (b) the foot, (c) a trial with the lips at about half the wall as a
