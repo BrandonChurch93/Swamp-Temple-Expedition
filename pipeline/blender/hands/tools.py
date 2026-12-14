@@ -185,7 +185,9 @@ def wear(kind):
         last = None
         for w, mask in masks:
             if key not in w: continue
-            mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = kind_of; A, B = ('A', 'B'); ins = [i for i in mx.inputs if i.enabled]
+            mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = kind_of; A, B = ('A', 'B')
+            if kind_of == 'RGBA' and w.get('blend'): mx.blend_type = w['blend']       # blend: the layer's colour is not laid over what is under it but worked into it (MULTIPLY: a tint of the layers under it, which keep their own light and dark)
+            ins = [i for i in mx.inputs if i.enabled]
             fa = next(i for i in ins if i.name == 'Factor'); a = next(i for i in ins if i.name == 'A'); bb = next(i for i in ins if i.name == 'B')
             link(mask, fa)
             if last is None: a.default_value = cur[name]
@@ -351,7 +353,7 @@ def lantern():
                 i = next(j for j, at_ in enumerate(skin) if at_[1] > z0 * H); a, b = skin[i - 1], skin[i]
                 skin = [(a[0] + (b[0] - a[0]) * (z0 * H - a[1]) / (b[1] - a[1]), z0 * H)] + skin[i:]
             sh.lathe(skin, 'glass', n, base, shut=shut)
-    sh.lathe(prof('gallery'), 'tin', n, base, worn=N.get('galleryMarked')); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), N.get('wickKind', 'brass'), N.get('wickAround', 12), base)
+    sh.lathe(prof('gallery'), 'tin', n, base, worn=N.get('galleryMarked')); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), N.get('wickKind', 'brass'), N.get('wickAround', 12), base, worn=N.get('wickWorn'))
     sh.lathe(prof('neck'), 'rust', n, base); sh.lathe(prof('top'), N.get('topKind', 'tin'), n, base)       # the cap stands clear of the chimney: dark between, posts round it
     Po = N['posts']
     for k in range(Po['count']):
