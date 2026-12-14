@@ -47,6 +47,80 @@ const numbersOf = (l: Light) => ({ strength: l.strength, leastM: l.leastM ?? 0 }
 const flameOf = (state: WorldState) => lightOf(world, handsOf(state)) as Triple | null;
 const lit = (flame: Triple) => hook.lights(0, null, flame)[lantern] as Light;
 
+// The ground of an opening can lie in no room's box: the layout's boxes of two rooms need not meet at their door.
+// kit/02-SUBJECT.md (the row of the escape's point of the hall of roots, row 274 on Dec 14, 2026) names the one
+// such place of the way as a fact: the top of the flooded room's stair "stands in the doorway, 0.6 m before the
+// hall's own box" (the hall is area 6, z -28.0 to -13.0; the flooded room is area 7, its door at z -28.6), and rules
+// that the room a walker is in is the one the state keeps, "not the one a point happens to lie in". The lamp's code
+// has its own rule for such a place, `flameAreaAt` (src/world/index.ts): where the spanning box alone holds it, "the
+// light burns by the nearest of the other areas ... one in the strip between two rooms as inside" (the lead's ruling
+// FF-13 of Dec 14, 2026, point 4: the layout's number does not move; the test holds the code's rule there).
+const APART = { ids: ['6', '7'], m: 0.6, kit: 'kit/02-SUBJECT.md, the row of the escape\'s point of the hall of roots' };
+
+type Stood = { own: Area | null; between: boolean; fault: string | null };
+/**
+ * The area the lamp of a walker is asked by, where his head stands. In a room it is that room. Where no room's box
+ * holds the head, it is the area the code's own rule gives for that place (`flameAreaAt`), and only where that is a
+ * room and not outside: the strip between two rooms. Anywhere else a head in no room is a fault, as it was before
+ * this check stood. No number of the layout is typed to decide it.
+ */
+const stood = (head: readonly number[]): Stood => {
+  const room = roomAt(head);
+  if (room !== null) return { own: room, between: false, fault: null };
+  const by = flameAreaAt(areas, head);
+  if (by === null) return { own: null, between: true, fault: 'the head is in no room, and the lamp\'s own rule (flameAreaAt) gives no area for its place' };
+  if (!rooms.includes(by)) return { own: null, between: true, fault: `the head is in no room, and the lamp's own rule (flameAreaAt) gives area ${by.id}, which is no room` };
+  if (by.outside) return { own: null, between: true, fault: `the head is in no room, and the lamp's own rule (flameAreaAt) gives area ${by.id} of the outside: this is no strip between two rooms` };
+  return { own: by, between: true, fault: null };
+};
+// Broken copies of that check. The first lets every head without a room through; the second lets one through
+// wherever the rule gives any area, the outside too.
+const letsAll = (head: readonly number[]): Stood => {
+  const room = roomAt(head);
+  return { own: room ?? flameAreaAt(areas, head) ?? rooms[0], between: room === null, fault: null };
+};
+const letsOutside = (head: readonly number[]): Stood => {
+  const room = roomAt(head);
+  const by = room ?? flameAreaAt(areas, head);
+  return { own: by, between: room === null, fault: by === null ? 'the head is in no area' : null };
+};
+
+// The rooms that stand next to each other on the way, read from the layout's own doors: a door from one unit to
+// another joins the areas of the two.
+type DoorIn = { from_unit: string; to_unit: string };
+const doorAreas = (layout as unknown as { areas: { id: string | number; unit: string; doors: DoorIn[] }[] }).areas;
+const idOfUnit = new Map(doorAreas.map((a) => [a.unit, String(a.id)]));
+const roomIds = new Set(rooms.map((a) => a.id));
+const joined: [string, string][] = [];
+for (const a of doorAreas) {
+  for (const d of a.doors) {
+    const pair = [idOfUnit.get(d.from_unit), idOfUnit.get(d.to_unit)];
+    if (pair[0] === undefined || pair[1] === undefined || pair[0] === pair[1] || !pair.every((id) => roomIds.has(id!))) continue;
+    const key = [...pair].sort() as [string, string];
+    if (!joined.some((j) => j[0] === key[0] && j[1] === key[1])) joined.push(key);
+  }
+}
+/** How far two boxes stand apart on each axis: 0 where they meet or overlap on it. */
+const apartOf = (a: Area, b: Area) => [0, 1, 2].map((i) => Math.max(a.bounds.min[i] - b.bounds.max[i], b.bounds.min[i] - a.bounds.max[i], 0));
+/**
+ * What is wrong with the boxes of the rooms along the way: every two rooms that a door joins meet or overlap, but
+ * for the one pair the kit names (APART), which stands apart by the kit's number, along the way alone.
+ */
+function wayFaults(boxes: readonly Area[]): string[] {
+  const faults: string[] = [];
+  const named = [...APART.ids].sort();
+  for (const [x, y] of joined) {
+    const a = boxes.find((r) => r.id === x)!;
+    const b = boxes.find((r) => r.id === y)!;
+    const apart = apartOf(a, b);
+    const far = Math.hypot(...apart);
+    if (x === named[0] && y === named[1]) {
+      if (Math.abs(far - APART.m) > 1e-9 || apart.filter((v) => v > 0).length !== 1) faults.push(`the boxes of areas ${x} and ${y} stand ${far} m apart (${apart.join(', ')}), not the ${APART.m} m on one axis that ${APART.kit} names`);
+    } else if (far > 0) faults.push(`the boxes of areas ${x} and ${y}, which a door joins, stand ${far} m apart (${apart.join(', ')}): the ground between them lies in no room, and no row of the kit names it`);
+  }
+  return faults;
+}
+
 /** A real walk: from a stand of the way, one turn, then straight on for `ticks` ticks. Each tick's head and flame are handed to `see`. */
 function walk(preset: string, turnDeg: number, ticks: number, see: (head: readonly number[], flame: Triple | null, tick: number) => void): void {
   let state = makeState(world, seed, preset);
@@ -134,9 +208,22 @@ describe('the carried light along the walk', () => {
         walk(preset, turnDeg, 400, (head, flame, tick) => {
           if (flame === null) return;
           ticks++;
-          const own = roomAt(head);
+          // The walker's own area: his room, or, on the ground of an opening that lies in no room's box, the room
+          // the lamp's own rule gives for his head (`stood`, above). Any other head in no room fails here, as before.
+          const at = stood(head);
+          expect(at.fault, `${preset} ${turnDeg} tick ${tick}: the head at ${head.join(', ')}`).toBeNull();
+          const own = at.own;
           const reached = roomAt(flame);
           expect(own, `${preset} ${turnDeg} tick ${tick}`).not.toBeNull();
+          if (at.between) {
+            // The code's own rule on that ground: a room, not none, and not outside. What is asked of the lamp
+            // below is asked here too, with that room.
+            const by = flameAreaAt(areas, head);
+            expect(by, `${preset} ${turnDeg} tick ${tick}`).not.toBeNull();
+            expect(rooms.includes(by!), `${preset} ${turnDeg} tick ${tick}`).toBe(true);
+            expect(by!.outside, `${preset} ${turnDeg} tick ${tick}`).toBe(false);
+            expect(own, `${preset} ${turnDeg} tick ${tick}`).toBe(by);
+          }
           if (reached !== null && reached !== own) ahead++;
           const got = numbersOf(lit(flame));
           const allowed = [own!, ...(reached ? [reached] : [])].map(numbersIn);
@@ -148,6 +235,81 @@ describe('the carried light along the walk', () => {
     }
     expect(ticks).toBeGreaterThan(8000);
     expect(ahead).toBeGreaterThan(0);
+  });
+
+  it('still fails on a head in no room where the lamp\'s own rule gives no room: nowhere, and over the side of an outdoor area; and each broken copy of the check is caught', () => {
+    const head = makeState(world, seed, 'crossing').walker.head.p;
+    const crossing = roomAt(head)!;
+    const [a, b] = APART.ids.map((id) => rooms.find((r) => r.id === id)!);
+    const made: { name: string; p: number[] }[] = [
+      { name: 'in no box at all', p: [0, 1e6, 0] },
+      { name: 'over the side of the crossing\'s box', p: [crossing.bounds.max[0] + 0.25, head[1], (crossing.bounds.min[2] + crossing.bounds.max[2]) / 2] },
+      // Between the two boxes the kit names, at the middle of the strip, read from the boxes.
+      { name: 'in the strip between two rooms', p: [0, 1, 2].map((i) => (Math.max(a.bounds.min[i], b.bounds.min[i]) + Math.min(a.bounds.max[i], b.bounds.max[i])) / 2) },
+    ];
+    for (const m of made) expect(roomAt(m.p), m.name).toBeNull();
+    expect(flameAreaAt(areas, made[0].p)).toBeNull();
+    expect(flameAreaAt(areas, made[1].p)).toBe(crossing);
+    expect(crossing.outside).toBe(true);
+    const red = (check: (p: readonly number[]) => Stood) => made.filter((m) => check(m.p).fault !== null).map((m) => m.name);
+    // The check: the two heads that are in no strip between rooms are red; the head in the strip is let through, to a room of the inside.
+    expect(red(stood)).toEqual([made[0].name, made[1].name]);
+    expect(stood(made[0].p).fault).toMatch(/gives no area/);
+    expect(stood(made[1].p).fault).toMatch(/of the outside/);
+    const strip = stood(made[2].p);
+    expect(strip).toMatchObject({ between: true, fault: null });
+    expect(APART.ids).toContain(strip.own!.id);
+    expect(strip.own!.outside).toBe(false);
+    expect(numbersOf(lit(made[2].p as Triple))).toEqual(numbersIn(strip.own!));
+    // The broken copies: the one that lets every head without a room through shows none of them red; the one that
+    // takes any area the rule gives lets the head over the outdoor area's side through.
+    expect(red(letsAll)).toEqual([]);
+    expect(red(letsOutside)).toEqual([made[0].name]);
+  });
+
+  it('meets that ground on the walk back up the flooded room\'s stair: an unbroken run of ticks with the head in no room, between the two rooms the kit names, and says how many', () => {
+    const none: number[] = [];
+    const order: string[] = [];
+    let ticks = 0;
+    walk('flooded', 180, 400, (head, _flame, tick) => {
+      ticks++;
+      const at = stood(head);
+      expect(at.fault, `tick ${tick}: the head at ${head.join(', ')}`).toBeNull();
+      const key = at.between ? 'none' : at.own!.id;
+      if (order.at(-1) !== key) order.push(key);
+      if (!at.between) return;
+      none.push(tick);
+      expect(APART.ids, `tick ${tick}`).toContain(at.own!.id);
+    });
+    expect(none.length).toBeGreaterThan(0);
+    expect(none.at(-1)! - none[0] + 1).toBe(none.length);
+    // Out of the flooded room, over the ground that lies in no room, into the hall.
+    expect(order).toEqual([APART.ids[1], 'none', APART.ids[0]]);
+    console.log(`LAMP-FOLLOW flooded 180: ${none.length} of ${ticks} ticks with the head in no room, ticks ${none[0]} to ${none.at(-1)}, between areas ${APART.ids[1]} and ${APART.ids[0]}`);
+  });
+
+  it('stands on a layout whose rooms meet or overlap wherever a door joins two of them, but for the one pair the kit names; fails on a copy with another pair apart and on one where the named pair meets', () => {
+    // Every room is joined to the way by a door, and the named pair is among the joined.
+    expect(joined.length).toBeGreaterThanOrEqual(rooms.length - 1);
+    for (const r of rooms) expect(joined.some((j) => j.includes(r.id)), r.id).toBe(true);
+    const named = [...APART.ids].sort();
+    expect(joined.some((j) => j[0] === named[0] && j[1] === named[1])).toBe(true);
+    expect(wayFaults(rooms)).toEqual([]);
+    // Broken copies: each other pair in turn, its second box moved off along the way by a hand's width past touching.
+    const moved = (id: string, by: number[]) => rooms.map((r) => (r.id === id ? { ...r, bounds: { min: r.bounds.min.map((v, i) => v + by[i]), max: r.bounds.max.map((v, i) => v + by[i]) } } : r)) as Area[];
+    let tried = 0;
+    for (const [x, y] of joined) {
+      if (x === named[0] && y === named[1]) continue;
+      tried++;
+      const got = wayFaults(moved(y, [1000, 0, 0]));
+      expect(got.some((f) => f.includes(`areas ${x} and ${y}, which a door joins`)), `${x} ${y}`).toBe(true);
+    }
+    expect(tried).toBe(joined.length - 1);
+    // The named pair made to meet, and moved to another distance: both are named.
+    const [a, b] = APART.ids.map((id) => rooms.find((r) => r.id === id)!);
+    const gap = apartOf(a, b);
+    expect(wayFaults(moved(APART.ids[1], gap)).some((f) => f.includes(`not the ${APART.m} m on one axis`))).toBe(true);
+    expect(wayFaults(moved(APART.ids[1], gap.map((v) => v / 2))).some((f) => f.includes(`not the ${APART.m} m on one axis`))).toBe(true);
   });
 
   it('steps at the side room\'s doorway from the room\'s own number to the flooded room\'s, and nowhere else on the way through', () => {
