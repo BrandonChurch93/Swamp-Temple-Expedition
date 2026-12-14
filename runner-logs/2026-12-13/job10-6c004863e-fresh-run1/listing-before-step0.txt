@@ -1,0 +1,14 @@
+the listing, before step 0, 8:20:28 PM MT
+HEAD: 6c004863e655e3fff411ef5870c16b4f779564c6
+tree: 024ed5be5702950da1d1496d15881733391b85d9
+git status --porcelain lines: 0
+$ ls -la out
+total 64
+drwxr-xr-x  4 user user    60 Dec 14 03:20 .
+drwxr-xr-x 18 user user  4096 Dec 14 03:20 ..
+drwxr-xr-x  4 user user    60 Dec 14 03:20 keep
+drwxr-xr-x  2 user user 61440 Dec 14 03:20 look
+$ ls -ld out/work out/work/tests dist
+ls: cannot access 'out/work': No such file or directory
+ls: cannot access 'out/work/tests': No such file or directory
+ls: cannot access 'dist': No such file or directory

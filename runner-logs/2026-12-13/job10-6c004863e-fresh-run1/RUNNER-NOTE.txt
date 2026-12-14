@@ -1,0 +1,7 @@
+Job 10 (n4984), Dec 13, 2026. MEASURED.
+The one fetch (the lead's BBB1; ref and full id named in n4984): ref refs/heads/agent/deputy-joined-g176, id 6c004863e655e3fff411ef5870c16b4f779564c6, 8:20:09 PM MT, git fetch --no-tags --refmap= origin <ref>; the clone's .git 4,980,515,448 to 4,980,530,930 B, grown 15,482 B; the fetched id equal to the named id; no ref of the clone changed; free before: work 6,235 MB, memory disk 3,979 MB.
+READ: one parent, e48b55d23125f8e82d9b82ed82c1bb92b9f07e8f; against it one file, tests/tools/film.test.mjs, 1 line in, 0 out; 9 paths against main bd5306b05.
+Before it (n4980): job 9's worktree wt-9 was taken off by git worktree remove (rc 0, 8:15:42 PM MT); work free 3,754 to 6,235 MB.
+Fresh worktree: git -C ste worktree add --detach ../wt-10 6c004863e... at 8:20:13 PM MT; npm ci rc 0, 5 s (npm-ci.log). listing-before-step0.txt: HEAD, tree, 0 changed files, out/ holds keep and look only; no out/work, no out/work/tests, no dist. No folder made by hand.
+The whole round: round.sh with BUILD_FIRST=1 GO_ON_AFTER_5=1; every step rc 0; step 5: tests/tools/film.test.mjs (60 tests) passed.
+Not pushed at the time of writing: the lead's word stands that logs are pushed on the deputy's say.
