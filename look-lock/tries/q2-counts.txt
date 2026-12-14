@@ -1,0 +1,17 @@
+windows x,y,w,h on the 1280x720 preview frame, tick 479; mean rgb, hue, saturation, value; main bd5306b05, the try before (fa5728981), this try (d0f869e30)
+  deck, near boards    (440, 600, 300, 60) main   rgb  66.3  53.6  30.1 hue  39.0 sat 0.55 val 0.26
+  deck, near boards    (440, 600, 300, 60) before rgb  64.1  52.2  29.8 hue  39.2 sat 0.54 val 0.25
+  deck, near boards    (440, 600, 300, 60) this   rgb  84.0  66.4  37.0 hue  37.6 sat 0.56 val 0.33
+  deck, sunlit middle  (470, 560, 200, 30) main   rgb 114.9  98.8  69.6 hue  38.6 sat 0.39 val 0.45
+  deck, sunlit middle  (470, 560, 200, 30) before rgb 114.4  98.4  69.5 hue  38.6 sat 0.39 val 0.45
+  deck, sunlit middle  (470, 560, 200, 30) this   rgb 131.6 111.5  77.6 hue  37.7 sat 0.41 val 0.52
+  near left trunk      (20, 200, 100, 200) main   rgb  60.6  42.9  24.9 hue  30.2 sat 0.59 val 0.24
+  near left trunk      (20, 200, 100, 200) before rgb  60.6  42.9  24.9 hue  30.2 sat 0.59 val 0.24
+  near left trunk      (20, 200, 100, 200) this   rgb  60.6  42.9  24.9 hue  30.2 sat 0.59 val 0.24
+  water at left        (200, 420, 150, 60) main   rgb  71.1  64.2  45.0 hue  44.1 sat 0.37 val 0.28
+  water at left        (200, 420, 150, 60) before rgb  71.1  64.2  45.0 hue  44.1 sat 0.37 val 0.28
+  water at left        (200, 420, 150, 60) this   rgb  71.1  64.2  45.0 hue  44.1 sat 0.37 val 0.28
+against the try before: pixels that differ at all: 78056 of 921600 (8.47 in 100); by more than 8 of 255: 74333
+the pixels moved by more than 8 lie in x 336-968, y 446-719
+mean light of the whole frame (0-255): main 68.84, the try before 68.60, this try 70.80
+pixels at 250 or over in any channel: main 60, before 60, this 61
