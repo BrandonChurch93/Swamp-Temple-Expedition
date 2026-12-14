@@ -420,3 +420,46 @@ already on this line. The counting code was run inline and is not kept as a file
 - UNKNOWN: the painting's own camera. It has none on record; only this solved one, 55 px off on average.
 - MEASURED: the approved S12 and the planning-era file are the same bytes (blob 3db8c7c069d7); only the approved
   copy was opened.
+
+## Pool's place and the plinth, for the lead (note n4941, ZZZ2 i and iii), written 7:48 PM MT, Dec 13, 2026
+
+Reading and camera maths only: no change, no draw, no bake. Main bd5306b05, the kept ray buffer id-main.npz, main's
+own still, the approved S12 (1280 wide). Code run inline, not kept as a file. Places SEEN in S12 are by eye, about
+10 px either way.
+
+### (i) Why the laid pool falls lower than the painting's
+- MEASURED: laid sheet (centre [0.05,-1.0,-43.9], 2.3 by 0.6) projects to rows 667..717 at its middle, 3.8..4.4 m
+  from the camera; S12's camera pitches -0.53 deg, 1.215 m over the sheet. One row there is 12 mm of floor.
+- MEASURED, way A (S12 as it stands; the reader's box, columns 440..1000, rows 610..690, taken to the floor): the
+  painted pool lies z -43.90..-45.16, 1.26 m deep against 0.60 laid, x about -1.0..1.3. Its centre [0.15,-44.53]
+  is 0.63 m nearer the altar than laid and 0.10 m to the right. A 0.6 m sheet cannot fill those rows: centred
+  there (0.55 m nearer the altar) it spans rows 632..671. (My own read of the box, 440..940 by 620..695: 0.51 m,
+  1.12 m deep.)
+- MEASURED, way B (puddle as laid): tilt alone: 1.94 deg down gives rows 626..674 (48 rows, not 80) and takes the
+  altar's top edge from row 485 to 446 and the idol from 345 to 306. Place alone, to meet both edges: 1.86 m
+  forward and 0.64 m down (eye 0.59 m over the floor); the altar's top then at row 379, the idol at 203.
+- What else says which: SEEN in S12 the altar's front: top edge row about 485, foot about 570, columns 510..790.
+  MEASURED laid, by S12's camera: rows 485/486 and 569/571, columns 498..795. They agree within about 12 px, so
+  the camera is right at the altar. Idol SEEN (620,375), laid (644,345). Slabs SEEN columns 465..925, rows
+  555..625, on the floor z -46.3..-44.7; laid z -45.6..-44.4 (rows 581..641).
+- So the facts point at the layout, not at S12's camera: the painting shows the pool about 0.6 m nearer the altar
+  and twice as deep, and the slabs about 0.3 to 0.7 m nearer the altar (up against its foot at z -46.2). The
+  painted pool (z -43.9..-45.2) lies over the laid slabs' near part (z -44.4..-45.6). No value changed.
+- UNKNOWN: the painting's own camera; the pool's true depth (the reader's edges are soft mud).
+
+### (iii) The carved plinth under the tree
+- READ: it is the row heart.altar-under-the-tree (src/scenes/heart/parts.json line 625; layout line 6880, kind
+  "plinth", ESTIMATED, 1.65 by 0.47 by 0.8), state "built", by script,
+  public/models/heart/stone/altar-under-the-tree.glb. Beside it, both built: heart.thick-root-across-the-altar-front
+  (parts 666, layout 6937) and heart.stepping-slabs-in-front-of-the-altar (parts 686, layout 6956). No stand-in.
+- MEASURED: built x -0.918..0.715, y -0.992..-0.535, z -47.005..-46.195: as laid. A whole block: seen straight on,
+  91.1% of its front is closed by faces at z -46.28..-46.22. There is no hollow in the shape.
+- MEASURED: it is in S12's frame: columns 503..789, rows 471..565, 1.59% of the frame. Its laid front (columns
+  498..795, rows 486..570) shows: altar 50.0%, thick root 37.6%, paving 5.0%, orchids 4.6%, root flare 1.5%.
+- MEASURED: one material only, wet-wall-block-stone; no ring-carved stone on it (the pier and the fallen block
+  wear ripple-ring-carved-stone). SEEN: S12's plinth front bears carved rings.
+- MEASURED: its front's masks: wet 0.64, open 0.43. READ: the shader (src/world/surfaces.ts lines 934-936, with
+  wetDarken01 0.5 and hollowDarken01 0.45) then draws its colour times 0.47. Main draws it (54,52,41); S12 at the
+  same pixels (88,77,51).
+- BELIEVED: the reader's "dark hollow under thin slabs" is the plinth's own front, uncarved and darkened, under
+  its paler top course and the root. The plinth stands; its carving does not. Not tried.
