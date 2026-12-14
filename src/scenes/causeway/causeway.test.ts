@@ -15,6 +15,12 @@ import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, l
 import type { TickEvent } from '../../walk/contract.ts';
 import { bedSolids, builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
 import { builtVines } from './draw.ts';
+import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
+import type { Pose } from '../../core/draw.ts';
+import type { World } from '../../walk/contract.ts';
+import { middleAt } from '../afloat-pose.ts';
+import { fallingModels, type ModelTable } from '../boardwalk/models.ts';
+import { afloatOf, drawing, type AfloatLength } from './draw.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
 const vinesOf = (slot: unknown) => (slot as CausewaySlot).vines;
@@ -23,6 +29,56 @@ const vinesSolid = thingOf(sources, UNIT, CUT);
 const vinesPart = partOf(UNIT, vinesSolid.name);
 /** Whether a list draws a part as a model and as a stand-in at once. */
 const twice = (list: DrawList, part: string): boolean => list.some((t) => t.is === 'model' && t.part === part) && standInsOf(list).some((t) => t.part === part);
+
+// From the cut on, a unit whose table has the cut file draws that file node by node at every tick, also at rest
+// (./draw.ts, vinesAt; the lead's ruling VD-3 of Dec 14, 2026, R1): the lengths that lie on the water drift there.
+/** The nodes of the cut file at the table's rest, in the order the fall's drawing gives them. */
+const restVines = (): BuiltModel[] => fallingModels(builtVines(sources, true), vinesTable as ModelTable, 1);
+/** A turn brought to length one. */
+const unit = (q: readonly number[]): number[] => q.map((v) => v / Math.hypot(...q));
+/**
+ * The most that any point of a length may stand off where it lay at rest while the length stands at a pose, in
+ * metres, read from the pose alone: how far its middle has gone, and the chord that its turn gives a point at
+ * its reach from that middle. No point of the length stands farther off than this.
+ */
+function strayOf(length: AfloatLength, rest: Pose, now: Pose): number {
+  const middle = middleAt(rest, length.middle, now);
+  const gone = Math.hypot(middle[0] - length.middle[0], middle[1] - length.middle[1], middle[2] - length.middle[2]);
+  // The turn from the rest to the pose: the first times the other's reverse; its angle from its vector part.
+  const [x, y, z, w] = unit(now.q); const [a, b, c, d] = unit(rest.q);
+  const vector = Math.hypot(-x * d + w * a - y * c + z * b, -y * d + w * b - z * a + x * c, -z * d + w * c - x * b + y * a);
+  const angle = 2 * Math.atan2(vector, Math.abs(w * d + x * a + y * b + z * c));
+  return gone + 2 * length.reachM * Math.sin(angle / 2);
+}
+/**
+ * Whether the things of the vines' part are the cut file as it is drawn from the cut on: the nodes of the cut
+ * file, each node once and no other thing, in the order the fall's drawing gives them; every node the config
+ * does not name afloat at the table's rest pose exactly; each node named afloat within its own stray bound of
+ * its rest; and every other field of each thing what the cut file's node gives.
+ */
+function cutDrawnRight(things: DrawList, of = sources): boolean {
+  const rest = restVines();
+  const names = afloatOf(of).lengths;
+  if (new Set(rest.map((model) => model.node)).size !== rest.length) return false;
+  if (things.length !== rest.length) return false;
+  return rest.every((want, i) => {
+    const thing = things[i];
+    if (thing.is !== 'model') return false;
+    const { pose, ...others } = thing;
+    const { pose: at, ...wanted } = want;
+    if (JSON.stringify(others) !== JSON.stringify(wanted)) return false;
+    if (want.node === undefined || !Object.hasOwn(names, want.node)) return JSON.stringify(pose) === JSON.stringify(at);
+    return strayOf(names[want.node], at, pose) <= names[want.node].strayM;
+  });
+}
+/** A copy of the world with every size of the drift set to nought in a copy of the config: the lengths' drift and turn, and the bob they share. */
+function stillWorld(): World {
+  const config = structuredClone(sources.config) as typeof sources.config;
+  const afloat = afloatOf({ ...sources, config });
+  afloat.bobM = 0;
+  for (const length of Object.values(afloat.lengths)) { length.driftM = 0; length.turnDeg = 0; }
+  return { ...world, sources: { ...sources, config } };
+}
 
 describe('the causeway', () => {
   it('draws every thing of its area of the layout once: every head that has a built form as its model where the layout has its thing, with a file for every tier, and every other thing as a stand-in at its size and place', () => {
@@ -104,6 +160,8 @@ describe('the causeway', () => {
     // Before the cut: the built files of the table's own rows and no grey slab. From the cut on: the table's cut rows where it has them; where it has none, the slot's grey pieces, every one fallen.
     const drawnRight = (things: DrawList, cut: boolean): boolean => {
       const built = builtVines(sources, cut);
+      // From the cut on, where the table has the cut file: its nodes, the lengths on the water within their bounds (cutDrawnRight, above; the lead's ruling VD-3 of Dec 14, 2026, R1).
+      if (cut && built.length > 0) return cutDrawnRight(things);
       if (built.length > 0) return JSON.stringify(things) === JSON.stringify(built);
       const pieces = standInsOf(things);
       if (pieces.length !== things.length) return false;
@@ -118,6 +176,63 @@ describe('the causeway', () => {
     expect(drawnRight([...whole.filter((t) => (t as { part?: string }).part === vinesPart), standInOf(UNIT, vinesSolid)], false)).toBe(false);
     expect(twice(whole, vinesPart)).toBe(false);
     expect(twice([...whole, standInOf(UNIT, vinesSolid)], vinesPart)).toBe(true);
+    // From the cut on (the lead's ruling VD-3 of Dec 14, 2026, R1), at every state the route stands in from the cut
+    // and at ticks through the take: the things of the vines' part are the nodes of the cut file, each once and no
+    // other thing; with every size of the drift set to nought in a copy of the config all of them stand at the
+    // table's rest exactly, which is what the equality with the cut file held before the lengths drifted.
+    const partThings = (state: ReturnType<typeof stateIn>, tick: number, of: World = world): DrawList => drawing.draw(state.slots[UNIT] as CausewaySlot, tick, of).filter((t) => (t as { part?: string }).part === vinesPart);
+    const rest = restVines();
+    const table = (vinesTable as ModelTable).parts.find((row) => row.part === vinesPart && row.piece === 'cut');
+    expect(rest.map((model) => model.node)).toEqual(table?.nodes?.map((node) => node.node));
+    expect(rest.map((model) => model.pose)).toEqual(table?.nodes?.map((node) => node.at));
+    const names = Object.keys(afloatOf(sources).lengths);
+    expect(names.length).toBeGreaterThan(0);
+    expect(names.filter((name) => !rest.some((model) => model.node === name))).toEqual([]);
+    const way = wayStates();
+    const fromCut = way.slice(way.indexOf(cutRow(world, UNIT).row.to));
+    expect(fromCut.length).toBeGreaterThan(0);
+    const still = stillWorld();
+    let adrift = 0;
+    for (const stateId of fromCut) {
+      const state = stateIn(UNIT, stateId);
+      for (const tick of [0, 1, 59, 600, 9727, 20000, 41393]) {
+        const things = partThings(state, tick);
+        expect(drawnRight(things, true), `${stateId} at tick ${tick}`).toBe(true);
+        expect(JSON.stringify(partThings(state, tick, still)), `${stateId} at tick ${tick}, no drift`).toBe(JSON.stringify(rest));
+        if (JSON.stringify(things) !== JSON.stringify(rest)) adrift += 1;
+        // Every node the config does not name afloat: at the table's rest, number for number, whatever the tick.
+        expect(JSON.stringify(things.filter((t) => !names.includes((t as BuiltModel).node ?? ''))), `${stateId} at tick ${tick}`).toBe(JSON.stringify(rest.filter((t) => !names.includes(t.node ?? ''))));
+      }
+    }
+    // The check is not held by lengths that lie still: with the config's sizes they stand off their rest.
+    expect(adrift).toBeGreaterThan(0);
+    // The broken copies of the cut file's things: a node dropped, doubled, added; two in the other order; the whole
+    // file in their place, as it was drawn before; a node that is not afloat moved; a length afloat out of its bound;
+    // another field of a thing changed.
+    const good = partThings(stateIn(UNIT, fromCut[fromCut.length - 1]), 600) as BuiltModel[];
+    expect(cutDrawnRight(good)).toBe(true);
+    const at = (name: string): number => good.findIndex((t) => t.node === name);
+    const dry = good.findIndex((t) => !names.includes(t.node ?? ''));
+    const moved = (t: BuiltModel, by: number): BuiltModel => ({ ...t, pose: { p: [t.pose.p[0] + by, t.pose.p[1], t.pose.p[2]], q: t.pose.q } });
+    expect(cutDrawnRight(good.filter((_, i) => i !== dry))).toBe(false);
+    expect(cutDrawnRight(good.filter((_, i) => i !== at(names[0])))).toBe(false);
+    expect(cutDrawnRight([...good, good[dry]])).toBe(false);
+    expect(cutDrawnRight([...good.slice(0, dry), good[dry], ...good.slice(dry)])).toBe(false);
+    expect(cutDrawnRight(good.map((t, i) => (i === dry ? good[at(names[0])] : t)))).toBe(false);
+    expect(cutDrawnRight([...good, { ...good[dry], node: 'no-node-of-the-file', piece: 'cut:no-node-of-the-file' }])).toBe(false);
+    expect(cutDrawnRight([...good, standInOf(UNIT, vinesSolid)])).toBe(false);
+    expect(cutDrawnRight([good[1], good[0], ...good.slice(2)])).toBe(false);
+    expect(cutDrawnRight(builtVines(sources, true))).toBe(false);
+    expect(cutDrawnRight(good.map((t, i) => (i === dry ? moved(t, 1e-6) : t)))).toBe(false);
+    expect(cutDrawnRight(good.map((t, i) => (i === dry ? { ...t, file: `${t.file}.other` } : t)))).toBe(false);
+    for (const name of names) {
+      const bound = afloatOf(sources).lengths[name].strayM;
+      expect(cutDrawnRight(good.map((t) => (t.node === name ? moved(t, bound * 2) : t))), name).toBe(false);
+      // A length turned half round about an axis of its own: far out of its bound.
+      expect(cutDrawnRight(good.map((t) => (t.node === name ? { ...t, pose: { p: t.pose.p, q: [t.pose.q[1], -t.pose.q[0], t.pose.q[3], -t.pose.q[2]] } } : t))), name).toBe(false);
+      // At its rest it is within its bound: the bound is about the rest.
+      expect(cutDrawnRight(good.map((t) => (t.node === name ? rest[at(name)] : t))), name).toBe(true);
+    }
   });
 
   it('is cut by the swings of the hand that holds the machete, and reports the cut to the table once', () => {
@@ -150,6 +265,55 @@ describe('the causeway', () => {
     const a = run();
     expect(run()).toEqual(a);
     expect(a[1]).not.toEqual(a[0]);
-    expect(a[a.length - 1]).toEqual(a[a.length - 2]);
+    // The two last frames, both drawn after the fall's time is over (the lead's ruling VD-5 of Dec 14, 2026, on the row that stood here and held them
+    // equal): they are equal in everything but the poses of the nodes that the scene's own list names afloat (./draw.ts, afloatOf: the names of
+    // `units.causeway.build.afloat.lengths`); each of those stands within its own stray bound of its rest, the bound read from the config (strayOf, above);
+    // and with every size of the drift set to nought in a copy of the config the two frames are wholly equal, as they were before the lengths drifted.
+    // That the same tick drawn twice gives the same frame with the drift on is held by the two rows above: every frame of `run` is drawn with the config's drift.
+    const afloat = afloatOf(sources).lengths;
+    const isAfloat = (thing: DrawList[number]): boolean => thing.is === 'model' && thing.part === vinesPart && thing.node !== undefined && Object.hasOwn(afloat, thing.node);
+    const thingsOf = (frame: string): DrawList => JSON.parse(frame) as DrawList;
+    const butAfloatPoses = (frame: DrawList): string => JSON.stringify(frame.map((thing) => (isAfloat(thing) ? { ...thing, pose: null } : thing)));
+    const last = thingsOf(a[a.length - 1]);
+    const before = thingsOf(a[a.length - 2]);
+    expect(butAfloatPoses(last)).toEqual(butAfloatPoses(before));
+    const rest = restVines();
+    for (const frame of [before, last]) {
+      const lengths = frame.filter(isAfloat) as BuiltModel[];
+      expect(lengths.map((thing) => thing.node).sort()).toEqual(Object.keys(afloat).sort());
+      for (const thing of lengths) expect(strayOf(afloat[thing.node!], rest.find((model) => model.node === thing.node)!.pose, thing.pose), thing.node).toBeLessThanOrEqual(afloat[thing.node!].strayM);
+      expect(cutDrawnRight(frame.filter((thing) => (thing as { part?: string }).part === vinesPart))).toBe(true);
+    }
+    // The lengths do drift between the two frames: the rows above are not held by lengths that lie still.
+    expect(a[a.length - 1]).not.toEqual(a[a.length - 2]);
+    // With every size of the drift at nought, the same run: the two last frames wholly equal.
+    const still = stillWorld();
+    const runStill = () => {
+      let state = swing(stateIn(UNIT, tableBefore(row.id)), UNIT, bladeHand(UNIT), cutBuildOf(sources, UNIT).swings);
+      const frames = [JSON.stringify(drawing.draw(state.slots[UNIT] as CausewaySlot, state.tick, still))];
+      for (let i = 0; i < fallTicks(world, UNIT) + 2; i++) {
+        state = swing(state, UNIT, bladeHand(UNIT), 1);
+        frames.push(JSON.stringify(drawing.draw(state.slots[UNIT] as CausewaySlot, state.tick, still)));
+      }
+      return frames;
+    };
+    const b = runStill();
+    expect(b.length).toBe(a.length);
+    expect(b[b.length - 1]).toEqual(b[b.length - 2]);
+    // The drift moves nothing but the lengths afloat: beside their poses, the last frame is the same with it and without it.
+    expect(butAfloatPoses(thingsOf(b[b.length - 1]))).toEqual(butAfloatPoses(last));
+    // The broken copies: a node that the list does not name afloat moved in the last frame, by the least step; any other thing of the frame moved; another
+    // field of a length afloat changed; a thing dropped; and a length afloat set out of its bound.
+    const dry = last.findIndex((thing) => thing.is === 'model' && thing.part === vinesPart && !isAfloat(thing));
+    const wet = last.findIndex(isAfloat);
+    const other = last.findIndex((thing) => (thing as { part?: string }).part !== vinesPart && (thing as { pose?: Pose }).pose !== undefined);
+    expect(dry).toBeGreaterThanOrEqual(0); expect(wet).toBeGreaterThanOrEqual(0); expect(other).toBeGreaterThanOrEqual(0);
+    const nudged = (thing: DrawList[number], by: number): DrawList[number] => { const pose = (thing as { pose: Pose }).pose; return { ...thing, pose: { p: [pose.p[0] + by, pose.p[1], pose.p[2]], q: pose.q } } as DrawList[number]; };
+    expect(butAfloatPoses(last.map((thing, i) => (i === dry ? nudged(thing, 1e-9) : thing)))).not.toEqual(butAfloatPoses(before));
+    expect(butAfloatPoses(last.map((thing, i) => (i === other ? nudged(thing, 1e-9) : thing)))).not.toEqual(butAfloatPoses(before));
+    expect(butAfloatPoses(last.map((thing, i) => (i === wet ? { ...thing, file: 'another.glb' } as DrawList[number] : thing)))).not.toEqual(butAfloatPoses(before));
+    expect(butAfloatPoses(last.filter((_, i) => i !== wet))).not.toEqual(butAfloatPoses(before));
+    const far = nudged(last[wet], afloat[(last[wet] as BuiltModel).node!].strayM * 2) as BuiltModel;
+    expect(strayOf(afloat[far.node!], rest.find((model) => model.node === far.node)!.pose, far.pose)).toBeGreaterThan(afloat[far.node!].strayM);
   });
 });
