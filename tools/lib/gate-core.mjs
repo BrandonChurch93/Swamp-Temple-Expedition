@@ -367,7 +367,7 @@ const machine0 = [
   { line: 'machine check: no tracked file over `repo.maxFileMb`', run: checkFileSizes },
 ];
 
-// From Phase 1 on a gate line has no check written here yet. Its line is printed as not there.
+// A gate line with no check written yet is printed as not there, in any phase. The checks of the phases stand further down.
 // These machine checks are due in every task, so every later gate runs them too.
 const machineAlways = [
   { line: 'machine check: the approved pictures match `references/approved/MANIFEST.sha256`', run: checkManifest },
@@ -1097,9 +1097,9 @@ const phase3 = [
 //   a comparison image a picture      the kept, committed records of `npm run keep` over `npm run compare` (kit/05-ARCHITECTURE.md, The
 //                                     helper commands, the rows of compare and keep; kit/06-ASSETS.md: "Kept stills and comparison images (`out/`)");
 //   the walk and the set-back lists   the reports of `npm run walk`, as the line of Phase 2 reads them.
-// Three lines have no check, and read "not there" until the lead rules where the record of each lies: a walker's still for every low
-// view (the kit names `out/work/stills/`, which git does not hold, and the kept stills of `out/`, and does not say which holds this
-// record), the escape test of step 2 with its numbers, and the log lists on the built `logrun`. No place is guessed for them.
+// The three other lines have their checks too, by the lead's ruling of where the record of each lies (Dec 9, 2026, 4:16 PM MT,
+// under "Phase 4: the three lines whose record lies under out/keep" below): a walker's still for every low view, the escape test of
+// step 2 with its numbers, and the log lists on the built `logrun`. So each of the eight lines of this gate has a check.
 
 const phase4Text = (ctx) => phaseText(ctx.read('kit/08-BUILD-ORDER.md') || '', 4);
 
@@ -1309,8 +1309,8 @@ function keptWalkReports(ctx, committed) {
  * The lists of one test of the walk, read from the walk tool's kept reports. A report belongs to the test where it carries
  * the block `block`, as a report of `npm run walk -- --set-backs` carries `setBackList`: the list's `name`, the tool's own
  * `verdict` (PASS or FAIL) with its `why`, and `inputsSha256`, the hash of the list it was played from. Where the walk
- * tool of the head writes no such block (walk's `--logs` writes `logList` once its log lists are merged; nothing writes
- * `escapeList` yet), or no report with it is kept, the line reads not there. A report played on a stand-in world, or by another code, config or layout than the
+ * tool of the head writes no such block (walk's `--logs` writes `logList`, src/walk/loglists.ts; its `--escape` writes
+ * `escapeList`, src/walk/escapelists.ts), or no report with it is kept, the line reads not there. A report played on a stand-in world, or by another code, config or layout than the
  * head's, is no record of this head. `judge(lists)` gives { faults, missing, numbers } for the lists that count.
  */
 function keptListsLine(ctx, { block, what, judge }) {
@@ -1387,7 +1387,7 @@ export function escapeTestLine(ctx) {
  * verdict and the hash it gives `run` (untouched, or hit), `start` (the start's number in the order of the starts, a whole
  * number from 0), `starts` (how many starts the run has) and `apartSeconds`. The line is met by five lists whose start
  * numbers follow each other, each untouched, and one more that starts outside that row and is hit: A COUNT OF FIVE PASSES
- * THAT DO NOT FOLLOW EACH OTHER IS NOT THE LINE. Until the tool writes the number the line reads not there. The lists are of
+ * THAT DO NOT FOLLOW EACH OTHER IS NOT THE LINE. The tool writes these numbers; a kept list without one keeps the line at not there. The lists are of
  * one run, 0.1 s apart, one report a start. The tool's verdict is held against the report's own counts: an untouched list
  * with a touch or a set-back is a fault, and so is a hit list that no log set back. That `logrun` is built is the line of
  * the stand-ins' own (no stand-in left); this line holds that no report was played on a stand-in world.
@@ -1413,7 +1413,7 @@ export function logListsLine(ctx) {
       else if (place(start) && given(starts) && start >= starts) faults.push(`${name}: logList.start (${start}) is no start of a run of ${starts} starts`);
       if (given(apartSeconds) && !(typeof apartSeconds === 'number' && apartSeconds > 0)) faults.push(`${name}: logList.apartSeconds is no number over 0`);
     }
-    // Until the tool writes the start's number, and the run it is a start of, a row of starts cannot be read.
+    // A kept list that lacks the start's number, or the run it is a start of, cannot be read as a row of starts: the tool writes both.
     const unnumbered = lists.filter((r) => !given(r.list.start));
     if (unnumbered.length) missing.push(`${unnumbered.length} of the ${lists.length} lists give no start number (logList.start): ${names(unnumbered)}`);
     const unsized = lists.filter((r) => !given(r.list.starts) || !given(r.list.apartSeconds));
