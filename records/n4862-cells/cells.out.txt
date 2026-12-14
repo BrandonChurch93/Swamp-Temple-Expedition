@@ -1,0 +1,41 @@
+file 5090072 B; json 3496 B; binary 5086548 B
+ surface wet-wall-block-stone : 39833 points, 75802 triangles, 2389980 B of points ( 60.0 B a point ), 454812 B of index ( 6.0 B a triangle ); ({'_TONE': ('SCALAR', 'f4'), 'POSITION': ('VEC3', 'f4'), 'NORMAL': ('VEC3', 'f4'), 'TEXCOORD_0': ('VEC2', 'f4'), 'TANGENT': ('VEC4', 'f4'), 'COLOR_0': ('VEC4', 'u2')}, 'u2')
+ surface mural-paint : 33966 points, 11322 triangles, 2173824 B of points ( 64.0 B a point ), 67932 B of index ( 6.0 B a triangle ); ({'_TINT': ('SCALAR', 'f4'), '_TONE': ('SCALAR', 'f4'), 'POSITION': ('VEC3', 'f4'), 'NORMAL': ('VEC3', 'f4'), 'TEXCOORD_0': ('VEC2', 'f4'), 'TANGENT': ('VEC4', 'f4'), 'COLOR_0': ('VEC4', 'u2')}, 'u2')
+
+  legs of the stone's triangles on this face (mm): across, 10th/50th/90th of 100: [7.93, 8.0, 8.07] up: [7.94, 7.98, 8.02] triangles 31702
+
+stone patches : net 7.98 mm (the median leg of its triangles on the face); 1174 px a metre at 2720 wide there, so a cell is 9.4 px at 2720 and 2.2 px at 640
+  paint on it: 4088 triangles, 0.2449 m2; its edge (sides no second piece shares): 14.79 m in 1800 sides
+  cells of 1/2 (4.0 mm) in the cells the edge runs through: 2278 cells -> +16657 triangles, +6834 points, +509982 B
+  cells of 1/2 (4.0 mm) in those and the cells within 6 mm (a flank): 5406 cells -> +35086 triangles, +16218 points, +1183596 B
+  cells of 1/4 (2.0 mm) in the cells the edge runs through: 2278 cells -> +77307 triangles, +34170 points, +2514042 B
+  cells of 1/4 (2.0 mm) in those and the cells within 6 mm (a flank): 5406 cells -> +170130 triangles, +81090 points, +5886180 B
+
+  legs of the stone's triangles on this face (mm): across, 10th/50th/90th of 100: [6.0, 6.03, 6.07] up: [5.96, 6.0, 6.04] triangles 19800
+
+stone rings : net 6.02 mm (the median leg of its triangles on the face); 1174 px a metre at 2720 wide there, so a cell is 7.1 px at 2720 and 1.7 px at 640
+  paint on it: 3636 triangles, 0.102 m2; its edge (sides no second piece shares): 9.81 m in 1404 sides
+  cells of 1/2 (3.0 mm) in the cells the edge runs through: 1979 cells -> +14429 triangles, +5937 points, +442794 B
+  cells of 1/2 (3.0 mm) in those and the cells within 6 mm (a flank): 5513 cells -> +34585 triangles, +16539 points, +1199850 B
+  cells of 1/4 (1.5 mm) in the cells the edge runs through: 1979 cells -> +67035 triangles, +29685 points, +2183310 B
+  cells of 1/4 (1.5 mm) in those and the cells within 6 mm (a flank): 5513 cells -> +169911 triangles, +82695 points, +5981166 B
+
+  legs of the stone's triangles on this face (mm): across, 10th/50th/90th of 100: [5.96, 5.98, 6.02] up: [6.0, 6.05, 6.07] triangles 10638
+
+stone disc over crescent : net 6.01 mm (the median leg of its triangles on the face); 1174 px a metre at 2720 wide there, so a cell is 7.1 px at 2720 and 1.7 px at 640
+  paint on it: 3598 triangles, 0.0318 m2; its edge (sides no second piece shares): 7.55 m in 1360 sides
+  cells of 1/2 (3.0 mm) in the cells the edge runs through: 588 cells -> +3918 triangles, +1764 points, +129348 B
+  cells of 1/2 (3.0 mm) in those and the cells within 6 mm (a flank): 1084 cells -> +6820 triangles, +3252 points, +236040 B
+  cells of 1/4 (1.5 mm) in the cells the edge runs through: 588 cells -> +18810 triangles, +8820 points, +642060 B
+  cells of 1/4 (1.5 mm) in those and the cells within 6 mm (a flank): 1084 cells -> +33468 triangles, +16260 points, +1176408 B
+
+all three stones, the cells the edge runs through , 1/2: +35004 triangles, +1082124 B
+
+all three stones, those and the cells within 6 mm (a flank) , 1/2: +76491 triangles, +2619486 B
+
+all three stones, the cells the edge runs through , 1/4: +163152 triangles, +5339412 B
+
+all three stones, those and the cells within 6 mm (a flank) , 1/4: +373509 triangles, +13043754 B
+
+the paint now: 33966 points, 11322 triangles, 2241756 B
+the paint on the stones' own nets, with one more number a point (4 B): about 12279 cells -> 24558 triangles, 13507 points shared, 1213166 B; against now: -1028590 B
