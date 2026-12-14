@@ -4,6 +4,7 @@
 // out/work/tests/ that the run makes and removes.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, rmdirSync, statSync, symlinkSync, writeFileSync, appendFileSync } from 'node:fs';
+import { connect } from 'node:net';
 import { basename } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DRAW_FLAGS } from '../../tools/lib/browser.mjs';
@@ -145,38 +146,70 @@ describe('the Chrome of the machine', () => {
     for (const nothing of [null, undefined, {}, { renderer: '' }, { renderer: 42 }]) expect(softwareWords(nothing)).toMatch(/the page says nothing of the renderer it draws with/);
   });
 
-  /** A stand-in browser and server for openLocal: nothing is started. `info` is what the page's info() gives. */
+  /**
+   * A stand-in browser for openLocal: nothing is started. `info` is what the page's info() gives. The server is no
+   * stand-in any longer (the lead's rulings FC-8, point 3, and FC-9 of Dec 14, 2026): the page is opened through the one
+   * door, openShowcase of tools/lib/capture.mjs, which serves the built site itself (dist/, npm run build).
+   */
   function fakeBrowser(graphics) {
-    const seen = { launched: [], gone: [], formats: [], browserClosed: 0, serverClosed: 0 };
+    const seen = { launched: [], gone: [], formats: [], asked: [], browserClosed: 0 };
     const page = {
       on: () => {},
       goto: async (url) => { seen.gone.push(url); },
       waitForFunction: async () => true,
-      evaluate: async (_fn, arg) => { if (arg && typeof arg === 'object' && 'w' in arg) { seen.formats.push(arg); return null; } return { graphics, hashes: { commit: COMMIT }, world: null }; },
+      evaluate: async (_fn, arg) => { if (arg && typeof arg === 'object' && 'w' in arg) { seen.formats.push(arg); return null; } seen.asked.push(arg); return { graphics, hashes: { commit: COMMIT }, world: null }; },
     };
     const browser = { newContext: async (given) => { seen.context = given; return { newPage: async () => page, close: async () => {} }; }, version: () => 'a Chrome 1.2', close: async () => { seen.browserClosed += 1; } };
-    return { seen, launch: async (given) => { seen.launched.push(given); return browser; }, serve: async () => ({ url: 'http://127.0.0.1:1/', close: async () => { seen.serverClosed += 1; } }) };
+    return { seen, launch: async (given) => { seen.launched.push(given); return browser; } };
   }
+  /** Whether a program of this machine answers at 127.0.0.1 and the port: the door's own server, while it is open. */
+  const answersAt = (port) => new Promise((done) => {
+    const socket = connect({ host: '127.0.0.1', port });
+    const end = (answer) => { socket.destroy(); done(answer); };
+    socket.setTimeout(1500, () => end(false));
+    socket.once('connect', () => end(true));
+    socket.once('error', () => end(false));
+  });
+  const siteIsBuilt = () => expect(existsSync(rootPath('dist', 'index.html')), 'this case opens through the door, which serves the built site: run `npm run build` first').toBe(true);
 
   it('is started with the local flags and the path found, and gives a session in the form of the capture module', async () => {
+    siteIsBuilt();
     const fake = fakeBrowser(APPLE);
-    const session = await openLocal({ width: 3840, height: 2160, tier: 'film', query: { scene: 'world' }, chrome: '/my/chrome', platform: 'darwin', env: {}, exists: () => true, launch: fake.launch, serve: fake.serve });
+    const session = await openLocal({ width: 3840, height: 2160, tier: 'film', query: { scene: 'world' }, chrome: '/my/chrome', platform: 'darwin', env: {}, exists: () => true, launch: fake.launch });
     expect(fake.seen.launched).toEqual([{ executablePath: '/my/chrome', args: localFlags({ platform: 'darwin' }) }]);
-    expect(fake.seen.gone).toEqual(['http://127.0.0.1:1/?mode=capture&tier=film&scene=world']);
+    // The page was sent once, to the door's own address: 127.0.0.1 at the door's own port, read from what the door
+    // hands back, with the query the door built. The door's server answers there while the session is open.
+    const address = new URL(session.url);
+    expect(fake.seen.gone).toEqual([session.url]);
+    expect([address.protocol, address.hostname, address.pathname, address.search]).toEqual(['http:', '127.0.0.1', '/', '?mode=capture&tier=film&scene=world']);
+    expect(Number(address.port)).toBeGreaterThan(0);
+    expect(await answersAt(Number(address.port))).toBe(true);
     // The window stays small; the frame's own size is set on the page.
     expect(fake.seen.context.viewport).toEqual({ width: 1280, height: 720 });
     expect(fake.seen.formats).toEqual([{ w: 3840, h: 2160 }]);
     expect(session.browser).toMatchObject({ version: 'a Chrome 1.2', executablePath: '/my/chrome', foundBy: '--chrome', flags: localFlags({ platform: 'darwin' }) });
     expect(session.info.graphics).toEqual(APPLE);
     await session.close();
-    expect([fake.seen.browserClosed, fake.seen.serverClosed]).toEqual([1, 1]);
+    // The browser is closed once, and what the door opened is closed: nothing answers at the door's port any longer.
+    expect(fake.seen.browserClosed).toBe(1);
+    expect(await answersAt(Number(address.port))).toBe(false);
   });
 
-  it('closes the browser and sets no frame where the page says it draws in software', async () => {
+  it('closes the browser and draws no frame where the page says it draws in software: one size is set, by the door, then the refusal', async () => {
+    siteIsBuilt();
     const fake = fakeBrowser(SWIFT);
-    await expect(openLocal({ width: W, height: H, tier: 'film', platform: 'darwin', env: {}, exists: () => true, launch: fake.launch, serve: fake.serve })).rejects.toThrow(/a software renderer, not a graphics card/);
-    expect(fake.seen.formats).toEqual([]);
-    expect([fake.seen.browserClosed, fake.seen.serverClosed]).toEqual([1, 1]);
+    await expect(openLocal({ width: W, height: H, tier: 'film', platform: 'darwin', env: {}, exists: () => true, launch: fake.launch })).rejects.toThrow(/a software renderer, not a graphics card/);
+    // Exactly one size was set, the one the door sets: the door is the one place that sets a size, and it sets it
+    // before the page's words of its renderer can be read (FC-9, point 4).
+    expect(fake.seen.formats).toEqual([{ w: W, h: H }]);
+    // No take was loaded and no frame drawn or kept: but for the size, the page was handed nothing, only asked its words.
+    expect(fake.seen.asked.filter((arg) => arg !== undefined)).toEqual([]);
+    // The browser is closed once, and what the door opened is closed: nothing answers at the port the page was sent to.
+    expect(fake.seen.browserClosed).toBe(1);
+    expect(fake.seen.gone).toHaveLength(1);
+    const address = new URL(fake.seen.gone[0]);
+    expect(address.hostname).toBe('127.0.0.1');
+    expect(await answersAt(Number(address.port))).toBe(false);
   });
 });
 

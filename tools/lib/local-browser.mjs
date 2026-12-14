@@ -3,6 +3,10 @@
 // tools/lib/browser.mjs, the one place every other tool starts a browser, asks for software drawing by name and is not
 // touched: this file is the second place, and it never asks for software drawing.
 //
+// IT IS A LAUNCHER AND SENDS NO PAGE ANYWHERE (the lead's ruling FC-8 of Dec 14, 2026, point 3). It starts the browser
+// program and hands the browser back to the one door, openShowcase of tools/lib/capture.mjs, which serves the site,
+// builds the address and opens the page, whichever browser it is handed. No address is given to it or built in it.
+//
 // NEVER YET RUN ON A MACHINE WITH A GRAPHICS CARD (Dec 14, 2026). No machine of the build has one. The flags below are
 // a first choice, a pure function under test; which flags a given Chrome needs to draw on its card is not measured.
 // What decides is not a flag but the page's own words: the page says which renderer drew (info().graphics.renderer), and
@@ -67,57 +71,41 @@ export function softwareWords(graphics) {
 }
 
 /**
- * Opens the page of the built site in the machine's Chrome, in capture mode, as tools/lib/capture.mjs opens it in the
- * build's own browser: the same address, the same wait for the page's own word that it is ready, the same fixed frame.
- * Then the page's words of its renderer are read, and a software renderer is refused before anything is drawn.
- * `launch({ executablePath, args })` starts the browser and `serve()` serves dist/; both are handed in by a test, which
- * starts neither. Returns a session in the form capture.mjs gives: { page, info, loadSeconds, url, messages, browser, close }.
+ * The launcher of the machine's Chrome, for the one door every page is opened at (openShowcase of
+ * tools/lib/capture.mjs; the lead's ruling FC-8 of Dec 14, 2026, point 3). `start()` only starts the browser program
+ * and hands the browser back, in the form the door takes from tools/lib/browser.mjs: { browser, build, kind }. It is
+ * given no address and builds none: the site is served, the address built and the page sent there by the door alone.
+ * The Chrome is found before anything is started, and a path where none lies throws here in words.
+ * `launch({ executablePath, args })` starts the browser; a test hands it in and starts none.
  */
-export async function openLocal({ width, height, tier, query = {}, chrome, platform = process.platform, env = process.env, exists = existsSync, launch = null, serve = null } = {}) {
-  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) throw new Error('the page is opened at a width and a height, in whole pixels');
+export function localLauncher({ chrome, platform = process.platform, env = process.env, exists = existsSync, launch = null } = {}) {
   const found = findChrome({ flag: chrome, platform, env, exists });
-  const args = localFlags({ platform });
+  const flags = localFlags({ platform });
   const startBrowser = launch ?? (async (given) => (await import('playwright-core')).chromium.launch({ ...given, headless: true }));
-  const startServer = serve ?? (async () => (await import('./serve.mjs')).serveDist());
-  const started = process.hrtime.bigint();
-  const server = await startServer();
-  let browser = null;
-  try {
-    browser = await startBrowser({ executablePath: found.executablePath, args });
-    // The page's own size is small and fixed: a frame is read from the drawing buffer, never from the window.
-    const context = await browser.newContext({ viewport: { width: Math.min(width, 1280), height: Math.min(height, 720) }, deviceScaleFactor: 1, colorScheme: 'dark', reducedMotion: 'no-preference' });
-    const page = await context.newPage();
-    const messages = [];
-    page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') messages.push(`${m.type()}: ${m.text()}`); });
-    page.on('pageerror', (e) => messages.push(`pageerror: ${e.message}`));
-    const params = new URLSearchParams({ mode: 'capture', ...(tier ? { tier } : {}), ...Object.fromEntries(Object.entries(query).map(([k, v]) => [k, String(v)])) });
-    const url = `${server.url}?${params.toString()}`;
-    await page.goto(url, { waitUntil: 'load', timeout: 180000 });
-    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 180000 });
-    let info;
-    try {
-      info = await page.evaluate(async () => { await window.showcase.ready; return window.showcase.info(); });
-    } catch (e) {
-      throw new Error(`The page did not become ready. ${e.message}${messages.length ? `\nThe page said:\n${messages.join('\n')}` : ''}`);
-    }
-    // The page's own words of its renderer, before a size is set or a frame drawn.
-    const software = softwareWords(info?.graphics);
-    if (software) throw new Error(`${software[0].toUpperCase()}${software.slice(1)}.`);
-    await page.evaluate(({ w, h }) => window.showcase.setFormat({ width: w, height: h }), { w: width, h: height });
-    info = await page.evaluate(() => window.showcase.info());
-    const loadSeconds = Number(process.hrtime.bigint() - started) / 1e9;
-    return {
-      page, info, loadSeconds, url, messages,
-      browser: { build: null, kind: 'the machine\'s Chrome', version: browser.version(), executablePath: found.executablePath, foundBy: found.from, flags: args },
-      async close() {
-        await context.close().catch(() => undefined);
-        await browser.close().catch(() => undefined);
-        await server.close();
-      },
-    };
-  } catch (e) {
-    if (browser) await browser.close().catch(() => undefined);
-    await server.close();
-    throw e;
+  return {
+    executablePath: found.executablePath, foundBy: found.from, flags,
+    start: async () => ({ browser: await startBrowser({ executablePath: found.executablePath, args: flags }), build: null, kind: 'the machine\'s Chrome' }),
+  };
+}
+
+/**
+ * Opens the page of the built site in the machine's Chrome: through the one door, handed the launcher above and nothing
+ * else of its own. So the site is served, the address built, the page's readiness waited for and the frame's size set
+ * exactly as for the build's own browser. Then the page's words of its renderer are read, and a software renderer is
+ * refused before a frame is drawn: the session is closed and nothing of it is handed on.
+ * `door` is openShowcase of the capture module; a test hands in a stand-in. Returns the door's session, with the path
+ * of the Chrome, how it was found and its flags beside the browser's own words.
+ */
+export async function openLocal({ width, height, tier, query = {}, chrome, platform = process.platform, env = process.env, exists = existsSync, launch = null, door = null } = {}) {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) throw new Error('the page is opened at a width and a height, in whole pixels');
+  const local = localLauncher({ chrome, platform, env, exists, launch });
+  const open = door ?? (await import('./capture.mjs')).openShowcase;
+  const session = await open({ mode: 'capture', width, height, tier, query, launcher: local.start });
+  // The page's own words of its renderer, before a frame is drawn.
+  const software = softwareWords(session.info?.graphics);
+  if (software) {
+    await session.close();
+    throw new Error(`${software[0].toUpperCase()}${software.slice(1)}.`);
   }
+  return { ...session, browser: { ...session.browser, executablePath: local.executablePath, foundBy: local.foundBy, flags: local.flags } };
 }
