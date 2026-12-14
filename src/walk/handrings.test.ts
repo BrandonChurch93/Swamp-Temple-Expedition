@@ -1,0 +1,313 @@
+// The rings of the walker's hands (./marks.ts; the lead's ruling HR-1 of Dec 14, 2026): a ring is born where a
+// hand's act through a water stands in the tick's own list, at the act's place and in the act's own tick; none
+// without the act; two hands in one tick give two; a ring is kept and ended by walk.ringKeepSeconds; it is born
+// and kept while his feet stand in no water; the same inputs give the same rings, tick for tick; and his body's
+// mark and rings are the same bytes with a hand's ring beside them as without. The first worlds are the test's
+// own: a flat floor, dry or with water on it, and one system that reports the act where the test says, as the
+// scenes' system of the waters does (src/scenes/water.ts). The last is the site itself, with every system there
+// is. Every number is the config's or measured from the state.
+// Broken copies run by hand on Dec 14, 2026, each failed a test here: a ring keyed on the sound alone; a ring
+// that never leaves, and one kept a tick too long; one born a tick late; one ring a tick at most for both hands;
+// the block that makes the slot not widened for dry feet; the hands' rings not handed to the engine, and handed
+// under his body's name; a ring born with another strength than the config's.
+import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { markFaultsOf, type WaterMark } from '../core/draw.ts';
+import type { System, TickContext, TickEvent, TickInputs, Vec3, World, WorldState } from './contract.ts';
+import { drawing } from './draw.ts';
+import { turned } from './geometry.ts';
+import { HAND_ACT, HAND_PART, handActRow, handActsIn, handRingsOf, marksOf, ringKeepTicks, WALKER_PART, WALKER_SLOT, type WalkerRing, type WalkerWater } from './marks.ts';
+import { readWalkSources } from './sources-node.ts';
+import { makeState, makeWorld, presetPlace, stepState, stillInputs } from './state.ts';
+import { gatherSystems } from './systems.ts';
+import { SLOW_TEST_MS, flatFloor } from './testworld.ts';
+
+const sources = readWalkSources(resolve(__dirname, '..', '..'));
+const cfg = sources.config;
+const hz = cfg.clock.tickHz;
+const UNITS = Object.keys(cfg.units);
+/** A unit whose first state is one the table's row holds in, and one whose first state is not (each held to that below). */
+const PRESET = 'crossing';
+const DRY_PRESET = 'landing';
+const base = presetPlace(sources, PRESET);
+const SIDE_M = 400;
+const WADE_M = cfg.walk.build.wadeFullDepthM;
+const STRENGTH = cfg.walk.handRingStrength;
+const RING_KEYS = ['unit', 'at', 'bornTick', 'strength'];
+const HANDED_KEYS = ['part', 'unit', 'at', 'bornTick', 'strength'];
+
+const box = (at: Vec3, deep: number) => ({ kind: 'box' as const, centre: [at[0], at[1] + deep / 2, at[2]] as Vec3, size: [SIDE_M, deep, SIDE_M] as Vec3, turnYDeg: 0 });
+/** What the test's system does at a tick: nothing, or what it is given. */
+type Doing = (tick: TickContext) => void;
+/** A world of one flat floor at a preset's place, with water `depthM` deep standing on it (none at 0), and one system that does `doing` at every tick. */
+function worldOf(depthM: number, doing: Doing = () => {}, preset = PRESET): World {
+  const at = presetPlace(sources, preset);
+  const site: System<{ idle: true }> = {
+    name: 'site',
+    ground: () => ({ ...flatFloor({ x: at.p[0], y: at.p[1], z: at.p[2] }, SIDE_M), waters: depthM > 0 ? [{ id: 'test water', shape: box(at.p, depthM) }] : [] }),
+    make: () => ({ idle: true }),
+    step: (slot, tick) => { doing(tick); return slot; },
+  };
+  return makeWorld(sources, [site]);
+}
+/** The system's doing that reports the act of a hand through the water, as the scenes do, at the places a tick is given. */
+const reports = (places: (tick: number) => Vec3[]): Doing => (tick) => { for (const p of places(tick.tick)) tick.act({ verb: HAND_ACT.verb, thing: HAND_ACT.thing }, { p }); };
+const waterOf = (state: WorldState): WalkerWater | undefined => state.slots[WALKER_SLOT] as WalkerWater | undefined;
+const handsIn = (state: WorldState): readonly WalkerRing[] => waterOf(state)?.handRings ?? [];
+const forward = (still: TickInputs): TickInputs => ({ ...still, move: { forward: 1, right: 0, run: false } });
+/** The states of a walker over some ticks, with the list of each tick. */
+function run(world: World, ticks: number, inputs: (still: TickInputs, tick: number, state: WorldState) => TickInputs = (still) => still, preset = PRESET): { after: WorldState; events: TickEvent[] }[] {
+  const still = stillInputs(world);
+  let state = makeState(world, cfg.seed, preset);
+  const out: { after: WorldState; events: TickEvent[] }[] = [];
+  for (let t = 0; t < ticks; t += 1) {
+    const stepped = stepState(world, state, inputs(still, t, state));
+    out.push({ after: stepped.state, events: stepped.events });
+    state = stepped.state;
+  }
+  return out;
+}
+/** The surface of the test's water over a point of the plan: the place the scenes give with the act. */
+const onSurface = (dx: number, dz: number, depthM: number): Vec3 => [base.p[0] + dx, base.p[1] + depthM, base.p[2] + dz];
+const plain = makeWorld(sources, []);
+const ROW = handActRow(plain) as string;
+const row = plain.table.free.find((f) => f.id === ROW);
+const KEEP = ringKeepTicks(plain);
+
+describe('the rings of the walker\'s hands', () => {
+  it('stand on the table\'s own row of the act, which holds in the first state of the test\'s unit and not in the dry one\'s, and on a strength of the config that is weaker than a wading step\'s', () => {
+    expect(ROW).toBeDefined();
+    expect(row?.verb).toBe(HAND_ACT.verb);
+    expect(row?.thing).toBe(HAND_ACT.thing);
+    expect(row?.cues.length).toBeGreaterThan(0);
+    expect(row?.holds).not.toBe('every state');
+    expect(row?.holds).toContain(makeState(plain, cfg.seed, PRESET).walker.table.at);
+    expect(row?.holds).not.toContain(makeState(plain, cfg.seed, DRY_PRESET).walker.table.at);
+    expect(STRENGTH).toBeGreaterThan(0);
+    expect(STRENGTH).toBeLessThanOrEqual(1);
+    // A step's ring has the share of him that stands under the water: in water of the full wading depth, that depth over his height.
+    const wading = makeState(worldOf(WADE_M), cfg.seed, PRESET);
+    const step = waterOf(wading)?.rings?.[0].strength as number;
+    expect(step).toBeGreaterThan(0);
+    expect(STRENGTH).toBeLessThan(step);
+    expect(HAND_PART).not.toBe(WALKER_PART);
+    expect(KEEP).toBe(Math.round(cfg.walk.ringKeepSeconds * hz));
+  });
+
+  it('one is born at the act\'s place, in the act\'s own tick, with the unit of the state he is in and the config\'s strength; his body\'s mark and rings are the same bytes as without it', () => {
+    const p = onSurface(0.4, 0.3, WADE_M);
+    const AT = 5;
+    const with1 = run(worldOf(WADE_M, reports((t) => (t === AT ? [p] : []))), 2 * AT, forward);
+    const without = run(worldOf(WADE_M), 2 * AT, forward);
+    with1.forEach(({ after, events }, i) => {
+      const acted = events.some((e) => e.kind === 'table' && e.act === ROW);
+      expect(acted, `tick ${after.tick}`).toBe(after.tick === AT);
+      const hands = handsIn(after);
+      if (after.tick < AT) expect(waterOf(after)?.handRings).toBeUndefined();
+      else {
+        expect(hands).toEqual([{ unit: PRESET, at: p, bornTick: AT, strength: STRENGTH }]);
+        expect(Object.keys(hands[0]).sort()).toEqual([...RING_KEYS].sort());
+        expect(UNITS).toContain(hands[0].unit);
+      }
+      // His body's part of the slot, and the rest of the state, are as they are without the hand's ring.
+      const { handRings: _hands, ...body } = waterOf(after) as WalkerWater;
+      expect(JSON.stringify(body)).toBe(JSON.stringify(waterOf(without[i].after)));
+      expect(JSON.stringify(after.walker)).toBe(JSON.stringify(without[i].after.walker));
+      expect(body.mark).toBeDefined();
+    });
+    // The place is the list's own: the one the act's cue came with.
+    const cue = with1[AT - 1].events.find((e) => e.kind === 'cue' && e.from === ROW);
+    expect(cue && cue.kind === 'cue' ? cue.p : undefined).toEqual(p);
+  });
+
+  it('none is born without the act: not at a tick whose list has none, not by an act the table refuses, and not by the act\'s sound set off alone at a place', () => {
+    const p = onSurface(0.4, 0.3, WADE_M);
+    // No act: the slot holds his body's part and nothing of a hand, at every tick.
+    for (const { after, events } of run(worldOf(WADE_M), hz, forward)) {
+      expect(events.some((e) => e.kind === 'table' && e.act === ROW)).toBe(false);
+      expect(waterOf(after)).toBeDefined();
+      expect(Object.keys(waterOf(after) as WalkerWater)).not.toContain('handRings');
+    }
+    // In a state the row does not hold in, the table refuses the act: no row of it in the list, and no ring. He stands dry there, so there is no slot.
+    const refused = run(worldOf(0, reports(() => [p]), DRY_PRESET), hz, (still) => still, DRY_PRESET);
+    expect(refused.every(({ events }) => events.some((e) => e.kind === 'refused'))).toBe(true);
+    for (const { after, events } of refused) {
+      expect(events.some((e) => e.kind === 'table' && e.act === ROW)).toBe(false);
+      expect(waterOf(after)).toBeUndefined();
+    }
+    // The sound of the act, set off by a system at the same place with no act of the table: a cue in the list, and no ring.
+    const sound = (row?.cues ?? [])[0];
+    const sounded = run(worldOf(0, (tick) => tick.cue(sound, p)), hz);
+    for (const { after, events } of sounded) {
+      expect(events.some((e) => e.kind === 'cue' && e.cue === sound && e.p !== undefined)).toBe(true);
+      expect(waterOf(after)).toBeUndefined();
+    }
+  });
+
+  it('two hands through the water in one tick give two, each at its own place, in the list\'s order; and an act at a later tick one more', () => {
+    const a = onSurface(0.4, 0.3, 0);
+    const b = onSurface(-0.4, 0.3, 0);
+    const c = onSurface(0.1, 0.5, 0);
+    const ran = run(worldOf(0, reports((t) => (t === 3 ? [a, b] : t === 7 ? [c] : []))), 10);
+    const ring = (at: Vec3, bornTick: number): WalkerRing => ({ unit: PRESET, at, bornTick, strength: STRENGTH });
+    for (const { after, events } of ran) {
+      const acts = events.filter((e) => e.kind === 'table' && e.act === ROW).length;
+      expect(acts, `tick ${after.tick}`).toBe(after.tick === 3 ? 2 : after.tick === 7 ? 1 : 0);
+      expect(handsIn(after).filter((r) => r.bornTick === after.tick).length, `tick ${after.tick}`).toBe(acts);
+      expect(handsIn(after)).toEqual(after.tick < 3 ? [] : after.tick < 7 ? [ring(a, 3), ring(b, 3)] : [ring(a, 3), ring(b, 3), ring(c, 7)]);
+    }
+  });
+
+  it('a ring is kept walk.ringKeepSeconds and leaves when it is older, wherever he is by then; when the last has left the slot is gone', () => {
+    expect(() => makeWorld({ ...sources, config: { ...cfg, walk: { ...cfg.walk, handRingStrength: 0 } } }, [])).toThrow(/walk\.handRingStrength is no strength/);
+    expect(() => makeWorld({ ...sources, config: { ...cfg, walk: { ...cfg.walk, handRingStrength: 1.5 } } }, [])).toThrow(/walk\.handRingStrength is no strength/);
+    expect(() => makeWorld({ ...sources, config: { ...cfg, walk: { ...cfg.walk, handRingStrength: undefined as unknown as number } } }, [])).toThrow(/walk\.handRingStrength is no strength/);
+    const first = onSurface(0.4, 0.3, 0);
+    const second = onSurface(0.4, 0.6, 0);
+    const AT = 2;
+    const LATER = AT + hz;
+    // He walks on meanwhile: a ring stays where it was born and leaves by its age alone.
+    const ran = run(worldOf(0, reports((t) => (t === AT ? [first] : t === LATER ? [second] : []))), LATER + KEEP + 3, forward);
+    for (const { after } of ran) {
+      const t = after.tick;
+      const born = handsIn(after).map((r) => r.bornTick);
+      expect(born, `tick ${t}`).toEqual([...(t >= AT && t <= AT + KEEP ? [AT] : []), ...(t >= LATER && t <= LATER + KEEP ? [LATER] : [])]);
+      for (const r of handsIn(after)) expect(t - r.bornTick).toBeLessThanOrEqual(KEEP);
+      if (born.length === 0) expect(waterOf(after)).toBeUndefined();
+    }
+    const at = (t: number) => ran[t - 1].after;
+    expect(handsIn(at(AT + KEEP))[0]).toEqual({ unit: PRESET, at: first, bornTick: AT, strength: STRENGTH });
+    expect(handsIn(at(AT + KEEP + 1)).map((r) => r.at)).toEqual([second]);
+    expect(waterOf(at(LATER + KEEP + 1))).toBeUndefined();
+    expect(at(LATER + KEEP + 1).walker.feet).not.toEqual(at(AT).walker.feet);
+  });
+
+  it('with his feet dry and a hand through a surface: the ring is born and kept though he has no mark and no ring of his body, and the slot holds it alone', () => {
+    const p = onSurface(0.4, 0.3, 0);
+    const AT = 4;
+    const world = worldOf(0, reports((t) => (t === AT ? [p] : [])));
+    const ran = run(world, AT + hz);
+    for (const { after } of ran) {
+      expect(after.walker.waterYM).toBeNull();
+      const water = waterOf(after);
+      if (after.tick < AT) { expect(water).toBeUndefined(); continue; }
+      expect(Object.keys(water as WalkerWater)).toEqual(['handRings']);
+      expect(water?.handRings).toEqual([{ unit: PRESET, at: p, bornTick: AT, strength: STRENGTH }]);
+      // What the drawing hands the engine: the hand's ring alone, named as a hand's, with a ring's keys and no fault of the engine's own check.
+      const list = drawing.marks(water, after.tick, world);
+      expect(list).toEqual([{ part: HAND_PART, unit: PRESET, at: p, bornTick: AT, strength: STRENGTH }]);
+      expect(Object.keys(list[0]).sort()).toEqual([...HANDED_KEYS].sort());
+      const asEngine: readonly WaterMark[] = list;
+      expect(markFaultsOf(asEngine, after.tick, UNITS)).toEqual([]);
+    }
+    // Before the first ring, the state of a dry walker is the same bytes as in a world where no hand ever acts.
+    const none = run(worldOf(0), AT + hz);
+    for (let i = 0; i < AT - 1; i += 1) expect(JSON.stringify(ran[i].after)).toBe(JSON.stringify(none[i].after));
+  });
+
+  it('what the drawing hands the engine: his mark of the tick first, then his body\'s rings, then his hands\', each oldest first', () => {
+    const a = onSurface(0.4, 0.3, WADE_M);
+    const b = onSurface(-0.4, 0.3, WADE_M);
+    const world = worldOf(WADE_M, reports((t) => (t === 2 ? [a] : t === 6 ? [b] : [])));
+    const last = run(world, 8, forward).slice(-1)[0].after;
+    const water = waterOf(last) as WalkerWater;
+    const list = marksOf(water, last.tick);
+    const body = water.rings ?? [];
+    expect(body.length).toBeGreaterThan(0);
+    expect(list.length).toBe(1 + body.length + 2);
+    expect(list[0].part).toBe(WALKER_PART);
+    expect(list[0].bornTick).toBe(last.tick);
+    expect(list.slice(1, 1 + body.length)).toEqual(body.map((r) => ({ part: WALKER_PART, unit: r.unit, at: r.at, bornTick: r.bornTick, strength: r.strength })));
+    expect(list.slice(1 + body.length)).toEqual([{ part: HAND_PART, unit: PRESET, at: a, bornTick: 2, strength: STRENGTH }, { part: HAND_PART, unit: PRESET, at: b, bornTick: 6, strength: STRENGTH }]);
+    expect(markFaultsOf(list as readonly WaterMark[], last.tick, UNITS)).toEqual([]);
+    expect(drawing.marks(water, last.tick, world)).toEqual(list);
+  });
+
+  it('the list is made from the ticks alone: the same inputs played twice give the same rings, tick for tick, byte for byte', () => {
+    const places = (t: number): Vec3[] => (t % 7 === 3 ? [onSurface(0.01 * t, 0.3, WADE_M), onSurface(-0.4, 0.02 * t, WADE_M)] : t % 11 === 5 ? [onSurface(0.2, 0.01 * t, WADE_M)] : []);
+    const inputs = (still: TickInputs, t: number): TickInputs => (t % hz < hz / 2 ? forward(still) : still);
+    const ticks = 2 * hz;
+    const once = run(worldOf(WADE_M, reports(places)), ticks, inputs).map(({ after }) => JSON.stringify(after.slots[WALKER_SLOT]));
+    const twice = run(worldOf(WADE_M, reports(places)), ticks, inputs).map(({ after }) => JSON.stringify(after.slots[WALKER_SLOT]));
+    expect(twice).toEqual(once);
+    expect(once.some((x) => x !== undefined && ((JSON.parse(x) as WalkerWater).handRings ?? []).length > 4)).toBe(true);
+    expect(once.some((x) => x !== undefined && ((JSON.parse(x) as WalkerWater).rings ?? []).length > 1)).toBe(true);
+  });
+
+  it('the reckoning by itself: an act is the list\'s row of the table\'s act, its place the first that the act\'s own cue gives after it, and nothing else in a list is one', () => {
+    const p: Vec3 = [1, 2, 3];
+    const q: Vec3 = [4, 5, 6];
+    const sound = (row?.cues ?? [])[0];
+    const act: TickEvent = { kind: 'table', act: ROW, event: { kind: 'free', id: ROW, cues: [sound] } };
+    const cue = (at?: Vec3, from = ROW): TickEvent => ({ kind: 'cue', cue: sound, from, ...(at ? { p: at } : {}) });
+    const other: TickEvent = { kind: 'table', act: 'free:another', event: { kind: 'free', id: 'free:another', cues: [] } };
+    expect(handActsIn(plain, [])).toEqual([]);
+    expect(handActsIn(plain, [act, cue(p)])).toEqual([p]);
+    expect(handActsIn(plain, [act, cue(p), act, cue(q)])).toEqual([p, q]);
+    // One act, one place: a second cue of the same act adds none.
+    expect(handActsIn(plain, [act, cue(p), cue(q)])).toEqual([p]);
+    // The cue with no act before it; the act's sound from another giver; a cue with no place; another act's row between.
+    expect(handActsIn(plain, [cue(p)])).toEqual([]);
+    expect(handActsIn(plain, [act, cue(p, 'site')])).toEqual([]);
+    expect(handActsIn(plain, [act, cue()])).toEqual([]);
+    expect(handActsIn(plain, [act, other, cue(p)])).toEqual([]);
+    expect(handActsIn(plain, [{ kind: 'refused', system: 'site', what: `${HAND_ACT.verb} ${HAND_ACT.thing}`, why: '' }, cue(p)])).toEqual([]);
+    // The place is copied: the ring does not hold the list's own array.
+    const got = handActsIn(plain, [act, cue(p)])[0];
+    expect(got).not.toBe(p);
+    // The list of rings: the kept ones first, then one for each place; none older than the config keeps; a state that is none of the table's stops it in words.
+    const state = makeState(plain, cfg.seed, PRESET).walker.table.at;
+    const old: WalkerRing = { unit: PRESET, at: q, bornTick: 0, strength: STRENGTH };
+    expect(handRingsOf(plain, undefined, 9, state, [])).toEqual([]);
+    expect(handRingsOf(plain, [old], KEEP, state, [p])).toEqual([old, { unit: PRESET, at: p, bornTick: KEEP, strength: STRENGTH }]);
+    expect(handRingsOf(plain, [old], KEEP + 1, state, [])).toEqual([]);
+    expect(() => handRingsOf(plain, undefined, 1, 'no state of the table', [p])).toThrow(/the table has no state `no state of the table`/);
+    expect(handRingsOf(plain, undefined, 1, 'no state of the table', [])).toEqual([]);
+  });
+
+  it('on the site itself, with every system: he stands dry on the steps of the causeway and draws a hand through the open water beside them; the scenes say the act and the walk bears the ring at its place, in that tick', () => {
+    const world = makeWorld(sources, gatherSystems());
+    const UNIT = 'causeway';
+    const made = makeState(world, cfg.seed, UNIT);
+    expect(made.walker.waterYM).toBeNull();
+    expect(waterOf(made)).toBeUndefined();
+    const feet = made.walker.feet;
+    // A water of the ground whose plan holds the place of his feet, with its top no higher than his soles: he does not stand in it.
+    const top = Math.max(...world.ground.waters.filter((w) => w.shape.kind === 'box' && Math.abs(feet[0] - w.shape.centre[0]) <= w.shape.size[0] / 2 && Math.abs(feet[2] - w.shape.centre[2]) <= w.shape.size[2] / 2).map((w) => w.shape.centre[1] + (w.shape.kind === 'box' ? w.shape.size[1] / 2 : 0)));
+    expect(Number.isFinite(top)).toBe(true);
+    expect(top).toBeLessThanOrEqual(feet[1]);
+    const mps = (cfg.units.crossing.build as { handThrough: { mps: number } }).handThrough.mps;
+    const fast = 2 * mps * world.tickSeconds;
+    const handAt = (state: WorldState, p: Vec3): TickInputs => {
+      const still = stillInputs(world);
+      const [x, z] = turned(p[0] - state.walker.rig.p[0], p[2] - state.walker.rig.p[2], -state.walker.rig.yawDeg);
+      return { ...still, hands: { ...still.hands, main: { p: [x, p[1] - state.walker.rig.p[1], z], q: still.hands.main.q } } };
+    };
+    const under: Vec3 = [feet[0], top - 0.05, feet[2]];
+    let state = made;
+    const lists: TickEvent[][] = [];
+    const step = (p: Vec3): void => { const s = stepState(world, state, handAt(state, p)); state = s.state; lists.push(s.events); };
+    // The hand comes under the surface and rests there: no act, no ring, no slot.
+    step(under); step(under);
+    expect(lists.flat().some((e) => e.kind === 'table' && e.act === ROW)).toBe(false);
+    expect(waterOf(state)).toBeUndefined();
+    // Drawn on under the surface, fast: the scenes say the act once, with its place at the surface over the hand.
+    const drawn: Vec3 = [under[0] + fast, under[1], under[2]];
+    step(drawn);
+    const said = lists[2].filter((e) => e.kind === 'table' && e.act === ROW);
+    expect(said.length).toBe(1);
+    const cue = lists[2].find((e) => e.kind === 'cue' && e.from === ROW);
+    const place = cue && cue.kind === 'cue' ? cue.p : undefined;
+    expect(place).toBeDefined();
+    [drawn[0], top, drawn[2]].forEach((v, k) => expect((place as Vec3)[k]).toBeCloseTo(v, 9));
+    expect(state.walker.waterYM).toBeNull();
+    expect(Object.keys(waterOf(state) as WalkerWater)).toEqual(['handRings']);
+    expect(handsIn(state)).toEqual([{ unit: UNIT, at: place, bornTick: state.tick, strength: STRENGTH }]);
+    expect(markFaultsOf(drawing.marks(waterOf(state), state.tick, world) as readonly WaterMark[], state.tick, UNITS)).toEqual([]);
+    // He holds the hand still: no act, and the ring stays as it was born.
+    const born = state.tick;
+    for (let i = 0; i < hz; i += 1) step(drawn);
+    expect(lists.slice(3).flat().some((e) => e.kind === 'table' && e.act === ROW)).toBe(false);
+    expect(handsIn(state)).toEqual([{ unit: UNIT, at: place, bornTick: born, strength: STRENGTH }]);
+  }, SLOW_TEST_MS);
+});

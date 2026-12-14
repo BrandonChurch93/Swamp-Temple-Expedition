@@ -5,7 +5,7 @@ import { Stream } from '../core/random.ts';
 import type {
   Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
-import { ringBorn, ringsOf, walkerOnWater, WALKER_SLOT, type WalkerWater } from './marks.ts';
+import { handActsIn, handRingsOf, ringBorn, ringsOf, walkerOnWater, WALKER_SLOT, type WalkerWater } from './marks.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { LayoutSolid, WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
@@ -1011,13 +1011,15 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // only while his body cuts a water's surface: it is read from him as he stands now and from his own moving in
   // this tick; a set-back put him where he stands. A ring is born with a mark and leaves by its age alone, so the
   // slot is there while he has a mark or a ring is left, and at no other tick.
+  // The rings of his hands: one for each act of a hand through a water that this tick's list holds, at its place, wet feet or dry.
   const wasWater = before.slots[WALKER_SLOT] as WalkerWater | undefined;
-  if (state.walker.waterYM !== null || wasWater?.rings !== undefined) {
+  const handRings = handRingsOf(world, wasWater?.handRings, tick, state.walker.table.at, handActsIn(world, events));
+  if (state.walker.waterYM !== null || wasWater?.rings !== undefined || handRings.length > 0) {
     const putBack = events.some((e) => e.kind === 'setBack');
     const mark = state.walker.waterYM === null ? null : walkerOnWater(world, state.walker, (putBack ? movingOf(world, state) : now).flatMap((m) => m.moving.floors), putBack ? null : [to[0] - from[0], to[1] - from[1]], EPS_M);
     const rings = ringsOf(world, wasWater?.rings, tick, mark, ringBorn(mark, wasWater?.mark, stepFell, putBack));
-    if (mark || rings.length > 0) {
-      const water: WalkerWater = { ...(mark ? { mark } : {}), ...(rings.length > 0 ? { rings } : {}) };
+    if (mark || rings.length > 0 || handRings.length > 0) {
+      const water: WalkerWater = { ...(mark ? { mark } : {}), ...(rings.length > 0 ? { rings } : {}), ...(handRings.length > 0 ? { handRings } : {}) };
       state = { ...state, slots: { ...state.slots, [WALKER_SLOT]: water } };
     }
   }

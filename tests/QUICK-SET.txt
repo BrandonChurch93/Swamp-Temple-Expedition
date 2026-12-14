@@ -108,6 +108,7 @@ src/walk/free.test.ts
 src/walk/geometry.test.ts
 src/walk/going.test.ts
 src/walk/handing-in.test.ts
+src/walk/handrings.test.ts
 src/walk/headunder.test.ts
 src/walk/ids.test.ts
 src/walk/kept.test.ts
