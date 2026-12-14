@@ -66,3 +66,4 @@ src/scenes/escape/gap-sideways.test.ts 44 s (far's own run on 94ebb95e8, Dec 11,
 tests/sound/take-events.test.ts 44 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 3 cases, 43.98 s; the take once in node)
 tests/sound/sampler.test.mjs 27 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 11 cases, 26.57 s; it starts ffmpeg and ffprobe on tones)
 tests/sound/sound-test-videos.test.mjs 32 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 19 cases, 31.61 s; it starts ffmpeg and ffprobe on tones)
+tests/sound/sound-test-match.test.mjs 38 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 18 cases, 38.25 s; it starts ffmpeg and ffprobe on tones)

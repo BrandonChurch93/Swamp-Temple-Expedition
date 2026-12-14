@@ -38,8 +38,8 @@ import { listeningGain, sourceOf } from './fix.mjs';
 import { parseLedger } from './ledger.mjs';
 import { decodeFile } from './wav.mjs';
 import {
-  dbOf, filterOf, floatWavBytes, frameFacts, loudnessOf, PAIR_KINDS, peakOfSound, planOf, PLACEHOLDER, proofFrames, readFace, samplesOf, takeGain, textFilesOf,
-  timeListOf, wholeGain, withGain,
+  dbOf, filterOf, floatWavBytes, frameFacts, loudnessOf, matchFaults, matchSets, MEASURES, PAIR_KINDS, peakOfSound, planOf, PLACEHOLDER, proofFrames, quietSetsOf,
+  readFace, samplesOf, takeGain, textFilesOf, timeListOf, wholeGain, withGain,
 } from './sampler-core.mjs';
 
 /** The face of the cards: the project's own, as the installed package holds it in a form ffmpeg reads. */
@@ -185,24 +185,26 @@ export function proveFrames(path, plan, paint, proof, scratch) {
  * path } and, where found, the decoded `sound`. `levels`: for a listening file { aimDb, maxTurnUpDb }, for a sampler
  * { programLufs, truePeakMaxDb }. Returns the record; writes the video, the record and the time list into `outDir`.
  */
-export function makeVideo({ kind, sounds, project, number, group, name, outDir, size, levels, audioKbps, shape = SHAPE, faceFile = rootPath(FACE_FILE), faceName = FACE_NAME, config = null, never = [] }) {
+export function makeVideo({ kind, sounds, project, number, group, name, outDir, size, levels, audioKbps, shape = SHAPE, faceFile = rootPath(FACE_FILE), faceName = FACE_NAME, config = null, never = [], matcher = matchSets }) {
   if (!Number.isInteger(audioKbps) || audioKbps <= 0) throw new Error('the bit rate of the sound is handed in by flag (--audio-kbps), a whole number of thousand bits a second: no key holds it');
   const face = readFace(readFileSync(faceFile));
   const { layout, timing, proof } = shapeFor(size, shape);
   const laid = sounds.map((s) => ({ ...s, frames: s.found ? s.sound.frames : 0, seconds: s.found ? s.sound.frames / size.sampleRate : 0 }));
-  const plan = planOf({ kind, sounds: laid, project, number, group }, layout, timing, face);
+  // The plan as it stands before any match: the cards, their times, and where each sound lies in the samples.
+  let plan = planOf({ kind, sounds: laid, project, number, group }, layout, timing, face);
   // `never`: words that may stand nowhere in this video's cards, its record or its time list (a model's name, a
   // take's file name). Held before anything is drawn, and again on the record before it is written.
   const mayNotHold = (text, where) => { for (const word of never) if (String(text).includes(word)) throw new Error(`${where} holds words it may not hold: nothing more is written`); };
-  for (const card of plan.cards) { for (const line of card.lines) mayNotHold(line.text, `card ${card.n}`); if (!card.first) mayNotHold(`${card.take} ${card.name} ${card.cue}`, `card ${card.n}`); }
+  const cardsMayNotHold = (cards) => { for (const card of cards) { for (const line of card.lines) mayNotHold(line.text, `card ${card.n}`); if (!card.first) mayNotHold(`${card.take} ${card.name} ${card.cue}`, `card ${card.n}`); } };
+  cardsMayNotHold(plan.cards);
+  // The match of takes heard against each other (the lead's ruling SB-5, Dec 14, 2026): where `levels.match` is
+  // handed in, for a video whose sounds come two by two. The tool as it is started always hands it in.
+  const matching = PAIR_KINDS.includes(kind) && levels.match !== undefined && levels.match !== null;
+  let match = null;
   // The level of each take by a gain of its own: the listening file, and the videos whose sounds come two by two.
   const eachByItsOwn = kind === 'listening' || PAIR_KINDS.includes(kind);
   const scratch = mkdtempSync(join(tmpdir(), 'sound-sampler-'));
   try {
-    for (const file of textFilesOf(plan)) writeFileSync(join(scratch, file.name), file.text);
-    const graph = join(scratch, 'graph.txt');
-    writeFileSync(graph, filterOf(plan, shape.paint, { fontFile: faceFile, textDir: scratch }));
-
     // The gains of the takes: a listening file, one each; a sampler, none (0 dB each), and one for the whole.
     const rows = laid.map((s) => {
       if (!s.found) return { take: s.take, found: false, peakDb: null, gainDb: null, peakAfterDb: null, note: s.notFoundWhy ? `file not found: ${s.notFoundWhy}` : 'file not found' };
@@ -217,21 +219,69 @@ export function makeVideo({ kind, sounds, project, number, group, name, outDir, 
       }
       return { take: s.take, found: true, peakDb, gainDb: gain.gainDb, peakAfterDb: gain.peakAfterDb, held: gain.held, note: gain.held ? `the turn-up is held at ${levels.maxTurnUpDb} dB: its peak stands under ${levels.aimDb} dBFS` : '' };
     });
-    const dry = samplesOf(plan, laid.map((s) => (s.found ? s.sound : null)), rows.map((r) => r.gainDb ?? 0), shape.channels);
+    const theSounds = laid.map((s) => (s.found ? s.sound : null));
+    let dry = samplesOf(plan, theSounds, rows.map((r) => r.gainDb ?? 0), shape.channels);
     const wav = join(scratch, 'sound.wav');
-    // Two by two: the loudness of each take as it plays here, after its gain, by two measures; nothing is changed by them.
-    if (PAIR_KINDS.includes(kind)) {
-      const one = join(scratch, 'one.wav');
-      plan.cards.filter((c) => !c.first).forEach((card, i) => {
-        if (!rows[i].found || card.soundSamples === 0) return;
-        const part = dry.subarray(card.soundStartSample * shape.channels, (card.soundStartSample + card.soundSamples) * shape.channels);
-        let squares = 0;
-        for (let k = 0; k < part.length; k += 1) squares += part[k] * part[k];
-        writeFileSync(one, floatWavBytes(part, { channels: shape.channels, sampleRate: size.sampleRate }));
-        const lufs = measureFile(one).loudnessLufs;
-        rows[i].loudnessAfterGain = { integratedLufs: Number.isFinite(lufs) ? lufs : null, rmsDb: dbOf(Math.sqrt(squares / part.length)) };
+    // Two by two: the loudness of each take as it plays here, by two measures, read from the samples of the file.
+    const one = join(scratch, 'one.wav');
+    const loudnessOfEach = (samples) => plan.cards.filter((c) => !c.first).map((card, i) => {
+      if (!rows[i].found || card.soundSamples === 0) return null;
+      const part = samples.subarray(card.soundStartSample * shape.channels, (card.soundStartSample + card.soundSamples) * shape.channels);
+      let squares = 0;
+      for (let k = 0; k < part.length; k += 1) squares += part[k] * part[k];
+      writeFileSync(one, floatWavBytes(part, { channels: shape.channels, sampleRate: size.sampleRate }));
+      const lufs = measureFile(one).loudnessLufs;
+      const rmsDb = dbOf(Math.sqrt(squares / part.length));
+      return { integratedLufs: Number.isFinite(lufs) ? lufs : null, rmsDb: Number.isFinite(rmsDb) ? rmsDb : null };
+    });
+    if (PAIR_KINDS.includes(kind)) loudnessOfEach(dry).forEach((l, i) => { if (l) rows[i].loudnessAfterGain = l; });
+    if (matching) {
+      const numbers = levels.match;
+      const idOf = (i) => `${laid[i].take}`;
+      const asked = rows.map((row, i) => ({ id: idOf(i), cue: laid[i].cue, seconds: laid[i].seconds, integratedLufs: row.loudnessAfterGain?.integratedLufs ?? null, rmsDb: row.loudnessAfterGain?.rmsDb ?? null }));
+      const got = matcher({ takes: asked, withinDb: numbers.withinDb, integratedMinSeconds: numbers.integratedMinSeconds, floorDb: numbers.floorDb });
+      // The floor: a set that would play under it is not made, and the video stops here, with nothing written.
+      const under = got.sets.filter((set) => set.underFloor);
+      if (under.length > 0) throw new Error(`the match would put ${under.map((set) => `the set ${set.cue} at ${set.levelDb.toFixed(2)} ${MEASURES[set.measure]}`).join(' and ')}, under the floor of ${numbers.floorDb}: the video is not made`);
+      const quietCues = quietSetsOf(got.sets, numbers.quietLineDb);
+      // The first card says it, where the words fit by the card's own proof; where they do not, it stays as it was.
+      let firstCard = 'the words of the match stand on it';
+      try {
+        const again = planOf({ kind, sounds: laid, project, number, group, matched: { quietCues } }, layout, timing, face);
+        for (const [k, card] of again.cards.entries()) if (card.startFrame !== plan.cards[k].startFrame || card.frames !== plan.cards[k].frames || card.soundStartSample !== plan.cards[k].soundStartSample) throw new Error(`card ${card.n} moved when the words of the match were set on the first card`);
+        plan = again;
+      } catch (error) {
+        if (!/^a card does not fit/.test(error.message)) throw error;
+        firstCard = 'left as it was: the words of the match do not fit on it';
+      }
+      cardsMayNotHold(plan.cards);
+      got.takes.forEach((t, i) => {
+        if (t.id !== idOf(i)) throw new Error('the match gave its takes back in another order');
+        rows[i].turnDownDb = t.turnDownDb;
+        rows[i].playsAtGainDb = rows[i].gainDb - t.turnDownDb;
+        if (rows[i].peakAfterDb !== null) rows[i].peakAfterDb -= t.turnDownDb;
+        rows[i].matchMeasure = MEASURES[t.measure];
+        rows[i].levelBeforeMatchDb = t.levelDb;
+        if (t.turnDownDb !== 0) rows[i].note = `${rows[i].note === '' ? '' : `${rows[i].note}; `}turned down ${t.turnDownDb.toFixed(2)} dB to the quieter take of its cue`;
       });
+      dry = samplesOf(plan, theSounds, rows.map((r) => r.playsAtGainDb ?? 0), shape.channels);
+      // Measured anew on the takes as they now play, and proved: a step that did not match is caught here.
+      const after = loudnessOfEach(dry);
+      after.forEach((l, i) => { rows[i].loudnessAfterMatch = l; rows[i].levelAfterMatchDb = got.takes[i].measure === 'integrated' ? l?.integratedLufs ?? null : l?.rmsDb ?? null; });
+      const faults = matchFaults({ takes: rows.map((row, i) => ({ id: idOf(i), cue: laid[i].cue, turnDownDb: row.turnDownDb, levelAfterDb: row.levelAfterMatchDb })), withinDb: numbers.withinDb });
+      if (faults.length > 0) throw new Error(`the match is not held: ${faults.join('; ')}: the video is not made`);
+      match = {
+        rule: 'after its own gain, every take of a cue louder than the quietest take of that cue is turned down to it, by one measure for the set: integrated loudness where every take of the set is integratedMinSeconds long or longer, else the RMS of the whole take; turn-down only; no limiter, no compressor, no filter',
+        ...numbers, firstCard, quietLineGivenTo: quietCues,
+        sets: got.sets.map((set) => {
+          const levels2 = set.ids.map((id) => rows[rows.findIndex((_, i) => idOf(i) === id)].levelAfterMatchDb);
+          return { cue: set.cue, measure: MEASURES[set.measure], commonLevelDb: set.levelDb, apartAfterDb: Math.max(...levels2) - Math.min(...levels2), within: true, quietLine: quietCues.includes(set.cue) };
+        }),
+      };
     }
+    for (const file of textFilesOf(plan)) writeFileSync(join(scratch, file.name), file.text);
+    const graph = join(scratch, 'graph.txt');
+    writeFileSync(graph, filterOf(plan, shape.paint, { fontFile: faceFile, textDir: scratch }));
     const out = join(outDir, name);
     mkdirSync(outDir, { recursive: true });
     const encode = (samples) => {
@@ -278,9 +328,10 @@ export function makeVideo({ kind, sounds, project, number, group, name, outDir, 
         sampleRate: probe.audio.sampleRate, channels: probe.audio.channels,
       },
       levels: eachByItsOwn
-        ? { rule: 'each take by one gain of its own, the same for the whole take, that puts its highest peak at aimDb; never more turn-up than maxTurnUpDb; no limiter, no compressor, no moving gain', ...levels }
+        ? { rule: 'each take by one gain of its own, the same for the whole take, that puts its highest peak at aimDb; never more turn-up than maxTurnUpDb; no limiter, no compressor, no moving gain', aimDb: levels.aimDb, maxTurnUpDb: levels.maxTurnUpDb }
         : { rule: 'the whole file by one gain to programLufs with the true peak under truePeakMaxDb; the peak bound wins', ...whole },
       measuredOfTheWholeFile: { loudnessLufs: measured.loudnessLufs, truePeakDb: measured.truePeakDb, judgedAgainst: eachByItsOwn ? 'nothing' : 'mix.programLufs and mix.truePeakMaxDb' },
+      ...(match ? { match } : {}),
       cards: plan.cards.map((card) => (card.first
         ? { n: 0, first: true, startSeconds: card.startSeconds, seconds: card.seconds, lines: card.lines.map((l) => l.text) }
         : { n: card.n, cue: card.cue, take: card.take, name: card.name, startSeconds: card.startSeconds, seconds: card.seconds, soundStartSeconds: card.soundStartSeconds, soundSeconds: card.soundSeconds, ...rows[card.n - 1], checks: laid[card.n - 1].checks ?? null, placed: laid[card.n - 1].placed ?? null, resampledFrom: laid[card.n - 1].sound?.resampledFrom ?? null, lines: card.lines.map((l) => l.text) })),
@@ -501,6 +552,19 @@ export function testSamplerLists({ sounds, cues }) {
   return lists;
 }
 
+/** The config's keys of the match of takes heard against each other, beside `elevenlabs.soundTest.reviewPeakDb`. */
+export const MATCH_KEYS = Object.freeze({ withinDb: 'matchWithinDb', integratedMinSeconds: 'matchIntegratedMinSeconds', floorDb: 'matchFloorDb', quietLineDb: 'matchQuietLineDb' });
+/** The numbers of the match, read from the config: a key that is missing or is no number is refused with its path. */
+export function matchNumbersOf(config) {
+  const out = {};
+  for (const [name, key] of Object.entries(MATCH_KEYS)) {
+    const value = config?.elevenlabs?.soundTest?.[key];
+    if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error(`the key \`elevenlabs.soundTest.${key}\` is missing or is no number: no video of takes heard against each other is made`);
+    out[name] = value;
+  }
+  return out;
+}
+
 /**
  * The takes of the sound test, in the order of the test list (`elevenlabs.soundTest.cues`), each held against the
  * ledger, the allow list and its record. A take that is missing or unlike keeps its card and plays nothing.
@@ -587,7 +651,7 @@ function main() {
     const ledgerRows = parseLedger(readFileSync(rootPath('audio/LEDGER.csv'), 'utf8'));
     const decode = (path) => decodeAt(path, size.sampleRate);
     const outDir = resolve(String(flags.out ?? join(privateDir, config.elevenlabs.sourceRepo.folders.videos)));
-    const levels = { aimDb: config.elevenlabs.soundTest.reviewPeakDb, maxTurnUpDb: config.elevenlabs.checks.maxTurnUpDb };
+    const levels = { aimDb: config.elevenlabs.soundTest.reviewPeakDb, maxTurnUpDb: config.elevenlabs.checks.maxTurnUpDb, match: matchNumbersOf(config) };
     const model = Boolean(flags['model-test']);
     const seedPath = 'elevenlabs.soundTest.modelTestSeed';
     const seed = config.elevenlabs.soundTest.modelTestSeed;
@@ -606,7 +670,8 @@ function main() {
     console.log(JSON.stringify({
       file: made.path, bytes: made.record.bytes, sha256: made.record.sha256, seconds: made.record.seconds, heldAgainstTheLedger: got.held,
       measuredOfTheWholeFile: made.record.measuredOfTheWholeFile, proofOfTheFrames: made.record.proofOfTheFrames, sound: made.record.sound, picture: made.record.picture,
-      loudnessAfterTheGain: made.record.cards.filter((c) => !c.first).map((c) => ({ card: c.n, take: c.take, seconds: c.soundSeconds, peakAfterDb: c.peakAfterDb, turnUpHeld: Boolean(c.held), ...c.loudnessAfterGain })),
+      match: made.record.match,
+      loudnessAfterTheGain: made.record.cards.filter((c) => !c.first).map((c) => ({ card: c.n, take: c.take, seconds: c.soundSeconds, peakAfterDb: c.peakAfterDb, turnUpHeld: Boolean(c.held), ...c.loudnessAfterGain, measure: c.matchMeasure, turnDownDb: c.turnDownDb, levelAfterMatchDb: c.levelAfterMatchDb })),
       ...(model ? { thePick: `made by the seed of ${seedPath}; ${record} holds it; it is printed nowhere` } : {}),
     }, null, 1));
     console.log(made.timeList.split('\n').map((l) => { const c = l.split(' | '); return c.length > 6 ? [...c.slice(0, 5), c[7], c[8]].join(' | ') : l; }).join('\n'));

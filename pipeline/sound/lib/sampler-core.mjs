@@ -313,7 +313,7 @@ export function wrapText(text, maxPx, sizePx, face) {
 // The cards.
 
 /** The words of the first card: what the file is, how many sounds it holds, and that he may answer by number. */
-export function firstCardBlocks({ kind, count, project, number = '', group = '' }) {
+export function firstCardBlocks({ kind, count, project, number = '', group = '', matched = null }) {
   const sounds = count === 1 ? '1 sound' : `${count} sounds`;
   if (kind === 'listening') {
     return [
@@ -339,7 +339,7 @@ export function firstCardBlocks({ kind, count, project, number = '', group = '' 
       { style: 'title', text: `Sound test: the model test ${number}`.trim() },
       { style: 'body', gap: true, text: `This video holds ${count / PAIR === 1 ? '1 sound' : `${count / PAIR} sounds`}. Each plays twice, first as A and then as B, each on a card of its own.` },
       { style: 'body', gap: true, text: 'A and B are the same sound asked of two sound models, with the same words and the same length. Which model is A is picked anew for each sound. Each card shows the cue, its name and the letter. You may answer by cue and letter.' },
-      { style: 'body', gap: true, text: 'Every sound plays at one peak level for listening. The mix sets the levels in the world later.' },
+      ...levelBlocks(matched),
     ];
   }
   if (kind === 'bracketTest') {
@@ -348,10 +348,29 @@ export function firstCardBlocks({ kind, count, project, number = '', group = '' 
       { style: 'title', text: `Sound test: the bracket test ${number}`.trim() },
       { style: 'body', gap: true, text: `This video holds ${count / PAIR === 1 ? '1 sound' : `${count / PAIR} sounds`}. Each plays twice, each time on a card of its own: first as the speech model made it from words in brackets, then as the sound-effects model made it.` },
       { style: 'body', gap: true, text: 'Each card shows the cue, its name and how the sound was made. You may answer by cue.' },
-      { style: 'body', gap: true, text: 'Every sound plays at one peak level for listening. The mix sets the levels in the world later.' },
+      ...levelBlocks(matched),
     ];
   }
   throw new Error(`a first card is of a listening file or of a sampler, of the model test or of the bracket test, not of ${JSON.stringify(kind)}`);
+}
+
+/** The words of a first card that say the takes of a cue were matched (the lead's ruling SB-5, Dec 14, 2026). */
+export const MATCHED_WORDS = 'Each pair plays at one loudness: the louder take was turned down to the quieter one.';
+/** The words of a first card for a pair that plays far under the others (the same ruling). */
+export const quietWords = (cue) => `The pair ${cue} plays quieter than the others. Turn your volume up for it if you need to.`;
+const MIX_LATER = 'The mix sets the levels in the world later.';
+/**
+ * The last words of the first card of a video whose sounds come two by two. Not matched (`matched` is null): every
+ * sound at one peak level. Matched (`matched`: { quietCues }): the words of the match in the place of the words of
+ * the one peak level, which no longer hold once a louder take is turned down, and one row for the pairs that play
+ * far under the others.
+ */
+function levelBlocks(matched) {
+  if (matched === null || matched === undefined) return [{ style: 'body', gap: true, text: `Every sound plays at one peak level for listening. ${MIX_LATER}` }];
+  const blocks = [{ style: 'body', gap: true, text: `${MATCHED_WORDS} ${MIX_LATER}` }];
+  const quiet = matched.quietCues ?? [];
+  if (quiet.length > 0) blocks.push({ style: 'body', gap: true, text: quiet.map(quietWords).join(' ') });
+  return blocks;
 }
 
 /** The kinds of video whose sounds come two by two: the same cue made in two ways, one card each. */
@@ -437,7 +456,7 @@ export function layoutCard(blocks, layout, face) {
  * the samples each sound begins. `timing`: { fps, sampleRate, firstCardSeconds, leadSeconds, tailSeconds,
  * minCardSeconds }. `sounds[i].frames` is the length of that sound in samples at `sampleRate` (0 where not found).
  */
-export function planOf({ kind, sounds, project, number, group }, layout, timing, face) {
+export function planOf({ kind, sounds, project, number, group, matched = null }, layout, timing, face) {
   need(timing, ['fps', 'sampleRate', 'firstCardSeconds', 'leadSeconds', 'tailSeconds', 'minCardSeconds'], 'the timing of the cards');
   const perFrame = timing.sampleRate / timing.fps;
   if (!Number.isInteger(perFrame)) throw new Error(`a frame at ${timing.fps} a second is no whole number of samples at ${timing.sampleRate} a second`);
@@ -447,7 +466,7 @@ export function planOf({ kind, sounds, project, number, group }, layout, timing,
   const add = (card, frames) => { cards.push({ ...card, startFrame, frames, startSeconds: startFrame / timing.fps, seconds: frames / timing.fps }); startFrame += frames; };
   const pairs = PAIR_KINDS.includes(kind);
   if (pairs && sounds.length % PAIR !== 0) throw new Error(`${kind}: its sounds come two by two, and ${sounds.length} were handed in`);
-  add({ n: 0, first: true, lines: layoutCard(firstCardBlocks({ kind, count: sounds.length, project, number, group }), layout, face) }, framesOf(timing.firstCardSeconds));
+  add({ n: 0, first: true, lines: layoutCard(firstCardBlocks({ kind, count: sounds.length, project, number, group, matched }), layout, face) }, framesOf(timing.firstCardSeconds));
   const lead = Math.round(timing.leadSeconds * timing.sampleRate);
   sounds.forEach((sound, i) => {
     const samples = sound.found ? sound.frames : 0;
@@ -519,6 +538,76 @@ export function wholeGain({ loudnessLufs, truePeakDb }, { programLufs, truePeakM
   const forPeak = truePeakMaxDb - truePeakDb;
   const gainDb = Math.min(forLoudness, forPeak);
   return { gainDb, forLoudnessDb: forLoudness, forPeakDb: forPeak, peakBoundWon: forPeak < forLoudness, loudnessPlannedLufs: loudnessLufs + gainDb, truePeakPlannedDb: truePeakDb + gainDb };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The match of takes heard against each other (the lead's ruling SB-5, Dec 14, 2026). In a video where takes of one
+// cue are heard against each other, a louder take tends to win. So, after the gain of its own that each take has
+// toward the peak for listening, every take of a cue that is louder than the quietest take of that cue is turned
+// down to it, by one measure for the whole set. Turn-down only: no turn-up, no limiter, no compressor, no filter.
+
+/** The two measures of a set, and the unit each is written in. */
+export const MEASURES = Object.freeze({ integrated: 'LUFS, integrated loudness', rms: 'dBFS, RMS of the whole take' });
+
+/**
+ * The match of every set. `takes`: [{ id, cue, seconds, integratedLufs, rmsDb }], each as it plays after its own
+ * gain; the takes of one cue are one set, in the order they came. `numbers`: { withinDb, integratedMinSeconds,
+ * floorDb }. The measure of a set: integrated loudness where every take of it is `integratedMinSeconds` long or
+ * longer (and has such a number), else the RMS of the whole take. Each take louder than the quietest of its set is
+ * turned down by the whole of what it stands over it; the quietest keeps its gain. A set whose common level would
+ * stand under `floorDb` is marked `underFloor`: such a set is not made.
+ * Returns { sets: [{ cue, measure, levelDb, underFloor, ids }], takes: [{ id, cue, measure, levelDb, turnDownDb, levelAfterDb }] }.
+ */
+export function matchSets({ takes, withinDb, integratedMinSeconds, floorDb }) {
+  need({ withinDb, integratedMinSeconds, floorDb }, ['withinDb', 'integratedMinSeconds', 'floorDb'], 'the match of takes heard against each other');
+  const cues = [];
+  for (const take of takes) if (!cues.includes(take.cue)) cues.push(take.cue);
+  const sets = [];
+  const out = new Map();
+  for (const cue of cues) {
+    const own = takes.filter((t) => t.cue === cue);
+    const measure = own.every((t) => isNumber(t.seconds) && t.seconds >= integratedMinSeconds && isNumber(t.integratedLufs)) ? 'integrated' : 'rms';
+    const levels = own.map((t) => (measure === 'integrated' ? t.integratedLufs : t.rmsDb));
+    for (const [k, level] of levels.entries()) if (!isNumber(level)) throw new Error(`the set ${cue} cannot be matched: its take ${own[k].id} has no measure (it is silent, or it is not there)`);
+    const levelDb = Math.min(...levels);
+    sets.push({ cue, measure, levelDb, underFloor: levelDb < floorDb, ids: own.map((t) => t.id) });
+    own.forEach((t, k) => out.set(t.id, { id: t.id, cue, measure, levelDb: levels[k], turnDownDb: levels[k] - levelDb, levelAfterDb: levelDb }));
+  }
+  if (out.size !== takes.length) throw new Error('the match of takes: two takes bear one id');
+  return { sets, takes: takes.map((t) => out.get(t.id)) };
+}
+
+/**
+ * What is wrong with a match, as it is measured after it was done. `takes`: [{ id, cue, turnDownDb, levelAfterDb }],
+ * `levelAfterDb` measured anew on the take as it plays, by its set's measure. Held: no take is turned up; in each
+ * set one take at least keeps its gain; the takes of a set stand no more than `withinDb` apart. An empty list: held.
+ */
+export function matchFaults({ takes, withinDb }) {
+  need({ withinDb }, ['withinDb'], 'the proof of the match');
+  const faults = [];
+  const cues = [];
+  for (const take of takes) if (!cues.includes(take.cue)) cues.push(take.cue);
+  for (const cue of cues) {
+    const own = takes.filter((t) => t.cue === cue);
+    for (const t of own) {
+      if (!isNumber(t.turnDownDb) || !isNumber(t.levelAfterDb)) faults.push(`${t.id}: no turn-down or no level after the match is written`);
+      else if (t.turnDownDb < 0) faults.push(`${t.id}: it is turned up by ${(-t.turnDownDb).toFixed(2)} dB: the match turns down only`);
+    }
+    if (own.some((t) => !isNumber(t.turnDownDb) || !isNumber(t.levelAfterDb))) continue;
+    if (!own.some((t) => t.turnDownDb === 0)) faults.push(`the set ${cue}: every take of it is turned down: the quietest keeps its gain`);
+    const apart = Math.max(...own.map((t) => t.levelAfterDb)) - Math.min(...own.map((t) => t.levelAfterDb));
+    if (apart > withinDb + 1e-9) faults.push(`the set ${cue}: its takes stand ${apart.toFixed(2)} dB apart after the match, and ${withinDb} is the bound`);
+  }
+  return faults;
+}
+
+/**
+ * The sets that play far under the others: a set whose common level stands `quietLineDb` or more under the loudest
+ * set of its own measure. `sets` as `matchSets` gives them. Returns their cues, in the order of the sets.
+ */
+export function quietSetsOf(sets, quietLineDb) {
+  need({ quietLineDb }, ['quietLineDb'], 'the pairs that play quieter than the others');
+  return sets.filter((set) => Math.max(...sets.filter((o) => o.measure === set.measure).map((o) => o.levelDb)) - set.levelDb >= quietLineDb).map((set) => set.cue);
 }
 
 /**
