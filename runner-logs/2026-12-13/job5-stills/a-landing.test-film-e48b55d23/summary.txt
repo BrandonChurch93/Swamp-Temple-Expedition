@@ -1,0 +1,17 @@
+job 5 (a), n4828: one still of the judged view landing.test at the film tier, by npm run still, on g176 e48b55d23 in wt-1b as it stands (dist built from that head in job 3 run 2)
+head: e48b55d23125f8e82d9b82ed82c1bb92b9f07e8f
+tree: c7692da883b8f27d3c79cedc776e4ba9fb7ba037
+tree changed files at start: 0
+node v20.20.2, npm 10.8.2, 4 processors
+SOUND_CREDENTIAL set: 0
+stop lines: work disk under 2000 MB, memory disk under 2200 MB
+start: 2026-12-13 5:28:17 PM MT
+step 1-still
+  command: npm run still -- --scene world --view landing.test --tier film
+  start: 2026-12-13 5:28:17 PM MT; free before: work 6881 MB, memory disk 3979 MB, memory available 7211 MB
+  rc: 0
+  end: 2026-12-13 5:42:52 PM MT; seconds: 875; free after: work 6876 MB, memory disk 3979 MB
+end: 2026-12-13 5:42:56 PM MT
+least free in the run (the monitor, every 10 s): work 6876 MB, memory disk 3979 MB, memory available 3664 MB
+tree changed files at end: 0
+red or stopped: 0

@@ -1,0 +1,11 @@
+Job 5 (a), n4828 (the lead's U3). MEASURED by code; the picture was not opened.
+file: view-landing.test-film-2720x1530.png, 5128462 bytes, PNG header 2720 x 1530
+sha256 (of the copy here): de740afdedbc270bb62af73cae0b5c50ce676220524f2cbecbb9086cd8d40935
+sha256 (the tool's line and record): de740afdedbc270bb62af73cae0b5c50ce676220524f2cbecbb9086cd8d40935
+commit (the record's code.commit, the page's own): e48b55d23125f8e82d9b82ed82c1bb92b9f07e8f; commitDirty false
+tree: c7692da883b8f27d3c79cedc776e4ba9fb7ba037; git status changed files before 0, after 0
+dist: built from this head in job 3 run 2 (npm run build, 4:48:55 PM MT Dec 13)
+command: npm run still -- --scene world --view landing.test --tier film
+view landing.test; state preset start, tick 600; ofState true, tickAsked null; camera of S01; tier film, 16 samples; seed 1936; stand-ins: none
+drawn 5:28:17 to 5:42:52 PM MT Dec 13, 875 s; graphics: SwiftShader (software), browser build 1255
+Size: 2720 x 1530 is formats.sceneStill and what kit/PROGRESS.md line 509 states as the size of S01's file (READ; S01 itself was not opened or measured).
