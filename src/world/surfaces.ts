@@ -1825,6 +1825,12 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   // The pale middle of the surface's own glow (`glowCore01` of its row): laid over the lines above only where the row holds the key over 0.
   const glowCore = glowCoreOf(look, name);
   if (glowCore !== null) layGlowCore(material, glowCore);
+  // The edge of the surface's own glow (`glowEdge01` of its row) and the glass of a lamp (the soot, the mirrored
+  // light and the glow round the flame of its row): each laid only where the row holds its keys.
+  const glowEdge = glowEdgeOf(look, name);
+  if (glowEdge !== null) layGlowEdge(material, glowEdge);
+  const lampGlass = lampGlassOf(look, name);
+  if (lampGlass !== null) layLampGlass(material, lampGlass);
   return material;
 }
 
@@ -1888,6 +1894,171 @@ function layGlowCore(material: THREE.MeshStandardMaterial, core01: number): void
   };
   // The program's key is left as it is; the define tells the program with the two lines from the one without.
   material.defines = { ...(material.defines ?? {}), [GLOW_CORE_DEFINE]: '' };
+}
+
+/** How many times a piece stands in a text. */
+const timesIn = (text: string, piece: string): number => text.split(piece).length - 1;
+
+// The edge of a surface's own glow (`glowEdge01` under surfaces.byName, a key a row may leave out): where the face
+// turns away from the eye, at the shape's edge, the surface keeps that share of its own glow; where the face looks at
+// the eye the glow is whole. A flame is drawn so with a strong middle and a weaker, deeper edge, as a flame is, and
+// not as one flat shape. It is the surface's own glow alone: no light that falls on the surface is changed and none
+// is thrown. The line and its uniform are laid only for a surface whose row holds the key under 1, right after the
+// surface's own glow is read (emissivemap_fragment) and so before the pale middle's lines where a row holds both:
+// the middle is then counted from the glow as the edge left it, and at the middle, where the edge's share is 1,
+// nothing of it changes. The program's key stays the surface's own; a define of the material tells the program
+// apart (`LOOK_GLOW_EDGE`), as the pale middle's does. A text that holds neither the place where the glow is read
+// nor the one where light is counted takes no line; one that counts light and does not read the glow exactly once
+// is a loud failure.
+const GLOW_EDGE_DEFINE = 'LOOK_GLOW_EDGE';
+const GLOW_EDGE_PARS = /* glsl */ `
+uniform float uSfGlowEdge;`;
+const GLOW_EDGE = /* glsl */ `
+  float sfEdgeFace = abs(dot(nonPerturbedNormal, normalize(vViewPosition)));
+  totalEmissiveRadiance *= mix(uSfGlowEdge, 1.0, sfEdgeFace * sfEdgeFace);`;
+/** The line of the shader that weakens a surface's own glow at its edge, the uniform it reads, and the define of the material that tells the program apart. */
+export const glowEdgeLines: { pars: string; glow: string; define: string } = { pars: GLOW_EDGE_PARS, glow: GLOW_EDGE, define: GLOW_EDGE_DEFINE };
+/** The share of its own glow a surface keeps at its edge, by the look file's row for its name; null where the row leaves the key out or holds it at 1. */
+export const glowEdgeOf = (look: LookNumbers, name: string | null): number | null => {
+  const row = name !== null && Object.hasOwn(look.surfaces.byName, name) ? look.surfaces.byName[name] : null;
+  return row && row.glowEdge01 !== undefined && row.glowEdge01 < 1 ? row.glowEdge01 : null;
+};
+/** The share of a surface's own glow that is drawn, as the line above counts it: `edge01` the key, `cosFaceEye` how far the face looks at the eye (1: straight at it; 0: the shape's edge). */
+export function glowEdgeShare(edge01: number, cosFaceEye: number): number {
+  return edge01 + (1 - edge01) * Math.abs(cosFaceEye) ** 2;
+}
+function layGlowEdge(material: THREE.MeshStandardMaterial, edge01: number): void {
+  const before = material.onBeforeCompile;
+  const uniform = { value: edge01 };
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer);
+    if (timesIn(shader.fragmentShader, GLOW_CORE_AT[1]) === 0 && timesIn(shader.fragmentShader, GLOW_CORE_BEFORE) === 0) return;
+    for (const at of GLOW_CORE_AT) {
+      if (timesIn(shader.fragmentShader, at) !== 1) throw new Error(`The edge of a glow (glowEdge01 of the look file) finds the line "${at}" ${timesIn(shader.fragmentShader, at)} times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.`);
+    }
+    shader.uniforms.uSfGlowEdge = uniform;
+    shader.fragmentShader = shader.fragmentShader.replace(GLOW_CORE_AT[0], () => `${GLOW_CORE_AT[0]}${GLOW_EDGE_PARS}`).replace(GLOW_CORE_AT[1], () => `${GLOW_CORE_AT[1]}${GLOW_EDGE}`);
+  };
+  material.defines = { ...(material.defines ?? {}), [GLOW_EDGE_DEFINE]: '' };
+}
+
+// The glass of a lamp (keys of a clear surface's own row under surfaces.byName, each set left out by every other
+// row): three things a lamp's glass shows that a plain clear sheet does not.
+//   The soot (`soot01`, `sootM`, `sootRagM`, `sootColour`): between two heights of the shape's own frame the glass
+//   closes by its share and goes to its own lit colour times the soot's; its lower edge runs down in streaks round
+//   the shape's upright axis, and it is mottled. It gives no light. It is laid by the shape's own place, so only on a
+//   shape that is carried (the row's `carried01`); on any other the keys draw nothing.
+//   The mirrored light (`clearMirror01`): a clear surface is drawn thin, by its clear share, and the light it mirrors
+//   was thinned with it, so a glass showed no shine. By this share the mirrored light (a lamp's, the sky's, what
+//   stands around) is drawn whole.
+//   The glow round the flame (`lampHalo`, `lampHaloM`, `lampHaloUp`, `lampHaloUpM`): on the face of the glass toward
+//   the eye, round the place where a point light is seen through it, a soft glow in the light's own colour that
+//   falls off with the distance between the line of sight and the light; and over the light an upright streak, the
+//   far wall mirroring the flame. Only a point light that stands nearer the surface than the reach counts: a lamp's
+//   own flame, not a light across the room. With no point light, or with the lamp's group out, nothing is drawn. No
+//   light is thrown: the air, the water and every other surface are as before.
+// What comes through the glass from behind is counted apart from what the glass adds: the soot closes it, the glow
+// and the mirrored light are added over it and close nothing. The lines stand after the surface's whole colour is
+// written (opaque_fragment and the lines the look lays after it) and before it is handed on (tonemapping_fragment);
+// they and their uniforms are laid only for a surface whose row holds a set of the keys, the program's key stays the
+// surface's own and a define of the material tells the program apart (`LOOK_LAMP_GLASS`). A text that holds neither
+// the place where light is counted nor the one where the colour is handed on takes no line; one that counts light
+// and does not hold each place exactly once is a loud failure.
+const LAMP_GLASS_AT = ['#include <common>', '#include <tonemapping_fragment>'] as const;
+const LAMP_GLASS_LIGHT = '#include <lights_physical_fragment>';
+const LAMP_GLASS_DEFINE = 'LOOK_LAMP_GLASS';
+const LAMP_GLASS_PARS = /* glsl */ `
+uniform vec4 uSfSoot;
+uniform vec4 uSfSootColour;
+uniform vec3 uSfLampHalo;
+uniform vec3 uSfLampHaloUp;`;
+const LAMP_GLASS = /* glsl */ `
+if (uSfOn > 0.5 && uLookPlain < 0.5) {
+  vec3 sfGlassMirror = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
+  vec3 sfGlassBody = max(gl_FragColor.rgb - sfGlassMirror, vec3(0.0));
+  float sfGlassClose = gl_FragColor.a;
+  vec3 sfGlassAdds = sfGlassBody * sfGlassClose;
+  #ifdef LOOK_OWN_SPACE
+  if (uSfSoot.z > 0.0) {
+    float sfGlassRag = sfNoise(vec3(vLookOwn.x, 0.0, vLookOwn.z) * 240.0) - 0.5;
+    float sfGlassSoot = uSfSoot.z * smoothstep(uSfSoot.x, uSfSoot.y, vLookOwn.y + uSfSoot.w * sfGlassRag) * (0.7 + 0.3 * sfFbm(vLookOwn * 110.0));
+    sfGlassAdds = mix(sfGlassAdds, sfGlassBody * uSfSootColour.rgb, sfGlassSoot);
+    sfGlassClose = mix(sfGlassClose, 1.0, sfGlassSoot);
+  }
+  #endif
+  sfGlassAdds += sfGlassMirror * mix(gl_FragColor.a, 1.0, uSfSootColour.a);
+  #if NUM_POINT_LIGHTS > 0
+  if (uSfLampHalo.x > 0.0 && gl_FrontFacing) {
+    vec3 sfGlassRay = normalize(-vViewPosition);
+    vec3 sfGlassUp = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+    for (int sfG = 0; sfG < NUM_POINT_LIGHTS; sfG++) {
+      vec3 sfGlassLamp = pointLights[sfG].position;
+      float sfGlassNear = 1.0 - smoothstep(0.6 * uSfLampHalo.z, uSfLampHalo.z, length(sfGlassLamp + vViewPosition));
+      if (sfGlassNear > 0.0) {
+        vec3 sfGlassOff = sfGlassRay * dot(sfGlassLamp, sfGlassRay) - sfGlassLamp;
+        float sfGlassHigh = dot(sfGlassOff, sfGlassUp);
+        vec3 sfGlassAside = sfGlassOff - sfGlassUp * sfGlassHigh;
+        float sfGlassGlow = uSfLampHalo.x * exp(-dot(sfGlassOff, sfGlassOff) / (uSfLampHalo.y * uSfLampHalo.y));
+        sfGlassGlow += uSfLampHaloUp.x * exp(-dot(sfGlassAside, sfGlassAside) / (uSfLampHaloUp.y * uSfLampHaloUp.y)) * smoothstep(0.0, 0.25 * uSfLampHaloUp.z, sfGlassHigh) * (1.0 - smoothstep(0.35 * uSfLampHaloUp.z, uSfLampHaloUp.z, sfGlassHigh));
+        sfGlassAdds += pointLights[sfG].color * (sfGlassGlow * sfGlassNear);
+      }
+    }
+  }
+  #endif
+  gl_FragColor = vec4(sfGlassAdds / max(sfGlassClose, 0.0001), sfGlassClose);
+}
+`;
+/** The numbers of a lamp's glass as the lines read them: the row's sets, each at nothing where the row leaves it out. */
+export interface LampGlass {
+  soot: { soot01: number; fromM: number; toM: number; ragM: number; colour: readonly [number, number, number] } | null;
+  mirror01: number;
+  halo: { halo: number; aboutM: number; reachM: number; up: number; upHalfM: number; upHighM: number } | null;
+}
+/** The lines of the shader that draw a lamp's glass, the uniforms they read, and the define of the material that tells the program apart. */
+export const lampGlassLines: { pars: string; glass: string; define: string } = { pars: LAMP_GLASS_PARS, glass: LAMP_GLASS, define: LAMP_GLASS_DEFINE };
+/** The numbers of a lamp's glass by the look file's row for a surface's name; null where the row holds none of the sets (or each at nothing). */
+export const lampGlassOf = (look: LookNumbers, name: string | null): LampGlass | null => {
+  const row = name !== null && Object.hasOwn(look.surfaces.byName, name) ? look.surfaces.byName[name] : null;
+  if (!row) return null;
+  const soot = row.soot01 !== undefined && row.soot01 > 0 && row.sootM !== undefined && row.sootRagM !== undefined && row.sootColour !== undefined ? { soot01: row.soot01, fromM: row.sootM[0], toM: row.sootM[1], ragM: row.sootRagM, colour: row.sootColour } : null;
+  const mirror01 = row.clearMirror01 ?? 0;
+  const halo = row.lampHalo !== undefined && row.lampHalo > 0 && row.lampHaloM !== undefined && row.lampHaloUp !== undefined && row.lampHaloUpM !== undefined ? { halo: row.lampHalo, aboutM: row.lampHaloM[0], reachM: row.lampHaloM[1], up: row.lampHaloUp, upHalfM: row.lampHaloUpM[0], upHighM: row.lampHaloUpM[1] } : null;
+  return soot === null && mirror01 === 0 && halo === null ? null : { soot, mirror01, halo };
+};
+/**
+ * What a lamp's glass hands on at a point, as the lines above count it. `colour` and `close` are the surface's
+ * colour and how far it closes as drawn before the lines; `mirror` the light it mirrors, a part of that colour;
+ * `soot` how far the soot stands at the point, 0 to 1, the row's share counted in; `sootColour` the soot's; `glow`
+ * the light the glow adds. It hands back the colour and how far the surface closes: drawn over what lies behind,
+ * the colour times the close is what the glass adds, and one less the close is what comes through.
+ */
+export function lampGlassDrawn(colour: readonly [number, number, number], close: number, mirror: readonly [number, number, number], mirror01: number, soot: number, sootColour: readonly [number, number, number], glow: readonly [number, number, number]): { colour: [number, number, number]; close: number } {
+  const closed = close + (1 - close) * soot;
+  const adds = [0, 1, 2].map((i) => {
+    const body = Math.max(colour[i] - mirror[i], 0);
+    return body * close + (body * sootColour[i] - body * close) * soot + mirror[i] * (close + (1 - close) * mirror01) + glow[i];
+  });
+  const by = Math.max(closed, 0.0001);
+  return { colour: [adds[0] / by, adds[1] / by, adds[2] / by], close: closed };
+}
+function layLampGlass(material: THREE.MeshStandardMaterial, glass: LampGlass): void {
+  const before = material.onBeforeCompile;
+  const uniforms = {
+    uSfSoot: { value: new THREE.Vector4(glass.soot?.fromM ?? 0, glass.soot?.toM ?? 1, glass.soot?.soot01 ?? 0, glass.soot?.ragM ?? 0) },
+    uSfSootColour: { value: new THREE.Vector4(...(glass.soot?.colour ?? [1, 1, 1]), glass.mirror01) },
+    uSfLampHalo: { value: new THREE.Vector3(glass.halo?.halo ?? 0, glass.halo?.aboutM ?? 1, glass.halo?.reachM ?? 1) },
+    uSfLampHaloUp: { value: new THREE.Vector3(glass.halo?.up ?? 0, glass.halo?.upHalfM ?? 1, glass.halo?.upHighM ?? 1) },
+  };
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer);
+    if (timesIn(shader.fragmentShader, LAMP_GLASS_AT[1]) === 0 && timesIn(shader.fragmentShader, LAMP_GLASS_LIGHT) === 0) return;
+    for (const at of LAMP_GLASS_AT) {
+      if (timesIn(shader.fragmentShader, at) !== 1) throw new Error(`The glass of a lamp (soot01, clearMirror01, lampHalo of the look file) finds the line "${at}" ${timesIn(shader.fragmentShader, at)} times in the surface's shader, not once: it is laid nowhere rather than in a wrong place.`);
+    }
+    Object.assign(shader.uniforms, uniforms);
+    shader.fragmentShader = shader.fragmentShader.replace(LAMP_GLASS_AT[0], () => `${LAMP_GLASS_AT[0]}${LAMP_GLASS_PARS}`).replace(LAMP_GLASS_AT[1], () => `${LAMP_GLASS}${LAMP_GLASS_AT[1]}`);
+  };
+  material.defines = { ...(material.defines ?? {}), [LAMP_GLASS_DEFINE]: '' };
 }
 
 /**

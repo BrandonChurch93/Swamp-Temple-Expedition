@@ -215,6 +215,36 @@ export interface SurfaceNumbers {
   wetLine01?: number; wetLineM?: number; wetLineColour?: Triple;
   /** The height of this surface's own wet band over the water in metres, in the place of the look's one (`surfaces.wetBandM`); left out, the look's one. */
   wetBandM?: number;
+  /**
+   * The soot a flame leaves on the top of its glass (a clear surface whose shape is carried: the heights are the
+   * shape's own): `soot01`, how far the glass closes where the soot stands whole, 0 to 1; `sootM`, the two heights
+   * in metres in the shape's own frame between which it comes on, where it begins and where it is whole; `sootRagM`,
+   * by how many metres its lower edge runs down in streaks, 0 or more; `sootColour`, what the glass's own lit colour
+   * is multiplied by where the soot stands. It gives no light. The four stand together or not at all.
+   */
+  soot01?: number; sootM?: readonly [number, number]; sootRagM?: number; sootColour?: Triple;
+  /**
+   * `clearMirror01`, a key a clear surface may leave out: how much of the light the surface mirrors (a lamp, the
+   * sky, what stands around) is drawn whole instead of thinned by the clear share with the rest of the surface, 0 to
+   * 1. Left out or 0: thinned with the rest, as before the key stood.
+   */
+  clearMirror01?: number;
+  /**
+   * The glow a clear surface shows round a point light that stands close behind it (a lamp's glass round its flame):
+   * `lampHalo`, its strength as a share of the light's own colour and strength, over 0; `lampHaloM`, two lengths in
+   * metres: how far from the line of sight the light may stand for the glow to fall to about a third, and how near
+   * the light must stand to the surface for any glow; `lampHaloUp`, the strength of the upright streak over the
+   * light (the far wall mirroring the flame), as a share of the same, 0 or more; `lampHaloUpM`, the streak's half
+   * width and its height in metres. No light is thrown by it, and with no point light near nothing is drawn. The
+   * four stand together or not at all.
+   */
+  lampHalo?: number; lampHaloM?: readonly [number, number]; lampHaloUp?: number; lampHaloUpM?: readonly [number, number];
+  /**
+   * `glowEdge01`, a key a surface that gives light may leave out: the share of its own glow it keeps where its face
+   * turns away from the eye, at the shape's edge, 0 to 1; where the face looks at the eye the glow stays whole. Left
+   * out or 1: the glow is whole over the whole shape, as before the key stood.
+   */
+  glowEdge01?: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -662,6 +692,26 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       out.wetLine01 = share('wetLine01'); out.wetLineM = over0('wetLineM'); out.wetLineColour = s.triple('wetLineColour');
     }
     if (s.has('wetBandM')) out.wetBandM = over0('wetBandM');
+    const least0 = (key: string): number => {
+      const n = s.number(key);
+      if (!(n >= 0)) throw new Error(`\`surfaces.byName.${name}.${key}\` of the look file is ${n}: it is 0 or more.`);
+      return n;
+    };
+    const lengths = (key: string): readonly [number, number] => {
+      const two = s.pair(key);
+      if (!(two[0] > 0) || !(two[1] > 0)) throw new Error(`\`surfaces.byName.${name}.${key}\` of the look file is ${two.join(', ')}: two lengths, each over 0.`);
+      return two;
+    };
+    if (setOf(['soot01', 'sootM', 'sootRagM', 'sootColour'])) {
+      const heights = s.pair('sootM');
+      if (!(heights[0] < heights[1])) throw new Error(`\`surfaces.byName.${name}.sootM\` of the look file is ${heights.join(', ')}: the height where the soot begins stands under the one where it is whole.`);
+      out.soot01 = share('soot01'); out.sootM = heights; out.sootRagM = least0('sootRagM'); out.sootColour = s.triple('sootColour');
+    }
+    if (s.has('clearMirror01')) out.clearMirror01 = share('clearMirror01');
+    if (setOf(['lampHalo', 'lampHaloM', 'lampHaloUp', 'lampHaloUpM'])) {
+      out.lampHalo = over0('lampHalo'); out.lampHaloM = lengths('lampHaloM'); out.lampHaloUp = least0('lampHaloUp'); out.lampHaloUpM = lengths('lampHaloUpM');
+    }
+    if (s.has('glowEdge01')) out.glowEdge01 = share('glowEdge01');
     return out;
   };
   const surface = (name: string): SurfaceNumbers => {

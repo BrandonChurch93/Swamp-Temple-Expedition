@@ -308,6 +308,7 @@ tests/world/inside.test.ts
 tests/world/judged-wakes.test.ts
 tests/world/laid.test.ts
 tests/world/lamp-follow.test.ts
+tests/world/lamp-glass.test.ts
 tests/world/look.test.ts
 tests/world/low-mist.test.ts
 tests/world/maps.test.ts
