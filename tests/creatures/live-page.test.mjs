@@ -55,6 +55,19 @@ const TEST_MS = 900000;
 const FRAME_TICKS = 12;
 /** The most frames a case hands out before it says the follower did not come through. The file's own bound. */
 const MOST_FRAMES = 500;
+/** A TRIAL of Dec 14, 2026, NOT FOR LANDING. How long the loading line may stand once the world is ready, before
+ * the case fails: 314,000 ms, the figure the commit a787f0b03 kept for the same wait (62.7 s, its longest measured,
+ * times five), counted as that commit counts it, from straight after the page's first frame. */
+const LINE_MS = 314000;
+/** The machine's memory available in whole bytes, as /proc/meminfo says it; -1 where that cannot be read. */
+const memoryAvailable = () => {
+  try {
+    const found = /^MemAvailable:\s+(\d+) kB$/m.exec(readFileSync('/proc/meminfo', 'utf8'));
+    return found ? Number(found[1]) * 1024 : -1;
+  } catch {
+    return -1;
+  }
+};
 /** How near a point of the path counts as reached, and how far off its line he lets himself be, in metres: the follower's own, for one look in FRAME_TICKS ticks. */
 const REACH_M = 0.3;
 const OFF_LINE_M = 0.12;
@@ -128,6 +141,24 @@ async function openLive(preset) {
   // The page's first frame begins its clock: no tick runs in it.
   await page.waitForFunction(() => window.framesWaiting() > 0, null, { polling: 100, timeout: TEST_MS });
   await page.evaluate(() => window.frame(0));
+  // A TRIAL of Dec 14, 2026, NOT FOR LANDING: the wait of the commit a787f0b03, ahead of each case's first counted
+  // frame. While the loading line stands no tick runs, so frames are handed out 0 ms after the one before (no time
+  // of the walk passes in them; nothing sleeps) until the page says the line is hidden. The bar: the line goes
+  // within LINE_MS of the world's coming ready. The row printed says the seconds, the frames and the memory.
+  const readyAt = Date.now();
+  const lineStands = () => page.evaluate(() => !document.getElementById('loading').hidden);
+  const memoryAtReady = memoryAvailable();
+  let memoryLeast = memoryAtReady;
+  let stood = 1;
+  let stands = await lineStands();
+  while (stands && Date.now() - readyAt < LINE_MS) {
+    if (await page.evaluate(() => window.frame(0)) > 0) stood += 1;
+    stands = await lineStands();
+    memoryLeast = Math.min(memoryLeast, memoryAvailable());
+  }
+  const line = `at ${preset} the loading line ${stands ? 'STANDS YET' : 'went'}: it stood ${stood} frames handed out and ${((Date.now() - readyAt) / 1000).toFixed(1)} s after the world was ready; the tick then ${await page.evaluate(() => window.showcase.state().tick)}; memory available ${memoryAtReady} B at ready, ${memoryLeast} B at the least, ${memoryAvailable()} B now`;
+  console.log(line);
+  expect(stands, `the loading line goes within ${LINE_MS} ms of the world's coming ready: ${line}`).toBe(false);
   return { page, said };
 }
 
