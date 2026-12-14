@@ -1,0 +1,5 @@
+17:32:40 BEFORE STILL p1 of boardwalk.look at film (counted: under 12 MB) work-MB 1044 shm-MB 2965; head bd5306b0551f21230a57eeaf6c63a57edf274963 with 0 lines of git status
+17:51:49 still p1 of boardwalk.look SECONDS 1149 RC 0 sha256 40c43f70ecfdf8e87949b33125433ac0d8751a461a229d52d745bb78b2f74b31 least work 1033 memory 2965; work-MB 1038 shm-MB 2965
+17:51:50 BEFORE STILL p2 of hands.test at film (counted: under 12 MB) work-MB 1038 shm-MB 2965; head bd5306b0551f21230a57eeaf6c63a57edf274963 with 0 lines of git status
+18:08:11 still p2 of hands.test SECONDS 979 RC 0 sha256 2997dc08c495a26a081c97b19e3f4339ebdbb3c53518c8dc89ede6037105f31d least work 1027 memory 2965; work-MB 1033 shm-MB 2965
+18:08:11 END work-MB 1033 shm-MB 2965

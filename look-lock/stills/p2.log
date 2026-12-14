@@ -1,0 +1,17 @@
+WHO: /root/look_builder
+WHEN: Sun Dec 13 17:51:50 MST 2026
+HEAD: bd5306b0551f21230a57eeaf6c63a57edf274963 (0 lines of git status)
+COMMAND: npm run still -- --scene world --view hands.test --tier film --out out/work/looklock/stills/p2.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view hands.test --tier film --out out/work/looklock/stills/p2.png
+
+still: out/work/looklock/stills/p2.png
+  the world, the view hands.test in the state it names: the preset boardwalk at tick 0; from the walker's eyes (the page has no camera for this view); 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 966.01 s to draw, 5.55 s to load
+  of the 966.013 s to draw: 958.919 s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), 7.094 s the hand-back (the pixels packed as a text, and the answer's way to node)
+  sha256 2997dc08c495a26a081c97b19e3f4339ebdbb3c53518c8dc89ede6037105f31d
+  No stand-in piece is in the list the picture is drawn from: it names 329 built models of 324 parts and 11 built sheets of water of 11 parts.
+SECONDS: 979
+FREE-MB-LEAST: work 1027 memory 2965
+RC: 0
