@@ -148,12 +148,11 @@ export const KINDS = Object.freeze([
 export const KIND_NAMES = Object.freeze(KINDS.map((k) => k.kind));
 
 /**
- * The finds of a text: [{ row, kind }], rows counted from 1, in the order of the rows. A place of a row is given to
- * the first kind that finds it: a key that begins sk_ is not also a long random string. Two finds of one kind in one
- * row are two finds. Nothing of the found string is handed back.
+ * The places of a text where a shape stands: the row, the kind, and the piece itself. Not handed out of this file:
+ * `findsIn` and `findsHeld` are its two readers, and neither gives the piece on.
  */
-export function findsIn(text) {
-  const finds = [];
+function placesOf(text) {
+  const places = [];
   const rows = String(text).split('\n');
   for (let i = 0; i < rows.length; i += 1) {
     const row = rows[i];
@@ -163,11 +162,32 @@ export function findsIn(text) {
       for (const [start, end] of find(row)) {
         if (taken.some(([a, b]) => start < b && end > a)) continue;
         taken.push([start, end]);
-        finds.push({ row: i + 1, kind });
+        places.push({ row: i + 1, kind, piece: row.slice(start, end) });
       }
     }
   }
-  return finds;
+  return places;
+}
+
+/**
+ * The finds of a text: [{ row, kind }], rows counted from 1, in the order of the rows. A place of a row is given to
+ * the first kind that finds it: a key that begins sk_ is not also a long random string. Two finds of one kind in one
+ * row are two finds. Nothing of the found string is handed back.
+ */
+export function findsIn(text) {
+  return placesOf(text).map(({ row, kind }) => ({ row, kind }));
+}
+
+/**
+ * The finds of a text, each held against texts the caller knows: [{ row, kind, heldBy }]. `sources` is
+ * [{ key, kind, text }]; `heldBy` names the keys of the sources of the find's own kind whose text holds the found
+ * piece whole, letter for letter. It answers which, and never what: the piece is compared here, in memory, and
+ * nothing of it is handed back.
+ */
+export function findsHeld(text, sources = []) {
+  return placesOf(text).map(({ row, kind, piece }) => ({
+    row, kind, heldBy: sources.filter((s) => s.kind === kind && typeof s.text === 'string' && s.text.includes(piece)).map((s) => s.key),
+  }));
 }
 
 /** One line a find, as the command prints it: where, the row, the kind. */
@@ -188,11 +208,131 @@ export function secretsAsk(flags) {
   return { built: typeof flags.built === 'string' ? flags.built : null, history: Boolean(flags.history) };
 }
 
-/** The end of the command: green where nothing was found, and what was and was not read. */
-export function secretsEnd({ finds, parts }) {
+/**
+ * The looked-at list: the one tracked file that names finds a person has looked at and ruled on. It holds no letter
+ * of a find. Two kinds of entry:
+ *   history   a find of a file the store holds, tied to the file's bytes: `blob` (git's id of the file, whole),
+ *             `row`, `kind`. It stands for that find wherever those bytes lie: in the history, or as a tracked file.
+ *   built     a find of a built folder, tied not to the built file, whose name changes with every build, but to
+ *             its source: `package`, `version` (as the lock file holds it), `file` within the package, `sha256` of
+ *             that file, `row` of that file, `kind`. A find of the built folder is let through only where the
+ *             same piece stands in that row of that source file, read in memory (`findsHeld`).
+ * Each entry says who read the find and how (`readBy`, `how`), who ruled (`ruledBy`), when (`when`) and why (`why`).
+ * One entry stands for one find: two finds of one kind in one row need two entries.
+ */
+export const LOOKED_AT_FILE = 'tools/secrets-looked-at.json';
+const SAID = ['readBy', 'how', 'ruledBy', 'when', 'why'];
+const nameOfEntry = (part, at, e) => (part === 'history'
+  ? `history entry ${at + 1} (blob ${e?.blob}, row ${e?.row}, ${e?.kind})`
+  : `built entry ${at + 1} (${e?.package} ${e?.version}, ${e?.file}, row ${e?.row}, ${e?.kind})`);
+
+/**
+ * Reads the list's text. Returns { history, built, faults }: the entries that can be read, each with its `name`, and
+ * what is wrong, by entry. A list that cannot be read, or holds an entry that cannot, gives faults; the command does
+ * not go green over a fault. `null` for the text (no such file) is a list with no entries and no fault.
+ */
+export function lookedAtList(text) {
+  const empty = { history: [], built: [], faults: [] };
+  if (text === null || text === undefined) return empty;
+  let json;
+  try { json = JSON.parse(text); } catch { return { ...empty, faults: [`${LOOKED_AT_FILE} cannot be read as JSON`] }; }
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return { ...empty, faults: [`${LOOKED_AT_FILE} holds no object`] };
+  const out = { history: [], built: [], faults: [] };
+  const hex = (v, n) => typeof v === 'string' && new RegExp(`^[0-9a-f]{${n}}$`).test(v);
+  const row = (v) => Number.isInteger(v) && v >= 1;
+  const words = (v) => typeof v === 'string' && v.trim() !== '';
+  for (const part of ['history', 'built']) {
+    const entries = json[part] ?? [];
+    if (!Array.isArray(entries)) { out.faults.push(`${LOOKED_AT_FILE}: \`${part}\` is no list`); continue; }
+    entries.forEach((e, at) => {
+      const wrong = [];
+      if (!e || typeof e !== 'object' || Array.isArray(e)) wrong.push('is no entry');
+      else {
+        if (part === 'history' && !hex(e.blob, 40)) wrong.push('does not name its file by a whole blob id (40 hex digits)');
+        if (part === 'built') {
+          if (!words(e.package) || !words(e.version) || !words(e.file)) wrong.push('does not name its package, the version and the file within it');
+          else if (e.file.split('/').includes('..') || e.file.startsWith('/') || e.package.split('/').includes('..') || e.package.startsWith('/')) wrong.push('names a file outside its package');
+          if (!hex(e.sha256, 64)) wrong.push('does not name its source file by a sha256');
+        }
+        if (!row(e.row)) wrong.push('names no row');
+        if (!KIND_NAMES.includes(e.kind)) wrong.push('names no kind this search knows');
+        const unsaid = SAID.filter((k) => !words(e[k]));
+        if (unsaid.length) wrong.push(`does not say ${unsaid.join(', ')}`);
+        const own = findsIn(JSON.stringify(e));
+        if (own.length) wrong.push(`holds a string with the shape of a find itself (${countsByKind(own)}): no entry holds a letter of a find`);
+      }
+      if (wrong.length) out.faults.push(`${nameOfEntry(part, at, e)} ${wrong.join('; ')}`);
+      else out[part].push({ ...e, at, name: nameOfEntry(part, at, e) });
+    });
+  }
+  return out;
+}
+
+/**
+ * The source of one built entry, held against what this machine holds: { text } (the entry's row of the source file)
+ * where the lock file holds the package at the entry's version and the file has the entry's checksum; { fault }
+ * otherwise, and then the entry lets nothing through. `lockVersion` is the version the lock file holds for the
+ * package (null where it holds none), `sha256` the file's sum as read (null where there is no such file), `text` the
+ * file's text.
+ */
+export function builtSource({ entry, lockVersion, sha256, text }) {
+  if (lockVersion !== entry.version) return { fault: `the lock file holds ${entry.package} ${lockVersion ?? 'not at all'}, and the entry names ${entry.version}` };
+  if (typeof sha256 !== 'string') return { fault: `no file ${entry.file} of ${entry.package} can be read on this machine` };
+  if (sha256 !== entry.sha256) return { fault: `${entry.file} of ${entry.package} does not have the entry's sha256` };
+  const rows = String(text ?? '').split('\n');
+  if (entry.row > rows.length) return { fault: `${entry.file} of ${entry.package} has no row ${entry.row}` };
+  return { text: rows[entry.row - 1] };
+}
+
+/**
+ * Holds the finds against the list. Each find is { where, row, kind } and, where it was read from a file the store
+ * can hold, `blob`; where it was read in a built folder, `heldBy`: the keys (`at`) of the built entries whose source
+ * holds its piece. `searched` says which parts were asked: { history, built }. `broken` is [{ at, fault }] for the
+ * built entries whose source could not be held.
+ * Returns { finds, on, off, idle, notHeld, broken }: every find with `listed` (the entry's name, or null); the
+ * finds on the list and not on it; the names of the entries that matched nothing though their part was searched;
+ * the count of entries whose part was not searched, and so were held against nothing; and the built entries that
+ * could not be held, by name and why. One entry lets one find through.
+ */
+export function heldAgainstList({ finds, list, searched = {}, broken = [] }) {
+  const used = { history: new Set(), built: new Set() };
+  const brokenAt = new Map(broken.map((b) => [b.at, b.fault]));
+  const out = finds.map((find) => {
+    let entry = null;
+    if (typeof find.blob === 'string') entry = list.history.find((e) => !used.history.has(e.at) && e.blob === find.blob && e.row === find.row && e.kind === find.kind) ?? null;
+    if (entry) { used.history.add(entry.at); return { ...find, listed: entry.name }; }
+    if (Array.isArray(find.heldBy)) entry = list.built.find((e) => !used.built.has(e.at) && !brokenAt.has(e.at) && e.kind === find.kind && find.heldBy.includes(e.at)) ?? null;
+    if (entry) { used.built.add(entry.at); return { ...find, listed: entry.name }; }
+    return { ...find, listed: null };
+  });
+  const idle = [];
+  let notHeld = 0;
+  // An entry of the history is held against every file read by its bytes; whether its find is gone is known only
+  // where the history itself was searched.
+  for (const e of list.history) if (!used.history.has(e.at)) { if (searched.history) idle.push(e.name); else notHeld += 1; }
+  for (const e of list.built) if (!used.built.has(e.at) && !brokenAt.has(e.at)) { if (searched.built) idle.push(e.name); else notHeld += 1; }
+  const named = searched.built ? list.built.filter((e) => brokenAt.has(e.at)).map((e) => `${e.name}: ${brokenAt.get(e.at)}`) : [];
+  if (!searched.built) notHeld += list.built.filter((e) => brokenAt.has(e.at)).length;
+  return { finds: out, on: out.filter((f) => f.listed), off: out.filter((f) => !f.listed), idle, notHeld, broken: named };
+}
+
+/**
+ * The end of the command: green where nothing was found, and what was and was not read. With `held` (what
+ * `heldAgainstList` gave) and `listFaults`, the finds are counted apart, on the looked-at list and not on it: a
+ * find on the list does not keep the run red; a find not on it does, and so does a fault of the list itself.
+ */
+export function secretsEnd({ finds, parts, held = null, listFaults = [] }) {
   const read = parts.map((p) => `${p.name}: ${p.read} read${p.notText ? `, ${p.notText} not text and not searched` : ''}${p.tooLarge ? `, ${p.tooLarge} over the size read and not searched` : ''}${p.unread ? `, ${p.unread} could not be read` : ''}`).join('; ');
   const unread = parts.reduce((n, p) => n + (p.unread ?? 0), 0);
-  const green = finds.length === 0 && unread === 0;
-  const words = finds.length ? `${finds.length} find(s): ${countsByKind(finds)}` : unread ? `nothing found in what was read, and ${unread} file(s) could not be read` : 'nothing found that has the shape of a key, a token or a password';
+  const on = held ? held.on : [];
+  const off = held ? held.off : finds;
+  const green = off.length === 0 && unread === 0 && listFaults.length === 0;
+  const none = unread ? `nothing found in what was read, and ${unread} file(s) could not be read` : 'nothing found that has the shape of a key, a token or a password';
+  let words = off.length ? `${off.length} find(s)${on.length || held?.idle.length || listFaults.length ? ' not on the looked-at list' : ''}: ${countsByKind(off)}` : none;
+  if (on.length) words = off.length ? `${words}; ${on.length} find(s) on the looked-at list (${LOOKED_AT_FILE}): ${countsByKind(on)}` : `${unread ? `${unread} file(s) could not be read; ` : ''}no find that is not on the looked-at list; ${on.length} find(s) on the looked-at list (${LOOKED_AT_FILE}): ${countsByKind(on)}`;
+  if (held?.idle.length) words += `; ${held.idle.length} entr${held.idle.length === 1 ? 'y' : 'ies'} of the list matched no find any longer`;
+  if (held?.broken.length) words += `; ${held.broken.length} built entr${held.broken.length === 1 ? 'y' : 'ies'} of the list could not be held against the source`;
+  if (held?.notHeld) words += `; ${held.notHeld} entr${held.notHeld === 1 ? 'y' : 'ies'} of the list not held against a search of ${held.notHeld === 1 ? 'its' : 'their'} own part (the history, a built folder), which was not asked`;
+  if (listFaults.length) words += `; ${listFaults.length} fault(s) of the looked-at list`;
   return { green, text: `${green ? 'green' : 'NOT green'}: ${words}. ${read}` };
 }

@@ -17,13 +17,19 @@
 // a key shorter than the shapes ask (a written password of fewer than twelve letters, a random string of fewer than
 // thirty-two); a key that is not written out in one run, or is written in another coding (base64 of a text).
 // The long random string is found by a rule of thumb (tools/lib/secrets-core.mjs, RANDOM); its tests hold floors.
+// The looked-at list (tools/secrets-looked-at.json) names finds a person has looked at and ruled on, with no letter
+// of any of them. A find of a file is on it by the file's blob id, its row and its kind; a find of a built folder
+// by the package, the lock's version, the source file and its checksum, and only where the same piece stands in
+// that source file as node_modules holds it. Every run counts apart, and names, the finds on the list and the finds
+// not on it; a find not on it keeps the run red. An entry that matches nothing any longer is named: an entry of the
+// history where --history was asked, a built entry where --built was asked.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ROOT, readFlags, rootPath } from './lib/config.mjs';
 import { makeRecord, writeJson, writeText } from './lib/record.mjs';
-import { countsByKind, findLine, findsIn, isText, secretsAsk, secretsEnd } from './lib/secrets-core.mjs';
+import { LOOKED_AT_FILE, builtSource, countsByKind, findLine, findsHeld, findsIn, heldAgainstList, isText, lookedAtList, secretsAsk, secretsEnd } from './lib/secrets-core.mjs';
 
 const stop = (why) => { console.error(`secrets: ${why}`); process.exit(1); };
 let ask;
@@ -41,15 +47,33 @@ const git = (args, input) => {
 };
 const blobId = (bytes) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 
+// The looked-at list, and the source of each of its built entries as this machine holds it.
+const list = lookedAtList(existsSync(rootPath(LOOKED_AT_FILE)) ? readFileSync(rootPath(LOOKED_AT_FILE), 'utf8') : null);
+const sources = [];
+const broken = [];
+if (ask.built !== null && list.built.length) {
+  let lock = null;
+  try { lock = JSON.parse(readFileSync(rootPath('package-lock.json'), 'utf8')); } catch { /* no lock file: no version is held */ }
+  const read = new Map();
+  for (const entry of list.built) {
+    const at = `node_modules/${entry.package}/${entry.file}`;
+    if (!read.has(at)) { try { const bytes = readFileSync(rootPath(at)); read.set(at, { sha256: createHash('sha256').update(bytes).digest('hex'), text: bytes.toString('utf8') }); } catch { read.set(at, { sha256: null, text: null }); } }
+    const got = builtSource({ entry, lockVersion: lock?.packages?.[`node_modules/${entry.package}`]?.version ?? null, ...read.get(at) });
+    if (got.fault) broken.push({ at: entry.at, fault: got.fault }); else sources.push({ key: entry.at, kind: entry.kind, text: got.text });
+  }
+}
+
+// What is printed, in the order it was read: a find (printed once it is held against the list) or a line as it is.
 const lines = [];
 const finds = [];
 const parts = [];
-/** Searches one file's bytes. `where` is what a find is printed with. */
-const search = (part, where, bytes) => {
+/** Searches one file's bytes. `where` is what a find is printed with; `blob` git's id of the bytes; `held` asks for the built entries that hold each find. */
+const search = (part, where, bytes, { blob = null, held = false } = {}) => {
   if (bytes.length > MAX_BYTES) { part.tooLarge += 1; return; }
   if (!isText(bytes)) { part.notText += 1; return; }
   part.read += 1;
-  for (const find of findsIn(bytes.toString('utf8'))) { finds.push({ part: part.name, where, ...find }); lines.push(findLine(where, find)); }
+  const text = bytes.toString('utf8');
+  for (const found of held ? findsHeld(text, sources) : findsIn(text)) { const find = { part: part.name, where, ...found, ...(blob ? { blob } : {}) }; finds.push(find); lines.push(find); }
 };
 const newPart = (name) => { const part = { name, read: 0, notText: 0, tooLarge: 0, unread: 0 }; parts.push(part); return part; };
 
@@ -59,8 +83,9 @@ const seenBlobs = new Set();
 for (const path of git(['ls-files', '-z']).toString('utf8').split('\0').filter(Boolean)) {
   let bytes;
   try { if (!statSync(rootPath(path)).isFile()) continue; bytes = readFileSync(rootPath(path)); } catch { tracked.unread += 1; lines.push(`${path}: could not be read`); continue; }
-  if (ask.history) seenBlobs.add(blobId(bytes));
-  search(tracked, path, bytes);
+  const blob = blobId(bytes);
+  if (ask.history) seenBlobs.add(blob);
+  search(tracked, path, bytes, { blob });
 }
 
 // 2. A built folder, where one is named.
@@ -73,7 +98,7 @@ if (ask.built !== null) {
       if (entry.isDirectory()) walk(`${dir}/${entry.name}`, `${under}${entry.name}/`);
       else if (entry.isFile()) {
         const where = `${ask.built.replace(/\/+$/, '')}/${under}${entry.name}`;
-        try { search(built, where, readFileSync(`${dir}/${entry.name}`)); } catch { built.unread += 1; lines.push(`${where}: could not be read`); }
+        try { search(built, where, readFileSync(`${dir}/${entry.name}`), { held: true }); } catch { built.unread += 1; lines.push(`${where}: could not be read`); }
       }
     }
   };
@@ -117,7 +142,7 @@ if (ask.history) {
       pos = end + 1 + size + 1;
       const before = finds.length;
       const marker = `\u0000${blob.id}`;
-      search(files, marker, body);
+      search(files, marker, body, { blob: blob.id });
       if (finds.length > before) found.push(blob.id);
     }
   }
@@ -125,7 +150,6 @@ if (ask.history) {
   for (const id of found) {
     const commits = git(['log', '--all', '--format=%H', `--find-object=${id}`]).toString('utf8').trim().split('\n').filter(Boolean);
     const where = `history, ${named.get(id)} (blob ${id}, first in commit ${commits[commits.length - 1] ?? 'not found'})`;
-    for (let i = 0; i < lines.length; i += 1) if (lines[i].startsWith(`\u0000${id}:`)) lines[i] = `${where}${lines[i].slice(41)}`;
     for (const find of finds) if (find.where === `\u0000${id}`) find.where = where;
   }
   const messages = newPart('commit messages');
@@ -134,15 +158,25 @@ if (ask.history) {
     if (!text) continue;
     const id = text.slice(0, 40);
     messages.read += 1;
-    for (const find of findsIn(text.slice(41))) { const where = `history, the message of commit ${id}`; finds.push({ part: messages.name, where, ...find }); lines.push(findLine(where, find)); }
+    for (const found of findsIn(text.slice(41))) { const find = { part: messages.name, where: `history, the message of commit ${id}`, ...found }; finds.push(find); lines.push(find); }
   }
 }
 
-const end = secretsEnd({ finds, parts });
-const text = [...lines, `secrets: ${end.text}`];
+// The finds against the looked-at list: on it, not on it, and the entries that matched nothing.
+const held = heldAgainstList({ finds, list, searched: { history: ask.history, built: ask.built !== null }, broken });
+const listedAs = new Map(held.finds.map((f, i) => [finds[i], f.listed]));
+const end = secretsEnd({ finds, parts, held, listFaults: list.faults });
+const text = [
+  ...lines.map((line) => (typeof line === 'string' ? line : `${findLine(line.where, line)}${listedAs.get(line) ? ` (on the looked-at list: ${listedAs.get(line)})` : ''}`)),
+  ...list.faults.map((fault) => `looked-at list, fault: ${fault}`),
+  ...held.broken.map((name) => `looked-at list, cannot be held against its source: ${name}`),
+  ...held.idle.map((name) => `looked-at list, matches no find any longer: ${name}`),
+  `secrets: ${end.text}`,
+];
 for (const line of text) console.log(line);
 writeText(rootPath('out', 'work', 'secrets', 'lines.txt'), `${text.join('\n')}\n`);
 writeJson(rootPath('out', 'work', 'secrets', 'record.json'), makeRecord('secrets', {
-  green: end.green, asked: ask, finds, kinds: countsByKind(finds), parts, maxBytes: MAX_BYTES,
+  green: end.green, asked: ask, finds: held.finds.map(({ heldBy, ...find }) => find), kinds: countsByKind(finds), parts, maxBytes: MAX_BYTES,
+  lookedAt: { file: LOOKED_AT_FILE, entries: { history: list.history.length, built: list.built.length }, on: held.on.length, notOn: held.off.length, kindsOn: countsByKind(held.on), kindsNotOn: countsByKind(held.off), idle: held.idle, broken: held.broken, notHeld: held.notHeld, faults: list.faults },
 }));
 process.exit(end.green ? 0 : 1);
