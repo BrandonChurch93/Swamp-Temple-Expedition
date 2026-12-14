@@ -1,12 +1,14 @@
 # Look lock: a DRAFT for `kit/PROGRESS.md`
 
-Written 5:22 PM MST, Dec 13, 2026 (the clock) by `look_builder`, on the helper's note n4815 of Dec 13, 2026, 5:08 PM MST. A draft on a report branch. It changes no file of `main`; the helper reads it against its sources and enters it. Nothing in it is called approved, built or finished.
+Written 5:31 PM MST, Dec 13, 2026 (the clock) by `look_builder`, on the helper's note n4815 of Dec 13, 2026, 5:08 PM MST. A draft on a report branch. It changes no file of `main`; the helper reads it against its sources and enters it. Nothing in it is called approved, built or finished.
+
+Its state, by the lead's ruling in the helper's note n4827 of Dec 13, 2026, 5:27 PM MST: a DRAFT. It enters what has a record, each figure with its source, and names its 17 gaps open. It is not called locked, and nothing in it is marked done.
 
 What it answers: `kit/08-BUILD-ORDER.md`, Phase 3, line 142 (B:142): "It writes "Look lock" in `kit/PROGRESS.md`: settings, what worked and its cost, the result of every method test with its numbers, and recipes for black water, fog and rays, rotten wood, moss, trunks, roots and vines, worn stone, the lantern's light and creature skin, for the units of Phase 4."
 
 ## How to read it
 
-- Every source is read at `main` `bd5306b0551f21230a57eeaf6c63a57edf274963`. Short names: `P:n` is `kit/PROGRESS.md`, line n; `F:n` is `kit/FAULTS.md`; `L:n` is `config/look.json`; `S:n` is `config/showcase.json`; `B:n` is `kit/08-BUILD-ORDER.md`; `R:n` is `pipeline/blender/look/records/report-look_builder.md`; `H:n` is `pipeline/blender/causeway/sample/REPORT.md`. A commit is named by its short hash on `main`.
+- Every source is read at `main` `bd5306b0551f21230a57eeaf6c63a57edf274963`. Short names: `P:n` is `kit/PROGRESS.md`, line n; `F:n` is `kit/FAULTS.md`; `L:n` is `config/look.json`; `S:n` is `config/showcase.json`; `B:n` is `kit/08-BUILD-ORDER.md`; `M:n` is `kit/03-METHOD.md`; `R:n` is `pipeline/blender/look/records/report-look_builder.md`; `H:n` is `pipeline/blender/causeway/sample/REPORT.md`. A commit is named by its short hash on `main`.
 - Labels. MEASURED: a count or a run that the source names as measured, by whom the source says. MEASURED (read): I read the value in the file at that line; it says that the file holds the number and nothing about how good the number is. STATED: a word, an eye's reading or a claim of the source with no measure behind it there. ESTIMATE: worked out, with the sum shown. UNKNOWN: not known from these records.
 - "No record found" means: my searches of the sources above found none. `kit/PROGRESS.md` was searched by words, never read whole, so a record under other words may stand there; each such search is named in the list of gaps.
 - I ran nothing for this draft: no build, no still, no test. No number here is new.
@@ -294,7 +296,7 @@ B:125: each test "ends in a number, a still or clip, and a line in the Look lock
 
 - Asked: the alligator with its surface, gliding past the broken end; the spider with its surface, from its sheet T-E, on a plain floor lit like its hall; R9 Alive judges both.
 - The alligator: round 1 open, Dec 11; the number recorded is 5, the lowest reading in hand, with a ceiling of 6, "never a pass" (P:356; F:109). Judged on one film still of `alligator.test`, 2720x1530, sha256 `68eb0603f8cdda3d6bdbe401d1f28ed49e2f4a3a100cd5f7ff808cdee89ca53e`; "No clip was judged" (F:109). So its motion has no judgement on record.
-- Its faults: nine rows open, `alligator-1` to `alligator-9` (F:115 to F:123): four severe (1, 2, 3, 5), three major (4, 6, 7), two minor (8, 9) (MEASURED, counted from the rows). P:356 says "4 severe faults open"; F:109 says "2 severe faults open": two lines that read against each other. On motion: "A body that glides leaves no ripple, no wake and no wet line" (F:119; STATED, severe).
+- Its faults: nine rows open, `alligator-1` to `alligator-9` (F:115 to F:123): four severe (1, 2, 3, 5), three major (4, 6, 7), two minor (8, 9) (MEASURED, counted from the rows). P:356 says "4 severe faults open"; F:109 says "2 severe faults open": two lines that read against each other. The later record is the 4. MEASURED from the history of the two files (`git log -S`, times MST): "2 severe faults open" entered both files in `592a510f8` (Dec 11, 2026, 7:42 PM), when the rows held 2 severe and 4 major; `617d25726` (Dec 11, 2026, 8:25 PM) set the rows to 4 severe and 3 major and P:356 to "4 severe faults open", and left the sentence of F:109 as it was. At `bd5306b05` the rows F:115 to F:123 count 4 severe, so F:109 is the older line. On motion: "A body that glides leaves no ripple, no wake and no wet line" (F:119; STATED, severe).
 - Its judged state: preset `setback.boardwalk.end`, tick 479, `lookAt` [1.3, -1.35, 37.06] (S:1249; MEASURED (read)). The animal lies afloat right of the deck from both cameras from tick 466 to tick 493 (S:1004, the view's note; MEASURED by `creatures_builder`, as the note says).
 - The spider on a plain floor lit like its hall: no record found ("plain floor" has no hit in `kit/PROGRESS.md`; MEASURED, `rg -c -i`). What stands: `spider.test` in its hall, preset `roots.rears`, tick 60 (S:1275; MEASURED (read)); a status still of Dec 7: "the spider reads as a dark lump, no leg raised or jointed to the eye" (P:259; STATED). A reading, not a score: 4 (P:377, Dec 11; STATED). The unit reads "not started" (P:357).
 - R9 Alive: no record found ("R9" has no hit in `kit/PROGRESS.md`; MEASURED, `rg -c`).
@@ -535,7 +537,7 @@ Every cell of this table: MEASURED (read) in the row that starts at the line nam
 - The spider's coat: `surfaces.coatByName` sheen 1.5 (L:1673); `surfaces.coatMirrorByName` mirror01 0 (L:1682); `surfaces.rimConeByName` cone01 0.6 (L:1689) (MEASURED (read)).
 - What the records say against it, all open: the alligator's head "a smooth pale lump" (F:117, severe); "Every plate shines hard and gold" (F:118, major); "Gold and orange all over; the dark grey and olive skin of T-F is seen nowhere on it" (F:121, major) (STATED, the round of Dec 11). The walker's skin: "Waxy even skin" (F:136, severe; STATED).
 
-## The gaps, as a list
+## The gaps, as a list: 17, all open
 
 1. No round has judged the look sample: `boardwalk` reads "not started", no score (P:346). Every number in sections 1 and 4 is where the work stands.
 2. The place: no count of baked maps or of seeded pieces for the boardwalk found; no measure beside LOOK later than Dec 4 found on `main` (searched: "placed by seed", "baked to maps", "npm run measure" near the view's name in R).
@@ -551,9 +553,18 @@ Every cell of this table: MEASURED (read) in the row that starts at the line nam
 12. Fallbacks: the only fallback found logged is the play's length (P:617, P:623, P:955). For the eight tests none is logged as taken. I read the 37 `FOR THE MANAGER:` lines by their first 170 characters only.
 13. The place and tick of `hands.test` and `alligator.test` stand in the config, not under "Decisions made by the Builder" (B:136). The place of the carried light for each of the two stills (B:138): not found.
 14. Seconds a frame of the world as it stands, in a run: no record found; the cost table rests on the heavy test scene of Dec 2 and on single stills.
-15. Two lines read against each other: P:356 "4 severe faults open" and F:109 "2 severe faults open".
+15. Two lines read against each other: P:356 "4 severe faults open" and F:109 "2 severe faults open". The later is the 4 (`617d25726`, Dec 11, 2026, 8:25 PM MST, with the rows F:115 to F:123); the 2 is of `592a510f8`, 7:42 PM MST, and was left standing in F:109.
 16. Sources not read whole: `kit/PROGRESS.md` (by search); the reports of `src/core`, `src/creatures`, `src/hands`, `src/perform` (their first 14 lines and searches); `src/walk/REPORT.md` and `kit/sheets/boardwalk.md` (searched for two phrases only). A record may stand in them under words I did not search.
 17. The tables of `inside` by area and by opening, the room water's keys and 39 of the 67 rows of `surfaces.byName` are not copied here.
+
+## The motion gaps: the record the kit asks for
+
+By the helper's note n4827, step 3: one line for each. None of them is run; the lead rules next. The words are the kit's, shortened (STATED by the kit at the lines named).
+
+- Fog and sun shafts (M:193; B:131): at `boardwalk.look` beside `LOOK`, the count and direction of the shafts, their brightness against the fog on measured patches, a clip with fog that moves through a shaft whose edges hold, the `light` view with `sun` alone, and a frame drawn alone that equals the same frame drawn in a run.
+- The thrown stone (M:207; B:132; B:134): the rings of the loose stone that the human-motion clip throws from the deck, in a clip of `quality.clipSeconds` seconds in which the ripples move without popping, banding or sliding with the view, and the `water` view that shows the surface, the depth and the rings.
+- Creature motion (M:238; B:133): with its surface, the alligator at `alligator.test` at the tick it glides past below, and the spider on a plain floor lit like its hall; the place and the tick of the view in `kit/PROGRESS.md`; R9 Alive judges both.
+- The performer (M:293; B:134; B:146): the human-motion test clip inside the look sample (walking, looking, picking up a loose stone from the deck and throwing it into the water), judged by R9 Alive and then by Brandon's eye at Review stop 1, repeated until he says it feels human.
 
 ## What I believe is worse or unknown
 
