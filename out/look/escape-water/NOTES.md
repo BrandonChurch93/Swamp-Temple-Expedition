@@ -154,6 +154,11 @@ files; shared files asked line by line.
   both sides read as thatch or straw. Trial (c): two tall rounded mounds, whole in the frame, like haystacks.
 - Stills, 1280x720, preview, tick 900, seed 1936, each with its PNG as drawn and the draw's record: which is
   which was mailed to the deputy alone.
+- 6:01 PM MT: handed in to the deputy at 6:00 PM (heads: job 1 cd433e350, trial (c) 1f6cd7ea0, report 4da1fceeb; which
+  still is which: alder job 1 escape.test, birch job 1 escape.walker, wren (c) escape.test, moss (c)
+  escape.walker). Answered the deputy's note n4832 (a new rule: no clip or film-tier still under 2,400 MB free
+  memory or 800 MB free work disk; a measured list of what could be made again; /dev/shm/prev06 is not mine).
+  Measured only, nothing removed. The clone stands on agent/escape-water, tree clean. Started nothing after.
 
 ## Next
 
