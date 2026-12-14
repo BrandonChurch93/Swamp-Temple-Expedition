@@ -47,7 +47,7 @@ The two together hold 5,038,172,612 bytes; without their dist and node_modules (
 | /home/user/workspace/escape-record/out/work/walk-at-524329c65 | 24,074,941 | |
 | /home/user/workspace/escape-record/out/work/walk-at-24469526b | 24,075,089 | |
 | /home/user/workspace/escape-record/out/work/walk-at-706ca7c4d | 24,374,054 | |
-| /home/user/workspace/escape-record/out/work/moved-1210 | 88,489,587 | older takes, moved there Dec 10 |
+| /home/user/workspace/escape-record/out/work/moved-1210 | 88,489,587 | older takes and walk files, moved there before preview 06 (Dec 11, 12:10 PM) |
 | /home/user/workspace/Swamp-Temple-Expedition/out/work/in | 88,486,844 | the three take files of five-762b56eea, moved by the lead's six steps (n4758), with their sums |
 | in all | 519,940,595 | |
 
