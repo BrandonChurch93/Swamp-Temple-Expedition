@@ -9,6 +9,8 @@
 //       build further."
 //   (f) "A test of its own holds every point of the list to the layout's own numbers for the thing it names, so
 //       that a change of the layout turns the test red."
+// The hand-over: the voice of a walk is handed the list's places where it is given no list (src/sound/of-walk.ts,
+// `voiceWorldOf`), so the page and the film's mix, which give none, sound them by the rule of (b).
 // What is held here is by count and by the layout's numbers. How any of it sounds is UNKNOWN until Brandon has
 // listened, and nothing here says it.
 import { readFileSync } from 'node:fs';
@@ -17,6 +19,8 @@ import { describe, expect, it } from 'vitest';
 import { Stream } from '../../src/core/random.ts';
 import { NO_SOUND, lifePlays, type LifePlace } from '../../src/sound/life.ts';
 import { LIFE_LIST, joinedBy, lifeOf, lotsOf, type LifeList } from '../../src/sound/life-places.ts';
+import { worldOf } from '../../src/perform/perform-node.ts';
+import { lifeOfWalk, voiceWorldOf } from '../../src/sound/of-walk.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const read = (file: string) => JSON.parse(readFileSync(resolve(ROOT, file), 'utf8'));
@@ -245,6 +249,23 @@ describe('where a place is heard from', () => {
     const flat = copy(LIFE_LIST) as LifeList & { places: { p: number[] }[] };
     flat.places[0].p = [1, 2];
     expect(() => lifeOf(layout.areas, flat)).toThrow('has no point of three numbers');
+  });
+});
+
+describe('the hand-over to the walk', () => {
+  it('the voice of a walk is handed the places of the list, each heard from as the walk\'s own layout joins them, where it is given no list; a list given is taken as given, an empty one too; the page and the film\'s mix give none of their own', () => {
+    const world = worldOf(ROOT);
+    const places = lifeOf(layout.areas);
+    expect(lifeOfWalk(world)).toEqual(places);
+    expect(voiceWorldOf(world).life).toEqual(places);
+    expect(voiceWorldOf(world).life).toHaveLength(15);
+    expect(voiceWorldOf(world, []).life).toEqual([]);
+    expect(voiceWorldOf(world, places.slice(0, 1)).life).toEqual(places.slice(0, 1));
+    for (const file of ['src/sound/page-voice.ts', 'pipeline/sound/mix.mjs']) {
+      const text = readFileSync(resolve(ROOT, file), 'utf8');
+      expect(text.match(/voiceWorldOf\(/g), file).toHaveLength(1);
+      expect(text, file).toContain('voiceWorldOf(world)');
+    }
   });
 });
 

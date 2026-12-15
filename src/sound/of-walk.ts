@@ -25,6 +25,7 @@ import type { HandsSlot } from '../hands/slot.ts';
 import { BEDS, type Bed } from './beds.ts';
 import { closingOf, roomFaces, type Box, type FaceRuling, type FaceStop, type LayoutSolid, type RoomFaceRows } from './faces.ts';
 import type { LifePlace } from './life.ts';
+import { lifeOf, type AreaJoins } from './life-places.ts';
 import { soundNumbers } from './numbers.ts';
 import { placedVoices, type PlaceArea, type PlacedVoice } from './places.ts';
 import { runsAtOf, type Stands } from './triggers.ts';
@@ -115,8 +116,13 @@ export function facesOf(world: World, ruled: readonly FaceRuling[] = RULED_FACES
   return { ...read, materials: words.size };
 }
 
-/** What is fixed for a walk. `life`: where the things of life could be; none is known to the walk yet. */
-export function voiceWorldOf(world: World, life: readonly LifePlace[] = [], beds: readonly Bed[] = BEDS): VoiceWorld {
+/** The places of life of this walk: the list (./life-places.json), each place heard from its own area and those the walk's own layout joins to it. */
+export function lifeOfWalk(world: World): LifePlace[] {
+  return lifeOf((world.sources.layout as unknown as { areas: AreaJoins[] }).areas);
+}
+
+/** What is fixed for a walk. `life`: where the things of life could be; left out, the places of the list. */
+export function voiceWorldOf(world: World, life: readonly LifePlace[] = lifeOfWalk(world), beds: readonly Bed[] = BEDS): VoiceWorld {
   const layout = world.sources.layout as unknown as { areas: { unit: string; floor_y?: unknown }[] };
   const { rooms, stops } = facesOf(world);
   const stopped = new Set(stops.map((s) => s.unit));

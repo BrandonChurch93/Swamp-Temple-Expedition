@@ -24,6 +24,9 @@
 //   no tick names either of two faults of the voice (the reader's small rows (f) and (g); the lead's ruling SB-39,
 //   point 3): more sounds that may not give way than the config allows at once, and a set-back with a cause the
 //   config does not have (../sound/two-faults.ts).
+//   the life of the swamp sounds (the lead's ruling SB-40, point 7): the voice of the walk is handed the places of the
+//   list (src/sound/life-places.json), and every sound of life of the take begins while the walker stands in an area
+//   its place is heard from, with a cue of its place. How many begin, and where, is printed and not pinned.
 // The counts are printed, not pinned: the walk and its cues are other builders', and may change.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -35,6 +38,7 @@ import type { TickEvent, WorldState } from '../../src/walk/contract.ts';
 import { floorUnderWater } from '../../src/sound/faces.ts';
 import { LiveVoice } from '../../src/sound/live.ts';
 import { BEDS } from '../../src/sound/beds.ts';
+import { NO_SOUND } from '../../src/sound/life.ts';
 import { gainOf } from '../../src/sound/mixing.ts';
 import { runsAtOfWalk, voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
 import { placeAt } from '../../src/sound/places.ts';
@@ -65,6 +69,10 @@ let allCues = 0;
 let started: string[] = [];
 let ended: string[] = [];
 let loops: string[] = [];
+/** The name a sound of life begins with (src/sound/life.ts: life, its place, its number at the place). */
+const LIFE = 'life/';
+/** The sounds of life begun through the take: each with its cue, its place, the tick it began at and the area the walker stood in at that tick. */
+const lifeBegun = new Map<string, { cue: string; place: string; tick: number; stoodIn: string }>();
 /** How many sounds gave way over the whole take, and the most the sums asked at one tick. */
 let gaveWay = 0;
 let mostAsked = 0;
@@ -97,6 +105,7 @@ beforeAll(() => {
     gaveWay += due.gaveWay.length;
     mostAsked = Math.max(mostAsked, due.asks.length);
     highest.add(tick.tick, tick.stands.unit, due.asks);
+    for (const a of due.asks) if (a.id.startsWith(LIFE) && !lifeBegun.has(a.id)) lifeBegun.set(a.id, { cue: a.cue, place: a.id.slice(LIFE.length, a.id.lastIndexOf('/')), tick: tick.tick, stoodIn: tick.stands.room ?? tick.stands.unit });
     for (const f of due.faults) { const kind = f.replace(/tick \d+/, 'tick N'); faults.set(kind, (faults.get(kind) ?? 0) + 1); }
     namedOfTheTwo.push(...due.faults.filter(ofTheTwo));
     rows.push({
@@ -367,6 +376,27 @@ describe('the live voice through the first whole take', () => {
     // A state shares with the one before what its tick did not touch, and makes anew at least itself.
     expect(frozen.objects).toBeGreaterThan(rows.length);
     console.log(`the whole take: ${rows.length} ticks, ${frozen.objects} objects and arrays frozen, none written into`);
+  });
+
+  it('the life of the swamp sounds through the whole take: the voice is handed the fifteen places of the list, and every sound of life begins while the walker stands in an area its place is heard from, with a cue of its place; how many begin in each area is printed, not pinned', () => {
+    expect(voiceWorld.life).toHaveLength(15);
+    expect(lifeBegun.size).toBeGreaterThan(0);
+    const begun = new Map<string, number>();
+    for (const [id, sound] of lifeBegun) {
+      const place = voiceWorld.life.find((p) => p.name === sound.place);
+      expect(place, id).toBeDefined();
+      expect(place!.heardFrom, `${id} at tick ${sound.tick}`).toContain(sound.stoodIn);
+      expect(place!.cues.filter((cue) => cue !== NO_SOUND), id).toContain(sound.cue);
+      begun.set(sound.stoodIn, (begun.get(sound.stoodIn) ?? 0) + 1);
+    }
+    const stood = new Map<string, number>();
+    for (const r of rows) stood.set(r.room ?? r.unit, (stood.get(r.room ?? r.unit) ?? 0) + 1);
+    const byCue = new Map<string, number>();
+    for (const sound of lifeBegun.values()) byCue.set(sound.cue, (byCue.get(sound.cue) ?? 0) + 1);
+    console.log([
+      `THE LIFE OF THE SWAMP, the first whole take: ${lifeBegun.size} sounds of life begun, by cue: ${[...byCue].sort().map(([cue, n]) => `${cue} ${n}`).join(', ')}`,
+      `  by the area stood in (begun, seconds stood there, seconds a beginning): ${[...stood].map(([area, ticks]) => { const n = begun.get(area) ?? 0; const s = ticks * world.tickSeconds; return `${area} ${n}, ${s.toFixed(1)}, ${n === 0 ? 'none' : (s / n).toFixed(1)}`; }).join('; ')}`,
+    ].join('\n'));
   });
 
   it('the counts, printed and not pinned', () => {
