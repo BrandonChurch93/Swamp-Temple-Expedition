@@ -21,6 +21,9 @@
 //   the walk writes into no state it has made (the reader's small row (d); the lead's word SB-37, point 4 (i)): every
 //   state of the take is frozen whole as it is made (../sound/frozen.ts), so a write into one of them stops the take
 //   where it is written, with the key's name, before any case here is asked.
+//   no tick names either of two faults of the voice (the reader's small rows (f) and (g); the lead's ruling SB-39,
+//   point 3): more sounds that may not give way than the config allows at once, and a set-back with a cause the
+//   config does not have (../sound/two-faults.ts).
 // The counts are printed, not pinned: the walk and its cues are other builders', and may change.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -39,6 +42,7 @@ import { BOAT_STATES, isOutside } from '../../src/sound/triggers.ts';
 import { voiceAfter, voiceStart, type VoiceKept } from '../../src/sound/voice.ts';
 import { Frozen } from '../sound/frozen.ts';
 import { HighestSum, Written, heldTo } from '../sound/live-output.ts';
+import { ofTheTwo } from '../sound/two-faults.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const NO_CLOCK = 0;
@@ -50,6 +54,8 @@ const out = new Written();
 interface Row { head: readonly number[]; tick: number; at: string; unit: string; room?: string; beds: string[]; headUnder: boolean; outside: boolean; lit: boolean; boat: boolean; floor: string | null; levelYM: number | null; atTheEnd: boolean; voices: { id: string; cue: string; place: readonly number[] | null; offsetSeconds: number; levelDb: number }[]; cues: string[] }
 const rows: Row[] = [];
 const faults = new Map<string, number>();
+/** The faults of the two kinds the kept takes are held free of (../sound/two-faults.ts), each whole, with its tick. */
+const namedOfTheTwo: string[] = [];
 /** Every state of the take, frozen whole as it is made; and how often a tick gave back the state it began from. */
 const frozen = new Frozen();
 let sameState = 0;
@@ -92,6 +98,7 @@ beforeAll(() => {
     mostAsked = Math.max(mostAsked, due.asks.length);
     highest.add(tick.tick, tick.stands.unit, due.asks);
     for (const f of due.faults) { const kind = f.replace(/tick \d+/, 'tick N'); faults.set(kind, (faults.get(kind) ?? 0) + 1); }
+    namedOfTheTwo.push(...due.faults.filter(ofTheTwo));
     rows.push({
       head: tick.head.p, tick: tick.tick, at: tick.stands.at, unit: tick.stands.unit, room: tick.stands.room, beds: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => a.cue),
       headUnder: tick.headUnder, outside: isOutside(tick.stands), lit: tick.lantern !== null, boat: tick.places.A06 !== undefined, floor: due.room?.floor ?? null, levelYM: tick.levelYM, atTheEnd: due.asks.some((a) => a.id.startsWith('bed/') && a.cue === 'A19'),
@@ -280,6 +287,12 @@ describe('the live voice through the first whole take', () => {
     expect(gaveWay).toBe(0);
     expect(mostAsked).toBeGreaterThan(0);
     expect(mostAsked).toBeLessThanOrEqual(voiceWorld.numbers.voices.atOnce);
+  });
+
+  // The lead's ruling SB-39 of Dec 14, 2026, point 3 (the reader's small rows (f) and (g)): "through the two kept takes no tick names either fault." The two wordings, and the made rows that show the voice names each in them: ../sound/two-faults.ts and ../sound/live.test.ts.
+  it('no tick of the whole take names more sounds that may not give way than the config allows at once, and none names a set-back with a cause the config does not have', () => {
+    expect(rows.length).toBeGreaterThan(0);
+    expect(namedOfTheTwo).toEqual([]);
   });
 
   // The lead's ruling SB-12 of Dec 14, 2026, row 6: "through each kept take, the highest sum at one tick of the gains as heard of all sounds asked at once, every source taken at full scale, in decibels against full scale, with its tick and unit."

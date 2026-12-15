@@ -21,6 +21,7 @@ import { soundNumbers } from '../../src/sound/numbers.ts';
 import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
 import { voiceAfter, voiceStart, type Ask, type CueRow, type RoomAsk, type VoiceKept, type VoiceTick, type VoiceWorld } from '../../src/sound/voice.ts';
 import { HighestSum, Written, heldTo } from './live-output.ts';
+import { CAUSE_NOT_KNOWN, OVER_THE_BOUND, madeOnes, ofTheTwo } from './two-faults.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const STREAM = 'sound/voice';
@@ -243,5 +244,34 @@ describe('a scripted run of the walk: the short take of the landing', () => {
     expect(gaveWay).toBe(0);
     expect(most).toBeGreaterThan(0);
     expect(most).toBeLessThanOrEqual(voiceWorld.numbers.voices.atOnce);
+  });
+
+  // The lead's ruling SB-39 of Dec 14, 2026, point 3 (the reader's small rows (f) and (g)): "through the two kept takes no tick names either fault."
+  it('no tick of the short take of the landing names more sounds that may not give way than the config allows at once, and none names a set-back with a cause the config does not have; on made rows the voice names each, in the words held here', () => {
+    const sums = new Stream(seed, STREAM);
+    let kept: VoiceKept = voiceStart();
+    let state = makeState(world, seed, played.list.preset);
+    const named: string[] = [];
+    let first: VoiceTick | null = null;
+    let ticks = 0;
+    for (const input of inputs) {
+      const stepped = stepState(world, state, input);
+      state = stepped.state;
+      const tick = voiceTickOf(world, state, stepped.events);
+      first ??= tick;
+      const due = voiceAfter(voiceWorld, kept, tick, sums);
+      kept = due.kept;
+      ticks += 1;
+      named.push(...due.faults.filter(ofTheTwo));
+    }
+    expect(ticks).toBe(inputs.length);
+    expect(ticks).toBeGreaterThan(0);
+    expect(named).toEqual([]);
+    // The check is not blind: asked on made rows, the voice names each of the two, once, in the words held.
+    const made = madeOnes(voiceWorld, first!, () => new Stream(seed, STREAM));
+    expect(made.overTheBound.filter((f) => OVER_THE_BOUND.test(f))).toHaveLength(1);
+    expect(made.causeNotKnown.filter((f) => CAUSE_NOT_KNOWN.test(f))).toHaveLength(1);
+    expect(made.overTheBound.filter((f) => CAUSE_NOT_KNOWN.test(f))).toEqual([]);
+    expect(made.causeNotKnown.filter((f) => OVER_THE_BOUND.test(f))).toEqual([]);
   });
 });
