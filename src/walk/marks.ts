@@ -36,6 +36,9 @@
 // the state of the table he is in, as his body's ring has it: the list gives no unit of the water. Its strength
 // is walk.handRingStrength. These rings stand in a list of their own in the same slot, beside his body's, which
 // stays as it was; they leave by walk.ringKeepSeconds as his body's do, and are made from the ticks alone.
+// Of the rings of his hands the walk hands on to be drawn the newest walk.handRingMax at most (the lead's ruling
+// HR-3 of Dec 14, 2026), so that they do not crowd his body's out of the rings the water draws; his mark and his
+// body's rings are handed on whole, and the list in the slot is not cut: it stays whole until the rings leave.
 import type { Floor, TickEvent, Vec3, WalkerPart, World } from './contract.ts';
 import { headingOf, inside, topOf } from './geometry.ts';
 import { headUnder } from './steps.ts';
@@ -192,12 +195,22 @@ export function handRingsOf(world: World, before: readonly WalkerRing[] | undefi
 }
 
 /**
- * The marks of the slot at a tick, for the engine's member: his mark of the tick first, while he stands in water,
- * after it the rings his body has left, oldest first, and after them the rings of his hands, oldest first; none
- * where the slot is not there. A walker who moves hands his mark anew at every tick, born at that tick, with his
- * heading and speed; one who stands hands it without the two. A ring keeps the tick it was born at, and has neither.
+ * The rings of his hands that are handed on to be drawn: the newest walk.handRingMax of the list at most, in the
+ * list's own order, oldest first. The list is in the order of birth, so the newest are its last.
  */
-export function marksOf(slot: WalkerWater | undefined, tick: number): WalkerWaterMark[] {
+export function handRingsHanded(world: World, rings: readonly WalkerRing[]): readonly WalkerRing[] {
+  const most = world.sources.config.walk.handRingMax;
+  return rings.length <= most ? rings : rings.slice(rings.length - most);
+}
+
+/**
+ * The marks of the slot at a tick, for the engine's member: his mark of the tick first, while he stands in water,
+ * after it the rings his body has left, oldest first, and after them the newest rings of his hands, at most
+ * walk.handRingMax of them, oldest first; none where the slot is not there. A walker who moves hands his mark anew
+ * at every tick, born at that tick, with his heading and speed; one who stands hands it without the two. A ring
+ * keeps the tick it was born at, and has neither.
+ */
+export function marksOf(slot: WalkerWater | undefined, tick: number, world: World): WalkerWaterMark[] {
   if (slot === undefined) return [];
   const mark = slot.mark;
   const now: WalkerWaterMark[] = mark === undefined ? [] : [{
@@ -209,5 +222,5 @@ export function marksOf(slot: WalkerWater | undefined, tick: number): WalkerWate
     ...(mark.headingDeg === undefined || mark.speedMps === undefined ? {} : { headingDeg: mark.headingDeg, speedMps: mark.speedMps }),
   }];
   const ring = (part: string) => (r: WalkerRing): WalkerWaterMark => ({ part, unit: r.unit, at: [r.at[0], r.at[1], r.at[2]], bornTick: r.bornTick, strength: r.strength });
-  return [...now, ...(slot.rings ?? []).map(ring(WALKER_PART)), ...(slot.handRings ?? []).map(ring(HAND_PART))];
+  return [...now, ...(slot.rings ?? []).map(ring(WALKER_PART)), ...handRingsHanded(world, slot.handRings ?? []).map(ring(HAND_PART))];
 }

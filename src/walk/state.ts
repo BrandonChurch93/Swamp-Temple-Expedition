@@ -175,6 +175,7 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
   // The rings he leaves on the water (./marks.ts) are kept for a time of the config.
   if (!(sources.config.walk.ringKeepSeconds > 0)) throw new Error('The walk: walk.ringKeepSeconds is no time, and a ring of the walker leaves the state by it.');
   if (!(sources.config.walk.handRingStrength > 0 && sources.config.walk.handRingStrength <= 1)) throw new Error('The walk: walk.handRingStrength is no strength over 0 and up to 1, and a ring of a hand of the walker is born with it.');
+  if (!(Number.isInteger(sources.config.walk.handRingMax) && sources.config.walk.handRingMax >= 0)) throw new Error('The walk: walk.handRingMax is no whole number of 0 or more, and so many rings of the walker\'s hands at most are handed on to be drawn.');
   // The hold under a low roof (sunkOf): its margin is a length of the config, and so is the room the eye needs under the stone.
   if (!(sources.config.walk.build.lowRoofMarginM > 0)) throw new Error('The walk: walk.build.lowRoofMarginM is no length, and a head is laid lower beside a low roof over it.');
   if (!(sources.config.engine.cameraNearM >= 0)) throw new Error('The walk: engine.cameraNearM is no length, and a head is held that far under a low roof.');

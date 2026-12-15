@@ -10,13 +10,17 @@
 // that never leaves, and one kept a tick too long; one born a tick late; one ring a tick at most for both hands;
 // the block that makes the slot not widened for dry feet; the hands' rings not handed to the engine, and handed
 // under his body's name; a ring born with another strength than the config's.
+// And of the hands' rings the newest walk.handRingMax at most are handed on to be drawn, while the slot keeps them
+// all (the lead's ruling HR-3 of Dec 14, 2026). Broken copies of that, run by hand the same day, each failed a test
+// here: every ring of a hand handed on; the oldest handed on, not the newest; at 0 all handed on; his body's rings
+// cut by the same number; a number that is no whole number let through.
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { markFaultsOf, type WaterMark } from '../core/draw.ts';
 import type { System, TickContext, TickEvent, TickInputs, Vec3, World, WorldState } from './contract.ts';
 import { drawing } from './draw.ts';
 import { turned } from './geometry.ts';
-import { HAND_ACT, HAND_PART, handActRow, handActsIn, handRingsOf, marksOf, ringKeepTicks, WALKER_PART, WALKER_SLOT, type WalkerRing, type WalkerWater } from './marks.ts';
+import { HAND_ACT, HAND_PART, handActRow, handActsIn, handRingsHanded, handRingsOf, marksOf, ringKeepTicks, WALKER_PART, WALKER_SLOT, type WalkerRing, type WalkerWater } from './marks.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, presetPlace, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
@@ -33,6 +37,7 @@ const base = presetPlace(sources, PRESET);
 const SIDE_M = 400;
 const WADE_M = cfg.walk.build.wadeFullDepthM;
 const STRENGTH = cfg.walk.handRingStrength;
+const MOST = cfg.walk.handRingMax;
 const RING_KEYS = ['unit', 'at', 'bornTick', 'strength'];
 const HANDED_KEYS = ['part', 'unit', 'at', 'bornTick', 'strength'];
 
@@ -211,7 +216,7 @@ describe('the rings of the walker\'s hands', () => {
     const world = worldOf(WADE_M, reports((t) => (t === 2 ? [a] : t === 6 ? [b] : [])));
     const last = run(world, 8, forward).slice(-1)[0].after;
     const water = waterOf(last) as WalkerWater;
-    const list = marksOf(water, last.tick);
+    const list = marksOf(water, last.tick, world);
     const body = water.rings ?? [];
     expect(body.length).toBeGreaterThan(0);
     expect(list.length).toBe(1 + body.length + 2);
@@ -221,6 +226,74 @@ describe('the rings of the walker\'s hands', () => {
     expect(list.slice(1 + body.length)).toEqual([{ part: HAND_PART, unit: PRESET, at: a, bornTick: 2, strength: STRENGTH }, { part: HAND_PART, unit: PRESET, at: b, bornTick: 6, strength: STRENGTH }]);
     expect(markFaultsOf(list as readonly WaterMark[], last.tick, UNITS)).toEqual([]);
     expect(drawing.marks(water, last.tick, world)).toEqual(list);
+  });
+
+  it('of his hands\' rings the newest walk.handRingMax at most are handed on, oldest first, after his mark and his body\'s rings, which are the same bytes as with no hand at all; the list in the slot stays whole until the rings leave', () => {
+    expect(Number.isInteger(MOST)).toBe(true);
+    expect(MOST).toBeGreaterThan(0);
+    // Two more acts than are handed on, each at a tick and a place of its own, while he wades on.
+    const N = MOST + 2;
+    const bornAt = (i: number): number => 2 + 3 * i;
+    const at = (i: number): Vec3 => onSurface(0.1 * (i + 1), 0.3, WADE_M);
+    const places = (t: number): Vec3[] => Array.from({ length: N }, (_, i) => i).filter((i) => bornAt(i) === t).map(at);
+    const world = worldOf(WADE_M, reports(places));
+    // On for some seconds, so that his body leaves more rings than are handed on of his hands'.
+    const ticks = Math.max(bornAt(N - 1) + 4, 2 * (MOST + 2) * hz);
+    const withHands = run(world, ticks, forward);
+    const without = run(worldOf(WADE_M), ticks, forward);
+    const handedAs = (i: number) => ({ part: HAND_PART, unit: PRESET, at: at(i), bornTick: bornAt(i), strength: STRENGTH });
+    withHands.forEach(({ after }, k) => {
+      const water = waterOf(after) as WalkerWater;
+      const alive = Array.from({ length: N }, (_, i) => i).filter((i) => bornAt(i) <= after.tick);
+      // The slot keeps every one of them.
+      expect(handsIn(after), `tick ${after.tick}`).toEqual(alive.map((i) => ({ unit: PRESET, at: at(i), bornTick: bornAt(i), strength: STRENGTH })));
+      const list = drawing.marks(water, after.tick, world);
+      const hands = list.filter((m) => m.part === HAND_PART);
+      // Handed on: the newest at most, oldest first.
+      expect(hands, `tick ${after.tick}`).toEqual(alive.slice(Math.max(0, alive.length - MOST)).map(handedAs));
+      // His mark and his body's rings: the bytes of the walk with no hand at all, and they stand before the hands'.
+      const bare = drawing.marks(waterOf(without[k].after), without[k].after.tick, world);
+      expect(bare.length).toBeGreaterThan(0);
+      expect(bare.every((m) => m.part === WALKER_PART)).toBe(true);
+      expect(JSON.stringify(list.slice(0, list.length - hands.length)), `tick ${after.tick}`).toBe(JSON.stringify(bare));
+      expect(list.slice(list.length - hands.length)).toEqual(hands);
+      // Whole: his mark and every ring of his body that the slot holds, none left out; and the slot's own are the bytes of the walk with no hand.
+      expect(list.length - hands.length, `tick ${after.tick}`).toBe((water.mark === undefined ? 0 : 1) + (water.rings ?? []).length);
+      const bareSlot = waterOf(without[k].after) as WalkerWater;
+      expect(JSON.stringify({ mark: water.mark, rings: water.rings })).toBe(JSON.stringify({ mark: bareSlot.mark, rings: bareSlot.rings }));
+      expect(markFaultsOf(list as readonly WaterMark[], after.tick, UNITS)).toEqual([]);
+    });
+    const last = withHands[withHands.length - 1].after;
+    expect(handsIn(last).length).toBe(N);
+    expect(drawing.marks(waterOf(last), last.tick, world).filter((m) => m.part === HAND_PART).map((m) => m.bornTick)).toEqual(Array.from({ length: MOST }, (_, j) => bornAt(N - MOST + j)));
+    expect((waterOf(last) as WalkerWater).rings?.length).toBeGreaterThan(MOST);
+    // The slot's list is whole until the rings leave by walk.ringKeepSeconds: at the last tick of the oldest it is still there, though long not handed on.
+    let state = last;
+    const still = stillInputs(world);
+    while (state.tick < bornAt(0) + KEEP) state = stepState(world, state, still).state;
+    expect(handsIn(state).length).toBe(N);
+    expect(drawing.marks(waterOf(state), state.tick, world).filter((m) => m.part === HAND_PART).length).toBe(MOST);
+    state = stepState(world, state, still).state;
+    expect(handsIn(state).length).toBe(N - 1);
+    expect(drawing.marks(waterOf(state), state.tick, world).filter((m) => m.part === HAND_PART).length).toBe(MOST);
+  });
+
+  it('the count handed on is the config\'s and nothing else: with another number as many are handed on, with 0 none, and a number that is no whole number of 0 or more is refused', () => {
+    const rings: WalkerRing[] = Array.from({ length: 5 }, (_, i) => ({ unit: PRESET, at: onSurface(0.1 * i, 0.3, 0), bornTick: i + 1, strength: STRENGTH }));
+    const withMost = (n: number): World => makeWorld({ ...sources, config: { ...cfg, walk: { ...cfg.walk, handRingMax: n } } }, []);
+    for (const n of [0, 1, 2, 4, 5, 6, 40]) {
+      const world = withMost(n);
+      const kept = handRingsHanded(world, rings);
+      expect(kept, `at ${n}`).toEqual(rings.slice(Math.max(0, rings.length - n)));
+      const list = marksOf({ handRings: rings }, 6, world);
+      expect(list.map((m) => m.bornTick), `at ${n}`).toEqual(rings.slice(Math.max(0, rings.length - n)).map((r) => r.bornTick));
+      expect(list.every((m) => m.part === HAND_PART)).toBe(true);
+    }
+    expect(handRingsHanded(plain, rings).map((r) => r.bornTick)).toEqual(rings.slice(rings.length - MOST).map((r) => r.bornTick));
+    expect(handRingsHanded(plain, [])).toEqual([]);
+    for (const bad of [-1, 2.5, Number.NaN, Number.POSITIVE_INFINITY, undefined as unknown as number, '3' as unknown as number]) {
+      expect(() => withMost(bad), String(bad)).toThrow(/walk\.handRingMax is no whole number of 0 or more/);
+    }
   });
 
   it('the list is made from the ticks alone: the same inputs played twice give the same rings, tick for tick, byte for byte', () => {

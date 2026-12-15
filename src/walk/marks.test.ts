@@ -140,7 +140,7 @@ describe('the walker\'s mark on the water', () => {
       expect(Object.keys(after.slots)).toEqual(['site']);
       expect(handed(world, after)).toEqual([]);
     }
-    expect(marksOf(undefined, hz)).toEqual([]);
+    expect(marksOf(undefined, hz, world)).toEqual([]);
   });
 
   it('the deeper he stands the stronger the mark, up to his eyes; with his head under there is none, and it is there again as his head comes up', () => {

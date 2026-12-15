@@ -49,6 +49,7 @@ export const configPaths: readonly string[] = [
   'walk.headUnderBandM',
   'walk.ringKeepSeconds',
   'walk.handRingStrength',
+  'walk.handRingMax',
   'walk.turn.smoothDegreesPerSecond',
   'danger.flashSeconds',
   'danger.causes',
