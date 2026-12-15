@@ -42,8 +42,10 @@ function canvasOf() {
  * `order` holds every call in the order it came: open, load, state (the reading of the hands), ask (the question on
  * the context), frame N, close.
  */
-function standIn({ fallAt = null, stopAt = null, size = [W, H], world = { reachedBy: { world: 'scene=world' }, state: true, drawn: true } } = {}) {
+function standIn({ fallAt = null, stopAt = null, fallenBefore = false, size = [W, H], world = { reachedBy: { world: 'scene=world' }, state: true, drawn: true } } = {}) {
   const view = canvasOf();
+  // `fallenBefore`: the context is found fallen at the first question, before any frame.
+  if (fallenBefore) view.fall();
   const order = [];
   const calls = { open: [], frames: [], closed: 0, loaded: 0 };
   const page = {
@@ -286,6 +288,35 @@ describe('the drawer of a chunk of the film', () => {
       expect(framesKept(short)).toEqual([]);
       writeFileSync(rootPath(drawnListPath(short)), JSON.stringify({ key: short.key, frames: {} }));
       expect(framesKept(short)).toEqual([]);
+    });
+
+    it('a context found fallen before the first frame fails the chunk and draws nothing; the frames kept from an earlier start stay with their list, and the next start draws the rest alone', async () => {
+      const chunk = chunkOf('fallen-before', { frames: 5, from: 40 });
+      // A first start stops at its third frame by an error of the page's own: frames 40 and 41 are kept with their rows.
+      await expect(drawerOf(standIn({ stopAt: 42 }))(chunk, settings)).rejects.toThrow('the page stopped at frame 42');
+      const keptNames = names(chunk);
+      const keptList = listOf(chunk);
+      expect(keptNames).toEqual(['frame-000000.png', 'frame-000001.png']);
+      const sums = keptNames.map((name) => sha(readFileSync(rootPath(chunk.framesFolder, name))));
+      // The second start finds the context fallen at the question before the first frame.
+      const fallen = standIn({ fallenBefore: true });
+      const error = await drawerOf(fallen)(chunk, settings).catch((e) => e);
+      expect(error).toBeInstanceOf(ContextFell);
+      expect(error.message).toMatch(/^chunk s01 failed: The page's drawing context fell \(asked before the first frame\): the canvas says its drawing context is lost now/);
+      expect(error.message).toMatch(/No frame of this start was drawn\. The 2 frame\(s\) kept from an earlier start stay, with the list of them: each passed the question in the start that drew it, and its sha256 is held against its row at the next start\.$/);
+      expect(error.answer).toMatchObject({ lost: true });
+      // No frame was drawn, the page was closed, and the kept frames and their list lie as they lay, byte for byte.
+      expect([fallen.calls.frames, fallen.calls.closed]).toEqual([[], 1]);
+      expect(names(chunk)).toEqual(keptNames);
+      expect(keptNames.map((name) => sha(readFileSync(rootPath(chunk.framesFolder, name))))).toEqual(sums);
+      expect(listOf(chunk)).toEqual(keptList);
+      // The third start, on a page that holds, keeps the two and draws the other three.
+      const third = standIn();
+      expect(await drawerOf(third)(chunk, settings)).toMatchObject({ drawn: 3, kept: 2 });
+      expect(third.calls.frames).toEqual([42, 43, 44]);
+      // Where nothing was kept from an earlier start, the words say that.
+      const none = await drawerOf(standIn({ fallenBefore: true }))(chunkOf('fallen-before-none', { frames: 2, from: 40 }), settings).catch((e) => e);
+      expect(none.message).toMatch(/No frame of this start was drawn\. No frame of the chunk was kept from an earlier start, and none lies in its folder\.$/);
     });
 
     it('asks for room before every frame, and a short disk stops the chunk with its frames kept for the next start', async () => {

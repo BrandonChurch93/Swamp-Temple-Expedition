@@ -14,8 +14,14 @@
 // walker's eyes, and its frame call draws no words. A chunk that asks for another view is refused in words before a
 // page is opened.
 //
-// A CONTEXT THAT FELL FAILS THE CHUNK, AND NOTHING OF IT IS KEPT: every frame of the chunk that lies in its folder is
-// removed with the list beside it, and the chunk's error names the frame the question stood behind.
+// A CONTEXT THAT FELL UNDER A FRAME FAILS THE CHUNK, AND NOTHING OF IT IS KEPT: every frame of the chunk that lies in
+// its folder is removed with the list beside it, and the chunk's error names the frame the question stood behind.
+//
+// A CONTEXT FOUND FALLEN AT THE QUESTION BEFORE THE FIRST FRAME fails the chunk too, and no frame of this start is
+// drawn. What an earlier start kept STAYS, the frames and their list (the lead's ruling FC-16 of Dec 14, 2026, point
+// 3b): each of those frames passed the question in the start that drew it (a start whose context fell under a frame
+// keeps none, above), and its sha256 is held against its row at the next start. The chunk's error says so, with the
+// count of the frames that stay.
 //
 // STOPPED AND STARTED AGAIN INSIDE A CHUNK: beside the frames folder lies a small list (`<framesFolder>.drawn.json`):
 // the chunk's key, and for each frame written its sha256. Started again, the drawer keeps the frames whose rows fit
@@ -147,7 +153,13 @@ export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, ga
     // the page is opened, and given back once the page is closed, whatever became of the chunk.
     const release = gate ? await gate.enter(`chunk ${chunk.id}`) : () => {};
     let page;
-    try { page = await openTake({ capture, take: read.take, width: settings.width, height: settings.height, tier: settings.tier }); } catch (error) { release(); throw error; }
+    try { page = await openTake({ capture, take: read.take, width: settings.width, height: settings.height, tier: settings.tier }); } catch (error) {
+      release();
+      // The context found fallen at the question before the first frame (openTake closed the page itself): no frame of
+      // this start was drawn, and what an earlier start kept stays as the head of this file says.
+      if (error instanceof ContextFell) throw new ContextFell(`chunk ${chunk.id} failed: ${error.message} No frame of this start was drawn. ${kept.length === 0 ? 'No frame of the chunk was kept from an earlier start, and none lies in its folder.' : `The ${kept.length} frame(s) kept from an earlier start stay, with the list of them: each passed the question in the start that drew it, and its sha256 is held against its row at the next start.`}`, error.answer);
+      throw error;
+    }
     try {
       for (const i of todo) {
         room();

@@ -6,7 +6,7 @@
 // a sound still. No browser is started and no picture is opened: the canvas is a stand-in that answers as a canvas
 // does, and the stills are made by code, 96 by 54.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { runBudget } from '../../tools/budget.mjs';
@@ -17,6 +17,7 @@ import { referenceRecordPath } from '../../tools/lib/render-local-core.mjs';
 import { runReference, writeReference } from '../../tools/lib/render-local-reference.mjs';
 import { STILL_TIER, stillWords } from '../../tools/lib/render-local-still.mjs';
 import { runLocal } from '../../tools/render-local.mjs';
+import { runStill } from '../../tools/still.mjs';
 import { runStress } from '../../tools/stress.mjs';
 
 const W = 96; const H = 54;
@@ -316,6 +317,71 @@ describe('the two steps that draw one still, on a stand-in page', () => {
   });
 });
 
+// The lead's ruling FC-16 of Dec 14, 2026, point 3a: npm run seq, npm run still and npm run determinism ask the page's
+// question as the other drawing commands do. npm run still is held here on a stand-in page; the other two are commands
+// with no page to hand in, and are held by their text below and by their own test files on the built page.
+describe('npm run still, on a stand-in page', () => {
+  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+  const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'page-context-still-'));
+  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+  /** A stand-in for the page's side as npm run still asks it. `fallAt`: the frame under which the context falls; `fallAtStill`: it falls under the still of a view. */
+  const stillPage = ({ fallAt = null, fallAtStill = false, fallen = false } = {}) => {
+    const asked = pageOf();
+    if (fallen) asked.view.fall();
+    const calls = { draw: [], written: [], closed: 0 };
+    const drawnOf = (index) => { const png = sound(index); return { png, sha256: sha(png), pixelSha256: sha(`pixels ${index}`), seconds: 0.5, pageDrawSeconds: 0.4, handBackSeconds: 0.1, width: W, height: H, record: { samples: 1, standIn: true } }; };
+    const capture = {
+      async openShowcase() { return { page: asked.page, loadSeconds: 0.2, info: { presets: [], world: { drawn: false, state: true, drawings: [], reachedBy: { world: 'scene=world', testscene: 'scene=testscene' } } }, async close() { calls.closed += 1; } }; },
+      async loadTake(_session, take) { return { id: 'c'.repeat(64), preset: take.preset ?? 'start', presetBuilt: false, presetLacks: 'The page draws the heavy test scene, which no preset changes.', standIn: true, scene: 'testscene' }; },
+      async drawFrame(_session, index) { calls.draw.push(index); if (index === fallAt) asked.view.fall(); return drawnOf(index); },
+      async drawStill(_session, { view }) { calls.draw.push(`view ${view}`); if (fallAtStill) asked.view.fall(); return drawnOf(0); },
+      recordOf: (_session, extra) => ({ tool: 'still', ...extra }),
+      standInTake: (c) => ({ preset: 'start', seed: c.seed, inputs: [] }),
+      writeOut(file, data) { mkdirSync(join(file, '..'), { recursive: true }); writeFileSync(file, data); calls.written.push(basename(file)); return file; },
+    };
+    return { capture, calls, selectors: asked.selectors };
+  };
+  const still = (page, name, flags) => runStill({ flags: { out: join(scratch, `${name}.png`), tier: 'rough', width: W, height: H, ...flags }, config: readConfig(), capture: page.capture, say: () => undefined });
+  const left = (name) => readdirSync(scratch).filter((file) => file.startsWith(name));
+
+  it('a sound frame of a take: asked before the frame and behind it, and the still is written with its record', async () => {
+    const page = stillPage();
+    await still(page, 'sound-frame', { frame: '3' });
+    expect(page.selectors).toEqual([CANVAS, CANVAS]);
+    expect(page.calls.draw).toEqual([3]);
+    expect(page.calls.written).toEqual(['sound-frame.png', 'sound-frame.json']);
+    expect(page.calls.closed).toBe(1);
+  });
+
+  it('a context that falls under the frame: ends in words, and neither the still nor its record is written', async () => {
+    const page = stillPage({ fallAt: 3 });
+    const error = await still(page, 'fell-frame', { frame: '3' }).catch((e) => e);
+    expect(error).toBeInstanceOf(ContextFell);
+    expect(error.message).toMatch(/^The page's drawing context fell \(asked behind frame 3\): the canvas says its drawing context is lost now, and its drawing context was lost 1 time\(s\) since the tool's first question\. What was drawn is not trusted: nothing of it is written or kept\./);
+    expect(page.calls.draw).toEqual([3]);
+    expect([page.calls.written, left('fell-frame'), page.calls.closed]).toEqual([[], [], 1]);
+  });
+
+  it('a context found fallen before the frame: the frame is never drawn, and nothing is written', async () => {
+    const page = stillPage({ fallen: true });
+    await expect(still(page, 'fallen-before', { frame: '3' })).rejects.toThrow(/^The page's drawing context fell \(asked before the first frame\): the canvas says its drawing context is lost now\./);
+    expect([page.calls.draw, page.calls.written, left('fallen-before'), page.calls.closed]).toEqual([[], [], [], 1]);
+  });
+
+  it('a still of a view: asked before it and behind it; a context that falls under it ends in words with nothing written', async () => {
+    const held = stillPage();
+    await still(held, 'sound-view', { view: 'testscene' });
+    expect(held.selectors).toEqual([CANVAS, CANVAS]);
+    expect(held.calls.written).toEqual(['sound-view.png', 'sound-view.json']);
+    const fell = stillPage({ fallAtStill: true });
+    await expect(still(fell, 'fell-view', { view: 'testscene' })).rejects.toThrow(/^The page's drawing context fell \(asked behind the still of the view testscene\)/);
+    expect([fell.calls.draw, fell.calls.written, left('fell-view'), fell.calls.closed]).toEqual([['view testscene'], [], [], 1]);
+    const before = stillPage({ fallen: true });
+    await expect(still(before, 'fallen-view', { view: 'testscene' })).rejects.toThrow(/^The page's drawing context fell \(asked before the still of the view testscene\)/);
+    expect([before.calls.draw, before.calls.written]).toEqual([[], []]);
+  });
+});
+
 describe('the four commands as they stand in the tree', () => {
   const read = (...parts) => readFileSync(rootPath(...parts), 'utf8');
   /** The lines of a file that are no comment, trimmed. */
@@ -325,7 +391,9 @@ describe('the four commands as they stand in the tree', () => {
     // The files that call the page's frame themselves. npm run stress drew its frames by its own rows until the lead's
     // ruling FC-7 point 7a (Dec 14, 2026); they were lifted into the one shared function of tools/lib/take-frames.mjs,
     // which stands here in its place (the lead's word, FC-12 point 1).
-    for (const parts of [['tools', 'lib', 'render-local-still.mjs'], ['tools', 'lib', 'take-frames.mjs'], ['tools', 'budget.mjs']]) {
+    // npm run seq, npm run still and npm run determinism stand in this list since the lead's ruling FC-16 of Dec 14,
+    // 2026, point 3a: each calls the page's frame itself and asks behind it.
+    for (const parts of [['tools', 'lib', 'render-local-still.mjs'], ['tools', 'lib', 'take-frames.mjs'], ['tools', 'budget.mjs'], ['tools', 'seq.mjs'], ['tools', 'still.mjs'], ['tools', 'determinism.mjs']]) {
       const code = linesOf(...parts).join('\n');
       const draws = code.split(/\bdrawFrame\(/).slice(1);
       expect(draws.length, parts.join('/')).toBeGreaterThan(0);
@@ -344,6 +412,26 @@ describe('the four commands as they stand in the tree', () => {
       expect(code, parts.join('/')).not.toMatch(/\bdrawFrame\(/);
       expect(code, parts.join('/')).toMatch(/\bawait openTake\(/);
       expect(code, parts.join('/')).toMatch(/\bawait page\.frame\(/);
+    }
+  });
+
+  it('ask before the first frame too, behind the door: seq, still and determinism (the lead\'s ruling FC-16, point 3a)', () => {
+    for (const parts of [['tools', 'seq.mjs'], ['tools', 'still.mjs'], ['tools', 'determinism.mjs']]) {
+      const code = linesOf(...parts).join('\n');
+      expect(code, parts.join('/')).toMatch(/^import \{ contextHolds \} from '\.\/lib\/page-context\.mjs';$/m);
+      // The door (mayRecord), then the first question, then the first call of the page's frame.
+      const door = code.search(/\bawait mayRecord\(/);
+      const first = code.search(/\bawait contextHolds\([a-z]+, 'before the first frame'\)/);
+      const frame = code.search(/\bdrawFrame\([a-z]/);
+      expect(door, parts.join('/')).toBeGreaterThan(-1);
+      expect(first, parts.join('/')).toBeGreaterThan(door);
+      expect(frame, parts.join('/')).toBeGreaterThan(first);
+      // Behind every frame the question names the frame, and nothing is written between the frame and the question.
+      for (const behind of code.split(/\bdrawFrame\([a-z]/).slice(1)) {
+        const ask = behind.search(/\bawait contextHolds\([a-z]+, `behind frame \$\{index\}`\)/);
+        expect(ask, parts.join('/')).toBeGreaterThan(-1);
+        expect(behind.slice(0, ask), parts.join('/')).not.toMatch(/\bwriteOut\(|\bwriteFileSync\(|\bdraws\.push\(|\bframes\.push\(/);
+      }
     }
   });
 

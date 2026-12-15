@@ -3,8 +3,9 @@
 // No browser is started, no world is drawn and no picture is opened: the functions are asked by hand, the tree's
 // config is read as it stands, and the frames of the cases with ffmpeg are made by code, 96 by 54, in a folder of
 // their own under out/work/tests/, made by the run and removed by it.
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { basename } from 'node:path';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, join, relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { filmRunSettings } from '../../tools/lib/film-command.mjs';
@@ -199,6 +200,29 @@ describe('what the trial refuses of its flags', () => {
     expect(trialFaults({ flags: { ...FLAGS, cut: './cut/../cut/CUTLIST.json' } }).join(' ')).toMatch(/never the film's own/);
     expect(trialFaults({ flags: { ...FLAGS, sound: 'out/work/sound/mix.wav' } }).join(' ')).toMatch(/--sound is refused here/);
     expect(trialFaults({ flags: {} })).toHaveLength(3);
+  });
+
+  it('refuses the film\'s own cut list under any name, by its bytes (the lead\'s ruling FC-16, point 3c)', () => {
+    mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+    const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-trial-own-list-'));
+    try {
+      // A copy of the film's own cut list under another name, byte for byte, and a made-up list beside it.
+      const own = readFileSync(rootPath('cut', 'CUTLIST.json'));
+      const copy = join(scratch, 'ANOTHER-NAME.cut.json');
+      const madeUp = join(scratch, 'MADE-UP.cut.json');
+      writeFileSync(copy, own);
+      writeFileSync(madeUp, `${own.toString('utf8')}\n`);
+      const sum = createHash('sha256').update(own).digest('hex');
+      const faults = trialFaults({ flags: { ...FLAGS, cut: relative(rootPath(), copy) } });
+      expect(faults).toEqual([`--cut names ${relative(rootPath(), copy)}, whose bytes are those of cut/CUTLIST.json (sha256 ${sum}): the trial draws a made-up cut list alone, never the film's own, under any name`]);
+      // One byte more and it is another list: not refused here. A list that is not there is left to the reading, in its words.
+      expect(trialFaults({ flags: { ...FLAGS, cut: relative(rootPath(), madeUp) } })).toEqual([]);
+      expect(trialFaults({ flags: { ...FLAGS, cut: relative(rootPath(), join(scratch, 'not-there.json')) } })).toEqual([]);
+      // By its path it is refused once, in the words of the path.
+      expect(trialFaults({ flags: { ...FLAGS, cut: 'cut/CUTLIST.json' } })).toHaveLength(1);
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
+    }
   });
 
   it('says of itself in words that it is a trial and no film', () => {

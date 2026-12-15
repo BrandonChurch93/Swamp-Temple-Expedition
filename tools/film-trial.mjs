@@ -104,13 +104,23 @@ export function trialLanes({ flags, processes, availableGb, pageGb, plan = false
   return { flags: fit.lanes < (asked ?? processes) ? { ...flags, lanes: fit.lanes } : flags, lanes: fit.lanes, words: fit.words };
 }
 
-/** What the trial refuses of its flags, before anything is read: [] where nothing. `root` is the tree's root. */
-export function trialFaults({ flags, root = rootPath() }) {
+/**
+ * What the trial refuses of its flags, before anything is drawn: [] where nothing. `root` is the tree's root.
+ * The film's own cut list is refused by its path and, under any name, by its bytes (the lead's ruling FC-16 of Dec 14,
+ * 2026, point 3c): a file whose sha256 is that of cut/CUTLIST.json is the film's cut list, whatever it is called.
+ * `sumOf(path)` gives the sha256 of the file at a path, null where none lies there.
+ */
+export function trialFaults({ flags, root = rootPath(), sumOf = (path) => (existsSync(path) ? sha256OfFile(path) : null) }) {
   const faults = [];
   if (typeof flags.tier !== 'string') faults.push('give the tier of the trial with --tier: rough or preview');
   else if (flags.tier === 'film') faults.push('the tier film is refused here: the trial is a preview-size run (rough or preview), and no chunk of the film tier is drawn by it');
   if (typeof flags.cut !== 'string') faults.push('give the made-up cut list with --cut: the trial never draws cut/CUTLIST.json');
   else if (relative(resolve(root, LIST_PATH), resolve(root, flags.cut)) === '') faults.push(`--cut names ${LIST_PATH}: the trial draws a made-up cut list alone, never the film's own`);
+  else {
+    const own = sumOf(resolve(root, LIST_PATH));
+    const given = sumOf(resolve(root, flags.cut));
+    if (own !== null && given !== null && own === given) faults.push(`--cut names ${flags.cut}, whose bytes are those of ${LIST_PATH} (sha256 ${own}): the trial draws a made-up cut list alone, never the film's own, under any name`);
+  }
   if (typeof flags.takes !== 'string') faults.push('give the list of the takes of the shots with --takes: a JSON file, for each shot id { "take": path, "sha256": sum, "from": frame }');
   if (flags.sound !== undefined) faults.push('--sound is refused here: the trial joins no sound');
   return faults;

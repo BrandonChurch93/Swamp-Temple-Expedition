@@ -75,6 +75,7 @@ import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase as openSite, recordOf, standInTake, writeOut } from './lib/capture.mjs';
 import { framesOfStandIns } from './lib/record-list.mjs';
+import { contextHolds } from './lib/page-context.mjs';
 import { HandsAtHead, WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
@@ -300,6 +301,10 @@ async function main() {
       if (after.length) throw new Error(`the page did not play the take: ${after.join('; ')}`);
       console.log(`seq: the page at ${new URL(session.url).search} took the take: ${loaded.inputsHandled} of ${loaded.inputs} inputs handled, ${loaded.frames} frames, scene "${loaded.scene}", preset ${loaded.preset}, built; the world hands in ${world.drawings?.length ?? 0} drawings.`);
     }
+    // The question to the page whether its drawing context fell (tools/lib/page-context.mjs; the lead's ruling FC-16 of
+    // Dec 14, 2026, point 3a): once here, behind the door and before the first frame, and behind every frame, behind
+    // the reading of the hands. A fallen context throws before the frame is written: nothing of it is kept.
+    await contextHolds(session, 'before the first frame');
     let place = 0;
     for (const run of runs) {
       for (let index = run.from; index < run.from + run.count; index += 1) {
@@ -309,6 +314,7 @@ async function main() {
         const drawn = await drawFrame(session, index);
         // The hands are read again at this frame's tick, before the frame is written.
         await mayKeep(session, loaded, index, { given });
+        await contextHolds(session, `behind frame ${index}`);
         if (drawn.width !== settings.width || drawn.height !== settings.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${settings.width}x${settings.height}`);
         // A stop said by a reading each second while this frame was drawn: the frame is not written.
         if (watch && watch.said().stopped) break;

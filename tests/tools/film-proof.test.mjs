@@ -9,7 +9,7 @@ import { basename } from 'node:path';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { encodePng } from '../../tools/lib/png.mjs';
 import { chunkPlan, encodeArgs, filmSettings, frameDifference, joinFaults, partDifference, partVerdict, reuse, secondProof, shotsOf } from '../../tools/lib/film-core.mjs';
-import { finishChunk, framesThere, joinFilm, proveChunk, proveJoined, runFilm } from '../../tools/lib/film-run.mjs';
+import { PROOF_AT_ONCE_BYTES, encodeChunk, finishChunk, framesThere, joinFilm, proofRuns, proveChunk, proveJoined, runFilm } from '../../tools/lib/film-run.mjs';
 
 const config = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
 const { threads, aqMode, preset } = config.film.roughCut.encoder;
@@ -184,6 +184,42 @@ describe('the second proof, on frames made by code', () => {
     expect(proof.pass).toBe(true);
     expect(proof.parts.pass).toBe(false);
     expect(Math.abs(proof.parts.worst.value)).toBeGreaterThan(5);
+  });
+
+  it('reads the frames of a proof a few at a time, and its reading and its verdict are those of one read (the lead\'s ruling FC-17 of Dec 14, 2026, point 2b: the proof names every frame)', async () => {
+    // The runs: at most the bound in bytes, at least one frame, every frame once and in its order.
+    const frame = 96 * 54 * 3;
+    expect(PROOF_AT_ONCE_BYTES).toBe(192 * 1024 * 1024);
+    expect(proofRuns([0, 1, 2, 3, 4], { width: 96, height: 54 }, 2 * frame)).toEqual([[0, 1], [2, 3], [4]]);
+    expect(proofRuns([0, 1, 2], { width: 96, height: 54 }, 2 * frame + frame - 1)).toEqual([[0, 1], [2]]);
+    expect(proofRuns([0, 1, 2], { width: 96, height: 54 }, 1)).toEqual([[0], [1], [2]]);
+    expect(proofRuns([0, 1, 2], { width: 96, height: 54 })).toEqual([[0, 1, 2]]);
+    expect(proofRuns([], { width: 96, height: 54 })).toEqual([]);
+    // At the delivery's size 8 frames are read at once: a shot of 360 frames in 45 runs, never 8.96 GB in one.
+    const long = proofRuns(Array.from({ length: 360 }, (_, i) => i), { width: 3840, height: 2160 });
+    expect([long.length, long[0].length, long.flat().length, Math.max(...long.map((some) => some.length)) * 3840 * 2160 * 3 <= PROOF_AT_ONCE_BYTES]).toEqual([45, 8, 360, true]);
+    // A chunk, encoded and with its frames still there: read one frame at a time, two at a time and all at once, the proof is the same, number for number.
+    const { settings, chunk } = prepared('a-few-at-a-time');
+    encodeChunk({ settings, chunk });
+    expect(framesThere(chunk).length).toBe(4);
+    const whole = proveChunk({ settings, chunk });
+    expect(whole.frames.map((f) => f.frame)).toEqual([0, 1, 2, 3]);
+    expect(proveChunk({ settings, chunk, atOnceBytes: frame })).toEqual(whole);
+    expect(proveChunk({ settings, chunk, atOnceBytes: 2 * frame })).toEqual(whole);
+    // A chunk that fails fails alike, in the same words: brought to BT.601, by its parts.
+    const wrong = prepared('a-few-at-a-time-601');
+    encodeChunk({ settings: wrong.settings, chunk: wrong.chunk, args: as601 });
+    const failed = proveChunk({ settings: wrong.settings, chunk: wrong.chunk });
+    expect(failed.parts.pass).toBe(false);
+    expect(proveChunk({ settings: wrong.settings, chunk: wrong.chunk, atOnceBytes: frame })).toEqual(failed);
+    // The joined film against its chunks: the same, one frame at a time and all at once.
+    const joinedSettings = fresh('a-few-at-a-time-joined');
+    const got = await run(joinedSettings);
+    const plan = planOf(joinedSettings);
+    const all = proveJoined({ settings: joinedSettings, plan, file: got.film.file });
+    expect(all.frames.map((f) => f.frame)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(proveJoined({ settings: joinedSettings, plan, file: got.film.file, atOnceBytes: frame })).toEqual(all);
+    expect(proveJoined({ settings: joinedSettings, plan, file: got.film.file, atOnceBytes: 3 * frame })).toEqual(all);
   });
 
   it('holds the joined film by its parts too: chunks joined in another order whose means are alike are caught', async () => {

@@ -64,28 +64,52 @@ export function encodeChunk({ settings, chunk, args = encodeArgs }) {
   return chunk.file;
 }
 
+/**
+ * The most bytes of frames a proof reads out of one file at once: 192 MB, the bound npm run stress reads back by
+ * (tools/lib/stress-run.mjs, readBack). Since the proof names every frame (tools.film.proof.everyFrames reads 1, the
+ * lead's ruling FC-17 of Dec 14, 2026, point 2b), the frames of a chunk are read a few at a time, so that a long shot
+ * at the delivery's size does not fill the memory: at 3840 by 2160 a frame holds 24883200 bytes, 8 frames at once.
+ */
+export const PROOF_AT_ONCE_BYTES = 192 * 1024 * 1024;
+
+/**
+ * The frames a proof names, in runs read at once: each run holds at most `atOnceBytes` of frames, and at least one
+ * frame. Every frame stands in exactly one run, in its order: the reading and the verdict are those of one read.
+ */
+export function proofRuns(indexes, settings, atOnceBytes = PROOF_AT_ONCE_BYTES) {
+  const size = settings.width * settings.height * 3;
+  const atOnce = Math.max(1, Math.floor(atOnceBytes / size));
+  const runs = [];
+  for (let from = 0; from < indexes.length; from += atOnce) runs.push(indexes.slice(from, from + atOnce));
+  return runs;
+}
+
 /** A chunk held against its frames as drawn: the chunk's frame less the drawn one, at the frames its proof names. */
-export function proveChunk({ settings, chunk }) {
+export function proveChunk({ settings, chunk, atOnceBytes = PROOF_AT_ONCE_BYTES }) {
   const indexes = proofFrames(chunk.frames, settings.proof.everyFrames);
-  const read = fileFrames(chunk.file, settings, indexes);
-  const second = secondProof(settings); const parts = [];
-  const frames = indexes.map((index, k) => {
-    const drawn = drawnFrame(join(chunk.framesFolder, frameName(index)), settings);
-    if (second) parts.push({ frame: index, ...partDifference(read[k], drawn, { width: settings.width, height: settings.height, across: second.across, down: second.down }) });
-    return { frame: index, ...frameDifference(read[k], drawn) };
-  });
+  const second = secondProof(settings); const parts = []; const frames = [];
+  for (const some of proofRuns(indexes, settings, atOnceBytes)) {
+    const read = fileFrames(chunk.file, settings, some);
+    some.forEach((index, k) => {
+      const drawn = drawnFrame(join(chunk.framesFolder, frameName(index)), settings);
+      if (second) parts.push({ frame: index, ...partDifference(read[k], drawn, { width: settings.width, height: settings.height, across: second.across, down: second.down }) });
+      frames.push({ frame: index, ...frameDifference(read[k], drawn) });
+    });
+  }
   return { against: 'the frames as drawn', frames, ...proofVerdict({ frames, limit: settings.proof.maxMeanDifference }), ...(second ? { parts: partVerdict({ frames: parts, ...second }) } : {}) };
 }
 
 /** The joined film held against its chunks: the film's frame less the chunk's own, at the frames each chunk's proof names. */
-export function proveJoined({ settings, plan, file }) {
+export function proveJoined({ settings, plan, file, atOnceBytes = PROOF_AT_ONCE_BYTES }) {
   const frames = []; const second = secondProof(settings); const parts = [];
   for (const chunk of plan) {
     const indexes = proofFrames(chunk.frames, settings.proof.everyFrames);
-    const own = fileFrames(chunk.file, settings, indexes);
-    const joined = fileFrames(file, settings, indexes.map((i) => chunk.first + i));
-    indexes.forEach((index, k) => frames.push({ frame: chunk.first + index, chunk: chunk.id, ...frameDifference(joined[k], own[k]) }));
-    if (second) indexes.forEach((index, k) => parts.push({ frame: chunk.first + index, ...partDifference(joined[k], own[k], { width: settings.width, height: settings.height, across: second.across, down: second.down }) }));
+    for (const some of proofRuns(indexes, settings, atOnceBytes)) {
+      const own = fileFrames(chunk.file, settings, some);
+      const joined = fileFrames(file, settings, some.map((i) => chunk.first + i));
+      some.forEach((index, k) => frames.push({ frame: chunk.first + index, chunk: chunk.id, ...frameDifference(joined[k], own[k]) }));
+      if (second) some.forEach((index, k) => parts.push({ frame: chunk.first + index, ...partDifference(joined[k], own[k], { width: settings.width, height: settings.height, across: second.across, down: second.down }) }));
+    }
   }
   return { against: 'its chunks', frames, ...proofVerdict({ frames, limit: settings.proof.maxMeanDifference, from: 'the chunk\'s own frame' }), ...(second ? { parts: partVerdict({ frames: parts, ...second, from: 'the chunk\'s own frame' }) } : {}) };
 }
