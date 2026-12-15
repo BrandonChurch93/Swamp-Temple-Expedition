@@ -11,7 +11,12 @@
 //                                   is named, and the run ends 1.
 // A file removes only what it names itself and no other test file names. No test is changed by it, none reads
 // what another built, and no build is shared.
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+//
+// A file is told from the others by its real path, never by its path as text: the file of a run and the files of
+// the walk may come by two ways to one folder, through a link, and a file read as a stranger to itself would
+// remove nothing while the end step named nothing. A building file of a run that the walk did not find is one
+// the end step cannot answer for; it names that file, and the run ends 1.
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { ROOT } from './config.mjs';
 import { buildFoldersOf, removeBuild } from './test-builds.mjs';
@@ -30,6 +35,10 @@ export const PART_RUNS = { 'tests/core/page.test.mjs': 'PAGE_PART' };
 
 const read = (file) => { try { return readFileSync(file, 'utf8'); } catch { return ''; } };
 const slashed = (path) => path.split(sep).join('/');
+/** The real path of a file or a folder: links followed. A path that is not there stands as it was given. */
+const real = (path) => { try { return realpathSync(path); } catch { return path; } };
+/** A file as it lies under `root`, both by their real paths, with forward slashes. */
+const under = (root, file) => slashed(relative(real(root), real(file)));
 
 /** True where the text of a test file builds the site with vite into a folder it names: the mark tests/tools/test-builds.test.mjs reads. */
 export function buildsTheSite(source) {
@@ -61,13 +70,14 @@ export function ownBuildsOf(file, { root = ROOT, others } = {}) {
   const named = buildFoldersOf(text);
   if (!named.length) return [];
   const taken = new Set();
-  for (const other of others ?? testFilesOf(root)) if (other !== file) for (const name of buildFoldersOf(read(other))) taken.add(name);
+  const self = real(file);
+  for (const other of others ?? testFilesOf(root)) if (real(other) !== self) for (const name of buildFoldersOf(read(other))) taken.add(name);
   return named.filter((name) => !taken.has(name));
 }
 
 /** The word of the environment that keeps `file`'s builds for a run of single parts, where it is set; else null. */
 export function keptForParts(file, { root = ROOT, env = process.env } = {}) {
-  const word = PART_RUNS[slashed(relative(root, file))];
+  const word = PART_RUNS[under(root, file)];
   return word && String(env[word] ?? '').trim() ? word : null;
 }
 
@@ -101,11 +111,27 @@ export function buildsAtTheEnd(ended, { root = ROOT, env = process.env, others }
   for (const file of ended) {
     for (const name of ownBuildsOf(file, { root, others: all })) {
       if (!existsSync(join(root, ...WORK, name))) continue;
-      const row = { folder: `${WORK.join('/')}/${name}`, file: slashed(relative(root, file)) };
+      const row = { folder: `${WORK.join('/')}/${name}`, file: under(root, file) };
       (keptForParts(file, { root, env }) ? kept : standing).push(row);
     }
   }
   return { standing, kept };
+}
+
+/**
+ * The building files among `ended` that the walk over `root` did not find, each by its real path: the walk is
+ * what tells a file's folder from another file's, so for such a file the check at the end has no answer. Named
+ * as it lies under `root`, or by its whole path where it lies outside.
+ */
+export function missedByTheWalk(ended, { root = ROOT, others } = {}) {
+  const walked = new Set((others ?? testFilesOf(root)).map(real));
+  const missed = [];
+  for (const file of ended) {
+    if (!buildsTheSite(read(file)) || walked.has(real(file))) continue;
+    const lies = under(root, file);
+    missed.push({ file: lies.startsWith('..') ? slashed(real(file)) : lies });
+  }
+  return missed;
 }
 
 /**
@@ -117,12 +143,17 @@ export function endStep(project, options = {}) {
   return () => {
     const ended = project.vitest.state.getTestModules().filter((one) => one.project.name === project.name).map((one) => one.moduleId);
     const { standing, kept } = buildsAtTheEnd(ended, options);
+    const missed = missedByTheWalk(ended, options);
     const told = (rows) => rows.map((row) => `${row.folder} (${row.file})`).join(', ');
     if (kept.length) console.log(`own builds: kept for the next part run, ${Object.values(PART_RUNS).join(', ')} is set: ${told(kept)}`);
     if (standing.length) {
       console.error(`own builds: NOT MET: the build folder of an ended test file still stands at the end of the tests: ${told(standing)}`);
       process.exitCode = 1;
     }
-    return { standing, kept };
+    if (missed.length) {
+      console.error(`own builds: NOT MET: a test file of the run builds the site and was not found by the walk over src/ and tests/, so its build folder cannot be told from another file's: ${missed.map((row) => row.file).join(', ')}`);
+      process.exitCode = 1;
+    }
+    return { standing, kept, missed };
   };
 }
