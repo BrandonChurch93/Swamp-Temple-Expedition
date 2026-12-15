@@ -34,7 +34,7 @@
 // its row of NO_PATTERN, for the lead's ruling). This file decides no exemption: a surface is what the code that
 // makes its material says of it.
 import * as THREE from 'three';
-import { NO_PATTERN, TEXEL_CODE_GLSL, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, bytesOf } from './texel-code.mjs';
+import { NO_PATTERN, TEXEL_CODE_GLSL, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf } from './texel-code.mjs';
 
 /** The view's name among the diagnostic views (src/capture/interface.ts, DIAGNOSTICS). */
 export const TEXELS_VIEW = 'texels';
@@ -80,6 +80,78 @@ export function recipeMark(name: string, fineM: number, grainM: readonly [number
     }
   });
   return { is: 'measured', pointM, from };
+}
+
+/** One wave of a water's recipe (an octave of it): its length in metres, how strongly the recipe draws it (one unit for the whole recipe: the slope it gives the water's top), and the key of the look file it is read from. */
+export interface WaterWave {
+  lengthM: number;
+  strength: number;
+  from: string;
+}
+
+/**
+ * The mark of a water (TX-2, point 6 e): one texture point of it is the finest length its recipe draws over the
+ * whole sheet at TEXEL_WATER_SHARE of its strongest or more, octaves counted. `waves` are the octaves of the recipe
+ * in its own order, `recipe` the code that draws them. The mark names the key and the octave. What lies on a water
+ * in specks and leaves is not asked: it does not lie everywhere. What a water mirrors is no pattern of its own and
+ * is not counted. A wave that the recipe lets go out where the picture cannot hold it is still the recipe's.
+ */
+export function waterMark(waves: readonly WaterWave[], recipe: string): TexelsMark {
+  const drawn = waves.filter((wave) => wave.lengthM > 0 && wave.strength > 0 && Number.isFinite(wave.lengthM) && Number.isFinite(wave.strength));
+  if (drawn.length === 0) throw new Error(`The recipe of a water (${recipe}) names no wave with a length and a strength above 0: the texels view has no texture point for it.`);
+  const strongest = Math.max(...drawn.map((wave) => wave.strength));
+  let finest: WaterWave | null = null;
+  for (const wave of drawn) if (wave.strength >= TEXEL_WATER_SHARE * strongest && (finest === null || wave.lengthM < finest.lengthM)) finest = wave;
+  const octave = waves.indexOf(finest!) + 1;
+  return { is: 'measured', pointM: finest!.lengthM, from: `${finest!.from}: octave ${octave} of ${waves.length} of the water's recipe (${recipe}), the finest it draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more` };
+}
+
+/** The numbers of the look file's `water` that the waves of its two recipes are read from. */
+export interface WaterNumbers {
+  rippleCount: number;
+  rippleLengthM: readonly [number, number];
+  rippleSlope: number;
+  underRippleEveryM: number;
+  underRippleSlope: number;
+  roomRippleSlope: number;
+  roomRippleSecond: readonly [number, number, number];
+}
+
+/**
+ * The mark of the swamp's water. It wears no sheet: its code (./outside.ts, waterFrag) lays its ripples over the
+ * whole of it, `rippleCount` waves whose lengths run in equal ratios from `rippleLengthM[0]` to `rippleLengthM[1]`
+ * (./outside.ts, ripples), each with the one slope `rippleSlope` (a wave's height is the slope over its turns a
+ * metre, and the code sums the slopes). Its weed, scum and leaves lie in patches and one by one, and are not asked.
+ */
+export function swampWaterMark(w: WaterNumbers): TexelsMark {
+  const [shortest, longest] = w.rippleLengthM;
+  const waves = Array.from({ length: w.rippleCount }, (_, i): WaterWave => {
+    const share = w.rippleCount === 1 ? 0 : i / (w.rippleCount - 1);
+    return { lengthM: shortest * Math.pow(longest / shortest, share), strength: w.rippleSlope, from: i === 0 ? 'water.rippleLengthM[0] of config/look.json' : `water.rippleLengthM of config/look.json, ${i} of ${w.rippleCount - 1} equal ratios from its first length to its second` };
+  });
+  return waterMark(waves, 'src/world/outside.ts, ripples and waterFrag: water.rippleCount waves, each of the slope water.rippleSlope');
+}
+
+/**
+ * The marks of a room's water. It wears no sheet: its code (./pool.ts, poolFrag) lays three waves over the whole of
+ * it for an eye over the water. The long swell (`g`): one each `rippleLengthM[1]`, of the slope `rippleSlope`. The
+ * small ripples (`wave`): one each `underRippleEveryM`; and laid over them a second pattern of them (`wave2`)
+ * `roomRippleSecond[0]` times as long with the share `roomRippleSecond[2]`: the two together are of the slope
+ * `roomRippleSlope`, the first with what the second's share leaves. `over` is the mark of the sheets seen from over
+ * the water. The top seen from under the water keeps the first small ripples alone (`underRippleSlope`): `under`.
+ */
+export function roomWaterMarks(w: WaterNumbers): { over: TexelsMark; under: TexelsMark } {
+  const [times, , share] = w.roomRippleSecond;
+  return {
+    over: waterMark([
+      { lengthM: w.rippleLengthM[1], strength: w.rippleSlope, from: 'water.rippleLengthM[1] of config/look.json (the long swell, of the slope water.rippleSlope)' },
+      { lengthM: w.underRippleEveryM, strength: w.roomRippleSlope * (1 - share), from: 'water.underRippleEveryM of config/look.json (the small ripples, of the slope water.roomRippleSlope less the share water.roomRippleSecond[2])' },
+      { lengthM: w.underRippleEveryM * times, strength: w.roomRippleSlope * share, from: 'water.underRippleEveryM times water.roomRippleSecond[0] of config/look.json (the second pattern of the small ripples, of the slope water.roomRippleSlope times the share water.roomRippleSecond[2])' },
+    ], 'src/world/pool.ts, poolFrag: g, wave and wave2, for an eye over the water'),
+    under: waterMark([
+      { lengthM: w.underRippleEveryM, strength: w.underRippleSlope, from: 'water.underRippleEveryM of config/look.json (the small ripples, of the slope water.underRippleSlope)' },
+    ], 'src/world/pool.ts, poolFrag: wave alone, for an eye under the water'),
+  };
 }
 
 /** The `tileM` of a table's row of sheets, where it is two lengths above 0: else null (the sheet's size on the surface is then read from the mesh's own mapping). */

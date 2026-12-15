@@ -11,8 +11,8 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
 import { tileOf } from '../../src/world/maps.ts';
 import { SECOND_SHEETS, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
-import { NO_PATTERN, TEXEL_CLASSES, TEXEL_CODE_GLSL, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_MOST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, bytesOf, checkOf, decode, encodeNumber, focalPx, focalPxOfHeight, formatTimes, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
-import { TEXELS_KEY, TEXELS_SKY, TEXELS_STAND_IN, TILE_KEY, noPatternMark, recipeMark, sheetsDrawn, tileOfRow, wayOf, type TexelsMark } from '../../src/world/texels.ts';
+import { NO_PATTERN, TEXEL_CLASSES, TEXEL_CODE_GLSL, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_MOST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, bytesOf, checkOf, decode, encodeNumber, focalPx, focalPxOfHeight, formatTimes, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
+import { TEXELS_KEY, TEXELS_SKY, TEXELS_STAND_IN, TILE_KEY, noPatternMark, recipeMark, roomWaterMarks, sheetsDrawn, swampWaterMark, tileOfRow, waterMark, wayOf, type TexelsMark } from '../../src/world/texels.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
@@ -229,6 +229,34 @@ describe('what the look says of a surface for the view', () => {
     expect(recipeMark('a', 0.03, [0.4, 0.004])).toMatchObject({ is: 'measured', pointM: 0.004, from: expect.stringContaining('surfaces.byName.a.grainM[1]') });
     expect(recipeMark('a', 0.03, [0.006, 0.006])).toMatchObject({ is: 'measured', pointM: 0.006, from: expect.stringContaining('surfaces.byName.a.grainM[0]') });
   });
+  it('a water is measured by the finest wave its recipe draws at a tenth of its strongest or more, with the key and the octave named (TX-2, point 6 e)', () => {
+    expect(TEXEL_WATER_SHARE).toBe(0.1);
+    const waves = [{ lengthM: 3, strength: 1, from: 'long' }, { lengthM: 0.5, strength: 0.1, from: 'middle' }, { lengthM: 0.1, strength: 0.099, from: 'short' }];
+    // The shortest is drawn at under a tenth of the strongest and is not the point; the middle one, at the tenth, is.
+    const mark = waterMark(waves, 'a recipe');
+    expect(mark).toMatchObject({ is: 'measured', pointM: 0.5 });
+    expect(mark.is === 'measured' && mark.from).toBe('middle: octave 2 of 3 of the water\'s recipe (a recipe), the finest it draws over the whole sheet at 0.1 of its strongest or more');
+    expect(waterMark([...waves.slice(0, 2), { lengthM: 0.1, strength: 0.1, from: 'short' }], 'a recipe')).toMatchObject({ pointM: 0.1, from: expect.stringContaining('short: octave 3 of 3') });
+    expect(() => waterMark([], 'a recipe')).toThrow(/names no wave/);
+    expect(() => waterMark([{ lengthM: 0, strength: 1, from: 'none' }], 'a recipe')).toThrow(/names no wave/);
+    // The look file's own two waters, as its numbers stand.
+    const w = look.water;
+    const swamp = swampWaterMark(w);
+    expect(swamp).toMatchObject({ is: 'measured', pointM: w.rippleLengthM[0] });
+    expect(swamp.is === 'measured' && swamp.from).toContain(`water.rippleLengthM[0] of config/look.json: octave 1 of ${w.rippleCount} of the water's recipe (src/world/outside.ts, ripples and waterFrag`);
+    const room = roomWaterMarks(w);
+    // Three waves for an eye over the water: the swell, the small ripples, and their second pattern. As the file stands
+    // the second pattern is the finest and is drawn as strongly as the first: it is the point.
+    const strengths = [w.rippleSlope, w.roomRippleSlope * (1 - w.roomRippleSecond[2]), w.roomRippleSlope * w.roomRippleSecond[2]];
+    const lengths = [w.rippleLengthM[1], w.underRippleEveryM, w.underRippleEveryM * w.roomRippleSecond[0]];
+    const most = Math.max(...strengths);
+    const least = Math.min(...lengths.filter((_, i) => strengths[i] >= TEXEL_WATER_SHARE * most));
+    expect(room.over).toMatchObject({ is: 'measured', pointM: least });
+    expect(room.over.is === 'measured' && room.over.from).toMatch(/octave [123] of 3 of the water's recipe \(src\/world\/pool\.ts, poolFrag: g, wave and wave2/);
+    expect(room.under).toMatchObject({ is: 'measured', pointM: w.underRippleEveryM, from: expect.stringContaining('octave 1 of 1') });
+    console.log(`texel code: the waters' marks: the swamp's ${swamp.is === 'measured' ? `${swamp.pointM} m (${swamp.from})` : ''}; a room's from over it ${room.over.is === 'measured' ? `${room.over.pointM} m (${room.over.from})` : ''}; from under it ${room.under.is === 'measured' ? `${room.under.pointM} m` : ''}`);
+  });
+
 
   /** A sheet of this size, as a loaded picture stands on a material. */
   const sheet = (w: number, h: number) => Object.assign(new THREE.Texture(), { image: { width: w, height: h } });

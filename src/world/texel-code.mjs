@@ -41,14 +41,23 @@ const LOG_MOST = Math.log2(TEXEL_MOST);
 
 /**
  * The surfaces whose own drawing code lays no pattern at all, by name: the index of a row is what a pixel of the
- * class `noPattern` carries. Row 0 is a material the view has no row for. The list goes to the lead for a ruling
- * (TX-1, rule 5): until a name is ruled, a pixel of it fails the measure.
+ * class `noPattern` carries. Row 0 is a material the view has no row for. The lead's ruling TX-2 of Dec 14, 2026,
+ * point 5: no row is let off; each stays on the list by name and a pixel of it fails the measure where it is seen,
+ * until the surface wears a pattern. A let-off is ruled one by one, when a judged view shows such a pixel.
  */
 export const NO_PATTERN = Object.freeze([
   'a material the texels view has no row for',
   'water that flies (src/world/flying.ts: one plain tone a surface, no pattern)',
   'the plain tone of a sheet of water that no room\'s water holds (src/world/pool.ts, wearPlain)',
 ]);
+
+/**
+ * The share of a water's strongest wave at or over which a wave of its recipe counts as drawn (the lead's ruling
+ * TX-2 of Dec 14, 2026, point 6 e): one texture point of a water is the finest length its recipe draws over the
+ * whole sheet at this share of its strongest or more, octaves counted. Named here, in the one file the view and its
+ * reader share, so that the reader prints the number the view marked by.
+ */
+export const TEXEL_WATER_SHARE = 0.1;
 
 /** The check of the 13 upper bits (class and number): 11 bits. The same sum as `texelCheck` of TEXEL_CODE_GLSL. */
 export function checkOf(data) {
