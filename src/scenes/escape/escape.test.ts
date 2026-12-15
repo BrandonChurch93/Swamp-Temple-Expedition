@@ -18,6 +18,7 @@ import { areaOf, boundsOf, follow, partRows, routeAreas, slotAt, standIn, states
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { builtByCode, builtSheetsOf } from '../../../tests/scenes/checks.ts';
 import { drawing as page, risingOf } from './draw.ts';
+import { grit } from './grit.ts';
 import { bake, handedIn } from './made.ts';
 import { sinkingOf, swamp } from './sinking.ts';
 import { alongOf, begun, boarding, boatFloor, boatLeftLanding, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, fallCues, fallCuesBetween, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, waveAt, waveCues, waveCuesBetween, waveMoments, underWater, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
@@ -306,7 +307,7 @@ describe('the escape, drawn', () => {
     expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, madeOf: { ...row.madeOf, script: onDisk.parts.find((r) => r.madeOf.script)!.madeOf.script } } : row)))).not.toEqual([]);
     // The dressing (the torrents through the hall's side walls) is the escape's own too, and no thing of the layout
     // (./made.ts): its row stands after the escape's other own parts, and it has no stand-in to be drawn at rest.
-    const own = [rising, swamp, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: rising.method }))];
+    const own = [rising, swamp, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: rising.method })), grit];
     const asked = partRows(sources, UNIT, own) as { parts: { id: string }[] };
     // Each water's row, built as a sheet of water, is read here as the row it began as too (the water turned back): the layout's list is held as before.
     const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) || builtAlone.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };

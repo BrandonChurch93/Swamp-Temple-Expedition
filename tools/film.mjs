@@ -8,6 +8,8 @@
 //             of the take the shot starts on }.
 //   --sound   the file of the mixed sound, added at the join. Refused while tools.film.sound names no encoder and bitrate.
 //   --plan    says what stands, what would be drawn and why, and in which lanes. Draws and writes nothing.
+//   --cut     another cut list than cut/CUTLIST.json: a JSON file in the same form (byFrame.shots).
+//   --lanes   how many chunks are drawn at once in this run: a whole number from 1 to work.renderProcessesPerMachine.
 //
 // What a run reads and what it refuses stand in tools/lib/film-command.mjs; the chunks, the one matrix, the proof and the
 // join in tools/lib/film-core.mjs and film-run.mjs.
@@ -15,6 +17,8 @@
 // TODAY THE FILM DRAWS NOTHING: the film of the page is not built (src/film/; the page's own film() says so), so nothing
 // is handed in to draw a chunk's frames, and a run without --plan stops before anything is written. When the page's film
 // stands, its drawer is named here, in DRAW, and nowhere else.
+// A drawer from a take of the walk, through the walker's eyes alone, stands in tools/lib/film-draw.mjs; it is handed in
+// by the trial's own entry (tools/film-trial.mjs), over a made-up cut list, and not here.
 import { existsSync, readFileSync } from 'node:fs';
 import { readConfig, readFlags, rootPath, mountainTime } from './lib/config.mjs';
 import { freeDiskGb, readCommit, sha256OfFile } from './lib/record.mjs';
@@ -43,7 +47,7 @@ try {
   const done = await filmCommand({
     flags,
     config,
-    cutList: readJson(LIST_PATH, 'the cut list'),
+    cutList: readJson(typeof flags.cut === 'string' ? flags.cut : LIST_PATH, 'the cut list'),
     takesList: readJson(flags.takes, 'the list of takes'),
     code: readCommit(),
     sha256OfTake: (path) => (existsSync(rootPath(path)) ? sha256OfFile(rootPath(path)) : null),

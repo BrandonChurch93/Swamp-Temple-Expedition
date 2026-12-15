@@ -1,0 +1,775 @@
+// The visitor's first view (src/capture/first-view.ts; kit/02-SUBJECT.md, The page; the lead's word SP-2 of
+// Dec 14, 2026), by text and by numbers. No page is opened and nothing is drawn: the page's own cases stand in
+// tests/core/first-view-page.test.mjs. What is held here, by name:
+//   - where the first view stands: at every address but one that holds a word the page itself reads;
+//   - the list of those words is every word src/ reads from the address, no more and no fewer (read from src/);
+//   - every address the tests and the tools open is wholly plain or holds a word of the list (read from their text);
+//   - a phone or a tablet is told by two facts of the screen, and a browser that has not answered within the
+//     bound is taken as one that offers no session;
+//   - the first view's states on a document of this file: no press before the world is ready, the cover gone at
+//     the press and not before, the session asked from the press where one is offered, the panels and Escape;
+//   - index.html: one h1, Begin with aria-disabled and no disabled attribute, every new part empty of words, the
+//     sizes of the buttons, nothing that moves or fades, no new colour, and by numbers the letters against their
+//     ground at 4.5 to 1 or more and the focus outline at 3 to 1 or more;
+//   - How to move: the headset's lines say the sides src/capture/hand-side.ts gives.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  ADDRESS_WORDS, FIRST_VIEW_IDS, FirstView, SESSION_ANSWER_MS, TOUCH_ALONE, UNDER_FIRST_VIEW, answeredWithin, firstViewStands, howToMoveLines, touchAlone,
+} from '../../src/capture/first-view.ts';
+import type { FirstViewDoors } from '../../src/capture/first-view.ts';
+import * as copy from '../../src/copy.ts';
+import { MAIN_HAND_SIDE as MAIN_HAND, OTHER_HAND_SIDE as OTHER_HAND } from '../../src/capture/hand-side.ts';
+// @ts-expect-error a plain module of the tools' kind, with no types of its own
+import { addressesOpened, countOf } from './first-view-addresses.mjs';
+
+const ROOT = resolve(__dirname, '..', '..');
+const read = (...parts: string[]): string => readFileSync(resolve(ROOT, ...parts), 'utf8');
+const html = read('index.html');
+
+/** Every .ts file under a folder that is no test and no declaration. */
+function sourcesUnder(folder: string): string[] {
+  const found: string[] = [];
+  for (const name of readdirSync(folder).sort()) {
+    const path = join(folder, name);
+    if (statSync(path).isDirectory()) found.push(...sourcesUnder(path));
+    else if (name.endsWith('.ts') && !name.includes('.test.') && !name.endsWith('.d.ts')) found.push(path);
+  }
+  return found;
+}
+
+/** A source's text with its comments taken away, row for row. */
+function withoutComments(text: string): string {
+  return text.split('\n').map((line) => (/^\s*(\/\/|\*|\/\*)/.test(line) ? '' : line)).join('\n');
+}
+
+describe('where the first view stands', () => {
+  it('stands at an address that is wholly plain', () => {
+    for (const search of ['', '?', '?&', '?=']) expect(firstViewStands(search, ADDRESS_WORDS), `"${search}"`).toBe(true);
+  });
+
+  it('stands at an address with one stray word, as a shared link gains one', () => {
+    for (const search of ['?fbclid=IwAR0abc', '?utm_source=share', '?ref=mode', '?MODE=live', '?Mode=capture', '?modes=live', '?x', '?utm_source=a&utm_medium=b&fbclid=c']) {
+      expect(firstViewStands(search, ADDRESS_WORDS), `"${search}"`).toBe(true);
+    }
+  });
+
+  it('does not stand at an address with one word of the page, whatever the word holds', () => {
+    for (const word of ADDRESS_WORDS) {
+      expect(firstViewStands(`?${word}=1`, ADDRESS_WORDS), word).toBe(false);
+      expect(firstViewStands(`?${word}`, ADDRESS_WORDS), `${word} alone`).toBe(false);
+      expect(firstViewStands(`?${word}=`, ADDRESS_WORDS), `${word} empty`).toBe(false);
+    }
+    expect(firstViewStands('?mode=live', ADDRESS_WORDS)).toBe(false);
+    expect(firstViewStands('?mode=nothing-known', ADDRESS_WORDS)).toBe(false);
+  });
+
+  it('does not stand at an address with a word of the page beside a stray word, in either order', () => {
+    expect(firstViewStands('?fbclid=IwAR0abc&mode=live', ADDRESS_WORDS)).toBe(false);
+    expect(firstViewStands('?mode=live&fbclid=IwAR0abc', ADDRESS_WORDS)).toBe(false);
+    expect(firstViewStands('?utm_source=share&stats=1&utm_medium=b', ADDRESS_WORDS)).toBe(false);
+  });
+
+  it('is said from the search text and the list handed in, and from nothing else', () => {
+    expect(firstViewStands('?mode=live', [])).toBe(true);
+    expect(firstViewStands('?fbclid=1', ['fbclid'])).toBe(false);
+    expect(firstViewStands('mode=live', ['mode'])).toBe(false);
+  });
+});
+
+describe('the list of the page\'s own address words', () => {
+  /** The words of constants that name an address word, by the constant's name: every `export const X = '...'` of src/. */
+  const constants = new Map<string, string>();
+  const sources = sourcesUnder(resolve(ROOT, 'src'));
+  for (const path of sources) {
+    for (const made of withoutComments(readFileSync(path, 'utf8')).matchAll(/\bconst ([A-Z][A-Z0-9_]*) = '([^']*)';/g)) constants.set(made[1], made[2]);
+  }
+
+  /** Every word src/ reads from the address, each with the files that read it. */
+  const readBySrc = new Map<string, string[]>();
+  const unread: string[] = [];
+  /** The files that build a reader of the address, and how each reads it. */
+  const readers: string[] = [];
+  for (const path of sources) {
+    const file = relative(ROOT, path).split('\\').join('/');
+    const text = withoutComments(readFileSync(path, 'utf8'));
+    if (!text.includes('new URLSearchParams(')) continue;
+    readers.push(file);
+    // The names the reader goes by in this file: the reader built in place, and each constant it is kept in.
+    const names = ['new URLSearchParams\\([^()]*\\)', ...[...text.matchAll(/\bconst (\w+) = new URLSearchParams\(/g)].map((m) => `\\b${m[1]}`)];
+    for (const name of names) {
+      for (const asked of text.matchAll(new RegExp(`${name}\\.(get|has|getAll)\\(([^()]*)\\)`, 'g'))) {
+        const handed = asked[2].trim();
+        const written = /^'([^']*)'$/.exec(handed);
+        const word = written ? written[1] : constants.get(handed);
+        if (word === undefined) unread.push(`${file}: ${asked[0]}`);
+        else readBySrc.set(word, [...(readBySrc.get(word) ?? []), file]);
+      }
+    }
+  }
+
+  it('finds the readers of the address in src/: the interface, the loading line, the catch-up and the first view itself', () => {
+    expect(readers).toEqual(['src/capture/catch-up.ts', 'src/capture/first-view.ts', 'src/capture/interface.ts', 'src/capture/loading.ts']);
+    // The first view reads no word of its own: it asks the address for the names it holds, and that is all.
+    const own = withoutComments(read('src', 'capture', 'first-view.ts'));
+    expect(own.match(/new URLSearchParams\(/g)).toHaveLength(1);
+    expect(own).toContain('new URLSearchParams(search).keys()');
+    // No word is read in a way this test cannot follow.
+    expect(unread).toEqual([]);
+  });
+
+  it('no file of src/ reads the address by another door: location.search goes to the three readers alone, and no text of an address is searched', () => {
+    const takers: string[] = [];
+    for (const path of sources) {
+      const file = relative(ROOT, path).split('\\').join('/');
+      const text = withoutComments(readFileSync(path, 'utf8'));
+      for (const row of text.split('\n')) if (/\blocation\.search\b|\bsearchParams\b/.test(row)) takers.push(`${file}: ${row.trim()}`);
+    }
+    const allowed = [
+      /^src\/capture\/interface\.ts: const params = new URLSearchParams\(location\.search\);$/,
+      /^src\/capture\/interface\.ts: const catchUp = catchUpOf\(location\.search, /,
+      /^src\/main\.ts: if \(!firstViewStands\(location\.search, ADDRESS_WORDS\)\) return null;$/,
+      /^src\/main\.ts: if \(!loadingShown\(location\.search\)\) loaded\(\);$/,
+      /^src\/main\.ts: if \(ready && loadingShown\(location\.search\)\) firstFrameAfter\(/,
+    ];
+    expect(takers.filter((row) => !allowed.some((one) => one.test(row)))).toEqual([]);
+    expect(takers).toHaveLength(allowed.length);
+  });
+
+  it('is every word src/ reads from the address, no more and no fewer', () => {
+    expect([...readBySrc.keys()].sort()).toEqual([...ADDRESS_WORDS].sort());
+    expect(new Set(ADDRESS_WORDS).size).toBe(ADDRESS_WORDS.length);
+    expect(ADDRESS_WORDS.length).toBeGreaterThan(0);
+  });
+});
+
+describe('the addresses the tests and the tools open', () => {
+  const named = { PART_WORD: 'part', LOOK_WORD: 'look', WORDS_WORD: 'words', TURN_WORD: 'turn', TAKE_WORD: 'take', CATCH_UP_WORD: 'catchup' };
+  const places = addressesOpened(ADDRESS_WORDS, named) as { file: string; row: number; door: string; handed: string; told: string }[];
+
+  it('the constants the reader knows as computed keys hold the words it takes them for', () => {
+    const texts = ['src/capture/interface.ts', 'src/capture/headset.ts', 'src/capture/handed.ts', 'src/capture/catch-up.ts'].map((file) => read(...file.split('/'))).join('\n');
+    for (const [name, word] of Object.entries(named)) expect(texts, name).toContain(`export const ${name} = '${word}';`);
+  });
+
+  it('are found: the reader meets the doors of the page tests and the tools', () => {
+    const count = countOf(places) as Record<string, number>;
+    expect(count['page word'] ?? 0).toBeGreaterThan(0);
+    expect(count.plain ?? 0).toBeGreaterThan(0);
+    for (const file of ['tests/core/page.test.mjs', 'tools/lib/capture.mjs', 'tools/hostcheck.mjs']) expect(places.some((place) => place.file === file), file).toBe(true);
+  });
+
+  it('are each wholly plain or hold a word of the list: no address of stray words alone, and none that cannot be read', () => {
+    const wrong = places.filter((place) => place.told === 'stray' || place.told === 'unread').map((place) => `${place.told}: ${place.file}:${place.row} ${place.door}(${place.handed})`);
+    expect(wrong).toEqual([]);
+  });
+
+  it('where a name is handed to a door and the same file writes it out, the object written out is read too', () => {
+    const page = places.filter((place) => place.file === 'tests/core/page.test.mjs');
+    for (const name of ['WORLD', 'address', 'query']) {
+      expect(page.some((place) => place.door === 'openAt' && place.handed === name), `openAt(${name})`).toBe(true);
+      const written = page.filter((place) => place.door === `const ${name}`);
+      expect(written.length, `const ${name}`).toBeGreaterThan(0);
+      for (const place of written) expect(place.told, `${place.file}:${place.row}`).toBe('page word');
+    }
+  });
+
+  it('the one door of the tools always names the mode, and the page tests\' door of the world too', () => {
+    expect(read('tools', 'lib', 'capture.mjs')).toContain('const params = new URLSearchParams({ mode, ...(tier ? { tier } : {}), ');
+    expect(read('tests', 'core', 'page.test.mjs')).toContain('await openAt({ mode: \'capture\', tier: \'rough\', scene: \'world\', ...query }, undefined, SIZE, site);');
+  });
+});
+
+describe('a phone or a tablet', () => {
+  it('is told by two facts of the screen together: it is touched, and it has no mouse', () => {
+    expect(TOUCH_ALONE).toEqual(['(hover: none)', '(pointer: coarse)']);
+    const asked: string[] = [];
+    expect(touchAlone((query) => { asked.push(query); return true; })).toBe(true);
+    expect(asked).toEqual([...TOUCH_ALONE]);
+    expect(touchAlone(() => false)).toBe(false);
+    for (const one of TOUCH_ALONE) expect(touchAlone((query) => query !== one), `all but ${one}`).toBe(false);
+  });
+
+  it('a browser that has not said within the bound whether it offers a session is taken as one that offers none', async () => {
+    expect(SESSION_ANSWER_MS).toBe(2000);
+    const waits: { run: () => void; ms: number }[] = [];
+    const later = (run: () => void, ms: number): void => { waits.push({ run, ms }); };
+    // Never answered: the bound answers.
+    const silent = answeredWithin(new Promise<boolean>(() => undefined), SESSION_ANSWER_MS, false, later);
+    expect(waits.map((wait) => wait.ms)).toEqual([SESSION_ANSWER_MS]);
+    waits[0].run();
+    expect(await silent).toBe(false);
+    // Answered in time: the answer stands, and the bound running out after it changes nothing.
+    const quick = answeredWithin(Promise.resolve(true), SESSION_ANSWER_MS, false, later);
+    expect(await quick).toBe(true);
+    waits[1].run();
+    expect(await quick).toBe(true);
+    // The ask itself failed: none is offered.
+    expect(await answeredWithin(Promise.reject(new Error('no answer')), SESSION_ANSWER_MS, false, later)).toBe(false);
+    // An answer that comes after the bound does not turn it.
+    let late: (yes: boolean) => void = () => undefined;
+    const slow = answeredWithin(new Promise<boolean>((answer) => { late = answer; }), SESSION_ANSWER_MS, false, later);
+    waits[3].run();
+    late(true);
+    expect(await slow).toBe(false);
+  });
+
+  it('the page asks the bound of the window\'s own timer and of no clock (src/main.ts)', () => {
+    const main = read('src', 'main.ts');
+    expect(main).toContain('SESSION_ANSWER_MS, false, (run, ms) => setTimeout(run, ms))');
+    expect(main).toContain('touchAlone((query) => window.matchMedia(query).matches) && !(await offered)');
+  });
+});
+
+// A document of this file: parts by their ids, each with what the first view sets and asks. No browser.
+class Part {
+  hidden = false;
+  textContent = '';
+  checked = false;
+  alt = '';
+  src = '';
+  readonly attributes = new Map<string, string>();
+  readonly heard = new Map<string, ((e: unknown) => void)[]>();
+  private readonly doc: Doc;
+  readonly id: string;
+  constructor(doc: Doc, id: string) { this.doc = doc; this.id = id; }
+  setAttribute(name: string, value: string): void { this.attributes.set(name, value); }
+  getAttribute(name: string): string | null { return this.attributes.get(name) ?? null; }
+  removeAttribute(name: string): void { this.attributes.delete(name); }
+  addEventListener(kind: string, run: (e: unknown) => void): void { this.heard.set(kind, [...(this.heard.get(kind) ?? []), run]); }
+  focus(): void { this.doc.focused = this.id; }
+  /** A press, or a change, as the browser sends it. */
+  send(kind: string): void { for (const run of this.heard.get(kind) ?? []) run({ type: kind }); }
+}
+class Doc {
+  focused: string | null = null;
+  readonly parts = new Map<string, Part>();
+  readonly keys = new Map<string, ((e: unknown) => void)[]>();
+  readonly defaultView = {
+    addEventListener: (kind: string, run: (e: unknown) => void, capture?: boolean): void => {
+      if (capture !== true) throw new Error('the first view hears keys before the walk does: in the capture phase');
+      this.keys.set(kind, [...(this.keys.get(kind) ?? []), run]);
+    },
+  };
+  constructor(ids: readonly string[]) { for (const id of ids) this.parts.set(id, new Part(this, id)); }
+  getElementById(id: string): Part | null { return this.parts.get(id) ?? null; }
+  at(id: string): Part {
+    const part = this.parts.get(id);
+    if (!part) throw new Error(`no part ${id}`);
+    return part;
+  }
+  /** A key, as the window hears it first. Answers whether the first view stopped it on its way to the walk. */
+  key(kind: 'keydown' | 'keyup', key: string): boolean {
+    let stopped = false;
+    for (const run of this.keys.get(kind) ?? []) run({ type: kind, key, stopPropagation: () => { stopped = true; } });
+    return stopped;
+  }
+}
+
+/** A first view on a document of this file, as index.html stands before any script: Begin cannot be pressed, the session's parts and the panels are hidden. */
+function stood(over: Partial<FirstViewDoors> = {}): { doc: Doc; view: FirstView; calls: string[] } {
+  const ids = FIRST_VIEW_IDS;
+  const doc = new Doc([...Object.values(ids), ...UNDER_FIRST_VIEW]);
+  for (const id of [ids.view, ids.still, ids.sentence, ids.session, ids.howPanel, ids.creditsPanel]) doc.at(id).hidden = true;
+  doc.at(ids.begin).setAttribute('aria-disabled', 'true');
+  doc.at(ids.begin).setAttribute('aria-describedby', 'loading');
+  for (const id of [ids.how, ids.credits]) doc.at(id).setAttribute('aria-expanded', 'false');
+  const calls: string[] = [];
+  const view = new FirstView(doc as unknown as Document, {
+    name: 'The name of the piece', still: null, keyLines: ['W  forward', 'P  pause'], credits: ['A heading', 'a row'], smooth: false,
+    uncover: () => { calls.push('uncover'); },
+    enterSession: () => { calls.push('enterSession'); return Promise.resolve(true); },
+    pressed: () => { calls.push('pressed'); },
+    setSmooth: (on) => { calls.push(`setSmooth ${on}`); },
+    ...over,
+  });
+  view.stand();
+  return { doc, view, calls };
+}
+
+describe('the first view\'s states', () => {
+  const ids = FIRST_VIEW_IDS;
+
+  it('stands at once: the name, the buttons\' words, Begin with the focus and not yet to be pressed, the parts under it inert', () => {
+    const { doc, view } = stood();
+    expect(view.state).toBe('loading');
+    expect(view.stands).toBe(true);
+    expect(doc.at(ids.view).hidden).toBe(false);
+    expect(doc.at(ids.name).textContent).toBe('The name of the piece');
+    expect(doc.at(ids.begin).textContent).toBe(copy.BEGIN_WORDS);
+    expect(doc.at(ids.how).textContent).toBe(copy.HOW_TO_MOVE_WORDS);
+    expect(doc.at(ids.credits).textContent).toBe(copy.CREDITS_WORDS);
+    expect(doc.at(ids.onScreen).textContent).toBe(copy.ON_THIS_SCREEN_WORDS);
+    expect(doc.at(ids.smoothWords).textContent).toBe(copy.SMOOTH_TURNING_WORDS);
+    expect(doc.at(ids.howPanel).textContent).toBe(howToMoveLines(['W  forward', 'P  pause']).join('\n'));
+    expect(doc.at(ids.creditsPanel).textContent).toBe('A heading\na row');
+    expect(doc.focused).toBe(ids.begin);
+    expect(doc.at(ids.begin).getAttribute('aria-disabled')).toBe('true');
+    expect(doc.at(ids.say).textContent).toBe('');
+    for (const id of UNDER_FIRST_VIEW) expect(doc.at(id).getAttribute('inert'), id).toBe('');
+    // No still is named: the picture stays hidden and is given no address.
+    expect(doc.at(ids.still).hidden).toBe(true);
+    expect(doc.at(ids.still).src).toBe('');
+  });
+
+  it('shows the still with its alt text where one is named', () => {
+    const { doc } = stood({ still: 'page/landing.webp' });
+    expect(doc.at(ids.still).hidden).toBe(false);
+    expect(doc.at(ids.still).src).toBe('page/landing.webp');
+    expect(doc.at(ids.still).alt).toBe(copy.STILL_ALT_WORDS);
+  });
+
+  it('a press while the world loads does nothing: the cover stays, no session is asked, the first view stands', () => {
+    const { doc, view, calls } = stood();
+    view.sessionOffered(true);
+    doc.at(ids.begin).send('click');
+    doc.at(ids.onScreen).send('click');
+    expect(calls).toEqual([]);
+    expect(view.state).toBe('loading');
+    expect(doc.at(ids.view).hidden).toBe(false);
+  });
+
+  it('when the line goes with the world ready: Begin can be pressed, the live region says so, the cover stays and the focus is not moved', () => {
+    const { doc, view, calls } = stood();
+    doc.at(ids.how).focus();
+    expect(view.lineGone(true)).toBe(true);
+    expect(view.state).toBe('ready');
+    expect(doc.at(ids.begin).getAttribute('aria-disabled')).toBe('false');
+    expect(doc.at(ids.begin).getAttribute('aria-describedby')).toBe(null);
+    expect(doc.at(ids.say).textContent).toBe(copy.READY_WORDS);
+    expect(doc.focused).toBe(ids.how);
+    expect(calls).toEqual(['setSmooth false']);
+    expect(view.stands).toBe(true);
+    // Asked again (the page calls it more than once): nothing changes.
+    expect(view.lineGone(true)).toBe(true);
+    expect(view.lineGone(false)).toBe(true);
+    expect(view.state).toBe('ready');
+  });
+
+  it('the press takes the cover away, once, and the first view with it; no session is asked where none is offered', () => {
+    const { doc, view, calls } = stood();
+    view.sessionOffered(false);
+    view.lineGone(true);
+    calls.length = 0;
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual(['pressed', 'uncover']);
+    expect(view.state).toBe('begun');
+    expect(view.stands).toBe(false);
+    expect(doc.at(ids.view).hidden).toBe(true);
+    for (const id of UNDER_FIRST_VIEW) expect(doc.at(id).getAttribute('inert'), id).toBe(null);
+    expect(view.lineGone(true)).toBe(false);
+    doc.at(ids.begin).send('click');
+    doc.at(ids.onScreen).send('click');
+    expect(calls).toEqual(['pressed', 'uncover']);
+  });
+
+  it('where a session is offered: its parts show, and the small button starts the flat walk at its press and asks no session', () => {
+    const offered = stood();
+    expect(offered.doc.at(ids.session).hidden).toBe(true);
+    offered.view.sessionOffered(true);
+    expect(offered.doc.at(ids.session).hidden).toBe(false);
+
+    const flat = stood();
+    flat.view.sessionOffered(true);
+    flat.view.lineGone(true);
+    flat.calls.length = 0;
+    flat.doc.at(ids.onScreen).send('click');
+    expect(flat.calls).toEqual(['pressed', 'uncover']);
+    expect(flat.view.state).toBe('begun');
+
+    const none = stood();
+    none.view.sessionOffered(false);
+    expect(none.doc.at(ids.session).hidden).toBe(true);
+  });
+
+  /** A door to a session that the test answers: the ask stays open until `answer` is called. */
+  const door = (calls: string[]): { enterSession: () => Promise<boolean>; answer: (entered: boolean) => Promise<void>; fail: () => Promise<void> } => {
+    let settle: (entered: boolean) => void = () => undefined;
+    let refuse: (fault: Error) => void = () => undefined;
+    const asked = new Promise<boolean>((yes, no) => { settle = yes; refuse = no; });
+    const settled = async (): Promise<void> => { await asked.then(() => undefined, () => undefined); await Promise.resolve(); await Promise.resolve(); };
+    return {
+      enterSession: () => { calls.push('enterSession'); return asked; },
+      answer: (entered) => { settle(entered); return settled(); },
+      fail: () => { refuse(new Error('the door itself failed')); return settled(); },
+    };
+  };
+
+  it('the walk waits for the walker in a headset too: Begin asks the session inside its press, and the cover stays until the session is entered; then it goes, once', async () => {
+    const calls: string[] = [];
+    const asked = door(calls);
+    const { doc, view } = stood({ enterSession: asked.enterSession, uncover: () => { calls.push('uncover'); }, pressed: () => { calls.push('pressed'); } });
+    view.sessionOffered(true);
+    view.lineGone(true);
+    doc.at(ids.begin).send('click');
+    // Inside the press: the session is asked, and nothing is uncovered.
+    expect(calls).toEqual(['pressed', 'enterSession']);
+    expect(view.state).toBe('entering');
+    expect(view.stands).toBe(true);
+    expect(doc.at(ids.view).hidden).toBe(false);
+    expect(doc.at(ids.begin).getAttribute('aria-disabled')).toBe('true');
+    for (const id of UNDER_FIRST_VIEW) expect(doc.at(id).getAttribute('inert'), id).toBe('');
+    // While the browser has not answered, a press of either button does nothing, and the line going again changes nothing.
+    doc.at(ids.begin).send('click');
+    doc.at(ids.onScreen).send('click');
+    expect(view.lineGone(true)).toBe(true);
+    expect(calls).toEqual(['pressed', 'enterSession']);
+    // Entered: the cover goes and the first view with it.
+    await asked.answer(true);
+    expect(calls).toEqual(['pressed', 'enterSession', 'uncover']);
+    expect(view.state).toBe('begun');
+    expect(doc.at(ids.view).hidden).toBe(true);
+    for (const id of UNDER_FIRST_VIEW) expect(doc.at(id).getAttribute('inert'), id).toBe(null);
+  });
+
+  it('a refused press: the cover stays and the walk waits, the first view stands as it stood, Begin can be pressed again, and the small button starts the flat walk', async () => {
+    for (const how of ['refused', 'failed'] as const) {
+      const calls: string[] = [];
+      const asked = door(calls);
+      const { doc, view } = stood({ enterSession: asked.enterSession, uncover: () => { calls.push('uncover'); }, pressed: () => { calls.push('pressed'); } });
+      view.sessionOffered(true);
+      view.lineGone(true);
+      doc.at(ids.begin).focus();
+      doc.at(ids.begin).send('click');
+      if (how === 'refused') await asked.answer(false);
+      else await asked.fail();
+      expect(calls, how).toEqual(['pressed', 'enterSession']);
+      expect(view.state, how).toBe('ready');
+      expect(view.stands, how).toBe(true);
+      expect(doc.at(ids.view).hidden, how).toBe(false);
+      expect(doc.at(ids.begin).getAttribute('aria-disabled'), how).toBe('false');
+      expect(doc.focused, `${how}: the focus is not moved`).toBe(ids.begin);
+      // The next press is taken: of the small button, the flat walk; and it is told as a press, so that the notice clears.
+      doc.at(ids.onScreen).send('click');
+      expect(calls, how).toEqual(['pressed', 'enterSession', 'pressed', 'uncover']);
+      expect(view.state, how).toBe('begun');
+    }
+  });
+
+  it('a start that fails while a session is asked ends in the one sentence, and an answer that comes after it changes nothing', async () => {
+    const calls: string[] = [];
+    const asked = door(calls);
+    const { doc, view } = stood({ enterSession: asked.enterSession, uncover: () => { calls.push('uncover'); }, pressed: () => { calls.push('pressed'); } });
+    view.sessionOffered(true);
+    view.lineGone(true);
+    doc.at(ids.begin).send('click');
+    view.failed();
+    expect(view.state).toBe('failed');
+    await asked.answer(true);
+    expect(view.state).toBe('failed');
+    expect(calls).toEqual(['pressed', 'enterSession']);
+    expect(doc.at(ids.sentence).textContent).toBe(copy.CANNOT_START_WORDS);
+  });
+
+  it('the box of smooth turning takes the old box\'s state, and hands its own on once the world is ready', () => {
+    expect(stood({ smooth: true }).doc.at(ids.smooth).checked).toBe(true);
+    const { doc, view, calls } = stood({ smooth: false });
+    expect(doc.at(ids.smooth).checked).toBe(false);
+    // Set while the world loads: nothing is sent yet, the old box is not wired.
+    doc.at(ids.smooth).checked = true;
+    doc.at(ids.smooth).send('change');
+    expect(calls).toEqual([]);
+    view.lineGone(true);
+    expect(calls).toEqual(['setSmooth true']);
+    doc.at(ids.smooth).checked = false;
+    doc.at(ids.smooth).send('change');
+    expect(calls).toEqual(['setSmooth true', 'setSmooth false']);
+  });
+
+  it('a small button opens its panel and closes the other; Escape closes the open one and hands the focus back to its button', () => {
+    const { doc } = stood();
+    const open = (): string[] => [ids.howPanel, ids.creditsPanel].filter((id) => !doc.at(id).hidden);
+    doc.at(ids.how).send('click');
+    expect(open()).toEqual([ids.howPanel]);
+    expect(doc.at(ids.how).getAttribute('aria-expanded')).toBe('true');
+    doc.at(ids.credits).send('click');
+    expect(open()).toEqual([ids.creditsPanel]);
+    expect(doc.at(ids.how).getAttribute('aria-expanded')).toBe('false');
+    expect(doc.at(ids.credits).getAttribute('aria-expanded')).toBe('true');
+    doc.at(ids.howPanel).focus();
+    expect(doc.key('keydown', 'Escape')).toBe(true);
+    expect(open()).toEqual([]);
+    expect(doc.at(ids.credits).getAttribute('aria-expanded')).toBe('false');
+    expect(doc.focused).toBe(ids.credits);
+    // The same button pressed twice: open, then closed.
+    doc.at(ids.how).send('click');
+    doc.at(ids.how).send('click');
+    expect(open()).toEqual([]);
+    // Escape with nothing open moves no focus.
+    doc.at(ids.begin).focus();
+    doc.key('keydown', 'Escape');
+    expect(doc.focused).toBe(ids.begin);
+  });
+
+  it('no key reaches the walk while the first view stands, and every key does once the visitor has begun', () => {
+    const { doc, view } = stood();
+    for (const key of ['w', 'p', 'Enter', ' ', 'Tab', 'Escape']) {
+      expect(doc.key('keydown', key), `keydown ${key}`).toBe(true);
+      expect(doc.key('keyup', key), `keyup ${key}`).toBe(true);
+    }
+    view.lineGone(true);
+    expect(doc.key('keydown', 'w')).toBe(true);
+    doc.at(ids.begin).send('click');
+    expect(doc.key('keydown', 'w')).toBe(false);
+    expect(doc.key('keyup', 'w')).toBe(false);
+  });
+
+  it('a phone or a tablet: one sentence that names both ways in, and nothing to press', () => {
+    const { doc, view, calls } = stood();
+    doc.at(ids.how).send('click');
+    view.elsewhere();
+    expect(view.state).toBe('elsewhere');
+    expect(doc.at(ids.controls).hidden).toBe(true);
+    expect(doc.at(ids.howPanel).hidden).toBe(true);
+    expect(doc.at(ids.sentence).hidden).toBe(false);
+    expect(doc.at(ids.sentence).textContent).toBe(copy.WALKED_ELSEWHERE_WORDS);
+    expect(copy.WALKED_ELSEWHERE_WORDS).toMatch(/a computer with keys and a mouse/);
+    expect(copy.WALKED_ELSEWHERE_WORDS).toMatch(/a headset's own browser/);
+    // The line going afterwards (the start ended) changes nothing, and the cover stays.
+    expect(view.lineGone(false)).toBe(true);
+    expect(view.state).toBe('elsewhere');
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual([]);
+  });
+
+  it('no WebGL or a failed start: one sentence and nothing to press, before the world is ready and after', () => {
+    const before = stood();
+    expect(before.view.lineGone(false)).toBe(true);
+    expect(before.view.state).toBe('failed');
+    expect(before.doc.at(ids.controls).hidden).toBe(true);
+    expect(before.doc.at(ids.sentence).textContent).toBe(copy.CANNOT_START_WORDS);
+
+    const after = stood();
+    after.view.lineGone(true);
+    after.view.failed();
+    expect(after.view.state).toBe('failed');
+    after.calls.length = 0;
+    after.doc.at(ids.begin).send('click');
+    expect(after.calls).toEqual([]);
+
+    // Once the visitor has begun, a fault is the walk's to say: the first view is gone and stays gone.
+    const begun = stood();
+    begun.view.lineGone(true);
+    begun.doc.at(ids.begin).send('click');
+    begun.view.failed();
+    begun.view.elsewhere();
+    expect(begun.view.state).toBe('begun');
+    expect(begun.doc.at(ids.sentence).hidden).toBe(true);
+  });
+
+  it('fails loudly on a page that lacks one of its parts', () => {
+    const doc = new Doc(Object.values(ids).filter((id) => id !== ids.begin));
+    const view = new FirstView(doc as unknown as Document, { name: 'n', still: null, keyLines: [], credits: [], smooth: false, uncover: () => undefined, enterSession: () => Promise.resolve(false), pressed: () => undefined, setSmooth: () => undefined });
+    expect(() => view.stand()).toThrow(/no part with the id "begin"/);
+  });
+});
+
+describe('How to move', () => {
+  it('lays the keys as they are handed in under their head, then the headset\'s lines under theirs', () => {
+    expect(howToMoveLines(['a', 'b'])).toEqual([copy.AT_A_COMPUTER_WORDS, 'a', 'b', '', copy.IN_A_HEADSET_WORDS, ...copy.HEADSET_LINES]);
+  });
+
+  it('the page hands in the lines of its own list of the keys, with the pause line, laid as the list lays them (src/main.ts)', () => {
+    expect(read('src', 'main.ts')).toContain('keyLines: listInPanel([...keyLines(), PAUSE_LINE]),');
+    // The same lines, laid the same way, as the walk's own list (src/capture/interface.ts).
+    expect(withoutComments(read('src', 'capture', 'interface.ts'))).toContain("list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\\n');");
+  });
+
+  it('the headset\'s lines name the sides the code gives: the hand that walks is the other hand, the hand that turns is the main hand', () => {
+    const walks = copy.HEADSET_LINES.find((line) => /stick walks/.test(line));
+    const turns = copy.HEADSET_LINES.find((line) => /stick turns/.test(line));
+    expect(walks).toBeDefined();
+    expect(turns).toBeDefined();
+    expect(walks).toContain(`The ${OTHER_HAND} stick walks`);
+    expect(turns).toContain(`The ${MAIN_HAND} stick turns`);
+    expect(new Set([MAIN_HAND, OTHER_HAND])).toEqual(new Set(['left', 'right']));
+    // The words of the turning line that name the box are the box's own words.
+    expect(turns).toContain(copy.SMOOTH_TURNING_WORDS);
+  });
+});
+
+// index.html, by text. The rules of the style block: each selector with what it sets.
+const style = html.slice(html.indexOf('<style>') + '<style>'.length, html.indexOf('</style>'));
+const rules: { selector: string; body: string }[] = [...style.matchAll(/^\s*([^{}\n]+?)\s*\{([^{}]*)\}\s*$/gm)].map((m) => ({ selector: m[1], body: m[2] }));
+/** A rule of the first view: its selector names one of its parts. */
+const ofFirstView = (selector: string): boolean => /#first|#begin\b|\.firstPanel\b/.test(selector);
+const firstRules = rules.filter((rule) => ofFirstView(rule.selector));
+const otherRules = rules.filter((rule) => !ofFirstView(rule.selector));
+const coloursOf = (text: string): string[] => [...text.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => m[0].toLowerCase());
+/** What a rule sets for one property, or null. */
+const setBy = (body: string, property: string): string | null => new RegExp(`(?:^|;)\\s*${property}:\\s*([^;]+)`).exec(body)?.[1].trim() ?? null;
+
+/** A plain colour as the style block writes one: a hash sign and three or six signs. */
+const PLAIN = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/;
+
+/** The relative luminance of a plain colour (WCAG 2.1). Three signs are read as six, each sign twice. */
+function luminance(colour: string): number {
+  const written = colour.toLowerCase();
+  const long = /^#[0-9a-f]{3}$/.test(written) ? `#${[...written.slice(1)].map((sign) => sign + sign).join('')}` : written;
+  const six = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/.exec(long);
+  if (!six) throw new Error(`"${colour}" is not a plain colour of three or six signs`);
+  const [r, g, b] = six.slice(1).map((pair) => {
+    const c = parseInt(pair, 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+/** The contrast of two colours (WCAG 2.1): from 1 to 21. */
+function contrast(a: string, b: string): number {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+describe('index.html: the first view\'s parts', () => {
+  const body = html.slice(html.indexOf('<body>'), html.indexOf('</body>'));
+  const view = body.slice(body.indexOf('<div id="firstView"'), body.indexOf('<p id="loading"'));
+
+  it('holds every part the first view asks for, each once, the view hidden until the script shows it and before the loading line', () => {
+    for (const id of Object.values(FIRST_VIEW_IDS)) expect(html.split(`id="${id}"`).length - 1, id).toBe(1);
+    for (const id of UNDER_FIRST_VIEW) expect(html.split(`id="${id}"`).length - 1, id).toBe(1);
+    expect(body).toContain('<div id="firstView" hidden>');
+    expect(body.indexOf('id="firstView"')).toBeLessThan(body.indexOf('id="loading"'));
+    expect(body.indexOf('id="loading"')).toBeLessThan(body.indexOf('<script'));
+    for (const id of Object.values(FIRST_VIEW_IDS)) expect(view, id).toContain(`id="${id}"`);
+  });
+
+  it('the name is the one h1 of the page, and it is the first view\'s', () => {
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(view).toContain(`<h1 id="${FIRST_VIEW_IDS.name}"></h1>`);
+    expect(html).not.toMatch(/<h[2-6]\b/);
+  });
+
+  it('Begin is a real button that cannot be pressed yet by aria-disabled, never by the disabled attribute', () => {
+    const begin = /<button id="begin"[^>]*>/.exec(view)?.[0] ?? '';
+    expect(begin).toContain('type="button"');
+    expect(begin).toContain('aria-disabled="true"');
+    expect(begin).toContain('aria-describedby="loading"');
+    expect(view).not.toMatch(/\sdisabled\b/);
+    expect(read('src', 'capture', 'first-view.ts')).not.toMatch(/\.disabled\b|'disabled'/);
+  });
+
+  it('every control is a real button or a real box with its words in a label, and the live regions are polite', () => {
+    expect(view.match(/<button\b/g)).toHaveLength(4);
+    for (const id of ['begin', 'onScreen', 'how', 'credits']) expect(view, id).toMatch(new RegExp(`<button id="${id}" type="button"`));
+    expect(view).toContain('<label><input id="firstSmooth" type="checkbox" /> <span id="firstSmoothWords"></span></label>');
+    expect(view).toContain('<p id="firstSay" role="status"></p>');
+    expect(view).toContain('<p id="firstSentence" hidden role="status"></p>');
+    expect(view).not.toMatch(/aria-live="assertive"|role="alert"/);
+    expect(view).not.toMatch(/\stabindex="[1-9-]/);
+    // Each small button names the panel it opens, and each panel the button that names it.
+    expect(view).toContain('<button id="how" type="button" aria-expanded="false" aria-controls="howPanel"></button>');
+    expect(view).toContain('<button id="credits" type="button" aria-expanded="false" aria-controls="creditsPanel"></button>');
+    expect(view).toContain('<pre id="howPanel" class="firstPanel" hidden role="region" aria-labelledby="how" tabindex="0"></pre>');
+    expect(view).toContain('<pre id="creditsPanel" class="firstPanel" hidden role="region" aria-labelledby="credits" tabindex="0"></pre>');
+  });
+
+  it('the controls stand in the order they are met: Begin, the flat screen, smooth turning, How to move, Credits', () => {
+    const order = ['id="begin"', 'id="onScreen"', 'id="firstSmooth"', 'id="how"', 'id="credits"'].map((part) => view.indexOf(part));
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(order.every((at) => at >= 0)).toBe(true);
+  });
+
+  it('holds no word of its own: every part is empty until the script lays the words of src/copy.ts and the config', () => {
+    const words = view.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    expect(words).toBe('');
+    expect(view).toContain('<img id="firstStill" hidden alt="" />');
+    expect(view).not.toMatch(/\ssrc=/);
+  });
+
+  it('holds no logo and no picture of its own: one img, with no address until the config names a still', () => {
+    expect(html.match(/<img\b/g)).toHaveLength(1);
+    expect(html).not.toMatch(/<svg\b|<picture\b|<canvas\b[^>]*id="logo/i);
+    expect(JSON.parse(read('config', 'showcase.json')).page).toBeUndefined();
+  });
+});
+
+describe('index.html: the first view\'s rules', () => {
+  it('are found', () => {
+    expect(firstRules.length).toBeGreaterThan(8);
+    expect(otherRules.length).toBeGreaterThan(8);
+  });
+
+  it('Begin is at least 48 CSS pixels high, the small buttons and the box\'s label at least 44, each with its edge counted in', () => {
+    const px = (selector: string): number => {
+      const rule = firstRules.find((one) => one.selector === selector);
+      const set = rule ? setBy(rule.body, 'min-height') : null;
+      const read = set === null ? null : /^(\d+)px$/.exec(set);
+      if (!read) throw new Error(`the rule "${selector}" sets no min-height in px`);
+      return Number(read[1]);
+    };
+    expect(px('#begin')).toBeGreaterThanOrEqual(48);
+    expect(px('#firstSession button, #firstSmall button')).toBeGreaterThanOrEqual(44);
+    expect(px('#firstSession label')).toBeGreaterThanOrEqual(44);
+    expect(setBy(firstRules.find((one) => one.selector === '#firstView button')?.body ?? '', 'box-sizing')).toBe('border-box');
+    expect(setBy(firstRules.find((one) => one.selector === '#firstSession label')?.body ?? '', 'box-sizing')).toBe('border-box');
+    // No rule of the first view takes a height away again.
+    for (const rule of firstRules) expect(rule.body, rule.selector).not.toMatch(/(?:^|;)\s*(?:max-)?height:\s*\d+px/);
+  });
+
+  it('nothing in the first view moves or fades: no transition, no animation, no keyframes, in the whole style block', () => {
+    expect(style).not.toMatch(/\btransition\b|\banimation\b|@keyframes|\bscroll-behavior\b/);
+    for (const rule of firstRules) expect(rule.body, rule.selector).not.toMatch(/\bopacity\b|\btransform\b|\bfilter\b/);
+  });
+
+  it('brings no new colour: every colour of its rules stands in a rule the page had before it', () => {
+    const before = new Set(otherRules.flatMap((rule) => coloursOf(rule.body)));
+    const own = new Set(firstRules.flatMap((rule) => coloursOf(rule.body)));
+    expect(own.size).toBeGreaterThan(0);
+    for (const colour of own) expect(before.has(colour), colour).toBe(true);
+    // And none written another way.
+    for (const rule of firstRules) expect(rule.body, rule.selector).not.toMatch(/\brgba?\(|\bhsla?\(|\bcolor-mix\(|\bgradient\(/);
+  });
+
+  it('by numbers: the letters against their ground reach 4.5 to 1 or more, in every rule that sets either', () => {
+    const ground = setBy(firstRules.find((rule) => rule.selector === '#firstView')?.body ?? '', 'background');
+    const letters = setBy(firstRules.find((rule) => rule.selector === '#firstView')?.body ?? '', 'color');
+    expect(ground).toMatch(PLAIN);
+    expect(letters).toMatch(PLAIN);
+    const pairs: { where: string; letters: string; ground: string }[] = [];
+    const grounds = new Set<string>([ground as string]);
+    for (const rule of firstRules) {
+      const back = setBy(rule.body, 'background');
+      const front = setBy(rule.body, 'color');
+      if (back !== null) {
+        expect(back, `${rule.selector}: a ground of one plain colour`).toMatch(PLAIN);
+        grounds.add(back);
+      }
+      if (front !== null) expect(front, `${rule.selector}: letters of one plain colour`).toMatch(PLAIN);
+      if (back !== null || front !== null) pairs.push({ where: rule.selector, letters: front ?? (letters as string), ground: back ?? (ground as string) });
+    }
+    expect(pairs.length).toBeGreaterThan(3);
+    for (const pair of pairs) expect(contrast(pair.letters, pair.ground), `${pair.where}: ${pair.letters} on ${pair.ground}`).toBeGreaterThanOrEqual(4.5);
+    // Letters that take their colour from the view stand on each ground a rule lays: all of them reach it too.
+    for (const one of grounds) expect(contrast(letters as string, one), `${letters} on ${one}`).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('by numbers: the focus outline reaches 3 to 1 or more against every ground of the first view, and every control shows it', () => {
+    const focus = firstRules.find((rule) => rule.selector === '#firstView :focus-visible');
+    expect(focus).toBeDefined();
+    const outline = /^(\d+)px solid (#[0-9a-f]{3}(?:[0-9a-f]{3})?)$/.exec(setBy(focus?.body ?? '', 'outline') ?? '');
+    expect(outline).not.toBeNull();
+    expect(Number(outline?.[1])).toBeGreaterThanOrEqual(2);
+    const grounds = new Set(firstRules.map((rule) => setBy(rule.body, 'background')).filter((one): one is string => one !== null));
+    expect(grounds.size).toBeGreaterThan(0);
+    for (const ground of grounds) expect(contrast(outline?.[2] ?? '', ground), `${outline?.[2]} on ${ground}`).toBeGreaterThanOrEqual(3);
+    // No rule of the first view takes the outline away.
+    for (const rule of firstRules) expect(rule.body, rule.selector).not.toMatch(/outline:\s*(?:none|0)\b/);
+  });
+
+  it('the numbers of the contrast are the standard\'s own: white on black is 21 to 1, a colour on itself 1 to 1', () => {
+    expect(contrast('#ffffff', '#000000')).toBeCloseTo(21, 6);
+    expect(contrast('#fff', '#000')).toBeCloseTo(21, 6);
+    expect(contrast('#2a2820', '#2a2820')).toBe(1);
+    expect(contrast('#777777', '#ffffff')).toBeLessThan(4.5);
+  });
+
+  it('changes no rule of the loading line, the keys, the hint, the start panel or the stats: each stands as main holds it', () => {
+    // The rules as they stood at the cut (591606c928b4fc0045fe1d905c71d352b5992bae), by their selectors: none of them is a rule of the first view.
+    for (const id of ['loading', 'keys', 'hint', 'startPanel', 'stats']) {
+      const own = rules.filter((rule) => new RegExp(`#${id}\\b`).test(rule.selector));
+      expect(own.length, id).toBeGreaterThan(0);
+      for (const rule of own) expect(ofFirstView(rule.selector), rule.selector).toBe(false);
+    }
+  });
+});

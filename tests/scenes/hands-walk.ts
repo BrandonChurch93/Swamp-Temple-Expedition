@@ -297,6 +297,8 @@ export class Walk {
       const far = Math.hypot(dx, dz);
       if (far <= nearM) return true;
       if (until()) return false;
+      // After a set-back he lets go while the sign runs and until his stand is out (src/walk/state.ts, `stands`): no push, and nothing has stopped him.
+      if (this.now.walker.stands || this.now.walker.flashTicks > 0) { this.beat(); continue; }
       const stride = sources.config.walk.wadeSpeedMps * this.of.tickSeconds;
       const turnDeg = ((((headingOf(dx, dz) - this.now.walker.rig.yawDeg) % 360) + 540) % 360) - 180;
       this.beat({}, { turnDeg, move: { forward: Math.min(1, far / stride), right: 0, run: false } });
