@@ -4,6 +4,12 @@
 // events stays untouched. ... A take that is played back stays silent in the page: the film's sound is made by the
 // mix, not by the page."
 //
+// The first sentence on a take that is played back is withdrawn by the lead's ruling SB-22 of Dec 14, 2026, A1: "a
+// played take sounds in the page no less than it does on main. ... Why: main sounds a played take, and a side line
+// takes no sound from the page that main has. The film's sound is still made by the mix, not by the page." So a take
+// that is played is handed its ticks as a walk is, and sounds through the live voice; the old voice is not brought
+// back beside it.
+//
 // The head's pose is not handed apart: it stands in the state after the tick (walker.head), which
 // src/sound/of-walk.ts reads. Stage one joins nothing to the page: src/main.ts hands no `stepped` yet.
 import { readFileSync } from 'node:fs';
@@ -33,7 +39,7 @@ const OLD_CALLED = [
 const NEW_CALLED = [
   '    if (visitorMode && o.stepped) {',
   '      clock.onTick(() => {',
-  '        if (handed.loaded || run === null) return;',
+  '        if (run === null) return;',
   '        o.stepped!(run.tick, run.state, run.eventsAt(run.tick));',
   '      });',
   '    }',
@@ -76,11 +82,34 @@ describe('the hand-over of the live voice in the page (src/capture/interface.ts)
     expect(text).toContain("const visitorMode = mode === 'live' || mode === 'autopilot';");
   });
 
-  it('hands nothing under a take that is played back, which stays silent in the page, nor before a run stands', () => {
+  // Until the lead's ruling SB-22 of Dec 14, 2026, A1, this case read: 'hands nothing under a take that is played
+  // back, which stays silent in the page, nor before a run stands', and held the row with `handed.loaded` in it.
+  it('hands nothing before a run stands, and holds back for nothing else', () => {
     const at = standsAt(NEW_CALLED);
-    expect(rows[at + 2]).toBe('        if (handed.loaded || run === null) return;');
-    // The same words keep the set-back's flash from a played take; `loaded` is set where a take is handed in.
+    expect(rows[at + 2]).toBe('        if (run === null) return;');
+    // `loaded` is set where a take is handed in; the set-back's flash and the ending still ask it, the live voice does not.
     expect(text).toContain('handed.loaded = true;');
+  });
+
+  // The lead's ruling SB-22 of Dec 14, 2026, A1: "One new case in tests/sound/hand-over.test.ts, red before and green
+  // after: a take is played and the live voice is handed its ticks."
+  it('a take is played and the live voice is handed its ticks: the hand-over asks nowhere whether a take is loaded, and stands in the mode a take is played in', () => {
+    // The block is found by its first row alone and read to its closing row, so that this case reads red on its own
+    // ground where the block asks for a take.
+    const at = standsAt([NEW_CALLED[0]]);
+    const block = rows.slice(at, rows.indexOf('    }', at) + 1).join('\n');
+    expect(block.includes('o.stepped!(run.tick, run.state, run.eventsAt(run.tick));')).toBe(true);
+    // Red before: the block held `handed.loaded ||`, and a take that was played handed nothing.
+    expect(block.includes('handed'), 'the hand-over of the live voice asks whether a take is loaded').toBe(false);
+    expect(block.includes('loaded'), 'the hand-over of the live voice asks whether a take is loaded').toBe(false);
+    // The one thing it holds back for is a run that does not stand yet.
+    expect(block.match(/\breturn\b/g)).toHaveLength(1);
+    // A take is played in autopilot, and autopilot is the visitor's mode: the hand-over stands there.
+    expect(text).toContain("const visitorMode = mode === 'live' || mode === 'autopilot';");
+    expect(text).toContain("const takeAsked = mode === 'autopilot' && drawsWorld ? params.get(TAKE_WORD) : null;");
+    // The old hand-over never asked it either: under a take that is played both are handed alike.
+    const old = standsAt(OLD_CALLED);
+    expect(rows.slice(old, old + OLD_CALLED.length).join('\n').includes('handed')).toBe(false);
   });
 
   it('writes nothing to the run and hands only what the run holds after the tick', () => {

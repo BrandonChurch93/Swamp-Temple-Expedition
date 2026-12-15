@@ -16,7 +16,10 @@
 //
 // WHAT IS HELD HERE: (a) before a key or a button is pressed the device makes nothing and asks for no file; (b)
 // after a press the tone stands at the level the sums ask, at two distances, and is the stronger at the ear on the
-// side where the sums place it; (c) a take played back stays silent in the page; (d) a sound that could not begin
+// side where the sums place it; (c) the page's own door makes nothing until it is handed a tick, and sounds once it
+// is handed ticks and a key is pressed: so sounds a visitor's walk, and so a take played back, which is handed its
+// ticks alike (the lead's ruling SB-22 of Dec 14, 2026, A1: "a played take sounds in the page no less than it does on
+// main"; until then (c) read: a take played back stays silent in the page); (d) a sound that could not begin
 // at its tick is counted and not begun late; (e) THE LIMITER, with the meters behind it: tones of one phase whose
 // plain sum stands over the ceiling leave the page with no sample over it, from their first block on, at the
 // ceiling and not under it, both ears turned by one amount, and a quiet tone stands at its own level again after
@@ -487,10 +490,12 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     rows.push(`MEASURED no limiter, no sound (a page that is not served securely, a key and a button pressed): the device is made and runs, its limiter could not be made; sounds begun 0; files asked 0; askings of the page 0; the highest sample at the output over ${(peaks.toSeconds - peaks.fromSeconds).toFixed(3)} s and the window before: left ${peaks.left}, right ${peaks.right}. Its words, once: "${NO_WORKLET}"`);
   });
 
-  it('(c) a take played back stays silent in the page: the page\'s own door is handed no tick, so it makes no voice, and with a key and a button pressed no audio context is made and nothing is asked for', async () => {
+  it('(c) the page\'s own door, handed no tick, makes no voice: with a key and a button pressed no audio context is made and nothing is asked for', async () => {
     const { page: made, faults, since } = await page();
-    // A take played back hands the door no tick: src/capture/interface.ts hands `stepped` in a visitor's walk alone
-    // (`if (visitorMode && o.stepped)`), which tests/sound/hand-over.test.ts holds by the file's own rows.
+    // The door before its first tick. Until the lead's ruling SB-22 of Dec 14, 2026, A1, this was the door under a
+    // take played back, which was handed no tick. Now src/capture/interface.ts hands a take that is played its ticks
+    // as it hands a walk's (tests/sound/hand-over.test.ts holds that by the file's own rows), so a played take is the
+    // case below, and this one holds only that a door handed nothing makes nothing.
     await made.evaluate(([c, seed]) => { globalThis.d = globalThis.door(c, seed); }, [config, config.seed]);
     expect(await made.evaluate(() => globalThis.d.handsTicks)).toBe(true);
     await made.keyboard.press('KeyW');
@@ -499,10 +504,10 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     expect(await made.evaluate(() => ({ ...globalThis.d.counts(), behind: globalThis.d.hearing() === null }))).toEqual({ asked: 0, contextsOfThePage: 0, said: [], behind: true });
     expect(since()).toEqual([]);
     expect(faults).toEqual([]);
-    rows.push('MEASURED a take played back (the page\'s own door, no tick handed, a key and a button pressed): voices made 0; audio contexts made in the page 0; askings of the page 0. With no audio context there is no sound in the page.');
+    rows.push('MEASURED the page\'s own door before its first tick (no tick handed, a key and a button pressed): voices made 0; audio contexts made in the page 0; askings of the page 0. With no audio context there is no sound in the page.');
   });
 
-  it('(c) the same door, handed the ticks of a visitor\'s walk, does sound after a press: the silence of a take played back is the door\'s own', async () => {
+  it('(c) the same door, handed ticks, does sound after a press: so sounds a visitor\'s walk, and so a take played back, which is handed its ticks as a walk is', async () => {
     const { page: made, faults, since } = await page();
     await made.evaluate(([c, seed]) => { globalThis.d = globalThis.door(c, seed); }, [config, config.seed]);
     await made.evaluate(([place]) => { globalThis.d.step({ tick: 1, place }); globalThis.d.step({ tick: 2, place }); }, [NEAR]);
@@ -522,6 +527,6 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     expect(await made.evaluate(() => ({ ...globalThis.d.counts(), ...globalThis.d.hearing().counts() }))).toMatchObject({ asked: 1, contextsOfThePage: 1, contexts: 1, files: ['tone.wav'], begun: 1, said: [] });
     askedTheWorkletAlone(since());
     expect(faults).toEqual([]);
-    rows.push(`MEASURED the same door in a visitor's walk (3 ticks handed, a key pressed): voices made 1; audio contexts 1; the tone read at left ${db(heard.left[0].bed.low).toFixed(3)} dB, right ${db(heard.right[0].bed.low).toFixed(3)} dB, asked left ${db(voiced.asks[0].gainLeft).toFixed(3)} dB, right ${db(voiced.asks[0].gainRight).toFixed(3)} dB.`);
+    rows.push(`MEASURED the same door handed ticks, as a visitor's walk and a take played back hand them (3 ticks handed, a key pressed): voices made 1; audio contexts 1; the tone read at left ${db(heard.left[0].bed.low).toFixed(3)} dB, right ${db(heard.right[0].bed.low).toFixed(3)} dB, asked left ${db(voiced.asks[0].gainLeft).toFixed(3)} dB, right ${db(voiced.asks[0].gainRight).toFixed(3)} dB.`);
   });
 });

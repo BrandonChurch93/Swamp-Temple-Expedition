@@ -323,7 +323,7 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
 export interface Door {
   /** Whether the door handed anything to the walk. */
   handsTicks: boolean;
-  /** Hands a tick through the door, as a visitor's walk does. A take played back hands none (src/capture/interface.ts). */
+  /** Hands a tick through the door, as a visitor's walk does, and as a take played back does (src/capture/interface.ts). */
   step(step: Step): void;
   /** The hearing behind the door: null until the door has made it. */
   hearing(): Hearing | null;
