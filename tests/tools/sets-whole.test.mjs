@@ -5,7 +5,10 @@
 //   - no row stands twice in a list;
 //   - no row names a file that is not there, and none names a file the test runner does not take for a test file
 //     (a row the runner would never run is a file that only seems to be run);
-//   - every row is in the form its list's own first row gives.
+//   - every row is in the form its list's own first row gives;
+//   - no file is named as a test file (its name holds `.test.` or `.spec.`) and left untaken by the runner, outside
+//     the folders the config shuts whole (the lead's ruling GC-11 of Dec 14, 2026, 5:27 PM MT): such a file reads
+//     as a test, stands in no list, and is run by no one.
 // What a test file is, is read from vitest.config.ts itself, where the runner reads it: the `include` and the
 // `exclude` of each of its projects. No pattern is typed here a second time. A pattern holding a sign this file
 // cannot read is a fault, never a guess.
@@ -74,12 +77,12 @@ export function runnerTakes(config) {
 }
 
 /**
- * Every test file of a tree, sorted: every file the runner takes. `entries(dir)` gives a folder's own entries as
+ * Every file of a tree the walk comes to, as { path, name }. `entries(dir)` gives a folder's own entries as
  * { name, folder, file } (`dir` is '' for the root); an entry that is neither is passed by. The store of git is not
  * walked, and a folder is left unwalked only where every project excludes it whole by a pattern `<folder>/**`.
+ * The one walk of this file: what a test file is and what a stray name is are both asked of the same files.
  */
-export function testFilesOf(config, entries) {
-  const takes = runnerTakes(config);
+function walkedFilesOf(config, entries) {
   const projects = projectsOf(config);
   const shut = (dir) => projects.every((p) => p.exclude.includes(`${dir}/**`));
   const found = [];
@@ -87,11 +90,30 @@ export function testFilesOf(config, entries) {
     for (const entry of entries(dir) ?? []) {
       const path = dir === '' ? entry.name : `${dir}/${entry.name}`;
       if (entry.folder) { if (!(dir === '' && entry.name === '.git') && !shut(path)) walk(path); }
-      else if (entry.file && takes(path)) found.push(path);
+      else if (entry.file) found.push({ path, name: entry.name });
     }
   };
   walk('');
-  return found.sort();
+  return found;
+}
+
+/** Every test file of a tree, sorted: every file of the walk (see walkedFilesOf) that the runner takes. */
+export function testFilesOf(config, entries) {
+  const takes = runnerTakes(config);
+  return walkedFilesOf(config, entries).map((f) => f.path).filter(takes).sort();
+}
+
+/** The two marks by which a file's own name reads as a test file. */
+export const NAMED_AS_TEST = Object.freeze(['.test.', '.spec.']);
+
+/**
+ * Every stray name of a tree, sorted: a file of the same walk whose own name holds one of the marks and that the
+ * runner does not take. The name of a folder does not count, and a folder the config shuts whole is not walked, so
+ * nothing in it is told.
+ */
+export function strayNamesOf(config, entries) {
+  const takes = runnerTakes(config);
+  return walkedFilesOf(config, entries).filter((f) => NAMED_AS_TEST.some((mark) => f.name.includes(mark)) && !takes(f.path)).map((f) => f.path).sort();
 }
 
 /**
@@ -118,9 +140,9 @@ export function rowsOf(list, text) {
 /**
  * What is wrong between the test files of a tree and its two lists, one fault a row of text; none where they are
  * whole. `files` are the test files, `takes(path)` whether the runner takes a path, `exists(path)` whether a file
- * lies there.
+ * lies there, `strays` the stray names (see strayNamesOf).
  */
-export function setsFaults({ files, quickText, slowText, takes, exists }) {
+export function setsFaults({ files, quickText, slowText, takes, exists, strays = [] }) {
   const quick = rowsOf(QUICK, quickText);
   const slow = rowsOf(SLOW, slowText);
   const faults = [...quick.faults, ...slow.faults];
@@ -139,6 +161,7 @@ export function setsFaults({ files, quickText, slowText, takes, exists }) {
     if (inQuick.has(path) && inSlow.has(path)) faults.push(`${path} stands in both lists: ${QUICK} row ${inQuick.get(path)[0]} and ${SLOW} row ${inSlow.get(path)[0]}`);
     else if (!inQuick.has(path) && !inSlow.has(path)) faults.push(`${path} stands in neither list: no one runs it`);
   }
+  for (const path of strays) faults.push(`${path} is named as a test file and the runner does not take it, by vitest.config.ts: no one runs it`);
   return faults;
 }
 
@@ -169,6 +192,7 @@ const textHere = (path) => (existsSync(resolve(ROOT, path)) ? readFileSync(resol
 
 describe('the two lists of test files on this tree', () => {
   const files = testFilesOf(runnerConfig, entriesHere);
+  const strays = strayNamesOf(runnerConfig, entriesHere);
   const quickText = textHere(QUICK);
   const slowText = textHere(SLOW);
   const takes = runnerTakes(runnerConfig);
@@ -183,7 +207,7 @@ describe('the two lists of test files on this tree', () => {
   });
 
   it('every test file stands in exactly one of the two; no row stands twice; no row names a file that is not there', () => {
-    const faults = setsFaults({ files, quickText, slowText, takes, exists: existsHere });
+    const faults = setsFaults({ files, quickText, slowText, takes, exists: existsHere, strays });
     expect(faults, `${faults.length} fault(s) between the ${files.length} test files and the two lists:\n${faults.join('\n')}\n`).toEqual([]);
   });
 
@@ -201,7 +225,13 @@ describe('the two lists of test files on this tree', () => {
     const lines = (text) => text.replace(/\n$/, '').split('\n');
     const without = (text, row) => `${lines(text).filter((_, i) => i + 1 !== row).join('\n')}\n`;
     const withRow = (text, line) => `${text.replace(/\n$/, '')}\n${line}\n`;
-    const faultsOn = (over) => setsFaults({ files, quickText, slowText, takes, exists: existsHere, ...over });
+    const faultsOn = (over) => setsFaults({ files, quickText, slowText, takes, exists: existsHere, strays, ...over });
+    /** The tree as it lies here with one more file in one folder, in memory only. */
+    const withFile = (path) => (dir) => {
+      const at = path.lastIndexOf('/');
+      const own = entriesHere(dir);
+      return dir === path.slice(0, Math.max(at, 0)) ? [...own, { name: path.slice(at + 1), folder: false, file: true }] : own;
+    };
 
     it('a file in neither: one row taken out of the quick set, and one out of the slow set', () => {
       const q = quickRows()[Math.floor(quickRows().length / 2)];
@@ -262,6 +292,26 @@ describe('the two lists of test files on this tree', () => {
       expect(faultsOn({ quickText: withRow(quickText, '') })).toEqual([`${QUICK} row ${quickEnd} is not in the form of the list: ""`]);
     });
 
+    it('a stray name: a file named as a test file where the runner does not take it', () => {
+      const stray = (path) => `${path} is named as a test file and the runner does not take it, by vitest.config.ts: no one runs it`;
+      for (const added of ['src/a-new-one.spec.ts', 'src/a-new-one.test.mjs', 'tests/tools/a-new-one.test.js', 'tools/a-new-one.test.mjs', 'a-new-one.test.ts']) {
+        expect(takes(added), added).toBe(false);
+        expect(existsHere(added), added).toBe(false);
+        const found = strayNamesOf(runnerConfig, withFile(added));
+        expect(found, added).toEqual([...strays, added].sort());
+        // The same tree holds the same test files: the stray is no test file, and it alone is the fault.
+        expect(testFilesOf(runnerConfig, withFile(added)), added).toEqual(files);
+        expect(faultsOn({ strays: found }), added).toEqual([stray(added)]);
+      }
+      // In a folder every project shuts whole the same name is not told: the config says no test lies there.
+      const shut = projectsOf(runnerConfig).map((p) => p.exclude.filter((e) => e.endsWith('/**')).map((e) => e.slice(0, -3)));
+      const whole = shut[0].filter((dir) => shut.every((dirs) => dirs.includes(dir)));
+      expect(whole.length).toBeGreaterThan(0);
+      for (const dir of whole) expect(strayNamesOf(runnerConfig, withFile(`${dir}/a-new-one.spec.ts`)), dir).toEqual(strays);
+      // A new file the runner takes is a test file in neither list, and no stray.
+      expect(strayNamesOf(runnerConfig, withFile('tests/tools/a-new-one.test.mjs'))).toEqual(strays);
+    });
+
     it('a list whose first row no longer gives the form is not read by guess', () => {
       const headless = `${lines(quickText).slice(1).join('\n')}\n`;
       expect(faultsOn({ quickText: headless })).toEqual([`${QUICK}: its first row does not give the form of its rows ("${FORMS[QUICK]}")`]);
@@ -282,10 +332,12 @@ describe('the two lists of test files on this tree', () => {
 describe('what a test file is, read from vitest.config.ts', () => {
   it('reads the include and the exclude of every project the config names', () => {
     const projects = projectsOf(runnerConfig);
-    expect(projects.length).toBe(runnerConfig.test.projects.length);
+    // A config that names no projects is its own one project (GC-11): the case reads it and does not break on it.
+    const named = Array.isArray(runnerConfig.test.projects) && runnerConfig.test.projects.length > 0 ? runnerConfig.test.projects.map((p) => p.test) : [runnerConfig.test];
+    expect(projects.length).toBe(named.length);
     for (const [i, p] of projects.entries()) {
-      expect(p.include).toBe(runnerConfig.test.projects[i].test.include);
-      expect(p.exclude).toBe(runnerConfig.test.projects[i].test.exclude);
+      expect(p.include).toBe(named[i].include);
+      if (Array.isArray(named[i].exclude)) expect(p.exclude).toBe(named[i].exclude); else expect(p.exclude).toEqual([]);
     }
   });
 
@@ -368,6 +420,55 @@ describe('what a test file is, read from vitest.config.ts', () => {
     // A folder only one project shuts is walked: the other project may take a file of it.
     const half = { test: { projects: [{ test: { include, exclude: ['tests/tools/**'] } }, { test: { include: ['tests/tools/d.test.ts'], exclude: [] } }] } };
     expect(testFilesOf(half, entries)).toContain('tests/tools/d.test.ts');
+  });
+
+  it('finds the stray names of a made-up tree: the file\'s own name with a mark, not taken, in no folder shut whole', () => {
+    const tree = [
+      // taken by the runner: no stray
+      'src/a.test.ts', 'tests/c.test.mjs', 'tests/pages/i.test.mjs',
+      // no mark in the file's own name: no stray
+      'src/a.ts', 'src/test.ts', 'src/atest.ts', 'src/a.test', 'src/a.spec', 'src/b.spec.d/c.ts', 'tests/e.txt',
+      // strays
+      'src/a.spec.ts', 'src/a.test.mjs', 'src/deep/.test.ts.snap', 'tests/a.test.js', 'tests/a.test.mjs.txt', 'tools/x.test.mjs', 'y.spec.ts', 'half/z.test.ts',
+      // shut whole by every project, and the store of git: not told
+      'out/tests/f.spec.mjs', 'node_modules/x/g.test.js', '.git/h.spec.ts',
+    ];
+    const asked = [];
+    const entries = (dir) => {
+      asked.push(dir);
+      const under = dir === '' ? '' : `${dir}/`;
+      const names = new Map();
+      for (const path of tree) {
+        if (!path.startsWith(under)) continue;
+        const rest = path.slice(under.length).split('/');
+        names.set(rest[0], { name: rest[0], folder: rest.length > 1, file: rest.length === 1 });
+      }
+      // an entry that is neither a folder nor a file, with the name of a stray
+      if (dir === 'src') names.set('neither.spec.ts', { name: 'neither.spec.ts', folder: false, file: false });
+      return [...names.values()];
+    };
+    const include = ['src/**/*.test.ts', 'tests/**/*.test.{ts,mjs}'];
+    const config = { test: { projects: [
+      { test: { include, exclude: ['out/**', 'node_modules/**', 'half/**', 'tests/pages/i.test.mjs'] } },
+      { test: { include: ['tests/pages/i.test.mjs'], exclude: ['out/**', 'node_modules/**'] } },
+    ] } };
+    // half/ is shut by one project alone: it is walked, and the stray in it is told.
+    expect(strayNamesOf(config, entries)).toEqual(['half/z.test.ts', 'src/a.spec.ts', 'src/a.test.mjs', 'src/deep/.test.ts.snap', 'tests/a.test.js', 'tests/a.test.mjs.txt', 'tools/x.test.mjs', 'y.spec.ts']);
+    expect(asked).not.toContain('out');
+    expect(asked).not.toContain('node_modules');
+    expect(asked).not.toContain('.git');
+    // The marks are these two and no more, typed once.
+    expect(NAMED_AS_TEST).toEqual(['.test.', '.spec.']);
+    // A config with no projects: one project, its own folders shut whole.
+    expect(strayNamesOf({ test: { include, exclude: ['src/**'] } }, entries)).toEqual(['half/z.test.ts', 'node_modules/x/g.test.js', 'out/tests/f.spec.mjs', 'tests/a.test.js', 'tests/a.test.mjs.txt', 'tools/x.test.mjs', 'y.spec.ts']);
+    // A stray is told by setsFaults by its name, after the faults of the lists.
+    const quickText = `# ${FORMS[QUICK]}\ntests/c.test.mjs\n`;
+    const slowText = `# ${FORMS[SLOW]}\n`;
+    expect(setsFaults({ files: ['tests/c.test.mjs'], quickText, slowText, takes: () => true, exists: () => true, strays: ['src/a.spec.ts', 'y.spec.ts'] })).toEqual([
+      'src/a.spec.ts is named as a test file and the runner does not take it, by vitest.config.ts: no one runs it',
+      'y.spec.ts is named as a test file and the runner does not take it, by vitest.config.ts: no one runs it',
+    ]);
+    expect(setsFaults({ files: ['tests/c.test.mjs'], quickText, slowText, takes: () => true, exists: () => true })).toEqual([]);
   });
 
   it('on a real folder a link counts as what it leads to, and a link to a folder above itself is not followed', () => {
