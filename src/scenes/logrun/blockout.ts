@@ -6,7 +6,7 @@
 import { HANDS as HANDS_UNIT, handShape, handsOf, handsWith, lanternShape, swingShape, type HandsSlot } from '../../hands/shapes.ts';
 import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape } from '../../core/draw.ts';
 import type { Ceiling, Floor, Ground, GroundKind, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
-import { bottomOf, gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
+import { bottomOf, gapOrDepth, gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
 import type { LayoutArea, LayoutSolid, WalkSources } from '../../walk/sources.ts';
 import { actsFrom, placeOf, startWalk, step as stepTable } from '../../walk/step.ts';
 import { allActs, allStates, buildWalkTable, outlineOf } from '../../walk/table.ts';
@@ -231,6 +231,12 @@ const topAt = (floors: readonly Floor[], x: number, z: number): number | null =>
  * Where the layout lists no floor under a unit's way inside the unit's own box, a slab of the blockout joins the
  * floors on both sides: at the height of the floor before the gap, as wide as the unit's narrowest door, down to
  * the bottom of the unit's box. Each is an open point for the layout, and is drawn and listed as a part.
+ *
+ * The way may be wider than such a slab (the flooded room's stair is as wide as its door from the hall; its narrowest
+ * door is the side passage's). So beside each slab of the way, on each side, a slab of the same size is laid for as
+ * long as a body can stand off the outer edge of the last one (`besideOf`, below). Those are numbered after the slabs
+ * of the way, which keep their numbers, and are open points for the layout like them (the lead's ruling FF-4 of
+ * Dec 14, 2026, on the fault `flooded-1` of kit/FAULTS.md).
  */
 export function joinsOf(sources: WalkSources, unit: string): Join[] {
   const area = areaOf(sources, unit);
@@ -247,6 +253,8 @@ export function joinsOf(sources: WalkSources, unit: string): Join[] {
   // A place of the way is the unit's to floor where it lies in the unit's box, or, on the leg into it, in no box at all.
   const own = (p: readonly number[], leg: number) => inBox(area, p) || (before !== undefined && leg === 0 && !inBox(before, p));
   const joins: Join[] = [];
+  /** For each slab of the way: whether the way runs along z there. */
+  const alongZs: boolean[] = [];
   let lastTop: number | null = null;
   let gap: { from: Vec3; to: Vec3; top: number } | null = null;
   const close = () => {
@@ -256,6 +264,7 @@ export function joinsOf(sources: WalkSources, unit: string): Join[] {
     const lengthM = Math.hypot(dx, dz) + 2 * stepM;
     const bottom = Math.min(b.min[1], gap.top - sources.config.walk.build.stepRiseM);
     const n = joins.length + 1;
+    alongZs.push(alongZ);
     const name = `Floor joined where the layout lists none, ${n}`;
     joins.push({
       id: name, part: partId(unit, name), name,
@@ -274,7 +283,53 @@ export function joinsOf(sources: WalkSources, unit: string): Join[] {
     }
   }
   close();
-  return joins;
+  return [...joins, ...besideOf(sources, unit, joins, alongZs, stepM)];
+}
+
+/**
+ * The slabs beside the slabs of a unit's way. A body can stand off an edge of a slab where, at some place along that
+ * edge, the layout lists no floor and no solid of the layout that stops a body at the slab's height (the walk's own
+ * rule: src/walk/state.ts, `stopOf`) is nearer than half a body. There a slab of the same size is laid against that
+ * edge, and so on outward from its own outer edge, no further than the unit's box is wide. The solids and the floors
+ * of every area are asked: the wall beside a way into a unit may be the wall of the area it is entered from.
+ */
+function besideOf(sources: WalkSources, unit: string, ofWay: readonly Join[], alongZs: readonly boolean[], stepM: number): Join[] {
+  const b = areaOf(sources, unit).bounds;
+  if (!b) return [];
+  const walk = sources.config.walk;
+  const areas = routeAreas(sources);
+  const walls: Shape[] = areas.flatMap((a) => a.solids.filter((s) => SOLID_KINDS.includes(s.kind) && !s.moves && s.size !== undefined).map((s) => walkShape(s)));
+  const listed: Floor[] = areas.flatMap((a) => floorsOf(a));
+  const beside: Join[] = [];
+  ofWay.forEach((join, at) => {
+    const shape = join.shape;
+    if (shape.kind !== 'box') return;
+    const alongZ = alongZs[at];
+    const [across, along] = alongZ ? [0, 2] : [2, 0];
+    const [widthM, lengthM] = [shape.size[across], shape.size[along]];
+    const top = topOf(shape);
+    const stops = walls.filter((s) => topOf(s) > top + walk.build.stepRiseM + 1e-6 && bottomOf(s) < top + walk.eyeHeightM);
+    const most = Math.ceil((b.max[across] - b.min[across]) / widthM);
+    const places = Math.max(1, Math.ceil(lengthM / stepM));
+    for (const side of [-1, 1]) {
+      for (let k = 1; k <= most; k += 1) {
+        // The outer edge of the slab before this one, on this side.
+        const edge = shape.centre[across] + side * (k - 0.5) * widthM;
+        let free = false;
+        for (let i = 0; i <= places && !free; i += 1) {
+          const t = shape.centre[along] - lengthM / 2 + (lengthM * i) / places;
+          const [x, z] = alongZ ? [edge, t] : [t, edge];
+          free = topAt(listed, x, z) === null && stops.every((s) => gapOrDepth(s, x, z) > walk.bodyWidthM / 2 + 1e-6);
+        }
+        if (!free) break;
+        const name = `Floor joined where the layout lists none, ${ofWay.length + beside.length + 1}`;
+        const centre: Vec3 = [shape.centre[0], shape.centre[1], shape.centre[2]];
+        centre[across] += side * k * widthM;
+        beside.push({ id: name, part: partId(unit, name), name, shape: { ...shape, centre } });
+      }
+    }
+  });
+  return beside;
 }
 
 /** The stand-in of a joined floor: a box at its place. */

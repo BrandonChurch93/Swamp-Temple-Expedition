@@ -257,13 +257,42 @@ describe('gate: pass, fail and not there', () => {
   });
 
   it('prints every line of a later phase as not there until its check is written', () => {
-    const later = Math.max(...Object.keys(CHECKS).map(Number)) + 1;
-    const result = runGate(world(), later);
-    const gate = gateOf(buildOrder, later);
-    expect(gate.lines.length).toBeGreaterThan(0);
-    expect(result.results.slice(0, gate.lines.length).every((r) => r.status === NOT_THERE && /no check is written/.test(r.evidence))).toBe(true);
+    // The subject is a made phase, not the phase after the highest that has checks (the lead's ruling GC-9,
+    // point 1, Dec 14, 2026). The case used to ask the gate of the kit's own next phase, so it could only stand
+    // while the kit held a phase without checks; with checks written for the kit's last phase there is none.
+    // What it holds is what it held: a line no check answers reads "no check is written", and the gate is not met.
+    const made = Math.max(...Object.keys(CHECKS).map(Number), ...[...buildOrder.matchAll(/^## Phase (\d+) · /gm)].map((m) => Number(m[1]))) + 1;
+    const madeLines = ['a first made line', 'a second made line (with a mark; inside it)', 'a third made line'];
+    const ctx = world();
+    ctx.files['kit/08-BUILD-ORDER.md'] = `${buildOrder}\n## Phase ${made} · A made phase\n\nNo phase of the kit: made by tests/tools/gate.test.mjs.\n\nDone when: ${madeLines.join('; ')}.\n`;
+    const result = runGate(ctx, made);
+    const gate = gateOf(ctx.files['kit/08-BUILD-ORDER.md'], made);
+    expect(CHECKS[made]).toBeUndefined();
+    expect(gateOf(buildOrder, made)).toBeNull();
+    expect(gate.lines).toEqual(madeLines);
+    expect(gate.lines.length).toBeGreaterThanOrEqual(3);
+    expect(result.results.slice(0, gate.lines.length).map((r) => r.line)).toEqual(madeLines);
+    expect(result.results.slice(0, gate.lines.length).every((r) => r.status === NOT_THERE && /no check is written for this line yet/.test(r.evidence))).toBe(true);
+    expect(result.absent).toBeGreaterThanOrEqual(gate.lines.length);
     expect(result.pass).toBe(false);
     expect(result.exitCode).not.toBe(0);
+    const print = gateText(result);
+    for (const line of madeLines) expect(print).toContain(`not there  ${line}: no check is written for this line yet, so it is not counted as met`);
+    expect(print[print.length - 1]).toMatch(/The gate is not met\.$/);
+    expect(print.join('\n')).not.toContain('The gate is met.');
+  });
+
+  it('refuses a phase the kit does not have in plain words, runs nothing and ends not zero', () => {
+    const made = Math.max(...Object.keys(CHECKS).map(Number), ...[...buildOrder.matchAll(/^## Phase (\d+) · /gm)].map((m) => Number(m[1]))) + 1;
+    const ctx = world();
+    const result = runGate(ctx, made);
+    expect(result.exitCode).not.toBe(0);
+    expect(result.pass).toBe(false);
+    expect(result.results).toEqual([{ line: `the gate of phase ${made}`, status: FAIL, evidence: `kit/08-BUILD-ORDER.md holds no "Done when" line for a phase ${made}` }]);
+    expect(ctx.ran).toEqual([]);
+    const print = gateText(result);
+    expect(print[0]).toBe(`FAIL       the gate of phase ${made}: kit/08-BUILD-ORDER.md holds no "Done when" line for a phase ${made}`);
+    expect(print[print.length - 1]).toBe(`gate, phase ${made}: 0 of 1 pass, 1 fail, 0 not there. The gate is not met.`);
   });
 
   it('fails for a phase the kit does not have', () => {

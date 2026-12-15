@@ -4,6 +4,8 @@ export const configPaths: readonly string[] = [
   'units.flooded.area',
   'units.flooded.build',
   'units.logrun.build',
+  // The escape's grit: a burst falls in this room with the escape's small debris (../escape/grit.ts).
+  'units.escape.build.grit',
   'seed',
   'clock.tickHz',
   'walk.bodyWidthM',

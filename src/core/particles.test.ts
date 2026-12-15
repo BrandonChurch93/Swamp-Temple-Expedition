@@ -163,4 +163,23 @@ describe('where the particles of a source are at a tick', () => {
     expect(countOf(particlesAt(torrent, 400, 0))).toBe(0);
     expect(countOf(particlesAt(torrent, Number.NaN, HZ))).toBe(0);
   });
+
+  it('leaves out a particle inside the round the source keeps clear, seen from above and at whatever height, and no other; a source without the field keeps its bytes', () => {
+    const whole = rowsOf(particlesAt(torrent, 400, HZ));
+    const clearOf = { at: [0.8, -0.25] as [number, number], withinM: 0.4 };
+    const from = (row: number[]) => Math.hypot(row[0] - clearOf.at[0], row[2] - clearOf.at[1]);
+    // No particle of this tick lies within a float's width of the round's edge, where it could be told either way.
+    expect(whole.every((row) => Math.abs(from(row) - clearOf.withinM) > 1e-5)).toBe(true);
+    const cut = rowsOf(particlesAt({ ...torrent, clearOf }, 400, HZ));
+    expect(cut.length).toBeGreaterThan(0);
+    expect(cut.length).toBeLessThan(whole.length);
+    expect(cut).toEqual(whole.filter((row) => from(row) >= clearOf.withinM));
+    // At whatever height: those left out lie at more heights than one, and the round names none.
+    const out = whole.filter((row) => from(row) < clearOf.withinM);
+    expect(Math.max(...out.map((row) => row[1])) - Math.min(...out.map((row) => row[1]))).toBeGreaterThan(0.1);
+    // A round that holds the whole source leaves nothing; a round far off, and no round, give the same bytes.
+    expect(countOf(particlesAt({ ...torrent, clearOf: { at: clearOf.at, withinM: 100 } }, 400, HZ))).toBe(0);
+    expect(bytesOf(particlesAt({ ...torrent, clearOf: { at: [1e6, 1e6], withinM: 0.4 } }, 400, HZ))).toEqual(bytesOf(particlesAt(torrent, 400, HZ)));
+    expect('clearOf' in torrent).toBe(false);
+  });
 });

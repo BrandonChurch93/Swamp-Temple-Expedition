@@ -202,6 +202,24 @@ export interface WalkerPart {
   setBack: { id: string; point: Vec3 } | null;
   /** The ticks of the flash that are left; 0 when no flash runs. */
   flashTicks: number;
+  /**
+   * The stand after a set-back: he stands for the ticks of danger.flashSeconds, by the flash's own count where
+   * the set-back laid one and by `holdTicks`, counted down, where it laid none; then till the first of two,
+   * `restTicks` at walk.build.setBackRestTicks (the ticks in a row whose inputs held no move, TickInputs.move,
+   * since the set-back) or `outTicks` at walk.build.setBackStandSeconds (the ticks since that time was out).
+   * While it is there, and while a flash runs, the move of the inputs is taken as none: he stands where the
+   * set-back put him. The turn, the head and the hands are taken as ever, and what carries him carries him on
+   * (How danger works; the lead's rulings VD-12, VD-14 and VD-19 of Dec 14, 2026). Left out where he does not.
+   */
+  stands?: { restTicks: number; outTicks: number; holdTicks?: number };
+  /**
+   * The floor under the flash: the ticks that have yet to pass before a set-back may lay a new flash, counted
+   * down by one a tick from walk.build.flashApartSeconds in the tick a flash began. A set-back that comes while
+   * more than 1 is left puts him back as ever, with its stand and its cues, and lays no flash: a flash that runs,
+   * runs out as it was (kit/02-SUBJECT.md, How danger works: never a strobe; the lead's ruling VD-17 of
+   * Dec 14, 2026). Left out at 0: where no flash began within that time.
+   */
+  flashApart?: number;
   /** The state of the table of Phase 1: its state row, the tools, the fight. */
   table: Walker;
   /**
@@ -309,7 +327,7 @@ export type TickEvent =
   | { kind: 'cue'; cue: string; from: string; p?: Vec3 }
   /** The table stepped: the act's row and one thing that happened by it. */
   | { kind: 'table'; act?: string; event: WalkEvent }
-  /** A set-back: the obstacle's row, its cause in danger.causes, the point, what asked for it, and the flash. */
+  /** A set-back: the obstacle's row, its cause in danger.causes, the point, what asked for it, and the flash it laid: 0 and 0 where it laid none (WalkerPart.flashApart). */
   | { kind: 'setBack'; id: string; cause: number; point: Vec3; by: string; flashSeconds: number; flashTicks: number }
   /** A moving shape met the walker's body, whether or not it sets back. */
   | { kind: 'touch'; system: string; shape: string }

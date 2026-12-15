@@ -117,6 +117,26 @@
           "src/scenes/escape/torrents.ts"
         ]
       }
+    },
+    {
+      "id": "escape.grit-with-the-small-debris",
+      "name": "Grit with the small debris (first pass, unjudged: its grains ask the look for the row loose-stone, the hand stone's; tone not judged)",
+      "method": "Rooms that break",
+      "state": "built",
+      "madeOf": {
+        "by": "code",
+        "files": [
+          "src/scenes/escape/grit.ts",
+          "src/scenes/escape/system.ts"
+        ],
+        "planned": {
+          "file": "kit/03-METHOD.md",
+          "heading": "Rooms that break",
+          "words": [
+            "grit falls"
+          ]
+        }
+      }
     }
   ]
 }

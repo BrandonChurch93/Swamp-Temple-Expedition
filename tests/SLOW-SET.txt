@@ -5,12 +5,14 @@
 tests/core/page.test.mjs 1181 s
 src/perform/whole.test.ts 603 s
 tests/tools/determinism.test.mjs 487 s
+tests/world/boardwalk-light.test.mjs 381 s
 tests/hands/reading-places.test.mjs 363 s
 tests/tools/preset.test.mjs 325 s
 tests/tools/seq.test.mjs 308 s
 tests/creatures/whole-take.test.ts 276 s
 tests/hands/desk-run.test.mjs 192 s
 tests/hands/page.test.mjs 190 s
+tests/world/dark-bay.test.mjs 183 s
 tests/core/site.test.mjs 162 s
 tests/hands/dropped-emulator.test.mjs 153 s
 tests/hands/emulator.test.mjs 142 s
@@ -33,7 +35,7 @@ src/scenes/escape/escape.test.ts 34 s
 tests/scenes/hands-on.test.ts 33 s
 src/walk/behind.test.ts 30 s
 src/scenes/causeway/sample/fallen.test.ts 27 s
-tests/creatures/spider.test.ts 26 s
+tests/creatures/spider.test.ts 30 s (vine drift's own run alone on the tree of the commit that wrote this row, Dec 14, 2026: 32 cases with its sixth run, 29.63 s; 26 s before that run was added)
 src/walk/loglists.test.ts 25 s
 src/walk/setbacklists.test.ts 25 s
 tests/creatures/alligator-judged.test.ts 25 s
@@ -66,3 +68,8 @@ src/scenes/escape/gap-leads.test.ts 50 s (the deputy's single run in the lead's 
 src/walk/person-coarse.test.ts 311 s (the deputy's single run in the lead's clone, the trial of batches 111 to 116, Dec 11, 2026: 5 cases, 310.99 s; walk's own run on its machine 63 s)
 src/scenes/escape/gap-sideways.test.ts 44 s (far's own run on 94ebb95e8, Dec 11, 2026: 4 cases, 44 s; the deputy's single run in the lead's clone beside its landing, the trial g140)
 src/scenes/escape/event-cues-take.test.ts 106 s (the escape cues builder's own runs on its machine, Dec 14, 2026, never alone: 5 cases, 106.23 s in a run of 42 files on e15c864760f19ff4313e2f390db36b66ab8d0a1c, 105.53 s in a run of 384 files on its parent 81520ce2946b9523fa62ac3dd25960fc0b3453d8)
+src/scenes/escape/grit.test.ts 69 s (the escape cues builder's own runs on its machine, Dec 14, 2026, on 04c556fbc70072108dc7eff527d8c4c0f8263baa: 20 cases, 68.90 s alone, 68.02 s in a run of 385 files)
+src/walk/setback-once.test.ts 49 s (vine drift's own run alone on the tree of the commit that wrote this row, Dec 14, 2026: 67 cases, 49.21 s; moved here from the quick set by the lead's word VD-20)
+src/scenes/flooded/shut.test.ts 75 s (flooded's own run on the files of agent/flooded-floor-shut, Dec 14, 2026: 24 cases, 2 of them expected fails by the tool's own mark, 75.24 s whole; one casting a set, about 28 s the film set and 23 s the rough set, the further aims about 11 s and 8 s more)
+src/scenes/escape/farthest.test.ts 128 s (the escape cues builder's own runs on its machine, Dec 15, 2026: 24 cases, 127.61 s alone; 16 cases, 92.30 s alone, before the variant's 8)
+tests/core/things-ahead.test.ts 326 s (the gate checks builder's own runs alone on its machine, Dec 15, 2026: 6 cases, 326.48 s; the take once in node with the page's list read at every tick; here by the lead's word of 2:52 AM MT, Dec 15)

@@ -20,7 +20,7 @@ The build writes the name, the version, the licence field and the whole licence 
 | `vite` | 8.4.1 | MIT | Copyright (c) 2019-present, VoidZero Inc. and Vite contributors |
 | `@fontsource/literata` (the font Literata) | 5.3.0 | OFL-1.1 | Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata) |
 
-`ASSETS.md`, Terms of the tools, says that its own rows for the font and for its reader (`opentype.js`) are owed.
+`ASSETS.md`, Terms of the tools, has a row for the reader (`opentype.js`) and says that its own row for the font is owed.
 
 ## Tools of the build that do not ship
 
@@ -28,11 +28,12 @@ As `ASSETS.md`, Terms of the tools, gives them:
 
 - `@iwsdk/core` 1.1.0 (MIT): installed, and no code of it is in the built site.
 - `typescript` 7.0.2 (Apache-2.0), `vitest` 4.1.12 (MIT), `playwright-core` 1.65.1 (Apache-2.0): build and test time only.
+- `@types/node` 25.7.0 (MIT), the types of node that the type check reads: build and test time only.
 - Chromium, in the build of Playwright's that `ASSETS.md` names (the BSD licence with three clauses): the browser the build draws with.
 - Blender, in the version `ASSETS.md` pins (GPL): makes the models by script; the program never ships.
 - `ffmpeg` and `ffprobe`, in the version `ASSETS.md` gives (GPL): encode and read video; the programs never ship.
-- `iwer` 2.9.2, the headset emulator of the tests: test time only. `ASSETS.md` says the registry gives MIT (STATED there, not read by this file's writer) and that its row is owed.
-- `meshoptimizer` 1.1.1 stands under `devDependencies` in `package.json`. Its licence: UNKNOWN here, `ASSETS.md` does not name it.
+- `iwer` 2.9.2 (MIT), the headset emulator of the tests: test time only.
+- `meshoptimizer` 1.1.1 (MIT), the encoder of the packed models, used by the build and by the tests: build and test time only.
 
 ## Generated pictures
 

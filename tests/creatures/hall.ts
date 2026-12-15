@@ -83,9 +83,10 @@ export function atCutWebs(world: World, seed: number): WorldState {
 
 /**
  * A walker who fights as the outline has it: he backs up the hall to his place, steps back as the spider rears,
- * steps in and hits it as it stands off, until it has fallen. `hits` false leaves the hits out.
+ * steps in and hits it as it stands off, until it has fallen. `hits` false leaves the hits out. `holdsOn` has him
+ * keep his push through the stand of a set-back, where the others let go.
  */
-export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; lamp?: boolean; stopsShort?: boolean }): (state: WorldState, spider: SpiderSlot) => Drive | null {
+export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; lamp?: boolean; stopsShort?: boolean; holdsOn?: boolean }): (state: WorldState, spider: SpiderSlot) => Drive | null {
   const n = spiderNumbers(world);
   const reach = { aheadM: HALL.bladeAheadM, highM: HALL.bladeHighM };
   let flinched = false;
@@ -94,7 +95,8 @@ export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; 
     const z = state.walker.feet[2];
     const behind = z - n.walkerFight[2];
     if (spider.action === 'fallen') return null;
-    if (at === n.states.webs) return { forward: behind < 0 ? -1 : 0 };
+    // After a set-back he lets go while the sign runs and until his stand is out (src/walk/state.ts, `stands`), and backs up the hall then.
+    if (at === n.states.webs) return { forward: behind < 0 && (how.holdsOn || (!state.walker.stands && state.walker.flashTicks === 0)) ? -1 : 0 };
     // He backs all the way to his place while the spider is still on its way; `stopsShort` has him stand as soon as the table is in the fight.
     if (!how.stopsShort && spider.action === 'come' && behind < 0) return { forward: -1 };
     if (at === n.states.rears) {
