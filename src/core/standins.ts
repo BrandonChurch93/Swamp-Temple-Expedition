@@ -16,6 +16,7 @@ import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 import { SESSION_PASS_FLASH, SessionFlash, type SessionFlashAsk } from './session-flash.ts';
+import { countedBetween, type EyeDrawn, type SessionDrawn } from './session-measure.ts';
 import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
@@ -441,6 +442,10 @@ export class StandInWorld implements DrawableScene {
   private readonly sessionFlash = new SessionFlash();
   /** The cover the last frame of a session was laid with; null where it laid none (sessionCover, below). */
   private sessionCovered: SessionCover | null = null;
+  /** What the last frame of a session drew, by the graphics side's own counter (sessionDrew, below); null before one is drawn. */
+  private sessionCounted: SessionDrawn | null = null;
+  /** The eyes of the frame of a session that is being drawn, as each is done. */
+  private sessionEyes: EyeDrawn[] = [];
   private readonly kept = new Map<string, Kept>();
   /** The sources of particles of the picture, each with its one mesh, under its part and piece. */
   private readonly sources = new Map<string, KeptSource>();
@@ -937,12 +942,28 @@ export class StandInWorld implements DrawableScene {
    * pixel of each eye at its strength (./session-flash.ts). Without it, or at no strength, the frame is as it was.
    */
   drawInSession(frame: FrameRenderer, seconds: number, tier: string, ground: readonly [number, number, number] | null = null, flash: SessionFlashAsk | null = null): readonly string[] {
+    // The graphics side's counter starts at nothing for this frame, as a frame of the flat view starts it (./renderer.ts, draw).
+    const counter = frame.renderer.info;
+    counter.reset();
+    this.sessionEyes = [];
     const passes = this.drawEyesInSession(frame, seconds, tier, ground);
     // The set-back's sign (./session-flash.ts): laid over the eyes after they are drawn, with a look and without, so
     // that it is the last thing of the frame as the flat page's cover lies over the whole page. No strength, no draw.
     const laid = this.sessionFlash.lay(frame.renderer, this.sessionCamera, flash) ? this.sessionFlash.laid : null;
     this.sessionCovered = laid ? { pass: flash?.as ?? SESSION_PASS_FLASH, strength: laid.strength, colour: laid.colour } : null;
+    this.sessionCounted = { calls: counter.render.calls, triangles: counter.render.triangles, eyes: this.sessionEyes };
     return this.sessionCovered ? [...passes, this.sessionCovered.pass] : passes;
+  }
+
+  /**
+   * What the last frame of a session drew (drawInSession), counted by the graphics side as a frame of the flat view
+   * is counted (./renderer.ts, lastFrame): its draw calls and its triangles over the whole frame, the cover among
+   * them where one was laid, and eye by eye where a look draws each eye by itself (./session-measure.ts). Null
+   * before a frame of a session is drawn. Where the page asks the eyes of a frame and draws it twice, it is the
+   * count of the second draw alone, the one every frame has.
+   */
+  get sessionDrew(): SessionDrawn | null {
+    return this.sessionCounted;
   }
 
   /**
@@ -971,6 +992,8 @@ export class StandInWorld implements DrawableScene {
       this.display.value = 0;
       if (this.words) this.words.display.value = 0;
     }
+    // The eyes are drawn in the one draw of three's own: their sizes are said, and no count of one eye alone.
+    for (const eye of renderer.xr.getCamera().cameras) this.sessionEyes.push({ width: eye.viewport.z, height: eye.viewport.w, calls: null, triangles: null });
     return SESSION_PASSES;
   }
 
@@ -1034,7 +1057,9 @@ export class StandInWorld implements DrawableScene {
         camera.projectionMatrixInverse.copy(eye.projectionMatrixInverse);
         camera.near = this.sessionCamera.near;
         camera.far = this.sessionCamera.far;
+        const before = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
         frame.drawEye(scene, { time: seconds, camera, layer, part: [eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w] });
+        this.sessionEyes.push({ width: eye.viewport.z, height: eye.viewport.w, ...countedBetween(before, { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }) });
       });
     } finally {
       xr.enabled = wasEnabled;

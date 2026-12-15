@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { gatherSample, gatherShare, keptFrames, type Sample } from './sampler.ts';
 import { BOXES_MOST, BOX_FURTHER, MOVED_MOST, type Ball, type Box } from './moved.ts';
 import { seenThroughOrder, solidOrder } from './draw-order.ts';
+import type { EyeBuffer, EyeBuffers } from './session-measure.ts';
 
 /**
  * The height of the view in degrees, for a view `widthDegrees` wide in a picture `aspect` times as wide as it
@@ -1125,6 +1126,21 @@ export class FrameRenderer {
       o.layer.scissor.copy(was.scissor);
       o.layer.scissorTest = was.scissorTest;
     }
+  }
+
+  /**
+   * The buffers an eye of a session is drawn through, as they stand (drawEye): their size and, for each, what its
+   * colour is held in and whether it holds a depth, read from the buffers themselves. Null until an eye is drawn
+   * by drawEye: a session without a look draws straight into its layer and has none (./session-measure.ts).
+   */
+  get eyeBuffers(): EyeBuffers | null {
+    if (!this.eye) return null;
+    const of = (name: string, target: THREE.WebGLRenderTarget): EyeBuffer => {
+      const type = target.texture.type;
+      if (type !== THREE.HalfFloatType && type !== THREE.UnsignedByteType) throw new Error(`The buffer "${name}" of an eye holds its colour in a type this report has no word for (${type}).`);
+      return { name, holds: type === THREE.HalfFloatType ? 'half floats' : '8 bits', depth: target.depthTexture !== null };
+    };
+    return { width: this.eye.width, height: this.eye.height, buffers: [of('scene', this.eye.scene), of('accum', this.eye.accum), of('final', this.eye.final)] };
   }
 
   /** A frame is trusted only if the graphics side took every call of it: one refused draw is one thing missing. Throws if not. */

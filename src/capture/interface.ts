@@ -22,6 +22,7 @@ import { HintWatch } from '../core/hint-line.ts';
 import { hintWordsOf, sessionWordsHeightM, tableAtOf } from '../core/hint-session.ts';
 import { againDarkStrength, EndingLine, endingWordsOf, poseOnRig, SESSION_PASS_DARK, sessionSaysOf, standingOf, ticksOfSeconds, type SessionSaysKind } from '../core/ending-session.ts';
 import { sessionStrength } from '../core/session-flash.ts';
+import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
 import { AGAIN_DARK_COLOUR, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
 import { restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
@@ -669,7 +670,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let liftRestedNow = false;
   let liftRestedAtM = 0;
   /** What was drawn into the session so far: its frames, the passes the last one was made of, and the cover that one was laid with (the name of its pass, how strong, its colour); null where it laid none. */
-  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null };
+  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null, drew: null as SessionDrawn | null };
+  /** The real time from one frame of a session to the next, as the session's own frames give it (../core/session-measure.ts). */
+  const sessionTimes = sessionFrameTimes();
   const desktop = drawsWorld && deviceAsked !== 'headset' && (mode === 'live' || deviceAsked === 'desktop')
     ? new DesktopDevice({
         eyeHeightM: config.walk.eyeHeightM,
@@ -950,6 +953,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     name: 'headset', used: headset!.touched, inSession: session !== null, frames: headset!.frames,
     drawnInto: sessionShown.frames > 0, framesDrawn: sessionShown.frames, passes: [...sessionShown.passes],
     colour: grey!.sessionColour,
+    // What the last frame of the session cost (the lead's ruling SS-10 of Dec 14, 2026, point C5): the draw calls and
+    // triangles of the frame and of each eye, as the stats line has them of a flat frame; the buffers an eye is drawn
+    // through, null where no look draws the eyes; and the real time from one frame of the session to the next. On the
+    // emulator that time is the time of the machine the browser runs on, and no measure of a headset.
+    drew: sessionShown.drew ? { calls: sessionShown.drew.calls, triangles: sessionShown.drew.triangles, eyes: sessionShown.drew.eyes.map((eye) => ({ ...eye })) } : null,
+    eyeBuffers: renderer?.eyeBuffers ?? null,
+    frameTimes: sessionTimes.says(),
     way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
     // The buttons of a session: the side of the main hand as the session entered last was told, how far the eyes are stood over the state's rig, the lift, whether the walk rests, and the line a button laid.
     mainSide: headset!.mainSide, raisedM: raisedOfSession(), lift: headset!.lift, resting: session !== null && pause.held,
@@ -961,6 +971,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const eyesAsked: ((eyes: Record<string, unknown>) => void)[] = [];
   /** One frame of the session, after the device was read: the ticks of real time, then the picture, each eye. */
   const sessionFrame = (elapsedSeconds: number): void => {
+    // The time since the frame of the session before this one; the first of a session has none and hands in 0.
+    sessionTimes.add(elapsedSeconds);
     // The buttons that are pressed once are read first: a press that holds the walk holds it before this frame's ticks.
     buttonsOfFrame();
     // live and autopilot follow real time in whole ticks, by the session's own frames; capture steps only when asked.
@@ -1004,6 +1016,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier, null, cover);
       // What the drawer says it laid over the eyes, read back from the drawer and not from what it was asked for.
       sessionShown.cover = grey!.sessionCover;
+      // What the graphics side counted for that draw: its draw calls and triangles, whole and eye by eye.
+      sessionShown.drew = grey!.sessionDrew;
       sessionShown.frames += 1;
       if (marked) {
         const eyes = three.xr.getCamera().cameras.map((eye, at) => {
@@ -1110,6 +1124,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // What the display loop has shown: how many frames, and the size of the last. A helper that waits for a
         // frame waits on this count, never on wall time. In capture and probe the loop does not run: zero.
         shown: { ...shown },
+        // What the last frame of the flat view drew, as the stats line has it: its draw calls and triangles over all
+        // its passes and samples, and how many samples; zeros before one is drawn. A frame of a session is read
+        // beside it at world.device.drew (the lead's ruling SS-10 of Dec 14, 2026, point C5).
+        lastFrame: renderer ? { ...renderer.lastFrame } : null,
         window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...windowCaps } } : { fills: false },
         formats: { preview: { ...config.formats.preview }, sceneStill: { ...config.formats.sceneStill }, final },
         tier: { name: tier, samples: tierSamples() },
