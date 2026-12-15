@@ -15,13 +15,13 @@
 // THE LIMITER STANDS AT THE END (the lead's ruling SB-14 of Dec 14, 2026; ./limiter.ts, in the page a sound worklet).
 // Every sound's joiner goes to the limiter, and the limiter alone goes to the device's output: there is one way out.
 // NO LIMITER, NO SOUND. The limiter is asked for once, when the device is made. Until it stands nothing is joined
-// to the output, no pack is asked for and nothing sounds: a loop waits and begins when it stands, a sound that is
-// no loop is not begun late. Where it cannot be made, nothing is ever joined to the output: the device stays
-// silent, says once in words why, asks for no pack and is asked to run no more. There is no second way round it,
-// and none is to be built.
+// to the output, no pack is asked for by a sound that waits, and nothing sounds: a loop begins when it stands, one
+// that is no loop is not begun late. Where it cannot be made, nothing is ever joined to the output: the device stays
+// silent, says once in words why, asks for no pack by a sound and is asked to run no more. No second way round it.
 //
-// BEFORE THE VISITOR HAS TOUCHED THE PAGE nothing is made and nothing is asked for: no device and no file. A browser
-// lets no sound out before that touch, and a page nobody has touched asks for no sound file.
+// BEFORE THE VISITOR HAS TOUCHED THE PAGE no device is made and nothing sounds: a browser lets no sound out before
+// that touch. By itself the device asks for no file then; asked to warm (`warm`: the page's door asks so at the
+// page's load, the lead's ruling SB-65 of Dec 15, 2026), it asks for each file the index names, once, with no device.
 //
 // WHAT THE DEVICE CANNOT DO IS NOT MADE UP FOR. While the page is not touched, while the device does not run, or
 // while the pack is not yet decoded, nothing can sound. A loop that is still wanted when it can sound begins then.
