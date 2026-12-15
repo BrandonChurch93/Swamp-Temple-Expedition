@@ -106,6 +106,21 @@ describe('the sounds of life', () => {
     expect(() => lifePlays(stream(), PLACES, GAP, -1, 5)).toThrow(/no stretch/);
   });
 
+  // The lead's ruling SB-56 of Dec 15, 2026, points 6 and 7: the times of one place written out, for a gap whose least
+  // and most differ. HOW THE NUMBERS WERE GOT, on Dec 15, 2026: by a second counting written anew in another language
+  // (Python), outside the tree, that calls no code of the tree: the stream as src/core/random.ts writes it (the hash of
+  // the name, the four words, the sixteen draws thrown away), the place's own stream named `life/<place>` under the one
+  // handed in, and at each time the gap drawn first (the least and the draw's part of what lies between the least and
+  // the most, added to the time before) and the cue second. The function's own run gave the same twelve numbers and the
+  // same twelve cues at its first run. So the case is a proof by a second counting and not only a pin (the lead, SB-58,
+  // point 5); the draw it wrote anew from the rows of src/core/random.ts. That counting is not kept in the tree.
+  it('written out: with the seed 20261215, the stream sound/life-written and the gap of 3 to 11, the place reeds-west has these twelve times in 90 seconds, with these cues', () => {
+    const plays = lifePlays(new Stream(20261215, 'sound/life-written'), [{ name: 'reeds-west', p: [-4, 0.2, 10], cues: ['L01', 'L02', 'L03'] }], { min: 3, max: 11 }, 0, 90);
+    expect(plays.map((p) => p.seconds)).toEqual([3.0033153910189867, 12.679868314415216, 23.54740039817989, 31.2824328225106, 39.3171793948859, 43.620339557528496, 47.108484636992216, 55.1508136857301, 64.85690611228347, 71.39888618141413, 79.94525832682848, 87.74252865090966]);
+    expect(plays.map((p) => p.cue)).toEqual(['L03', 'L03', 'L02', 'L02', 'L01', 'L02', 'L03', 'L01', 'L01', 'L01', 'L02', 'L02']);
+    expect(plays.map((p) => p.n)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  });
+
   it('places nothing by itself: a place with no name, a name used twice and a place with no cue are refused', () => {
     expect(() => lifePlays(stream(), [{ name: '', p: [0, 0, 0], cues: ['L01'] }], GAP, 0, 10)).toThrow(/has no name/);
     expect(() => lifePlays(stream(), [PLACES[0], PLACES[0]], GAP, 0, 10)).toThrow(/named twice/);
