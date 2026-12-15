@@ -12,6 +12,7 @@
     "build": "vite build",
     "test": "vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs",
     "still": "node tools/still.mjs",
+    "page-still": "node tools/page-still.mjs",
     "budget": "node tools/budget.mjs",
     "determinism": "node tools/determinism.mjs",
     "caps": "node tools/caps.mjs",

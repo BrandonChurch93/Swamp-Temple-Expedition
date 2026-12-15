@@ -89,6 +89,7 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | Command | What it does |
 | --- | --- |
 | `npm run still -- --view testscene --tier rough` | Draws one view, or with `--frame 45` one frame of a take, to a PNG with its record. |
+| `npm run page-still` | Makes the still of the first view: one frame of the world, drawn by the still tool from the landing's view at the film tier, 1920 by 1080, and put at the path the config names (`page.still`) under `public/`. A working still, made again when the landing has passed its quality bar. |
 | `npm run look -- --part <id>` | Draws one low-tier look of one part, for the agent tuning it. A look is never a judged view. |
 | `npm run budget` | Measures the seconds a frame takes at each tier and at three sizes, and estimates render times from them. |
 | `npm run determinism` | Makes the same take twice, draws the same frames in fresh browser processes and compares them byte for byte. |

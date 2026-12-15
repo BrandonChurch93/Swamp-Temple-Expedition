@@ -680,9 +680,10 @@ describe('index.html: the first view\'s parts', () => {
   it('holds no logo and no picture of its own: one img, with no address until the config names a still', () => {
     expect(html.match(/<img\b/g)).toHaveLength(1);
     expect(html).not.toMatch(/<svg\b|<picture\b|<canvas\b[^>]*id="logo/i);
-    // The lead's word SP-15 of Dec 14, 2026: the config's page names no still, and its keys are those the ground commit laid and no other.
-    expect(JSON.parse(read('config', 'showcase.json')).page.still).toBeUndefined();
-    expect(Object.keys(JSON.parse(read('config', 'showcase.json')).page)).toEqual(['note', 'colours']);
+    // The lead's word SP-15 of Dec 14, 2026: the config names the still, and index.html as written still holds one img with no address
+    // of its own; the keys of the config's page are those the ground commit and the still commit laid and no other.
+    expect([JSON.parse(read('config', 'showcase.json')).page.still, html.match(/<img\b[^>]*>/g)]).toEqual(['page/landing.png', ['<img id="firstStill" hidden alt="" />']]);
+    expect(Object.keys(JSON.parse(read('config', 'showcase.json')).page)).toEqual(['note', 'colours', 'still', 'stillNote']);
   });
 });
 
@@ -926,5 +927,43 @@ describe('the page\'s colours, as keys of the config', () => {
     expect([two(contrast(colours.words, colours.ground)), two(contrast(colours.words, colours.raised)), two(contrast(colours.quiet, colours.ground))]).toEqual([11.39, 9.77, 5.67]);
     // The quiet tone is worn as letters by one rule of the page alone, the stats line, a review tool that a plain address never shows.
     expect(rules.filter((rule) => setBy(rule.body, 'color') === colours.quiet).map((rule) => rule.selector)).toEqual(['#stats']);
+  });
+});
+
+// The still in the phone's view and at a failed start (kit/02-SUBJECT.md, The page: "On a phone or tablet: the still,
+// one sentence"; "No WebGL, or a failed start: the still and one sentence"; the lead's word SP-7 of Dec 14, 2026).
+// The first view shows the still as it stands, and neither end takes it away. On the built page, in a window:
+// tests/core/first-view-page.test.mjs.
+describe('the still in the phone\'s view and at a failed start', () => {
+  const ids = FIRST_VIEW_IDS;
+  const stillNow = (doc: Doc) => [doc.at(ids.still).hidden, doc.at(ids.still).src, doc.at(ids.still).alt];
+  const SHOWN = [false, 'page/landing.png', copy.STILL_ALT_WORDS];
+
+  it('a phone or a tablet: the still stays shown with its alt text, beside the one sentence, and nothing is left to press', () => {
+    const { doc, view } = stood({ still: 'page/landing.png' });
+    expect(stillNow(doc)).toEqual(SHOWN);
+    view.elsewhere();
+    expect(view.state).toBe('elsewhere');
+    expect(stillNow(doc)).toEqual(SHOWN);
+    expect([doc.at(ids.sentence).hidden, doc.at(ids.sentence).textContent, doc.at(ids.controls).hidden]).toEqual([false, copy.WALKED_ELSEWHERE_WORDS, true]);
+  });
+
+  it('a failed start, while the world loads and after it was ready: the still stays shown, beside the one sentence', () => {
+    for (const ready of [false, true]) {
+      const { doc, view } = stood({ still: 'page/landing.png' });
+      if (ready) expect(view.lineGone(true)).toBe(true);
+      view.failed();
+      expect(view.state, `ready ${ready}`).toBe('failed');
+      expect(stillNow(doc), `ready ${ready}`).toEqual(SHOWN);
+      expect([doc.at(ids.sentence).hidden, doc.at(ids.sentence).textContent, doc.at(ids.controls).hidden], `ready ${ready}`).toEqual([false, copy.CANNOT_START_WORDS, true]);
+    }
+  });
+
+  it('where no still is named, neither end shows a picture or gives it an address', () => {
+    for (const end of ['elsewhere', 'failed'] as const) {
+      const { doc, view } = stood();
+      view[end]();
+      expect(stillNow(doc), end).toEqual([true, '', '']);
+    }
   });
 });

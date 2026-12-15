@@ -888,3 +888,81 @@ describe('the link from the Credits to the notices of the built site', () => {
     expect(told(said)).toEqual([]);
   }, TEST_MS);
 });
+
+// The still of the first view on the built page (kit/02-SUBJECT.md, The page; the lead's words SP-7 and SP-11 of
+// Dec 14, 2026). The light site is built from the repo's config, so it carries the working still the config names.
+// Held by what the page and the site answer, never by a picture: that the built page's own markup asks for the still
+// (SP-11, point 4: not a script after the world has begun to load), that the site is asked for it once, that the
+// first view shows it whole in the window, and that the phone's view and the failed start show it too.
+describe('the still of the first view on the built page', () => {
+  const STILL = `/${CONFIG.page.still}`;
+  /** The size the still was drawn at (tools/page-still.mjs, PAGE_STILL; tests/core/page-still.test.mjs holds the file to it). */
+  const DRAWN = [1920, 1080];
+  const stillNow = (page) => page.evaluate((id) => {
+    const img = document.getElementById(id);
+    const box = img.getBoundingClientRect();
+    return {
+      shown: img.getClientRects().length > 0,
+      hidden: img.hidden,
+      loaded: img.complete ? [img.naturalWidth, img.naturalHeight] : null,
+      alt: img.alt,
+      written: img.getAttribute('src'),
+      address: img.currentSrc ? new URL(img.currentSrc).pathname : null,
+      box: [box.left, box.top, box.width, box.height],
+      window: [0, 0, window.innerWidth, window.innerHeight],
+    };
+  }, FIRST_VIEW_IDS.still);
+  const stillLoaded = (page) => waitOnPage(page, (id) => { const img = document.getElementById(id); return img.complete && img.naturalWidth > 0; }, FIRST_VIEW_IDS.still);
+
+  it('the built page\'s own markup asks for it: the built index.html names it in its one img, and with every script of the site refused the site is asked for the still, once, and answers; the img stays hidden, since no script has shown it', async () => {
+    const html = readFileSync(join(DIR, 'index.html'), 'utf8');
+    expect(html.match(/<img\b[^>]*>/g)).toEqual([`<img id="${FIRST_VIEW_IDS.still}" hidden alt="" src="./${CONFIG.page.still}" />`]);
+    expect(atOnce, 'a file the built page names in its own index.html').toContain(STILL);
+    const { context, page } = await openPage(launched.browser, SIZE);
+    open.push(context);
+    context.setDefaultTimeout(PAGE_WAIT_MS);
+    const asked = []; const refused = []; const answered = [];
+    page.on('response', (response) => { if (response.ok()) answered.push(new URL(response.url()).pathname); });
+    await page.route('**/*', async (route) => {
+      const path = new URL(route.request().url()).pathname;
+      asked.push(path);
+      if (path.endsWith('.js')) { refused.push(path); await route.abort().catch(() => undefined); } else await route.continue().catch(() => undefined);
+    });
+    await page.goto(server.url, { waitUntil: 'load' });
+    await stillLoaded(page);
+    expect(refused.length, 'the page named a script, and it was refused').toBeGreaterThan(0);
+    expect(await page.evaluate(() => typeof window.showcase), 'no script of the page has run').toBe('undefined');
+    expect([asked.filter((path) => path === STILL).length, answered.filter((path) => path === STILL).length]).toEqual([1, 1]);
+    const now = await stillNow(page);
+    expect([now.loaded, now.address, now.written]).toEqual([DRAWN, STILL, `./${CONFIG.page.still}`]);
+    expect([now.hidden, now.shown, now.alt]).toEqual([true, false, '']);
+  }, TEST_MS);
+
+  it('at a plain address the first view shows it, whole in the window and with its alt text; the site is asked for it once in the whole load, and the still goes with the first view at the press', async () => {
+    const { page, asked, said } = await openAt('');
+    await lineGone(page);
+    await stillLoaded(page);
+    const now = await stillNow(page);
+    expect([now.shown, now.hidden, now.loaded, now.address, now.alt]).toEqual([true, false, DRAWN, STILL, copy.STILL_ALT_WORDS]);
+    expect(now.box, 'the still\'s box is the window').toEqual(now.window);
+    expect(asked.filter((path) => path === STILL), 'asked for by the markup, and not again by the script').toHaveLength(1);
+    await page.keyboard.press('Enter');
+    const begun = await viewNow(page);
+    expect([begun.stands, begun.covered, (await stillNow(page)).shown]).toEqual([false, false, false]);
+    expect(said.filter((line) => line.includes(CONFIG.page.still))).toEqual([]);
+  }, TEST_MS);
+
+  it('a phone or a tablet shows it beside its one sentence, and a failed start beside its own (kit/02-SUBJECT.md rows 356 and 358): shown, loaded, whole in the window, with its alt text', async () => {
+    for (const [init, words] of [[TOUCHED, copy.WALKED_ELSEWHERE_WORDS], [NO_WEBGL, copy.CANNOT_START_WORDS]]) {
+      const { page, asked } = await openAt('', { init: [init] });
+      await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
+      await stillLoaded(page);
+      const view = await viewNow(page);
+      expect([view.sentence, view.stands, view.buttons], words).toEqual([words, true, []]);
+      const now = await stillNow(page);
+      expect([now.shown, now.hidden, now.loaded, now.address, now.alt], words).toEqual([true, false, DRAWN, STILL, copy.STILL_ALT_WORDS]);
+      expect(now.box, words).toEqual(now.window);
+      expect(asked.filter((path) => path === STILL), words).toHaveLength(1);
+    }
+  }, TEST_MS);
+});

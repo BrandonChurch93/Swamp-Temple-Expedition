@@ -7,6 +7,9 @@
 //   The sheets and the tables beside them: what src/world/maps.ts asks for by the names of each file's materials,
 //   in the tables the units name in the config (src/world/index.ts, unitTablesOf). The site holds them as they lie.
 //   The page and its scripts: a written number, below. A browser alone reads it.
+//   The still of the first view, where the config names one (`page.still`): its bytes under the public folder. The
+//   built page's own markup asks for it (src/build/page-still.ts), so it is a file of the same load (the lead's
+//   word SP-11 of Dec 14, 2026, point 4).
 // MEASURED Dec 14, 2026, on a site built at 1f5b2ea62f1f7f4fcb9a7d66f643ec94d0de1396, by a browser at a plain
 // address until the line had gone: 398 files under models/ (329 models, 59 sheets, 10 tables) of 160,395,180
 // bytes, the page of 6,361 and six scripts of 3,994,815. This file's sum of the 398 was the same to the byte.
@@ -59,7 +62,10 @@ it('the megabytes the loading line names lie within 5 MB of what a plain address
   await sheets.settled();
   expect(sheets.without.filter((one) => one.why !== NO_TABLE)).toEqual([]);
   for (const address of beside) bytes += statSync(resolve(ROOT, PUBLIC_DIR, address)).size;
+  const still: unknown = CONFIG.page?.still;
+  const stillBytes = typeof still === 'string' ? statSync(resolve(ROOT, PUBLIC_DIR, still)).size : 0;
+  bytes += stillBytes;
   const named = /about (\d+) MB/.exec(LOADING_WORDS);
   expect(named, `the megabytes in "${LOADING_WORDS}"`).not.toBeNull();
-  expect(Math.abs(Number(named![1]) - bytes / 1e6), `the line names ${named![1]} MB; the sum is ${bytes} bytes in ${files.length} models, ${beside.size} files beside them, the page and its scripts`).toBeLessThanOrEqual(WITHIN_MB);
+  expect(Math.abs(Number(named![1]) - bytes / 1e6), `the line names ${named![1]} MB; the sum is ${bytes} bytes in ${files.length} models, ${beside.size} files beside them, the page and its scripts, and ${stillBytes} of the still`).toBeLessThanOrEqual(WITHIN_MB);
 }, 120000);

@@ -1,12 +1,13 @@
 // The still of the first view, where the config names one (./page-still.ts; the lead's word SP-2 of Dec 14, 2026,
-// point 6): the place is built and the config names none. No picture is made, chosen or opened here: a file is
+// point 6): the place is built, and the config names one (SP-15). No picture is made, chosen or opened here: a file is
 // only asked whether it stands.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../core/config.ts';
 import { readConfigFacts, readRawConfig } from '../core/config-facts.ts';
 import { cutForPage } from '../core/page-config.ts';
+import { PUBLIC_DIR } from '../core/public-dir.ts';
 import { STILL_KEY, stillOf } from './page-still.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -22,12 +23,13 @@ describe('the still of the first view', () => {
     expect(stillOf('words', none)).toBeNull();
   });
 
-  it('is null for the config as the repo holds it: no key is written there', () => {
+  // The lead's word SP-18 of Dec 14, 2026, point 2: the config names the still now, and the case that held it null is turned and named for what it holds.
+  it('is the path the config names for the config as the repo holds it, and that file stands under the public folder', () => {
     const raw = readRawConfig(ROOT) as Record<string, unknown>;
-    // The lead's word SP-18 of Dec 14, 2026: the config's page names no still.
-    expect((raw.page as { still?: unknown }).still).toBeUndefined();
-    expect(stillOf(raw, none)).toBeNull();
-    expect(readFileSync(resolve(ROOT, 'config', 'showcase.json'), 'utf8')).not.toContain('"still"');
+    const named = (raw.page as { still?: unknown }).still as string;
+    expect(named).toBeTypeOf('string');
+    expect(stillOf(raw, (path) => existsSync(resolve(ROOT, PUBLIC_DIR, path)))).toBe(named);
+    expect(statSync(resolve(ROOT, PUBLIC_DIR, named)).isFile()).toBe(true);
   });
 
   it('is the path the config names, where a file stands there under the public folder', () => {
