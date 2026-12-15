@@ -1,6 +1,8 @@
 # The quick set: the gate beside each group of landings, run whole. One test file a line.
 # Every test file not in tests/SLOW-SET.txt stands here. It only grows; no file leaves it without the lead's word.
+src/build/credits.test.ts
 src/build/notices.test.ts
+src/build/page-still.test.ts
 src/build/sound-packs.test.ts
 src/capture/frame-times.test.ts
 src/capture/handed.test.ts
@@ -52,7 +54,9 @@ src/scenes/causeway/sample/stone.test.ts
 src/scenes/crossing/crossing.test.ts
 src/scenes/crossing/models.test.ts
 src/scenes/escape/door.test.ts
+src/scenes/escape/event-cues.test.ts
 src/scenes/escape/gap-corner.test.ts
+src/scenes/escape/shudder.test.ts
 src/scenes/escape/sinking.test.ts
 src/scenes/escape/torrents-top.test.ts
 src/scenes/escape/torrents.test.ts
@@ -138,11 +142,13 @@ tests/core/capture-lib.test.mjs
 tests/core/carried-light.test.ts
 tests/core/catch-up.test.ts
 tests/core/config-paths.test.ts
+tests/core/copy.test.ts
 tests/core/cue-sound.test.ts
 tests/core/desktop-focus.test.ts
 tests/core/desktop-return.test.ts
 tests/core/desktop.test.ts
 tests/core/eye-drawn.test.ts
+tests/core/first-view.test.ts
 tests/core/flash.test.ts
 tests/core/font-pairs.test.mjs
 tests/core/frame-list.test.ts
@@ -166,6 +172,7 @@ tests/core/page-lines.test.ts
 tests/core/papers.test.ts
 tests/core/pause.test.ts
 tests/core/record-list.test.ts
+tests/core/refused-press.test.ts
 tests/core/session-rig.test.ts
 tests/core/stand-in-stays-out.test.ts
 tests/core/standins.test.ts

@@ -513,6 +513,23 @@ describe('a surface of the look', () => {
     expect(disc.through01).toBe(0);
   });
 
+  it('gives the loose stone a row of its own, the numbers of the carved stone of the ripple rings row for row but carried in the hand: first values no eye has judged (the lead\'s rulings LR-17, point 1, and LR-21, point 1, of Dec 14, 2026)', () => {
+    const name = 'loose-stone';
+    expect(names).toContain(name);
+    expect(surfaceMaterial(name, look, facts, 'attribute').name).toBe(name);
+    const stone = look.surfaces.byName[name];
+    const carved = look.surfaces.byName['ripple-ring-carved-stone'];
+    // A row of its own: not the carved stone's, and not the disc's, which stays the disc's alone.
+    expect(stone).not.toBe(carved);
+    expect(stone).not.toBe(look.surfaces.byName['disc-stone-pitted-grey']);
+    // It is carried in the hand: the grain goes with the shape. The carved stone lies in the world.
+    expect(stone.carried01).toBe(1);
+    expect(carved.carried01).toBe(0);
+    // Every other number is the carved stone's, key for key: no number of the stone's own is typed here.
+    expect(Object.keys(stone)).toEqual(Object.keys(carved));
+    expect({ ...stone, carried01: carved.carried01 }).toEqual(carved);
+  });
+
   it('sees what stands a hand\'s depth under the water by the bent sight, not by the straight line from the eye: a low sight dives under the surface, so a root just under it keeps its light, and deep water stays black', () => {
     // scenes_near_builder's measure of Dec 5, 2026, 3:59 AM MT, beside S03: a wading walker's sight falls by a sine of
     // 0.09 to 0.17, and the depth divided by that sine hid a root 0.1 m under the water as 1 m of water would.

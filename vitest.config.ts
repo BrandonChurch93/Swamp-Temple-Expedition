@@ -9,6 +9,7 @@ import { defineConfig } from 'vitest/config';
  * there falls back among the others: no file is lost by this list.
  */
 export const pageFiles = [
+  'tests/core/first-view-world.test.mjs',
   'tests/core/page.test.mjs',
   'tests/hands/emulator.test.mjs',
   'tests/hands/page.test.mjs',

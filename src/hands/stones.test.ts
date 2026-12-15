@@ -8,13 +8,14 @@
 // ground kind, a sheet of water, thin walls, a low block, a pillar. The field's numbers are this file's own, in
 // metres, and no number of the world.
 import { describe, expect, it } from 'vitest';
-import { faultsOf, markFaultsOf, standInsOf, type DrawThing } from '../core/draw.ts';
+import { faultsOf, markFaultsOf, standInsOf, type BuiltModel, type DrawThing } from '../core/draw.ts';
 import type { Floor, Ground, GroundKind, Shape, Solid, System, TickEvent, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
 import { bottomOf, inside, topOf } from '../walk/geometry.ts';
 import { ringKeepTicks } from '../walk/marks.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import { floorAt, makeState, makeWorld, setBackPresets, stepState } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
+import { thingBox, thingFile } from './built.ts';
 import { drawing } from './draw.ts';
 import { heldUpSlot } from './held-up.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
@@ -176,6 +177,8 @@ function fly(w: Walk): Vec3[] {
 
 const drawn = (w: Walk): DrawThing[] => drawing.draw(w.hands, w.state.tick, w.world);
 const stoneBoxes = (list: readonly DrawThing[]) => standInsOf(list).filter((s) => s.part === STONE_PART);
+/** The stone as the drawing draws it since a script made its body: the built models of the stone's part (./built.ts). */
+const stoneModels = (list: readonly DrawThing[]): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && t.part === STONE_PART);
 
 describe('the loose stones', () => {
   it('one stone lies in the world of the site, where the config lays it: on the planks of the boardwalk\'s own deck, whole on that floor, clear of every solid, in a unit of the table', () => {
@@ -215,14 +218,17 @@ describe('the loose stones', () => {
     const { w } = fieldWalk('start', withStones({ lie }));
     expect(stonesOf(w.state).stones.map((s) => `${s.id} ${s.unit} ${s.is}`)).toEqual(['boardwalk.1 boardwalk lies', 'boardwalk.3 boardwalk lies', `${other}.1 ${other} lies`]);
     expect(placeOf(stoneOf(w, 2))).toEqual([padOf('mud').shape.centre[0], HALF, padOf('mud').shape.centre[2]]);
-    // Each is drawn, a piece of its own.
-    expect(stoneBoxes(drawn(w)).map((s) => s.piece)).toEqual(['boardwalk.1', 'boardwalk.3', `${other}.1`]);
+    // Each is drawn, a piece of its own: the stone's built file at the place of each, and no stand-in box.
+    expect(stoneModels(drawn(w)).map((s) => s.piece)).toEqual(['boardwalk.1', 'boardwalk.3', `${other}.1`]);
+    expect(stoneModels(drawn(w)).map((s) => [s.file, s.pose.p])).toEqual([0, 1, 2].map((i) => [thingFile(w.world, STONE), placeOf(stoneOf(w, i))]));
+    expect(stoneBoxes(drawn(w))).toEqual([]);
     expect(() => fieldWalk('start', withStones({ lie: [{ unit: 'no unit of the table', at: [0, 0] }] }))).toThrow(/no unit of the walk's table/);
     // Where the list is empty the hands' part of the state holds no word of a stone: the bytes of a world without one.
     const none = fieldWalk('start', withStones({ lie: [] })).w;
     expect(Object.hasOwn(none.hands, 'stones')).toBe(false);
     none.wait(3);
     expect(JSON.stringify(none.hands).includes('stones')).toBe(false);
+    expect(stoneModels(drawn(none))).toEqual([]);
     expect(stoneBoxes(drawn(none))).toEqual([]);
     expect(drawing.marks(none.hands, none.state.tick, none.world)).toEqual([]);
     // The numbers are read from the config and held to their shape.
@@ -294,14 +300,25 @@ describe('the loose stones', () => {
     expect(takenOf(full.events, 0, PICK_UP)).toBe(1);
   });
 
-  it('the stone is carried at the hold point under the palm of the shut hand, and the drawing draws one plain stand-in for it: where it lies, in the hand, and no more once it is gone', () => {
+  it('the stone is carried at the hold point under the palm of the shut hand, and the drawing draws the one built file of the stone for it: where it lies, in the hand, and no more once it is gone', () => {
     const { w } = fieldWalk();
-    const lying = stoneBoxes(drawn(w));
+    const lying = stoneModels(drawn(w));
     expect(lying.length).toBe(1);
-    expect(lying[0]).toEqual({ is: 'standin', part: STONE_PART, unit: HANDS, standIn: true, piece: 'boardwalk.1', shape: { kind: 'box', size: [S.acrossM, S.acrossM, S.acrossM] }, pose: { p: placeOf(stoneOf(w)), q: [0, 0, 0, 1] } });
+    // The whole of what is drawn: the file the config names for the stone, built and no stand-in, the stone's own piece, on the place the state has it, not turned.
+    expect(lying[0]).toEqual({ is: 'model', part: STONE_PART, unit: HANDS, standIn: false, file: thingFile(w.world, STONE), piece: 'boardwalk.1', pose: { p: placeOf(stoneOf(w)), q: [0, 0, 0, 1] } });
+    expect(stoneBoxes(drawn(w))).toEqual([]);
+    // The file stands inside the box the walk measures a stone with, its origin that box's middle, its underside on that
+    // box's floor (./things.json, as the hand-in wrote it from the bake): laid on the stone's place it rests on the floor the stone lies on.
+    const built = thingBox(STONE);
+    expect(built.min[1]).toBeCloseTo(-HALF, 6);
+    for (const axis of [0, 1, 2]) {
+      expect(built.min[axis]).toBeGreaterThanOrEqual(-HALF - 1e-6);
+      expect(built.max[axis]).toBeLessThanOrEqual(HALF + 1e-6);
+    }
+    expect(placeOf(stoneOf(w))[1] + built.min[1]).toBeCloseTo(floorAt(w.world.ground, placeOf(stoneOf(w))[0], placeOf(stoneOf(w))[2]) ?? Number.NaN, 6);
     expect(faultsOf(drawn(w), UNITS)).toEqual([]);
-    // A stand-in is named nowhere as waiting in the world: that list holds built files alone (tests/hands/all-drawn.test.ts).
-    expect(drawing.waiting?.(w.hands, w.state.tick, w.world)).not.toContain(STONE_PART);
+    // A built file that lies in the world is named as waiting there (tests/hands/all-drawn.test.ts holds every such name to a model of the list).
+    expect(drawing.waiting?.(w.hands, w.state.tick, w.world)).toContain(STONE_PART);
     take(w);
     for (const to of [[FAR, 1, 0], [FAR + 1, 1.5, 2], [FAR - 3, 0.7, -1]] as Vec3[]) {
       w.tick({ other: { at: to, closed: true } });
@@ -310,8 +327,10 @@ describe('the loose stones', () => {
       // Under the palm by half the hand's thickness and half the stone: no number of its own.
       expect(placeOf(stoneOf(w))).toEqual(holdPoint(w.world, hand));
       expect(placeOf(stoneOf(w))[1]).toBeCloseTo(to[1] - PALM, 12);
-      const held = stoneBoxes(drawn(w));
+      const held = stoneModels(drawn(w));
       expect(held.length).toBe(1);
+      expect(held[0].file).toBe(thingFile(w.world, STONE));
+      expect(stoneBoxes(drawn(w))).toEqual([]);
       expect(held[0].pose).toEqual({ p: holdPoint(w.world, w.hands.hands.other.pose), q: w.hands.hands.other.pose.q });
       // The hand is shut and holds nothing of the table: it is drawn as a shut hand is drawn today.
       expect(w.hands.hands.other.closed).toBe(true);
@@ -320,7 +339,7 @@ describe('the loose stones', () => {
     // In a hand it is on the walker: it is not named as waiting. Held up into his view it is drawn with the hand held up.
     expect(drawing.waiting?.(w.hands, w.state.tick, w.world)).not.toContain(STONE_PART);
     const up = drawing.heldUp(w.hands, w.state.tick, w.world);
-    const shown = stoneBoxes(drawing.draw(up, w.state.tick, w.world));
+    const shown = stoneModels(drawing.draw(up, w.state.tick, w.world));
     expect(shown.length).toBe(1);
     expect(shown[0].pose.p).toEqual(holdPoint(w.world, up.hands.other.pose));
     expect(faultsOf(drawn(w), UNITS)).toEqual([]);
@@ -328,6 +347,7 @@ describe('the loose stones', () => {
     throwFrom(w, [FAR, 1, 20], [0, 0, 0]);
     fly(w);
     expect(stoneOf(w)).toEqual({ id: 'boardwalk.1', unit: 'boardwalk', is: 'gone', at: null });
+    expect(stoneModels(drawn(w))).toEqual([]);
     expect(stoneBoxes(drawn(w))).toEqual([]);
     expect(drawing.waiting?.(w.hands, w.state.tick, w.world)).not.toContain(STONE_PART);
   });
@@ -346,7 +366,10 @@ describe('the loose stones', () => {
         expect(slot, `${when}, ${name}`).not.toBeNull();
         // The very stones of the given slot, not a copy and not moved.
         expect(slot?.stones === given, `${when}, ${name}`).toBe(true);
-        expect(stoneBoxes(drawing.draw(slot as HandsSlot, w.state.tick, w.world)).length, `${when}, ${name}`).toBe(given?.stones.some((x) => x.at !== null) ? 1 : 0);
+        const shown = stoneModels(drawing.draw(slot as HandsSlot, w.state.tick, w.world));
+        expect(shown.length, `${when}, ${name}`).toBe(given?.stones.some((x) => x.at !== null) ? 1 : 0);
+        for (const one of shown) expect(one.file, `${when}, ${name}`).toBe(thingFile(w.world, STONE));
+        expect(stoneBoxes(drawing.draw(slot as HandsSlot, w.state.tick, w.world)), `${when}, ${name}`).toEqual([]);
         expect(drawing.marks(slot as HandsSlot, w.state.tick, w.world), `${when}, ${name}`).toEqual(stoneMarks(given));
       }
       // The drawing's own two members give the same slots; the given slot is not changed.

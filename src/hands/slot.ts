@@ -9,7 +9,7 @@ import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, type Body } from './places.ts';
 import { wordsOf, type FarWords, type Message } from './messages.ts';
-import type { StonesPart } from './stones.ts';
+import { stonesMade, type StonesPart } from './stones.ts';
 
 export interface HandPart {
   pose: Pose;
@@ -95,6 +95,10 @@ function handFor(world: World, slot: HandsSlot, tool: ToolRow): HandName[] {
 export function settle(world: World, before: HandsSlot | null, walker: WalkerPart, table: Walker, fresh: boolean, sameTick = false, carried: WalkerPart | null = null): HandsSlot {
   const n = buildOf(world);
   const slot = emptySlot(world, walker);
+  // A slot that is made holds the loose stones where the world lays them (./stones.ts, stonesMade; the lead's
+  // rulings LR-16 and LR-17 of Dec 14, 2026, K3, way B): the system's make calls this alone, so every slot made
+  // here, by the page or by a test, is the slot the drawing is handed. A world that lays none has no such field.
+  if (!before) { const made = stonesMade(world); if (made !== undefined) slot.stones = made; }
   if (before) {
     for (const h of HAND_NAMES) slot.hands[h].holds = before.hands[h].holds;
     for (const t of world.table.tools) if (before.things[t.id]) slot.things[t.id] = { ...before.things[t.id], pose: before.things[t.id].pose && copyPose(before.things[t.id].pose as Pose) };

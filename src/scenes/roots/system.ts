@@ -7,6 +7,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import type { WalkTable } from '../../walk/types.ts';
 import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
+import { rattleNext, rattleOff } from '../escape/shudder.ts';
 import { areaOf, boundsOf, follow, report, slotAt, span, statesOf, withMet, withShared, type Mechanism, type Thing } from '../logrun/blockout.ts';
 import { placesOf as logRunPlaces } from '../logrun/system.ts';
 import { goneMechanism, goneReach, goneSystem, takeReaches, takesOf, type GoneSlot } from '../logrun/takes.ts';
@@ -75,10 +76,11 @@ export const system: System<RootsSlot> = {
   step(before, tick) {
     let slot = follow(mechanism, before, tick.world, tick.table().at);
     const met = report(tick, takeReaches(slot, tick.world, UNIT), (_reach, row) => { slot = { ...mechanism.on(slot, row, tick.world), at: row.to }; }, before.met);
-    return sunkAtTick(withMet(follow(mechanism, slot, tick.world, tick.table().at), met), before, tick);
+    // With the mark of the escape's shudder while the hall's named things rattle (../escape/shudder.ts).
+    return rattleNext(sunkAtTick(withMet(follow(mechanism, slot, tick.world, tick.table().at), met), before, tick), before, UNIT, tick);
   },
-  // A set-back leaves what was cut as it is, and the murals lit.
-  putBack: (slot, back) => follow(mechanism, slot, back.world, back.row.to),
+  // A set-back leaves what was cut as it is, and the murals lit; it takes the shudder's mark away.
+  putBack: (slot, back) => rattleOff(follow(mechanism, slot, back.world, back.row.to)),
 };
 /** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */
 export const reach = goneReach(UNIT);
