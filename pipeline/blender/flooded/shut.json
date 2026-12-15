@@ -1,0 +1,208 @@
+{
+ "note": "The sheets that shut the flooded room at its walls (the lead's rulings FF-37 and FF-39 of Dec 14, 2026), laid by shut.mjs beside this table; SHUT.md says why each stands where it does. Metres, in the frame of world/layout.json: x across (left is negative), y up, z along. A sheet is a rectangle on one plane: one of x, y, z is a number, the other two run from the first number to the second; `turned` is the side its faces are turned to. `takenIn` is the sha256 of the file the sheets are laid on, set by set; `madeBy` is the script that made that file, as the register (src/scenes/flooded/parts.json) named it until the sheets were laid.",
+ "sets": [
+  {
+   "set": "film",
+   "folder": "",
+   "tableTakenIn": "7414dfcf390db3fcf0e36d536f033a622bae1b0903d4943217817b6de636fbc2"
+  },
+  {
+   "set": "rough",
+   "folder": "rough/",
+   "tableTakenIn": "6db6540ca97c3cb369635ddbae6885d52eb04a07a1db0eca31ae455f6f165d81"
+  }
+ ],
+ "files": [
+  {
+   "file": "back-wall-above-the-far-door.glb",
+   "part": "flooded.back-wall-above-the-far-door",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "6a891c2499af46b16bad40bc332f5f505e25fcba34ff9b374971b88eed4dfad6",
+    "rough": "cbbd2e72aa308a59decc5877e42f293dadbe29aa2f33e6753d38cdaf4292a127"
+   },
+   "sheets": [
+    {"name": "lip of the wall above the far door", "x": [-0.765, 0.765], "y": [0.4, 0.55], "z": -39.2, "turned": "+z"},
+    {"name": "side of the wall above the far door, left", "x": [-0.765, -0.64], "y": [0.55, 1.6], "z": -39.2, "turned": "+z"},
+    {"name": "side of the wall above the far door, right", "x": [0.64, 0.765], "y": [0.55, 1.6], "z": -39.2, "turned": "+z"},
+    {"name": "cap of the slit, left", "x": [-0.765, -0.64], "y": 1.5, "z": [-39.2, -38.9], "turned": "-y"},
+    {"name": "cap of the slit, right", "x": [0.64, 0.765], "y": 1.5, "z": [-39.2, -38.9], "turned": "-y"}
+   ]
+  },
+  {
+   "file": "back-wall-left-of-the-far-door.glb",
+   "part": "flooded.back-wall-left-of-the-far-door",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "78e3a39ed8c61959bfcc81f6ecf8085372bbd3a6ae4c200ed2362f69a32d37fe",
+    "rough": "5893c91227a794dadd31dfd4460b0c62d057d29b9017718f733e08afd1f9239d"
+   },
+   "sheets": [
+    {"name": "foot of the back wall, left", "x": [-2.19, -0.7], "y": [-2.345, -2], "z": -38.91, "turned": "+z"},
+    {"name": "far corner, left: back", "x": [-2.19, -1.97], "y": [-2.345, 1.6], "z": -39, "turned": "+z"},
+    {"name": "far corner, left: side", "x": -2.19, "y": [-2.345, 1.6], "z": [-39, -38.8], "turned": "+x"}
+   ]
+  },
+  {
+   "file": "back-wall-right-of-the-far-door.glb",
+   "part": "flooded.back-wall-right-of-the-far-door",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "f2d242c4abac6568ea60684c2382f56d73c343d997f54306839c5db893c0e9ef",
+    "rough": "7f9b3ed73be7c17e749001bc8e3fcc71a9e2434509084844e0f9698a9a032123"
+   },
+   "sheets": [
+    {"name": "foot of the back wall, right", "x": [0.7, 2.19], "y": [-2.345, -2], "z": -38.91, "turned": "+z"},
+    {"name": "far corner, right: back", "x": [1.97, 2.19], "y": [-2.345, 1.6], "z": -39, "turned": "+z"},
+    {"name": "far corner, right: side", "x": 2.19, "y": [-2.345, 1.6], "z": [-39, -38.8], "turned": "-x"}
+   ]
+  },
+  {
+   "file": "entry-wall-left-of-the-stair-mouth.glb",
+   "part": "flooded.entry-wall-left-of-the-stair-mouth",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "60210180062fb79dac5c8c65d3e7db3fe2a66a77c76d5d616f90953ddce3c946",
+    "rough": "a2bb50e8daab10189550997b4850541db0266e00cd50dd5374070317c98847c9"
+   },
+   "sheets": [
+    {"name": "corner, near left", "x": -2.115, "y": [-2.3, 1.6], "z": [-31.965, -31.835], "turned": "+x"}
+   ]
+  },
+  {
+   "file": "entry-wall-right-of-the-stair-mouth.glb",
+   "part": "flooded.entry-wall-right-of-the-stair-mouth",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "98b0a5557311763fe145179515612a03f7687355fa929289095e340123933797",
+    "rough": "5b4954a5b2e880322e82666680f74bd0cf752179f2315e15dab63fe344c4d2c3"
+   },
+   "sheets": [
+    {"name": "corner, near right", "x": 2.115, "y": [-2.3, 1.6], "z": [-31.965, -31.835], "turned": "-x"}
+   ]
+  },
+  {
+   "file": "far-door-the-block-that-carries-the-middle-head.glb",
+   "part": "flooded.far-door-the-block-that-carries-the-middle-head",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "5bd25cfacd14979702cd66a81a2c3b0dd81c9db4968558521afbb995ab3b6045",
+    "rough": "b24b60a970b75784369ff7eecd75d5ede4e4a0d9417de8de531c554cfc9f949f"
+   },
+   "sheets": [
+    {"name": "tongue of the far door, left", "x": [-0.765, -0.7], "y": [-2.345, 0.4], "z": -39.2, "turned": "+z"},
+    {"name": "tongue of the far door, right", "x": [0.7, 0.765], "y": [-2.345, 0.4], "z": -39.2, "turned": "+z"}
+   ]
+  },
+  {
+   "file": "floor-joined-where-the-layout-lists-none-3.glb",
+   "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "91648b4f",
+    "path": "pipeline/blender/flooded/joined-floors.sh"
+   },
+   "takenIn": {
+    "film": "e5bac05673d6b72a172f55b44e22e40e9a697ee7550d7cb0dc3c5c01ae77f78d",
+    "rough": "ada7e167422919f9e3a2ac61177480e66a1e34743d7db2359a6ffcbac2e739d2"
+   },
+   "sheets": [
+    {"name": "riser under the far door", "x": [-0.745, 0.745], "y": [-2.45, -2.2], "z": -38.93, "turned": "+z"}
+   ]
+  },
+  {
+   "file": "kerb-along-the-widened-left-end-front.glb",
+   "part": "flooded.kerb-along-the-widened-left-end-front",
+   "madeBy": {
+    "branch": "agent/walk-rooms-bake",
+    "commit": "309039df",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "232a2306b9562ee491a26927796a597357e5db5b8b002e0719890ed0b33ea4b0",
+    "rough": "71cd44a2c2662b4f7f84b6cad551409dc954c40f6ae20150dfed3686c1f66790"
+   },
+   "sheets": [
+    {"name": "kerb front: skirt", "x": -2.12, "y": [-3.34, -2.2], "z": [-36, -35.66], "turned": "+x"},
+    {"name": "kerb front: return toward the pool", "x": [-2.195, -2], "y": [-3.34, -2.2], "z": -35.66, "turned": "+z"}
+   ]
+  },
+  {
+   "file": "left-wall-beyond-the-doorway.glb",
+   "part": "flooded.left-wall-beyond-the-doorway",
+   "madeBy": {
+    "branch": "agent/walk-rooms-bake",
+    "commit": "309039df",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "9347df729e4767f51fb7e99576a7f8f8fd1b3d92167c19338c6147182b2a6ae0",
+    "rough": "23d382be201c6fb191701d8d30a23e16e98e101ba716eecf67d747fbfc5eb1d8"
+   },
+   "sheets": [
+    {"name": "foot of the left wall beyond the doorway", "x": -2.1, "y": [-2.345, -2], "z": [-38.95, -37.3], "turned": "+x"}
+   ]
+  },
+  {
+   "file": "left-wall-near-part.glb",
+   "part": "flooded.left-wall-near-part",
+   "madeBy": {
+    "branch": "agent/walk-rooms-bake",
+    "commit": "309039df",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "66ee5b82cd77546af8e8152aaea30fca18cbd00d61529627d9039bf865893c14",
+    "rough": "0d61568660bc5ac42b66d92c966e2f796ae2e292f42c3d7738a2153357d2f19d"
+   },
+   "sheets": [
+    {"name": "foot of the left wall, near part", "x": -2.1, "y": [-2.345, -2], "z": [-36.1, -31.85], "turned": "+x"},
+    {"name": "foot course by the pool: riser", "x": -1.905, "y": [-2.345, -2.2], "z": [-36, -33.1], "turned": "+x"},
+    {"name": "foot course by the pool: sole", "x": [-2.2, -1.905], "y": -2.345, "z": [-36, -33.1], "turned": "-y"}
+   ]
+  },
+  {
+   "file": "wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb",
+   "part": "flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway",
+   "madeBy": {
+    "branch": "agent/walk-rooms-bake",
+    "commit": "309039df",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "9e32c08f94daa2eef67b0e137bcb37f6a0fd3e9a89d993d843408e6d5d70c602",
+    "rough": "b5117dd1a0be5c0805a0041879c530640711fdb8351ee96491431f2c9f5abbf9"
+   },
+   "sheets": [
+    {"name": "widened ledge: skirt beyond the doorway", "x": -2.12, "y": [-3.5, -2.2], "z": [-37.5, -37.3], "turned": "+x"},
+    {"name": "widened ledge: skirt before the doorway", "x": -2.12, "y": [-3.5, -2.2], "z": [-36.1, -36], "turned": "+x"},
+    {"name": "widened ledge: return under the near jamb", "x": [-2.12, -2], "y": [-3.5, -2.2], "z": -36.1, "turned": "-z"},
+    {"name": "widened ledge: return under the far jamb", "x": [-2.12, -2], "y": [-3.5, -2.2], "z": -37.3, "turned": "+z"}
+   ]
+  }
+ ]
+}
