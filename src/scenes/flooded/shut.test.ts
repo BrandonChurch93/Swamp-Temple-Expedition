@@ -64,9 +64,25 @@
 // the same holes, and two things this grid passes: under the foot course 7 looks of the film set and 4 of the rough
 // set where this grid finds 2 and 1; and, in the film set, 2 looks through a notch at the head of the side doorway,
 // between the end of the wall above the doorway (its made end at along -36.11) and the near jamb (made at along -36.04
-// to -36.07), 0.04 to 0.07 m wide above height 0.5, onto the side passage's own roof 0.3 m behind it. This grid counts
-// 0 looks through that notch in both sets. One sheet in left-wall-above-the-doorway.glb would close it; it is a matter
-// of the look and is left to the quality pass (the lead's ruling FF-39, point 5).
+// to -36.07), 0.04 to 0.07 m wide above height 0.5, which ended on the side passage's own roof 0.3 m behind it.
+// THAT NOTCH, AND ITS LIKE AT THE FAR TOP CORNER OF THE SIDE DOORWAY, measured again on Dec 14, 2026 (the lead's ruling
+// FF-64, points 4, 5 and 8).
+//   BEFORE THE MEND. Both were joints that stood open through the whole thickness of the wall, over the head of the
+//   doorway: the near one 0.02 to 0.10 m wide, between the made files of the wall above the doorway and of the left
+//   wall's near part; the far one 0.0045 to 0.0083 m wide at the room's face and 0.03 to 0.10 m inside, between the
+//   made files of the left wall beyond the doorway and of the wall above the doorway. They did not lead onto the side
+//   passage's roof alone, as this head said until then. Through a grid 0.005 m apart on the doorway's plane, from this
+//   file's own 291 eyes, 530 looks of the film set and 536 of the rough set passed the near joint from one standing
+//   place (across 1.2, along -36) and ended ON NOTHING: over the side passage's roof and out of the world. 95 and 107
+//   passed the far joint from 3 standing places and ended on nothing. This file's own grid cast 10 such looks in each
+//   set, 8 at the near corner and 2 at the far one; they ended on nothing, so no row held them (point 10), and 23
+//   looks of the film set and 18 of the rough set that the two sheets stop today ended on the side passage's stone and
+//   stood in the allowed row of the side doorway.
+//   AFTER THE MEND, one upright sheet at each corner in left-wall-above-the-doorway.glb, at across -2.6 and height 0.5
+//   to 1.6 (the table pipeline/blender/flooded/shut.json of the line agent/flooded-floor-shut-bake): the grid 0.005 m
+//   apart finds 0 looks on nothing at both corners in both sets, this file's own grid finds 0, and the allowed row of
+//   the side doorway reads 1151 and 1159 where it read 1174 and 1177. No check, no bound and no count of a case was
+//   changed for it: 18 cases a run, 16 passed and 2 expected fails, before and after.
 // Left out, and said by the print: the things of the list that name a node or bones of their file (a body on a rig
 // stands where its rig puts it, not where its file does), and the walker's own hands, which ride with him.
 // Nothing here is a typed copy of a place: the walls, the floors, the body and the grids are read from the layout,

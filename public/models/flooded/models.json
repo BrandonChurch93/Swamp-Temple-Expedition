@@ -209,9 +209,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 7434,
-   "bytes": 322836,
-   "sha256": "2d2031bec6dbbfe5b10e81fdefc2097d753574e7cf9b83c92cd8f99149e92e0c"
+   "triangles": 7438,
+   "bytes": 323340,
+   "sha256": "e6ed81517e9bea8abba0de112a84fb92e18f7837af0d2f9ff9373cec02888af3"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -624,7 +624,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 825750,
+ "triangles": 825754,
  "dressing": [],
  "stone": {
   "solids": 38,
