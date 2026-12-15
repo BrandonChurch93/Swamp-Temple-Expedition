@@ -121,7 +121,7 @@ all of them; FF-70 ruled the end sheets and lifted FF-50, point 1 for these thre
 - The case's ceilings beside the rectangle went down with it, in `src/scenes/flooded/shut.test.ts`: 8750 to 0 and
   76 to 0 in the film set, 9452 to 0 and 90 to 0 in the rough set. The ceilings of the part ended short stand.
 - A grid 3 times as fine (6552 standing points): beside the rectangle and past the plane 0 (0) at the kept aims and
-  0 (0) at the further aims, where the farthest was 0.0943 (0.1245) and 0.0984 before. Ended short: 3855525
+  0 (0) at the further aims, where the farthest was 0.0943 (0.1182) and 0.0984 (0.1245) before. Ended short: 3855525
   (3517604) and 786251 (763922), the farthest short 0.0647 (0.0647) and 0.0642 (0.0642), the farthest beside
   0.0737 (0.0749) and 0.0734 (0.0758).
 - THE PART ENDED SHORT IS NOT MENDED (FF-67, point 4 (e)): those sight lines end before the plane on unit roots'
@@ -137,6 +137,12 @@ all of them; FF-70 ruled the end sheets and lifted FF-50, point 1 for these thre
   across the left sheet at 4.8 and 10.9 degrees (4.7 and 5.7), at x -1.62, y 2.61: 0.0019 (0.0035) square metres
   of them lie within 0.005 of the sheet. Setting the sheet back makes it worse (0.0043 (0.0078) at 0.0025; 0.025
   (0.024) at 0.005; 0.211 (0.209) at 0.01), so the sheets are set back by 0. A known small place (FF-73, point 3).
+- THE BAND BESIDE A RECTANGLE IS NARROWED FROM 0.15 TO 0.10 (FF-73, point 4, Dec 15, 2026): `shutBesideOpeningM`
+  in `config/showcase.json` of `agent/flooded-floor-shut`, read by the case alone. With the end sheets no sight
+  line crosses a plane beside a rectangle, and the number bounds only how far beside the rectangle a sight line
+  that ended short stands: 0.0615 (0.0620) at the case's own grid, 0.0737 (0.0758) at the finer one, where it
+  still grew at the last step; the margin over that most is 0.024. With 0.10 every row of the case reads as with
+  0.15, in both sets. The number short of the plane stays 0.10 (the farthest 0.0647).
 - Tables on the builder's machine: `out/measures-ff-71.txt`, 49879 bytes, sha256
   485e2c88d28cbc0fad6eb0f8a72b06219d960147f61f8a7800b09f31224b0186, and `out/measures-ff-72.txt`, 89297 bytes,
   sha256 286ddecfe73edb26b11350d0bda08f48dbb1067131ef2ef5b25ef6ed428f06a1.
@@ -191,7 +197,8 @@ all of them; FF-70 ruled the end sheets and lifted FF-50, point 1 for these thre
   arched head at the left sheet are a known small place (the fourth pass above). UNKNOWN: how the flat sheet
   reads beside the worn stone; nobody has looked, no picture was opened.
 - The case's row of the openings counted looks through the worn hall end of the stair side walls as allowed. The
-  case lets a look pass within 0.15 beside an opening's rectangle. With the hall-end sheets laid, the row
+  case let a look pass within 0.15 beside an opening's rectangle (0.10 since Dec 15, 2026: FF-73, point 4, see
+  the fourth pass above). With the hall-end sheets laid, the row
   `through an opening the layout names` fell from 54091 (54570) to 37973 (37464) at the kept aims and from
   4285 (4315) to 2953 (2964) at the further aims, all of it in `From the hall, down the stair, onto roots`. Cast
   on from behind the sheets, those 16118 (17106) and 1332 (1351) looks pass the plane of the stair's mouth at
@@ -204,7 +211,9 @@ all of them; FF-70 ruled the end sheets and lifted FF-50, point 1 for these thre
      thin entry wall above the stair mouth), and of the further aims 28 (23) into the row of a wall's head under a
      roof and 12 (16) into the rest, at the two stair side walls; all onto unit roots. With 0.10 no row moves.
      With the end sheets laid: with 0.05, 4 (4) of the kept aims into the rest, and of the further aims 8 (8) into
-     the row of a wall's head under a roof and 5 (5) into the rest; with 0.10 no row moves.
+     the row of a wall's head under a roof and 5 (5) into the rest; with 0.10 no row moves. Since Dec 15, 2026
+     the case allows 0.10 there and no longer 0.15 (FF-73, point 4); what is left for the quality pass is the
+     band from 0.05 to 0.10.
   2. No row of `made.test.ts` holds the jambs of an opening. That file holds how far a made file stands out of its
      thing's box (less than 0.15; the farthest stands 0.1450, and 22 (22) of the 57 files held stand more than 0.10
      out). Standing out lets no sight line pass; falling short of the box does, and nothing holds how far a made
