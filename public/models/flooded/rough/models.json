@@ -577,14 +577,54 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 108,
-   "bytes": 7952,
-   "sha256": "3860f405ceed6d29d5ed70eff7802c31e4d02ce971435fb581857d4dfeefa3b1"
+   "triangles": 288,
+   "bytes": 18644,
+   "sha256": "ada7e167422919f9e3a2ac61177480e66a1e34743d7db2359a6ffcbac2e739d2"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-4",
+   "file": "floor-joined-where-the-layout-lists-none-4.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 228,
+   "bytes": 14688,
+   "sha256": "0a2c23790611fae2d504889126762663db260423eca993edc5fb23f7ebeb3761"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-5",
+   "file": "floor-joined-where-the-layout-lists-none-5.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 228,
+   "bytes": 14684,
+   "sha256": "3d337d215aeb11017d72b15822d2d6e641733985323b656681456544c1e5ac77"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-6",
+   "file": "floor-joined-where-the-layout-lists-none-6.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 450,
+   "bytes": 28504,
+   "sha256": "d9a9f3d70d82c0b9372f472321cec0acc9ca01a0dfd96bf72bb1fc2dfdab2490"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-7",
+   "file": "floor-joined-where-the-layout-lists-none-7.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 450,
+   "bytes": 28500,
+   "sha256": "61879e8c1a56c3688bb6e435e0c239cb81473593318f0cf5f07bbcfb48c804bb"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 84112,
+ "triangles": 85468,
  "dressing": [],
  "stone": {
   "solids": 38,

@@ -6317,6 +6317,70 @@
           1
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
+      "loose-stone": {
+        "note": "Loose stone: the small stone that lies loose in the world, which a free hand picks up, carries and throws (the hands' table, `stone`; public/models/hands/stone.glb). A row of its own by the lead's ruling LR-17 of Dec 14, 2026, point 1, because the stone is carried: no surface of the standing world serves it, since with carried01 0 what the look lays by place stays with the world while the stone moves. Its numbers are those of `ripple-ring-carved-stone` row for row, but carried01 1. First values no eye has judged.",
+        "colour": [
+          0.2,
+          0.195,
+          0.175
+        ],
+        "colourNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "darkColour": [
+          0.045,
+          0.044,
+          0.04
+        ],
+        "darkColourNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
+        "roughness01": 0.7,
+        "roughness01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "grainM": [
+          0.7,
+          0.7
+        ],
+        "grainMNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
+        "furrow01": 0.2,
+        "furrow01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
+        "reliefM": 0.006,
+        "reliefMNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0.15,
+        "moss01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How readily moss takes it.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 1,
+        "carried01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 1 here: the stone is picked up, carried in a hand and thrown; this one number is not that of `ripple-ring-carved-stone`, which stands still and has 0.",
+        "mossMaskTimes": 1,
+        "mossMaskTimesNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the hands' builder at 6:42 PM MT, Dec 14, 2026, by the lead's ruling LR-17 of that day, point 1: the number of `ripple-ring-carved-stone` taken as it stands, a first value no eye has judged; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
       }
     },
     "mossMask01": 0.5,

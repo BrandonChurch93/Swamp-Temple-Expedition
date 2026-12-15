@@ -8,8 +8,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { basename } from 'node:path';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { encodePng } from '../../tools/lib/png.mjs';
-import { chunkPlan, encodeArgs, filmSettings, frameDifference, joinFaults, partDifference, partVerdict, reuse, secondProof, shotsOf } from '../../tools/lib/film-core.mjs';
-import { finishChunk, framesThere, joinFilm, proveChunk, proveJoined, runFilm } from '../../tools/lib/film-run.mjs';
+import { chunkPlan, encodeArgs, filmSettings, frameDifference, joinFaults, partDifference, partVerdict, proofCovers, proofFrames, reuse, secondProof, shotsOf } from '../../tools/lib/film-core.mjs';
+import { PROOF_AT_ONCE_BYTES, encodeChunk, finishChunk, framesThere, joinFilm, proofRuns, proveChunk, proveJoined, runFilm } from '../../tools/lib/film-run.mjs';
 
 const config = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
 const { threads, aqMode, preset } = config.film.roughCut.encoder;
@@ -151,6 +151,87 @@ describe('a chunk that stands', () => {
   });
 });
 
+// The lead's rulings of Dec 14, 2026: FC-20 point 4 and FC-22 points 2 to 5. A chunk that stands is used again only
+// where its record's proof names every frame that the step of today asks of it; else it is drawn again and encoded
+// again like any chunk that does not stand (its drawn frames were deleted when its record was written), with its
+// reason in words. The same reading at the join.
+describe('a chunk that stands, by the step of today\'s proof', () => {
+  const settings = filmSettings(given());
+  const chunks = planOf(settings);
+  const within = { pass: true, limit: 3, across: 2, down: 2, worst: { frame: 0, across: 1, down: 1, channel: 'R', value: -2.4 } };
+  const recordOf = (chunk, proof) => ({ id: chunk.id, key: chunk.key, parts: chunk.parts, file: chunk.file, sha256: 'f'.repeat(64), frames: chunk.frames, proof: { pass: true, parts: within, ...proof } });
+  const filesOf = (list) => Object.fromEntries(list.map((chunk) => [chunk.file, 'f'.repeat(64)]));
+  const held = (proof, every, list = chunks) => reuse({ chunks: list, records: Object.fromEntries(list.map((chunk) => [chunk.id, recordOf(chunk, proof)])), files: filesOf(list), second: secondProof(settings), every });
+  // One shot of 8 frames, for steps that do not nest.
+  const long = chunkPlan({ shots: shotsOf({ byFrame: { shots: [{ id: 's01', bar: 1, first: 0, last: 7, frames: 8 }] } }), takes: { s01: takes.s01 }, settings, commit: COMMIT });
+  const stands = 'its key has not changed, its file is the one its record names, its proof passed';
+
+  it('is used again where its record\'s proof names every frame the step of today asks of it', () => {
+    expect(chunks.map((c) => c.frames)).toEqual([4, 4]);
+    // The record as a run of today writes it: the count and the step. Every frame at every frame.
+    expect(held({ frames: 4, every: 1 }, 1).map((c) => [c.reused, c.why])).toEqual([[true, stands], [true, stands]]);
+    // A proof of every frame covers any step.
+    expect(held({ frames: 4, every: 1 }, 30).map((c) => c.reused)).toEqual([true, true]);
+    expect(held({ frames: 4, every: 1 }, 3).map((c) => c.reused)).toEqual([true, true]);
+    // By the frames named, not by dividing: 4 frames at a step of 2 are 0, 2, 3 and at a step of 3 are 0, 3.
+    expect([proofFrames(4, 2), proofFrames(4, 3)]).toEqual([[0, 2, 3], [0, 3]]);
+    expect(held({ frames: 3, every: 2 }, 3).map((c) => c.reused)).toEqual([true, true]);
+    // The same step as the record's.
+    expect(held({ frames: 2, every: 30 }, 30).map((c) => c.reused)).toEqual([true, true]);
+    // A record without its step covers where its count is the chunk's whole count, at any step.
+    expect(held({ frames: 4 }, 1).map((c) => c.reused)).toEqual([true, true]);
+    expect(held({ frames: 4 }, 30).map((c) => c.reused)).toEqual([true, true]);
+    // The same reading at the join.
+    expect(joinFaults({ chunks, records: Object.fromEntries(chunks.map((chunk) => [chunk.id, recordOf(chunk, { frames: 4, every: 1 })])), files: filesOf(chunks), second: secondProof(settings), every: 1 })).toEqual([]);
+    expect(proofCovers({ frames: 4, proof: { frames: 4, every: 1 }, every: 1 })).toEqual({ covers: true, asked: 4, missing: null, why: null });
+  });
+
+  it('is drawn again where its record was made at a step of 30 and the step of today is 1, and says why in words', () => {
+    const why = 'its record\'s proof named 2 of the chunk\'s 4 frame(s) at a step of 30; the step of today (1) asks 4, and frame 1 is among them and was not named: it is drawn again';
+    expect(held({ frames: 2, every: 30 }, 1).map((c) => [c.reused, c.why])).toEqual([[false, why], [false, why]]);
+    expect(proofCovers({ frames: 4, proof: { pass: true, frames: 2, every: 30 }, every: 1 })).toEqual({ covers: false, asked: 4, missing: 1, why });
+    // The same reading at the join: such a chunk is no chunk to join.
+    const records = { s01: recordOf(chunks[0], { frames: 4, every: 1 }), s02: recordOf(chunks[1], { frames: 2, every: 30 }) };
+    expect(joinFaults({ chunks, records, files: filesOf(chunks), second: secondProof(settings), every: 1 })).toEqual([`chunk s02: ${why}`]);
+    // Where no step of today is handed in, the reading is as it was.
+    expect(held({ frames: 2, every: 30 }, null).map((c) => c.reused)).toEqual([true, true]);
+    expect(reuse({ chunks, records, files: filesOf(chunks), second: secondProof(settings) }).map((c) => c.reused)).toEqual([true, true]);
+    // The other reasons come first: a record without the second proof says that, as before.
+    const bare = { ...records.s02, proof: { pass: true, frames: 2, every: 30 } };
+    expect(reuse({ chunks, records: { ...records, s02: bare }, files: filesOf(chunks), second: secondProof(settings), every: 1 })[1].why).toBe('its record holds no second proof that passes by 2 by 2 equal parts and the limit 3');
+  });
+
+  it('is drawn again where the two steps do not nest, though its record holds its step', () => {
+    expect(long.map((c) => c.frames)).toEqual([8]);
+    expect([proofFrames(8, 3), proofFrames(8, 2)]).toEqual([[0, 3, 6, 7], [0, 2, 4, 6, 7]]);
+    const threeThenTwo = 'its record\'s proof named 4 of the chunk\'s 8 frame(s) at a step of 3; the step of today (2) asks 5, and frame 2 is among them and was not named: it is drawn again';
+    const twoThenThree = 'its record\'s proof named 5 of the chunk\'s 8 frame(s) at a step of 2; the step of today (3) asks 4, and frame 3 is among them and was not named: it is drawn again';
+    expect(held({ frames: 4, every: 3 }, 2, long).map((c) => [c.reused, c.why])).toEqual([[false, threeThenTwo]]);
+    expect(held({ frames: 5, every: 2 }, 3, long).map((c) => [c.reused, c.why])).toEqual([[false, twoThenThree]]);
+    // A step that goes into the other evenly is still read by its frames: at 3, the frames at 6 are among them here.
+    expect(held({ frames: 4, every: 3 }, 6, long).map((c) => c.reused)).toEqual([true]);
+    expect(proofFrames(8, 6)).toEqual([0, 6, 7]);
+    // And a finer step that goes in evenly does not cover the coarser record.
+    expect(held({ frames: 3, every: 6 }, 3, long)[0]).toMatchObject({ reused: false, why: 'its record\'s proof named 3 of the chunk\'s 8 frame(s) at a step of 6; the step of today (3) asks 4, and frame 3 is among them and was not named: it is drawn again' });
+    expect(joinFaults({ chunks: long, records: { s01: recordOf(long[0], { frames: 4, every: 3 }) }, files: filesOf(long), second: secondProof(settings), every: 2 })).toEqual([`chunk s01: ${threeThenTwo}`]);
+  });
+
+  it('is drawn again where its record holds neither a count nor a step, a count without its step that is not the whole, or a count that is not its step\'s', () => {
+    const neither = 'its record\'s proof holds neither the count of the frames it named nor the step it was made by; the step of today (1) asks 4 of the chunk\'s 4 frame(s): it is drawn again';
+    expect(held({}, 1).map((c) => [c.reused, c.why])).toEqual([[false, neither], [false, neither]]);
+    // Even at the coarsest step: nothing says which frames were held.
+    expect(held({}, 30)[0]).toMatchObject({ reused: false, why: 'its record\'s proof holds neither the count of the frames it named nor the step it was made by; the step of today (30) asks 2 of the chunk\'s 4 frame(s): it is drawn again' });
+    for (const frames of [0, -1, 2.5, '4', null]) expect(held({ frames }, 1)[0].reused).toBe(false);
+    // A count without its step: 2 of 4 at a step of today of 30 may be the same two frames; nothing says so.
+    const count = 'its record\'s proof named 2 of the chunk\'s 4 frame(s) and does not say at which step; the step of today (30) asks 2, and a count without its step covers only where it is the chunk\'s whole count: it is drawn again';
+    expect(held({ frames: 2 }, 30).map((c) => [c.reused, c.why])).toEqual([[false, count], [false, count]]);
+    for (const every of [0, -3, 1.5, '1', null]) expect(held({ frames: 2, every }, 30)[0].why).toBe(count);
+    // A count beside a step that is not the count that step names: the record does not agree with itself.
+    expect(held({ frames: 3, every: 1 }, 1)[0]).toMatchObject({ reused: false, why: 'its record\'s proof says it named 3 of the chunk\'s 4 frame(s) at a step of 1, and that step names 4: the record does not agree with itself: it is drawn again' });
+    expect(joinFaults({ chunks, records: Object.fromEntries(chunks.map((chunk) => [chunk.id, recordOf(chunk, {})])), files: filesOf(chunks), second: secondProof(settings), every: 1 })).toEqual([`chunk s01: ${neither}`, `chunk s02: ${neither}`]);
+  });
+});
+
 describe('the second proof, on frames made by code', () => {
   mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
   const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-proof-'));
@@ -186,6 +267,42 @@ describe('the second proof, on frames made by code', () => {
     expect(Math.abs(proof.parts.worst.value)).toBeGreaterThan(5);
   });
 
+  it('reads the frames of a proof a few at a time, and its reading and its verdict are those of one read (the lead\'s ruling FC-17 of Dec 14, 2026, point 2b: the proof names every frame)', async () => {
+    // The runs: at most the bound in bytes, at least one frame, every frame once and in its order.
+    const frame = 96 * 54 * 3;
+    expect(PROOF_AT_ONCE_BYTES).toBe(192 * 1024 * 1024);
+    expect(proofRuns([0, 1, 2, 3, 4], { width: 96, height: 54 }, 2 * frame)).toEqual([[0, 1], [2, 3], [4]]);
+    expect(proofRuns([0, 1, 2], { width: 96, height: 54 }, 2 * frame + frame - 1)).toEqual([[0, 1], [2]]);
+    expect(proofRuns([0, 1, 2], { width: 96, height: 54 }, 1)).toEqual([[0], [1], [2]]);
+    expect(proofRuns([0, 1, 2], { width: 96, height: 54 })).toEqual([[0, 1, 2]]);
+    expect(proofRuns([], { width: 96, height: 54 })).toEqual([]);
+    // At the delivery's size 8 frames are read at once: a shot of 360 frames in 45 runs, never 8.96 GB in one.
+    const long = proofRuns(Array.from({ length: 360 }, (_, i) => i), { width: 3840, height: 2160 });
+    expect([long.length, long[0].length, long.flat().length, Math.max(...long.map((some) => some.length)) * 3840 * 2160 * 3 <= PROOF_AT_ONCE_BYTES]).toEqual([45, 8, 360, true]);
+    // A chunk, encoded and with its frames still there: read one frame at a time, two at a time and all at once, the proof is the same, number for number.
+    const { settings, chunk } = prepared('a-few-at-a-time');
+    encodeChunk({ settings, chunk });
+    expect(framesThere(chunk).length).toBe(4);
+    const whole = proveChunk({ settings, chunk });
+    expect(whole.frames.map((f) => f.frame)).toEqual([0, 1, 2, 3]);
+    expect(proveChunk({ settings, chunk, atOnceBytes: frame })).toEqual(whole);
+    expect(proveChunk({ settings, chunk, atOnceBytes: 2 * frame })).toEqual(whole);
+    // A chunk that fails fails alike, in the same words: brought to BT.601, by its parts.
+    const wrong = prepared('a-few-at-a-time-601');
+    encodeChunk({ settings: wrong.settings, chunk: wrong.chunk, args: as601 });
+    const failed = proveChunk({ settings: wrong.settings, chunk: wrong.chunk });
+    expect(failed.parts.pass).toBe(false);
+    expect(proveChunk({ settings: wrong.settings, chunk: wrong.chunk, atOnceBytes: frame })).toEqual(failed);
+    // The joined film against its chunks: the same, one frame at a time and all at once.
+    const joinedSettings = fresh('a-few-at-a-time-joined');
+    const got = await run(joinedSettings);
+    const plan = planOf(joinedSettings);
+    const all = proveJoined({ settings: joinedSettings, plan, file: got.film.file });
+    expect(all.frames.map((f) => f.frame)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(proveJoined({ settings: joinedSettings, plan, file: got.film.file, atOnceBytes: frame })).toEqual(all);
+    expect(proveJoined({ settings: joinedSettings, plan, file: got.film.file, atOnceBytes: 3 * frame })).toEqual(all);
+  });
+
   it('holds the joined film by its parts too: chunks joined in another order whose means are alike are caught', async () => {
     const turned = (given_) => joinFilm({ ...given_, plan: [...given_.plan].reverse() });
     // By the first proof alone the turned film is given: the two shots hold the same colours over the whole frame.
@@ -213,6 +330,38 @@ describe('the second proof, on frames made by code', () => {
     expect((await run(fresh(name, { ...FIRST, parts: SECOND.parts, maxPartDifference: 30 }))).drawn).toEqual([]);
     const settings = fresh(name, { ...FIRST, parts: SECOND.parts, maxPartDifference: 0.01 });
     await expect(run(settings)).rejects.toThrow(/does not enter the join: frame \d+, part .* beyond 0\.01\./);
+  });
+
+  it('uses again a chunk whose record\'s proof covers the step of today, and draws again and encodes again one made at a coarser step (the lead\'s rulings FC-20 point 4 and FC-22 points 2 and 3)', async () => {
+    const name = 'step-of-today';
+    const at = (everyFrames) => fresh(name, { maxMeanDifference: 0.5, everyFrames, ...SECOND });
+    const record = (id) => JSON.parse(readFileSync(rootPath(at(1).folder, 'chunks', `${id}.json`), 'utf8'));
+    const log = () => readFileSync(rootPath(at(1).folder, 'render-log.txt'), 'utf8').trimEnd().split('\n');
+    // Made at a step of 30: of 4 frames the first and the last are held, and the record says so and at which step.
+    const coarse = await run(at(30));
+    expect([coarse.drawn, coarse.reused]).toEqual([['s01', 's02'], []]);
+    expect([record('s01').proof.frames, record('s01').proof.every, record('s02').proof.frames, record('s02').proof.every]).toEqual([2, 30, 2, 30]);
+    const made = [record('s01'), record('s02')];
+    // The same step: both are used again, nothing is drawn.
+    const same = await run(at(30));
+    expect([same.drawn, same.reused]).toEqual([[], ['s01', 's02']]);
+    // Today's step is 1: neither record names every frame asked, so both are drawn again and encoded again, with the
+    // reason in the render log, and their new records hold every frame.
+    const seen = [];
+    const fine = await run(at(1), { draw: (chunk) => { seen.push(chunk.id); draw(chunk); } });
+    expect([fine.drawn, fine.reused]).toEqual([['s01', 's02'], []]);
+    expect(seen.sort()).toEqual(['s01', 's02']);
+    const why = 'its record\'s proof named 2 of the chunk\'s 4 frame(s) at a step of 30; the step of today (1) asks 4, and frame 1 is among them and was not named: it is drawn again';
+    expect(log().at(-1)).toBe(`  drawn (2 chunk(s), 8 frames): s01 (${why}); s02 (${why})`);
+    expect([record('s01').proof.frames, record('s01').proof.every, record('s02').proof.frames, record('s02').proof.every]).toEqual([4, 1, 4, 1]);
+    // The key of a chunk does not hold the step: the files are named as they were.
+    expect([record('s01').key, record('s02').key]).toEqual(made.map((r) => r.key));
+    // Used again at the step of today, and at any coarser one: a proof of every frame covers them.
+    const again = await run(at(1), { draw: () => { throw new Error('nothing is drawn where every chunk stands'); } });
+    expect([again.drawn, again.reused]).toEqual([[], ['s01', 's02']]);
+    expect(log().at(-1)).toBe('  drawn (0 chunk(s), 0 frames): none');
+    const back = await run(at(30), { draw: () => { throw new Error('nothing is drawn where every chunk stands'); } });
+    expect([back.drawn, back.reused]).toEqual([[], ['s01', 's02']]);
   });
 
   it('names a frame of the joined film by its place in the film, not by its place in its chunk', async () => {

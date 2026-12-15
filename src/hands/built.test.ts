@@ -688,4 +688,60 @@ describe('the built things the hands hold', () => {
       expect(() => thingFile(w.world, tool.id)).toThrow(tool.id);
     }
   });
+
+  // The lead's ruling LR-25 of Dec 14, 2026, point 2: the made files of the loose stone stood by their sums in the
+  // register's row alone. Here each is held to the record that names it, and its box to ./things.json. The case walks
+  // the config's own list of stones through the slot a world is made with and the drawing of it, so a stone laid
+  // later, by the same file or by a file of its own, is held by this case as it comes.
+  it('holds every made file of the loose stones to the record that names it: for each stone the config lays, the file it is drawn as, byte for byte by its sha256, each sheet that file wears by its sha256, and the file\'s box as ./things.json says it', () => {
+    const w = new Walk();
+    const n = buildOf(w.world);
+    // hands.build.stones.lie: a stone of a made slot is an entry of that list, named by its unit and its count among that unit's entries.
+    const laid = n.stones.lie.map((lie, i) => `${lie.unit}.${n.stones.lie.slice(0, i + 1).filter((other) => other.unit === lie.unit).length}`);
+    const stones = w.hands.stones?.stones ?? [];
+    expect(laid.length).toBeGreaterThan(0);
+    expect(stones.length).toBeGreaterThan(0);
+    for (const stone of stones) expect(laid, stone.id).toContain(stone.id);
+    const list = drawing.draw(w.hands, 0, w.world);
+    const table = JSON.parse(readFileSync(resolve(ROOT, tools.table.file), 'utf8')) as { maps: Record<string, unknown> };
+    const folder = dirname(resolve(ROOT, tools.table.file));
+    const held = new Set<string>();
+    for (const stone of stones) {
+      // Drawn once, as a built file and as no stand-in: the file held is the one the drawing itself names for this stone.
+      const drawn = list.filter((t) => (t as { piece?: string }).piece === stone.id);
+      expect(drawn.map((t) => t.is), stone.id).toEqual(['model']);
+      const path = (drawn[0] as BuiltModel).file;
+      // The record that names it: the one key of hands.build.toolModels whose file this is; ./model.json holds that key's sum.
+      const keys = Object.keys(n.toolModels).filter((key) => thingFile(w.world, key) === path);
+      expect(keys, `${stone.id}: ${path}`).toHaveLength(1);
+      const [thing] = keys;
+      expect(Object.keys(tools.files), `${stone.id}: ${path}`).toContain(thing);
+      const bytes = readFileSync(resolve(ROOT, path));
+      expect(bytes.length, `${stone.id}: ${path}`).toBe(tools.files[thing].bytes);
+      expect(sha(bytes), `${stone.id}: ${path}`).toBe(tools.files[thing].sha256);
+      held.add(path);
+      // Each sheet the file wears, as the table beside it names it for this file: the record's sum of that sheet.
+      expect([...new Set(primitivesOf(bytes).map((part) => part.material))], `${stone.id}: ${path}`).toEqual(thingMaterials(thing));
+      for (const material of thingMaterials(thing)) {
+        const own = sheetsOf(table, material, path);
+        for (const sheet of own === null ? [] : [own.colour, own.normal, own.height]) {
+          if (sheet === null) continue;
+          expect(Object.keys(tools.sheets), `${stone.id}: ${material}: ${sheet}`).toContain(sheet);
+          const picture = readFileSync(resolve(folder, sheet));
+          expect(picture.length, `${stone.id}: ${material}: ${sheet}`).toBe(tools.sheets[sheet].bytes);
+          expect(sha(picture), `${stone.id}: ${material}: ${sheet}`).toBe(tools.sheets[sheet].sha256);
+          held.add(sheet);
+        }
+      }
+      // Its box: what ./things.json says of the file is what the file's own points say.
+      const points = pointsOf(bytes);
+      const box = thingBox(thing);
+      expect(points.length, `${stone.id}: ${path}`).toBeGreaterThan(0);
+      for (const axis of [0, 1, 2]) {
+        expect(box.min[axis], `${stone.id}: ${path}: the least of axis ${axis}`).toBeCloseTo(Math.min(...points.map((p) => p[axis])), 5);
+        expect(box.max[axis], `${stone.id}: ${path}: the most of axis ${axis}`).toBeCloseTo(Math.max(...points.map((p) => p[axis])), 5);
+      }
+    }
+    expect(held.size).toBeGreaterThan(0);
+  });
 });
