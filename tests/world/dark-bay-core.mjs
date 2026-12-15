@@ -107,6 +107,18 @@ export function faceOf(glb, axis, box) {
 }
 
 /**
+ * What a made file (a .glb, as a buffer) holds that a baked map could lie in: how many images and how many sheets
+ * (textures) its head names, and the names of the unwraps its meshes carry (`TEXCOORD_0`, ...), each once, sorted.
+ */
+export function headOf(glb) {
+  if (glb.readUInt32LE(0) !== 0x46546c67) throw new Error('The file is no .glb.');
+  const json = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'));
+  const unwraps = new Set();
+  for (const mesh of json.meshes ?? []) for (const primitive of mesh.primitives ?? []) for (const name of Object.keys(primitive.attributes ?? {})) if (name.startsWith('TEXCOORD_')) unwraps.add(name);
+  return { images: (json.images ?? []).length, textures: (json.textures ?? []).length, unwraps: [...unwraps].sort() };
+}
+
+/**
  * The fall of the carried light with the distance from its flame, as the build draws it: the square of the
  * distance, held from below at the light's least distance, times the fade to its reach read at the true distance
  * (src/core/models.ts, LEAST_DISTANCE_CHUNK; src/world/outside.ts, wakeLampFall, is the same line for the water).

@@ -1,7 +1,7 @@
 // The tools of the dark bay's test (tests/world/dark-bay-core.mjs), tried on numbers whose answer is known: the
 // test of the page (tests/world/dark-bay.test.mjs) reads frames with them, and what it prints is worth what they are.
 import { describe, expect, test } from 'vitest';
-import { fallOf, flatLight, moveAgainst, poolsOf, roundingOf, spreadOf } from './dark-bay-core.mjs';
+import { fallOf, flatLight, headOf, moveAgainst, poolsOf, roundingOf, spreadOf } from './dark-bay-core.mjs';
 
 /** A wall as the bay's: its face across x, the flames before it on the side of smaller x; a light as the lantern's inside. */
 const FACE = { axis: 0, at: 1.3, side: -1 };
@@ -80,5 +80,23 @@ describe('the tools of the dark bay\'s test', () => {
     expect(roundingOf(100, 400, 400, 2) / roundingOf(100, 400, 400)).toBeCloseTo(Math.SQRT2, 12);
     // A cell of 100 pixels at 4 of 255 each, against the same: each sum is rounded by the root of 100 parts of a step.
     expect(roundingOf(100, 400, 400)).toBeCloseTo(Math.sqrt(2 * 100 * ((0.2126 ** 2 + 0.7152 ** 2 + 0.0722 ** 2) / 12)) / 400, 12);
+  });
+
+  test('the head of a made file says what a baked map could lie in: its images, its sheets and its unwraps', () => {
+    /** A .glb of a head alone: the twelve bytes of the file's start, then the head as one piece padded with spaces. */
+    const glbOf = (head) => {
+      let text = JSON.stringify(head);
+      while (text.length % 4) text += ' ';
+      const out = Buffer.alloc(20 + text.length);
+      out.writeUInt32LE(0x46546c67, 0); out.writeUInt32LE(2, 4); out.writeUInt32LE(out.length, 8);
+      out.writeUInt32LE(text.length, 12); out.writeUInt32LE(0x4e4f534a, 16); out.write(text, 20, 'utf8');
+      return out;
+    };
+    const plain = { meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1, TEXCOORD_0: 2, COLOR_0: 3 } }, { attributes: { POSITION: 4, TEXCOORD_0: 5 } }] }] };
+    expect(headOf(glbOf(plain))).toEqual({ images: 0, textures: 0, unwraps: ['TEXCOORD_0'] });
+    const baked = { images: [{ uri: 'a.png' }], textures: [{ source: 0 }], meshes: [{ primitives: [{ attributes: { POSITION: 0, TEXCOORD_1: 2, TEXCOORD_0: 1 } }] }] };
+    expect(headOf(glbOf(baked))).toEqual({ images: 1, textures: 1, unwraps: ['TEXCOORD_0', 'TEXCOORD_1'] });
+    expect(headOf(glbOf({}))).toEqual({ images: 0, textures: 0, unwraps: [] });
+    expect(() => headOf(Buffer.alloc(24))).toThrow('no .glb');
   });
 });

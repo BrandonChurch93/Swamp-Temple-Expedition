@@ -11,8 +11,8 @@ tests/tools/seq.test.mjs 308 s
 tests/creatures/whole-take.test.ts 276 s
 tests/hands/desk-run.test.mjs 192 s
 tests/hands/page.test.mjs 190 s
+tests/world/dark-bay.test.mjs 183 s
 tests/core/site.test.mjs 162 s
-tests/world/dark-bay.test.mjs 160 s
 tests/hands/dropped-emulator.test.mjs 153 s
 tests/hands/emulator.test.mjs 142 s
 tests/hands/lost-emulator.test.mjs 141 s

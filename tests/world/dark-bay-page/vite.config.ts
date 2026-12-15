@@ -10,9 +10,9 @@
 //   by: `reliefM` of its row in `surfaces.byName`, `wearDeepM` in `surfaces.coursesByName`, `pitDeepM` in
 //   `surfaces.pitsByName`, each 0). Its colours, its stains and every light stay: the lantern lights its faces
 //   flat. It is the control of the test's third measure.
-// - `flat-out`: both at once. The view of the light with the group lantern alone holds, on the wet stone, a
-//   faint mirror of the room's lit mist that is of no group; the same frame with the lantern out is that mirror
-//   alone, and the test takes it off, in the build as it ships and in the control alike.
+// - `flat-out`: both at once. The view of the light with the group lantern alone holds a faint light of no
+//   group; the same frame with the lantern out is that light alone, and the test takes it off, in the build as
+//   it ships and in the control alike.
 //
 // The page, the engine, the config and every other number of the look are the shipped ones. Nothing here
 // ships: `npm run build` never holds it.
