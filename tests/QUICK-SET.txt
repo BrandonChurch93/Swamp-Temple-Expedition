@@ -296,6 +296,7 @@ tests/tools/own-builds.test.mjs
 tests/tools/page-context.test.mjs
 tests/tools/page-door.test.mjs
 tests/tools/page-memory.test.mjs
+tests/tools/pages-one-at-a-time.test.mjs
 tests/tools/parts-hash.test.mjs
 tests/tools/parts-join-more.test.mjs
 tests/tools/parts-join.test.mjs
