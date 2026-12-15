@@ -35,7 +35,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { dirname } from 'node:path';
 import { rootPath } from './config.mjs';
 import { ofHead } from './site-head.mjs';
-import { AT_LEAST_WORDS, HELD_PARTS, kindName, readKinds, readTexels, shown } from './texels-core.mjs';
+import { AT_LEAST_WORDS, HELD_PARTS, WORDS_LIMIT, kindName, readKinds, readTexels, shown } from './texels-core.mjs';
 import { heldWordOf } from './texels-run.mjs';
 import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_KINDS, focalPx, formatTimes, numberOfStep } from '../../src/world/texel-code.mjs';
 
@@ -564,6 +564,10 @@ export function linesOfTake({ name, takePath, takeSha, take, tier, width, height
     }
   }
   lines.push(`texels take: over the ${read} frames read: stand-in pixels in ${standInFrames} frames${standInFrames > 0 ? ` (the most ${standInMost}, in frame ${standInFrame})` : ''}; edge pixels ${edge} in all; frames with no measured pixel ${unmeasured}.`);
+  // The words shown to the walker: how they are counted, that a record does not say whether its site held their
+  // row, and what is not measured behind them. Words only, in every print of a take, a run's and a record's alike
+  // (the lead's ruling TX-10 of Dec 15, 2026, point 1; the line as proposed under TX-9, row 4 (i)).
+  lines.push(`texels take: STATED (the lead's rulings TX-7, point 3, and TX-9, row 2, of Dec 14, 2026): the words shown to the walker are counted in a row of their own, of no pattern, named and let through, only on a site whose commit holds that row. A record does not say whether its site held it: read the commit named above. On a site without it each sheet of words is counted among the stand-in pixels. ${WORDS_LIMIT}`);
   for (const [row, have] of [...plain.entries()].sort((a, b) => a[0] - b[0])) {
     lines.push(`texels take: no pattern${NO_PATTERN_NAMED.includes(row) ? ', named by the lead\'s ruling and let through' : ', which no ruling names: it fails where a judged view shows it'}: ${NO_PATTERN[row] ?? `row ${row}, which the list does not hold`}: in ${have.frames} frames (the most ${have.most} pixels, in frame ${have.frame}).`);
     // The plain tone of a sheet of water: which sheet it lies on, no frame's record says (TX-7, point 4).

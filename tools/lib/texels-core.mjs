@@ -267,6 +267,16 @@ export function shown(number) {
   return Number((Math.floor(number * scale * (1 + 1e-12)) / scale).toPrecision(3)).toString();
 }
 
+/** The row of NO_PATTERN that holds the words shown to the walker (the lead's ruling TX-7 of Dec 14, 2026, point 3). */
+export const WORDS_ROW = NO_PATTERN.findIndex((name) => name.startsWith('the words shown to the walker'));
+
+/**
+ * The known limit of that row, said beside its share in the still's print and as the last sentence of the take's
+ * line of the words (the lead's rulings TX-9-B, row 4, of Dec 14, 2026, and TX-10, point 1, of Dec 15, 2026): the
+ * view writes the whole sheet as the row, so what shows through its clear parts has no number in those pixels.
+ */
+export const WORDS_LIMIT = 'The whole sheet of a line of words is counted, its clear parts with its letters: what stands behind a sheet is not measured in those pixels.';
+
 const hundredths = (share) => (share === null ? 'none' : `${(100 * share).toFixed(2)} in 100`);
 
 /** The words for the pixels at the code's least (TX-2, point 4). */
@@ -312,7 +322,7 @@ export function linesOf(got, { view, tier, format, drawn, heldAtM = null, readAt
   }
   if (got.waters.length > 0) lines.push(`texels: water (${got.waters.join(', ')}): the number of a water is of its ripple pattern alone: one texture point of it is the finest length its recipe draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more (TEXEL_WATER_SHARE of src/world/texel-code.mjs). What a water mirrors is not counted. The mark takes no account of water.rippleFade (config/look.json), by which a recipe lets a ripple go out where the picture cannot hold it.`);
   if (got.parts.length > 0) lines.push(`texels: a pixel is given to a part where one share of the part's colour in the ids view gives the pixel's three bytes, each within ${ID_SLACK} of a count (ID_SLACK), at a share of ${ID_LEAST_SHARE} or more (ID_LEAST_SHARE): tools/lib/texels-core.mjs.`);
-  for (const row of got.noPattern) lines.push(`texels: no pattern${row.ruled ? ', named by the lead\'s ruling and let through' : ', which no ruling names: it fails'}: ${row.name}: ${row.pixels} pixels (${hundredths(got.pixels > 0 ? row.pixels / got.pixels : null)} of the view).`);
+  for (const row of got.noPattern) lines.push(`texels: no pattern${row.ruled ? ', named by the lead\'s ruling and let through' : ', which no ruling names: it fails'}: ${row.name}: ${row.pixels} pixels (${hundredths(got.pixels > 0 ? row.pixels / got.pixels : null)} of the view).${row.row === WORDS_ROW ? ` ${WORDS_LIMIT}` : ''}`);
   const said = `${got.bar} texture points per pixel, or more, on everything in a judged view (quality.measures.texelsPerPixelMin)`;
   const through = got.named > 0 ? `; ${got.named} pixels of a surface with no pattern that the lead has named are let through (${hundredths(got.namedShare)} of the view)` : '';
   if (readAt !== null) lines.push(`texels: NO PASS LINE: ${view} is not the view the measure is read at; it is read at ${readAt}.`);

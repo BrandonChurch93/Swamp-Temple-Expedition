@@ -2,7 +2,7 @@
 // a round trip of the number and of the class, the pixels that are no code (an edge that was smoothed, a picture
 // that light or tone touched), and what the look's own code says of each surface for the view (src/world/texels.ts).
 // The pixel's own program is held to hand numbers in the browser by tests/world/texels-truth.test.mjs.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -251,6 +251,29 @@ describe('what the look says of a surface for the view', () => {
     expect(wayOf(new THREE.RawShaderMaterial({ uniforms: { uLetters: { value: null } } }), null)).toEqual({ way: 'fixed', cls: TEXEL_STAND_IN, bits: 0 });
     expect(wayOf(new THREE.ShaderMaterial({ uniforms: { uLetters: { value: new THREE.Texture() } } }), null)).toEqual({ way: 'fixed', cls: TEXEL_STAND_IN, bits: 0 });
     expect(isWordsSheet(new THREE.MeshStandardMaterial())).toBe(false);
+  });
+
+  it('holds the six files that name uLetters: the view lets through any raw program that holds a uniform of that name with a texture, so a new holder is seen here (TX-10, point 2)', () => {
+    // Read by code alone, over the folders the lead named (TX-9-B, row 3): every file of text under src, tools, tests
+    // and pipeline. The words' own drawer (src/core/words.ts) is the one hand that makes such a surface for the
+    // world; its case and the small world's look read the name and make none; the other three are the view's own.
+    const named: string[] = [];
+    const walk = (folder: string) => {
+      for (const e of readdirSync(resolve(root, folder), { withFileTypes: true })) {
+        const path = `${folder}/${e.name}`;
+        if (e.isDirectory()) { if (e.name !== 'node_modules') walk(path); }
+        else if (/\.(ts|tsx|mts|cts|mjs|cjs|js|jsx|json|glsl|vert|frag|html|md|txt|py)$/.test(e.name) && readFileSync(resolve(root, path), 'utf8').includes('uLetters')) named.push(path);
+      }
+    };
+    for (const folder of ['src', 'tools', 'tests', 'pipeline']) walk(folder);
+    expect(named.sort()).toEqual([
+      'src/core/letters.test.ts',
+      'src/core/words.ts',
+      'src/world/texels.ts',
+      'tests/core/small-world/small-look.ts',
+      'tests/world/texel-code.test.ts',
+      'tests/world/texels-page/main.ts',
+    ]);
   });
 
   it('recipeMark takes the least of the three and names where it stands', () => {

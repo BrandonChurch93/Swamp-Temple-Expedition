@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { measuresTable } from '../../tools/measure.mjs';
-import { AT_LEAST_WORDS, EDGE_SAID_SHARE, HELD_PARTS, ID_LEAST_SHARE, ID_SLACK, NO_PART, idBytesOf, idColourOf, kindName, linesOf, partsByColour, readKinds, readTexels, shown } from '../../tools/lib/texels-core.mjs';
+import { AT_LEAST_WORDS, EDGE_SAID_SHARE, HELD_PARTS, ID_LEAST_SHARE, ID_SLACK, NO_PART, WORDS_LIMIT, WORDS_ROW, idBytesOf, idColourOf, kindName, linesOf, partsByColour, readKinds, readTexels, shown } from '../../tools/lib/texels-core.mjs';
 import { TEXELS_FLAGS, heldWordOf, runTexels, walkerStillOf } from '../../tools/lib/texels-run.mjs';
 import { heldAtOf, heldWord } from '../../src/world/texels.ts';
 import { colourOfName } from '../../src/core/standins.ts';
@@ -455,6 +455,21 @@ describe('the rulings TX-3 of Dec 14, 2026, in the reader', () => {
   const format = { name: 'formats.sceneStill', width: 2720, height: 1530, fovWidthDegrees: 70, focalPx: focalPx(2720, 70) };
   const drawn = { width: 2720, height: 1530, fovWidthDegrees: 70 };
   const bar = config.quality.measures.texelsPerPixelMin;
+
+  it('says beside the share of the words shown to the walker that what stands behind a sheet of words is not measured, and says it of no other row (TX-10, point 1)', () => {
+    const got = readTexels({ ...made([...many(2, encodeNumber(4), 'far wall'), ...many(3, bytesOf(TEXEL_NO_PATTERN, WORDS_ROW), 'sign'), ...many(3, bytesOf(TEXEL_NO_PATTERN, 1), 'spray')]), parts: ['far wall', 'sign', 'spray'], bar });
+    const lines = linesOf(got, { view: 'gate.walker', tier: 'film', format, drawn });
+    expect(WORDS_ROW).toBe(3);
+    expect(NO_PATTERN[WORDS_ROW].startsWith('the words shown to the walker')).toBe(true);
+    expect(WORDS_LIMIT).toBe('The whole sheet of a line of words is counted, its clear parts with its letters: what stands behind a sheet is not measured in those pixels.');
+    // The row of the words: its name, its pixels, its share, and the limit as the last sentence.
+    expect(lines).toContain(`texels: no pattern, named by the lead's ruling and let through: ${NO_PATTERN[WORDS_ROW]}: 3 pixels (37.50 in 100 of the view). ${WORDS_LIMIT}`);
+    // The row of water that flies stands as it stood, and the limit is said once in the print.
+    expect(lines).toContain(`texels: no pattern, named by the lead's ruling and let through: ${NO_PATTERN[1]}: 3 pixels (37.50 in 100 of the view).`);
+    expect(lines.filter((line) => line.includes(WORDS_LIMIT))).toHaveLength(1);
+    // A view of words alone still fails: it holds no measured pixel.
+    expect(readTexels({ ...made(many(6, bytesOf(TEXEL_NO_PATTERN, WORDS_ROW), 'sign')), parts: ['sign'], bar }).pass).toBe(false);
+  });
 
   it('lets water that flies through and prints its count and its share of the view, so that a view made mostly of it shows it', () => {
     const got = readTexels({ ...made([...many(2, encodeNumber(4), 'far wall'), ...many(6, bytesOf(TEXEL_NO_PATTERN, 1), 'spray')]), parts: ['far wall', 'spray'], bar });

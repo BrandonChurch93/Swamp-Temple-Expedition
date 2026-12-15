@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { KINDS_WORD, MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, kindsOver, kindsPathOf, lowestHoldingOf, lowestOf, recordPathOf, runTexelsTake, runsOf, underSumOf } from '../../tools/lib/texels-take.mjs';
-import { idBytesOf, readTexels } from '../../tools/lib/texels-core.mjs';
+import { WORDS_LIMIT, idBytesOf, readTexels } from '../../tools/lib/texels-core.mjs';
 import { TEXEL_KINDS, TEXEL_MEASURED, TEXEL_STAND_IN, bytesOf, encodeNumber, focalPx, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
 import { TEXELS_KINDS, TEXELS_KINDS_ASKED, heldAtOf } from '../../src/world/texels.ts';
 
@@ -305,6 +305,22 @@ describe('a run over a take', () => {
     expect(said[0]).toContain('names no sheet');
     // It stands under the row of the plain tone itself.
     expect(lines[lines.indexOf(said[0]) - 1]).toContain('the plain tone of a sheet of water');
+  });
+
+  it('says in one line, after the row of the stand-in pixels in every print of a take, how the words shown to the walker are counted and what is not measured behind them (TX-10, point 1)', async () => {
+    const path = join(folder, 'words-line.json');
+    const made = await run(pageOf(), { recordPath: path });
+    const { lines } = await runTexelsTake({ flags: { texels: true, take: 'whole', record: true }, config: small, capture: {}, recordPath: path });
+    // The line as the lead took it, letter for letter (TX-9, row 4 (i), built on the word of TX-10, point 1).
+    const line = 'texels take: STATED (the lead\'s rulings TX-7, point 3, and TX-9, row 2, of Dec 14, 2026): the words shown to the walker are counted in a row of their own, of no pattern, named and let through, only on a site whose commit holds that row. A record does not say whether its site held it: read the commit named above. On a site without it each sheet of words is counted among the stand-in pixels. The whole sheet of a line of words is counted, its clear parts with its letters: what stands behind a sheet is not measured in those pixels.';
+    expect(line.endsWith(WORDS_LIMIT)).toBe(true);
+    for (const print of [made.lines, lines]) {
+      // Once, and straight after the row of the stand-in pixels: a run that draws and a print from the record alike.
+      expect(print.filter((row) => row === line)).toHaveLength(1);
+      expect(print[print.indexOf(line) - 1]).toMatch(/^texels take: over the \d+ frames read: stand-in pixels in \d+ frames/);
+      // The commit it sends the reader to stands above it.
+      expect(print.slice(0, print.indexOf(line)).some((row) => row.includes('on the site of commit'))).toBe(true);
+    }
   });
 
   it('gives a held thing at arm\'s length as well: its lowest frame once more, with the word of the set distance', async () => {
