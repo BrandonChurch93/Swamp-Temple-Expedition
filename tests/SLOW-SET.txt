@@ -5,12 +5,14 @@
 tests/core/page.test.mjs 1181 s
 src/perform/whole.test.ts 603 s
 tests/tools/determinism.test.mjs 487 s
+tests/world/boardwalk-light.test.mjs 381 s
 tests/hands/reading-places.test.mjs 363 s
 tests/tools/preset.test.mjs 325 s
 tests/tools/seq.test.mjs 308 s
 tests/creatures/whole-take.test.ts 276 s
 tests/hands/desk-run.test.mjs 192 s
 tests/hands/page.test.mjs 190 s
+tests/world/dark-bay.test.mjs 183 s
 tests/core/site.test.mjs 162 s
 tests/hands/dropped-emulator.test.mjs 153 s
 tests/hands/emulator.test.mjs 142 s
