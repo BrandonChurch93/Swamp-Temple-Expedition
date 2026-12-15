@@ -5,7 +5,7 @@
 // Two scripted runs: one of made-up ticks (beds that cross over, cues, a set-back, a room that changes), and one of
 // the walk itself, the short take of the landing, stepped here tick by tick by the walk's own stepState with what
 // the page would be handed after each tick (src/sound/of-walk.ts). Nothing is drawn and no sound is made.
-// The whole take is held the same way in ./live-whole.test.ts, which is slow.
+// The whole take is held the same way in ../apart-sound/live-whole.test.ts, which is slow.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';

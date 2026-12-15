@@ -28,7 +28,7 @@ import { runsAtOfWalk, voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk
 import { placeAt } from '../../src/sound/places.ts';
 import { BOAT_STATES, isOutside } from '../../src/sound/triggers.ts';
 import { voiceAfter, voiceStart, type VoiceKept } from '../../src/sound/voice.ts';
-import { HighestSum, Written, heldTo } from './live-output.ts';
+import { HighestSum, Written, heldTo } from '../sound/live-output.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const NO_CLOCK = 0;

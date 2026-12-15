@@ -1,6 +1,6 @@
 // A made-up sound output for the tests of the live voice (src/sound/live.ts): it makes no sound and only writes down
 // what is asked of it. It refuses what no layer may ask of a real one: a sound started twice, and a set or an end of
-// a sound that does not sound. No test file: ./live.test.ts and ./live-whole.test.ts use it.
+// a sound that does not sound. No test file: ./live.test.ts and ../apart-sound/live-whole.test.ts use it.
 import { expect } from 'vitest';
 import type { SoundOutput } from '../../src/sound/live.ts';
 import type { Ask, RoomAsk } from '../../src/sound/voice.ts';

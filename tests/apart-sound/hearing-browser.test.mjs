@@ -29,9 +29,9 @@ const ROOT = resolve(import.meta.dirname, '..', '..');
 const config = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8'));
 /** The made-up site: nothing stands at it but what this file answers. */
 const SITE = 'http://hearing.test';
-const PAGE = '<!doctype html><title>The hearing</title><button id="button">A button</button><script type="module" src="/tests/sound/hearing-page.ts"></script>';
+const PAGE = '<!doctype html><title>The hearing</title><button id="button">A button</button><script type="module" src="/tests/apart-sound/hearing-page.ts"></script>';
 /** What the page may ask for: itself, and code of the tree under these folders. */
-const CODE = /^\/(src|tests\/sound)\/[A-Za-z0-9/_.-]+\.ts$/;
+const CODE = /^\/(src|tests\/apart-sound)\/[A-Za-z0-9/_.-]+\.ts$/;
 
 /** How far a level read may stand from the level asked, in decibels, either way. */
 const TOLERANCE_DB = 0.1;
