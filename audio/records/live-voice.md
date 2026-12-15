@@ -52,7 +52,7 @@ What each of a room's six faces is (stone, water or open) is measured from the l
 
 ## 5. Stage two: the voice on the page (released by the lead on Dec 14, 2026, 4:34 PM MT, point 8)
 
-Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-voice.ts), its door (src/sound/page.ts), the list of the config's keys the sound reads on the page (src/sound/config-paths.ts), and the rows of src/main.ts that hand the walk `stepped`. Held in node against a made-up audio context (tests/sound/device.test.ts, tests/sound/page-voice.test.ts). Nothing of it was run in a browser, and nothing was heard.
+Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-voice.ts), its door (src/sound/page.ts), the list of the config's keys the sound reads on the page (src/sound/config-paths.ts), and the rows of src/main.ts that hand the walk `stepped`. Held in node against a made-up audio context (tests/sound/device.test.ts, tests/sound/page-voice.test.ts), and in a real browser by the hearing (section 8), whose levels are read by code. Nothing was heard.
 
 - Where no pack stood when the site was built, the build calls the world silent and the live voice is not handed over: nothing is made and nothing is asked for. That is so on the machine this was built on.
 - Where the live voice is handed over, the flat voice of cues (src/capture/cue-voice.ts) is handed nothing, so no cue sounds twice, and a take that is played back is silent in the page.
@@ -60,7 +60,7 @@ Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-v
 - The room: no ring in the page for now (the lead, SB-12, row 5). "The device keeps the ring's length and the first echo it is handed, as built." His reason: "how loud the ring stands and what form it has is a matter of what sounds good, and it must be one ruling for the film's mix and the page, so that both ring alike." PROPOSED and not built, kept here as proposed: one key for the ring's level under the sound, and as form one delay of the first echo's length, fed back so that it has died away after the ring's length.
 - OPEN: no bound at the device's end. Many sounds at once are added as they are asked; nothing holds their sum under full scale. No guard is built now (the lead, SB-12, row 6); he rules on one after the measure of the highest sum through the kept takes.
 - OPEN, the lead's word (SB-12, row 6): "a guard against a sum over full scale must stand before any pack reaches a copy that a person hears in a headset".
-- OPEN: a hearing in a real browser. The gains, the sides, the muffle and the loops as a browser's own engine gives them are not measured yet.
+- The hearing in a real browser is built (section 8): the gains, the sides and a sound that runs round, as a browser's own engine gives them, are measured there. OPEN still: the muffle as a browser's engine gives it is not measured; and the page of the built site, with the walk's own world, is the runner's.
 - OPEN: the length of a sound. The sums end a sound that is no loop by the sound list's length; the device plays the slice's own length from the pack index. The two may differ.
 - The pack index of the repo (audio/packs.json, its placing a placeholder) holds one bed, A07; the other beds have no slice and stay silent on the page.
 - What the sums leave out and name is not said on the page: it is counted by its wording (src/sound/page-voice.ts, `leftOut`).
@@ -90,3 +90,30 @@ All of these are the lead's ruling of Dec 14, 2026: "starting places, not heard,
   - Within the escape these beds begin and end whole at the tick the state changes: the cross-over of beds is ruled for the edge of two units, and no rule gives one within a unit.
   - This replaces the rule of 3:57 PM MT for A19 (from the cue of the wave that has passed the boat, or from the state escape.away where a walk reaches that first).
 - PROPOSED for the kit, one sentence, not laid in: "The table names the unit of a bed; where the walk's bed rows name acts, a bed begins and ends within its unit at those acts."
+
+## 8. The hearing: the live voice in a real browser, its levels read by code (the lead, SB-12, rows 2 and 3)
+
+The file is tests/sound/hearing-browser.test.mjs; what runs in the page is tests/sound/hearing-page.ts. The browser is the workspace's own with no window. The page is an empty one: the test hands it the hearing's page side and the files of src/sound it reads, each as the tree has it, not bundled. The sound is a tone made by code in the page (a file of silence, a tone of 480 Hz, silence, a tone of 960 Hz, at full scale): no kept sound, no bought sound, no pack, nothing of a sound model. No picture is made and none is opened. The world of the voice is made up (one bed that runs round, placed where the tick says, and one cue); the numbers of the sums are the config's.
+
+How it runs: alone (no other run at that time, one worker), by `npm test -- tests/sound/hearing-browser.test.mjs`. It waits on the device's own clock and on the page's state. Beside other runs the page may stall and the reading of the cue come too late; the case then fails and says so. A whole run of tests/sound on the builder's machine leaves it out by naming the other files.
+
+What a reading is: two meters, one a side, stand between the device and the browser's output. A meter keeps its last 32768 samples (0.743 s at the 44100 samples a second the browser gave). A reading cuts them into blocks of a sixtieth of a second and fits the two tones to each block.
+
+The tolerance: a level read may stand 0.1 dB from the level asked, either way. A cue that was not begun must read 30 dB or more under the level it was asked at.
+
+MEASURED on the builder's machine, Dec 14, 2026 (the file prints these rows at each run; 4 runs alone, 7 of 7 cases green in each, 9.45 to 9.73 s):
+
+- (a) Before a press, 3 ticks handed (the tone at each, a cue at the second), a pointer moved over the page and its button: audio contexts made in the page 0; files asked of the device 0; askings of the page after its code stood 0; sounds begun 0; the tone waits; the cue is counted as missed.
+- (b) A key pressed, the tone at 1.414 m to the right: asked -21.010 dB (left -33.851 dB, right -21.242 dB); read -21.011 dB (left -33.851 dB, right -21.243 dB), over 2 windows, every block of each.
+- (b) The tone at 8.485 m to the left: asked -36.573 dB (left -36.805 dB, right -49.414 dB); read -36.574 dB (left -36.806 dB, right -49.414 dB). From near to far the level falls by 15.563 dB as read and as asked.
+- (b) A button pressed, the tone at 1.414 m to the left: asked left -21.242 dB, right -33.851 dB; read left -21.243 dB, right -33.851 dB.
+- (d) A cue asked before the press: counted as missed, and in the window that holds all since the press its tone reads 56.0 dB or more under the level it was asked at; sounds begun 1, the tone alone.
+- (d) A cue asked while its pack was on its way (the pack's bytes held back by the hearing): counted as missed; after the pack came its tone reads 58.6 dB or more under the level it was asked at.
+- (d) A cue asked once the pack was there, at 1.414 m to the right, at 1.0048 times its speed (the sums' own change of pitch): asked left -14.586 dB, right -1.977 dB; read left -14.599 dB, right -1.990 dB; it holds 15 blocks, its length in the file at that speed being 14.9.
+- (c) A take played back: the page's own door (src/sound/page.ts) with no tick handed, as src/capture/interface.ts hands none when a take is played back, a key and a button pressed: voices made 0; audio contexts made in the page 0; askings of the page 0. The same door handed 3 ticks of a visitor's walk and a key pressed: voices made 1, audio contexts 1, the tone at the level asked.
+- The largest difference between a level read and the level asked, over every reading of a run: 0.0129 dB (the cue played off its own speed); for the tone that runs round, 0.0003 dB.
+- Six faults put into src/sound/device.ts by hand, one at a time, and taken out again (none is in the tree): a cue that cannot begin waits and begins late; the sides swapped; the level 0.2 dB up; a device made with no touch; the turn of a sound that runs round takes in the silence after its slice; a tick's new gains not led to. The file was red at each.
+
+UNKNOWN: how any of it sounds. These are levels read by code, and nobody has listened.
+
+NOT MEASURED here: the muffle; the ring (none is made); a sum of many sounds; the walk's own world and the kept packs in a browser; the page of the built site and a take played back in it (the runner's files); any headset.

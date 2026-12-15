@@ -233,6 +233,7 @@ tests/sound/files.test.mjs
 tests/sound/fix.test.mjs
 tests/sound/format.test.mjs
 tests/sound/hand-over.test.ts
+tests/sound/hearing-browser.test.mjs
 tests/sound/ledger.test.mjs
 tests/sound/life.test.ts
 tests/sound/live-pure.test.ts
