@@ -324,4 +324,24 @@ describe('the one rule for what the still\'s path may hold (src/build/still-path
       expect([part, `${part}/b.png`, `a/${part}/b.png`, `a/${part}`].filter((path) => mayBeStillPath(path)), part).toEqual([]);
     }
   });
+
+  it('the one list by its numbers: how many paths it holds, how many the rule refuses and how many it takes, each as a number and not as a bound (the reader\'s note, the lead\'s word SP-30 point 7)', () => {
+    // The list as the case above builds it, sign by sign: the same signs, the same five forms, the same two lists before them.
+    const signs = Array.from({ length: 0x180 }, (_, code) => String.fromCharCode(code));
+    const LIST = [...new Set([...TAKEN, ...REFUSED, ...signs.flatMap((sign) => [`page/a${sign}b.png`, `${sign}a.png`, `page/${sign}a.png`, `page/a${sign}/b.png`, `page/a.${sign}.png`])])];
+    const refused = LIST.filter((still) => !mayBeStillPath(still));
+    const taken = LIST.filter((still) => mayBeStillPath(still));
+    expect([signs.length, TAKEN.length, REFUSED.length]).toEqual([384, 6, 35]);
+    expect([LIST.length, refused.length, taken.length]).toEqual([1941, 1613, 328]);
+    expect(refused.length + taken.length).toBe(LIST.length);
+    // Both who use the rule refuse that many and take that many.
+    expect(LIST.filter((still) => saidBy(() => stillOf({ page: { still } }, () => true)) !== null).length).toBe(refused.length);
+    expect(LIST.filter((still) => saidBy(() => pathOfStill({ page: { still } })) !== null).length).toBe(refused.length);
+    // What is taken, by its form: the 63 signs of a name (26 small letters, 26 capitals, 10 digits, the underscore), the hyphen, and inside a part the dot; between two parts the slash.
+    const named = signs.filter((sign) => /^[A-Za-z0-9_]$/.test(sign));
+    expect(named.length).toBe(63);
+    expect(signs.filter((sign) => mayBeStillPath(`page/a${sign}b.png`)).join('')).toBe([...named, '-', '.', '/'].sort().join(''));
+    expect(signs.filter((sign) => mayBeStillPath(`${sign}a.png`)).join('')).toBe([...named, '-'].sort().join(''));
+    expect(signs.filter((sign) => mayBeStillPath(`page/a${sign}/b.png`)).join('')).toBe([...named, '-'].sort().join(''));
+  });
 });
