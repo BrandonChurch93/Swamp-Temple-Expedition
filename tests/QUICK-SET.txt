@@ -65,6 +65,7 @@ src/scenes/flooded/flooded.test.ts
 src/scenes/flooded/made-stray.test.ts
 src/scenes/flooded/made.test.ts
 src/scenes/flooded/throat.test.ts
+src/scenes/flooded/whole-width.test.ts
 src/scenes/gate/gate.test.ts
 src/scenes/gate/models.test.ts
 src/scenes/gate/stone.test.ts

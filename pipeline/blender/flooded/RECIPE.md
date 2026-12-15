@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 53 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 31 of `walk_builder`'s takes 1 to 54, which read `stand-in`: a row's word changes on the lead's word only. 4 are drawn grey.
+`src/scenes/flooded/parts.json` holds 61 rows, and all 61 read `built` (counted by code, Dec 14, 2026, 4:56 PM MT, on `agent/flooded-floor`). 60 name a made file, which the page draws, each made by a script on a bake line that its row names: 27 on `agent/walk-rooms-bake`, 26 on `agent/scenes-far-bake` (of them the joined floors 1 to 3), 4 on `agent/flooded-floor-bake` (the joined floors 4 to 7) and 3 on `agent/hero-bake`. 1 is drawn by code and names no made file. The table below lists 31 of the 60; four of its counts stood behind the table of `public/models/flooded` and are set to it by code on that day (the pale roots, the sunken head on its side, the sunken plank, the landing at the foot of the stair). The seven joined floors stand in the table under it.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -31,7 +31,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 7,432 |
 | Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 28,538 |
 | Left wall, near part | `left-wall-near-part.glb` | 66,302 |
-| Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
+| Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 4,208 |
 | Right wall | `right-wall.glb` | 51,730 |
 | Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 60,974 |
 | Ring under the surface | `ring-under-the-surface.glb` | 2,048 |
@@ -40,15 +40,27 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Ring, right wall far head (half in the water) | `ring-right-wall-far-head-half-in-the-water.glb` | 560 |
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 4,104 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 8,120 |
-| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 10,440 |
+| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 21,110 |
 | Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 90,236 |
-| Sunken plank | `sunken-plank.glb` | 162 |
+| Sunken plank | `sunken-plank.glb` | 1,148 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
 | Wading ledge: in front of the back wall | `wading-ledge-in-front-of-the-back-wall.glb` | 1,342 |
-| Wading ledge: landing at the foot of the stair | `wading-ledge-landing-at-the-foot-of-the-stair.glb` | 910 |
+| Wading ledge: landing at the foot of the stair | `wading-ledge-landing-at-the-foot-of-the-stair.glb` | 1,154 |
 
-Drawn grey: Water of the flooded room; Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
+Drawn by code, with no made file: Water of the flooded room. No row is drawn grey: the joined floors, which this line named as drawn grey, are made stones since Dec 11 (1 to 3) and Dec 14, 2026 (4 to 7).
+
+| The joined floors (no row of the layout; `joinsOf` of the code) | Made file (full set) | Triangles | Smaller set | Script: line, commit, path |
+|---|---|---|---|---|
+| Floor joined where the layout lists none, 1 | `floor-joined-where-the-layout-lists-none-1.glb` | 448 | 164 | `agent/scenes-far-bake`, `b4476878`, `pipeline/blender/flooded/joined-floors.sh` |
+| Floor joined where the layout lists none, 2 | `floor-joined-where-the-layout-lists-none-2.glb` | 180 | 108 | `agent/scenes-far-bake`, `b4476878`, `pipeline/blender/flooded/joined-floors.sh` |
+| Floor joined where the layout lists none, 3 | `floor-joined-where-the-layout-lists-none-3.glb` | 404 | 288 | `agent/scenes-far-bake`, `91648b4f`, `pipeline/blender/flooded/joined-floors.sh` |
+| Floor joined where the layout lists none, 4 | `floor-joined-where-the-layout-lists-none-4.glb` | 556 | 228 | `agent/flooded-floor-bake`, `c6ff57b2`, `pipeline/blender/flooded/joined-floors.sh` |
+| Floor joined where the layout lists none, 5 | `floor-joined-where-the-layout-lists-none-5.glb` | 556 | 228 | `agent/flooded-floor-bake`, `c6ff57b2`, `pipeline/blender/flooded/joined-floors.sh` |
+| Floor joined where the layout lists none, 6 | `floor-joined-where-the-layout-lists-none-6.glb` | 550 | 450 | `agent/flooded-floor-bake`, `af8d136b`, `pipeline/blender/flooded/joined-floors.sh` |
+| Floor joined where the layout lists none, 7 | `floor-joined-where-the-layout-lists-none-7.glb` | 550 | 450 | `agent/flooded-floor-bake`, `af8d136b`, `pipeline/blender/flooded/joined-floors.sh` |
+
+How the seven are made, and where their scripts lie: the last heading of this file.
 
 The back wall's three carved heads are built from take 41 (the lead's own mail of 7:05 AM MT, Dec 7, 2026, corrected 7:08 AM MT: the three heads only, each inside its box). The back wall's ray is not made: that step stays stopped until the lead's word (n2650, n2700 point 4, n2880 point 4). The two heads on the right wall are built from take 2 (n2880, point 4).
 
@@ -789,3 +801,27 @@ By the deputy's note n4016 of Dec 11, 2026, 1:09 AM MT: "Make each as a built pi
 - Each file: no posed node, no texture, no flat triangle, faces wound outward (MEASURED by code, no picture). Point colours: red moss, green wet, blue openness. The plank and the roots carry `_ALONG`, the way of the grain at each point.
 - 53 files. The full set 822,386 triangles and 35,097,868 bytes, the smaller set 83,468 triangles and 4,536,716 bytes (MEASURED).
 - The three rows read `built`, each with the words "first pass, unjudged" in its name. What carries or stops the walker is as before: no solid, no ground and no walk case is touched.
+
+
+## The joined floors, 1 to 7: how they are made and where their scripts lie (written Dec 14, 2026, 4:56 PM MT, by `flooded_floor_builder`, by the lead's mail FF-16, point 2)
+
+The layout lists no floor at three places of the way through this room, and the code joins one there (`joinsOf`, `src/scenes/flooded/`): floors 1 to 3, each 1.2 m wide under the way's line. Since the lead's ruling FF-4 of Dec 14, 2026, the walk lays a joined floor beside floors 1 and 2 out to the walls on both sides: floors 4 to 7. Each of the seven is drawn as a made stone. No solid and no floor of the walk is a made file: what carries the walker is the box.
+
+Every script named here runs the room's own script, `pipeline/blender/flooded/build.py` of `walk_builder` on `agent/walk-rooms-bake` at `bed5407a89d37f2ca6f8b555931ab324b2c52251` (take 56), unchanged, with other shapes. That script imports `bpy`, so it is not on this branch and is never merged into `main`. The runners and the shapes scripts below import no `bpy` (MEASURED by search, Dec 14, 2026); they stand on bake lines all the same, beside the record of their runs, and `main` holds none of them.
+
+- Floors 1 and 2: `pipeline/blender/flooded/joined-floors.sh` with `pipeline/blender/flooded/joined-floors-shapes.py`, on `agent/scenes-far-bake`, commit `b4476878`. The record: `pipeline/blender/flooded/JOINED-FLOORS.md` on that line.
+- Floor 3, the stone under the far door, made again on Dec 14, 2026 (the lead's ruling FF-15, point 2): the same `pipeline/blender/flooded/joined-floors.sh` on `agent/scenes-far-bake`, commit `91648b4fa0f07d5f8ce1cb519ced1d7de36a17d2`, in a further run with the shapes that `pipeline/blender/flooded/joined-floors-door-shapes.py` writes from `pipeline/blender/flooded/joined-floors-door.json`. The far door sinks its own height and its top is then the floor of the doorway, so the stone's top is left out over the door's plan: there it is a sill 0.17 m under the floor (more than `units.flooded.build.proudM`, so that no measure reads it as floor), and at the floor's height two cheeks run under the wall at each side, to 0.74 m from the middle. The first run of that script still writes floors 1, 2 and the stone 3 of before, byte for byte (MEASURED).
+- Floors 4 and 5, the two stones beside the sill (and floors 6 and 7 as they stood until the row below): `pipeline/blender/flooded/joined-floors.sh` on `agent/flooded-floor-bake`, commit `c6ff57b2ca9a5a2799e0eb7a8c547e851c45b0af`, in a second run with the shapes that `pipeline/blender/flooded/joined-floors-shapes.py` of that line writes from `pipeline/blender/flooded/joined-floors-beside.json`. The record: `pipeline/blender/flooded/JOINED-FLOORS.md` on that line.
+- Floors 6 and 7, the two stones beside the stair foot, made again on Dec 14, 2026 (the lead's ruling FF-19, point 5: no face of them shall stand in the room in front of the made entry walls, and their tops still run under the walls' feet with no bare place): the same `pipeline/blender/flooded/joined-floors.sh` on `agent/flooded-floor-bake`, commit `755999e871e5b2a7b0cbe999558b292457ab0a7a`, in the same second run. `pipeline/blender/flooded/joined-floors-shapes.py` of that commit takes the layout as a fourth word and lays each floor that `underWall` of `pipeline/blender/flooded/joined-floors-beside.json` names as four rows of one name: the slab of the mouth, cut at the layout wall's face toward the way and `mouthM` past it; the bed under the joint, as before; a row under the wall, its top 0.07 m under the floor, that begins `shortM` 0.07 behind the floor's end (0.0518 m behind the walls' layout face); and a row before it whose top lies `lowM` 0.02 under the landing's top, so that the ground is closed before the walls' worn feet. The walls and the landing are read from the layout by their names. MEASURED against the made walls of this branch: the stones lie before the walls' surface at no ray, behind it by 0.0066 m at the least. That commit's run still writes floors 1, 2, 4 and 5 and the stone 3 of before, byte for byte (MEASURED). The record: `pipeline/blender/flooded/JOINED-FLOORS.md` on that line, its last section.
+- Floors 6 and 7 once more on Dec 14, 2026 (the lead's ruling FF-26, point 4: the stones' low row must not lie in the plane of the landing's worn top where the two overlap in plan): the same `pipeline/blender/flooded/joined-floors.sh` on `agent/flooded-floor-bake`, commit `af8d136b541f03312e4e75eb80cda1aa04bad748`, in the same second run. `pipeline/blender/flooded/joined-floors-shapes.py` of that commit lays each of the two as five rows of one name: the row before the walls is cut back by `cutBackM` 0.025 m from the floor's end, so that it begins 0.0068 m behind the landing's box and lies nowhere under the landing, its top `lowM` 0.02 under the landing's top as before; and a fifth row, the lip, closes the ground where it was, from the floor's end to 0.06 m inside the cut row, its top `lipLowM` 0.07 under the landing's top. MEASURED on this branch with the words of `src/scenes/flooded/whole-width.test.ts` (PLANE_M, LAP_M): pairs of faces of a stone and of the landing that look the same way and lie in one plane, before 1 (floor 6) and 3 (floor 7) in the film set, 2 and 2 in the rough set; now 0 in both. That commit's run still writes floors 1, 2, 4 and 5 byte for byte (MEASURED). The record: `pipeline/blender/flooded/JOINED-FLOORS.md` on that line, its last section.
+- Named: the two lines each add a run to a `joined-floors.sh` of their own, begun from the same commit (`dcbad06d`). Neither holds the other's run. To make all seven from one line the two files are joined by hand.
+
+The command, on either line, Blender 4.5.17 LTS headless, about 2 s:
+
+```
+bash pipeline/blender/flooded/joined-floors.sh <the repository> <a folder to work in> <the folder to write> <blender>
+```
+
+It takes the room's script by `git archive` from the walk's commit, and the config, the look, the layout and the inventory from `main` at `ad22a5e4efe84fdc594cdce0f0360d6d970a34e8`. No render; no picture is written, drawn or opened. Written: floors 1 to 3 into the folder, floor 3 made again into `door/`, floors 4 to 7 into `beside/`, each with the smaller set under `rough/` and the run's own table. Of each run only the named floors' files and rows are taken to `public/models/flooded`.
+
+60 files. The full set 825,658 triangles and 35,282,384 bytes, the smaller set 85,468 triangles and 4,666,416 bytes (MEASURED from the two tables, Dec 14, 2026, after floors 6 and 7 were made again; before that 825,314 triangles and 35,261,596 bytes, 85,108 triangles and 4,645,040 bytes).
