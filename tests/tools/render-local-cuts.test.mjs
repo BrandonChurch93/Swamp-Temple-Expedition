@@ -6,10 +6,12 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { basename } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { joinedCovers, proofFrames } from '../../tools/lib/film-core.mjs';
 import { fileFrames, streamKinds } from '../../tools/lib/film-run.mjs';
 import { encodePng } from '../../tools/lib/png.mjs';
 import { DELIVER_FOLDER, DELIVER_RECORD, KEPT, KEPT_FILMS, KEPT_TOO, LIST_NAME, PROMPT_NOT_GIVEN, REFERENCE, REFERENCE_KIND, SOFTWARE_REFERENCE_WORDS, WITH_PROMPT, copyFault, cutsOf, delayedSoundArgs, deliveryNames, listRow, listRows, openingOf, pathFault, reckon, referenceFault, referenceRecord, referenceRecordPath, samePicture, soundDelaySamples, stepOf, waitsWords, withPromptPlan } from '../../tools/lib/render-local-core.mjs';
 import { cleanFilmsStep, deliverStep, pictureSha256 } from '../../tools/lib/render-local-cuts.mjs';
+import { standingFilm } from '../../tools/lib/render-local-cuts.mjs';
 import { REFERENCE_STILL, placeFault, runReference } from '../../tools/lib/render-local-reference.mjs';
 import { runLocal } from '../../tools/render-local.mjs';
 
@@ -282,6 +284,26 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
       for (const film of ['film.mp4', 'with-prompt.mp4']) expect(streamKinds(`${folder}/${film}`)).toEqual([{ kind: 'video', codec: 'h264' }, { kind: 'audio', codec: 'aac' }]);
       expect(first.record.cuts).toMatchObject({ withoutPrompt: { cut: 'Without Prompt', file: `${folder}/film.mp4`, frames: 18 }, withPrompt: { cut: 'With Prompt', made: true, file: `${folder}/with-prompt.mp4`, frames: 23, opening: { drawn: true }, soundMovedOnSamples: 8000 } });
       expect(json(`${folder}/render-local.json`).film).toEqual(JSON.parse(JSON.stringify(first.record)));
+    });
+
+    it('holds in the proof of each cut\'s record the step and each chunk\'s id and count of frames; in the With Prompt cut the rows after the opening are the body\'s own, by id and by count (the lead\'s ruling FC-26, points 2 and 3)', () => {
+      const body = json(`${folder}/film.json`); const withPrompt = json(`${folder}/with-prompt.json`);
+      const step = configOf().tools.film.proof.everyFrames;
+      expect([body.proof.every, withPrompt.proof.every]).toEqual([step, step]);
+      expect(body.proof.chunks).toEqual([{ id: 's01', frames: 6 }, { id: 's02', frames: 4 }, { id: 's03', frames: 8 }]);
+      expect(withPrompt.proof.chunks[0]).toEqual({ id: 'prompt', frames: 5 });
+      // Point 3c: the rows after the opening carry the same ids and the same counts as the body's record.
+      expect(withPrompt.proof.chunks.slice(1)).toEqual(body.proof.chunks);
+      for (const record of [body, withPrompt]) {
+        // Point 3a: the ids of proof.chunks are the ids of the record's own chunk rows, in the same order.
+        expect(record.proof.chunks.map((row) => row.id)).toEqual(record.chunks.map((row) => row.id));
+        // Point 3b: the counts add up to the film's count, and what the step names over them to the proof's own count.
+        expect(record.proof.chunks.reduce((sum, row) => sum + row.frames, 0)).toBe(record.frames);
+        expect(record.proof.chunks.reduce((sum, row) => sum + proofFrames(row.frames, step).length, 0)).toBe(record.proof.frames);
+        expect(joinedCovers({ record, every: step })).toEqual({ covers: true, why: null });
+      }
+      // The With Prompt cut's own chunk rows are as they were: an id and a key.
+      for (const row of withPrompt.chunks) expect(Object.keys(row)).toEqual(['id', 'key']);
     });
 
     it('holds the same film in both: every frame of the body is, pixel for pixel, the frame of the With Prompt cut five frames on', () => {
@@ -706,5 +728,84 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
       expect(readme).toContain('`out/work/render-local/reference/reference.json`');
       expect(readme).toContain('npm run render:local -- --test --reference out/work/render-local/reference/reference.png');
     });
+  });
+});
+
+// The lead's rulings FC-24 of Dec 14, 2026, point 6 (the builder's F1), and FC-26 (way B): render:local read a joined
+// film as standing by its bytes and its sha256 alone, so a film joined and proven at a step of 30 stood at a step of 1.
+// The proof of its record holds the step and each chunk's id and count of frames now, and the film is asked what a
+// chunk is asked.
+describe('a joined film that stands for render:local, by the step of today\'s proof', () => {
+  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+  const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'render-local-standing-'));
+  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+  const folder = `out/work/tests/${basename(scratch)}`;
+  // The film's bytes are not read as a film here: the question is asked of the record, once the bytes are the record's.
+  const lay = (name, value) => {
+    const file = `${folder}/${name}.mp4`; const record = `${folder}/${name}.json`;
+    const bytes = Buffer.from(`the bytes of ${name}`);
+    writeFileSync(rootPath(file), bytes);
+    writeFileSync(rootPath(record), JSON.stringify({ file, sha256: sha(bytes), bytes: bytes.length, frames: 18, commit: COMMIT, ...value }));
+    return { file, record, bytes: bytes.length, sha256: sha(bytes) };
+  };
+  const rows = [{ id: 's01', key: 'ka' }, { id: 's02', key: 'kb' }, { id: 's03', key: 'kc' }];
+  const counts = [{ id: 's01', frames: 6 }, { id: 's02', frames: 4 }, { id: 's03', frames: 8 }];
+  const not = (film, words) => ({ why: `${film.file} is the film its record names, and the proof of that record does not cover what today's step asks: ${words}` });
+
+  it('with the step and proof.chunks in its record: stands where its proof covers today\'s step, and does not where it was made at a wider one, though the bytes are the record\'s', () => {
+    const fine = lay('with-both-fine', { proof: { pass: true, frames: 18, every: 1, chunks: counts }, chunks: rows });
+    expect(standingFilm({ ...fine, every: 1 })).toMatchObject({ bytes: fine.bytes, sha256: fine.sha256, record: { proof: { frames: 18, every: 1 } } });
+    const coarse = lay('with-both-coarse', { proof: { pass: true, frames: 6, every: 30, chunks: counts }, chunks: rows });
+    expect(standingFilm({ ...coarse, every: 30 })).toMatchObject({ bytes: coarse.bytes, sha256: coarse.sha256 });
+    expect(standingFilm({ ...coarse, every: 1 })).toEqual(not(coarse, 'its record\'s proof named 2 of the 6 frame(s) of chunk s01 at a step of 30; the step of today (1) asks 6, and frame 1 of that chunk is among them and was not named'));
+    // proof.chunks that names other chunks than the record's own rows: refused, the first chunk that differs named.
+    const other = lay('with-both-other', { proof: { pass: true, frames: 18, every: 1, chunks: [counts[0], counts[2], counts[1]] }, chunks: rows });
+    expect(standingFilm({ ...other, every: 1 })).toEqual(not(other, 'its record\'s proof names other chunks than the record\'s own rows do: at place 2 of the film the proof holds chunk s03 and the record holds chunk s02'));
+  });
+
+  it('without the step in its record: stands only where its proof\'s count is the film\'s whole count of frames', () => {
+    const whole = lay('no-step-whole', { proof: { pass: true, frames: 18, chunks: counts }, chunks: rows });
+    expect(standingFilm({ ...whole, every: 1 })).toMatchObject({ bytes: whole.bytes, sha256: whole.sha256 });
+    const some = lay('no-step-some', { proof: { pass: true, frames: 6, chunks: counts }, chunks: rows });
+    for (const every of [1, 30]) expect(standingFilm({ ...some, every })).toEqual(not(some, `its record's proof named 6 of the film's 18 frame(s) and does not say at which step; the step of today is ${every}, and such a record covers only where its count is the film's whole count`));
+  });
+
+  it('without proof.chunks in its record, as the records before this ruling are: stands only where its proof\'s count is the film\'s whole count of frames', () => {
+    const whole = lay('no-counts-whole', { proof: { pass: true, frames: 18, every: 1 }, chunks: rows });
+    expect(standingFilm({ ...whole, every: 1 })).toMatchObject({ bytes: whole.bytes, sha256: whole.sha256 });
+    // A record as render:local wrote it until now: a count, no step, no proof.chunks. Whole it stands; of a step of 30 it does not.
+    const oldWhole = lay('no-counts-old-whole', { proof: { pass: true, frames: 18 }, chunks: rows });
+    expect(standingFilm({ ...oldWhole, every: 1 })).toMatchObject({ bytes: oldWhole.bytes, sha256: oldWhole.sha256 });
+    const old = lay('no-counts-old', { proof: { pass: true, frames: 6 }, chunks: rows });
+    expect(standingFilm({ ...old, every: 1 })).toEqual(not(old, 'its record\'s proof named 6 of the film\'s 18 frame(s) and does not say at which step; the step of today is 1, and such a record covers only where its count is the film\'s whole count'));
+    const some = lay('no-counts-some', { proof: { pass: true, frames: 6, every: 30 }, chunks: rows });
+    expect(standingFilm({ ...some, every: 30 })).toEqual(not(some, 'its record\'s proof named 6 of the film\'s 18 frame(s) and does not say how many frames each of its chunks holds (proof.chunks); the step of today is 30, and such a record covers only where its count is the film\'s whole count'));
+  });
+
+  it('is still asked for its bytes and its sha256 first, and a record with neither a count nor a step does not stand', () => {
+    const none = lay('neither', { proof: { pass: true }, chunks: rows });
+    expect(standingFilm({ ...none, every: 1 })).toEqual(not(none, 'its record\'s proof holds neither the count of the frames it named nor the step it was made by; the step of today is 1'));
+    const fine = lay('other-bytes', { proof: { pass: true, frames: 18, every: 1, chunks: counts }, chunks: rows });
+    writeFileSync(rootPath(fine.file), 'other bytes');
+    expect(standingFilm({ ...fine, every: 1 }).why).toMatch(/is not the film its record names: the file is 11 bytes/);
+    expect(standingFilm({ file: `${folder}/not-there.mp4`, record: `${folder}/not-there.json`, every: 1 })).toEqual({ why: `${folder}/not-there.mp4 is not there` });
+  });
+
+  it('stops --deliver where a cut was joined and proven at a wider step than today\'s, before anything is copied', () => {
+    const config = configOf();
+    expect(config.tools.film.proof.everyFrames).toBe(1);
+    const run = `${folder}/deliver-run`; const to = `${folder}/deliver-run-deliver`;
+    mkdirSync(rootPath(run), { recursive: true });
+    const cut = (name, value) => {
+      const bytes = Buffer.from(`the bytes of ${name}`);
+      writeFileSync(rootPath(run, `${name}.mp4`), bytes);
+      writeFileSync(rootPath(run, `${name}.json`), JSON.stringify({ file: `${run}/${name}.mp4`, sha256: sha(bytes), bytes: bytes.length, commit: COMMIT, ...value }));
+    };
+    // The body proven at every frame; the With Prompt cut, of the opening and the same chunks, at a step of 30.
+    cut('film', { frames: 18, proof: { pass: true, frames: 18, every: 1, chunks: counts }, chunks: rows });
+    cut('with-prompt', { frames: 23, proof: { pass: true, frames: 8, every: 30, chunks: [{ id: 'prompt', frames: 5 }, ...counts] }, chunks: [{ id: 'prompt', key: 'kp' }, ...rows] });
+    const go = () => deliverStep({ config, say: () => {}, folder: run, deliverFolder: to, named: 'With Prompt', freeGb: () => 500, when: () => 'now' });
+    expect(go).toThrow(new RegExp(`^render:local --deliver stops: both cuts stand, each as its record names it, before either is copied, and the With Prompt cut does not: ${run}/with-prompt\\.mp4 is the film its record names, and the proof of that record does not cover what today's step asks: its record's proof named 2 of the 5 frame\\(s\\) of chunk prompt at a step of 30; the step of today \\(1\\) asks 5, and frame 1 of that chunk is among them and was not named\\. Nothing was copied\\.$`));
+    expect(existsSync(rootPath(to))).toBe(false);
   });
 });

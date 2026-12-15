@@ -9,6 +9,7 @@ import { basename } from 'node:path';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { encodePng } from '../../tools/lib/png.mjs';
 import { chunkPlan, encodeArgs, filmSettings, frameDifference, joinFaults, partDifference, partVerdict, proofCovers, proofFrames, reuse, secondProof, shotsOf } from '../../tools/lib/film-core.mjs';
+import { joinedCovers } from '../../tools/lib/film-core.mjs';
 import { PROOF_AT_ONCE_BYTES, encodeChunk, finishChunk, framesThere, joinFilm, proofRuns, proveChunk, proveJoined, runFilm } from '../../tools/lib/film-run.mjs';
 
 const config = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
@@ -232,6 +233,100 @@ describe('a chunk that stands, by the step of today\'s proof', () => {
   });
 });
 
+// The lead's rulings FC-24 of Dec 14, 2026, point 6, and FC-26 (way B): the proof of a joined film's record says of
+// itself what it read: the step it was made by, the count it named and, in proof.chunks, one row for each chunk in the
+// film's order with its id and its count of frames. The record's own chunk rows stay as they were, an id and a key.
+describe('a joined film that stands, by the step of today\'s proof', () => {
+  // A film of three chunks of 6, 4 and 8 frames, as its record names it.
+  const rows = [{ id: 's01', key: 'ka' }, { id: 's02', key: 'kb' }, { id: 's03', key: 'kc' }];
+  const counts = [{ id: 's01', frames: 6 }, { id: 's02', frames: 4 }, { id: 's03', frames: 8 }];
+  const record = (proof, chunks = rows) => ({ file: 'film.mp4', frames: 18, proof: { pass: true, against: 'its chunks', ...proof }, chunks });
+  const YES = { covers: true, why: null };
+
+  it('with the step and proof.chunks: covers where, in every chunk, every frame today\'s step names is among those its own step named', () => {
+    // What the function that names the frames of a proof names of these chunks: at 1 all 18, at 30 the first and the last of each.
+    expect(counts.map((row) => proofFrames(row.frames, 1).length)).toEqual([6, 4, 8]);
+    expect(counts.map((row) => proofFrames(row.frames, 30))).toEqual([[0, 5], [0, 3], [0, 7]]);
+    expect(joinedCovers({ record: record({ frames: 18, every: 1, chunks: counts }), every: 1 })).toEqual(YES);
+    // Made at 1 it covers a wider step too; made at 30 it covers 30 and not 1.
+    expect(joinedCovers({ record: record({ frames: 18, every: 1, chunks: counts }), every: 30 })).toEqual(YES);
+    expect(joinedCovers({ record: record({ frames: 6, every: 30, chunks: counts }), every: 30 })).toEqual(YES);
+    expect(joinedCovers({ record: record({ frames: 6, every: 30, chunks: counts }), every: 1 })).toEqual({ covers: false, why: 'its record\'s proof named 2 of the 6 frame(s) of chunk s01 at a step of 30; the step of today (1) asks 6, and frame 1 of that chunk is among them and was not named' });
+    // Two steps that do not nest, on one chunk of 8 frames: at 3 the frames 0, 3, 6, 7; at 2 the frames 0, 2, 4, 6, 7.
+    const one = (proof) => ({ file: 'film.mp4', frames: 8, proof: { pass: true, chunks: [{ id: 's01', frames: 8 }], ...proof }, chunks: [{ id: 's01', key: 'ka' }] });
+    expect(joinedCovers({ record: one({ frames: 4, every: 3 }), every: 2 })).toEqual({ covers: false, why: 'its record\'s proof named 4 of the 8 frame(s) of chunk s01 at a step of 3; the step of today (2) asks 5, and frame 2 of that chunk is among them and was not named' });
+    expect(joinedCovers({ record: one({ frames: 5, every: 2 }), every: 3 })).toEqual({ covers: false, why: 'its record\'s proof named 5 of the 8 frame(s) of chunk s01 at a step of 2; the step of today (3) asks 4, and frame 3 of that chunk is among them and was not named' });
+    // The first chunk that does not cover is the one named: here the first two are whole at 3 and the third is not.
+    const mixed = { file: 'film.mp4', frames: 12, proof: { pass: true, frames: 8, every: 3, chunks: [{ id: 'a', frames: 2 }, { id: 'b', frames: 2 }, { id: 'c', frames: 8 }] }, chunks: [{ id: 'a', key: 'ka' }, { id: 'b', key: 'kb' }, { id: 'c', key: 'kc' }] };
+    expect(joinedCovers({ record: mixed, every: 3 })).toEqual(YES);
+    expect(joinedCovers({ record: mixed, every: 1 }).why).toBe('its record\'s proof named 4 of the 8 frame(s) of chunk c at a step of 3; the step of today (1) asks 8, and frame 1 of that chunk is among them and was not named');
+    // A count beside the step that is not the count that step names over its chunks: the record does not agree with itself.
+    expect(joinedCovers({ record: record({ frames: 5, every: 30, chunks: counts }), every: 30 })).toEqual({ covers: false, why: 'its record\'s proof says it named 5 frame(s) at a step of 30, and that step names 6 over its 3 chunk(s): the record does not agree with itself' });
+    // The step begins anew in each chunk and does not count on along the film, as the proof of the joined film reads it
+    // (proveJoined; the lead's ruling FC-29, point 4). Counts the step does not divide tell the two apart: chunks of 7 and
+    // 5 frames at a step of 3 name 0, 3, 6 and 0, 3, 4, six frames; counted on along the film's 12 it would name five.
+    expect([proofFrames(7, 3), proofFrames(5, 3), proofFrames(12, 3)]).toEqual([[0, 3, 6], [0, 3, 4], [0, 3, 6, 9, 11]]);
+    const uneven = (frames) => ({ file: 'film.mp4', frames: 12, proof: { pass: true, frames, every: 3, chunks: [{ id: 'a', frames: 7 }, { id: 'b', frames: 5 }] }, chunks: [{ id: 'a', key: 'ka' }, { id: 'b', key: 'kb' }] });
+    expect(joinedCovers({ record: uneven(6), every: 3 })).toEqual(YES);
+    expect(joinedCovers({ record: uneven(5), every: 3 })).toEqual({ covers: false, why: 'its record\'s proof says it named 5 frame(s) at a step of 3, and that step names 6 over its 2 chunk(s): the record does not agree with itself' });
+    // A step and proof.chunks with no count beside them are reckoned by the step, as a chunk's record is.
+    expect(joinedCovers({ record: record({ every: 1, chunks: counts }), every: 1 })).toEqual(YES);
+  });
+
+  it('without the step: covers only where its proof\'s count is the film\'s whole count of frames', () => {
+    expect(joinedCovers({ record: record({ frames: 18, chunks: counts }), every: 1 })).toEqual(YES);
+    expect(joinedCovers({ record: record({ frames: 18, chunks: counts }), every: 30 })).toEqual(YES);
+    const why = (every) => `its record's proof named 6 of the film's 18 frame(s) and does not say at which step; the step of today is ${every}, and such a record covers only where its count is the film's whole count`;
+    // Six of 18 may be the first and the last of each chunk or any other six: without the step it covers nothing, not even a step of 30.
+    expect(joinedCovers({ record: record({ frames: 6, chunks: counts }), every: 1 })).toEqual({ covers: false, why: why(1) });
+    expect(joinedCovers({ record: record({ frames: 6, chunks: counts }), every: 30 })).toEqual({ covers: false, why: why(30) });
+    // A step that is no whole number above 0 is no step.
+    for (const every of [0, -3, 1.5, '1', null]) expect(joinedCovers({ record: record({ frames: 6, every, chunks: counts }), every: 30 }).why).toBe(why(30));
+  });
+
+  it('without proof.chunks, as the records before this ruling are: covers only where its proof\'s count is the film\'s whole count of frames', () => {
+    expect(joinedCovers({ record: record({ frames: 18, every: 1 }), every: 1 })).toEqual(YES);
+    // A record as the film command and render:local wrote it until now: a count, no step, no proof.chunks.
+    expect(joinedCovers({ record: record({ frames: 18 }), every: 1 })).toEqual(YES);
+    expect(joinedCovers({ record: record({ frames: 6 }), every: 30 }).why).toBe('its record\'s proof named 6 of the film\'s 18 frame(s) and does not say at which step; the step of today is 30, and such a record covers only where its count is the film\'s whole count');
+    const why = 'its record\'s proof named 6 of the film\'s 18 frame(s) and does not say how many frames each of its chunks holds (proof.chunks); the step of today is 30, and such a record covers only where its count is the film\'s whole count';
+    // The step is there and is today's own, and still nothing says which six: the question is asked chunk by chunk.
+    expect(joinedCovers({ record: record({ frames: 6, every: 30 }), every: 30 })).toEqual({ covers: false, why });
+    expect(joinedCovers({ record: record({ frames: 6, every: 30, chunks: null }), every: 30 })).toEqual({ covers: false, why });
+    // Counts in the record's own chunk rows are not read: the proof says of itself what it read, or it does not.
+    expect(joinedCovers({ record: record({ frames: 6, every: 30 }, rows.map((row, at) => ({ ...row, frames: counts[at].frames }))), every: 30 })).toEqual({ covers: false, why });
+  });
+
+  it('holds proof.chunks to the record it stands in: the same ids in the same order as the record\'s chunk rows, the first that differs named, and counts that add up to the film\'s (the lead\'s ruling FC-26, point 3)', () => {
+    const other = (at, was) => `its record's proof names other chunks than the record's own rows do: at place ${at} of the film the proof holds ${was[0]} and the record holds ${was[1]}`;
+    // Two chunks in another order: the first place that differs is the second.
+    expect(joinedCovers({ record: record({ frames: 18, every: 1, chunks: [counts[0], counts[2], counts[1]] }), every: 1 })).toEqual({ covers: false, why: other(2, ['chunk s03', 'chunk s02']) });
+    // Another id at the first place.
+    expect(joinedCovers({ record: record({ frames: 18, every: 1, chunks: [{ id: 'prompt', frames: 6 }, counts[1], counts[2]] }), every: 1 }).why).toBe(other(1, ['chunk prompt', 'chunk s01']));
+    // A row too few in the proof, though its counts add up; a row too few in the record.
+    expect(joinedCovers({ record: record({ frames: 18, every: 1, chunks: [counts[0], { id: 's02', frames: 12 }] }), every: 1 }).why).toBe(other(3, ['no chunk', 'chunk s03']));
+    expect(joinedCovers({ record: record({ frames: 18, every: 1, chunks: counts }, rows.slice(0, 2)), every: 1 }).why).toBe(other(3, ['chunk s03', 'no chunk']));
+    expect(joinedCovers({ record: { ...record({ frames: 18, every: 1, chunks: counts }), chunks: undefined }, every: 1 }).why).toBe(other(1, ['chunk s01', 'no chunk']));
+    // The counts add up to the film's count of frames, or the record does not agree with itself.
+    expect(joinedCovers({ record: record({ frames: 17, every: 1, chunks: [counts[0], counts[1], { id: 's03', frames: 7 }] }), every: 1 })).toEqual({ covers: false, why: 'its record\'s proof holds 17 frame(s) over its 3 chunk(s) (proof.chunks), and the record names a film of 18 frame(s): the record does not agree with itself' });
+    // And what the step names over them adds up to the proof's own count: 18 at a step of 1, 6 at a step of 30.
+    expect(joinedCovers({ record: record({ frames: 17, every: 1, chunks: counts }), every: 1 }).why).toBe('its record\'s proof says it named 17 frame(s) at a step of 1, and that step names 18 over its 3 chunk(s): the record does not agree with itself');
+    // Asked of a record without its step too: a whole count does not carry rows that are another film's.
+    expect(joinedCovers({ record: record({ frames: 18, chunks: [counts[0], counts[2], counts[1]] }), every: 30 }).why).toBe(other(2, ['chunk s03', 'chunk s02']));
+    // Rows that are not each an id and a count of frames are no rows.
+    const no = 'its record\'s proof holds rows of its chunks (proof.chunks) that are not each an id and a count of frames';
+    for (const chunks of [[], 'three', [counts[0], { id: 's02' }, counts[2]], [counts[0], { frames: 4 }, counts[2]], [counts[0], { id: 's02', frames: 0 }, counts[2]], [counts[0], { id: 's02', frames: 2.5 }, counts[2]]]) expect(joinedCovers({ record: record({ frames: 18, every: 1, chunks }), every: 1 })).toEqual({ covers: false, why: no });
+  });
+
+  it('with neither a count nor a step covers nothing, and is asked with a step that is a whole number above 0', () => {
+    expect(joinedCovers({ record: record({}), every: 1 })).toEqual({ covers: false, why: 'its record\'s proof holds neither the count of the frames it named nor the step it was made by; the step of today is 1' });
+    expect(joinedCovers({ record: record({ chunks: counts }), every: 1 })).toEqual({ covers: false, why: 'its record\'s proof holds neither the count of the frames it named nor the step it was made by; the step of today is 1' });
+    expect(joinedCovers({ record: { file: 'film.mp4', frames: 18, chunks: rows }, every: 1 }).covers).toBe(false);
+    expect(joinedCovers({ record: null, every: 1 }).covers).toBe(false);
+    for (const every of [undefined, null, 0, -1, 1.5, '1']) expect(() => joinedCovers({ record: record({ frames: 18, every: 1, chunks: counts }), every })).toThrow(/^the step of today's proof is a whole number above 0 \(tools\.film\.proof\.everyFrames\)$/);
+  });
+});
+
 describe('the second proof, on frames made by code', () => {
   mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
   const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-proof-'));
@@ -362,6 +457,29 @@ describe('the second proof, on frames made by code', () => {
     expect(log().at(-1)).toBe('  drawn (0 chunk(s), 0 frames): none');
     const back = await run(at(30), { draw: () => { throw new Error('nothing is drawn where every chunk stands'); } });
     expect([back.drawn, back.reused]).toEqual([[], ['s01', 's02']]);
+  });
+
+  it('writes into the proof of the joined film\'s record the step it was made by and each chunk\'s id and count of frames, the record\'s own chunk rows staying as they were (the lead\'s rulings FC-24 point 6 and FC-26)', async () => {
+    const name = 'joined-step';
+    const at = (everyFrames) => fresh(name, { maxMeanDifference: 0.5, everyFrames, ...SECOND });
+    const film = () => JSON.parse(readFileSync(rootPath(at(1).folder, 'film.json'), 'utf8'));
+    await run(at(30));
+    const coarse = film();
+    // Two chunks of 4 frames at a step of 30: the first and the last of each, 4 of the film's 8. The step begins anew in
+    // each chunk: counted on along the film's 8 frames it would name 2, the first and the last of the film.
+    expect([coarse.frames, coarse.proof.frames, coarse.proof.every]).toEqual([8, 4, 30]);
+    expect(coarse.proof.chunks).toEqual([{ id: 's01', frames: 4 }, { id: 's02', frames: 4 }]);
+    // The record's own rows: what they held before, and no count.
+    for (const row of coarse.chunks) expect(Object.keys(row).sort()).toEqual(['id', 'key', 'reused', 'why']);
+    expect(coarse.proof.chunks.map((row) => row.id)).toEqual(coarse.chunks.map((row) => row.id));
+    expect(joinedCovers({ record: coarse, every: 30 })).toEqual({ covers: true, why: null });
+    expect(joinedCovers({ record: coarse, every: 1 })).toEqual({ covers: false, why: 'its record\'s proof named 2 of the 4 frame(s) of chunk s01 at a step of 30; the step of today (1) asks 4, and frame 1 of that chunk is among them and was not named' });
+    // The same film at a step of 1: every frame, and the record covers both steps.
+    await run(at(1));
+    const fine = film();
+    expect([fine.frames, fine.proof.frames, fine.proof.every]).toEqual([8, 8, 1]);
+    expect(fine.proof.chunks).toEqual([{ id: 's01', frames: 4 }, { id: 's02', frames: 4 }]);
+    for (const every of [1, 30]) expect(joinedCovers({ record: fine, every })).toEqual({ covers: true, why: null });
   });
 
   it('names a frame of the joined film by its place in the film, not by its place in its chunk', async () => {

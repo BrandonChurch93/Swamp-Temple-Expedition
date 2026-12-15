@@ -15,7 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { constants, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { rootPath } from './config.mjs';
-import { chunkPlan, concatList, joinArgs, joinFaults, reuse, secondProof, streamFaults } from './film-core.mjs';
+import { chunkPlan, concatList, joinArgs, joinFaults, joinedCovers, reuse, secondProof, streamFaults } from './film-core.mjs';
 import { finishChunk, probeStream, proveJoined, readStanding, streamKinds } from './film-run.mjs';
 import { sha256Of, sha256OfFile, writeJson } from './record.mjs';
 import { DELIVER_RECORD, KEPT_FILMS, WITH_PROMPT, copyFault, cutsOf, delayedSoundArgs, deliveryNames, samePicture, soundDelaySamples, withPromptPlan } from './render-local-core.mjs';
@@ -23,7 +23,7 @@ import { DELIVER_RECORD, KEPT_FILMS, WITH_PROMPT, copyFault, cutsOf, delayedSoun
 const ffmpeg = (args, options = {}) => execFileSync('ffmpeg', args, { stdio: ['ignore', 'pipe', 'pipe'], ...options });
 const gb = (bytes) => (bytes / 1e9).toFixed(2);
 const readRecord = (path) => { if (!existsSync(rootPath(path))) return null; try { return JSON.parse(readFileSync(rootPath(path), 'utf8')); } catch { return null; } };
-const proofRecord = (proof) => ({ pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, ...(proof.parts ? { parts: { pass: proof.parts.pass, limit: proof.parts.limit, across: proof.parts.across, down: proof.parts.down, worst: proof.parts.worst } } : {}) });
+const proofRecord = (proof, every, plan) => ({ pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, every, chunks: plan.map((chunk) => ({ id: chunk.id, frames: chunk.frames })), ...(proof.parts ? { parts: { pass: proof.parts.pass, limit: proof.parts.limit, across: proof.parts.across, down: proof.parts.down, worst: proof.parts.worst } } : {}) });
 
 /** The sound of a file as ffprobe reads it: its samples a second and its channels; with the file's own length and sha256. Throws where the file holds no sound. */
 export function soundOf(file) {
@@ -56,13 +56,20 @@ export function openingChunk({ opening, settings, commit }) {
   return { ...chunk, opening: true };
 }
 
-/** A film and its record as they stand now: { bytes, sha256, record }, or the words of why it does not stand. */
-export function standingFilm({ file, record }) {
+/**
+ * A film and its record as they stand now: { bytes, sha256, record }, or the words of why it does not stand. `every`
+ * is the step of today's proof (tools.film.proof.everyFrames): a joined film stands only where the proof its record
+ * holds covers what that step asks (joinedCovers; the lead's rulings FC-24 of Dec 14, 2026, point 6, and FC-26). Its bytes and
+ * its sha256 alone do not say so: a film joined and proven at a wider step is the same file.
+ */
+export function standingFilm({ file, record, every }) {
   if (!existsSync(rootPath(file))) return { why: `${file} is not there` };
   const value = readRecord(record);
   if (!value) return { why: `${file} has no record that can be read (${record})` };
   const bytes = statSync(rootPath(file)).size; const sha256 = sha256OfFile(rootPath(file));
   if (value.bytes !== bytes || value.sha256 !== sha256) return { why: `${file} is not the film its record names: the file is ${bytes} bytes with the sha256 ${sha256}, and the record (${record}) names ${value.bytes} bytes with the sha256 ${value.sha256}` };
+  const covered = joinedCovers({ record: value, every });
+  if (!covered.covers) return { why: `${file} is the film its record names, and the proof of that record does not cover what today's step asks: ${covered.why}` };
   return { bytes, sha256, record: value };
 }
 
@@ -90,7 +97,7 @@ export function joinWithPrompt({ settings, opening, body, sound, commit, cuts })
   if (!proof.pass) throw new Error(`The ${cuts.withPrompt} cut is not as its chunks are: ${proof.why}.`);
   if (proof.parts && !proof.parts.pass) throw new Error(`The ${cuts.withPrompt} cut is not as its chunks are: ${proof.parts.why}.`);
   const record = {
-    cut: cuts.withPrompt, file, sha256: sha256OfFile(rootPath(file)), bytes: statSync(rootPath(file)).size, frames, seconds: frames / settings.fps, commit, stream, streams: streamKinds(file), proof: proofRecord(proof),
+    cut: cuts.withPrompt, file, sha256: sha256OfFile(rootPath(file)), bytes: statSync(rootPath(file)).size, frames, seconds: frames / settings.fps, commit, stream, streams: streamKinds(file), proof: proofRecord(proof, settings.proof.everyFrames, plan),
     opening: { id: opening.id, frames: opening.frames, key: opening.key },
     sound: soundRecord({ file, heard, samples, rate: heard.rate }),
     chunks: plan.map((chunk) => ({ id: chunk.id, key: chunk.key })),
@@ -151,7 +158,7 @@ export function deliverStep({ config, say, folder, deliverFolder, named, freeGb,
   const sources = [
     { which: 'withPrompt', cut: cuts.withPrompt, file: `${folder}/${WITH_PROMPT.film}`, record: `${folder}/${WITH_PROMPT.record}` },
     { which: 'withoutPrompt', cut: cuts.withoutPrompt, file: `${folder}/film.mp4`, record: `${folder}/film.json` },
-  ].map((source) => ({ ...source, ...standingFilm(source) }));
+  ].map((source) => ({ ...source, ...standingFilm({ ...source, every: config?.tools?.film?.proof?.everyFrames }) }));
   const missing = sources.filter((source) => source.why);
   if (missing.length) throw stop(`both cuts stand, each as its record names it, before either is copied, and ${missing.map((source) => `the ${source.cut} cut does not: ${source.why}`).join('; ')}`);
   const [withPrompt, body] = sources;

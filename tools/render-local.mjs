@@ -265,7 +265,7 @@ async function goStep({ flags, config, say: tell, folder, load, draw, drawOpenin
   };
   // The chunks gone (after --clean) and the kept film of these very chunks standing: the sound is laid anew on the kept film, the picture copied. Nothing is drawn.
   if (!ranged && chunks.every((chunk) => !existsSync(rootPath(chunk.file)))) {
-    const kept = standingFilm({ file: `${folder}/film.mp4`, record: `${folder}/film.json` });
+    const kept = standingFilm({ file: `${folder}/film.mp4`, record: `${folder}/film.json`, every: settings.proof.everyFrames });
     if (!kept.why && samePicture({ record: kept.record, plan: chunks, commit: code.commit })) return soundAnew({ flags, config, tell, folder, settings, chunks, kept, opening, openChunk, freeGb, fileBytes, spaceGb, code });
   }
   const before = check();
@@ -384,7 +384,7 @@ async function goStep({ flags, config, say: tell, folder, load, draw, drawOpenin
  */
 function soundAnew({ flags, config, tell, folder, settings, chunks, kept, opening, openChunk, freeGb, fileBytes, spaceGb, code }) {
   const frames = chunks.reduce((sum, chunk) => sum + chunk.frames, 0);
-  const second = openChunk ? standingFilm({ file: `${folder}/${WITH_PROMPT.film}`, record: `${folder}/${WITH_PROMPT.record}` }) : null;
+  const second = openChunk ? standingFilm({ file: `${folder}/${WITH_PROMPT.film}`, record: `${folder}/${WITH_PROMPT.record}`, every: settings.proof.everyFrames }) : null;
   const secondStands = Boolean(second) && !second.why && samePicture({ record: second.record, plan: [openChunk, ...chunks], commit: code.commit });
   // A film is written once more beside itself before it takes its own place: that much room is asked for.
   const need = kept.bytes + (secondStands ? second.bytes : 0) + fileBytes(rootPath(flags.sound));
