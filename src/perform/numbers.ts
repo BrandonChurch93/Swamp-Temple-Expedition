@@ -31,6 +31,7 @@ export interface PerformBuild {
   wayLookAsidePaceTimes: [number, number]; wayLookFootingPaceTimes: [number, number]; wayAfterLookPaceTimes: [number, number];
   wayTrunkOffDeg: [number, number]; wayTrunkFarM: [number, number]; wayTrunkTallTimes: number; wayTrunkMostShare01: number; wayTrunkOverEyesM: [number, number];
   wayWaterAheadM: [number, number]; wayWaterAsideM: [number, number]; wayFootingAheadM: [number, number]; wayLookSolidMostShare01: number;
+  rideOnSeconds: number;
   takesFolder: string; landingTake: string; wholeTake: string;
 }
 
@@ -48,6 +49,7 @@ const NUMBERS = [
   'smoothFeetMps2', 'smoothTurnDegPerSecond2', 'smoothHeadDegPerSecond2', 'smoothHandMps2', 'roundTo', 'paceVary01', 'wanderDeg', 'heldSeconds',
   'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM', 'glanceCarryLowerM', 'readCarryLowerM', 'carryLowerM', 'curtainStandBackM',
   'curtainHandUnderM', 'curtainEyesLowShare01', 'curtainEyesAsideM', 'curtainPassSmoothTimes', 'wayTrunkTallTimes', 'wayTrunkMostShare01', 'wayLookSolidMostShare01',
+  'rideOnSeconds',
 ] as const;
 
 const cache = new WeakMap<object, PerformBuild>();

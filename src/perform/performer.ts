@@ -15,6 +15,7 @@ import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import { Stream } from '../core/random.ts';
 import { apart, bowed, clamp, driftOf, eased, glide, less, lengthOf, plus, times, toward, wrap } from './motion.ts';
 import { buildOf, type PerformBuild } from './numbers.ts';
+import { Looks } from './looks.ts';
 
 /** By this much, in metres, a thing's circle lies further than the least gap before the thing is passed by unmeasured: far over any rounding of the sum, far under any gap that is asked. */
 const ROUND_SPARE_M = 1e-6;
@@ -84,6 +85,12 @@ export class Performer {
   each: (() => void) | null = null;
   /** Shown every tick as it is played: the state before it, its inputs, the state after it (./checks.ts). */
   watch: ((was: WorldState, inputs: TickInputs, state: WorldState) => void) | null = null;
+  /** The looks of the shots, laid over what he gives (./looks.ts). */
+  readonly looks: Looks;
+  /** The take's state while a look has made it another than his own; null while the two are one. */
+  private real: WorldState | null = null;
+  /** The state of the take: his own, or the one a look has made of it. */
+  get shown(): WorldState { return this.real ?? this.state; }
   private readonly streams: Record<string, Stream> = {};
   private readonly seed: number;
   private headYaw = 0; private headYawV = 0; private headPitch = 0; private headPitchV = 0;
@@ -155,6 +162,7 @@ export class Performer {
     this.seed = seed;
     this.n = buildOf(world);
     this.state = makeState(world, seed, preset);
+    this.looks = new Looks(world);
     this.stood.push({ tick: this.state.tick, at: this.state.walker.table.at });
     this.aimYaw = this.state.walker.rig.yawDeg;
     this.easedYaw = this.aimYaw;
@@ -786,16 +794,29 @@ export class Performer {
     this.alikeWas = stepped2.alike;
     this.handsWas = { main: [...hands.main.p], other: [...hands.other.p] };
     const inputs: TickInputs = { head, hands: { main: hands.main, other: hands.other }, grip: { main: this.hands.main.closed, other: this.hands.other.closed }, move, turnDeg };
+    // The looks of the shots (./looks.ts): he is stepped with his own inputs and goes on from his own state. Where a
+    // look lies on the tick, the take is stepped with his inputs and the look on them, from the take's own state,
+    // and that is what the take keeps; once a look is over and the two states are alike again there is one state.
+    const laid = this.looks.lay(this.state, inputs);
     const stepped = stepState(this.world, this.state, inputs);
+    let took = stepped;
+    let was = this.state;
+    if (this.real !== null || laid !== inputs) {
+      was = this.shown;
+      took = stepState(this.world, was, laid);
+      this.real = laid === inputs && JSON.stringify(took.state) === JSON.stringify(stepped.state) ? null : took.state;
+      this.looks.told(stepped.state.tick, stepped.events, took.events);
+    }
+    this.looks.after(stepped.state.tick, this.real === null);
     this.feetWas = this.state.walker.feet;
-    this.watch?.(this.state, inputs, stepped.state);
+    this.watch?.(was, laid, took.state);
     this.state = stepped.state;
-    this.inputs.push(inputs);
-    for (const event of stepped.events) this.events.push({ ...event, tick: this.state.tick });
+    this.inputs.push(laid);
+    for (const event of took.events) this.events.push({ ...event, tick: this.state.tick });
     // As the walk's own playing keeps it (src/walk/play.ts): a state he passed through inside the tick counts as stood in.
-    for (const e of stepped.events) if (e.kind === 'table' && e.event.kind === 'moved') this.stands(e.event.to);
-    this.stands(this.state.walker.table.at);
-    if (stepped.events.some((e) => e.kind === 'setBack')) this.setBacks += 1;
+    for (const e of took.events) if (e.kind === 'table' && e.event.kind === 'moved') this.stands(e.event.to);
+    this.stands(took.state.walker.table.at);
+    if (took.events.some((e) => e.kind === 'setBack')) this.setBacks += 1;
     this.each?.();
   }
 

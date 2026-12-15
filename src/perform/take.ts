@@ -53,8 +53,9 @@ export function perform(world: World, name: string, seed: number = world.sources
   // What the walk's own playing gives back for this list (src/walk/play.ts, playList), kept as it was played: the
   // list is one step of `ticks`. ./perform.test.ts holds it to the walk's own, played again from the list.
   const ticks = performer.inputs.length;
+  performer.looks.close(performer.state.tick, performer.shown === performer.state);
   const played: Played = {
-    state: performer.state, ticks, seconds: ticks * world.tickSeconds, events: performer.events,
+    state: performer.shown, ticks, seconds: ticks * world.tickSeconds, events: performer.events,
     steps: [{ do: 'ticks', ticks, end: performer.setBacks > 0 ? 'set back' : 'done' }], inputs: performer.inputs, stood: performer.stood,
   };
   const take = takeOf(world, list, played, listFile);

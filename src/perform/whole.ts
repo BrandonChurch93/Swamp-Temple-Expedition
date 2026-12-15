@@ -4125,7 +4125,9 @@ export function wholeRoute(p: Performer): Told {
   // The last look back lasts the stop's seconds while the boat carries him on; then he rides on, looking back, until
   // the world has given every cue it owes the route (the wave has passed the boat) or the boat rests. The take ends there.
   const back = stoppedAt === null && aboard(p) !== null ? lastLook(p) : null;
-  if (back) { p.gaze = lookBackWithGlance(p, back.at); p.wait(back.seconds); ridesOn(p); }
+  // After the last cue the take runs on (performer.build.rideOnSeconds): the boat drifts on, his look and his hands
+  // stay as they are, so that the last shot of the cut can follow the one before it tick by tick.
+  if (back) { p.gaze = lookBackWithGlance(p, back.at); p.wait(back.seconds); ridesOn(p); p.wait(p.n.rideOnSeconds); }
   else { if (stoppedAt === null) lookAround(p, 2); p.wait(1); }
   // A whole take ends on an even count of ticks: where it would be odd, he holds still one tick more.
   if (p.inputs.length % 2 !== 0) p.wait(p.dt);
