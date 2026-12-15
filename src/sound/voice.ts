@@ -9,7 +9,8 @@
 // The layer that plays (./live.ts) asks this file once a tick and makes what it gives: it decides nothing itself.
 //
 // WHAT THIS FILE DOES NOT YET KNOW, and so does not make up:
-//   - The place of a bed the list calls placed, where none is handed in: the bed is left out and named in `faults`.
+//   - The place of a bed the list calls placed, where none is ruled (./places.ts) and none is handed in with the
+//     tick: the bed is left out and named in `faults`.
 //   - A shut door between a sound and the head: nothing is handed in that says so, so no sound is muffled by a door.
 //   - The stretches in which the hands keep a mechanism moving (./loops.ts): the walk gives a mechanism's loop as one
 //     cue, and it is played once, whole, as src/capture/cue-sound.ts plays it ("A loop is played once, as a shot is").
@@ -22,6 +23,17 @@
 // walk says when an edge is passed and not how far ahead one lies, so the cross-over begins at the edge and is done
 // one width further on.
 //
+// A PLACED BED WITH RULED PLACES (./places.ts, the lead's ruling of Dec 14, 2026) has one voice or more in each of
+// its units, each with a name of its own. Through a cross-over the voices of the unit left go out and those of the
+// unit entered come in, by the shares of the cross-over. "Where two voices of one bed sound at once, the second is
+// played from the file's middle, so that the two are not one sound": a voice that begins while another of its bed
+// sounds stands half the file further on, and keeps that as long as it sounds, so that it does not jump when the
+// other ends. No rule says where a third would stand: it is named in `faults`.
+//
+// THE BEDS OF THE ESCAPE run by the walk's own rows for them (./triggers.ts, runsByTheWalk), not by the unit alone.
+// They begin and end at the tick the walker's state changes, with no cross-over: the kit gives one at the edges of
+// areas, and none within a unit.
+//
 // Sums alone: nothing is played, no device is named, no clock of the machine is read, and chance comes only from
 // the seeded stream handed in.
 import type { Stream } from '../core/random.ts';
@@ -29,10 +41,11 @@ import type { Pose, TickEvent, Vec3 } from '../walk/contract.ts';
 import { BED_ASKS, bedShares, bedsFor, crossAt, type Bed } from './beds.ts';
 import { floorUnderWater, keepsOf, type FaceIs, type RoomFaceRows } from './faces.ts';
 import { lifePlays, type LifePlace } from './life.ts';
+import { placeAt, type PlacedVoice } from './places.ts';
 import { bedDb, dbOf, gainOf, heardPlay, muffleHz, roomOf, sidesOf, variationOf } from './mixing.ts';
 import type { SoundNumbers } from './numbers.ts';
 import { setBackPlays, worldDropDb, type SetBack } from './setback.ts';
-import { atTheEnd, bedHolds, type Stands } from './triggers.ts';
+import { bedHolds, runsByTheWalk, type Stands } from './triggers.ts';
 
 /** A cue of the sound list, as far as the voice reads it: whether it is a loop, and how long each of its files is, in the list's order. */
 export interface CueRow { id: string; loop: boolean; seconds: readonly number[] }
@@ -48,8 +61,10 @@ export interface VoiceWorld {
   faces: ReadonlyMap<string, RoomFaceRows>;
   /** The height of each room's floor, by unit, as the layout has it. */
   floorYM: ReadonlyMap<string, number>;
-  /** The cue of the wave that has passed the boat (./triggers.ts, wavePassedCue). */
-  passedCue: string;
+  /** The voices of the placed beds whose places are ruled, by the bed's id (./places.ts). */
+  placed: ReadonlyMap<string, readonly PlacedVoice[]>;
+  /** The states at which a bed runs by its row of the walk's table, by the bed's id (./triggers.ts, runsAtOf). A bed that is not here runs by its unit alone. */
+  runsAt: ReadonlyMap<string, ReadonlySet<string>>;
   /** Where the things of life could be. */
   life: readonly LifePlace[];
 }
@@ -68,7 +83,7 @@ export interface VoiceTick {
   /** The ticks of the flash that are left. */
   flashTicks: number;
   events: readonly TickEvent[];
-  /** The places of the beds the list calls placed, by the bed's id, where one is known at this tick. */
+  /** The places of the placed beds that move with a thing of the walk (the boat's), by the bed's id, where one is known at this tick. */
   places: Readonly<Record<string, Vec3>>;
   /** Where the lantern is, while it lights; null where it does not. */
   lantern: Vec3 | null;
@@ -81,8 +96,8 @@ interface Shot { id: string; cue: string; take: number; p: Vec3 | null; fromSeco
 
 /** What the voice keeps from one tick to the next: plain data. */
 export interface VoiceKept {
-  /** Whether the bed of the end holds (./triggers.ts, atTheEnd). */
-  atTheEnd: boolean;
+  /** Of the voices of placed beds that sound: 1 where the voice stands half its file further on, 0 where it does not. */
+  halves: Record<string, number>;
   /** The unit of the state of the tick before; null before the first. */
   unit: string | null;
   /** A cross-over that runs: the unit left, and where the feet stood at the tick it was left. */
@@ -128,7 +143,7 @@ export interface Voiced { kept: VoiceKept; asks: Ask[]; room: RoomAsk | null; fa
 
 /** The voice before the first tick. */
 export function voiceStart(): VoiceKept {
-  return { atTheEnd: false, unit: null, cross: null, setBacks: [], played: {}, shots: [] };
+  return { halves: {}, unit: null, cross: null, setBacks: [], played: {}, shots: [] };
 }
 
 /**
@@ -196,19 +211,29 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
     for (const play of lifePlays(stream, world.life, numbers.lifeGap, Math.max(0, seconds - world.tickSeconds), seconds)) shot(play.streamName, play.cue, [play.p[0], play.p[1], play.p[2]], true);
   }
 
-  // The beds: the table's, with the words they wait for, crossed over where the unit has changed.
-  const end = atTheEnd(kept.atTheEnd, tick.stands, cueEvents.map((e) => e.cue), world.passedCue);
+  // The beds: the table's, with the words they wait for and by the walk's own rows where it has them, crossed over
+  // where the unit has changed.
+  const byTheWalk = (bed: Bed): boolean => runsByTheWalk(bed.id, tick.stands, world.runsAt);
+  // The bed of the end is at its end where its row of the walk runs.
+  const end = world.beds.some((b) => Object.values(b.asks).includes(BED_ASKS.atTheEnd) && byTheWalk(b));
   const holds = bedHolds({ stands: tick.stands, headUnder: tick.headUnder, atTheEnd: end }, world.beds);
   const unit = tick.stands.unit;
   let cross = kept.unit !== null && kept.unit !== unit ? { from: kept.unit, feet: [tick.feet[0], tick.feet[1], tick.feet[2]] as Vec3 } : kept.cross;
-  let shares: { id: string; share: number }[] | null = null;
+  const here = bedsFor({ unit, holds }, world.beds).filter(byTheWalk);
+  let shares: { id: string; share: number }[] = here.map((b) => ({ id: b.id, share: 1 }));
+  // The units whose beds sound, each with its share: the unit he stands in, and through a cross-over the unit left.
+  let parts: { unit: string; share: number; beds: readonly Bed[] }[] = [{ unit, share: 1, beds: here }];
   if (cross !== null) {
     const gone = Math.hypot(tick.feet[0] - cross.feet[0], tick.feet[2] - cross.feet[2]);
     const at = crossAt(gone - numbers.bedCross.crossM / 2, numbers.bedCross);
-    if (at.share >= 1) cross = null;
-    else shares = bedShares(bedsFor({ unit: cross.from, holds }, world.beds), bedsFor({ unit, holds }, world.beds), at);
+    if (at.share >= 1) {
+      cross = null;
+    } else {
+      const left = bedsFor({ unit: cross.from, holds }, world.beds).filter(byTheWalk);
+      shares = bedShares(left, here, at);
+      parts = [{ unit: cross.from, share: at.leaving, beds: left }, { unit, share: at.entering, beds: here }];
+    }
   }
-  shares ??= bedsFor({ unit, holds }, world.beds).map((b) => ({ id: b.id, share: 1 }));
 
   const above = (p: Vec3): boolean => tick.waterYM === null || p[1] > tick.waterYM;
   const asks: Ask[] = [];
@@ -216,6 +241,7 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
     const gain = gainOf(levelDb);
     asks.push({ id, cue, take, loop, offsetSeconds, rate, levelDb, gainLeft: gain * sides.left, gainRight: gain * sides.right, place, muffleHz: muffle });
   };
+  const halves: Record<string, number> = {};
   for (const { id, share } of shares) {
     if (!(share > 0)) continue;
     const bed = world.beds.find((b) => b.id === id)!;
@@ -223,6 +249,37 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
     if (!row || row.seconds.length === 0) { faults.push(`the bed ${id} is no row of the sound list with a file`); continue; }
     const levels = [bedDb(0, numbers.beds), dbOf(share), dropDb];
     const offsetSeconds = seconds % row.seconds[0];
+    const ruled = bed.from === 'its place' ? world.placed.get(id) : undefined;
+    if (ruled !== undefined) {
+      // The voices of the bed that sound: those of each unit whose beds sound and that has the bed, with the unit's share.
+      const sounding: { voice: PlacedVoice; share: number }[] = [];
+      for (const part of parts) {
+        if (!(part.share > 0) || !part.beds.some((b) => b.id === id)) continue;
+        const voices = ruled.filter((v) => v.unit === part.unit);
+        if (voices.length === 0) faults.push(`the bed ${id} is placed, and no place is ruled for it in ${part.unit}`);
+        for (const voice of voices) sounding.push({ voice, share: part.share });
+      }
+      // Where in the file each stands: a voice that sounded before keeps its half; one that begins takes the half no other has.
+      const taken = new Set<number>();
+      for (const { voice } of sounding) {
+        const had = Object.prototype.hasOwnProperty.call(kept.halves, voice.id) ? kept.halves[voice.id] : undefined;
+        if (had !== undefined && !taken.has(had)) { halves[voice.id] = had; taken.add(had); }
+      }
+      for (const { voice } of sounding) {
+        if (Object.prototype.hasOwnProperty.call(halves, voice.id)) continue;
+        const free = [0, 1].find((h) => !taken.has(h));
+        if (free === undefined) faults.push(`the bed ${id} has more than 2 voices at once at tick ${tick.tick}: no rule says where in the file ${voice.id} stands`);
+        halves[voice.id] = free ?? 0;
+        taken.add(halves[voice.id]);
+      }
+      for (const { voice, share: part } of sounding) {
+        const place = placeAt(voice.rule, tick.head.p);
+        const heard = heardPlay(tick.head, place, [bedDb(0, numbers.beds), dbOf(part), dropDb], { behindShutDoor: false, headUnderWater: tick.headUnder, sourceAboveSurface: above(place) }, numbers);
+        const from = (seconds + (halves[voice.id] * row.seconds[0]) / 2) % row.seconds[0];
+        if (heard.levelDb !== null) ask(voice.id, id, 0, true, from, 1, heard.levelDb, { left: heard.left, right: heard.rightSide }, place, heard.muffleHz);
+      }
+      continue;
+    }
     if (bed.from === 'everywhere in its area') {
       // A bed that waits for the head to be under is the bed under the water: it is not above the surface.
       const under = Object.values(bed.asks).includes(BED_ASKS.headUnder);
@@ -263,5 +320,5 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
   }
 
   const still = setBacks.filter((s) => s.returnSeconds === null || seconds < s.returnSeconds + numbers.setBack.returnSeconds);
-  return { kept: { atTheEnd: end, unit, cross, setBacks: still, played, shots }, asks, room: roomOfTick(world, tick, faults), faults, gaveWay };
+  return { kept: { halves, unit, cross, setBacks: still, played, shots }, asks, room: roomOfTick(world, tick, faults), faults, gaveWay };
 }

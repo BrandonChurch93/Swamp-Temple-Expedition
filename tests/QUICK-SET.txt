@@ -246,6 +246,7 @@ tests/sound/onmain.test.mjs
 tests/sound/pack.test.mjs
 tests/sound/page-voice.test.ts
 tests/sound/place.test.mjs
+tests/sound/places.test.ts
 tests/sound/promises.test.mjs
 tests/sound/pure.test.ts
 tests/sound/ruled.test.mjs

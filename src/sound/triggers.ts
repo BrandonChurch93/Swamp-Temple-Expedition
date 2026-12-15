@@ -11,9 +11,18 @@
 //   escape.away, placed at the boat's place of that tick; at the landing as built." The three states are named below
 //   by their ids in the walk's table; the place is handed in.
 //
-//   `at its end` (A19). "the bed starts at the event that the wave has passed the boat, or at the state escape.away
-//   if a walk reaches that first, and holds to the end of the walk." Once it holds it holds: the caller keeps what
-//   this file gives back and hands it in at the next tick.
+//   `at its end` (A19), and the other beds of the escape (A15 to A18). The lead's ruling of Dec 14, 2026 (SB-12, row
+//   12), which takes the place of the earlier one for A19: "the escape's five beds: by the walk, not by the unit
+//   alone. The kit's table names the unit; the walk's rows (src/walk/areas/09-escape.ts rows 130 to 132) name the
+//   acts at which each bed begins and ends, and they are the nearer word: Flood roar, Rising water and Falling grit
+//   from take to squeeze; Collapse rumble from take to look; After from look to the end. Build that where the state
+//   the voice is handed shows those acts; for an act it does not show, tell me which, and that bed runs by the unit
+//   until I rule."
+//   A bed row of the walk's table names the act the bed starts at and the acts that end it. The state shows an act
+//   by where the walker stands: an act leads from one state of the table to another. So a bed runs while the walker
+//   stands at a state the walk comes to after the act it starts at (the state that act leads to, and every state the
+//   table's acts lead on to from there), and not at one it comes to after an act that ends it. That needs no memory
+//   of the ticks before: a voice begun in the middle of a walk gives the same beds.
 //
 // Sums alone: nothing is played, no clock of the machine is read, no chance is drawn, and no number is held here.
 import { BEDS, BED_ASKS, type Bed } from './beds.ts';
@@ -22,11 +31,6 @@ import { BEDS, BED_ASKS, type Bed } from './beds.ts';
 export const OUTSIDE_BED = 'A01';
 /** The states from which A06 runs in the escape, in their order: the walk's own ids (src/walk/areas/09-escape.ts). */
 export const BOAT_STATES: readonly string[] = ['escape.flight', 'escape.boat', 'escape.away'];
-/** The state at which A19 starts where no walk has heard the wave pass before it. */
-export const END_STATE = 'escape.away';
-/** The words with which the walk's table begins the row of the wave that has passed the boat (the same file, its mechanism of the wave). */
-export const WAVE_PASSED = 'the wave has passed the boat';
-
 /** Where the walker stands, as the walk's table has the state: its id, its unit, and its room where the row has one. */
 export interface Stands { at: string; unit: string; room?: string }
 
@@ -48,32 +52,41 @@ export function atTheBoat(stands: Stands): boolean {
   return BOAT_STATES.includes(stands.at);
 }
 
-/** A row of a mechanism of the walk's table, as far as this file reads it. */
-export interface WaveRow { changes: string; cues?: readonly string[]; cuesLater?: true }
+/** An act of the walk's table, as far as this file reads it: its id, and the two states it leads between. */
+export interface ActOf { id: string; from: string; to: string }
+/** A bed row of the walk's table: the cue of the bed, the act it starts at, and the acts that end it. */
+export interface WalkBedRow { cue: string; starts: string; ends: readonly string[] }
 
-/**
- * The cue the escape gives at the moment the wave has passed the boat: the one cue of the one row of the walk's
- * table whose words begin with WAVE_PASSED and whose cues the unit's system gives later. None, or more than one, is
- * refused: nothing is picked by a guess.
- */
-export function wavePassedCue(mechanisms: readonly WaveRow[]): string {
-  const rows = mechanisms.filter((m) => m.cuesLater === true && m.changes.startsWith(WAVE_PASSED));
-  if (rows.length !== 1) throw new Error(`the walk's table has ${rows.length} rows of a wave that has passed the boat; the bed of the end waits for the one`);
-  const cues = rows[0].cues ?? [];
-  if (cues.length !== 1) throw new Error(`the row of the wave that has passed the boat names ${cues.length} cues; the bed of the end waits for the one`);
-  return cues[0];
+/** The states the walk comes to after an act: the state it leads to, and every state the table's acts lead on to from there. */
+export function statesAfter(act: string, acts: readonly ActOf[]): Set<string> {
+  const first = acts.find((a) => a.id === act);
+  if (!first) throw new Error(`the walk's table has no act ${act}`);
+  const seen = new Set<string>([first.to]);
+  const open = [first.to];
+  while (open.length > 0) {
+    const at = open.pop()!;
+    for (const a of acts) if (a.from === at && !seen.has(a.to)) { seen.add(a.to); open.push(a.to); }
+  }
+  return seen;
+}
+
+/** The states at which a bed runs by its row of the walk's table: after the act it starts at, and not after an act that ends it. */
+export function runsAtOf(row: WalkBedRow, acts: readonly ActOf[]): Set<string> {
+  const runs = statesAfter(row.starts, acts);
+  for (const end of row.ends) for (const state of statesAfter(end, acts)) runs.delete(state);
+  return runs;
 }
 
 /**
- * Whether the bed of the end holds after a tick: it held before; or a cue of this tick is the wave's that has passed
- * the boat; or the walker stands at the state after the last look back. It never ends.
+ * Whether a bed runs where the walker stands, by the walk's own row for it. A bed the walk's rows were not handed
+ * in for runs by the unit alone (the ruling: "that bed runs by the unit until I rule").
  */
-export function atTheEnd(held: boolean, stands: Stands, cues: readonly string[], passedCue: string): boolean {
-  if (typeof passedCue !== 'string' || passedCue === '') throw new Error('the cue of the wave that has passed the boat is not handed in');
-  return held || stands.at === END_STATE || cues.includes(passedCue);
+export function runsByTheWalk(bed: string, stands: Stands, runsAt: ReadonlyMap<string, ReadonlySet<string>>): boolean {
+  const at = runsAt.get(bed);
+  return at === undefined || at.has(stands.at);
 }
 
-/** What the walk gives at a tick, for the words the beds wait for. */
+/** What the walk gives at a tick, for the words the beds wait for. `atTheEnd`: the bed of the end runs by its row of the walk (runsByTheWalk). */
 export interface BedFacts { stands: Stands; headUnder: boolean; atTheEnd: boolean }
 
 /** The words the beds wait for, each with whether it holds: what `bedsFor` (./beds.ts) is handed as `holds`. */

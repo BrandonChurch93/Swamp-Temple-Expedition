@@ -1,6 +1,6 @@
 # Swamp Temple Expedition: the live voice, open points
 
-The record of what the live voice (src/sound/voice.ts, src/sound/live.ts, src/sound/of-walk.ts) leaves open, as it was built on the lead's rulings of Dec 14, 2026 (3:57 PM MT, stage one; 4:34 PM MT, the faces, the bound of voices and stage two; 4:37 PM MT, a cue with no place). No sound was made or heard for it: every word here is about what the code asks, and nothing here says how anything sounds. Listening status: UNKNOWN.
+The record of what the live voice (src/sound/voice.ts, src/sound/live.ts, src/sound/of-walk.ts) leaves open, as it was built on the lead's rulings of Dec 14, 2026 (3:57 PM MT, stage one; 4:34 PM MT, the faces, the bound of voices and stage two; 4:37 PM MT, a cue with no place; SB-12, the places of the placed beds, the beds of the escape, the ring and the sum at the device's end). No sound was made or heard for it: every word here is about what the code asks, and nothing here says how anything sounds. Listening status: UNKNOWN.
 
 ## 1. A08, Insects at the lantern: the kit's row and the sound list differ. OPEN, the lead rules it when Brandon has heard the sounds.
 
@@ -28,7 +28,7 @@ What each of a room's six faces is (stone, water or open) is measured from the l
 - With the sum and the five rulings no face of the layout stops the build, and every room of the config that the layout gives a box is handed its six faces. Without the rulings exactly those five would stop it.
 - The landing (point 3c): the room's size is taken from the layout's box, 42 by 46 by 18.2 m (bounds min -18, -2.2, 44; max 24, 16, 90). The config's row of `mix.rooms` for the landing differs from it and was not changed: "unit": "landing", "space": "open air, over water", "widthM": 42, "lengthM": 28, "heightM": 18.2. The length differs: 28 m in the config, 46 m in the layout.
 - The floors of the escape (point 3d): as built. A room's floor counts as water from the tick the escape's moving sheet stands over the layout's `floor_y` of that room.
-- The kit's sentence on rooms (kit/12-SOUND.md: "Each area has its own room, worked out from its size in `world/layout.json` and kept in `mix.rooms`.") does not say what a face is. A wording was sent to the lead; the kit was not changed.
+- The kit's sentence on rooms (kit/12-SOUND.md: "Each area has its own room, worked out from its size in `world/layout.json` and kept in `mix.rooms`.") does not say what a face is. The kit was not changed. PROPOSED, taken by the lead as proposed (SB-12, row 14: "They are laid in the kit when your line may land, not before; keep them in the record."), to follow that sentence: "What each of the room's six faces is (stone, water or open) is measured from the layout's solids: a face is what holds the largest share of it, wall, floor and ceiling of stone counted together as stone. A face the measure cannot name is ruled by the lead and marked so."
 
 ## 3. How many sounds at once: the lead's ruling of Dec 14, 2026, point 6
 
@@ -36,15 +36,17 @@ What each of a room's six faces is (stone, water or open) is measured from the l
 - Built in src/sound/voice.ts: no more sounds are asked at once than that number, beds and cues together. A bed never gives way, nor do the set-back's own sounds. When one more cue would pass the number, the cue with the lowest gain gives way, the new one among them; the gain compared is the gain as heard at that tick, after distance; of two alike, the one started earlier. What gave way is ended and is not brought back, and it is named in what the voice hands back (`gaveWay`).
 - Through the two kept takes (the short take of the landing and the whole take) the count of what gave way is 0, held by tests/sound/live.test.ts and tests/sound/live-whole.test.ts.
 - Where the sounds that may not give way alone pass the number, all of them are asked and the tick names it as a fault.
+- Each voice of a placed bed is one sound of that count (section 6): at the causeway A04 is two.
+- PROPOSED for the kit, taken by the lead as proposed (SB-12, row 14), laid in the kit when this line may land and not before: "`mix.voicesAtOnce` (24, the build's starting number, not measured on a device): the most sounds the live voice asks for at once, beds and cues together. A bed never gives way, nor do the set-back's own sounds. When one more cue would pass the number, the cue with the lowest gain as heard at that tick, after distance, gives way, the new one among them; of two alike, the one started earlier. It is ended, is not brought back, and is counted in what the voice hands back."
 
 ## 4. What else stands open
 
-- Placed beds with no place in code: A04, A10, A11, A18. They are left out and named among the faults of every tick they would hold. The lead rules their places; none is put into code by guess.
+- The places of the placed beds A04, A10, A11 and A18 are ruled and built: section 6. A placed bed with no ruled place and none handed in is still left out and named; with the ruling none is.
 - A cue the walk gives with no place (the lead, Dec 14, 2026, 4:37 PM MT) is heard all round and is not placed: at the head, both sides alike, and no distance takes anything from it. Built so; it is no fault.
 - The life of the swamp (src/sound/life.ts): no places are handed in, so none of it is asked.
 - A shut door between a sound and the head: nothing handed to the voice says so, so nothing is muffled by a door.
 - The cross-over of beds begins at the tick the walker's unit changes and is done `mix.bedCrossM` metres on: the walk tells when an edge is passed, not how far ahead one lies.
-- The walk's own table of `beds` differs from the kit's table for A13, A15, A16, A17, A18 and A19. Built by the kit's table (src/sound/beds.ts); the rows that differ went to the lead.
+- The walk's own table of `beds` differs from the kit's table for A13, A15, A16, A17, A18 and A19. Ruled by the lead (SB-12, rows 11 and 12): A13 by the kit; the five beds of the escape by the walk's rows. Section 7.
 - The loops of mechanisms M02 and M06 are asked once, whole, as src/capture/cue-sound.ts does.
 - When a sound that is no loop is over is worked out by the sums from the sound list's own lengths (`seconds`, `files`).
 
@@ -55,12 +57,36 @@ Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-v
 - Where no pack stood when the site was built, the build calls the world silent and the live voice is not handed over: nothing is made and nothing is asked for. That is so on the machine this was built on.
 - Where the live voice is handed over, the flat voice of cues (src/capture/cue-voice.ts) is handed nothing, so no cue sounds twice, and a take that is played back is silent in the page.
 - Before the visitor has touched the page (a key or a button pressed) the device makes nothing and asks for no file. A sound that runs round waits; a sound that does not and could not begin at its tick is not begun late and is counted.
-- OPEN: the room. The device keeps the room the sums ask (its ring's length and its first echo) and makes no ring of it: how loud a ring stands against the sound itself, and what form the ring has, are no numbers of the config. None was made up.
-- OPEN: no bound at the device's end. Many sounds at once are added as they are asked; nothing holds their sum under full scale.
+- The room: no ring in the page for now (the lead, SB-12, row 5). "The device keeps the ring's length and the first echo it is handed, as built." His reason: "how loud the ring stands and what form it has is a matter of what sounds good, and it must be one ruling for the film's mix and the page, so that both ring alike." PROPOSED and not built, kept here as proposed: one key for the ring's level under the sound, and as form one delay of the first echo's length, fed back so that it has died away after the ring's length.
+- OPEN: no bound at the device's end. Many sounds at once are added as they are asked; nothing holds their sum under full scale. No guard is built now (the lead, SB-12, row 6); he rules on one after the measure of the highest sum through the kept takes.
+- OPEN, the lead's word (SB-12, row 6): "a guard against a sum over full scale must stand before any pack reaches a copy that a person hears in a headset".
 - OPEN: a hearing in a real browser. The gains, the sides, the muffle and the loops as a browser's own engine gives them are not measured yet.
 - OPEN: the length of a sound. The sums end a sound that is no loop by the sound list's length; the device plays the slice's own length from the pack index. The two may differ.
 - The pack index of the repo (audio/packs.json, its placing a placeholder) holds one bed, A07; the other beds have no slice and stay silent on the page.
-- What the sums leave out and name (the placed beds with no place) is not said on the page: it is counted by its wording (src/sound/page-voice.ts, `leftOut`).
+- What the sums leave out and name is not said on the page: it is counted by its wording (src/sound/page-voice.ts, `leftOut`).
 - A tick that is not the one after the last one handed ends every sound and begins the voice anew from its seeded stream (`sound/voice`, from the config's seed).
 - The page's cut of the config carries one more top key by the sound's list: `mix`, of it the 25 paths the sums read and no note.
 - The ticks that pass while the code of the voice is on its way are handed to the sums in their order as ticks that are gone.
+
+## 6. The places of the placed beds: the lead's ruling of Dec 14, 2026 (SB-12, rows 7 to 10)
+
+All of these are the lead's ruling of Dec 14, 2026: "starting places, not heard, heard again when the sound is judged at the end". No one has heard them. Built in src/sound/places.ts (the ruling as a table, `RULED_PLACES`, and the sums that read it against the layout); the voice plays each from its place (src/sound/voice.ts); held by tests/sound/places.test.ts, tests/sound/voice.test.ts and, through the whole take, tests/sound/live-whole.test.ts.
+
+- A04 Water on wood: "landing: one voice, the solid Landing platform of the dock; the posts are not counted. boardwalk: one voice, the three solids Boardwalk, bend 1 and Boardwalk, bend 2 and Boardwalk, last run to the break, taken together. causeway: two voices, one for Kerb, left and one for Kerb, right. The place of a voice at a tick is the point of its solid nearest to the head (of several solids taken together, the nearest of those points), set to the height of the water's surface there as the layout gives it; where the layout gives none, take the solid's lowest face and tell me. Where two voices of one bed sound at once, the second is played from the file's middle, so that the two are not one sound."
+  - The layout gives the water's surface (`water_level_y`, -1.2) in each of the three units; no place is set to a solid's lowest face.
+  - The second of two voices stands half the file's length further on, and keeps that for as long as it sounds, so that it does not jump when the first has ended. Through a cross-over (landing to boardwalk) the voice of the unit left goes out and that of the unit entered comes in, by the cross-over's own shares. A third voice of one bed at once has no rule: it is named as a fault and not asked.
+- A10 Drips: "One voice in each of its five units, at a fixed point of the unit's box: at the middle of the box's longer floor side and one quarter of the way across its shorter floor side, counted from the face of the lower number; at the height of the floor or of the water's surface under that point, whichever is the higher. If the point lies inside a solid, leave it there and tell me which."
+  - The floor is the layout's `floor_y` of the unit and the water's surface its `water_level_y`. No point lies inside a solid; a point on the top face of the floor's own solid is on the face, not inside (nearer than a millionth of a millimetre counts as on the face, since the layout's decimal numbers do not meet to the last digit).
+- A11 Log run ropes: "one voice, at the middle of the solid Beam between the piers."
+- A18 Falling grit: "one voice; its place at a tick is the point of the top of the unit's box straight above the head." The unit is the escape; its box is the whole way back out, and its top stands far over the roof of the rooms the walk runs through. Built as ruled; told to the lead.
+- A voice is named by its bed and unit (`bed/A04/landing`), and by its number where a unit has two (`bed/A04/causeway/1`).
+- The boat's bed (A06) is placed at the boat of the tick, as before.
+
+## 7. When a bed runs: the lead's ruling of Dec 14, 2026 (SB-12, rows 11 and 12)
+
+- A13 Under the water: "by the kit. It sounds while the head is under the water's surface, in both units the kit names, crossing and flooded, as the state the voice is handed shows it". The walk's state shows the head under at every water of the world; built so, and nothing was changed for it.
+- The five beds of the escape: "by the walk, not by the unit alone. The kit's table names the unit; the walk's rows (src/walk/areas/09-escape.ts rows 130 to 132) name the acts at which each bed begins and ends, and they are the nearer word: Flood roar, Rising water and Falling grit from take to squeeze; Collapse rumble from take to look; After from look to the end."
+  - Built: a bed runs at the states the walk comes to after the act its row starts at, and not at a state after an act that ends it (src/sound/triggers.ts, `runsAtOf`; the rows are read from the walk's own table, src/sound/of-walk.ts, `runsAtOfWalk`). The state the voice is handed shows all three acts; no bed of the five runs by the unit alone.
+  - Within the escape these beds begin and end whole at the tick the state changes: the cross-over of beds is ruled for the edge of two units, and no rule gives one within a unit.
+  - This replaces the rule of 3:57 PM MT for A19 (from the cue of the wave that has passed the boat, or from the state escape.away where a walk reaches that first).
+- PROPOSED for the kit, one sentence, not laid in: "The table names the unit of a bed; where the walk's bed rows name acts, a bed begins and ends within its unit at those acts."

@@ -6,7 +6,11 @@
 //   every sound that is started is ended, the loops among them, and nothing is left sounding after the last tick;
 //   the beds follow the lead's ruling of Dec 14, 2026, 3:57 PM MT: A06 at the landing and from the state
 //   escape.flight on, at the boat's place of the tick; A08 where the walker stands outside; A13 while the walk says
-//   his head is under; A19 from its start to the last tick;
+//   his head is under;
+//   the beds of the escape follow his ruling SB-12 of the same day, row 12: each at the states the walk's own bed
+//   rows give it, A19 from the last look back to the last tick;
+//   the placed beds sound (the same ruling, rows 7 to 10): each voice by its own name at a place its rule gives, two
+//   voices of one bed half the file apart, and no placed bed is left out for want of a place;
 //   in the escape a room's floor counts as water from the tick the level stands over it, and is never water there
 //   before.
 // The counts are printed, not pinned: the walk and its cues are other builders', and may change.
@@ -19,7 +23,9 @@ import type { Performer } from '../../src/perform/performer.ts';
 import type { TickEvent, WorldState } from '../../src/walk/contract.ts';
 import { floorUnderWater } from '../../src/sound/faces.ts';
 import { LiveVoice } from '../../src/sound/live.ts';
-import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
+import { BEDS } from '../../src/sound/beds.ts';
+import { runsAtOfWalk, voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
+import { placeAt } from '../../src/sound/places.ts';
 import { BOAT_STATES, isOutside } from '../../src/sound/triggers.ts';
 import { voiceAfter, voiceStart, type VoiceKept } from '../../src/sound/voice.ts';
 import { Written, heldTo } from './live-output.ts';
@@ -31,7 +37,7 @@ const world = worldOf(ROOT);
 const voiceWorld = voiceWorldOf(world);
 const out = new Written();
 /** What each tick came to, as far as the tests below read it. */
-interface Row { tick: number; at: string; unit: string; room?: string; beds: string[]; headUnder: boolean; outside: boolean; lit: boolean; boat: boolean; floor: string | null; levelYM: number | null; atTheEnd: boolean }
+interface Row { tick: number; at: string; unit: string; room?: string; beds: string[]; headUnder: boolean; outside: boolean; lit: boolean; boat: boolean; floor: string | null; levelYM: number | null; atTheEnd: boolean; voices: { id: string; cue: string; place: readonly number[] | null; offsetSeconds: number; levelDb: number }[]; cues: string[] }
 const rows: Row[] = [];
 const faults = new Map<string, number>();
 let atEnd = 0;
@@ -70,7 +76,8 @@ beforeAll(() => {
     for (const f of due.faults) { const kind = f.replace(/tick \d+/, 'tick N'); faults.set(kind, (faults.get(kind) ?? 0) + 1); }
     rows.push({
       tick: tick.tick, at: tick.stands.at, unit: tick.stands.unit, room: tick.stands.room, beds: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => a.cue),
-      headUnder: tick.headUnder, outside: isOutside(tick.stands), lit: tick.lantern !== null, boat: tick.places.A06 !== undefined, floor: due.room?.floor ?? null, levelYM: tick.levelYM, atTheEnd: due.kept.atTheEnd,
+      headUnder: tick.headUnder, outside: isOutside(tick.stands), lit: tick.lantern !== null, boat: tick.places.A06 !== undefined, floor: due.room?.floor ?? null, levelYM: tick.levelYM, atTheEnd: due.asks.some((a) => a.id.startsWith('bed/') && a.cue === 'A19'),
+      voices: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => ({ id: a.id, cue: a.cue, place: a.place, offsetSeconds: a.offsetSeconds, levelDb: a.levelDb })), cues: events.flatMap((e) => (e.kind === 'cue' ? [e.cue] : [])),
     });
   };
   const run = perform(world, names(ROOT).wholeTake, seed, (_was, _inputs, state) => {
@@ -144,6 +151,69 @@ describe('the live voice through the first whole take', () => {
     expect(rows[first].unit).toBe('escape');
     for (const r of rows.slice(first)) { expect(r.atTheEnd, `tick ${r.tick}`).toBe(true); expect(r.beds, `tick ${r.tick}`).toContain('A19'); }
     for (const r of rows.slice(0, first)) expect(r.beds, `tick ${r.tick}`).not.toContain('A19');
+    // By the walk's own row: from the first tick of the state the last look back leads to.
+    expect(rows[first].at).toBe(BOAT_STATES[BOAT_STATES.length - 1]);
+    expect(rows[first - 1].at).not.toBe(rows[first].at);
+  });
+
+  // The lead's ruling SB-12 of Dec 14, 2026, row 12: "by the walk, not by the unit alone".
+  it('the walk\'s table has a row for each of the five beds of the escape, and each bed is asked at the states its row gives and at no other', () => {
+    const { runsAt, noRow } = runsAtOfWalk(world, BEDS);
+    expect(noRow).toEqual([]);
+    expect([...runsAt.keys()].sort()).toEqual(['A15', 'A16', 'A17', 'A18', 'A19']);
+    expect(voiceWorld.runsAt).toEqual(runsAt);
+    for (const [bed, states] of runsAt) {
+      const first = rows.findIndex((r) => r.beds.includes(bed));
+      expect(first, bed).toBeGreaterThan(0);
+      for (const r of rows) if (r.beds.includes(bed)) expect(states.has(r.at), `${bed} at tick ${r.tick}, ${r.at}`).toBe(true);
+      // From its first tick on it runs at every tick of its states (the grit where its place is within hearing).
+      if (bed !== 'A18') for (const r of rows.slice(first)) expect(r.beds.includes(bed), `${bed} at tick ${r.tick}, ${r.at}`).toBe(states.has(r.at));
+    }
+    // The three end together at the gap, a tick before the first state after it; the rumble runs on to the tick before the last look back.
+    const last = (bed: string) => rows.filter((r) => r.beds.includes(bed)).pop()!;
+    for (const bed of ['A15', 'A16']) expect(rows[last(bed).tick].at, bed).toBe('escape.forecourt');
+    expect(last('A15').at).not.toBe('escape.forecourt');
+    expect(rows[last('A17').tick].at).toBe(BOAT_STATES[BOAT_STATES.length - 1]);
+  });
+
+  // The same ruling, rows 7 to 10: the places are starting places, not heard.
+  it('the placed beds sound: each voice by its own name at the place its rule gives for the head of that tick, and none is left out for want of a place', () => {
+    const placed = [...voiceWorld.placed.values()].flat();
+    expect([...voiceWorld.placed.keys()].sort()).toEqual(['A04', 'A10', 'A11', 'A18']);
+    const byId = new Map(placed.map((v) => [v.id, v]));
+    const asked = new Set<string>();
+    for (const r of rows) for (const v of r.voices.filter((x) => voiceWorld.placed.has(x.cue))) {
+      const voice = byId.get(v.id);
+      expect(voice, `${v.id} at tick ${r.tick}`).toBeDefined();
+      expect(voice!.bed).toBe(v.cue);
+      expect(v.place, `${v.id} at tick ${r.tick}`).not.toBeNull();
+      asked.add(v.id);
+    }
+    // Every bed of the four sounds in the take, and A04 by each of its four voices.
+    for (const bed of voiceWorld.placed.keys()) expect([...asked].some((id) => id.startsWith(`bed/${bed}/`)), bed).toBe(true);
+    expect([...asked].filter((id) => id.startsWith('bed/A04/')).sort()).toEqual(['bed/A04/boardwalk', 'bed/A04/causeway/1', 'bed/A04/causeway/2', 'bed/A04/landing']);
+    for (const kind of faults.keys()) expect(kind).not.toMatch(/is placed|more than 2 voices/);
+  });
+
+  it('a voice at a fixed point is asked at one place through the take; the two voices of the causeway stand half the file apart at every tick both sound', () => {
+    const places = new Map<string, Set<string>>();
+    for (const r of rows) for (const v of r.voices) if (/^bed\/A1[01]\//.test(v.id)) places.set(v.id, (places.get(v.id) ?? new Set()).add(JSON.stringify(v.place)));
+    expect(places.size).toBeGreaterThan(1);
+    for (const [id, at] of places) {
+      expect(at.size, id).toBe(1);
+      const rule = [...voiceWorld.placed.values()].flat().find((v) => v.id === id)!.rule;
+      expect(JSON.parse([...at][0])).toEqual(placeAt(rule, [0, 0, 0]));
+    }
+    const seconds = voiceWorld.cues.get('A04')!.seconds[0];
+    let both = 0;
+    for (const r of rows) {
+      const [one, two] = ['bed/A04/causeway/1', 'bed/A04/causeway/2'].map((id) => r.voices.find((v) => v.id === id));
+      if (!one || !two) continue;
+      both += 1;
+      const apart = (((two.offsetSeconds - one.offsetSeconds) % seconds) + seconds) % seconds;
+      expect(apart, `tick ${r.tick}`).toBeCloseTo(seconds / 2, 6);
+    }
+    expect(both).toBeGreaterThan(0);
   });
 
   it('in the escape a room\'s floor counts as water at every tick the level stands over it, and is as the room has it before', () => {
@@ -169,11 +239,19 @@ describe('the live voice through the first whole take', () => {
   it('the counts, printed and not pinned', () => {
     const calls = (what: string) => out.calls.filter((c) => c.what === what).length;
     const end = rows.findIndex((r) => r.atTheEnd);
+    // The row of the walk's table that says the wave has passed the boat: told to the lead beside the tick A19 begins at.
+    const passed = world.table.areas.flatMap((a) => a.mechanisms).filter((m) => m.changes.startsWith('the wave has passed the boat')).flatMap((m) => m.cues);
+    const voices = new Map<string, { first: number; last: number; low: number; high: number }>();
+    for (const r of rows) for (const v of r.voices.filter((x) => voiceWorld.placed.has(x.cue))) {
+      const s = voices.get(v.id);
+      if (s) { s.last = r.tick; s.low = Math.min(s.low, v.levelDb); s.high = Math.max(s.high, v.levelDb); } else voices.set(v.id, { first: r.tick, last: r.tick, low: v.levelDb, high: v.levelDb });
+    }
     const spans = new Map<string, [number, number]>();
     for (const r of rows) for (const id of r.beds) { const s = spans.get(id); if (s) s[1] = r.tick; else spans.set(id, [r.tick, r.tick]); }
     console.log([
       `THE LIVE VOICE, the first whole take: ${rows.length} ticks, ${allCues} cue events; asked: start ${calls('start')}, set ${calls('set')}, end ${calls('end')}, room ${calls('room')}; loops started ${loops.length}; the most at once ${out.most} of ${voiceWorld.numbers.voices.atOnce} allowed; gave way ${gaveWay}; sounding at the last tick ${atEnd}, after the end ${out.sounding.size}`,
-      `  A19 from tick ${rows[end].tick} at ${rows[end].at}; the cue of the wave that has passed the boat is ${voiceWorld.passedCue}`,
+      `  A19 from tick ${rows[end].tick} at ${rows[end].at}; the cue of the wave that has passed the boat (${passed.join(', ')}) at tick ${rows.find((r) => r.cues.some((c) => passed.includes(c)))?.tick ?? 'none'}`,
+      `  placed voices, first and last tick asked, lowest and highest level in dB: ${[...voices].map(([id, v]) => `${id} ${v.first}-${v.last} (${v.low.toFixed(1)} to ${v.high.toFixed(1)})`).join(', ')}`,
       `  beds, first and last tick asked: ${[...spans].map(([id, [a, b]]) => `${id} ${a}-${b}`).join(', ')}`,
       ...[...faults].map(([kind, ticks]) => `  left out, ${ticks} ticks: ${kind}`),
     ].join('\n'));

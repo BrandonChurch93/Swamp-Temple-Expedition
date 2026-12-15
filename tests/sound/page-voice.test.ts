@@ -118,12 +118,25 @@ describe('the voice of the page through the short take of the landing', () => {
     expect(counts.ticks).toBe(inputs.length);
     expect([m.contexts(), m.asked, m.said]).toEqual([0, [], []]);
     expect([counts.begun, counts.sounding, counts.packs, counts.voices, counts.gaveWay, counts.letGo]).toEqual([0, 0, 0, 1, 0, false]);
-    // What the sums leave out and name is counted by its wording and is not said on the page.
-    expect(Object.keys(counts.leftOut).length).toBeGreaterThan(0);
-    for (const ticks of Object.values(counts.leftOut)) expect(ticks).toBeLessThanOrEqual(inputs.length);
-    for (const wording of Object.keys(counts.leftOut)) expect(wording).not.toMatch(/tick [0-9]/);
+    // Since the lead's ruling SB-12 of Dec 14, 2026 (the places of the placed beds) the sums leave nothing out in
+    // this take: until then the placed bed of the landing was left out at every tick, and this row held a count
+    // above 0. That what is left out is counted by its wording and not said is held by the case after this one.
+    expect(counts.leftOut).toEqual({});
     // What has a slice and runs round waits for the touch; what has one and does not is not begun late.
     expect(counts.waiting).toBeGreaterThan(0);
+  });
+
+  it('what the sums leave out and name is counted by its wording, the tick taken out of it, and is not said on the page', async () => {
+    const m = made();
+    // Two ticks of the take are handed a cue that is no row of the sound list, beside what happened in them.
+    const NO_ROW = 'ZZ9';
+    const at = [taken[4][0].tick, taken[9][0].tick];
+    await walk((state, events) => m.voice.stepped(state.tick, state, at.includes(state.tick) ? [...events, { kind: 'cue', cue: NO_ROW, from: 'test', tick: state.tick }] : events));
+    await settled();
+    const counts = m.voice.counts();
+    expect(counts.leftOut).toEqual({ [`the cue ${NO_ROW} of tick N is no row of the sound list with a file`]: at.length });
+    for (const wording of Object.keys(counts.leftOut)) expect(wording).not.toMatch(/tick [0-9]/);
+    expect([m.contexts(), m.asked, m.said, counts.letGo]).toEqual([0, [], [], false]);
   });
 
   it('on a page that was touched the device is made once, each pack is asked for once by its own name, and what the device is asked is what the sums give: every sound of theirs that has a slice begins, waits or is counted as missed', async () => {

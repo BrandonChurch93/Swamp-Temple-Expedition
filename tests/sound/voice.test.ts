@@ -2,8 +2,14 @@
 // against the sums of the other files of src/sound called here with the same numbers, so that the voice adds no
 // rule of the mix:
 //   the beds are the table's for the unit, with the words they wait for (A08 outside, A13 head under, A06 at the
-//   boat, A19 at its end, in both orders); a bed everywhere has no place and the same share in both channels; a bed
-//   at a place is heard from the head; a placed bed with no place handed in is left out and named;
+//   boat); a bed everywhere has no place and the same share in both channels; a bed at a place is heard from the
+//   head; a placed bed with no place ruled and none handed in is left out and named;
+//   a placed bed with ruled places (src/sound/places.ts, the lead's ruling SB-12 of Dec 14, 2026) has a voice of its
+//   own name for each place of the unit, heard from the head; of two voices of one bed at once the second stands
+//   half the file further on and keeps that; through a cross-over the voices of the unit left go out and those of
+//   the unit entered come in; a third at once is named;
+//   the beds of the escape run by the walk's own rows where they are handed in (the same ruling, row 12), After at
+//   its end among them; A13 sounds while the head is under in the crossing as in the flooded room;
 //   at the edge of two units the beds cross over by the law of beds.ts, from the edge on, done one width further;
 //   a cue of the walk is one sound from its tick to the end of its file at the speed drawn for it, with its files
 //   in turn; the same seed gives the same sounds, another seed others;
@@ -25,6 +31,7 @@ import type { Pose, TickEvent, Vec3 } from '../../src/walk/contract.ts';
 import { BEDS, bedShares, bedsFor, crossAt } from '../../src/sound/beds.ts';
 import { keepsOf, roomFaces, type Closing, type RoomFaceRows } from '../../src/sound/faces.ts';
 import { lifePlays } from '../../src/sound/life.ts';
+import { placeAt, placedVoices, type PlaceArea, type PlacedVoice, type RuledPlace } from '../../src/sound/places.ts';
 import { bedDb, dbOf, gainOf, heardPlay, roomOf, sidesOf, variationOf } from '../../src/sound/mixing.ts';
 import { soundNumbers } from '../../src/sound/numbers.ts';
 import { worldDropDb } from '../../src/sound/setback.ts';
@@ -59,7 +66,14 @@ const shell = (floor: string): Closing[] => [
 const rowsOf = (unit: string, floor: string): RoomFaceRows => roomFaces([{ unit, box: BOX }], shell(floor), () => null).rooms[0];
 const faces = new Map<string, RoomFaceRows>([['logrun', rowsOf('logrun', 'floor')], ['flooded', rowsOf('flooded', 'water')], ['landing', rowsOf('landing', 'water')]]);
 
-const world: VoiceWorld = { tickSeconds: TICK, numbers, beds: BEDS, cues, faces, floorYM: new Map([['logrun', 0], ['flooded', -2]]), passedCue: PASSED, life: [] };
+// The states at which the beds of the escape run, as the walk's rows give them (tests/sound/triggers.test.ts holds
+// them against the walk's own table): three up to the gap, the rumble up to the last look back, After from it.
+const BEFORE_GAP = ['escape.altar', 'escape.heart', 'escape.roots', 'escape.logrun'];
+const AFTER_GAP = ['escape.forecourt', 'escape.flight', 'escape.boat'];
+const RUNS_AT = new Map<string, Set<string>>([
+  ['A15', new Set(BEFORE_GAP)], ['A16', new Set(BEFORE_GAP)], ['A18', new Set(BEFORE_GAP)], ['A17', new Set([...BEFORE_GAP, ...AFTER_GAP])], ['A19', new Set(['escape.away'])],
+]);
+const world: VoiceWorld = { tickSeconds: TICK, numbers, beds: BEDS, cues, faces, floorYM: new Map([['logrun', 0], ['flooded', -2]]), placed: new Map(), runsAt: RUNS_AT, life: [] };
 
 const AHEAD: Pose = { p: [0, 1.6, 0], q: [0, 0, 0, 1] };
 const tickOf = (tick: number, over: Partial<VoiceTick> = {}): VoiceTick => ({
@@ -67,10 +81,10 @@ const tickOf = (tick: number, over: Partial<VoiceTick> = {}): VoiceTick => ({
 });
 const stream = () => new Stream(SEED, 'sound/voice');
 /** A run of ticks through the sums, from the start. */
-const run = (ticks: VoiceTick[], seed = SEED): Voiced[] => {
+const run = (ticks: VoiceTick[], seed = SEED, of: VoiceWorld = world): Voiced[] => {
   const s = new Stream(seed, 'sound/voice');
   let kept: VoiceKept = voiceStart();
-  return ticks.map((t) => { const v = voiceAfter(world, kept, t, s); kept = v.kept; return v; });
+  return ticks.map((t) => { const v = voiceAfter(of, kept, t, s); kept = v.kept; return v; });
 };
 const bedsOf = (v: Voiced): string[] => v.asks.filter((a) => a.id.startsWith('bed/')).map((a) => a.cue);
 const askOf = (v: Voiced, id: string): Ask => {
@@ -81,7 +95,7 @@ const askOf = (v: Voiced, id: string): Ask => {
 const cue = (id: string, p?: Vec3): TickEvent => (p ? { kind: 'cue', cue: id, from: 'test', p } : { kind: 'cue', cue: id, from: 'test' });
 
 describe('the beds of a tick', () => {
-  it('are the table\'s for the unit with the words they wait for; a placed one with no place handed in is left out and named', () => {
+  it('are the table\'s for the unit with the words they wait for; a placed one with no place ruled and none handed in is left out and named', () => {
     const tick = tickOf(1, { lantern: [0.3, 1.2, -0.4], places: { A06: [3, -1, 5] } });
     const [v] = run([tick]);
     const due = bedsFor({ unit: 'landing', holds: bedHolds({ stands: tick.stands, headUnder: false, atTheEnd: false }) }).map((b) => b.id);
@@ -153,19 +167,179 @@ describe('the beds of a tick', () => {
     run(ticks).forEach((v, i) => expect(askOf(v, 'bed/A06').place).toEqual([0, -1, 9 + i]));
   });
 
-  it('A19, the wave first: it starts at the tick of the cue of the wave that has passed the boat and holds to the end', () => {
-    const boat = { at: 'escape.boat', unit: 'escape', room: 'crossing' };
-    const away = { at: 'escape.away', unit: 'escape', room: 'crossing' };
-    const got = run([tickOf(1, { stands: boat }), tickOf(2, { stands: boat, events: [cue(PASSED, [0, 0, 5])] }), tickOf(3, { stands: boat }), tickOf(4, { stands: away }), tickOf(5, { stands: away })]);
-    expect(got.map((v) => bedsOf(v).includes('A19'))).toEqual([false, true, true, true, true]);
-    expect(got.map((v) => v.kept.atTheEnd)).toEqual([false, true, true, true, true]);
+  it('A13 sounds while the head is under the water, in the crossing as in the flooded room, and in no other unit', () => {
+    const at = (unit: string, headUnder: boolean) => bedsOf(run([tickOf(1, { stands: { at: 'x', unit }, headUnder, waterYM: headUnder ? 2 : null })])[0]).includes('A13');
+    for (const unit of ['crossing', 'flooded']) {
+      expect(at(unit, true), unit).toBe(true);
+      expect(at(unit, false), unit).toBe(false);
+    }
+    for (const unit of ['landing', 'boardwalk', 'causeway', 'heart']) expect(at(unit, true), unit).toBe(false);
+  });
+});
+
+describe('the beds of the escape, by the walk\'s own rows', () => {
+  const [before, after] = [BEFORE_GAP, AFTER_GAP];
+  const byWalk = world;
+  const five = (v: Voiced) => bedsOf(v).filter((id) => ['A15', 'A16', 'A17', 'A19'].includes(id));
+  const standsAt = (at: string) => ({ at, unit: 'escape', room: 'gate' });
+
+  it('each runs at the states its row gives and at no other: three to the gap, the rumble to the last look back, After from it', () => {
+    const walk = [...before, ...after, 'escape.away'];
+    const got = run(walk.map((at, i) => tickOf(i + 1, { stands: standsAt(at) })), SEED, byWalk);
+    expect(got.map(five)).toEqual([
+      ['A15', 'A16', 'A17'], ['A15', 'A16', 'A17'], ['A15', 'A16', 'A17'], ['A15', 'A16', 'A17'],
+      ['A17'], ['A17'], ['A17'],
+      ['A19'],
+    ]);
   });
 
-  it('A19, the state first: a walk that reaches escape.away before the wave has passed starts it there, and holds to the end', () => {
-    const boat = { at: 'escape.boat', unit: 'escape', room: 'crossing' };
-    const away = { at: 'escape.away', unit: 'escape', room: 'crossing' };
-    const got = run([tickOf(1, { stands: boat }), tickOf(2, { stands: away }), tickOf(3, { stands: away, events: [cue(PASSED, [0, 0, 5])] }), tickOf(4, { stands: away })]);
-    expect(got.map((v) => bedsOf(v).includes('A19'))).toEqual([false, true, true, true]);
+  it('they begin and end at the tick the state changes, whole, with no cross-over; a cue of the tick starts none of them', () => {
+    const got = run([tickOf(1, { stands: standsAt('escape.boat') }), tickOf(2, { stands: standsAt('escape.boat'), events: [cue(PASSED, [0, 0, 5])] }), tickOf(3, { stands: standsAt('escape.away') }), tickOf(4, { stands: standsAt('escape.away') })], SEED, byWalk);
+    expect(got.map(five)).toEqual([['A17'], ['A17'], ['A19'], ['A19']]);
+    expect(askOf(got[1], 'bed/A17').levelDb).toBeCloseTo(bedDb(0, numbers.beds), NEAR);
+    expect(askOf(got[2], 'bed/A19').levelDb).toBeCloseTo(bedDb(0, numbers.beds), NEAR);
+    expect(got[2].kept.cross).toBeNull();
+  });
+
+  it('needs no memory of the ticks before: a voice begun at a state gives the beds a walk that came there gives', () => {
+    for (const at of [...before, ...after, 'escape.away']) {
+      const came = run([tickOf(1, { stands: standsAt('escape.altar') }), tickOf(2, { stands: standsAt(at) })], SEED, byWalk)[1];
+      const begun = run([tickOf(2, { stands: standsAt(at) })], SEED, byWalk)[0];
+      expect(five(begun), at).toEqual(five(came));
+    }
+  });
+
+  it('a bed whose row is not handed in runs by the unit alone, as before the ruling', () => {
+    const [v] = run([tickOf(1, { stands: standsAt('escape.forecourt') })], SEED, { ...world, runsAt: new Map() });
+    expect(five(v)).toEqual(['A15', 'A16', 'A17', 'A19']);
+    const [part] = run([tickOf(1, { stands: standsAt('escape.forecourt') })], SEED, { ...world, runsAt: new Map([['A19', new Set(['escape.away'])]]) });
+    expect(five(part)).toEqual(['A15', 'A16', 'A17']);
+  });
+});
+
+describe('a placed bed with ruled places', () => {
+  // A made-up layout: a dock at the landing, two planks at the boardwalk, two kerbs at the causeway, a room, a beam.
+  const WATER = -1.2;
+  const areas: PlaceArea[] = [
+    { unit: 'landing', water_level_y: WATER, floor_y: -0.7, bounds: { min: [-20, -2, 40], max: [20, 16, 90] }, solids: [{ name: 'dock', centre: [4, -0.75, -6], size: [2, 0.1, 4] }] },
+    { unit: 'boardwalk', water_level_y: WATER, floor_y: -0.7, bounds: { min: [-12, -2, 38], max: [14, 16, 56] }, solids: [{ name: 'plank 1', centre: [-3, -0.75, -2], size: [2, 0.1, 2] }, { name: 'plank 2', centre: [6, -0.75, -2], size: [2, 0.1, 2] }] },
+    { unit: 'causeway', water_level_y: WATER, floor_y: 0, bounds: { min: [-9, -2, 4], max: [9, 16, 22] }, solids: [{ name: 'kerb l', centre: [-1.25, 0.125, 0], size: [0.3, 0.25, 16] }, { name: 'kerb r', centre: [1.25, 0.125, 0], size: [0.3, 0.25, 16] }] },
+    { unit: 'logrun', water_level_y: null, floor_y: 0, bounds: { min: [-2, 0, -12], max: [2, 4, 0] }, solids: [{ name: 'beam', centre: [0, 3, -7], size: [2.5, 0.3, 0.5] }] },
+    { unit: 'escape', water_level_y: null, floor_y: null, bounds: { min: [-18, -2.5, -52], max: [24, 22, 72] }, solids: [] },
+  ];
+  const ruled: RuledPlace[] = [
+    { bed: 'A04', unit: 'landing', voices: [{ at: 'nearest', solids: ['dock'] }] },
+    { bed: 'A04', unit: 'boardwalk', voices: [{ at: 'nearest', solids: ['plank 1', 'plank 2'] }] },
+    { bed: 'A04', unit: 'causeway', voices: [{ at: 'nearest', solids: ['kerb l'] }, { at: 'nearest', solids: ['kerb r'] }] },
+    { bed: 'A10', unit: 'logrun', voices: [{ at: 'point of the box', along: 1 / 2, across: 1 / 4 }] },
+    { bed: 'A11', unit: 'logrun', voices: [{ at: 'middle', solid: 'beam' }] },
+    { bed: 'A18', unit: 'escape', voices: [{ at: 'above the head' }] },
+  ];
+  const byBed = (voices: PlacedVoice[]) => { const m = new Map<string, PlacedVoice[]>(); for (const v of voices) m.set(v.bed, [...(m.get(v.bed) ?? []), v]); return m; };
+  const voices = placedVoices(areas, ruled);
+  const placedWorld: VoiceWorld = { ...world, placed: byBed(voices) };
+  const voiceOf = (id: string) => voices.find((v) => v.id === id)!;
+  const heardAt = (place: Vec3, share = 1) => heardPlay(AHEAD, place, [bedDb(0, numbers.beds), dbOf(share), 0], { behindShutDoor: false, headUnderWater: false, sourceAboveSurface: true }, numbers);
+  const standsIn = (unit: string) => ({ at: `${unit}.x`, unit });
+  /** What is named of the beds; the made-up rooms of these cases have no faces handed in, which is named too and is not the point here. */
+  const ofBeds = (v: Voiced) => v.faults.filter((f) => f.startsWith('the bed'));
+
+  it('is asked by the name of its voice, at the place its rule gives from the head, and heard from there: no fault', () => {
+    const [v] = run([tickOf(1, { places: { A06: [3, -1, 5] } })], SEED, placedWorld);
+    expect(v.faults).toEqual([]);
+    const a04 = askOf(v, 'bed/A04/landing');
+    // The point of the dock nearest to the head, set to the height of the water's surface.
+    expect(a04.place).toEqual([3, WATER, -4]);
+    expect(a04.place).toEqual(placeAt(voiceOf('bed/A04/landing').rule, AHEAD.p));
+    const heard = heardAt([3, WATER, -4]);
+    expect(a04.levelDb).toBeCloseTo(heard.levelDb!, NEAR);
+    expect(a04.gainLeft).toBeCloseTo(gainOf(heard.levelDb!) * heard.left, NEAR);
+    expect(a04.gainRight).toBeCloseTo(gainOf(heard.levelDb!) * heard.rightSide, NEAR);
+    expect(a04.gainRight).toBeGreaterThan(a04.gainLeft);
+    expect([a04.cue, a04.loop, a04.take, a04.rate]).toEqual(['A04', true, 0, 1]);
+    expect(v.asks.filter((a) => a.id === 'bed/A04')).toEqual([]);
+  });
+
+  it('goes with the head: the nearest point of several solids taken together is the nearest of their points', () => {
+    const at = (x: number) => askOf(run([tickOf(1, { stands: standsIn('boardwalk'), head: { p: [x, 1.6, 0], q: [0, 0, 0, 1] } })], SEED, placedWorld)[0], 'bed/A04/boardwalk').place;
+    expect(at(0)).toEqual([-2, WATER, -1]);
+    expect(at(3)).toEqual([5, WATER, -1]);
+    expect(at(6)).toEqual([6, WATER, -1]);
+  });
+
+  it('two voices of one bed at once: the second stands half the file further on, so that the two are not one sound', () => {
+    const at = Math.round(2.5 / TICK);
+    const [v] = run([tickOf(at, { stands: standsIn('causeway') })], SEED, placedWorld);
+    const [one, two] = [askOf(v, 'bed/A04/causeway/1'), askOf(v, 'bed/A04/causeway/2')];
+    expect(one.place).toEqual([-1.1, WATER, 0]);
+    expect(two.place).toEqual([1.1, WATER, 0]);
+    expect(one.offsetSeconds).toBeCloseTo(2.5, 6);
+    expect(two.offsetSeconds).toBeCloseTo(2.5 + BED_SECONDS / 2, 6);
+    expect(v.kept.halves).toEqual({ 'bed/A04/causeway/1': 0, 'bed/A04/causeway/2': 1 });
+    // Left of the head and right of it, alike in level.
+    expect(one.gainLeft).toBeGreaterThan(one.gainRight);
+    expect(two.gainRight).toBeGreaterThan(two.gainLeft);
+    expect(one.levelDb).toBeCloseTo(two.levelDb, NEAR);
+    expect(ofBeds(v)).toEqual([]);
+  });
+
+  it('through a cross-over the voices of the unit left go out and those of the unit entered come in; the one that begins second stands at the middle and keeps it when the other has ended', () => {
+    const crossM = numbers.bedCross.crossM;
+    const STEP = crossM / 6;
+    const ticks = [tickOf(1), ...Array.from({ length: 9 }, (_, i) => tickOf(2 + i, { stands: standsIn('boardwalk'), feet: [0, 0, i * STEP] }))];
+    const got = run(ticks.map((t) => ({ ...t, places: { A06: [3, -1, 5] as Vec3 } })), SEED, placedWorld);
+    const ids = (v: Voiced) => v.asks.filter((a) => a.cue === 'A04').map((a) => a.id);
+    expect(ids(got[0])).toEqual(['bed/A04/landing']);
+    // At the edge itself the voice entered has no share yet.
+    expect(ids(got[1])).toEqual(['bed/A04/landing']);
+    for (let i = 1; i < 6; i += 1) {
+      const v = got[1 + i];
+      const cross = crossAt(i * STEP - crossM / 2, numbers.bedCross);
+      expect(ids(v), `step ${i}`).toEqual(['bed/A04/landing', 'bed/A04/boardwalk']);
+      expect(askOf(v, 'bed/A04/landing').levelDb, `step ${i}`).toBeCloseTo(heardAt([3, WATER, -4], cross.leaving).levelDb!, NEAR);
+      expect(askOf(v, 'bed/A04/boardwalk').levelDb, `step ${i}`).toBeCloseTo(heardAt([-2, WATER, -1], cross.entering).levelDb!, NEAR);
+      const seconds = (2 + i) * TICK;
+      expect(askOf(v, 'bed/A04/landing').offsetSeconds).toBeCloseTo(seconds, 6);
+      expect(askOf(v, 'bed/A04/boardwalk').offsetSeconds).toBeCloseTo(seconds + BED_SECONDS / 2, 6);
+      expect(v.kept.halves).toEqual({ 'bed/A04/landing': 0, 'bed/A04/boardwalk': 1 });
+    }
+    for (const [i, v] of got.slice(7).entries()) {
+      expect(ids(v)).toEqual(['bed/A04/boardwalk']);
+      expect(askOf(v, 'bed/A04/boardwalk').offsetSeconds).toBeCloseTo((8 + i) * TICK + BED_SECONDS / 2, 6);
+      expect(v.kept.halves).toEqual({ 'bed/A04/boardwalk': 1 });
+    }
+  });
+
+  it('a third voice of one bed at once is named, and its place in the file is not made up', () => {
+    const three = placedVoices(areas, [{ bed: 'A04', unit: 'causeway', voices: [{ at: 'nearest', solids: ['kerb l'] }, { at: 'nearest', solids: ['kerb r'] }, { at: 'nearest', solids: ['kerb l', 'kerb r'] }] }]);
+    const [v] = run([tickOf(7, { stands: standsIn('causeway') })], SEED, { ...world, placed: byBed(three) });
+    expect(ofBeds(v)).toEqual(['the bed A04 has more than 2 voices at once at tick 7: no rule says where in the file bed/A04/causeway/3 stands']);
+  });
+
+  it('a voice at a fixed point stays there wherever the head goes; the grit is at the top of the unit\'s box straight above the head', () => {
+    for (const x of [0, 1.5]) {
+      const head: Pose = { p: [x, 1.6, -3], q: [0, 0, 0, 1] };
+      const [v] = run([tickOf(1, { stands: standsIn('logrun'), head })], SEED, placedWorld);
+      // The room is 4 wide and 12 long: the middle of the long side, a quarter across the short one from the lower face, on the floor.
+      expect(askOf(v, 'bed/A10/logrun').place).toEqual([-1, 0, -6]);
+      expect(askOf(v, 'bed/A11/logrun').place).toEqual([0, 3, -7]);
+      expect(ofBeds(v)).toEqual([]);
+      const [e] = run([tickOf(1, { stands: { at: 'escape.roots', unit: 'escape', room: 'roots' }, head })], SEED, placedWorld);
+      expect(askOf(e, 'bed/A18/escape').place).toEqual([x, 22, -3]);
+    }
+  });
+
+  it('a bed with ruled places and none for the unit he stands in is left out and named', () => {
+    const only = placedVoices(areas, ruled.filter((r) => r.unit !== 'landing'));
+    const [v] = run([tickOf(1, { places: { A06: [3, -1, 5] } })], SEED, { ...world, placed: byBed(only) });
+    expect(v.asks.filter((a) => a.cue === 'A04')).toEqual([]);
+    expect(v.faults).toEqual(['the bed A04 is placed, and no place is ruled for it in landing']);
+  });
+
+  it('never gives way to the bound of voices, and is counted by it as one sound for each voice', () => {
+    const [v] = run([tickOf(1, { stands: standsIn('causeway') })], SEED, { ...placedWorld, numbers: { ...numbers, voices: { atOnce: 1 } } });
+    expect(v.gaveWay).toEqual([]);
+    expect(v.asks.filter((a) => a.cue === 'A04').length).toBe(2);
   });
 });
 

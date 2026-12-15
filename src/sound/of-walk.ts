@@ -3,7 +3,8 @@
 //
 // Fixed for a walk: the numbers of the config (./numbers.ts), the table of beds (./beds.ts), the cues of the sound
 // list with the list's own lengths, the six faces of every room from the layout's solids (./faces.ts), the height of
-// each room's floor as the layout has it, and the cue of the wave that has passed the boat (./triggers.ts).
+// each room's floor as the layout has it, the voices of the placed beds whose places are ruled (./places.ts), and
+// the states at which the beds of the escape run by the walk's own rows for them (./triggers.ts).
 //
 // At a tick, from the state after it: the head, the feet, the row of the walk's table the walker stands at, whether
 // his head is under, the water he stands in, the flash that is left, where the lantern lights, where the boat is, and
@@ -25,7 +26,8 @@ import { BEDS, type Bed } from './beds.ts';
 import { closingOf, roomFaces, type Box, type FaceRuling, type FaceStop, type LayoutSolid, type RoomFaceRows } from './faces.ts';
 import type { LifePlace } from './life.ts';
 import { soundNumbers } from './numbers.ts';
-import { wavePassedCue, type Stands } from './triggers.ts';
+import { placedVoices, type PlaceArea, type PlacedVoice } from './places.ts';
+import { runsAtOf, type Stands } from './triggers.ts';
 import type { CueRow, VoiceTick, VoiceWorld } from './voice.ts';
 
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -34,6 +36,34 @@ const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFi
 const LOOP = 'loop';
 /** The bed the list places at the boat. */
 const BOAT_BED = 'A06';
+/** The unit whose beds run by the walk's own rows (the lead's ruling of Dec 14, 2026, SB-12, row 12: "the escape's five beds: by the walk, not by the unit alone"). */
+export const BY_THE_WALK = 'escape';
+
+/** The voices of the placed beds whose places are ruled, by the bed's id, read against the layout (./places.ts). */
+export function placedOf(world: World): Map<string, PlacedVoice[]> {
+  const layout = world.sources.layout as unknown as { areas: PlaceArea[] };
+  const out = new Map<string, PlacedVoice[]>();
+  for (const voice of placedVoices(layout.areas)) out.set(voice.bed, [...(out.get(voice.bed) ?? []), voice]);
+  return out;
+}
+
+/**
+ * The states at which each bed of the escape runs, by its row of the walk's table (./triggers.ts, runsAtOf): the
+ * beds the table of beds gives to that unit alone. A bed of them the walk has no row for, or more than one, is left
+ * out and named: it runs by the unit.
+ */
+export function runsAtOfWalk(world: World, beds: readonly Bed[] = BEDS): { runsAt: Map<string, Set<string>>; noRow: string[] } {
+  const acts = world.table.areas.flatMap((a) => a.acts);
+  const runsAt = new Map<string, Set<string>>();
+  const noRow: string[] = [];
+  for (const bed of beds) {
+    if (bed.units.length !== 1 || bed.units[0] !== BY_THE_WALK) continue;
+    const rows = world.table.beds.filter((r) => r.cue === bed.id);
+    if (rows.length !== 1) { noRow.push(bed.id); continue; }
+    runsAt.set(bed.id, runsAtOf(rows[0], acts));
+  }
+  return { runsAt, noRow };
+}
 
 /** The cues of the sound list as the voice reads them: each with the list's own length for each of its files. */
 export function cueRows(cues: readonly unknown[]): Map<string, CueRow> {
@@ -100,7 +130,8 @@ export function voiceWorldOf(world: World, life: readonly LifePlace[] = [], beds
     // A room with a face stopped on has no faces here: its ring waits for the ruling on that face.
     faces: new Map(rooms.filter((r) => !stopped.has(r.unit)).map((r) => [r.unit, r])),
     floorYM,
-    passedCue: wavePassedCue(world.table.areas.flatMap((a) => a.mechanisms)),
+    placed: placedOf(world),
+    runsAt: runsAtOfWalk(world, beds).runsAt,
     life,
   };
 }

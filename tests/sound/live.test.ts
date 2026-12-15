@@ -44,14 +44,13 @@ describe('the made-up output itself', () => {
 describe('a scripted run of made-up ticks', () => {
   const numbers = soundNumbers(JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')));
   const TICK = 1 / 60;
-  const PASSED = 'W99';
   const cues = new Map<string, CueRow>([
     ...BEDS.map((b): [string, CueRow] => [b.id, { id: b.id, loop: true, seconds: [30] }]),
     ['S01', { id: 'S01', loop: false, seconds: [0.2, 0.3] }],
     ...Object.values(numbers.setBackCues.causes).map((id): [string, CueRow] => [id, { id, loop: false, seconds: [0.4] }]),
     [numbers.setBackCues.returnCue, { id: numbers.setBackCues.returnCue, loop: false, seconds: [0.3] }],
   ]);
-  const world: VoiceWorld = { tickSeconds: TICK, numbers, beds: BEDS, cues, faces: new Map(), floorYM: new Map(), passedCue: PASSED, life: [] };
+  const world: VoiceWorld = { tickSeconds: TICK, numbers, beds: BEDS, cues, faces: new Map(), floorYM: new Map(), placed: new Map(), runsAt: new Map(), life: [] };
   const cue = (id: string, p: Vec3): TickEvent => ({ kind: 'cue', cue: id, from: 'test', p });
   const setBack: TickEvent = { kind: 'setBack', id: 'o', cause: 0, point: [0, 0, 0], by: 'test', flashSeconds: 4 * TICK, flashTicks: 4 };
   // The landing, then on into the boardwalk (a cross-over), a cue every seventh tick, one set-back, the head turning.
