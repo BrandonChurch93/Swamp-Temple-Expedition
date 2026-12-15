@@ -3312,6 +3312,8 @@
       "stillSecondsNote": "The build's starting number (addendum 005, rule 23) of the world's sound, free to tune: how long the walker's hands must be still before a moving loop plays its stop; the free sound builder's word (Dec 14, 2026).",
       "note": "A big move plays its start, then its moving loop for as long as the walker's hands keep it moving, then its stop (kit/12-SOUND.md, 8). Read by src/sound/numbers.ts and handed to src/sound/loops.ts, which holds no number of its own."
     },
+    "heardAllRound": ["E11"],
+    "heardAllRoundNote": "The ruled list of the cues that are heard all round (the lead's ruling SB-21 of Dec 14, 2026, point 3: \"The cue E11, Shudder, is a sound of the whole building: it has no place and is heard all round.\"). A cue event of a cue named here may come without a place: the check of the take's events (tests/apart-sound/take-events.test.ts) lets it pass, and every other cue event without a place is a fault there. The list grows only by a ruling of the lead, one cue at a time (the same ruling: \"The list grows only by a ruling of mine, one cue at a time.\"). The sums of the sound and the page do not read it: the live voice lays every cue without a place all round, on the list or not, so that no visitor loses a sound. The command mix is not built yet; it is meant to read the list here.",
     "setBack": {
       "dropDb": 60,
       "dropDbNote": "The build's starting number (addendum 005, rule 23) of the world's sound, free to tune: how many dB the world's sound drops at a set-back; kit/12-SOUND.md, 8: \"the world's sound drops away\".",

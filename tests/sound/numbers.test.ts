@@ -167,6 +167,26 @@ describe('the reading of the numbers', () => {
     expect(`${COLLIDES} tune: a number.`.slice(0, 60)).toBe(COLLIDES);
   });
 
+  // The lead's ruling SB-21 of Dec 14, 2026, point 3: "One ruled list of the cues that are heard all round, E11 its one entry, with a note that names SB-21. Put it where your guard and later the mix can both read it, as added rows only" and "The list grows only by a ruling of mine, one cue at a time."
+  it('mix.heardAllRound is the ruled list of the cues heard all round, E11 its one entry, each a row of the sound list, with a note that names the ruling; it stands ahead of the block of the set-back, and the sums and the page do not read it', () => {
+    // Pinned whole: a cue enters only with a ruling of the lead, named here beside it.
+    expect(config.mix.heardAllRound).toEqual(['E11']);
+    const cues = (JSON.parse(readFileSync(resolve(ROOT, 'sound/cues.json'), 'utf8')) as { cues: { id: string; name: string }[] }).cues;
+    for (const id of config.mix.heardAllRound as string[]) expect(cues.filter((c) => c.id === id).length, id).toBe(1);
+    expect(cues.find((c) => c.id === 'E11')?.name).toBe('Shudder');
+    const note = String(config.mix.heardAllRoundNote);
+    for (const words of ['SB-21 of Dec 14, 2026, point 3', '"The cue E11, Shudder, is a sound of the whole building: it has no place and is heard all round."', '"The list grows only by a ruling of mine, one cue at a time."', 'tests/apart-sound/take-events.test.ts', 'The sums of the sound and the page do not read it']) expect(note, words).toContain(words);
+    expect(note.slice(0, 60)).not.toBe("The build's starting number (addendum 005, rule 23), free to");
+    // Its place: behind the block of the mechanisms and ahead of the block of the set-back, so the rows that hold the end of the block (above) stand as they stood.
+    const keys = Object.keys(config.mix);
+    expect(keys.slice(keys.indexOf('mechanism'), keys.indexOf('setBack') + 1)).toEqual(['mechanism', 'heardAllRound', 'heardAllRoundNote', 'setBack']);
+    // The reading of the sound's numbers does not name it, so it is not carried to the page, and a longer list moves nothing the sums are handed.
+    expect(SOUND_PATHS).not.toContain('mix.heardAllRound');
+    const longer = copy();
+    longer.mix.heardAllRound.push('E12');
+    expect(JSON.stringify(soundNumbers(longer))).toBe(JSON.stringify(n));
+  });
+
   // The lead's ruling SB-14 of Dec 14, 2026, point 10: "Its numbers are config keys: the ceiling is mix.truePeakMaxDb; the look-ahead starts at 5 ms and the letting go at 250 ms, neither heard, marked so."
   it('the limiter takes the ceiling mix.truePeakMaxDb and the look-ahead and the letting go of mix.live, each more than 0, each with a note that says it is not heard', () => {
     expect(n.limiter).toEqual({ ceilingDb: config.mix.truePeakMaxDb, lookAheadSeconds: config.mix.live.lookAheadSeconds, releaseSeconds: config.mix.live.releaseSeconds });
