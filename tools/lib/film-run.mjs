@@ -150,7 +150,7 @@ export function finishChunk({ settings, chunk, args }) {
   const proof = proveChunk({ settings, chunk });
   if (!proof.pass) throw new Error(`chunk ${chunk.id} does not enter the join: ${proof.why}. Its frames stay in ${chunk.framesFolder}.`);
   if (proof.parts && !proof.parts.pass) throw new Error(`chunk ${chunk.id} does not enter the join: ${proof.parts.why}. Its frames stay in ${chunk.framesFolder}.`);
-  const record = chunkRecord({ chunk, sha256: sha256OfFile(rootPath(chunk.file)), bytes: statSync(rootPath(chunk.file)).size, stream, proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) } });
+  const record = chunkRecord({ chunk, sha256: sha256OfFile(rootPath(chunk.file)), bytes: statSync(rootPath(chunk.file)).size, stream, proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, every: settings.proof.everyFrames, ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) } });
   writeJson(rootPath(chunk.record), record);
   deleteFrames(chunk);
   return record;
@@ -178,7 +178,7 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb, 
   const room = () => { const fault = diskFault({ freeGb: freeGb(), needGb: settings.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
   room();
   const chunks = chunkPlan({ shots: shotsOf(cutList), takes, settings, commit });
-  const plan = reuse({ chunks, ...readStanding(chunks), second: secondProof(settings) });
+  const plan = reuse({ chunks, ...readStanding(chunks), second: secondProof(settings), every: settings.proof.everyFrames });
   mkdirSync(rootPath(settings.folder), { recursive: true });
   appendFileSync(rootPath(settings.folder, 'render-log.txt'), `${renderLog({ plan, settings, commit, when: when() }).join('\n')}\n`);
   const toDraw = plan.filter((chunk) => !chunk.reused);
@@ -190,7 +190,7 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb, 
       finishChunk({ settings, chunk });
     }
   }));
-  const faults = joinFaults({ chunks, ...readStanding(chunks), second: secondProof(settings) });
+  const faults = joinFaults({ chunks, ...readStanding(chunks), second: secondProof(settings), every: settings.proof.everyFrames });
   if (faults.length) throw new Error(`The film is not joined: ${faults.join('; ')}.`);
   room();
   const file = `${settings.folder}/film.mp4`;

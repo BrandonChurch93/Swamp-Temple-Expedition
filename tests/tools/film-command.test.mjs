@@ -204,7 +204,7 @@ describe('the command, on frames made by code', () => {
     const sha = 'f'.repeat(64);
     const within = { pass: true, limit: 3, across: 2, down: 2, worst: { frame: 0, across: 1, down: 1, channel: 'R', value: -1.2 } };
     const standing = (chunks) => ({
-      records: Object.fromEntries(chunks.map((c) => [c.id, { id: c.id, key: c.key, parts: c.parts, file: c.file, sha256: sha, frames: c.frames, proof: { pass: true, ...(c.id === 's02' ? { parts: within } : {}) } }])),
+      records: Object.fromEntries(chunks.map((c) => [c.id, { id: c.id, key: c.key, parts: c.parts, file: c.file, sha256: sha, frames: c.frames, proof: { pass: true, ...(c.id === 's02' ? { frames: c.frames, parts: within } : {}) } }])),
       files: Object.fromEntries(chunks.map((c) => [c.file, sha])),
     });
     const got = await command({ flags: { tier: 'preview', takes: 'takes.json', plan: true }, draw: d.draw, standing });
@@ -214,6 +214,28 @@ describe('the command, on frames made by code', () => {
       `film: s01, frames 0 to 5 (6): drawn (${why})`,
       'film: s02, frames 6 to 9 (4): reused',
       `film: s03, frames 10 to 17 (8): drawn (${why})`,
+    ]);
+    expect(d.calls).toEqual([]);
+    expect(written()).toBe(false);
+  });
+
+  it('with --plan draws again a chunk whose record\'s proof holds neither a count nor a step, with its reason in words (the lead\'s ruling FC-22 of Dec 14, 2026, point 5)', async () => {
+    const d = drawer();
+    const sha = 'f'.repeat(64);
+    const within = { pass: true, limit: 3, across: 2, down: 2, worst: { frame: 0, across: 1, down: 1, channel: 'R', value: -1.2 } };
+    // Each record holds the second proof; s01 holds the count a real record holds, s02 neither a count nor a step,
+    // s03 a count made at a step of 30 (its first and last frame of 8).
+    const proofs = { s01: { frames: 6 }, s02: {}, s03: { frames: 2, every: 30 } };
+    const standing = (chunks) => ({
+      records: Object.fromEntries(chunks.map((c) => [c.id, { id: c.id, key: c.key, parts: c.parts, file: c.file, sha256: sha, frames: c.frames, proof: { pass: true, parts: within, ...proofs[c.id] } }])),
+      files: Object.fromEntries(chunks.map((c) => [c.file, sha])),
+    });
+    const got = await command({ flags: { tier: 'preview', takes: 'takes.json', plan: true }, draw: d.draw, standing });
+    expect(got.lines.slice(1, 5)).toEqual([
+      'film: 3 chunks, one a shot; 18 frames, 0.6 s; 1 stand and are reused, 2 are drawn',
+      'film: s01, frames 0 to 5 (6): reused',
+      'film: s02, frames 6 to 9 (4): drawn (its record\'s proof holds neither the count of the frames it named nor the step it was made by; the step of today (1) asks 4 of the chunk\'s 4 frame(s): it is drawn again)',
+      'film: s03, frames 10 to 17 (8): drawn (its record\'s proof named 2 of the chunk\'s 8 frame(s) at a step of 30; the step of today (1) asks 8, and frame 1 is among them and was not named: it is drawn again)',
     ]);
     expect(d.calls).toEqual([]);
     expect(written()).toBe(false);

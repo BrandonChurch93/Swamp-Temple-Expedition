@@ -73,7 +73,7 @@ export function standingFilm({ file, record }) {
  */
 export function joinWithPrompt({ settings, opening, body, sound, commit, cuts }) {
   const plan = withPromptPlan({ opening, body });
-  const faults = joinFaults({ chunks: [opening, ...body], ...readStanding([opening, ...body]), second: secondProof(settings) });
+  const faults = joinFaults({ chunks: [opening, ...body], ...readStanding([opening, ...body]), second: secondProof(settings), every: settings.proof.everyFrames });
   if (faults.length) throw new Error(`The ${cuts.withPrompt} cut is not joined: ${faults.join('; ')}.`);
   const heard = soundOf(sound);
   const samples = soundDelaySamples({ frames: opening.frames, fps: settings.fps, rate: heard.rate });
@@ -227,4 +227,4 @@ export function cleanFilmsStep({ say, folder, deliverFolder, fileSha256 = sha256
 
 /** The opening's chunk from its drawn frames to its record, as every chunk goes (tools/lib/film-run.mjs, finishChunk); whether it stands is read as every chunk's is. */
 export const finishOpening = ({ settings, chunk }) => finishChunk({ settings, chunk });
-export const openingStands = ({ chunk, settings }) => reuse({ chunks: [chunk], ...readStanding([chunk]), second: secondProof(settings) })[0];
+export const openingStands = ({ chunk, settings }) => reuse({ chunks: [chunk], ...readStanding([chunk]), second: secondProof(settings), every: settings.proof.everyFrames })[0];

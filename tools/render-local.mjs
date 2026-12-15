@@ -241,13 +241,13 @@ async function goStep({ flags, config, say: tell, folder, load, draw, drawOpenin
   const takes = takesOfShots({ list: listed, shots: range.shots, sha256OfTake });
   const chunks = chunkPlan({ shots: range.shots, takes, settings, commit: code.commit });
   const second = secondProof(settings);
-  const planNow = () => reuse({ chunks, ...readStanding(chunks), second });
+  const planNow = () => reuse({ chunks, ...readStanding(chunks), second, every: settings.proof.everyFrames });
   const openChunk = opening?.ready ? openingChunk({ opening, settings, commit: code.commit }) : null;
   const films = openChunk ? 2 : 1;
   // What is measured of the encode at these settings: the chunks of this run that stand, and the same chunks where they stand in the other folder (the short range's beside the film's).
   const otherFolder = ranged ? folder : `${folder}/range`;
   const beside = chunks.map((chunk) => ({ ...chunk, file: `${otherFolder}/chunks/${chunk.id}.mp4`, record: `${otherFolder}/chunks/${chunk.id}.json` }));
-  const stood = (list) => { const there = readStanding(list); return reuse({ chunks: list, ...there, second }).filter((chunk) => chunk.reused).map((chunk) => ({ id: chunk.id, frames: chunk.frames, bytes: there.records[chunk.id].bytes })); };
+  const stood = (list) => { const there = readStanding(list); return reuse({ chunks: list, ...there, second, every: settings.proof.everyFrames }).filter((chunk) => chunk.reused).map((chunk) => ({ id: chunk.id, frames: chunk.frames, bytes: there.records[chunk.id].bytes })); };
   const soundBytes = ranged ? 0 : fileBytes(rootPath(flags.sound));
   const check = () => {
     const plan = planNow();

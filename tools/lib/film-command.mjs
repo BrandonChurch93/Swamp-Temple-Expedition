@@ -134,7 +134,7 @@ export async function filmCommand({ flags, config, cutList, takesList, code, sha
   const shots = shotsOf(cutList);
   const takes = takesOfShots({ list: takesList, shots, sha256OfTake });
   const chunks = chunkPlan({ shots, takes, settings, commit: code.commit });
-  const plan = reuse({ chunks, ...standing(chunks), second: secondProof(settings) });
+  const plan = reuse({ chunks, ...standing(chunks), second: secondProof(settings), every: settings.proof.everyFrames });
   const lines = [
     ...planLines({ plan, settings }),
     ...(flags.cut !== undefined ? [`film: the cut list is ${flags.cut}, given with --cut`] : []),
