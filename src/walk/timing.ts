@@ -62,6 +62,7 @@ export function standingRiseMps(world: World, room: { fromYM: number; eyesYM: nu
  * The height of a room's water one tick on (its surface, y in metres). `gainedM` is how much nearer the way out
  * the walker came in this tick, along the way; none or less than none is a walker who stops or turns back.
  * The water gains on him then, at the standing rise.
+ * (Through the stand after a set-back the escape holds the water, in its own file: src/scenes/escape/system.ts, `stood`.)
  *
  * `eyesAheadYM` is the height his eyes will have on the lowest floor of the way out still ahead of him in the
  * room: its owner reads the floors from the layout and hands it in (the lead's ruling of Dec 3, 2026, 10:04 AM
