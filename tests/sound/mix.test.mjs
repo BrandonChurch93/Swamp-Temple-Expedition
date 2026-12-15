@@ -463,7 +463,7 @@ describe('the command as it is started, by node and its path', () => {
     // trap, on the same tree, wrote the commit down: so the three were asked for, and under the trap none ran.
     const codeOf = (folder) => JSON.parse(readFileSync(join(folder, recordName), 'utf8')).record.code;
     expect({ commit: codeOf(out.first).commit, short: codeOf(out.first).short, branch: codeOf(out.first).branch, changed: codeOf(out.first).changed }).toEqual({ commit: null, short: null, branch: null, changed: null });
-    expect(codeOf(out.second).commit, 'git answers on this machine where no trap is laid').toMatch(/^[0-9a-f]{40}$/);
+    expect(codeOf(out.second).commit, 'git answers on this machine where no trap is laid: this case needs a git checkout, and reads red in a copy of the tree that is none').toMatch(/^[0-9a-f]{40}$/);
     expect(entries.filter((e) => !['trap', 'spawn'].includes(e.kind))).toEqual([]);
     // By reading, the command and its sums name no address and no key of a service.
     for (const file of ['mix.mjs', join('lib', 'mix-core.mjs')]) {
