@@ -13,6 +13,9 @@
 //     tier and puts what that tool wrote, byte for byte, at the path the config names; it takes no flag;
 //   - the build writes the path into the page's own markup (src/build/page-still.ts, markupWithStill), so the
 //     built page asks for the still as its markup is read; index.html as written holds no address.
+//   - what the still's path may hold is one rule (src/build/still-path.mjs, the lead's word SP-24, point 3), used
+//     by the build and by the tool: a path with a quote sign, a space or any sign but letters, digits, the
+//     underscore, the hyphen, the dot and the slash ends the build with a plain error that names the key.
 // No browser and no built site here: the built page and the windows are held by tests/core/first-view-page.test.mjs.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -24,6 +27,7 @@ import { decodePng, encodePng, pngSize } from '../../tools/lib/png.mjs';
 import { DRAWN_TO, PAGE_STILL, PUBLIC, pathOfStill, runPageStill } from '../../tools/page-still.mjs';
 import { FLAGS } from '../../tools/still.mjs';
 import { STILL_IMG_ID, markupWithStill, stillOf } from '../../src/build/page-still.ts';
+import { STILL_PATH, STILL_PATH_WORDS, mayBeStillPath } from '../../src/build/still-path.mjs';
 import { FIRST_VIEW_IDS } from '../../src/capture/first-view.ts';
 import { PUBLIC_DIR } from '../../src/core/public-dir.ts';
 
@@ -218,5 +222,66 @@ describe('the still in the page\'s own markup, written by the build', () => {
     expect(config).toContain('return markupWithStill(html, stillOf(readRawConfig(root), (path) => existsSync(resolve(root, PUBLIC_DIR, path))));');
     expect(config).toMatch(/plugins: \[[^\]]*\bstillInMarkup\(\)/);
     expect(() => markupWithStill(html, stillOf({ page: { still: 'page/nowhere.png' } }, stands))).toThrow(/no such file stands under the public folder/);
+  });
+});
+
+describe('the one rule for what the still\'s path may hold (src/build/still-path.mjs), used by the build and by the tool', () => {
+  const html = readFileSync(rootPath('index.html'), 'utf8');
+  const KEY = '`page.still`';
+  /** Paths the rule takes. */
+  const TAKEN = ['landing.png', 'page/landing.png', 'page/first-view/landing_1920.png', 'a-b/c.d.e.png', 'A/B9.png', '-a/_b.png'];
+  /** Paths the rule refuses, each for one sign or one form. */
+  const REFUSED = [
+    'page/a".png', 'page/a\'.png', 'page/a`b.png', 'page/a b.png', ' page/a.png', 'page/a.png ', 'page/a\nb.png', 'page/a\tb.png',
+    'page/a<b.png', 'page/a>b.png', 'page/a&b.png', 'page/a$b.png', 'page/a%22b.png', 'page/a;b.png', 'page/a=b.png', 'page/a,b.png',
+    'page/a(b).png', 'page/a+b.png', 'page/a@b.png', 'page/a~b.png', 'page/a*b.png', 'page/a|b.png', 'page/a:b.png', 'page/\u00e9.png',
+    'page//a.png', 'page/a.png/', '/page/a.png', 'page/.a.png', '.page/a.png', 'page/../a.png', 'page/./a.png', 'page\\a.png',
+    'page/a.png?x=1', 'page/a.png#x', 'https://example.org/a.png',
+  ];
+  /** What a call says where it throws; null where it does not. */
+  const saidBy = (call) => { try { call(); return null; } catch (e) { return e.message; } };
+
+  it('takes parts of letters, digits, the underscore, the hyphen and the dot, joined by single slashes, no part beginning with a dot; and nothing else', () => {
+    expect(TAKEN.filter((path) => !mayBeStillPath(path))).toEqual([]);
+    expect(REFUSED.filter((path) => mayBeStillPath(path))).toEqual([]);
+    expect(['', undefined, null, 7, ['page/a.png'], { path: 'page/a.png' }].filter((path) => mayBeStillPath(path))).toEqual([]);
+    expect(mayBeStillPath(CONFIG.page.still)).toBe(true);
+    expect(STILL_PATH.flags).toBe('');
+  });
+
+  it('the build ends with a plain error that names the key on a path the rule refuses, even where such a file stands; nothing is written into the markup', () => {
+    for (const still of REFUSED) {
+      const said = saidBy(() => markupWithStill(html, stillOf({ page: { still } }, () => true)));
+      expect([said?.includes(KEY), said?.includes(`("${still}") is not a path under the public folder`), said?.includes(STILL_PATH_WORDS)], JSON.stringify(still)).toEqual([true, true, true]);
+    }
+  });
+
+  it('the build writes a path the rule takes between its two quote signs, and the img is whole after it', () => {
+    for (const still of TAKEN) {
+      const built = markupWithStill(html, stillOf({ page: { still } }, () => true));
+      const imgs = built.match(/<img\b[^>]*>/g);
+      expect(imgs, still).toEqual([`<img id="${STILL_IMG_ID}" hidden alt="" src="./${still}" />`]);
+      expect(imgs[0]).toMatch(/^<img id="firstStill" hidden alt="" src="\.\/[A-Za-z0-9_.\/-]+" \/>$/);
+    }
+  });
+
+  it('the tool refuses the same paths, and asks one thing more: the path ends in .png, since a PNG is what it writes', () => {
+    for (const still of REFUSED) expect(saidBy(() => pathOfStill({ page: { still } })), JSON.stringify(still)).toContain(`page.still ("${still}") is not a plain path to a PNG under the public folder`);
+    for (const still of TAKEN) expect(pathOfStill({ page: { still } })).toBe(still);
+    for (const still of ['page/landing.webp', 'page/landing', 'page/landing.png.txt']) {
+      expect([mayBeStillPath(still), stillOf({ page: { still } }, () => true)], still).toEqual([true, still]);
+      const said = saidBy(() => pathOfStill({ page: { still } }));
+      expect([said?.includes('is not a plain path to a PNG'), said?.includes(STILL_PATH_WORDS)], still).toEqual([true, true]);
+    }
+  });
+
+  it('stands in one place: the build and the tool both take it from src/build/still-path.mjs, and neither holds a pattern of its own for the path', () => {
+    const build = readFileSync(rootPath('src', 'build', 'page-still.ts'), 'utf8');
+    const tool = readFileSync(rootPath('tools', 'page-still.mjs'), 'utf8');
+    expect(build).toContain('import { STILL_PATH_WORDS, mayBeStillPath } from \'./still-path.mjs\';');
+    expect(tool).toContain('import { STILL_PATH_WORDS, mayBeStillPath } from \'../src/build/still-path.mjs\';');
+    expect([build.split('!mayBeStillPath(still)').length - 1, tool.split('!mayBeStillPath(still)').length - 1]).toEqual([1, 1]);
+    expect([build.split('.test(still)').length - 1, tool.split('.test(still)').length - 1]).toEqual([0, 0]);
+    expect(readFileSync(rootPath('src', 'build', 'still-path.mjs'), 'utf8')).not.toMatch(/^import /m);
   });
 });

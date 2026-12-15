@@ -51,6 +51,13 @@ describe('the still of the first view', () => {
     for (const page of [null, 'words', 7, ['still']]) expect(() => stillOf({ page }, none), JSON.stringify(page)).toThrow(/`page` is not an object/);
   });
 
+  it('fails loudly, naming the key, on a path with a quote sign, a space or any sign but letters, digits, the underscore, the hyphen, the dot and the slash, even where such a file stands (the one rule of ./still-path.mjs)', () => {
+    for (const still of ['page/a".png', 'page/a\'.png', 'page/a b.png', 'page/a<b.png', 'page/a>b.png', 'page/a&b.png', 'page/a$b.png', 'page/a%22b.png', 'page//a.png', 'page/a.png/', 'page/.a.png']) {
+      expect(() => stillOf({ page: { still } }, () => true), still).toThrow(`The config's \`${STILL_KEY}\` ("${still}") is not a path under the public folder`);
+    }
+    for (const still of ['landing.png', 'page/landing.png', 'page/first-view/landing_1920.webp', 'a-b/c.d.e.avif']) expect(stillOf({ page: { still } }, () => true)).toBe(still);
+  });
+
   it('a config that gains the key is still a config the startup checks take, with no warning more, and the page\'s cut of it does not change', () => {
     const raw = readRawConfig(ROOT) as Record<string, unknown>;
     const facts = readConfigFacts(ROOT, raw);

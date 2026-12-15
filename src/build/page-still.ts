@@ -9,13 +9,18 @@
 // page has come, and not by a script after the world has begun to load. index.html as it is written holds no
 // address: the one img of the first view gains it in the build alone.
 
+import { STILL_PATH_WORDS, mayBeStillPath } from './still-path.mjs';
+
 /** The key of the config that names the still, as a path of keys. */
 export const STILL_KEY = 'page.still';
 
 /**
  * The path the config names, or null where it names none (no `page`, or no `still` in it). Fails loudly, and so
  * fails the build, where the key holds anything but a path of a file that stands under the public folder: a
- * path that leaves the folder, an address, an empty word, or a file that is not there.
+ * path that leaves the folder, an address, an empty word, or a file that is not there. What the path may hold
+ * is the one rule of src/build/still-path.mjs, which the tool that makes the still uses too: the step below
+ * writes the path between quote signs, so a path with a quote sign, a space or any other sign ends the build
+ * here, with an error that names the key.
  */
 export function stillOf(raw: unknown, stands: (pathUnderPublic: string) => boolean): string | null {
   const page = raw !== null && typeof raw === 'object' ? (raw as Record<string, unknown>).page : undefined;
@@ -24,7 +29,7 @@ export function stillOf(raw: unknown, stands: (pathUnderPublic: string) => boole
   const still = (page as Record<string, unknown>).still;
   if (still === undefined || still === null) return null;
   if (typeof still !== 'string' || still === '') throw new Error(`The config's \`${STILL_KEY}\` is not a path: it names the picture of the first view under the public folder, or is left out.`);
-  if (/^[a-z][a-z0-9+.-]*:|^\/|\\|(^|\/)\.\.?(\/|$)|[?#]/i.test(still)) throw new Error(`The config's \`${STILL_KEY}\` ("${still}") is not a path under the public folder: no address, no leading slash, no step up or aside, no question or hash sign.`);
+  if (!mayBeStillPath(still)) throw new Error(`The config's \`${STILL_KEY}\` ("${still}") is not a path under the public folder: ${STILL_PATH_WORDS}. So no address, no leading slash, no step up or aside, no question or hash sign, no quote sign and no space.`);
   if (!stands(still)) throw new Error(`The config's \`${STILL_KEY}\` names "${still}", and no such file stands under the public folder.`);
   return still;
 }

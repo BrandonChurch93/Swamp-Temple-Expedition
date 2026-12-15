@@ -17,6 +17,7 @@ import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { pngSize } from './lib/png.mjs';
+import { STILL_PATH_WORDS, mayBeStillPath } from '../src/build/still-path.mjs';
 
 /** What the still tool is asked for: the landing's view of the world, at the film tier, at the size the page ships. */
 export const PAGE_STILL = Object.freeze({ scene: 'world', view: 'landing.test', tier: 'film', width: 1920, height: 1080 });
@@ -27,12 +28,14 @@ export const PUBLIC = 'public';
 
 /**
  * The path under the public folder the config names for the still. Throws where it names none, or anything but
- * a plain path to a PNG under that folder (the build's own check, src/build/page-still.ts, is the wider one).
+ * a plain path to a PNG under that folder. What a still's path may hold is one rule, kept in
+ * src/build/still-path.mjs and used by the build's own check too (src/build/page-still.ts, stillOf); the tool
+ * asks one thing more, that the path ends in .png, since a PNG is what it writes.
  */
 export function pathOfStill(config) {
   const still = config && typeof config === 'object' && config.page && typeof config.page === 'object' ? config.page.still : undefined;
   if (typeof still !== 'string' || still === '') throw new Error('The config names no still (page.still): the path of the first view\'s picture under the public folder. Nothing was drawn.');
-  if (!/^[\w-]+(\/[\w.-]+)*\.png$/.test(still) || still.split('/').some((part) => part === '..' || part === '.')) throw new Error(`The config's page.still ("${still}") is not a plain path to a PNG under the public folder. Nothing was drawn.`);
+  if (!mayBeStillPath(still) || !still.endsWith('.png')) throw new Error(`The config's page.still ("${still}") is not a plain path to a PNG under the public folder: ${STILL_PATH_WORDS}, and the tool writes a PNG, so it ends in .png. Nothing was drawn.`);
   return still;
 }
 
