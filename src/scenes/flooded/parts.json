@@ -204,9 +204,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "29c333bd",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -223,9 +223,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "29c333bd",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -281,7 +281,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -300,7 +300,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -380,7 +380,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -520,7 +520,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -560,7 +560,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -580,7 +580,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -599,9 +599,9 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "29c333bd",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -619,9 +619,9 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "29c333bd",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -639,7 +639,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -658,7 +658,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -677,7 +677,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -696,7 +696,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
@@ -1114,7 +1114,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-shut-bake",
-          "commit": "023d3aa9",
+          "commit": "29c333bd",
           "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
