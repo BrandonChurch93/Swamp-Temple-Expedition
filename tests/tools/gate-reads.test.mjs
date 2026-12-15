@@ -48,11 +48,13 @@
 //     below). Still not seen: one of the three names in square brackets (`c.run['call'](c, ...)`); `run` handed to
 //     another caller on a receiver by another name (`Reflect.apply(c.run, c, [...])`); and the shape (1) below, which
 //     fools both readings of the comments, with a comment between `run` and the dot. Nothing else catches these three.
-//   A row of code that opens with a comment mark is a fault (THREE MORE RULES, (c), below). Still not seen: inside a
-//     text in backticks that runs over rows, a row that opens with a comment mark and holds code in `${...}`. A
-//     comment after code on a row is not emptied: a `run(` written in it is read as a call and judged, a false alarm
-//     at worst. (These words once said "a comment at the end of a row hides nothing", which was too wide: until the
-//     mend of GC-40 a comment between the dot and `run` hid a call.)
+//   A row of code that opens with a comment mark is a fault (THREE MORE RULES, (c), below), of the three marks alike:
+//     a slash and a star, a star, two slashes. (These words and rule (c) once took a row that opens with two slashes
+//     for a comment whole; that holds only where no comment is open above. The reader's finding, Dec 14, 2026.) Still
+//     not seen: inside a text in backticks that runs over rows, a row that opens with a comment mark and holds code in
+//     `${...}`. A comment after code on a row is not emptied: a `run(` written in it is read as a call and judged, a
+//     false alarm at worst. (These words once said "a comment at the end of a row hides nothing", which was too wide:
+//     until the mend of GC-40 a comment between the dot and `run` hid a call.)
 //   The readings of what stands before `run` can be fooled all at once, the fifth way with them, and such a row reads
 //     as a check, with no fault. Five shapes are known, all held below as made rows (these words once said two; the
 //     reader found the other three, Dec 14, 2026):
@@ -109,9 +111,15 @@
 //     are a false alarm on the safe side. Beside the three libraries the walk holds the same.
 //   (c) A row that opens with a comment mark and holds code is a fault, named by its row, in the three libraries and
 //     in every file the walk reads, since `codeOf` empties such a row whole and every reading here goes through it.
-//     Two kinds: a row that opens with a slash and a star, or with a star inside a comment, where the comment closes
-//     on the row and something that is no comment stands after it; and a row that opens with a star and stands in no
-//     comment, as a product written over two rows does. A row counts as inside a comment only where the comment
+//     Three kinds: a row that opens with a slash and a star, or with a star inside a comment, where the comment closes
+//     on the row and something that is no comment stands after it; a row that opens with a star and stands in no
+//     comment, as a product written over two rows does; and a row that opens with two slashes and holds a comment's
+//     close with something after it that is no comment (the third kind: the lead's ruling of Dec 15, 2026, the
+//     reader's WAY S; where a comment is open above, such a row closes it and holds code: `/*` and then
+//     `// */ ctx.run('git', ['push']);`). The third kind is asked plainly: it does not follow whether a comment is
+//     open above, so such a row with no comment open above it, which is a comment whole, is a false alarm on the safe
+//     side. Today no row of the files the gate's command loads that opens with two slashes holds a comment's close
+//     (0 of 404, measured Dec 14, 2026; held in its case). A row counts as inside a comment only where the comment
 //     opens at the head of a row and every row between opens with a star: so a comment that opens after code and
 //     goes on with a star, a comment with a row that opens with no star before one that does, and a row of a text in
 //     backticks that opens with a star are false alarms on the safe side. `codeOf` is as it was.
@@ -290,14 +298,18 @@ function afterClose(row, from) {
  * row opens with a slash and a star, or with a star inside a comment, the comment closes on the row and something
  * that is no comment stands after it. `outside`: the row opens with a star and stands in no comment. A row is inside
  * a comment only where the rows above it, each opening with a star and closing nothing, lead up to a row that opens
- * with a slash and a star and leaves a comment open at its end.
+ * with a slash and a star and leaves a comment open at its end. `slashes` (the lead's ruling of Dec 15, 2026; the
+ * reader's WAY S): the row opens with two slashes and holds a comment's close with something after it that is no
+ * comment. Where a comment is open above, such a row closes it and holds code. The rule is plain: it does not follow
+ * whether a comment is open above.
  */
 function emptiedCode(source) {
   const rows = source.split('\n');
   const out = [];
   rows.forEach((row, i) => {
-    const m = /^\s*(\/\*|\*)/.exec(row);
+    const m = /^\s*(\/\*|\*|\/\/)/.exec(row);
     if (!m) return;
+    if (m[1] === '//') { if (afterClose(row, m[0].length)) out.push({ row: i + 1, why: 'slashes' }); return; }
     if (m[1] === '/*') { if (afterClose(row, m[0].length)) out.push({ row: i + 1, why: 'closes' }); return; }
     let up = i - 1;
     while (up >= 0 && /^\s*\*/.test(rows[up]) && !rows[up].includes('*/')) up -= 1;
@@ -307,10 +319,11 @@ function emptiedCode(source) {
   });
   return out;
 }
-/** The words of the two faults of `emptiedCode`, after the place. */
+/** The words of the three faults of `emptiedCode`, after the place. */
 const EMPTIED = {
   closes: 'a row that opens with a comment mark holds code after the comment closes: the row is not read here',
   outside: 'a row that opens with a star stands in no comment that opens a row: the row is not read here',
+  slashes: 'a row that opens with two slashes holds a comment\'s close and something after it: where a comment is open above, that is code, and the row is not read here',
 };
 
 /** `run` followed by `.call`, `.apply` or `.bind`, on any receiver or none (rule (b)). */
@@ -947,8 +960,10 @@ describe('three more rules of the reading (the lead\'s rulings GC-41 and GC-42, 
     expect(of("/** a */\n * ctx.run('git', ['push']);")).toEqual([outside(2)]);
     expect(of("/**\n * a\n */\n  * ctx.run('git', ['push']);")).toEqual([outside(4)]);
     expect(of("const a = 1; /* note\n * more */ ctx.run('git', ['push']);")).toEqual([outside(2)]);
-    // Not such: comments as the libraries write them, and a row that opens with two slashes, which is a comment whole.
-    for (const text of ['/**\n * a\n * b\n */\nconst a = 1;', '/* a */\nconst a = 1;', '/* a */ // b\nconst a = 1;', '/* a */ /* b */\nconst a = 1;', '  /* a\n   * b */\nconst a = 1;', '/* a */ /* b\n * c\n */\nconst a = 1;', "// a */ ctx.run('git', ['push']);", "const a = 1; /* note */ // more"]) expect(of(text), text).toEqual([]);
+    // Not such: comments as the libraries write them. (This list held an eighth row until Dec 15, 2026: two slashes, a
+    // letter, a comment's close and a call, with no comment open above, as a comment whole. By the plain rule of the
+    // third kind it is a fault, a false alarm on the safe side, and is held so in the case below; the lead's word.)
+    for (const text of ['/**\n * a\n * b\n */\nconst a = 1;', '/* a */\nconst a = 1;', '/* a */ // b\nconst a = 1;', '/* a */ /* b */\nconst a = 1;', '  /* a\n   * b */\nconst a = 1;', '/* a */ /* b\n * c\n */\nconst a = 1;', "const a = 1; /* note */ // more"]) expect(of(text), text).toEqual([]);
     // False alarms on the safe side, held as made rows: a comment that opens after code and goes on with a star; a
     // comment with a row that opens with no star before one that does; a row of a text in backticks that opens with a star.
     expect(of('const a = 1; /* note\n * more */\nconst b = 2;')).toEqual([outside(2)]);
@@ -964,6 +979,38 @@ describe('three more rules of the reading (the lead\'s rulings GC-41 and GC-42, 
     }
     // THE LIMIT, held as a made row: inside a text in backticks a row can open with a comment mark and hold code that runs. It reads clean.
     expect(of("const t = `\n/* a\n * ${ctx.run('git', ['push']).stdout}\n`;")).toEqual([]);
+  });
+
+  it('(c), the third kind (the reader\'s WAY S): a row that opens with two slashes and holds a comment\'s close with something after it is a fault, whether a comment is open above or not', () => {
+    const slashes = (row) => `x, row ${row}: a row that opens with two slashes holds a comment's close and something after it: where a comment is open above, that is code, and the row is not read here`;
+    // The gap of rule (c) as it was first written (the reader's finding of Dec 14, 2026): where a comment is open
+    // above, a row that opens with two slashes can close it and hold code. The reading empties the row all the same.
+    expect(callsOf("/*\n// */ ctx.run('git', ['push']);").calls).toEqual([]);
+    // The reader's made rows: each read clean before this rule.
+    expect(of("/*\n// */ ctx.run('git', ['push']);")).toEqual([slashes(2)]);
+    expect(of("/* note\n// more */ ctx.run('git', ['push']);")).toEqual([slashes(2)]);
+    expect(of("/* note\n * more\n// more */ ctx.run('git', ['push']);")).toEqual([slashes(3)]);
+    expect(of("/* note\n  // a */ /* b */ const a = ctx.run('git', ['push']);")).toEqual([slashes(2)]);
+    // PLAIN, as ruled: the rule does not follow whether a comment is open above. With none open the row is a comment
+    // whole and holds no code: a false alarm on the safe side, held as a made row. (Until Dec 15, 2026 the case of
+    // rule (c) above held this row as clean.)
+    expect(of("// a */ ctx.run('git', ['push']);")).toEqual([slashes(1)]);
+    expect(of("const a = 1;\n  // see src/*.mjs and tests/**/*.mjs for more\nconst b = 2;")).toEqual([slashes(2)]);
+    // Not such: two slashes with no close on the row, with a close and nothing after it, or with nothing but comments
+    // after it; and two slashes after code, where the row is not emptied and this rule does not ask.
+    for (const text of ['// a note', '  // see src/*.mjs', '// a */', '// a */  ', '// a */ // b', '// a */ /* b */', '// a */ /* b */ // c', "const a = 1; // more */ ctx.run('git', ['log']);"]) expect(of(text), text).toEqual([]);
+    // Laid into each library the row is named; and beside the three libraries too, where such a row hid what the walk looks for.
+    for (const { name, source } of sources) expect(faultsOf(`${source}\n/*\n// */ ctx.run('git', ['push']);\n`, name), name).toEqual([expect.stringMatching(/, row \d+: a row that opens with two slashes holds a comment's close and something after it: where a comment is open above, that is code, and the row is not read here$/)]);
+    const walked = /^(.+), row \d+: a row that opens with two slashes holds a comment's close and something after it: where a comment is open above, that is code, and the row is not read here$/;
+    for (const [name, more] of [[other, "/*\n// */ const cp = await import('node:child_' + 'process');"], [GATE, "/*\n// */ spawnSync('git', ['push']);"], [RECORD, "/* note\n// more */ execFileSync('git', ['push']);"], [LIBS[2], "/*\n// */ ctx.run('git', ['push']);"]]) {
+      const faults = walkFaults(withMore(name, more));
+      expect(faults.length, name).toBe(1);
+      expect(walked.exec(faults[0])?.[1], name).toBe(name);
+    }
+    // The real files hold no such row: of the rows that open with two slashes in the files the gate's command loads, none holds a comment's close.
+    const twoSlashes = [...files.values()].flatMap((source) => source.split('\n')).filter((row) => /^\s*\/\//.test(row));
+    expect(twoSlashes.length).toBeGreaterThan(300);
+    expect(twoSlashes.filter((row) => row.includes('*/'))).toEqual([]);
   });
 
   it('the real files hold none of the three: no row of the files the gate\'s command loads opens with a comment mark and holds code, none calls run through call, apply or bind, no call to ffprobe names a word that writes', () => {
