@@ -14,6 +14,7 @@
 //   the program loudness and the peak's bound of the config, held also against the machine's own ffmpeg; its three
 //   ends; that it opens no address, and that on packs that are wave files all it asks to start is git, three times,
 //   which the trap does not let start.
+//   and a pack that is no wave file, refused by the decoder in each of its two places.
 // One end is NOT reached by running the command: no take of this tree holds a cue event without a place (measured
 // Dec 14, 2026: the first take 9 cue events, the whole take 519, none without one), so the end for a cue with no
 // place is held on made rows, through the function the command itself calls (./mix-core.test.mjs, layTick, endOf).
@@ -494,6 +495,46 @@ describe('the command as it is started, by node and its path', () => {
     expect(existsSync(none)).toBe(false);
     // None of the three ends that are told apart is the number of any other fault.
     expect([ENDS.bothHold, ENDS.cueWithNoPlace, ENDS.loudnessShort]).not.toContain(ANY_OTHER_FAULT);
+  });
+
+  // A pack that is no wave file goes through the machine's decoder (pipeline/sound/lib/wav.mjs, decodeFile), which
+  // refuses in two places: its first program cannot read the file, or its second cannot decode it. One case for each
+  // (the lead's ruling SB-38 of Dec 14, 2026, point 2 (d)). Both refusals begin with the same words, so each run is
+  // laid under the trap with a log of its own, and the log tells which of the two programs were asked.
+  const notAWave = (name, bytes) => {
+    const folder = join(dir, `packs-${name}`);
+    spawnSync('mkdir', ['-p', folder]);
+    writeFileSync(join(folder, `${name}.pack`), bytes);
+    const indexFile = join(dir, `index-${name}.json`);
+    writeFileSync(indexFile, JSON.stringify(madeIndex(`${name}.pack`)));
+    const trapLog = join(dir, `trap-${name}.jsonl`);
+    const none = join(dir, `out-${name}`);
+    const run = start(['--packs', folder, '--out', none, '--take', TAKE, '--index', indexFile], { trap: trapLog });
+    const entries = readFileSync(trapLog, 'utf8').split('\n').filter(Boolean).map((row) => JSON.parse(row));
+    return { run, none, entries, asked: entries.filter((e) => e.kind === 'spawn').map((s) => [s.by, s.command, s.started === false ? 'not started' : 'started']) };
+  };
+
+  it('a pack that is no wave file and holds no sound the decoder can read ends the command with the number of any other fault, with the row, and writes nothing: ffprobe is asked and refuses, and ffmpeg is not asked', () => {
+    const { run, none, entries, asked } = notAWave('words', Buffer.from('these are words and no sound\n'.repeat(64)));
+    expect(run.status, run.stderr).toBe(ANY_OTHER_FAULT);
+    expect(run.stderr).toContain('the file does not decode: ');
+    expect(run.stderr.trim().endsWith('Nothing is written.')).toBe(true);
+    expect(existsSync(none)).toBe(false);
+    expect(asked).toEqual([['spawnSync', 'ffprobe', 'started']]);
+    expect(entries.filter((e) => e.kind === 'network')).toEqual([]);
+  });
+
+  it('a pack that is no wave file, whose head the decoder reads and whose sound it cannot decode, ends the command with the number of any other fault, with the row, and writes nothing: ffprobe is asked and answers, ffmpeg is asked and refuses', () => {
+    // The pack of tones under a name that is no wave file's, its kind of sound set to a number no decoder knows.
+    const bytes = Buffer.from(tones());
+    bytes.writeUInt16LE(0x7777, 20);
+    const { run, none, entries, asked } = notAWave('strange', bytes);
+    expect(run.status, run.stderr).toBe(ANY_OTHER_FAULT);
+    expect(run.stderr).toContain('the file does not decode: ');
+    expect(run.stderr.trim().endsWith('Nothing is written.')).toBe(true);
+    expect(existsSync(none)).toBe(false);
+    expect(asked).toEqual([['spawnSync', 'ffprobe', 'started'], ['spawnSync', 'ffmpeg', 'started']]);
+    expect(entries.filter((e) => e.kind === 'network')).toEqual([]);
   });
 
   it('by reading: of the files of this tree the command loads by its import rows, none calls the sound service, buys, or asks the tree on GitHub; none holds a fetch or an address; the modules they name beside are node\'s own, none of which opens an address, and the build tool that loads the page\'s code', () => {

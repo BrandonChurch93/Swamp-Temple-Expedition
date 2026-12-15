@@ -110,7 +110,7 @@ The packs: one file of tones made by sums on the builder's machine, outside the 
 ## 10. The tests
 
 - tests/sound/mix-core.test.mjs, 29 cases, in the quick list: the sums alone, with no file and no take.
-- tests/sound/mix.test.mjs, 13 cases, in the slow list: behind the voice on made-up ticks and on the first take; the command as it is started, three runs of the first take on made packs and five that end with 1.
+- tests/sound/mix.test.mjs, 15 cases, in the slow list: behind the voice on made-up ticks and on the first take; the command as it is started, three runs of the first take on made packs and seven that end with 1. Two of the seven, added on the lead's word (SB-38, point 2 (d)), play a pack that is no wave file, one for each place the decoder refuses (pipeline/sound/lib/wav.mjs, decodeFile): words that are no sound, which ffprobe cannot read, and a pack whose head ffprobe reads and whose sound ffmpeg cannot decode. Each is run under the trap, and the trap's log tells which of the two programs were asked. Not played by a case of the mix: a pack that is no wave file and that decodes.
 - The whole take is not played by a test. One run of the command on it takes about 72 s on the builder's machine.
 
 ## 11. What stands open
