@@ -316,6 +316,8 @@ const tones = () => packOf((n, i) => 0.4 * Math.sin((2 * Math.PI * (200 + 40 * n
 const clicks = () => packOf((_, i) => (i % (PACK_RATE / 20) === 0 ? 0.9 : 0));
 
 const COMMAND = resolve(ROOT, 'pipeline', 'sound', 'mix.mjs');
+/** What the record helper asks of git as the record is made (tools/lib/record.mjs, readCommit), as the trap writes a start down: by which door, the program, its words. */
+const GIT_ASKED_BY_THE_RECORD = [['execFileSync', 'git', 'rev-parse', 'HEAD'], ['execFileSync', 'git', 'status', '--porcelain', '--untracked-files=no'], ['execFileSync', 'git', 'rev-parse', '--abbrev-ref', 'HEAD']];
 const TAKE = names(ROOT).first;
 function start(args, { trap = null } = {}) {
   const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
@@ -420,15 +422,21 @@ describe('the command as it is started, by node and its path', () => {
     expect(tool.stderr).toMatch(new RegExp(`pcm_s24le.*${PACK_RATE} Hz, (2 channels|stereo)`));
   });
 
-  it('opens no address, and starts no program: under the trap nothing of the network is asked, and all it asks to start is git, of the tree on this machine, which the trap does not let start', () => {
+  it('opens no address, and starts no program: under the trap nothing of the network is asked; the three starts the record helper asks of git, of the tree on this machine, are written down word for word and in their order, and nothing else is asked to start; the trap lets none of the three start, and the record shows it', () => {
     const entries = readFileSync(log, 'utf8').split('\n').filter(Boolean).map((row) => JSON.parse(row));
     expect(entries[0]).toEqual({ kind: 'trap', laid: true, credential: 'unset' });
     expect(entries.filter((e) => e.kind === 'network')).toEqual([]);
+    // A start was written down (the lead's ruling SB-38 of Dec 14, 2026, point 2 (b)): the three of the record helper
+    // (tools/lib/record.mjs, readCommit), no more, no fewer and no other program. An empty log does not pass.
     const spawns = entries.filter((e) => e.kind === 'spawn');
-    for (const s of spawns) {
-      expect(s.command).toBe('git');
-      expect(['rev-parse', 'status', 'diff']).toContain(s.args[0]);
-    }
+    expect(spawns.map((s) => [s.by, s.command, ...s.args])).toEqual(GIT_ASKED_BY_THE_RECORD);
+    // The trap refused each: its row says so, ...
+    for (const s of spawns) expect(s.started, `the trap let start: ${s.command} ${s.args.join(' ')}`).toBe(false);
+    // ... and the command's own record holds nothing git would have answered, where the same command without the
+    // trap, on the same tree, wrote the commit down: so the three were asked for, and under the trap none ran.
+    const codeOf = (folder) => JSON.parse(readFileSync(join(folder, recordName), 'utf8')).record.code;
+    expect({ commit: codeOf(out.first).commit, short: codeOf(out.first).short, branch: codeOf(out.first).branch, changed: codeOf(out.first).changed }).toEqual({ commit: null, short: null, branch: null, changed: null });
+    expect(codeOf(out.second).commit, 'git answers on this machine where no trap is laid').toMatch(/^[0-9a-f]{40}$/);
     expect(entries.filter((e) => !['trap', 'spawn'].includes(e.kind))).toEqual([]);
     // By reading, the command and its sums name no address and no key of a service.
     for (const file of ['mix.mjs', join('lib', 'mix-core.mjs')]) {
