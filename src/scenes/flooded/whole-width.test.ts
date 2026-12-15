@@ -987,7 +987,7 @@ describe('the flooded room\'s joined floors, across the whole width of the way',
         const laps = sameWayLaps([before[0], stone], stone, min, max);
         expect(laps.faults, at).toEqual([]);
         expect(laps.widest, at).toBeLessThanOrEqual(LAP_M);
-        // Where the low row lies under the lower floor, its highest point lies under that floor's top by more than PLANE_M, and it closes the ground no deeper than `proudM` under it.
+        // Where the stone's own up-looking faces lie under the lower floor's faces, of whichever row of the stone they are (the case asks no row), the highest of them lies under that floor's top by more than PLANE_M, and closes the ground no deeper than `proudM` under it.
         expect(low.sunkM, at).toBeGreaterThan(PLANE_M);
         expect(low.sunkM, at).toBeLessThanOrEqual(madeBuild.proudM);
         console.log(`LOW ROW ${at}: before the walls ${before[0].path}, its floor's top at ${round(m.before)}; ${low.pairs} pairs of up-looking faces share a field in plan, ${low.under} of them with the floor's face under that top; ${laps.shared} pairs of faces that look the same way; the widest part in one plane ${laps.widest.toFixed(4)} m; the highest of the floor's own up-looking faces that lie under the lower floor's faces, of whichever row of the stone they are (the case asks no row), lies ${low.sunkM.toFixed(4)} m under that top`);
