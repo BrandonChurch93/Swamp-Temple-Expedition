@@ -22,7 +22,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { Moved, ballOfShape, ballRound, reachOfSkin, type Ball, type Box, type Stood } from './moved.ts';
+import { Moved, ballOfShape, ballRound, boxOfShape, reachOfSkin, type Ball, type Box, type Stood } from './moved.ts';
+import { beyondLimit } from './session-spare.ts';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
 import { rank, unrank } from './draw-order.ts';
 import { PUBLIC_DIR } from './public-dir.ts';
@@ -111,7 +112,16 @@ interface Placed {
   stood: Stood | null;
   /** How far at most a point of its skin lies from a bone that bends it: found the first time the thing moves. */
   reach: number | null;
+  /** The laying at which it was last laid elsewhere than it stood (`layings` of the drawer); null while it has stood still since it was placed. */
+  movedAt: number | null;
+  /** True while it counts as a thing that moves (`movers`): from its first move, until `calm` finds it at rest. */
+  moves: boolean;
+  /** What is round it as it stands, for the far limit of a session (`beyond`): kept until it is laid elsewhere. */
+  round: { stood: Stood; round: Ball | Box } | null;
 }
+
+/** How many layings back a move still counts when the movers are asked anew (`calm`): a page lays the list at every frame and makes a tick in fewer, so a thing on its way is not laid elsewhere at each. No setting. */
+export const MOVER_LAYINGS = 8;
 
 /** True where a file carries a skin: a mesh that a skeleton bends. */
 const hasSkin = (scene: THREE.Object3D): boolean => {
@@ -195,6 +205,12 @@ export class ModelsDrawer {
   private readonly distanceOf: ((unit: string, from: Vec3) => number | null) | null;
   /** The place the list was last laid for: the walker's eyes. Null until a list is laid with one. */
   private near: Vec3 | null = null;
+  /** The name of a set of files that goes before the tier's (the constructor's words), asked each time a list is laid; null where the page has none. */
+  private readonly setOf: (() => string | null) | null;
+  /** How many lists were laid. */
+  private layings = 0;
+  /** Counts up each time the still things change: a thing is placed, is taken away, or moves for the first time since it counted as still. */
+  private still = 0;
 
   /**
    * `base` is the address the site's files are taken from (the page's own folder); `read` fetches a file's
@@ -207,19 +223,25 @@ export class ModelsDrawer {
    * place, in metres, or null for a unit it knows no place of: such a unit is as far as the nearest of its
    * things, by their poses. Left out, every file of a list is asked for as the list is laid, which serves a
    * helper that waits for them all. What is drawn once every file is there is the same either way: the order of
-   * the draw is the list's own (`order`, below).
+   * the draw is the list's own (`order`, below). `setOf` gives the name of a set of files that goes before the
+   * tier's at the time it is asked, or null: a thing that names a file under it is drawn from that one, and a
+   * thing that names none from the file of the tier as before (the lighter files of a headset's session,
+   * ./session-spare.ts, HEADSET_SET; the lead's ruling SS-27 of Dec 15, 2026).
    */
-  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null, tierOf: (() => string) | null = null, distanceOf: ((unit: string, from: Vec3) => number | null) | null = null) {
+  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null, tierOf: (() => string) | null = null, distanceOf: ((unit: string, from: Vec3) => number | null) | null = null, setOf: (() => string | null) | null = null) {
     this.base = base;
     this.read = read;
     this.dressOf = dressOf;
     this.tierOf = tierOf;
     this.distanceOf = distanceOf;
+    this.setOf = setOf;
     this.group.add(this.lights);
   }
 
-  /** The file a thing is drawn from now: the one it names for the page's tier, else its `file`. */
+  /** The file a thing is drawn from now: the one it names for the set that goes before the tier's, where the page names such a set; else the one it names for the page's tier; else its `file`. */
   private fileOf(thing: BuiltModel): string {
+    const set = this.setOf === null ? null : this.setOf();
+    if (set !== null && thing.files !== undefined && Object.hasOwn(thing.files, set)) return thing.files[set];
     const tier = this.tierOf === null ? null : this.tierOf();
     return tier !== null && thing.files !== undefined && Object.hasOwn(thing.files, tier) ? thing.files[tier] : thing.file;
   }
@@ -283,7 +305,18 @@ export class ModelsDrawer {
       at.push(set.q[0], set.q[1], set.q[2], set.q[3]);
       if (set.p) at.push(set.p[0], set.p[1], set.p[2]);
     }
+    const was = placed.stood;
     placed.stood = this.moved.tell(placed.stood, at, names, () => ModelsDrawer.ballOf(placed));
+    // Laid for the first time: the still things have one more.
+    if (was === null) this.still += 1;
+    // Laid elsewhere than it stood: it moves. The first such laying changes the still things.
+    else if (placed.stood !== was) {
+      placed.movedAt = this.layings;
+      if (!placed.moves) {
+        placed.moves = true;
+        this.still += 1;
+      }
+    }
   }
 
   /** The ball round a thing as it is laid now: round its shapes, and round the bones of a skin by the skin's reach. */
@@ -325,6 +358,8 @@ export class ModelsDrawer {
     const was = this.placed.get(key);
     if (!was) return;
     this.group.remove(was.root);
+    // A thing that was laid is gone: the still things have changed. One that was never laid (it lacked a bone) changes nothing.
+    if (was.stood !== null) this.still += 1;
     this.moved.gone(was.stood);
     for (const shape of was.shapes) unrank(shape);
     was.flat.dispose();
@@ -339,6 +374,7 @@ export class ModelsDrawer {
   show(models: readonly BuiltModel[], lights: Lights | undefined, near: Vec3 | null = null): void {
     this.models = models;
     this.near = near;
+    this.layings += 1;
     const inWaves = this.distanceOf !== null && near !== null;
     this.without.clear();
     const seen = new Set<string>();
@@ -385,7 +421,7 @@ export class ModelsDrawer {
           if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.frustumCulled = false;
           if ((o as THREE.Bone).isBone) bones.set(nameInFile(o), { bone: o, p: o.position.clone(), q: o.quaternion.clone() });
         });
-        placed = { file: drawn, thing, root, own, shapes, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones, stood: null, reach: null };
+        placed = { file: drawn, thing, root, own, shapes, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones, stood: null, reach: null, movedAt: null, moves: false, round: null };
         this.placed.set(key, placed);
         this.group.add(root);
       }
@@ -547,6 +583,65 @@ export class ModelsDrawer {
       if (colour) placed.flat.color.setRGB(colour[0], colour[1], colour[2], THREE.LinearSRGBColorSpace);
       for (const [mesh, own] of placed.own) mesh.material = colour ? placed.flat : own;
     }
+  }
+
+  /**
+   * A number that is another one each time the still things have changed since it was read: a thing was placed or
+   * taken away, or a thing that counted as still was laid elsewhere than it stood. A sun's shadow map that is
+   * drawn once and kept (./session-spare.ts) is drawn again where this differs from what it was when the map was drawn.
+   */
+  get stillMark(): number {
+    return this.still;
+  }
+
+  /**
+   * Asks the movers anew: a thing that was not laid elsewhere within the last MOVER_LAYINGS layings counts as
+   * still from here (a gate that has opened and stands), and one that was still counts as a thing that moves.
+   */
+  calm(): void {
+    for (const placed of this.placed.values()) placed.moves = placed.movedAt !== null && this.layings - placed.movedAt < MOVER_LAYINGS;
+  }
+
+  /**
+   * The roots of the things that move: those laid elsewhere than they stood since they counted as still, and
+   * those `also` says (the page knows the animals and the hands by their names, however still they stand).
+   */
+  movers(also: (thing: BuiltModel) => boolean): THREE.Object3D[] {
+    return [...this.placed.values()].filter((placed) => placed.moves || also(placed.thing)).map((placed) => placed.root);
+  }
+
+  /** What is round a thing as it stands: the box of its shapes; of a thing that a skeleton bends, the ball it was told with as it was laid. */
+  private static roundOf(placed: Placed, stood: Stood): Ball | Box {
+    if (placed.bones.size > 0) return stood.ball;
+    placed.root.updateWorldMatrix(true, true);
+    let round: number[] | null = null;
+    for (const shape of placed.shapes) {
+      const box = boxOfShape(shape, 0);
+      if (box === null) continue;
+      if (round === null) round = [...box];
+      else for (let k = 0; k < 3; k += 1) {
+        round[k] = Math.min(round[k], box[k]);
+        round[k + 3] = Math.max(round[k + 3], box[k + 3]);
+      }
+    }
+    return round === null ? stood.ball : (round as unknown as Box);
+  }
+
+  /**
+   * The roots of the things that lie wholly further from a place than a limit, in metres (./session-spare.ts,
+   * beyondLimit): the far limit of a headset's session. None at a limit of 0. A thing that is not laid yet is
+   * not among them.
+   */
+  beyond(from: readonly number[], limitM: number): THREE.Object3D[] {
+    const far: THREE.Object3D[] = [];
+    if (!(limitM > 0)) return far;
+    for (const placed of this.placed.values()) {
+      const stood = placed.stood;
+      if (stood === null) continue;
+      if (placed.round === null || placed.round.stood !== stood) placed.round = { stood, round: ModelsDrawer.roundOf(placed, stood) };
+      if (beyondLimit(from, placed.round.round, limitM)) far.push(placed.root);
+    }
+    return far;
   }
 
   /** What is drawn of one part: the root of each of its models that stands in the scene. */

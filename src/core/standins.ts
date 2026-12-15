@@ -17,6 +17,7 @@ import { WordsDrawer, type WordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 import { SESSION_PASS_FLASH, SessionFlash, type SessionFlashAsk } from './session-flash.ts';
 import { countedBetween, type EyeDrawn, type SessionDrawn } from './session-measure.ts';
+import { SampleSpare, type SessionSpared, type SpareAsk, type SpareModels } from './session-spare.ts';
 import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
@@ -446,6 +447,10 @@ export class StandInWorld implements DrawableScene {
   private sessionCounted: SessionDrawn | null = null;
   /** The eyes of the frame of a session that is being drawn, as each is done. */
   private sessionEyes: EyeDrawn[] = [];
+  /** What the frames of a session spare, as the page told it last (spareInSession, below); null: nothing, and a frame is as it was. */
+  private spareAsked: SpareAsk | null = null;
+  /** The maker of what a look's sample is handed in a frame that spares (./session-spare.ts). */
+  private readonly sessionSpare = new SampleSpare<THREE.Object3D>();
   private readonly kept = new Map<string, Kept>();
   /** The sources of particles of the picture, each with its one mesh, under its part and piece. */
   private readonly sources = new Map<string, KeptSource>();
@@ -946,6 +951,7 @@ export class StandInWorld implements DrawableScene {
     const counter = frame.renderer.info;
     counter.reset();
     this.sessionEyes = [];
+    this.sessionSpare.forget();
     const passes = this.drawEyesInSession(frame, seconds, tier, ground);
     // The set-back's sign (./session-flash.ts): laid over the eyes after they are drawn, with a look and without, so
     // that it is the last thing of the frame as the flat page's cover lies over the whole page. No strength, no draw.
@@ -973,6 +979,44 @@ export class StandInWorld implements DrawableScene {
    */
   get sessionCover(): SessionCover | null {
     return this.sessionCovered;
+  }
+
+  /**
+   * What the frames of a session spare from here on, where the page hands it (./session-spare.ts; the lead's
+   * rulings SS-26 and SS-27 of Dec 15, 2026): one ask a frame, told before the frame is drawn, and the same for
+   * both draws of a frame that is drawn twice. It reaches a look that draws the eyes, in its sample; without a
+   * look, and with null, a frame is as it was.
+   */
+  spareInSession(ask: SpareAsk | null): void {
+    this.spareAsked = ask;
+  }
+
+  /**
+   * What the last frame of a session spared (spareInSession): how many models the far limit left out of the eyes,
+   * and whether the look drew its kept map. Null where the frame was asked nothing, or no look drew its eyes. A
+   * look that calls for neither in a frame (a room) says none hidden and no map drawn.
+   */
+  get sessionSpared(): SessionSpared | null {
+    return this.sessionSpare.said;
+  }
+
+  /** The models as the maker of a sample's savings asks for them (./session-spare.ts, SpareModels): null where the drawer has none. The things that move are the animals (the rigs' parts), the hands (the tracked slots), and what was laid elsewhere than it stood. */
+  private spareModels(): SpareModels<THREE.Object3D> | null {
+    const models = this.models;
+    if (models === null) return null;
+    const tracked = this.picture.tracked ?? [];
+    return {
+      stillMark: () => models.stillMark,
+      calm: () => models.calm(),
+      movers: () => models.movers((thing) => this.rigs.has(thing.part) || tracked.includes(thing.unit)),
+      beyond: (from, limitM) => models.beyond(from, limitM),
+    };
+  }
+
+  /** Where the head of the session stands in the world: the device's, on the rig, as `sessionCamera` holds it. */
+  private sessionHead(): readonly [number, number, number] {
+    const e = this.sessionCamera.matrixWorld.elements;
+    return [e[12], e[13], e[14]];
   }
 
   /** The eyes of a frame of a session, as drawInSession says them: with the look where one draws, plain otherwise. */
@@ -1033,9 +1077,11 @@ export class StandInWorld implements DrawableScene {
     xr.enabled = false;
     try {
       this.look!.beginFrame?.(frame, seconds, 1, tier);
+      // What the frame spares goes to the look in each eye's sample; with no ask the sample is as it was.
+      const spared = this.spareAsked === null ? null : this.sessionSpare.of(this.spareAsked, this.spareModels(), this.sessionHead());
       const scene = {
         grade: this.grade,
-        drawSample: (ctx: SampleContext) => this.sampleOfLook(ctx),
+        drawSample: (ctx: SampleContext) => this.sampleOfLook(spared === null ? ctx : { ...ctx, spared }),
       };
       eyes.forEach((eye, i) => {
         // An eye the device gives no size has nothing to be drawn into: a device that shows one eye lays the first

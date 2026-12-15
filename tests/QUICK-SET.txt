@@ -182,6 +182,7 @@ tests/core/record-list.test.ts
 tests/core/refused-press.test.ts
 tests/core/session-measure.test.ts
 tests/core/session-rig.test.ts
+tests/core/session-spare.test.ts
 tests/core/stand-in-stays-out.test.ts
 tests/core/standins.test.ts
 tests/core/turn-keys.test.ts

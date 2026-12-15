@@ -7,6 +7,7 @@ import { gatherSample, gatherShare, keptFrames, type Sample } from './sampler.ts
 import { BOXES_MOST, BOX_FURTHER, MOVED_MOST, type Ball, type Box } from './moved.ts';
 import { seenThroughOrder, solidOrder } from './draw-order.ts';
 import type { EyeBuffer, EyeBuffers } from './session-measure.ts';
+import type { SampleSpared } from './session-spare.ts';
 
 /**
  * The height of the view in degrees, for a view `widthDegrees` wide in a picture `aspect` times as wide as it
@@ -52,6 +53,13 @@ export interface SampleContext {
    * material's uniforms stand as `accumulate` leaves them when this returns.
    */
   accumulateUnder(material: THREE.RawShaderMaterial | undefined, layers: readonly SampleLayer[]): void;
+  /**
+   * There only in a frame of a headset's session that spares (./session-spare.ts; the lead's rulings SS-26 and
+   * SS-27 of Dec 15, 2026): whether the sun's shadow map is drawn in this sample, what is hidden for it and for
+   * the eye, and whether the water's mirror is drawn. Left out in every other draw: the flat view, a still and a
+   * film frame are drawn as before.
+   */
+  spared?: SampleSpared;
 }
 
 /** One thing laid over a sample after the scene's last pass and before the sum: a line of the words that float. */

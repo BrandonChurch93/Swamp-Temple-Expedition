@@ -83,6 +83,11 @@ export interface PageConfig {
     headsetLiftMarginM: number;
     headsetLiftBackSeconds: number;
     headsetTurnLineSeconds: number;
+    /** What a frame of a session spares (./session-spare.ts): the far limit of the models, how often the sun's shadow map is drawn, whether the water's mirror is drawn, whether the lighter files of a session are drawn. */
+    headsetFarLimitM: number;
+    headsetShadowEveryFrames: number;
+    headsetMirror: number;
+    headsetLighterModels: number;
     /** How many megabytes of whole frames a page at rest keeps (src/core/sampler.ts, keptFrames). */
     windowKeptFramesMostMb: number;
   };
@@ -199,6 +204,10 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.headsetLiftMarginM': 'number',
   'engine.headsetLiftBackSeconds': 'number',
   'engine.headsetTurnLineSeconds': 'number',
+  'engine.headsetFarLimitM': 'number',
+  'engine.headsetShadowEveryFrames': 'number',
+  'engine.headsetMirror': 'number',
+  'engine.headsetLighterModels': 'number',
   'engine.windowKeptFramesMostMb': 'number',
 };
 

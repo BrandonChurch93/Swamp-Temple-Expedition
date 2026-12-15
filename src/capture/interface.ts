@@ -23,6 +23,7 @@ import { hintWordsOf, sessionWordsHeightM, tableAtOf } from '../core/hint-sessio
 import { againDarkStrength, EndingLine, endingWordsOf, poseOnRig, SESSION_PASS_DARK, sessionSaysOf, standingOf, ticksOfSeconds, type SessionSaysKind } from '../core/ending-session.ts';
 import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
+import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
 import { AGAIN_DARK_COLOUR, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
 import { restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
@@ -214,6 +215,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   } else if (sceneAsked === 'testscene') drawsWorld = false;
   else if (sceneAsked !== null && sceneAsked !== '') note(`scene "${sceneAsked}" is not a scene (${SCENES.join(', ')}); using "${drawsWorld ? 'world' : 'testscene'}".`);
 
+  /**
+   * What a frame of a headset's session spares (../core/session-spare.ts; the lead's rulings SS-26, SS-27 and SS-28
+   * of Dec 15, 2026): the config's four keys as they are in force on this page. Nothing but a frame of a session reads it.
+   */
+  const spare = new SessionSpare(spareValuesOf(config.engine));
+  /** Whether a session stands: given below, where the session is held. */
+  let sessionStands: () => boolean = () => false;
   const grey = drawsWorld
     ? new StandInWorld({
         fovWidthDegrees: config.formats.captureFovDegrees,
@@ -239,7 +247,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null, () => tier, visitorMode ? (unit, from) => {
         const boxes = seam?.viewCameras?.unitBoxes;
         return boxes !== undefined && Object.hasOwn(boxes, unit) ? distanceToBox(from, boxes[unit]) : null;
-      } : null), seam?.look ?? null)
+      // While a session runs and the key asks it, a thing that names a lighter file for a session is drawn from it (engine.headsetLighterModels).
+      } : null, () => (sessionStands() && spare.values.lighterModels ? HEADSET_SET : null)), seam?.look ?? null)
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;
@@ -254,6 +263,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     run = new WorldRun(seam!, withSeed, withPreset, config.clock.tickHz);
     grey!.seed = withSeed;
     walkMadeAnew();
+    // A walk made anew, a start-again among them: a session that keeps the sun's shadow map draws it anew in its next frame.
+    spare.again();
   };
   /**
    * The camera of the judged view a still is being drawn of, while it is drawn; null at every other time: a
@@ -383,10 +394,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
   /** What the newest picture drew from the device's own frame: the slots drawn so, and the hands' poses it was handed, in the rig's frame. None on the flat page. */
   let handsShown: { slots: readonly string[]; device: PictureLeave['tracked'] | null } = { slots: [], device: null };
+  /** Where the walker's eyes stand in the newest picture: the area a frame of a session is in is found by it (../core/session-spare.ts, boxNameAt). */
+  let eyesShown: readonly number[] | null = null;
   const showWorld = (): void => {
     const ofFrame = handsOfFrame();
     const taken = seam!.picture(run!.state, ofFrame ?? leaves());
     handsShown = { slots: taken.tracked ?? [], device: taken.tracked ? ofFrame?.tracked ?? null : null };
+    eyesShown = taken.eyes.p;
     // In a headset's session the line of the next owed act stands in the world, one more line of words (../core/hint-session.ts): no session, nothing added.
     // At the walk's end the session's line is the end's own, where the tick laid it: it stands in the place of the line of a next owed act.
     const ended = sessionEnding ? endingWordsOf(sessionEnding.text, tableAtOf(run!.state), sessionEnding.at, config.engine.wordsLetterHeightM) : null;
@@ -655,6 +669,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       })
     : null;
   let session: { leave(): Promise<void> } | null = null;
+  sessionStands = () => session !== null;
   /**
    * The side of the walker's main hand, read once when a session is entered (the lead's ruling SS-10 of Dec 14,
    * 2026, point 6). Until a control of the start page gives it, it comes from the constant (./hand-side.ts).
@@ -670,7 +685,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let liftRestedNow = false;
   let liftRestedAtM = 0;
   /** What was drawn into the session so far: its frames, the passes the last one was made of, and the cover that one was laid with (the name of its pass, how strong, its colour); null where it laid none. */
-  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null, drew: null as SessionDrawn | null };
+  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null, drew: null as SessionDrawn | null, spared: null as SessionSpared | null };
   /** The real time from one frame of a session to the next, as the session's own frames give it (../core/session-measure.ts). */
   const sessionTimes = sessionFrameTimes();
   const desktop = drawsWorld && deviceAsked !== 'headset' && (mode === 'live' || deviceAsked === 'desktop')
@@ -807,6 +822,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (run === null) return;
         const events = run.eventsAt(run.tick);
         if (events.length) o.happened!(events);
+      });
+    }
+    // A set-back made in the tick: a session that keeps the sun's shadow map draws it anew in its next frame
+    // (../core/session-spare.ts). Read from the run, after the tick; nothing is written.
+    if (headset) {
+      clock.onTick(() => {
+        if (run !== null && run.eventsAt(run.tick).some((e) => (e as { kind?: unknown } | null)?.kind === 'setBack')) spare.again();
       });
     }
     if (visitorMode) {
@@ -960,6 +982,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     drew: sessionShown.drew ? { calls: sessionShown.drew.calls, triangles: sessionShown.drew.triangles, eyes: sessionShown.drew.eyes.map((eye) => ({ ...eye })) } : null,
     eyeBuffers: renderer?.eyeBuffers ?? null,
     frameTimes: sessionTimes.says(),
+    // What a frame of the session spares (../core/session-spare.ts): the values in force, and of the last frame how
+    // many models the far limit left out of the eyes and whether it drew the sun's shadow map; those two null before
+    // a frame is drawn and where no look draws the eyes. It only reports.
+    spared: { ...spare.values, hidden: sessionShown.spared?.hidden ?? null, shadowDrawn: sessionShown.spared?.shadowDrawn ?? null },
     way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
     // The buttons of a session: the side of the main hand as the session entered last was told, how far the eyes are stood over the state's rig, the lift, whether the walk rests, and the line a button laid.
     mainSide: headset!.mainSide, raisedM: raisedOfSession(), lift: headset!.lift, resting: session !== null && pause.held,
@@ -1009,11 +1035,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // the mark's colour and read, then as every frame is drawn. A pixel that nothing draws holds the clear's
       // colour both times; one that is drawn black does not (./eye-drawn.ts). The frame is counted once.
       let marked: Uint8Array[] | null = null;
+      // What this frame spares, asked once and handed to both draws: the area is the one the walker's eyes stand in, by the layout's boxes.
+      grey!.spareInSession(spare.frame(eyesShown === null ? null : boxNameAt(seam?.viewCameras?.unitBoxes ?? {}, eyesShown)));
       if (eyesAsked.length) {
         grey!.drawInSession(renderer!, clock.seconds, tier, EYE_MARK, cover);
         marked = three.xr.getCamera().cameras.map(bytesOf);
       }
       sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier, null, cover);
+      sessionShown.spared = grey!.sessionSpared;
       // What the drawer says it laid over the eyes, read back from the drawer and not from what it was asked for.
       sessionShown.cover = grey!.sessionCover;
       // What the graphics side counted for that draw: its draw calls and triangles, whole and eye by eye.
@@ -1052,9 +1081,22 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const enterHeadset = async (): Promise<Record<string, unknown>> => {
     if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
     if (!session) {
+      // The savings count the session's frames from its first, which draws the sun's shadow map.
+      spare.begin();
       session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
     }
     return { inSession: true, way: HEADSET_WAY };
+  };
+  /**
+   * Sets the savings of a session on the open page (../core/session-spare.ts; the lead's ruling SS-28 of Dec 15,
+   * 2026, row 4): the far limit, the shadow number, the mirror, each where it is named. Under the guard of
+   * enterHeadset. Nothing calls it but a test or a helper: a page it is not called on holds the config's keys.
+   */
+  const spareHeadset = (to: SpareSet): Record<string, unknown> => {
+    if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
+    if (to === null || typeof to !== 'object' || Array.isArray(to)) throw new Error('spareHeadset() takes what to set: { farLimitM, shadowEveryFrames, mirror }, each left out where it stays.');
+    for (const name of Object.keys(to)) if (!['farLimitM', 'shadowEveryFrames', 'mirror'].includes(name)) throw new Error(`spareHeadset() sets farLimitM, shadowEveryFrames and mirror; "${name}" is none of them.`);
+    return { ...spare.set(to) };
   };
   // The start panel: one button that enters, shown only where the browser says it can give such a session, and
   // beside it the one control by which the walker switches smooth turning on (walk.turn.smoothNote). A session is
@@ -1437,6 +1479,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      */
     async enterHeadset(): Promise<Record<string, unknown>> {
       return enterHeadset();
+    },
+
+    /**
+     * Sets what a frame of a session spares on this page (the lead's ruling SS-28 of Dec 15, 2026, row 4): of
+     * `farLimitM`, `shadowEveryFrames` and `mirror` the ones named, as the keys engine.headsetFarLimitM,
+     * engine.headsetShadowEveryFrames and engine.headsetMirror hold them; the rest stays. Answers the values in
+     * force. A test's and a helper's: the page calls it nowhere.
+     */
+    spareHeadset(to: SpareSet): Record<string, unknown> {
+      return spareHeadset(to);
     },
 
     /**

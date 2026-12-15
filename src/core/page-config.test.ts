@@ -34,6 +34,10 @@ const RULED_KEYS: readonly RuledKey[] = [
   { path: 'engine.headsetLiftMarginM', date: 'Dec 14, 2026', ruling: 'SS-10, point 8: how much lower than the walk\'s eyes a head must stand for the lift' },
   { path: 'engine.headsetLiftBackSeconds', date: 'Dec 14, 2026', ruling: 'SS-19, point 2 (b), and SS-20, point 5: how long a higher head is held before the lift comes down' },
   { path: 'engine.headsetTurnLineSeconds', date: 'Dec 14, 2026', ruling: 'SS-10, point 5, and SS-12, point 8: how long the line that names the turn stands' },
+  { path: 'engine.headsetFarLimitM', date: 'Dec 15, 2026', ruling: 'SS-26, row 1, and SS-27, row 3: the far limit of the models in a frame of a session (the set B40)' },
+  { path: 'engine.headsetShadowEveryFrames', date: 'Dec 15, 2026', ruling: 'SS-27, row 5 (b): how often the sun\'s shadow map is drawn in a session; 0: once, and kept' },
+  { path: 'engine.headsetMirror', date: 'Dec 15, 2026', ruling: 'SS-26, row 1, and SS-27, row 3: whether the water\'s mirror is drawn in a session (the set D (ii))' },
+  { path: 'engine.headsetLighterModels', date: 'Dec 15, 2026', ruling: 'SS-26, row 1, and SS-27, rows 3 and 6: whether the lighter files of a session are drawn; none is baked yet' },
 ];
 
 /** The bound of the cut's length as it stood on Dec 5, 2026, in characters: the cut is shorter than it and what the ruled keys add. */
