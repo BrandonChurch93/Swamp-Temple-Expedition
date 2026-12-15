@@ -276,6 +276,7 @@ tests/tools/seq-floor-lines.test.mjs
 tests/tools/seq-floor-second.test.mjs
 tests/tools/seq-floor.test.mjs
 tests/tools/seq-take.test.mjs
+tests/tools/sets-whole.test.mjs
 tests/tools/site-head.test.mjs
 tests/tools/sound-scratch.test.mjs
 tests/tools/status-check.test.mjs
