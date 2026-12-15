@@ -17,8 +17,11 @@
 //      stand on the floor meet only at an upright edge, the corner behind that edge, as wide as the one wall is thick
 //      and as deep as the other, is wall too: the layout leaves it empty, and a look through the edge runs through
 //      it (the lead's ruling FF-39, point 1). A look that leaves through the stair mouth, the side doorway or an
-//      opening of the roof runs through no wall; neither does a look that grazes the worn edge of a jamb within
-//      `proudM`, which is how far a made file may stand off its thing's box (made.test.ts).
+//      opening of the roof runs through no wall: what leaves through an opening is said by two numbers of the row
+//      of the openings (point 11), not by `proudM`. Neither does a look that grazes the worn edge of a jamb within
+//      `proudM` run through a wall: `proudM` is how far a made file of THIS room may stand off its thing's box, and
+//      made.test.ts holds this room's files to it. It holds no file of another unit, and unit roots, which lies
+//      beyond the stair's mouth, has no `proudM` at all.
 //   5. Such a look is WITHIN THE REACH OF THE WALLS' FILES where it runs no lower than `proudM` under the foot of the
 //      wall it runs under, which is as low as that wall's made file may reach; lower, it is UNDER THE REACH.
 //   6. Three cases a set, on one casting (the lead's ruling FF-39, point 4):
@@ -40,8 +43,10 @@
 //        the rows of point 4 can never count it;
 //      - leaves THROUGH AN OPENING THE LAYOUT NAMES: it crosses the plane of one of the area's three openings (its
 //        list `doors`, the same three as its list `openings`), or the foot of the void of its roof, within the
-//        opening's rectangle widened by `proudM`; or it ends no farther than `proudM` short of that plane, on a thing
-//        of the next unit that stands proud into the opening. Such a look is allowed, and counted;
+//        opening's rectangle widened by `shutBesideOpeningM` (0.15); or it ends no farther than
+//        `shutShortOfOpeningM` (0.10) short of that plane, on a thing of the next unit that stands into the opening.
+//        Such a look is allowed, and counted. Neither number is `proudM`, and neither is held by made.test.ts:
+//        point 11 says what each rests on;
 //      - runs THROUGH A WALL'S HEAD: a point of it lies in the plan of a wall or of a corner, no lower than `proudM`
 //        under its top and no higher than its top (the stretch that point 4 leaves free), where the place does not
 //        lie deep in taller walls that stand on it: THROUGH A WALL'S TOP WHERE NO ROOF STANDS over that place, or
@@ -59,6 +64,42 @@
 //      file of the thin wall taken out of the list; (g) the rows add up and the rest is none; (h) the further aims
 //      find no look that runs deep through or under a wall. A look that ends on nothing is counted and held by
 //      nothing (the lead's ruling FF-43, point 4).
+//  11. THE ROW OF THE OPENINGS (the lead's rulings FF-58, row 3, and FF-61, point 4, of Dec 14, 2026). Two numbers of
+//      this case's own say which looks leave through an opening. Both are keys of the unit's build in
+//      config/showcase.json, each with its note, and this file alone reads them. Until that day the row read
+//      `proudM` (0.15) for both.
+//      - `shutBesideOpeningM`, 0.15: how far beside an opening's rectangle a look may cross its plane. IT IS A KEPT
+//        NUMBER AND NOT A MEASURED MOST. The most found beside a rectangle, on that day, was 0.0859 on this file's
+//        own grid (by the further aims; 0.0615 in the film set and 0.0620 in the rough set by the kept aims). On a
+//        grid 3 times as fine it was 0.0984 in the film set and 0.1245 in the rough set, and it still grew at that
+//        last step. A slit at the stair's mouth sets it, not a jamb's corner: the slit stands open between this
+//        room's made stone and unit roots' made stone, on the hall's side of the mouth's plane, from 0.0025 to
+//        about 0.06 m behind it.
+//      - `shutShortOfOpeningM`, 0.10: how far short of an opening's plane a look may end, on a thing of the next
+//        unit that stands into the opening. The farthest found, all at the stair's mouth and alike in both sets:
+//        0.0638 by the kept aims and 0.0617 by the further aims on this file's own grid; 0.0647 and 0.0642 on a
+//        grid 3 times as fine. The margin over the farthest is 0.035.
+//      No row of made.test.ts holds either number: that file holds this room's own files, and the things that stand
+//      into an opening are the next unit's. Unit roots, beyond the stair's mouth, has no `proudM`. The side doorway
+//      leads onto unit sideroom, whose `proudM` is 0.15: a thing of that unit that stands 0.10 to 0.15 proud into
+//      the doorway would turn case (e) or case (g) red with no hole in this room. That is a red that asks for a
+//      look, and it is accepted (FF-58, row 3 (c)).
+//      THE ALLOWED ROW IS PRINTED IN THREE PARTS for each opening, set and casting, after the kept rows: the looks
+//      that cross the plane INSIDE THE OPENING'S OWN RECTANGLE; those that cross it BESIDE the rectangle, within
+//      the allowance; those that ENDED SHORT OF THE PLANE, wherever they stand in the widened rectangle (how many
+//      of them stand beside the rectangle too is printed with them); with the farthest of each.
+//      Case (i), one case more a set, on both castings: the two parts outside the rectangle are no more than their
+//      ceilings (`OUTSIDE_THE_RECTANGLE_MAY`, at the day's counts, as case (b) holds the band under the reach), no
+//      part reaches past its allowance, and the three parts add up to the allowed row. WHAT THE CEILING GUARDS: it
+//      turns red when a bake adds such a look on this file's own grid. WHAT IT DOES NOT GUARD: it does not see a
+//      look between the sample points, and that is where every look that ended on another unit farther than 0.10
+//      beside a rectangle was found.
+//      Four cases on MADE LOOKS, at the foot of this file, cast at no file: they read the two numbers and the
+//      ceilings, and for every opening of the layout they ask the row itself whether a look that ends 0.01 nearer
+//      than the allowance, or crosses 0.01 nearer beside the rectangle, is allowed, and whether one 0.01 farther is
+//      refused and falls into a row that a case holds to none.
+//      What stays open about the openings stands in one row of SHUT.md on the line agent/flooded-floor-shut-bake
+//      (THE ONE OPEN ROW OF THE OPENINGS).
 // THE LIMITS OF THE GRID, measured on Dec 14, 2026. The eyes stand on a grid of the body's width: a set casts 2623614
 // looks. At half that grid a set casts 12949170 looks and takes about 90 s, too near the limit of one test; it found
 // the same holes, and two things this grid passes: under the foot course 7 looks of the film set and 4 of the rough
@@ -134,6 +175,14 @@ const round = (n: number): number => Math.round(n * 1000) / 1000;
 const nameOf = (tier: string | undefined): string => tier ?? 'the film set';
 /** The ceilings of case (b): the looks under the reach of the walls' files, set by set, as measured when the walls were shut (Dec 14, 2026). They go to 0 when the quality pass closes the open band below the foot course. */
 const UNDER_THE_REACH_MAY: Readonly<Record<string, number>> = { 'the film set': 2, rough: 1 };
+/** The ceilings of case (i): the looks of the allowed row that lie outside an opening's rectangle, set by set, casting by casting and opening by opening, as counted on Dec 14, 2026 after the two sheets at the top corners of the side doorway: `beside` the rectangle within `BESIDE_M`, and ended `short` of the plane within `SHORT_M`. An opening that is not named has the ceiling 0 for both. A ceiling goes down when a bake closes what lets such looks pass (the slit at the stair's mouth); it goes up by no hand but the lead's. */
+type OutsideMay = Readonly<Record<string, { beside: number; short: number }>>;
+const OUTSIDE_THE_RECTANGLE_MAY: Readonly<Record<string, { kept: OutsideMay; further: OutsideMay }>> = {
+  'the film set': { kept: { 'From the hall, down the stair': { beside: 8750, short: 17999 } }, further: { 'From the hall, down the stair': { beside: 76, short: 2847 } } },
+  rough: { kept: { 'From the hall, down the stair': { beside: 9452, short: 16617 } }, further: { 'From the hall, down the stair': { beside: 90, short: 2836 } } },
+};
+const outsideMay = (set: string, casting: 'kept' | 'further', opening: string): { beside: number; short: number } => OUTSIDE_THE_RECTANGLE_MAY[set]?.[casting]?.[opening] ?? { beside: 0, short: 0 };
+const round4 = (n: number): number => Math.round(n * 10000) / 10000;
 
 /** A wall of the room, as its box in the layout: its corners, and whether it stands on the room's floor (a look under its foot runs under the wall). */
 interface Wall { name: string; part: string; min: number[]; max: number[]; stands: boolean }
@@ -536,18 +585,28 @@ function stretchIn(o: readonly number[], d: readonly number[], t: number, min: r
 
 const inPlanOf = (b: { min: number[]; max: number[] }, x: number, z: number): boolean => x >= b.min[0] - EPS && x <= b.max[0] + EPS && z >= b.min[2] - EPS && z <= b.max[2] + EPS;
 
-/** The opening of the layout a look leaves through: it crosses the opening's plane, or ends no farther than `proudM` short of it, within the opening's rectangle widened by `proudM`. Its number in `openings`, or -1. */
-function openingOnTheWay(o: readonly number[], d: readonly number[], t: number): number {
-  const m = madeBuild.proudM;
-  return openings.findIndex((op) => {
-    if (d[op.axis] === 0) return false;
+/** How a look leaves through an opening of the layout (the head of this file, point 11): the opening's number in `openings`; whether the look ended short of the opening's plane, and how far short; and how far beside the opening's rectangle it crossed the plane, or ended (nothing where it stands inside the rectangle). */
+interface Leaving { opening: number; short: boolean; shortM: number; besideM: number }
+/** The opening of the layout a look leaves through, and how: it crosses the opening's plane, or ends no farther than `SHORT_M` short of it, within the opening's rectangle widened by `BESIDE_M`. The first such opening of `openings`; nothing where there is none. */
+function leavingOf(o: readonly number[], d: readonly number[], t: number): Leaving | undefined {
+  for (let opening = 0; opening < openings.length; opening += 1) {
+    const op = openings[opening];
+    if (d[op.axis] === 0) continue;
     const s = (op.at - o[op.axis]) / d[op.axis];
-    if (s <= 0) return false;
+    if (s <= 0) continue;
     const u = Math.min(s, t);
     const p = [o[0] + d[0] * u, o[1] + d[1] * u, o[2] + d[2] * u];
-    if (Math.abs(p[op.axis] - op.at) > m) return false;
-    return [0, 1, 2].every((a) => a === op.axis || (p[a] >= op.min[a] - m && p[a] <= op.max[a] + m));
-  });
+    const shortM = Math.abs(p[op.axis] - op.at);
+    if (shortM > SHORT_M) continue;
+    if (![0, 1, 2].every((a) => a === op.axis || (p[a] >= op.min[a] - BESIDE_M && p[a] <= op.max[a] + BESIDE_M))) continue;
+    const besideM = Math.max(0, ...[0, 1, 2].filter((a) => a !== op.axis).map((a) => Math.max(op.min[a] - p[a], p[a] - op.max[a])));
+    return { opening, short: t < s, shortM: t < s ? shortM : 0, besideM };
+  }
+  return undefined;
+}
+/** The opening of the layout a look leaves through (`leavingOf`): its number in `openings`, or -1. */
+function openingOnTheWay(o: readonly number[], d: readonly number[], t: number): number {
+  return leavingOf(o, d, t)?.opening ?? -1;
 }
 
 /** The head of a wall, or of a corner, a look runs through: a point of the look lies in its plan, no lower than `proudM` under its top and no higher than its top, where the place does not lie deep in taller walls that stand on it; read at the two ends and the middle of the look's stretch in that head. The first such head along the look, and whether a roof of the layout stands on it there; nothing where there is none. */
@@ -590,10 +649,13 @@ function besideTheVoid(o: readonly number[], d: readonly number[], t: number): b
 }
 
 /** The further rows of one casting: the looks that end on another unit, each in exactly one row. `deep`: under or through a wall (the kept rows). */
-interface Further { onOthers: number; deep: number; thin: Passed; byOpening: Record<string, number>; top: Passed; head: Passed; beside: Passed; rest: Passed }
+interface Further { onOthers: number; deep: number; thin: Passed; byOpening: Record<string, number>; top: Passed; head: Passed; beside: Passed; rest: Passed; parts: Record<string, Parts> }
+/** The allowed row of one opening in its three parts (the head of this file, point 11): the looks that cross the plane inside the opening's own rectangle; those that cross it beside the rectangle, within `BESIDE_M`, with the farthest of them; those that end short of the plane, within `SHORT_M`, with the farthest of them, and how many of these end beside the rectangle too, with the farthest. */
+interface Parts { inside: number; beside: number; besideFarthestM: number; short: number; shortFarthestM: number; shortBeside: number; shortBesideFarthestM: number }
+const noParts = (): Parts => ({ inside: 0, beside: 0, besideFarthestM: 0, short: 0, shortFarthestM: 0, shortBeside: 0, shortBesideFarthestM: 0 });
 /** The count of one set carries its further rows, where a look ends on another unit. */
 interface Count { further?: Further }
-const noFurther = (): Further => ({ onOthers: 0, deep: 0, thin: { count: 0, byWall: {}, first: [] }, byOpening: {}, top: { count: 0, byWall: {}, first: [] }, head: { count: 0, byWall: {}, first: [] }, beside: { count: 0, byWall: {}, first: [] }, rest: { count: 0, byWall: {}, first: [] } });
+const noFurther = (): Further => ({ onOthers: 0, deep: 0, thin: { count: 0, byWall: {}, first: [] }, byOpening: {}, top: { count: 0, byWall: {}, first: [] }, head: { count: 0, byWall: {}, first: [] }, beside: { count: 0, byWall: {}, first: [] }, rest: { count: 0, byWall: {}, first: [] }, parts: {} });
 const furtherOf = (count: Count): Further => count.further ?? noFurther();
 const sumOf = (row: Record<string, number>): number => Object.values(row).reduce((a, b) => a + b, 0);
 /** A row of looks in words: its number, by wall and unit, and the first of them. */
@@ -611,8 +673,21 @@ function tellFurther(out: Count, wall: { within: number; under: number }, o: rea
   };
   const thin = thinWalls.find((i) => stretchIn(o, d, t, walls[i].min, walls[i].max) !== undefined);
   if (thin !== undefined) { tell(f.thin, `${walls[thin].name}, onto ${unit}`); return; }
-  const opening = openingOnTheWay(o, d, t);
-  if (opening >= 0) { const key = `${openings[opening].name}, onto ${unit}`; f.byOpening[key] = (f.byOpening[key] ?? 0) + 1; return; }
+  const leaving = leavingOf(o, d, t);
+  if (leaving) {
+    const key = `${openings[leaving.opening].name}, onto ${unit}`;
+    f.byOpening[key] = (f.byOpening[key] ?? 0) + 1;
+    const part = (f.parts[openings[leaving.opening].name] ??= noParts());
+    if (leaving.short) {
+      part.short += 1;
+      part.shortFarthestM = Math.max(part.shortFarthestM, leaving.shortM);
+      if (leaving.besideM > EPS) { part.shortBeside += 1; part.shortBesideFarthestM = Math.max(part.shortBesideFarthestM, leaving.besideM); }
+    } else if (leaving.besideM > EPS) {
+      part.beside += 1;
+      part.besideFarthestM = Math.max(part.besideFarthestM, leaving.besideM);
+    } else part.inside += 1;
+    return;
+  }
   const head = headOnTheWay(o, d, t);
   if (head) { tell(head.roofed ? f.head : f.top, `${shell[head.wall].name}, onto ${unit}`); return; }
   if (besideTheVoid(o, d, t)) { tell(f.beside, `onto ${unit}`); return; }
@@ -754,6 +829,14 @@ describe('the flooded room is shut at its walls', () => {
           console.log(`SHUT ${set}, ${aimsName}: THROUGH THE ROOF'S OPENING BESIDE THE VOID (counted apart, held by nothing) ${rowOfPassed(f.beside)}`);
           console.log(`SHUT ${set}, ${aimsName}: THE REST ${rowOfPassed(f.rest)}`);
         }
+        // The allowed row in its three parts, opening by opening (the head of this file, point 11): printed after the kept rows, which stay as they are.
+        for (const [aimsName, casting2, f] of [['THE KEPT AIMS', 'kept', furtherOf(count)], ['THE FURTHER AIMS', 'further', furtherOf(second)]] as const) {
+          for (const op of openings) {
+            const part = f.parts[op.name] ?? noParts();
+            const may = outsideMay(set, casting2, op.name);
+            console.log(`SHUT ${set}, ${aimsName}: THE ALLOWED ROW IN THREE PARTS, ${op.name}: ${part.inside + part.beside + part.short} = ${part.inside} inside the opening's own rectangle + ${part.beside} beside it within ${BESIDE_M} (the farthest ${round4(part.besideFarthestM)}; the ceiling ${may.beside}) + ${part.short} ended short of the plane within ${SHORT_M} (the farthest ${round4(part.shortFarthestM)}; the ceiling ${may.short}; ${part.shortBeside} of them beside the rectangle too, the farthest ${round4(part.shortBesideFarthestM)})`);
+          }
+        }
       }
       return { own: furtherOf(count), more: furtherOf(second), count, second };
     };
@@ -810,6 +893,30 @@ describe('the flooded room is shut at its walls', () => {
       expect(further2.under.byWall, set).toEqual({});
       expect(further2.within.count + further2.under.count, set).toBe(0);
     });
+
+    // The row of the openings (the head of this file, point 11; the lead's rulings FF-58, row 3 (d), and FF-61,
+    // point 4, of Dec 14, 2026). The two parts of the allowed row that lie outside an opening's rectangle are held by
+    // a ceiling at the day's count, as case (b) holds the band under the reach. A ceiling turns red when a bake adds
+    // such a look on this file's own grid; it does not see a look between the sample points.
+    it(`(i) the looks that leave through an opening beside its rectangle, or end short of its plane, are no more than the ceilings, and the three parts add up to the allowed row: ${set}`, () => {
+      const { own, more } = furtherRows();
+      for (const [casting2, f] of [['kept', own], ['further', more]] as const) {
+        // Every part is the part of an opening of the layout, and the parts of an opening add up to its allowed row.
+        expect(Object.keys(f.parts).filter((name) => !openings.some((op) => op.name === name)), `${set}, the ${casting2} aims`).toEqual([]);
+        for (const op of openings) {
+          const part = f.parts[op.name] ?? noParts();
+          const allowed = sumOf(Object.fromEntries(Object.entries(f.byOpening).filter(([key]) => key.startsWith(`${op.name}, onto `))));
+          expect(part.inside + part.beside + part.short, `${set}, the ${casting2} aims, ${op.name}`).toBe(allowed);
+          const may = outsideMay(set, casting2, op.name);
+          expect(part.beside, `${set}, the ${casting2} aims, ${op.name}: beside the rectangle`).toBeLessThanOrEqual(may.beside);
+          expect(part.short, `${set}, the ${casting2} aims, ${op.name}: ended short of the plane`).toBeLessThanOrEqual(may.short);
+          // No part reaches past its allowance.
+          expect(Math.max(part.besideFarthestM, part.shortBesideFarthestM), `${set}, the ${casting2} aims, ${op.name}`).toBeLessThanOrEqual(BESIDE_M);
+          expect(part.shortFarthestM, `${set}, the ${casting2} aims, ${op.name}`).toBeLessThanOrEqual(SHORT_M);
+        }
+        expect(Object.values(f.parts).reduce((a, part) => a + part.inside + part.beside + part.short, 0), `${set}, the ${casting2} aims`).toBe(sumOf(f.byOpening));
+      }
+    });
   }
 });
 
@@ -838,6 +945,19 @@ describe('the row of the openings of the flooded room, on made looks', () => {
     expect(BESIDE_M).toBeLessThanOrEqual(madeBuild.proudM);
     expect(SHORT_M).toBeLessThanOrEqual(madeBuild.proudM);
     console.log(`SHUT OPENINGS: beside the rectangle ${BESIDE_M} (shutBesideOpeningM), short of the plane ${SHORT_M} (shutShortOfOpeningM); proudM ${madeBuild.proudM}`);
+  });
+
+  it('reads the ceilings of case (i): a row for every set of made files, and every opening it names is an opening of the layout', () => {
+    expect(Object.keys(OUTSIDE_THE_RECTANGLE_MAY).sort()).toEqual(madeSets().map(nameOf).sort());
+    expect(Object.keys(UNDER_THE_REACH_MAY).sort()).toEqual(madeSets().map(nameOf).sort());
+    for (const [set, may] of Object.entries(OUTSIDE_THE_RECTANGLE_MAY)) {
+      for (const [casting2, row] of Object.entries(may)) {
+        for (const [name, n] of Object.entries(row)) {
+          expect(openings.some((op) => op.name === name), `${set}, the ${casting2} aims: ${name}`).toBe(true);
+          expect(Number.isInteger(n.beside) && n.beside >= 0 && Number.isInteger(n.short) && n.short >= 0, `${set}, the ${casting2} aims: ${name}`).toBe(true);
+        }
+      }
+    }
   });
 
   it('allows a made look through the middle of every opening, and one that ends short of its plane by less than the allowance; refuses one that ends farther short', () => {
