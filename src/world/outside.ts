@@ -150,14 +150,11 @@ export type RingSlot = readonly [number, number, number, number];
  * The rings a water draws of those handed in, at a time of the clock, as the swamp's water places its own
  * (`setRings`, `placeRings`): the newest first (then by place, so that the order never rests on the order of the
  * list), of those the ones that have started by that time, the first `max`. An empty slot is all noughts.
- * A water that does not lie everywhere names with `first` the rings that can reach it (the lead's ruling LR-14 of
- * Dec 14, 2026, point 2a): those come before every other, the newest first among them, and the slots left over go
- * to the others by the same rule; so a ring in a room's water is drawn there though newer rings stand far off.
- * With no `first` the order is the swamp's own.
+ * A water that does not lie everywhere hands in its own rings alone, those begun on it (./pool.ts, `placeRings`;
+ * the lead's rulings LR-15 of Dec 14, 2026, point 2, and LR-21, point 7): the rule here is one for every water.
  */
-export function ringSlots(rings: readonly Ring[], max: number, seconds: number, first: (ring: Ring) => boolean = () => false): RingSlot[] {
-  const near = new Map(rings.map((ring) => [ring, first(ring) ? 1 : 0]));
-  const started = [...rings].sort((x, y) => near.get(y)! - near.get(x)! || y.bornSeconds - x.bornSeconds || x.x - y.x || x.z - y.z).filter((ring) => ring.bornSeconds <= seconds);
+export function ringSlots(rings: readonly Ring[], max: number, seconds: number): RingSlot[] {
+  const started = [...rings].sort((x, y) => y.bornSeconds - x.bornSeconds || x.x - y.x || x.z - y.z).filter((ring) => ring.bornSeconds <= seconds);
   return Array.from({ length: max }, (_, i): RingSlot => {
     const ring = started[i];
     return ring ? [ring.x, ring.z, ring.bornSeconds, ring.strength] : [0, 0, 0, 0];

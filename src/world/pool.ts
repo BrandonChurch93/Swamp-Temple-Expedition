@@ -754,7 +754,7 @@ export class RoomWater {
    * Hands the rings of the water at a time of the drawing, as the swamp's water takes them (outside.ts,
    * `ringSlots`): of those that have started by `seconds` the newest `water.ringMax`; the sheets' clock for the
    * rings is set to that time. With none handed in every slot is noughts and the water lies as it lay.
-   * The rings that can reach this room's water come first (`placeRings`).
+   * Of the rings handed in this room's water draws its own alone, those begun on it (`placeRings`).
    */
   setRings(rings: readonly Ring[], seconds: number): void {
     this.ringList = [...rings];
@@ -763,18 +763,25 @@ export class RoomWater {
   }
 
   /**
-   * Fills the slots from the rings last handed in. A ring can reach the room's water where it started no farther
-   * from the room's sheets, in the ground plan, than a ring runs in the look's own life of one
-   * (`water.ringSpeedMps` times `water.ringLifeSeconds`): those stand first, the newest first among them, and the
-   * slots left over go to the others, the newest first (the lead's ruling LR-14 of Dec 14, 2026, point 2a). Before
-   * a room's sheets are taken no ring is near, and the order is the swamp's own.
+   * Fills the slots from the rings last handed in. A ring belongs to the water it began on (the lead's rulings
+   * LR-15 of Dec 14, 2026, point 2, and LR-21, point 7): it is this room's where it began on the room's sheets in
+   * the ground plan, no farther from them than `water.mirrorKeepUnderM`, the look's own measure of "at the water",
+   * which here rounds a place at a sheet's edge. Those alone are placed, the newest first, as the swamp's water
+   * places its own; the slots left over stay noughts and go to no other ring, so a ring begun on the swamp's water,
+   * on another room's, or on a water of this room that is parted from these sheets by a wall or by dry floor, is
+   * never drawn here. Sheets joined to one water are one water (`roomSheetsOf`): a ring begun on any of them is
+   * drawn on all. Water that has risen over a ring's place is the same water, risen: the ring is drawn on it, and
+   * it has no rule of its own. Before a room's sheets are taken there is no water to begin on and nothing is
+   * drawn: the rings are placed as the swamp's water places them.
+   * Open, and for the eye: whether a ring shows a jump at the moment the risen water takes its place over.
    */
   private placeRings(): void {
     const u = this.over.uniforms;
     const at = u.uRings.value as THREE.Vector4[];
     const sheet = (this.lid.geometry.getAttribute('position')?.array ?? []) as ArrayLike<number>;
-    const reachM = this.look.water.ringSpeedMps * this.look.water.ringLifeSeconds;
-    ringSlots(this.ringList, at.length, this.ringSeconds, (ring) => sheetGapM(sheet, ring.x, ring.z) <= reachM).forEach((slot, i) => at[i].set(...slot));
+    const nearM = this.look.water.mirrorKeepUnderM;
+    const own = sheet.length < 9 ? this.ringList : this.ringList.filter((ring) => sheetGapM(sheet, ring.x, ring.z) <= nearM);
+    ringSlots(own, at.length, this.ringSeconds).forEach((slot, i) => at[i].set(...slot));
     u.uTime.value = this.ringSeconds;
   }
 
@@ -821,7 +828,7 @@ export class RoomWater {
       }
       this.parts = new Set(parts);
       this.count = triangles.length / 9;
-      // Other sheets: which rings can reach them is asked again (`placeRings`).
+      // Other sheets: which rings began on them is asked again (`placeRings`).
       this.placeRings();
     }
     return this.count > 0 && this.parts.size > 0;
