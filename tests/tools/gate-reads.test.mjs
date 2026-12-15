@@ -22,7 +22,16 @@
 // the file, as ruled, and from the row `run` stands in, taking one row more above it only while it must
 // (`lastFromNear`). The second start is added because the first is fooled from far above: a comment mark in quotes or
 // a quote mark in a pattern fools a reading from the top for hundreds of rows below it (measured on
-// tools/lib/gate-core.mjs). A start only adds faults; it takes none away. `codeOf` is as it was.
+// tools/lib/gate-core.mjs). A start only adds faults; it takes none away: that is true of the starts alone. `codeOf`
+// is as it was.
+// THE READINGS THEMSELVES TOOK ONE FAULT AWAY, and these words did not say so until Dec 15, 2026 (the reader's finding):
+// before the mend of GC-40 the text before `run` was asked as it stands, and both readings take two slashes inside a
+// pattern for a comment to the row's end, from either start. So a plain call after such a pattern on its row, with no
+// comment in it at all (`const p = /\/\//, a = ctx.run(context, line);`, `... a = other.run(ctx) {`), read as a check
+// after that mend where it was a fault before it. A FIFTH WAY is asked beside the four for that (the lead's ruling of
+// Dec 15, 2026; the reader's WAY Q): the letters before `run` on run's own row, as they stand in the code, with no
+// reading of comments, judged by the same rule of the last letter (`lastOnOwnRow`). It gives the fault back where the
+// dot and `run` share a row. Where the row ends between them it does not: see the limits below.
 // THE NUMBERS ARE HELD (GC-40 point 3 (ii), GC-41 point 8): the calls of the runner, the checks' own functions and the
 // rows of NO_CALL of each library are held by their number (HELD). A number moves by a ruling of the lead alone.
 // Faults of their own, since such a call cannot be read here: `run` taken out of ctx or context in braces; any square
@@ -44,8 +53,9 @@
 //     comment after code on a row is not emptied: a `run(` written in it is read as a call and judged, a false alarm
 //     at worst. (These words once said "a comment at the end of a row hides nothing", which was too wide: until the
 //     mend of GC-40 a comment between the dot and `run` hid a call.)
-//   The readings of what stands before `run` can be fooled all at once, and such a row reads as a check, with no
-//     fault. Two shapes are known, both held below as made rows:
+//   The readings of what stands before `run` can be fooled all at once, the fifth way with them, and such a row reads
+//     as a check, with no fault. Five shapes are known, all held below as made rows (these words once said two; the
+//     reader found the other three, Dec 14, 2026):
 //     (1) all on the hidden call's own row: a pattern that holds one quote mark and, after it, quoted words that hold a
 //     comment mark, before the call that hides behind a comment
 //     (`const p = /'/, u = 'a/*', a = ctx. /* note */ run(context, line);`). The plain reading takes the quoted mark
@@ -54,7 +64,16 @@
 //     letters (`ctx. /* a` and then `b /* c */ run(context, line);`), where the readings from the top are fooled as
 //     well by what stands above: quoted words that hold a comment mark, for the plain one, and a pattern that holds a
 //     quote mark, for the other. The start at the near row cannot know that its row begins inside a comment.
-//     Neither passes unseen: the checks of the library then count one more than HELD holds.
+//     (3) a plain call, with no comment at all, after a pattern that holds two slashes, where the row ends between the
+//     dot and `run` (`const p = /\/\//, a = ctx.` and then `run(context, line);`): the four ways take the two slashes
+//     for a comment that hides the dot, and run's own row holds nothing before `run`. This one was a fault before the
+//     mend of GC-40, and the fifth way does not give it back.
+//     (4) and (5) a call hidden behind a comment, on one row, after a pattern with no quote mark in it: a pattern and
+//     a product (`const p = /a/*2, a = ctx. /* note */ run(context, line);`), or a pattern that holds a slash and a
+//     star (`const p = /\/*/, a = ctx. /* note */ run(context, line);`). The slash and the star are taken for a
+//     comment's opening by both readings, and the row as it stands ends in a comment's close before `run`. Both read
+//     as a check before the mend of GC-40 and after it alike.
+//     None passes unseen: the checks of the library then count one more than HELD holds. The number alone catches them.
 //   Two false alarms of the start at the near row, both on the safe side, held below as made rows. A check's own
 //     function reads as a call that names no command (a) after a pattern that holds one quote mark and a comment
 //     between marks, all on its row (`match: /don't/, /* kit */ run(ctx) {`), and (b) after a comment over rows that
@@ -187,10 +206,16 @@ function lastFromNear(before, read) {
   }
   return '';
 }
-/** The four ways the text before `run` is read: each of the two readings of its comments, from each of the two starts. The near start stands first, being the short one. */
+/** The four ways the text before `run` is read with its comments taken out: each of the two readings of its comments, from each of the two starts. The near start stands first, being the short one. */
 const WAYS = [lastFromNear, lastFromTop].flatMap((from) => [plainOf, quotedOf].map((read) => (before) => from(before, read)));
-/** Whether `run` stands alone after this text: by none of the four ways is a mark of NO_CHECK_AFTER the last thing before it. */
-const standsAlone = (before) => WAYS.every((last) => !NO_CHECK_AFTER.test(last(before)));
+/**
+ * The fifth way (the lead's ruling of Dec 15, 2026; the reader's WAY Q): the last letter before `run` on run's own row,
+ * as the row stands in the code, with no reading of comments. Rows above are not asked: a row's end between the dot and
+ * `run` is not seen by it.
+ */
+const lastOnOwnRow = (before) => before.slice(before.lastIndexOf('\n') + 1).trimEnd().slice(-1);
+/** Whether `run` stands alone after this text: by none of the five ways, the four that read comments and the one that does not, is a mark of NO_CHECK_AFTER the last thing before it. */
+const standsAlone = (before) => [...WAYS, lastOnOwnRow].every((last) => !NO_CHECK_AFTER.test(last(before)));
 /**
  * The calls of the runner, the checks' own functions and the rows of NO_CALL of each library, held by their number (the
  * lead's ruling GC-40 point 3 (ii); the numbers are those of GC-41 point 8). A number moves by a ruling of the lead,
@@ -627,6 +652,63 @@ describe('a call hidden behind a comment, and the numbers of each library', () =
     expect(reading('const a = ctx. /* a\n  b /* c */ run(context, line);')).toEqual(noCommandAt(2));
     expect(reading("const u = 'a/*';\nconst a = ctx. /* a\n  b /* c */ run(context, line);")).toEqual(noCommandAt(3));
     expect(reading("const p = /'/; const a = ctx. /* a\n  b /* c */ run(context, line);")).toEqual(noCommandAt(2));
+  });
+
+  it('asks the text as it stands on run\'s own row as a fifth way (the reader\'s WAY Q): a plain call after a pattern that holds two slashes is a fault again, as it was before the mend of GC-40', () => {
+    // The fault of the mend of GC-40 (the reader's finding of Dec 14, 2026): both readings of the comments take two
+    // slashes inside a pattern for a comment to the row's end, from either start, and so read the dot before `run`
+    // away. Before that mend the text was asked as it stands, and each of these two was a call that names no command;
+    // after it each read as a check, with no fault. No comment stands in either row.
+    const rows = {
+      'a plain call after a pattern that holds two slashes, in the shape as the gate calls it': 'const p = /\\/\\//, a = ctx.run(context, line);',
+      'the same on another receiver, in the shape as it is written': 'const p = /\\/\\//, a = other.run(ctx) {',
+    };
+    expect(readings(rows)).toEqual({
+      'a plain call after a pattern that holds two slashes, in the shape as the gate calls it': noCommandAt(1),
+      'the same on another receiver, in the shape as it is written': noCommandAt(1),
+    });
+    // Each of the four ways that read comments is fooled by both rows; the fifth alone sees the dot.
+    for (const [what, text] of Object.entries(rows)) {
+      const before = text.slice(0, text.lastIndexOf('run('));
+      expect(WAYS.map((last) => NO_CHECK_AFTER.test(last(before))), what).toEqual([false, false, false, false]);
+      expect(lastOnOwnRow(before), what).toBe('.');
+    }
+    // Laid into each library as a row of its own, each is the one fault more.
+    for (const { name, source } of sources) {
+      for (const text of Object.values(rows)) expect(faultsOf(`${source}\n${text}\n`, name), name).toEqual([expect.stringMatching(/, row \d+: a call that does not name its command and its list in plain letters$/)]);
+    }
+    // The fifth way on small texts of its own: run's own row alone, as it stands; a comment is not read, a row above is not asked.
+    expect(lastOnOwnRow('const a = ctx?.')).toBe('.');
+    expect(lastOnOwnRow('const a = [ ')).toBe('[');
+    expect(lastOnOwnRow('const a = ctx. /* note */ ')).toBe('/');
+    expect(lastOnOwnRow('const a = ctx.\n  ')).toBe('');
+    expect(lastOnOwnRow('const checks = [{ match: /a/, // see (kit).\n  ')).toBe('');
+    expect(lastOnOwnRow('')).toBe('');
+  });
+
+  it('THE LIMIT of the fifth way, held as made rows: the row\'s end between the dot and run after such a pattern, and two shapes with no quote mark, read as a check; the number alone catches each', () => {
+    // Said in the head's words. If one of these ever reads as a fault, that limit is gone and those words are set right.
+    // The first holds no comment at all: it was a fault before the mend of GC-40, which asked the text as it stands
+    // over the row's end, and the fifth way does not give it back. Standing after a check of a made library it is one
+    // check more, with no fault. (Laid into tools/lib/gate-core.mjs as that file stands it is a fault, measured Dec 15,
+    // 2026, but by what stands above it there, which fools the start at the top another way: by no rule, so not held.)
+    const OVER_THE_ROW_END = 'const p = /\\/\\//, a = ctx.\nrun(context, line);';
+    expect(reading(OVER_THE_ROW_END)).toEqual(check);
+    expect(reading(`const checks = [{ match: /a/, run(ctx) {\n} }];\n${OVER_THE_ROW_END}\n`)).toEqual({ checks: 2, calls: 0, faults: [] });
+    // The other two hide the call behind a comment, with no quote mark in the row; they read as a check before that
+    // mend and after it alike (the reader's finding of Dec 14, 2026). Laid into a library, its number counts one more.
+    const [core] = sources;
+    for (const [what, text] of Object.entries({
+      'a pattern, a product, and a call hidden behind a comment': 'const p = /a/*2, a = ctx. /* note */ run(context, line);',
+      'a pattern that holds a slash and a star, and a call hidden behind a comment': 'const p = /\\/*/, a = ctx. /* note */ run(context, line);',
+    })) {
+      expect(reading(text), what).toEqual(check);
+      const laidIn = `${core.source}\n${text}\n`;
+      expect(faultsOf(laidIn, core.name), what).toEqual([]);
+      const got = callsOf(laidIn, NO_CALL[core.name] ?? []);
+      expect({ calls: got.calls.length, checks: got.checks.length, letters: got.letters.length }, what).toEqual({ ...HELD[core.name], checks: 27 });
+    }
+    expect(HELD[core.name].checks).toBe(26);
   });
 });
 
