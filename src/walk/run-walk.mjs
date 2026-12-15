@@ -155,18 +155,18 @@ if (flags.person) {
       if (found.differs) say(`DIFFERS at tick ${found.differs.tick}: the page ${JSON.stringify(found.differs.page)}; node ${JSON.stringify(found.differs.node)}; his keys and mouse of that tick ${JSON.stringify(found.differs.calls)}`);
       say(`walk: person: page: ${found.ticks} of ${person.ticks.length} ticks; the page's walker ${found.differs ? `stood elsewhere than node's at tick ${found.differs.tick}` : 'stood where node\'s stood at every tick read'}; it ended in \`${found.endedIn}\`, the take ends in \`${person.run.takeEndedIn}\`: ${whole ? 'PASS' : 'FAIL'}.`);
       say(`RC ${whole ? 0 : 1}`);
-      writeJson(resolve(folder, flags.keys === true ? 'person.keys.page.report.json' : 'person.page.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: person.inputsSha256, verdict: whole ? 'PASS' : 'FAIL', found, lines });
+      writeJson(resolve(folder, flags.keys === true ? 'person.keys.page.result.json' : 'person.page.result.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: person.inputsSha256, verdict: whole ? 'PASS' : 'FAIL', found, lines });
       process.exit(whole ? 0 : 1);
     }
     if (typeof flags.pace === 'string') {
       const slow = module.runSlowPerson(root, list, Number(flags.pace), flags.stands === true ? 'stands' : 'all');
-      const out = writeJson(resolve(folder, `person.pace-${flags.pace}${flags.stands === true ? '-stands' : ''}.report.json`), { record: makeRecord('walk', { inputs: list }), inputsSha256: slow.inputsSha256, pace: Number(flags.pace), verdict: slow.verdict, slow: slow.run });
+      const out = writeJson(resolve(folder, `person.pace-${flags.pace}${flags.stands === true ? '-stands' : ''}.result.json`), { record: makeRecord('walk', { inputs: list }), inputsSha256: slow.inputsSha256, pace: Number(flags.pace), verdict: slow.verdict, slow: slow.run });
       for (const line of slow.lines) console.log(line);
       console.log(`walk: person: the take's list ${list}, sha256 ${slow.inputsSha256}; report in ${relative(root, out)}.`);
       process.exit(slow.verdict === 'PASS' ? 0 : 1);
     }
     const run = module.runPerson(root, list, way, flags.lists === true);
-    const out = writeJson(resolve(folder, flags.keys === true ? 'person.keys.report.json' : 'person.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: run.inputsSha256, verdict: run.verdict, lists: run.lists, person: run.run });
+    const out = writeJson(resolve(folder, flags.keys === true ? 'person.keys.result.json' : 'person.result.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: run.inputsSha256, verdict: run.verdict, lists: run.lists, person: run.run });
     for (const line of run.lines) console.log(line);
     console.log(`walk: person: the take's list ${list}, sha256 ${run.inputsSha256}; report in ${relative(root, out)}.`);
     process.exit(run.verdict === 'PASS' ? 0 : 1);

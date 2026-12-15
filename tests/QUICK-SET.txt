@@ -331,6 +331,7 @@ tests/tools/test-seconds.test.mjs
 tests/tools/texels-take.test.mjs
 tests/tools/texels.test.mjs
 tests/tools/unit-sheet.test.mjs
+tests/tools/walk-report-names.test.mjs
 tests/tools/working-review.test.mjs
 tests/tools/world.test.mjs
 tests/walk/carried-tool-cuts-nothing.test.ts
