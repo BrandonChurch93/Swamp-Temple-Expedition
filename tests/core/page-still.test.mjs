@@ -301,4 +301,27 @@ describe('the one rule for what the still\'s path may hold (src/build/still-path
     expect([build.split('.test(still)').length - 1, tool.split('.test(still)').length - 1]).toEqual([0, 0]);
     expect(readFileSync(rootPath('src', 'build', 'still-path.mjs'), 'utf8')).not.toMatch(/^import /m);
   });
+
+  it('refuses a part that ends in a dot and a part that is hyphens alone, wherever it stands in the path; a dot inside a part and a hyphen beside another sign are taken as before (the reader\'s note, the lead\'s word SP-30 point 7)', () => {
+    const CLOSING_DOT = ['a.', 'page/a.', 'page./a.png', 'page/a..', 'a/b./c.png', 'page/a.png.', 'page/first.view./a.png'];
+    const HYPHENS_ALONE = ['-', '--', '---', 'page/-', 'page/---', '-/a.png', '--/a.png', 'page/-/a.png', 'page/--/a.png'];
+    const STILL_TAKEN = ['a', '_', '-_', '_-', 'a-', '-a', '--a.png', 'a--b/c.png', 'a-/b.png', 'page/a-.png', 'page/a.b.png', 'page/a..b.png', 'page/a.-.png', '-.a'];
+    expect([...CLOSING_DOT, ...HYPHENS_ALONE].filter((path) => mayBeStillPath(path))).toEqual([]);
+    expect(STILL_TAKEN.filter((path) => !mayBeStillPath(path))).toEqual([]);
+    expect(TAKEN.filter((path) => !mayBeStillPath(path))).toEqual([]);
+    // The build and the tool refuse them by the same rule, each in its own words, and both say the rule.
+    for (const still of [...CLOSING_DOT, ...HYPHENS_ALONE]) {
+      const build = saidBy(() => stillOf({ page: { still } }, () => true));
+      const tool = saidBy(() => pathOfStill({ page: { still } }));
+      expect([build?.includes(`("${still}") is not a path under the public folder`), build?.includes(STILL_PATH_WORDS), tool?.includes(`page.still ("${still}") is not a plain path to a PNG under the public folder`), tool?.includes(STILL_PATH_WORDS)], still).toEqual([true, true, true, true]);
+    }
+    for (const still of STILL_TAKEN) expect(stillOf({ page: { still } }, () => true), still).toBe(still);
+    // The words of the rule name both.
+    expect(STILL_PATH_WORDS).toContain('no part begins or ends with a dot');
+    expect(STILL_PATH_WORDS).toContain('no part is hyphens alone');
+    // Every part is held alike: a form that is refused as the whole path is refused as the first, a middle and the last part.
+    for (const part of ['a.', '-', '--', '.a', 'a..']) {
+      expect([part, `${part}/b.png`, `a/${part}/b.png`, `a/${part}`].filter((path) => mayBeStillPath(path)), part).toEqual([]);
+    }
+  });
 });
