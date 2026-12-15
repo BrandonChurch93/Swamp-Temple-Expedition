@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { ADDENDA, folderOfUnit, gatherParts, partsSettings, registerText, statesOf } from '../../tools/lib/parts-core.mjs';
 import { carriedRows, idsToLay, layIn, registerAt, registerOf, rowsOf } from '../../tools/parts-join.mjs';
+import { readParts } from '../../tools/lib/parts-run.mjs';
 
 const settings = partsSettings(readConfig());
 const [standIn, built] = statesOf(settings);
@@ -165,5 +166,40 @@ describe('the join step for the register of parts', () => {
     expect(JSON.parse(laid.text).units[unit]).toEqual(JSON.parse(memberGrey).units[unit]);
     // An id that is in neither register reads MISSING, and is counted as not carried by the command.
     expect(carriedRows(JSON.parse(train), JSON.parse(memberGrey), ['a.stone', 'a.none'], standIn)).toEqual([{ id: 'a.stone', verdict: 'carried', sums: 0 }, { id: 'a.none', verdict: 'MISSING', sums: null }]);
+  });
+});
+
+// The lead's ruling GC-20 point 4: `npm run parts` read a register that lies on disk and is no JSON as if no register
+// lay there, and made it anew with every kept sum, start and mark gone, with no word of it. After a join that clashed
+// in the register the file holds git's marks and is no JSON, so that is the very file this step meets.
+describe('the register on disk that is no JSON (tools/lib/parts-run.mjs, readParts)', () => {
+  const config = readConfig();
+  const list = { [`${folder}/${settings.file}`]: JSON.stringify({ unit, parts: joinedList }) };
+  const read = (onDisk) => readParts(config, repoOf(onDisk === null ? { ...base, ...list } : { ...base, ...list, [settings.register]: onDisk }));
+  const words = `${settings.register} is on disk and does not read as JSON: what it keeps of each part cannot be read, so the register is not made anew and nothing is written. Put the file right (after a join that clashed in it: node tools/parts-join.mjs lay TRAIN MEMBER), then run npm run parts again.`;
+
+  it('is a fault with plain words, where no register at all is read as before and a whole one keeps what it kept', () => {
+    for (const broken of ['{ not json', '', `<<<<<<< ours\n${memberGrey}=======\n${member}>>>>>>> theirs\n`]) expect(() => read(broken)).toThrow(words);
+    // No register there at all: read as today, the register made from the lists alone, no fault of this kind.
+    const none = read(null);
+    expect(none.faults).toEqual([]);
+    expect(none.onDisk).toBe(null);
+    expect(none.same).toBe(false);
+    expect(none.text).toBe(text(joinedList, null));
+    expect(stone(none.text).standInSha256).toBe(null);
+    // A whole register there: its kept sums are carried, and the file reads the same as what would be written.
+    const whole = read(member);
+    expect(whole.faults).toEqual([]);
+    expect(whole.same).toBe(true);
+    expect(stone(whole.text).standInSha256).toEqual(memberMap);
+  });
+
+  it('ends the command with those words and an exit other than 0 before anything is written', () => {
+    const lines = readFileSync(rootPath('tools', 'parts.mjs'), 'utf8').split('\n');
+    const reads = lines.findIndex((line) => line.includes('got = readParts(readConfig());'));
+    expect(lines[reads]).toBe('try { got = readParts(readConfig()); } catch (error) { console.error(`parts: ${error.message}`); process.exit(1); }');
+    const writes = lines.map((line, i) => [line, i]).filter(([line]) => /\b(writeJson|writeFileSync|appendFileSync|rmSync|unlinkSync|renameSync|mkdirSync)\(/.test(line)).map(([, i]) => i);
+    expect(writes.length).toBeGreaterThan(0);
+    expect(Math.min(...writes)).toBeGreaterThan(reads);
   });
 });

@@ -54,13 +54,18 @@ export function repoOnDisk({ tracked = trackedFiles, behindHead = commitBehindHe
 
 /**
  * Gathers the register from the repo on disk. Returns the settings, the register as it would be written
- * (`text`), the faults, the waiting units, and whether the file on disk reads the same (`same`).
+ * (`text`), the faults, the waiting units, and whether the file on disk reads the same (`same`). A register that is
+ * not there is read as no register; one that is there and is no JSON throws, with plain words (tools/parts.mjs ends 1).
  */
 export function readParts(config, repo = repoOnDisk()) {
   const settings = partsSettings(config);
   const onDisk = repo.read(settings.register);
   let before = null;
-  try { before = onDisk === null ? null : JSON.parse(onDisk); } catch { before = null; }
+  // A register that lies on disk and is no JSON is a fault, never read as no register: made anew from nothing it would
+  // lose every sum, start and mark it kept, with no word of it. After a join that clashed in it the file is such a file.
+  if (onDisk !== null) {
+    try { before = JSON.parse(onDisk); } catch { throw new Error(`${settings.register} is on disk and does not read as JSON: what it keeps of each part cannot be read, so the register is not made anew and nothing is written. Put the file right (after a join that clashed in it: node tools/parts-join.mjs lay TRAIN MEMBER), then run npm run parts again.`); }
+  }
   const head = { about: before?.about ?? null, started: before?.started ?? null, marks: before?.marks ?? null };
   const got = gatherParts({ settings, repo, before, head });
   const text = registerText(got.register);
