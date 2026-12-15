@@ -3,6 +3,7 @@
 // Nothing is drawn, no browser is started, no picture is opened and no memory is filled: the free memory of the
 // machine is a stand-in, a number handed in by the case.
 import { describe, expect, it } from 'vitest';
+import { afterEach, vi } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
 import { MEMORY_SOURCES, PAGE_MEMORY_AT, availableMemory, availableMemoryGb, lanesThatFit, pageGate, pageMemoryGb, pagesThatFit, sourceWords } from '../../tools/lib/page-memory.mjs';
 
@@ -350,5 +351,80 @@ describe('a lane that waits says so again each time the seconds have gone by', (
     expect(rows).toHaveLength(2);
     // The seconds are a number above 0.
     for (const waitRowSeconds of [0, -1, '600', NaN]) expect(() => pageGate({ pageGb: 5, available: () => 8, waitRowSeconds, waitRowAt: 'tools.film.trial.frameSeconds' })).toThrow(/^the seconds between two rows of a lane that waits are a number above 0 \(tools\.film\.trial\.frameSeconds\)/);
+  });
+
+  // The lead's ruling FC-30 of Dec 14, 2026, point 5: the guard that starts the clock of a lane once (stop === null).
+  it('starts the clock of a lane once and stops it once where the lane is woken twice with seconds handed in: woken, it still does not fit, waits on, and passes at the second waking', async () => {
+    const clock = clockOf();
+    const said = [];
+    // At rest 12: a first and a second page fit. A third does not (12 less two pages is 2). When the first is closed
+    // the machine shows 3 free: the third is woken, still does not fit, and waits on. When the second is closed: 7.
+    const reads = [12, 12, 2, 3, 7];
+    let at = 0;
+    const gate = pageGate({ pageGb: 5, available: () => reads[Math.min(at++, reads.length - 1)], say: (line) => said.push(line), waitRowSeconds: 30, waitRowAt: 'tools.film.trial.frameSeconds', every: clock.every });
+    const first = await gate.enter('chunk a');
+    const second = await gate.enter('chunk b');
+    const third = gate.enter('chunk c');
+    expect(await stateOf(third)).toBe('waits');
+    expect([gate.open(), at]).toEqual([2, 3]);
+    expect([clock.asked, clock.fns.size, clock.stopped]).toEqual([[30], 1, 0]);
+    clock.tick();
+    // Woken once: the first page is closed, the memory is read again, and one more page still does not fit.
+    first();
+    expect(await stateOf(third)).toBe('waits');
+    expect([gate.open(), at]).toEqual([1, 4]);
+    // The clock was not asked for a second time, and the one that runs is the one that ran: its count goes on.
+    expect([clock.asked, clock.fns.size, clock.stopped]).toEqual([[30], 1, 0]);
+    clock.tick();
+    expect(said).toEqual([
+      'chunk c waits: 2 page(s) are open and one more does not fit (2.00 GB free now, 2.00 GB by the reckoning of 5 GB a page, tools.film.trial.pageMemoryGb); it goes on when a page is closed',
+      'chunk c still waits: 30 s by now, for 2 open page(s), until one of them is closed (a row every 30 s, tools.film.trial.frameSeconds; nothing is refused by it)',
+      'chunk c still waits: 60 s by now, for 1 open page(s), until one of them is closed (a row every 30 s, tools.film.trial.frameSeconds; nothing is refused by it)',
+    ]);
+    // Woken twice: the second page is closed and the lane passes. Its one clock is stopped, once, and none is left running.
+    second();
+    const release = await third;
+    expect([gate.open(), at]).toEqual([1, 5]);
+    expect([clock.asked, clock.fns.size, clock.stopped]).toEqual([[30], 0, 1]);
+    clock.tick();
+    expect(said).toHaveLength(4);
+    expect(said.at(-1)).toBe('chunk c goes on: a page was closed and one fits now');
+    release();
+    expect(gate.open()).toBe(0);
+  });
+});
+
+// The lead's ruling FC-30 of Dec 14, 2026, point 6: the gate's real clock turns seconds by times 1000.
+describe('the real clock of a lane that waits, under timers made by the test tool', () => {
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('says no row one thousandth of a second before the seconds handed in have gone by, says one at that time and one each time they go by again, and is stopped when the lane goes on', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    const said = [];
+    const reads = [7, 2.5, 7];
+    let at = 0;
+    // No clock handed in: the gate's own.
+    const gate = pageGate({ pageGb: 5, available: () => reads[Math.min(at++, reads.length - 1)], say: (line) => said.push(line), waitRowSeconds: 7, waitRowAt: 'tools.film.trial.frameSeconds' });
+    const first = await gate.enter('chunk a');
+    const second = gate.enter('chunk b');
+    expect(await stateOf(second)).toBe('waits');
+    expect(vi.getTimerCount()).toBe(1);
+    const still = () => said.filter((line) => / still waits: /.test(line));
+    vi.advanceTimersByTime(6999);
+    expect(still()).toEqual([]);
+    vi.advanceTimersByTime(1);
+    expect(still()).toEqual(['chunk b still waits: 7 s by now, for 1 open page(s), until one of them is closed (a row every 7 s, tools.film.trial.frameSeconds; nothing is refused by it)']);
+    vi.advanceTimersByTime(6999);
+    expect(still()).toHaveLength(1);
+    vi.advanceTimersByTime(1);
+    expect(still()).toHaveLength(2);
+    expect(still()[1]).toMatch(/^chunk b still waits: 14 s by now, /);
+    first();
+    const release = await second;
+    // The lane went on: its clock is stopped, and seconds that go by say nothing.
+    expect(vi.getTimerCount()).toBe(0);
+    vi.advanceTimersByTime(70000);
+    expect(still()).toHaveLength(2);
+    release();
   });
 });

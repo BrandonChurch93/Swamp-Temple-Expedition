@@ -5,6 +5,15 @@
 //                                                         `npm run perform` and `npm run walk` write, which holds that take under
 //                                                         `take`: it is read as --walk reads it, held to the walk's format name
 //   --tier rough|preview|film    --name <folder under out/work/seq/>
+//   npm run seq -- --scene world --take <file> --from 300 --seconds 8 --tier preview --unit <unit> --number NN
+//                                                         the clip of one unit under its own name (the lead's ruling of
+//                                                         Dec 15, 2026, 9:40 AM MT): the run of frames and, with the number,
+//                                                         its video too, encoded as the two previews are, into the folder of
+//                                                         the run, named by export.files.unitClip. Held to a judged clip
+//                                                         (kit/07-QUALITY-BAR.md, Judged views): quality.clipSeconds long, no
+//                                                         shorter and no longer, at a tier of tools.judged.clipTiers. Refused
+//                                                         under --disk-floor-mb, whose run writes frames and its record only.
+//                                                         Without --number a run writes frames and record, as before.
 //   npm run seq -- --scene world --take <file> --from 0 --count 60   the same run where the page draws the world: the take is
 //                                                         played through the walk's state, and the run is refused where the page
 //                                                         does not handle its inputs, its preset is not built or a hand stands at the head
@@ -84,7 +93,7 @@ import { readToolState, sha256OfFile } from './lib/record.mjs';
 import { ofHead } from './lib/site-head.mjs';
 import { blockoutPlan, diskFigure, encodeArgs, frameName, holdsWalkTake, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, takeGiven, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
 import { LOWER_FLOOR, floorBusy, floorDeparture, floorFolderFault, floorWatch, lowerFloor } from './lib/seq-core.mjs';
-import { clipSum, isMemoryDisk } from './lib/seq-core.mjs';
+import { clipSum, isMemoryDisk, unitClip } from './lib/seq-core.mjs';
 import { statfsSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { appendFileSync } from 'node:fs';
@@ -184,6 +193,10 @@ async function main() {
   }
   const faults = takeFaults(take);
   if (faults.length) throw new Error(`the take is not one the frame interface reads: ${faults.join('; ')}`);
+  // The clip of one unit under its own name (the lead's ruling of Dec 15, 2026, 9:40 AM MT; tools/lib/seq-core.mjs,
+  // unitClip): null where no number asks for it. Worked out here, in words, before the lower floor, the disk rule, a
+  // folder or a page. The key of export.files that names its file stands in this row.
+  const clip = unitClip({ config, key: 'unitClip', number: flags.number, unit: flags.unit, tier, frames: runs.reduce((sum, run) => sum + run.count, 0), settings, blockout: Boolean(flags.blockout), motion, floor: flags[LOWER_FLOOR.flag] });
 
   // The world is asked for by the walk's file, or by --scene with the page's own word for it.
   if (flags.scene !== undefined && flags.scene !== WORLD.scene) throw new Error(`--scene takes ${WORLD.scene}: the scene a take is played in. Without it the page draws the heavy test scene. Example: npm run seq -- --scene ${WORLD.scene} --take <file> --from 0 --count 60`);
@@ -395,6 +408,28 @@ async function main() {
     if (!motion) console.log(`seq: ${trial ? 'the trial' : 'the preview of the blockout walk'}: ${plan.runs.length} areas, ${plan.askedSeconds} s each${plan.short.length ? ` but ${plan.short.map((s) => `${s.unit} (${s.seconds} s)`).join(', ')}` : ''}, ${plan.seconds} s in all${plan.standIn ? ', from the stand-in take: no walk and no area is in it yet' : ''}.`);
     console.log(`seq: MEASURED with ffprobe: ${measured.frames} frames, ${measured.seconds} s, ${measured.width}x${measured.height} at ${measured.frameRate}; ${out.preview.bytes} bytes -> ${out.preview.file}`);
     if (!ok) console.log(`FAIL  the file does not hold the ${frames.length} frames drawn at ${settings.width}x${settings.height}`);
+  } else if (clip) {
+    // The clip of one unit: the frames this run drew, encoded as the two previews are, into the folder of the run. Where
+    // a frame asked was not drawn there is no clip: no video is written, and the record says why.
+    if (frames.length !== clip.frames) {
+      ok = false;
+      out.clip = { key: clip.key, unit: clip.unit, number: clip.number, file: null, why: `${frames.length} of the ${clip.frames} frames of the clip were drawn: no video was written` };
+      console.log(`FAIL  the clip of ${clip.unit}: ${out.clip.why}`);
+    } else {
+      const numbers = roughCutNumbers(config);
+      const file = `${outDir}/${clip.file}`;
+      execFileSync('ffmpeg', encodeArgs({ numbers, fps: settings.fps, frames: `${framesDir}/frame-%06d.png`, to: file }), { stdio: ['ignore', 'inherit', 'inherit'] });
+      const measured = measureFilm(file);
+      ok = measured.frames === frames.length && measured.width === settings.width && measured.height === settings.height;
+      out.clip = {
+        key: clip.key, unit: clip.unit, number: clip.number, tier, seconds: clip.seconds,
+        file: relative(rootPath(), file), bytes: statSync(file).size, sha256: sha256OfFile(file), measured,
+        encoder: { quality: numbers.quality, ...numbers.encoder, from: 'film.roughCut', file: numbers.file, fileFrom: 'tools.animatic.file' },
+      };
+      console.log(`seq: the clip of ${clip.unit}, number ${clip.number}: ${frames.length} frames, ${clip.seconds} s at the ${tier} tier (export.files.${clip.key}).`);
+      console.log(`seq: MEASURED with ffprobe: ${measured.frames} frames, ${measured.seconds} s, ${measured.width}x${measured.height} at ${measured.frameRate}; ${out.clip.bytes} bytes -> ${out.clip.file}`);
+      if (!ok) console.log(`FAIL  the file does not hold the ${frames.length} frames drawn at ${settings.width}x${settings.height}`);
+    }
   }
   if (watch && watch.said().stopped) {
     ok = false;

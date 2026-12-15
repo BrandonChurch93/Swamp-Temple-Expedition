@@ -264,13 +264,17 @@ async function goStep({ flags, config, say: tell, folder, load, draw, drawOpenin
     return { plan, reckoned, free };
   };
   // The chunks gone (after --clean) and the kept film of these very chunks standing: the sound is laid anew on the kept film, the picture copied. Nothing is drawn.
+  let keptUnused = null;
   if (!ranged && chunks.every((chunk) => !existsSync(rootPath(chunk.file)))) {
-    const kept = standingFilm({ file: `${folder}/film.mp4`, record: `${folder}/film.json` });
+    const kept = standingFilm({ file: `${folder}/film.mp4`, record: `${folder}/film.json`, every: settings.proof.everyFrames });
     if (!kept.why && samePicture({ record: kept.record, plan: chunks, commit: code.commit })) return soundAnew({ flags, config, tell, folder, settings, chunks, kept, opening, openChunk, freeGb, fileBytes, spaceGb, code });
+    // The kept film lies there and is not used: the run says why before it draws (the lead's ruling FC-33 of Dec 14, 2026, point 6a).
+    if (existsSync(rootPath(`${folder}/film.mp4`))) keptUnused = kept.why ?? `${folder}/film.mp4 stands as its record names it, and it is not the film of these very chunks at this commit (${code.commit})`;
   }
   const before = check();
 
   const say = sayer(folder, tell);
+  if (keptUnused) say(`render:local --go: the chunks of the body are gone and the kept film is NOT used: ${keptUnused}. No sound is laid on it: all the chunks of the body are drawn again; the chunk of the opening, where the run has one, is asked by its own rule and is reused where it stands.`);
   const note = listOf(folder);
   const toDraw = before.plan.filter((chunk) => !chunk.reused);
   say(`render:local --go: ${ranged ? `a short range, ${range.from} to ${range.to}, joined without sound` : 'the whole film'}: ${chunks.length} chunks, ${before.reckoned.frames} frames at ${settings.width} by ${settings.height}, tier ${settings.tier}, quality ${settings.quality}, in ${runFolder}/; ${chunks.length - toDraw.length} stand and are reused, ${toDraw.length} are drawn`);
@@ -384,7 +388,7 @@ async function goStep({ flags, config, say: tell, folder, load, draw, drawOpenin
  */
 function soundAnew({ flags, config, tell, folder, settings, chunks, kept, opening, openChunk, freeGb, fileBytes, spaceGb, code }) {
   const frames = chunks.reduce((sum, chunk) => sum + chunk.frames, 0);
-  const second = openChunk ? standingFilm({ file: `${folder}/${WITH_PROMPT.film}`, record: `${folder}/${WITH_PROMPT.record}` }) : null;
+  const second = openChunk ? standingFilm({ file: `${folder}/${WITH_PROMPT.film}`, record: `${folder}/${WITH_PROMPT.record}`, every: settings.proof.everyFrames }) : null;
   const secondStands = Boolean(second) && !second.why && samePicture({ record: second.record, plan: [openChunk, ...chunks], commit: code.commit });
   // A film is written once more beside itself before it takes its own place: that much room is asked for.
   const need = kept.bytes + (secondStands ? second.bytes : 0) + fileBytes(rootPath(flags.sound));

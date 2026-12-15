@@ -9,6 +9,7 @@ import { basename } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DRAW_FLAGS } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { filmRunSettings } from '../../tools/lib/film-command.mjs';
 import { keyParts } from '../../tools/lib/film-core.mjs';
 import { streamKinds } from '../../tools/lib/film-run.mjs';
 import { chromePaths, findChrome, localFlags, openLocal, softwareWords } from '../../tools/lib/local-browser.mjs';
@@ -563,6 +564,30 @@ describe('a run of render:local, on stand-ins', () => {
       await expect(runLocal({ flags: { ...GO, space: '150', sound: 'audio/private/mix.wav' }, folder: folderOf('today'), load: page.load, say: () => {} })).rejects.toThrow(/three things are not there yet/);
       expect(page.calls).toMatchObject({ load: 0, open: [] });
       expect(there(folderOf('today'))).toBe(false);
+    });
+
+    // The lead's ruling FC-43 of Dec 14, 2026, point 3: the list of what is not there asks the function the run asks.
+    it('names a number outside the range at tools.film.quality as a thing not there, in the words the run is refused with, and stops before anything is opened or written', async () => {
+      const words = (value) => `tools.film.quality is ${value}: a quality is a number above 0 and at most 51, a fraction taken, and nothing is drawn or encoded with another`;
+      const with_ = (quality) => configOf((c) => { c.tools.film.quality = quality; });
+      for (const out of [60, 51.5, 0, -3, NaN, Infinity]) {
+        expect(holesOf({ config: with_(out), draw: () => {} }), String(out)).toEqual([words(out)]);
+        // The run's own settings refuse the same number in the same words: the two cannot disagree.
+        expect(() => filmRunSettings({ config: with_(out), tier: 'film', sound: true }), String(out)).toThrow(new Error(words(out)));
+      }
+      for (const within of [51, 12, 0.5]) {
+        expect(holesOf({ config: with_(within), draw: () => {} }), String(within)).toEqual([]);
+        expect(filmRunSettings({ config: with_(within), tier: 'film', sound: true }).quality, String(within)).toBe(within);
+      }
+      // It is one thing among the others, at the place of the quality: the drawer first, the sound after it.
+      const all = holesOf({ config: configOf((c) => { c.tools.film.quality = 60; c.tools.film.sound = { encoder: null, bitrate: null }; }), draw: null });
+      expect(all).toHaveLength(3);
+      expect(all[1]).toBe(words(60));
+      // Through the command: every flag given, a drawer there, and the run stops on the one thing.
+      const page = standIn();
+      await expect(run('quality', GO, { config: with_(60), page })).rejects.toThrow(new Error(`render:local --go stops here: one thing is not there yet. (1) ${words(60)}. Nothing was opened, drawn or written.`));
+      expect(page.calls).toMatchObject({ load: 0, open: [] });
+      expect(there(folderOf('quality'))).toBe(false);
     });
 
     it('refuses, before anything is opened: no space, no takes, no sound, a working copy that differs from its commit', async () => {

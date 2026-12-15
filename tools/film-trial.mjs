@@ -34,7 +34,7 @@ import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath, mountainTime } from './lib/config.mjs';
 import { freeDiskGb, readCommit, sha256OfFile } from './lib/record.mjs';
 import { LIST_PATH } from './lib/cut-run.mjs';
-import { filmCommand, filmRunSettings } from './lib/film-command.mjs';
+import { filmCommand, filmRunSettings, qualityFault } from './lib/film-command.mjs';
 import { diskFault } from './lib/film-core.mjs';
 import { filmDrawer, undrawnWords } from './lib/film-draw.mjs';
 import { PAGE_MEMORY_AT, availableMemory, lanesThatFit, pageGate, pageMemoryGb } from './lib/page-memory.mjs';
@@ -49,6 +49,8 @@ export const TRIAL_WORDS = 'THIS IS A TRIAL OF THE DRAWER, NOT A FILM: a made-up
 export const TRIAL_QUALITY_AT = 'tools.film.trial.quality';
 /** Where the config holds the most seconds the drawing of one frame may take in the trial. */
 export const TRIAL_FRAME_SECONDS_AT = 'tools.film.trial.frameSeconds';
+/** Where the config holds the most seconds the opening of one page may take in the trial. */
+export const TRIAL_OPEN_SECONDS_AT = 'tools.film.trial.openSeconds';
 
 /**
  * The most seconds the drawing of one frame may take in the trial's drawer, as the config names it (the lead's ruling
@@ -62,10 +64,28 @@ export function trialFrameSeconds(config) {
   return value;
 }
 
-/** The quality the trial encodes with, as the config names it for the trial alone. Throws in words where it names none. */
+/**
+ * The most seconds the opening of one page may take in the trial's drawer, from the gate's grant until the page stands
+ * open with the take loaded, as the config names it (the lead's ruling FC-30 of Dec 14, 2026, point 3). An opening
+ * that passes it fails its chunk in words, what is open of the page is closed and the gate of the memory is given
+ * back. Throws where the config names none. npm run film and npm run render:local do not read it.
+ */
+export function trialOpenSeconds(config) {
+  const value = config?.tools?.film?.trial?.openSeconds;
+  if (typeof value !== 'number' || !Number.isFinite(value) || !(value > 0)) throw new Error(`${TRIAL_OPEN_SECONDS_AT} holds no number above 0: the most seconds the opening of one page may take in the trial is read there and nowhere else`);
+  return value;
+}
+
+/**
+ * The quality the trial encodes with, as the config names it for the trial alone. Throws in words where it names none,
+ * and where the number it names is no quality: above 0 and at most 51, a fraction taken (the lead's rulings FC-39 of
+ * Dec 14, 2026, row 6, and FC-41, row 3), in words that name this key.
+ */
 export function trialQuality(config) {
   const quality = config?.tools?.film?.trial?.quality;
   if (typeof quality !== 'number' || !Number.isFinite(quality)) throw new Error(`${TRIAL_QUALITY_AT} holds no number: the trial encodes with a quality of its own, read there and nowhere else (the rough cut's and the film's are not the trial's)`);
+  const fault = qualityFault(TRIAL_QUALITY_AT, quality);
+  if (fault) throw new Error(fault);
   return quality;
 }
 
@@ -75,15 +95,16 @@ export const TRIAL_PROOF_EVERY = 1;
 /**
  * The config as the trial hands it to the film command, in this copy alone:
  * - the film's folder moved into its folder named trial;
- * - the quality a preview-size run reads (film.roughCut.quality) standing at the trial's own (tools.film.trial.quality);
+ * - the quality a preview-size run reads (tools.film.previewQuality) standing at the trial's own (tools.film.trial.quality);
  * - the step of the proof (tools.film.proof.everyFrames) standing at 1: the command's own proof then reads EVERY
  *   frame of every chunk against its frame as drawn, by the limits as they stand (tools.film.proof.maxMeanDifference
  *   over the whole frame, tools.film.proof.maxPartDifference over each of the parts), and a chunk with one frame
  *   beyond a limit does not enter the join, in the command's words, which name the frame, the channel and the number.
  *   WHY (MEASURED Dec 14, 2026, the note of tools.film.trial): the frames of a chunk do not lie alike; a proof that
  *   reads the first and the last frame reads frames of the nearest kind alone. The limits are not changed here.
- * The config handed in is not changed, nothing else of it differs, and no file is written: the rough cut's own number
- * and the film's (tools.film.quality) stay in the config file as they are.
+ * The config handed in is not changed, nothing else of it differs, and no file is written: the preview-size run's own
+ * number and the film's (tools.film.quality) stay in the config file as they are. The rough cut's number
+ * (film.roughCut.quality) is the animatic's and seq's alone and is neither read nor laid here.
  */
 export function trialConfig(config) {
   const block = config?.tools?.film;
@@ -93,8 +114,7 @@ export function trialConfig(config) {
   const proof = block.proof !== null && typeof block.proof === 'object' ? { proof: { ...block.proof, everyFrames: TRIAL_PROOF_EVERY } } : {};
   return {
     ...config,
-    ...(own ? { film: { ...config.film, roughCut: { ...config.film?.roughCut, quality } } } : {}),
-    tools: { ...config.tools, film: { ...block, ...proof, folder: `${block.folder.replace(/\/+$/, '')}/${TRIAL_FOLDER}` } },
+    tools: { ...config.tools, film: { ...block, ...(own ? { previewQuality: quality } : {}), ...proof, folder: `${block.folder.replace(/\/+$/, '')}/${TRIAL_FOLDER}` } },
   };
 }
 
@@ -161,7 +181,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
     const say = (line) => console.log(line);
     say(`film-trial: ${TRIAL_WORDS}. It lies under ${settings.folder}/.`);
     say(`film-trial: every frame of every chunk is held against its frame as drawn (the step of the proof is ${settings.proof.everyFrames}): ${settings.proof.maxMeanDifference} of 255 over the whole frame, ${settings.proof.maxPartDifference} over each of the ${settings.proof.parts.across} by ${settings.proof.parts.down} parts. A chunk with one frame beyond a limit does not enter the join.`);
-    say(`film-trial: the quality of this trial is ${quality}, the trial's own (${TRIAL_QUALITY_AT}); the rough cut's (film.roughCut.quality, ${JSON.stringify(read.film?.roughCut?.quality ?? null)}) and the film's (tools.film.quality, ${JSON.stringify(read.tools?.film?.quality ?? null)}) are not the trial's and stay as they are.`);
+    say(`film-trial: the quality of this trial is ${quality}, the trial's own (${TRIAL_QUALITY_AT}), laid for this run alone where the film command reads the quality of a preview-size run (tools.film.previewQuality, ${JSON.stringify(read.tools?.film?.previewQuality ?? null)} in the config); that number and the film's (tools.film.quality, ${JSON.stringify(read.tools?.film?.quality ?? null)}) are not the trial's and stay as they are.`);
     const room = () => { const fault = diskFault({ freeGb: freeDiskGb(), needGb: settings.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
     // The page's side is asked for only once a chunk has a frame to draw, and stands behind the door of the head.
     // The memory of a page (tools/lib/page-memory.mjs): the lanes are the least of the flag, the config and what fits;
@@ -172,6 +192,8 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
     if (lanes.words) say(`film-trial: ${lanes.words}.`);
     const frameSeconds = trialFrameSeconds(read);
     say(`film-trial: the drawing of one frame is given at most ${frameSeconds} s (${TRIAL_FRAME_SECONDS_AT}): a frame that passes it fails its chunk in words, the page is closed and the gate of the memory is given back; a lane that waits at the gate says so again every ${frameSeconds} s.`);
+    const openSeconds = trialOpenSeconds(read);
+    say(`film-trial: the opening of one page, from the gate's grant until it stands open with the take loaded, is given at most ${openSeconds} s (${TRIAL_OPEN_SECONDS_AT}): an opening that passes it fails its chunk in words, what is open of the page is closed and the gate of the memory is given back.`);
     const gate = pageGate({ pageGb, available: availableMemory, say: (line) => say(`film-trial: ${line}`), waitRowSeconds: frameSeconds, waitRowAt: TRIAL_FRAME_SECONDS_AT });
     const load = async () => { const [capture, { captureOfHead }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs')]); return captureOfHead(capture); };
     const started = process.hrtime.bigint();
@@ -184,7 +206,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
       sha256OfTake: (path) => (existsSync(rootPath(path)) ? sha256OfFile(rootPath(path)) : null),
       standing: readStanding,
       run: runFilm,
-      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say, gate, frameSeconds, frameSecondsAt: TRIAL_FRAME_SECONDS_AT }),
+      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say, openSeconds, openSecondsAt: TRIAL_OPEN_SECONDS_AT, gate, frameSeconds, frameSecondsAt: TRIAL_FRAME_SECONDS_AT }),
       undrawn: [undrawnWords()],
       freeGb: () => freeDiskGb(),
       when: () => mountainTime(),

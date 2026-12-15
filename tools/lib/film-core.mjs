@@ -207,6 +207,64 @@ export function proofCovers({ frames, proof, every }) {
   return no(`its record's proof holds neither the count of the frames it named nor the step it was made by; ${today} of the chunk's ${frames} frame(s)`);
 }
 
+/**
+ * The same question of a JOINED film's record (the lead's rulings FC-24 of Dec 14, 2026, point 6, and FC-26, way B):
+ * does the proof it holds, the film read back against its chunks, cover what today's step asks? The joined film is
+ * proven chunk by chunk, at the frames each chunk's proof names (proveJoined), so the question is asked chunk by
+ * chunk. The proof of such a record says of itself what it read: the step it was made by (`proof.every`), the count
+ * of the frames it named (`proof.frames`) and, in `proof.chunks`, one row for each chunk in the film's order with its
+ * id and its count of frames. The chunk rows of the record itself (`chunks`) are as they were.
+ * The step begins anew in each chunk and does not count on along the film (chunks of 7 and 5 frames at a step of 3
+ * name 0, 3, 6 and 0, 3, 4: six frames, where the film's 12 counted on would name five).
+ * - where `proof.chunks` is there, it agrees with the record it stands in: its ids are the ids of the record's chunk
+ *   rows in the same order (the first chunk that differs is named), and its counts add up to the film's count;
+ * - a record that holds its step and `proof.chunks` covers today's where, in every chunk, every frame today's step
+ *   names is among the frames its own step named: both lists made by proofFrames, as proofCovers makes them. A
+ *   count beside the step that is not the count the step names over those chunks does not cover;
+ * - a record without its step, or without `proof.chunks`, covers today's only where its proof's count is the film's
+ *   whole count of frames;
+ * - a record with neither a count nor a step covers nothing.
+ * Gives { covers, why }: `why` the reason in words where it does not cover (null where it does).
+ */
+export function joinedCovers({ record, every }) {
+  if (!isCount(every)) throw new Error('the step of today\'s proof is a whole number above 0 (tools.film.proof.everyFrames)');
+  const proof = record?.proof;
+  const count = proof?.frames;
+  const step = proof?.every;
+  const rows = proof?.chunks;
+  const whole = record?.frames;
+  const no = (why) => ({ covers: false, why });
+  const listed = rows !== undefined && rows !== null;
+  if (listed) {
+    if (!Array.isArray(rows) || rows.length === 0 || !rows.every((row) => typeof row?.id === 'string' && isCount(row.frames))) return no('its record\'s proof holds rows of its chunks (proof.chunks) that are not each an id and a count of frames');
+    const own = Array.isArray(record?.chunks) ? record.chunks : [];
+    for (let place = 0; place < Math.max(rows.length, own.length); place += 1) {
+      const inProof = rows[place]?.id; const inRecord = own[place]?.id;
+      if (inProof !== inRecord) return no(`its record's proof names other chunks than the record's own rows do: at place ${place + 1} of the film the proof holds ${inProof === undefined ? 'no chunk' : `chunk ${inProof}`} and the record holds ${inRecord === undefined ? 'no chunk' : `chunk ${inRecord}`}`);
+    }
+    const sum = rows.reduce((total, row) => total + row.frames, 0);
+    if (sum !== whole) return no(`its record's proof holds ${sum} frame(s) over its ${rows.length} chunk(s) (proof.chunks), and the record names a film of ${JSON.stringify(whole ?? null)} frame(s): the record does not agree with itself`);
+  }
+  if (isCount(step) && listed) {
+    let named = 0;
+    for (const row of rows) {
+      const own = proofFrames(row.frames, step);
+      const among = new Set(own);
+      const asked = proofFrames(row.frames, every);
+      const missing = asked.find((index) => !among.has(index));
+      if (missing !== undefined) return no(`its record's proof named ${own.length} of the ${row.frames} frame(s) of chunk ${row.id} at a step of ${step}; the step of today (${every}) asks ${asked.length}, and frame ${missing} of that chunk is among them and was not named`);
+      named += own.length;
+    }
+    if (count !== undefined && count !== named) return no(`its record's proof says it named ${JSON.stringify(count)} frame(s) at a step of ${step}, and that step names ${named} over its ${rows.length} chunk(s): the record does not agree with itself`);
+    return { covers: true, why: null };
+  }
+  if (isCount(count)) {
+    if (count === whole) return { covers: true, why: null };
+    return no(`its record's proof named ${count} of the film's ${JSON.stringify(whole ?? null)} frame(s) and ${isCount(step) ? 'does not say how many frames each of its chunks holds (proof.chunks)' : 'does not say at which step'}; the step of today is ${every}, and such a record covers only where its count is the film's whole count`);
+  }
+  return no(`its record's proof holds neither the count of the frames it named nor the step it was made by; the step of today is ${every}`);
+}
+
 /** The chunks to draw in at most `processes` lanes (`work.renderProcessesPerMachine`), each in the order of the film, the frames spread as evenly as whole chunks allow. */
 export function lanes(chunks, processes) {
   if (!isCount(processes)) throw new Error('the count of render processes on one machine is a whole number above 0 (work.renderProcessesPerMachine)');
