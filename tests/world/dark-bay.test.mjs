@@ -22,6 +22,11 @@
 //         proof that no light is baked: light in the points' colours, in another table, as a glow number or in code
 //         is not read by it.
 //
+// What (ii) holds (the lead's mail DB-6, Dec 14, 2026, point 3): the pool's MOVE, where the wall's own part falls
+// away between two frames; the pool's PLACE along the wall well, and its height only loosely (a level pair of
+// frames lies in a flat valley of height, and the wall has a step in brightness of its own at about 0.95 m). What
+// the state names as the lantern's place is the lantern's MIDDLE: its flame and its light stand 0.046 m under it.
+//
 // The bounds are the lead's (mail DB-2, point 6) and stand below as `RULED`, each with its ground. Every number is
 // printed, and written to out/work/dark-bay/numbers.json beside the frames it was made from.
 //
@@ -93,7 +98,7 @@ const RULED = {
   outOverLitMost: 0.5,
   // (ii) The pool's move lies within this many metres of the hand's move, along it, across it and as one distance
   // on the wall (the lead's word of mail DB-4, Dec 14, 2026, 6:19 PM MT, point 1: two bounds held one by one admit
-  // a move near 0.17 m off), and each pool's middle within as many of the foot of its flame. Ground: `wearM` of the
+  // a move near 0.17 m off), and each pool's middle within as many of the foot of the lantern's middle. Ground: `wearM` of the
   // wall's stone in config/look.json (surfaces.coursesByName), the width of a block's worn edge: the scale at which
   // the wall itself bends the light.
   poolWithinM: 0.12,
@@ -328,13 +333,14 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     expect(from.p[2]).toBeLessThan(BAY.z[1]);
     expect(from.p[0]).toBeLessThan(face.wall.at);
     expect(Math.abs(from.p[1] - (face.floor.at + CONFIG.walk.eyeHeightM))).toBeLessThan(0.05);
-    // The lantern in the hand, and lit: the state names the flame's place, in the bay, between the eyes and the wall.
-    const flame = frame.light?.at;
-    expect(Array.isArray(flame) && flame.length === 3, 'the state names the flame\'s place').toBe(true);
-    expect(flame[2]).toBeGreaterThan(BAY.z[0]);
-    expect(flame[2]).toBeLessThan(BAY.z[1]);
-    expect(flame[0]).toBeGreaterThan(from.p[0]);
-    expect(flame[0]).toBeLessThan(face.wall.at);
+    // The lantern in the hand, and lit: the state names the lantern's place (its middle; the flame and the light
+    // stand 0.046 m under it), in the bay, between the eyes and the wall.
+    const lantern = frame.light?.at;
+    expect(Array.isArray(lantern) && lantern.length === 3, 'the state names the lantern\'s place').toBe(true);
+    expect(lantern[2]).toBeGreaterThan(BAY.z[0]);
+    expect(lantern[2]).toBeLessThan(BAY.z[1]);
+    expect(lantern[0]).toBeGreaterThan(from.p[0]);
+    expect(lantern[0]).toBeLessThan(face.wall.at);
     // Something is drawn, and the bay's wall and floor are in the frame, each as one part of the world.
     const ids = drawn.shipped['held-ids'].rgb;
     const wall = ownPixels(ids, pixelsOf(from, frame.width, frame.height, wallPatch(face.wall)));
@@ -344,7 +350,7 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     expect(wall.colour).not.toBe(floor.colour);
     expect(brightness(frame.rgb, wall.pixels).max).toBeGreaterThan(0);
     numbers.bayDrawn = {
-      state: { preset: frame.preset, tick: frame.tick, frame: FRAME_HELD }, drawnFrom: from, flame,
+      state: { preset: frame.preset, tick: frame.tick, frame: FRAME_HELD }, drawnFrom: from, lanternMiddle: lantern,
       wallFace: { x: round(face.wall.at), points: face.wall.points }, floorFace: { y: round(face.floor.at), points: face.floor.points },
       wallPixels: wall.pixels.length, wallShareOfPatch: round(wall.share), floorPixels: floor.pixels.length, floorShareOfPatch: round(floor.share),
     };
@@ -359,7 +365,7 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     const ratios = [];
     for (const name of Object.keys(FRAMES_OF)) {
       const lit = drawn.shipped[`${name}-plain`]; const out = drawn.out[`${name}-plain`];
-      // The same frame: one tick, one head, and the flame's place the same, lit or out.
+      // The same frame: one tick, one head, and the lantern's place the same, lit or out.
       expect(out.tick).toBe(lit.tick);
       expect(out.head).toEqual(lit.head);
       expect(out.light?.at).toEqual(lit.light?.at);
@@ -368,7 +374,7 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
       // What cannot be tuned: the lantern changes the frame.
       expect(differ, name).toBeGreaterThan(0);
       const from = eyesOf(lit);
-      const row = { tick: lit.tick, flame: lit.light.at.map((n) => round(n, 3)), pixelsThatDiffer: differ, shareThatDiffers: round(differ / (lit.width * lit.height)), frameLitMean: round(whole(lit), 2), frameOutMean: round(whole(out), 2) };
+      const row = { tick: lit.tick, lanternMiddle: lit.light.at.map((n) => round(n, 3)), pixelsThatDiffer: differ, shareThatDiffers: round(differ / (lit.width * lit.height)), frameLitMean: round(whole(lit), 2), frameOutMean: round(whole(out), 2) };
       for (const [part, patch] of Object.entries(patches)) {
         // The pixels that show the part itself in both frames: the hand and the lantern stand before some of them.
         const own = ownPixels(drawn.shipped[`${name}-ids`].rgb, pixelsOf(from, lit.width, lit.height, patch));
@@ -431,9 +437,9 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
   const steady = (cell, a, b, framesEach) => cell.sums[a] > 0 && cell.sums[b] > 0 && roundingOf(cell.pixels, cell.sums[a], cell.sums[b], framesEach) <= ROUNDING_MOST;
   const total = (cells, name) => cells.reduce((sum, cell) => sum + cell.sums[name], 0);
 
-  test(`(ii) the pool moves with the hand: between the take's two frames the pool's middle on the wall moves the way the hand moves, within ${RULED.poolWithinM} m of the hand's move along it, across it and as one distance on the wall, and each pool's middle stands within ${RULED.poolWithinM} m of the foot of its flame`, () => {
+  test(`(ii) the pool moves with the hand: between the take's two frames the pool's middle on the wall moves the way the hand moves, within ${RULED.poolWithinM} m of the hand's move along it, across it and as one distance on the wall, and each pool's middle stands within ${RULED.poolWithinM} m of the foot of the lantern's middle`, () => {
     const { face, first, second, pixels, cells } = cellsOfTake();
-    // The take stands the walker in the bay, with the same head in both frames, and moves the flame.
+    // The take stands the walker in the bay, with the same head in both frames, and moves the lantern.
     expect(second.head).toEqual(first.head);
     expect(first.light?.at).toBeTruthy();
     const hand = [0, 1, 2].map((a) => second.light.at[a] - first.light.at[a]);
@@ -458,7 +464,7 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
         const pools = poolsOf(read, face, distanceM, light, start);
         const move = [0, 1, 2].map((k) => pools.second[k] - pools.first[k]);
         const against = moveAgainst(move, hand);
-        const off = (pool, flame) => Math.hypot(pool[1] - flame[1], pool[2] - flame[2]);
+        const off = (pool, lantern) => Math.hypot(pool[1] - lantern[1], pool[2] - lantern[2]);
         const acrossM = Math.sqrt(Math.max(against.lengthM ** 2 - against.along ** 2, 0));
         // The one distance between the pool's move and the hand's move, both on the wall (the wall's face stands across x: the heights and the lengths along the wall).
         const fromHandM = Math.hypot(move[1] - hand[1], move[2] - hand[2]);
@@ -468,16 +474,16 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
           poolFirst: pools.first.map((n) => round(n, 3)), poolSecond: pools.second.map((n) => round(n, 3)),
           poolMove: move.map((n) => round(n, 3)), poolMoveM: round(against.lengthM, 3), poolMoveOverHandMove: round(against.ratio, 3),
           cosineToHandMove: round(against.cosine, 5), degreesFromHandMove: round((Math.acos(Math.min(1, Math.max(-1, against.cosine))) * 180) / Math.PI, 2), alongHandMoveM: round(against.along, 3), acrossHandMoveM: round(acrossM, 3), poolMoveFromHandMoveOnTheWallM: round(fromHandM, 3),
-          firstPoolFromFlameFootM: round(off(pools.first, first.light.at), 3), secondPoolFromFlameFootM: round(off(pools.second, second.light.at), 3),
+          firstPoolFromLanternFootM: round(off(pools.first, first.light.at), 3), secondPoolFromLanternFootM: round(off(pools.second, second.light.at), 3),
           unexplained: round(pools.residual), strengthLog: round(pools.strength), steps: pools.steps,
         };
       }
     }
     numbers.poolMoves = {
-      note: 'The frames are the view of the light with the group lantern alone. A pool\'s middle is the foot of the flame that the law of a flat matte face fits to the ratio of the two frames (tests/world/dark-bay-core.mjs, poolsOf). `lanternOnly` is read with the same frames with the lantern out taken off, `asDrawn` without; `flat` is the same reading on the wall with its relief laid flat.',
+      note: 'The frames are the view of the light with the group lantern alone. A pool\'s middle is the foot of the flame that the law of a flat matte face fits to the ratio of the two frames (tests/world/dark-bay-core.mjs, poolsOf); it is held beside the foot of the lantern\'s middle, the place the state names for the lantern, with the flame and the light 0.046 m under it. `lanternOnly` is read with the same frames with the lantern out taken off, `asDrawn` without; `flat` is the same reading on the wall with its relief laid flat.',
       bound: { poolWithinM: RULED.poolWithinM }, walkerHead: first.head, frames: [FRAME_FIRST, FRAME_SECOND], ticks: [first.tick, second.tick],
-      flameFirst: first.light.at.map((n) => round(n, 3)), flameSecond: second.light.at.map((n) => round(n, 3)), handMove: hand.map((n) => round(n, 3)), handMoveM: round(Math.hypot(...hand), 3),
-      flameBeforeWallM: round(distanceM, 3), wallFaceX: round(face.at), cellM: CELL_M, wallPixels: pixels,
+      lanternMiddleFirst: first.light.at.map((n) => round(n, 3)), lanternMiddleSecond: second.light.at.map((n) => round(n, 3)), handMove: hand.map((n) => round(n, 3)), handMoveM: round(Math.hypot(...hand), 3),
+      lanternBeforeWallM: round(distanceM, 3), wallFaceX: round(face.at), cellM: CELL_M, wallPixels: pixels,
       lightOfNoGroupOverTheView: { first: round(total(cells, 'firstOut') / total(cells, 'first')), second: round(total(cells, 'secondOut') / total(cells, 'second')) },
       ...rows,
     };
@@ -489,7 +495,8 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     expect(exact.acrossM, 'the pool\'s move across the hand\'s move, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
     expect(exact.fromHandM, 'the distance between the pool\'s move and the hand\'s move, both on the wall, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
     // THE FOOT BOUND, what is known (the lead's mail DB-3 of Dec 14, 2026, point 4; the bound stands as it is):
-    // - On the wall as it ships the pool's middle stands 0.059 m and 0.051 m from the foot (rough tier, 1280 by 720).
+    // - On the wall as it ships the pool's middle stands 0.059 m and 0.051 m from the foot of the lantern's middle
+    //   (rough tier, 1280 by 720).
     // - On a matte scratch wall (roughness01 1 and wetGloss01 0 for the wall's stone, in memory alone) the same
     //   reading stands 0.36 m off.
     // - The cause, as far as the chase of that day shows it: the middle is read from the ratio of two frames with a
@@ -499,14 +506,15 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     //   their part in height is the bottom of a flat valley and no measure of height.
     // - It is not the light's place: the light stands at the drawn flame's middle (src/hands/things.json,
     //   things.light.flame.middleM; src/hands/light.ts), 0.046 m under the lantern's middle, 0 across and 0 along.
-    //   The foot read against here is the lantern's middle's (the hand slot's place): on an upright wall the same.
+    //   The foot read against here is the lantern's middle's (the hand slot's place): 0.046 m over the flame's foot,
+    //   at the same place along the wall.
     // - It is not the lantern's law: one point light, alike every way (src/world/index.ts, carriedLightOf).
     // - In ONE frame the wall under about 0.95 m gives back 3 to 4 times what the wall over it gives, with the
     //   lantern lit and with it out alike: a thing of the wall, whose made file has a ledge at that height, and
     //   which the ratio of two frames divides away. Which row of the look draws it so is not known.
     // - A second move of the hand, in height, would hold the height. It is not built: the lead rules on it.
-    expect(exact.firstFromFootM, 'the first pool\'s middle from the foot of its flame, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
-    expect(exact.secondFromFootM, 'the second pool\'s middle from the foot of its flame, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
+    expect(exact.firstFromFootM, 'the first pool\'s middle from the foot of the lantern\'s middle, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
+    expect(exact.secondFromFootM, 'the second pool\'s middle from the foot of the lantern\'s middle, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
   });
 
   test(`(iii) the shading follows the normals the look bends: the relief's part of the lantern's light on the wall spreads at least ${RULED.reliefLeast} in each frame, and it and its turn with the hand at least ${RULED.spreadOverRoundingLeast} times their rounding`, () => {
