@@ -201,7 +201,7 @@ npm run render:local -- --deliver
 
 It copies both cuts into `deliver/` under the delivery names of the config (`export.files.withPrompt` and `export.files.withoutPrompt`, with `<Res>` written as the film's size) and proves each copy by length and sha256 against its source. Both cuts must stand first. Where a name cannot be read from the config it refuses in words and copies nothing. It never removes and never writes over anything under `deliver/`: where a file of that name lies there and is not the film, it stops and names it.
 
-Last, and only if the space is wanted, the kept joined films are deleted by a flag of their own:
+Step 4, the last: the kept joined films are deleted, once the delivered copies are checked by their sums. The written steps end here, with the render files deleted (`kit/09-QA-GAUNTLET.md`, line 117; house rule 9). It is a flag of its own:
 
 ```
 npm run render:local -- --clean-films
