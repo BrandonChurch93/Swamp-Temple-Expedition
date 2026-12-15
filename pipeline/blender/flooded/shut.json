@@ -1,5 +1,5 @@
 {
- "note": "The sheets that shut the flooded room at its walls (the lead's rulings FF-37 and FF-39 of Dec 14, 2026), laid by shut.mjs beside this table; SHUT.md says why each stands where it does. Metres, in the frame of world/layout.json: x across (left is negative), y up, z along. A sheet is a rectangle on one plane: one of x, y, z is a number, the other two run from the first number to the second; `turned` is the side its faces are turned to. `takenIn` is the sha256 of the file the sheets are laid on, set by set; `madeBy` is the script that made that file, as the register (src/scenes/flooded/parts.json) named it until the sheets were laid.",
+ "note": "The sheets that shut the flooded room at its walls (the lead's rulings FF-37, FF-39, FF-41, FF-44, FF-47, FF-50 and FF-51 of Dec 14, 2026), laid by shut.mjs beside this table; SHUT.md says why each stands where it does. Metres, in the frame of world/layout.json: x across (left is negative), y up, z along. A sheet is a rectangle on one plane: one of x, y, z is a number, the other two run from the first number to the second; `turned` is the side its faces are turned to. `takenIn` is the sha256 of the file the sheets are laid on, set by set; `madeBy` is the script that made that file, as the register (src/scenes/flooded/parts.json) named it until the sheets were laid.",
  "sets": [
   {
    "set": "film",
@@ -29,8 +29,10 @@
     {"name": "lip of the wall above the far door", "x": [-0.765, 0.765], "y": [0.4, 0.55], "z": -39.2, "turned": "+z"},
     {"name": "side of the wall above the far door, left", "x": [-0.765, -0.64], "y": [0.55, 1.6], "z": -39.2, "turned": "+z"},
     {"name": "side of the wall above the far door, right", "x": [0.64, 0.765], "y": [0.55, 1.6], "z": -39.2, "turned": "+z"},
-    {"name": "cap of the slit, left", "x": [-0.765, -0.64], "y": 1.5, "z": [-39.2, -38.9], "turned": "-y"},
-    {"name": "cap of the slit, right", "x": [0.64, 0.765], "y": 1.5, "z": [-39.2, -38.9], "turned": "-y"}
+    {"name": "cap of the slit, right", "x": [0.64, 0.765], "y": 1.5, "z": [-39.2, -38.9], "turned": "-y"},
+    {"name": "lid over the head of the back wall, above the far door", "x": [-0.7, -0.3], "y": 1.5, "z": [-39.5, -38.9], "turned": "-y"},
+    {"name": "strip under the lid, above the far door", "x": [-0.64, -0.3], "y": [1.35, 1.5], "z": -39.2, "turned": "+z"},
+    {"name": "strip under the roof, above the far door", "x": [-0.3, 0.64], "y": [1.35, 1.645], "z": -39.2, "turned": "+z"}
    ]
   },
   {
@@ -48,7 +50,10 @@
    "sheets": [
     {"name": "foot of the back wall, left", "x": [-2.19, -0.7], "y": [-2.345, -2], "z": -38.922, "turned": "+z"},
     {"name": "far corner, left: back", "x": [-2.19, -1.97], "y": [-2.345, 1.6], "z": -39, "turned": "+z"},
-    {"name": "far corner, left: side", "x": -2.19, "y": [-2.345, 1.6], "z": [-39, -38.8], "turned": "+x"}
+    {"name": "far corner, left: side", "x": -2.19, "y": [-2.345, 1.6], "z": [-39, -38.8], "turned": "+x"},
+    {"name": "lid over the head of the back wall, left", "x": [-1.7, -0.7], "y": 1.5, "z": [-39.5, -38.9], "turned": "-y"},
+    {"name": "strip under the roof, back wall left", "x": [-2.19, -1.7], "y": [1.35, 1.645], "z": -39.2, "turned": "+z"},
+    {"name": "strip under the lid, back wall left", "x": [-1.7, -0.765], "y": [1.35, 1.5], "z": -39.2, "turned": "+z"}
    ]
   },
   {
@@ -66,7 +71,8 @@
    "sheets": [
     {"name": "foot of the back wall, right", "x": [0.7, 2.19], "y": [-2.345, -2], "z": -38.922, "turned": "+z"},
     {"name": "far corner, right: back", "x": [1.97, 2.19], "y": [-2.345, 1.6], "z": -39, "turned": "+z"},
-    {"name": "far corner, right: side", "x": 2.19, "y": [-2.345, 1.6], "z": [-39, -38.8], "turned": "-x"}
+    {"name": "far corner, right: side", "x": 2.19, "y": [-2.345, 1.6], "z": [-39, -38.8], "turned": "-x"},
+    {"name": "strip under the roof, back wall right", "x": [0.765, 2.19], "y": [1.35, 1.645], "z": -39.2, "turned": "+z"}
    ]
   },
   {
@@ -82,7 +88,10 @@
     "rough": "a2bb50e8daab10189550997b4850541db0266e00cd50dd5374070317c98847c9"
    },
    "sheets": [
-    {"name": "corner, near left", "x": -2.115, "y": [-2.3, 1.6], "z": [-31.965, -31.835], "turned": "+x"}
+    {"name": "corner, near left", "x": -2.115, "y": [-2.3, 1.6], "z": [-31.965, -31.835], "turned": "+x"},
+    {"name": "hood of the entry wall, left: lid", "x": [-2.645, -1.3], "y": 1.645, "z": [-31.9, -31.6], "turned": "-y"},
+    {"name": "hood of the entry wall, left: back", "x": [-2.645, -1.3], "y": [1.35, 1.645], "z": -31.6, "turned": "-z"},
+    {"name": "hood of the entry wall, left: outer side", "x": -2.645, "y": [1.35, 1.645], "z": [-31.9, -31.6], "turned": "+x"}
    ]
   },
   {
@@ -98,7 +107,10 @@
     "rough": "5b4954a5b2e880322e82666680f74bd0cf752179f2315e15dab63fe344c4d2c3"
    },
    "sheets": [
-    {"name": "corner, near right", "x": 2.115, "y": [-2.3, 1.6], "z": [-31.965, -31.835], "turned": "-x"}
+    {"name": "corner, near right", "x": 2.115, "y": [-2.3, 1.6], "z": [-31.965, -31.835], "turned": "-x"},
+    {"name": "hood of the entry wall, right: lid", "x": [1.3, 2.645], "y": 1.645, "z": [-31.9, -31.6], "turned": "-y"},
+    {"name": "hood of the entry wall, right: back", "x": [1.3, 2.645], "y": [1.35, 1.645], "z": -31.6, "turned": "-z"},
+    {"name": "hood of the entry wall, right: outer side", "x": 2.645, "y": [1.35, 1.645], "z": [-31.9, -31.6], "turned": "-x"}
    ]
   },
   {
@@ -152,6 +164,22 @@
    ]
   },
   {
+   "file": "left-wall-above-the-doorway.glb",
+   "part": "flooded.left-wall-above-the-doorway",
+   "madeBy": {
+    "branch": "agent/walk-rooms-bake",
+    "commit": "309039df",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "4499294917827885fcdc6cf81136aba25f933b5ff164ebbb4873848429b398f7",
+    "rough": "f5a2708eb82acc6f0eb73e5c46d3d6af81af09a5665b1d40e4eccb7285247fc6"
+   },
+   "sheets": [
+    {"name": "strip under the roof, left wall above the doorway", "x": -2.35, "y": [1.35, 1.645], "z": [-37.3, -36.1], "turned": "+x"}
+   ]
+  },
+  {
    "file": "left-wall-beyond-the-doorway.glb",
    "part": "flooded.left-wall-beyond-the-doorway",
    "madeBy": {
@@ -164,7 +192,8 @@
     "rough": "23d382be201c6fb191701d8d30a23e16e98e101ba716eecf67d747fbfc5eb1d8"
    },
    "sheets": [
-    {"name": "foot of the left wall beyond the doorway", "x": -2.1, "y": [-2.345, -2], "z": [-38.95, -37.3], "turned": "+x"}
+    {"name": "foot of the left wall beyond the doorway", "x": -2.1, "y": [-2.345, -2], "z": [-38.95, -37.3], "turned": "+x"},
+    {"name": "strip under the roof, left wall beyond the doorway", "x": -2.35, "y": [1.35, 1.645], "z": [-38.9, -37.3], "turned": "+x"}
    ]
   },
   {
@@ -182,7 +211,58 @@
    "sheets": [
     {"name": "foot of the left wall, near part", "x": -2.1, "y": [-2.345, -2], "z": [-36.1, -31.85], "turned": "+x"},
     {"name": "foot course by the pool: riser", "x": -1.905, "y": [-2.345, -2.2], "z": [-36, -33.1], "turned": "+x"},
-    {"name": "foot course by the pool: sole", "x": [-2.2, -1.905], "y": -2.345, "z": [-36, -33.1], "turned": "-y"}
+    {"name": "foot course by the pool: sole", "x": [-2.2, -1.905], "y": -2.345, "z": [-36, -33.1], "turned": "-y"},
+    {"name": "strip under the roof, left wall, near part", "x": -2.35, "y": [1.35, 1.645], "z": [-36.1, -31.9], "turned": "+x"}
+   ]
+  },
+  {
+   "file": "right-wall.glb",
+   "part": "flooded.right-wall",
+   "madeBy": {
+    "branch": "agent/walk-rooms-bake",
+    "commit": "309039df",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "a4ba7d48505f97d364d8f0ee7f59b8ce15afffbdbb2457c0114ec0e3d139972f",
+    "rough": "a0aafac025cb1f0f3856bb26a48917b0d03a9affd4200d3e0307ed1382ff8eb4"
+   },
+   "sheets": [
+    {"name": "strip under the roof, right wall", "x": 2.35, "y": [1.35, 1.645], "z": [-38.9, -31.9], "turned": "-x"}
+   ]
+  },
+  {
+   "file": "stair-side-wall-left.glb",
+   "part": "flooded.stair-side-wall-left",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "cde1f0798f6154c211da2e345f6726238d0b6bb9f3dcd5a33c625e1c45ef7d78",
+    "rough": "8885a3a867ea54e206ecfe611ce4132342eef741d8338875ba6325cbe86ca52c"
+   },
+   "sheets": [
+    {"name": "far end of the stair side wall, left, under the stair roof", "x": [-1.8, -1.2], "y": [3.25, 3.545], "z": -31.895, "turned": "+z"},
+    {"name": "hall end of the stair side wall, left: behind its inner side", "x": -1.21, "y": [-2.2, 3.545], "z": [-28.7, -28.6], "turned": "+x"}
+   ]
+  },
+  {
+   "file": "stair-side-wall-right.glb",
+   "part": "flooded.stair-side-wall-right",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "76c3e42f79bc7abe37cfe28a98fa5520894201bbc5e590474030c47ccbb4007d",
+    "rough": "85e78e98ffb299fd22ce690a936a209e28c0c44a4b45a5a9b7c55aee45f5c238"
+   },
+   "sheets": [
+    {"name": "far end of the stair side wall, right, under the stair roof", "x": [1.2, 1.8], "y": [3.25, 3.545], "z": -31.895, "turned": "+z"},
+    {"name": "hall end of the stair side wall, right: behind its inner side", "x": 1.21, "y": [-2.2, 3.545], "z": [-28.7, -28.6], "turned": "-x"}
    ]
   },
   {

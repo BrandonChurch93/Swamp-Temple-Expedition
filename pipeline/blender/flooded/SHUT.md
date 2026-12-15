@@ -1,13 +1,14 @@
 # The flooded room, shut at its walls: sheets laid into made files that stand already
 
-The lead's rulings FF-32, FF-37 and FF-39 of Dec 14, 2026 ("The room is shut at its walls: the holes are closed at
-the room's own walls, floor and doors, and no other unit is moved, hidden or changed to mend it"). Nobody has looked
+The lead's rulings FF-32, FF-37, FF-39, FF-41, FF-44, FF-47, FF-50 and FF-51 of Dec 14, 2026 ("The room is shut at
+its walls: the holes are closed at the room's own walls, floor and doors, and no other unit is moved, hidden or
+changed to mend it"). Nobody has looked
 at it: no render, no picture written, drawn or opened. Every number here was measured by casting looks against the
 made files, by the case `src/scenes/flooded/shut.test.ts` of the line `agent/flooded-floor-shut`.
 
 ## What it is
 
-- `shut.mjs` lays flat sheets into 11 made files of each set (22 files), with no run of the modelling program, and
+- `shut.mjs` lays flat sheets into 15 made files of each set (30 files), with no run of the modelling program, and
   writes the rows of the two tables `models.json` that name them. `shut.json` is its table: for each file the
   sheets, the sha256 of the file taken in (set by set) and the script that made that file before, as the register
   named it until now (`madeBy`).
@@ -21,13 +22,17 @@ made files, by the case `src/scenes/flooded/shut.test.ts` of the line `agent/flo
   `wet-wall-block-stone`. A new corner carries what a plain face of the room's bake carries: the normal of its
   side, the plane's UV in metres, that UV's tangent, the colour 0, 1, 0, 1 and, where the mesh has a tone, the
   tone 1.
-- Run twice on the same files, it writes the same bytes (MEASURED Dec 14, 2026: 24 files, the same 24 sums).
+- Run twice on the same files, it writes the same bytes (MEASURED Dec 14, 2026: 32 files, the same 32 sums).
+- 46 sheets stand in the table: 25 of the first pass and 21 of the second (the heads of the walls and the two ends
+  of the stair side walls). The table is laid whole on the files taken in each time, so a sheet of an earlier pass
+  can be changed or left out in the table: one was, see the row of the lid below.
 
 ## Why each sheet stands where it does
 
 Metres, in the frame of `world/layout.json`: x across (left is negative), y up, z along. The room's floor stands at
 y -2.2, its water at -1.2. A made file may stand 0.15 out of its thing's box (`proudM`, held by
-`src/scenes/flooded/made.test.ts`); every sheet stays within 0.145.
+`src/scenes/flooded/made.test.ts`, which asks for less than 0.15); every sheet stays within 0.145, so the sheets
+over a wall's head end at 1.645 over a box that ends at 1.5, and at 3.545 over one that ends at 3.4.
 
 | Hole, as the case found it on the files taken in | Sheets | Seen from the room? |
 | --- | --- | --- |
@@ -39,6 +44,27 @@ y -2.2, its water at -1.2. A made file may stand 0.15 out of its thing's box (`p
 | The shut far door, over its top and beside the wall above it: the door's top stands at 0.400, the made underside of the wall above at 0.413 to 0.49; that wall's made ends stand 0.05 to 0.09 inside the jambs | in `back-wall-above-the-far-door.glb`: 1 lip, z -39.2, x -0.765 to 0.765, y 0.4 to 0.55; 2 side sheets, x 0.64 to 0.765 and its mirror, y 0.55 to 1.6; 2 caps over the slits at y 1.5 | THE LIP IS SEEN when the door is down: it hangs 0.01 to 0.09 under the made underside of the wall above the doorway, in the middle of the wall's depth, in the wall's own stone; its lower edge stands at the door's top, 0.400 (the lead's ruling FF-39, point 2) |
 | The feet of the left wall along the ledges and at the side doorway's jambs | 1 foot sheet in each left-wall file, x -2.10, y -2.345 to -2.0; skirts and returns under the jambs in the widened ledge's file and the kerb front's file, x -2.12, y down to the files' own depth | under the water, at the wall's foot |
 | Under the left wall by the pool, where the wall's box ends at the floor's height and the pool's bed lies lower | a foot course in `left-wall-near-part.glb`: a riser at x -1.905, z -36.0 to -33.1, y -2.345 to -2.2, and its sole at y -2.345 | yes, under the water: a course of the wall's own stone, 0.145 before the wall's face and 0.145 deep (the lead's ruling FF-37, point 6) |
+| The head of the back wall under the opening of the roof: the made head stones stand at 1.44 to 1.49 with joints between them, the wall's box ends at 1.5 and no roof stands over it across -1.6 to -0.4 | 1 lid, flat at y 1.5, z -39.5 to -38.9, turned down: x -1.7 to -0.7 in `back-wall-left-of-the-far-door.glb` and x -0.7 to -0.3 in `back-wall-above-the-far-door.glb`. It reaches 0.1 past the opening at each end, because the made roof slab begins short of its box there (FF-51, point 2). THE LEFT CAP OF THE SLIT IS LEFT OUT of the table: it lay wholly inside the lid, in the same plane (FF-51, point 3); the right cap stays | from below only, through the joints of the worn head: the wall's own stone, 0.01 to 0.06 over the made head stones |
+| The heads of the back walls under the roof: the roof's made underside stands at 1.545 to 1.56, the head stones at 1.44 to 1.49 | strips at z -39.2, the middle of the wall's depth, turned to the room: under the roof y 1.35 to 1.645 (x -2.19 to -1.7 left, x -0.3 to 0.64 above the far door, x 0.765 to 2.19 right); under the lid y 1.35 to 1.5 (x -1.7 to -0.765 left, x -0.64 to -0.3 above the far door) | yes: a band of the wall's own stone between the head stones and the roof, 0.05 to 0.12 high, 0.3 behind the wall's face |
+| The heads of the two entry walls, which stand outside the room's roof: box top 1.5, nothing over it | a hood in each entry-wall file (FF-44): a lid at y 1.645, x 1.3 to 2.645 and its mirror, z -31.9 to -31.6, turned down; a back at z -31.6, y 1.35 to 1.645, turned to the room; an outer side at x 2.645 and its mirror, turned inward. The hood begins at 1.3 and not at the wall's end 1.2, so that its edge stays 0.1 inside the stair side wall's stone | yes: the back is the wall's own stone over the entry wall's head, 0.3 behind its face, 0.15 high over the box |
+| The heads of the side walls under the roof | 1 strip in each file of the left wall (`left-wall-near-part.glb` z -36.1 to -31.9, `left-wall-above-the-doorway.glb` z -37.3 to -36.1, `left-wall-beyond-the-doorway.glb` z -38.9 to -37.3) at x -2.35, and 1 in `right-wall.glb` at x 2.35, z -38.9 to -31.9: the middle of the wall's depth, y 1.35 to 1.645, turned to the room | as the strips of the back walls. NOT HELD BY THE CASE YET: see the open rows |
+| The room end of each stair side wall under the stair's roof: sight lines crossed z -31.9 at 1.203 to 1.294 across and 3.401 to 3.501 up, over the wall's box top 3.4 | 1 upright sheet in each stair-side-wall file at z -31.895, x 1.2 to 1.8 and its mirror, y 3.25 to 3.545, turned to the stair, +z (FF-47, point 4). It stands in place of a strip for these two walls | from the stair: the wall's own stone over its head at its room end |
+| The hall end of each stair side wall: the made stones at the wall's end are worn, with open joints deeper than 0.15, and sight lines left through the wall's inner side there | 1 upright sheet in each stair-side-wall file at x 1.21 and its mirror, 0.01 behind the wall's inner side, z -28.7 to -28.6, y -2.2 to 3.545, turned inward (FF-50, point 1: this way alone, no sheet across the end) | only as stone at the back of the open joints |
+
+## The second pass, measured
+
+Dec 14, 2026, by the case's own casting against the files of `agent/flooded-floor-shut` at `cab6954a`, both sets
+(film set first, the rough set in brackets), no picture:
+
+- Before the second pass 7098 (7173) sight lines of the case ended on another unit past a head of a wall or in the
+  rest. With the 46 sheets laid, cast again on the made files: 0 (0).
+- The lid's reach past the opening: with none, 71 (71) are left (65 above the far door, 6 left of it); with 0.03,
+  1 (1); with 0.05, 0 (0). Laid: 0.1.
+- The hall-end sheet, across: 1.19 to 1.24 reads 0 (0); at 1.245, 0 (1) is left; at 1.4, 37 (50). Its start along:
+  -28.6625 or further from the end reads 0 (0); -28.66 leaves 10 (10). Its end along: -28.635 or nearer the end
+  reads 0 (0); -28.64 leaves 109 (127). Its top: 3.4 or higher reads 0 (0); 3.35 leaves 0 (1). Laid: across 1.21,
+  along -28.7 to -28.6, top 3.545.
+- Without the hall-end sheets, the rest: 124 (149), and past the head under a roof, kept aims: 12 (14).
 
 ## What stays open
 
@@ -48,3 +74,27 @@ y -2.2, its water at -1.2. A made file may stand 0.15 out of its thing's box (`p
 - A notch at the head of the side doorway, 0.04 to 0.07 m, onto the side passage's own roof: one sheet in
   `left-wall-above-the-doorway.glb` would close it. Left to the quality pass (FF-39, point 5).
 - The layout leaves the two far corners empty: a finding for the layout, not mended here (FF-39, point 1).
+- Sheets the case does not hold yet (FF-51, point 4). Of the 21 sheets of the second pass, these 7 stop none of the
+  7098 (7173) recorded sight lines first, and with any one of them taken out alone the count stays 0 (0):
+  `strip under the roof, back wall left` (crossed by 2 (0), each stopped before it by the lid);
+  `hood of the entry wall, left: outer side`; `hood of the entry wall, right: outer side`;
+  `strip under the roof, left wall, near part`; `strip under the roof, left wall above the doorway`;
+  `strip under the roof, left wall beyond the doorway`; `strip under the roof, right wall`.
+  They are laid as ruled. The sight lines over the side walls' heads that the case records are stopped first by
+  the lids and the backs of the two hoods.
+- The made roof slab beside the opening over the back wall stops short of its box (FF-51, point 6): the layout's
+  opening is x -1.6 to -0.4; the made slab begins at -1.63 on the left and at -0.37 to -0.34 on the right. The lid
+  covers it; the slab is not mended here.
+- Both stair side walls end short of their box at both ends (FF-50, point 5): at the hall end, z -28.6, the
+  farthest made corner stands 0.0081 (left wall) and 0.0073 (right wall) short; half of the end face lies within
+  0.035 and 0.033 of the end, three quarters within 0.057 and 0.040; 50 and 43 sample lines run deeper than 0.15
+  into open joints. At the room end, z -31.9: 0.0084 and 0.0095 short. Film set; table by wall in
+  `out/stair-ends.txt` of the builder's machine, 2912 bytes,
+  sha256 4022aa49c89917bf981a6109c677ef497c0ac7e7fc3e326dec0b366fe6571099. Not mended here.
+- Stone of unit roots stands 0.001 to 0.022 inside this room's bound at the hall end (FF-50, point 5): z -28.622 to
+  -28.601, x 1.35 to 1.47, y 2.6 to 3.2. Another unit's stone: not moved here.
+- The end face of each stair side wall at z -28.6 has no sheet (FF-50, point 1). A sheet there was tried and left
+  6 (14) sight lines of the rest and 0 (1) past the head: the stone of unit roots stands before that plane, 3 (3)
+  sight lines leave by the wall's outer side at z -28.62 and pass the plane at 1.93 to 2.11 across, beyond the
+  wall's box, and 0 (1) passes at 3.56 up, over what a file may reach. The sheet behind the inner side reads 0 (0)
+  without it.

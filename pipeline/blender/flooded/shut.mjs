@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The flooded room, shut at its walls: flat sheets laid into made files that stand already, with no run of the
-// modelling program (the lead's rulings FF-37, points 4 and 5, and FF-39, points 1 to 3, of Dec 14, 2026). No render,
-// no picture written, drawn or opened.
+// modelling program (the lead's rulings FF-37, points 4 and 5, and FF-39, points 1 to 3, of Dec 14, 2026; the sheets
+// of the second pass by FF-44, FF-47, FF-50 and FF-51 of the same day). No render, no picture written, drawn or opened.
 //
 //   node pipeline/blender/flooded/shut.mjs <the folder of the made files> <the folder to write>
 //
