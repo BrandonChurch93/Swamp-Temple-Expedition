@@ -12,6 +12,12 @@
 // WHAT THE GATE READS: the memory the machine says it can give (availableMemoryGb), at the moment a page is asked for.
 // A page just opened does not hold its memory yet, so the gate also reckons: what was free when no page of this run was
 // open, less the config's number for every page open now. A page is opened only where the lesser of the two holds one.
+//
+// FROM WHERE THE NUMBER IS READ (the lead's FC-21 of Dec 14, 2026, point 2b; the rule itself is not changed): from the
+// row MemAvailable of /proc/meminfo where the machine has one, else from what the system calls free, which is commonly
+// far less than the machine can give (it leaves out what the system holds and would give back). A machine without the
+// row could so be refused where a page fits: the refusal and the hold therefore say which number was read and from
+// which of the two (availableMemory, sourceWords).
 import { readFileSync } from 'node:fs';
 import { freemem } from 'node:os';
 
@@ -28,19 +34,39 @@ export function pageMemoryGb(config) {
   return value;
 }
 
+/** The two sources the free memory is read from: the row MemAvailable of /proc/meminfo, else what the system calls free. */
+export const MEMORY_SOURCES = Object.freeze({ row: 'MemAvailable', free: 'free' });
+
 /**
- * The memory this machine can give now, in GB of 1024 MB: the row MemAvailable of /proc/meminfo where the machine has
- * one, else what the system calls free. `read()` and `free()` are for tests.
+ * The memory this machine can give now and where it was read: { gb, source }. `gb` is in GB of 1024 MB; `source` is
+ * 'MemAvailable' where the machine has the row MemAvailable in /proc/meminfo, else 'free': what the system calls
+ * free. `read()` and `free()` are for tests.
  */
-export function availableMemoryGb({ read = () => readFileSync('/proc/meminfo', 'utf8'), free = freemem } = {}) {
+export function availableMemory({ read = () => readFileSync('/proc/meminfo', 'utf8'), free = freemem } = {}) {
   let text = null;
   try { text = read(); } catch { text = null; }
   const row = typeof text === 'string' ? /^MemAvailable:\s+(\d+)\s*kB\s*$/m.exec(text) : null;
-  if (row) return Number(row[1]) / (1024 * 1024);
+  if (row) return { gb: Number(row[1]) / (1024 * 1024), source: MEMORY_SOURCES.row };
   const bytes = free();
   if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes < 0) throw new Error('the free memory of this machine could not be read');
-  return bytes / (1024 ** 3);
+  return { gb: bytes / (1024 ** 3), source: MEMORY_SOURCES.free };
 }
+
+/** The memory this machine can give now, in GB of 1024 MB: the number of availableMemory alone. */
+export function availableMemoryGb(options) {
+  return availableMemory(options).gb;
+}
+
+/**
+ * Which number was read and from which of the two sources, in words; '' where no source is named (a bare number, as
+ * tests hand it in). The words follow a refusal or a hold, after a semicolon.
+ */
+export function sourceWords({ gb: value, source }) {
+  if (source === MEMORY_SOURCES.row) return `the ${gb(value)} GB were read from the row MemAvailable of /proc/meminfo`;
+  if (source === MEMORY_SOURCES.free) return `the ${gb(value)} GB were read from what the system calls free (os.freemem), for this machine has no row MemAvailable in /proc/meminfo; that is commonly far less than the machine can give`;
+  return '';
+}
+const withSource = (words, value, source) => { const from = sourceWords({ gb: value, source }); return from ? `${words}; ${from}` : words; };
 
 /** How many pages fit in `availableGb` at `pageGb` each: a whole number, 0 where not even one. */
 export function pagesThatFit({ availableGb, pageGb }) {
@@ -52,9 +78,10 @@ export function pagesThatFit({ availableGb, pageGb }) {
 /**
  * The lanes of a run: the least of the flag (`asked`, where one was given), of the config's count (`processes`,
  * work.renderProcessesPerMachine) and of the pages that fit. Returns { lanes, fit, words }; `lanes` is 0 where not
- * even one page fits, and `words` then says so: the caller refuses.
+ * even one page fits, and `words` then says so: the caller refuses. Where `source` is handed in (availableMemory), the
+ * words also say from which of the two sources the number was read.
  */
-export function lanesThatFit({ asked, processes, availableGb, pageGb }) {
+export function lanesThatFit({ asked, processes, availableGb, pageGb, source }) {
   if (!isCount(processes)) throw new Error('the count of render processes on one machine is a whole number above 0 (work.renderProcessesPerMachine)');
   if (asked !== undefined && !isCount(asked)) throw new Error(`the lanes asked for are a whole number, 1 or more; ${JSON.stringify(asked)} was given`);
   const fit = pagesThatFit({ availableGb, pageGb });
@@ -64,12 +91,13 @@ export function lanesThatFit({ asked, processes, availableGb, pageGb }) {
   const words = lanes === 0
     ? `no page is opened: ${read}: not even one`
     : `the lanes of this run are ${lanes}: the least of ${asked !== undefined ? `the flag (${asked}), ` : ''}work.renderProcessesPerMachine (${processes}) and what fits (${read})`;
-  return { lanes, fit, words };
+  return { lanes, fit, words: withSource(words, availableGb, source) };
 }
 
 /**
- * The gate before a page is opened. `available()` gives the free memory in GB at the moment it is asked; `say(line)`
- * takes the rows of words. `enter(who)` resolves to `release`, to be called once the page is closed (a second call
+ * The gate before a page is opened. `available()` gives the free memory at the moment it is asked: { gb, source }
+ * (availableMemory), or the bare number of GB; `say(line)` takes the rows of words. Where a source is given, the
+ * refusal and the hold say which number was read and from which of the two sources. `enter(who)` resolves to `release`, to be called once the page is closed (a second call
  * does nothing); it rejects in words where not even one page fits while none is open; it waits, saying so once, where
  * pages are open and one more does not fit, until one of them is released, and asks again. Lanes pass in the order they came.
  */
@@ -81,16 +109,18 @@ export function pageGate({ pageGb, available, say = () => {} }) {
   const pass = async (who) => {
     let said = false;
     for (;;) {
-      const now = available();
+      const got = available();
+      const now = got !== null && typeof got === 'object' ? got.gb : got;
+      const source = got !== null && typeof got === 'object' ? got.source : undefined;
       if (typeof now !== 'number' || !Number.isFinite(now)) throw new Error(`${who}: no page is opened: the free memory of this machine could not be read`);
       if (open === 0) {
         atRest = now;
-        if (now < pageGb) throw new Error(`${who}: no page is opened: ${gb(now)} GB of memory are free and one page of the world holds ${pageGb} GB (${PAGE_MEMORY_AT}): not even one fits`);
+        if (now < pageGb) throw new Error(withSource(`${who}: no page is opened: ${gb(now)} GB of memory are free and one page of the world holds ${pageGb} GB (${PAGE_MEMORY_AT}): not even one fits`, now, source));
         break;
       }
       const reckoned = Math.min(now, atRest - open * pageGb);
       if (reckoned >= pageGb) break;
-      if (!said) { said = true; say(`${who} waits: ${open} page(s) are open and one more does not fit (${gb(now)} GB free now, ${gb(atRest - open * pageGb)} GB by the reckoning of ${pageGb} GB a page, ${PAGE_MEMORY_AT}); it goes on when a page is closed`); }
+      if (!said) { said = true; say(withSource(`${who} waits: ${open} page(s) are open and one more does not fit (${gb(now)} GB free now, ${gb(atRest - open * pageGb)} GB by the reckoning of ${pageGb} GB a page, ${PAGE_MEMORY_AT}); it goes on when a page is closed`, now, source)); }
       await new Promise((wake) => { waiters.push(wake); });
     }
     open += 1;

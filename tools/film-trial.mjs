@@ -37,7 +37,7 @@ import { LIST_PATH } from './lib/cut-run.mjs';
 import { filmCommand, filmRunSettings } from './lib/film-command.mjs';
 import { diskFault } from './lib/film-core.mjs';
 import { filmDrawer, undrawnWords } from './lib/film-draw.mjs';
-import { PAGE_MEMORY_AT, availableMemoryGb, lanesThatFit, pageGate, pageMemoryGb } from './lib/page-memory.mjs';
+import { PAGE_MEMORY_AT, availableMemory, lanesThatFit, pageGate, pageMemoryGb } from './lib/page-memory.mjs';
 import { readStanding, runFilm } from './lib/film-run.mjs';
 import { readWalkTake } from './lib/stress-run.mjs';
 
@@ -90,13 +90,14 @@ export function trialConfig(config) {
  * Returns { flags, lanes, words }: the flags as the film command gets them (--lanes lowered where fewer fit, else as
  * they came), the count, and the row of words. A --lanes the command refuses is left to the command, in its words
  * (`words` is then null). Where not even one page fits it throws in words; with `plan` it says so and goes on, for
- * a plan opens no page.
+ * a plan opens no page. `source` is where the free memory was read (tools/lib/page-memory.mjs, availableMemory):
+ * handed in, the words say which number was read and from which of the two sources.
  */
-export function trialLanes({ flags, processes, availableGb, pageGb, plan = false }) {
+export function trialLanes({ flags, processes, availableGb, pageGb, plan = false, source }) {
   const given = flags.lanes;
   const asked = given === undefined ? undefined : (typeof given === 'number' ? given : (typeof given === 'string' && /^\d+$/.test(given) ? Number(given) : NaN));
   if (asked !== undefined && (!Number.isInteger(asked) || asked < 1 || asked > processes)) return { flags, lanes: null, words: null };
-  const fit = lanesThatFit({ asked, processes, availableGb, pageGb });
+  const fit = lanesThatFit({ asked, processes, availableGb, pageGb, source });
   if (fit.lanes === 0) {
     if (!plan) throw new Error(fit.words);
     return { flags, lanes: 0, words: `${fit.words}. A run would refuse here; --plan opens no page and goes on` };
@@ -152,9 +153,10 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
     // The memory of a page (tools/lib/page-memory.mjs): the lanes are the least of the flag, the config and what fits;
     // a lane waits where a second page does not fit, and the trial refuses where not even one does.
     const pageGb = pageMemoryGb(read);
-    const lanes = trialLanes({ flags, processes: settings.processes, availableGb: availableMemoryGb(), pageGb, plan: flags.plan === true });
+    const memory = availableMemory();
+    const lanes = trialLanes({ flags, processes: settings.processes, availableGb: memory.gb, source: memory.source, pageGb, plan: flags.plan === true });
     if (lanes.words) say(`film-trial: ${lanes.words}.`);
-    const gate = pageGate({ pageGb, available: availableMemoryGb, say: (line) => say(`film-trial: ${line}`) });
+    const gate = pageGate({ pageGb, available: availableMemory, say: (line) => say(`film-trial: ${line}`) });
     const load = async () => { const [capture, { captureOfHead }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs')]); return captureOfHead(capture); };
     const started = process.hrtime.bigint();
     const done = await filmCommand({

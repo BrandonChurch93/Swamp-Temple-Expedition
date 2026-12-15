@@ -4,7 +4,7 @@
 // machine is a stand-in, a number handed in by the case.
 import { describe, expect, it } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
-import { PAGE_MEMORY_AT, availableMemoryGb, lanesThatFit, pageGate, pageMemoryGb, pagesThatFit } from '../../tools/lib/page-memory.mjs';
+import { MEMORY_SOURCES, PAGE_MEMORY_AT, availableMemory, availableMemoryGb, lanesThatFit, pageGate, pageMemoryGb, pagesThatFit, sourceWords } from '../../tools/lib/page-memory.mjs';
 
 const real = readConfig();
 /** Lets every promise that can go on, go on. */
@@ -217,5 +217,67 @@ describe('the gate before a page is opened', () => {
   it('is handed a number above 0 and a reader of the memory', () => {
     expect(() => pageGate({ pageGb: 0, available: () => 8 })).toThrow(/^the memory of one page is a number above 0/);
     expect(() => pageGate({ pageGb: 5 })).toThrow('the gate is handed the reader of the free memory (available)');
+  });
+});
+
+// The lead's FC-21 of Dec 14, 2026, point 2b: the rule is as it was; the refusal and the hold say which number was
+// read and from which of the two sources. One case for each source.
+describe('which number was read, and from which of the two sources', () => {
+  /** A gate whose reader gives `gbs` one after another (the last again and again), each from `source`. */
+  const gateFrom = (source, gbs) => { const said = []; let at = 0; const gate = pageGate({ pageGb: 5, available: () => ({ gb: gbs[Math.min(at++, gbs.length - 1)], source }), say: (line) => said.push(line) }); return { gate, said }; };
+
+  it('from the row MemAvailable of /proc/meminfo, where the machine has one: the reading, the refusal and the hold say so', async () => {
+    const text = 'MemTotal:        8148172 kB\nMemFree:          812340 kB\nMemAvailable:    3670016 kB\n';
+    const got = availableMemory({ read: () => text, free: () => { throw new Error('not asked'); } });
+    expect(got).toEqual({ gb: 3.5, source: 'MemAvailable' });
+    expect(MEMORY_SOURCES).toEqual({ row: 'MemAvailable', free: 'free' });
+    const from = 'the 3.50 GB were read from the row MemAvailable of /proc/meminfo';
+    expect(sourceWords(got)).toBe(from);
+    // The refusal before the run: the same number, the same rule, and the source behind it.
+    expect(lanesThatFit({ asked: 1, processes: 2, availableGb: got.gb, pageGb: 5, source: got.source })).toEqual({ lanes: 0, fit: 0, words: `no page is opened: 3.50 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb), so 0 page(s) fit: not even one; ${from}` });
+    expect(lanesThatFit({ asked: 2, processes: 2, availableGb: 7, pageGb: 5, source: 'MemAvailable' }).words).toBe('the lanes of this run are 1: the least of the flag (2), work.renderProcessesPerMachine (2) and what fits (7.00 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb), so 1 page(s) fit); the 7.00 GB were read from the row MemAvailable of /proc/meminfo');
+    // The refusal at the gate.
+    const refused = gateFrom('MemAvailable', [3.5]);
+    await expect(refused.gate.enter('chunk a')).rejects.toThrow(new Error(`chunk a: no page is opened: 3.50 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb): not even one fits; ${from}`));
+    expect(refused.gate.open()).toBe(0);
+    // The hold at the gate: 7 GB at rest, 2.5 GB once the first page holds its memory.
+    const held = gateFrom('MemAvailable', [7, 2.5, 7]);
+    const first = await held.gate.enter('chunk a');
+    const second = held.gate.enter('chunk b');
+    expect(await stateOf(second)).toBe('waits');
+    expect(held.said).toEqual(['chunk b waits: 1 page(s) are open and one more does not fit (2.50 GB free now, 2.00 GB by the reckoning of 5 GB a page, tools.film.trial.pageMemoryGb); it goes on when a page is closed; the 2.50 GB were read from the row MemAvailable of /proc/meminfo']);
+    first();
+    (await second)();
+    expect(held.said[1]).toBe('chunk b goes on: a page was closed and one fits now');
+    expect(held.gate.open()).toBe(0);
+  });
+
+  it('from what the system calls free, where the machine has no such row: the reading, the refusal and the hold say so, and that it is commonly far less', async () => {
+    const free = () => 3.5 * 1024 ** 3;
+    for (const read of [() => { throw new Error('no such file'); }, () => 'MemTotal: 8148172 kB\nMemFree: 812340 kB\n', () => null]) {
+      expect(availableMemory({ read, free })).toEqual({ gb: 3.5, source: 'free' });
+    }
+    const got = availableMemory({ read: () => null, free });
+    const from = 'the 3.50 GB were read from what the system calls free (os.freemem), for this machine has no row MemAvailable in /proc/meminfo; that is commonly far less than the machine can give';
+    expect(sourceWords(got)).toBe(from);
+    // The rule is the same from either source: the same number refuses, fits and holds alike.
+    expect(lanesThatFit({ asked: 1, processes: 2, availableGb: got.gb, pageGb: 5, source: got.source })).toEqual({ lanes: 0, fit: 0, words: `no page is opened: 3.50 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb), so 0 page(s) fit: not even one; ${from}` });
+    const refused = gateFrom('free', [3.5]);
+    await expect(refused.gate.enter('chunk a')).rejects.toThrow(new Error(`chunk a: no page is opened: 3.50 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb): not even one fits; ${from}`));
+    const held = gateFrom('free', [7, 2.5, 7]);
+    const first = await held.gate.enter('chunk a');
+    const second = held.gate.enter('chunk b');
+    expect(await stateOf(second)).toBe('waits');
+    expect(held.said).toEqual(['chunk b waits: 1 page(s) are open and one more does not fit (2.50 GB free now, 2.00 GB by the reckoning of 5 GB a page, tools.film.trial.pageMemoryGb); it goes on when a page is closed; the 2.50 GB were read from what the system calls free (os.freemem), for this machine has no row MemAvailable in /proc/meminfo; that is commonly far less than the machine can give']);
+    first();
+    (await second)();
+    expect(held.gate.open()).toBe(0);
+    // A bare number names no source, and the words are then as they were.
+    expect(sourceWords({ gb: 3.5 })).toBe('');
+    expect(lanesThatFit({ asked: 1, processes: 2, availableGb: 3.5, pageGb: 5 }).words).toBe('no page is opened: 3.50 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb), so 0 page(s) fit: not even one');
+    // On this machine the reading names one of the two.
+    const here = availableMemory();
+    expect(['MemAvailable', 'free']).toContain(here.source);
+    expect(Number.isFinite(here.gb) && here.gb > 0).toBe(true);
   });
 });
