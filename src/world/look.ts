@@ -49,6 +49,15 @@ export interface LookNumbers {
      */
     shaftAirTintByFire: Record<string, Triple>;
     /**
+     * `airAlong` and `airAt` of a row of `shaftMistTimesByFire`, where the row names them: the way that shaft's light
+     * runs in its AIR alone (the mist it stands in), and the place the middle of that light
+     * passes, in place of the shaft's own way (`shaftAlongByFire`) and its place in the layout, which go on holding
+     * for its light on the stone and on the water, and for its dust. The air of a room is drawn only for the eye that stands in the
+     * room, so a way named here shows in no other room. `airAt` stands only beside `airAlong`; a row that names
+     * `airAlong` alone keeps the shaft's place. A shaft whose row names neither has one way, in the air as on the stone.
+     */
+    shaftAirWayByFire: Record<string, { along: Triple; at?: Triple }>;
+    /**
      * `shaftSplitByFire`: what hangs across one opening (roots, the broken edge of a slab) and lets its light through
      * in gaps, by the name of its entry of `fires` in world/layout.json: the light comes in as rays side by side, not
      * as one slab. A shaft with no row comes in whole, as before this key stood.
@@ -427,6 +436,17 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!t.every((c) => c >= 0) || !t.some((c) => c > 0)) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file gives the shaft "${name}" the air tint ${t.join(', ')}: a light's share is 0 or more, and one of the three is over 0.`);
     airTintByFire[name] = t;
   }
+  const airWayByFire: Record<string, { along: Triple; at?: Triple }> = {};
+  for (const name of mistByFire.names()) {
+    const row = mistByFire.child(name);
+    if (!row.has('airAlong')) {
+      if (row.has('airAt')) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file gives the shaft "${name}" a place for its air's way (airAt) and no way (airAlong): the place stands only beside the way.`);
+      continue;
+    }
+    const along = row.triple('airAlong');
+    if (!(Math.hypot(along[0], along[1], along[2]) > 0)) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file gives the shaft "${name}" the air's way 0, 0, 0: a way has a length.`);
+    airWayByFire[name] = row.has('airAt') ? { along, at: row.triple('airAt') } : { along };
+  }
   const splitByFire = inside.child('shaftSplitByFire');
   const splits: Record<string, ShaftSplit> = {};
   for (const name of splitByFire.names()) {
@@ -717,6 +737,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftTintByFire: Object.fromEntries(tintByFire.names().map((name) => [name, tintByFire.child(name).triple('tint')])),
       shaftMistTimesByFire: Object.fromEntries(mistByFire.names().map((name) => [name, mistByFire.child(name).number('times')])),
       shaftAirTintByFire: airTintByFire,
+      shaftAirWayByFire: airWayByFire,
       shaftSplitByFire: splits,
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),

@@ -15,6 +15,7 @@ import { rootPath } from './config.mjs';
 import { decodePng } from './png.mjs';
 import { sha256OfFile, writeJson } from './record.mjs';
 import { chunkPlan, chunkRecord, concatList, diskFault, drawnListPath, encodeArgs, frameDifference, joinArgs, joinFaults, lanes, partDifference, partVerdict, proofFrames, proofVerdict, readFilter, secondProof, renderLog, reuse, shotsOf, streamFaults } from './film-core.mjs';
+import { filmFileIn, filmRecordIn } from './film-paths.mjs';
 
 const FRAME = /^frame-\d{6}\.png$/;
 const frameName = (index) => `frame-${String(index).padStart(6, '0')}.png`;
@@ -193,7 +194,7 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb, 
   const faults = joinFaults({ chunks, ...readStanding(chunks), second: secondProof(settings), every: settings.proof.everyFrames });
   if (faults.length) throw new Error(`The film is not joined: ${faults.join('; ')}.`);
   room();
-  const file = `${settings.folder}/film.mp4`;
+  const file = filmFileIn(settings.folder);
   joinChunks({ settings, plan: chunks, to: file, sound });
   const frames = chunks.reduce((sum, chunk) => sum + chunk.frames, 0);
   const stream = probeStream(file);
@@ -202,7 +203,7 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb, 
   const proof = proveJoined({ settings, plan: chunks, file });
   if (!proof.pass) throw new Error(`The joined film is not as its chunks are: ${proof.why}.`);
   if (proof.parts && !proof.parts.pass) throw new Error(`The joined film is not as its chunks are: ${proof.parts.why}.`);
-  const film = { file, sha256: sha256OfFile(rootPath(file)), bytes: statSync(rootPath(file)).size, frames, seconds: frames / settings.fps, commit, stream, streams: streamKinds(file), proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) }, chunks: plan.map((chunk) => ({ id: chunk.id, key: chunk.key, reused: chunk.reused, why: chunk.why })) };
-  writeJson(rootPath(settings.folder, 'film.json'), film);
+  const film = { file, sha256: sha256OfFile(rootPath(file)), bytes: statSync(rootPath(file)).size, frames, seconds: frames / settings.fps, commit, stream, streams: streamKinds(file), proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, every: settings.proof.everyFrames, chunks: plan.map((chunk) => ({ id: chunk.id, frames: chunk.frames })), ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) }, chunks: plan.map((chunk) => ({ id: chunk.id, key: chunk.key, reused: chunk.reused, why: chunk.why })) };
+  writeJson(rootPath(filmRecordIn(settings.folder)), film);
   return { reused: plan.filter((c) => c.reused).map((c) => c.id), drawn: toDraw.map((c) => c.id), film };
 }

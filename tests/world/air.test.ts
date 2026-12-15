@@ -721,3 +721,173 @@ describe('a sample of a room and its air', () => {
     expect(last[0]!.fragmentShader).toBe(airFrag(marchStepsOf(look.fog, tier), roomShafts.length));
   });
 });
+
+// Added Dec 12, 2026 (the lead's mail of 1:26 PM MST, term 4; the deputy's note n4605, point 1): a shaft's AIR may
+// run a way of its own, apart from its cone on the stone (`airAlong`, `airAt` of `inside.shaftMistTimesByFire`).
+// The key is read by the mist's pass alone, and that pass is drawn only for the room the eye stands in.
+import { airShaftOf, splitOf } from '../../src/world/air.ts';
+
+describe('the way of a shaft\'s light in its air alone (`airAlong`, `airAt` of `inside.shaftMistTimesByFire`)', () => {
+  const file = lookFile.inside.shaftMistTimesByFire as Record<string, Record<string, unknown> | string>;
+  const rows = Object.keys(file).filter((name) => name !== 'note' && (file[name] as Record<string, unknown>).airAlong !== undefined);
+  const camera = new THREE.PerspectiveCamera(50, 2, 0.1, 100);
+  camera.updateMatrixWorld();
+  camera.updateProjectionMatrix();
+  const ctx = { camera, sceneTarget: { texture: new THREE.Texture(), depthTexture: new THREE.Texture() }, sample: { dither: 0.25 }, time: 7, width: 640, height: 360, diagnostic: null } as unknown as SampleContext;
+  const unitOf = (v: readonly number[]) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+  const dotOf = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const airWith = (l: typeof look, all: readonly Shaft[]) => new InsideAir({ look: l, seed: config.seed, shafts: all, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) });
+  const conesOf = (l: typeof look) => new InsideLook({ look: l, layout, openings }).cones.map((c) => [c.name, c.position.toArray(), c.target.position.toArray(), c.angle, c.color.toArray(), c.intensity]);
+
+  it('is read as it is written, and the shaft carries both ways: the air\'s, and its own for the stone, which the row does not move', () => {
+    expect(rows.length).toBeGreaterThan(0);
+    expect(Object.keys(n.shaftAirWayByFire).sort()).toEqual([...rows].sort());
+    for (const name of rows) {
+      const row = file[name] as { airAlong: number[]; airAlongNote: string; airAt?: number[]; airAtNote?: string };
+      expect(row.airAlongNote.length, name).toBeGreaterThan(0);
+      expect(n.shaftAirWayByFire[name].along, name).toEqual(row.airAlong);
+      if (row.airAt !== undefined) { expect(row.airAtNote!.length, name).toBeGreaterThan(0); expect(n.shaftAirWayByFire[name].at, name).toEqual(row.airAt); } else expect(n.shaftAirWayByFire[name].at, name).toBeUndefined();
+      const shaft = shafts.find((s) => s.name === name)!;
+      expect(shaft, name).toBeDefined();
+      // The air has a way of its own only where the light has no hole to pass: here, under the open sky.
+      expect(shaft.opening, name).toBeUndefined();
+      expect(n.openSkyByArea[shaft.area], name).toBeDefined();
+      // The shaft's own way and place stand as the rows for the stone have them.
+      const own = unitOf(n.shaftAlongByFire[name] ?? n.shaftAlong);
+      for (let k = 0; k < 3; k += 1) expect(shaft.along[k], name).toBeCloseTo(own[k], 12);
+      expect(shaft.through, name).toEqual(shaft.at);
+      // The air's way is a unit way, another than the stone's, through the row's place (the shaft's where it names none).
+      const way = shaft.airWay!;
+      expect(way, name).toBeDefined();
+      const want = unitOf(row.airAlong);
+      for (let k = 0; k < 3; k += 1) expect(way.along[k], name).toBeCloseTo(want[k], 12);
+      expect(dotOf(way.along, shaft.along), name).toBeLessThan(1 - 1e-6);
+      expect(way.through, name).toEqual(row.airAt ?? shaft.through);
+      // Its gaps keep the shaft's own way across, which lies across the stone's way and not along the air's.
+      if (shaft.split) {
+        expect(Math.abs(dotOf(shaft.split.across, shaft.along)), name).toBeLessThan(1e-9);
+        expect(Math.abs(dotOf(shaft.split.across, way.along)), name).toBeLessThan(1 - 1e-3);
+      }
+      expect(Object.keys(way).sort(), name).toEqual(['along', 'through']);
+      // The shaft as its air has it: the air's way and place, and every other number its own.
+      const inAir = airShaftOf(shaft);
+      expect(inAir).not.toBe(shaft);
+      expect(inAir.along, name).toEqual(way.along);
+      expect(inAir.through, name).toEqual(way.through);
+      for (const key of ['area', 'name', 'at', 'halfWidthM', 'fromM', 'tint', 'airTint', 'split'] as const) expect(inAir[key], `${name} ${key}`).toEqual(shaft[key]);
+    }
+  });
+
+  it('is what the mist\'s pass of the shaft\'s own room is handed, and that pass alone: the dust and the cone on the stone keep the shaft\'s own way', () => {
+    for (const name of rows) {
+      const shaft = shafts.find((s) => s.name === name)!;
+      const inAir = airShaftOf(shaft);
+      const area = areas.find((a) => a.id === shaft.area)!;
+      const mine = shafts.filter((s) => s.area === area.id);
+      const i = mine.indexOf(shaft);
+      const air = airWith(look, shafts);
+      const u = air.passOf(area.id, area.bounds, ctx).uniforms;
+      const b = beamOf(inAir, n.shaftSoft01);
+      expect(u.uFrom.value[i].toArray(), name).toEqual(b.from);
+      expect(u.uAlong.value[i].toArray(), name).toEqual([...shaft.airWay!.along]);
+      expect(u.uAlong.value[i].toArray(), name).not.toEqual([...shaft.along]);
+      expect(u.uHalf.value[i].toArray(), name).toEqual([-1, b.throughM]);
+      expect(u.uSplit.value[i].toArray(), name).toEqual(splitOf(b).toArray());
+      // The light starts as far behind the air's place as the shaft's does behind its own.
+      expect(b.throughM, name).toBe(shaft.fromM);
+      for (let k = 0; k < 3; k += 1) expect(b.from[k], name).toBeCloseTo(shaft.airWay!.through[k] - shaft.airWay!.along[k] * shaft.fromM, 12);
+      // The gaps the pass is handed are the shaft's own, across the shaft's own way across.
+      if (shaft.split) expect(u.uSplit.value[i].toArray().slice(0, 3), name).toEqual([...shaft.split.across]);
+      // The specks keep the shaft's own way: each cloud lies in the box of a shaft as the stone has it.
+      const dusty = mine.filter((s) => specksOf(config.seed, s, dustBoxOf(s, area.bounds, n.shaftEdgeSoftM), look.dust.perCubicM).length > 0);
+      const clouds = air.dustOf(area.id, area.bounds, ctx).children as THREE.Points[];
+      expect(clouds.map((c) => (c.material as THREE.ShaderMaterial).uniforms.uBoxMin.value.toArray()), name).toEqual(dusty.map((s) => dustBoxOf(s, area.bounds, n.shaftEdgeSoftM).min));
+      expect(clouds.map((c) => (c.material as THREE.ShaderMaterial).uniforms.uAlong.value.toArray()), name).toEqual(dusty.map((s) => [...s.along]));
+      // The cone on the stone: from behind the shaft's own place, down the shaft's own way.
+      const cone = new InsideLook({ look, layout, openings }).cones.find((c) => c.name === name)!;
+      const run = cone.target.position.clone().sub(cone.position).normalize().toArray();
+      for (let k = 0; k < 3; k += 1) {
+        expect(run[k], name).toBeCloseTo(shaft.along[k], 9);
+        expect(cone.position.toArray()[k], name).toBeCloseTo(shaft.through[k] - shaft.along[k] * shaft.fromM, 9);
+      }
+    }
+  });
+
+  it('shows in the air of no other room: every other room\'s pass and dust are handed their own shafts\' own ways, and an eye that stands in another room is handed that room\'s pass', () => {
+    const named = shafts.filter((s) => rows.includes(s.name));
+    const plain = shafts.filter((s) => !rows.includes(s.name));
+    expect(plain.length).toBeGreaterThan(0);
+    // A shaft whose row names no way is, in the air, the shaft itself.
+    for (const s of plain) { expect(s.airWay, s.name).toBeUndefined(); expect(airShaftOf(s), s.name).toBe(s); }
+    const others = areas.filter((a) => !a.outside && shafts.some((s) => s.area === a.id) && !named.some((s) => s.area === a.id));
+    expect(others.length).toBeGreaterThan(0);
+    const air = airWith(look, shafts);
+    for (const other of others) {
+      const mine = shafts.filter((s) => s.area === other.id);
+      const u = air.passOf(other.id, other.bounds, ctx).uniforms;
+      expect(u.uAlong.value.length, String(other.id)).toBe(mine.length);
+      mine.forEach((s, i) => {
+        expect(u.uAlong.value[i].toArray(), s.name).toEqual([...s.along]);
+        expect(u.uFrom.value[i].toArray(), s.name).toEqual(beamOf(s, n.shaftSoft01).from);
+      });
+      for (const cloud of air.dustOf(other.id, other.bounds, ctx).children as THREE.Points[]) {
+        const boxes = mine.map((s) => dustBoxOf(s, other.bounds, n.shaftEdgeSoftM).min);
+        expect(boxes, String(other.id)).toContainEqual((cloud.material as THREE.ShaderMaterial).uniforms.uBoxMin.value.toArray());
+      }
+    }
+    // The eye in another room: the sample's one pass is that room's, with that room's shafts and none of the named.
+    const stand = others.find((a) => areaAt(areas, middle(a))?.id === a.id)!;
+    expect(stand).toBeDefined();
+    const standShafts = shafts.filter((s) => s.area === stand.id);
+    const hook = makeLook({ config, layout, inventory: null, lookFile }, null);
+    hook.setPicture(eyesAt(middle(stand)));
+    const last: (THREE.RawShaderMaterial | undefined)[] = [];
+    const eye = new THREE.PerspectiveCamera();
+    const renderer = { setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined, render: () => undefined };
+    const sample = { frame: { renderer }, camera: eye, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 4, height: 2, diagnostic: null, lightGroup: null, accumulate: (m?: THREE.RawShaderMaterial) => last.push(m) } as unknown as SampleContext;
+    hook.drawSample(sample, { group: new THREE.Scene(), camera: eye, picture: eyesAt(middle(stand)) });
+    expect(last.length).toBe(1);
+    expect(last[0]!.fragmentShader).toBe(airFrag(marchStepsOf(look.fog), standShafts.length));
+    expect(last[0]!.uniforms.uAlong.value.map((v: THREE.Vector3) => v.toArray())).toEqual(standShafts.map((s) => [...s.along]));
+    for (const s of named) expect(last[0]!.uniforms.uAlong.value.map((v: THREE.Vector3) => v.toArray()), s.name).not.toContainEqual([...s.airWay!.along]);
+  });
+
+  it('is nothing where the row names none: the same shafts, the same pass, the same dust and the same cones as a look without the key', () => {
+    const without = { ...look, inside: { ...n, shaftAirWayByFire: {} } };
+    const bare = new InsideLook({ look: without, layout, openings }).shafts;
+    for (const s of bare) expect(s.airWay, s.name).toBeUndefined();
+    expect(bare).toEqual(shafts.map((s) => { const { airWay: _airWay, ...rest } = s; return rest; }));
+    // The cones on the stone are the same with the key and without it.
+    expect(conesOf(without)).toEqual(conesOf(look));
+    // Without the key the air of the named shafts' rooms is handed the shafts' own ways, as every room's was.
+    const air = airWith(without, bare);
+    for (const name of rows) {
+      const shaft = bare.find((s) => s.name === name)!;
+      const area = areas.find((a) => a.id === shaft.area)!;
+      const mine = bare.filter((s) => s.area === area.id);
+      const u = air.passOf(area.id, area.bounds, ctx).uniforms;
+      mine.forEach((s, i) => {
+        expect(u.uAlong.value[i].toArray(), s.name).toEqual([...s.along]);
+        expect(u.uFrom.value[i].toArray(), s.name).toEqual(beamOf(s, n.shaftSoft01).from);
+      });
+      const dusty = mine.filter((s) => specksOf(config.seed, s, dustBoxOf(s, area.bounds, n.shaftEdgeSoftM), look.dust.perCubicM).length > 0);
+      const clouds = air.dustOf(area.id, area.bounds, ctx).children as THREE.Points[];
+      expect(clouds.map((c) => (c.material as THREE.ShaderMaterial).uniforms.uBoxMin.value.toArray()), name).toEqual(dusty.map((s) => dustBoxOf(s, area.bounds, n.shaftEdgeSoftM).min));
+    }
+  });
+
+  it('fails loudly on a place without a way, a way of no length, and a way for a shaft that comes through an opening', () => {
+    const ids = layout.areas.map((a) => String(a.id));
+    const named = rows[0];
+    const { airAlong: _along, airAlongNote: _alongNote, airAt: _at, airAtNote: _atNote, ...rest } = file[named] as Record<string, unknown>;
+    const withRow = (more: Record<string, unknown>) => ({ ...lookFile, inside: { ...lookFile.inside, shaftMistTimesByFire: { ...lookFile.inside.shaftMistTimesByFire, [named]: { ...rest, ...more } } } });
+    expect(readLook(withRow({}), config.look.lightGroups, ids).inside.shaftAirWayByFire[named]).toBeUndefined();
+    expect(() => readLook(withRow({ airAt: [0, 1, 0], airAtNote: 'a place' }), config.look.lightGroups, ids)).toThrow(/airAt/);
+    expect(() => readLook(withRow({ airAlong: [0, 0, 0], airAlongNote: 'no way' }), config.look.lightGroups, ids)).toThrow(/a way has a length/);
+    expect(readLook(withRow({ airAlong: [0, -2, 0], airAlongNote: 'down' }), config.look.lightGroups, ids).inside.shaftAirWayByFire[named]).toEqual({ along: [0, -2, 0] });
+    expect(shaftsOf(layout, readLook(withRow({ airAlong: [0, -2, 0], airAlongNote: 'down' }), config.look.lightGroups, ids).inside).find((s) => s.name === named)!.airWay!.along).toEqual([0, -1, 0]);
+    const holed = shafts.find((s) => s.opening !== undefined)!;
+    expect(holed).toBeDefined();
+    expect(() => shaftsOf(layout, { ...n, shaftAirWayByFire: { ...n.shaftAirWayByFire, [holed.name]: { along: [0, -1, 0] } } })).toThrow(/only where the light has no hole to pass/);
+  });
+});

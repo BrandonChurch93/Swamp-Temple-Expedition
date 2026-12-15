@@ -16,6 +16,12 @@
 //
 // The sound lane's own files (audio/, sound/, pipeline/sound/) are read here and never written; the ledger is read by
 // this file's own small reader, so the gate does not lean on the sound lane's code.
+//
+// The path of the film tool's record of a tier is the film side's own (tools/lib/film-paths.mjs, which imports nothing
+// and reads no file): for a named tier this file takes the function and types the path nowhere (the lead's ruling on
+// the films, ONE PLACE FOR THE PATHS). The way with no tier, by which Phase 7 reads today, still types the name
+// film.json straight under the folder, as it was.
+import { filmRecordPath } from './film-paths.mjs';
 
 /**
  * THE FIXED WORDS of the rows of the record, in this one place. A row of the Session log counts where it reads
@@ -526,12 +532,15 @@ export function laterChecks(h) {
   const rateOf = (text) => { const m = String(text ?? '').match(/^(\d+)\/(\d+)$/); return m && Number(m[2]) > 0 ? Number(m[1]) / Number(m[2]) : null; };
   const STREAM_FIELDS = ['width', 'height', 'r_frame_rate', 'nb_read_frames'];
 
-  /** The words of the whole-film preview, for keptFilmsAt. */
-  const PREVIEW = Object.freeze({ key: 'preview', configWords: 'what size a preview has', what: 'the whole-film preview', sizeWords: 'the preview\'s size' });
+  /** The words of the whole-film preview, for keptFilmsAt. `tier`: the tier preview alone counts as the whole-film preview. */
+  const PREVIEW = Object.freeze({ key: 'preview', tier: 'preview', configWords: 'what size a preview has', what: 'the whole-film preview', sizeWords: 'the preview\'s size' });
 
   /**
    * The kept records of the film tool at one size of `formats` (`words.key`): { fault } (a result), { none: text } or
    * { previews: [{ kept, got }], waitsFor }. The preview's size for Phase 6; Phase 7 reads the final film's the same way.
+   * Where `words.tier` names a tier, the record counts that was kept from the path the film side's function gives for
+   * that tier; a folder that function refuses is the line's own fault, in the function's words: the config is at fault
+   * and no check broke. With no tier, the path is as it was.
    */
   function keptFilmsAt(ctx, words) {
     const { formats } = ctx.config;
@@ -540,7 +549,7 @@ export function laterChecks(h) {
     if (typeof folder !== 'string' || !Number.isInteger(size?.width) || !Number.isInteger(size?.height)) return { fault: fail(`tools.film.folder and formats.${words.key} do not say where the film tool writes its record and ${words.configWords}`) };
     const committed = h.committedKept(ctx);
     if (!committed) return { fault: fail('git ls-tree did not run: what is committed cannot be read') };
-    const from = `${folder}/film.json`;
+    let from; try { from = words.tier ? filmRecordPath(folder, words.tier) : `${folder}/film.json`; } catch (refused) { return { fault: fail(String(refused?.message ?? refused)) }; }
     const waitsFor = `waits for the film tool's own record of ${words.what} (${from}), kept under ${h.KEPT_RECORDS}/ by npm run keep and committed`;
     const kept = h.keptUnderKeep(ctx, committed).filter((r) => r.record.from === from);
     if (kept.length === 0) return { none: `${waitsFor}: none is kept there` };
@@ -642,12 +651,16 @@ export function laterChecks(h) {
     try { under = ctx.run('git', ['merge-base', '--is-ancestor', id, 'HEAD']); } catch { under = null; }
     if (!under || (under.code !== 0 && under.code !== 1)) return fail(`git did not say whether ${id} is the head or an ancestor of it`);
     if (under.code === 1) return fail(`the freeze is logged with ${id}, which is neither the head nor an ancestor of it`);
-    // The kit's own words: the freeze is on the commit the preview was cut from. Where the film tool's kept record names one, it is held.
+    // The kit's own words: the freeze is on the commit the preview was cut from. The id is held against the commit the film
+    // tool's kept record of the preview names. Where no such record is found there is nothing to hold the id against: the
+    // line is not met by a tool and says what is missing. It never passes on the row's word and git's alone (the lead's
+    // ruling of Dec 14, 2026, 10:39 PM MT, point 4).
     const kept = keptPreviews(ctx);
     if (kept.fault) return kept.fault;
-    const commits = (kept.previews ?? []).map((p) => String(p.got.commit ?? ''));
-    if (kept.previews && !commits.includes(id)) return fail(`the freeze is logged with ${id}, and no kept record of the whole-film preview names that commit (they name ${few(commits.map((c) => c || 'none'), 3)}): the kit freezes on the commit the preview was cut from`);
-    return pass(`logged, ${freeze.time}, with ${id}: a commit of this store, the head or an ancestor of it${kept.previews ? ', and the commit a kept record of the whole-film preview names' : '; no record of the whole-film preview is kept to hold the id against (the line of the preview above)'}`);
+    if (!Array.isArray(kept.previews) || kept.previews.length === 0) return notThere(`logged, ${freeze.time}, with ${id}, a commit of this store, the head or an ancestor of it; that alone does not meet the line: the kit freezes on the commit the whole-film preview was cut from, and no kept record of the whole-film preview is found to hold the id against. The line ${kept.none ?? 'waits for the film tool\'s own record of the whole-film preview, kept and committed'}`);
+    const commits = kept.previews.map((p) => String(p.got.commit ?? ''));
+    if (!commits.includes(id)) return fail(`the freeze is logged with ${id}, and no kept record of the whole-film preview names that commit (they name ${few(commits.map((c) => c || 'none'), 3)}): the kit freezes on the commit the preview was cut from`);
+    return pass(`logged, ${freeze.time}, with ${id}: a commit of this store, the head or an ancestor of it, and the commit a kept record of the whole-film preview names`);
   }
 
   /** The REVIEW block of stop 3 (ruling GC-2, point 2 (f)): as Phase 3 reads stop 1, and the row holds the frozen commit's whole id. */
