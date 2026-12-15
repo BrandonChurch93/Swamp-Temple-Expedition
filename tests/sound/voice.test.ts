@@ -705,6 +705,25 @@ describe('life', () => {
     expect(askedAt(heard, (t) => (t < begins ? landing : gate), ticks).at.has(first.streamName)).toBe(false);
   });
 
+  // The lead's ruling SB-62 of Dec 15, 2026, point 3 (b): for a sound of life what the case of S01 above holds for a
+  // cue of the walk ('is one sound from its tick to the end of its file at the speed drawn for it'): the last tick it
+  // is asked at lies before its end, and the tick after does not. Its end is the time of the tick it begins at and
+  // its list's length over the speed drawn for it, the speed drawn from the voice's stream under the sound's own name.
+  it('a sound of life is asked for in exactly the least whole count of ticks that covers its list\'s length at the speed drawn for it: at every tick from the one it begins at, the last of them before its end, and the tick after is not', () => {
+    const heard = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['landing'] }];
+    const first = lifePlays(stream(), heard, numbers.lifeGap, 0, lifeSpan * TICK)[0];
+    const begins = beginsAt(first.seconds);
+    const asked = askedAt(heard, () => landing, begins + Math.ceil(4 / TICK)).at.get(first.streamName)!;
+    const shift = variationOf(stream().fork(first.streamName), numbers.variation);
+    const lengthSeconds = cues.get('S02')!.seconds[0] / shift.rate;
+    const untilSeconds = begins * TICK + lengthSeconds;
+    expect(asked).toEqual(Array.from({ length: asked.length }, (_, i) => begins + i));
+    const last = asked[asked.length - 1];
+    expect(last * TICK).toBeLessThan(untilSeconds);
+    expect((last + 1) * TICK).toBeGreaterThanOrEqual(untilSeconds);
+    expect(asked.length).toBe(Math.ceil(lengthSeconds / TICK));
+  });
+
   // The lead's ruling SB-43 of Dec 15, 2026, point 4, L1: "while the walk's unit is the escape, no sound of life
   // begins; one that began before plays on to its end." The voice is handed the units that is true of (`noLifeIn`).
   const SILENT = ['escape'];

@@ -244,6 +244,21 @@ describe('the device of the live voice, on a made-up audio context', () => {
     expect(w.device.counts()).toEqual({ sounding: 0, waiting: 0, begun: 0, missed: 0, silent: 0, packs: 0 });
   });
 
+  // The lead's ruling SB-62 of Dec 15, 2026, point 3 (c): for a sound that is no loop what the case above holds for a bed.
+  it('a sound that is no loop and is ended is asked to stop one tick after the device\'s time at the asking, and each side goes to nothing by then', async () => {
+    const m = await running();
+    m.device.start('shot', shot);
+    const source = m.context.sources[m.context.sources.length - 1];
+    const [left, right] = m.context.gains.slice(-2);
+    expect(source.loop).toBe(false);
+    expect(source.stopped).toBeNull();
+    m.context.currentTime = 12;
+    m.device.end('shot');
+    expect(source.stopped).toBe(12 + TICK);
+    expect(left.gain.asked[left.gain.asked.length - 1]).toEqual(['lead', 0, 12 + TICK]);
+    expect(right.gain.asked[right.gain.asked.length - 1]).toEqual(['lead', 0, 12 + TICK]);
+  });
+
   it('the takes of a cue go round those the packs hold; a cue the packs have no slice for stays silent and asks for nothing', async () => {
     const m = await running();
     for (const take of [0, 1, 2, 3]) m.device.start(`t${take}`, { ...shot, id: `t${take}`, take });
