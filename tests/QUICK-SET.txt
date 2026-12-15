@@ -54,8 +54,6 @@ src/scenes/causeway/sample/stone.test.ts
 src/scenes/crossing/crossing.test.ts
 src/scenes/crossing/models.test.ts
 src/scenes/escape/door.test.ts
-src/scenes/escape/event-cues.test.ts
-src/scenes/escape/gap-corner.test.ts
 src/scenes/escape/rock-head.test.ts
 src/scenes/escape/shudder.test.ts
 src/scenes/escape/sinking.test.ts
@@ -99,7 +97,6 @@ src/scenes/sideroom/made.test.ts
 src/scenes/sideroom/sideroom.test.ts
 src/testscene/pieces.test.ts
 src/walk/actsteps.test.ts
-src/walk/arrival.test.ts
 src/walk/border.test.ts
 src/walk/carried.test.ts
 src/walk/clock.test.ts
@@ -109,8 +106,6 @@ src/walk/copy.test.ts
 src/walk/cues.test.ts
 src/walk/cuetimes.test.ts
 src/walk/deck.test.ts
-src/walk/doorrolls.test.ts
-src/walk/edges.test.ts
 src/walk/enters.test.ts
 src/walk/fight.test.ts
 src/walk/free.test.ts
@@ -154,7 +149,6 @@ tests/core/desktop-return.test.ts
 tests/core/desktop.test.ts
 tests/core/eye-drawn.test.ts
 tests/core/first-view.test.ts
-tests/core/flash.test.ts
 tests/core/font-pairs.test.mjs
 tests/core/frame-list.test.ts
 tests/core/hand-rest.test.ts
@@ -200,7 +194,6 @@ tests/creatures/fish.test.ts
 tests/creatures/passes.test.ts
 tests/creatures/spider-flood.test.ts
 tests/creatures/spider-legs.test.ts
-tests/creatures/spider-mercy.test.ts
 tests/creatures/spider-model.test.ts
 tests/creatures/spider-person.test.ts
 tests/creatures/spider-rear-limbs.test.ts
@@ -288,7 +281,6 @@ tests/tools/hostcheck-ignored.test.mjs
 tests/tools/hostcheck-twins.test.mjs
 tests/tools/hostcheck.test.mjs
 tests/tools/judged.test.mjs
-tests/tools/kept-take-held.test.mjs
 tests/tools/kept-take.test.mjs
 tests/tools/launcher.test.mjs
 tests/tools/lockcheck.test.mjs
@@ -307,7 +299,6 @@ tests/tools/parts.test.mjs
 tests/tools/record-list.test.mjs
 tests/tools/record.test.mjs
 tests/tools/redraw-core.test.mjs
-tests/tools/render-local-cuts.test.mjs
 tests/tools/render-local.test.mjs
 tests/tools/runner.test.mjs
 tests/tools/secrets-looked-at.test.mjs
