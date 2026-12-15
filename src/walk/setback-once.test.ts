@@ -9,6 +9,10 @@
 //   holds it. So a push that is never let go, or that rests for a tick or two, is set back no oftener than once in
 //   the flash and those seconds; a push let go for the whole count walks at once when the flash is out.
 // - His turn, his head and his hands are taken as ever, and what carries him carries him on.
+// - A floor under the flash (the lead's ruling VD-17): a set-back lays a flash only if walk.build.flashApartSeconds
+//   have passed since the last flash began. Sooner, he is put back as ever, with his stand and his cues, and no
+//   flash is laid; one that runs, runs out as it was. So his own steps over an edge, a danger that comes to him
+//   where he stands and his own walking on again and again light the picture in no more than 30 of any 120 ticks.
 // - Nothing hides a set-back: one that comes is counted here with the count of the flash in the tick before it.
 // The pushes are the lead's own: a stick's direction in degrees from ahead, to the right; keys as W, A, S, D.
 // Each case of the site was shown red once by hand on Dec 14, 2026, on a copy outside the tree that holds the walk
@@ -16,7 +20,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import type { Moving, Pose, Shape, System, TickEvent, TickInputs, World, WorldState } from './contract.ts';
-import { quatOfYaw } from './geometry.ts';
+import { quatOfYaw, turned } from './geometry.ts';
 import { INPUT_LIST_FORMAT } from './inputs.ts';
 import { playList } from './play.ts';
 import { readWalkSources } from './sources-node.ts';
@@ -39,6 +43,8 @@ const REST = cfg.walk.build.setBackRestTicks;
 const OUT = Math.round(cfg.walk.build.setBackStandSeconds / world.tickSeconds);
 /** The ticks a held push stands after a set-back: no two set-backs of a push that is not let go come nearer. */
 const STAND = WHOLE + OUT;
+/** The floor under the flash, in ticks: no two flashes begin nearer. */
+const APART = Math.round(cfg.walk.build.flashApartSeconds / world.tickSeconds);
 
 /** The set-back points the cases start from, by the names of their presets. */
 const END = 'setback.boardwalk.end';
@@ -52,17 +58,17 @@ const CUE_TICKS = 600;
 const LONG_TICKS = 180 * hz;
 /** The lead's bound (VD-14): the 30 ticks of the flash and the 120 of the two seconds. */
 const LEAD_FEWEST = 150;
-/** The fewest ticks between two set-backs, MEASURED on this tree on Dec 14, 2026, running, at stick 321 to 324: of a push not let go, and of a push let go for the whole count after each. */
+/** The fewest ticks between two set-backs, MEASURED on this tree on Dec 14, 2026, running, at stick 321 to 324: of a push not let go, and of a push let go for the whole count after each (his rest and his way, where the set-back before laid no flash). */
 const FEWEST_HELD = 168;
-const FEWEST_RESTED = 48;
+const FEWEST_RESTED = 30;
 
 interface Push { name: string; forward: number; right: number }
 const stick = (deg: number, share = 1): Push => ({ name: `stick ${deg}`, forward: share * Math.cos((deg * Math.PI) / 180), right: share * Math.sin((deg * Math.PI) / 180) });
 const keys = (name: string, forward: number, right: number): Push => ({ name: `keys ${name}`, forward, right });
 const sticks = (from: number, to: number): Push[] => Array.from({ length: to - from + 1 }, (_, i) => stick(from + i));
 
-interface Back { tick: number; by: string; countBefore: number; stoodBefore: boolean }
-interface Walked { backs: Back[]; cues: Map<string, number[]>; state: WorldState; faults: string[] }
+interface Back { tick: number; by: string; countBefore: number; stoodBefore: boolean; flash: boolean }
+interface Walked { backs: Back[]; cues: Map<string, number[]>; state: WorldState; faults: string[]; lit: boolean[] }
 
 /**
  * A walk of so many ticks from a preset. `inputsOf` gives the inputs of a tick from the state before it and from the
@@ -71,7 +77,7 @@ interface Walked { backs: Back[]; cues: Map<string, number[]>; state: WorldState
  */
 function walk(preset: string, ticks: number, inputsOf: (before: WorldState, since: number | null) => TickInputs, each?: (before: WorldState, after: WorldState, back: boolean, last: Back | undefined) => string | null, on: World = world): Walked {
   let state = makeState(on, cfg.seed, preset);
-  const out: Walked = { backs: [], cues: new Map(), state, faults: [] };
+  const out: Walked = { backs: [], cues: new Map(), state, faults: [], lit: [] };
   for (let n = 0; n < ticks; n += 1) {
     const before = state;
     const last = out.backs.at(-1);
@@ -79,7 +85,8 @@ function walk(preset: string, ticks: number, inputsOf: (before: WorldState, sinc
     state = r.state;
     for (const e of r.events) if (e.kind === 'cue') out.cues.set(e.cue, [...(out.cues.get(e.cue) ?? []), state.tick]);
     const back = r.events.find((e): e is Extract<TickEvent, { kind: 'setBack' }> => e.kind === 'setBack');
-    if (back) out.backs.push({ tick: state.tick, by: back.by, countBefore: before.walker.flashTicks, stoodBefore: before.walker.stands !== undefined });
+    if (back) out.backs.push({ tick: state.tick, by: back.by, countBefore: before.walker.flashTicks, stoodBefore: before.walker.stands !== undefined, flash: back.flashTicks > 0 });
+    out.lit.push(state.walker.flashTicks > 0);
     const fault = each?.(before, state, back !== undefined, last);
     if (fault) out.faults.push(`tick ${state.tick}: ${fault}`);
   }
@@ -88,6 +95,19 @@ function walk(preset: string, ticks: number, inputsOf: (before: WorldState, sinc
 }
 
 const gapsOf = (w: Walked): number[] => w.backs.slice(1).map((b, i) => b.tick - w.backs[i].tick);
+/** The ticks in which a flash began, and the ticks from each to the next. */
+const flashesOf = (w: Walked): number[] => w.backs.filter((b) => b.flash).map((b) => b.tick);
+const apartOf = (w: Walked): number[] => flashesOf(w).slice(1).map((t, i) => t - flashesOf(w)[i]);
+/** The most ticks the picture is lit in any span of so many ticks in a row. */
+function mostLit(lit: readonly boolean[], span: number): number {
+  let most = 0;
+  let now = 0;
+  lit.forEach((on, i) => {
+    now += (on ? 1 : 0) - (i >= span && lit[i - span] ? 1 : 0);
+    most = Math.max(most, now);
+  });
+  return most;
+}
 
 const pushed = (push: Push, run: boolean): TickInputs => ({ ...still, move: { forward: push.forward, right: push.right, run } });
 const same = (a: readonly number[], b: readonly number[]): boolean => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -115,10 +135,12 @@ function heldRule(preset: string) {
     if (back) {
       if (after.walker.flashTicks !== WHOLE) return `the count is ${after.walker.flashTicks} in the tick of the set-back`;
       if (!same(after.walker.feet, point)) return `the set-back put him at [${after.walker.feet.join(', ')}], off the point`;
+      if (after.walker.flashApart !== APART) return `flashApart is ${after.walker.flashApart} in the tick of the set-back`;
       return after.walker.stands?.restTicks === 0 && after.walker.stands.outTicks === 0 ? null : 'the set-back did not lay stands at 0 and 0';
     }
-    if (last === undefined) return 'stands' in after.walker ? 'a state with no set-back before it holds stands' : null;
+    if (last === undefined) return 'stands' in after.walker || 'flashApart' in after.walker ? 'a state with no set-back before it holds stands or flashApart' : null;
     const since = after.tick - last.tick;
+    if (since < APART ? after.walker.flashApart !== APART - since : 'flashApart' in after.walker) return `flashApart is ${after.walker.flashApart}, ${since} ticks after the set-back`;
     if (since > STAND) return 'stands' in after.walker ? `he holds stands ${since} ticks after the set-back` : null;
     if (after.walker.flashTicks !== Math.max(0, WHOLE - since)) return `the count is ${after.walker.flashTicks}, ${since} ticks after the set-back`;
     if (!same(after.walker.feet, point)) return `he stands at [${after.walker.feet.join(', ')}], off the point, ${since} ticks after the set-back`;
@@ -128,21 +150,25 @@ function heldRule(preset: string) {
   };
 }
 
-describe('the two counts of the stand', () => {
-  it('are keys of the config, each with its note: 12 ticks of rest and 2 seconds after the flash, 150 ticks of a held push with the flash', () => {
-    expect([REST, cfg.walk.build.setBackStandSeconds, WHOLE, OUT, STAND]).toEqual([12, 2, 30, 120, LEAD_FEWEST]);
+describe('the two counts of the stand and the floor under the flash', () => {
+  it('are keys of the config, each with its note: 12 ticks of rest and 2 seconds after the flash, 150 ticks of a held push with the flash; 2 seconds from flash to flash', () => {
+    expect([REST, cfg.walk.build.setBackStandSeconds, WHOLE, OUT, STAND, cfg.walk.build.flashApartSeconds, APART]).toEqual([12, 2, 30, 120, LEAD_FEWEST, 2, 120]);
     const build = cfg.walk.build as unknown as Record<string, unknown>;
-    for (const note of ['setBackRestNote', 'setBackStandNote']) expect(String(build[note])).toContain("The build's starting number (addendum 005, rule 23).");
+    for (const note of ['setBackRestNote', 'setBackStandNote', 'flashApartNote']) expect(String(build[note])).toContain("The build's starting number (addendum 005, rule 23).");
   });
 
   it('fail the making of the world, in words, where the config lacks one', () => {
-    const lacking = (key: 'setBackRestTicks' | 'setBackStandSeconds', value: unknown): WalkSources => ({ ...sources, config: { ...cfg, walk: { ...cfg.walk, build: { ...cfg.walk.build, [key]: value } } } }) as WalkSources;
+    const lacking = (key: 'setBackRestTicks' | 'setBackStandSeconds' | 'flashApartSeconds', value: unknown): WalkSources => ({ ...sources, config: { ...cfg, walk: { ...cfg.walk, build: { ...cfg.walk.build, [key]: value } } } }) as WalkSources;
     for (const value of [undefined, 0, 1.5, '12']) expect(() => makeWorld(lacking('setBackRestTicks', value), [])).toThrow('The walk: walk.build.setBackRestTicks is no count of ticks');
     for (const value of [undefined, -1, '2']) expect(() => makeWorld(lacking('setBackStandSeconds', value), [])).toThrow('The walk: walk.build.setBackStandSeconds is no time');
+    // The floor is no shorter than the flash itself: a number under danger.flashSeconds is refused, that number itself is taken.
+    for (const value of [undefined, 0, cfg.danger.flashSeconds - 0.1, '2']) expect(() => makeWorld(lacking('flashApartSeconds', value), [])).toThrow('The walk: walk.build.flashApartSeconds is no time or is under danger.flashSeconds');
+    expect(() => makeWorld(lacking('flashApartSeconds', cfg.danger.flashSeconds), [])).not.toThrow();
   });
 
   it('are read: with 5 ticks of rest and 1 second in the config, the stand ends by those', () => {
-    const other = makeWorld({ ...sources, config: { ...cfg, walk: { ...cfg.walk, build: { ...cfg.walk.build, setBackRestTicks: 5, setBackStandSeconds: 1 } } } }, gatherSystems());
+    // The floor is laid at the flash's own length here, so that every set-back of these walks lays its flash.
+    const other = makeWorld({ ...sources, config: { ...cfg, walk: { ...cfg.walk, build: { ...cfg.walk.build, setBackRestTicks: 5, setBackStandSeconds: 1, flashApartSeconds: cfg.danger.flashSeconds } } } }, gatherSystems());
     // At the broken end, running, stick 315: a held push is set back every 30 + 60 ticks and his way; a push let go for 5 ticks after each, every 30 ticks and his way.
     const held = walk(END, CUE_TICKS, () => pushed(stick(315), true), undefined, other);
     expect(new Set(gapsOf(held))).toEqual(new Set([WHOLE + hz + held.backs[0].tick]));
@@ -150,6 +176,15 @@ describe('the two counts of the stand', () => {
     expect(new Set(gapsOf(rested))).toEqual(new Set([WHOLE + rested.backs[0].tick]));
     const short = walk(END, CUE_TICKS, (_before, since) => (since !== null && since < 4 ? still : pushed(stick(315), true)), undefined, other);
     expect(short.backs.map((b) => b.tick)).toEqual(held.backs.map((b) => b.tick));
+    for (const w of [held, rested, short]) expect(w.backs.every((b) => b.flash)).toBe(true);
+  });
+
+  it('are read: with 1 second from flash to flash in the config, a push let go after each set-back lights the picture once a second and no oftener', () => {
+    const other = makeWorld({ ...sources, config: { ...cfg, walk: { ...cfg.walk, build: { ...cfg.walk.build, flashApartSeconds: 1 } } } }, gatherSystems());
+    const rested = walk(END, CUE_TICKS, (_before, since) => (since !== null && since < REST ? still : pushed(stick(315), true)), undefined, other);
+    expect(rested.backs.length).toBeGreaterThan(flashesOf(rested).length);
+    expect(Math.min(...apartOf(rested))).toBeGreaterThanOrEqual(hz);
+    expect(Math.min(...apartOf(rested))).toBeLessThan(APART);
   });
 });
 
@@ -285,19 +320,23 @@ describe('the rider: at the broken end, ahead with left, 180 s', () => {
     expect([w.backs.length, [...new Set(gapsOf(w))]]).toEqual([64, [170]]);
   });
 
-  it('a push that rests for the whole count after each set-back and is held again, running, stick 315: he walks in the first tick with the flash out, and that is right; 216 set-backs, 50 ticks apart', () => {
+  it('a push that rests for the whole count after each set-back and is held again, running, stick 315: he walks in the first tick with the flash out and his rest whole, and that is right; 296 set-backs, 74 of them with a flash, the flashes 146 ticks apart', () => {
     const point = pointOf(END);
     const w = walk(END, LONG_TICKS, (_before, since) => (since !== null && since < REST ? still : pushed(stick(315), true)), (before, after, back, last) => {
       if (back || last === undefined) return null;
-      // While the flash runs in the state before he stands on the point; with it out he runs at once.
-      if (before.walker.flashTicks > 0) return same(after.walker.feet, point) && after.walker.gait === 'still' ? null : 'he moved while the flash ran';
-      if ('stands' in before.walker) return 'he holds stands with the flash out and his push rested the whole count';
+      // While the flash runs in the state before he stands on the point, and while his rest is not whole; with the flash out and his rest whole he runs at once.
+      if (before.walker.flashTicks > 0 || 'stands' in before.walker) return same(after.walker.feet, point) && after.walker.gait === 'still' ? null : 'he moved while the flash ran or his rest was not whole';
       return after.walker.gait === 'run' && !same(after.walker.feet, before.walker.feet) ? null : 'he stood with the flash out and his push rested the whole count';
     });
     expect(w.faults).toEqual([]);
-    expect(w.backs.every((b) => b.countBefore === 0 && !b.stoodBefore)).toBe(true);
-    // Between two set-backs lie the whole count of the flash and his way from the point to the fall, as long as his first.
-    expect([w.backs.length, [...new Set(gapsOf(w))]]).toEqual([216, [WHOLE + w.backs[0].tick]]);
+    expect(w.backs.every((b) => !b.stoodBefore && (b.countBefore === 0 || !b.flash))).toBe(true);
+    // After a set-back with a flash: the whole count of the flash and his way from the point to the fall, as long as his first.
+    // After one without: his rest and that way. Before the floor (VD-17) each of the 216 set-backs of this walk laid a flash, 50 ticks apart.
+    const first = w.backs[0].tick;
+    expect([w.backs.length, [...new Set(gapsOf(w))]]).toEqual([296, [WHOLE + first, REST + first]]);
+    expect([flashesOf(w).length, [...new Set(apartOf(w))]]).toEqual([74, [146]]);
+    expect(Math.min(...apartOf(w))).toBeGreaterThanOrEqual(APART);
+    expect(mostLit(w.lit, APART)).toBe(WHOLE);
   });
 });
 
@@ -352,7 +391,7 @@ describe('a push let go after a set-back', () => {
         fewest.short.push(Math.min(...gapsOf(w)));
       });
 
-      it(`${run ? 'running' : 'walking'}, ${push.name}, after each set-back the whole count of rest, then the push again: the count is 0 in the tick before every set-back, and he stands while it runs`, () => {
+      it(`${run ? 'running' : 'walking'}, ${push.name}, after each set-back the whole count of rest, then the push again: the count is 0 in the tick before every set-back that lays a flash, and he stands while it runs`, () => {
         const point = pointOf(END);
         const w = walk(END, HELD_TICKS, (_before, since) => (since !== null && since < REST ? still : pushed(push, run)), (before, after, back) => {
           if (back || before.walker.flashTicks === 0) return null;
@@ -360,17 +399,20 @@ describe('a push let go after a set-back', () => {
         });
         expect(w.faults).toEqual([]);
         expect(w.backs.length).toBeGreaterThan(2);
-        expect(w.backs.every((b) => b.countBefore === 0 && !b.stoodBefore)).toBe(true);
-        expect(new Set(gapsOf(w))).toEqual(new Set([WHOLE + w.backs[0].tick]));
+        expect(w.backs.every((b) => !b.stoodBefore && (b.countBefore === 0 || !b.flash))).toBe(true);
+        // After a set-back with a flash he walks when it is out; after one without, when his rest is whole. The flashes: the floor apart and more.
+        expect(new Set(gapsOf(w))).toEqual(new Set([WHOLE + w.backs[0].tick, REST + w.backs[0].tick]));
+        expect(Math.min(...apartOf(w))).toBeGreaterThanOrEqual(APART);
+        expect(mostLit(w.lit, APART)).toBe(WHOLE);
         fewest.whole.push(Math.min(...gapsOf(w)));
       });
     }
 
-    it('the fewest ticks between two of his set-backs: 168 where his rest is one tick, never under the 150 of the stand; 48 where it is the whole count, never under the whole count of the flash', () => {
+    it('the fewest ticks between two of his set-backs: 168 where his rest is one tick, never under the 150 of the stand; 30 where it is the whole count, his rest and his way, the second of the two with no flash', () => {
       expect([fewest.short.length, fewest.whole.length]).toEqual([4, 4]);
       expect([Math.min(...fewest.short), Math.min(...fewest.whole)]).toEqual([FEWEST_HELD, FEWEST_RESTED]);
       expect(FEWEST_HELD).toBeGreaterThanOrEqual(LEAD_FEWEST);
-      expect(FEWEST_RESTED).toBeGreaterThan(WHOLE);
+      expect(FEWEST_RESTED).toBeGreaterThan(REST);
     });
   });
 
@@ -390,6 +432,105 @@ describe('a push let go after a set-back', () => {
     const way = Math.ceil((Math.hypot(to[0] - tw.row.point[0], to[1] - tw.row.point[2]) / cfg.walk.walkSpeedMps) * hz - 1e-9);
     expect(played.steps[1].ticks).toBe(WHOLE + way);
     expect('stands' in played.state.walker).toBe(false);
+  });
+});
+
+describe('the floor under the flash', () => {
+  /** A test world with a made-up danger on the set-back point itself: it sets back in every tick in which the other hand is closed. */
+  function dangerAtThePoint(): { on: World; preset: string; point: readonly number[]; open: TickInputs; closed: TickInputs } {
+    const tw = testWorld(sources);
+    const system: System<{ idle: true }> = {
+      name: 'test danger',
+      ground: (from) => testGround(tw.base, from.config.walk.build.stepRiseM),
+      make: () => ({ idle: true }),
+      step(slot, tick) {
+        if (tick.inputs.grip.other) tick.setBack('the test');
+        return slot;
+      },
+      moving: (): Moving => ({ shapes: [], waters: [], floors: [] }),
+    };
+    const on = makeWorld(sources, [system]);
+    const open = stillInputs(on);
+    return { on, preset: tw.preset, point: tw.row.point, open, closed: { ...open, grip: { main: false, other: true } } };
+  }
+
+  it('the head carried on by its own steps off the broken end, at a walk, 1200 ticks: he is put back each time, 30 times, 40 ticks apart; 10 flashes, 120 ticks apart', () => {
+    // A wearer's own steps in his room: no push; his head goes on at the walking speed, in the world, along the way a push of stick 315 would take him.
+    const point = pointOf(END);
+    const from = makeState(world, cfg.seed, END);
+    const one = stepState(world, from, pushed(stick(315), false)).state;
+    const [dx, dz] = [one.walker.feet[0] - from.walker.feet[0], one.walker.feet[2] - from.walker.feet[2]];
+    const stepM = cfg.walk.walkSpeedMps / hz / Math.hypot(dx, dz);
+    const w = walk(END, HELD_TICKS, (before) => {
+      const [x, z] = turned(before.walker.head.p[0] + dx * stepM - before.walker.rig.p[0], before.walker.head.p[2] + dz * stepM - before.walker.rig.p[2], 0 - before.walker.rig.yawDeg);
+      return { ...still, head: { p: [x, still.head.p[1], z], q: still.head.q } };
+    }, (before, after, back) => {
+      // His own steps are his: he moves in every tick, while the flash runs too; a set-back puts him on the point, with a flash or without.
+      if (back) return same(after.walker.feet, point) && after.walker.stands?.restTicks === 0 ? null : 'the set-back did not put him on the point with his stand';
+      return same(after.walker.feet, before.walker.feet) ? 'his own step moved him nowhere' : null;
+    });
+    expect(w.faults).toEqual([]);
+    expect([w.backs.length, [...new Set(gapsOf(w))]]).toEqual([30, [40]]);
+    expect([flashesOf(w).length, [...new Set(apartOf(w))]]).toEqual([10, [APART]]);
+    expect(Math.min(...apartOf(w))).toBeGreaterThanOrEqual(APART);
+    // A set-back that lays no flash leaves the one that runs to run out: the count falls by one a tick whatever comes.
+    expect(w.backs.filter((b) => !b.flash).map((b) => b.countBefore)).toEqual(Array.from({ length: 20 }, () => 0));
+    expect(mostLit(w.lit, APART)).toBe(WHOLE);
+  });
+
+  it('a made-up danger at the point itself, a set-back in every tick for 600 ticks: he is put back 600 times; the picture is lit in at most 30 of any 120 ticks in a row, and the flash goes out', () => {
+    const t = dangerAtThePoint();
+    let state = makeState(t.on, cfg.seed, t.preset);
+    const [lit, began, counts]: [boolean[], number[], number[]] = [[], [], []];
+    let backs = 0;
+    for (let n = 1; n <= CUE_TICKS; n += 1) {
+      const r = stepState(t.on, state, t.closed);
+      state = r.state;
+      const back = r.events.filter((e): e is Extract<TickEvent, { kind: 'setBack' }> => e.kind === 'setBack');
+      expect(back, `tick ${n}`).toHaveLength(1);
+      backs += 1;
+      // Every one of them puts him on the point and lays his stand; the flash it lays is whole or none.
+      expect([state.walker.feet, state.walker.stands], `tick ${n}`).toEqual([t.point, { restTicks: 0, outTicks: 0 }]);
+      expect([[cfg.danger.flashSeconds, WHOLE], [0, 0]], `tick ${n}`).toContainEqual([back[0].flashSeconds, back[0].flashTicks]);
+      if (back[0].flashTicks > 0) began.push(n);
+      lit.push(state.walker.flashTicks > 0);
+      counts.push(state.walker.flashTicks);
+    }
+    expect(backs).toBe(CUE_TICKS);
+    expect(began).toEqual([1, 121, 241, 361, 481]);
+    // Each flash runs out as it was laid, from the whole count by one a tick to 0, and the picture stays unlit till the next: 30 lit ticks in every 120.
+    expect(counts.slice(0, APART)).toEqual(Array.from({ length: APART }, (_, i) => Math.max(0, WHOLE - i)));
+    expect(mostLit(lit, APART)).toBe(WHOLE);
+    expect(lit.filter(Boolean)).toHaveLength(began.length * WHOLE);
+    // The flash is out while the danger still sets him back, and stays out when it has gone.
+    expect(state.walker.flashTicks).toBe(0);
+    for (let n = 0; n < APART; n += 1) {
+      state = stepState(t.on, state, t.open).state;
+      expect(state.walker.flashTicks).toBe(0);
+    }
+    expect('flashApart' in state.walker).toBe(false);
+  });
+
+  it('the first set-back after a long quiet lays its flash in its own tick, whole; one that comes 119 ticks after a flash began lays none, one that comes 120 ticks after lays its own', () => {
+    const t = dangerAtThePoint();
+    const QUIET = 20;
+    for (const [later, flash] of [[APART - 1, false], [APART, true]] as const) {
+      let state = makeState(t.on, cfg.seed, t.preset);
+      for (let n = 1; n < QUIET; n += 1) state = stepState(t.on, state, t.open).state;
+      expect('flashApart' in state.walker).toBe(false);
+      // The first: the row of the list as ever, the whole count in the state of that tick.
+      const first = stepState(t.on, state, t.closed);
+      state = first.state;
+      expect(first.events.filter((e) => e.kind === 'setBack')).toEqual([expect.objectContaining({ kind: 'setBack', by: 'the test', flashSeconds: cfg.danger.flashSeconds, flashTicks: WHOLE })]);
+      expect([state.tick, state.walker.flashTicks, state.walker.flashApart]).toEqual([QUIET, WHOLE, APART]);
+      for (let n = 1; n < later; n += 1) state = stepState(t.on, state, t.open).state;
+      expect([state.walker.flashTicks, state.walker.flashApart]).toEqual([0, APART - later + 1]);
+      // The second: he is put back with his stand either way; the row of the list says 0 and 0 where no flash is laid.
+      const second = stepState(t.on, state, t.closed);
+      state = second.state;
+      expect(second.events.filter((e) => e.kind === 'setBack')).toEqual([expect.objectContaining({ kind: 'setBack', by: 'the test', flashSeconds: flash ? cfg.danger.flashSeconds : 0, flashTicks: flash ? WHOLE : 0 })]);
+      expect([state.tick, state.walker.feet, state.walker.stands, state.walker.flashTicks, state.walker.flashApart]).toEqual([QUIET + later, t.point, { restTicks: 0, outTicks: 0 }, flash ? WHOLE : 0, flash ? APART : APART - later]);
+    }
   });
 });
 

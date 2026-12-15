@@ -212,6 +212,14 @@ export interface WalkerPart {
    * rulings VD-12 and VD-14 of Dec 14, 2026). Left out where he does not stand so.
    */
   stands?: { restTicks: number; outTicks: number };
+  /**
+   * The floor under the flash: the ticks that have yet to pass before a set-back may lay a new flash, counted
+   * down by one a tick from walk.build.flashApartSeconds in the tick a flash began. A set-back that comes while
+   * more than 1 is left puts him back as ever, with its stand and its cues, and lays no flash: a flash that runs,
+   * runs out as it was (kit/02-SUBJECT.md, How danger works: never a strobe; the lead's ruling VD-17 of
+   * Dec 14, 2026). Left out at 0: where no flash began within that time.
+   */
+  flashApart?: number;
   /** The state of the table of Phase 1: its state row, the tools, the fight. */
   table: Walker;
   /**
@@ -319,7 +327,7 @@ export type TickEvent =
   | { kind: 'cue'; cue: string; from: string; p?: Vec3 }
   /** The table stepped: the act's row and one thing that happened by it. */
   | { kind: 'table'; act?: string; event: WalkEvent }
-  /** A set-back: the obstacle's row, its cause in danger.causes, the point, what asked for it, and the flash. */
+  /** A set-back: the obstacle's row, its cause in danger.causes, the point, what asked for it, and the flash it laid: 0 and 0 where it laid none (WalkerPart.flashApart). */
   | { kind: 'setBack'; id: string; cause: number; point: Vec3; by: string; flashSeconds: number; flashTicks: number }
   /** A moving shape met the walker's body, whether or not it sets back. */
   | { kind: 'touch'; system: string; shape: string }

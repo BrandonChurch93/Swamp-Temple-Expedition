@@ -71,6 +71,8 @@ export interface WalkBuild {
   /** The stand after a set-back (./state.ts; WalkerPart.stands): the ticks in a row his push has read at rest that end it, and the seconds after the flash went out that end it. */
   setBackRestTicks: number;
   setBackStandSeconds: number;
+  /** The floor under the flash (./state.ts; WalkerPart.flashApart): the least seconds from the beginning of one flash to the beginning of the next. */
+  flashApartSeconds: number;
 }
 
 /** The config as the table reads it. */
