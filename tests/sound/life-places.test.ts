@@ -11,16 +11,18 @@
 //       that a change of the layout turns the test red."
 // The hand-over: the voice of a walk is handed the list's places where it is given no list (src/sound/of-walk.ts,
 // `voiceWorldOf`), so the page and the film's mix, which give none, sound them by the rule of (b).
+// The lead's ruling SB-43 of Dec 15, 2026, point 4, L1: "while the walk's unit is the escape, no sound of life
+// begins; one that began before plays on to its end." The voice of a walk is handed that unit with any list.
 // What is held here is by count and by the layout's numbers. How any of it sounds is UNKNOWN until Brandon has
 // listened, and nothing here says it.
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, readdirSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Stream } from '../../src/core/random.ts';
 import { NO_SOUND, lifePlays, type LifePlace } from '../../src/sound/life.ts';
 import { LIFE_LIST, joinedBy, lifeOf, lotsOf, type LifeList } from '../../src/sound/life-places.ts';
 import { worldOf } from '../../src/perform/perform-node.ts';
-import { lifeOfWalk, voiceWorldOf } from '../../src/sound/of-walk.ts';
+import { NO_LIFE_BEGINS_IN, lifeOfWalk, noLifeInOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const read = (file: string) => JSON.parse(readFileSync(resolve(ROOT, file), 'utf8'));
@@ -178,6 +180,29 @@ describe('the list on the page', () => {
       expect(readFileSync(resolve(ROOT, loader), 'utf8'), loader).not.toMatch(/(import|require)[^\n]*life-places\.notes/);
     }
   });
+
+  // The same by a walk (the reader's small row of PART 148; the lead's word SB-45, point 2): not six files by name,
+  // but every file of code under src, pipeline and tools.
+  it('by a walk of src, pipeline and tools: no file of code there names the notes but in a line of comment, so nothing loads them; the walk is shown to see a load, since it finds the list\'s own in the one file that loads it', () => {
+    const CODE = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|html|py)$/;
+    const COMMENT = /^\s*(\/\/|\/\*|\*|#)/;
+    const files: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === 'node_modules') continue;
+        const path = resolve(dir, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (CODE.test(entry.name)) files.push(path);
+      }
+    };
+    for (const dir of ['src', 'pipeline', 'tools']) walk(resolve(ROOT, dir));
+    expect(files.length).toBeGreaterThan(400);
+    /** The lines of code, not of comment, that name `word`, each with its file. */
+    const naming = (word: string): string[] => files.flatMap((path) => readFileSync(path, 'utf8').split('\n')
+      .filter((line) => line.includes(word) && !COMMENT.test(line)).map((line) => `${relative(ROOT, path)}: ${line.trim()}`));
+    expect(naming('life-places.notes')).toEqual([]);
+    expect(naming('life-places.json')).toEqual(["src/sound/life-places.ts: import list from './life-places.json';"]);
+  });
 });
 
 describe('rare', () => {
@@ -294,6 +319,22 @@ describe('the hand-over to the walk', () => {
       expect(text.match(/voiceWorldOf\(/g), file).toHaveLength(1);
       expect(text, file).toContain('voiceWorldOf(world)');
     }
+  });
+
+  // The lead's ruling SB-43 of Dec 15, 2026, point 4, L1: "while the walk's unit is the escape, no sound of life
+  // begins; one that began before plays on to its end."
+  it('the voice of a walk is handed the unit in which no sound of life begins, whatever list it is given: the escape, a unit of the walk\'s own layout; every state of it has a room, and places of the list are heard from those rooms, so that without the rule they would sound on the way out; a unit the layout does not have is refused', () => {
+    const world = worldOf(ROOT);
+    expect(NO_LIFE_BEGINS_IN).toEqual(['escape']);
+    expect(voiceWorldOf(world).noLifeIn).toEqual(['escape']);
+    expect(voiceWorldOf(world, []).noLifeIn).toEqual(['escape']);
+    expect(noLifeInOf(layout.areas)).toEqual(['escape']);
+    const states = world.table.areas.flatMap((a) => a.states).filter((s) => s.unit === 'escape');
+    expect(states.length).toBeGreaterThan(0);
+    const heard = new Set(lifeOf(layout.areas).flatMap((place) => place.heardFrom ?? []));
+    for (const state of states) expect(state.room, state.id).toBeDefined();
+    expect(states.filter((state) => heard.has(state.room!)).length).toBeGreaterThan(0);
+    expect(() => noLifeInOf(layout.areas.filter((a) => a.unit !== 'escape'))).toThrow('no sound of life begins in the unit "escape", which the layout does not have');
   });
 });
 

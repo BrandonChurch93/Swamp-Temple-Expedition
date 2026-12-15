@@ -72,6 +72,8 @@ export interface VoiceWorld {
   runsAt: ReadonlyMap<string, ReadonlySet<string>>;
   /** Where the things of life could be. */
   life: readonly LifePlace[];
+  /** The units of the walk in which no sound of life begins; left out, none. */
+  noLifeIn?: readonly string[];
 }
 
 /** What the walk gives at a tick: the state after it, as far as the voice reads it, and what happened in it. */
@@ -216,10 +218,15 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
   // heard from (the lead's ruling SB-40 of Dec 14, 2026, point 7 (b)): the room of his state where the row has one,
   // else his unit, as the room's ring takes it below. A time that comes while he stands elsewhere passes in silence
   // and is not put off; so does a silent lot. What has begun is a sound like any other and plays to its end.
+  // In a unit the world names for it none begins, whatever the room (the lead's ruling SB-43 of Dec 15, 2026, point 4,
+  // L1: "while the walk's unit is the escape, no sound of life begins; one that began before plays on to its end"):
+  // it is the unit of the state that is read there, not its room. The times are drawn all the same, so the times and
+  // the lots of the walk after it are what they would have been; a cue's files take their turns by what sounded.
   if (world.life.length > 0) {
     const stoodIn = tick.stands.room ?? tick.stands.unit;
+    const none = world.noLifeIn?.includes(tick.stands.unit) ?? false;
     for (const play of lifePlays(stream, world.life, numbers.lifeGap, Math.max(0, seconds - world.tickSeconds), seconds)) {
-      if (play.cue === NO_SOUND) continue;
+      if (none || play.cue === NO_SOUND) continue;
       const from = world.life.find((place) => place.name === play.place)?.heardFrom;
       if (from !== undefined && !from.includes(stoodIn)) continue;
       shot(play.streamName, play.cue, [play.p[0], play.p[1], play.p[2]], true);

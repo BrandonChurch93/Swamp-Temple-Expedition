@@ -27,6 +27,8 @@
 //   the life of the swamp sounds (the lead's ruling SB-40, point 7): the voice of the walk is handed the places of the
 //   list (src/sound/life-places.json), and every sound of life of the take begins while the walker stands in an area
 //   its place is heard from, with a cue of its place. How many begin, and where, is printed and not pinned.
+//   on the way back out none begins (the lead's ruling SB-43, point 4, L1): while the walk's unit is the escape no
+//   sound of life begins at any tick of the take.
 // The counts are printed, not pinned: the walk and its cues are other builders', and may change.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -397,6 +399,22 @@ describe('the live voice through the first whole take', () => {
       `THE LIFE OF THE SWAMP, the first whole take: ${lifeBegun.size} sounds of life begun, by cue: ${[...byCue].sort().map(([cue, n]) => `${cue} ${n}`).join(', ')}`,
       `  by the area stood in (begun, seconds stood there, seconds a beginning): ${[...stood].map(([area, ticks]) => { const n = begun.get(area) ?? 0; const s = ticks * world.tickSeconds; return `${area} ${n}, ${s.toFixed(1)}, ${n === 0 ? 'none' : (s / n).toFixed(1)}`; }).join('; ')}`,
     ].join('\n'));
+  });
+
+  // The lead's ruling SB-43 of Dec 15, 2026, point 4, L1: "while the walk's unit is the escape, no sound of life
+  // begins; one that began before plays on to its end."
+  it('while the walk\'s unit is the escape no sound of life begins: the voice is handed that unit, the take stands in it for more than a minute, in rooms the places of the list are heard from, and not one sound of life begins at a tick of it; how many begin by the unit is printed, not pinned', () => {
+    expect(voiceWorld.noLifeIn).toEqual(['escape']);
+    const unitAt = new Map(rows.map((r) => [r.tick, r.unit]));
+    const inEscape = rows.filter((r) => r.unit === 'escape');
+    expect(inEscape.length * world.tickSeconds).toBeGreaterThan(60);
+    const heard = new Set(voiceWorld.life.flatMap((place) => place.heardFrom ?? []));
+    expect(inEscape.filter((r) => r.room !== undefined && heard.has(r.room)).length * world.tickSeconds).toBeGreaterThan(60);
+    const byUnit = new Map<string, number>();
+    for (const sound of lifeBegun.values()) byUnit.set(unitAt.get(sound.tick)!, (byUnit.get(unitAt.get(sound.tick)!) ?? 0) + 1);
+    const there = [...lifeBegun].filter(([, sound]) => unitAt.get(sound.tick) === 'escape').map(([id, sound]) => `${id} at tick ${sound.tick} (${sound.cue}, room ${sound.stoodIn})`);
+    expect(there).toEqual([]);
+    console.log(`THE LIFE OF THE SWAMP, by the walk's unit at the beginning: ${[...byUnit].map(([unit, n]) => `${unit} ${n}`).join(', ')}; the escape: ${inEscape.length} ticks, ${(inEscape.length * world.tickSeconds).toFixed(1)} s, from tick ${inEscape[0].tick}, none`);
   });
 
   it('the counts, printed and not pinned', () => {

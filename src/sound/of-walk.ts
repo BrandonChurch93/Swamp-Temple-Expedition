@@ -121,6 +121,18 @@ export function lifeOfWalk(world: World): LifePlace[] {
   return lifeOf((world.sources.layout as unknown as { areas: AreaJoins[] }).areas);
 }
 
+/**
+ * The units of the walk in which no sound of life begins (the lead's ruling SB-43 of Dec 15, 2026, point 4, L1:
+ * "while the walk's unit is the escape, no sound of life begins; one that began before plays on to its end").
+ */
+export const NO_LIFE_BEGINS_IN: readonly string[] = ['escape'];
+
+/** Those units, read against the layout: one the layout does not have is refused, so that a unit renamed is named and the rule does not fall silent. */
+export function noLifeInOf(areas: readonly { unit: string }[], units: readonly string[] = NO_LIFE_BEGINS_IN): string[] {
+  for (const unit of units) if (!areas.some((a) => a.unit === unit)) throw new Error(`no sound of life begins in the unit "${unit}", which the layout does not have`);
+  return [...units];
+}
+
 /** What is fixed for a walk. `life`: where the things of life could be; left out, the places of the list. */
 export function voiceWorldOf(world: World, life: readonly LifePlace[] = lifeOfWalk(world), beds: readonly Bed[] = BEDS): VoiceWorld {
   const layout = world.sources.layout as unknown as { areas: { unit: string; floor_y?: unknown }[] };
@@ -139,6 +151,7 @@ export function voiceWorldOf(world: World, life: readonly LifePlace[] = lifeOfWa
     placed: placedOf(world),
     runsAt: runsAtOfWalk(world, beds).runsAt,
     life,
+    noLifeIn: noLifeInOf(layout.areas),
   };
 }
 

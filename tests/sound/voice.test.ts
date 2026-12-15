@@ -672,14 +672,20 @@ describe('life', () => {
     for (const play of due) if (half.at.has(play.streamName)) expect(half.at.get(play.streamName)![0], play.streamName).toBe(beginsAt(play.seconds));
   });
 
-  it('the area he stands in is the room of his state where the row has one, else his unit: on the way back out a place is heard from the room, not from the unit of the escape', () => {
-    const back = { at: 'escape.flight', unit: 'escape', room: 'causeway' };
+  // Turned with the lead's ruling SB-43 of Dec 15, 2026, point 4, L1 (his word SB-45, point 1): this case showed the
+  // room on a state of the escape, and held that on the way back out a place is heard from the room he runs through.
+  // On the way back out no sound of life begins now; the room is shown on a state of another unit that has one.
+  it('the area he stands in is the room of his state where the row has one, else his unit: at a state of the gate whose room is the causeway a place is heard from the room, not from the unit; on the way back out, in a world that names the escape, it is heard from neither', () => {
+    const through = { at: 'gate.court', unit: 'gate', room: 'causeway' };
     const ofRoom = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['causeway'] }];
-    const ofUnit = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['escape'] }];
+    const ofUnit = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['gate'] }];
     const due = lifePlays(stream(), ofRoom, numbers.lifeGap, 0, lifeSpan * TICK).map((play) => play.streamName);
     expect(due.length).toBeGreaterThan(0);
-    expect([...askedAt(ofRoom, () => back).at.keys()]).toEqual(due);
-    expect([...askedAt(ofUnit, () => back).at.keys()]).toEqual([]);
+    expect([...askedAt(ofRoom, () => through).at.keys()]).toEqual(due);
+    expect([...askedAt(ofUnit, () => through).at.keys()]).toEqual([]);
+    // The same two places on the way back out, and one heard from the unit of the escape itself: none begins.
+    const ofEscape = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['escape'] }];
+    for (const life of [ofRoom, ofUnit, ofEscape]) expect([...askedWith(SILENT, life, () => back).at.keys()]).toEqual([]);
   });
 
   it('a sound of life that has begun plays to its end, though the walker has stepped out of every area it is heard from', () => {
@@ -697,6 +703,74 @@ describe('life', () => {
     expect(leaves).toEqual(stays);
     // Had he been out of the area one tick sooner, it would not have begun.
     expect(askedAt(heard, (t) => (t < begins ? landing : gate), ticks).at.has(first.streamName)).toBe(false);
+  });
+
+  // The lead's ruling SB-43 of Dec 15, 2026, point 4, L1: "while the walk's unit is the escape, no sound of life
+  // begins; one that began before plays on to its end." The voice is handed the units that is true of (`noLifeIn`).
+  const SILENT = ['escape'];
+  const back = { at: 'escape.flight', unit: 'escape', room: 'causeway' };
+  /** As `askedAt`, of a world that names the units no sound of life begins in. */
+  const askedWith = (noLifeIn: readonly string[], life: VoiceWorld['life'], standsAt: (t: number) => VoiceTick['stands'], ticks = lifeSpan): { at: Map<string, number[]>; faults: string[] } => {
+    const s = stream();
+    let kept = voiceStart();
+    const at = new Map<string, number[]>();
+    const faults: string[] = [];
+    for (let t = 1; t <= ticks; t += 1) {
+      const v = voiceAfter({ ...world, life, noLifeIn }, kept, tickOf(t, { stands: standsAt(t) }), s);
+      kept = v.kept;
+      for (const a of v.asks) if (a.id.startsWith('life/')) at.set(a.id, [...(at.get(a.id) ?? []), t]);
+      faults.push(...v.faults);
+    }
+    return { at, faults };
+  };
+
+  it('in a unit the world names for it no sound of life begins, whatever room the state has and wherever the place is heard from: its times pass in silence, none is put off and no fault is named; it is the unit that is read, not the room; in every other unit, and in a world that names none, the places sound as before', () => {
+    const anywhere = [{ name: 'reeds', p: REEDS, cues: ['S02'] }];
+    const ofRoom = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['causeway'] }];
+    const ofUnit = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['escape', 'causeway'] }];
+    const due = lifePlays(stream(), anywhere, numbers.lifeGap, 0, lifeSpan * TICK);
+    const names = due.map((play) => play.streamName);
+    expect(names.length).toBeGreaterThanOrEqual(6);
+    // A state of another unit with the same room: the room is no part of the rule.
+    const court = { at: 'gate.court', unit: 'gate', room: 'causeway' };
+    for (const life of [anywhere, ofRoom, ofUnit]) {
+      const there = askedWith(SILENT, life, () => back);
+      expect([...there.at.keys()]).toEqual([]);
+      expect(there.faults).toEqual(askedWith(SILENT, [], () => back).faults);
+      expect([...askedWith(SILENT, life, () => court).at.keys()]).toEqual(names);
+      // A world that names no such unit, or has no word of it: as before.
+      expect([...askedWith([], life, () => back).at.keys()]).toEqual(names);
+      expect([...askedAt(life, () => back).at.keys()]).toEqual(names);
+    }
+    // A state of another unit whose room bears the name: it sounds.
+    expect([...askedWith(SILENT, anywhere, () => ({ at: 'gate.court', unit: 'gate', room: 'escape' })).at.keys()]).toEqual(names);
+    // A third of the walk before the unit, a third in it, a third after: the times of the first and the last third
+    // sound, each at its own tick, those of the middle do not, and none is put off to the walk after it.
+    const from = beginsAt(due[Math.floor(due.length / 3)].seconds);
+    const until = beginsAt(due[Math.floor((due.length * 2) / 3)].seconds);
+    const through = askedWith(SILENT, anywhere, (t) => (t >= from && t < until ? back : gate));
+    const outside = due.filter((play) => beginsAt(play.seconds) < from || beginsAt(play.seconds) >= until);
+    expect([...through.at.keys()]).toEqual(outside.map((play) => play.streamName));
+    expect(outside.length).toBeGreaterThan(0);
+    expect(outside.length).toBeLessThan(due.length);
+    expect(outside.some((play) => beginsAt(play.seconds) >= until)).toBe(true);
+    for (const play of outside) expect(through.at.get(play.streamName)![0], play.streamName).toBe(beginsAt(play.seconds));
+  });
+
+  it('a sound of life that began before the walk came into such a unit plays on to its end through it', () => {
+    const anywhere = [{ name: 'reeds', p: REEDS, cues: ['S02'] }];
+    const first = lifePlays(stream(), anywhere, numbers.lifeGap, 0, lifeSpan * TICK)[0];
+    const begins = beginsAt(first.seconds);
+    const ticks = begins + Math.ceil(4 / TICK);
+    const stays = askedWith(SILENT, anywhere, () => gate, ticks).at.get(first.streamName)!;
+    // The walk is in another unit at the tick it begins and in the unit of the rule from the next tick on.
+    const enters = askedWith(SILENT, anywhere, (t) => (t <= begins ? gate : back), ticks).at.get(first.streamName)!;
+    expect(stays[0]).toBe(begins);
+    expect(stays.length).toBeGreaterThan(Math.floor(1 / TICK));
+    expect(stays).toEqual(Array.from({ length: stays.length }, (_, i) => begins + i));
+    expect(enters).toEqual(stays);
+    // Had the walk been in that unit one tick sooner, it would not have begun.
+    expect(askedWith(SILENT, anywhere, (t) => (t < begins ? gate : back), ticks).at.has(first.streamName)).toBe(false);
   });
 
   it('a silent lot starts nothing: no sound is asked, no fault is named and no file takes its turn; beside a lot with a cue, only the times that drew the cue sound', () => {
