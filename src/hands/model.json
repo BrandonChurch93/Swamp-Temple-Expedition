@@ -238,6 +238,10 @@
    "idol": {
     "bytes": 639176,
     "sha256": "e05f1684bdd70123a6fbe983c8c612789e07a45b6432b5f6a07fbafd29e517aa"
+   },
+   "stone": {
+    "bytes": 21876,
+    "sha256": "c3a45d5deeb441959cf034cc58d80cf2cd3450d239ead18938c7eae29e1e026e"
    }
   },
   "sheets": {
@@ -288,11 +292,15 @@
    "idol-stone-mottled-green.height.png": {
     "bytes": 413687,
     "sha256": "c6e4c6427eee3c31ece377357e6a44bf4fcbd338fecc6f2cae1be1f177a8499c"
+   },
+   "loose-stone.colour.png": {
+    "bytes": 29218,
+    "sha256": "7416cad08663d4384115b8e08b12ee12154bf005e346fca986cb23d21abcdfbf"
    }
   },
   "table": {
-   "bytes": 8652,
-   "sha256": "7b8c5b8d313919cad22bb5c1ec15a993e4bd3908172f1e4a1376c3aa58e976bd",
+   "bytes": 9456,
+   "sha256": "db8487f601d9c17760015decc33d12c6be9b319b741978c907d300d0a030c996",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -549,6 +557,44 @@
      "limbs": 10
     },
     "bytes": 639176
+   },
+   "stone": {
+    "triangles": 392,
+    "boxM": [
+     0.1,
+     0.0873,
+     0.0803
+    ],
+    "materials": [
+     "loose-stone"
+    ],
+    "form": {
+     "acrossM": 0.1,
+     "leastM": [
+      -0.05,
+      -0.04363,
+      -0.05
+     ],
+     "mostM": [
+      0.05,
+      0.04363,
+      0.030304
+     ],
+     "seed": 7,
+     "dents": 7,
+     "rest": {
+      "points": 36,
+      "leastM": [
+       -0.021511,
+       -0.017672
+      ],
+      "mostM": [
+       0.022978,
+       0.01922
+      ]
+     }
+    },
+    "bytes": 21876
    }
   },
   "more": {
@@ -565,6 +611,18 @@
     "python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>"
    ],
    "note": "The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above."
+  },
+  "stone": {
+   "branch": "agent/stone-bake",
+   "commit": "31b0c680cf9a90bb0e412a569f84ddd767363390",
+   "things": [
+    "stone"
+   ],
+   "commands": [
+    "<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things stone --config <the config of the tree handed in to> --out <take> --sheets <take>",
+    "python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>"
+   ],
+   "note": "The loose stone is of this commit of its own bake branch, cut from the head of the things' bake branch and never merged into main; the other things stay of the commits named above."
   }
  }
 }

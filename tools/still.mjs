@@ -37,6 +37,7 @@ import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
+import { contextHolds } from './lib/page-context.mjs';
 import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
 import { cameraLine, standInLine, thingsOf } from './lib/still-says.mjs';
 import { LIST_OF, frameListOf, listOfDrawn } from './lib/record-list.mjs';
@@ -151,15 +152,23 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       // A place that is asked for is drawn only where the page says its preset is built and no hand stands at the head; the tool's own take on the heavy test scene asks for none.
       const given = preset !== null || typeof flags.take === 'string';
       const loaded = await mayRecord(session, await loadTake(session, take), { given });
+      // The question to the page whether its drawing context fell (tools/lib/page-context.mjs; the lead's ruling FC-16
+      // of Dec 14, 2026, point 3a): once here, behind the door and before the frame, and once behind it, behind the
+      // reading of the hands. A fallen context throws before anything is written: no still and no record of it.
+      await contextHolds(session, 'before the first frame');
       if (diagnostic) await session.page.evaluate((d) => window.showcase.setDiagnostic(d), diagnostic);
       drawn = await drawFrame(session, index);
       // The frame asked for may lie later than the load: the hands are read again at its tick, before anything is written.
       await mayKeep(session, loaded, index, { given });
+      await contextHolds(session, `behind frame ${index}`);
       drawn.take = loaded;
       name = preset !== null ? `${scene ?? loaded.scene ?? 'scene'}-${preset.replace(/[^\w.-]+/g, '-')}${index ? `-frame-${String(index).padStart(5, '0')}` : ''}` : `frame-${String(index).padStart(5, '0')}`;
     } else {
       // The tick is handed on only where one was asked: without it the page is asked exactly as before.
+      // A still of a view is asked of the same way: before it is drawn and behind it, before anything is written.
+      await contextHolds(session, `before the still of the view ${flags.view}`);
       drawn = await drawStill(session, { view: flags.view, tier, width, height, diagnostic, ...(tickAsked !== null ? { tick: tickAsked } : {}) });
+      await contextHolds(session, `behind the still of the view ${flags.view}`);
       // Of the world, a view is kept only in the state it names, or at the tick asked for and said so: read from
       // the page's record before anything is written.
       if (drawsWorld) view = viewStill(drawn.record, flags.view, { tickAsked });

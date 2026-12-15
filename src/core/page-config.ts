@@ -88,6 +88,10 @@ export interface PageData {
   silentWorld: boolean;
   /** The sha256 of the two world files as they stood at build time; null where one was missing. */
   hashes: { layout: string | null; inventory: string | null };
+  /** The still of the first view: the path under the public folder that the config's `page.still` names; null where it names none (src/build/page-still.ts). */
+  still: string | null;
+  /** The lines of the first view's Credits, cut from CREDITS.md at build time (src/build/credits.ts). */
+  credits: string[];
 }
 
 /**

@@ -14,7 +14,8 @@ import { dirname, join } from 'node:path';
 import { rootPath } from './config.mjs';
 import { decodePng } from './png.mjs';
 import { sha256OfFile, writeJson } from './record.mjs';
-import { chunkPlan, chunkRecord, concatList, diskFault, encodeArgs, frameDifference, joinArgs, joinFaults, lanes, partDifference, partVerdict, proofFrames, proofVerdict, readFilter, secondProof, renderLog, reuse, shotsOf, streamFaults } from './film-core.mjs';
+import { chunkPlan, chunkRecord, concatList, diskFault, drawnListPath, encodeArgs, frameDifference, joinArgs, joinFaults, lanes, partDifference, partVerdict, proofFrames, proofVerdict, readFilter, secondProof, renderLog, reuse, shotsOf, streamFaults } from './film-core.mjs';
+import { filmFileIn, filmRecordIn } from './film-paths.mjs';
 
 const FRAME = /^frame-\d{6}\.png$/;
 const frameName = (index) => `frame-${String(index).padStart(6, '0')}.png`;
@@ -64,28 +65,52 @@ export function encodeChunk({ settings, chunk, args = encodeArgs }) {
   return chunk.file;
 }
 
+/**
+ * The most bytes of frames a proof reads out of one file at once: 192 MB, the bound npm run stress reads back by
+ * (tools/lib/stress-run.mjs, readBack). Since the proof names every frame (tools.film.proof.everyFrames reads 1, the
+ * lead's ruling FC-17 of Dec 14, 2026, point 2b), the frames of a chunk are read a few at a time, so that a long shot
+ * at the delivery's size does not fill the memory: at 3840 by 2160 a frame holds 24883200 bytes, 8 frames at once.
+ */
+export const PROOF_AT_ONCE_BYTES = 192 * 1024 * 1024;
+
+/**
+ * The frames a proof names, in runs read at once: each run holds at most `atOnceBytes` of frames, and at least one
+ * frame. Every frame stands in exactly one run, in its order: the reading and the verdict are those of one read.
+ */
+export function proofRuns(indexes, settings, atOnceBytes = PROOF_AT_ONCE_BYTES) {
+  const size = settings.width * settings.height * 3;
+  const atOnce = Math.max(1, Math.floor(atOnceBytes / size));
+  const runs = [];
+  for (let from = 0; from < indexes.length; from += atOnce) runs.push(indexes.slice(from, from + atOnce));
+  return runs;
+}
+
 /** A chunk held against its frames as drawn: the chunk's frame less the drawn one, at the frames its proof names. */
-export function proveChunk({ settings, chunk }) {
+export function proveChunk({ settings, chunk, atOnceBytes = PROOF_AT_ONCE_BYTES }) {
   const indexes = proofFrames(chunk.frames, settings.proof.everyFrames);
-  const read = fileFrames(chunk.file, settings, indexes);
-  const second = secondProof(settings); const parts = [];
-  const frames = indexes.map((index, k) => {
-    const drawn = drawnFrame(join(chunk.framesFolder, frameName(index)), settings);
-    if (second) parts.push({ frame: index, ...partDifference(read[k], drawn, { width: settings.width, height: settings.height, across: second.across, down: second.down }) });
-    return { frame: index, ...frameDifference(read[k], drawn) };
-  });
+  const second = secondProof(settings); const parts = []; const frames = [];
+  for (const some of proofRuns(indexes, settings, atOnceBytes)) {
+    const read = fileFrames(chunk.file, settings, some);
+    some.forEach((index, k) => {
+      const drawn = drawnFrame(join(chunk.framesFolder, frameName(index)), settings);
+      if (second) parts.push({ frame: index, ...partDifference(read[k], drawn, { width: settings.width, height: settings.height, across: second.across, down: second.down }) });
+      frames.push({ frame: index, ...frameDifference(read[k], drawn) });
+    });
+  }
   return { against: 'the frames as drawn', frames, ...proofVerdict({ frames, limit: settings.proof.maxMeanDifference }), ...(second ? { parts: partVerdict({ frames: parts, ...second }) } : {}) };
 }
 
 /** The joined film held against its chunks: the film's frame less the chunk's own, at the frames each chunk's proof names. */
-export function proveJoined({ settings, plan, file }) {
+export function proveJoined({ settings, plan, file, atOnceBytes = PROOF_AT_ONCE_BYTES }) {
   const frames = []; const second = secondProof(settings); const parts = [];
   for (const chunk of plan) {
     const indexes = proofFrames(chunk.frames, settings.proof.everyFrames);
-    const own = fileFrames(chunk.file, settings, indexes);
-    const joined = fileFrames(file, settings, indexes.map((i) => chunk.first + i));
-    indexes.forEach((index, k) => frames.push({ frame: chunk.first + index, chunk: chunk.id, ...frameDifference(joined[k], own[k]) }));
-    if (second) indexes.forEach((index, k) => parts.push({ frame: chunk.first + index, ...partDifference(joined[k], own[k], { width: settings.width, height: settings.height, across: second.across, down: second.down }) }));
+    for (const some of proofRuns(indexes, settings, atOnceBytes)) {
+      const own = fileFrames(chunk.file, settings, some);
+      const joined = fileFrames(file, settings, some.map((i) => chunk.first + i));
+      some.forEach((index, k) => frames.push({ frame: chunk.first + index, chunk: chunk.id, ...frameDifference(joined[k], own[k]) }));
+      if (second) some.forEach((index, k) => parts.push({ frame: chunk.first + index, ...partDifference(joined[k], own[k], { width: settings.width, height: settings.height, across: second.across, down: second.down }) }));
+    }
   }
   return { against: 'its chunks', frames, ...proofVerdict({ frames, limit: settings.proof.maxMeanDifference, from: 'the chunk\'s own frame' }), ...(second ? { parts: partVerdict({ frames: parts, ...second, from: 'the chunk\'s own frame' }) } : {}) };
 }
@@ -96,6 +121,8 @@ export function deleteFrames(chunk) {
   const names = framesThere(chunk);
   for (const name of names) unlinkSync(join(folder, name));
   if (existsSync(folder) && readdirSync(folder).length === 0) rmdirSync(folder);
+  // The drawer's list of these frames (tools/lib/film-draw.mjs), where one lies beside the folder, goes with them.
+  if (existsSync(rootPath(drawnListPath(chunk)))) unlinkSync(rootPath(drawnListPath(chunk)));
   return names.length;
 }
 
@@ -124,7 +151,7 @@ export function finishChunk({ settings, chunk, args }) {
   const proof = proveChunk({ settings, chunk });
   if (!proof.pass) throw new Error(`chunk ${chunk.id} does not enter the join: ${proof.why}. Its frames stay in ${chunk.framesFolder}.`);
   if (proof.parts && !proof.parts.pass) throw new Error(`chunk ${chunk.id} does not enter the join: ${proof.parts.why}. Its frames stay in ${chunk.framesFolder}.`);
-  const record = chunkRecord({ chunk, sha256: sha256OfFile(rootPath(chunk.file)), bytes: statSync(rootPath(chunk.file)).size, stream, proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) } });
+  const record = chunkRecord({ chunk, sha256: sha256OfFile(rootPath(chunk.file)), bytes: statSync(rootPath(chunk.file)).size, stream, proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, every: settings.proof.everyFrames, ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) } });
   writeJson(rootPath(chunk.record), record);
   deleteFrames(chunk);
   return record;
@@ -152,7 +179,7 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb, 
   const room = () => { const fault = diskFault({ freeGb: freeGb(), needGb: settings.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
   room();
   const chunks = chunkPlan({ shots: shotsOf(cutList), takes, settings, commit });
-  const plan = reuse({ chunks, ...readStanding(chunks), second: secondProof(settings) });
+  const plan = reuse({ chunks, ...readStanding(chunks), second: secondProof(settings), every: settings.proof.everyFrames });
   mkdirSync(rootPath(settings.folder), { recursive: true });
   appendFileSync(rootPath(settings.folder, 'render-log.txt'), `${renderLog({ plan, settings, commit, when: when() }).join('\n')}\n`);
   const toDraw = plan.filter((chunk) => !chunk.reused);
@@ -164,10 +191,10 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb, 
       finishChunk({ settings, chunk });
     }
   }));
-  const faults = joinFaults({ chunks, ...readStanding(chunks), second: secondProof(settings) });
+  const faults = joinFaults({ chunks, ...readStanding(chunks), second: secondProof(settings), every: settings.proof.everyFrames });
   if (faults.length) throw new Error(`The film is not joined: ${faults.join('; ')}.`);
   room();
-  const file = `${settings.folder}/film.mp4`;
+  const file = filmFileIn(settings.folder);
   joinChunks({ settings, plan: chunks, to: file, sound });
   const frames = chunks.reduce((sum, chunk) => sum + chunk.frames, 0);
   const stream = probeStream(file);
@@ -176,7 +203,7 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb, 
   const proof = proveJoined({ settings, plan: chunks, file });
   if (!proof.pass) throw new Error(`The joined film is not as its chunks are: ${proof.why}.`);
   if (proof.parts && !proof.parts.pass) throw new Error(`The joined film is not as its chunks are: ${proof.parts.why}.`);
-  const film = { file, sha256: sha256OfFile(rootPath(file)), bytes: statSync(rootPath(file)).size, frames, seconds: frames / settings.fps, commit, stream, streams: streamKinds(file), proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) }, chunks: plan.map((chunk) => ({ id: chunk.id, key: chunk.key, reused: chunk.reused, why: chunk.why })) };
-  writeJson(rootPath(settings.folder, 'film.json'), film);
+  const film = { file, sha256: sha256OfFile(rootPath(file)), bytes: statSync(rootPath(file)).size, frames, seconds: frames / settings.fps, commit, stream, streams: streamKinds(file), proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, every: settings.proof.everyFrames, chunks: plan.map((chunk) => ({ id: chunk.id, frames: chunk.frames })), ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) }, chunks: plan.map((chunk) => ({ id: chunk.id, key: chunk.key, reused: chunk.reused, why: chunk.why })) };
+  writeJson(rootPath(filmRecordIn(settings.folder)), film);
   return { reused: plan.filter((c) => c.reused).map((c) => c.id), drawn: toDraw.map((c) => c.id), film };
 }

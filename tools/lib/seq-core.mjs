@@ -3,6 +3,7 @@
 // the route, from the tick the walker first enters it. Plain functions on data: nothing here draws,
 // reads a disk or starts a program.
 import { fileArgs } from './animatic-core.mjs';
+import { titled } from './judge-core.mjs';
 import { createHash } from 'node:crypto';
 
 /** What the command reads of the config. Throws and names what is missing. */
@@ -44,6 +45,43 @@ export function motionPlan({ settings, entries, takeFrames }) {
   if (!Number.isInteger(takeFrames) || takeFrames < 1) throw new Error(`the take names no whole number of frames (${JSON.stringify(takeFrames)}): a motion clip is the take from its first frame to its last`);
   const areas = entries.map((e) => e.unit);
   return { runs: [{ unit: null, areas, ...runOf({ from: 0, count: takeFrames, takeFrames }) }], frames: takeFrames, seconds: takeFrames / settings.fps, standIn: false, notEntered: [], shared: [] };
+}
+
+/**
+ * The clip of one unit under its own name (the lead's ruling of Dec 15, 2026, 9:40 AM MT): a plain run of frames that
+ * is given --unit <unit> and --number NN also writes the video, named by a key of export.files, which the command
+ * names (`key`). Returns null where the run asks for no such clip: no number, or a number that names one of the two
+ * previews (--blockout, --motion). Else { key, unit, unitName, number, tier, frames, seconds, file }, or it throws in
+ * words. A judged clip is quality.clipSeconds long, at a tier of tools.judged.clipTiers (kit/07-QUALITY-BAR.md, Judged
+ * views): a run of another length or tier is no such clip and takes no such name. Under the lower floor of one run
+ * (LOWER_FLOOR) the clip stays refused: that run writes its frames and its record only, by the words of its ruling.
+ * `floor` is the flag of the lower floor as it was given, or undefined. Nothing here reads a disk or starts a program.
+ */
+export function unitClip({ config, key, number, unit, tier, frames, settings, blockout = false, motion = false, floor }) {
+  if (number === undefined || blockout || motion) return null;
+  const units = Object.keys(config?.units ?? {});
+  const named = typeof unit === 'string' ? unit.split(/[\s,+;]+/).filter(Boolean) : [];
+  if (named.length === 0) throw new Error(`--number on a run of frames names the clip of one unit: name it with --unit <unit> (${units.join(', ')}). Without --number a run writes its frames and its record only`);
+  if (named.length > 1) throw new Error(`the clip of one unit, one clip at a time: --unit names ${named.length} (${named.join(', ')})`);
+  if (!units.includes(named[0])) throw new Error(`"${named[0]}" is no unit of units (${units.join(', ')})`);
+  if (!/^\d{2}$/.test(String(number))) throw new Error(`the number of a clip is two digits, as in --number 03; got "${number}"`);
+  if (floor !== undefined) throw new Error(`--${LOWER_FLOOR.flag}: a run under the lower floor writes frames and its record only (${LOWER_FLOOR.by}). The video of the clip is not written under it: leave out --number, or run without --${LOWER_FLOOR.flag}`);
+  const pattern = config?.export?.files?.[key];
+  if (typeof pattern !== 'string' || !pattern) throw new Error(`config/showcase.json does not hold export.files.${key}`);
+  for (const mark of ['<NN>', '<Unit>']) if (!pattern.includes(mark)) throw new Error(`the pattern "${pattern}" (export.files.${key}) has no ${mark}`);
+  const unitName = config.units[named[0]]?.name;
+  if (typeof unitName !== 'string' || !unitName) throw new Error(`config/showcase.json does not hold units.${named[0]}.name`);
+  const tiers = config?.tools?.judged?.clipTiers ?? {};
+  if (typeof tiers.working !== 'string' || !tiers.working || typeof tiers.record !== 'string' || !tiers.record) throw new Error('config/showcase.json does not hold tools.judged.clipTiers.working and tools.judged.clipTiers.record');
+  if (tier !== tiers.working && tier !== tiers.record) throw new Error(`the clip of a unit is drawn at the ${tiers.working} tier or the ${tiers.record} tier (tools.judged.clipTiers); this run is asked with --tier ${tier}. Without --number a run writes its frames and its record only`);
+  const seconds = config?.quality?.clipSeconds;
+  if (typeof seconds !== 'number' || !(seconds > 0) || !Number.isInteger(settings?.fps) || settings.fps < 1) throw new Error('config/showcase.json does not hold quality.clipSeconds, or the frames a second of the format');
+  const whole = Math.round(seconds * settings.fps);
+  if (frames !== whole) throw new Error(`the clip of a unit is as long as a judged clip, no shorter and no longer: ${seconds} s (quality.clipSeconds) at ${settings.fps} frames a second is ${whole} frames, and this run holds ${frames}`);
+  // A size written in the pattern is the size of the frames, or the name would say what the file is not.
+  const size = pattern.match(/(\d+)x(\d+)/);
+  if (size && (Number(size[1]) !== settings.width || Number(size[2]) !== settings.height)) throw new Error(`the pattern "${pattern}" (export.files.${key}) names ${size[1]}x${size[2]}, and the frames are ${settings.width}x${settings.height}`);
+  return { key, unit: named[0], unitName, number: String(number), tier, frames: whole, seconds, file: pattern.replace('<NN>', String(number)).replace('<Unit>', titled(unitName)) };
 }
 
 /** The areas of the route in their order: each unit of `units` that is one area of its own, the first unit that names that area. */

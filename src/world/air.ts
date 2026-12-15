@@ -251,6 +251,19 @@ export function airTintOf(shaft: Shaft): Triple {
 }
 
 /**
+ * A shaft as its AIR has it: on the way and through the place the look file's row names for its air (`airAlong`,
+ * `airAt` of `inside.shaftMistTimesByFire`), every other number its own (its gaps, their way across, how far behind
+ * its place the light starts); the shaft itself, untouched, where the row names none. The mist's pass reads a room's
+ * shafts through this and nothing else does: the light on the stone and on the water, the dust and a wet floor's
+ * mirror keep the shaft's own way.
+ */
+export function airShaftOf(shaft: Shaft): Shaft {
+  const way = shaft.airWay;
+  if (!way) return shaft;
+  return { ...shaft, along: way.along, through: way.through };
+}
+
+/**
  * What the mist sends toward the eyes of a shaft's light that stands in it, to one unit of that light: one share in
  * the whole sphere, times the look file's gain for a shaft (`inside.shaftMistTimes`), times that shaft's own number
  * where the look file has a row for the name of its opening's entry of `fires` (`inside.shaftMistTimesByFire`). A
@@ -593,7 +606,8 @@ export class InsideAir {
     const n = look.inside;
     const light = look.lightGroups[openings];
     const shafts = this.facts.shafts.filter((s) => s.area === id);
-    const beams = shafts.map((s) => beamOf(s, n.shaftSoft01));
+    // The mist's beams run the air's own way where a shaft's row names one (airShaftOf); the dust below keeps the shaft's.
+    const beams = shafts.map((s) => beamOf(airShaftOf(s), n.shaftSoft01));
     const none: Triple = [0, 0, 0];
     // What a shaft's light is where it falls: the group's colour and strength, times the shaft's own tint.
     const lightOf = (s: Shaft): Triple => [light.colour[0] * light.strength * s.tint[0], light.colour[1] * light.strength * s.tint[1], light.colour[2] * light.strength * s.tint[2]];
@@ -638,7 +652,8 @@ export class InsideAir {
     const scale = look.fog.noiseScalePerM;
     const velocity: Triple = [scale[0] !== 0 ? -drift[0] / scale[0] : 0, scale[1] !== 0 ? -drift[1] / scale[1] : 0, scale[2] !== 0 ? -drift[2] / scale[2] : 0];
     shafts.forEach((shaft, i) => {
-      const b = beams[i];
+      // The specks keep the shaft's own way, also where its mist runs another (airShaftOf).
+      const b = shaft.airWay ? beamOf(shaft, n.shaftSoft01) : beams[i];
       const dustBox = dustBoxOf(shaft, box, n.shaftEdgeSoftM);
       const places = specksOf(seed, shaft, dustBox, look.dust.perCubicM);
       if (places.length === 0) return;

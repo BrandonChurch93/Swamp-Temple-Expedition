@@ -4,6 +4,14 @@
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
 import { COVERED, LOADING_ID, STAGE_ID, drawnThroughMark, firstFrameAfter, loadingShown } from './capture/loading.ts';
+import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredWithin, firstViewStands, touchAlone } from './capture/first-view.ts';
+import { keyLines } from './capture/desktop.ts';
+import { sessionOffered, TURNS } from './capture/headset.ts';
+import { readHost } from './capture/host.ts';
+import { listInPanel } from './capture/key-list.ts';
+import { PAUSE_LINE } from './capture/pause.ts';
+import { RefusedPress, messageOf } from './capture/refused-press.ts';
+import { CANNOT_START_WORDS, LOADING_WORDS, NO_DOOR_WORDS, STARTS_BY_ITSELF_WORDS, WALKED_ELSEWHERE_WORDS } from './copy.ts';
 import { strict } from './core/page-config.ts';
 import { cueVoice } from './capture/cue-voice.ts';
 import { CueSounds, PACKS_ADDRESS, readPackIndex } from './capture/cue-sound.ts';
@@ -11,7 +19,82 @@ import { CueSounds, PACKS_ADDRESS, readPackIndex } from './capture/cue-sound.ts'
 // The pack index, where the repo holds one (kit/12-SOUND.md, 10): text, taken into the code at build time. None: a silent world.
 const packIndexes = import.meta.glob('../audio/packs.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 
+/**
+ * The visitor's first view (./capture/first-view.ts), where the address holds no word the page itself reads; null at
+ * an address of the review menu, whose page starts by itself. It stands at once, over the cover, while the world
+ * loads; the cover goes at the visitor's press. Null too where the page's cut of the config or its parts fail
+ * it: then the start below fails loudly, as it always did.
+ */
+function firstViewOf(): FirstView | null {
+  if (!firstViewStands(location.search, ADDRESS_WORDS)) return null;
+  try {
+    const config = strict(page.config);
+    const view = new FirstView(document, {
+      name: config.name,
+      still: page.still,
+      // The lines the page's own list of the keys holds on the visitor's walk (./capture/interface.ts), laid as it lays them.
+      keyLines: listInPanel([...keyLines(), PAUSE_LINE]),
+      credits: page.credits,
+      smooth: config.walk.turn.headset === TURNS[1],
+      uncover: () => document.getElementById(STAGE_ID)?.classList.remove(COVERED),
+      // The door that exists (./capture/interface.ts, enterHeadset), asked inside the press. Refused or failed, the
+      // notice says so (./capture/refused-press.ts) and the console as before; the first view stands and the walk waits.
+      enterSession: () => {
+        const door = (window as unknown as { showcase?: { enterHeadset?: () => Promise<unknown> } }).showcase?.enterHeadset;
+        const asked = door ? door() : Promise.reject(new Error(NO_DOOR_WORDS));
+        return asked.then(() => true, (e: unknown) => {
+          console.warn(`showcase: No session was entered. ${messageOf(e)}`);
+          refusedPress.refused(e);
+          return false;
+        });
+      },
+      pressed: () => refusedPress.pressed(),
+      // The old box (index.html, `#smooth`) is the one the walk hears: it is set, and its change is sent.
+      setSmooth: (on) => {
+        const old = document.getElementById('smooth') as HTMLInputElement | null;
+        if (!old || old.checked === on) return;
+        old.checked = on;
+        old.dispatchEvent(new Event('change'));
+      },
+    });
+    view.stand();
+    return view;
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+/**
+ * A press that the browser refused (./capture/refused-press.ts): one sentence in the notice, gone at the next press.
+ * Made before the first view, whose doors name it; it reads `first` only when a press is refused, long after.
+ */
+const refusedPress: RefusedPress = new RefusedPress(() => document.getElementById('notice'), () => Boolean(first && first.stands));
+const first: FirstView | null = firstViewOf();
+/**
+ * The old start panel (index.html, `#startPanel`: the button that enters a headset, and its box). A walker cannot
+ * enter a session before the world is ready (the lead's word SP-3 of Dec 14, 2026, point 1): the panel takes no
+ * press and no key until then. Where the first view stands the panel lies under it, inert until the visitor has
+ * begun (./capture/first-view.ts, UNDER_FIRST_VIEW), which is after the world is ready; elsewhere it is made
+ * inert here, and let go when the world is ready (start(), below). A world that fails leaves it inert.
+ */
+const startPanel = document.getElementById('startPanel');
+if (!first) startPanel?.setAttribute('inert', '');
+/** Whether the browser offers this page a headset session, said within a bound (./capture/first-view.ts); false where no first view stands. */
+const offered: Promise<boolean> = first
+  ? answeredWithin(sessionOffered(readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, strict(page.config).host.xrCheck).xr.allowed), SESSION_ANSWER_MS, false, (run, ms) => setTimeout(run, ms))
+  : Promise.resolve(false);
+if (first) void offered.then((yes) => first.sessionOffered(yes));
+/** True once the world is ready: the loading line that goes after it leaves a walk to begin, the one that goes without it a failed start. */
+let worldCame = false;
+
 function fail(text: string): never {
+  // The notice is the fault's from here on: a press never clears it.
+  refusedPress.taken();
+  // Where the first view still stands it says the failed start in its one sentence; the fault's own words go to the console.
+  if (first && first.stands) {
+    first.failed();
+    throw new Error(text);
+  }
   const notice = document.getElementById('notice');
   if (notice) {
     notice.hidden = false;
@@ -70,9 +153,16 @@ function flash(strength: number): void {
 function loaded(): void {
   const line = document.getElementById(LOADING_ID);
   if (line) line.hidden = true;
+  // Where the first view stands the cover stays, and the walk holds its start under it, until the visitor's press.
+  if (first && first.lineGone(worldCame)) return;
   document.getElementById(STAGE_ID)?.classList.remove(COVERED);
 }
 if (!loadingShown(location.search)) loaded();
+// Where no first view stands and the line stays (mode=live), the walk starts by itself, and the line says so.
+else if (!first) {
+  const line = document.getElementById(LOADING_ID);
+  if (line) line.textContent = `${LOADING_WORDS} ${STARTS_BY_ITSELF_WORDS}`;
+}
 
 /** The drawing side of the page's one canvas, where it has one: the engine made it, and asking again hands the same one. */
 function drawingSide(): WebGL2RenderingContext | null {
@@ -81,6 +171,12 @@ function drawingSide(): WebGL2RenderingContext | null {
 }
 
 async function start(): Promise<void> {
+  // A phone or a tablet (a screen that is touched and has no mouse, in a browser that offers no headset session):
+  // the world is not loaded there. The first view says its one sentence, and the start ends with the same words.
+  if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered)) {
+    first.elsewhere();
+    throw new Error(WALKED_ELSEWHERE_WORDS);
+  }
   const config = strict(page.config);
   for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
   const { startShowcase } = await import('./capture/interface.ts');
@@ -92,6 +188,8 @@ async function start(): Promise<void> {
     tell,
     happened: cueSounds(),
     flash,
+    // A press of the old panel's button, and its refusal by the browser (./capture/refused-press.ts): null is the press.
+    refused: (fault) => (fault === null ? refusedPress.pressed() : refusedPress.refused(fault)),
     // The walk holds its start while the cover of the loading line stands (./capture/loading.ts, StartHold).
     covered: () => document.getElementById(STAGE_ID)?.classList.contains(COVERED) === true,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
@@ -104,6 +202,8 @@ async function start(): Promise<void> {
     loadWorld: async () => (await import('./capture/walked.ts')).loadWorld(config),
   });
   const ready = (window as unknown as { showcase?: { ready?: Promise<unknown> } }).showcase?.ready;
+  // The world ready is told apart from the world failed before the line goes (loaded(), above).
+  if (ready) ready.then(() => { worldCame = true; if (!first) startPanel?.removeAttribute('inert'); }, () => undefined);
   // At a person's page the line stays until the first frame after the world is ready for which the drawing side
   // has caught up (./capture/loading.ts): ready is told, and the drawing may be long behind it. A world that
   // fails takes the line away at once. Elsewhere the line went at the start already.
@@ -121,10 +221,11 @@ start().catch((e: unknown) => {
     ready.catch(() => undefined);
     w.showcase = { ready };
   }
-  const notice = document.getElementById('notice');
+  // Where the first view still stands it has said its one sentence (loaded(), above): the notice stays for the review menu.
+  const notice = first && first.stands ? null : document.getElementById('notice');
   if (notice && notice.hidden) {
     notice.hidden = false;
-    notice.textContent = `Swamp Temple Expedition cannot start. ${e instanceof Error ? e.message : String(e)}`;
+    notice.textContent = `${CANNOT_START_WORDS} ${e instanceof Error ? e.message : String(e)}`;
   }
   console.error(e);
 });

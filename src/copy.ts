@@ -1,0 +1,90 @@
+// The page's words (kit/02-SUBJECT.md, The page: "The page's words live in `src/copy.ts` and the config; no em
+// dashes or exclamation points."). Every sentence, label and name that the visitor's page itself says stands
+// here, once. The name of the piece is the config's (`name`); index.html holds it in its title and in its
+// noscript line, and the words that must be painted before any script has run (the loading line, the old
+// panel's two labels, the noscript line) stand in index.html as letters as well: tests/core/copy.test.ts holds
+// them equal to these, letter for letter. The words of the first view (src/capture/first-view.ts) are written
+// into the page by its script, from here. This file reads no device and no state, and imports nothing: it runs
+// in node as it runs on the page.
+//
+// Not here, and where they are: the words of the tells that the walk itself gives (the pause, the ending, the
+// picture that is lost, the list of the keys) stand with their code under src/capture/, and the lines of the
+// hints in src/core/hints.json. The lines of the keys in How to move are the code's own (src/capture/desktop.ts,
+// keyLines). The lines of the Credits are cut from CREDITS.md when the site is built (src/build/credits.ts).
+
+/**
+ * What the page says from its first paint until the world is ready; index.html holds the same words. It is true
+ * at every address before any script has run: it says that the place loads, and nothing of how the walk starts.
+ */
+export const LOADING_WORDS = 'The swamp is loading: about 165 MB, a minute or more.';
+
+/** What the script adds to the loading line where no first view stands (an address of the review menu, mode=live): there the walk starts by itself. */
+export const STARTS_BY_ITSELF_WORDS = 'The walk starts by itself when it is ready.';
+
+/** The one main button of the first view (kit/02-SUBJECT.md, The page; the planner's call, Dec 1, 2026). */
+export const BEGIN_WORDS = 'Begin the expedition';
+
+/** The two small buttons under it (kit/02-SUBJECT.md, The page). */
+export const HOW_TO_MOVE_WORDS = 'How to move';
+export const CREDITS_WORDS = 'Credits';
+
+/** The small button beside Begin where the browser offers a headset session: it starts the walk on the flat screen and asks no session. */
+export const ON_THIS_SCREEN_WORDS = 'Walk on this screen instead';
+
+/** What the first view's polite live region says at the frame where the loading line goes: Begin can be pressed now. */
+export const READY_WORDS = 'The walk is ready.';
+
+/**
+ * The one sentence of a phone or a tablet (kit/02-SUBJECT.md, The page), where the world is not loaded. It names
+ * both ways in, and so stays true in a headset's browser that is not allowed a session where the page lies. It
+ * begins with the config's `name`.
+ */
+export const WALKED_ELSEWHERE_WORDS = "Swamp Temple Expedition is walked at a computer with keys and a mouse, or in a headset's own browser.";
+
+/** What the still of the first view is, for a reader that sees no picture (its alt text). */
+export const STILL_ALT_WORDS = 'A still of the landing, where the walk begins.';
+
+/** How to move: the two heads of its lines. Under the first stand the lines of the keys, as the code gives them. */
+export const AT_A_COMPUTER_WORDS = 'At a computer, with keys and a mouse';
+export const IN_A_HEADSET_WORDS = 'In a headset';
+
+/**
+ * How to move, in a headset: what src/capture/headset.ts does with what a session tracks, and nothing else.
+ * The sides are the ones of src/capture/hand-side.ts (the main hand on the right); a test holds them equal.
+ */
+export const HEADSET_LINES = [
+  'The head and the hands are where the headset tracks them.',
+  'The left stick walks: pushed away from the walker is forward.',
+  'The right stick turns the walker: by one snap at a push, or smoothly with Smooth turning switched on.',
+  "A controller's squeeze closes the hand that holds it, and so does a bare hand's pinch.",
+];
+
+/** The one button of the old start panel (index.html, `#enter`): it enters a session in a headset. */
+export const ENTER_HEADSET_WORDS = 'Enter with a headset';
+
+/** The label of the old start panel's one box (index.html, `#smooth`; the config's walk.turn.smoothNote), and of the first view's box, which sets it. */
+export const SMOOTH_TURNING_WORDS = 'Smooth turning';
+
+/** What a browser that runs no script is told (index.html, noscript). It begins with the config's `name`. */
+export const NOSCRIPT_WORDS = 'Swamp Temple Expedition needs JavaScript and WebGL2.';
+
+/**
+ * What the page says where its start has failed. At an address of the review menu it stands in the notice before
+ * the fault's own message (src/main.ts); where the first view stands it is the one sentence, alone (kit/02-SUBJECT.md,
+ * The page: "No WebGL, or a failed start: the still and one sentence"). It begins with the config's `name`.
+ */
+export const CANNOT_START_WORDS = 'Swamp Temple Expedition cannot start.';
+
+/**
+ * What the page says where a press that enters a headset was refused by the browser (src/capture/refused-press.ts):
+ * it stands in the notice before the fault's own message, as CANNOT_START_WORDS does, and goes at the next press
+ * (the lead's word SP-3 of Dec 14, 2026, point 3). It begins with the config's `name`.
+ */
+export const COULD_NOT_ENTER_WORDS = 'Swamp Temple Expedition could not enter the headset.';
+
+/**
+ * The fault's message where a press asked a session and the page had no door to one (src/main.ts): it follows
+ * COULD_NOT_ENTER_WORDS in the notice. The door stands as soon as the world is ready, and Begin cannot be pressed
+ * before that, so no visitor is expected to meet it.
+ */
+export const NO_DOOR_WORDS = 'The page has no door to a session.';
