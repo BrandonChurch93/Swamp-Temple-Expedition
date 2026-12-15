@@ -479,6 +479,13 @@ describe('the floor under the flash', () => {
     });
     expect(w.faults).toEqual([]);
     expect([w.backs.length, [...new Set(gapsOf(w))]]).toEqual([30, [40]]);
+    // Every set-back asks its two cues, the one that lays no flash too (the lead's ruling VD-25, point 4): each of the two 30 times, once in the tick of each set-back.
+    const row = setBackPresets(world).find((x) => x.name === END)!.row;
+    for (const name of [cfg.danger.causes[row.cause].cue, cfg.danger.returnCue]) {
+      const given = w.cues.get(name) ?? [];
+      expect(given, name).toHaveLength(30);
+      expect(given, name).toEqual(w.backs.map((b) => b.tick));
+    }
     expect([flashesOf(w).length, [...new Set(apartOf(w))]]).toEqual([10, [APART]]);
     expect(Math.min(...apartOf(w))).toBeGreaterThanOrEqual(APART);
     // A set-back that lays no flash leaves the one that runs to run out: the count falls by one a tick whatever comes.
