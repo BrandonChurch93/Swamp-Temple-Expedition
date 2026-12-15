@@ -48,6 +48,11 @@ import { DELIVER_FOLDER, copyFault } from './lib/render-local-core.mjs';
 // by tools/lib/local-browser.mjs on the machine of the final render (FC-46, point 9).
 const LOOP_DRAW = null;
 
+// The tool's own copier: the system's copy, which fails where a file lies at `to`, so that nothing is ever written over.
+// A test alone hands runLoop another (`copier`), to see a copy that came out wrong refused (the lead's FC-53 of Dec 14,
+// 2026, point 3). The command below hands in none, and no flag, key or setting names one.
+const ownCopy = (from, to) => copyFileSync(from, to, constants.COPYFILE_EXCL);
+
 /** The take of the walk the source `walk` reads: the walk's own file of the performer's whole take, held against tools/kept-take.json before a frame is drawn. */
 export const WALK_TAKE = 'out/work/walk/whole.inputs.take.json';
 /** The take file the tool writes for the source `view`, inside the tier's folder. */
@@ -58,7 +63,7 @@ const fileOf = (path) => (existsSync(rootPath(path)) ? { bytes: statSync(rootPat
 const readJson = (path) => { try { return JSON.parse(readFileSync(rootPath(path), 'utf8')); } catch { return null; } };
 
 /** The copy step: the two files of a finished loop of the film tier into `deliverFolder`, each copy proven. Nothing under that folder is removed or written over. */
-function deliverStep({ config, code, settings, names, deliverFolder, freeGb, when, say }) {
+function deliverStep({ config, code, settings, names, deliverFolder, freeGb, when, say, copier }) {
   const stop = (words) => new Error(`loop --deliver stops: ${words}. Nothing was copied.`);
   const loop = readJson(`${settings.folder}/${LOOP_RECORD}`); const screenshot = readJson(`${settings.folder}/${SCREENSHOT_RECORD}`);
   const files = { loop: typeof loop?.file === 'string' ? fileOf(loop.file) : null, screenshot: typeof screenshot?.file === 'string' ? fileOf(screenshot.file) : null };
@@ -82,8 +87,8 @@ function deliverStep({ config, code, settings, names, deliverFolder, freeGb, whe
   mkdirSync(rootPath(deliverFolder), { recursive: true });
   const rows = [];
   for (const copy of copies) {
-    // COPYFILE_EXCL: the copy fails where a file lies there, so nothing is ever written over.
-    if (!copy.there) copyFileSync(rootPath(copy.source), rootPath(copy.to), constants.COPYFILE_EXCL);
+    // The tool's own copier fails where a file lies there, so nothing is ever written over.
+    if (!copy.there) copier(rootPath(copy.source), rootPath(copy.to));
     const read = fileOf(copy.to);
     const fault = copyFault({ source: copy, copy: read });
     if (fault) throw new Error(`loop --deliver stops: the copy of ${copy.what} at ${copy.to} is not its source ${copy.source}: ${fault}. The copy stays where it lies, for nothing under ${deliverFolder}/ is removed by this tool; it is NOT proven, and no record of it was written.`);
@@ -103,10 +108,11 @@ function deliverStep({ config, code, settings, names, deliverFolder, freeGb, whe
  * records; `say(line)` takes the rows of words. `readTake(path)` gives the walk's take file as read ({ take, entries,
  * list, sha256 }: stress-run.mjs, readWalkTake); `takeFormat()` gives the name the walk gives its take file;
  * `keptText()` gives the text of tools/kept-take.json. `folder` is the loop's folder under out/work and
- * `deliverFolder` the delivery's; `args`, for a test alone, is the line of arguments the chunk is encoded by.
+ * `deliverFolder` the delivery's; `args`, for a test alone, is the line of arguments the chunk is encoded by;
+ * `copier(from, to)`, for a test alone, stands in for the tool's own copy (ownCopy), which is the default.
  * Returns { step, lines, ... }; throws in words where the run is refused or a step fails.
  */
-export async function runLoop({ flags, config, code, draw = null, freeGb, when, say = () => {}, readTake, takeFormat, keptText, folder = LOOP_FOLDER, deliverFolder = DELIVER_FOLDER, walkTake = WALK_TAKE, args }) {
+export async function runLoop({ flags, config, code, draw = null, freeGb, when, say = () => {}, readTake, takeFormat, keptText, folder = LOOP_FOLDER, deliverFolder = DELIVER_FOLDER, walkTake = WALK_TAKE, args, copier = ownCopy }) {
   const step = stepOf(flags);
   const tier = flags.tier;
   // The film tier: every step stops while something is not there yet, all of it named at once (FC-46, point 11).
@@ -118,7 +124,7 @@ export async function runLoop({ flags, config, code, draw = null, freeGb, when, 
   if (!/^[0-9a-f]{40}$/.test(code?.commit ?? '')) throw new Error('git names no commit here: the loop is keyed by the commit of the code that draws it, and its records name that commit');
   if (code.changed !== false) throw new Error('tracked files differ from the commit: the loop is drawn and delivered from a clean working copy alone, so that its records name the commit that made it');
   const names = loopNames({ config, width: settings.width, height: settings.height });
-  if (step === 'deliver') return deliverStep({ config, code, settings, names, deliverFolder, freeGb, when, say: (line) => say(line) });
+  if (step === 'deliver') return deliverStep({ config, code, settings, names, deliverFolder, freeGb, when, say: (line) => say(line), copier });
 
   const length = lengthOf({ config, tier, flag: flags.seconds });
   const source = sourceOf({ flags, config });
@@ -220,7 +226,7 @@ export async function runLoop({ flags, config, code, draw = null, freeGb, when, 
   deleteFrames(after);
 
   // The loop under its delivery name, a copy of the chunk's file, proven; then the working copies and the screenshot.
-  copyFileSync(rootPath(chunk.file), rootPath(loopFile), constants.COPYFILE_EXCL);
+  copier(rootPath(chunk.file), rootPath(loopFile));
   const loopThere = fileOf(loopFile);
   const copyWrong = copyFault({ source: proven, copy: loopThere });
   if (copyWrong) throw new Error(`The loop gets no record: ${loopFile} is not the chunk that was proven (${chunk.file}): ${copyWrong}.`);
