@@ -29,7 +29,8 @@ describe('the scratch folders of the sound\'s tests', () => {
 
   it('are gone after a run of the sound\'s tests', () => {
     const temp = join(scratch, 'whole');
-    const run = runTests([join('tests', 'sound')], temp);
+    // With --no-cache this run neither reads nor writes the tree's shared results file, which a run in the tree itself keeps under node_modules.
+    const run = runTests(['--no-cache', join('tests', 'sound')], temp);
     expect(run.status, run.stdout + run.stderr).toBe(0);
     expect(run.stdout).toMatch(/Tests\s+\d+ passed/);
     expect(left(temp)).toEqual([]);
