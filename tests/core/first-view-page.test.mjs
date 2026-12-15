@@ -822,3 +822,23 @@ describe('the count of the world\'s files beside the loading line', () => {
     expect(now.words).toBe('1 of 2 files loaded. 1 did not load.');
   }, TEST_MS);
 });
+
+// The packages under `dependencies` of package.json against the notices of the built site (the lead's word SP-6 of
+// Dec 14, 2026, point 4): one that has a row in the table the Credits are cut from has an entry of the notices, and
+// one that CREDITS.md lists as a tool that does not ship has none. No page is opened: the files of the site are read.
+describe('the packages under dependencies and the notices of the built site', () => {
+  it('a package with a row in the table of the Credits has an entry of the notices, a package without one has none; and every entry of the notices is a row of that table', async () => {
+    const { NOTICES_FILE } = await import('../../src/build/notices.ts');
+    const { SHIPPED_HEADING } = await import('../../src/build/credits.ts');
+    const entries = [...readFileSync(join(DIR, NOTICES_FILE), 'utf8').matchAll(/^Package: (.+)$/gm)].map((found) => found[1]);
+    expect(entries.length).toBeGreaterThan(0);
+    // The page's Credits: the heading, then a line for each row, the row's package first.
+    const rows = creditsForPage(readFileSync(rootPath('CREDITS.md'), 'utf8')).slice(1).map((line) => line.split(/[ ,]/)[0]);
+    expect(creditsForPage(readFileSync(rootPath('CREDITS.md'), 'utf8'))[0]).toBe(SHIPPED_HEADING);
+    const names = Object.keys(JSON.parse(readFileSync(rootPath('package.json'), 'utf8')).dependencies);
+    expect(names.length).toBeGreaterThan(0);
+    for (const name of names) expect(entries.includes(name), `${name}: an entry of the notices`).toBe(rows.includes(name));
+    expect(names.filter((name) => rows.includes(name)).length, 'the packages under dependencies that ship').toBeGreaterThan(0);
+    expect([...entries].sort()).toEqual([...rows].sort());
+  });
+});

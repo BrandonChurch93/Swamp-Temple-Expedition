@@ -91,3 +91,34 @@ describe('creditsForPage, on files of this test', () => {
     expect(() => creditsForPage('')).toThrow(/has no heading/);
   });
 });
+
+// Every package under `dependencies` of package.json stands in CREDITS.md (the lead's word SP-6 of Dec 14, 2026,
+// point 4). Where: a row of the table of the code that ships, which is the table the page's Credits are cut from;
+// or, for a package that is installed and has no code in the built site, a line of the tools that do not ship.
+// Which of the two a package is in is held against a built site's own notices in tests/core/first-view-page.test.mjs.
+describe('the packages under dependencies of package.json, each in CREDITS.md', () => {
+  const NOT_SHIPPED_HEADING = 'Tools of the build that do not ship';
+  const own = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8')) as { dependencies: Record<string, string> };
+  const lock = JSON.parse(readFileSync(resolve(ROOT, 'package-lock.json'), 'utf8')) as { packages: Record<string, { version: string }> };
+
+  it('each stands once, with the version the lock file holds: in a row of the table of the code that ships, or in a line of the tools that do not ship; in no case in both or in neither', () => {
+    const names = Object.keys(own.dependencies);
+    expect(names.length).toBeGreaterThan(0);
+    const rows = rowsUnder(file, SHIPPED_HEADING).slice(2);
+    const all = file.split(/\r?\n/);
+    const at = all.findIndex((line) => line.trim() === `## ${NOT_SHIPPED_HEADING}`);
+    expect(at).toBeGreaterThan(0);
+    const next = all.findIndex((line, i) => i > at && line.startsWith('## '));
+    const notShipped = all.slice(at + 1, next < 0 ? all.length : next).filter((line) => line.startsWith('- '));
+    for (const name of names) {
+      const version = lock.packages[`node_modules/${name}`].version;
+      // A row names its package first, between backticks; a line of the list names it the same way, the version after it.
+      const row = rows.filter((cells) => cells[0].startsWith(`\`${name}\``));
+      const line = notShipped.filter((one) => one.includes(`\`${name}\` ${version} `));
+      expect([row.length, line.length], `${name}: rows of the table, lines of the tools that do not ship`).toEqual(row.length === 1 ? [1, 0] : [0, 1]);
+      if (row.length === 1) expect(row[0][1], `${name}: the version of its row`).toBe(version);
+      // And where it has a row, the page's Credits hold a line that begins with its name.
+      expect(lines.filter((one) => one.startsWith(`${name} `) || one.startsWith(`${name},`)).length, `${name}: lines of the page's Credits`).toBe(row.length);
+    }
+  });
+});
