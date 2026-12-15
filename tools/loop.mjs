@@ -10,7 +10,9 @@
 //              and the screenshot under their delivery names, the centred cuts as working copies, and the two records
 //              loop.json and screenshot.json.
 //   --deliver  the film tier alone: copies the two files into deliver/ under their delivery names, each copy proven by
-//              length and sha256 against its source. It never removes and never writes over anything under deliver/.
+//              length and sha256 against its source. It never writes over a file under deliver/ and never removes
+//              one. One name it does take off there: its own .part name of a copy, once that copy is read under its
+//              delivery name (HOW A COPY TAKES ITS NAME, below).
 //
 //   --tier     rough or preview: a working loop at the preview's size, never delivered. film: the delivery's size.
 //   --source   view: the view boardwalk.look held (the world made anew from the view's preset, the config's seed, no
@@ -66,18 +68,23 @@ const readJson = (path) => { try { return JSON.parse(readFileSync(rootPath(path)
 // it is to carry with PART behind it, in the same folder. There it is proven, by length and sha256 against its source,
 // and only then does it take its name. Where two files are copied, both are proven before either takes its name. The
 // step to the name is a hard link, which the system refuses where a file stands under that name, so nothing is ever
-// written over; then the tool takes its own PART name off that same file, whose bytes stand under the name by then. That
+// written over; the file under its name is read, by length and sha256; then the tool takes its own PART name off. That
 // PART name of a file copied and proven in this run is the one path this tool takes off here. After a proof that failed
 // it removes nothing: kit/addenda/004-the-card-second-version.md, Rule 10, names scratch under out/work/ as removed
 // without asking, and deliver/ is not that, so both copies go the careful way. The PART file stays, the run says what
 // was expected and what was found, and stops. A PART file that lies there before a run is never touched: the run names
 // it and stops before it copies anything.
 export const PART = '.part';
+// The tool's own step to the name: the hard link, and then its own PART name taken off that same file. A test alone hands
+// runLoop another (`nameStep`), to see refused a file that is not its source under the name after the step, and a PART
+// name that could not be taken off (the lead's FC-60 of Dec 15, 2026, point 5). The command below hands in none, and no
+// flag, key or setting names one.
+const ownNameStep = { link: (part, to) => linkSync(part, to), takeOff: (part) => unlinkSync(part) };
 const partsLying = (paths) => paths.map((path) => `${path}${PART}`).filter((path) => existsSync(rootPath(path)));
 const lyingWords = (parts) => `${parts.join(' and ')} ${parts.length === 1 ? 'lies' : 'lie'} there from a run that did not end: this tool writes over none of it and removes none of it. Move ${parts.length === 1 ? 'that file' : 'those files'} away yourself, then run again`;
 
 /** Copies each of `copies` ({ what, source, to, bytes, sha256 }) the way told above. Gives what was read under each name after the step; throws `stop(words)`. */
-function placeCopies({ copies, copier, stop }) {
+function placeCopies({ copies, copier, nameStep, stop }) {
   const parts = copies.map((copy) => ({ copy, part: `${copy.to}${PART}` }));
   // The tool's own copier fails where a file lies under that name, so no PART file is ever written over.
   for (const { copy, part } of parts) copier(rootPath(copy.source), rootPath(part));
@@ -90,24 +97,25 @@ function placeCopies({ copies, copier, stop }) {
   const placed = new Map();
   for (const [index, { copy, part }] of parts.entries()) {
     const rest = () => { const left = parts.slice(index).map((row) => row.part); const done = [...placed.keys()]; return `${done.length ? `Under ${done.length === 1 ? 'its name' : 'their names'} by this run, proven: ${done.join(' and ')}. ` : ''}Proven, and still under the tool's own name: ${stay(left)}.`; };
-    try { linkSync(rootPath(part), rootPath(copy.to)); } catch (error) {
+    try { nameStep.link(rootPath(part), rootPath(copy.to)); } catch (error) {
       throw stop(error?.code === 'EEXIST'
         ? `a file came to stand at ${copy.to} after this run looked there: it is not written over and not removed, and ${copy.what} did not take its name. ${rest()}`
         : `${part} could not take its name ${copy.to} (${error?.code ?? error?.message}). ${rest()}`);
     }
-    try { unlinkSync(rootPath(part)); } catch (error) {
+    // Under its name: there, and by length and sha256 its source still. Read before the tool's own name is taken off and
+    // before any record says so (the lead's FC-61 of Dec 15, 2026, row 1): after a read that fails both names stand.
+    const there = fileOf(copy.to); const fault = copyFault({ source: copy, copy: there });
+    if (fault) throw stop(`${copy.what} at ${copy.to} is not its source ${copy.source} after it took its name: ${fault}. It is NOT proven. The tool's own name was not taken off and nothing is removed: both names stand, ${copy.to} and ${part}. ${rest()}`);
+    try { nameStep.takeOff(rootPath(part)); } catch (error) {
       throw stop(`${copy.what} stands under its name ${copy.to}, but the tool's own name ${part} could not be taken off it (${error?.code ?? error?.message}): the same file stands under both names. Nothing further was done, and no record was written.`);
     }
-    // Under its name: there, and by length and sha256 its source still, before any record says so.
-    const there = fileOf(copy.to); const fault = copyFault({ source: copy, copy: there });
-    if (fault) throw stop(`${copy.what} at ${copy.to} is not its source ${copy.source} after it took its name: ${fault}. It stays where it lies, for this tool removes nothing there; it is NOT proven, and no record was written.`);
     placed.set(copy.to, there);
   }
   return placed;
 }
 
 /** The copy step: the two files of a finished loop of the film tier into `deliverFolder`, each copy proven under the tool's own name before it takes its own (placeCopies). No file under that folder is written over, and none is removed. */
-function deliverStep({ config, code, settings, names, deliverFolder, freeGb, when, say, copier }) {
+function deliverStep({ config, code, settings, names, deliverFolder, freeGb, when, say, copier, nameStep }) {
   const stop = (words) => new Error(`loop --deliver stops: ${words}. Nothing was copied.`);
   const loop = readJson(`${settings.folder}/${LOOP_RECORD}`); const screenshot = readJson(`${settings.folder}/${SCREENSHOT_RECORD}`);
   const files = { loop: typeof loop?.file === 'string' ? fileOf(loop.file) : null, screenshot: typeof screenshot?.file === 'string' ? fileOf(screenshot.file) : null };
@@ -131,7 +139,7 @@ function deliverStep({ config, code, settings, names, deliverFolder, freeGb, whe
   if (toWrite > 0 && (typeof free !== 'number' || !Number.isFinite(free))) throw stop('the free disk of this machine could not be read');
   if (toWrite > (free - keep) * 1e9) throw stop(`the copies are ${toWrite} bytes, and this machine has ${free.toFixed(1)} GB free, of which ${keep} GB stay free (work.freeDiskGb)`);
   mkdirSync(rootPath(deliverFolder), { recursive: true });
-  const placed = placeCopies({ copies: copies.filter((copy) => !copy.there), copier, stop: (words) => new Error(`loop --deliver stops: ${words}`) });
+  const placed = placeCopies({ copies: copies.filter((copy) => !copy.there), copier, nameStep, stop: (words) => new Error(`loop --deliver stops: ${words}`) });
   const rows = [];
   for (const copy of copies) {
     const read = placed.get(copy.to) ?? fileOf(copy.to);
@@ -154,10 +162,11 @@ function deliverStep({ config, code, settings, names, deliverFolder, freeGb, whe
  * list, sha256 }: stress-run.mjs, readWalkTake); `takeFormat()` gives the name the walk gives its take file;
  * `keptText()` gives the text of tools/kept-take.json. `folder` is the loop's folder under out/work and
  * `deliverFolder` the delivery's; `args`, for a test alone, is the line of arguments the chunk is encoded by;
- * `copier(from, to)`, for a test alone, stands in for the tool's own copy (ownCopy), which is the default.
+ * `copier(from, to)`, for a test alone, stands in for the tool's own copy (ownCopy), which is the default;
+ * `nameStep` ({ link(part, to), takeOff(part) }), for a test alone, for the tool's own step to the name (ownNameStep).
  * Returns { step, lines, ... }; throws in words where the run is refused or a step fails.
  */
-export async function runLoop({ flags, config, code, draw = null, freeGb, when, say = () => {}, readTake, takeFormat, keptText, folder = LOOP_FOLDER, deliverFolder = DELIVER_FOLDER, walkTake = WALK_TAKE, args, copier = ownCopy }) {
+export async function runLoop({ flags, config, code, draw = null, freeGb, when, say = () => {}, readTake, takeFormat, keptText, folder = LOOP_FOLDER, deliverFolder = DELIVER_FOLDER, walkTake = WALK_TAKE, nameStep = ownNameStep, args, copier = ownCopy }) {
   const step = stepOf(flags);
   const tier = flags.tier;
   // The film tier: every step stops while something is not there yet, all of it named at once (FC-46, point 11).
@@ -169,7 +178,7 @@ export async function runLoop({ flags, config, code, draw = null, freeGb, when, 
   if (!/^[0-9a-f]{40}$/.test(code?.commit ?? '')) throw new Error('git names no commit here: the loop is keyed by the commit of the code that draws it, and its records name that commit');
   if (code.changed !== false) throw new Error('tracked files differ from the commit: the loop is drawn and delivered from a clean working copy alone, so that its records name the commit that made it');
   const names = loopNames({ config, width: settings.width, height: settings.height });
-  if (step === 'deliver') return deliverStep({ config, code, settings, names, deliverFolder, freeGb, when, say: (line) => say(line), copier });
+  if (step === 'deliver') return deliverStep({ config, code, settings, names, deliverFolder, freeGb, when, say: (line) => say(line), copier, nameStep });
 
   const length = lengthOf({ config, tier, flag: flags.seconds });
   const source = sourceOf({ flags, config });
@@ -274,7 +283,7 @@ export async function runLoop({ flags, config, code, draw = null, freeGb, when, 
 
   // The loop under its delivery name, a copy of the chunk's file, proven before it takes that name (placeCopies); then
   // the working copies and the screenshot.
-  const loopThere = placeCopies({ copies: [{ what: 'the loop', source: chunk.file, to: loopFile, bytes: proven.bytes, sha256: proven.sha256 }], copier, stop: (words) => new Error(`The loop gets no record: ${words}`) }).get(loopFile);
+  const loopThere = placeCopies({ copies: [{ what: 'the loop', source: chunk.file, to: loopFile, bytes: proven.bytes, sha256: proven.sha256 }], copier, nameStep, stop: (words) => new Error(`The loop gets no record: ${words}`) }).get(loopFile);
   const cuts = crops.map((crop) => {
     const to = `${settings.folder}/${crop.file}`;
     execFileSync('ffmpeg', cropArgs({ settings, from: rootPath(loopFile), to: rootPath(to), crop }), { stdio: ['ignore', 'pipe', 'pipe'] });
