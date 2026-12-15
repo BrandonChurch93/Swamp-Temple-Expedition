@@ -651,8 +651,11 @@ def stone():
     points 8 and 9): a river stone made by rule alone. A ball of few faces, pressed flatter and a little narrower one
     way, its underside flatter than its top and cut to a flat it rests on, dented by a few hollows whose places, widths
     and depths come from one seed (tools.json, looseStone). No picture is read. +Z up; its widest measure, across X, is
-    the config's (hands.build.stones.acrossM); its origin is the middle of its own box. It wears the look's surface of
-    the disc's stone by that name, and with --sheets a colour sheet of its own under its file's name."""
+    the config's (hands.build.stones.acrossM). Its origin is the middle of the box the walk measures a stone with, that
+    measure on every side, as each hook's origin is the middle of its box: the stone stands inside that box, in its
+    middle across, on its floor, so the file is laid on the place the state gives the stone as it is, and a stone that
+    lies rests on the floor it lies on. It wears the look's surface of the disc's stone by that name, and with --sheets
+    a colour sheet of its own under its file's name."""
     N = T['looseStone']; across = at(T['config']['stoneAcross']); A = N['around']; rows = N['rows']; D = N['dents']; rnd = random.Random(N['seed'])
     def step(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
     dents = []
@@ -671,15 +674,17 @@ def stone():
         rings.append(ring)
     pts = [p for ring in rings for p in ring]
     lo = [min(p[i] for p in pts) for i in range(3)]; hi = [max(p[i] for p in pts) for i in range(3)]
-    grow = across / (hi[0] - lo[0]); mid = Vector([(lo[i] + hi[i]) / 2 for i in range(3)])       # as wide as the config says, whatever the hollows took; the origin at the middle of the box
+    grow = across / (hi[0] - lo[0])                                       # as wide as the config says, whatever the hollows took
+    mid = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2] + across / grow / 2))       # the origin: the middle across, and half the measure over its underside
     rings = [[(p - mid) * grow for p in ring] for ring in rings]
     sh = Shape(); sh.loft(rings, 'looseStone'); ob = sh.mesh('stone')
     lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
     if abs((hi[0] - lo[0]) - across) > 1e-6: raise SystemExit('the stone is %.6f m across, not the %.6f m of the config' % (hi[0] - lo[0], across))
     for i in (1, 2):
         if hi[i] - lo[i] > across + 1e-9: raise SystemExit('the stone is wider on axis %d (%.6f m) than across (%.6f m)' % (i, hi[i] - lo[i], across))
-    for i in range(3):
-        if abs(lo[i] + hi[i]) > 1e-6: raise SystemExit('the stone\'s origin is not the middle of its box on axis %d: %.6f to %.6f' % (i, lo[i], hi[i]))
+    for i in (0, 1):
+        if abs(lo[i] + hi[i]) > 1e-6: raise SystemExit('the stone does not stand in the middle of its box on axis %d: %.6f to %.6f' % (i, lo[i], hi[i]))
+    if abs(lo[2] + across / 2) > 1e-6: raise SystemExit('the stone\'s underside lies at %.6f m, not on the floor of its box, %.6f m' % (lo[2], -across / 2))
     rest = [v.co for v in ob.data.vertices if v.co.z - lo[2] < 1e-7]       # the flat it rests on: the points at its lowest height
     rlo = [min(p[i] for p in rest) for i in range(2)]; rhi = [max(p[i] for p in rest) for i in range(2)]
     mean = [sum(v.co[i] for v in ob.data.vertices) / len(ob.data.vertices) for i in range(2)]

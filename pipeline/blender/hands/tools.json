@@ -3553,15 +3553,15 @@
   }
  },
  "looseStone": {
-  "note": "The loose stone (kit/03-METHOD.md, The hands and the tools; addendum 008, rule 15; the lead's ruling LR-12 of Dec 14, 2026, point 8): a river stone made by rule alone, tools.py --things stone, a file of its own beside its own record (stone.nodes.json), so that no other thing is made again with it. A ball of few faces, pressed flatter and a little narrower one way, its underside flatter than its top and cut to a flat it rests on, dented by a few hollows whose places, widths and depths come from one seed. Its widest measure is the config's (hands.build.stones.acrossM), across the file's x; its origin is the middle of its own box. No picture is read. The builder's starting numbers.",
+  "note": "The loose stone (kit/03-METHOD.md, The hands and the tools; addendum 008, rule 15; the lead's ruling LR-12 of Dec 14, 2026, point 8): a river stone made by rule alone, tools.py --things stone, a file of its own beside its own record (stone.nodes.json), so that no other thing is made again with it. A ball of few faces, pressed flatter and a little narrower one way, its underside flatter than its top and cut to a flat it rests on, dented by a few hollows whose places, widths and depths come from one seed. Its widest measure is the config's (hands.build.stones.acrossM), across the file's x. Its origin is the middle of the box the walk measures a stone with, that measure on every side: the stone stands inside it, in its middle across, on its floor, so the file is laid on the place the state gives the stone as it is and a stone that lies rests on its floor. It stands nearly as high as it is wide, since the walk measures it by that one number every way and the hand holds it by the top of that box. No picture is read. The builder's starting numbers.",
   "seed": 7,
   "around": 18,
   "rows": 11,
   "countNote": "around: points round the stone. rows: rings of points from its underside to its top. 18 by 11 is 360 triangles of the sides and 32 of the two ends.",
   "deep01": 0.84,
-  "high01": 0.68,
-  "under01": 0.55,
-  "rest01": 0.88,
+  "high01": 0.86,
+  "under01": 0.85,
+  "rest01": 0.9,
   "shapeNote": "Shares of the stone's width before the dents: deep01 how far it reaches the other way across, high01 how high it stands. under01: how far the underside bulges, as a share of the top's bulge. rest01: the flat it rests on is cut at this share of the underside's depth.",
   "dents": {
    "count": 7,
