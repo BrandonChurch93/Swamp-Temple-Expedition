@@ -189,3 +189,15 @@ RULED by the lead (SB-13 of Dec 14, 2026, points 1 to 3): the two files that pla
 - tests/sound/tracked.test.mjs and the gate's file sizes read the whole tree by what git tracks, and the runner's list of test files is `tests/**`: they reach the new folder as any other.
 - tests/apart-sound/held.test.mjs also holds that the folder has the files it names and no other, that a run of tests/sound does not reach it, and that no file left in tests/sound plays the whole take or opens a browser.
 
+MEASURED after the move, at 66fa85e24 (SB-13, point 2 b): tests/tools/sound-scratch.test.mjs alone, nothing beside it, three runs, each green 3 of 3. The case 'are gone after a run of the sound's tests' (the run within):
+
+| Run | The run within | The file |
+| --- | --- | --- |
+| 1 | 82.49 s | 83.37 s |
+| 2 | 86.68 s | 87.62 s |
+| 3 | 83.36 s | 84.20 s |
+| At main's head 65ccb543d, in a scratch worktree, once | 31.14 s | 31.99 s |
+
+Main has 18 test files in tests/sound, this line has 40. The run within is not under 80 s in any of the three runs, so by the lead's point 3 the numbers go to him and nothing is changed: the case on main and vitest.config.ts stand letter for letter. OPEN: the lead rules on a longer bound of its own. The heaviest files left in tests/sound, from one run of the folder (80.98 s, 41 files with the guard file of the new folder): sound-test-match.test.mjs 45.4 s, sound-test-videos.test.mjs 36.5 s, sampler.test.mjs 24.0 s, no-network-new.test.mjs 12.7 s (these four are this line's; each makes scratch folders by the helper's `workDir`, so the case's meaning needs them in the run within), no-network.test.mjs 12.6 s (on main), page-voice.test.ts 10.2 s.
+
+The hearing in a runner's whole run (SB-13, point 4), a reading and no change: vitest.config.ts names the files that run apart as "The test files that open a page of the whole world in a browser, themselves or through a tool they run. Each holds some gigabytes while its page is open". The hearing opens an empty page of a made-up site with a few modules of the sound's code, and no page of the whole world. The words do not fit it letter for letter, so no row was added. OPEN: the lead rules.
