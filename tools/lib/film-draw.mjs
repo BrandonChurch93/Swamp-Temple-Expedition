@@ -48,11 +48,21 @@ const FRAME = /^frame-\d{6}\.png$/;
 export class FrameTooLong extends Error {}
 /** Calls `fn` once `seconds` have gone by; gives the function that calls it off. */
 const afterSeconds = (seconds, fn) => { const timer = setTimeout(fn, seconds * 1000); return () => clearTimeout(timer); };
-/** `promise` as it settles, or the error of `late()` once `seconds` have gone by first; with no bound (null), `promise` itself. */
-const within = (promise, seconds, after, late) => (seconds === null ? promise : new Promise((resolve, reject) => {
-  const stop = after(seconds, () => reject(late()));
-  promise.then((value) => { stop(); resolve(value); }, (error) => { stop(); reject(error); });
-}));
+/**
+ * What `start()` asks for, as it settles, or the error of `late()` once `seconds` have gone by first; with no bound
+ * (null), what `start()` asks for and nothing else. `start` is the step that begins the ask: it is called here, once,
+ * so the row that asks reads as one (the lead's ruling FC-27 of Dec 14, 2026, point 2). An ask that comes after its
+ * bound is no one's any more: its end, whatever it is, is taken and dropped.
+ */
+const within = (start, seconds, after, late) => {
+  const asked = (async () => start())();
+  if (seconds === null) return asked;
+  asked.catch(() => {});
+  return new Promise((resolve, reject) => {
+    const stop = after(seconds, () => reject(late()));
+    asked.then((value) => { stop(); resolve(value); }, (error) => { stop(); reject(error); });
+  });
+};
 /** The name the film command wants for the frame at `index` of a chunk. */
 export const frameName = (index) => `frame-${String(index).padStart(6, '0')}.png`;
 /** The one view the page draws. */
@@ -184,10 +194,9 @@ export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, ga
       for (const i of todo) {
         room();
         const index = from + i;
-        const asked = page.frame(index);
-        // A frame that comes after its bound is no one's any more: its end, whatever it is, is taken and dropped.
-        if (frameSeconds !== null) asked.catch(() => {});
-        const drawn = await within(asked, frameSeconds, after, () => {
+        // Once a frame's bound has run out, the row below throws and the loop is left: no further frame is asked of
+        // this page; what follows is its close (the lead's ruling FC-27, point 3).
+        const drawn = await within(async () => await page.frame(index), frameSeconds, after, () => {
           tooLong = true;
           const there = Object.keys(list.frames).length;
           return new FrameTooLong(`chunk ${chunk.id} failed: frame ${index} of the take (${i + 1} of ${chunk.frames}) was not drawn within ${bound}. The page is closed and its place at the gate of the memory is given back. ${there === 0 ? 'No frame of the chunk is kept.' : `The ${there} frame(s) of the chunk drawn before it stay in ${chunk.framesFolder} with their list, and the next start draws the rest alone.`}`);
@@ -213,9 +222,7 @@ export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, ga
         // The page that did not draw in time may not close in time either: its closing gets the same bound, the gate
         // is given back whatever became of it, and the error that stands is the frame's.
         try {
-          const closing = Promise.resolve().then(() => page.close());
-          closing.catch(() => {});
-          await within(closing, frameSeconds, after, () => new Error(`it did not close within ${bound} either`));
+          await within(() => page.close(), frameSeconds, after, () => new Error(`it did not close within ${bound} either`));
         } catch (error) {
           say(`film: chunk ${chunk.id}: the page that did not draw in time was not closed (${error.message}); the gate is given back all the same, and it reads the memory the machine can give before the next page`);
         } finally { release(); }

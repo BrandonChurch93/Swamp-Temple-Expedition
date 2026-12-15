@@ -503,6 +503,43 @@ describe('the drawer of a chunk of the film', () => {
       expect(Object.keys(listOf(chunk).frames)).toEqual([]);
     });
 
+    it('asks no further frame of a page once a frame\'s bound has run out: what follows is the stop in words and the close of that page, and the frame that comes late is dropped (the lead\'s ruling FC-27, point 3)', async () => {
+      // A page whose frame 11 of the take comes only when `arrive()` is called: late, after its bound has run out.
+      const page = standIn();
+      let tell; let arrive;
+      page.reached = new Promise((resolve) => { tell = resolve; });
+      const draw = page.capture.drawFrame;
+      page.capture.drawFrame = (session, index) => {
+        if (index !== 11) return draw(session, index);
+        page.order.push(`frame ${index}`); page.calls.frames.push(index); tell();
+        return new Promise((resolve) => { arrive = () => { const png = frameBytes(index); resolve({ png, sha256: sha(png), seconds: 0.25, width: W, height: H }); }; });
+      };
+      const clock = clockOf();
+      const gate = gateOf(page);
+      const chunk = chunkOf('no-frame-after-the-bound', { frames: 4, from: 10 });
+      const end = drawerOf(page, { gate, frameSeconds: 600, frameSecondsAt: AT, after: clock.after })(chunk, settings).then(() => null, (error) => error);
+      await page.reached;
+      await turn();
+      const before = page.order.length;
+      expect(page.order.at(-1)).toBe('frame 11');
+      clock.fire();
+      const error = await end;
+      expect(error).toBeInstanceOf(FrameTooLong);
+      expect(error.message).toMatch(/^chunk s01 failed: frame 11 of the take \(2 of 4\) was not drawn within 600 s \(tools\.film\.trial\.frameSeconds\)\. /);
+      // Of this page two frames were asked, 10 and 11, and behind the frame whose bound ran out comes its close alone.
+      expect(page.calls.frames).toEqual([10, 11]);
+      expect(page.order.slice(before)).toEqual(['close', 'gate out']);
+      // The frame comes after all. It is no one's: no file, no row, and still no next frame asked of that page.
+      arrive();
+      await turn();
+      await turn();
+      expect(page.calls.frames).toEqual([10, 11]);
+      expect(page.order.slice(before).filter((row) => /^frame /.test(row))).toEqual([]);
+      expect([page.calls.closed, gate.released]).toEqual([1, 1]);
+      expect(names(chunk)).toEqual([frameName(0)]);
+      expect(Object.keys(listOf(chunk).frames)).toEqual([frameName(0)]);
+    });
+
     it('calls every bound off where every frame comes in time, asks for no clock where no bound is handed in, and takes a number above 0 alone', async () => {
       const page = standIn();
       const clock = clockOf();
