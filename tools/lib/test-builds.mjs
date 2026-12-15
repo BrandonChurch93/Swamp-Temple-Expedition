@@ -5,9 +5,10 @@
 // the folders that the file's own text names for its builds are removed. Nothing is removed while a file that
 // names the same folder has still to end, and nothing of a file that ended red: the reporter leaves its folders
 // and names them in one line. It says a folder is left for its builder only where that folder still stands at
-// that moment. The build folder of a file that builds the site is gone by then in every run, green or red
-// (tools/lib/own-builds.mjs, the lead's mail of Dec 15, 2026); of such a folder the line says that it was removed
-// when the file ended. No test is changed by it and none reads what another built.
+// that moment. Of a folder that is not there the line says that and no more. Such is the build folder of a file
+// that builds the site, which goes when its file ends in every run, green or red (tools/lib/own-builds.mjs, the
+// lead's mail of Dec 15, 2026), and such is a folder that was never written, where the file stopped before it.
+// No test is changed by it and none reads what another built.
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { relative, sep } from 'node:path';
 import { rootPath } from './config.mjs';
@@ -78,7 +79,7 @@ export default class TestBuilds {
     this.open.delete(file);
     if (!names.length) return;
     if (!testModule.ok()) {
-      // Said as it is at this moment: a folder that stands is left, a folder that is gone is not called left.
+      // Said as it is at this moment: a folder that stands is left; a folder that is not there is called neither left nor removed.
       for (const name of names) (existsSync(`${this.root}${sep}${name}`) ? this.kept : this.gone).push(`${WORK.join('/')}/${name} (${relative(rootPath(), file)})`);
       return;
     }
@@ -87,6 +88,6 @@ export default class TestBuilds {
 
   onTestRunEnd() {
     if (this.kept.length) console.log(`test builds: left for its builder, the file ended red: ${this.kept.join(', ')}`);
-    if (this.gone.length) console.log(`test builds: removed when the file ended, which ended red: ${this.gone.join(', ')}`);
+    if (this.gone.length) console.log(`test builds: not there when the file ended, which ended red: ${this.gone.join(', ')}`);
   }
 }

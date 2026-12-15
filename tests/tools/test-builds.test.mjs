@@ -52,9 +52,10 @@ describe('the builds a test file writes', () => {
     expect(existsSync(join(root, 'walk'))).toBe(true);
   });
 
-  it('go when their file ends green, stay and are named when it ends red', () => {
+  it('go when their file ends green; of a red file the folder that stands is named as left, and the folder that is not there as not there', () => {
     // A red file's folder is said to be left for its builder only where it still stands at that moment. Where it
-    // is gone, as the folder of a file that builds the site is (tools/lib/own-builds.mjs), the row says so.
+    // is not there, the row says that and no more: the folder of a file that builds the site has been removed by
+    // then (tools/lib/own-builds.mjs), and the folder of a file that stopped before it wrote one never was.
     const reporter = new TestBuilds();
     const root = room();
     reporter.root = root;
@@ -73,13 +74,15 @@ describe('the builds a test file writes', () => {
     // The reporter removes nothing of a red file itself: the folder that stood still stands.
     expect(existsSync(join(root, 'test-sample-red-stands', 'index.html'))).toBe(true);
     const left = lines.filter((line) => /left for its builder/.test(line));
-    const removed = lines.filter((line) => /removed when the file ended/.test(line));
+    const absent = lines.filter((line) => /not there/.test(line));
     expect(left.length).toBe(1);
     expect(left[0]).toMatch(/left for its builder, the file ended red: out\/work\/test-sample-red-stands \(/);
     expect(left[0]).not.toMatch(/test-never-there-red/);
-    expect(removed.length).toBe(1);
-    expect(removed[0]).toMatch(/removed when the file ended, which ended red: out\/work\/test-never-there-red \(/);
-    expect(removed[0]).not.toMatch(/test-sample-red-stands/);
+    expect(absent.length).toBe(1);
+    expect(absent[0]).toMatch(/^test builds: not there when the file ended, which ended red: out\/work\/test-never-there-red \(/);
+    expect(absent[0]).not.toMatch(/test-sample-red-stands/);
+    // Of a folder that is not there the reporter does not say how that came: it was not seen to be removed.
+    expect(lines.join('\n')).not.toMatch(/removed/);
     expect(lines.length).toBe(2);
   });
 });
