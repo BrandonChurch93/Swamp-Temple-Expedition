@@ -1467,7 +1467,7 @@ export const CHECKS = {
 /** Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }. */
 export function runGate(ctx, phase) {
   const gate = gateOf(ctx.read('kit/08-BUILD-ORDER.md') || '', phase);
-  if (!gate) return { phase: Number(phase), name: null, results: [{ line: `the gate of phase ${phase}`, status: FAIL, evidence: `kit/08-BUILD-ORDER.md holds no "Done when" line for a phase ${phase}` }], pass: false, exitCode: 1 };
+  if (!gate) return { phase: Number(phase), name: null, results: [{ line: `the gate of phase ${phase}`, status: FAIL, evidence: `kit/08-BUILD-ORDER.md holds no "Done when" line for a phase ${phase}` }], pass: false, failed: 1, absent: 0, exitCode: 1 };
   let testsResult = null;
   const context = { ...ctx, tests: () => { if (!testsResult) testsResult = checkTests(ctx); return testsResult; } };
   const set = CHECKS[gate.phase] || { gate: [], machine: machineAlways };
