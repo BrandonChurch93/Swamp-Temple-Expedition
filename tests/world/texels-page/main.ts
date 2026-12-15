@@ -34,6 +34,8 @@ interface Scene {
   heightPx: number;
   fovWidthDegrees: number;
   walls: Wall[];
+  /** The set distance at which every wall is reckoned straight on, in metres (TX-2, point 7); with none each is reckoned where it stands. */
+  heldAtM?: number;
 }
 
 const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false });
@@ -99,7 +101,7 @@ function draw(scene: Scene): { width: number; height: number; base64: string; dr
   root.add(new THREE.DirectionalLight(0xffeecc, 3), new THREE.AmbientLight(0x334455, 2));
   for (const wall of scene.walls) root.add(wallOf(wall));
   root.updateMatrixWorld(true);
-  pass.draw({ frame: { renderer }, camera, height, sceneTarget: target }, root);
+  pass.draw({ frame: { renderer }, camera, height, sceneTarget: target }, root, scene.heldAtM ?? null);
   const rgba = new Uint8Array(width * height * 4);
   renderer.readRenderTargetPixels(target, 0, 0, width, height, rgba);
   // Rows from the top, three bytes a pixel, as the page's own `pixels()` hands a picture on.

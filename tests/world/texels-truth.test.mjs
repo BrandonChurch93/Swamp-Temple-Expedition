@@ -1,4 +1,4 @@
-// The truth tests of the `texels` view (the lead's ruling TX-1 of Dec 14, 2026, rule 10): small scenes of known
+// The truth tests of the `texels` view (the lead's rulings TX-1, rule 10, and TX-2, points 1 and 7, of Dec 14, 2026): small scenes of known
 // sizes are drawn in the browser by the view's own pass (src/world/texels.ts, through tests/world/texels-page/),
 // read by the one code module (src/world/texel-code.mjs), and held to numbers worked out here by hand, from the
 // geometry alone: no line of the view's program is used to make them.
@@ -17,7 +17,7 @@ const FORMAT = { widthPx: config.formats.sceneStill.width, heightPx: config.form
 const DRAWN = { widthPx: FORMAT.widthPx / 2, heightPx: FORMAT.heightPx / 2, fovWidthDegrees: FORMAT.fovWidthDegrees };
 /** The focal length of the format, in its pixels: the angle one pixel takes at the picture's middle is one over it. */
 const F = focalPx(FORMAT.widthPx, FORMAT.fovWidthDegrees);
-/** The rule's bound on a truth test: within 2 parts in 100. The code reads a number back as the lower end of its step, so never higher. */
+/** The rule's bound on a truth test: within 2 parts in 100. The code reads a number back as the lower end of its step, and the view writes it less its sums' unsure share (TEXELS_SUMS_SHARE of src/world/texels.ts): never higher than the hand number. */
 const WITHIN = 0.02;
 
 const DIST = rootPath('out', 'work', 'test-texels-truth', 'dist');
@@ -44,8 +44,8 @@ afterAll(async () => {
  * top, its number as the format's: the number written for the picture as drawn, times the drawn picture's focal
  * length over the format's (the one factor of src/world/texel-code.mjs, formatTimes).
  */
-async function drawn(walls, size = DRAWN) {
-  const got = await page.evaluate((scene) => window.texelsTruth.draw(scene), { ...size, walls });
+async function drawn(walls, size = DRAWN, more = {}) {
+  const got = await page.evaluate((scene) => window.texelsTruth.draw(scene), { ...size, walls, ...more });
   const rgb = Buffer.from(got.base64, 'base64');
   // The pass's own focal length is the picture's: half its width over the tangent of half its width of view.
   expect(got.drawn.focalPx / focalPx(size.widthPx, size.fovWidthDegrees)).toBeCloseTo(1, 5);
@@ -58,10 +58,21 @@ async function drawn(walls, size = DRAWN) {
   return { ...got, rgb, at };
 }
 
+/** The directions of the picture tried one by one, over half a turn, and half the step between two of them. */
+const SWEEP = 3600;
+const SWEEP_HALF_STEP = Math.PI / SWEEP / 2;
+
 /**
  * The hand number of a pixel of the FORMAT that shows a flat wall: the wall's plane is cut by the four rays through
  * the middles of the pixel's four sides; the two steps across the pixel (left to right, top to bottom) are the two
- * sides of what the pixel covers; the narrow width is its area over its longer side; that over one texture point.
+ * sides of what the pixel covers. A step of one pixel in the direction (cos t, sin t) of the picture covers
+ * cos t times the one side plus sin t times the other; the width asked is the LEAST length of that over every
+ * direction (TX-2, point 1), over one texture point. `exact`: that least, found by its closed form (the smaller
+ * singular value of the two sides laid side by side: with a, c the sides' squared lengths and b their product,
+ * the area over the root of half of a + c + root((a - c)^2 + 4 b^2)). `swept`: the same least found with no
+ * closed form, by trying SWEEP directions: never under the exact one, and over it by no more than half a step off the
+ * least direction gives (`stretch`: the longest distance a step of one pixel covers, over the least).
+ * `longerSide`: the area over the longer side, which the view gave before TX-2: never under the exact one.
  * `x`, `y`: the pixel of the format, in pixels from the picture's middle (right and down).
  */
 function handNumber({ x, y, point, normal, pointM }) {
@@ -75,7 +86,18 @@ function handNumber({ x, y, point, normal, pointM }) {
   const down = side(hit(x, y - 0.5), hit(x, y + 0.5));
   const cross = [across[1] * down[2] - across[2] * down[1], across[2] * down[0] - across[0] * down[2], across[0] * down[1] - across[1] * down[0]];
   const area = Math.hypot(...cross);
-  return area / Math.max(Math.hypot(...across), Math.hypot(...down)) / pointM;
+  const a = across[0] ** 2 + across[1] ** 2 + across[2] ** 2;
+  const c = down[0] ** 2 + down[1] ** 2 + down[2] ** 2;
+  const b = across[0] * down[0] + across[1] * down[1] + across[2] * down[2];
+  const longest = Math.sqrt((a + c + Math.hypot(a - c, 2 * b)) / 2);
+  const exact = area / longest / pointM;
+  let swept = Infinity;
+  for (let i = 0; i < SWEEP; i += 1) {
+    const t = (i * Math.PI) / SWEEP;
+    swept = Math.min(swept, Math.hypot(...[0, 1, 2].map((k) => Math.cos(t) * across[k] + Math.sin(t) * down[k])) / pointM);
+  }
+  // `stretch`: the longest distance a step of one pixel covers over the least one.
+  return { exact, swept, stretch: (longest * longest) / area, longerSide: area / Math.max(Math.hypot(...across), Math.hypot(...down)) / pointM };
 }
 
 /** The pixel of the drawn picture whose middle is `x`, `y` pixels of the FORMAT from the picture's middle. */
@@ -96,7 +118,7 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
     expect(hand).toBeCloseTo(1.0544, 3);
     const read = got.at(...drawnPixel(0, 0));
     expect(read.cls).toBe(TEXEL_MEASURED);
-    expect(read.number).toBeLessThanOrEqual(hand * (1 + 1e-6));
+    expect(read.number).toBeLessThanOrEqual(hand);
     expect(read.number).toBeGreaterThanOrEqual(hand * (1 - WITHIN));
     // A wall that faces the eye is covered by the same square everywhere: every pixel of it reads the same step.
     const steps = new Set();
@@ -110,7 +132,7 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
     const got = await drawn([{ at: [0, 0, -4], yawDegrees: 0, sizeM: [24, 16], ...SHEET }]);
     const hand = (4 / F) / SHEET_POINT_M;
     const read = got.at(...drawnPixel(0, 0));
-    expect(read.number).toBeLessThanOrEqual(hand * (1 + 1e-6));
+    expect(read.number).toBeLessThanOrEqual(hand);
     expect(read.number).toBeGreaterThanOrEqual(hand * (1 - WITHIN));
     expect(read.number / near).toBeGreaterThan(2 * (1 - WITHIN));
     expect(read.number / near).toBeLessThan(2 * (1 + WITHIN));
@@ -124,31 +146,33 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
       const got = await drawn([{ at: [0, 0, -2], yawDegrees: 0, sizeM: [40, 40], ...SHEET }], size);
       const read = got.at(Math.floor(size.widthPx / 2), Math.floor(size.heightPx / 2));
       expect(read.cls).toBe(TEXEL_MEASURED);
-      expect(read.number).toBeLessThanOrEqual(hand * (1 + 1e-4));
+      expect(read.number).toBeLessThanOrEqual(hand);
       expect(read.number).toBeGreaterThanOrEqual(hand * (1 - WITHIN));
       rows.push(`${size.widthPx}x${size.heightPx} at ${size.fovWidthDegrees} degrees read ${read.number.toFixed(4)}`);
     }
     console.log(`texels truth: the wall from 2 m, by hand ${hand.toFixed(4)} for the format: ${rows.join('; ')}`);
   });
 
-  it('the same wall slanted by 60 degrees: the exact narrow width of what each pixel covers, at the middle and off it, and never higher', async () => {
+  it('the same wall slanted by 60 degrees: the least distance a step of one pixel covers over every direction, at the middle and off it, and the read never above the exact one (TX-2, point 1)', async () => {
     const yaw = 60;
     const got = await drawn([{ at: [0, 0, -2], yawDegrees: yaw, sizeM: [40, 30], ...SHEET }]);
     const normal = [Math.sin((yaw * Math.PI) / 180), 0, Math.cos((yaw * Math.PI) / 180)];
     // At the middle the wall's slant stretches what the pixel covers across, and leaves its height as it was:
-    // the narrow width is the same 2 m over the focal length as on the wall that faces the eye.
+    // the least step is the one straight down, the same 2 m over the focal length as on the wall that faces the eye.
     const [mx, my] = drawnPixel(0, 0);
     const middle = got.at(mx, my);
     const [fx, fy] = formatPlace(mx, my);
-    const handMiddle = handNumber({ x: fx, y: fy, point: [0, 0, -2], normal, pointM: SHEET_POINT_M });
+    const handMiddle = handNumber({ x: fx, y: fy, point: [0, 0, -2], normal, pointM: SHEET_POINT_M }).exact;
     expect(handMiddle).toBeGreaterThan(((2 / F) / SHEET_POINT_M) * 0.999);
     expect(handMiddle).toBeLessThan(((2 / F) / SHEET_POINT_M) * 1.001);
-    expect(middle.number).toBeLessThanOrEqual(handMiddle * (1 + 1e-4));
+    expect(middle.number).toBeLessThanOrEqual(handMiddle);
     expect(middle.number).toBeGreaterThanOrEqual(handMiddle * (1 - WITHIN));
     // Off the middle, over the whole picture: each pixel that shows the wall against its own hand number.
     let seen = 0;
     let worstLow = 0;
-    let worstHigh = 0;
+    let worstHigh = -Infinity;
+    let above = 0;
+    let sweptOver = 0;
     const rows = [];
     for (let py = 3; py < got.height; py += 19) {
       for (let px = 3; px < got.width; px += 23) {
@@ -156,36 +180,50 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
         if (read.edge || read.cls !== TEXEL_MEASURED) continue;
         const [x, y] = formatPlace(px, py);
         const hand = handNumber({ x, y, point: [0, 0, -2], normal, pointM: SHEET_POINT_M });
+        // The closed form is the least over the directions: trying them one by one finds nothing under it, and comes
+        // to it as near as the directions tried lie: a direction an angle d off the least one covers the least
+        // distance times the root of 1 + (stretch squared - 1) sin squared d, and one of those tried is within half a step.
+        expect(hand.swept).toBeGreaterThanOrEqual(hand.exact * (1 - 1e-12));
+        expect(hand.swept).toBeLessThanOrEqual(hand.exact * Math.sqrt(1 + (hand.stretch ** 2 - 1) * Math.sin(SWEEP_HALF_STEP) ** 2) * (1 + 1e-9));
+        sweptOver = Math.max(sweptOver, hand.swept / hand.exact - 1);
+        expect(hand.longerSide).toBeGreaterThanOrEqual(hand.exact * (1 - 1e-12));
         seen += 1;
-        worstLow = Math.max(worstLow, 1 - read.number / hand);
-        worstHigh = Math.max(worstHigh, read.number / hand - 1);
-        if (rows.length < 3 && Math.abs(x) > 900) rows.push(`at ${x}, ${y} of the format by hand ${hand.toFixed(4)}, read ${read.number.toFixed(4)}`);
+        if (read.number > hand.exact) above += 1;
+        worstLow = Math.max(worstLow, 1 - read.number / hand.exact);
+        worstHigh = Math.max(worstHigh, read.number / hand.exact - 1);
+        if (rows.length < 3 && Math.abs(x) > 900) rows.push(`at ${x}, ${y} of the format by hand ${hand.exact.toFixed(4)}, read ${read.number.toFixed(4)}`);
       }
     }
     expect(seen).toBeGreaterThan(500);
     expect(worstLow).toBeLessThanOrEqual(WITHIN);
-    // Never higher than exact, but for what the program's own arithmetic (32 bits) leaves: under 5 parts in 10000.
-    expect(worstHigh).toBeLessThan(0.0005);
-    // The reckoning of rule 2 by its plain words (the distance from the camera to the point, times the angle a pixel
-    // of the format takes there the narrower way: off the picture's middle a pixel takes its narrower angle along
-    // the line to the middle, the squared cosine of the angle off the middle over the focal length) is never over
-    // the exact narrow width of what the pixel covers; the view gives the exact one. Shown on this wall at a pixel
-    // far off the middle, by hand both ways.
+    // Never above the exact one, at any pixel read: the view takes its own sums' unsure share off before it writes.
+    expect(above).toBe(0);
+    expect(worstHigh).toBeLessThanOrEqual(0);
+    // The pixel of the first hand-in's row 11, far off the middle, by hand three ways. The reckoning of TX-1's rule 2
+    // by its plain words (the distance from the camera to the point, times the angle a pixel of the format takes
+    // there the narrower way: the squared cosine of the angle off the middle over the focal length) is under the
+    // exact one, because it takes the surface as facing the ray; the area over the longer side, which the view gave
+    // before TX-2, is over it, because the patch here is no rectangle. The view gives the exact one.
     const [qx, qy] = drawnPixel(-900, -500);
     const [x, y] = formatPlace(qx, qy);
-    const exact = handNumber({ x, y, point: [0, 0, -2], normal, pointM: SHEET_POINT_M });
+    expect([x, y]).toEqual([-899, -500]);
+    const hand = handNumber({ x, y, point: [0, 0, -2], normal, pointM: SHEET_POINT_M });
     const ray = [x / F, -y / F, -1];
     const t = (normal[2] * -2) / (normal[0] * ray[0] + normal[2] * ray[2]);
     expect(t).toBeGreaterThan(0);
     const cos = 1 / Math.hypot(...ray);
     const plain = (t * Math.hypot(...ray) * cos * cos) / F / SHEET_POINT_M;
+    // By hand: the least step 0.5424 texture points, the plain reckoning 0.5172, the area over the longer side 0.5712.
+    expect(hand.exact).toBeCloseTo(0.5424, 4);
+    expect(plain).toBeCloseTo(0.5172, 4);
+    expect(hand.longerSide).toBeCloseTo(0.5712, 4);
     const off = got.at(qx, qy);
     expect(off.cls).toBe(TEXEL_MEASURED);
-    expect(plain).toBeLessThan(exact);
-    expect(off.number).toBeLessThanOrEqual(exact * (1 + 1e-4));
-    expect(off.number).toBeGreaterThanOrEqual(exact * (1 - WITHIN));
+    expect(off.number).toBeLessThanOrEqual(hand.exact);
+    expect(off.number).toBeGreaterThanOrEqual(hand.exact * (1 - WITHIN));
     expect(off.number).toBeGreaterThan(plain);
-    console.log(`texels truth: the wall slanted 60 degrees: at the middle by hand ${handMiddle.toFixed(4)}, read ${middle.number.toFixed(4)}; ${seen} pixels over the picture, the lowest read ${(100 * worstLow).toFixed(2)} parts in 100 under its hand number, the highest ${(100 * worstHigh).toFixed(3)} over; ${rows.join('; ')}; at ${x}, ${y} by hand ${exact.toFixed(4)}, read ${off.number.toFixed(4)}, against ${plain.toFixed(4)} by the distance times the pixel's narrower angle`);
+    expect(off.number).toBeLessThan(hand.longerSide);
+    console.log(`texels truth: the wall slanted 60 degrees: at the middle by hand ${handMiddle.toFixed(4)}, read ${middle.number.toFixed(4)}; ${seen} pixels over the picture, ${above} read above the exact one, the lowest read ${(100 * worstLow).toFixed(2)} parts in 100 under its hand number, the highest ${(100 * -worstHigh).toFixed(3)} parts in 100 under it; trying 3600 directions one by one comes within ${(1e6 * sweptOver).toFixed(2)} parts in a million of the closed form; ${rows.join('; ')}; at ${x}, ${y} of the format the exact one ${hand.exact.toFixed(4)}, read ${off.number.toFixed(4)}, the plain reckoning ${plain.toFixed(4)}, the area over the longer side ${hand.longerSide.toFixed(4)}`);
   });
 
   it('a wall with no sheet: the pixel\'s width over the look\'s fineM; and over a recipe\'s own shorter grain where it has one', async () => {
@@ -193,12 +231,12 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
     const handFine = (2 / F) / 0.03;
     const readFine = fine.at(...drawnPixel(0, 0));
     expect(readFine.cls).toBe(TEXEL_MEASURED);
-    expect(readFine.number).toBeLessThanOrEqual(handFine * (1 + 1e-6));
+    expect(readFine.number).toBeLessThanOrEqual(handFine);
     expect(readFine.number).toBeGreaterThanOrEqual(handFine * (1 - WITHIN));
     const grain = await drawn([{ at: [0, 0, -2], yawDegrees: 0, sizeM: [12, 8], fineM: 0.03, grainM: [0.006, 0.02] }]);
     const handGrain = (2 / F) / 0.006;
     const readGrain = grain.at(...drawnPixel(0, 0));
-    expect(readGrain.number).toBeLessThanOrEqual(handGrain * (1 + 1e-6));
+    expect(readGrain.number).toBeLessThanOrEqual(handGrain);
     expect(readGrain.number).toBeGreaterThanOrEqual(handGrain * (1 - WITHIN));
     expect(grain.drawn.surfaces['wall recipe'].from).toContain('grainM[0]');
     expect(fine.drawn.surfaces['wall recipe'].from).toContain('surfaces.fineM');
@@ -217,7 +255,7 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
         const got = await drawn([{ at: [0, 0, -2], yawDegrees: 0, sizeM: [0.8, 0.4], sheetPx: [512, 512], repeats: [1, 1], quarterTurn, as }]);
         const read = got.at(...drawnPixel(0, 0));
         expect(read.cls).toBe(TEXEL_MEASURED);
-        expect(read.number).toBeLessThanOrEqual(hand * (1 + 1e-4));
+        expect(read.number).toBeLessThanOrEqual(hand);
         expect(read.number).toBeGreaterThanOrEqual(hand * (1 - WITHIN));
         expect(got.drawn.surfaces['wall recipe'].way).toBe('mapped');
         rows.push(read.number.toFixed(4));
@@ -226,11 +264,47 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
     // The same sheet on the same wall, slanted: the pixel's narrow width and the point both lie on the surface.
     const yaw = 50;
     const slanted = await drawn([{ at: [0, 0, -2], yawDegrees: yaw, sizeM: [0.8, 0.4], sheetPx: [512, 512], repeats: [1, 1] }]);
-    const handSlanted = handNumber({ x: 0, y: 0, point: [0, 0, -2], normal: [Math.sin((yaw * Math.PI) / 180), 0, Math.cos((yaw * Math.PI) / 180)], pointM });
+    const handSlanted = handNumber({ x: 0, y: 0, point: [0, 0, -2], normal: [Math.sin((yaw * Math.PI) / 180), 0, Math.cos((yaw * Math.PI) / 180)], pointM }).exact;
     const readSlanted = slanted.at(...drawnPixel(0, 0));
-    expect(readSlanted.number).toBeLessThanOrEqual(handSlanted * (1 + 1e-4));
+    expect(readSlanted.number).toBeLessThanOrEqual(handSlanted);
     expect(readSlanted.number).toBeGreaterThanOrEqual(handSlanted * (1 - WITHIN));
     console.log(`texels truth: a mesh with its own mapping and no tile, from 2 m: by hand ${hand.toFixed(4)}, read ${rows.join(', ')} (colour, normal, height; then the mapping turned a quarter); slanted 50 degrees by hand ${handSlanted.toFixed(4)}, read ${readSlanted.number.toFixed(4)}`);
+  });
+
+  it('at a set distance (TX-2, point 7): the config\'s arm\'s length straight on, over one texture point, wherever the wall stands and however it slants', async () => {
+    const heldAtM = config.quality.measures.texelsHeldAtM;
+    expect(heldAtM).toBe(0.6);
+    // By hand: a pixel of the format at 0.6 m straight on is 0.6 / 1942.3 = 0.3089 mm wide; one point of the tiled
+    // sheet is 0.9766 mm: 0.3163 points across a pixel. One point of the sheet of 512 that lies once over 0.8 m is
+    // 1.5625 mm, the coarser of its two ways: 0.1977 points across a pixel.
+    const handTiled = (heldAtM / F) / SHEET_POINT_M;
+    const handMapped = (heldAtM / F) / (0.8 / 512);
+    expect(handTiled).toBeCloseTo(0.3163, 4);
+    expect(handMapped).toBeCloseTo(0.1977, 4);
+    const rows = [];
+    for (const [at, yawDegrees] of [[[0, 0, -2], 0], [[0, 0, -7], 0], [[0.1, 0, -3], 50]]) {
+      const tiled = await drawn([{ at, yawDegrees, sizeM: [40, 30], ...SHEET }], DRAWN, { heldAtM });
+      expect(tiled.drawn.heldAtM).toBe(heldAtM);
+      // Every pixel of the wall reads one step: neither its distance nor its slant is in the number.
+      const steps = new Set();
+      for (let y = 2; y < tiled.height; y += 11) for (let x = 2; x < tiled.width; x += 13) if (tiled.at(x, y).cls === TEXEL_MEASURED) steps.add(tiled.at(x, y).bits);
+      expect(steps.size).toBe(1);
+      const read = tiled.at(...drawnPixel(0, 0));
+      expect(read.cls).toBe(TEXEL_MEASURED);
+      expect(read.number).toBeLessThanOrEqual(handTiled);
+      expect(read.number).toBeGreaterThanOrEqual(handTiled * (1 - WITHIN));
+      const mapped = await drawn([{ at, yawDegrees, sizeM: [0.8, 0.4], sheetPx: [512, 512], repeats: [1, 1] }], DRAWN, { heldAtM });
+      const readMapped = mapped.at(...drawnPixel(0, 0));
+      expect(readMapped.cls).toBe(TEXEL_MEASURED);
+      expect(readMapped.number).toBeLessThanOrEqual(handMapped);
+      expect(readMapped.number).toBeGreaterThanOrEqual(handMapped * (1 - WITHIN));
+      rows.push(`a wall ${-at[2]} m off turned ${yawDegrees} degrees: tiled ${read.number.toFixed(4)}, by its own mapping ${readMapped.number.toFixed(4)}`);
+    }
+    // With no set distance the draw says so, and the number is the place's own again.
+    const plain = await drawn([{ at: [0, 0, -2], yawDegrees: 0, sizeM: [12, 8], ...SHEET }]);
+    expect(plain.drawn.heldAtM).toBe(null);
+    expect(plain.at(...drawnPixel(0, 0)).number).toBeGreaterThan(handTiled * 3);
+    console.log(`texels truth: at the set distance of ${heldAtM} m, straight on: by hand ${handTiled.toFixed(4)} on the tiled sheet and ${handMapped.toFixed(4)} on the sheet laid by its own mapping; read: ${rows.join('; ')}`);
   });
 
   it('the finest sheet that is drawn counts: a height sheet of 2048 points over a colour sheet of 512, with the table\'s tile', async () => {
@@ -238,7 +312,7 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
     // The coarser way of the finer sheet: 2 m over 2048 points.
     const hand = (2 / F) / (2 / 2048);
     const read = got.at(...drawnPixel(0, 0));
-    expect(read.number).toBeLessThanOrEqual(hand * (1 + 1e-6));
+    expect(read.number).toBeLessThanOrEqual(hand);
     expect(read.number).toBeGreaterThanOrEqual(hand * (1 - WITHIN));
   });
 

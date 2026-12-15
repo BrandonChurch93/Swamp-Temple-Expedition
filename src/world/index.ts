@@ -21,7 +21,7 @@ import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
-import { TEXELS_KEY, TEXELS_SKY, TEXELS_VIEW, TexelsPass } from './texels.ts';
+import { TEXELS_KEY, TEXELS_SKY, TEXELS_VIEW, TexelsPass, heldAtOf } from './texels.ts';
 import { RoomWater, coneFactsOf, feetOf, risenOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
@@ -477,7 +477,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           if (coded) {
             roomWater.markTexels();
             for (const dome of openSkies.values()) (dome.material as THREE.Material).userData[TEXELS_KEY] = TEXELS_SKY;
-            texels.draw(ctx, scene.group);
+            texels.draw(ctx, scene.group, heldAtOf((ctx as { lightGroup?: string | null }).lightGroup));
           } else {
             r.setRenderTarget(ctx.sceneTarget);
             r.setClearColor(0x000000, 1);
@@ -523,7 +523,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       try {
         if (ctx.diagnostic === TEXELS_VIEW) {
           // The view of the texture detail (./texels.ts): the look's own scene, each shape by the view's program.
-          texels.draw(ctx, outside.texelsScene());
+          texels.draw(ctx, outside.texelsScene(), heldAtOf((ctx as { lightGroup?: string | null }).lightGroup));
           ctx.accumulate();
         } else outside.drawSample(ctx);
       } finally {

@@ -12,7 +12,7 @@ import { readLook } from '../../src/world/look.ts';
 import { tileOf } from '../../src/world/maps.ts';
 import { SECOND_SHEETS, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 import { NO_PATTERN, TEXEL_CLASSES, TEXEL_CODE_GLSL, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_MOST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, bytesOf, checkOf, decode, encodeNumber, focalPx, focalPxOfHeight, formatTimes, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
-import { TEXELS_KEY, TEXELS_SKY, TEXELS_STAND_IN, TILE_KEY, noPatternMark, recipeMark, roomWaterMarks, sheetsDrawn, swampWaterMark, tileOfRow, waterMark, wayOf, type TexelsMark } from '../../src/world/texels.ts';
+import { TEXELS_HELD, TEXELS_KEY, TEXELS_SKY, TEXELS_STAND_IN, TEXELS_SUMS_SHARE, TILE_KEY, heldAtOf, heldWord, noPatternMark, recipeMark, roomWaterMarks, sheetsDrawn, swampWaterMark, tileOfRow, waterMark, wayOf, type TexelsMark } from '../../src/world/texels.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
@@ -190,7 +190,7 @@ describe('the format\'s pixel', () => {
 });
 
 describe('what the look says of a surface for the view', () => {
-  const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
+  const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; quality: { measures: { texelsHeldAtM: number } } };
   const areaIds = (read(config.world.layout.path).areas as { id: string | number }[]).map((a) => String(a.id));
   const lookFile = read(config.look.file) as { surfaces: { fineM: number; byName: Record<string, { grainM: [number, number] }> } };
   const look = readLook(lookFile, config.look.lightGroups, areaIds);
@@ -229,6 +229,7 @@ describe('what the look says of a surface for the view', () => {
     expect(recipeMark('a', 0.03, [0.4, 0.004])).toMatchObject({ is: 'measured', pointM: 0.004, from: expect.stringContaining('surfaces.byName.a.grainM[1]') });
     expect(recipeMark('a', 0.03, [0.006, 0.006])).toMatchObject({ is: 'measured', pointM: 0.006, from: expect.stringContaining('surfaces.byName.a.grainM[0]') });
   });
+
   it('a water is measured by the finest wave its recipe draws at a tenth of its strongest or more, with the key and the octave named (TX-2, point 6 e)', () => {
     expect(TEXEL_WATER_SHARE).toBe(0.1);
     const waves = [{ lengthM: 3, strength: 1, from: 'long' }, { lengthM: 0.5, strength: 0.1, from: 'middle' }, { lengthM: 0.1, strength: 0.099, from: 'short' }];
@@ -257,6 +258,20 @@ describe('what the look says of a surface for the view', () => {
     console.log(`texel code: the waters' marks: the swamp's ${swamp.is === 'measured' ? `${swamp.pointM} m (${swamp.from})` : ''}; a room's from over it ${room.over.is === 'measured' ? `${room.over.pointM} m (${room.over.from})` : ''}; from under it ${room.under.is === 'measured' ? `${room.under.pointM} m` : ''}`);
   });
 
+  it('the word of the view at a set distance: held: and the metres; no word is no set distance; any other word throws (TX-2, point 7)', () => {
+    expect(TEXELS_HELD).toBe('held:');
+    expect(heldWord(0.6)).toBe('held:0.6');
+    expect(heldAtOf(heldWord(0.6))).toBe(0.6);
+    expect(heldAtOf(heldWord(config.quality.measures.texelsHeldAtM))).toBe(config.quality.measures.texelsHeldAtM);
+    expect(heldAtOf(null)).toBe(null);
+    expect(heldAtOf(undefined)).toBe(null);
+    expect(heldAtOf('')).toBe(null);
+    for (const word of ['held', 'held:', 'held:0', 'held:-1', 'held:1e3', 'held:abc', 'sun', 'Held:0.6', 'held: 0.6']) expect(() => heldAtOf(word), word).toThrow(/none of its own/);
+    for (const metres of [0, -1, NaN, Infinity]) expect(() => heldWord(metres)).toThrow(/above 0/);
+    // The share the view takes off a number before it writes it is under the width of one step of the code.
+    expect(TEXELS_SUMS_SHARE).toBeGreaterThan(0);
+    expect(TEXELS_SUMS_SHARE).toBeLessThan(numberOfStep(2) / numberOfStep(1) - 1);
+  });
 
   /** A sheet of this size, as a loaded picture stands on a material. */
   const sheet = (w: number, h: number) => Object.assign(new THREE.Texture(), { image: { width: w, height: h } });

@@ -11,11 +11,21 @@
 //   program reckons the patch from the pixel's own ray and the plane of the surface there (the plane's direction
 //   from the steps of the surface's place, which lie in it; nothing else is taken from a neighbour): the two sides
 //   of the patch are how far the place moves on that plane when the ray moves one pixel across and one pixel
-//   down. The narrow width is the patch's area over its longer side: the exact narrow width of what the pixel
-//   covers, on a wall that faces the eye as on one that slants. It is never under the distance times the angle the
-//   pixel takes there the narrower way, and equal to it where the surface faces the ray. It is written for the
-//   picture AS IT IS DRAWN (its focal length in its own pixels: the camera's and the picture's height); the reader
-//   turns it into the number of a named format by one factor (./texel-code.mjs, formatTimes).
+//   down. The width asked is the LEAST distance on the surface that a step of one pixel covers, over every
+//   direction of the picture (the lead's ruling TX-2 of Dec 14, 2026, point 1: the bar asks whether a step of one
+//   pixel in ANY direction is short of texture points): the smaller singular value of the two sides laid side by
+//   side, which is the patch's area over the longest distance a step of one pixel covers. It is never under the
+//   distance times the angle the pixel takes there the narrower way, and equal to it where the surface faces the
+//   ray. The program's own sums are of 32 bits: the number is written less TEXELS_SUMS_SHARE of itself, so that
+//   what is read back is at or under the exact one. It is written for the picture AS IT IS DRAWN (its focal
+//   length in its own pixels: the camera's and the picture's height); the reader turns it into the number of a
+//   named format by one factor (./texel-code.mjs, formatTimes).
+//
+//   AT A SET DISTANCE (TX-2, point 7): where the look is asked for the view with a word that begins TEXELS_HELD
+//   and names a distance in metres (the reader hands it `quality.measures.texelsHeldAtM` of the config), the
+//   pixel's width is not the one of the place the surface stands at but that of a surface straight on to the eye
+//   at that distance: the distance over the picture's focal length, the same every way. One texture point is as
+//   the surface has it. It is the number a held thing would have at arm's length.
 //
 //   ONE TEXTURE POINT, where the surface wears a sheet (a colour, a normal or a height sheet that the look draws
 //   on it): one point of the finest of those sheets as it lies on the surface, the coarser of its two ways.
@@ -43,6 +53,40 @@ export const TEXELS_VIEW = 'texels';
 export const TEXELS_KEY = 'texels';
 /** The key of `userData` on a material under which the table's `tileM` of its sheets lies, where the row names one. */
 export const TILE_KEY = 'texelsTileM';
+
+/**
+ * How the word that asks the look for the view at a set distance begins (TX-2, point 7); the distance in metres
+ * follows it. The word is the second one of the page's `setDiagnostic('texels', word)`, which the page hands on to
+ * the look as it was given (src/capture/interface.ts: "a group is the look's to know").
+ */
+export const TEXELS_HELD = 'held:';
+
+/** The word that asks for the view at `metres`. */
+export function heldWord(metres: number): string {
+  if (!(typeof metres === 'number' && metres > 0 && Number.isFinite(metres))) throw new Error(`The set distance of the texels view is a length above 0 in metres, and was given ${String(metres)}.`);
+  return `${TEXELS_HELD}${metres}`;
+}
+
+/**
+ * The set distance a word asks for, in metres: null where no word was given (each surface is then reckoned at the
+ * place it stands at). A word that is none of the view's throws: the view draws nothing it was not asked for.
+ */
+export function heldAtOf(word: string | null | undefined): number | null {
+  if (word === null || word === undefined || word === '') return null;
+  const metres = word.startsWith(TEXELS_HELD) && /^[0-9]+(\.[0-9]+)?$/.test(word.slice(TEXELS_HELD.length)) ? Number(word.slice(TEXELS_HELD.length)) : NaN;
+  if (!(metres > 0 && Number.isFinite(metres))) throw new Error(`The texels view was asked for with the word "${word}", which is none of its own. Its one word is ${TEXELS_HELD} and a distance above 0 in metres, as in ${TEXELS_HELD}0.6: every surface is then reckoned straight on at that distance.`);
+  return metres;
+}
+
+/**
+ * The share taken off a pixel's number before it is written (TX-2, point 1: the read is kept at or under the exact
+ * one). The program's sums are of 32 bits: the direction of the surface, and the size of a texture point where the
+ * mesh's own mapping gives it, come from the steps of places that are themselves whole metres large, and at the
+ * format's focal length that leaves about 2 parts in 10000 of the number unsure (tests/world/texels-truth.test.mjs
+ * read 2.3 in 10000 over its hand number before the share was taken). The code's own shape, as its steps are: no
+ * number of the kit's.
+ */
+export const TEXELS_SUMS_SHARE = 0.001;
 
 /** What a material, or a mesh whole, is in the view. */
 export type TexelsMark =
@@ -244,6 +288,7 @@ uniform vec3 uTxFixed;   // the code of way 0, three bytes as shares of 255
 uniform float uTxPointM; // way 1: one texture point, in metres
 uniform vec2 uTxSizePx;  // way 2: the sheet's size in points
 uniform float uTxFocalPx; // the focal length of the picture as it is drawn, in its own pixels
+uniform float uTxHeldM;   // above 0: the set distance, in metres, at which the surface is reckoned straight on
 #ifdef TEXELS_CUT
 uniform sampler2D uTxCut;
 uniform float uTxCutAt;
@@ -277,11 +322,15 @@ void main() {
   nr = (nr < 0.0 ? -1.0 : 1.0) * max(abs(nr), 1e-6 * nn);
   vec3 sx = (vec3(1.0, 0.0, 0.0) - ray * (n.x / nr)) * (deep / uTxFocalPx);
   vec3 sy = (vec3(0.0, 1.0, 0.0) - ray * (n.y / nr)) * (deep / uTxFocalPx);
-  // The narrow width of the patch: its area over its longer side.
+  // The least distance a step of one pixel covers, over every direction of the picture: the smaller singular
+  // value of the two sides laid side by side. Its square times the larger one's is the square of the patch's area.
   float a = dot(sx, sx);
   float b = dot(sx, sy);
   float c = dot(sy, sy);
-  float narrowM = sqrt(max(a * c - b * b, 0.0) / max(max(a, c), 1e-30));
+  float longest = 0.5 * (a + c + sqrt((a - c) * (a - c) + 4.0 * b * b));
+  float narrowM = sqrt(max(a * c - b * b, 0.0) / max(longest, 1e-30));
+  // At a set distance, straight on: the same width every way.
+  if (uTxHeldM > 0.0) narrowM = uTxHeldM / uTxFocalPx;
   float pointM = uTxPointM;
   if (uTxWay > 1.5) {
     // The mapping's steps, in points of the sheet; the two sides of one point on the surface; the longer of them.
@@ -293,7 +342,8 @@ void main() {
     // A mapping that stands still here has no size of a point: the number is then the least the code carries.
     pointM = abs(det) > 1e-20 ? sqrt(max(dot(t1, t1), dot(t2, t2))) : 1e30;
   }
-  gl_FragColor = vec4(texelBytes(${TEXEL_MEASURED}u, texelStep(narrowM / pointM)), 1.0);
+  // The number, less the share of it that sums of 32 bits leave unsure: what is read back is at or under the exact one.
+  gl_FragColor = vec4(texelBytes(${TEXEL_MEASURED}u, texelStep((narrowM / pointM) * ${String(1 - TEXELS_SUMS_SHARE)})), 1.0);
 }
 `;
 
@@ -310,6 +360,8 @@ export interface TexelsDrawn {
   shapes: number;
   /** The focal length of the picture as it was drawn, in its own pixels: half its height times the camera's own scale of height. */
   focalPx: number;
+  /** The set distance the draw reckoned every surface at, straight on, in metres: null where each was reckoned at the place it stands at. */
+  heldAtM: number | null;
   /** By the material's name (a surface of the look file, or what the material calls itself): the way it was written. */
   surfaces: Record<string, { way: string; pointM: number | null; sizePx: [number, number] | null; from: string | null; shapes: number }>;
 }
@@ -321,8 +373,10 @@ export class TexelsPass {
   private readonly clear = new THREE.Color();
   /** The focal length of the picture being drawn, in its own pixels. */
   private focalPx = 1;
+  /** The set distance of the draw being made, in metres: 0 where each surface is reckoned at the place it stands at. */
+  private heldM = 0;
   /** What the last draw held. */
-  drawn: TexelsDrawn = { shapes: 0, focalPx: 1, surfaces: {} };
+  drawn: TexelsDrawn = { shapes: 0, focalPx: 1, heldAtM: null, surfaces: {} };
 
   constructor() {
     const [r, g, b] = bytesOf(TEXEL_NO_SURFACE, 0);
@@ -341,6 +395,7 @@ export class TexelsPass {
         uTxPointM: { value: 1 },
         uTxSizePx: { value: new THREE.Vector2(1, 1) },
         uTxFocalPx: { value: 1 },
+        uTxHeldM: { value: 0 },
         uTxCut: { value: null },
         uTxCutAt: { value: 0 },
       },
@@ -374,6 +429,7 @@ export class TexelsPass {
     const into = made.material;
     const u = into.uniforms;
     u.uTxFocalPx.value = this.focalPx;
+    u.uTxHeldM.value = this.heldM;
     into.side = material.side;
     into.visible = material.visible;
     into.polygonOffset = material.polygonOffset;
@@ -409,14 +465,16 @@ export class TexelsPass {
    * Draws `root` as it stands into the sample's own picture, each visible shape by the view's program. Points,
    * lines and sprites are of the air and are left out. Everything is put back as it was. The caller adds the sample
    * to the frame as it is (`ctx.accumulate()` with no last pass).
+   * `heldAtM`: null, or the set distance at which every surface is reckoned straight on (TEXELS_HELD).
    */
-  draw(ctx: { frame: { renderer: THREE.WebGLRenderer }; camera: THREE.Camera; height: number; sceneTarget: THREE.WebGLRenderTarget }, root: THREE.Object3D): void {
+  draw(ctx: { frame: { renderer: THREE.WebGLRenderer }; camera: THREE.Camera; height: number; sceneTarget: THREE.WebGLRenderTarget }, root: THREE.Object3D, heldAtM: number | null = null): void {
     const r = ctx.frame.renderer;
     // Half the picture's height over the tangent of half the camera's height of view: the camera's own matrix holds the second.
     this.focalPx = (ctx.height / 2) * (ctx.camera as THREE.PerspectiveCamera).projectionMatrix.elements[5];
     const were: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
     const hidden: THREE.Object3D[] = [];
-    this.drawn = { shapes: 0, focalPx: this.focalPx, surfaces: {} };
+    this.heldM = heldAtM !== null && heldAtM > 0 ? heldAtM : 0;
+    this.drawn = { shapes: 0, focalPx: this.focalPx, heldAtM: this.heldM > 0 ? this.heldM : null, surfaces: {} };
     root.traverseVisible((o) => {
       const mesh = o as THREE.Mesh;
       if (mesh.isMesh === true) {
