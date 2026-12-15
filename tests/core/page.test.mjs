@@ -554,6 +554,15 @@ part('window', 'the page in a window', () => {
     test(`a page whose seam is given ${side.given}, opened with no word on the scene, fills its window with ${side.drawings ? 'the world' : 'the test scene'}, and again after a resize`, async () => {
       const size = { width: 800, height: 600 };
       const { page, said } = await openAt({ tier: 'rough', ...side.query }, undefined, size, 'light');
+      // The loading line stands over the page until the first frame after the world is ready, and a picture taken
+      // under it is the line's and not the scene's: the session builder saw this case red once that way, a picture
+      // of 13909 bytes against the floor of 20000 (STATED by it; its two probes gave 385.5 to 680.6 ms and 3 to 4
+      // frames between the page's ready and the line's going). So the case waits until the line is gone, as three
+      // cases of this file do since ee24a19f4d183bf180ea5606021266b14f7001f4; this page draws on its own, so the
+      // wait hands out no frames. It ends by the file's one limit, and ends the case red, where the line never
+      // goes. The lead's ruling names this one case (SP-33 of Dec 14 and SP-34 of Dec 15, 2026): the other side of
+      // this loop stands as it stood.
+      if (side.drawings === 0) await waitOnPage(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
       const { first } = await fillsItsWindow(page, size);
       const world = await page.evaluate(() => window.showcase.info().world);
       expect(world.drawings.length).toBe(side.drawings);
