@@ -1,5 +1,5 @@
 {
- "note": "The sheets that shut the flooded room at its walls (the lead's rulings FF-37, FF-39, FF-41, FF-44, FF-47, FF-50 and FF-51 of Dec 14, 2026), laid by shut.mjs beside this table; SHUT.md says why each stands where it does. Metres, in the frame of world/layout.json: x across (left is negative), y up, z along. A sheet is a rectangle on one plane: one of x, y, z is a number, the other two run from the first number to the second; `turned` is the side its faces are turned to. `takenIn` is the sha256 of the file the sheets are laid on, set by set; `madeBy` is the script that made that file, as the register (src/scenes/flooded/parts.json) named it until the sheets were laid.",
+ "note": "The sheets that shut the flooded room at its walls (the lead's rulings FF-37, FF-39, FF-41, FF-44, FF-47, FF-50, FF-51, FF-64 and FF-70 of Dec 14, 2026), laid by shut.mjs beside this table; SHUT.md says why each stands where it does. Metres, in the frame of world/layout.json: x across (left is negative), y up, z along. A sheet is a rectangle on one plane: one of x, y, z is a number, the other two run from the first number to the second; `turned` is the side its faces are turned to. `takenIn` is the sha256 of the file the sheets are laid on, set by set; `madeBy` is the script that made that file, as the register (src/scenes/flooded/parts.json) named it until the sheets were laid.",
  "sets": [
   {
    "set": "film",
@@ -247,7 +247,8 @@
    },
    "sheets": [
     {"name": "far end of the stair side wall, left, under the stair roof", "x": [-1.8, -1.2], "y": [3.25, 3.545], "z": -31.895, "turned": "+z"},
-    {"name": "hall end of the stair side wall, left: behind its inner side", "x": -1.21, "y": [-2.2, 3.545], "z": [-28.7, -28.6], "turned": "+x"}
+    {"name": "hall end of the stair side wall, left: behind its inner side", "x": -1.21, "y": [-2.2, 3.545], "z": [-28.7, -28.6], "turned": "+x"},
+    {"name": "hall end of the stair side wall, left: its end face", "x": [-1.8, -1.2], "y": [-2.2, 3.4], "z": -28.6, "turned": "-z"}
    ]
   },
   {
@@ -264,7 +265,24 @@
    },
    "sheets": [
     {"name": "far end of the stair side wall, right, under the stair roof", "x": [1.2, 1.8], "y": [3.25, 3.545], "z": -31.895, "turned": "+z"},
-    {"name": "hall end of the stair side wall, right: behind its inner side", "x": 1.21, "y": [-2.2, 3.545], "z": [-28.7, -28.6], "turned": "-x"}
+    {"name": "hall end of the stair side wall, right: behind its inner side", "x": 1.21, "y": [-2.2, 3.545], "z": [-28.7, -28.6], "turned": "-x"},
+    {"name": "hall end of the stair side wall, right: its end face", "x": [1.2, 1.8], "y": [-2.2, 3.4], "z": -28.6, "turned": "-z"}
+   ]
+  },
+  {
+   "file": "stair-roof.glb",
+   "part": "flooded.stair-roof",
+   "madeBy": {
+    "branch": "agent/scenes-far-bake",
+    "commit": "7fc82198",
+    "path": "pipeline/blender/flooded/build.py"
+   },
+   "takenIn": {
+    "film": "a6cc9dbcc1cb0797ba72eaabfd85e30af0c7c904a8d692bd50078aebccfd7e7e",
+    "rough": "9599b9819a04faf82b0d8fec6a10a97992474b85d6f247a12be526a2ca3866b9"
+   },
+   "sheets": [
+    {"name": "hall end of the stair roof: its end face, over the mouth and over both stair side walls", "x": [-1.8, 1.8], "y": [3.4, 3.55], "z": -28.6, "turned": "-z"}
    ]
   },
   {
