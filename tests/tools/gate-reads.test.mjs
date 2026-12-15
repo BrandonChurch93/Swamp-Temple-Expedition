@@ -12,10 +12,32 @@
 // `run(` alone). Each is a call of the runner and is judged, but for two kinds that are named and counted: a check's own
 // function, in the two shapes it has, letter for letter (`run(ctx) {` where it is written and `run(context, line)` where
 // the gate calls it), which names no command; and the rows of NO_CALL, where the letters stand in a pattern and nothing
-// is called. Any other `run` that is handed ctx first is a call that names no command, and a fault. `run` taken out of ctx
-// in braces, ctx read by a name in square brackets, and `run` named in square brackets on anything are faults, since
-// such a call cannot be read here. STILL NOT SEEN: `run` taken out in braces under another name from a thing that is
-// not named ctx or context, and then called by that name.
+// is called. The shape of a check is taken only where `run` stands alone: with a dot, a question mark or a bracket
+// before it (`ctx.run(context, line)`, `other.run(ctx) {`) it is a call that names no command, and a fault (the lead's
+// ruling GC-37 point 1; the reader's finding). Any other `run` that is handed ctx first is such a call too.
+// Faults of their own, since such a call cannot be read here: `run` taken out of ctx or context in braces; any square
+// bracket that opens right after `ctx` or `context`; and `run` written whole in quotes in square brackets after a name
+// or a closing bracket (`other['run']`).
+// THE LIMITS OF THE READING, said plainly (GC-37 point 2). Each was measured on a made row or a made file, which read
+// clean where nothing else is said.
+// NOT SEEN:
+//   `run` taken out in braces under another name from a thing that is not named ctx or context, then called by that name.
+//   A name built from pieces, or held in a value, in square brackets on a thing not named ctx or context (`c['r' + 'un'](...)`, `c[name](...)`).
+//   On a receiver by another name, `run` handed on and called by another name, or called through `call` (`const go = c.run;`,
+//     `c.run.call(c, ...)`). On ctx and context themselves both are the fault "hands ctx.run on".
+//   A row of code that opens with a comment mark (`/* note */ ctx.run(...)`, or a row that opens with `*`): `codeOf`
+//     empties the whole row. A comment at the end of a row hides nothing. Today no row of the three libraries opens so.
+//   A value after a word that reads: it may carry an option that writes (`['diff', option]`, or --output written as a
+//     template). Only a word in plain letters that begins --output is judged.
+//   ffprobe told to write by a word other than -o: `-report` writes a log file into the folder it runs in (measured
+//     with ffprobe itself, Dec 14, 2026). Only -o is judged. Today no row of the three libraries holds -report.
+//   A command started by a way other than child_process is not looked for (`process.binding('spawn_sync')`, in a
+//     library and in another loaded file).
+//   The walk follows only imports written with a path in quotes. A file loaded by `import(...)` or require is a fault
+//     and is not followed; a file started as a worker (`new Worker(file)`) is no fault and is not followed.
+//   The walk looks for child_process and for `run` alone: not for an address a loaded file opens, nor for a file it
+//     writes. Today none of the files walked names fetch, node:http, node:https or node:net; tools/gate.mjs and
+//     tools/lib/record.mjs write files, as they are built to (the gate's kept lines and records).
 // BESIDE THE DOOR (GC-30 point 2b): the three libraries are not all that `npm run gate` loads. The last case walks
 // every file tools/gate.mjs imports, and those they import: the only files that reach for child_process are
 // tools/gate.mjs, once, for the runner itself, and tools/lib/record.mjs, which starts git by a function of its own
@@ -35,6 +57,8 @@ const GIT_READS = ['cat-file', 'diff', 'log', 'ls-files', 'ls-tree', 'merge-base
 const DOOR = '    if (NOT_RUN.reads.includes(cmd)) return ctx.run(cmd, args);';
 /** A check's own function, not the runner, in its two shapes: written, `run(ctx) {`; called by the gate, `run(context, line)`. It names no command; what it starts, it starts by a call that is read here. */
 const CHECK = /^(?:ctx\) \{|context, line\))/;
+/** What may not stand before `run`, spaces and row ends passed over, for the shape of a check to be taken: a dot, a question mark, a bracket round or square. */
+const NO_CHECK_AFTER = /[.?()[\]]$/;
 /** The rows of each library where `run` and a bracket stand as letters of a pattern and nothing is called, letter for letter. */
 const NO_CALL = { 'tools/lib/gate-seven.mjs': ['    for (const m of words.matchAll(/\\bnpm (?:run ([a-z][\\w:-]*)|(test|ci)\\b)/g)) {'] };
 /** The gate's command, from which the last case walks the imports. */
@@ -91,7 +115,7 @@ function callsOf(source, noCalls = []) {
   for (const m of code.matchAll(/\brun\b\s*(?:\?\.)?\s*\(/g)) {
     const row = code.slice(0, m.index).split('\n').length;
     const rest = code.slice(m.index + m[0].length);
-    if (CHECK.test(rest)) { checks.push({ row }); continue; }
+    if (CHECK.test(rest) && !NO_CHECK_AFTER.test(code.slice(0, m.index).trimEnd())) { checks.push({ row }); continue; }
     if (noCalls.includes(rows[row - 1])) { letters.push({ row, text: rows[row - 1] }); continue; }
     const named = /^\s*'([^'\\]+)'\s*,\s*/.exec(rest);
     const list = named && rest[named[0].length] === '[' ? listAt(rest, named[0].length) : null;
@@ -218,6 +242,22 @@ describe('the commands the gate\'s lines ask for through the door of --no-machin
     expect(found('const a = ctx?.run(\'git\', [\'ls-files\']);\nconst b = ctx.run ?. (\'git\', [\'log\']);')).toEqual([[1, 'git', 'ls-files'], [2, 'git', 'log']]);
     // A check's own function is no call of the runner, and is counted as a check; the letters of a pattern are a call unless their row is named.
     expect(callsOf('const checks = [{ match: /a/, run(ctx) {\n  return run(context, line);\n} }];')).toMatchObject({ calls: [], checks: [{ row: 1 }, { row: 2 }], letters: [] });
+    // The shape of a check with a dot, a question mark or a bracket before `run` is no check: it is a call that names
+    // no command, as it was before every call was found (GC-37 point 1; the reader's finding).
+    const noCommand = ['x, row 1: a call that does not name its command and its list in plain letters'];
+    expect(of('const a = ctx.run(context, line);')).toEqual(noCommand);
+    expect(of('const a = ctx?.run(context, line);')).toEqual(noCommand);
+    expect(of('const a = other.run(ctx) {')).toEqual(noCommand);
+    expect(of('const a = context\n  .run(context, line);')).toEqual(['x, row 2: a call that does not name its command and its list in plain letters']);
+    expect(of('const a = things[0]\n  run(context, line);')).toEqual(['x, row 2: a call that does not name its command and its list in plain letters']);
+    expect(callsOf('const a = ctx.run(context, line);')).toMatchObject({ calls: [{ row: 1 }], checks: [] });
+    // Each of the marks by itself: a question mark, a round bracket opening and closing, a square bracket opening.
+    expect(of('const a = ok ? run(context, line) : null;')).toEqual(noCommand);
+    expect(of('const a = wrap(run(context, line));')).toEqual(noCommand);
+    expect(of('if (ok) run(context, line);')).toEqual(noCommand);
+    expect(of('const a = [run(context, line)];')).toEqual(noCommand);
+    // Alone, the two shapes are still a check's own, as in the libraries: after a comma where it is written, after `=` where the gate calls it.
+    expect(of('const checks = [{ match: /a/, run(ctx) {\n  got = run(context, line);\n} }];')).toEqual([]);
     // Handed ctx first in any other shape, it is a call that names no command.
     expect(of('const a = other.run(ctx, \'git\', [\'push\']);')).toEqual(['x, row 1: a call that does not name its command and its list in plain letters']);
     expect(of('const a = run(context, \'git\', [\'push\']);')).toEqual(['x, row 1: a call that does not name its command and its list in plain letters']);
