@@ -9,7 +9,7 @@
 // The first sample is the true text of a run of the runner this tree pins, kept as the gate keeps it; the last
 // case makes such a run anew, so that a runner that prints its rows in another form turns this file red.
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -360,7 +360,7 @@ describe('the runner this tree pins', () => {
       "import { defineConfig } from 'vitest/config';",
       "const include = ['tests/**/*.test.mjs'];",
       "const pageFiles = ['tests/page.test.mjs'];",
-      'export default defineConfig({ test: { include, projects: [',
+      "export default defineConfig({ cacheDir: 'cache', test: { include, projects: [",
       "  { test: { name: 'others', include, exclude: pageFiles, environment: 'node' } },",
       "  { test: { name: 'pages', include: pageFiles, environment: 'node', fileParallelism: false } },",
       '] } });',
@@ -388,5 +388,15 @@ describe('the runner this tree pins', () => {
     expect(read.rows.find((r) => r.file === 'tests/page.test.mjs').ms).toBeGreaterThanOrEqual(25);
     expect(read.count).toEqual({ said: '2 failed | 2 passed | 1 skipped (5)', total: 5 });
     expect(read.duration).toMatch(/^\d/);
+    // The room's run keeps its results cache inside the room, by the row `cacheDir` of its config. Left to itself the
+    // runner keeps that cache under node_modules, and through the link that is one file for the tree's own runs and
+    // for every room: each run reads it at its start and writes it whole at its end, a room's run among them.
+    const cache = join(root, 'cache', 'vitest');
+    expect(existsSync(cache), 'the room holds no cache folder of its own').toBe(true);
+    const kept = readdirSync(cache).map((name) => join(cache, name, 'results.json'));
+    expect(kept).toHaveLength(1);
+    expect(JSON.parse(readFileSync(kept[0], 'utf8')).results.map(([key]) => key).sort()).toEqual([
+      'others:tests/broken.test.mjs', 'others:tests/green.test.mjs', 'others:tests/red.test.mjs', 'others:tests/skipped.test.mjs', 'pages:tests/page.test.mjs',
+    ]);
   }, 60000);
 });
