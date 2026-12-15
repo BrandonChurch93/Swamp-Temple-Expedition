@@ -513,9 +513,12 @@ describe('what the grit costs and how it reads', () => {
     drawer.show(picture([], t));
     expect(drawer.describe().standInParts).not.toContain(grit.part);
     expect(grit.part).toBe('escape.grit-with-the-small-debris');
-    // The folder's register names no part of the grit (the lead's ruling EC-5, point 2: no row now; both ruled at the landing).
-    const register = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes/escape/parts.json'), 'utf8')) as unknown;
-    expect(JSON.stringify(register)).not.toContain(grit.part);
+    // The folder's list names the grit as a stand-in, in one row (the lead's ruling EC-11, part B, point 2, which takes the place of
+    // EC-5, point 2: "no row now"). Red: the list with that row out names it no more.
+    const register = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes/escape/parts.json'), 'utf8')) as { parts: { id: string; state: string; madeOf: { by: string } }[] };
+    const rows = register.parts.filter((row) => row.id === grit.part);
+    expect(rows.map((row) => [row.state, row.madeOf.by])).toEqual([['stand-in', 'stand-in']]);
+    expect(register.parts.filter((row) => row !== rows[0]).some((row) => row.id === grit.part)).toBe(false);
   });
 });
 
