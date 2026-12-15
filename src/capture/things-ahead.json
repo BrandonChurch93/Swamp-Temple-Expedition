@@ -20,7 +20,7 @@
   {
    "part": "causeway.thick-vines-that-close-the-way",
    "unit": "causeway",
-   "piece": "cut",
+   "piece": null,
    "file": "public/models/boardwalk/causeway-thick-vines-that-close-the-way.cut.glb",
    "files": {}
   },
