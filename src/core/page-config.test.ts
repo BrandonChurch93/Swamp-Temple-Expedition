@@ -29,6 +29,11 @@ const RULED_KEYS: readonly RuledKey[] = [
   { path: 'messages.headsetLineLowestM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the lowest height of the line of words in a session' },
   { path: 'messages.headsetLineHighestM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the highest height of the line of words in a session' },
   { path: 'messages.headsetLineDropM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the drop of the line of words under the head in a session' },
+  { path: 'engine.headsetLowerMps', date: 'Dec 14, 2026', ruling: 'SS-10, point 3: the speed the main hand\'s lower face button lowers the head by' },
+  { path: 'engine.headsetLiftSeconds', date: 'Dec 14, 2026', ruling: 'SS-10, point 8: over how long the head\'s greatest height is read for the lift' },
+  { path: 'engine.headsetLiftMarginM', date: 'Dec 14, 2026', ruling: 'SS-10, point 8: how much lower than the walk\'s eyes a head must stand for the lift' },
+  { path: 'engine.headsetLiftBackSeconds', date: 'Dec 14, 2026', ruling: 'SS-19, point 2 (b), and SS-20, point 5: how long a higher head is held before the lift comes down' },
+  { path: 'engine.headsetTurnLineSeconds', date: 'Dec 14, 2026', ruling: 'SS-10, point 5, and SS-12, point 8: how long the line that names the turn stands' },
 ];
 
 /** The bound of the cut's length as it stood on Dec 5, 2026, in characters: the cut is shorter than it and what the ruled keys add. */

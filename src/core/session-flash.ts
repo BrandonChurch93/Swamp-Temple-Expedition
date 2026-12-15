@@ -105,7 +105,8 @@ export class SessionFlash {
     if (!ask || strength === 0) return false;
     this.material.uniforms.uColour.value.set(ask.colour[0] / 255, ask.colour[1] / 255, ask.colour[2] / 255);
     this.material.uniforms.uStrength.value = strength;
-    // What is said of the cover is read back from what the shader holds, not from what was asked.
+    // What is said of the cover: its strength is read back from what the shader holds, not from what was asked;
+    // its colour is the one asked for.
     this.last = { strength: this.material.uniforms.uStrength.value as number, colour: [ask.colour[0], ask.colour[1], ask.colour[2]] };
     const cleared = renderer.autoClear;
     renderer.autoClear = false;

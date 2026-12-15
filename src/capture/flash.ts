@@ -28,10 +28,13 @@ export const FLASH_COLOUR: readonly [number, number, number] = [255, 255, 255];
  * cover is mixed over what stands in each eye by its strength, so with this colour every part of every pixel can
  * only fall or stay: a dimming and never a brightening. Where the walk lays a flash for a set-back
  * (`walker.flashTicks` at its whole count at that tick), the cover is whole at the frame that first shows the new
- * place. Where the walk sets him back and lays none, the eyes move to the new place with no dip at all: the sign
- * reads the walk's count and nothing else, so the walk's own floor between two flashes is the session's too
- * (inside the 2 s of the last flash's beginning the walk lays none: the walk's number, src/walk/, none of this
- * file's; the lead's ruling SS-17 of Dec 14, 2026, point 6).
+ * place. The other half is the walk's rule and none of this file's: the sign reads the walk's count and nothing
+ * else, so at a set-back for which the walk lays no flash the eyes move to the new place with no dip at all (the
+ * lead's ruling SS-17 of Dec 14, 2026, point 6). On this line the walk lays a flash at EVERY set-back
+ * (src/walk/state.ts), so no such set-back happens here, and no case holds that half in a session until the walk
+ * of agent/setback-once and this sign stand on one tree. The 2 s between the beginnings of two flashes is that
+ * line's number (walk.build.flashApartSeconds), named here as that line's and not measured here (the lead's
+ * ruling of 9:23 PM MT, Dec 14, 2026, points 2 and 3).
  * ./interface.ts hands it to the drawer with the strength; ../core/session-flash.ts lays it. How it feels in a
  * real headset is UNKNOWN.
  */

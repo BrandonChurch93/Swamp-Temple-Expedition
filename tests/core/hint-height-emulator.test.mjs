@@ -24,6 +24,7 @@ import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { handHeld } from '../../src/capture/hand-rest.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
+import { liftFor } from '../../src/capture/headset.ts';
 import { HINT_WORDS_ID, hintWordsAt, sessionWordsHeightM } from '../../src/core/hint-session.ts';
 import { turnAboutY } from '../../src/core/draw.ts';
 import { glideTicks } from '../hands/glide.mjs';
@@ -169,12 +170,16 @@ async function walkerOf(opened, headM) {
   const drawn = await hintDrawn();
   expect(drawn.map((line) => line.text)).toEqual([owed.words]);
   const overRig = drawn[0].at[1] - s.walker.rig.p[1];
+  /** The lift the page says of the session at this read, before he moves his head (src/capture/headset.ts). */
+  const raisedM = (await info()).world.device.raisedM;
   // In plan it stands where it stands today: before his rig, messages.readDistanceM from it.
   const today = hintWordsAt({ p: s.walker.rig.p, q: turnAboutY(s.walker.rig.yawDeg) }, { readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM, letterHeightM: config.engine.wordsLetterHeightM });
   for (const i of [0, 2]) expect(drawn[0].at[i], `the line's place in plan, axis ${i}`).toBeCloseTo(today[i], 6);
 
   // It does not follow the head afterwards: he raises his head, then lowers it under where it was; the line keeps its height.
   const kept = [];
+  /** The lift the page says of the session after each of the two moves (src/capture/headset.ts). */
+  const liftsAfter = [];
   for (const y of [headM + MOVES_M, headM - MOVES_M]) {
     await headTo(y);
     await seen();
@@ -184,9 +189,10 @@ async function walkerOf(opened, headM) {
     const t = await state();
     expect(Math.abs(t.walker.head.p[1] - s.walker.head.p[1]), 'the walk has his head at its new height').toBeGreaterThan(MOVES_M / 2);
     kept.push(now.length === 1 ? now[0].at[1] - t.walker.rig.p[1] : null);
+    liftsAfter.push((await info()).world.device.lift);
   }
   expect(said).toEqual([]);
-  return { overRig, kept, todayOverRig: today[1] - s.walker.rig.p[1] };
+  return { overRig, kept, todayOverRig: today[1] - s.walker.rig.p[1], eyesOverRig: s.walker.head.p[1] - s.walker.rig.p[1], raisedM, liftsAfter };
 }
 
 /** One page of the site for a case, and once more on a page of its own where the machine ended the first (./once-more.mjs). */
@@ -210,9 +216,33 @@ describe('the height of the line of the next owed act in a session of the headse
       let got;
       await onAPage(async (opened) => { got = await walkerOf(opened, headM); });
       expect(sessionWordsHeightM(headM, HEIGHTS)).toBe(headM);
-      expect(got.overRig, 'the line over his rig').toBeCloseTo(headM, 5);
-      expect(Math.abs(got.overRig - config.walk.eyeHeightM), 'not at walk.eyeHeightM, where it stood before this rule').toBeGreaterThan(0.1);
-      for (const kept of got.kept) expect(kept, 'the head moved: the line keeps its height').toBe(got.overRig);
+      // His eyes as the walk has them: his head as the device has it and the lift of a session with it (the keys
+      // engine.headsetLiftSeconds and engine.headsetLiftMarginM), which the page says of itself and the walk's state holds.
+      const liftM = liftFor(headM, config.walk.eyeHeightM, config.engine.headsetLiftMarginM);
+      expect(liftM, 'the lift this head gets').toBeCloseTo({ 1.2: config.walk.eyeHeightM - 1.2, 1.8: 0 }[headM], 9);
+      expect(got.raisedM, 'the lift the page says of the session').toBeCloseTo(liftM, 6);
+      expect(got.eyesOverRig, 'his eyes over his rig as the walk has them').toBeCloseTo(headM + liftM, 5);
+      expect(got.overRig, 'the line over his rig').toBeCloseTo(headM + liftM, 5);
+      expect(got.overRig, 'the line at his eyes as the walk has them').toBeCloseTo(got.eyesOverRig, 5);
+      // A head no lift raises tells his eyes from a fixed number as before. A lifted head's eyes are at walk.eyeHeightM
+      // itself; that its line is laid at HIS eyes all the same is held where it shows: before the lift, and when he
+      // stands higher afterwards (tests/core/controls-emulator.test.mjs).
+      if (liftM === 0) expect(Math.abs(got.overRig - config.walk.eyeHeightM), 'not at walk.eyeHeightM, where it stood before this rule').toBeGreaterThan(0.1);
+      else expect(got.overRig, 'a lifted head has its eyes, and its line, at walk.eyeHeightM').toBeCloseTo(config.walk.eyeHeightM, 5);
+      if (liftM === 0) {
+        for (const kept of got.kept) expect(kept, 'the head moved: the line keeps its height').toBe(got.overRig);
+      } else {
+        // A lifted head (the lead's rulings SS-19 of Dec 14, 2026, point 2 (b), and SS-21, point 1). The first move
+        // is a higher head of his own held for one second: at its read the line keeps its height, exactly, and the
+        // lift's size has become what keeps that head at walk.eyeHeightM. Through the second move, under where he
+        // was, the lift comes down to that size and rests, and the line is laid anew at his eyes as the walk has
+        // them then: his head and the lift the page says of itself.
+        expect(got.kept[0], 'the head moved: the line keeps its height').toBe(got.overRig);
+        expect(got.liftsAfter.map((lift) => lift.toM), 'the lift went down to 0.20 m and did not grow when he bent under').toEqual([expect.closeTo(liftM - MOVES_M, 6), expect.closeTo(liftM - MOVES_M, 6)]);
+        expect(got.liftsAfter[1], 'the lift rests at 0.20 m').toEqual({ toM: expect.closeTo(0.2, 6), nowM: expect.closeTo(0.2, 6), rests: true });
+        expect(got.kept[1], 'the lift came down and rests: the line stands at his eyes as the walk has them then').toBeCloseTo(headM - MOVES_M + got.liftsAfter[1].nowM, 5);
+        expect(got.kept[1]).toBeCloseTo(1.15, 5);
+      }
     }, TEST_MS);
   }
 

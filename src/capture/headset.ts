@@ -5,12 +5,41 @@
 // hand is the turn asked for, after `walk.turn`; a controller's squeeze or a tracked hand's pinch closes the
 // hand. The tick of src/walk/ moves the walker: no movement, grabbing or physics of any toolkit does.
 //
+// The face buttons of a controller (the lead's ruling SS-10 of Dec 14, 2026; the places are those of the layout
+// WebXR calls xr-standard), named by the main hand and the other hand and never by left and right:
+//   - the main hand's lower face button (button 4), HELD, lowers the head and both hands with it, smoothly
+//     (engine.headsetLowerMps) down to the height the desktop's key lowers the head to (engine.desktopLoweredHeadM);
+//     let go, they come up at the same speed. The walk reads the lowered head as it reads the desktop's;
+//   - the main hand's upper face button (button 5), pressed once, changes the way the stick turns the walker;
+//   - the other hand's upper face button (button 5), pressed once, asks the walk to rest, and once more to go on:
+//     the device counts the press, and the page holds the walk by its own rule (./pause.ts).
+// The triggers (button 0) of a controller do one thing and nothing else anywhere in the walk: both held at the
+// walk's end start it again (./ending.ts). No tick reads them: `take` gives the walk nothing of a trigger.
+// A bare hand has its pinch alone: it walks, turns, lowers, rests and changes nothing.
+// Which side the main hand is on is a value read once, when a session is entered (`enter`): the whole map swaps
+// with it. Until a control of the start page gives it, it is the constant of ./hand-side.ts.
+//
+// The lift (the lead's ruling SS-10 of Dec 14, 2026, point 8, a trial): a wearer whose head stands lower than
+// walk.eyeHeightM by more than a margin is lifted, head and hands, so that the walk reads his eyes at
+// walk.eyeHeightM. What is read is the greatest height of his head over the first seconds the walk runs in the
+// session (engine.headsetLiftSeconds): a head that starts bent and stands up within them gets no lift. It comes
+// at the speed the button lowers the head by.
+// The lift is one walk's, and has a way back down (the lead's ruling SS-19 of Dec 14, 2026, point 2; SS-20):
+//   - a walk that is started again begins with no lift, at once, and with a new read (`again`): the page calls it
+//     at the tick of the start-again, where a session's eyes are in the page's own dark;
+//   - within one walk the lift never leaves him higher than it first laid him, which is walk.eyeHeightM: once he
+//     has held a higher head of his own than the lift was sized for, through engine.headsetLiftBackSeconds
+//     without a break, the lift's size becomes what keeps the LOWEST head of that time at walk.eyeHeightM, or
+//     none, and the lift comes down to it at its own speed. A head that dips back under within the time starts
+//     the count anew. The size never grows again in that walk: sitting down again raises nobody.
+// How any of it feels in a real headset is UNKNOWN.
+//
 // The entry (the lead's ruling of Dec 3, 2026, way C): the session is asked of WebXR itself, and the page's own
 // renderer enters it through three's `renderer.xr`, on the page's one context: one drawer, the same list of
 // things as the flat view. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing
 // of it. The emulator of the tests (iwer) is a dev dependency of its own. A run in the emulator is an emulator run.
 import type { HandName, Pose, TickInputs } from '../walk/contract.ts';
-import { MAIN_HAND_SIDE, OTHER_HAND_SIDE, type Side } from './hand-side.ts';
+import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 
 /**
  * The two ways the main hand's stick turns the walker (walk.turn): by a snap, the default, or smoothly, the
@@ -32,6 +61,35 @@ export interface HeadsetNumbers {
   snapStick01: number;
   /** engine.headsetGripClosed01 */
   gripClosed01: number;
+  /**
+   * The lowering of the head by the main hand's lower face button: how fast (engine.headsetLowerMps, metres a
+   * second) and down to which height of the head over the floor (engine.desktopLoweredHeadM). Left out: no button
+   * lowers the head.
+   */
+  lower?: { mps: number; toHeadM: number };
+  /**
+   * The lift of a wearer whose head stands low: over how many seconds of the walk's ticks in a session the
+   * greatest height of his head is read (engine.headsetLiftSeconds), how much lower than `eyeHeightM`
+   * (walk.eyeHeightM) that height must be for a lift (engine.headsetLiftMarginM; no lower, no lift), and how fast
+   * the lift comes and goes (engine.headsetLowerMps, metres a second). `backSeconds` is for how long, without a
+   * break, a head higher than the lift was sized for must be held before the lift comes down to fit it
+   * (engine.headsetLiftBackSeconds). Left out: nobody is lifted.
+   */
+  lift?: { seconds: number; marginM: number; eyeHeightM: number; mps: number; backSeconds: number };
+}
+
+/**
+ * The lift a head gets whose greatest height over the read was `highestM`: up to `eyeHeightM` where it stands
+ * lower than that by more than the margin, and none otherwise. Never less than none.
+ */
+export function liftFor(highestM: number, eyeHeightM: number, marginM: number): number {
+  return Number.isFinite(highestM) && highestM < eyeHeightM - marginM ? eyeHeightM - highestM : 0;
+}
+
+/** A controller's two face buttons, pressed or not: in xr-standard the lower is button 4 (A, X), the upper button 5 (B, Y). */
+export interface FaceButtons {
+  lower: boolean;
+  upper: boolean;
 }
 
 /** One tracked hand: a controller in it, or the bare hand. */
@@ -42,6 +100,8 @@ export interface TrackedHand {
   closed01: number;
   /** A controller's stick: to the right, and towards the walker (as WebXR gives it); null for a bare hand. */
   stick: [x: number, y: number] | null;
+  /** A controller's face buttons, named only where one of them is pressed; left out for a bare hand, which has none, and wherever none is pressed. */
+  face?: FaceButtons;
 }
 
 /** What a session tracks at one frame, in its floor space: +y up, -z ahead, metres. */
@@ -50,7 +110,16 @@ export interface Tracked {
   hands: Partial<Record<Side, TrackedHand>>;
 }
 
-const SIDE_OF: Record<HandName, Side> = { main: MAIN_HAND_SIDE, other: OTHER_HAND_SIDE };
+/** The side of each hand of the walk, for a main hand on that side: the whole map of the device follows it. */
+export const sidesFor = (main: Side): Record<HandName, Side> => ({ main, other: main === 'right' ? 'left' : 'right' });
+
+/** What the device counted of the buttons that are pressed once, since it was last asked: how often each was pressed. */
+export interface Presses {
+  /** The other hand's upper face button: the walk is asked to rest, or to go on. */
+  rest: number;
+  /** The main hand's upper face button: the way the stick turns the walker was changed, each time to the other of TURNS. */
+  turn: number;
+}
 
 /** The headset as a device: `read` takes what a frame of the session tracked, `take` gives the inputs of the tick made now. It reads no clock. */
 export class HeadsetDevice {
@@ -60,6 +129,26 @@ export class HeadsetDevice {
   private triggers: Partial<Record<Side, number>> = {};
   /** A snap turn is one turn a flick: the stick must come back to rest before the next. */
   private snapArmed = true;
+  /** Which side each hand of the walk is on: read once, when a session is entered (`enter`); the constant's before that. */
+  private sideOf: Record<HandName, Side> = sidesFor(MAIN_HAND_SIDE);
+  /** How far the head and both hands are laid lower than the session tracks them, by the button that lowers the head: metres, 0 or more. */
+  private loweredM = 0;
+  /** The lift of this walk: how many ticks of the read were made, the greatest height of the head in them, the lift's size (null until the read is over), and how much of it stands now. */
+  private liftRead = 0;
+  private liftHighestM = Number.NEGATIVE_INFINITY;
+  private liftToM: number | null = null;
+  private liftedM = 0;
+  /**
+   * The lift's way back down: the head the lift's size was last made for (the read's greatest, then the lowest of
+   * a time he stood higher), for how many ticks in a row his head has stood higher than that, and the lowest
+   * head among those ticks.
+   */
+  private liftForHeadM = Number.NEGATIVE_INFINITY;
+  private liftHigherTicks = 0;
+  private liftHigherLowestM = Number.POSITIVE_INFINITY;
+  /** The upper face button of each hand at the frame before, by the walk's names; null until a frame of this session was read. */
+  private upperWas: Record<HandName, boolean> | null = null;
+  private pressed: Presses = { rest: 0, turn: 0 };
   /** True once a frame of a session was read: from then on the device makes the ticks. */
   touched = false;
   /** How many frames of a session were read so far. */
@@ -82,35 +171,124 @@ export class HeadsetDevice {
     this.snapArmed = true;
   }
 
+  /**
+   * A session is entered: the side of the main hand is read here, once, and holds until the next session is
+   * entered. What a button held or counted before is gone: the head stands at its own height, no press waits,
+   * and a button that is down at the session's first frame presses nothing until it was let go.
+   */
+  enter(mainSide: Side = MAIN_HAND_SIDE): void {
+    this.sideOf = sidesFor(mainSide);
+    this.loweredM = 0;
+    this.liftNone();
+    this.upperWas = null;
+    this.pressed = { rest: 0, turn: 0 };
+    this.snapArmed = true;
+  }
+
+  /** No lift, and nothing read for one: the state of the lift before the first tick of a walk. */
+  private liftNone(): void {
+    this.liftRead = 0;
+    this.liftHighestM = Number.NEGATIVE_INFINITY;
+    this.liftToM = null;
+    this.liftedM = 0;
+    this.liftForHeadM = Number.NEGATIVE_INFINITY;
+    this.liftHigherTicks = 0;
+    this.liftHigherLowestM = Number.POSITIVE_INFINITY;
+  }
+
+  /**
+   * The walk was made anew while the session lives (a start-again): the lift is the start's own, none, at once and
+   * not at the lift's speed, and the read begins anew with the new walk's first tick (the lead's ruling SS-19 of
+   * Dec 14, 2026, point 2 (a)). A wearer whom the new read finds low is lifted again after it. What the button
+   * that lowers the head has the head lower by stays, but for what would lay the head under the height the button
+   * lowers it to now that no lift stands. The side of the main hand, the turn and the buttons stay as they are.
+   */
+  again(): void {
+    this.liftNone();
+    const lower = this.n.lower;
+    const t = this.tracked;
+    if (lower && t && this.loweredM > 0) this.loweredM = Math.min(this.loweredM, Math.max(0, t.head.p[1] - lower.toHeadM));
+  }
+
+  /** The side the main hand is on, as the session entered last was told; the constant's before any. */
+  get mainSide(): Side {
+    return this.sideOf.main;
+  }
+
+  /**
+   * How far over where the session tracks them the device lays the head and both hands, in metres: the lift of
+   * this session as far as it has come, less what the button that lowers the head has them lower by. Nothing
+   * where neither is. The page stands a session's eyes on a rig moved by as much, so that what the wearer sees is
+   * what the walk reads.
+   */
+  get raisedM(): number {
+    return this.liftedM - this.loweredM;
+  }
+
+  /**
+   * The lift of this walk: `toM` is the lift's size, null while the head is still being read; `nowM` how much of
+   * it stands now; `rests` is true once the read is over and the lift stands at its size, neither coming nor going.
+   * The size is made once, at the end of the read, and after that only ever made smaller (the way back down).
+   */
+  get lift(): { toM: number | null; nowM: number; rests: boolean } {
+    return { toM: this.liftToM, nowM: this.liftedM, rests: this.liftToM !== null && this.liftedM === this.liftToM };
+  }
+
+  /** How often each button that is pressed once was pressed since this was last asked; the count starts again. */
+  presses(): Presses {
+    const out = this.pressed;
+    this.pressed = { rest: 0, turn: 0 };
+    return out;
+  }
+
   read(tracked: Tracked): void {
     this.tracked = tracked;
     this.touched = true;
     this.frames += 1;
+    // The buttons that are pressed once are read at every frame, not at a tick: a walk that rests makes no tick.
+    const upper: Record<HandName, boolean> = { main: tracked.hands[this.sideOf.main]?.face?.upper === true, other: tracked.hands[this.sideOf.other]?.face?.upper === true };
+    if (this.upperWas !== null) {
+      if (upper.main && !this.upperWas.main) {
+        this.setTurn(TURNS[(TURNS.indexOf(this.n.turn as (typeof TURNS)[number]) + 1) % TURNS.length]);
+        this.pressed.turn += 1;
+      }
+      if (upper.other && !this.upperWas.other) this.pressed.rest += 1;
+    }
+    this.upperWas = upper;
+  }
+
+  /** A pose as the device lays it: lower by what the button has lowered the head, and as it is where that is nothing. */
+  private laid(pose: Pose): Pose {
+    return this.loweredM > 0 || this.liftedM > 0 ? { p: [pose.p[0], pose.p[1] + this.liftedM - this.loweredM, pose.p[2]], q: pose.q } : pose;
   }
 
   /**
    * Where the device has each hand it tracks at the newest frame that was read, in the rig's frame, by the walk's
-   * names of the hands: the poses `take` would lay into a tick made now. A hand the session does not track is
-   * left out; null before the first frame. It reads, and changes nothing: the ticks are made by `take` alone.
+   * names of the hands: the poses `take` would lay into a tick made now, higher by the session's lift and lower by
+   * what the button that lowers the head has them lower, as both stand at the newest tick. A hand the session does
+   * not track is left out; null before the first frame. It reads, and changes nothing: the ticks are made by `take` alone.
    */
   hands(): Partial<Record<HandName, Pose>> | null {
     const t = this.tracked;
     if (!t) return null;
     const out: Partial<Record<HandName, Pose>> = {};
-    for (const name of Object.keys(SIDE_OF) as HandName[]) {
-      const pose = t.hands[SIDE_OF[name]]?.pose;
-      if (pose) out[name] = { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] };
+    for (const name of Object.keys(this.sideOf) as HandName[]) {
+      const pose = t.hands[this.sideOf[name]]?.pose;
+      if (pose) out[name] = { p: [pose.p[0], pose.p[1] + this.liftedM - this.loweredM, pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] };
     }
     return out;
   }
 
   /**
    * The head as the device has it at the newest frame that was read, in the session's floor space: its height over
-   * the floor is the wearer's own. Null before the first frame. It reads, and changes nothing.
+   * the floor is the wearer's own, and where this session lifts him, higher by the lift as far as it has come, which
+   * is the height of his eyes as the walk has them while he stands. What the button that lowers the head has it
+   * lower by is not in it: that lasts only while the button is held. Null before the first frame. It reads, and
+   * changes nothing.
    */
   head(): Pose | null {
     const t = this.tracked;
-    return t ? { p: [t.head.p[0], t.head.p[1], t.head.p[2]], q: [t.head.q[0], t.head.q[1], t.head.q[2], t.head.q[3]] } : null;
+    return t ? { p: [t.head.p[0], t.head.p[1] + this.liftedM, t.head.p[2]], q: [t.head.q[0], t.head.q[1], t.head.q[2], t.head.q[3]] } : null;
   }
 
   /**
@@ -141,8 +319,51 @@ export class HeadsetDevice {
   take(still: TickInputs): TickInputs {
     const t = this.tracked;
     if (!t) return still;
-    const hand = (name: HandName): TrackedHand | undefined => t.hands[SIDE_OF[name]];
+    const hand = (name: HandName): TrackedHand | undefined => t.hands[this.sideOf[name]];
     const [main, other] = [hand('main'), hand('other')];
+    // The lift: over the first ticks the walk runs the greatest height of the head is read; at the last of them
+    // the lift's size is made, and from the next tick on it comes, a tick's share a tick, and then stands.
+    const lift = this.n.lift;
+    if (lift) {
+      if (this.liftToM === null) {
+        this.liftHighestM = Math.max(this.liftHighestM, t.head.p[1]);
+        this.liftRead += 1;
+        if (this.liftRead >= Math.max(1, Math.round(lift.seconds * this.n.tickHz))) {
+          this.liftToM = liftFor(this.liftHighestM, lift.eyeHeightM, lift.marginM);
+          this.liftForHeadM = this.liftHighestM;
+        }
+      } else {
+        // Towards its size, up or down, at the one speed.
+        const share = lift.mps / this.n.tickHz;
+        if (this.liftedM < this.liftToM) this.liftedM = Math.min(this.liftToM, this.liftedM + share);
+        else if (this.liftedM > this.liftToM) this.liftedM = Math.max(this.liftToM, this.liftedM - share);
+        // The way back down: while a lift has a size, a head of his own higher than the size was made for is
+        // counted, tick by tick without a break; at the tick that makes the time, the size is made for the lowest
+        // head of those ticks, or none, and the lift goes down to it from the next tick on. Never larger again.
+        if (this.liftToM > 0 && t.head.p[1] > this.liftForHeadM) {
+          this.liftHigherTicks += 1;
+          this.liftHigherLowestM = Math.min(this.liftHigherLowestM, t.head.p[1]);
+          if (this.liftHigherTicks >= Math.max(1, Math.round(lift.backSeconds * this.n.tickHz))) {
+            this.liftForHeadM = this.liftHigherLowestM;
+            this.liftToM = Math.min(this.liftToM, Math.max(0, lift.eyeHeightM - this.liftHigherLowestM));
+            this.liftHigherTicks = 0;
+            this.liftHigherLowestM = Number.POSITIVE_INFINITY;
+          }
+        } else {
+          this.liftHigherTicks = 0;
+          this.liftHigherLowestM = Number.POSITIVE_INFINITY;
+        }
+      }
+    }
+    // The main hand's lower face button, held, lowers the head towards the height the desktop's key lowers it to;
+    // let go, the head comes up; each at the one speed, a tick's share a tick. A head that is that low already
+    // goes no lower. With the button up and nothing lowered, nothing is read and nothing is changed.
+    const lower = this.n.lower;
+    if (lower && (this.loweredM > 0 || main?.face?.lower === true)) {
+      const most = main?.face?.lower === true ? Math.max(0, t.head.p[1] + this.liftedM - lower.toHeadM) : 0;
+      const share = lower.mps / this.n.tickHz;
+      this.loweredM = this.loweredM < most ? Math.min(most, this.loweredM + share) : Math.max(most, this.loweredM - share);
+    }
     // The other hand's stick walks: pushed away from the walker is forward.
     const move = other?.stick ? { forward: 0 - this.pushed(other.stick[1]), right: this.pushed(other.stick[0]), run: false } : { forward: 0, right: 0, run: false };
     // The main hand's stick turns: to the right is a turn to the right, less than nothing to the left.
@@ -158,8 +379,8 @@ export class HeadsetDevice {
       turnDeg = 0 - (this.pushed(x) * this.n.smoothDegreesPerSecond) / this.n.tickHz;
     }
     return {
-      head: t.head,
-      hands: { main: main?.pose ?? still.hands.main, other: other?.pose ?? still.hands.other },
+      head: this.laid(t.head),
+      hands: { main: main ? this.laid(main.pose) : still.hands.main, other: other ? this.laid(other.pose) : still.hands.other },
       grip: { main: (main?.closed01 ?? 0) >= this.n.gripClosed01, other: (other?.closed01 ?? 0) >= this.n.gripClosed01 },
       move,
       turnDeg,
@@ -175,7 +396,7 @@ interface InputSourceLike {
   handedness: string;
   gripSpace?: unknown;
   hand?: unknown;
-  [PAD_OF_SOURCE]?: { buttons: readonly { value: number }[]; axes: readonly number[] } | null;
+  [PAD_OF_SOURCE]?: { buttons: readonly { value: number; pressed?: boolean }[]; axes: readonly number[] } | null;
 }
 export interface FrameLike {
   session: { inputSources: Iterable<InputSourceLike> };
@@ -185,9 +406,22 @@ export interface FrameLike {
 
 const poseOf = (t: RigidTransformLike): Pose => ({ p: [t.position.x, t.position.y, t.position.z], q: [t.orientation.x, t.orientation.y, t.orientation.z, t.orientation.w] });
 
+/** The places of a controller's face buttons among its buttons, in xr-standard. */
+export const FACE_BUTTONS = { lower: 4, upper: 5 } as const;
+
+/** A controller's face buttons as a frame names them: only where one of them is pressed; with none pressed, or no controller, nothing. */
+function faceOf(buttons: readonly { value: number; pressed?: boolean }[] | null): { face?: FaceButtons } {
+  if (!buttons) return {};
+  const face: FaceButtons = { lower: buttons[FACE_BUTTONS.lower]?.pressed === true, upper: buttons[FACE_BUTTONS.upper]?.pressed === true };
+  return face.lower || face.upper ? { face } : {};
+}
+
 /**
  * What a frame of a session tracks, in `space` (the floor space). In the layout WebXR calls xr-standard a
- * controller's squeeze is button 1 and its stick is axes 2 and 3; a tracked hand's pinch is button 0.
+ * controller's squeeze is button 1 and its stick is axes 2 and 3; a tracked hand's pinch is button 0. A
+ * controller's face buttons are buttons 4 (the lower) and 5 (the upper), read as pressed or not, and named in a
+ * frame only where one of them is pressed (the lead's SS-13 of Dec 14, 2026, point 1): with none pressed a frame
+ * reads key for key as it did before they were read.
  * A controller's trigger, button 0, is read beside this (readTriggers): it is no part of what a tick is made of.
  * Null while the session does not know where the head is.
  */
@@ -206,6 +440,7 @@ export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
       kind: bare ? 'hand' : 'controller',
       closed01: pad ? (pad.buttons[bare ? 0 : 1]?.value ?? 0) : 0,
       stick: pad && !bare && pad.axes.length >= 4 ? [pad.axes[2], pad.axes[3]] : null,
+      ...faceOf(pad && !bare ? pad.buttons : null),
     };
   }
   return { head: poseOf(viewer.transform), hands };
@@ -275,12 +510,15 @@ export async function sessionOffered(allowed: boolean | null = null): Promise<bo
  * Enters an immersive session with the page's own renderer, through three's session manager, and reads every
  * frame of it into the device. `each` is called inside every frame of the session, after the device was read,
  * with the frame's own time and the time since the frame before it: there the page steps and draws.
- * Answers the way to leave. Fails loudly where the browser has no WebXR or gives no session.
+ * `mainSide` is the side of the walker's main hand, read once, here: the constant of ./hand-side.ts where no
+ * control has given another. Answers the way to leave. Fails loudly where the browser has no WebXR or gives no session.
  */
-export async function enterSession(device: HeadsetDevice, manager: SessionManagerLike, each: (elapsedSeconds: number) => void, ended: () => void): Promise<{ leave(): Promise<void> }> {
+export async function enterSession(device: HeadsetDevice, manager: SessionManagerLike, each: (elapsedSeconds: number) => void, ended: () => void, mainSide: Side = MAIN_HAND_SIDE): Promise<{ leave(): Promise<void> }> {
   const xr = xrOfBrowser();
   if (!xr) throw new Error('This browser has no WebXR (navigator.xr): no session can be entered.');
   const session = await xr.requestSession(SESSION_MODE, { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
+  // The side of the main hand is read here, once, for the whole session.
+  device.enter(mainSide);
   manager.setReferenceSpaceType(FLOOR_SPACE);
   await manager.setSession(session);
   let on = true;

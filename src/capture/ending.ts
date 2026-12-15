@@ -4,6 +4,11 @@
 // holds only that rule: it reads no device and no state and draws nothing, so it runs in node as it runs on the
 // page (./interface.ts makes the ticks and reads the key). In a headset's session the same end has words and an
 // act of its own (SESSION_ENDED_WORDS, SessionEnding, below); the page's words and its key stand as they stood.
+// The session's other words stand here beside them: the line of a rest and the line that names the turn (below).
+
+import { SMOOTH_TURNING_WORDS } from '../copy.ts';
+import type { Side } from './hand-side.ts';
+import { PAUSED_WORDS } from './pause.ts';
 
 /** The key that starts the walk again at its end, by where it lies on the keyboard (KeyboardEvent.code). */
 export const AGAIN_KEY = 'Enter';
@@ -19,6 +24,27 @@ export const ENDED_WORDS = `The expedition is over: you are away from the temple
  */
 export const SESSION_ENDED_WORDS = 'The expedition is over. Hold both triggers to walk it again.';
 export const SESSION_HOLDING_WORDS = 'Keep holding to walk it again.';
+
+/**
+ * The rest in a headset's session (the lead's rulings SS-10 of Dec 14, 2026, point 4, and SS-12, point 7): the
+ * other hand's upper face button holds the walk and lets it go on, by the rule of ./pause.ts. While it is held a
+ * line of words stands in the world: the first sentence of the page's own words as it stands (PAUSED_WORDS: 'The
+ * walk is held still.'), and one sentence of the session's own that names the control which ends the rest, in the
+ * manner of the end's words. It names no key of a keyboard. The control is named by the side of the controller it
+ * is on, which is the side of the OTHER hand: the words swap with the map for a left-handed walker.
+ * PAUSED_WORDS and src/copy.ts stand as they stood.
+ */
+export const SESSION_RESTING_FIRST = PAUSED_WORDS.slice(0, PAUSED_WORDS.indexOf('.') + 1);
+export const sessionRestingWords = (otherSide: Side): string => `${SESSION_RESTING_FIRST} Press the upper button on the ${otherSide} controller to go on.`;
+
+/**
+ * The line that names the way of turning in a headset's session, for a time after the main hand's upper face
+ * button has changed it (the lead's rulings SS-10 of Dec 14, 2026, point 5, and SS-12, point 8): 'Smooth turning'
+ * when the turn becomes smooth, the existing words of the start panel's box (src/copy.ts, SMOOTH_TURNING_WORDS),
+ * and 'Snap turning' when it becomes the snap, new words of the session. The start panel's box keeps its words.
+ */
+export const SESSION_SNAP_TURNING_WORDS = 'Snap turning';
+export const sessionTurnWords = (smooth: boolean): string => (smooth ? SMOOTH_TURNING_WORDS : SESSION_SNAP_TURNING_WORDS);
 
 /**
  * The colour the eyes of a session go to at the start-again, red, green and blue of 255: the page's own dark, as

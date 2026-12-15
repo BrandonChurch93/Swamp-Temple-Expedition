@@ -154,7 +154,9 @@ tests/core/flash.test.ts
 tests/core/font-pairs.test.mjs
 tests/core/frame-list.test.ts
 tests/core/hand-rest.test.ts
+tests/core/headset-controls.test.ts
 tests/core/headset-hands.test.ts
+tests/core/headset-lift-world.test.ts
 tests/core/headset-quiet.test.ts
 tests/core/headset-stone.test.ts
 tests/core/headset-way.test.ts

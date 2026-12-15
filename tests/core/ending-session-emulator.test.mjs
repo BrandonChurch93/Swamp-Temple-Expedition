@@ -64,6 +64,10 @@ const hz = config.clock.tickHz;
 const HOLD = ticksOfSeconds(config.engine.headsetAgainHoldSeconds, hz);
 const AWAY = ticksOfSeconds(config.engine.headsetEndingAwaySeconds, hz);
 const DARK = ticksOfSeconds(config.engine.headsetAgainDarkSeconds, hz);
+/** The lift of a low head (src/capture/headset.ts): the walk's eyes, a tick's share of its speed, and the ticks of its read. */
+const EYES = config.walk.eyeHeightM;
+const LIFT_SHARE = config.engine.headsetLowerMps / hz;
+const LIFT_TICKS = ticksOfSeconds(config.engine.headsetLiftSeconds, hz);
 const HEIGHTS = { lowestM: config.messages.headsetLineLowestM, highestM: config.messages.headsetLineHighestM, dropM: config.messages.headsetLineDropM };
 /** The walker as he stands in his room at the end: off its middle, lower than the config's eyes, his own body turned to the left. The file's own numbers. */
 const ROOM = { at: [0.3, 1.2, 0.2], turnedDeg: 110 };
@@ -271,11 +275,54 @@ describe('the end of the walk in a session of the headset emulator', () => {
       s = await state();
       lines = await drawn(ENDING_WORDS_ID);
       const anew = lines[0].at;
-      const wantAnew = beforeHead(s.walker.head, floorY, numbersAt(heightM));
+      // This tick is also the first tick of the lift of a low head (src/capture/headset.ts): the page says of itself how much of it has come.
+      const liftAtAnew = (await info()).world.device.lift.nowM;
+      expect(liftAtAnew, 'the lift at its first tick: one tick\'s share of engine.headsetLowerMps').toBeCloseTo(LIFT_SHARE, 9);
+      const wantAnew = beforeHead(s.walker.head, floorY, numbersAt(heightM + liftAtAnew));
       for (const i of [0, 1, 2]) expect(anew[i], `laid anew, axis ${i}`).toBeCloseTo(wantAnew[i], 5);
       expect(turnedAwayDegrees(s.walker.head, anew)).toBeLessThan(0.01);
       expect(turnedAwayDegrees(s.walker.head, carried(rigOf(s), firstOnRig)), 'where it stood before, on his rig, lies this far to his side').toBeGreaterThan(config.engine.headsetEndingAwayDegrees);
       const anewOnRig = inRig(rigOf(s), anew);
+
+      // The lift comes on, tick by tick, to its rest (the lead's rulings SS-19 of Dec 14, 2026, point 4, and SS-20,
+      // point 1): between the lift's first tick and its rest the end's line keeps its place on his rig, and it is
+      // laid anew once, at the tick the lift rests, and not more.
+      const liftTicks = Math.ceil((EYES - ROOM.at[1]) / LIFT_SHARE);
+      expect(liftTicks).toBeGreaterThan(2);
+      let stoodOnRig = anewOnRig;
+      let laidAnew = 0;
+      for (let tick = 2; tick <= liftTicks; tick += 1) {
+        await step(1);
+        await seen();
+        s = await state();
+        lines = await drawn(ENDING_WORDS_ID);
+        expect(lines.map((line) => line.text), `tick ${tick} of the lift`).toEqual([SESSION_ENDED_WORDS]);
+        const lift = (await info()).world.device.lift;
+        expect(lift.rests, `tick ${tick} of the lift: it rests at its last tick alone`).toBe(tick === liftTicks);
+        expect(lift.nowM, `tick ${tick} of the lift`).toBeCloseTo(Math.min(EYES - ROOM.at[1], tick * LIFT_SHARE), 6);
+        const stands = inRig(rigOf(s), lines[0].at);
+        const moved = Math.hypot(stands[0] - stoodOnRig[0], stands[1] - stoodOnRig[1], stands[2] - stoodOnRig[2]) > 0.000005;
+        expect(moved, `tick ${tick} of the lift: the line is laid anew at the tick the lift rests, and at no other`).toBe(tick === liftTicks);
+        if (moved) laidAnew += 1;
+        stoodOnRig = stands;
+      }
+      expect(laidAnew, 'between the lift\'s first tick and its rest the end\'s line is laid anew once').toBe(1);
+      // Where it is laid then: at his rested eyes, walk.eyeHeightM over the floor of his rig, straight before his head.
+      const rested = lines[0].at;
+      expect(s.walker.head.p[1] - floorY, 'his rested eyes').toBeCloseTo(EYES, 5);
+      const wantRested = beforeHead(s.walker.head, floorY, numbersAt(sessionWordsHeightM(EYES, HEIGHTS)));
+      for (const i of [0, 1, 2]) expect(rested[i], `laid anew at the lift's rest, axis ${i}`).toBeCloseTo(wantRested[i], 5);
+      expect(rested[1] - floorY, 'at his rested eyes, 1.65 m').toBeCloseTo(1.65, 5);
+      expect(turnedAwayDegrees(s.walker.head, rested), 'straight before his head').toBeLessThan(0.01);
+      const restedOnRig = inRig(rigOf(s), rested);
+      // And after the rest it stands: a second on, the lift and the line are where they were.
+      await step(hz);
+      await seen();
+      s = await state();
+      lines = await drawn(ENDING_WORDS_ID);
+      now = inRig(rigOf(s), lines[0].at);
+      for (const i of [0, 1, 2]) expect(now[i], `a second after the lift's rest: its place against his rig, axis ${i}`).toBeCloseTo(restedOnRig[i], 5);
+      expect((await info()).world.device.lift).toEqual({ toM: expect.closeTo(EYES - ROOM.at[1], 6), nowM: expect.closeTo(EYES - ROOM.at[1], 6), rests: true });
 
       // One trigger alone, through more than the length: the first sentence stands, nothing starts.
       await trigger('main', 1);
@@ -294,7 +341,7 @@ describe('the end of the walk in a session of the headset emulator', () => {
       expect(lines.map((line) => line.text), 'both held, one tick short of the length').toEqual([SESSION_HOLDING_WORDS]);
       s = await state();
       now = inRig(rigOf(s), lines[0].at);
-      for (const i of [0, 1, 2]) expect(now[i], `the second sentence stands where the first stood on his rig, axis ${i}`).toBeCloseTo(anewOnRig[i], 5);
+      for (const i of [0, 1, 2]) expect(now[i], `the second sentence stands where the first stood on his rig after the lift rested, axis ${i}`).toBeCloseTo(restedOnRig[i], 5);
       expect(s.walker.table.at).toBe(played.lastAt);
       const endTick = s.tick;
       await trigger('other', 0);
@@ -329,6 +376,15 @@ describe('the end of the walk in a session of the headset emulator', () => {
         expect(eye.colours[0][3]).toBe(eye.pixels);
       }
       expect(await drawn(ENDING_WORDS_ID), 'the end\'s line is gone').toEqual([]);
+      // The lift is the walk's own (the lead's ruling SS-19 of Dec 14, 2026, point 2 (a)): he was lifted one tick before
+      // the start-again, and at its frame, the one whose every pixel is the page's own dark, the lift is none and
+      // nothing is read: his eyes are drawn at his own head, 1.20 m over the start's rig, inside the dark.
+      expect(before.world.device.lift, 'one tick before the start-again: lifted').toEqual({ toM: expect.closeTo(EYES - ROOM.at[1], 6), nowM: expect.closeTo(EYES - ROOM.at[1], 6), rests: true });
+      const darkDevice = (await info()).world.device;
+      expect(darkDevice.lift, 'at the frame of the start-again: no lift, and the read begins anew').toEqual({ toM: null, nowM: 0, rests: false });
+      expect(darkDevice.raisedM).toBe(0);
+      const darkStands = onRig(s.walker.rig, ROOM.at);
+      for (const eye of read.eyes) expect(eye.at[1], 'an eye of the dark frame: at his own head\'s height, the lift gone').toBeCloseTo(darkStands[1] - (s.walker.sunkM ?? 0), 4);
 
       // The session lives: the page was not loaded anew, the session did not end, and its frames go on.
       const after = await info();
@@ -367,6 +423,20 @@ describe('the end of the walk in a session of the headset emulator', () => {
       for (const i of [0, 1, 2]) expect(middle[i], `the middle of the eyes, axis ${i}`).toBeCloseTo(stands[i] - (i === 1 ? (s.walker.sunkM ?? 0) : 0), 4);
       for (const i of [0, 1, 2]) expect(s.walker.head.p[i], `the state's head, axis ${i}`).toBeCloseTo(stands[i], 4);
       console.log(`after the start-again, tick ${s.tick}: his head stands at ${ROOM_AFTER.at.join(' ')} in his room; the eyes are drawn ${Math.hypot(...[0, 1, 2].map((i) => middle[i] - stands[i] + (i === 1 ? (s.walker.sunkM ?? 0) : 0))).toExponential(2)} m from that place on the state's rig`);
+
+      // Tall after the start-again: the new walk's read, engine.headsetLiftSeconds from its first tick, finds 1.80 m and lifts nobody.
+      expect(DARK).toBeLessThan(LIFT_TICKS);
+      expect((await info()).world.device.lift, 'the new read still runs').toEqual({ toM: null, nowM: 0, rests: false });
+      await step(LIFT_TICKS - DARK - 1);
+      expect((await info()).world.device.lift, 'one tick short of the new read\'s length').toEqual({ toM: null, nowM: 0, rests: false });
+      await step(1);
+      expect((await info()).world.device.lift, 'the new read is over: no lift').toEqual({ toM: 0, nowM: 0, rests: true });
+      await step(hz);
+      await seen();
+      s = await state();
+      expect(s.tick).toBe(LIFT_TICKS + hz);
+      expect(s.walker.head.p[1] - s.walker.rig.p[1], 'his eyes are his own, 1.80 m over his rig').toBeCloseTo(ROOM_AFTER.at[1], 4);
+      expect((await info()).world.device.raisedM).toBe(0);
 
       await trigger('main', 0);
       await trigger('other', 0);

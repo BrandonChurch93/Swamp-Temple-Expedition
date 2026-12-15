@@ -98,6 +98,18 @@ export function inRig(rig: RigPlace, at: Vec3): Vec3 {
   return [x * c - z * s, at[1] - rig.p[1], x * s + z * c];
 }
 
+/**
+ * A pose of the rig's own frame, in the world: its place by onRig, its turn the rig's turn about the upright and
+ * then its own. A head as a device has it over the floor of a session is laid into the world so.
+ */
+export function poseOnRig(rig: RigPlace, pose: Pose): Pose {
+  const half = (rig.yawDeg * Math.PI) / 360;
+  const [s, c] = [Math.sin(half), Math.cos(half)];
+  const [x, y, z, w] = pose.q;
+  // The turn about the upright, (0, s, 0, c), times the pose's own.
+  return { p: onRig(rig, pose.p), q: [c * x + s * z, c * y + s * w, c * z - s * x, c * w - s * y] };
+}
+
 /** Where a line stands that is laid before a head now: by the rule of the line of the next owed act (hintWordsAt), from the head's place in plan over the floor, the way the head looks. */
 export function beforeHead(head: Pose, floorY: number, numbers: HintWordsNumbers): Vec3 {
   return hintWordsAt({ p: [head.p[0], floorY, head.p[2]], q: head.q }, numbers);
@@ -169,6 +181,24 @@ export class EndingLine {
 export function endingWordsOf(text: string | null, at: string | null, place: Vec3 | null, letterHeightM: number): Words | null {
   if (text === null || text === '' || at === null || place === null) return null;
   return { is: 'words', id: ENDING_WORDS_ID, unit: unitOfState(at), text, at: place, letterHeightM, why: ENDING_WORDS_WHY };
+}
+
+/**
+ * The lines of a session's buttons (the lead's rulings SS-10 and SS-12 of Dec 14, 2026): the line of a rest, which
+ * stands while the walk is held, and the line that names the way of turning, which stands for a time after it was
+ * changed. Each is one more line of words in the world, laid before the head as the end's line is. The ids are
+ * theirs among the words the drawer draws: no message of the config has them.
+ */
+export const SESSION_SAYS = {
+  rest: { id: 'rest', why: 'the walk is held still, said in a session' },
+  turn: { id: 'turn', why: 'the way of turning was changed, said in a session' },
+} as const;
+export type SessionSaysKind = keyof typeof SESSION_SAYS;
+
+/** A line of a session's button as a line of words in the world, or null where there is none. `at` is the state of the table the walker stands in: the line is of that state's unit. */
+export function sessionSaysOf(kind: SessionSaysKind, text: string | null, at: string | null, place: Vec3 | null, letterHeightM: number): Words | null {
+  if (text === null || text === '' || at === null || place === null) return null;
+  return { is: 'words', id: SESSION_SAYS[kind].id, unit: unitOfState(at), text, at: place, letterHeightM, why: SESSION_SAYS[kind].why };
 }
 
 /** The name of the pass among the passes a frame of a session says it ran: there only in a frame the dark of a start-again was laid in. */

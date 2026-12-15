@@ -192,6 +192,7 @@ async function setBackOn(opened, query, o) {
   const noSign = (read, when) => {
     expect(read.passes.length, `${when}: the frame was drawn, of passes it names`).toBeGreaterThan(0);
     expect(read.passes, `${when}: the frame names no pass of the sign`).not.toContain(SESSION_PASS_FLASH);
+    expect(read.cover, `${when}: the frame says no cover was laid`).toBeNull();
     for (const [i, eye] of sized(read).entries()) {
       expect(isWhole(eye, DARK), `${when}, eye ${i}: the world is drawn, not the dark whole`).toBe(false);
       expect(isWhole(eye, FLAT), `${when}, eye ${i}: not the white of the flat page's flash`).toBe(false);

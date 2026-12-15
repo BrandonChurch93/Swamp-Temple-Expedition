@@ -77,6 +77,12 @@ export interface PageConfig {
     headsetEndingAwayDegrees: number;
     headsetEndingAwaySeconds: number;
     headsetAgainDarkSeconds: number;
+    /** The buttons of a session (src/capture/headset.ts): the speed the head is lowered by, the read and the margin of the lift, how long a higher head is held before the lift comes down, and how long the line of the turn stands. */
+    headsetLowerMps: number;
+    headsetLiftSeconds: number;
+    headsetLiftMarginM: number;
+    headsetLiftBackSeconds: number;
+    headsetTurnLineSeconds: number;
     /** How many megabytes of whole frames a page at rest keeps (src/core/sampler.ts, keptFrames). */
     windowKeptFramesMostMb: number;
   };
@@ -188,6 +194,11 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.headsetEndingAwayDegrees': 'number',
   'engine.headsetEndingAwaySeconds': 'number',
   'engine.headsetAgainDarkSeconds': 'number',
+  'engine.headsetLowerMps': 'number',
+  'engine.headsetLiftSeconds': 'number',
+  'engine.headsetLiftMarginM': 'number',
+  'engine.headsetLiftBackSeconds': 'number',
+  'engine.headsetTurnLineSeconds': 'number',
   'engine.windowKeptFramesMostMb': 'number',
 };
 
