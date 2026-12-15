@@ -67,7 +67,7 @@ Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-v
 - The pack index of the repo (audio/packs.json, its placing a placeholder) holds one bed, A07; the other beds have no slice and stay silent on the page.
 - What the sums leave out and name is not said on the page: it is counted by its wording (src/sound/page-voice.ts, `leftOut`).
 - A tick that is not the one after the last one handed ends every sound and begins the voice anew from its seeded stream (`sound/voice`, from the config's seed).
-- The page's cut of the config carries one more top key by the sound's list: `mix`, of it the 25 paths the sums read and no note.
+- The page's cut of the config carries one more top key by the sound's list: `mix`, of it the 29 paths the sums read and no note. The sound's list holds 32 paths in all (src/sound/config-paths.ts at 352def50e): the 29 of `mix` and 3 of `danger`, which the walk's list names as well. This row said 25 until Dec 14, 2026; it is set to the count of the source on the lead's word (SB-36, point 3 (a)), by the reader's small row (h) of section 12.
 - The ticks that pass while the code of the voice is on its way are handed to the sums in their order as ticks that are gone.
 
 ## 6. The places of the placed beds: the lead's ruling of Dec 14, 2026 (SB-12, rows 7 to 10)
@@ -298,6 +298,10 @@ The mix:
 
 - The command's end for a cue with no place (3) is reached by no take at this head; it is held by made rows through the function the command calls. The first time a take holds a cue event without a place, that end is also held by one run of the command on that take (the lead, SB-33, point 3; audio/records/mix.md, section 7).
 
+For the quality pass (the lead, SB-35, row 2):
+
+- The placing's list in tests/sound/no-network-new.test.mjs, the files of pipeline/sound that stood before the new ones, is a list of names inside the first case and is held to no test of its own, where the added list of the mix's command is held to its test (the test stands in the tree, stands on one of the two lists of tests, and names the path). Left as it is, on the lead's word: "right to leave it; it goes as one open row for the quality pass." Waits on: the quality pass.
+
 The next blind test's form (the lead, SB-31, point 4 (c)):
 
 - No measure of a clip is printed by letter. Until Brandon has picked, nothing of the sampler or of the listening file is changed or made again, and nobody sets what the sampler printed beside the ledger's rows.
@@ -311,4 +315,4 @@ The reader's small rows, none a fault by its reading:
 - (e) src/sound/life.ts counts every place's plays from 0 at every tick, so its work grows with the walk's length; the result is the same. Waits on: row 3 above; it costs nothing while no place is handed in.
 - (f) Where more sounds that may not give way are asked than the bound allows, src/sound/voice.ts names it and goes on over the bound. Waits on: a ruling whether that is to stay (section 3).
 - (g) A set-back whose cause the config does not have is named and left silent, not stopped on. Waits on: a ruling whether the page should stop instead.
-- (h) Section 5 of this record says of `mix` "the 25 paths the sums read"; src/sound/config-paths.ts holds 32 paths at 352def50e, 29 of `mix` and 3 of `danger`, by the reader's count and by the builder's. Waits on: the lead's word to turn the row; it is not turned here.
+- (h) Section 5 of this record said of `mix` "the 25 paths the sums read"; src/sound/config-paths.ts holds 32 paths at 352def50e, 29 of `mix` and 3 of `danger`, by the reader's count and by the builder's. TURNED on the lead's word (SB-36, point 3 (a)): section 5 now names the 32, the 29 and the 3. Waits on nothing.
