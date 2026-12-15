@@ -482,6 +482,23 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     expect(Math.abs(exact.alongM - exact.handM), 'the pool\'s move along the hand\'s move, against the hand\'s move, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
     expect(exact.acrossM, 'the pool\'s move across the hand\'s move, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
     expect(exact.fromHandM, 'the distance between the pool\'s move and the hand\'s move, both on the wall, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
+    // THE FOOT BOUND, what is known (the lead's mail DB-3 of Dec 14, 2026, point 4; the bound stands as it is):
+    // - On the wall as it ships the pool's middle stands 0.059 m and 0.051 m from the foot (rough tier, 1280 by 720).
+    // - On a matte scratch wall (roughness01 1 and wetGloss01 0 for the wall's stone, in memory alone) the same
+    //   reading stands 0.36 m off.
+    // - The cause, as far as the chase of that day shows it: the middle is read from the ratio of two frames with a
+    //   LEVEL move of the hand, and such a pair does not hold the pool's height. What the flat matte law leaves of
+    //   the ratio is alike for a light anywhere from 0.8 m under to 0.4 m over its place (0.072 to 0.075, matte)
+    //   and from 0.3 m under to 0.1 m over it (0.095, shipped). The two numbers hold the place ALONG the wall;
+    //   their part in height is the bottom of a flat valley and no measure of height.
+    // - It is not the light's place: the light stands at the drawn flame's middle (src/hands/things.json,
+    //   things.light.flame.middleM; src/hands/light.ts), 0.046 m under the lantern's middle, 0 across and 0 along.
+    //   The foot read against here is the lantern's middle's (the hand slot's place): on an upright wall the same.
+    // - It is not the lantern's law: one point light, alike every way (src/world/index.ts, carriedLightOf).
+    // - In ONE frame the wall under about 0.95 m gives back 3 to 4 times what the wall over it gives, with the
+    //   lantern lit and with it out alike: a thing of the wall, whose made file has a ledge at that height, and
+    //   which the ratio of two frames divides away. Which row of the look draws it so is not known.
+    // - A second move of the hand, in height, would hold the height. It is not built: the lead rules on it.
     expect(exact.firstFromFootM, 'the first pool\'s middle from the foot of its flame, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
     expect(exact.secondFromFootM, 'the second pool\'s middle from the foot of its flame, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
   });
