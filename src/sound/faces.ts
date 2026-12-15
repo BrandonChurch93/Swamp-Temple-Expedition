@@ -8,6 +8,11 @@
 //   number for wood is made"; "If wood, or anything that is none of the three, comes out as the largest share of any
 //   face: stop"; "In the escape a floor counts as water from the tick the layout's level for that room stands over
 //   it; sides and tops stay as their room has them."
+// And the lead's rulings of Dec 14, 2026, 4:34 PM MT, on what came out of that:
+//   "sum by what the ear meets. Wall, floor and ceiling of stone count as one kind, stone."
+//   A face whose largest share is still none of the three stops the build, unless the lead has ruled that very face:
+//   the rulings are handed in (./of-walk.ts, RULED_FACES), each for one face of one room and the kind that held its
+//   largest share when it was ruled. "No fourth kind is made now."
 //
 // THE MEASURE, one rule for all six faces and no number of its own. The room is the box of the area's `bounds`. A
 // face is one side of that box. From the middle of the box, going straight toward the face, each point of the face
@@ -153,33 +158,79 @@ export function faceIs(kind: string, materials: readonly string[]): { is: FaceIs
   return materials.every((words) => NAMES_STONE.test(words)) ? { is: 'stone', byDefault: false } : { is: null, byDefault: false };
 }
 
-/** One face of a room as the table has it. */
-export interface FaceRow { face: FaceName; areaM2: number; kind: string; share: number; is: FaceIs; byDefault: boolean; shares: FaceShare[] }
-/** A face whose largest share is none of the three: the build stops on it. */
-export interface FaceStop { unit: string; face: FaceName; kind: string; shares: FaceShare[] }
+/** What the shares of a face come to, summed by what the ear meets: stone, water, open, and every other kind by itself. */
+export interface FaceSum {
+  /** `stone`, `water`, `open`, or the layout's kind where it is none of the three. */
+  what: string;
+  /** Which of the three it is; null where it is none. */
+  is: FaceIs | null;
+  share: number;
+  /** The layout's kinds that were summed, the largest first. */
+  kinds: string[];
+  /** Whether the largest of those kinds is stone because the inventory names no material for it. */
+  byDefault: boolean;
+}
+
+/** A face the lead has ruled: of one room, with the kind that held its largest share when it was ruled, and what it is. */
+export interface FaceRuling { unit: string; face: FaceName; kind: string; is: FaceIs; by: string }
+
+/**
+ * One face of a room as the table has it. `kind` and `share` are the largest single kind as the layout writes it;
+ * `is` is what the face counts as; `sums` are its shares summed by what the ear meets, the largest first, and the
+ * first of them is what gives `is`. `ruledBy` names the ruling where the face is what it is by one, and is null
+ * otherwise.
+ */
+export interface FaceRow { face: FaceName; areaM2: number; kind: string; share: number; is: FaceIs; sums: FaceSum[]; byDefault: boolean; ruledBy: string | null; shares: FaceShare[] }
+/** A face whose largest share, summed, is none of the three and that no ruling names: the build stops on it. `kind` is that largest. */
+export interface FaceStop { unit: string; face: FaceName; kind: string; shares: FaceShare[]; sums: FaceSum[] }
 export interface RoomFaceRows { unit: string; box: Box; faces: FaceRow[] }
 
 /**
+ * The shares of a face summed by what the ear meets, the largest first; two alike in the order they were first met.
+ * `isOf` says what a share of a kind is (./faceIs with the inventory's words for its solids).
+ */
+export function sumsOf(shares: readonly FaceShare[], isOf: (share: FaceShare) => { is: FaceIs | null; byDefault: boolean }): FaceSum[] {
+  const sums: FaceSum[] = [];
+  for (const share of shares) {
+    const read = isOf(share);
+    const row = read.is === null ? undefined : sums.find((x) => x.is === read.is);
+    if (row) { row.share += share.share; row.kinds.push(share.kind); }
+    else sums.push({ what: read.is ?? share.kind, is: read.is, share: share.share, kinds: [share.kind], byDefault: read.byDefault });
+  }
+  return sums.map((row, order) => ({ row, order })).sort((a, b) => b.row.share - a.row.share || a.order - b.order).map((x) => x.row);
+}
+
+/**
  * The six faces of each room, from the solids. `materialOf` gives the inventory's words for the material of a solid
- * (by the area that lists it and its name), or null where the inventory names none. A face whose largest share is
- * none of the three is not in the rows: it is in `stops`, with its shares.
+ * (by the area that lists it and its name), or null where the inventory names none. A face takes what holds the
+ * largest share of it, summed by what the ear meets. Where that is none of the three, a ruling for that face of that
+ * room and that kind says what it is; where there is none, the face is not in the rows: it is in `stops`, with its
+ * shares.
  */
 export function roomFaces(
   rooms: readonly { unit: string; box: Box }[],
   solids: readonly Closing[],
   materialOf: (area: string, name: string) => string | null,
+  ruled: readonly FaceRuling[] = [],
 ): { rooms: RoomFaceRows[]; stops: FaceStop[] } {
   const stops: FaceStop[] = [];
   const named = new Map(solids.map((s) => [`${s.area}: ${s.name}`, s]));
+  const isOf = (share: FaceShare): { is: FaceIs | null; byDefault: boolean } => {
+    const words = share.solids.map((solid) => { const s = named.get(solid)!; return materialOf(s.area, s.name); }).filter((w): w is string => w !== null);
+    return faceIs(share.kind, words);
+  };
   const out = rooms.map((room): RoomFaceRows => {
     const faces: FaceRow[] = [];
     for (const face of FACE_NAMES) {
       const read = faceOf(room.box, face, solids);
       const top = read.shares[0];
-      const words = top.solids.map((solid) => { const s = named.get(solid)!; return materialOf(s.area, s.name); }).filter((w): w is string => w !== null);
-      const is = faceIs(read.kind, words);
-      if (is.is === null) stops.push({ unit: room.unit, face, kind: read.kind, shares: read.shares });
-      else faces.push({ face, areaM2: read.areaM2, kind: read.kind, share: top.share, is: is.is, byDefault: is.byDefault, shares: read.shares });
+      const sums = sumsOf(read.shares, isOf);
+      const most = sums[0];
+      const row = { face, areaM2: read.areaM2, kind: read.kind, share: top.share, sums, shares: read.shares };
+      const ruling = most.is === null ? ruled.find((r) => r.unit === room.unit && r.face === face && r.kind === most.what) : undefined;
+      if (most.is !== null) faces.push({ ...row, is: most.is, byDefault: most.byDefault, ruledBy: null });
+      else if (ruling) faces.push({ ...row, is: ruling.is, byDefault: false, ruledBy: ruling.by });
+      else stops.push({ unit: room.unit, face, kind: most.what, shares: read.shares, sums });
     }
     return { unit: room.unit, box: room.box, faces };
   });

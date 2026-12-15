@@ -1,20 +1,25 @@
 // What each face of a room is (src/sound/faces.ts), by the lead's ruling of Dec 14, 2026, 3:57 PM MT, point 5: "the
-// layout's solids say what a face is, read by code; words fill in only the material."
+// layout's solids say what a face is, read by code; words fill in only the material." And by the lead's rulings of
+// Dec 14, 2026, 4:34 PM MT: "sum by what the ear meets. Wall, floor and ceiling of stone count as one kind, stone.";
+// "the three faces of trees (boardwalk z+, crossing x+, crossing z+) are open; the two faces of roots in the hall of
+// roots (z- and z+) are stone."; "No fourth kind is made now."
 //
 // First the measure, on made-up boxes whose answer can be worked by hand: a face no solid closes is open; the first
 // solid met from the middle closes its part; a solid of kind `void` closes nothing; a turned solid counts by the box
-// about it; the shares of a face sum to the whole; the largest share names the face; water is water; wall, floor and
-// ceiling are stone where the words name stone or there are none; anything else stops.
+// about it; the shares of a face sum to the whole; the largest sum names the face, wall, floor and ceiling of stone
+// summed as one; water is water; wall, floor and ceiling are stone where the words name stone or there are none;
+// anything else stops, unless a ruling names that room, that face and that kind.
 //
 // Then the layout as it lies: six faces a room, each either a row or a stop, never both and never neither; a stop
-// is exactly a face whose largest share is none of the three; the table is printed. Nothing of the layout's own
-// numbers is pinned here: the layout is another's, and may change.
+// is exactly a face whose largest sum is none of the three and that no ruling names; each of the lead's five rulings
+// is met by a face, and no face stops; the table is printed. Nothing of the layout's own numbers is pinned here: the
+// layout is another's, and may change.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { worldOf } from '../../src/perform/perform-node.ts';
-import { FACE_NAMES, HOLE, OPEN, SIDE_NAMES, STONE_KINDS, WATER_KIND, closingOf, faceIs, faceOf, floorUnderWater, holdingBox, keepsOf, roomFaces, type Box, type Closing, type RoomFaceRows } from '../../src/sound/faces.ts';
-import { facesOf } from '../../src/sound/of-walk.ts';
+import { FACE_NAMES, HOLE, OPEN, SIDE_NAMES, STONE_KINDS, WATER_KIND, closingOf, faceIs, faceOf, floorUnderWater, holdingBox, keepsOf, roomFaces, sumsOf, type Box, type Closing, type FaceRuling, type RoomFaceRows } from '../../src/sound/faces.ts';
+import { RULED_BY, RULED_FACES, facesOf } from '../../src/sound/of-walk.ts';
 import { soundNumbers } from '../../src/sound/numbers.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -166,6 +171,78 @@ describe('the faces of rooms', () => {
     expect(roomFaces(rooms, less, () => null).stops).toEqual([]);
   });
 
+  // The lead's ruling of Dec 14, 2026, 4:34 PM MT: "sum by what the ear meets. Wall, floor and ceiling of stone count as one kind, stone."
+  const under = (...parts: Closing[]) => [...closed.filter((x) => x.name !== 'floor'), ...parts];
+  const floorRow = (got: ReturnType<typeof roomFaces>) => got.rooms[0].faces.find((f) => f.face === 'floor');
+
+  it('wall, floor and ceiling of stone count as one: water over four tenths of a floor, a floor over three and a wall over three is stone', () => {
+    const got = roomFaces(rooms, under(solid('pool', 'water', [0, -1, 0], [4, 0, 6]), solid('slab', 'floor', [4, -1, 0], [7, 0, 6]), solid('foot', 'wall', [7, -1, 0], [10, 0, 6])), () => null);
+    expect(got.stops).toEqual([]);
+    const f = floorRow(got)!;
+    // The largest single kind is still the water, as the layout writes it; the face is what the largest sum is.
+    expect([f.kind, f.is, f.byDefault, f.ruledBy]).toEqual(['water', 'stone', true, null]);
+    expect(f.share).toBeCloseTo(0.4, NEAR);
+    expect(f.sums.map((x) => [x.what, x.is, x.kinds])).toEqual([['stone', 'stone', ['floor', 'wall']], ['water', 'water', ['water']]]);
+    expect(f.sums[0].share).toBeCloseTo(0.6, NEAR);
+    expect(f.sums.reduce((sum, x) => sum + x.share, 0)).toBeCloseTo(1, NEAR);
+    // The same water over more than the stone together stays water.
+    const more = roomFaces(rooms, under(solid('pool', 'water', [0, -1, 0], [6, 0, 6]), solid('slab', 'floor', [6, -1, 0], [8, 0, 6]), solid('foot', 'wall', [8, -1, 0], [10, 0, 6])), () => null);
+    expect(floorRow(more)!.is).toBe('water');
+  });
+
+  it('a kind that is none of the three is summed with no other: two of them that together are the most do not stop a face that is open by its largest sum', () => {
+    const parts = under(solid('trunk', 'tree', [0, -1, 0], [3, 0, 6]), solid('knot', 'root', [3, -1, 0], [6, 0, 6]));
+    const got = roomFaces(rooms, parts, () => null);
+    expect(got.stops).toEqual([]);
+    expect(floorRow(got)!.is).toBe('open');
+    expect(floorRow(got)!.sums.map((x) => x.what)).toEqual(['open', 'tree', 'root']);
+    // And a floor the inventory names as planks is not summed with the stone: it stands alone, by its kind.
+    const planks = under(solid('deck', 'floor', [0, -1, 0], [4, 0, 6]), solid('slab', 'ceiling', [4, -1, 0], [7.5, 0, 6]), solid('foot', 'wall', [7.5, -1, 0], [10, 0, 6]));
+    const words = (_: string, name: string) => (name === 'deck' ? 'old planks' : null);
+    const mixed = roomFaces(rooms, planks, words);
+    expect(floorRow(mixed)!.is).toBe('stone');
+    expect(floorRow(mixed)!.sums.map((x) => [x.what, x.is])).toEqual([['stone', 'stone'], ['floor', null]]);
+    const most = roomFaces(rooms, under(solid('deck', 'floor', [0, -1, 0], [6, 0, 6]), solid('foot', 'wall', [6, -1, 0], [10, 0, 6])), words);
+    expect(most.stops.map((x) => `${x.unit} ${x.face} ${x.kind}`)).toEqual(['r floor floor']);
+  });
+
+  it('the sums stand the largest first, two alike in the order they were first met, and change nothing of the shares', () => {
+    const shares = [{ kind: 'tree', areaM2: 3, share: 0.3, solids: [] }, { kind: 'wall', areaM2: 2, share: 0.2, solids: [] }, { kind: OPEN, areaM2: 3, share: 0.3, solids: [] }, { kind: 'ceiling', areaM2: 2, share: 0.2, solids: [] }];
+    const before = JSON.stringify(shares);
+    const got = sumsOf(shares, (x) => faceIs(x.kind, []));
+    expect(got.map((x) => x.what)).toEqual(['stone', 'tree', 'open']);
+    expect(got[0].share).toBeCloseTo(0.4, NEAR);
+    expect(got[0].byDefault).toBe(true);
+    expect(JSON.stringify(shares)).toBe(before);
+  });
+
+  it('a ruling says what a face is where its largest sum is none of the three: for that room, that face and that kind alone', () => {
+    const tree = [...closed.filter((x) => x.name !== 'south'), solid('trunk', 'tree', [0, 0, 6], [6, 4, 7])];
+    const ruling: FaceRuling = { unit: 'r', face: 'z+', kind: 'tree', is: 'open', by: 'a ruling of the test' };
+    const got = roomFaces(rooms, tree, () => null, [ruling]);
+    expect(got.stops).toEqual([]);
+    const f = got.rooms[0].faces.find((x) => x.face === 'z+')!;
+    expect([f.kind, f.is, f.byDefault, f.ruledBy]).toEqual(['tree', 'open', false, 'a ruling of the test']);
+    expect(f.sums[0].what).toBe('tree');
+    expect(roomFaces(rooms, tree, () => null, [{ ...ruling, is: 'stone' }]).rooms[0].faces.find((x) => x.face === 'z+')!.is).toBe('stone');
+    // Another room, another face or another kind: the ruling is not that face's, and the face stops as before.
+    for (const other of [{ ...ruling, unit: 'q' }, { ...ruling, face: 'z-' as const }, { ...ruling, kind: 'root' }]) {
+      expect(roomFaces(rooms, tree, () => null, [other]).stops.map((x) => `${x.unit} ${x.face} ${x.kind}`), JSON.stringify(other)).toEqual(['r z+ tree']);
+    }
+    // No other face is marked by it.
+    expect(got.rooms[0].faces.filter((x) => x.ruledBy !== null).map((x) => x.face)).toEqual(['z+']);
+  });
+
+  it('a ruling changes nothing of a face that the measure settles: where the kind it names is no longer the most, the face is what its largest sum is', () => {
+    const less = [...closed.filter((x) => x.name !== 'south'), solid('trunk', 'tree', [0, 0, 6], [4, 4, 7])];
+    const got = roomFaces(rooms, less, () => null, [{ unit: 'r', face: 'z+', kind: 'tree', is: 'stone', by: 'a ruling of the test' }]);
+    const f = got.rooms[0].faces.find((x) => x.face === 'z+')!;
+    expect([f.is, f.ruledBy]).toEqual(['open', null]);
+    // And where another kind has become the most, the ruling does not reach it: the face stops.
+    const root = [...closed.filter((x) => x.name !== 'south'), solid('knot', 'root', [0, 0, 6], [6, 4, 7])];
+    expect(roomFaces(rooms, root, () => null, [{ unit: 'r', face: 'z+', kind: 'tree', is: 'open', by: 'a ruling of the test' }]).stops.map((x) => x.kind)).toEqual(['root']);
+  });
+
   it('what the faces keep: the floor and the top by what they are, the four sides by area', () => {
     const keeps = { stone: 0.9, water: 0.6, open: 0 };
     const open = closed.filter((s) => s.name !== 'south' && s.name !== 'roof');
@@ -212,16 +289,59 @@ describe('the layout as it lies', () => {
     }
   });
 
-  it('a row is stone, water or open by its largest share; a stop is a face whose largest share is none of the three', () => {
+  it('a row is stone, water or open by its largest sum, or by a ruling of the lead for that face; a stop is a face whose largest sum is none of the three and that no ruling names', () => {
     for (const room of got.rooms) {
       for (const f of room.faces) {
-        expect(f.kind, `${room.unit} ${f.face}`).toBe(f.shares[0].kind);
-        if (f.kind === OPEN) expect(f.is).toBe('open');
-        else if (f.kind === WATER_KIND) expect(f.is).toBe('water');
-        else { expect(STONE_KINDS, `${room.unit} ${f.face}`).toContain(f.kind); expect(f.is).toBe('stone'); }
+        const at = `${room.unit} ${f.face}`;
+        expect(f.kind, at).toBe(f.shares[0].kind);
+        expect(f.sums.reduce((sum, x) => sum + x.share, 0), at).toBeCloseTo(1, NEAR);
+        for (const later of f.sums.slice(1)) expect(later.share, at).toBeLessThanOrEqual(f.sums[0].share);
+        const most = f.sums[0];
+        if (f.ruledBy === null) {
+          expect(most.is, at).toBe(f.is);
+          if (f.is === 'open') expect(most.kinds, at).toEqual([OPEN]);
+          else if (f.is === 'water') expect(most.kinds, at).toEqual([WATER_KIND]);
+          else for (const kind of most.kinds) expect(STONE_KINDS, at).toContain(kind);
+        } else {
+          expect(most.is, at).toBeNull();
+          const ruling = RULED_FACES.filter((r) => r.unit === room.unit && r.face === f.face && r.kind === most.what);
+          expect(ruling.map((r) => [r.is, r.by]), at).toEqual([[f.is, f.ruledBy]]);
+        }
       }
     }
-    for (const s of got.stops) expect([OPEN, WATER_KIND, ...STONE_KINDS], `${s.unit} ${s.face}`).not.toContain(s.kind);
+    for (const stop of got.stops) {
+      expect(stop.sums[0].is, `${stop.unit} ${stop.face}`).toBeNull();
+      expect(stop.kind).toBe(stop.sums[0].what);
+      expect(RULED_FACES.some((r) => r.unit === stop.unit && r.face === stop.face && r.kind === stop.kind), `${stop.unit} ${stop.face}`).toBe(false);
+    }
+  });
+
+  it('the lead\'s five rulings of Dec 14, 2026: three faces of trees are open, two faces of roots are stone, each is met by a face of the layout, and no fourth kind is made', () => {
+    expect(RULED_FACES.map((r) => `${r.unit} ${r.face} ${r.kind} ${r.is}`)).toEqual(['boardwalk z+ tree open', 'crossing x+ tree open', 'crossing z+ tree open', 'roots z- root stone', 'roots z+ root stone']);
+    for (const r of RULED_FACES) expect(r.by).toBe(RULED_BY);
+    expect(RULED_BY).toBe("the lead's ruling of Dec 14, 2026");
+    const marked = got.rooms.flatMap((room) => room.faces.filter((f) => f.ruledBy !== null).map((f) => `${room.unit} ${f.face} ${f.sums[0].what} ${f.is}`));
+    // A ruling the layout no longer meets is named here: the face is then measured again, and the ruling is the lead's to take back.
+    expect(marked.sort()).toEqual(RULED_FACES.map((r) => `${r.unit} ${r.face} ${r.kind} ${r.is}`).sort());
+    for (const room of got.rooms) for (const f of room.faces) expect(['stone', 'water', 'open'], `${room.unit} ${f.face}`).toContain(f.is);
+  });
+
+  it('with the sum and the five rulings no face of the layout stops; without the rulings exactly those five stop', () => {
+    expect(got.stops.map((x) => `${x.unit} ${x.face} ${x.kind}`)).toEqual([]);
+    const bare = facesOf(world, []);
+    expect(bare.stops.map((x) => `${x.unit} ${x.face} ${x.kind}`).sort()).toEqual(RULED_FACES.map((r) => `${r.unit} ${r.face} ${r.kind}`).sort());
+  });
+
+  it('by the sum exactly two faces of the layout are another thing than their largest single kind alone would say: the gate\'s floor (water the most, stone together more) and the log run\'s z- face (open the most, stone together more)', () => {
+    const alone = (kind: string) => (kind === OPEN ? 'open' : kind === WATER_KIND ? 'water' : STONE_KINDS.includes(kind) ? 'stone' : null);
+    const turned = got.rooms.flatMap((room) => room.faces.filter((f) => f.ruledBy === null && alone(f.kind) !== f.is).map((f) => `${room.unit} ${f.face}: ${f.kind} the most, ${f.is} by the sum`));
+    expect(turned).toEqual(['gate floor: water the most, stone by the sum', 'logrun z-: open the most, stone by the sum']);
+    // Each by a little: the stone together is over half of the face, the largest single kind under it.
+    for (const [unit, face] of [['gate', 'floor'], ['logrun', 'z-']]) {
+      const f = got.rooms.find((room) => room.unit === unit)!.faces.find((x) => x.face === face)!;
+      expect(f.sums[0].share, `${unit} ${face}`).toBeGreaterThan(f.share);
+      expect(f.sums[0].share, `${unit} ${face}`).toBeGreaterThan(1 / 2);
+    }
   });
 
   it('the table, one row a room, printed and not pinned', () => {
@@ -229,7 +349,7 @@ describe('the layout as it lies', () => {
     const lines = got.rooms.map((room) => {
       const cells = FACE_NAMES.map((face) => {
         const f = room.faces.find((x) => x.face === face);
-        if (f) return `${face} ${f.is}${f.byDefault ? '*' : ''} (${f.kind} ${pct(f.share)})`;
+        if (f) return `${face} ${f.is}${f.byDefault ? '*' : ''}${f.ruledBy === null ? '' : ' RULED'} (${f.sums[0].kinds.length > 1 || f.sums[0].kinds[0] !== f.kind ? `${f.sums[0].what} together ${pct(f.sums[0].share)} of ${f.shares.map((x) => `${x.kind} ${pct(x.share)}`).join(', ')}` : f.ruledBy === null ? `${f.kind} ${pct(f.share)}` : f.shares.map((x) => `${x.kind} ${pct(x.share)}`).join(', ')})`;
         const s = got.stops.find((x) => x.unit === room.unit && x.face === face)!;
         return `${face} STOP (${s.shares.map((x) => `${x.kind} ${pct(x.share)}`).join(', ')})`;
       });
@@ -237,7 +357,7 @@ describe('the layout as it lies', () => {
     });
     const byDefault = got.rooms.flatMap((r) => r.faces.filter((f) => f.byDefault).map((f) => `${r.unit} ${f.face}`));
     const named = got.rooms.flatMap((r) => r.faces.filter((f) => f.is === 'stone' && !f.byDefault).map((f) => `${r.unit} ${f.face}`));
-    console.log(['THE FACES (a star: stone by default, the inventory names no material)', ...lines, `stone by default: ${byDefault.length}: ${byDefault.join(', ')}`, `stone by the inventory's words: ${named.length}: ${named.join(', ')}`, `stops: ${got.stops.length}`, `solids the inventory names a material for: ${got.materials}`].join('\n'));
+    console.log([`THE FACES (a star: stone by default, the inventory names no material; RULED: by ${RULED_BY})`, ...lines, `stone by default: ${byDefault.length}: ${byDefault.join(', ')}`, `stone by the inventory's words: ${named.length}: ${named.join(', ')}`, `stops: ${got.stops.length}`, `solids the inventory names a material for: ${got.materials}`].join('\n'));
     expect(lines.length).toBe(got.rooms.length);
     for (const side of SIDE_NAMES) expect(FACE_NAMES).toContain(side);
   });

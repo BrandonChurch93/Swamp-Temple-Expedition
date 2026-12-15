@@ -44,6 +44,7 @@ export const SOUND_PATHS: readonly string[] = [
   'mix.setBack.returnSeconds',
   'mix.variation.levelDb',
   'mix.variation.pitchCents',
+  'mix.voicesAtOnce',
 ];
 
 /** What a face of a room keeps of a sound, by what the face is: bare stone, water, or open. */
@@ -66,6 +67,8 @@ export interface SoundNumbers {
   setBack: SetBackNumbers;
   /** Which cue a cause of a set-back plays, by the config's own words for the cause (`danger.causes[].what`), and the return's cue. */
   setBackCues: { causes: Record<string, string>; returnCue: string };
+  /** How many sounds may be asked for at once (`mix.voicesAtOnce`): past it a cue gives way (./voice.ts). */
+  voices: { atOnce: number };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -129,5 +132,6 @@ export function soundNumbers(config: unknown): SoundNumbers {
     mechanism: { stillSeconds: n('mix.mechanism.stillSeconds'), joinSeconds: n('mix.mechanism.joinSeconds') },
     setBack: { dropDb: n('mix.setBack.dropDb'), dropSeconds: n('danger.flashSeconds'), returnSeconds: n('mix.setBack.returnSeconds') },
     setBackCues: { causes, returnCue: text(at(config, 'danger.returnCue'), 'danger.returnCue') },
+    voices: { atOnce: n('mix.voicesAtOnce') },
   };
 }

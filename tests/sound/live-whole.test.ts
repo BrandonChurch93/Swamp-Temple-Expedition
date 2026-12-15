@@ -40,6 +40,9 @@ let allCues = 0;
 let started: string[] = [];
 let ended: string[] = [];
 let loops: string[] = [];
+/** How many sounds gave way over the whole take, and the most the sums asked at one tick. */
+let gaveWay = 0;
+let mostAsked = 0;
 
 beforeAll(() => {
   const seed = world.sources.config.seed;
@@ -62,6 +65,8 @@ beforeAll(() => {
     expect(voiced).toEqual(due);
     heldTo(out, due.asks, due.room, `tick ${tick.tick}`);
     cueEvents += events.filter((e) => e.kind === 'cue').length;
+    gaveWay += due.gaveWay.length;
+    mostAsked = Math.max(mostAsked, due.asks.length);
     for (const f of due.faults) { const kind = f.replace(/tick \d+/, 'tick N'); faults.set(kind, (faults.get(kind) ?? 0) + 1); }
     rows.push({
       tick: tick.tick, at: tick.stands.at, unit: tick.stands.unit, room: tick.stands.room, beds: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => a.cue),
@@ -154,13 +159,20 @@ describe('the live voice through the first whole take', () => {
     expect(wet).toBeGreaterThan(0);
   });
 
+  // The lead's ruling of Dec 14, 2026, 4:34 PM MT, point 6: "what gave way is counted in what the voice hands back, with a test that holds the count at 0 for the kept takes."
+  it('nothing gives way through the whole take: the count of what gave way is 0, and no more sounds are asked at once than the config allows', () => {
+    expect(gaveWay).toBe(0);
+    expect(mostAsked).toBeGreaterThan(0);
+    expect(mostAsked).toBeLessThanOrEqual(voiceWorld.numbers.voices.atOnce);
+  });
+
   it('the counts, printed and not pinned', () => {
     const calls = (what: string) => out.calls.filter((c) => c.what === what).length;
     const end = rows.findIndex((r) => r.atTheEnd);
     const spans = new Map<string, [number, number]>();
     for (const r of rows) for (const id of r.beds) { const s = spans.get(id); if (s) s[1] = r.tick; else spans.set(id, [r.tick, r.tick]); }
     console.log([
-      `THE LIVE VOICE, the first whole take: ${rows.length} ticks, ${allCues} cue events; asked: start ${calls('start')}, set ${calls('set')}, end ${calls('end')}, room ${calls('room')}; loops started ${loops.length}; the most at once ${out.most}; sounding at the last tick ${atEnd}, after the end ${out.sounding.size}`,
+      `THE LIVE VOICE, the first whole take: ${rows.length} ticks, ${allCues} cue events; asked: start ${calls('start')}, set ${calls('set')}, end ${calls('end')}, room ${calls('room')}; loops started ${loops.length}; the most at once ${out.most} of ${voiceWorld.numbers.voices.atOnce} allowed; gave way ${gaveWay}; sounding at the last tick ${atEnd}, after the end ${out.sounding.size}`,
       `  A19 from tick ${rows[end].tick} at ${rows[end].at}; the cue of the wave that has passed the boat is ${voiceWorld.passedCue}`,
       `  beds, first and last tick asked: ${[...spans].map(([id, [a, b]]) => `${id} ${a}-${b}`).join(', ')}`,
       ...[...faults].map(([kind, ticks]) => `  left out, ${ticks} ticks: ${kind}`),

@@ -202,4 +202,24 @@ describe('a scripted run of the walk: the short take of the landing', () => {
     console.log([`THE LIVE VOICE, the short take of the landing: ${inputs.length} ticks; asked: start ${started.length}, set ${out.calls.filter((c) => c.what === 'set').length}, end ${ended.length}, room ${out.calls.filter((c) => c.what === 'room').length}; the most at once ${out.most}`,
       ...[...faults].map(([kind, ticks]) => `  left out, ${ticks} ticks: ${kind}`)].join('\n'));
   });
+
+  // The lead's ruling of Dec 14, 2026, 4:34 PM MT, point 6: "what gave way is counted in what the voice hands back, with a test that holds the count at 0 for the kept takes."
+  it('nothing gives way through the short take of the landing: the count of what gave way is 0, and no more sounds are asked at once than the config allows', () => {
+    const sums = new Stream(seed, STREAM);
+    let kept: VoiceKept = voiceStart();
+    let state = makeState(world, seed, played.list.preset);
+    let gaveWay = 0;
+    let most = 0;
+    for (const input of inputs) {
+      const stepped = stepState(world, state, input);
+      state = stepped.state;
+      const due = voiceAfter(voiceWorld, kept, voiceTickOf(world, state, stepped.events), sums);
+      kept = due.kept;
+      gaveWay += due.gaveWay.length;
+      most = Math.max(most, due.asks.length);
+    }
+    expect(gaveWay).toBe(0);
+    expect(most).toBeGreaterThan(0);
+    expect(most).toBeLessThanOrEqual(voiceWorld.numbers.voices.atOnce);
+  });
 });

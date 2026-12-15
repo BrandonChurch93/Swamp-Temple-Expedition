@@ -120,7 +120,11 @@ export interface Ask {
 /** The room the sounds of a tick are heard in. */
 export interface RoomAsk { unit: string; floor: FaceIs; ringSeconds: number; firstEchoSeconds: number }
 
-export interface Voiced { kept: VoiceKept; asks: Ask[]; room: RoomAsk | null; faults: string[] }
+/**
+ * `gaveWay`: the names of the sounds that gave way at this tick because more would have sounded at once than the
+ * config allows (`mix.voicesAtOnce`). Each is ended there and is not brought back.
+ */
+export interface Voiced { kept: VoiceKept; asks: Ask[]; room: RoomAsk | null; faults: string[]; gaveWay: string[] }
 
 /** The voice before the first tick. */
 export function voiceStart(): VoiceKept {
@@ -181,11 +185,11 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
   };
   // The set-back's own sounds, at the head: not of the world's sound that drops.
   for (const play of setBackPlays(setBacks, numbers.setBackCues)) if (play.seconds === seconds) shot(`${play.what}/${tick.tick}`, play.cue, null, false);
-  // The cues of the walk, each at its place.
+  // The cues of the walk, each at its place where the walk gives it one.
   cueEvents.forEach((e, index) => {
     if (bedIds.has(e.cue)) { faults.push(`the cue ${e.cue} of tick ${tick.tick} is a bed: a bed runs by the table of beds, and no cue starts it`); return; }
-    if (e.p === undefined) { faults.push(`the cue ${e.cue} of tick ${tick.tick} has no place`); return; }
-    shot(`cue/${tick.tick}/${index}`, e.cue, [e.p[0], e.p[1], e.p[2]], true);
+    // A cue the walk gives with no place is heard all round and is not placed (the lead's word, Dec 14, 2026, 4:37 PM MT).
+    shot(`cue/${tick.tick}/${index}`, e.cue, e.p === undefined ? null : [e.p[0], e.p[1], e.p[2]], true);
   });
   // Life: what has come due since the tick before.
   if (world.life.length > 0) {
@@ -237,6 +241,27 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
     if (heard.levelDb !== null) ask(s.id, s.cue, s.take, false, (seconds - s.fromSeconds) * s.rate, s.rate, heard.levelDb, { left: heard.left, right: heard.rightSide }, s.p === null ? null : [s.p[0], s.p[1], s.p[2]], heard.muffleHz);
   }
 
+  // The bound of voices (the lead's ruling of Dec 14, 2026, 4:34 PM MT). A bed never gives way, nor do the set-back's
+  // own sounds. Where more would sound at once than the config allows, the cue with the lowest gain as it is heard at
+  // this tick, after distance, gives way, the new one among them; two alike, the one started earlier. What gave way
+  // is ended, is kept no more and so is not brought back, and is named in what is handed back.
+  const gaveWay: string[] = [];
+  const mayGiveWay = new Set(shots.filter((s) => s.world).map((s) => s.id));
+  while (asks.length > numbers.voices.atOnce) {
+    let least: { ask: Ask; from: number; order: number } | null = null;
+    shots.forEach((s, order) => {
+      if (!mayGiveWay.has(s.id)) return;
+      const found = asks.find((x) => x.id === s.id);
+      if (found === undefined) return;
+      if (least === null || found.levelDb < least.ask.levelDb || (found.levelDb === least.ask.levelDb && (s.fromSeconds < least.from || (s.fromSeconds === least.from && order < least.order)))) least = { ask: found, from: s.fromSeconds, order };
+    });
+    if (least === null) { faults.push(`more sounds that may not give way are asked at tick ${tick.tick} than the config allows at once`); break; }
+    const gone = (least as { ask: Ask }).ask.id;
+    gaveWay.push(gone);
+    asks.splice(asks.findIndex((x) => x.id === gone), 1);
+    shots.splice(shots.findIndex((x) => x.id === gone), 1);
+  }
+
   const still = setBacks.filter((s) => s.returnSeconds === null || seconds < s.returnSeconds + numbers.setBack.returnSeconds);
-  return { kept: { atTheEnd: end, unit, cross, setBacks: still, played, shots }, asks, room: roomOfTick(world, tick, faults), faults };
+  return { kept: { atTheEnd: end, unit, cross, setBacks: still, played, shots }, asks, room: roomOfTick(world, tick, faults), faults, gaveWay };
 }

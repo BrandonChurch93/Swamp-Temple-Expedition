@@ -12,6 +12,10 @@
 //   under the water, what is above the surface is muffled and the bed under the water is not;
 //   the room is the room of the state where the row has one, else the unit's; in the escape its floor counts as
 //   water from the tick the level stands over it; a room with no faces has no ring and is named.
+//   a cue the walk gives with no place is heard all round, at the head, and is not placed (the lead's word, Dec 14,
+//   2026); no more sounds are asked at once than the config's `mix.voicesAtOnce`: past it the cue with the lowest
+//   gain as heard at that tick gives way, is ended, is not brought back and is named in what is handed back; a bed
+//   and the set-back's own sounds never give way (the lead's ruling, Dec 14, 2026).
 // The numbers are the config's own, read here; a cue's length and a room's box are the test's.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -256,14 +260,39 @@ describe('a cue of the walk', () => {
     expect(askOf(run(ticks, SEED + 1)[0], 'cue/1/0').rate).not.toBe(askOf(run(ticks)[0], 'cue/1/0').rate);
   });
 
-  it('a cue that is a bed, a cue with no place, and a cue that is no row of the list are named and not played', () => {
-    const [v] = run([tickOf(4, { stands: logrun, events: [cue('A01', place), cue('S01'), cue('Z99', place)] })]);
+  it('a cue that is a bed and a cue that is no row of the list are named and not played', () => {
+    const [v] = run([tickOf(4, { stands: logrun, events: [cue('A01', place), cue('Z99', place)] })]);
     expect(v.asks.filter((a) => !a.id.startsWith('bed/'))).toEqual([]);
     expect(v.faults.filter((f) => f.includes('tick 4'))).toEqual([
       'the cue A01 of tick 4 is a bed: a bed runs by the table of beds, and no cue starts it',
-      'the cue S01 of tick 4 has no place',
       'the cue Z99 of tick 4 is no row of the sound list with a file',
     ]);
+  });
+
+  // The lead's word of Dec 14, 2026, 4:37 PM MT: "a cue that the walk gives with no place (the contract allows it ...) is heard all round and is not placed."
+  it('a cue the walk gives with no place is heard all round and is not placed: at the head, both sides alike, wherever the head turns and goes, and that is no fault', () => {
+    const turned: Pose = { p: [4, 1.2, -9], q: [0, Math.SQRT1_2, 0, Math.SQRT1_2] };
+    const got = run([
+      tickOf(4, { stands: logrun, events: [cue('S02')] }),
+      tickOf(5, { stands: logrun, head: turned }),
+    ]);
+    const id = 'cue/4/0';
+    const shift = variationOf(stream().fork(id), numbers.variation);
+    for (const v of got) {
+      const ask = askOf(v, id);
+      expect(ask.place).toBeNull();
+      // Alike as the sums of the two sides give them for straight ahead (their last digit is the sines' own).
+      expect(ask.gainLeft).toBeCloseTo(ask.gainRight, NEAR);
+      // No distance takes anything from it: its level is its own shift, as at the head.
+      expect(ask.levelDb).toBeCloseTo(heardPlay(AHEAD, AHEAD.p, [shift.levelDb, 0], { behindShutDoor: false, headUnderWater: false, sourceAboveSurface: true }, numbers).levelDb!, NEAR);
+      expect(ask.gainLeft).toBeCloseTo(gainOf(ask.levelDb) * sidesOf(0).left, NEAR);
+      expect(v.faults.filter((f) => f.includes('cue'))).toEqual([]);
+    }
+    expect([askOf(got[0], id).cue, askOf(got[0], id).loop, askOf(got[0], id).offsetSeconds]).toEqual(['S02', false, 0]);
+    expect(askOf(got[1], id).offsetSeconds).toBeCloseTo(TICK * shift.rate, NEAR);
+    // It is of the world's sound: a cue with a place beside it is one more sound, and the two are told apart by the place alone.
+    const [both] = run([tickOf(4, { stands: logrun, events: [cue('S02'), cue('S02', place)] })]);
+    expect([askOf(both, 'cue/4/0').place, askOf(both, 'cue/4/1').place]).toEqual([null, place]);
   });
 
   it('a cue past the far distance is not asked for while it is that far, and is again when the head has come near', () => {
@@ -408,6 +437,126 @@ describe('life', () => {
     due.forEach((p) => expect(started.get(p.streamName)! * TICK - p.seconds, p.streamName).toBeGreaterThan(0));
     due.forEach((p) => expect(started.get(p.streamName)! * TICK - p.seconds, p.streamName).toBeLessThanOrEqual(TICK + 1e-9));
     expect(run(Array.from({ length: 5 }, (_, i) => tickOf(i + 1))).every((v) => v.asks.every((a) => a.id.startsWith('bed/')))).toBe(true);
+  });
+});
+
+// The lead's ruling of Dec 14, 2026, 4:34 PM MT, point 6: the key `mix.voicesAtOnce`; "the gain compared is the gain
+// as heard at that tick, after distance; and what gave way is counted in what the voice hands back".
+describe('the bound of voices', () => {
+  const logrun = { at: 'logrun.sill', unit: 'logrun' };
+  const near: Vec3 = [0, 1.6, -1];
+  const mid: Vec3 = [0, 1.6, -3];
+  const far: Vec3 = [0, 1.6, -(numbers.distance.farM - 1)];
+  const beds = run([tickOf(1, { stands: logrun })])[0].asks.length;
+  /** The same world with another number of voices at once; `flat`: with no shift drawn, so that two cues at one place are alike. */
+  const bound = (atOnce: number, flat = false): VoiceWorld => ({ ...world, numbers: { ...numbers, voices: { atOnce }, variation: flat ? { pitchCents: 0, levelDb: 0 } : numbers.variation } });
+  const runIn = (w: VoiceWorld, ticks: VoiceTick[]): Voiced[] => {
+    const s = new Stream(SEED, 'sound/voice');
+    let kept: VoiceKept = voiceStart();
+    return ticks.map((t) => { const v = voiceAfter(w, kept, t, s); kept = v.kept; return v; });
+  };
+  const cuesOf = (v: Voiced): string[] => v.asks.filter((a) => a.id.startsWith('cue/')).map((a) => a.id);
+  const quietest = (v: Voiced): string => v.asks.filter((a) => a.id.startsWith('cue/')).reduce((least, a) => (a.levelDb < least.levelDb ? a : least)).id;
+
+  it('the number is the config\'s, and under it nothing gives way: what the voice hands back names none', () => {
+    expect(numbers.voices.atOnce).toBeGreaterThan(beds + 3);
+    const got = run([tickOf(1, { stands: logrun, events: [cue('S02', near), cue('S02', mid), cue('S02', far)] }), tickOf(2, { stands: logrun })]);
+    for (const v of got) {
+      expect(v.gaveWay).toEqual([]);
+      expect(cuesOf(v)).toEqual(['cue/1/0', 'cue/1/1', 'cue/1/2']);
+    }
+    // Exactly at the number nothing gives way either.
+    expect(runIn(bound(beds + 3), [tickOf(1, { stands: logrun, events: [cue('S02', near), cue('S02', mid), cue('S02', far)] })])[0].gaveWay).toEqual([]);
+  });
+
+  it('one cue more than the number: the cue with the lowest gain as it is heard at that tick, after distance, gives way, the new one among them', () => {
+    // Two sound; a third comes that is the farthest of the three: it is the new one that gives way, at its own tick.
+    const first = [tickOf(1, { stands: logrun, events: [cue('S02', near), cue('S02', mid)] }), tickOf(2, { stands: logrun, events: [cue('S02', far)] }), tickOf(3, { stands: logrun })];
+    const free = runIn(bound(beds + 3), first);
+    expect(quietest(free[1])).toBe('cue/2/0');
+    const got = runIn(bound(beds + 2), first);
+    expect(got[0].gaveWay).toEqual([]);
+    expect(got[1].gaveWay).toEqual(['cue/2/0']);
+    expect(cuesOf(got[1])).toEqual(['cue/1/0', 'cue/1/1']);
+    expect(got[1].asks.length).toBe(beds + 2);
+    expect(got[2].gaveWay).toEqual([]);
+    // Two sound, the farther of them far off; a third comes near: the one that sounded gives way, and the new one sounds.
+    const second = [tickOf(1, { stands: logrun, events: [cue('S02', near), cue('S02', far)] }), tickOf(2, { stands: logrun, events: [cue('S02', mid)] })];
+    expect(quietest(runIn(bound(beds + 3), second)[1])).toBe('cue/1/1');
+    const other = runIn(bound(beds + 2), second);
+    expect(other[1].gaveWay).toEqual(['cue/1/1']);
+    expect(cuesOf(other[1])).toEqual(['cue/1/0', 'cue/2/0']);
+  });
+
+  it('the gain compared is the gain at that tick: a cue that was the nearest when it began gives way once the head has gone far from it', () => {
+    const behind: Vec3 = [0, 1.6, numbers.distance.farM / 2];
+    const away: Pose = { p: [0, 1.6, numbers.distance.farM - 2], q: [0, 0, 0, 1] };
+    const beside: Vec3 = [0, 1.6, numbers.distance.farM - 3];
+    const ticks = [tickOf(1, { stands: logrun, events: [cue('S02', near), cue('S02', behind)] }), tickOf(2, { stands: logrun, head: away, events: [cue('S02', beside)] })];
+    const free = runIn(bound(beds + 3), ticks);
+    // At the first tick the cue at `near` is the loudest of the two; at the second, heard from where the head has gone, it is the quietest of the three.
+    expect(askOf(free[0], 'cue/1/0').levelDb).toBeGreaterThan(askOf(free[0], 'cue/1/1').levelDb);
+    expect(quietest(free[1])).toBe('cue/1/0');
+    expect(runIn(bound(beds + 2), ticks)[1].gaveWay).toEqual(['cue/1/0']);
+  });
+
+  it('of two alike, the one started earlier gives way; of two alike of one tick, the first of the tick', () => {
+    const apart = runIn(bound(beds + 1, true), [tickOf(1, { stands: logrun, events: [cue('S02', mid)] }), tickOf(2, { stands: logrun, events: [cue('S02', mid)] })]);
+    expect(apart[1].gaveWay).toEqual(['cue/1/0']);
+    expect(cuesOf(apart[1])).toEqual(['cue/2/0']);
+    const alike = runIn(bound(beds + 3, true), [tickOf(1, { stands: logrun, events: [cue('S02', mid), cue('S02', mid)] })])[0];
+    expect(askOf(alike, 'cue/1/0').levelDb).toBe(askOf(alike, 'cue/1/1').levelDb);
+    const together = runIn(bound(beds + 1, true), [tickOf(1, { stands: logrun, events: [cue('S02', mid), cue('S02', mid)] })]);
+    expect(together[0].gaveWay).toEqual(['cue/1/0']);
+    // Three past the number at one tick: as many give way as are past it, and each is named once.
+    const three = runIn(bound(beds + 1, true), [tickOf(1, { stands: logrun, events: [cue('S02', mid), cue('S02', mid), cue('S02', near), cue('S02', mid)] })]);
+    expect(three[0].gaveWay).toEqual(['cue/1/0', 'cue/1/1', 'cue/1/3']);
+    expect(cuesOf(three[0])).toEqual(['cue/1/2']);
+  });
+
+  it('what gave way is ended and is not brought back: it is asked for at no later tick, though there is room again long before its file would have run out', () => {
+    // Two short sounds near and a long one far: the long one gives way; the short ones end; the long one stays away.
+    const length = Math.ceil(1.5 / TICK);
+    const ticks = Array.from({ length }, (_, i) => tickOf(i + 1, { stands: logrun, events: i === 0 ? [cue('S01', near), cue('S01', mid), cue('S02', far)] : [] }));
+    const free = runIn(bound(beds + 3), ticks);
+    const got = runIn(bound(beds + 2), ticks);
+    expect(got[0].gaveWay).toEqual(['cue/1/2']);
+    expect(got[0].kept.shots.map((x) => x.id)).toEqual(['cue/1/0', 'cue/1/1']);
+    // Left to itself it would still sound at the last tick, when the two short ones are long over.
+    expect(cuesOf(free[length - 1])).toEqual(['cue/1/2']);
+    expect(cuesOf(got[length - 1])).toEqual([]);
+    expect(got.flatMap((v) => v.gaveWay)).toEqual(['cue/1/2']);
+    expect(got.every((v) => !v.asks.some((a) => a.id === 'cue/1/2'))).toBe(true);
+    // The count of its file went on as if it had played: the next cue of that row takes the next file in turn.
+    expect(got[0].kept.played).toEqual(free[0].kept.played);
+  });
+
+  it('a bed never gives way, nor do the set-back\'s own sounds: a cue of the world gives way before them, and where they alone pass the number that is named and all of them sound', () => {
+    const flash = Math.round(numbers.setBack.dropSeconds / TICK);
+    const setBack: TickEvent = { kind: 'setBack', id: 'o', cause: 0, point: [0, 0, 0], by: 'test', flashSeconds: flash * TICK, flashTicks: flash };
+    const ticks = [tickOf(1, { stands: logrun, flashTicks: flash, events: [setBack, cue('S02', near)] })];
+    const got = runIn(bound(beds + 1), ticks)[0];
+    expect(got.gaveWay).toEqual(['cue/1/0']);
+    expect(got.asks.filter((a) => !a.id.startsWith('bed/')).map((a) => a.id)).toEqual(['set-back/1']);
+    expect(got.asks.length).toBe(beds + 1);
+    expect(got.faults.filter((f) => f.includes('at once'))).toEqual([]);
+    // One fewer than the beds and the set-back's sound: nothing of them gives way, and the fault says so.
+    const tight = runIn(bound(beds), ticks)[0];
+    expect(tight.gaveWay).toEqual(['cue/1/0']);
+    expect(tight.asks.length).toBe(beds + 1);
+    expect(tight.asks.filter((a) => a.id.startsWith('bed/')).length).toBe(beds);
+    expect(tight.faults.filter((f) => f.includes('at once'))).toEqual(['more sounds that may not give way are asked at tick 1 than the config allows at once']);
+    const bedsAlone = runIn(bound(beds - 1), [tickOf(1, { stands: logrun })])[0];
+    expect(bedsAlone.gaveWay).toEqual([]);
+    expect(bedsAlone.asks.length).toBe(beds);
+  });
+
+  it('a cue that is not heard at a tick, past the far distance, is not counted and does not give way', () => {
+    const beyond: Vec3 = [0, 1.6, -(numbers.distance.farM + 1)];
+    const got = runIn(bound(beds + 2), [tickOf(1, { stands: logrun, events: [cue('S02', near), cue('S02', mid), cue('S02', beyond)] })])[0];
+    expect(got.gaveWay).toEqual([]);
+    expect(cuesOf(got)).toEqual(['cue/1/0', 'cue/1/1']);
+    expect(got.kept.shots.map((x) => x.id)).toEqual(['cue/1/0', 'cue/1/1', 'cue/1/2']);
   });
 });
 

@@ -119,6 +119,19 @@ describe('the reading of the numbers', () => {
     }
   });
 
+  // The lead's ruling of Dec 14, 2026, 4:34 PM MT, point 6: "yes to the key mix.voicesAtOnce, starting number 24, with its note (the note says: not measured on a device)."
+  it('mix.voicesAtOnce is a whole number over 0, given as the config has it, with a note that says it is not measured on a device, which gain is compared, and where what gave way is counted', () => {
+    expect(Number.isInteger(config.mix.voicesAtOnce)).toBe(true);
+    expect(config.mix.voicesAtOnce).toBeGreaterThan(0);
+    expect(n.voices).toEqual({ atOnce: config.mix.voicesAtOnce });
+    const note = String(config.mix.voicesAtOnceNote);
+    expect(note.startsWith("The build's starting number (the lead's ruling of Dec 14, 2026)")).toBe(true);
+    for (const words of ['not measured on a device', 'the gain compared is the gain as heard at that tick, after distance', 'it is counted in what the voice hands back', 'A bed never gives way', 'is not brought back']) expect(note, words).toContain(words);
+    // The two keys stand between the block of the set-back and the note of the whole block, and nothing else was added to the block.
+    const keys = Object.keys(config.mix);
+    expect(keys.slice(keys.indexOf('setBack'))).toEqual(['setBack', 'voicesAtOnce', 'voicesAtOnceNote', 'note']);
+  });
+
   it('gives the rooms as the config has them, a row with no size as a room with none', () => {
     expect(n.rooms.map((r) => r.unit)).toEqual(config.mix.rooms.map((r: { unit: string }) => r.unit));
     for (const [i, room] of n.rooms.entries()) {

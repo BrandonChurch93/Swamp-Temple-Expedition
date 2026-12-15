@@ -22,7 +22,7 @@ import { HANDS } from '../hands/numbers.ts';
 import { lightAt } from '../hands/shapes.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { BEDS, type Bed } from './beds.ts';
-import { closingOf, roomFaces, type Box, type FaceStop, type LayoutSolid, type RoomFaceRows } from './faces.ts';
+import { closingOf, roomFaces, type Box, type FaceRuling, type FaceStop, type LayoutSolid, type RoomFaceRows } from './faces.ts';
 import type { LifePlace } from './life.ts';
 import { soundNumbers } from './numbers.ts';
 import { wavePassedCue, type Stands } from './triggers.ts';
@@ -49,8 +49,25 @@ export function cueRows(cues: readonly unknown[]): Map<string, CueRow> {
   return rows;
 }
 
+/** Who ruled the five faces below, and when. */
+export const RULED_BY = "the lead's ruling of Dec 14, 2026";
+
+/**
+ * The faces the lead has ruled, word for word: "the three faces of trees (boardwalk z+, crossing x+, crossing z+)
+ * are open; the two faces of roots in the hall of roots (z- and z+) are stone." Each holds only while the kind named
+ * holds the largest share of that face: should the layout change that, the face is measured again or stops again.
+ * "these five are heard again when the sound is judged at the end" (audio/records/live-voice.md).
+ */
+export const RULED_FACES: readonly FaceRuling[] = [
+  { unit: 'boardwalk', face: 'z+', kind: 'tree', is: 'open', by: RULED_BY },
+  { unit: 'crossing', face: 'x+', kind: 'tree', is: 'open', by: RULED_BY },
+  { unit: 'crossing', face: 'z+', kind: 'tree', is: 'open', by: RULED_BY },
+  { unit: 'roots', face: 'z-', kind: 'root', is: 'stone', by: RULED_BY },
+  { unit: 'roots', face: 'z+', kind: 'root', is: 'stone', by: RULED_BY },
+];
+
 /** The six faces of every room of the config that has a box in the layout, the faces stopped on, and how many solids the inventory names a material for. */
-export function facesOf(world: World): { rooms: RoomFaceRows[]; stops: FaceStop[]; materials: number } {
+export function facesOf(world: World, ruled: readonly FaceRuling[] = RULED_FACES): { rooms: RoomFaceRows[]; stops: FaceStop[]; materials: number } {
   const layout = world.sources.layout as unknown as { areas: { id: string; unit: string; solids: LayoutSolid[]; bounds?: Box }[] };
   const inventory = world.sources.inventory as unknown as { areas: { id: string; fixed?: { name?: unknown; material?: unknown }[] }[] };
   const words = new Map<string, string>();
@@ -64,7 +81,7 @@ export function facesOf(world: World): { rooms: RoomFaceRows[]; stops: FaceStop[
   // The rooms are the config's own (mix.rooms), each with the layout's box of its area.
   const units = soundNumbers(world.sources.config).rooms.map((r) => r.unit);
   const rooms = layout.areas.filter((a) => a.bounds !== undefined && units.includes(a.unit)).map((a) => ({ unit: a.unit, box: a.bounds! }));
-  const read = roomFaces(rooms, closingOf(layout.areas), (area, name) => words.get(`${area}: ${name}`) ?? null);
+  const read = roomFaces(rooms, closingOf(layout.areas), (area, name) => words.get(`${area}: ${name}`) ?? null, ruled);
   return { ...read, materials: words.size };
 }
 
