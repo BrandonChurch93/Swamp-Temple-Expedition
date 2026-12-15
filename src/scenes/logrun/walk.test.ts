@@ -10,6 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import type { HandName, Shape, System, TickContext, TickInputs, World, WorldState } from '../../walk/contract.ts';
 import { bottomOf, facing, headingOf, topOf, turned } from '../../walk/geometry.ts';
+import { HAND_ACT } from '../../walk/marks.ts';
 import { Stream } from '../../core/random.ts';
 import { makeWorld, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom, startWalk, step as tableStep } from '../../walk/step.ts';
@@ -594,9 +595,13 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
   it('takes an act that changes no state, reported by another system beside the hands\' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so', { timeout: 900000 }, () => {
     const table = makeWorld(sources, gatherSystems()).table;
     const wet = statesOf(table, sources, flooded.UNIT).map((s) => s.id);
-    // A row of the free acts with a thing, that holds in the flooded room: the hand drawn through its water.
-    const free = table.free.find((r) => r.thing !== undefined && r.holds !== 'every state' && r.holds.some((id) => wet.includes(id)));
+    // A row of the free acts with a thing: the hand drawn through the water, found by its verb and its thing (HAND_ACT of
+    // src/walk/marks.ts) and not by its list, since it holds in every state (the lead's rulings HR-3 and HR-9 of Dec 14, 2026;
+    // the reader's PART 61). It holds in the flooded room, where the other system reports it.
+    const free = table.free.find((r) => r.verb === HAND_ACT.verb && r.thing === HAND_ACT.thing);
     expect(free).toBeDefined();
+    expect(wet.length).toBeGreaterThan(0);
+    for (const id of wet) expect(free!.holds === 'every state' || free!.holds.includes(id), id).toBe(true);
     const got = beside(flooded.UNIT, { verb: free!.verb, thing: free!.thing }, false);
     expect(got.faults).toEqual([]);
     expect(got.setBacks).toBe(0);
