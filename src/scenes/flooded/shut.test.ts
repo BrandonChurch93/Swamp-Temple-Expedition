@@ -75,6 +75,12 @@
 //        last step. A slit at the stair's mouth sets it, not a jamb's corner: the slit stands open between this
 //        room's made stone and unit roots' made stone, on the hall's side of the mouth's plane, from 0.0025 to
 //        about 0.06 m behind it.
+//        SINCE DEC 15, 2026 THREE END SHEETS SHUT THAT SLIT FROM THIS ROOM'S SIDE (FF-69, FF-70): one on the end
+//        face of each stair side wall and one on the end face of the stair roof, all along -28.6. With them no
+//        look crosses the mouth's plane beside its rectangle: 0 in both sets on this file's own grid and on a grid
+//        3 times as fine, where 0.0984 in the film set and 0.1245 in the rough set stood before. What is still
+//        found beside the rectangle is of the looks that ended short: 0.0615 (0.0620 in the rough set) on this
+//        file's own grid, 0.0758 at most on the finer one.
 //      - `shutShortOfOpeningM`, 0.10: how far short of an opening's plane a look may end, on a thing of the next
 //        unit that stands into the opening. The farthest found, all at the stair's mouth and alike in both sets:
 //        0.0638 by the kept aims and 0.0617 by the further aims on this file's own grid; 0.0647 and 0.0642 on a
@@ -175,11 +181,11 @@ const round = (n: number): number => Math.round(n * 1000) / 1000;
 const nameOf = (tier: string | undefined): string => tier ?? 'the film set';
 /** The ceilings of case (b): the looks under the reach of the walls' files, set by set, as measured when the walls were shut (Dec 14, 2026). They go to 0 when the quality pass closes the open band below the foot course. */
 const UNDER_THE_REACH_MAY: Readonly<Record<string, number>> = { 'the film set': 2, rough: 1 };
-/** The ceilings of case (i): the looks of the allowed row that lie outside an opening's rectangle, set by set, casting by casting and opening by opening, as counted on Dec 14, 2026 after the two sheets at the top corners of the side doorway: `beside` the rectangle within `BESIDE_M`, and ended `short` of the plane within `SHORT_M`. An opening that is not named has the ceiling 0 for both. A ceiling goes down when a bake closes what lets such looks pass (the slit at the stair's mouth); it goes up by no hand but the lead's. */
+/** The ceilings of case (i): the looks of the allowed row that lie outside an opening's rectangle, set by set, casting by casting and opening by opening, as counted on Dec 14, 2026 after the two sheets at the top corners of the side doorway: `beside` the rectangle within `BESIDE_M`, and ended `short` of the plane within `SHORT_M`. An opening that is not named has the ceiling 0 for both. A ceiling goes down when a bake closes what lets such looks pass (the slit at the stair's mouth); it goes up by no hand but the lead's. THE BESIDE CEILINGS AT THE STAIR'S MOUTH WENT DOWN TO 0 on Dec 15, 2026, when the three end sheets were laid along -28.6 (FF-70): from 8750 by the kept aims and 76 by the further aims in the film set, and from 9452 and 90 in the rough set. The short ceilings stand as counted: those looks end on unit roots' stone before the plane, and no sheet of this room stands there. */
 type OutsideMay = Readonly<Record<string, { beside: number; short: number }>>;
 const OUTSIDE_THE_RECTANGLE_MAY: Readonly<Record<string, { kept: OutsideMay; further: OutsideMay }>> = {
-  'the film set': { kept: { 'From the hall, down the stair': { beside: 8750, short: 17999 } }, further: { 'From the hall, down the stair': { beside: 76, short: 2847 } } },
-  rough: { kept: { 'From the hall, down the stair': { beside: 9452, short: 16617 } }, further: { 'From the hall, down the stair': { beside: 90, short: 2836 } } },
+  'the film set': { kept: { 'From the hall, down the stair': { beside: 0, short: 17999 } }, further: { 'From the hall, down the stair': { beside: 0, short: 2847 } } },
+  rough: { kept: { 'From the hall, down the stair': { beside: 0, short: 16617 } }, further: { 'From the hall, down the stair': { beside: 0, short: 2836 } } },
 };
 const outsideMay = (set: string, casting: 'kept' | 'further', opening: string): { beside: number; short: number } => OUTSIDE_THE_RECTANGLE_MAY[set]?.[casting]?.[opening] ?? { beside: 0, short: 0 };
 const round4 = (n: number): number => Math.round(n * 10000) / 10000;
