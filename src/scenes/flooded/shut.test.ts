@@ -43,7 +43,7 @@
 //        the rows of point 4 can never count it;
 //      - leaves THROUGH AN OPENING THE LAYOUT NAMES: it crosses the plane of one of the area's three openings (its
 //        list `doors`, the same three as its list `openings`), or the foot of the void of its roof, within the
-//        opening's rectangle widened by `shutBesideOpeningM` (0.15); or it ends no farther than
+//        opening's rectangle widened by `shutBesideOpeningM` (0.10); or it ends no farther than
 //        `shutShortOfOpeningM` (0.10) short of that plane, on a thing of the next unit that stands into the opening.
 //        Such a look is allowed, and counted. Neither number is `proudM`, and neither is held by made.test.ts:
 //        point 11 says what each rests on;
@@ -68,7 +68,9 @@
 //      this case's own say which looks leave through an opening. Both are keys of the unit's build in
 //      config/showcase.json, each with its note, and this file alone reads them. Until that day the row read
 //      `proudM` (0.15) for both.
-//      - `shutBesideOpeningM`, 0.15: how far beside an opening's rectangle a look may cross its plane. IT IS A KEPT
+//      - `shutBesideOpeningM`, 0.10 (0.15 until Dec 15, 2026, when the lead's ruling FF-73, point 4 narrowed it
+//        after the end sheets named below; FF-61, point 4 (b) had kept 0.15): how far beside an opening's rectangle
+//        a look may cross its plane, or stand when it ends short of it. IT IS A KEPT
 //        NUMBER AND NOT A MEASURED MOST. The most found beside a rectangle, on that day, was 0.0859 on this file's
 //        own grid (by the further aims; 0.0615 in the film set and 0.0620 in the rough set by the kept aims). On a
 //        grid 3 times as fine it was 0.0984 in the film set and 0.1245 in the rough set, and it still grew at that
@@ -80,7 +82,8 @@
 //        look crosses the mouth's plane beside its rectangle: 0 in both sets on this file's own grid and on a grid
 //        3 times as fine, where 0.0984 in the film set and 0.1245 in the rough set stood before. What is still
 //        found beside the rectangle is of the looks that ended short: 0.0615 (0.0620 in the rough set) on this
-//        file's own grid, 0.0758 at most on the finer one.
+//        file's own grid, 0.0758 at most on the finer one, and it grew at that last step. The margin of 0.10 over
+//        that most is 0.024. With 0.10 no row of this case moves in either set; with 0.05 the rest is not none.
 //      - `shutShortOfOpeningM`, 0.10: how far short of an opening's plane a look may end, on a thing of the next
 //        unit that stands into the opening. The farthest found, all at the stair's mouth and alike in both sets:
 //        0.0638 by the kept aims and 0.0617 by the further aims on this file's own grid; 0.0647 and 0.0642 on a
@@ -99,7 +102,7 @@
 //      part reaches past its allowance, and the three parts add up to the allowed row. WHAT THE CEILING GUARDS: it
 //      turns red when a bake adds such a look on this file's own grid. WHAT IT DOES NOT GUARD: it does not see a
 //      look between the sample points, and that is where every look that ended on another unit farther than 0.10
-//      beside a rectangle was found.
+//      beside a rectangle was found before the end sheets stood.
 //      Four cases on MADE LOOKS, at the foot of this file, cast at no file: they read the two numbers and the
 //      ceilings, and for every opening of the layout they ask the row itself whether a look that ends 0.01 nearer
 //      than the allowance, or crosses 0.01 nearer beside the rectangle, is allowed, and whether one 0.01 farther is
