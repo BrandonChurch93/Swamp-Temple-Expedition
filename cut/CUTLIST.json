@@ -216,7 +216,7 @@
       "unit": "alligator",
       "picture": "T-F",
       "bars": 2,
-      "does": "Looks down as the alligator glides past just below the broken end, and lowers the lantern toward it.",
+      "does": "Looks down as the alligator glides past just below the broken end, and lowers the lantern toward it: the eyes of the alligator shine back in its light.",
       "move": {
         "kind": "drift",
         "from": {
@@ -237,7 +237,7 @@
       "unit": "alligator",
       "picture": "T-F",
       "bars": 2,
-      "does": "Holds the lantern still over the water: the eyes of the alligator shine back in its light, and it slides under.",
+      "does": "Holds the lantern still over the water as the alligator slides under.",
       "hit": {
         "bar": 0
       },
@@ -465,7 +465,7 @@
       "picture": "S07",
       "bars": 3,
       "sp1": "before",
-      "does": "Walks into the hall of roots with the lantern raised. The head goes up to the shafts of light from the roof holes and down the hanging roots to the webs across the far end.",
+      "does": "Walks into the hall of roots with the lantern raised, and stands at the hanging roots; webs hang across the far end. Standing, he looks: the head goes up to the shafts of light from the roof holes and down the hanging roots again.",
       "move": {
         "kind": "pull back",
         "from": {
