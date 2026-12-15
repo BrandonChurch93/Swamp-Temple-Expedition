@@ -6,14 +6,17 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
+import type { WorldPicture } from '../../src/core/standins.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, ringMarksOf, ringsAt, sheetsOfThePage, unitTablesOf, wakesOf } from '../../src/world/index.ts';
 import { headingOf } from '../../src/walk/geometry.ts';
 import { lampGlowOf } from '../../src/world/air.ts';
 import { lanternTimesAt, readLook } from '../../src/world/look.ts';
+import { OutsideLook } from '../../src/world/outside.ts';
+import { RoomWater } from '../../src/world/pool.ts';
 import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, FLOW_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, glowUniforms, flowGrainPlace, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, thrownUniforms, tintOf, toneOf, tornTintShare, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -1014,7 +1017,48 @@ describe('the rings of the water of a room', () => {
     expect(gathers).toBeGreaterThan(picture);
     expect(frame).toBeGreaterThan(gathers);
     expect(source.slice(picture, gathers)).not.toMatch(/\breturn\b/);
-    // Without the config's ticks a second no mark's age is known: no ring is handed, to either water.
+    // No marks give no rings.
     expect(ringsAt(ringMarksOf([], 0), 1, 60)).toEqual([]);
+    // Without the config's ticks a second no mark's age is known: no ring is handed, to either water. Held by the
+    // page's own hook (the reader's small word 4, the lead's LR-18 of Dec 14, 2026, point 3): one picture with a
+    // mark that stands, an eye outside (there a frame hands the rings to both waters), a frame drawn; first with
+    // the config's own ticks, then with a config whose `clock.tickHz` is no count of ticks a second. A cut that
+    // lacks the key itself is refused when the hook is made (the case of the keys, above).
+    const roomTakes = vi.spyOn(RoomWater.prototype, 'setRings');
+    const swampTakes = vi.spyOn(OutsideLook.prototype, 'setRings');
+    // The swamp's own frame draws with a renderer, and this file has none: it is left out. The rings are handed before it.
+    const swampFrame = vi.spyOn(OutsideLook.prototype, 'beginFrame').mockImplementation(() => undefined);
+    try {
+      const tickHz = (config as unknown as { clock: { tickHz: number } }).clock.tickHz;
+      const stands = { part: 'a.part', unit: 'a-unit', at: [1, -1.2, 5], bornTick: 30, strength: 0.75 };
+      const picture = { ...eyesAt(middle(outsideArea)), tick: 120, waterMarks: [stands] } as unknown as WorldPicture;
+      const handed = (cut: Record<string, unknown>) => {
+        const hook = makeLook({ ...facts, config: cut });
+        roomTakes.mockClear();
+        swampTakes.mockClear();
+        swampFrame.mockClear();
+        hook.setPicture(picture);
+        hook.beginFrame({} as never, 7.5, 1);
+        // One frame: each water is handed its rings once, and the swamp's frame comes after.
+        expect(roomTakes.mock.calls.length).toBe(1);
+        expect(swampTakes.mock.calls.length).toBe(1);
+        expect(swampFrame.mock.calls.length).toBe(1);
+        expect(roomTakes.mock.calls[0][1]).toBe(7.5);
+        return { room: roomTakes.mock.calls[0][0], swamp: swampTakes.mock.calls[0][0] };
+      };
+      // With the config's ticks the mark is a ring on both waters, as old as the mark: so the picture is one that gives a ring.
+      const ring = { x: 1, z: 5, bornSeconds: 7.5 - 90 / tickHz, strength: 0.75 };
+      expect(handed(config)).toEqual({ room: [ring], swamp: [ring] });
+      // With no count of ticks a second (nought, under nought, no number at all) the same picture hands neither water a ring.
+      const none: unknown[] = [0, -tickHz, null, String(tickHz), Number.NaN];
+      for (const hz of none) {
+        const cut = { ...config, clock: { ...(config as unknown as { clock: Record<string, unknown> }).clock, tickHz: hz } };
+        expect(handed(cut), `clock.tickHz ${String(hz)} (${typeof hz})`).toEqual({ room: [], swamp: [] });
+      }
+    } finally {
+      roomTakes.mockRestore();
+      swampTakes.mockRestore();
+      swampFrame.mockRestore();
+    }
   });
 });
