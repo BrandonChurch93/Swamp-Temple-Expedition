@@ -32,6 +32,8 @@ const layout: Layout = read('world/layout.json');
 const config = read('config/showcase.json');
 /** Of the sound list only the rows of the cues are read, and of a row its id, its section and its description. */
 const soundList = (read('sound/cues.json').cues as { id: string; section: string; description: string }[]).map(({ id, section, description }) => ({ id, section, description }));
+/** The words that explain the list, in a file beside it that nothing loads. */
+const NOTES = 'src/sound/life-places.notes.json';
 const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
 /** The twelve cues of the list, as the lead took them. */
@@ -87,7 +89,7 @@ describe('the list of the places of life', () => {
     ]);
     expect(LIFE_LIST.places.filter((p) => ['logrun', 'sideroom', 'escape'].includes(p.area))).toEqual([]);
     // The list's own words say whose the numbers are and that no ear judged them.
-    for (const words of ['SB-40 of Dec 14, 2026', 'starting number', 'not judged by ear', 'UNKNOWN until Brandon has listened']) expect(LIFE_LIST.note).toContain(words);
+    for (const words of ['SB-40 of Dec 14, 2026', 'starting number', 'not judged by ear', 'UNKNOWN until Brandon has listened']) expect(read(NOTES).list).toContain(words);
   });
 
   it('every point is the layout\'s own for the thing the row names, number for number: its centre, and at the two places with a water the thing\'s place across and along at that water\'s height', () => {
@@ -137,7 +139,6 @@ describe('the list of the places of life', () => {
       expect(inBox(place.p, areaOf(place.area).bounds), place.name).toBe(true);
       if (place.n !== 8) {
         expect(place.area, place.name).toBe(place.thing.area);
-        expect(place.areaNote, place.name).toBeUndefined();
       }
       if (place.water !== undefined) expect(place.water.area, place.name).toBe(place.thing.area);
     }
@@ -147,8 +148,35 @@ describe('the list of the places of life', () => {
     expect(inBox(eighth.p, areaOf('causeway').bounds)).toBe(true);
     // Of the areas other than the escape, whose box holds the whole site, the causeway's is the one box that holds it.
     expect(layout.areas.filter((a) => a.unit !== 'escape' && inBox(eighth.p, a.bounds)).map((a) => a.unit)).toEqual(['causeway']);
-    for (const words of ['names this trunk under the crossing', "lies in the causeway's box", 'after the crossing']) expect(eighth.areaNote).toContain(words);
+    for (const words of ['names this trunk under the crossing', "lies in the causeway's box", 'after the crossing']) expect(read(NOTES).place8).toContain(words);
     expect(soundList.find((c) => c.id === 'L05')?.description).toMatch(/after the crossing/);
+  });
+});
+
+describe('the list on the page', () => {
+  // The page loads the list's file whole (src/sound/of-walk.ts, by ./life-places.ts), so every word in it rides into
+  // the built site. tests/core/site.test.mjs, a slow file, holds that no built file names a person or carries a note;
+  // this holds it here, quickly, for the list's own file.
+  it('the list\'s file holds names and numbers alone: its keys are `rare` and `places`, no text of it is 60 characters long or longer, and none names a person or a ruling; the words that explain it stand beside it in a file that nothing loads', () => {
+    const file = read('src/sound/life-places.json');
+    expect(Object.keys(file).sort()).toEqual(['places', 'rare']);
+    expect(Object.keys(file.rare).sort()).toEqual(['cues', 'oneIn']);
+    for (const place of file.places) for (const key of Object.keys(place)) expect(['n', 'name', 'area', 'thing', 'water', 'p', 'cues'], `${place.name}: ${key}`).toContain(key);
+    const texts: string[] = [];
+    const walk = (v: unknown): void => { if (typeof v === 'string') texts.push(v); else if (v !== null && typeof v === 'object') Object.values(v).forEach(walk); };
+    walk(file);
+    expect(texts.length).toBeGreaterThan(60);
+    for (const text of texts) {
+      expect(text.length, text).toBeLessThan(60);
+      expect(text).not.toMatch(/Brandon|the lead|ruling|SB-\d/i);
+    }
+    // The words beside it: for the list, for rare, and for the one place counted to another area than its thing's.
+    const notes = read(NOTES);
+    expect(Object.keys(notes).sort()).toEqual(['list', 'place8', 'rare']);
+    // No file under src or pipeline loads the notes.
+    for (const loader of ['src/sound/life-places.ts', 'src/sound/of-walk.ts', 'src/sound/life.ts', 'src/sound/voice.ts', 'src/sound/page-voice.ts', 'pipeline/sound/mix.mjs']) {
+      expect(readFileSync(resolve(ROOT, loader), 'utf8'), loader).not.toMatch(/(import|require)[^\n]*life-places\.notes/);
+    }
   });
 });
 
@@ -158,7 +186,7 @@ describe('rare', () => {
     expect(called).toEqual(['L04', 'L05', 'L17']);
     expect([...LIFE_LIST.rare.cues].sort()).toEqual(called);
     expect(LIFE_LIST.rare.oneIn).toBe(5);
-    for (const words of ['SB-40 of Dec 14, 2026, point 7 (d)', 'a weight of the cue', 'starting number', 'not judged by ear']) expect(LIFE_LIST.rare.note).toContain(words);
+    for (const words of ['SB-40 of Dec 14, 2026, point 7 (d)', 'a weight of the cue', 'starting number', 'not judged by ear']) expect(read(NOTES).rare).toContain(words);
   });
 
   it('by lots: a cue that is not rare has the share of its place\'s times it would have with no rare cue beside it, one in as many as the place has cues; a rare cue has a fifth of that share, also alone in its place and where both cues are rare; the rest of the lots are silent', () => {

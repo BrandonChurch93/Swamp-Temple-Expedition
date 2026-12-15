@@ -15,6 +15,9 @@
 //   where it is the one cue of its place, and where both cues of a place are rare. A gap of the place's own would
 //   have made the cue beside a rare one rare with it.
 //
+// THE LIST'S FILE HOLDS NAMES AND NUMBERS ALONE: the page loads it whole, so what it holds rides into the built
+// site. The words that explain it stand beside it in ./life-places.notes.json, which nothing loads.
+//
 // Sums alone: nothing is played, no clock is read, no chance is drawn here, and no number is held here: the list
 // holds its own, and the gap between two sounds is the config's.
 import type { Vec3 } from '../walk/contract.ts';
@@ -30,7 +33,6 @@ export interface ListedPlace {
   name: string;
   /** The area it is counted to, by the area's unit. */
   area: string;
-  areaNote?: string;
   /** The thing whose centre is the point. */
   thing: NamedThing;
   /** Where the point lies at a water's height: the water. */
@@ -39,8 +41,7 @@ export interface ListedPlace {
   cues: readonly string[];
 }
 export interface LifeList {
-  note: string;
-  rare: { cues: readonly string[]; oneIn: number; note: string };
+  rare: { cues: readonly string[]; oneIn: number };
   places: readonly ListedPlace[];
 }
 /** The list as it is written (./life-places.json). */
