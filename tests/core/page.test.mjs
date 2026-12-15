@@ -523,6 +523,13 @@ part('window', 'the page in a window', () => {
   for (const size of [{ width: 1356, height: 848 }, { width: 800, height: 600 }]) {
     test(`fills a window of ${size.width}x${size.height} in live mode, at the size it is shown, and again after a resize`, async () => {
       const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1', scene: 'testscene' }, undefined, size, 'light');
+      // The loading line stands over this page too until the first frame after the world is ready, and a picture
+      // taken under it is the line's and not the scene's (the case of the two sides, below). So the case waits
+      // until the line is gone, at both sizes; the page draws on its own, and the wait hands out no frames. By
+      // the start page builder's measure of Dec 15, 2026 the line was gone already at the picture in 3 runs of 3
+      // at each size without this row, and the row cost about a second: whether the line can stand there is not
+      // known, and the row is laid so that it cannot (the lead's ruling SP-38 of Dec 15, 2026).
+      await waitOnPage(page, () => document.getElementById('loading').hidden);
       const { first, second, next } = await fillsItsWindow(page, size);
       expect(first.scene).toBe('lightscene');
       // The line of ?stats=1 names the size of the frame it speaks of.
@@ -560,9 +567,11 @@ part('window', 'the page in a window', () => {
       // frames between the page's ready and the line's going). So the case waits until the line is gone, as three
       // cases of this file do since ee24a19f4d183bf180ea5606021266b14f7001f4; this page draws on its own, so the
       // wait hands out no frames. It ends by the file's one limit, and ends the case red, where the line never
-      // goes. The lead's ruling names this one case (SP-33 of Dec 14 and SP-34 of Dec 15, 2026): the other side of
-      // this loop stands as it stood.
-      if (side.drawings === 0) await waitOnPage(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
+      // goes. The lead's ruling named the side given no drawing first (SP-33 of Dec 14 and SP-34 of Dec 15, 2026)
+      // and then both (SP-38 of Dec 15, 2026): on the side given one drawing the line stood at the picture in 1
+      // run of 3 without the wait, by the start page builder's measure of Dec 15, 2026. Both sides of this loop
+      // wait now.
+      await waitOnPage(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
       const { first } = await fillsItsWindow(page, size);
       const world = await page.evaluate(() => window.showcase.info().world);
       expect(world.drawings.length).toBe(side.drawings);
@@ -574,7 +583,16 @@ part('window', 'the page in a window', () => {
     });
   }
 
-  test('the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize', async () => {
+  // A known thing of this case, said plainly (the lead's ruling SP-38 of Dec 15, 2026, from the start page
+  // builder's measure of that day on a copy outside its clone). At the picture that fillsItsWindow takes, the
+  // world of the site as it ships is still loading (the page's own line said 22 of 329 model files) and the
+  // first view with its still stands over the page: so the floor of 20000 speaks here for the first view over
+  // the page and not for the scene. In the one run that went on until the line was gone, the first view still
+  // stood over the covered page at its picture. What this case holds of the scene it holds by the page's own
+  // word: the frames it has shown, the scene it names, whether the world is drawn, and the defaults. No wait for
+  // the loading line is laid here: it is a wait for the whole world, about 150 s on that machine against a case
+  // of about 70 s, and with the frames handed back to back it ran into the limit of framesUntil in 2 runs of 2.
+  test('the site as it ships, opened with no parameters, fills its window and stands, by the page\'s own word, on the scene its own list of drawings names, and again after a resize; the picture it takes is of the first view over the page while the world loads, not of the scene', async () => {
     const size = { width: 800, height: 600 };
     const { page, said } = await openAt({}, framesHeld, size, 'shipped');
     await holdFrames(page);
