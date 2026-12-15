@@ -1021,4 +1021,6 @@ Read each from its file; nothing of them is copied here. Each heading named hold
 - `kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules (lines 16, 36, 38, 48, 52, 53, 65, 68, 69, 77, 78, 83, 84); How the Builder logs this (line 98).
 - `kit/addenda/014-the-layouts-ninth-pass.md`, Part B · The roots on the hall's walls and floor (line 33).
 - `kit/addenda/015-one-skin-the-rig-in-code-no-action-played.md`, Part A · Two lines of the kit that differ (line 34).
-- `kit/addenda/README.md`, Addenda (lines 25, 26, 30).
+- `kit/addenda/019-playable-from-landing-to-escape-quality-last.md`, Part B · The lead's five points (line 19).
+- `kit/addenda/021-what-this-project-is-the-flood-at-the-end.md`, Part B · The added words, word for word as the lead's mail of 9:49 AM MT gives them (line 15).
+- `kit/addenda/README.md`, Addenda (lines 25, 26, 30, 35).
