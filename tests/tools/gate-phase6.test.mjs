@@ -736,4 +736,32 @@ describe('the path of the whole-film preview\'s record is the film side\'s own, 
       expect(lineOf(withFolder(repo({ more: keptFilm(filmRecord(), { from: `${folder}/preview/film.json` }) }), folder), LINE.preview).status, folder).toBe(NOT_THERE);
     }
   });
+
+  it('counts no kept pair that lies in the tier\'s own folder, its kept file at the very path asked for: only what lies under out/keep is kept', () => {
+    // The corner the case of the bare record under out/work held before the path moved to the tier's folder (the lead's
+    // word of Dec 15, 2026, 1:17 AM MT): the record of the keep tool lies beside the film tool's own record, in the
+    // folder the film tool writes to, and names that very file as kept and as kept from. Git holds both.
+    const TIER_FOLDER = `${FOLDER}/preview`;
+    const pair = (text) => keptFilm(text, { folder: TIER_FOLDER });
+    expect(Object.keys(pair(filmRecord()))).toEqual([FROM, `${FROM}.record.json`]);
+    expect(JSON.parse(pair(filmRecord())[`${FROM}.record.json`])).toMatchObject({ tool: 'keep', kept: FROM, from: FROM });
+    // A whole record there is not read: no pass. One with a fault is not read either: no fail.
+    const whole = preview({ more: pair(filmRecord()) });
+    expect(whole.status).toBe(NOT_THERE);
+    expect(whole.evidence).toContain('none is kept there');
+    expect(whole.evidence).toContain(`kept under ${KEPT_RECORDS}/`);
+    expect(preview({ more: pair(OVER()) }).status).toBe(NOT_THERE);
+    // The freeze has nothing to hold its id against, though the record there names the very commit of the row.
+    const frozen = freeze({ more: { ...logOf(freezeRow()), ...pair(filmRecord()) } });
+    expect(frozen.status).toBe(NOT_THERE);
+    expect(frozen.evidence).toContain(MISSING);
+    // And the gate of the phase is not met where the record is whole but for that: the pair lies there and not under out/keep.
+    const record = wholeRecord();
+    const without = Object.fromEntries(Object.entries(record.more).filter(([file]) => !file.endsWith('film.json') && !file.endsWith('film.json.record.json')));
+    expect(Object.keys(without).length).toBe(Object.keys(record.more).length - 2);
+    const moved = { ...record, more: { ...without, ...pair(filmRecord()) } };
+    expect(lineOf(repo(moved), LINE.preview).status).toBe(NOT_THERE);
+    expect(lineOf(repo(moved), LINE.freeze).status).toBe(NOT_THERE);
+    expect(runGate(repo(moved), 6).pass).toBe(false);
+  });
 });
