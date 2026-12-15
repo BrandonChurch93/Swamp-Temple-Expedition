@@ -21,6 +21,10 @@
 //      walls and stands out of them toward a lower floor, read from its made file in both sets: no face of it stands
 //      in the room before the made walls' surface, over the strip from the lower floor's top up to its own; its top
 //      closes the ground before and under the walls' feet; with its own broken copies.
+//   8. the low row at the stair mouth (the lead's ruling FF-26 of Dec 14, 2026, point 4): where such a floor's made
+//      file runs under the made file of the lower floor before the walls, in plan, read in both sets: no face of it
+//      lies in one plane with a face of that file that looks the same way, over more than LAP_M; with its own broken
+//      copies.
 // Nothing here is a typed copy of a place: the stretches, the walls and the walker's line are read from the layout,
 // the blockout and the config.
 import { readFileSync } from 'node:fs';
@@ -755,6 +759,66 @@ function movedAlong(file: MadeFile, s: Stretch, m: number): MadeFile {
   return { ...file, tris, min: file.min.map((n, i) => (i === s.along ? n + m : n)), max: file.max.map((n, i) => (i === s.along ? n + m : n)) };
 }
 
+/**
+ * Measure 8 (the lead's ruling FF-26 of Dec 14, 2026, point 4: "The stones' low row must not lie in the plane of the
+ * landing's worn top where the two overlap in plan", for "two faces in one plane flicker whatever lies behind them").
+ *
+ * At a mouth the floor beside the way stands out of the walls over the layout's lower floor, the one a walker stands
+ * on before the walls, and its made file closes the ground at the walls' foot with a LOW ROW: up-looking faces that
+ * lie under the lower floor's top. The lower floor has a made file of its own, worn at its edge; where the two run
+ * over each other in plan, a face of the one may lie in the plane of a face of the other.
+ *   - The measure is measure 6's, with its two numbers (`sameWayLaps`, PLANE_M, LAP_M), between the floor's made
+ *     file and the lower floor's alone: over the floor's own box, wider by `proudM` on every side of the plan, from
+ *     `proudM` under the lower floor's top up to `proudM` over the floor's own, no face of the one lies in one plane
+ *     with a face of the other that looks the same way, over more than LAP_M.
+ *   - The two do run over each other: up-looking faces of both share a field in plan, and some of the floor's lie
+ *     wholly under the lower floor's top (`lowShared`), so the measure has met what it judges.
+ *   - The highest of those lies deeper under the lower floor's top than PLANE_M and no deeper than `proudM`.
+ * Nothing of it is typed: the lower floor is the layout's, found as `mouthsOf` finds its top, and its made file is
+ * the part of its name.
+ */
+/** The parts of the layout's floors one stands on before a mouth's walls: those under the floor's end, where `mouthsOf` looks, whose top is the mouth's `before`. */
+function partsBefore(w: World, m: Mouth): string[] {
+  const shape = m.join.shape;
+  if (shape.kind !== 'box') throw new Error(`${m.join.part}: the floor at the mouth is no box`);
+  const across = m.s.along === 2 ? 0 : 2;
+  const [x, z] = planOf(m.s, (m.end + m.plane) / 2, shape.centre[across] + (m.side * shape.size[across]) / 4);
+  return listed(w.ground.floors).filter((f) => inside(f.shape, x, z) && Math.abs(topOf(f.shape) - m.before) <= EPS).map((f) => partId(UNIT, f.id));
+}
+
+/** The box of measure 8: the floor's own box, wider by `proudM` on every side of the plan, from `proudM` under the lower floor's top to `proudM` over the floor's own. */
+function lowBox(m: Mouth): { min: number[]; max: number[] } {
+  const shape = m.join.shape;
+  if (shape.kind !== 'box') throw new Error(`${m.join.part}: the floor at the mouth is no box`);
+  const reach = madeBuild.proudM;
+  return {
+    min: [shape.centre[0] - shape.size[0] / 2 - reach, m.before - reach, shape.centre[2] - shape.size[2] / 2 - reach],
+    max: [shape.centre[0] + shape.size[0] / 2 + reach, m.s.top + reach, shape.centre[2] + shape.size[2] / 2 + reach],
+  };
+}
+
+/**
+ * Measure 8: the pairs of up-looking faces, one of the lower floor's made file and one of the floor's, whose plans
+ * share a field inside a box, at any height (`pairs`); those of them where the floor's face lies wholly under a
+ * height, the lower floor's top (`under`); and how far under that height the highest of these faces of the floor
+ * reaches (`sunkM`, Infinity where there is none).
+ */
+function lowShared(before: MadeFile, stone: MadeFile, min: readonly number[], max: readonly number[], y: number): { pairs: number; under: number; sunkM: number } {
+  const up = (f: Face): boolean => f.axis === 1 && f.sign === 1;
+  const own = facesIn(stone, min, max).filter(up);
+  let pairs = 0; let under = 0; let highest = -Infinity;
+  for (const m of facesIn(before, min, max).filter(up)) {
+    for (const n of own) {
+      if (!lapOf(m, n).shared) continue;
+      pairs += 1;
+      if (!(n.max[1] < y)) continue;
+      under += 1;
+      highest = Math.max(highest, n.max[1]);
+    }
+  }
+  return { pairs, under, sunkM: y - highest };
+}
+
 describe('the flooded room\'s joined floors, across the whole width of the way', () => {
   it('finds the stretches of the way that the layout gives no floor, each with places to measure', () => {
     const stretches = stretchesOf(world);
@@ -895,6 +959,42 @@ describe('the flooded room\'s joined floors, across the whole width of the way',
         expect(groundUnder(m, movedAcross(stone, m.s, -m.side * GRID_M), faces.deepest).faults, at).not.toEqual([]);
         // Broken copy 3: lowered by `proudM`, no top of the stone lies at the floor's height under the walls.
         expect(groundUnder(m, lifted(stone, -madeBuild.proudM), faces.deepest).faults, at).not.toEqual([]);
+      }
+    }
+  });
+
+  it('8. at the stair mouth no face of a floor beside the way lies in one plane with the made floor one stands on before the walls, where the two run over each other in plan; the broken copies fail', () => {
+    const mouths = mouthsOf(world);
+    // A mouth at each side of the way.
+    expect(mouths.map((m) => m.side).sort()).toEqual([-1, 1]);
+    for (const tier of madeSets()) {
+      const set = tier ?? 'the film set';
+      const files = madeFilesOf(tier, restSlot());
+      for (const m of mouths) {
+        const at = `${set}, ${m.join.part}`;
+        const stone = files.find((f) => f.part === m.join.part)!;
+        // The made file of the lower floor before the walls: one floor of the layout, one file.
+        const parts = partsBefore(world, m);
+        expect(parts.length, at).toBe(1);
+        const before = files.filter((f) => parts.includes(f.part));
+        expect(before.length, at).toBe(1);
+        const { min, max } = lowBox(m);
+        // The two run over each other in plan: the measure meets pairs of up-looking faces, some with the floor's face under the lower floor's top.
+        const low = lowShared(before[0], stone, min, max, m.before);
+        expect(low.pairs, at).toBeGreaterThan(0);
+        expect(low.under, at).toBeGreaterThan(0);
+        // None of their faces that look the same way lie in one plane.
+        const laps = sameWayLaps([before[0], stone], stone, min, max);
+        expect(laps.faults, at).toEqual([]);
+        expect(laps.widest, at).toBeLessThanOrEqual(LAP_M);
+        // Where the low row lies under the lower floor, its highest point lies under that floor's top by more than PLANE_M, and it closes the ground no deeper than `proudM` under it.
+        expect(low.sunkM, at).toBeGreaterThan(PLANE_M);
+        expect(low.sunkM, at).toBeLessThanOrEqual(madeBuild.proudM);
+        console.log(`LOW ROW ${at}: before the walls ${before[0].path}, its floor's top at ${round(m.before)}; ${low.pairs} pairs of up-looking faces share a field in plan, ${low.under} of them with the floor's face under that top; ${laps.shared} pairs of faces that look the same way; the widest part in one plane ${laps.widest.toFixed(4)} m; under the lower floor the low row's highest point lies ${low.sunkM.toFixed(4)} m under that top`);
+        // Broken copies: the stone lifted by steps of PLANE_M until the low row under the lower floor stands at that floor's top. On the way it passes through the worn edge of the lower floor's made file, and one copy at least lies in one plane with it.
+        const steps = Math.ceil(low.sunkM / PLANE_M);
+        const inPlane = Array.from({ length: steps }, (_, i) => lifted(stone, (i + 1) * PLANE_M)).filter((copy) => sameWayLaps([before[0], copy], copy, min, max).faults.length > 0);
+        expect(inPlane.length, at).toBeGreaterThan(0);
       }
     }
   });

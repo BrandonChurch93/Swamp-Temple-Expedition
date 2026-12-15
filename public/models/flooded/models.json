@@ -607,9 +607,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 442,
-   "bytes": 26892,
-   "sha256": "6c354eabab7a9c3d022a9f47f2ddc54d915da1813bb721f0b8a7e92620adb8f1"
+   "triangles": 550,
+   "bytes": 33060,
+   "sha256": "fbf3a09cbd2186e37606acd27bdc28da824990c7fec9b980b6365aafb89fd962"
   },
   {
    "part": "flooded.floor-joined-where-the-layout-lists-none-7",
@@ -617,9 +617,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 442,
-   "bytes": 26892,
-   "sha256": "45a8ee80a3301dae87d00ebfe276202d037f26cbf55f05e31f4a04567e754ebd"
+   "triangles": 550,
+   "bytes": 33060,
+   "sha256": "47c5360b0643d6585dec58b979941a5a54b25f5f06578f5db00017cbaf60c09e"
   }
  ],
  "held": [],
