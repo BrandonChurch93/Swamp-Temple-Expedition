@@ -28,6 +28,7 @@ As `ASSETS.md`, Terms of the tools, gives them:
 
 - `@iwsdk/core` 1.1.0 (MIT): installed, and no code of it is in the built site.
 - `typescript` 7.0.2 (Apache-2.0), `vitest` 4.1.12 (MIT), `playwright-core` 1.65.1 (Apache-2.0): build and test time only.
+- `@types/node` 25.7.0 (MIT), the types of node that the type check reads: build and test time only.
 - Chromium, in the build of Playwright's that `ASSETS.md` names (the BSD licence with three clauses): the browser the build draws with.
 - Blender, in the version `ASSETS.md` pins (GPL): makes the models by script; the program never ships.
 - `ffmpeg` and `ffprobe`, in the version `ASSETS.md` gives (GPL): encode and read video; the programs never ship.
