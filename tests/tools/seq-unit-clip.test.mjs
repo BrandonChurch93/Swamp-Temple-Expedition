@@ -109,7 +109,7 @@ describe('npm run seq, the clip of one unit: what the command refuses before a f
 
   it('a number with no unit', () => {
     const name = 'test-unit-clip-no-unit';
-    const out = run('--from', '0', '--count', String(whole), '--tier', tiers.working, '--name', name, '--number', '03');
+    const out = run('--from', '0', '--count', String(whole), '--tier', tiers.working, '--name', name, '--number', '03', '--free-disk-gb', '0'); // the handed figure: should this refusal ever fail, the disk rule refuses the run before a folder or a page
     expect(out.status).not.toBe(0);
     expect(out.stderr).toMatch(/--number on a run of frames names the clip of one unit/);
     expect(existsSync(folder(name))).toBe(false);
@@ -117,12 +117,12 @@ describe('npm run seq, the clip of one unit: what the command refuses before a f
 
   it('a run that is no judged clip long, and a tier that is none of a judged clip', () => {
     let name = 'test-unit-clip-short';
-    let out = run('--from', '0', '--count', String(whole - 1), '--tier', tiers.working, '--name', name, '--unit', unit, '--number', '03');
+    let out = run('--from', '0', '--count', String(whole - 1), '--tier', tiers.working, '--name', name, '--unit', unit, '--number', '03', '--free-disk-gb', '0');
     expect(out.status).not.toBe(0);
     expect(out.stderr).toMatch(new RegExp(`\\(quality\\.clipSeconds\\).*this run holds ${whole - 1}`));
     expect(existsSync(folder(name))).toBe(false);
     name = 'test-unit-clip-tier';
-    out = run('--from', '0', '--count', String(whole), '--tier', settings.tier, '--name', name, '--unit', unit, '--number', '03');
+    out = run('--from', '0', '--count', String(whole), '--tier', settings.tier, '--name', name, '--unit', unit, '--number', '03', '--free-disk-gb', '0');
     expect(out.status).not.toBe(0);
     expect(out.stderr).toMatch(/tools\.judged\.clipTiers/);
     expect(existsSync(folder(name))).toBe(false);
