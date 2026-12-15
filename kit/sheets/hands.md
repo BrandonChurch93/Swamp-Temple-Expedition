@@ -282,6 +282,10 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 > A room is never lit by a light that comes from nothing. Every pool of light in the tables has its thing: the sun, a hole in the roof that lets its light in, or the walker's lantern. No fire stands anywhere in this world but the lantern. How the light is made: `kit/03-METHOD.md`, Light and the carried light. The `light` diagnostic view shows it. In this project the `fires` diagnostic view shows which sun shafts are on: `fires` in `world/layout.json` holds the sun shafts, since no fire stands here (`kit/04-LOOK.md`, 9. Diagnostic views).
 
+## Air and surface effects by area
+
+`kit/02-SUBJECT.md`, Air and surface effects by area: no row of the table names the unit or a thing it holds.
+
 ## Materials
 
 `kit/02-SUBJECT.md`, Materials, line 214:
@@ -673,29 +677,29 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 ## Where else the kit speaks of the unit
 
-`kit/00-README.md`, Reading order, line 11:
+`kit/00-README.md`, Reading order, line 15:
 
 > 5. `kit/02-SUBJECT.md`: the swamp and the temple, the route area by area, the mechanisms, the alligator and the spider, the machete and the lantern, the light and the air of each area, what the walker can do, how danger works, the pick-up messages, and the page around the world
 
-`kit/00-README.md`, Vocabulary, line 67:
+`kit/00-README.md`, Vocabulary, line 71:
 
 | Word | Meaning |
 | --- | --- |
 | Unit | A piece that gets its own quality rounds: one for each area of the route, one for each fought or featured creature, and one for the things in the walker's hands. The list is `units` in the config: `landing`, `boardwalk`, `crossing`, `causeway`, `gate`, `logrun`, `roots`, `flooded`, `sideroom`, `heart`, `escape`, `alligator`, `spider`, `hands` |
 
-`kit/00-README.md`, Vocabulary, line 72:
+`kit/00-README.md`, Vocabulary, line 76:
 
 | Word | Meaning |
 | --- | --- |
 | Pending picture | A scene picture (`S01` to `S14` and `S12b`) or a thing picture (`T-A` to `T-J`) was a pending picture until Dec 2, 2026 and is a key now (`keysPendingWords`). `keysPending` is empty. The word stays for a picture the manager adds later by addendum: it is listed in `keysPending`, it is the target for its unit and it is never called approved. Its entry moves to `keys` only by addendum, with Brandon's own words on it and their time |
 
-`kit/00-README.md`, Vocabulary, line 84:
+`kit/00-README.md`, Vocabulary, line 88:
 
 | Word | Meaning |
 | --- | --- |
 | The performer | The written performance for the head and both hands that plays the walker for the film. It is a list of inputs played through the real world, not a camera path (`kit/03-METHOD.md`, The performer) |
 
-`kit/00-README.md`, Vocabulary, line 90:
+`kit/00-README.md`, Vocabulary, line 94:
 
 | Word | Meaning |
 | --- | --- |

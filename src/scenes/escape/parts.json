@@ -117,6 +117,18 @@
           "src/scenes/escape/torrents.ts"
         ]
       }
+    },
+    {
+      "id": "escape.grit-with-the-small-debris",
+      "name": "Grit with the small debris",
+      "method": "Rooms that break",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/escape/draw.ts"
+        ]
+      }
     }
   ]
 }

@@ -10,18 +10,37 @@ import { defineConfig } from 'vitest/config';
  */
 export const pageFiles = [
   'tests/core/first-view-world.test.mjs',
+  'tests/core/hint-session-emulator.test.mjs',
   'tests/core/page.test.mjs',
+  'tests/creatures/live-page.test.mjs',
+  'tests/hands/arrive-emulator.test.mjs',
+  'tests/hands/desk-run.test.mjs',
+  'tests/hands/disc-emulator.test.mjs',
+  'tests/hands/dropped-emulator.test.mjs',
   'tests/hands/emulator.test.mjs',
+  'tests/hands/lost-emulator.test.mjs',
   'tests/hands/page.test.mjs',
+  'tests/hands/reading-places.test.mjs',
   'tests/hands/reading.test.mjs',
+  'tests/hands/route-emulator.test.mjs',
   'tests/tools/determinism.test.mjs',
   'tests/tools/preset.test.mjs',
   'tests/tools/seq.test.mjs',
+  'tests/world/boardwalk-light.test.mjs',
+  'tests/world/dark-bay.test.mjs',
 ];
 
 const include = ['src/**/*.test.ts', 'tests/**/*.test.{ts,mjs}'];
 const exclude = ['planning/**', 'node_modules/**', 'dist/**', 'out/**', '.tools/**', 'audio/**'];
 const each = { environment: 'node', testTimeout: 120000, passWithNoTests: false } as const;
+
+/**
+ * The builds of the site that test files write under out/work/, each into a folder of its own
+ * (tools/lib/own-builds.mjs). The setup file removes a file's own folder when the file has ended, pass or fail;
+ * the end step fails the run where such a folder still stands at the end of the tests. Both hold for every run
+ * that reads this file: `npm test`, a plain `npx vitest run`, and so the gate.
+ */
+export const ownBuilds = { setupFiles: ['tests/setup/own-builds.mjs'], globalSetup: ['tests/setup/own-builds-end.mjs'] };
 
 export default defineConfig({
   test: {
@@ -29,8 +48,8 @@ export default defineConfig({
     exclude,
     ...each,
     projects: [
-      { test: { name: 'others', include, exclude: [...exclude, ...pageFiles], ...each } },
-      { test: { name: 'pages', include: pageFiles, exclude, ...each, fileParallelism: false } },
+      { test: { name: 'others', include, exclude: [...exclude, ...pageFiles], ...each, ...ownBuilds } },
+      { test: { name: 'pages', include: pageFiles, exclude, ...each, ...ownBuilds, fileParallelism: false } },
     ],
   },
 });

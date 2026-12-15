@@ -204,9 +204,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -223,9 +223,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -242,9 +242,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -280,9 +280,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -299,9 +299,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -379,9 +379,9 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -519,9 +519,9 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -559,9 +559,9 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -579,9 +579,9 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -599,9 +599,9 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -619,9 +619,9 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -638,9 +638,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -657,9 +657,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -676,9 +676,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -695,9 +695,9 @@
           "src/scenes/flooded/draw.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "7fc82198",
-          "path": "pipeline/blender/flooded/build.py"
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
         }
       }
     },
@@ -1113,8 +1113,88 @@
           "src/scenes/flooded/made.ts"
         ],
         "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "b4476878",
+          "branch": "agent/flooded-floor-shut-bake",
+          "commit": "c35a335e",
+          "path": "pipeline/blender/flooded/shut.mjs"
+        }
+      }
+    },
+    {
+      "id": "flooded.floor-joined-where-the-layout-lists-none-4",
+      "name": "Floor joined where the layout lists none, 4",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/floor-joined-where-the-layout-lists-none-4.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
+        ],
+        "script": {
+          "branch": "agent/flooded-floor-bake",
+          "commit": "c6ff57b2",
+          "path": "pipeline/blender/flooded/joined-floors.sh"
+        }
+      }
+    },
+    {
+      "id": "flooded.floor-joined-where-the-layout-lists-none-5",
+      "name": "Floor joined where the layout lists none, 5",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/floor-joined-where-the-layout-lists-none-5.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
+        ],
+        "script": {
+          "branch": "agent/flooded-floor-bake",
+          "commit": "c6ff57b2",
+          "path": "pipeline/blender/flooded/joined-floors.sh"
+        }
+      }
+    },
+    {
+      "id": "flooded.floor-joined-where-the-layout-lists-none-6",
+      "name": "Floor joined where the layout lists none, 6",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/floor-joined-where-the-layout-lists-none-6.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
+        ],
+        "script": {
+          "branch": "agent/flooded-floor-bake",
+          "commit": "af8d136b",
+          "path": "pipeline/blender/flooded/joined-floors.sh"
+        }
+      }
+    },
+    {
+      "id": "flooded.floor-joined-where-the-layout-lists-none-7",
+      "name": "Floor joined where the layout lists none, 7",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/floor-joined-where-the-layout-lists-none-7.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
+        ],
+        "script": {
+          "branch": "agent/flooded-floor-bake",
+          "commit": "af8d136b",
           "path": "pipeline/blender/flooded/joined-floors.sh"
         }
       }

@@ -885,7 +885,7 @@ The sun (`world/layout.json`, `sun`):
 Read each from its file; nothing of them is copied here. Each heading named holds a line that names the unit as the first clause of the rule in the head has it (its name, its area, one of its pictures, or that settled point); the lines' numbers are given. The files looked through: `AGENTS.md`, the numbered files of `kit/` and `kit/addenda/`.
 
 - `AGENTS.md`, What you are making (line 14).
-- `kit/00-README.md`, Vocabulary (line 67).
+- `kit/00-README.md`, Vocabulary (line 71).
 - `kit/01-BRIEF.md`, The nine moments (line 102).
 - `kit/03-METHOD.md`, The parts register and fallback chain (lines 79, 80, 83, 84); Hero things (line 153); Fog and sun shafts (line 192); Water (lines 202, 203, 205, 208); Rooms that break (line 250); The performer (line 292).
 - `kit/04-LOOK.md`, 2. What sells the subject (line 29); 3. The light (lines 50, 52).

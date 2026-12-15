@@ -145,8 +145,12 @@ export function writeOut(file, data) {
 /**
  * Serves dist/, starts the browser through tools/lib/browser.mjs, opens the page and waits for window.showcase.ready.
  * Resolves to a session { page, info, close() } (and, beside the contract, loadSeconds, url, browser, messages).
+ * `launcher`, where one is given, starts the browser program in place of tools/lib/browser.mjs and hands back
+ * { browser, build, kind } (the lead's ruling FC-8 of Dec 14, 2026, point 3: tools/lib/local-browser.mjs, the machine's
+ * Chrome). It is called with nothing: it is given no address and builds none. The site is served, the address built and
+ * the page opened here, as with no launcher, whichever browser is handed back.
  */
-export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null } = {}) {
+export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null, launcher = null } = {}) {
   const config = readConfig();
   const w = width ?? config.formats.preview.width;
   const h = height ?? config.formats.preview.height;
@@ -155,7 +159,7 @@ export async function openShowcase({ mode = 'capture', width, height, tier, quer
   const server = await serveDist();
   let launched = null;
   try {
-    launched = await launchBrowser();
+    launched = await (launcher ?? launchBrowser)();
     // The page's own size is small and fixed: a frame is read from the drawing buffer, never from the window.
     const { context, page } = await openPage(launched.browser, { width: Math.min(w, 1280), height: Math.min(h, 720) });
     const messages = [];

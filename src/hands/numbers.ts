@@ -9,10 +9,22 @@ export const HANDS = 'hands';
 export type HandName = 'main' | 'other';
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
 
+/** hands.build.stones of the config: the numbers of the loose stones, and the list of where each lies when the world is made. */
+export interface StonesBuild {
+  acrossM: number;
+  fallMps2: number;
+  flightMostSeconds: number;
+  speedOverTicks: number;
+  /** One entry a stone: the unit it lies in (a unit of the walk's table), and the x and z of its middle in the world. */
+  lie: { unit: string; at: [number, number] }[];
+}
+
 /** hands.build of the config, as the hands read it. */
 export interface HandsBuild {
   reachM: number;
   stowReachM: number;
+  /** The loose stones (./stones.ts): how far across one is, how fast it gains speed in its fall, the longest it flies, the ticks the hand's own speed is measured over, and where each lies when the world is made. */
+  stones: StonesBuild;
   handSizeM: Vec3;
   macheteBladeM: Vec3;
   macheteGripM: Vec3;
@@ -63,6 +75,7 @@ const THINGS = ['bladeThing', 'lightThing'] as const;
 const MODELS = ['handRight', 'handLeft'] as const;
 const KINDS = ['blade', 'light', 'plain'] as const;
 const TOOL_MODELS = ['blade', 'sheath', 'light', 'beltHook', 'postHook'] as const;
+const STONES = ['acrossM', 'fallMps2', 'flightMostSeconds', 'speedOverTicks'] as const;
 const ARM = ['elbowBelowEyesM', 'elbowToSideM', 'elbowBehindM', 'shoulderToSideM', 'shoulderBelowEyesM', 'shoulderBehindM', 'upperArmM'] as const;
 
 const cache = new WeakMap<object, HandsBuild>();
@@ -94,6 +107,9 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   if (curl === null || typeof curl !== 'object' || !KINDS.every((key) => number(curl[key]) && (curl[key] as number) >= 0 && (curl[key] as number) <= 1)) wrong.push('gripCurl01');
   const toolModels = from.toolModels as Record<string, unknown> | null | undefined;
   if (toolModels === null || typeof toolModels !== 'object' || !TOOL_MODELS.every((key) => Object.hasOwn(toolModels, key)) || !Object.values(toolModels).every((file) => typeof file === 'string' && file.length > 0)) wrong.push('toolModels');
+  const stones = from.stones as Record<string, unknown> | null | undefined;
+  const lies = (v: unknown): boolean => Array.isArray(v) && v.every((e: { unit?: unknown; at?: unknown } | null) => e !== null && typeof e === 'object' && typeof e.unit === 'string' && e.unit.length > 0 && Array.isArray(e.at) && e.at.length === 2 && e.at.every(number));
+  if (stones === null || typeof stones !== 'object' || !STONES.every((key) => number(stones[key]) && (stones[key] as number) > 0) || !Number.isInteger(stones.speedOverTicks) || !lies(stones.lie)) wrong.push('stones');
   const arm = from.arm as Record<string, unknown> | null | undefined;
   if (arm === null || typeof arm !== 'object' || !ARM.every((key) => number(arm[key]) && (arm[key] as number) > 0)) wrong.push('arm');
   if (wrong.length) throw new Error(`The hands: \`hands.build\` of config/showcase.json does not hold ${wrong.map((k) => `\`${k}\``).join(', ')} as the hands read ${wrong.length === 1 ? 'it' : 'them'}.`);

@@ -10,9 +10,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 276,
-   "bytes": 20240,
-   "sha256": "cbbd2e72aa308a59decc5877e42f293dadbe29aa2f33e6753d38cdaf4292a127"
+   "triangles": 290,
+   "bytes": 21992,
+   "sha256": "599bbfed5b75854f91a1dd638c56c9172deefb93d14807b60886424ecb94fd6f"
   },
   {
    "part": "flooded.back-wall-left-of-the-far-door",
@@ -20,9 +20,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1030,
-   "bytes": 68224,
-   "sha256": "5893c91227a794dadd31dfd4460b0c62d057d29b9017718f733e08afd1f9239d"
+   "triangles": 1042,
+   "bytes": 69736,
+   "sha256": "37aaffac144868472dc55895d14431a9d69d2db0cc7df8463fb2ca3aefa36d28"
   },
   {
    "part": "flooded.back-wall-right-of-the-far-door",
@@ -30,9 +30,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 780,
-   "bytes": 51956,
-   "sha256": "7f9b3ed73be7c17e749001bc8e3fcc71a9e2434509084844e0f9698a9a032123"
+   "triangles": 788,
+   "bytes": 52964,
+   "sha256": "ecbc58e5f9d29d34ec0cb1216d0c0e5a4c76f2919f82fa3e2ac444fc70aca5fd"
   },
   {
    "part": "flooded.carved-head-on-the-back-wall-left-ring",
@@ -91,9 +91,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1002,
-   "bytes": 66856,
-   "sha256": "a2bb50e8daab10189550997b4850541db0266e00cd50dd5374070317c98847c9"
+   "triangles": 1010,
+   "bytes": 67868,
+   "sha256": "831cef82fc04f907bf38866a4b422aed006cb72fd2c46907c54d47c14841b750"
   },
   {
    "part": "flooded.entry-wall-of-the-room-above-the-stair-mouth",
@@ -111,9 +111,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 936,
-   "bytes": 62620,
-   "sha256": "5b4954a5b2e880322e82666680f74bd0cf752179f2315e15dab63fe344c4d2c3"
+   "triangles": 944,
+   "bytes": 63628,
+   "sha256": "de65e919bbc2c710ea5d815480e2b9268564479cb623419b1b39025cb9042021"
   },
   {
    "part": "flooded.far-door-the-block-that-carries-the-middle-head",
@@ -121,9 +121,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 12,
-   "bytes": 3040,
-   "sha256": "b24b60a970b75784369ff7eecd75d5ede4e4a0d9417de8de531c554cfc9f949f"
+   "triangles": 16,
+   "bytes": 3516,
+   "sha256": "ee70879bfa6a217def3b1c2e2a864f386886c688758b81eae0fa6238e951b7d4"
   },
   {
    "part": "flooded.floor-of-the-deep-pool-far-part",
@@ -188,9 +188,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 1492,
-   "bytes": 85896,
-   "sha256": "71cd44a2c2662b4f7f84b6cad551409dc954c40f6ae20150dfed3686c1f66790"
+   "triangles": 1496,
+   "bytes": 86384,
+   "sha256": "76273fb8d86f1f8eaa52686d46374828c42f9a7e1bf7009931ad87979ccb311d"
   },
   {
    "part": "flooded.kerb-along-the-widened-left-end-side",
@@ -209,9 +209,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2082,
-   "bytes": 105372,
-   "sha256": "f5a2708eb82acc6f0eb73e5c46d3d6af81af09a5665b1d40e4eccb7285247fc6"
+   "triangles": 2088,
+   "bytes": 106112,
+   "sha256": "e84eb3c5b583704c0a6360bb5caffd03fe46cef3b0db0f999d51c0aad9db716e"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -220,9 +220,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 7158,
-   "bytes": 357684,
-   "sha256": "23d382be201c6fb191701d8d30a23e16e98e101ba716eecf67d747fbfc5eb1d8"
+   "triangles": 7162,
+   "bytes": 358188,
+   "sha256": "cb85a9eb5b9d8aeec781217245a693ab04b56d20e73aaff0059901042818851d"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -231,9 +231,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 15742,
-   "bytes": 780456,
-   "sha256": "0d61568660bc5ac42b66d92c966e2f796ae2e292f42c3d7738a2153357d2f19d"
+   "triangles": 15750,
+   "bytes": 781464,
+   "sha256": "e6566116f1f623c11a950acc1a3d55788086bfa82d8de8f6a4de2c68262ca7d3"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -252,9 +252,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 15064,
-   "bytes": 794836,
-   "sha256": "a0aafac025cb1f0f3856bb26a48917b0d03a9affd4200d3e0307ed1382ff8eb4"
+   "triangles": 15066,
+   "bytes": 795088,
+   "sha256": "c0a89853c1916cd94a4e3910f50f262b0e2ef2616d189483efacd032bbfd0bd7"
   },
   {
    "part": "flooded.ring-back-wall-left-head",
@@ -343,9 +343,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 732,
-   "bytes": 42384,
-   "sha256": "9599b9819a04faf82b0d8fec6a10a97992474b85d6f247a12be526a2ca3866b9"
+   "triangles": 734,
+   "bytes": 42636,
+   "sha256": "eb76b2ca6f832e611ce37c957a7aee5ce68bbd9e3512003a6a1fc47d7bab1495"
   },
   {
    "part": "flooded.stair-side-wall-left",
@@ -353,9 +353,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2982,
-   "bytes": 193924,
-   "sha256": "8885a3a867ea54e206ecfe611ce4132342eef741d8338875ba6325cbe86ca52c"
+   "triangles": 2988,
+   "bytes": 194680,
+   "sha256": "0ee8472500b34ccacadd3279b5fa311f6e919e482740cdf9e6e5cd68b331be4b"
   },
   {
    "part": "flooded.stair-side-wall-right",
@@ -363,9 +363,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 3048,
-   "bytes": 198160,
-   "sha256": "85e78e98ffb299fd22ce690a936a209e28c0c44a4b45a5a9b7c55aee45f5c238"
+   "triangles": 3054,
+   "bytes": 198916,
+   "sha256": "880140e3c252427d398240d661744c84da3b573c66ca427c0e1cf1f8df0f3589"
   },
   {
    "part": "flooded.step-down-1",
@@ -527,9 +527,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 276,
-   "bytes": 20256,
-   "sha256": "b5117dd1a0be5c0805a0041879c530640711fdb8351ee96491431f2c9f5abbf9"
+   "triangles": 284,
+   "bytes": 21220,
+   "sha256": "fa4ac27046298ccc4e98b984912bce0526c8e680ae5fa914eeac68b6c9000f23"
   },
   {
    "part": "flooded.wading-ledge-in-front-of-the-back-wall",
@@ -577,14 +577,54 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 108,
-   "bytes": 7952,
-   "sha256": "3860f405ceed6d29d5ed70eff7802c31e4d02ce971435fb581857d4dfeefa3b1"
+   "triangles": 290,
+   "bytes": 18896,
+   "sha256": "303a9f9ca6975e9a51be9a14dbcb353f6100dba3382051464c7f70f03fa75238"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-4",
+   "file": "floor-joined-where-the-layout-lists-none-4.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 228,
+   "bytes": 14688,
+   "sha256": "0a2c23790611fae2d504889126762663db260423eca993edc5fb23f7ebeb3761"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-5",
+   "file": "floor-joined-where-the-layout-lists-none-5.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 228,
+   "bytes": 14684,
+   "sha256": "3d337d215aeb11017d72b15822d2d6e641733985323b656681456544c1e5ac77"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-6",
+   "file": "floor-joined-where-the-layout-lists-none-6.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 450,
+   "bytes": 28504,
+   "sha256": "d9a9f3d70d82c0b9372f472321cec0acc9ca01a0dfd96bf72bb1fc2dfdab2490"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-7",
+   "file": "floor-joined-where-the-layout-lists-none-7.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 450,
+   "bytes": 28500,
+   "sha256": "61879e8c1a56c3688bb6e435e0c239cb81473593318f0cf5f07bbcfb48c804bb"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 84112,
+ "triangles": 85570,
  "dressing": [],
  "stone": {
   "solids": 38,
