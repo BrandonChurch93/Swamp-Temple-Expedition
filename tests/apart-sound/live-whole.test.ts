@@ -18,6 +18,9 @@
 //   the trim the take asks is worked out and printed; the config's is not under it, and not deeper than it by more
 //   than the slack `mix.live.trimSlackDb` (his words SB-15, row 4, and SB-16, row 4): made anew by
 //   `npm test -- tests/apart-sound/live-whole.test.ts -t "the take asks"`.
+//   the walk writes into no state it has made (the reader's small row (d); the lead's word SB-37, point 4 (i)): every
+//   state of the take is frozen whole as it is made (../sound/frozen.ts), so a write into one of them stops the take
+//   where it is written, with the key's name, before any case here is asked.
 // The counts are printed, not pinned: the walk and its cues are other builders', and may change.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -34,6 +37,7 @@ import { runsAtOfWalk, voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk
 import { placeAt } from '../../src/sound/places.ts';
 import { BOAT_STATES, isOutside } from '../../src/sound/triggers.ts';
 import { voiceAfter, voiceStart, type VoiceKept } from '../../src/sound/voice.ts';
+import { Frozen } from '../sound/frozen.ts';
 import { HighestSum, Written, heldTo } from '../sound/live-output.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -46,6 +50,9 @@ const out = new Written();
 interface Row { head: readonly number[]; tick: number; at: string; unit: string; room?: string; beds: string[]; headUnder: boolean; outside: boolean; lit: boolean; boat: boolean; floor: string | null; levelYM: number | null; atTheEnd: boolean; voices: { id: string; cue: string; place: readonly number[] | null; offsetSeconds: number; levelDb: number }[]; cues: string[] }
 const rows: Row[] = [];
 const faults = new Map<string, number>();
+/** Every state of the take, frozen whole as it is made; and how often a tick gave back the state it began from. */
+const frozen = new Frozen();
+let sameState = 0;
 let atEnd = 0;
 let cueEvents = 0;
 let allCues = 0;
@@ -91,7 +98,12 @@ beforeAll(() => {
       voices: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => ({ id: a.id, cue: a.cue, place: a.place, offsetSeconds: a.offsetSeconds, levelDb: a.levelDb })), cues: events.flatMap((e) => (e.kind === 'cue' ? [e.cue] : [])),
     });
   };
-  const run = perform(world, names(ROOT).wholeTake, seed, (_was, _inputs, state) => {
+  const run = perform(world, names(ROOT).wholeTake, seed, (was, _inputs, state) => {
+    // Frozen before the next tick is made: the state the tick began from (the first is the one the take was made
+    // with) and the state it came to.
+    frozen.whole(was);
+    frozen.whole(state);
+    if (was === state) sameState += 1;
     if (waits !== null) hand(waits);
     waits = state;
   }, (made) => { performer = made; });
@@ -333,6 +345,15 @@ describe('the live voice through the first whole take', () => {
     expect(reads(5.03, 7.03, 1)).toBe('the trim is too deep');
     expect(reads(7.03, 7.03, 0)).toBe('holds');
     expect(reads(7.02, 7.03, 0)).toBe('the trim is too deep');
+  });
+
+  it('the walk makes a new state at every tick of the whole take and writes into none it has made: each was frozen whole as it was made, and everything a state reaches is an object or an array, which the freezing holds', () => {
+    // A write would have thrown where it was written and stopped the take: that it came to its end is the first case.
+    expect(sameState).toBe(0);
+    expect(frozen.strange).toEqual([]);
+    // A state shares with the one before what its tick did not touch, and makes anew at least itself.
+    expect(frozen.objects).toBeGreaterThan(rows.length);
+    console.log(`the whole take: ${rows.length} ticks, ${frozen.objects} objects and arrays frozen, none written into`);
   });
 
   it('the counts, printed and not pinned', () => {
