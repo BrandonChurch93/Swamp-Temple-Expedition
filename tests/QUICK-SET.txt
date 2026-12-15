@@ -295,6 +295,7 @@ tests/world/alligator-trial.test.ts
 tests/world/built-rooms.test.ts
 tests/world/by-place.test.ts
 tests/world/coat-mirror.test.ts
+tests/world/dark-bay-core.test.mjs
 tests/world/exposure-blend.test.ts
 tests/world/flood.test.ts
 tests/world/flooded-heads.test.ts

@@ -1323,6 +1323,36 @@
       ],
       "note": "No scene picture shows the walker's hands, so its still has no picture at its camera (beside is \"none\"); at a review stop it is shown beside its look targets; lookTargets names the sheets the critics read for the look of the two things held up. It is taken in the look-sample unit because that unit is built first and the hands are among the things Brandon checks at Review stop 1, with no question of their own. The builder places the view and records the place and the tick in kit/PROGRESS.md under Decisions made by the Builder. The manager's call (Dec 2, 2026)."
     },
+    "hands.bay": {
+      "unit": "hands",
+      "camera": "the walker's own view, at walk.eyeHeightM, of the lantern held up in the far bay of the log run (world/layout.json, area 5: under the far roof slabs, past the hole in the roof), looking at the right wall there and the floor at its foot",
+      "fovDegrees": "formats.captureFovDegrees",
+      "tier": "film",
+      "format": "formats.sceneStill",
+      "beside": "none",
+      "state": {
+        "preset": "roots",
+        "tick": 0,
+        "note": "The world made anew from the preset `roots`, with the config's seed and no inputs, at this tick. The preset `roots` stands the walker just past the log run with the machete in the main hand and the lantern in the other, lit: the first preset past the three logs in which the lantern is in the hand (in the preset `logrun` it rides on the belt). Nothing moves in the bay, so the tick is the state's first. Placed by dark_bay_builder on the lead's mail DB-1, ruling 3 (Dec 14, 2026, 4:04 PM MT); it stands unless the lead overrules it."
+      },
+      "place": {
+        "p": [
+          -0.9,
+          -11.85
+        ],
+        "lookAt": [
+          1.25,
+          0.8,
+          -11.85
+        ],
+        "note": "`p` is where the view stands, on the floor of the log run (x and z of world/layout.json's frame, at walk.eyeHeightM): 0.9 m left of the passage's middle line, 2.15 m before the right wall (the layout's wall line, x 1.25), in the middle of the far bay: the 1.5 m of the passage from z -12.6 to z -11.1, under the far roof slabs, between the hole in the roof and the door to the hall of roots. `lookAt` is a point of that wall's line, 0.8 m over the floor, straight across from `p`: the wall fills the upper frame and the floor at its foot the lower. The bay is the dark test piece of the carried light (kit/03-METHOD.md, Light and the carried light; kit/08-BUILD-ORDER.md, Phase 3): nothing of stone is built for it, the bay of the standing log run is named. That no shaft or patch of daylight reaches it, and what the lantern does there, is measured by tests/world/dark-bay.test.mjs, which prints its numbers. Placed by dark_bay_builder on the lead's mail DB-1, rulings 1 to 3 (Dec 14, 2026, 4:04 PM MT)."
+      },
+      "lookTargets": [
+        "S06",
+        "T-B"
+      ],
+      "note": "The second part of the early test of the carried light: one bay of the log run, lit by the lantern alone, seen with the lantern in the hand and lit, in the plain picture with its surfaces. No scene picture is taken at this camera, so its still has no picture at its camera (beside is \"none\"); its companion is the view of the light with the group lantern alone. lookTargets names the pictures read for the look of the place and of the thing, not for the camera: S06 for the log run's stone, T-B for the lantern. It stands in the unit `hands`, beside hands.test, the first part of the same test: so logrun.test stays as it is, the one view of its unit, beside S06. The lead's rulings of mail DB-1 (Dec 14, 2026, 4:04 PM MT)."
+    },
     "whole.film": {
       "unit": "the whole film",
       "camera": "the performer's take, cut as the film is cut",
