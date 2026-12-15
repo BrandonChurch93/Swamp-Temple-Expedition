@@ -859,3 +859,35 @@ describe('gate, phase 7: each refusal says its own words', () => {
     refused(answerIn(L.frozen, worldWith({}, silent((args) => args[0] === 'diff' && args.length === 4))), 'git did not say which tracked files differ from the head on this machine');
   });
 });
+
+// The print without the machine checks, `--no-machine` (the lead's ruling GC-12 of Dec 14, 2026). Its rules are held on
+// made checks in tests/tools/gate-not-run.test.mjs; here it runs on the checks of Phase 7 themselves.
+describe('gate, phase 7: the print without the machine checks', () => {
+  const whole = () => repo({ progress: { qa: TWO, log: [freezeRow(), liveRow(), reviewRow()] }, more: { ...CUTS, ...STILLS } });
+
+  it('answers the seven results of the gate as without the flag, and starts no command but a read by git or ffprobe', () => {
+    const off = runGate(whole(), 7);
+    const world = whole();
+    const on = runGate(world, 7, { notRun: true });
+    expect(on.results.slice(0, 7)).toEqual(off.results.slice(0, 7));
+    expect(on.results.slice(0, 7).map((r) => r.status)).toEqual([PASS, PASS, PASS, NOT_THERE, NOT_THERE, PASS, PASS]);
+    expect(world.ran.length).toBeGreaterThan(0);
+    expect(world.ran.filter((r) => !/^(git|ffprobe) /.test(r))).toEqual([]);
+  });
+
+  it('reads every machine check not there and not run, the frozen build among them, and is never met', () => {
+    const off = runGate(whole(), 7);
+    expect(lineOf(off, L.frozen).status).toBe(PASS);
+    const on = runGate(whole(), 7, { notRun: true });
+    const machine = CHECKS[7].machine.map((c) => c.line);
+    expect(on.results).toHaveLength(7 + machine.length);
+    expect(on.results.slice(7)).toEqual(machine.map((line) => ({ line, status: NOT_THERE, evidence: 'not run: --no-machine was given, so no machine check is started; it is not counted as met' })));
+    expect(lineOf(on, L.frozen).status).toBe(NOT_THERE);
+    expect(on.pass).toBe(false);
+    expect(on.exitCode).toBe(2);
+    const print = gateText(on);
+    expect(print.join('\n')).not.toContain('The gate is met.');
+    expect(print.slice(-2)[0]).toMatch(/The gate is not met\.$/);
+    expect(print.slice(-1)[0]).toBe('The machine checks were not run (--no-machine): this print is a look at the other lines and can never read met.');
+  });
+});

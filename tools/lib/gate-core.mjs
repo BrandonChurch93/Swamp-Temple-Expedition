@@ -1467,17 +1467,53 @@ export const CHECKS = {
   5: { gate: later[5], machine: machineAlways }, 6: { gate: later[6], machine: machineAlways }, 7: { gate: seven.gate, machine: seven.machine },
 };
 
-/** Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }. */
-export function runGate(ctx, phase) {
+/**
+ * The print without the machine checks (the lead's ruling GC-12 of Dec 14, 2026): `npm run gate -- --phase N --no-machine`.
+ * The machine checks are a runner's work: the build, the whole of the tests, the walk. Under the flag none of them is
+ * started and each reads not there with the words below, so the print can be made on any machine to see where the other
+ * lines stand. It is a look and never an answer: under the flag the gate is never met and the command never ends 0.
+ * A line of the gate itself may ask for a command too. Under the flag the only commands that start are the reads named
+ * here, by which a line reads the store of git or the numbers of a film file; the gate's lines use them to read and
+ * for nothing else. A line that asks for any other command is not run: it reads not there, whole, every clause of it,
+ * since a clause answered beside a command that did not start cannot be trusted either way.
+ */
+export const NOT_RUN = Object.freeze({ flag: 'no-machine', words: 'not run', reads: Object.freeze(['git', 'ffprobe']) });
+
+/** How a gate ends: met only where nothing fails and nothing is absent, and never where the machine checks were not run. */
+export function gateEnd({ failed, absent, notRun = false }) {
+  return { pass: !notRun && failed === 0 && absent === 0, exitCode: failed ? 1 : (absent || notRun ? 2 : 0) };
+}
+
+/**
+ * Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }.
+ * With `notRun` (see NOT_RUN) no machine check is started, and the result carries `notRun: true`.
+ */
+export function runGate(ctx, phase, { notRun = false } = {}) {
   const gate = gateOf(ctx.read('kit/08-BUILD-ORDER.md') || '', phase);
   if (!gate) return { phase: Number(phase), name: null, results: [{ line: `the gate of phase ${phase}`, status: FAIL, evidence: `kit/08-BUILD-ORDER.md holds no "Done when" line for a phase ${phase}` }], pass: false, failed: 1, absent: 0, exitCode: 1 };
   let testsResult = null;
-  const context = { ...ctx, tests: () => { if (!testsResult) testsResult = checkTests(ctx); return testsResult; } };
+  // The commands a line asked for and the flag did not start; emptied before each line.
+  let stopped = [];
+  // Under the flag a command that is no read is noted and not started, and the check that asked ends there. The tests
+  // are asked through the same door, by the command that would run them.
+  const door = (cmd, args = []) => {
+    if (NOT_RUN.reads.includes(cmd)) return ctx.run(cmd, args);
+    stopped.push(short([cmd, ...args].join(' '), 70));
+    throw new Error(`${NOT_RUN.words}: --${NOT_RUN.flag} starts no command but a read by ${NOT_RUN.reads.join(' or ')}`);
+  };
+  const context = notRun
+    ? { ...ctx, run: door, tests: () => door('npx', ['vitest', 'run']) }
+    : { ...ctx, tests: () => { if (!testsResult) testsResult = checkTests(ctx); return testsResult; } };
   const set = CHECKS[gate.phase] || { gate: [], machine: machineAlways };
   const results = [];
   const guarded = (line, run) => {
     let got;
+    stopped = [];
     try { got = run(context, line); } catch (error) { got = fail(`the check itself broke: ${short(error.message, 120)}`); }
+    if (stopped.length > 0) {
+      const evidence = `${NOT_RUN.words}: this line asks for ${[...new Set(stopped)].map((c) => `\`${c}\``).join(', ')}, and --${NOT_RUN.flag} starts no command but a read by ${NOT_RUN.reads.join(' or ')}; it is not counted as met`;
+      got = Array.isArray(got) ? got.map((one) => ({ line: one.line, status: NOT_THERE, evidence })) : { status: NOT_THERE, evidence };
+    }
     // A line of the kit that holds more than one clause gives one result a clause.
     for (const one of Array.isArray(got) ? got : [{ line, ...got }]) results.push({ line: one.line, status: one.status, evidence: one.evidence });
   };
@@ -1486,11 +1522,18 @@ export function runGate(ctx, phase) {
     if (check) guarded(line, check.run);
     else results.push({ line, status: NOT_THERE, evidence: 'no check is written for this line yet, so it is not counted as met' });
   }
-  for (const check of set.machine) guarded(check.line, check.run);
+  for (const check of set.machine) {
+    if (notRun) results.push({ line: check.line, status: NOT_THERE, evidence: `${NOT_RUN.words}: --${NOT_RUN.flag} was given, so no machine check is started; it is not counted as met` });
+    else guarded(check.line, check.run);
+  }
   const failed = results.filter((r) => r.status === FAIL).length;
   const absent = results.filter((r) => r.status === NOT_THERE).length;
-  return { phase: gate.phase, name: gate.name, results, pass: failed === 0 && absent === 0, failed, absent, exitCode: failed ? 1 : (absent ? 2 : 0) };
+  const end = gateEnd({ failed, absent, notRun });
+  return { phase: gate.phase, name: gate.name, results, pass: end.pass, failed, absent, exitCode: end.exitCode, ...(notRun ? { notRun: true } : {}) };
 }
+
+/** The name under which the lines of a phase are kept in out/work/gates/: a print without the machine checks has its own, so that it never lies where a whole gate's lines lie. */
+export const keptGateName = (phase, notRun = false) => `phase-${phase}${notRun ? `-${NOT_RUN.words.replace(' ', '-')}` : ''}`;
 
 /** One line a check. */
 export function gateText(result) {
@@ -1499,5 +1542,6 @@ export function gateText(result) {
   const n = result.results.length;
   const passed = n - (result.failed || 0) - (result.absent || 0);
   rows.push(`gate, phase ${result.phase}${result.name ? ` (${result.name})` : ''}: ${passed} of ${n} pass, ${result.failed ?? 1} fail, ${result.absent ?? 0} not there. ${result.pass ? 'The gate is met.' : 'The gate is not met.'}`);
+  if (result.notRun) rows.push(`The machine checks were ${NOT_RUN.words} (--${NOT_RUN.flag}): this print is a look at the other lines and can never read met.`);
   return rows;
 }

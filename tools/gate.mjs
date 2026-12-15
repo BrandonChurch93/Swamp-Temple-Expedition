@@ -3,12 +3,14 @@
 // commands; kit/08-BUILD-ORDER.md ("Done when" is the phase's gate); kit/07-QUALITY-BAR.md, Machine checks.
 // It ends 0 only when every line passes: 1 when a line fails, 2 when none fails but a check or the
 // tool it needs is not there yet. A line that is not there is never counted as passed.
+// With --no-machine no machine check is started (tools/lib/gate-core.mjs, NOT_RUN): each reads not there, "not run",
+// the gate is never met, the command never ends 0, and the lines are kept under a name of their own.
 import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { makeRecord, readCodeHashes, sha256OfFile, writeJson, writeText } from './lib/record.mjs';
-import { runGate, gateText } from './lib/gate-core.mjs';
+import { NOT_RUN, keptGateName, runGate, gateText } from './lib/gate-core.mjs';
 
 const { flags } = readFlags();
 const phase = flags.phase;
@@ -16,6 +18,9 @@ if (phase === undefined || phase === true || !/^\d+$/.test(String(phase))) {
   console.error('gate: name the phase, as in: npm run gate -- --phase 0');
   process.exit(1);
 }
+// The flag is on wherever it is given, whatever stands after it: a doubt ends on the side that is never met.
+const notRun = flags[NOT_RUN.flag] !== undefined;
+const kept = keptGateName(phase, notRun);
 const outDir = rootPath('out', 'work', 'gates');
 const walk = (dir) => {
   const full = rootPath(dir);
@@ -36,12 +41,12 @@ const ctx = {
     return { code: got.status === null ? 1 : got.status, out: `${got.stdout || ''}${got.stderr || ''}` };
   },
   list: walk,
-  keep: (name, text) => writeText(join(outDir, `phase-${phase}-${name}`), text),
+  keep: (name, text) => writeText(join(outDir, `${kept}-${name}`), text),
 };
 
-const result = runGate(ctx, phase);
+const result = runGate(ctx, phase, { notRun });
 const rows = gateText(result);
 for (const row of rows) console.log(row);
-writeText(join(outDir, `phase-${phase}.txt`), rows.join('\n'));
-writeJson(join(outDir, `phase-${phase}.json`), makeRecord('gate', result));
+writeText(join(outDir, `${kept}.txt`), rows.join('\n'));
+writeJson(join(outDir, `${kept}.json`), makeRecord('gate', result));
 process.exit(result.exitCode);
