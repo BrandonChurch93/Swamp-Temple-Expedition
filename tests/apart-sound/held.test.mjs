@@ -13,8 +13,13 @@
 //   each test file here stands in exactly one of the two lists, by its path of this folder;
 //   a run of the folder tests/sound does not reach this folder, and no file left in tests/sound plays the whole
 //   take or opens a browser;
-//   by reading: no file here names a module that opens an address, and the one address named is the made-up site
-//   of the hearing, which answers every asking itself and breaks off an asking of any other site.
+//   by reading: no file here names a module that opens an address, and the addresses named are two, both the
+//   hearing's: this machine's own (127.0.0.1), where the hearing serves its site itself, and a made-up site that
+//   no network holds. The hearing answers every asking itself and breaks off an asking of any other site. (Until
+//   the limiter stood in the device the made-up site was the only one. A browser loads the module of a sound
+//   worklet by a way the test's answering never sees, and gives a worklet to a page served securely alone: so the
+//   hearing serves its site at the machine's own address, and of the module for that it takes the one thing that
+//   makes a site, never one that asks another.)
 // The guards that read the whole tree by what git tracks (tests/sound/tracked.test.mjs, the gate's file sizes) and
 // the runner's own list of test files (vitest.config.ts, `tests/**`) reach this folder as they reach every other.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -26,12 +31,17 @@ import { SERVICE_HOST } from '../../pipeline/sound/lib/service.mjs';
 const FOLDER = 'tests/apart-sound';
 /** The folder whose run must not reach this one, as tests/tools/sound-scratch.test.mjs names it. */
 const SOUND = 'tests/sound';
-const FILES = ['hearing-browser.test.mjs', 'hearing-page.ts', 'held.test.mjs', 'live-whole.test.ts', 'take-events.test.ts'];
+const FILES = ['built-worklet.test.mjs', 'hearing-browser.test.mjs', 'hearing-page.ts', 'held.test.mjs', 'live-whole.test.ts', 'take-events.test.ts'];
 const TESTS = FILES.filter((name) => /\.test\.(ts|mjs)$/.test(name));
 /** The made-up site of the hearing: no network holds it. */
 const HEARING_SITE = 'http://hearing.test';
+/** This machine's own address, where the hearing serves its site itself. */
+const OWN_ADDRESS = 'http://127.0.0.1';
 /** What a file here may load that is not a file of the tree. */
 const MAY_LOAD = ['node:fs', 'node:path', 'vite', 'vitest'];
+/** What the hearing alone may load beside: the module that makes a site. Of it the hearing takes this one thing, by this row. */
+const SERVES = 'node:http';
+const SERVES_ROW = "import { createServer } from 'node:http';";
 /** What a file that plays the whole take, or opens a browser, names. */
 const WHOLE_TAKE = 'wholeTake';
 const BROWSER = /tools\/lib\/browser\.mjs|playwright|chromium|puppeteer/;
@@ -46,7 +56,7 @@ const listed = (name) => text('tests', name).split('\n').filter((row) => row.tri
 describe('the folder tests/apart-sound', () => {
   it('holds the files named in this file and no other', () => {
     expect(readdirSync(rootPath(...FOLDER.split('/'))).sort()).toEqual([...FILES].sort());
-    expect(TESTS).toHaveLength(4);
+    expect(TESTS).toHaveLength(5);
   });
 
   it('the handle of the paid service stands in none of its files', () => {
@@ -85,20 +95,29 @@ describe('the folder tests/apart-sound', () => {
     expect(others.filter((name) => BROWSER.test(codeOf(here(name))))).toEqual(['hearing-browser.test.mjs']);
   });
 
-  it('by reading: no file here names a module that opens an address; the one address is the made-up site of the hearing, which breaks off an asking of any other', () => {
+  it('by reading: no file here names a module that opens an address; the addresses are the hearing\'s two, the machine\'s own where it serves its site and a made-up one, and it breaks off an asking of any other', () => {
     for (const name of FILES) {
       const source = here(name);
+      const serves = name === 'hearing-browser.test.mjs';
       for (const load of loadsOf(source)) {
         if (load.startsWith('.')) continue;
-        expect(MAY_LOAD, `${FOLDER}/${name} loads ${load}`).toContain(load);
+        expect(serves ? [...MAY_LOAD, SERVES] : MAY_LOAD, `${FOLDER}/${name} loads ${load}`).toContain(load);
       }
       const addresses = [...codeOf(source).matchAll(/\b(?:https?|wss?):\/\/[^\s'"`)]*/g)].map((m) => m[0]);
-      for (const address of addresses) expect(address, `${FOLDER}/${name}`).toBe(HEARING_SITE);
+      // The two addresses stand in the hearing and in this file, which names them to hold them; no other file names any.
+      for (const address of addresses) expect(serves || name === 'held.test.mjs' ? [HEARING_SITE, OWN_ADDRESS] : [], `${FOLDER}/${name}: ${address}`).toContain(address);
       expect(/\bfetch\s*\(/.test(codeOf(source)), `${FOLDER}/${name} holds a fetch`).toBe(false);
     }
     const hearing = here('hearing-browser.test.mjs');
-    expect(hearing).toContain(`const SITE = '${HEARING_SITE}';`);
+    // Of the module that makes a site the hearing takes that alone, and the site stands at the machine's own address and at no other.
+    expect(hearing.split('\n').filter((row) => row.includes(SERVES))).toEqual([SERVES_ROW]);
+    expect(codeOf(hearing).match(/\.listen\([^)]*\)/g)).toEqual([".listen(0, '127.0.0.1', done)"]);
+    expect(hearing).toContain(`const OWN = '${OWN_ADDRESS}';`);
+    expect(hearing).toContain(`const PLAIN = '${HEARING_SITE}';`);
+    expect(hearing).toContain('site = `${OWN}:${server.address().port}`;');
+    // Every asking of the page goes through the test: the hearing's own site is let through to the test's own serving, the made-up one is answered here, and any other is broken off.
     expect(hearing).toContain("await context.route('**/*', async (route) => {");
-    expect(hearing).toContain('if (url.origin !== SITE) return route.abort();');
+    expect(hearing).toContain('if (url.origin === site) return route.continue();');
+    expect(hearing).toContain('if (!plain || url.origin !== PLAIN) return route.abort();');
   });
 });

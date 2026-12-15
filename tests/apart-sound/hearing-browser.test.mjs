@@ -1,15 +1,27 @@
 // The hearing (the lead's ruling of Dec 14, 2026): the live voice in a real browser, its levels read by code.
 //
-// The browser is the workspace's own, with no window (tools/lib/browser.mjs). The page is an empty one of a made-up
-// site that no network holds: the test answers every asking itself, with the page's side of the hearing
-// (./hearing-page.ts) and the files of src/ it reads, each as the tree has it, turned from TypeScript and not
-// bundled. The sound is a tone made by code in the page: no kept sound, no bought sound, no pack, nothing of a
-// sound model. No picture is made and none is opened.
+// The browser is the workspace's own, with no window (tools/lib/browser.mjs). The page is an empty one of a site
+// this file itself serves, at this machine's own address (127.0.0.1) and nowhere else: the test answers every asking
+// itself, with the page's side of the hearing (./hearing-page.ts) and the files of src/ it reads, each as the tree
+// has it, turned from TypeScript and not bundled. An asking of any other site is broken off. The sound is a tone
+// made by code in the page: no kept sound, no bought sound, no pack, nothing of a sound model. No picture is made
+// and none is opened.
+//
+// WHY THE SITE IS SERVED AND NOT MADE UP (it was a made-up site until the limiter stood in the device): the limiter
+// runs in a sound worklet (the lead's ruling SB-14 of Dec 14, 2026), and a browser loads a worklet's module by a way
+// the test's own answering never sees: at a made-up site the module does not come, and the device stays silent and
+// says so, as it must. A browser also gives a worklet to a page that is served securely and to no other; this
+// machine's own address counts as that. The made-up site that is not secure is kept for the one case that holds
+// the silence (f).
 //
 // WHAT IS HELD HERE: (a) before a key or a button is pressed the device makes nothing and asks for no file; (b)
 // after a press the tone stands at the level the sums ask, at two distances, and is the stronger at the ear on the
 // side where the sums place it; (c) a take played back stays silent in the page; (d) a sound that could not begin
-// at its tick is counted and not begun late.
+// at its tick is counted and not begun late; (e) THE LIMITER, with the meters behind it: tones of one phase whose
+// plain sum stands over the ceiling leave the page with no sample over it, from their first block on, at the
+// ceiling and not under it, both ears turned by one amount, and a quiet tone stands at its own level again after
+// the time the config sets; (f) NO LIMITER, NO SOUND: where the browser gives no worklet the device stays silent,
+// says in words why, and asks for no file.
 //
 // WHAT IS NOT: how anything sounds. A model cannot hear: the rows printed are levels read by code. The page of the
 // built site, with the walk's own world and a take played back in it, is the runner's (the built-site files).
@@ -20,6 +32,7 @@
 // the meter still holds the whole cue. Beside other runs the page may stall and a reading come too late; the case
 // then fails and says so. It waits on the device's clock and on the page's own state, never on wall time.
 import { existsSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { resolve, sep } from 'node:path';
 import { transformWithOxc } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -27,8 +40,10 @@ import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const config = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8'));
-/** The made-up site: nothing stands at it but what this file answers. */
-const SITE = 'http://hearing.test';
+/** The site of the hearing stands at this machine's own address, at a port the machine gives: nothing stands at it but what this file answers. */
+const OWN = 'http://127.0.0.1';
+/** A made-up site that no network holds and that is not served securely: there a browser gives the page no sound worklet. */
+const PLAIN = 'http://hearing.test';
 const PAGE = '<!doctype html><title>The hearing</title><button id="button">A button</button><script type="module" src="/tests/apart-sound/hearing-page.ts"></script>';
 /** What the page may ask for: itself, and code of the tree under these folders. */
 const CODE = /^\/(src|tests\/apart-sound)\/[A-Za-z0-9/_.-]+\.ts$/;
@@ -57,6 +72,28 @@ const SETTLE_SECONDS = 0.1;
 const CUE_READ_SECONDS = 0.3;
 /** The cue's length in the pack's file, in seconds (./hearing-page.ts, LAYOUT). */
 const CUE_SECONDS = 0.25;
+/** The hearing's tick, in seconds (./hearing-page.ts): a sound that is ended goes to nothing over one. */
+const TICK_SECONDS = 1 / 60;
+
+/** THE LIMITER (the lead's ruling SB-14 of Dec 14, 2026): its numbers are the config's, read here as the sums read them. */
+const CEILING = 10 ** (config.mix.truePeakMaxDb / 20);
+const LOOK_AHEAD_SECONDS = config.mix.live.lookAheadSeconds;
+const RELEASE_SECONDS = config.mix.live.releaseSeconds;
+/** How far over the ceiling the plain sum of the tones of one phase is asked, in dB: 6; and 14.25, the plain sum of the kept take before the trim. */
+const OVERS_DB = [6, 14.25];
+/** How many loops of one tone, begun at one time, make that sum; the right ear is asked at this part of the left. */
+const LOUD_LOOPS = 4;
+const RIGHT_OF_LEFT = 0.5;
+/** The quiet tone that goes on beside them, each ear at its own size, far under the ceiling. */
+const QUIET = { id: 'quiet', cue: 'T01', gainLeft: 0.05, gainRight: 0.025 };
+const LOUD_CUE = 'T02';
+/** The loud tones are watched this long from their beginning, window on window, before the steady reading. */
+const WATCH_SECONDS = 0.5;
+/** After the loud tones are ended, the limiter has let go by then: the tick they go to nothing over, the release, and twice the look-ahead (src/sound/limiter.ts); and how much later than that the reading may begin before the page is taken to have stalled. */
+const LET_GO_SECONDS = TICK_SECONDS + RELEASE_SECONDS + 2 * LOOK_AHEAD_SECONDS;
+const LET_GO_LATE_SECONDS = 0.5;
+/** The words of a device whose limiter could not be made, on a page that is not served securely. */
+const NO_WORKLET = "The world's sound is not played: its limiter could not be made, and without it no sound is let out: this browser gives the page no sound worklet (it gives one to a page that is served securely).";
 
 const db = (size) => 20 * Math.log10(size);
 const metres = (place) => Math.hypot(...place);
@@ -70,36 +107,64 @@ const stands = (read, asked, what) => {
 };
 
 let browser = null;
+/** The site this file serves, its address once it stands, and every address it was asked for, in the order of the askings. */
+let server = null;
+let site = '';
+const served = [];
 const code = new Map();
 const open = [];
 
-/** A new page of the hearing, its code loaded. `asked`: every address the page asked for; `since()`: those asked after the page stood. */
-async function page() {
+/** The files of the limiter's worklet: the browser loads the module anew, with what it reaches for, when the device is made. */
+const WORKLET = ['/src/sound/limiter-worklet.ts', '/src/sound/limiter.ts', '/src/sound/mixing.ts'];
+/** Holds that all the page asked for after its code stood is the limiter's worklet: its module once, and of what the module reaches for nothing but the files named, each once at the most. */
+const askedTheWorkletAlone = (since) => {
+  const paths = since.map((address) => { const url = new URL(address); expect(url.origin).toBe(site); return url.pathname; });
+  expect(paths.filter((path) => path === WORKLET[0])).toHaveLength(1);
+  expect([...paths].sort()).toEqual([...new Set(paths)].sort());
+  for (const path of paths) expect(WORKLET).toContain(path);
+};
+
+/** What stands at an address of the hearing's site: the page, or a file of code of the tree; of anything else, nothing. */
+async function standsAt(pathname) {
+  if (pathname === '/') return { status: 200, type: 'text/html', body: PAGE };
+  const file = resolve(ROOT, `.${pathname}`);
+  if (!CODE.test(pathname) || !file.startsWith(ROOT + sep) || !existsSync(file)) return { status: 404, type: 'text/plain', body: 'Not of the hearing.' };
+  if (!code.has(file)) code.set(file, (await transformWithOxc(readFileSync(file, 'utf8'), file)).code);
+  return { status: 200, type: 'text/javascript', body: code.get(file) };
+}
+
+/**
+ * A new page of the hearing, its code loaded: at the site this file serves, or (`plain`) at the made-up site that is
+ * not secure, which the test answers itself. `since()`: every address asked for after the page stood, by the page
+ * or by a worklet of it: the site's own count of what it was asked, and every asking of another site, which is
+ * broken off.
+ */
+async function page(plain = false) {
   const { page: made, context } = await openPage(browser, { width: 320, height: 200 });
   open.push(context);
-  const asked = [];
+  const from = served.length;
+  const others = [];
   const faults = [];
   made.on('pageerror', (e) => faults.push(e.message));
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
-    asked.push(url.href);
-    if (url.origin !== SITE) return route.abort();
-    if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: PAGE });
-    const file = resolve(ROOT, `.${url.pathname}`);
-    if (!CODE.test(url.pathname) || !file.startsWith(ROOT + sep) || !existsSync(file)) return route.fulfill({ status: 404, body: 'Not of the hearing.' });
-    if (!code.has(file)) code.set(file, (await transformWithOxc(readFileSync(file, 'utf8'), file)).code);
-    return route.fulfill({ contentType: 'text/javascript', body: code.get(file) });
+    if (url.origin === site) return route.continue();
+    others.push(url.href);
+    if (!plain || url.origin !== PLAIN) return route.abort();
+    const { status, type, body } = await standsAt(url.pathname);
+    return route.fulfill({ status, contentType: type, body });
   });
-  await made.goto(`${SITE}/`);
+  const asked = () => [...served.slice(from), ...others];
+  await made.goto(`${plain ? PLAIN : site}/`);
   await made.waitForFunction(() => typeof globalThis.hearing === 'function' && typeof globalThis.door === 'function');
-  const stood = asked.length;
-  // Every asking of the page's start is the page or a file of code of the tree, at the made-up site.
-  for (const address of asked) {
+  const stood = asked().length;
+  // Every asking of the page's start is the page or a file of code of the tree, at its own site.
+  for (const address of asked()) {
     const url = new URL(address);
-    expect(url.origin).toBe(SITE);
+    expect(url.origin).toBe(plain ? PLAIN : site);
     expect(url.pathname === '/' || CODE.test(url.pathname), address).toBe(true);
   }
-  return { page: made, asked, faults, since: () => asked.slice(stood) };
+  return { page: made, faults, since: () => asked().slice(stood) };
 }
 
 /** A turn of the page's own loop: what was put off until the script ends has run. */
@@ -158,12 +223,25 @@ async function cue(made, n, place, at) {
 }
 
 beforeAll(async () => {
+  server = createServer((request, response) => {
+    const { pathname } = new URL(request.url, site);
+    served.push(`${site}${request.url}`);
+    standsAt(pathname).then(({ status, type, body }) => {
+      // Nothing is kept by the browser: every asking comes here and is counted.
+      response.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });
+      response.end(body);
+    }, () => { response.writeHead(500); response.end(); });
+  });
+  // This machine's own address alone, at a port the machine gives.
+  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  site = `${OWN}:${server.address().port}`;
   ({ browser } = await launchBrowser({}));
 });
 
 afterAll(async () => {
   for (const context of open) await context.close();
   await browser?.close();
+  await new Promise((done) => (server ? server.close(done) : done()));
   rows.push(`MEASURED the largest difference between a level read and the level asked, over every reading of this run: ${largestDb.toFixed(4)} dB. The tolerance held is ${TOLERANCE_DB} dB.`);
   rows.push('UNKNOWN how any of it sounds: these are levels read by code, and nobody has listened.');
   console.log(rows.join('\n'));
@@ -217,7 +295,8 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     expect(Math.abs(near.levelDb - far.levelDb - (near.ask.levelDb - far.ask.levelDb))).toBeLessThanOrEqual(TOLERANCE_DB);
     // One device, one asking for the pack, one sound begun, and the page asked the site for nothing.
     expect(await counts(made)).toMatchObject({ contexts: 1, contextsOfThePage: 1, files: ['tone.wav'], begun: 1, sounding: 1, missed: 0, said: [] });
-    expect(since()).toEqual([]);
+    askedTheWorkletAlone(since());
+    rows.push(`MEASURED after the press the page asked the site for the limiter's worklet and for nothing else: ${since().map((address) => new URL(address).pathname).join(', ')}.`);
     expect(faults).toEqual([]);
     rows.push(`MEASURED from near to far the level falls by ${(near.levelDb - far.levelDb).toFixed(3)} dB as read, ${(near.ask.levelDb - far.ask.levelDb).toFixed(3)} dB as asked.`);
   });
@@ -233,12 +312,12 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     expect(read.ask.gainLeft).toBeGreaterThan(read.ask.gainRight);
     expect(read.left).toBeGreaterThan(read.right);
     expect(await counts(made)).toMatchObject({ contexts: 1, contextsOfThePage: 1, files: ['tone.wav'], begun: 1, touches: 1, said: [] });
-    expect(since()).toEqual([]);
+    askedTheWorkletAlone(since());
     expect(faults).toEqual([]);
   });
 
   it('(d) a cue asked before the press is counted and not begun late: the sums go on asking it, the tone begins at the press, and the cue\'s tone is in neither ear', async () => {
-    const { page: made, faults } = await page();
+    const { page: made, faults, since } = await page();
     await hearing(made);
     await tick(made, { tick: 1, place: FAR });
     const asked = await tick(made, { tick: 2, place: FAR, shot: NEAR });
@@ -258,6 +337,7 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     stands(heard.left[0].bed.high, bed.gainLeft, 'the tone after the press, left');
     stands(heard.right[0].bed.high, bed.gainRight, 'the tone after the press, right');
     expect(await counts(made)).toMatchObject({ contexts: 1, begun: 1, sounding: 1, waiting: 0, missed: 1, said: [] });
+    askedTheWorkletAlone(since());
     expect(faults).toEqual([]);
     rows.push(`MEASURED a cue asked before the press: counted as missed (1), sounds begun 1 (the tone alone). In the window that holds all since the press the cue's tone reads ${under.toFixed(1)} dB or more under the level it was asked at, in either ear (held: ${UNDER_DB} dB or more): it was not begun.`);
   });
@@ -267,8 +347,8 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     await hearing(made, true);
     await tick(made, { tick: 1, place: FAR });
     await made.keyboard.press('KeyW');
-    // The device runs and has asked for the pack, whose bytes are held back.
-    await made.waitForFunction(() => globalThis.h.counts().state === 'running');
+    // The device runs, its limiter stands, and it has asked for the pack, whose bytes are held back.
+    await made.waitForFunction(() => globalThis.h.counts().state === 'running' && globalThis.h.counts().files.length === 1);
     expect(await counts(made)).toMatchObject({ contexts: 1, files: ['tone.wav'], packs: 1, begun: 0, waiting: 1, missed: 0 });
     const early = await tick(made, { tick: 2, place: FAR, shot: NEAR });
     const missed = early.asks.find((ask) => ask.id === 'cue/2/0');
@@ -298,10 +378,113 @@ describe('the hearing: the live voice in a real browser, its levels read by code
       expect(read.shot.blocks).toBeLessThanOrEqual(Math.ceil(blocks) + 1);
     }
     expect(await counts(made)).toMatchObject({ contexts: 1, contextsOfThePage: 1, files: ['tone.wav'], begun: 2, missed: 1, said: [] });
-    expect(since()).toEqual([]);
+    askedTheWorkletAlone(since());
     expect(faults).toEqual([]);
     rows.push(`MEASURED a cue asked while its pack was on its way: counted as missed (1), and after the pack came its tone reads ${under.toFixed(1)} dB or more under the level it was asked at, in either ear: it was not begun.`);
     rows.push(`MEASURED a cue asked once the pack was there, at ${metres(NEAR).toFixed(3)} m to the right, at ${ask.rate.toFixed(4)} times its speed: asked left ${db(ask.gainLeft).toFixed(3)} dB, right ${db(ask.gainRight).toFixed(3)} dB; read left ${db(heard.left[0].shot.high).toFixed(3)} dB, right ${db(heard.right[0].shot.high).toFixed(3)} dB; it holds ${heard.left[0].shot.blocks} blocks of a sixtieth of a second, its length in the file at that speed being ${blocks.toFixed(1)}; read ${late.toFixed(3)} s after its tick.`);
+  });
+
+  it('(e) the limiter, with the meters behind it: tones of one phase whose plain sum is asked 6 dB and 14.25 dB over the ceiling leave the page with no sample over it from their first block on, at the ceiling and not under it, both ears turned by one amount; a quiet tone stands at its own level before, and again after the time the config sets', async () => {
+    const { page: made, faults, since } = await page();
+    await hearing(made);
+    // The quiet tone is asked of the device itself: there is no device yet, and it waits for the press.
+    expect(await made.evaluate((quiet) => globalThis.h.ask([quiet]), QUIET)).toBeNull();
+    await made.keyboard.press('KeyW');
+    await sounding(made, 1);
+    /** Holds the quiet tone, alone, at the size asked in each ear, with nothing else in the window. */
+    const quietAlone = (heard, name) => {
+      for (const [side, asked] of [['left', QUIET.gainLeft], ['right', QUIET.gainRight]]) {
+        const [read] = heard[side];
+        stands(read.bed.low, asked, `${name}, ${side}, the least block`);
+        stands(read.bed.high, asked, `${name}, ${side}, the greatest block`);
+        stands(read.peak, asked, `${name}, ${side}, the highest sample`);
+        expect(read.shot.high).toBeLessThan(NOT_THERE);
+      }
+    };
+    // UNDER THE CEILING the limiter changes nothing: the level read behind it is the level asked.
+    const before = await made.evaluate((settle) => globalThis.h.steady(settle, 1), SETTLE_SECONDS);
+    quietAlone(before, 'the quiet tone before');
+    rows.push(`MEASURED the limiter, under the ceiling: a quiet tone asked left ${db(QUIET.gainLeft).toFixed(3)} dB, right ${db(QUIET.gainRight).toFixed(3)} dB reads left ${db(before.left[0].bed.high).toFixed(3)} dB, right ${db(before.right[0].bed.high).toFixed(3)} dB behind the limiter.`);
+
+    for (const over of OVERS_DB) {
+      const sumLeft = CEILING * 10 ** (over / 20);
+      const sumRight = sumLeft * RIGHT_OF_LEFT;
+      const loud = Array.from({ length: LOUD_LOOPS }, (_, i) => ({ id: `loud/${over}/${i}`, cue: LOUD_CUE, gainLeft: sumLeft / LOUD_LOOPS, gainRight: sumRight / LOUD_LOOPS }));
+      // The loud tones begin at one time of the device's clock; from that turn on both ears are watched, window on window, and then read steadily.
+      const on = await made.evaluate(async ([loops, watch]) => {
+        const at = globalThis.h.ask(loops);
+        const peaks = await globalThis.h.peaks(watch);
+        return { at, peaks, sounding: globalThis.h.counts().sounding, heard: await globalThis.h.steady(0, 1) };
+      }, [loud, WATCH_SECONDS]);
+      expect(on.sounding).toBe(1 + LOUD_LOOPS);
+      // The watch began in the turn of the asking and before the sound of it had left the page; no sample passed between two readings.
+      expect(on.peaks.fromSeconds - on.at).toBeLessThan(LOOK_AHEAD_SECONDS);
+      expect(on.peaks.longestStepSeconds, 'a reading came too late and a stretch went unread: the page stalled. This file runs alone').toBeLessThan(on.peaks.windowSeconds);
+      expect(on.peaks.toSeconds - on.at).toBeGreaterThanOrEqual(WATCH_SECONDS);
+      // FROM THE FIRST BLOCK ON no sample of either ear stands over the ceiling; and the higher ear reaches it.
+      expect(on.peaks.left).toBeLessThanOrEqual(CEILING);
+      expect(on.peaks.right).toBeLessThanOrEqual(CEILING);
+      stands(on.peaks.left, CEILING, `${over} dB over, the highest sample from the first block on, left`);
+      // STEADILY: the highest sample of the higher ear stands at the ceiling, not over it and not under it by more than the tolerance.
+      const [left] = on.heard.left;
+      const [right] = on.heard.right;
+      expect(left.peak).toBeLessThanOrEqual(CEILING);
+      expect(right.peak).toBeLessThanOrEqual(CEILING);
+      stands(left.peak, CEILING, `${over} dB over, the steady level, left`);
+      // BOTH EARS ARE TURNED BY ONE AMOUNT, and every sound by that same amount: the loud tone and the quiet one, in each ear.
+      const turned = [[left.shot, sumLeft], [right.shot, sumRight], [left.bed, QUIET.gainLeft], [right.bed, QUIET.gainRight]].map(([tone, asked]) => {
+        // Each stands steadily through the window: the limiter does not go up and down under a steady sum.
+        expect(db(tone.high) - db(tone.low)).toBeLessThanOrEqual(TOLERANCE_DB);
+        return db(tone.high) - db(asked);
+      });
+      expect(Math.max(...turned) - Math.min(...turned)).toBeLessThanOrEqual(TOLERANCE_DB);
+      // The amount is what brings the sum to the ceiling: the loud tones' sum by itself would ask `over` dB; with the quiet tone on top or against it, that much more or less at the most.
+      const quietPart = db(1 + QUIET.gainLeft / sumLeft);
+      expect(turned[0]).toBeLessThanOrEqual(-over + quietPart + TOLERANCE_DB);
+      expect(turned[0]).toBeGreaterThanOrEqual(-over - quietPart - TOLERANCE_DB);
+      // The ears keep their sides: the right stands at its asked part of the left.
+      expect(Math.abs(db(right.shot.high / left.shot.high) - db(RIGHT_OF_LEFT))).toBeLessThanOrEqual(TOLERANCE_DB);
+
+      // LETTING GO: the loud tones are ended; a window that begins after the set time holds the quiet tone alone at its own level again.
+      const off = await made.evaluate(async ([ids, wait]) => {
+        const at = globalThis.h.endAsks(ids);
+        const peaks = await globalThis.h.peaks(wait);
+        return { at, peaks, heard: await globalThis.h.steady(0, 1) };
+      }, [loud.map((one) => one.id), LET_GO_SECONDS]);
+      const windowFrom = off.heard.atSeconds[0] - off.heard.windowSeconds;
+      expect(windowFrom - off.at).toBeGreaterThanOrEqual(LET_GO_SECONDS);
+      expect(windowFrom - off.at, 'the reading came late: the page stalled. This file runs alone').toBeLessThanOrEqual(LET_GO_SECONDS + LET_GO_LATE_SECONDS);
+      expect(off.peaks.longestStepSeconds).toBeLessThan(off.peaks.windowSeconds);
+      expect(off.peaks.left).toBeLessThanOrEqual(CEILING);
+      expect(off.peaks.right).toBeLessThanOrEqual(CEILING);
+      quietAlone(off.heard, `${over} dB over, the quiet tone after the letting go`);
+      rows.push(`MEASURED the limiter, ${LOUD_LOOPS} tones of one phase asked ${over} dB over the ceiling of ${config.mix.truePeakMaxDb} dB (their plain sum left ${db(sumLeft).toFixed(3)} dB, right ${db(sumRight).toFixed(3)} dB against full scale) beside the quiet tone: the highest sample from their first block on, over ${on.peaks.readings} readings with no gap, left ${db(on.peaks.left).toFixed(4)} dB, right ${db(on.peaks.right).toFixed(4)} dB; steadily left ${db(left.peak).toFixed(4)} dB, right ${db(right.peak).toFixed(4)} dB. Turned down: the loud tone left ${turned[0].toFixed(3)} dB, right ${turned[1].toFixed(3)} dB; the quiet tone left ${turned[2].toFixed(3)} dB, right ${turned[3].toFixed(3)} dB. After they were ended, a window beginning ${(windowFrom - off.at).toFixed(3)} s later on the device's clock (the set time is ${LET_GO_SECONDS.toFixed(4)} s: a tick, the release of ${RELEASE_SECONDS} s and twice the look-ahead of ${LOOK_AHEAD_SECONDS} s) holds the quiet tone at left ${db(off.heard.left[0].bed.low).toFixed(3)} dB, right ${db(off.heard.right[0].bed.low).toFixed(3)} dB, as asked.`);
+    }
+    expect(await counts(made)).toMatchObject({ contexts: 1, contextsOfThePage: 1, files: ['tone.wav'], begun: 1 + OVERS_DB.length * LOUD_LOOPS, sounding: 1, missed: 0, said: [] });
+    askedTheWorkletAlone(since());
+    expect(faults).toEqual([]);
+  });
+
+  it('(f) no limiter, no sound: on a page that is not served securely the browser gives no sound worklet; after a key and a button are pressed the device stays silent, says once in words why, asks for no file, and nothing reaches the output', async () => {
+    const { page: made, faults, since } = await page(true);
+    expect(await made.evaluate(() => globalThis.isSecureContext)).toBe(false);
+    await hearing(made);
+    await tick(made, { tick: 1, place: NEAR });
+    await made.keyboard.press('KeyW');
+    await made.waitForFunction(() => globalThis.h.counts().said.length > 0);
+    await tick(made, { tick: 2, place: NEAR, shot: NEAR });
+    await made.click('#button');
+    await tick(made, { tick: 3, place: NEAR });
+    await turn(made);
+    // The device was made at the press and runs; its limiter could not be made: nothing was begun, no file asked for, and the words are said once.
+    expect(await counts(made)).toMatchObject({ contexts: 1, contextsOfThePage: 1, files: [], packs: 0, begun: 0, sounding: 0, waiting: 1, missed: 1, touches: 2, said: [NO_WORKLET] });
+    // What leaves the page, read where the output is: nothing, in either ear.
+    const peaks = await made.evaluate((watch) => globalThis.h.peaks(watch), WATCH_SECONDS);
+    expect([peaks.left, peaks.right]).toEqual([0, 0]);
+    expect(peaks.toSeconds - peaks.fromSeconds).toBeGreaterThanOrEqual(WATCH_SECONDS);
+    expect(since()).toEqual([]);
+    expect(faults).toEqual([]);
+    rows.push(`MEASURED no limiter, no sound (a page that is not served securely, a key and a button pressed): the device is made and runs, its limiter could not be made; sounds begun 0; files asked 0; askings of the page 0; the highest sample at the output over ${(peaks.toSeconds - peaks.fromSeconds).toFixed(3)} s and the window before: left ${peaks.left}, right ${peaks.right}. Its words, once: "${NO_WORKLET}"`);
   });
 
   it('(c) a take played back stays silent in the page: the page\'s own door is handed no tick, so it makes no voice, and with a key and a button pressed no audio context is made and nothing is asked for', async () => {
@@ -337,7 +520,7 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     stands(heard.right[0].bed.low, voiced.asks[0].gainRight, 'through the door, right');
     expect(heard.right[0].bed.low).toBeGreaterThan(heard.left[0].bed.high);
     expect(await made.evaluate(() => ({ ...globalThis.d.counts(), ...globalThis.d.hearing().counts() }))).toMatchObject({ asked: 1, contextsOfThePage: 1, contexts: 1, files: ['tone.wav'], begun: 1, said: [] });
-    expect(since()).toEqual([]);
+    askedTheWorkletAlone(since());
     expect(faults).toEqual([]);
     rows.push(`MEASURED the same door in a visitor's walk (3 ticks handed, a key pressed): voices made 1; audio contexts 1; the tone read at left ${db(heard.left[0].bed.low).toFixed(3)} dB, right ${db(heard.right[0].bed.low).toFixed(3)} dB, asked left ${db(voiced.asks[0].gainLeft).toFixed(3)} dB, right ${db(voiced.asks[0].gainRight).toFixed(3)} dB.`);
   });

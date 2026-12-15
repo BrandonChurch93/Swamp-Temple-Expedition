@@ -4,7 +4,8 @@
 //
 // THE WORLD is made from the same sources and the same systems as the page's own (../capture/walked.ts), so the
 // state the page hands over is read by the table it was made by. The numbers of the sums come from the page's cut
-// of the config (./config-paths.ts).
+// of the config (./config-paths.ts); the limiter's are among them, and are handed to the limiter's door with the
+// device's context (./limiter.ts: the limiter stands at the device's end, and without it nothing sounds).
 //
 // THE TICKS. The layer is handed the ticks in their order. A tick that is not the one after the last one handed (the
 // walk was begun anew, or a tick was not handed) ends every sound and begins the voice anew from its seeded stream.
@@ -20,7 +21,8 @@ import { makeWorld } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { PACKS_ADDRESS, readPackIndex } from '../capture/cue-sound.ts';
 import { Stream } from '../core/random.ts';
-import { DeviceOutput, type DeviceContext, type DeviceCounts, type DeviceDoors, type Slice } from './device.ts';
+import { DeviceOutput, type DeviceContext, type DeviceCounts, type DeviceDoors, type DeviceNode, type Slice } from './device.ts';
+import type { LimiterNumbers } from './limiter.ts';
 import { LiveVoice } from './live.ts';
 import { voiceTickOf, voiceWorldOf } from './of-walk.ts';
 
@@ -65,8 +67,14 @@ export function isWalkState(state: unknown): state is WorldState {
 /** The tick a fault names is not what makes it another fault. */
 const wordingOf = (fault: string): string => fault.replace(/tick [0-9]+/g, 'tick N');
 
+/** The doors of the page's voice: the device's, but for the tick's length, which is the walk's; the limiter's door is handed the limiter's numbers too. */
+export interface VoiceDoors extends Omit<DeviceDoors, 'tickSeconds' | 'limiter'> {
+  /** Makes the limiter of a context with these numbers: one node that takes both channels in and gives both out. */
+  limiter(context: DeviceContext, numbers: LimiterNumbers): Promise<DeviceNode>;
+}
+
 /** The voice of a walk, on a device with these doors. `slices`: the slices of each cue, as the pack index has them. */
-export function pageVoice(world: World, slices: ReadonlyMap<string, readonly Slice[]>, seed: number, doors: Omit<DeviceDoors, 'tickSeconds'>): PageVoice {
+export function pageVoice(world: World, slices: ReadonlyMap<string, readonly Slice[]>, seed: number, doors: VoiceDoors): PageVoice {
   const said = new Set<string>();
   const say = (text: string): void => {
     const wording = wordingOf(text);
@@ -74,8 +82,8 @@ export function pageVoice(world: World, slices: ReadonlyMap<string, readonly Sli
     said.add(wording);
     doors.say(text);
   };
-  const device = new DeviceOutput(slices, { ...doors, say, tickSeconds: world.tickSeconds });
   const voiceWorld = voiceWorldOf(world);
+  const device = new DeviceOutput(slices, { ...doors, say, tickSeconds: world.tickSeconds, limiter: (context) => doors.limiter(context, voiceWorld.numbers.limiter) });
   let voice: LiveVoice | null = null;
   let last: number | null = null;
   let letGo = false;
@@ -127,6 +135,8 @@ export function pageVoice(world: World, slices: ReadonlyMap<string, readonly Sli
 export interface Browser {
   /** Makes an audio context. */
   context(): DeviceContext;
+  /** Makes the limiter of a context with these numbers (./limiter-node.ts): a sound worklet. */
+  limiter(context: DeviceContext, numbers: LimiterNumbers): Promise<DeviceNode>;
   /** The bytes that stand at an address of the site. */
   bytes(address: string): Promise<ArrayBuffer>;
   /** Tells `then` at each touch of the visitor's (a key or a button pressed). */
@@ -142,7 +152,7 @@ export function voiceOfPage(sources: WalkSources, packIndex: unknown, browser: B
   const slices = readPackIndex(packIndex);
   if (slices.size === 0) return null;
   const world = makeWorld(sources, gatherSystems());
-  const voice = pageVoice(world, slices, sources.config.seed, { context: browser.context, bytes: (file) => browser.bytes(`${PACKS_ADDRESS}${file}`), say });
+  const voice = pageVoice(world, slices, sources.config.seed, { context: browser.context, limiter: browser.limiter, bytes: (file) => browser.bytes(`${PACKS_ADDRESS}${file}`), say });
   browser.atTouch(voice.touched);
   return voice;
 }

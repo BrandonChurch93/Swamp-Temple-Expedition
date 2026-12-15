@@ -80,18 +80,33 @@ const SLICES = new Map<string, Slice[]>([
 const shot: Ask = { id: 'shot', cue: 'S01', take: 0, loop: false, offsetSeconds: 0, rate: 1.03, levelDb: -6, gainLeft: 0.4, gainRight: 0.1, place: [1, 2, 3], muffleHz: null };
 const bed: Ask = { id: 'bed/A07', cue: 'A07', take: 0, loop: true, offsetSeconds: 71, rate: 1, levelDb: -12, gainLeft: 0.25, gainRight: 0.25, place: null, muffleHz: 900 };
 
-function made(): { device: DeviceOutput; context: Context; contexts: number; asked: string[]; said: string[]; doors: DeviceDoors; count(): number } {
+/** The limiter of the made-up device: `'stands'` at once, `'held'` until `stand()` is called, or refused in one of the ways a browser can refuse it. */
+type LimiterWay = 'stands' | 'held' | 'refused' | 'throws' | 'unjoined';
+
+function made(way: LimiterWay = 'stands'): { device: DeviceOutput; context: Context; contexts: number; asked: string[]; said: string[]; doors: DeviceDoors; count(): number; limiter: Node; limiters(): number; stand(): void } {
   const context = new Context();
   const asked: string[] = [];
   const said: string[] = [];
   let contexts = 0;
+  let limiters = 0;
+  const limiter = new Node('limiter');
+  if (way === 'unjoined') limiter.connect = () => { throw new Error('the output takes no limiter'); };
+  let stand = (): void => undefined;
   const doors: DeviceDoors = {
     context: () => { contexts += 1; return context; },
+    limiter: (of) => {
+      limiters += 1;
+      expect(of).toBe(context);
+      if (way === 'throws') throw new Error('no worklet in this browser');
+      if (way === 'refused') return Promise.reject(new Error('the worklet was refused'));
+      if (way === 'held') return new Promise((done) => { stand = () => done(limiter); });
+      return Promise.resolve(limiter);
+    },
     bytes: async (file) => { asked.push(file); return file === 'pack-none.flac' ? new ArrayBuffer(0) : new ArrayBuffer(8); },
     say: (text) => { said.push(text); },
     tickSeconds: TICK,
   };
-  return { device: new DeviceOutput(SLICES, doors), context, contexts, asked, said, doors, count: () => contexts };
+  return { device: new DeviceOutput(SLICES, doors), context, contexts, asked, said, doors, count: () => contexts, limiter, limiters: () => limiters, stand: () => stand() };
 }
 
 /** A device whose page is touched, whose context runs and whose first pack is decoded. */
@@ -173,7 +188,8 @@ describe('the device of the live voice, on a made-up audio context', () => {
     expect(left.to).toEqual([[join, 0, 0]]);
     expect(right.to).toEqual([[join, 0, 1]]);
     expect(join.kind).toBe('join2');
-    expect(join.to).toEqual([['out', undefined, undefined]]);
+    // The joiner goes to the limiter and to nothing else: never to the device's output.
+    expect(join.to).toEqual([[m.limiter, undefined, undefined]]);
     // A sound that is muffled: its filter stands at the Hz asked; one asked above all the device has, at that.
     m.device.start('low', { ...shot, id: 'low', muffleHz: 700 });
     m.device.start('high', { ...shot, id: 'high', muffleHz: RATE });
@@ -285,7 +301,7 @@ describe('the device of the live voice, on a made-up audio context', () => {
     // No device: said once, asked for once, and every sound waits or is missed.
     const said: string[] = [];
     let tries = 0;
-    const none = new DeviceOutput(SLICES, { context: () => { tries += 1; throw new Error('this browser has none'); }, bytes: async () => new ArrayBuffer(8), say: (t) => { said.push(t); }, tickSeconds: TICK });
+    const none = new DeviceOutput(SLICES, { context: () => { tries += 1; throw new Error('this browser has none'); }, limiter: () => Promise.reject(new Error('never asked')), bytes: async () => new ArrayBuffer(8), say: (t) => { said.push(t); }, tickSeconds: TICK });
     none.start('bed/A07', bed);
     none.wake(true);
     none.start('shot', shot);
@@ -307,6 +323,79 @@ describe('the device of the live voice, on a made-up audio context', () => {
     expect(m.device.roomAsked()).toBeNull();
     expect([m.context.sources.length, m.context.gains.length, m.context.filters.length, m.context.joins.length]).toEqual(nodes);
   });
+
+  it('the limiter stands at the end: every joiner goes to the limiter and to nothing else, and the limiter alone goes to the output, asked for once', async () => {
+    const m = await running();
+    m.device.start('bed/A07', bed);
+    m.device.start('shot', shot);
+    m.device.start('low', { ...shot, id: 'low', muffleHz: 700 });
+    m.device.start('other', { ...bed, id: 'other', cue: 'S02' });
+    await settled();
+    for (let i = 0; i < 5; i += 1) m.device.wake();
+    m.device.wake(true);
+    await settled();
+    expect(m.context.joins.length).toBe(5);
+    for (const join of m.context.joins) expect(join.to).toEqual([[m.limiter, undefined, undefined]]);
+    expect(m.limiter.to).toEqual([['out', undefined, undefined]]);
+    // By the whole graph: one edge reaches the output, and it is the limiter's; only joiners reach the limiter.
+    const nodes: Node[] = [...m.context.sources, ...m.context.gains, ...m.context.filters, ...m.context.joins, m.limiter];
+    const edges = nodes.flatMap((from) => from.to.map(([to]) => ({ from, to })));
+    expect(edges.filter((e) => e.to === 'out').map((e) => e.from)).toEqual([m.limiter]);
+    expect(edges.filter((e) => e.to === m.limiter).map((e) => e.from)).toEqual(m.context.joins);
+    expect(m.limiters()).toBe(1);
+    expect(m.said).toEqual([]);
+  });
+
+  it('no limiter, no sound: until the limiter stands nothing is joined to the output, no pack is asked for and nothing sounds; a loop waits and begins when it stands', async () => {
+    const m = made('held');
+    m.device.start('bed/A07', bed);
+    m.device.wake(true);
+    await settled();
+    m.device.start('shot', shot);
+    for (let i = 0; i < 5; i += 1) m.device.wake();
+    await settled();
+    // The device is made, asked to run and runs; the limiter is asked for once; and nothing else is done.
+    expect([m.count(), m.limiters(), m.context.resumes, m.context.state]).toEqual([1, 1, 1, 'running']);
+    expect(m.asked).toEqual([]);
+    expect([m.context.sources.length, m.context.gains.length, m.context.filters.length, m.context.joins.length]).toEqual([0, 0, 0, 0]);
+    expect(m.limiter.to).toEqual([]);
+    expect(m.device.counts()).toEqual({ sounding: 0, waiting: 1, begun: 0, missed: 1, silent: 0, packs: 0 });
+    // It stands: it is joined to the output, the pack of what waits is asked for, and the loop begins through it.
+    m.stand();
+    await settled();
+    expect(m.limiter.to).toEqual([['out', undefined, undefined]]);
+    expect(m.asked).toEqual(['pack-01.flac']);
+    m.device.wake();
+    expect(m.device.counts()).toEqual({ sounding: 1, waiting: 0, begun: 1, missed: 1, silent: 0, packs: 1 });
+    expect(m.context.joins.map((join) => join.to)).toEqual([[[m.limiter, undefined, undefined]]]);
+    expect(m.said).toEqual([]);
+  });
+
+  for (const [way, why] of [['refused', 'the worklet was refused'], ['throws', 'no worklet in this browser'], ['unjoined', 'the output takes no limiter']] as const) {
+    it(`no limiter, no sound: a limiter that cannot be made (${way}) leaves the device silent, with words said once, and nothing reaches the output by another way`, async () => {
+      const m = made(way);
+      m.device.start('bed/A07', bed);
+      m.device.wake(true);
+      await settled();
+      m.device.start('shot', shot);
+      m.device.start('other', { ...bed, id: 'other', cue: 'S02' });
+      for (let i = 0; i < 5; i += 1) m.device.wake();
+      m.device.wake(true);
+      await settled();
+      m.device.wake(true);
+      m.device.set('bed/A07', { ...bed, gainLeft: 1 });
+      m.device.end('other');
+      await settled();
+      expect(m.said).toEqual([`The world's sound is not played: its limiter could not be made, and without it no sound is let out: ${why}.`]);
+      // Nothing was made that sounds, and no edge reaches the output: not the limiter's, and no other.
+      expect([m.context.sources.length, m.context.gains.length, m.context.filters.length, m.context.joins.length]).toEqual([0, 0, 0, 0]);
+      expect(m.limiter.to).toEqual([]);
+      // No pack is asked for, the limiter is not asked for again, and the device is asked to run no more than at its making.
+      expect(m.asked).toEqual([]);
+      expect([m.count(), m.limiters(), m.context.resumes]).toEqual([1, 1, 1]);
+      expect(m.device.counts()).toEqual({ sounding: 0, waiting: 1, begun: 0, missed: 1, silent: 0, packs: 0 });
+    });
+  }
 
   it('a device handed no length of a tick is refused', () => {
     const m = made();
@@ -334,5 +423,12 @@ describe('the text of the device', () => {
     }
     // What the sums give is taken as it is: no level, side or distance is worked out from a place or from dB.
     expect(code).not.toMatch(/\.place\b|levelDb|Math\.(pow|log|exp|sqrt|hypot|sin|cos|atan)/);
+  });
+
+  it('names the output of the device once: where the limiter is joined to it, and nowhere a sound is', () => {
+    const reading = (of: string): string[] => [...of.matchAll(/^.*\.destination\b.*$/gm)].map((m) => m[0].trim());
+    expect(reading(code)).toEqual(['limiter.connect(context.destination as never);']);
+    // Broken: a joiner led to the output beside the limiter would be found by the same reading.
+    expect(reading(`${code}\n      join.connect(context.destination as never);`).length).toBe(2);
   });
 });

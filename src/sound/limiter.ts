@@ -4,7 +4,7 @@
 // add up by more than that, the sum is turned down here. No sample of either ear leaves it over the ceiling.
 //
 // It is sums alone: no device, no page, no file, no clock and no chance. The same function runs in node and, in the
-// page, in a sound worklet. Its numbers are the config's (./numbers.ts): the ceiling is
+// page, in a sound worklet (./limiter-worklet.ts, made by ./limiter-node.ts). Its numbers are the config's (./numbers.ts): the ceiling is
 // `mix.truePeakMaxDb`, the look-ahead `mix.live.lookAheadSeconds`, the letting go `mix.live.releaseSeconds`. No one
 // has heard them, and how the limiter sounds is known to no one until Brandon has listened.
 //
@@ -39,6 +39,9 @@ export interface LimiterNumbers {
   /** How long it takes from nothing to 1, in seconds. */
   releaseSeconds: number;
 }
+
+/** The name the limiter stands under in a page's sound worklet: the one who registers it and the one who makes its node say the same. */
+export const LIMITER_NAME = 'limiter';
 
 export interface Limiter {
   /** By how many samples what comes out stands behind what went in. */

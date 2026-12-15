@@ -9,6 +9,10 @@
 // The ticks that pass while the voice is on its way are kept and handed to it in their order as ticks that are gone:
 // the sums meet every tick, a sound of those ticks that runs round begins, and one that does not is not begun late.
 //
+// The limiter at the device's end (./limiter.ts) runs in a sound worklet. The worklet's module tells its own address
+// (./limiter-worklet.ts): it is asked for here with the voice's code, and the browser loads it as the worklet's
+// module when the device is made, after the visitor's touch.
+//
 // A fault never stops the walk: it is said once and the page goes on in silence.
 import type { Browser, PageVoice, Stepped } from './page-voice.ts';
 
@@ -53,10 +57,11 @@ export function liveSound(silent: boolean, say: (text: string) => void, make: Ma
   };
 }
 
-/** The browser's own doors: its audio context, the asking for a file of the site, and the visitor's touch. */
-function browser(): Browser {
+/** The browser's own doors: its audio context, the limiter's sound worklet, the asking for a file of the site, and the visitor's touch. */
+function browser(limiter: Browser['limiter']): Browser {
   return {
     context: () => new AudioContext() as unknown as ReturnType<Browser['context']>,
+    limiter,
     bytes: async (address) => {
       const answer = await fetch(address);
       if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
@@ -71,8 +76,8 @@ function browser(): Browser {
 /** The voice of this page: its code, the sources the build handed over and the pack index, each asked for here and not before. */
 function voiceOfThisPage(say: (text: string) => void): MakeVoice {
   return async () => {
-    const [{ voiceOfPage }, { sources }] = await Promise.all([import('./page-voice.ts'), import('virtual:showcase-world')]);
+    const [{ voiceOfPage }, { sources }, { limiterNode }, { address: workletAddress }] = await Promise.all([import('./page-voice.ts'), import('virtual:showcase-world'), import('./limiter-node.ts'), import('./limiter-worklet.ts')]);
     const indexes = import.meta.glob('../../audio/packs.json', { eager: true, import: 'default' }) as Record<string, unknown>;
-    return voiceOfPage(sources, Object.values(indexes)[0], browser(), say);
+    return voiceOfPage(sources, Object.values(indexes)[0], browser((context, numbers) => limiterNode(context, workletAddress, numbers, say)), say);
   };
 }

@@ -2,10 +2,13 @@
 // and the files of src/ it reads to an empty page, each as the tree has it; it stands in no built site.
 //
 // It joins the sums of the live voice (src/sound/voice.ts, through the layer src/sound/live.ts) to the device
-// (src/sound/device.ts) as src/sound/page-voice.ts joins them, with three doors of its own:
+// (src/sound/device.ts) as src/sound/page-voice.ts joins them, with these doors:
 //   the audio context is the browser's own, made when the device asks for it and not before, with one thing
-//   changed: what the device joins its sounds to is a node of this file, which feeds the browser's output and two
+//   changed: what the device takes for its output is a node of this file, which feeds the browser's output and two
 //   meters, one a side. Nothing else stands between the device and the browser;
+//   the limiter is the page's own (src/sound/limiter-node.ts): a sound worklet whose module the browser loads from
+//   the address the module itself tells (src/sound/limiter-worklet.ts), with the config's numbers. The device joins
+//   it, and it alone, to its output: so THE METERS STAND BEHIND THE LIMITER, and read what would leave the page;
 //   the bytes of the one pack are a tone made here by code: a file of silence, a tone, silence, a second tone, in
 //   whole numbers at full scale. No kept sound, no bought sound, no pack, nothing of a sound model;
 //   the touch is the browser's own: a key or a button pressed, heard as src/sound/page.ts hears it.
@@ -20,17 +23,22 @@
 //
 // THE CLOCK. The hearing waits on the device's own clock (the audio context's) and on nothing else.
 //
+// PAST THE SUMS (ask, endAsks, below): for the limiter's cases the device itself is asked for loops of the file's
+// tones at sizes the sums never ask, several of one phase, so that their plain sum stands over the ceiling.
+//
 // THE DOOR (door, below) is the page's own, src/sound/page.ts, with the hearing behind it in place of the walk's
 // voice. The page's own maker of the voice stands in that file and is never called here.
 import { Stream } from '../../src/core/random.ts';
 import type { Bed } from '../../src/sound/beds.ts';
 import { DeviceOutput, type DeviceContext, type Slice } from '../../src/sound/device.ts';
+import { limiterNode } from '../../src/sound/limiter-node.ts';
+import { address as limiterAddress } from '../../src/sound/limiter-worklet.ts';
 import { LiveVoice } from '../../src/sound/live.ts';
 import { liveSound } from '../../src/sound/page.ts';
 import type { PageVoice } from '../../src/sound/page-voice.ts';
 import { soundNumbers } from '../../src/sound/numbers.ts';
 import { OUTSIDE_BED } from '../../src/sound/triggers.ts';
-import type { CueRow, VoiceTick, VoiceWorld } from '../../src/sound/voice.ts';
+import type { Ask, CueRow, VoiceTick, VoiceWorld } from '../../src/sound/voice.ts';
 import type { TickEvent, Vec3 } from '../../src/walk/contract.ts';
 
 /** The made-up world: its unit, its bed, its cue, its pack. */
@@ -72,6 +80,10 @@ export interface Read { peak: number; rms: number; bed: Tone; shot: Tone }
 /** What both meters read, window by window; `atSeconds`: the device's clock at each reading. */
 export interface Heard { left: Read[]; right: Read[]; atSeconds: number[]; windowSeconds: number; blockSeconds: number; blocksAWindow: number }
 export interface Asked { id: string; cue: string; loop: boolean; levelDb: number; gainLeft: number; gainRight: number; rate: number; place: Vec3 | null; muffleHz: number | null }
+/** A loop asked of the device itself, past the sums: one of the file's two tones, run round from its beginning, each ear at its own factor. */
+export interface Loop { id: string; cue: string; gainLeft: number; gainRight: number }
+/** The highest sample each meter held over a stretch of the device's clock, read window on window with no gap: `readings` readings, the longest step between two of them `longestStepSeconds`. */
+export interface Peaks { left: number; right: number; readings: number; longestStepSeconds: number; windowSeconds: number; fromSeconds: number; toSeconds: number }
 /** A tick of the made-up walk: the bed is at `place`; `shot`: the cue plays at that place at this tick. */
 export interface Step { tick: number; place: Vec3; shot?: Vec3 }
 /** What a tick gave: what the sums ask, what they name and leave out, and the device's clock (null where there is no device). */
@@ -88,6 +100,12 @@ export interface Hearing {
   steady(settleSeconds: number, windows: number): Promise<Heard | null>;
   /** Reads one window once `seconds` of the device's clock have passed; the cue's tone is looked for at `shotRate` times its Hz, the rate the sums asked it at. Null where no device is made. */
   after(seconds: number, shotRate: number): Promise<Heard | null>;
+  /** Asks the device itself for these loops, all in one turn: they begin at one time of the device's clock, which is given (null where there is no device yet). */
+  ask(loops: readonly Loop[]): number | null;
+  /** Ends loops asked by `ask`; gives the device's clock. */
+  endAsks(ids: readonly string[]): number | null;
+  /** The highest sample of each ear over the next `seconds` of the device's clock and the window before them, read with no gap. Null where no device is made. */
+  peaks(seconds: number): Promise<Peaks | null>;
   /** Hands the pack's bytes over, where they were held back. */
   release(): void;
   /** What the last tick gave: null before the first. */
@@ -196,6 +214,8 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
       };
       return made;
     },
+    // The page's own limiter, on the browser's own context: the device joins it to what it was handed as its output.
+    limiter: () => limiterNode(ear!.context as unknown as DeviceContext, limiterAddress, numbers.limiter, (text) => { said.push(text); }),
     bytes: async (file) => {
       files.push(file);
       if (held) await handed;
@@ -237,6 +257,33 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
     }
     return heard;
   };
+  const peaks = async (seconds: number): Promise<Peaks | null> => {
+    if (ear === null) return null;
+    const { context, meters } = ear;
+    const windowSeconds = WINDOW / context.sampleRate;
+    const data = new Float32Array(WINDOW);
+    const fromSeconds = context.currentTime;
+    const got: Peaks = { left: 0, right: 0, readings: 0, longestStepSeconds: 0, windowSeconds, fromSeconds, toSeconds: fromSeconds };
+    const look = (): void => {
+      got.longestStepSeconds = Math.max(got.longestStepSeconds, context.currentTime - got.toSeconds);
+      got.toSeconds = context.currentTime;
+      got.readings += 1;
+      for (const side of [0, 1] as const) {
+        meters[side].getFloatTimeDomainData(data);
+        let peak = 0;
+        for (const v of data) peak = Math.max(peak, Math.abs(v));
+        if (side === 0) got.left = Math.max(got.left, peak); else got.right = Math.max(got.right, peak);
+      }
+    };
+    look();
+    // A reading every half window: each window laps the one before, so no sample passes between two of them.
+    while (got.toSeconds < fromSeconds + seconds) {
+      await until(context, Math.min(got.toSeconds + windowSeconds / 2, fromSeconds + seconds));
+      look();
+    }
+    return got;
+  };
+  const loop = (one: Loop): Ask => ({ id: one.id, cue: one.cue, take: 0, loop: true, offsetSeconds: 0, rate: 1, levelDb: 0, gainLeft: one.gainLeft, gainRight: one.gainRight, place: null, muffleHz: null });
   let last: Voiced | null = null;
   const tick = ({ tick: n, place, shot }: Step): Voiced => {
     const events: TickEvent[] = shot ? [{ kind: 'cue', cue: SHOT, from: 'hearing', p: shot }] : [];
@@ -255,6 +302,15 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
       device.past = false;
     },
     touched,
+    ask(loops) {
+      for (const one of loops) device.start(one.id, loop(one));
+      return ear === null ? null : ear.context.currentTime;
+    },
+    endAsks(ids) {
+      for (const id of ids) device.end(id);
+      return ear === null ? null : ear.context.currentTime;
+    },
+    peaks,
     steady: (settleSeconds, windows) => readings(settleSeconds + WINDOW / (ear === null ? 1 : ear.context.sampleRate), windows, 1),
     after: (seconds, shotRate) => readings(seconds, 1, shotRate),
     release: () => hand(),

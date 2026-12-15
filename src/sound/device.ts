@@ -8,9 +8,17 @@
 // HOW A SOUND IS MADE. One source of the pack's file, run from the slice's start at the speed asked; a loop runs
 // round within its slice. After it, one filter that lets nothing through above the Hz asked (where nothing muffles
 // it: above half the device's rate, which is all the device has). After that, two gains, one for each side, joined
-// to the device's two channels. A sound that goes on and is asked otherwise goes there over one tick of the walk,
-// not at once; a sound that is ended goes to nothing over one tick and is then stopped. A sound's own beginning is
-// not softened: it starts as it is asked.
+// into the two channels of one joiner. A sound that goes on and is asked otherwise goes there over one tick of the
+// walk, not at once; a sound that is ended goes to nothing over one tick and is then stopped. A sound's own
+// beginning is not softened: it starts as it is asked.
+//
+// THE LIMITER STANDS AT THE END (the lead's ruling SB-14 of Dec 14, 2026; ./limiter.ts, in the page a sound worklet).
+// Every sound's joiner goes to the limiter, and the limiter alone goes to the device's output: there is one way out.
+// NO LIMITER, NO SOUND. The limiter is asked for once, when the device is made. Until it stands nothing is joined
+// to the output, no pack is asked for and nothing sounds: a loop waits and begins when it stands, a sound that is
+// no loop is not begun late. Where it cannot be made, nothing is ever joined to the output: the device stays
+// silent, says once in words why, asks for no pack and is asked to run no more. There is no second way round it,
+// and none is to be built.
 //
 // BEFORE THE VISITOR HAS TOUCHED THE PAGE nothing is made and nothing is asked for: no device and no file. A browser
 // lets no sound out before that touch, and a page nobody has touched asks for no sound file.
@@ -72,6 +80,8 @@ export interface DeviceContext {
 export interface DeviceDoors {
   /** Makes the device's audio context. Called once, when a sound that has a slice is wanted and the page has been touched. */
   context(): DeviceContext;
+  /** Makes the limiter of this context: one node that takes both channels in and gives both out. Called once, when the context is made. */
+  limiter(context: DeviceContext): Promise<DeviceNode>;
   /** The bytes of a pack's file. */
   bytes(file: string): Promise<ArrayBuffer>;
   /** The words of a fault, said once each. */
@@ -111,6 +121,9 @@ export class DeviceOutput implements SoundOutput {
   private asked = false;
   private touched = false;
   private failed = false;
+  /** The limiter, once it stands and is joined to the device's output; `refused`: it could not be made, and nothing sounds. */
+  private limiter: DeviceNode | null = null;
+  private refused = false;
   /** While true, the ticks the device hears of are gone already: a sound that is no loop is not begun. */
   past = false;
   private readonly packs = new Map<string, { buffer: unknown | null; failed: boolean }>();
@@ -181,13 +194,14 @@ export class DeviceOutput implements SoundOutput {
 
   /**
    * Once a tick, and at the visitor's touch (`touched`). While the page is not touched, or nothing is wanted that
-   * has a slice, there is no device and nothing is done. From then: the pack of every sound that waits is asked
-   * for; a device that does not run is asked to, once when it is made and again at every touch; and where it runs,
-   * every loop that waits and whose pack is decoded begins.
+   * has a slice, there is no device and nothing is done. From then: a device that does not run is asked to, once
+   * when it is made and again at every touch; once the limiter stands, the pack of every sound that waits is asked
+   * for; and where the device runs, every loop that waits and whose pack is decoded begins. Where the limiter was
+   * refused, nothing is done any more.
    */
   wake(touched = false): void {
     if (touched) this.touched = true;
-    if (this.made === null && this.wanted.size === 0) return;
+    if (this.refused || (this.made === null && this.wanted.size === 0)) return;
     const context = this.context();
     if (context === null) return;
     for (const want of this.wanted.values()) if (want.made === null) this.reach(want);
@@ -208,10 +222,10 @@ export class DeviceOutput implements SoundOutput {
     this.doors.say(text);
   }
 
-  /** Begins a sound that is wanted, where it can sound now; asks for its pack where the page has been touched. */
+  /** Begins a sound that is wanted, where it can sound now; asks for its pack where the page has been touched and the limiter stands. */
   private reach(want: Wanted): void {
     const context = this.context();
-    if (context === null) return;
+    if (context === null || this.limiter === null) return;
     this.pack(want.slice.file, context);
     if (this.canSound(want.slice.file)) this.begin(want, context);
   }
@@ -226,7 +240,24 @@ export class DeviceOutput implements SoundOutput {
       this.sayOnce(`The world's sound is not played: ${e instanceof Error ? e.message : String(e)}.`);
       return null;
     }
+    this.guard(this.made);
     return this.made;
+  }
+
+  /**
+   * Asks for the limiter of a context just made, and joins it, and it alone, to the device's output. Where it cannot
+   * be made or joined, nothing is joined to the output by any other way: the device stays silent and says why.
+   */
+  private guard(context: DeviceContext): void {
+    Promise.resolve().then(() => this.doors.limiter(context)).then((limiter) => {
+      limiter.connect(context.destination as never);
+      this.limiter = limiter;
+      this.wake();
+    }).then(undefined, (e: unknown) => {
+      this.limiter = null;
+      this.refused = true;
+      this.sayOnce(`The world's sound is not played: its limiter could not be made, and without it no sound is let out: ${e instanceof Error ? e.message : String(e)}.`);
+    });
   }
 
   private pack(file: string, context: DeviceContext): void {
@@ -240,7 +271,7 @@ export class DeviceOutput implements SoundOutput {
   }
 
   private canSound(file: string): boolean {
-    return this.made !== null && this.made.state === RUNS && this.packs.get(file)?.buffer != null;
+    return this.made !== null && this.made.state === RUNS && this.limiter !== null && this.packs.get(file)?.buffer != null;
   }
 
   /** Above how many Hz nothing comes through: what is asked, or all the device has. */
@@ -258,6 +289,8 @@ export class DeviceOutput implements SoundOutput {
 
   private begin(want: Wanted, context: DeviceContext): void {
     const { ask, slice } = want;
+    const limiter = this.limiter;
+    if (limiter === null) return;
     // Where it stands in its slice: a loop goes round the slice; a sound that is no loop and stands past its slice's end has nothing left to sound.
     const into = ask.loop ? ask.offsetSeconds % slice.seconds : ask.offsetSeconds;
     if (!(into >= 0) || into >= slice.seconds) return;
@@ -277,7 +310,8 @@ export class DeviceOutput implements SoundOutput {
         filter.connect(sides[side] as never);
         sides[side].connect(join as never, 0, side);
       }
-      join.connect(context.destination as never);
+      // The one way out: the joiner goes to the limiter, never to the device's output.
+      join.connect(limiter as never);
       if (ask.loop) {
         source.loop = true;
         source.loopStart = slice.startSeconds;

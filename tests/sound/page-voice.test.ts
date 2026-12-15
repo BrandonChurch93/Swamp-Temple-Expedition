@@ -80,13 +80,19 @@ describe('the voice of the page through the short take of the landing', () => {
   const seed = played.list.seed ?? world.sources.config.seed;
   const slices = readPackIndex(packIndex);
 
-  function made(): { voice: PageVoice; context: Context; contexts: () => number; asked: string[]; said: string[] } {
+  function made(): { voice: PageVoice; context: Context; contexts: () => number; asked: string[]; said: string[]; limiters: unknown[][] } {
     const context = new Context();
     const asked: string[] = [];
     const said: string[] = [];
+    const limiters: unknown[][] = [];
     let contexts = 0;
-    const voice = pageVoice(world, slices, seed, { context: () => { contexts += 1; return context; }, bytes: async (file) => { asked.push(file); return new ArrayBuffer(8); }, say: (text) => { said.push(text); } });
-    return { voice, context, contexts: () => contexts, asked, said };
+    const voice = pageVoice(world, slices, seed, {
+      context: () => { contexts += 1; return context; },
+      limiter: async (of, numbers) => { limiters.push([of, numbers]); return { connect() {}, disconnect() {} }; },
+      bytes: async (file) => { asked.push(file); return new ArrayBuffer(8); },
+      say: (text) => { said.push(text); },
+    });
+    return { voice, context, contexts: () => contexts, asked, said, limiters };
   }
 
   /** The take, stepped once by the walk's own stepState: the state after each tick and what happened in it, as the page would hand them over. */
@@ -235,22 +241,26 @@ describe('the page\'s own things', () => {
     const asked: string[] = [];
     const touches: (() => void)[] = [];
     const context = new Context();
-    const voice = voiceOfPage(sources, packIndex, { context: () => context, bytes: async (address) => { asked.push(address); return new ArrayBuffer(8); }, atTouch: (then) => { touches.push(then); } }, () => undefined);
+    const limiters: unknown[][] = [];
+    const voice = voiceOfPage(sources, packIndex, { context: () => context, limiter: async (of, numbers) => { limiters.push([of, numbers]); return { connect() {}, disconnect() {} }; }, bytes: async (address) => { asked.push(address); return new ArrayBuffer(8); }, atTouch: (then) => { touches.push(then); } }, () => undefined);
     expect(voice).not.toBeNull();
     expect(touches.length).toBe(1);
     const world = worldOf(ROOT);
     const first = stepState(world, makeState(world, sources.config.seed, perform(world, names(ROOT).first).list.preset), (perform(world, names(ROOT).first).list.steps[0] as { inputs: TickInputs[] }).inputs[0]);
     voice!.stepped(first.state.tick, first.state, first.events);
     expect(asked).toEqual([]);
+    expect(limiters).toEqual([]);
     touches[0]();
     await settled();
+    // The limiter is asked for once, for the device's own context, with the numbers of the config and no other.
+    expect(limiters).toEqual([[context, { ceilingDb: raw.mix.truePeakMaxDb, lookAheadSeconds: raw.mix.live.lookAheadSeconds, releaseSeconds: raw.mix.live.releaseSeconds }]]);
     expect(asked.length).toBeGreaterThan(0);
     for (const address of asked) expect(address).toMatch(new RegExp(`^${PACKS_ADDRESS}[A-Za-z0-9._-]+$`));
   });
 
   it('no index, and an index that names no slice, is a silent world: no voice, no touch asked for, nothing made', () => {
     const sources = readWalkSources(ROOT);
-    const doors = { context: (): never => { throw new Error('made'); }, bytes: async (): Promise<never> => { throw new Error('asked'); }, atTouch: (): never => { throw new Error('touch'); } };
+    const doors = { context: (): never => { throw new Error('made'); }, limiter: (): never => { throw new Error('limiter'); }, bytes: async (): Promise<never> => { throw new Error('asked'); }, atTouch: (): never => { throw new Error('touch'); } };
     expect(voiceOfPage(sources, undefined, doors, () => undefined)).toBeNull();
     expect(voiceOfPage(sources, { sampleRate: 48000, packs: [] }, doors, () => undefined)).toBeNull();
   });
@@ -305,6 +315,7 @@ describe('the door of the page to its voice', () => {
     const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     const imports = [...code.matchAll(/^\s*import\s+(type\s+)?[^;]*?from\s+'([^']+)';/gm)].map((m) => ({ typeOnly: m[1] !== undefined, from: m[2] }));
     expect(imports).toEqual([{ typeOnly: true, from: './page-voice.ts' }]);
-    expect(code.match(/\bimport\('[^']+'\)/g)).toEqual(["import('./page-voice.ts')", "import('virtual:showcase-world')"]);
+    // With the voice come the limiter's node and the address of the limiter's worklet: nothing of them is in the first script.
+    expect(code.match(/\bimport\('[^']+'\)/g)).toEqual(["import('./page-voice.ts')", "import('virtual:showcase-world')", "import('./limiter-node.ts')", "import('./limiter-worklet.ts')"]);
   });
 });
