@@ -4,7 +4,7 @@
 // tick and the place of the small debris (E09), from the seed, and at no other; its grains fall beside the way and
 // never over it, in no solid, and end at the floor or the water; a burst ends by its time, with its room and at a
 // set-back, and two at most fall at once; what a burst costs the engine and the rooms' lists; the look, which is
-// a flagged stand-in's; THE ROUND KEPT CLEAR (EC-6 point 1: "no grain is drawn within 0.5 m of the walker's eyes,
+// a first pass, unjudged, under the look's row loose-stone; THE ROUND KEPT CLEAR (EC-6 point 1: "no grain is drawn within 0.5 m of the walker's eyes,
 // seen from above, at any tick and at any height"), on a walker on the way's line and on one who runs 0.7 m off
 // it on the grit's side; THE VIEW (EC-2, EC-4 rider (c)): the walker with the cues and the grit on is the walker
 // with the cues off at every tick; the two cases of EC-5 point 3 (the grit writes the one key `grit` and nothing
@@ -18,6 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../build/page-cut.ts';
 import { readRawConfig } from '../../core/config-facts.ts';
 import { faultsOf, PARTICLES_MOST, PARTICLES_MOST_LIST, particlesOf, type DrawThing, type FolderDrawing, type Particles } from '../../core/draw.ts';
+import type { LookHook } from '../../core/look-hook.ts';
 import { countOf, particlesAt } from '../../core/particles.ts';
 import { roomOfSource, StandInWorld, type StandInNumbers, type WorldPicture } from '../../core/standins.ts';
 import { buildOf as performBuildOf } from '../../perform/numbers.ts';
@@ -492,32 +493,63 @@ describe('what the grit costs and how it reads', () => {
     expect(drawer.describe().particleParts).toEqual([]);
   });
 
-  it('reads as a stand-in for as long as it is handed: its surface is one no line of the look draws, so the look does not draw it with a line of its own and the drawer names its part among the stand-ins\' and its sources among those without a look; it is no part of the escape\'s made parts', () => {
+  it('reads as the look draws it, a first pass, unjudged: its surface is the look\'s row loose-stone, so the look draws its grains by a line of its own, and a drawer handed the look\'s answer names its part among no stand-ins\' and none of its sources among those without a look; under a surface no row of the look bears, and before a drawer handed no look, it reads as a stand-in\'s still; the folder\'s list names it built by code, in one row', () => {
     const lookOf = (sources.config as unknown as { look: { file: string; lightGroups: string[] } }).look;
     const lookFile = JSON.parse(readFileSync(resolve(ROOT, lookOf.file), 'utf8')) as Parameters<typeof readLook>[0];
     const look = readLook(lookFile, lookOf.lightGroups, sources.layout.areas.map((a) => String(a.id)));
-    for (const source of both) expect(sourceDrawn(source, look), source.piece).toBe(false);
-    expect(GRIT_SURFACE).toBe('grit');
-    expect(Object.keys(look.surfaces.byName)).not.toContain(GRIT_SURFACE);
-    // Red: the same source under a surface the look has a row for is drawn by the look, and is no stand-in then.
+    // The lead's rulings FF-97 and FF-99 of Dec 15, 2026: the grit names a row of stone the look already holds, loose-stone,
+    // the hand stone's row; no look file is touched and its tone is not judged.
+    for (const source of both) expect(sourceDrawn(source, look), source.piece).toBe(true);
+    expect(GRIT_SURFACE).toBe('loose-stone');
+    expect(Object.keys(look.surfaces.byName)).toContain(GRIT_SURFACE);
+    // Two rows of the case as it stood before this pass, written back as they stood (the lead's word FF-111 point 4 of Dec 15, 2026): the escape's own
+    // torrents fly at that tick, and the same source under the surface of the first of them, a surface the look has a row for, is drawn by the look.
     const torrents = particlesOf(escapeDrawing.draw(state.slots[UNIT] as never, t, world) as DrawThing[]);
     expect(torrents.length).toBeGreaterThan(0);
     expect(sourceDrawn({ ...both[0], surface: torrents[0].surface }, look)).toBe(true);
-    const drawer = new StandInWorld({ ...drawerNumbers, tickHz: hz });
+    // The drawer is told by the look whether a source is drawn (src/core/look-hook.ts, sourceDrawn); one handed the
+    // look's own answer has the grit in the picture and reads nothing of it as a stand-in's.
+    const counted = { part: grit.part, unit: UNIT, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 2 };
+    const drawer = new StandInWorld({ ...drawerNumbers, tickHz: hz }, null, { sourceDrawn: (source: Particles) => sourceDrawn(source, look) } as LookHook);
     drawer.show(picture(both, t));
     const said = drawer.describe();
-    expect(said.standInParts).toContain(grit.part);
-    expect(said.sourcesWithout).toEqual(both.map((source) => ({ part: grit.part, piece: source.piece })));
-    expect(drawer.countsOfList().find((row) => row.part === grit.part)).toEqual({ part: grit.part, unit: UNIT, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 2, undrawnSources: 2 });
+    expect(said.particleParts).toEqual([grit.part]);
+    expect(said.standInParts).not.toContain(grit.part);
+    expect(said.sourcesWithout).toEqual([]);
+    expect(drawer.countsOfList().find((row) => row.part === grit.part)).toEqual(counted);
+    // Red: the same sources under a surface that no row of the look bears (the name the grit bore until this pass) are
+    // not drawn by the look, and before the same look's answer the grit reads as a stand-in's, as it did.
+    const unborne = 'grit';
+    expect(Object.keys(look.surfaces.byName)).not.toContain(unborne);
+    const bare = both.map((source) => ({ ...source, surface: unborne }));
+    for (const source of bare) expect(sourceDrawn(source, look), source.piece).toBe(false);
+    const flagging = new StandInWorld({ ...drawerNumbers, tickHz: hz }, null, { sourceDrawn: (source: Particles) => sourceDrawn(source, look) } as LookHook);
+    flagging.show(picture(bare, t));
+    expect(flagging.describe().standInParts).toContain(grit.part);
+    expect(flagging.describe().sourcesWithout).toEqual(bare.map((source) => ({ part: grit.part, piece: source.piece })));
+    expect(flagging.countsOfList().find((row) => row.part === grit.part)).toEqual({ ...counted, undrawnSources: 2 });
+    // Red: a drawer handed no look reads every source as one no look draws (src/core/standins.ts, undrawnSources), the
+    // grit's too, whatever surface it names.
+    const alone = new StandInWorld({ ...drawerNumbers, tickHz: hz });
+    alone.show(picture(both, t));
+    expect(alone.describe().standInParts).toContain(grit.part);
+    expect(alone.describe().sourcesWithout).toEqual(both.map((source) => ({ part: grit.part, piece: source.piece })));
+    expect(alone.countsOfList().find((row) => row.part === grit.part)).toEqual({ ...counted, undrawnSources: 2 });
     // With no burst handed nothing of the grit is in the picture: no part, no stand-in.
     drawer.show(picture([], t));
+    expect(drawer.describe().particleParts).toEqual([]);
     expect(drawer.describe().standInParts).not.toContain(grit.part);
+    alone.show(picture([], t));
+    expect(alone.describe().standInParts).not.toContain(grit.part);
     expect(grit.part).toBe('escape.grit-with-the-small-debris');
-    // The folder's list names the grit as a stand-in, in one row (the lead's ruling EC-11, part B, point 2, which takes the place of
-    // EC-5, point 2: "no row now"). Red: the list with that row out names it no more.
-    const register = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes/escape/parts.json'), 'utf8')) as { parts: { id: string; state: string; madeOf: { by: string } }[] };
+    // The folder's list names the grit built by code, a first pass, unjudged, in one row (the lead's rulings FF-99 point 8 and
+    // FF-101 point 2 of Dec 15, 2026, which take the place of EC-11, part B, point 2: "a stand-in"). Red: the list with that
+    // row out names it no more.
+    const register = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes/escape/parts.json'), 'utf8')) as { parts: { id: string; name: string; state: string; madeOf: { by: string } }[] };
     const rows = register.parts.filter((row) => row.id === grit.part);
-    expect(rows.map((row) => [row.state, row.madeOf.by])).toEqual([['stand-in', 'stand-in']]);
+    expect(rows.map((row) => [row.state, row.madeOf.by])).toEqual([['built', 'code']]);
+    expect(rows[0].name).toContain('first pass, unjudged');
+    expect(rows[0].name).toContain(GRIT_SURFACE);
     expect(register.parts.filter((row) => row !== rows[0]).some((row) => row.id === grit.part)).toBe(false);
   });
 });

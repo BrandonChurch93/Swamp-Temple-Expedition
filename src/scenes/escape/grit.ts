@@ -11,8 +11,9 @@
 // and at any height (the lead's ruling EC-6, point 1): a grain that would be nearer is left out for that tick,
 // reckoned from the place of his head at that tick, which is read and never written. The burst falls on while he
 // passes it. It is drawn only: no solid, no floor and no water is touched, nothing of the walker is
-// moved (his view never answers: kit/02-SUBJECT.md row 376, kit/04-LOOK.md row 67), and no sound is made. Its look is a stand-in's: it names a surface that no line of the look draws, so
-// the drawer flags its mesh as a stand-in's by its own rule (src/core/standins.ts, undrawnSources).
+// moved (his view never answers: kit/02-SUBJECT.md row 376, kit/04-LOOK.md row 67), and no sound is made. Its look is a first pass, unjudged: it names the look's row loose-stone
+// (config/look.json, the hand stone's row), the look draws its grains in that row's tone, and where the look answers the drawer reads them as a stand-in's no more
+// (src/core/standins.ts, undrawnSources; the lead's rulings FF-97 and FF-99 of Dec 15, 2026).
 //
 // HOW IT IS HANDED. A source of the contract has no end of its own: it bears a grain every so often for as long as
 // it is handed. A burst is therefore ONE source handed for `seconds` from the tick of its cue, and no more: one
@@ -84,11 +85,13 @@ export const GRIT_NAME = 'Grit with the small debris';
 export const grit: OwnPart = { part: partId(UNIT, GRIT_NAME), name: GRIT_NAME, method: METHOD.breaks };
 
 /**
- * The name of the surface a grain asks the look for. No row of the look file bears it and the look has no line
- * for it (src/world/flying.ts), so the drawer draws the grains flat and flags them as a stand-in's until the
- * look's owner gives the grit a line of its own.
+ * The name of the surface a grain asks the look for: loose-stone, a row of stone the look file already holds (the
+ * hand stone's row, set by the hands' builder), so the look draws the grains by a line of its own in that row's
+ * tone (src/world/flying.ts). A first pass, unjudged: the row is not the grit's own, its tone is not judged for the
+ * grit, and the grit moves with it where that row is tuned (the lead's rulings FF-97 and FF-99 of Dec 15, 2026).
+ * Under a name no row of the look bears, and before a drawer handed no look, the grains read as a stand-in's still.
  */
-export const GRIT_SURFACE = 'grit';
+export const GRIT_SURFACE = 'loose-stone';
 
 /** The pieces a burst is handed as: two names, so that two bursts stand in one list, and no more than two. */
 export const GRIT_PIECES: readonly string[] = ['first', 'second'];

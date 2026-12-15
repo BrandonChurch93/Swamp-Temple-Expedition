@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 3,
-    "built": 349,
+    "stand-in": 2,
+    "built": 350,
     "fallback": 0,
     "ended": 2
   },
@@ -14186,25 +14186,37 @@
         },
         {
           "id": "escape.grit-with-the-small-debris",
-          "name": "Grit with the small debris",
+          "name": "Grit with the small debris (first pass, unjudged: its grains ask the look for the row loose-stone, the hand stone's; tone not judged)",
           "unit": "escape",
           "usedBy": [],
           "method": "Rooms that break",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
+            "by": "code",
             "script": null,
-            "planned": null,
+            "planned": {
+              "file": "kit/03-METHOD.md",
+              "heading": "Rooms that break",
+              "words": [
+                "grit falls"
+              ]
+            },
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/escape/draw.ts",
-              "sha256": "6d41c3c769d1d69166e1980e755d67be057aed34a45a4307a6dcd8814accefba"
+              "path": "src/scenes/escape/grit.ts",
+              "sha256": "8a0ba16124bafc8031a36973d94508786379532645e976cf62bff54d972f40e5"
+            },
+            {
+              "path": "src/scenes/escape/system.ts",
+              "sha256": "3029c8c272ef284fd5db950d812e5682600e3bd44fbcccfc2ef4e5eee12331b1"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/escape/draw.ts": "6d41c3c769d1d69166e1980e755d67be057aed34a45a4307a6dcd8814accefba"
+          },
           "light": null,
           "fallback": null
         }
