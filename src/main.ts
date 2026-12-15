@@ -89,8 +89,10 @@ const host = first ? readHost({ self: window.self, top: window.top, document: do
 const answer: Promise<SessionAnswer> = host ? sessionAnswer(host.xr.allowed, (navigator as unknown as { xr?: XrAsked }).xr, SESSION_MODE) : Promise.resolve('none');
 /**
  * The same answer where it came after the bound (./capture/first-view.ts, answeredAfter): null where it came
- * within it, and where no first view stands. Asked for before the two below, so that its bound runs out first
- * and no answer falls between them. As long as the visitor has not pressed Begin it is still heard (below; the
+ * within it, and where no first view stands. Asked for before the two below, so that its bound runs out first:
+ * an answer that either of the two no longer hears is heard here. An answer may come between two of the three
+ * bounds: a yes that comes after the bound of offered is told as a yes here alone, and the gate of start reads
+ * that it came (yesCameLate, below). As long as the visitor has not pressed Begin it is still heard (below; the
  * lead's word SP-30 of Dec 14, 2026, point 5).
  */
 const late: Promise<SessionAnswer | null> = first && host ? answeredAfter(answer, SESSION_ANSWER_MS, (run, ms) => setTimeout(run, ms)) : Promise.resolve(null);
@@ -113,8 +115,15 @@ function sayWhy(why: 'forbidden' | 'refused' | null): void {
 if (first && host) void notAllowed.then(sayWhy);
 /** True once a yes came after the bound on a page that had said the phone's sentence: the world is loaded there after all (the gate of start, and startAgain, below). */
 let heardYes = false;
+/**
+ * True once a yes came after the bound, whatever the first view then did with it. Read by the gate of start
+ * alone: a yes that came after offered had said no, while start still waited on notAllowed, has shown the
+ * session's parts and is heard no second time (the reader's row; the lead's word SP-37 of Dec 15, 2026).
+ */
+let yesCameLate = false;
 if (first && host) void late.then((said) => {
   if (said === 'yes') {
+    yesCameLate = true;
     if (!first.lateYes()) return;
     heardYes = true;
     startAgain();
@@ -259,8 +268,13 @@ async function start(): Promise<void> {
       first.notWalkedHere();
       throw new Error(notAllowedWords(why, !host.topPage));
     }
-    first.elsewhere();
-    throw new Error(WALKED_ELSEWHERE_WORDS);
+    // A yes that came between the bound of offered and the bound of notAllowed: the browser offers a session
+    // after all, and the first view has shown the session's parts. The phone's sentence is not laid over
+    // them: the start leaves the gate, and the world is loaded as on any page that is offered a session.
+    if (!yesCameLate) {
+      first.elsewhere();
+      throw new Error(WALKED_ELSEWHERE_WORDS);
+    }
   }
   const config = strict(page.config);
   for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);

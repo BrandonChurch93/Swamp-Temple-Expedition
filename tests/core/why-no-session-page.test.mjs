@@ -56,6 +56,15 @@ const REFUSES = MADE('Promise.reject(new DOMException(\'the made interface refus
 const HELD = `(() => { window.xrAsked = 0; window.sessionsAsked = 0; window.boundsRun = 0; let say; let refuse; const held = new Promise((yes, no) => { say = yes; refuse = no; }); held.catch(() => undefined); window.xrSay = (yes) => say(yes); window.xrRefuse = () => refuse(new DOMException('the made interface refuses the question', 'SecurityError')); const xr = { isSessionSupported: () => { window.xrAsked += 1; return held; }, requestSession: async () => { window.sessionsAsked += 1; throw new Error('the made interface gives no session'); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); const real = window.setTimeout.bind(window); window.setTimeout = (run, ms, ...rest) => real((...given) => { if (ms === ${SESSION_ANSWER_MS}) window.boundsRun += 1; return typeof run === 'function' ? run(...given) : undefined; }, ms, ...rest); })();`;
 /** How many timers of the bound the page's start sets: the late answer's, then the two that end at the bound (src/main.ts). */
 const BOUNDS = 3;
+/**
+ * Laid after HELD: the yes is handed between the second bound and the third (the reader's row; the lead's word
+ * SP-37 of Dec 15, 2026). Each timer of the bound is run as HELD runs it, and in the same turn in which the
+ * second has run out, after the page's own row of it has run, the answer is given: what waits on the answer
+ * runs before that turn ends, and the third bound's timer is a later turn of the window. Nothing is timed here,
+ * and no wait of the test stands between the two. `window.handed` keeps how many bounds had run out at that
+ * moment and how many the page had set.
+ */
+const BETWEEN_SECOND_AND_THIRD = `(() => { window.handed = []; let set = 0; let ran = 0; const counted = window.setTimeout; window.setTimeout = (run, ms, ...rest) => { if (ms !== ${SESSION_ANSWER_MS}) return counted(run, ms, ...rest); set += 1; return counted((...given) => { const out = typeof run === 'function' ? run(...given) : undefined; ran += 1; if (ran === 2) { window.handed.push({ ran: window.boundsRun, set }); window.xrSay(true); } return out; }, ms, ...rest); }; })();`;
 /** A browser with no headset interface at all. */
 const NONE = '(() => { Object.defineProperty(Navigator.prototype, \'xr\', { get: () => undefined, configurable: true }); })();';
 /** A screen that is touched and has no mouse, as the page asks the window (as tests/core/first-view-page.test.mjs makes it). */
@@ -351,5 +360,23 @@ describe('why no headset session can start, on the page', () => {
     const said = await whyNow(refused.at);
     expect([said.top, said.allowed, said.sentence, said.words, said.link.shown, said.link.href]).toEqual([false, true, null, copy.IN_ANOTHER_PAGE_WORDS, true, refused.inner]);
     expect([said.pressed, said.world, said.begin]).toEqual([[FIRST_VIEW_IDS.whyLink], false, false]);
+  }, TEST_MS);
+
+  it('on a screen that is touched alone, a yes that comes between the second bound and the third (the reader\'s row; the lead\'s word SP-37): the phone\'s sentence is never laid, not for a moment; the controls stand with Begin and the session\'s parts while the world loads, the world comes, the page says nothing, and Begin asks the session', async () => {
+    const { at, said } = await openAtTop([TOUCHED, SENTENCE_WATCHED, HELD, BETWEEN_SECOND_AND_THIRD]);
+    await waitOnPage(at, (bounds) => window.boundsRun >= bounds, BOUNDS);
+    expect(await at.evaluate(() => window.handed), 'handed once, when two of the page\'s three bounds had run out').toEqual([{ ran: 2, set: BOUNDS }]);
+    // What the walker has when the third bound has run out, before the world is there.
+    const then = await whyNow(at);
+    expect([then.sentence, then.begin, then.session, then.shown, then.words, then.stands]).toEqual([null, true, true, false, '', true]);
+    await ready(at);
+    const loaded = await whyNow(at);
+    expect([loaded.sentence, loaded.begin, loaded.session, loaded.world, loaded.shown, loaded.words, loaded.stands]).toEqual([null, true, true, true, false, '', true]);
+    expect(await at.evaluate(() => window.sentenceChanges), 'nothing was ever laid into the phone\'s sentence, and no attribute of it changed').toEqual([]);
+    expect(loaded.asked, 'the first view asked once, and the walk\'s own start panel once when the world was loaded').toBe(ASKED_IN_ALL);
+    await at.click(`#${FIRST_VIEW_IDS.begin}`);
+    await waitOnPage(at, () => window.sessionsAsked === 1);
+    // The page said nothing on its way: no start ended, in the phone's words or in any.
+    expect(told(said).filter((line) => !line.includes('the made interface gives no session'))).toEqual([]);
   }, TEST_MS);
 });

@@ -620,4 +620,82 @@ describe('an answer that comes after the bound is still heard, as long as Begin 
     expect(main).toContain('if (first && host) void notAllowed.then(sayWhy);');
     expect(main.split('sayWhy(').length - 1).toBe(2);
   });
+
+  it('a yes that comes between the second bound and the third, on a screen that is touched alone (the reader\'s row; the lead\'s word SP-37 of Dec 15, 2026): the bound of offered has said no, the late yes has shown the session\'s parts and is heard no second time, and the start must not lay the phone\'s sentence over them: it goes on to load the world, the controls stay, and Begin asks the session once the world is there. The rows of src/main.ts that hear the late answer, and the gate of its start, are run here as they stand, with a yes in each window of the three bounds, with none, and with a refusal in the same window', async () => {
+    // The page's own rows, taken as text and run: what hears the late answer, with what is laid above it, and the
+    // gate at the head of start(). A copy of them made here would hold only itself: the case above this one copied
+    // how the three are derived and left the gate out, and so it did not see this window. The three answers are
+    // derived here as there, which the rows held by text (below, and at the end of the first three cases) say of src/main.ts.
+    const ends = ['let heardYes = false;', 'if (first) void offered.then((yes) => first.sessionOffered(yes));', '  if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered)'].map((row) => main.indexOf(row));
+    // The gate ends where the world's loading begins: the first row of that after the gate's head.
+    ends.push(main.indexOf('  const config = strict(page.config);', ends[2]));
+    expect(ends.every((at) => at > 0)).toBe(true);
+    expect([...ends].sort((a, b) => a - b)).toEqual(ends);
+    const LOADS = 'the start goes on to load the world';
+    const names = ['first', 'host', 'late', 'offered', 'notAllowed', 'touchAlone', 'window', 'startAgain', 'sayWhy', 'notAllowedHere', 'notAllowedWords', 'WALKED_ELSEWHERE_WORDS'];
+    const pageRows = new Function(...names, `${main.slice(ends[0], ends[1])}\nreturn async () => {\n${main.slice(ends[2], ends[3])}  return ${JSON.stringify(LOADS)};\n};`) as (...given: unknown[]) => () => Promise<string>;
+    const turns = async (): Promise<void> => { for (let n = 0; n < 12; n += 1) await Promise.resolve(); };
+
+    /** One page on a screen that is touched alone, at the top: the answer is handed in the window named, and what the walker then has is told. */
+    async function walked(said: SessionAnswer | null, when: 'after the first bound' | 'after the second bound' | 'after the third bound'): Promise<{ ended: string; again: number; second: string | null; has: unknown[]; begin: string[] }> {
+      const { doc, view, calls } = stood();
+      const waits: (() => void)[] = [];
+      const later = (run: () => void): void => { waits.push(run); };
+      let answer: (said: SessionAnswer) => void = () => undefined;
+      const asked = new Promise<SessionAnswer>((say) => { answer = say; });
+      const host = { topPage: true };
+      const sayWhy = (why: 'forbidden' | 'refused' | null): void => { if (why) view.notAllowed(why, !host.topPage, own); };
+      // In the order of src/main.ts: the three bounds, what lays case (b), what hears the late answer, what hears offered, and the start.
+      const late = answeredAfter(asked, SESSION_ANSWER_MS, later);
+      const offered = answeredWithin(asked.then((heard) => heard === 'yes'), SESSION_ANSWER_MS, false, later);
+      const notAllowed = answeredWithin(asked.then((heard) => (notAllowedHere(heard) ? heard : null)), SESSION_ANSWER_MS, null, later);
+      void notAllowed.then(sayWhy);
+      let again = 0;
+      const start = pageRows(view, host, late, offered, notAllowed, touchAlone, { matchMedia: () => ({ matches: true }) }, () => { again += 1; }, sayWhy, notAllowedHere, notAllowedWords, copy.WALKED_ELSEWHERE_WORDS);
+      void offered.then((yes) => view.sessionOffered(yes));
+      const first = start().then((went) => went, (e: unknown) => (e as Error).message);
+      expect(waits.length).toBe(3);
+      const bounds = when === 'after the first bound' ? 1 : when === 'after the second bound' ? 2 : 3;
+      for (let n = 0; n < bounds; n += 1) waits[n]();
+      await turns();
+      if (said !== null) answer(said);
+      await turns();
+      for (let n = bounds; n < 3; n += 1) waits[n]();
+      const ended = await first;
+      await turns();
+      // Where the late yes told the page to start once more, the start runs again as startAgain runs it.
+      const second = again > 0 ? await start().then((went) => went, (e: unknown) => (e as Error).message) : null;
+      const sentence = doc.at(ids.sentence);
+      const has = [view.state, sentence.hidden ? null : sentence.textContent, !doc.at(ids.controls).hidden, !doc.at(ids.session).hidden, why(doc)];
+      // Then the world is there, where it was loaded, and Begin is pressed.
+      if ([ended, second].includes(LOADS)) view.lineGone(true);
+      doc.at(ids.begin).send('click');
+      return { ended, again, second, has, begin: calls };
+    }
+
+    // The window of the reader's row: the walker has the controls with the session's parts, and the world loading.
+    expect(await walked('yes', 'after the second bound')).toEqual({ ended: LOADS, again: 0, second: null, has: ['loading', null, true, true, SILENT], begin: ['pressed', 'enterSession'] });
+    // The windows beside it, as they were: within the bound of offered the gate is not entered; after all three the phone's sentence stood and the start runs once more.
+    expect(await walked('yes', 'after the first bound')).toEqual({ ended: LOADS, again: 0, second: null, has: ['loading', null, true, true, SILENT], begin: ['pressed', 'enterSession'] });
+    expect(await walked('yes', 'after the third bound')).toEqual({ ended: copy.WALKED_ELSEWHERE_WORDS, again: 1, second: LOADS, has: ['loading', null, true, true, SILENT], begin: ['pressed', 'enterSession'] });
+    // No answer at all: the phone's page, its sentence and nothing to press. A refusal in the reader's window: case (b), and the phone's sentence is not said.
+    expect(await walked(null, 'after the third bound')).toEqual({ ended: copy.WALKED_ELSEWHERE_WORDS, again: 0, second: null, has: ['elsewhere', copy.WALKED_ELSEWHERE_WORDS, false, false, SILENT], begin: [] });
+    expect(await walked('refused', 'after the second bound')).toEqual({ ended: copy.BROWSER_REFUSED_WORDS, again: 0, second: null, has: ['elsewhere', null, false, false, { shown: true, words: copy.BROWSER_REFUSED_WORDS, link: { shown: false, words: '', href: null } }], begin: [] });
+
+    // The gate's rows, by text. The yes is marked before the first view is asked, whatever it answers; the gate reads
+    // the mark where the phone's sentence would be laid, in that one place, and the world's loading follows the gate.
+    const heard = main.slice(main.indexOf('void late.then((said) => {'), main.indexOf('/** True once the world is ready'));
+    const order = ['if (said === \'yes\') {', 'yesCameLate = true;', 'if (!first.lateYes()) return;', 'heardYes = true;', 'startAgain();'].map((row) => heard.indexOf(row));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(main).toContain('let yesCameLate = false;');
+    expect(main.split('yesCameLate = ').length - 1, 'laid as false, and set in the one place').toBe(2);
+    expect(main.split('!yesCameLate').length - 1, 'read in the one place').toBe(1);
+    expect(main).toContain('touchAlone((query) => window.matchMedia(query).matches) && !(await offered) && !heardYes) {');
+    const gate = main.slice(ends[2], ends[3]);
+    const rows = ['const why = host ? await notAllowed : null;', 'if (host && why) {', 'first.notWalkedHere();', 'throw new Error(notAllowedWords(why, !host.topPage));', '    if (!yesCameLate) {\n      first.elsewhere();\n      throw new Error(WALKED_ELSEWHERE_WORDS);\n    }\n  }\n'].map((row) => gate.indexOf(row));
+    expect(rows.every((at) => at > 0)).toBe(true);
+    expect([...rows].sort((a, b) => a - b)).toEqual(rows);
+    expect(gate.endsWith('    }\n  }\n'), 'nothing stands between the gate and the loading of the world').toBe(true);
+  });
 });
