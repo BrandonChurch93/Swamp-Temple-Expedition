@@ -160,3 +160,13 @@ Who reads the config's rows, by search for `mix.rooms`:
 - The live voice does not read the three numbers. It takes a room's size from the layout's box, the one its faces were measured on (src/sound/voice.ts, `roomOfTick`), by the config's own note: "the layout wins if the two ever differ". So the landing's 28 m changes nothing that the live voice asks today.
 - No other file of src/, tools/ or pipeline/ reads the rows. Of the tests, tests/sound/numbers.test.ts reads them (that the rows are read as written, that a row with a number missing is refused, and that each size gives a ring over 0).
 
+## 10. OPEN: an existing test is red by its time (found Dec 14, 2026, at 41b8fe3fe)
+
+tests/tools/sound-scratch.test.mjs (on main since ce8892202 of Dec 3, 2026; tests/QUICK-SET.txt), case 'are gone after a run of the sound\'s tests', runs the whole folder tests/sound in a run of its own and waits for it, under the bound of 120 s a test that vitest.config.ts gives every test (`testTimeout: 120000`). MEASURED on this line's machine (4 cores):
+
+- At 41b8fe3fe the case is red twice of two, with "Test timed out in 120000ms" (126.5 s and 124.8 s).
+- With the run option `--testTimeout=400000` and nothing else changed the file is green, 3 of 3; the run within took 127.15 s and ended with status 0, the hearing among its 43 files. So the case is red by time alone: no scratch folder is left, and no test within is red.
+- The whole folder run on its own, the hearing left out: 115 to 118 s before the ruling SB-12 was built, 121 to 125 s after. The two files that play the whole take in node are this line's and are the heaviest: tests/sound/live-whole.test.ts (69 s alone) and tests/sound/take-events.test.ts (44 s alone).
+
+Neither the test nor vitest.config.ts was changed: neither is this line's to change. The lead rules. Until then this line must not land, since the case would be red on a machine as fast as this one; how long the runner takes is UNKNOWN.
+

@@ -67,4 +67,4 @@ tests/sound/take-events.test.ts 44 s (free sound's own run on its machine, on it
 tests/sound/sampler.test.mjs 27 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 11 cases, 26.57 s; it starts ffmpeg and ffprobe on tones)
 tests/sound/sound-test-videos.test.mjs 32 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 19 cases, 31.61 s; it starts ffmpeg and ffprobe on tones)
 tests/sound/sound-test-match.test.mjs 38 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 18 cases, 38.25 s; it starts ffmpeg and ffprobe on tones)
-tests/sound/live-whole.test.ts 62 s (free sound's own run on its machine, on its side line cut from 591606c92 with main 65ccb543d merged in, Dec 14, 2026: 9 cases, 62.22 s; the take once in node, through the live voice)
+tests/sound/live-whole.test.ts 69 s (free sound's own run on its machine, on its side line at 41b8fe3fe, Dec 14, 2026: 14 cases, 69.46 s; the take once in node, through the live voice)
