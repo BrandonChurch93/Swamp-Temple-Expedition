@@ -23,8 +23,8 @@ export const LOADING_ID = 'loading';
 export const STAGE_ID = 'stage';
 export const COVERED = 'covered';
 
-/** What the page says from its first paint until the world is ready. A stand-in sentence; index.html holds the same words. */
-export const LOADING_WORDS = 'The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready.';
+/** What the page says from its first paint until the world is ready: the page's words stand in ../copy.ts, and this name hands them on. */
+export { LOADING_WORDS } from '../copy.ts';
 
 /** Whether the line stays for the address the page was opened at (location.search): the plain address and mode=live alone. */
 export function loadingShown(search: string): boolean {

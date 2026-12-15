@@ -85,6 +85,13 @@ export interface StartOptions {
   /** The set-back's flash: how strongly the page covers the whole picture, from 0 (not at all) to 1. Where the page gives none, nothing flashes. */
   flash?(strength: number): void;
   /**
+   * The walker's press of the page's button that enters a headset, and what came of it where the browser gave no
+   * session: called with null at the press, and with the fault where the session was refused, so that the page
+   * can say so in its notice and take the words away at the next press (./refused-press.ts; the lead's word SP-3
+   * of Dec 14, 2026, point 3). Where the page gives none, a refusal goes to the console alone, as it did.
+   */
+  refused?(fault: unknown): void;
+  /**
    * Whether the page still covers the scene (../main.ts: the loading line stands, and the cover with it). While it
    * answers true the visitor's walk holds its start (./loading.ts, StartHold): no tick runs and the device hears no
    * mouse. Where the page gives none, the walk begins with the display's first frame, as it did.
@@ -819,7 +826,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const button = document.getElementById('enter');
     const smooth = document.getElementById('smooth') as HTMLInputElement | null;
     if (panel && button) {
-      button.addEventListener('click', () => void enterHeadset().catch((e) => note(`No session was entered. ${(e as Error).message}`)));
+      button.addEventListener('click', () => {
+        o.refused?.(null);
+        void enterHeadset().catch((e) => {
+          note(`No session was entered. ${(e as Error).message}`);
+          o.refused?.(e);
+        });
+      });
       if (smooth) {
         smooth.checked = headset.turn === TURNS[1];
         smooth.addEventListener('change', () => headset.setTurn(smooth.checked ? TURNS[1] : TURNS[0]));

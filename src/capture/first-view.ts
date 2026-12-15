@@ -1,0 +1,303 @@
+// The visitor's first view (kit/02-SUBJECT.md, The page; the lead's word SP-2 of Dec 14, 2026): the name of the
+// piece, one main button "Begin the expedition", and small under it How to move and Credits. It stands from the
+// moment the page's script runs, over the cover of the loading line, while the world loads behind it; the walk
+// holds its start under that cover (./loading.ts, StartHold) and the cover goes at the visitor's press, so no
+// tick runs before it. Begin cannot be pressed while the world loads; at the frame where the loading line goes
+// it can, and a polite live region says so. Where the browser offers a headset session Begin asks it from the
+// same press and the cover stays until the session is entered, so the walk's first tick is a frame of that
+// session; a small button beside it starts the walk on the flat screen instead, and the box of smooth turning
+// stands under it. On a phone or a tablet, and where the start has failed, it is the still and one
+// sentence, with nothing to press.
+//
+// Where it stands: at every address but those that hold a word the page itself reads (ADDRESS_WORDS): such an
+// address is one of the review menu, and its page starts by itself, as it always did. A stray word that the
+// place of a shared link added to the address changes nothing.
+//
+// This file names no engine code and draws nothing: the page's start (src/main.ts) hands it the document, the
+// words that are not its own, and the doors. Its words are src/copy.ts's.
+import {
+  AT_A_COMPUTER_WORDS, BEGIN_WORDS, CANNOT_START_WORDS, CREDITS_WORDS, HEADSET_LINES, HOW_TO_MOVE_WORDS, IN_A_HEADSET_WORDS,
+  ON_THIS_SCREEN_WORDS, READY_WORDS, SMOOTH_TURNING_WORDS, STILL_ALT_WORDS, WALKED_ELSEWHERE_WORDS,
+} from '../copy.ts';
+
+/**
+ * The words of the address that the page reads: the mode and the review menu (./interface.ts, ./loading.ts,
+ * ./catch-up.ts). Written out here and not imported, so that the page's start does not load the engine to
+ * know them; tests/core/first-view.test.ts finds every word src/ reads and holds this list equal to it.
+ */
+export const ADDRESS_WORDS: readonly string[] = ['mode', 'tier', 'seed', 'stats', 'words', 'preset', 'scene', 'part', 'look', 'view', 'device', 'catchup', 'turn', 'take'];
+
+/** Whether the first view stands at an address (location.search): unless it holds at least one of the page's own words. */
+export function firstViewStands(search: string, words: readonly string[]): boolean {
+  for (const word of new URLSearchParams(search).keys()) if (words.includes(word)) return false;
+  return true;
+}
+
+/**
+ * The two facts of a screen that is touched and has no mouse, as the browser's own media queries say them.
+ * Where both hold and the browser offers no headset session, the page is on a phone or a tablet.
+ */
+export const TOUCH_ALONE: readonly string[] = ['(hover: none)', '(pointer: coarse)'];
+
+/** Whether both hold. `matches` is the window's matchMedia, asked for one query. */
+export function touchAlone(matches: (query: string) => boolean): boolean {
+  return TOUCH_ALONE.every((query) => matches(query));
+}
+
+/**
+ * How long the page waits for the browser to say whether it offers a headset session, in milliseconds: a
+ * browser that has not said by then is taken as one that offers none. No setting: nothing of the walk turns on
+ * it, only how long a phone waits for its one sentence; a desktop never waits for it (src/main.ts).
+ */
+export const SESSION_ANSWER_MS = 2000;
+
+/** The answer that was asked, or `otherwise` where it has not come within `ms`. A failed ask is `otherwise` too. `later` is the window's setTimeout. */
+export function answeredWithin<T>(asked: Promise<T>, ms: number, otherwise: T, later: (run: () => void, ms: number) => unknown): Promise<T> {
+  return new Promise<T>((answer) => {
+    later(() => answer(otherwise), ms);
+    asked.then(answer, () => answer(otherwise));
+  });
+}
+
+/** The ids of the first view's parts in index.html. */
+export const FIRST_VIEW_IDS = {
+  view: 'firstView', name: 'firstName', still: 'firstStill', sentence: 'firstSentence', controls: 'firstControls',
+  begin: 'begin', session: 'firstSession', onScreen: 'onScreen', smooth: 'firstSmooth', smoothWords: 'firstSmoothWords',
+  how: 'how', credits: 'credits', say: 'firstSay', howPanel: 'howPanel', creditsPanel: 'creditsPanel',
+} as const;
+
+/** The parts of the page that lie under the first view: while it stands they take no key and no pointer, and no reader meets them. */
+export const UNDER_FIRST_VIEW: readonly string[] = ['stage', 'keys', 'hint', 'startPanel', 'stats'];
+
+/**
+ * Where the first view is: the world loads; it is ready and Begin can be pressed; Begin was pressed where a
+ * session is offered, and the browser has not yet said whether it gives one (the walk waits: SP-3, point 2); the
+ * visitor has begun, and the first view is gone; the walk is walked elsewhere (a phone or a tablet); the start
+ * has failed. The last three are ends: nothing follows them.
+ */
+export type FirstViewState = 'loading' | 'ready' | 'entering' | 'begun' | 'elsewhere' | 'failed';
+
+/** What the page's start hands to the first view. */
+export interface FirstViewDoors {
+  /** The name of the piece (the config's `name`): the one heading. */
+  name: string;
+  /** The address of the still, where the config names one; null where it names none. */
+  still: string | null;
+  /** The lines of the keys, as the code gives them, laid for a panel. */
+  keyLines: readonly string[];
+  /** The lines of the Credits, cut from CREDITS.md at build time. */
+  credits: readonly string[];
+  /** Whether smooth turning is on at the start: the old box's own state at this address. */
+  smooth: boolean;
+  /** Takes the cover of the scene away: the walk begins at the next frame. */
+  uncover(): void;
+  /**
+   * Asks a headset session through the door that exists; called inside the press itself. Answers whether the
+   * session was entered; a refusal is said on the page by the door's own side (src/capture/refused-press.ts).
+   */
+  enterSession(): Promise<boolean>;
+  /** A press that was taken, of Begin or of the small button: what a refused press before it wrote is cleared. */
+  pressed(): void;
+  /** Sets the old box of smooth turning and sends its change. */
+  setSmooth(on: boolean): void;
+}
+
+/** The lines of How to move: the keys as the code gives them under their head, then the headset's under theirs. */
+export function howToMoveLines(keyLines: readonly string[]): string[] {
+  return [AT_A_COMPUTER_WORDS, ...keyLines, '', IN_A_HEADSET_WORDS, ...HEADSET_LINES];
+}
+
+/** The first view, on a document that holds its parts (index.html). */
+export class FirstView {
+  private now: FirstViewState = 'loading';
+  private offered = false;
+  private readonly doc: Document;
+  private readonly doors: FirstViewDoors;
+
+  constructor(doc: Document, doors: FirstViewDoors) {
+    this.doc = doc;
+    this.doors = doors;
+  }
+
+  /** Where the first view is. */
+  get state(): FirstViewState {
+    return this.now;
+  }
+
+  /** True until the visitor has begun: the first view stands, and the cover of the scene with it. */
+  get stands(): boolean {
+    return this.now !== 'begun';
+  }
+
+  private part<T extends HTMLElement = HTMLElement>(id: string): T {
+    const found = this.doc.getElementById(id);
+    if (!found) throw new Error(`The page has no part with the id "${id}": the first view needs it (index.html).`);
+    return found as T;
+  }
+
+  /**
+   * Lays the words and shows the first view; the parts under it take nothing while it stands. Begin holds the
+   * focus and cannot be pressed yet: a press does nothing. Keys go to the first view alone until the visitor
+   * has begun, so no key reaches the walk before the press.
+   */
+  stand(): void {
+    const ids = FIRST_VIEW_IDS;
+    this.part(ids.name).textContent = this.doors.name;
+    const begin = this.part<HTMLButtonElement>(ids.begin);
+    begin.textContent = BEGIN_WORDS;
+    this.part(ids.onScreen).textContent = ON_THIS_SCREEN_WORDS;
+    this.part(ids.smoothWords).textContent = SMOOTH_TURNING_WORDS;
+    this.part(ids.how).textContent = HOW_TO_MOVE_WORDS;
+    this.part(ids.credits).textContent = CREDITS_WORDS;
+    this.part(ids.howPanel).textContent = howToMoveLines(this.doors.keyLines).join('\n');
+    this.part(ids.creditsPanel).textContent = this.doors.credits.join('\n');
+    if (this.doors.still !== null) {
+      const still = this.part<HTMLImageElement>(ids.still);
+      still.alt = STILL_ALT_WORDS;
+      still.src = this.doors.still;
+      still.hidden = false;
+    }
+    const smooth = this.part<HTMLInputElement>(ids.smooth);
+    smooth.checked = this.doors.smooth;
+    smooth.addEventListener('change', () => { if (this.now === 'ready') this.doors.setSmooth(smooth.checked); });
+
+    begin.addEventListener('click', () => this.begin(this.offered));
+    this.part(ids.onScreen).addEventListener('click', () => this.begin(false));
+    this.panel(ids.how, ids.howPanel);
+    this.panel(ids.credits, ids.creditsPanel);
+
+    const win = this.doc.defaultView;
+    if (win) {
+      const key = (e: KeyboardEvent): void => {
+        if (!this.stands) return;
+        // The walk hears no key while the first view stands; the browser's own doing of the key (Tab, Enter, Space) goes on.
+        e.stopPropagation();
+        if (e.type === 'keydown' && e.key === 'Escape') this.closePanels(true);
+      };
+      win.addEventListener('keydown', key, true);
+      win.addEventListener('keyup', key, true);
+    }
+
+    for (const id of UNDER_FIRST_VIEW) this.doc.getElementById(id)?.setAttribute('inert', '');
+    this.part(ids.view).hidden = false;
+    begin.focus();
+  }
+
+  /** One small button and its panel: a press opens it and closes the other, the next press closes it. */
+  private panel(buttonId: string, panelId: string): void {
+    const button = this.part(buttonId);
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      this.closePanels(false);
+      if (!open) {
+        button.setAttribute('aria-expanded', 'true');
+        this.part(panelId).hidden = false;
+      }
+    });
+  }
+
+  /** Closes the panel that is open; with `handBack` the focus goes to the button that opened it. */
+  private closePanels(handBack: boolean): void {
+    const ids = FIRST_VIEW_IDS;
+    for (const [buttonId, panelId] of [[ids.how, ids.howPanel], [ids.credits, ids.creditsPanel]] as const) {
+      const button = this.part(buttonId);
+      if (button.getAttribute('aria-expanded') !== 'true') continue;
+      button.setAttribute('aria-expanded', 'false');
+      this.part(panelId).hidden = true;
+      if (handBack) button.focus();
+    }
+  }
+
+  /**
+   * The browser has said whether it offers a headset session to this page. Where it does: Begin asks the
+   * session from its press, and under it stand the button of the flat screen and the box of smooth turning.
+   */
+  sessionOffered(yes: boolean): void {
+    this.offered = yes;
+    this.part(FIRST_VIEW_IDS.session).hidden = !yes;
+  }
+
+  /**
+   * The loading line has gone (src/main.ts, loaded()). `worldCame` says whether the world is ready: then Begin
+   * can be pressed and the live region says so, the focus staying where it is; otherwise the start has failed.
+   * Answers whether the cover stays: it does until the visitor has begun.
+   */
+  lineGone(worldCame: boolean): boolean {
+    if (this.now === 'loading') {
+      if (worldCame) this.ready();
+      else this.failed();
+    }
+    return this.stands;
+  }
+
+  private ready(): void {
+    this.now = 'ready';
+    const begin = this.part(FIRST_VIEW_IDS.begin);
+    begin.setAttribute('aria-disabled', 'false');
+    begin.removeAttribute('aria-describedby');
+    // The box may have been set while the world loaded: the old box takes its state now, where it is wired.
+    this.doors.setSmooth(this.part<HTMLInputElement>(FIRST_VIEW_IDS.smooth).checked);
+    this.part(FIRST_VIEW_IDS.say).textContent = READY_WORDS;
+  }
+
+  /**
+   * The press that begins. Nothing while the world loads, nothing while a session is asked, and nothing after an
+   * end. On the flat screen the cover goes at the press. Where a session is asked (`withSession`) it is asked
+   * inside the press, and the cover stays until the browser has answered: entered, the cover goes and the walk's
+   * first tick is run by a frame of the session; refused, the first view stands as it stood, Begin can be pressed
+   * again, and the small button beside it starts the walk on the flat screen. So the walk's clock never runs
+   * before the walker's own start (the lead's word SP-3 of Dec 14, 2026, point 2).
+   */
+  private begin(withSession: boolean): void {
+    if (this.now !== 'ready') return;
+    this.doors.pressed();
+    if (!withSession) {
+      this.go();
+      return;
+    }
+    this.now = 'entering';
+    const begin = this.part(FIRST_VIEW_IDS.begin);
+    begin.setAttribute('aria-disabled', 'true');
+    void this.doors.enterSession().then((entered) => entered, () => false).then((entered) => {
+      if (this.now !== 'entering') return;
+      if (entered) {
+        this.go();
+        return;
+      }
+      this.now = 'ready';
+      begin.setAttribute('aria-disabled', 'false');
+    });
+  }
+
+  /** The visitor has begun: the first view goes, the parts under it take keys and the pointer again, and the cover goes. */
+  private go(): void {
+    this.now = 'begun';
+    this.closePanels(false);
+    this.part(FIRST_VIEW_IDS.view).hidden = true;
+    for (const id of UNDER_FIRST_VIEW) this.doc.getElementById(id)?.removeAttribute('inert');
+    this.doors.uncover();
+  }
+
+  /** The still and one sentence, and nothing to press. */
+  private sentence(words: string): void {
+    this.closePanels(false);
+    this.part(FIRST_VIEW_IDS.controls).hidden = true;
+    const sentence = this.part(FIRST_VIEW_IDS.sentence);
+    sentence.textContent = words;
+    sentence.hidden = false;
+  }
+
+  /** A phone or a tablet: the walk is walked elsewhere, and the world is not loaded here. */
+  elsewhere(): void {
+    if (this.now !== 'loading') return;
+    this.now = 'elsewhere';
+    this.sentence(WALKED_ELSEWHERE_WORDS);
+  }
+
+  /** No WebGL, or a failed start, before the visitor has begun. */
+  failed(): void {
+    if (this.now !== 'loading' && this.now !== 'ready' && this.now !== 'entering') return;
+    this.now = 'failed';
+    this.sentence(CANNOT_START_WORDS);
+  }
+}
