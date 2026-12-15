@@ -205,7 +205,7 @@ describe('every tool that loads a take', () => {
   const loading = [...tools, ...libs].filter((t) => /\bloadTake\(/.test(t.source.split('\n').filter((line) => !/^\s*(\/\/|\*|import\b)/.test(line)).join('\n')));
 
   it('passes the door before it draws', () => {
-    expect(loading.map((t) => t.name).sort()).toEqual(['tools/budget.mjs', 'tools/determinism.mjs', 'tools/lib/render-local-still.mjs', 'tools/seq.mjs', 'tools/still.mjs', 'tools/stress.mjs']);
+    expect(loading.map((t) => t.name).sort()).toEqual(['tools/budget.mjs', 'tools/determinism.mjs', 'tools/lib/render-local-still.mjs', 'tools/lib/take-frames.mjs', 'tools/seq.mjs', 'tools/still.mjs']);
     for (const tool of [...tools, ...libs]) expect(doorFaults(tool.source, tool.name)).toEqual([]);
   });
 

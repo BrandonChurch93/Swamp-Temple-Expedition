@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { rootPath } from './config.mjs';
 import { decodePng } from './png.mjs';
 import { sha256OfFile, writeJson } from './record.mjs';
-import { chunkPlan, chunkRecord, concatList, diskFault, encodeArgs, frameDifference, joinArgs, joinFaults, lanes, partDifference, partVerdict, proofFrames, proofVerdict, readFilter, secondProof, renderLog, reuse, shotsOf, streamFaults } from './film-core.mjs';
+import { chunkPlan, chunkRecord, concatList, diskFault, drawnListPath, encodeArgs, frameDifference, joinArgs, joinFaults, lanes, partDifference, partVerdict, proofFrames, proofVerdict, readFilter, secondProof, renderLog, reuse, shotsOf, streamFaults } from './film-core.mjs';
 
 const FRAME = /^frame-\d{6}\.png$/;
 const frameName = (index) => `frame-${String(index).padStart(6, '0')}.png`;
@@ -96,6 +96,8 @@ export function deleteFrames(chunk) {
   const names = framesThere(chunk);
   for (const name of names) unlinkSync(join(folder, name));
   if (existsSync(folder) && readdirSync(folder).length === 0) rmdirSync(folder);
+  // The drawer's list of these frames (tools/lib/film-draw.mjs), where one lies beside the folder, goes with them.
+  if (existsSync(rootPath(drawnListPath(chunk)))) unlinkSync(rootPath(drawnListPath(chunk)));
   return names.length;
 }
 

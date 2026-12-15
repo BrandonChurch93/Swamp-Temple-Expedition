@@ -39,12 +39,10 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { diskFault } from './lib/film-core.mjs';
-import { contextHolds } from './lib/page-context.mjs';
-import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { freeDiskGb, readCodeHashes, readToolState, sha256OfFile } from './lib/record.mjs';
-import { worldFaults } from './lib/seq-core.mjs';
 import { BANDING, BANDING_WORDS, NO_BOUND_WORDS, SOUND_WORDS, SPAN_WORDS, STRESS_FOLDER, WIRING_WORDS, encodedName, filtersMissing, formatAndTier, middleSpans, qualitiesOf, spanKey, spansInTake, spansOf, stressSettings, summary } from './lib/stress-core.mjs';
 import { deleteFrames, filtersText, frameName, measureSpan, readWalkTake } from './lib/stress-run.mjs';
+import { openTake } from './lib/take-frames.mjs';
 
 const KNOWN = ['walk', 'spans', 'spans-file', 'middle', 'quality', 'format', 'tier', 'fresh'];
 const round = (n, places = 3) => (typeof n === 'number' && Number.isFinite(n) ? +n.toFixed(places) : null);
@@ -100,19 +98,13 @@ export async function runStress({ flags, config = readConfig(), capture, readTak
   say(`stress: ${spans.length} span(s), ${spans.reduce((sum, s) => sum + s.count, 0)} frames; ${run.words} ${qualities.words}`);
   for (const row of missing) say(`stress: NOT MEASURED on this machine: ${row.number}: ${row.why}. The rest is measured, and the command ends with a code that is not 0.`);
 
-  const query = WORLD_ADDRESS;
-  const session = await capture.openShowcase({ mode: 'capture', width: run.width, height: run.height, tier: run.tier, query });
+  // The page opened in the world, the take loaded, the door passed, the question on the drawing context asked once:
+  // the one shared function of every tool that draws the frames of a take (tools/lib/take-frames.mjs). Behind every
+  // frame it reads the hands again and asks the page whether its drawing context fell, and holds the frame's size.
+  const page = await openTake({ capture, take: read.take, width: run.width, height: run.height, tier: run.tier });
+  const { session } = page;
   try {
-    const before = worldFaults({ world: session.info?.world ?? null, query });
-    if (before.length) throw new Error(`the page cannot play the take: ${before.join('; ')}`);
-    const loaded = await capture.loadTake(session, read.take);
-    // The door every tool takes between a load and its first frame: no frame is drawn of a preset that is not built, or with a hand at the head.
-    await mayRecord(session, loaded, { given: true });
-    const after = worldFaults({ world: session.info.world, query, loaded, take: read.take });
-    if (after.length) throw new Error(`the page did not play the take: ${after.join('; ')}`);
     result.record = capture.recordOf(session, { drawnBy: readToolState() });
-    // The question to the page whether its drawing context fell (tools/lib/page-context.mjs): here once, and behind every frame.
-    await contextHolds(session, 'before the first frame');
 
     for (const span of spans) {
       const key = spanKey({ hashes: session.info.hashes, code, browser: session.browser?.version, host, take: read.sha256, span, tier: run.tier, width: run.width, height: run.height, settings });
@@ -132,12 +124,8 @@ export async function runStress({ flags, config = readConfig(), capture, readTak
       for (let i = 0; i < span.count; i += 1) {
         room();
         const index = span.first + i;
-        const drawn = await capture.drawFrame(session, index);
-        // The hands are read again at this frame's tick, before the frame is written.
-        await mayKeep(session, loaded, index, { given: true });
-        // Behind the reading of the hands: a frame drawn while the drawing context fell is not written.
-        await contextHolds(session, `behind frame ${index}`);
-        if (drawn.width !== run.width || drawn.height !== run.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${run.width}x${run.height}`);
+        // Drawn, the hands read again, the page asked on its context, the size held: a frame that fails one is thrown, not written.
+        const drawn = await page.frame(index);
         writeFileSync(rootPath(framesFolder, frameName(i)), drawn.png);
         seconds.push(drawn.seconds); pageDraw.push(drawn.pageDrawSeconds ?? null); handBack.push(drawn.handBackSeconds ?? null);
         last = drawn.record ?? null;
@@ -165,7 +153,7 @@ export async function runStress({ flags, config = readConfig(), capture, readTak
       say(`stress: ${span.name}: ${round(entry.secondsAFrame.whole.least)} to ${round(entry.secondsAFrame.whole.most)} s a frame, mean ${round(entry.secondsAFrame.whole.mean)}, over ${entry.secondsAFrame.whole.frames} frame(s); its ${entry.framesDeleted} drawn frames are deleted`);
     }
   } finally {
-    await session.close();
+    await page.close();
   }
   write();
   say(`stress: ${NO_BOUND_WORDS}`);

@@ -1,0 +1,402 @@
+// Tests of the drawer of the film from a take of the walk (tools/lib/film-draw.mjs) and of the one shared function
+// that draws the frames of a take (tools/lib/take-frames.mjs): the lead's ruling FC-7 of Dec 14, 2026, point 7,
+// stage A. No browser is started, no world is drawn, no take of the performer is read and no picture is opened: the
+// page is a stand-in whose canvas answers as a canvas does, and the frames are made by code, 96 by 54. The runs with
+// ffmpeg work in a folder of their own under out/work/tests/, made by the run and removed by it.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { filmCommand, takesOfShots } from '../../tools/lib/film-command.mjs';
+import { chunkPlan, drawnListPath, shotsOf } from '../../tools/lib/film-core.mjs';
+import { UNDRAWN, VIEW, chunkFaults, filmDrawer, frameName, framesKept, undrawnWords } from '../../tools/lib/film-draw.mjs';
+import { readStanding, runFilm } from '../../tools/lib/film-run.mjs';
+import { ContextFell } from '../../tools/lib/page-context.mjs';
+import { decodePng, encodePng } from '../../tools/lib/png.mjs';
+import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
+import { openTake } from '../../tools/lib/take-frames.mjs';
+
+const W = 96; const H = 54;
+const sha = (data) => createHash('sha256').update(data).digest('hex');
+const COMMIT = '1'.repeat(40);
+const real = readConfig();
+
+// A frame made by code, as tests/tools/film-command.test.mjs makes it: upright bands of colours, the brightness
+// stepping with the frame of the take and rising down the frame.
+const COLOURS = [[200, 40, 30], [220, 120, 30], [60, 160, 40], [150, 170, 40], [120, 70, 30], [40, 120, 60]];
+const frameBytes = (index) => encodePng(W, H, (x, y) => [...COLOURS[Math.floor(x / 16) % COLOURS.length].map((v) => Math.max(0, v - (index % 20) * 3 + Math.floor(y / 2))), 255]);
+
+/** A stand-in canvas, answering as a canvas does (as in tests/tools/page-context.test.mjs). */
+function canvasOf() {
+  const listeners = { webglcontextlost: [], webglcontextrestored: [] };
+  const state = { lost: false };
+  const tell = (name) => { for (const listener of listeners[name]) listener({ type: name, preventDefault() { throw new Error('the tool\'s listener stopped the canvas\'s event'); } }); };
+  const canvas = { addEventListener(name, listener) { listeners[name].push(listener); }, getContext: (kind) => (kind === 'webgl2' ? { isContextLost: () => state.lost } : null) };
+  return { canvas, fall() { state.lost = true; tell('webglcontextlost'); } };
+}
+
+/**
+ * A stand-in for the page's side. `fallAt`: the frame of the take under which the drawing context falls; `stopAt`:
+ * the frame at which the page stops with an error of its own; `size`: the size the page hands back.
+ * `order` holds every call in the order it came: open, load, state (the reading of the hands), ask (the question on
+ * the context), frame N, close.
+ */
+function standIn({ fallAt = null, stopAt = null, size = [W, H], world = { reachedBy: { world: 'scene=world' }, state: true, drawn: true } } = {}) {
+  const view = canvasOf();
+  const order = [];
+  const calls = { open: [], frames: [], closed: 0, loaded: 0 };
+  const page = {
+    evaluate: async () => { order.push('state'); return { walker: { head: { p: [0, 1.6, 0] }, hands: { left: { p: [-0.2, 1.2, -0.3] }, right: { p: [0.2, 1.2, -0.3] } } } }; },
+    $eval: async (_selector, fn) => { order.push('ask'); return fn(view.canvas); },
+  };
+  const capture = {
+    async openShowcase(options) { order.push('open'); calls.open.push(options); return { page, info: { world, hashes: { commit: 'c0ffee' } }, browser: { version: 'a browser 1.2' }, async close() { order.push('close'); calls.closed += 1; } }; },
+    async loadTake(_session, take) { order.push('load'); return { preset: 'start', presetBuilt: true, presetLacks: null, inputs: take.inputs.length, inputsHandled: take.inputs.length, frames: take.frames }; },
+    async drawFrame(_session, index) {
+      order.push(`frame ${index}`); calls.frames.push(index);
+      if (index === stopAt) throw new Error(`the page stopped at frame ${index}`);
+      if (index === fallAt) view.fall();
+      const png = frameBytes(index);
+      return { png, sha256: sha(png), seconds: 0.25, width: size[0], height: size[1] };
+    },
+  };
+  return { capture, load: async () => { calls.loaded += 1; return capture; }, calls, order, view };
+}
+
+const TAKE = { name: 'a stand-in walk', preset: 'start', frames: 60, inputs: [1, 2, 3] };
+const TAKE_FILE = 'out/work/takes/a.take.json';
+const TAKE_SUM = sha('a stand-in take');
+const readTake = async (path) => { if (path !== TAKE_FILE) throw new Error(`the take of the walk is not there: ${path}`); return { take: TAKE, sha256: TAKE_SUM, bytes: 1234 }; };
+
+describe('the one shared function that draws the frames of a take', () => {
+  it('opens the page in the world, in capture, at the size and tier handed in, and keeps the order of every such tool', async () => {
+    const page = standIn();
+    const take = await openTake({ capture: page.capture, take: TAKE, width: W, height: H, tier: 'rough' });
+    expect(page.calls.open).toEqual([{ mode: 'capture', width: W, height: H, tier: 'rough', query: WORLD_ADDRESS }]);
+    // The load, the door (the hands read), the question on the context: all before a frame.
+    expect(page.order).toEqual(['open', 'load', 'state', 'ask']);
+    const drawn = await take.frame(7);
+    expect([drawn.width, drawn.height, drawn.sha256]).toEqual([W, H, sha(frameBytes(7))]);
+    await take.frame(8);
+    // Behind every frame the hands are read again, and behind that the page is asked on its context: before the next frame.
+    expect(page.order.slice(4)).toEqual(['frame 7', 'state', 'ask', 'frame 8', 'state', 'ask']);
+    expect(page.calls.closed).toBe(0);
+    await take.close();
+    expect(page.calls.closed).toBe(1);
+  });
+
+  it('throws a frame under which the drawing context fell, and one of another size, and hands neither on', async () => {
+    const fell = standIn({ fallAt: 3 });
+    const take = await openTake({ capture: fell.capture, take: TAKE, width: W, height: H, tier: 'rough' });
+    await expect(take.frame(2)).resolves.toMatchObject({ width: W });
+    const error = await take.frame(3).catch((e) => e);
+    expect(error).toBeInstanceOf(ContextFell);
+    expect(error.message).toMatch(/^The page's drawing context fell \(asked behind frame 3\)/);
+    const other = standIn({ size: [W * 2, H * 2] });
+    const big = await openTake({ capture: other.capture, take: TAKE, width: W, height: H, tier: 'rough' });
+    await expect(big.frame(0)).rejects.toThrow(/frame 0 came out 192x108, not 96x54/);
+  });
+
+  it('closes the page itself and draws nothing where the page cannot play the take', async () => {
+    const heavy = standIn({ world: { reachedBy: { world: 'scene=world' }, state: true, drawn: false } });
+    await expect(openTake({ capture: heavy.capture, take: TAKE, width: W, height: H, tier: 'rough' })).rejects.toThrow(/the page cannot play the take: the page did not put the world behind the frame interface/);
+    expect([heavy.calls.closed, heavy.calls.frames]).toEqual([1, []]);
+    // A page that counted other inputs than the take holds did not play it: closed, nothing drawn.
+    const other = standIn();
+    other.capture.loadTake = async () => ({ preset: 'start', presetBuilt: true, presetLacks: null, inputs: 2, inputsHandled: 2, frames: 60 });
+    await expect(openTake({ capture: other.capture, take: TAKE, width: W, height: H, tier: 'rough' })).rejects.toThrow(/the page did not play the take: the page counted 2 inputs; the take holds 3/);
+    expect([other.calls.closed, other.calls.frames]).toEqual([1, []]);
+    const none = standIn({ world: null });
+    await expect(openTake({ capture: none.capture, take: TAKE, width: W, height: H, tier: 'rough' })).rejects.toThrow(/the page cannot play the take/);
+    expect(none.calls.closed).toBe(1);
+  });
+
+  it('holds in its own text what the tools that draw a take hold: behind every frame mayKeep and then the question, and the door before the first', () => {
+    const code = readFileSync(rootPath('tools', 'lib', 'take-frames.mjs'), 'utf8').split('\n').filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line)).join('\n');
+    const draws = code.split(/\bdrawFrame\(/).slice(1);
+    expect(draws).toHaveLength(1);
+    for (const behind of draws) {
+      const keep = behind.search(/\bmayKeep\(/);
+      expect(keep).toBeGreaterThan(-1);
+      expect(behind.search(/\bcontextHolds\(/)).toBeGreaterThan(keep);
+    }
+    expect(code.search(/\bmayRecord\(/)).toBeGreaterThan(code.search(/\bloadTake\(/));
+    expect(code.search(/\bdrawFrame\(/)).toBeGreaterThan(code.search(/\bmayRecord\(/));
+    // It writes nothing and starts no browser of its own: the page is the capture module's, handed in.
+    expect(code).not.toMatch(/writeFileSync|playwright|chromium|launch\(|capture\.mjs/);
+  });
+});
+
+describe('the drawer of a chunk of the film', () => {
+  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+  const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-draw-'));
+  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+  const folderOf = (name) => `out/work/tests/${basename(scratch)}/${name}`;
+  const settings = { width: W, height: H, tier: 'rough' };
+  /** A chunk as the plan of the film gives it, for a shot of `frames` frames that starts on frame `from` of the take. */
+  const chunkOf = (name, { frames = 4, from = 10, over = {}, take = {} } = {}) => {
+    const parts = { take: TAKE_SUM, from, frames, tier: 'rough', width: W, height: H, commit: COMMIT, encode: 'e'.repeat(64) };
+    return { id: 's01', index: 0, first: 0, last: frames - 1, frames, parts, key: sha(JSON.stringify(parts)), framesFolder: `${folderOf(name)}/frames/s01`, take: { file: TAKE_FILE, sha256: TAKE_SUM, from, ...take }, ...over };
+  };
+  const names = (chunk) => (existsSync(rootPath(chunk.framesFolder)) ? readdirSync(rootPath(chunk.framesFolder)).sort() : null);
+  const listOf = (chunk) => (existsSync(rootPath(drawnListPath(chunk))) ? JSON.parse(readFileSync(rootPath(drawnListPath(chunk)), 'utf8')) : null);
+  const drawerOf = (page, over = {}) => filmDrawer({ load: page.load, readTake, ...over });
+
+  it('writes exactly the frames of the chunk, named as the command wants, at the settings\' size, through the walker\'s eyes', async () => {
+    const page = standIn();
+    const chunk = chunkOf('whole', { frames: 4, from: 10 });
+    const said = [];
+    const done = await drawerOf(page, { say: (line) => said.push(line) })(chunk, settings);
+    expect(done).toEqual({ id: 's01', frames: 4, drawn: 4, kept: 0, seconds: [0.25, 0.25, 0.25, 0.25] });
+    // Exactly the count, frame-000000.png on, in the chunk's own folder: the names the command's encode reads.
+    expect(names(chunk)).toEqual(['frame-000000.png', 'frame-000001.png', 'frame-000002.png', 'frame-000003.png']);
+    expect([frameName(0), frameName(123456)]).toEqual(['frame-000000.png', 'frame-123456.png']);
+    // The frames of the take from the shot's first on, each the page's own frame, at the settings' size.
+    expect(page.calls.frames).toEqual([10, 11, 12, 13]);
+    for (let i = 0; i < 4; i += 1) {
+      const bytes = readFileSync(rootPath(chunk.framesFolder, frameName(i)));
+      expect(sha(bytes)).toBe(sha(frameBytes(10 + i)));
+      const { width, height } = decodePng(bytes);
+      expect([width, height]).toEqual([W, H]);
+    }
+    // One page, opened in the world at the run's size and tier: the page has one camera, the walker's eyes.
+    expect(page.calls.open).toEqual([{ mode: 'capture', width: W, height: H, tier: 'rough', query: WORLD_ADDRESS }]);
+    expect(VIEW).toBe('walker');
+    // The question on the context: once before the first frame, and behind every frame, each behind the reading of the hands.
+    expect(page.order).toEqual(['open', 'load', 'state', 'ask', ...[10, 11, 12, 13].flatMap((n) => [`frame ${n}`, 'state', 'ask']), 'close']);
+    expect(page.calls.closed).toBe(1);
+    // The list beside the folder, never in it: the chunk's key and each frame's sha256.
+    expect(drawnListPath(chunk)).toBe(`${chunk.framesFolder}.drawn.json`);
+    expect(listOf(chunk)).toMatchObject({ kind: 'film-draw/1', id: 's01', key: chunk.key, frames: Object.fromEntries([0, 1, 2, 3].map((i) => [frameName(i), sha(frameBytes(10 + i))])) });
+    expect(said[0]).toBe(`film: chunk s01: 4 frame(s), 10 to 13 of the take ${TAKE_FILE}; 0 kept from an earlier start, 4 to draw`);
+    expect(said).toHaveLength(5);
+  });
+
+  it('fails the chunk where the drawing context fell, and keeps nothing of it: no frame and no list', async () => {
+    const page = standIn({ fallAt: 12 });
+    const chunk = chunkOf('fell', { frames: 4, from: 10 });
+    const error = await drawerOf(page)(chunk, settings).catch((e) => e);
+    expect(error).toBeInstanceOf(ContextFell);
+    expect(error.message).toMatch(/^chunk s01 failed: The page's drawing context fell \(asked behind frame 12\)/);
+    expect(error.message).toMatch(/Nothing of the chunk is kept: its 2 frame file\(s\) and the list of them are removed\.$/);
+    expect(error.answer).toMatchObject({ lost: true });
+    // Frames 10 and 11 were drawn and written; 12 was drawn while the context fell; none after it. All are gone.
+    expect(page.calls.frames).toEqual([10, 11, 12]);
+    expect(names(chunk)).toEqual([]);
+    expect(listOf(chunk)).toBeNull();
+    expect(page.calls.closed).toBe(1);
+    // Started again on a page that holds, the whole chunk is drawn: nothing was kept to go on from.
+    const again = standIn();
+    expect(await drawerOf(again)(chunk, settings)).toMatchObject({ drawn: 4, kept: 0 });
+    expect(again.calls.frames).toEqual([10, 11, 12, 13]);
+  });
+
+  it('refuses in words, before a page is opened, what it cannot draw: it fakes nothing', async () => {
+    const page = standIn();
+    const draw = drawerOf(page);
+    const refused = async (chunk, words, s = settings) => { await expect(draw(chunk, s)).rejects.toThrow(words); expect(names(chunk)).toBeNull(); };
+    // Another view than the walker's eyes: the page has no other camera.
+    await refused(chunkOf('view', { take: { view: 'overhead' } }), /chunk s01: nothing of it is drawn: it asks for the view "overhead", and the page draws through the walker's eyes alone \("walker"\): a shot seen from any other view/);
+    // No path of the take on the chunk; a take whose file is another than the plan's; frames the take does not hold.
+    await refused(chunkOf('path', { over: { take: { sha256: TAKE_SUM, from: 10 } } }), /it names no file of its take/);
+    await refused({ ...chunkOf('sum'), parts: { ...chunkOf('sum').parts, take: 'b'.repeat(64) } }, new RegExp(`the take that lies at ${TAKE_FILE} has the sha256 ${TAKE_SUM}, and the chunk is keyed by b{64}`));
+    await refused(chunkOf('beyond', { frames: 4, from: 57 }), /it asks for frames 57 to 60 of the take, and the take holds 60 \(0 to 59\)/);
+    await refused(chunkOf('size'), /it is keyed for 96 by 54 at the tier rough, and the run draws 192 by 108 at the tier rough/, { width: 192, height: 108, tier: 'rough' });
+    await expect(draw(chunkOf('gone', { take: { file: 'out/work/takes/none.take.json' } }), settings)).rejects.toThrow(/the take of the walk is not there: out\/work\/takes\/none\.take\.json/);
+    // The walker's view, named or left out, is drawn.
+    expect(chunkFaults({ chunk: chunkOf('named', { take: { view: 'walker' } }), settings })).toEqual([]);
+    expect(chunkFaults({ chunk: chunkOf('left-out'), settings })).toEqual([]);
+    // No page was opened for any of them, and the page's side was not even loaded.
+    expect([page.calls.loaded, page.calls.open]).toEqual([0, []]);
+    expect(() => filmDrawer({ load: page.load })).toThrow(/is handed the page's side \(load\) and the reader of a take \(readTake\)/);
+  });
+
+  it('says in words what stays undrawn: another view, the opening with the prompt, words over the picture', () => {
+    expect(UNDRAWN).toHaveLength(3);
+    expect(UNDRAWN[0]).toMatch(/^a shot seen from any other view than the walker's eyes/);
+    expect(UNDRAWN[1]).toMatch(/^the opening with the prompt/);
+    expect(UNDRAWN[2]).toMatch(/^words laid over the picture/);
+    expect(undrawnWords()).toMatch(/^Drawn through the walker's own eyes, from a take of the walk, one chunk a shot\. NOT DRAWN, and never faked: \(1\) a shot seen .*; \(2\) the opening with the prompt .*; \(3\) words laid over the picture .*\.$/);
+    // The drawer's own text opens no page but through the shared function, and draws no words and no other view.
+    const code = readFileSync(rootPath('tools', 'lib', 'film-draw.mjs'), 'utf8').split('\n').filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line)).join('\n');
+    expect(code).toMatch(/await openTake\(\{ capture, take: read\.take, width: settings\.width, height: settings\.height, tier: settings\.tier \}\)/);
+    expect(code).not.toMatch(/openShowcase\(|drawFrame\(|drawStill\(|loadTake\(|playwright|chromium|launch\(|capture\.mjs|drawtext|fillText/);
+  });
+
+  describe('stopped and started again inside a chunk', () => {
+    it('keeps the frames whose rows fit and draws the rest alone', async () => {
+      // The page stops with an error of its own at the third frame: the two before it stay, with their rows.
+      const first = standIn({ stopAt: 22 });
+      const chunk = chunkOf('resume', { frames: 5, from: 20 });
+      await expect(drawerOf(first)(chunk, settings)).rejects.toThrow(/the page stopped at frame 22/);
+      expect(names(chunk)).toEqual(['frame-000000.png', 'frame-000001.png']);
+      expect(Object.keys(listOf(chunk).frames)).toEqual(['frame-000000.png', 'frame-000001.png']);
+      expect(framesKept(chunk)).toEqual([0, 1]);
+      expect(first.calls.closed).toBe(1);
+      // Started again: frames 22 to 24 of the take alone are drawn; the two kept are the same bytes as before.
+      const before = [0, 1].map((i) => sha(readFileSync(rootPath(chunk.framesFolder, frameName(i)))));
+      const second = standIn();
+      const said = [];
+      const done = await drawerOf(second, { say: (line) => said.push(line) })(chunk, settings);
+      expect(done).toMatchObject({ frames: 5, drawn: 3, kept: 2 });
+      expect(second.calls.frames).toEqual([22, 23, 24]);
+      expect(said[0]).toMatch(/; 2 kept from an earlier start, 3 to draw$/);
+      expect(names(chunk)).toEqual([0, 1, 2, 3, 4].map(frameName));
+      expect([0, 1].map((i) => sha(readFileSync(rootPath(chunk.framesFolder, frameName(i)))))).toEqual(before);
+      for (let i = 0; i < 5; i += 1) expect(sha(readFileSync(rootPath(chunk.framesFolder, frameName(i))))).toBe(sha(frameBytes(20 + i)));
+      // Started a third time, every frame stands: no page is opened, and the page's side is not even loaded.
+      const third = standIn();
+      expect(await drawerOf(third)(chunk, settings)).toEqual({ id: 's01', frames: 5, drawn: 0, kept: 5, seconds: [] });
+      expect([third.calls.loaded, third.calls.open]).toEqual([0, []]);
+    });
+
+    it('draws again a frame whose bytes are not its row\'s, a frame with no row, and a frame that is gone', async () => {
+      const chunk = chunkOf('changed', { frames: 5, from: 30 });
+      await drawerOf(standIn())(chunk, settings);
+      // Frame 1 is written over by other bytes; frame 2 loses its row; frame 3 loses its file.
+      writeFileSync(rootPath(chunk.framesFolder, frameName(1)), frameBytes(99));
+      const list = listOf(chunk);
+      delete list.frames[frameName(2)];
+      writeFileSync(rootPath(drawnListPath(chunk)), JSON.stringify(list));
+      rmSync(rootPath(chunk.framesFolder, frameName(3)));
+      expect(framesKept(chunk)).toEqual([0, 4]);
+      const page = standIn();
+      const said = [];
+      expect(await drawerOf(page, { say: (line) => said.push(line) })(chunk, settings)).toMatchObject({ drawn: 3, kept: 2 });
+      expect(page.calls.frames).toEqual([31, 32, 33]);
+      expect(said[0]).toMatch(/; 2 kept from an earlier start, 3 to draw; 2 frame file\(s\) with no fitting row removed$/);
+      for (let i = 0; i < 5; i += 1) expect(sha(readFileSync(rootPath(chunk.framesFolder, frameName(i))))).toBe(sha(frameBytes(30 + i)));
+    });
+
+    it('keeps no frame of another key: a chunk whose key changed is drawn whole, and frames beyond its count are removed', async () => {
+      const long = chunkOf('key', { frames: 5, from: 40 });
+      await drawerOf(standIn())(long, settings);
+      // The same shot, now three frames from another place of the take: another key, the same folder.
+      const short = chunkOf('key', { frames: 3, from: 50 });
+      expect(short.key).not.toBe(long.key);
+      expect(framesKept(short)).toEqual([]);
+      const page = standIn();
+      expect(await drawerOf(page)(short, settings)).toMatchObject({ drawn: 3, kept: 0 });
+      expect(page.calls.frames).toEqual([50, 51, 52]);
+      expect(names(short)).toEqual([0, 1, 2].map(frameName));
+      expect(listOf(short).key).toBe(short.key);
+      // A list that cannot be read, or is no list of this drawer, keeps nothing.
+      writeFileSync(rootPath(drawnListPath(short)), '{ not json');
+      expect(framesKept(short)).toEqual([]);
+      writeFileSync(rootPath(drawnListPath(short)), JSON.stringify({ key: short.key, frames: {} }));
+      expect(framesKept(short)).toEqual([]);
+    });
+
+    it('asks for room before every frame, and a short disk stops the chunk with its frames kept for the next start', async () => {
+      const chunk = chunkOf('room', { frames: 4, from: 5 });
+      let asked = 0;
+      const room = () => { asked += 1; if (asked === 3) throw new Error('Free disk is 9.0 GB and a render needs 10 GB (work.freeDiskGb): nothing is drawn.'); };
+      const page = standIn();
+      await expect(drawerOf(page, { room })(chunk, settings)).rejects.toThrow(/^Free disk is 9\.0 GB/);
+      expect(page.calls.frames).toEqual([5, 6]);
+      expect(framesKept(chunk)).toEqual([0, 1]);
+      expect(page.calls.closed).toBe(1);
+    });
+  });
+});
+
+describe('the film command with the drawer handed in, on frames made by code', () => {
+  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+  const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-draw-cmd-'));
+  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+  const folder = `out/work/tests/${basename(scratch)}/film/trial`;
+  const FILTER = 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p';
+  const { threads, aqMode, preset } = real.film.roughCut.encoder;
+  // As tests/tools/film-command.test.mjs lays it: frames this small hold the proof at a finer quality than the repo's own, and are read over 2 by 2 parts.
+  const block = { folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, parts: { across: 2, down: 2 }, maxPartDifference: 3 }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, sound: { encoder: null, bitrate: null } };
+  const config = { ...real, formats: { ...real.formats, preview: { width: W, height: H, fps: 30 } }, film: { ...real.film, roughCut: { ...real.film.roughCut, quality: 12 } }, tools: { ...real.tools, film: block } };
+  // A made-up cut of two shots of three frames, and the list of their takes in the form of the trial.
+  const cutList = { byFrame: { shots: [{ id: 't01', bar: 1, first: 0, last: 2, frames: 3 }, { id: 't02', bar: 2, first: 3, last: 5, frames: 3 }] } };
+  const takesList = { t01: { take: TAKE_FILE, sha256: TAKE_SUM, from: 4 }, t02: { take: TAKE_FILE, sha256: TAKE_SUM, from: 31, view: 'walker' } };
+  const command = (page, over = {}) => filmCommand({
+    flags: { tier: 'rough', takes: 'takes.json', cut: 'made-up.json', lanes: '1' }, config, cutList, takesList, code: { commit: COMMIT, changed: false },
+    sha256OfTake: (path) => (path === TAKE_FILE ? TAKE_SUM : null), standing: readStanding, run: runFilm, draw: filmDrawer({ load: page.load, readTake }), undrawn: [undrawnWords()], freeGb: () => 50, when: () => 'Dec 14, 2026, 6:00 PM MT', ...over,
+  });
+
+  it('carries the take\'s path on the chunk beside its sha256, and the view where the list names one', () => {
+    const shots = shotsOf(cutList);
+    const takes = takesOfShots({ list: takesList, shots, sha256OfTake: () => TAKE_SUM });
+    expect(takes).toEqual({ t01: { sha256: TAKE_SUM, from: 4, file: TAKE_FILE }, t02: { sha256: TAKE_SUM, from: 31, file: TAKE_FILE, view: 'walker' } });
+    const settings = { folder: 'out/work/x', tier: 'rough', width: W, height: H, fps: 30, quality: 12, encoder: block.encoder, file: real.tools.animatic.file };
+    const [one, two] = chunkPlan({ shots, takes, settings, commit: COMMIT });
+    expect(one.take).toEqual({ file: TAKE_FILE, sha256: TAKE_SUM, from: 4 });
+    expect(two.take).toEqual({ file: TAKE_FILE, sha256: TAKE_SUM, from: 31, view: 'walker' });
+    // The path is beside the key, not in it: the same take at another path is the same chunk.
+    const [moved] = chunkPlan({ shots, takes: { ...takes, t01: { ...takes.t01, file: 'out/work/takes/elsewhere.take.json' } }, settings, commit: COMMIT });
+    expect(moved.key).toBe(one.key);
+    expect(one.parts.take).toBe(TAKE_SUM);
+    // A sum named in the list is held to the file: another file at the path is refused, by the shot's name.
+    expect(() => takesOfShots({ list: { ...takesList, t02: { ...takesList.t02, sha256: 'c'.repeat(64) } }, shots, sha256OfTake: () => TAKE_SUM })).toThrow(new RegExp(`1 of the 2 shots name a take whose file is not the one the list names by its sha256: t02 \\(${TAKE_FILE}: the list says c{64}, the file is ${TAKE_SUM}\\)`));
+    expect(() => takesOfShots({ list: { ...takesList, t01: { ...takesList.t01, sha256: 'short' } }, shots, sha256OfTake: () => TAKE_SUM })).toThrow(/whose file is not the one the list names by its sha256: t01/);
+    expect(() => takesOfShots({ list: { ...takesList, t01: { ...takesList.t01, view: 7 } }, shots, sha256OfTake: () => TAKE_SUM })).toThrow(/the view of a shot is a word: t01 \(7\)/);
+  });
+
+  it('takes --cut and --lanes, and refuses lanes that are no count or more than the config\'s', async () => {
+    const page = standIn();
+    const got = await command(page, { flags: { tier: 'rough', takes: 'takes.json', cut: 'made-up.json', lanes: '1', plan: true } });
+    expect(got.lines).toEqual([
+      `film: tier rough, 96 by 54, 30 frames a second, quality 12, in ${folder}/rough/`,
+      'film: 2 chunks, one a shot; 6 frames, 0.2 s; 0 stand and are reused, 2 are drawn',
+      'film: t01, frames 0 to 2 (3): drawn (it has no record: it was never encoded and proven)',
+      'film: t02, frames 3 to 5 (3): drawn (it has no record: it was never encoded and proven)',
+      'film: lane 1 of at most 1: t01, t02 (6 frames)',
+      'film: the cut list is made-up.json, given with --cut',
+      'film: the lanes of this run are 1, given with --lanes (work.renderProcessesPerMachine is 2)',
+      `film: ${undrawnWords()}`,
+      'film: --plan: nothing is drawn, encoded, joined or written',
+    ]);
+    expect(got.settings.processes).toBe(1);
+    expect([page.calls.loaded, existsSync(rootPath(folder))]).toEqual([0, false]);
+    const withLanes = (lanes) => command(page, { flags: { tier: 'rough', takes: 'takes.json', lanes, plan: true } });
+    expect((await withLanes(2)).settings.processes).toBe(2);
+    for (const lanes of ['0', '-1', '1.5', 'two', true, '']) await expect(withLanes(lanes)).rejects.toThrow(/--lanes takes a whole number, 1 or more/);
+    await expect(withLanes('3')).rejects.toThrow(/--lanes is at most work\.renderProcessesPerMachine \(2\); 3 was given/);
+    await expect(command(page, { flags: { tier: 'rough', takes: 'takes.json', cut: true, plan: true } })).rejects.toThrow(/--cut takes the path of a cut list/);
+    // With neither flag the lines are as they were: no row of a cut list and no row of lanes.
+    const plain = await command(page, { flags: { tier: 'rough', takes: 'takes.json', plan: true }, undrawn: undefined });
+    expect(plain.lines.filter((line) => /--cut|--lanes|NOT DRAWN/.test(line))).toEqual([]);
+    expect(plain.settings.processes).toBe(real.work.renderProcessesPerMachine);
+  });
+
+  it('draws two shots of three frames in one lane, encodes and proves them, joins them, and deletes the frames and their lists', async () => {
+    const page = standIn();
+    const got = await command(page);
+    expect(got.drawn).toEqual(['t01', 't02']);
+    // One lane: one page at a time, the second opened behind the first's closing.
+    expect(page.order.filter((row) => row === 'open' || row === 'close')).toEqual(['open', 'close', 'open', 'close']);
+    expect(page.calls.frames).toEqual([4, 5, 6, 31, 32, 33]);
+    expect([got.film.file, got.film.frames]).toEqual([`${folder}/rough/film.mp4`, 6]);
+    expect(existsSync(rootPath(got.film.file))).toBe(true);
+    expect(got.lines.at(-1)).toBe(`film: 2 chunks drawn, 0 reused; the film: ${folder}/rough/film.mp4, ${got.film.bytes} bytes, 6 frames, 0.2 s, sha256 ${got.film.sha256}`);
+    expect(got.lines.at(-2)).toBe(`film: ${undrawnWords()}`);
+    // The frames are deleted by the command as always, and the drawer's lists with them.
+    expect(readdirSync(rootPath(folder, 'rough', 'frames'))).toEqual([]);
+    // Started again, both chunks stand: nothing is drawn and no page is opened.
+    const again = standIn();
+    const second = await command(again);
+    expect([second.drawn, second.reused, again.calls.loaded]).toEqual([[], ['t01', 't02'], 0]);
+    expect(second.film.sha256).toBe(got.film.sha256);
+  }, 120000);
+
+  it('gives no film where the context fell under a chunk: the chunk before it stands, and the next start draws the failed one alone', async () => {
+    const other = `${folder}-fell`;
+    const fellConfig = { ...config, tools: { ...config.tools, film: { ...block, folder: other } } };
+    const page = standIn({ fallAt: 32 });
+    await expect(command(page, { config: fellConfig })).rejects.toThrow(/^chunk t02 failed: The page's drawing context fell \(asked behind frame 32\)/);
+    expect(existsSync(rootPath(other, 'rough', 'film.mp4'))).toBe(false);
+    expect(existsSync(rootPath(other, 'rough', 'chunks', 't01.mp4'))).toBe(true);
+    expect(existsSync(rootPath(other, 'rough', 'chunks', 't02.mp4'))).toBe(false);
+    expect(readdirSync(rootPath(other, 'rough', 'frames', 't02'))).toEqual([]);
+    const again = standIn();
+    const got = await command(again, { config: fellConfig });
+    expect([got.drawn, got.reused]).toEqual([['t02'], ['t01']]);
+    expect(again.calls.frames).toEqual([31, 32, 33]);
+    rmSync(rootPath(other), { recursive: true, force: true });
+  }, 120000);
+});

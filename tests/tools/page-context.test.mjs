@@ -322,7 +322,10 @@ describe('the four commands as they stand in the tree', () => {
   const linesOf = (...parts) => read(...parts).split('\n').filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line)).map((line) => line.trim());
 
   it('ask behind the reading of the hands: every frame drawn is followed by mayKeep and then by the question, before the next', () => {
-    for (const parts of [['tools', 'lib', 'render-local-still.mjs'], ['tools', 'stress.mjs'], ['tools', 'budget.mjs']]) {
+    // The files that call the page's frame themselves. npm run stress drew its frames by its own rows until the lead's
+    // ruling FC-7 point 7a (Dec 14, 2026); they were lifted into the one shared function of tools/lib/take-frames.mjs,
+    // which stands here in its place (the lead's word, FC-12 point 1).
+    for (const parts of [['tools', 'lib', 'render-local-still.mjs'], ['tools', 'lib', 'take-frames.mjs'], ['tools', 'budget.mjs']]) {
       const code = linesOf(...parts).join('\n');
       const draws = code.split(/\bdrawFrame\(/).slice(1);
       expect(draws.length, parts.join('/')).toBeGreaterThan(0);
@@ -332,6 +335,15 @@ describe('the four commands as they stand in the tree', () => {
         expect(keep, parts.join('/')).toBeGreaterThan(-1);
         expect(ask, parts.join('/')).toBeGreaterThan(keep);
       }
+    }
+    // The second list: the files that draw no frame themselves. Each draws the frames of a take through the shared
+    // function alone, so the question is asked for it there: its own text holds no call of the page's frame. A file
+    // of this list that calls drawFrame again turns this red, and then stands in the list above.
+    for (const parts of [['tools', 'stress.mjs'], ['tools', 'lib', 'film-draw.mjs']]) {
+      const code = linesOf(...parts).join('\n');
+      expect(code, parts.join('/')).not.toMatch(/\bdrawFrame\(/);
+      expect(code, parts.join('/')).toMatch(/\bawait openTake\(/);
+      expect(code, parts.join('/')).toMatch(/\bawait page\.frame\(/);
     }
   });
 

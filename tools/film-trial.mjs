@@ -1,0 +1,97 @@
+// node tools/film-trial.mjs --cut <a made-up cut list> --takes <a list of takes> --tier rough --lanes 1 [--plan]
+//
+// THE TRIAL OF THE FILM'S DRAWER (the lead's ruling FC-7 of Dec 14, 2026, point 7, stage A). IT MAKES NO FILM: it
+// runs the film command (tools/lib/film-command.mjs, film-run.mjs) with the drawer of tools/lib/film-draw.mjs handed
+// in, over a made-up cut list, to show that the drawer and the command fit: chunks drawn from a take of the walk
+// through the walker's own eyes, encoded, proven, joined, their frames deleted by the command as always.
+// Nothing it writes is a preview, and nothing of it is shown, copied out or delivered. All of it lies under
+// `<tools.film.folder>/trial/<tier>/`, a folder whose name says trial, under out/work.
+//
+// It is no command of package.json. `npm run film` (tools/film.mjs) hands in nothing that draws, as before.
+//
+//   --cut     the made-up cut list, a JSON file in the form of cut/CUTLIST.json's `byFrame.shots`. cut/CUTLIST.json
+//             itself is refused: the trial never draws the film's own cut.
+//   --takes   a JSON file: for each shot id { "take": the path of the take's file, "sha256": the file's sha256 (held
+//             to the file where named), "from": the frame of the take the shot starts on, "view": "walker" or left out }.
+//   --tier    rough or preview: a preview-size run. The tier `film` is refused here.
+//   --lanes   how many chunks are drawn at once: a whole number, at most work.renderProcessesPerMachine.
+//   --plan    says what stands, what would be drawn and why, and in which lanes. Draws and writes nothing.
+//
+// WHAT IS DRAWN AND WHAT IS NOT stands in tools/lib/film-draw.mjs and is said by every run in words: the walker's
+// eyes alone; no other view, no opening with the prompt, no words over the picture. The site drawn is the one built
+// from the tree's head (tools/lib/site-head.mjs), as for seq and stress.
+import { existsSync, readFileSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
+import { readConfig, readFlags, rootPath, mountainTime } from './lib/config.mjs';
+import { freeDiskGb, readCommit, sha256OfFile } from './lib/record.mjs';
+import { LIST_PATH } from './lib/cut-run.mjs';
+import { filmCommand, filmRunSettings } from './lib/film-command.mjs';
+import { diskFault } from './lib/film-core.mjs';
+import { filmDrawer, undrawnWords } from './lib/film-draw.mjs';
+import { readStanding, runFilm } from './lib/film-run.mjs';
+import { readWalkTake } from './lib/stress-run.mjs';
+
+/** The folder of the trial below the film's own: its name says what it is. */
+export const TRIAL_FOLDER = 'trial';
+export const TRIAL_WORDS = 'THIS IS A TRIAL OF THE DRAWER, NOT A FILM: a made-up cut list; nothing of it is a preview, and nothing of it is shown, copied out or delivered';
+
+/** The config with the film's folder moved into its folder named trial. Nothing else of it changes, and no file is written. */
+export function trialConfig(config) {
+  const block = config?.tools?.film;
+  if (block === null || typeof block !== 'object' || typeof block.folder !== 'string' || block.folder.trim() === '') return config;
+  return { ...config, tools: { ...config.tools, film: { ...block, folder: `${block.folder.replace(/\/+$/, '')}/${TRIAL_FOLDER}` } } };
+}
+
+/** What the trial refuses of its flags, before anything is read: [] where nothing. `root` is the tree's root. */
+export function trialFaults({ flags, root = rootPath() }) {
+  const faults = [];
+  if (typeof flags.tier !== 'string') faults.push('give the tier of the trial with --tier: rough or preview');
+  else if (flags.tier === 'film') faults.push('the tier film is refused here: the trial is a preview-size run (rough or preview), and no chunk of the film tier is drawn by it');
+  if (typeof flags.cut !== 'string') faults.push('give the made-up cut list with --cut: the trial never draws cut/CUTLIST.json');
+  else if (relative(resolve(root, LIST_PATH), resolve(root, flags.cut)) === '') faults.push(`--cut names ${LIST_PATH}: the trial draws a made-up cut list alone, never the film's own`);
+  if (typeof flags.takes !== 'string') faults.push('give the list of the takes of the shots with --takes: a JSON file, for each shot id { "take": path, "sha256": sum, "from": frame }');
+  if (flags.sound !== undefined) faults.push('--sound is refused here: the trial joins no sound');
+  return faults;
+}
+
+// Run as a command (not where a test imports it).
+if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.argv[1])}`).href) {
+  const fail = (text) => { console.error(`film-trial: ${text}`); process.exit(1); };
+  const readJson = (path, what) => {
+    if (!existsSync(rootPath(path))) return fail(`${what} is not there: ${path}`);
+    try { return JSON.parse(readFileSync(rootPath(path), 'utf8')); } catch (error) { return fail(`${what} (${path}) is not read: ${error.message}`); }
+  };
+  const { flags, rest } = readFlags();
+  if (rest.length) fail(`the trial takes flags alone; ${JSON.stringify(rest.join(' '))} was given`);
+  const faults = trialFaults({ flags });
+  if (faults.length) fail(faults.join('; '));
+  try {
+    const config = trialConfig(readConfig());
+    // The settings first: a run the config refuses reads no list and no take.
+    const settings = filmRunSettings({ config, tier: flags.tier });
+    const say = (line) => console.log(line);
+    say(`film-trial: ${TRIAL_WORDS}. It lies under ${settings.folder}/.`);
+    const room = () => { const fault = diskFault({ freeGb: freeDiskGb(), needGb: settings.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
+    // The page's side is asked for only once a chunk has a frame to draw, and stands behind the door of the head.
+    const load = async () => { const [capture, { captureOfHead }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs')]); return captureOfHead(capture); };
+    const started = process.hrtime.bigint();
+    const done = await filmCommand({
+      flags,
+      config,
+      cutList: readJson(flags.cut, 'the made-up cut list'),
+      takesList: readJson(flags.takes, 'the list of takes'),
+      code: readCommit(),
+      sha256OfTake: (path) => (existsSync(rootPath(path)) ? sha256OfFile(rootPath(path)) : null),
+      standing: readStanding,
+      run: runFilm,
+      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say }),
+      undrawn: [undrawnWords()],
+      freeGb: () => freeDiskGb(),
+      when: () => mountainTime(),
+    });
+    for (const line of done.lines) say(line);
+    say(`film-trial: ${((Number(process.hrtime.bigint() - started)) / 1e9).toFixed(1)} s by the command's own clock. ${TRIAL_WORDS}.`);
+  } catch (error) {
+    fail(error.message);
+  }
+}

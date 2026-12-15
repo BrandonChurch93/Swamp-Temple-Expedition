@@ -123,9 +123,15 @@ export function chunkPlan({ shots, takes, settings, commit }) {
   if (none.length) throw new Error(`${none.length} of the ${shots.length} shots have no take with its sha256 (and a first frame that is no negative number): ${none.map((s) => s.id).join(', ')}`);
   return shots.map((shot, index) => {
     const parts = keyParts({ take: takes[shot.id].sha256, from: takes[shot.id].from ?? 0, frames: shot.frames, settings, commit });
-    return { id: shot.id, index, first: shot.first, last: shot.last, frames: shot.frames, parts, key: chunkKey(parts), file: `${settings.folder}/chunks/${shot.id}.mp4`, record: `${settings.folder}/chunks/${shot.id}.json`, framesFolder: `${settings.folder}/frames/${shot.id}` };
+    // The take's path travels on the chunk beside its sha256, for the drawer (tools/lib/film-draw.mjs). It is beside the
+    // key, not in it: the same bytes at another path are the same chunk. `view` is there only where the list names one.
+    const take = { file: takes[shot.id].file ?? null, sha256: takes[shot.id].sha256, from: takes[shot.id].from ?? 0, ...(takes[shot.id].view !== undefined ? { view: takes[shot.id].view } : {}) };
+    return { id: shot.id, index, first: shot.first, last: shot.last, frames: shot.frames, parts, key: chunkKey(parts), file: `${settings.folder}/chunks/${shot.id}.mp4`, record: `${settings.folder}/chunks/${shot.id}.json`, framesFolder: `${settings.folder}/frames/${shot.id}`, take };
   });
 }
+
+/** Where the drawer's list of the frames it has written of a chunk lies (tools/lib/film-draw.mjs): beside the chunk's frames folder, never in it. */
+export const drawnListPath = (chunk) => `${chunk.framesFolder}.drawn.json`;
 
 const PART_WORDS = { take: 'its take', from: 'the frame of the take it starts on', frames: 'its count of frames', tier: 'its tier', width: 'its size', height: 'its size', commit: 'the commit of the code that draws it', encode: 'the settings of the encode' };
 

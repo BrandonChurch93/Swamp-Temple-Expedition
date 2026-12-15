@@ -127,6 +127,8 @@ With `dev`, `build` and `test` above, these are all the commands of `package.jso
 
 Not in `package.json` today: `mix`. The kit plans it for the soundtrack (`kit/05-ARCHITECTURE.md`, line 214). It is not built, so this file gives no steps for it.
 
+Also not in `package.json`: `node tools/film-trial.mjs --cut <a made-up cut list> --takes <list> --tier rough --lanes 1`. It is a trial of the film's drawer and makes no film. It hands the film command a drawer that draws a chunk's frames from a take of the walk, through the walker's own eyes (`tools/lib/film-draw.mjs`), over a made-up cut list; it refuses `cut/CUTLIST.json` and the tier `film`. What it writes lies under `out/work/film/trial/` and is no preview: nothing of it is shown, copied out or delivered. The drawer does not draw a shot seen from any other view, the opening with the prompt, or words over the picture, and every run says so in words; a chunk that asks for another view is refused, never faked. `npm run film` takes `--cut` (another cut list) and `--lanes` (how many chunks are drawn at once, at most `work.renderProcessesPerMachine`) as well, and still draws nothing.
+
 ## Rendering on the MacBook Pro
 
 A DRAFT. These steps have never yet been run on a machine with a graphics card: the command behind them is built and is tested with stand-ins only, on machines that have none. Nothing of the film has been drawn with it, and no final render is started without Brandon's word.
