@@ -3,7 +3,7 @@
 // The scenes carry light, fog and a tone curve on purpose: the code in a pixel must come through them untouched.
 // The test (tests/world/texels-truth.test.mjs) names every size; nothing is decided here.
 import * as THREE from 'three';
-import { TEXELS_KEY, TILE_KEY, TexelsPass, noPatternMark, recipeMark, TEXELS_SKY, TEXELS_STAND_IN, type TexelsMark } from '../../../src/world/texels.ts';
+import { TEXELS_KEY, TILE_KEY, TexelsPass, heldAtOf, noPatternMark, recipeMark, waterMark, TEXELS_SKY, TEXELS_STAND_IN, type TexelsMark } from '../../../src/world/texels.ts';
 
 interface Wall {
   /** The wall's middle, and its turn about the upright axis, in degrees (0: it faces the eye at the origin, which looks down -z). */
@@ -23,7 +23,8 @@ interface Wall {
   colourPx?: [number, number];
   /** What the code that makes the material says of it; with none the material is one the look did not make. */
   /** `words`: a sheet as the words' own drawer makes one (src/core/words.ts): a raw program that reads its letters from `uLetters`, with no mark. */
-  mark?: 'recipe' | 'sky' | 'standIn' | 'noPattern' | 'none' | 'words';
+  /** `water`: a water of one wave, 0.5 m long. `unnamed`: a measured mark whose maker names no kind. */
+  mark?: 'recipe' | 'sky' | 'standIn' | 'noPattern' | 'none' | 'words' | 'water' | 'unnamed';
   fineM?: number;
   grainM?: [number, number];
   /** A card: cut by its sheet's alpha, which is 0 on the left half of the sheet and 1 on the right. */
@@ -37,6 +38,8 @@ interface Scene {
   walls: Wall[];
   /** The set distance at which every wall is reckoned straight on, in metres (TX-2, point 7); with none each is reckoned where it stands. */
   heldAtM?: number;
+  /** The view's word, as the page of the site hands it to the look (TEXELS_HELD and a distance, or TEXELS_KINDS): read by the view's own heldAtOf. */
+  word?: string;
 }
 
 const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false });
@@ -79,6 +82,8 @@ function wallOf(wall: Wall): THREE.Mesh {
     noPattern: noPatternMark('water that flies'),
     none: null,
     words: null,
+    water: waterMark([{ lengthM: 0.5, strength: 1, from: 'a wave of the truth page' }], 'the truth page'),
+    unnamed: { is: 'measured', pointM: 0.02, from: 'a mark of the truth page that names no kind' },
   };
   const mark = marks[wall.mark ?? 'recipe'];
   if (mark) material.userData[TEXELS_KEY] = mark;
@@ -109,7 +114,7 @@ function draw(scene: Scene): { width: number; height: number; base64: string; dr
   root.add(new THREE.DirectionalLight(0xffeecc, 3), new THREE.AmbientLight(0x334455, 2));
   for (const wall of scene.walls) root.add(wallOf(wall));
   root.updateMatrixWorld(true);
-  pass.draw({ frame: { renderer }, camera, height, sceneTarget: target }, root, scene.heldAtM ?? null);
+  pass.draw({ frame: { renderer }, camera, height, sceneTarget: target }, root, scene.word !== undefined ? heldAtOf(scene.word) : scene.heldAtM ?? null);
   const rgba = new Uint8Array(width * height * 4);
   renderer.readRenderTargetPixels(target, 0, 0, width, height, rgba);
   // Rows from the top, three bytes a pixel, as the page's own `pixels()` hands a picture on.

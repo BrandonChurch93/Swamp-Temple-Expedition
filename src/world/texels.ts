@@ -44,13 +44,19 @@
 // its row of NO_PATTERN, for the lead's ruling). This file decides no exemption: a surface is what the code that
 // makes its material says of it.
 //
+// THE KIND OF A MARK (the lead's ruling TX-7 of Dec 14, 2026, point 5, way 1): where the look is asked for the view
+// with the word TEXELS_KINDS, each measured pixel carries the kind of its mark (TEXEL_KINDS of ./texel-code.mjs: a
+// sheet laid by the table's tileM, a sheet laid by the mesh's own mapping, or which pattern of the surface's code)
+// in the place of its number. Every other pixel, and the cut of a card, are as in any draw of the view, so the two
+// draws of one frame cover the same pixels and are read pixel for pixel (tools/lib/texels-core.mjs, readKinds).
+//
 // THE WORDS SHOWN TO THE WALKER (the lead's ruling TX-7 of Dec 14, 2026, point 3) are no stand-in. The drawer of
 // stand-ins leaves their sheets in the scene for a view of the look's (src/core/standins.ts), one mesh for each
 // line (src/core/words.ts, WordsDrawer); the look did not make their material and lays no mark on it. The view
 // knows a sheet of words by what it is (isWordsSheet) and writes it as a row of its own among the surfaces of no
 // pattern, the whole sheet as the drawer lays it, never as a stand-in.
 import * as THREE from 'three';
-import { NO_PATTERN, TEXEL_CODE_GLSL, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf } from './texel-code.mjs';
+import { NO_PATTERN, TEXEL_CODE_GLSL, TEXEL_KINDS, TEXEL_KIND_FINE, TEXEL_KIND_GRAIN, TEXEL_KIND_SHEET_MAPPED, TEXEL_KIND_SHEET_TILED, TEXEL_KIND_UNNAMED, TEXEL_KIND_WATER, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf } from './texel-code.mjs';
 
 /** The view's name among the diagnostic views (src/capture/interface.ts, DIAGNOSTICS). */
 export const TEXELS_VIEW = 'texels';
@@ -74,13 +80,28 @@ export function heldWord(metres: number): string {
 }
 
 /**
- * The set distance a word asks for, in metres: null where no word was given (each surface is then reckoned at the
- * place it stands at). A word that is none of the view's throws: the view draws nothing it was not asked for.
+ * The word that asks the look for the kind of each measured pixel's mark in the place of its number (the lead's
+ * ruling TX-7 of Dec 14, 2026, point 5, way 1). It is handed on as the word of a set distance is.
  */
-export function heldAtOf(word: string | null | undefined): number | null {
+export const TEXELS_KINDS = 'kinds';
+
+/** What heldAtOf gives for the word TEXELS_KINDS, and what the pass's draw takes for it. */
+export const TEXELS_KINDS_ASKED = Object.freeze({ kinds: true as const });
+
+/** What a word of the view asks of a draw: nothing (null), a set distance in metres, or the kinds of the marks. */
+export type TexelsAsked = number | typeof TEXELS_KINDS_ASKED | null;
+
+/**
+ * What a word asks of the draw: the set distance in metres; null where no word was given (each surface is then
+ * reckoned at the place it stands at); TEXELS_KINDS_ASKED for the word TEXELS_KINDS. The look hands what this gives
+ * to the pass's draw as it is (./index.ts), so the second word needs no row of the look's. A word that is none of
+ * the view's throws: the view draws nothing it was not asked for.
+ */
+export function heldAtOf(word: string | null | undefined): TexelsAsked {
   if (word === null || word === undefined || word === '') return null;
+  if (word === TEXELS_KINDS) return TEXELS_KINDS_ASKED;
   const metres = word.startsWith(TEXELS_HELD) && /^[0-9]+(\.[0-9]+)?$/.test(word.slice(TEXELS_HELD.length)) ? Number(word.slice(TEXELS_HELD.length)) : NaN;
-  if (!(metres > 0 && Number.isFinite(metres))) throw new Error(`The texels view was asked for with the word "${word}", which is none of its own. Its one word is ${TEXELS_HELD} and a distance above 0 in metres, as in ${TEXELS_HELD}0.6: every surface is then reckoned straight on at that distance.`);
+  if (!(metres > 0 && Number.isFinite(metres))) throw new Error(`The texels view was asked for with the word "${word}", which is none of its own. Its words are ${TEXELS_HELD} and a distance above 0 in metres, as in ${TEXELS_HELD}0.6 (every surface is then reckoned straight on at that distance), and ${TEXELS_KINDS} (each measured pixel then carries the kind of its mark).`);
   return metres;
 }
 
@@ -100,8 +121,11 @@ export type TexelsMark =
   | { is: 'standIn' }
   /** `row`: the surface's row of NO_PATTERN. */
   | { is: 'noPattern'; row: number }
-  /** `pointM`: the smallest width of a pattern its code lays over the whole of it, in metres; `from`: the key or the code row. */
-  | { is: 'measured'; pointM: number; from: string };
+  /**
+   * `pointM`: the smallest width of a pattern its code lays over the whole of it, in metres; `from`: the key or the
+   * code row; `kind`: which pattern of the code that is, a row of TEXEL_KINDS (none: the row of no named kind).
+   */
+  | { is: 'measured'; pointM: number; from: string; kind?: number };
 
 export const TEXELS_SKY: TexelsMark = Object.freeze({ is: 'noSurface' });
 export const TEXELS_STAND_IN: TexelsMark = Object.freeze({ is: 'standIn' });
@@ -139,13 +163,15 @@ export function isWordsSheet(material: THREE.Material): boolean {
 export function recipeMark(name: string, fineM: number, grainM: readonly [number, number]): TexelsMark {
   let pointM = fineM;
   let from = 'surfaces.fineM of config/look.json (src/world/surfaces.ts, SURFACE_BODY, sfFine)';
+  let kind: number = TEXEL_KIND_FINE;
   grainM.forEach((length, i) => {
     if (length < pointM) {
       pointM = length;
+      kind = TEXEL_KIND_GRAIN;
       from = `surfaces.byName.${name}.grainM[${i}] of config/look.json, ${i === 0 ? 'along' : 'across'} the grain (src/world/surfaces.ts, SURFACE_BODY, sfN1)`;
     }
   });
-  return { is: 'measured', pointM, from };
+  return { is: 'measured', pointM, from, kind };
 }
 
 /** One wave of a water's recipe (an octave of it): its length in metres, how strongly the recipe draws it (one unit for the whole recipe: the slope it gives the water's top), and the key of the look file it is read from. */
@@ -169,7 +195,7 @@ export function waterMark(waves: readonly WaterWave[], recipe: string): TexelsMa
   let finest: WaterWave | null = null;
   for (const wave of drawn) if (wave.strength >= TEXEL_WATER_SHARE * strongest && (finest === null || wave.lengthM < finest.lengthM)) finest = wave;
   const octave = waves.indexOf(finest!) + 1;
-  return { is: 'measured', pointM: finest!.lengthM, from: `${finest!.from}: octave ${octave} of ${waves.length} of the water's recipe (${recipe}), the finest it draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more` };
+  return { is: 'measured', pointM: finest!.lengthM, from: `${finest!.from}: octave ${octave} of ${waves.length} of the water's recipe (${recipe}), the finest it draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more`, kind: TEXEL_KIND_WATER };
 }
 
 /** The numbers of the look file's `water` that the waves of its two recipes are read from. */
@@ -251,11 +277,12 @@ export function sheetsDrawn(material: THREE.Material): THREE.Texture[] {
  *   `fixed`: one code for every pixel (a class that is not measured);
  *   `point`: one size of a texture point in metres for the whole surface;
  *   `mapped`: the size of a texture point from the mesh's own mapping, with the picture's size in points.
+ * `kind`, of a measured way: the kind of its mark, a row of TEXEL_KINDS (TX-7, point 5, way 1).
  */
 export type TexelsWay =
   | { way: 'fixed'; cls: number; bits: number }
-  | { way: 'point'; pointM: number; from: string }
-  | { way: 'mapped'; sizePx: [number, number]; sheet: THREE.Texture; from: string };
+  | { way: 'point'; pointM: number; from: string; kind: number }
+  | { way: 'mapped'; sizePx: [number, number]; sheet: THREE.Texture; from: string; kind: number };
 
 export function wayOf(material: THREE.Material, meshMark: TexelsMark | null): TexelsWay {
   const mark = meshMark ?? ((material.userData as Record<string, unknown>)[TEXELS_KEY] as TexelsMark | undefined) ?? null;
@@ -266,7 +293,7 @@ export function wayOf(material: THREE.Material, meshMark: TexelsMark | null): Te
   if (mark.is === 'noSurface') return { way: 'fixed', cls: TEXEL_NO_SURFACE, bits: 0 };
   if (mark.is === 'noPattern') return { way: 'fixed', cls: TEXEL_NO_PATTERN, bits: mark.row };
   const sheets = sheetsDrawn(material);
-  if (sheets.length === 0) return { way: 'point', pointM: mark.pointM, from: mark.from };
+  if (sheets.length === 0) return { way: 'point', pointM: mark.pointM, from: mark.from, kind: Number.isInteger(mark.kind) && mark.kind! > 0 && mark.kind! < TEXEL_KINDS.length ? mark.kind! : TEXEL_KIND_UNNAMED };
   const tile = (material.userData as Record<string, unknown>)[TILE_KEY] as [number, number] | undefined;
   if (tile) {
     // The finest sheet drawn: the least of the sheets' points, each the coarser of its two ways.
@@ -275,12 +302,12 @@ export function wayOf(material: THREE.Material, meshMark: TexelsMark | null): Te
       const [w, h] = sizeOf(sheet)!;
       pointM = Math.min(pointM, Math.max(tile[0] / w, tile[1] / h));
     }
-    return { way: 'point', pointM, from: 'the table\'s tileM over the size of the finest sheet drawn' };
+    return { way: 'point', pointM, from: 'the table\'s tileM over the size of the finest sheet drawn', kind: TEXEL_KIND_SHEET_TILED };
   }
   // No tileM: the mesh's own mapping, with the size of the finest sheet (the most points each way).
   let finest = sheets[0];
   for (const sheet of sheets) if (sizeOf(sheet)![0] * sizeOf(sheet)![1] > sizeOf(finest)![0] * sizeOf(finest)![1]) finest = sheet;
-  return { way: 'mapped', sizePx: sizeOf(finest)!, sheet: finest, from: 'the mesh\'s own mapping and the size of the finest sheet drawn' };
+  return { way: 'mapped', sizePx: sizeOf(finest)!, sheet: finest, from: 'the mesh\'s own mapping and the size of the finest sheet drawn', kind: TEXEL_KIND_SHEET_MAPPED };
 }
 
 const VERT = /* glsl */ `
@@ -386,8 +413,10 @@ export interface TexelsDrawn {
   focalPx: number;
   /** The set distance the draw reckoned every surface at, straight on, in metres: null where each was reckoned at the place it stands at. */
   heldAtM: number | null;
+  /** True where the draw wrote the kind of each measured pixel's mark in the place of its number (TEXELS_KINDS). */
+  kinds: boolean;
   /** By the material's name (a surface of the look file, or what the material calls itself): the way it was written. */
-  surfaces: Record<string, { way: string; pointM: number | null; sizePx: [number, number] | null; from: string | null; shapes: number }>;
+  surfaces: Record<string, { way: string; pointM: number | null; sizePx: [number, number] | null; from: string | null; kind: string | null; shapes: number }>;
 }
 
 /** The pass of the view. One for a look; its materials are kept from draw to draw. */
@@ -399,8 +428,10 @@ export class TexelsPass {
   private focalPx = 1;
   /** The set distance of the draw being made, in metres: 0 where each surface is reckoned at the place it stands at. */
   private heldM = 0;
+  /** True while the draw being made writes the kind of each measured pixel's mark in the place of its number. */
+  private kinds = false;
   /** What the last draw held. */
-  drawn: TexelsDrawn = { shapes: 0, focalPx: 1, heldAtM: null, surfaces: {} };
+  drawn: TexelsDrawn = { shapes: 0, focalPx: 1, heldAtM: null, kinds: false, surfaces: {} };
 
   constructor() {
     const [r, g, b] = bytesOf(TEXEL_NO_SURFACE, 0);
@@ -468,8 +499,9 @@ export class TexelsPass {
       u.uTxCut.value = std.map;
       u.uTxCutAt.value = std.alphaTest;
     }
-    if (way.way === 'fixed') {
-      const [r, g, b] = bytesOf(way.cls, way.bits);
+    if (way.way === 'fixed' || this.kinds) {
+      // One code for the whole: a class that is not measured; or, asked for the kinds, the kind of a measured mark.
+      const [r, g, b] = way.way === 'fixed' ? bytesOf(way.cls, way.bits) : bytesOf(TEXEL_MEASURED, way.kind);
       u.uTxWay.value = 0;
       (u.uTxFixed.value as THREE.Vector3).set(r / 255, g / 255, b / 255);
     } else if (way.way === 'point') {
@@ -480,7 +512,7 @@ export class TexelsPass {
       (u.uTxSizePx.value as THREE.Vector2).set(way.sizePx[0], way.sizePx[1]);
     }
     const name = meshMark !== null ? `(a shape marked whole: ${meshMark.is})` : material.name || `(${material.type})`;
-    const row = (this.drawn.surfaces[name] ??= { way: way.way === 'fixed' ? ['measured', 'no surface', 'stand-in', `no pattern: ${NO_PATTERN[way.bits] ?? ''}`][way.cls] : way.way, pointM: way.way === 'point' ? way.pointM : null, sizePx: way.way === 'mapped' ? way.sizePx : null, from: way.way === 'fixed' ? null : way.from, shapes: 0 });
+    const row = (this.drawn.surfaces[name] ??= { way: way.way === 'fixed' ? ['measured', 'no surface', 'stand-in', `no pattern: ${NO_PATTERN[way.bits] ?? ''}`][way.cls] : way.way, pointM: way.way === 'point' ? way.pointM : null, sizePx: way.way === 'mapped' ? way.sizePx : null, from: way.way === 'fixed' ? null : way.from, kind: way.way === 'fixed' ? null : TEXEL_KINDS[way.kind], shapes: 0 });
     row.shapes += 1;
     return into;
   }
@@ -489,16 +521,18 @@ export class TexelsPass {
    * Draws `root` as it stands into the sample's own picture, each visible shape by the view's program. Points,
    * lines and sprites are of the air and are left out. Everything is put back as it was. The caller adds the sample
    * to the frame as it is (`ctx.accumulate()` with no last pass).
-   * `heldAtM`: null, or the set distance at which every surface is reckoned straight on (TEXELS_HELD).
+   * `asked`: what heldAtOf gives for the view's word: null; or the set distance at which every surface is reckoned
+   * straight on (TEXELS_HELD); or TEXELS_KINDS_ASKED, by which each measured pixel carries the kind of its mark.
    */
-  draw(ctx: { frame: { renderer: THREE.WebGLRenderer }; camera: THREE.Camera; height: number; sceneTarget: THREE.WebGLRenderTarget }, root: THREE.Object3D, heldAtM: number | null = null): void {
+  draw(ctx: { frame: { renderer: THREE.WebGLRenderer }; camera: THREE.Camera; height: number; sceneTarget: THREE.WebGLRenderTarget }, root: THREE.Object3D, asked: TexelsAsked = null): void {
     const r = ctx.frame.renderer;
     // Half the picture's height over the tangent of half the camera's height of view: the camera's own matrix holds the second.
     this.focalPx = (ctx.height / 2) * (ctx.camera as THREE.PerspectiveCamera).projectionMatrix.elements[5];
     const were: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
     const hidden: THREE.Object3D[] = [];
-    this.heldM = heldAtM !== null && heldAtM > 0 ? heldAtM : 0;
-    this.drawn = { shapes: 0, focalPx: this.focalPx, heldAtM: this.heldM > 0 ? this.heldM : null, surfaces: {} };
+    this.heldM = typeof asked === 'number' && asked > 0 ? asked : 0;
+    this.kinds = asked === TEXELS_KINDS_ASKED;
+    this.drawn = { shapes: 0, focalPx: this.focalPx, heldAtM: this.heldM > 0 ? this.heldM : null, kinds: this.kinds, surfaces: {} };
     root.traverseVisible((o) => {
       const mesh = o as THREE.Mesh;
       if (mesh.isMesh === true) {

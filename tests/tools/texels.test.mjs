@@ -6,11 +6,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { measuresTable } from '../../tools/measure.mjs';
-import { AT_LEAST_WORDS, EDGE_SAID_SHARE, HELD_PARTS, ID_LEAST_SHARE, ID_SLACK, NO_PART, idBytesOf, idColourOf, linesOf, partsByColour, readTexels, shown } from '../../tools/lib/texels-core.mjs';
+import { AT_LEAST_WORDS, EDGE_SAID_SHARE, HELD_PARTS, ID_LEAST_SHARE, ID_SLACK, NO_PART, idBytesOf, idColourOf, kindName, linesOf, partsByColour, readKinds, readTexels, shown } from '../../tools/lib/texels-core.mjs';
 import { TEXELS_FLAGS, heldWordOf, runTexels, walkerStillOf } from '../../tools/lib/texels-run.mjs';
 import { heldAtOf, heldWord } from '../../src/world/texels.ts';
 import { colourOfName } from '../../src/core/standins.ts';
-import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_LEAST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf, encodeNumber, focalPx } from '../../src/world/texel-code.mjs';
+import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_KINDS, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf, encodeNumber, focalPx } from '../../src/world/texel-code.mjs';
 
 const config = readConfig();
 
@@ -234,6 +234,62 @@ describe('the reader of the texels view', () => {
     expect(() => readTexels({ ...picture, width: 5, bar })).toThrow(/bytes/);
     expect(() => readTexels({ ...picture, ids: Buffer.alloc(3), bar })).toThrow(/not one still/);
     expect(() => readTexels({ ...picture, bar: undefined })).toThrow(/bar/);
+  });
+});
+
+describe('the reader of the kinds of the marks (TX-7, point 5, way 1)', () => {
+  const bar = config.quality.measures.texelsPerPixelMin;
+  const kindOf = (kind) => bytesOf(TEXEL_MEASURED, kind);
+  /** Pixels given one by one: each `[code of the numbers draw, code of the kinds draw, part or null]`. */
+  const three = (pixels) => {
+    const of = made(pixels.map(([code, , part]) => [code, part]));
+    const kinds = Buffer.alloc(pixels.length * 3);
+    pixels.forEach(([, kind], i) => kinds.set(kind, i * 3));
+    return { ...of, kinds };
+  };
+
+  it('counts for each part its measured pixels and those under the bar by the kind of their mark, the kind with the most pixels first', () => {
+    const got = readKinds({ ...three([
+      [encodeNumber(0.5), kindOf(1), 'wall'], [encodeNumber(0.5), kindOf(1), 'wall'], [encodeNumber(3), kindOf(1), 'wall'],
+      [encodeNumber(0.25), kindOf(3), 'wall'], [encodeNumber(4), kindOf(3), 'wall'],
+      [encodeNumber(2), kindOf(5), 'water'], [encodeNumber(0.1), kindOf(4), null],
+      // What is not measured is in no row, where the two draws agree.
+      [bytesOf(TEXEL_STAND_IN, 0), bytesOf(TEXEL_STAND_IN, 0), 'wall'], [bytesOf(TEXEL_NO_SURFACE, 0), bytesOf(TEXEL_NO_SURFACE, 0), null], [bytesOf(TEXEL_NO_PATTERN, 1), bytesOf(TEXEL_NO_PATTERN, 1), 'wall'],
+    ]), parts: ['wall', 'water'], bar });
+    expect(got).toMatchObject({ pixels: 10, measured: 7, differ: 0 });
+    expect(got.parts).toEqual([
+      { part: NO_PART, pixels: 1, under: 1, kinds: [{ kind: 4, name: TEXEL_KINDS[4], pixels: 1, under: 1 }] },
+      { part: 'wall', pixels: 5, under: 3, kinds: [{ kind: 1, name: TEXEL_KINDS[1], pixels: 3, under: 2 }, { kind: 3, name: TEXEL_KINDS[3], pixels: 2, under: 1 }] },
+      { part: 'water', pixels: 1, under: 0, kinds: [{ kind: 5, name: TEXEL_KINDS[5], pixels: 1, under: 0 }] },
+    ]);
+    // Under the bar is of the number brought to the format, as the reader of the view has it.
+    const half = readKinds({ ...three([[encodeNumber(1.5), kindOf(2), 'wall']]), parts: ['wall'], bar, times: 0.5 });
+    expect(half.parts[0]).toMatchObject({ pixels: 1, under: 1 });
+    const same = readTexels({ ...made([[encodeNumber(1.5), 'wall']]), parts: ['wall'], bar, times: 0.5 });
+    expect(same.parts[0]).toMatchObject({ pixels: 1, under: 1 });
+  });
+
+  it('counts apart the pixels where the two draws are not of one class or of one row, and gives them to no part; names a kind the list does not hold', () => {
+    const got = readKinds({ ...three([
+      [encodeNumber(0.5), bytesOf(TEXEL_STAND_IN, 0), 'wall'],
+      [bytesOf(TEXEL_NO_PATTERN, 1), bytesOf(TEXEL_NO_PATTERN, 3), 'wall'],
+      [encodeNumber(0.5), [1, 2, 3], 'wall'],
+      [[1, 2, 3], [1, 2, 3], 'wall'],
+      [encodeNumber(0.5), kindOf(9), 'wall'],
+    ]), parts: ['wall'], bar });
+    expect(got).toMatchObject({ measured: 1, differ: 3 });
+    expect(got.parts).toEqual([{ part: 'wall', pixels: 1, under: 1, kinds: [{ kind: 9, name: 'kind 9, which the list does not hold', pixels: 1, under: 1 }] }]);
+    expect(kindName(1)).toBe(TEXEL_KINDS[1]);
+  });
+
+  it('refuses pictures that are not one still, and a bar that is none', () => {
+    const of = three([[encodeNumber(0.5), kindOf(1), 'wall']]);
+    expect(() => readKinds({ ...of, kinds: Buffer.alloc(6), parts: ['wall'], bar })).toThrow(/picture of the kinds holds 6 bytes/);
+    expect(() => readKinds({ ...of, kinds: null, parts: ['wall'], bar })).toThrow(/picture of the kinds holds no bytes/);
+    expect(() => readKinds({ ...of, ids: null, parts: ['wall'], bar })).toThrow(/ids picture holds no bytes/);
+    expect(() => readKinds({ ...of, width: 2, parts: ['wall'], bar })).toThrow(/texels picture holds 3 bytes/);
+    expect(() => readKinds({ ...of, parts: ['wall'], bar: 0 })).toThrow(/bar .* is no number above 0/);
+    expect(() => readKinds({ ...of, parts: ['wall'], bar, times: 0 })).toThrow(/factor to the format/);
   });
 });
 

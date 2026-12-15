@@ -10,7 +10,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
-import { NO_PATTERN, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, decode, focalPx, formatTimes } from '../../src/world/texel-code.mjs';
+import { idBytesOf, readKinds } from '../../tools/lib/texels-core.mjs';
+import { NO_PATTERN, TEXEL_KINDS, TEXEL_KIND_FINE, TEXEL_KIND_GRAIN, TEXEL_KIND_SHEET_MAPPED, TEXEL_KIND_SHEET_TILED, TEXEL_KIND_UNNAMED, TEXEL_KIND_WATER, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, decode, focalPx, formatTimes } from '../../src/world/texel-code.mjs';
 
 const config = readConfig();
 const FORMAT = { widthPx: config.formats.sceneStill.width, heightPx: config.formats.sceneStill.height, fovWidthDegrees: config.formats.captureFovDegrees };
@@ -356,5 +357,62 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
     expect(edges).toBe(0);
     expect(counts.every((n) => n > 0)).toBe(true);
     console.log(`texels truth: classes over ${got.width}x${got.height}: measured ${counts[0]}, no surface ${counts[1]}, stand-in ${counts[2]}, no pattern ${counts[3]}, edge ${edges} (the scene carries a light, a fog and a tone curve)`);
+  });
+
+  it('asked for with the word kinds, writes for each measured pixel the kind of its mark in the place of its number, and every other pixel as it always does (TX-7, point 5, way 1)', async () => {
+    const walls = [
+      { at: [-2.1, 0.9, -4], yawDegrees: 0, sizeM: [1, 0.8], ...SHEET },
+      { at: [-0.7, 0.9, -4], yawDegrees: 0, sizeM: [1, 0.8], sheetPx: [512, 512], repeats: [1, 1] },
+      { at: [0.7, 0.9, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'recipe', fineM: 0.03, grainM: [1, 1] },
+      { at: [2.1, 0.9, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'recipe', fineM: 0.03, grainM: [0.004, 1] },
+      { at: [-2.1, -0.8, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'water' },
+      { at: [-0.7, -0.8, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'unnamed' },
+      { at: [0.7, -0.8, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'standIn' },
+      // A card whose sheet lies once over it by its own mapping: its left half is cut away in both draws.
+      { at: [2.1, -0.8, -4], yawDegrees: 0, sizeM: [1, 0.8], sheetPx: [256, 256], repeats: [1, 1], card: true },
+    ];
+    const numbers = await drawn(walls);
+    const kinds = await drawn(walls, DRAWN, { word: 'kinds' });
+    expect(numbers.drawn.kinds).toBe(false);
+    expect(kinds.drawn.kinds).toBe(true);
+    const pixelAt = (x, y) => drawnPixel((x / 4) * F, (-y / 4) * F);
+    const kindAt = (x, y) => { const i = (pixelAt(x, y)[1] * kinds.width + pixelAt(x, y)[0]) * 3; return decode(kinds.rgb[i], kinds.rgb[i + 1], kinds.rgb[i + 2]); };
+    expect(kindAt(-2.1, 0.9)).toMatchObject({ edge: false, cls: TEXEL_MEASURED, bits: TEXEL_KIND_SHEET_TILED });
+    expect(kindAt(-0.7, 0.9)).toMatchObject({ edge: false, cls: TEXEL_MEASURED, bits: TEXEL_KIND_SHEET_MAPPED });
+    expect(kindAt(0.7, 0.9)).toMatchObject({ edge: false, cls: TEXEL_MEASURED, bits: TEXEL_KIND_FINE });
+    expect(kindAt(2.1, 0.9)).toMatchObject({ edge: false, cls: TEXEL_MEASURED, bits: TEXEL_KIND_GRAIN });
+    expect(kindAt(-2.1, -0.8)).toMatchObject({ edge: false, cls: TEXEL_MEASURED, bits: TEXEL_KIND_WATER });
+    expect(kindAt(-0.7, -0.8)).toMatchObject({ edge: false, cls: TEXEL_MEASURED, bits: TEXEL_KIND_UNNAMED });
+    expect(kindAt(0.7, -0.8)).toEqual({ edge: false, cls: TEXEL_STAND_IN, bits: 0 });
+    expect(kindAt(2.35, -0.8)).toMatchObject({ edge: false, cls: TEXEL_MEASURED, bits: TEXEL_KIND_SHEET_MAPPED });
+    expect(kindAt(1.85, -0.8)).toEqual({ edge: false, cls: TEXEL_NO_SURFACE, bits: 0 });
+    // The draw of the numbers is the view as it always is: the same pixels carry numbers there.
+    expect(numbers.at(...pixelAt(-2.1, 0.9)).number).toBeGreaterThan(0);
+    // The pass names the kind of each surface it wrote (the first of a name: here the wall of the tiled sheet).
+    expect(numbers.drawn.surfaces['wall recipe'].kind).toBe(TEXEL_KINDS[TEXEL_KIND_SHEET_TILED]);
+    expect(numbers.drawn.surfaces['wall water'].kind).toBe(TEXEL_KINDS[TEXEL_KIND_WATER]);
+    expect(numbers.drawn.surfaces['wall standIn'].kind).toBe(null);
+    // Pixel for pixel the two draws are of one class, and of one row where the class is not measured; the reader
+    // of the kinds says so (differ 0) and counts each kind as a count by hand over the pixels does.
+    const byHand = new Map();
+    let measured = 0;
+    for (let i = 0; i < numbers.width * numbers.height; i += 1) {
+      const a = decode(numbers.rgb[i * 3], numbers.rgb[i * 3 + 1], numbers.rgb[i * 3 + 2]);
+      const b = decode(kinds.rgb[i * 3], kinds.rgb[i * 3 + 1], kinds.rgb[i * 3 + 2]);
+      expect(a.edge || b.edge).toBe(false);
+      if (a.cls !== b.cls || (a.cls !== TEXEL_MEASURED && a.bits !== b.bits)) throw new Error(`pixel ${i}: the two draws are not of one class`);
+      if (a.cls === TEXEL_MEASURED) { measured += 1; byHand.set(b.bits, (byHand.get(b.bits) ?? 0) + 1); }
+    }
+    expect([...byHand.keys()].sort()).toEqual([TEXEL_KIND_UNNAMED, TEXEL_KIND_SHEET_TILED, TEXEL_KIND_SHEET_MAPPED, TEXEL_KIND_FINE, TEXEL_KIND_GRAIN, TEXEL_KIND_WATER]);
+    const ids = Buffer.alloc(numbers.rgb.length);
+    for (let i = 0; i < numbers.width * numbers.height; i += 1) ids.set(idBytesOf('wall'), i * 3);
+    const read = readKinds({ texels: numbers.rgb, kinds: kinds.rgb, ids, width: numbers.width, height: numbers.height, parts: ['wall'], times: formatTimes(focalPx(DRAWN.widthPx, DRAWN.fovWidthDegrees), F), bar: config.quality.measures.texelsPerPixelMin });
+    expect(read.differ).toBe(0);
+    expect(read.measured).toBe(measured);
+    expect(read.parts).toHaveLength(1);
+    expect(new Map(read.parts[0].kinds.map((of) => [of.kind, of.pixels]))).toEqual(byHand);
+    // A word that is none of the view's draws nothing.
+    await expect(drawn(walls, DRAWN, { word: 'kind' })).rejects.toThrow(/none of its own/);
+    console.log(`texels truth: kinds over ${numbers.width}x${numbers.height}: ${read.parts[0].kinds.map((of) => `kind ${of.kind} ${of.pixels} (${of.under} under the bar)`).join(', ')}; pixels not of one class in the two draws ${read.differ}`);
   });
 });

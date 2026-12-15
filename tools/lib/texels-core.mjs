@@ -3,7 +3,7 @@
 // still and the names of the parts the still was drawn from, and it answers in numbers and in lines of text.
 // Nothing here draws, opens a page or reads a file; no picture is opened or made. The code in a pixel is read by
 // the one module that also writes it (src/world/texel-code.mjs).
-import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, decode, numberOfStep } from '../../src/world/texel-code.mjs';
+import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_KINDS, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, decode, numberOfStep } from '../../src/world/texel-code.mjs';
 
 /**
  * The colour a part is drawn with in the `ids` view, each of the three as a share of 1: the colour of its name
@@ -204,6 +204,59 @@ export function readTexels({ texels, ids = null, width, height, parts = [], time
     // a stand-in or of a surface with no pattern that no ruling names.
     pass: counts.measured > 0 && underBar === 0 && counts.standIn === 0 && unruled === 0,
   };
+}
+
+/** The name of a kind of mark by its row of TEXEL_KINDS. */
+export const kindName = (kind) => TEXEL_KINDS[kind] ?? `kind ${kind}, which the list does not hold`;
+
+/**
+ * Reads the kinds of the marks of one still (the lead's ruling TX-7 of Dec 14, 2026, point 5, way 1): three
+ * pictures of it, the same size, three bytes a pixel, rows from the top.
+ *   texels  the `texels` view as it always is: the number of each measured pixel
+ *   kinds   the `texels` view asked for with the word `kinds`: a measured pixel carries the row of TEXEL_KINDS of
+ *           its mark in the place of its number; every other pixel is as in `texels`
+ *   ids     the `ids` view; parts: the names of the parts the still was drawn from
+ *   times, bar  as for readTexels: a pixel is under the bar where its number, brought to the format, is under it
+ * For each part, as readTexels names it: its measured pixels and those under the bar, and the same for each kind
+ * among them, the kind with the most pixels first. `differ` counts the pixels where the two pictures are not of
+ * one class (or, for a class that is not measured, not of one row): they are in no part's row. It is 0 where the
+ * two are draws of one still. Nothing fails here: it is no gate.
+ */
+export function readKinds({ texels, kinds, ids, width, height, parts = [], times = 1, bar }) {
+  const pixels = width * height;
+  if (texels.length !== pixels * 3) throw new Error(`The texels picture holds ${texels.length} bytes, and ${width}x${height} pixels of three bytes are ${pixels * 3}.`);
+  if (!kinds || kinds.length !== texels.length) throw new Error(`The picture of the kinds holds ${kinds ? kinds.length : 'no'} bytes and the texels picture ${texels.length}: they are not one still.`);
+  if (!ids || ids.length !== texels.length) throw new Error(`The ids picture holds ${ids ? ids.length : 'no'} bytes and the texels picture ${texels.length}: they are not one still.`);
+  if (!(typeof bar === 'number' && bar > 0)) throw new Error('The bar (quality.measures.texelsPerPixelMin) is no number above 0.');
+  if (!(typeof times === 'number' && times > 0 && Number.isFinite(times))) throw new Error('The factor to the format is no number above 0.');
+  const partOf = partsByColour(parts);
+  const under = new Uint8Array(TEXEL_STEPS + 1);
+  for (let step = 0; step <= TEXEL_STEPS; step += 1) under[step] = numberOfStep(step) * times < bar ? 1 : 0;
+  const byPart = new Map();
+  let differ = 0;
+  let measured = 0;
+  for (let i = 0; i < pixels; i += 1) {
+    const read = decode(texels[i * 3], texels[i * 3 + 1], texels[i * 3 + 2]);
+    const kind = decode(kinds[i * 3], kinds[i * 3 + 1], kinds[i * 3 + 2]);
+    if (read.edge || kind.edge) { if (read.edge !== kind.edge) differ += 1; continue; }
+    if (read.cls !== kind.cls || (read.cls !== TEXEL_MEASURED && read.bits !== kind.bits)) { differ += 1; continue; }
+    if (read.cls !== TEXEL_MEASURED) continue;
+    measured += 1;
+    const name = partOf(ids[i * 3], ids[i * 3 + 1], ids[i * 3 + 2]) ?? NO_PART;
+    let row = byPart.get(name);
+    if (!row) byPart.set(name, (row = { pixels: 0, under: 0, kinds: new Map() }));
+    let of = row.kinds.get(kind.bits);
+    if (!of) row.kinds.set(kind.bits, (of = { pixels: 0, under: 0 }));
+    row.pixels += 1;
+    row.under += under[read.bits];
+    of.pixels += 1;
+    of.under += under[read.bits];
+  }
+  const rows = [...byPart.entries()].map(([part, row]) => ({
+    part, pixels: row.pixels, under: row.under,
+    kinds: [...row.kinds.entries()].map(([kind, of]) => ({ kind, name: kindName(kind), pixels: of.pixels, under: of.under })).sort((a, b) => b.pixels - a.pixels || a.kind - b.kind),
+  })).sort((a, b) => (a.part < b.part ? -1 : 1));
+  return { width, height, pixels, measured, differ, parts: rows };
 }
 
 /** A number as it is printed: three figures that count, cut off and never rounded up (a number under the bar is never printed as the bar). */

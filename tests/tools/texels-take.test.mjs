@@ -8,9 +8,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, lowestHoldingOf, lowestOf, recordPathOf, runTexelsTake, runsOf, underSumOf } from '../../tools/lib/texels-take.mjs';
+import { KINDS_WORD, MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, kindsOver, kindsPathOf, lowestHoldingOf, lowestOf, recordPathOf, runTexelsTake, runsOf, underSumOf } from '../../tools/lib/texels-take.mjs';
 import { idBytesOf, readTexels } from '../../tools/lib/texels-core.mjs';
-import { TEXEL_STAND_IN, bytesOf, encodeNumber, focalPx, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
+import { TEXEL_KINDS, TEXEL_MEASURED, TEXEL_STAND_IN, bytesOf, encodeNumber, focalPx, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
+import { TEXELS_KINDS, TEXELS_KINDS_ASKED, heldAtOf } from '../../src/world/texels.ts';
 
 const config = readConfig();
 const folder = mkdtempSync(join(tmpdir(), 'texels-take-'));
@@ -163,8 +164,9 @@ describe('a run over a take', () => {
           }
           // At the set distance every pixel reads one number, whatever the frame.
           const at = Buffer.alloc(width * height * 3);
-          for (let i = 0; i < width * height; i += 1) at.set(encodeNumber(1500), i * 3);
           const word = arg.word ?? null;
+          // Asked for the kinds: six pixels of the wall are of kind 1 and two of kind 3; the post is of kind 4.
+          for (let i = 0; i < width * height; i += 1) at.set(word === 'kinds' ? bytesOf(TEXEL_MEASURED, i < 6 ? 1 : i < 8 ? 3 : 4) : encodeNumber(1500), i * 3);
           if (word !== null) words.push(word);
           return { coded: { base64: texels.toString('base64'), width: arg.width, height: arg.height }, named: { base64: ids.toString('base64'), width: arg.width, height: arg.height }, partsCoded: ['wall', third], partsNamed: partsAfterIds, held: word === null ? null : { base64: at.toString('base64'), width: arg.width, height: arg.height }, word: word === null ? null : wordTaken(word) };
         },
@@ -327,8 +329,85 @@ describe('a run over a take', () => {
     await expect(run(pageOf({ third: 'hands.lantern', wordTaken: () => null }), { recordPath: join(folder, 'held-none.json') })).rejects.toThrow(/was asked for the `texels` view of frame 20 with the word "held:/);
   });
 
+  it('--kinds draws each part\'s lowest frame alone, from the kept record, and gives each part the kinds of its mark (TX-7, point 5, way 1)', async () => {
+    // The word is the one the look reads.
+    expect(KINDS_WORD).toBe(TEXELS_KINDS);
+    expect(heldAtOf(KINDS_WORD)).toBe(TEXELS_KINDS_ASKED);
+    expect(kindsPathOf('/x/whole.json')).toBe('/x/whole.kinds.json');
+    expect(kindsPathOf(recordPathOf('whole'))).toBe(rootPath('out', 'work', 'texels-take', 'whole.kinds.json'));
+    const path = join(folder, 'of-kinds.json');
+    await run(pageOf(), { recordPath: path });
+    const before = readFileSync(path);
+    // The record is of the site of commit a…; the kinds are drawn on the head of now, b….
+    const head = 'b'.repeat(40);
+    const kindsRun = (page, more = {}, flags = {}) => runTexelsTake({ flags: { texels: true, take: 'whole', kinds: true, ...flags }, config: small, capture: page.capture, readHead: () => head, readTake: () => take, recordPath: path, ...more });
+    const page = pageOf({ commit: head });
+    const { lines, kinds, record } = await kindsRun(page);
+    // The wall is lowest at frame 11 and the post at frame 20: those two alone are drawn, each with the word.
+    expect(page.drawn).toEqual([11, 20]);
+    expect(page.words).toEqual(['kinds', 'kinds']);
+    expect(page.session.options).toMatchObject({ mode: 'capture', tier: 'film', width, height, query: { scene: 'world' } });
+    // The record is not written; what the draws read lies beside it, with the site's commit and the record's key.
+    expect(readFileSync(path).equals(before)).toBe(true);
+    const keptAt = kindsPathOf(path);
+    expect(JSON.parse(readFileSync(keptAt, 'utf8'))).toEqual(kinds);
+    expect(kinds.key).toEqual({ commit: head, of: record.key });
+    expect(Object.keys(kinds.frames)).toEqual(['11', '20']);
+    // Every pixel of these small frames is under the bar at the format.
+    expect(kinds.frames[11]).toEqual({ differ: 0, parts: [['post', 4, 4, [[4, 4, 4]]], ['wall', 8, 8, [[1, 6, 6], [3, 2, 2]]]] });
+    const text = lines.join('\n');
+    expect(lines.every((line) => line.startsWith('texels take kinds: '))).toBe(true);
+    expect(lines[0]).toContain(`of the site of commit ${'a'.repeat(40)}): its frames are not drawn again and it is not written. The lowest frames of 2 of its 2 parts are 2 frames; each is drawn three times on the site of commit ${head}, at the film tier, ${width}x${height}`);
+    expect(lines[0]).toContain('2 frames drawn in this run in');
+    expect(lines[0]).toContain('0 kept from an earlier run of the same site and record');
+    expect(lines[0]).toContain('This is no gate and gives no pass line.');
+    TEXEL_KINDS.forEach((name, i) => expect(lines).toContain(`texels take kinds:   kind ${i}: ${name}`));
+    expect(text).toContain('are not of one class: 0 over the 2 frames');
+    expect(text).toContain('2 of 2 parts hold there the pixels and the count under the bar that the record holds.');
+    expect(lines).toContain(`texels take kinds:   kind 1, ${TEXEL_KINDS[1]}: 6; 6; 1`);
+    expect(lines).toContain(`texels take kinds:   kind 3, ${TEXEL_KINDS[3]}: 2; 2; 1`);
+    expect(lines).toContain(`texels take kinds:   kind 4, ${TEXEL_KINDS[4]}: 4; 4; 1`);
+    // The sum over pass 1 (frames 0, 10, 20): the wall 24 under the bar, the post 12. The wall is of two kinds.
+    expect(text).toContain('36 of 36 part pixels under the bar over 3 frames');
+    expect(lines).toContain(`texels take kinds:   given. kind 4, ${TEXEL_KINDS[4]}: 12; 33.33 in 100; 12; 1`);
+    expect(lines).toContain('texels take kinds:   given. parts of more than one kind: 24; 66.66 in 100; 24; 1');
+    expect(lines).toContain('texels take kinds:   half 1. wall: 24; frame 11; kind 1: 6, 6; kind 3: 2, 2; over the frames drawn: kinds 1, 3');
+    expect(lines).toContain('texels take kinds:   1. post: frame 20; kind 4: 4, 4');
+    expect(lines).toContain('texels take kinds:   2. wall: frame 11; kind 1: 6, 6; kind 3: 2, 2');
+    expect(lines.at(-1)).toContain('apart from the record');
+    // Over the frames drawn, a part's kinds summed.
+    const over = kindsOver(kinds.frames);
+    expect([...over.get('wall').kinds.entries()]).toEqual([[1, { pixels: 12, under: 12 }], [3, { pixels: 4, under: 4 }]]);
+    expect(over.get('post')).toMatchObject({ frames: 2 });
+    // A second run of the same site and record draws no frame again and says the same of each part.
+    const again = pageOf({ commit: head });
+    const two = await kindsRun(again);
+    expect(again.drawn).toEqual([]);
+    expect(two.lines[0]).toContain('0 frames drawn in this run');
+    expect(two.lines[0]).toContain('2 kept from an earlier run of the same site and record');
+    expect(two.lines.slice(1, -1)).toEqual(lines.slice(1, -1));
+    // Where the record holds other pixels of a part at its lowest frame than this run reads, the print names the part.
+    const moved = JSON.parse(before.toString('utf8'));
+    moved.frames[11].parts = moved.frames[11].parts.map((row) => (row[0] === 'wall' ? [row[0], row[1], 7, 7, row[4]] : row));
+    writeFileSync(join(folder, 'moved.json'), JSON.stringify(moved));
+    const other = await kindsRun(pageOf({ commit: head }), { recordPath: join(folder, 'moved.json') });
+    expect(other.lines.join('\n')).toContain('1 of 2 parts hold there the pixels and the count under the bar that the record holds; 1 do not');
+    expect(other.lines).toContain('texels take kinds:   other. wall: frame 11; 7, 7; 8, 8');
+    // What it cannot read truly it refuses.
+    await expect(kindsRun(pageOf({ commit: head }), {}, { record: true })).rejects.toThrow(/--kinds reads the kept record and draws each part's lowest frame alone: it goes with neither --record .* nor --fresh/);
+    await expect(kindsRun(pageOf({ commit: head }), {}, { fresh: true })).rejects.toThrow(/it goes with neither --record/);
+    await expect(kindsRun(pageOf({ commit: head }), {}, { kinds: 'x' })).rejects.toThrow(/--kinds takes no word/);
+    await expect(kindsRun(pageOf({ commit: head }), { recordPath: join(folder, 'no-such.json') })).rejects.toThrow(/There is no record at .*no-such\.json/);
+    await expect(kindsRun(pageOf({ commit: head }), { readTake: () => Buffer.from(JSON.stringify({ take: { preset: 'q', seed: 2, inputs: [], frames } })) })).rejects.toThrow(/is not the take the record at .* is of \(sha256 [0-9a-f]{64}\)\. Nothing was drawn\./);
+    await expect(kindsRun(pageOf({ commit: head }), { readTake: () => null })).rejects.toThrow(/There is no take at/);
+    await expect(kindsRun(pageOf({ commit: 'c'.repeat(40) }), { kindsPath: join(folder, 'k1.json') })).rejects.toThrow(/nothing was drawn: dist\/ was built from the commit c{40}/);
+    await expect(kindsRun(pageOf({ commit: head, built: ['ids'] }), { kindsPath: join(folder, 'k2.json') })).rejects.toThrow(/draws no `texels` view/);
+    await expect(kindsRun(pageOf({ commit: head, wordTaken: () => null }), { kindsPath: join(folder, 'k3.json') })).rejects.toThrow(/was asked for the `texels` view of frame 11 with the word "kinds"/);
+    expect(readFileSync(path).equals(before)).toBe(true);
+  });
+
   it('refuses loudly what it cannot read truly', async () => {
-    expect(TAKE_FLAGS).toEqual(['texels', 'take', 'tier', 'fresh', 'record']);
+    expect(TAKE_FLAGS).toEqual(['texels', 'take', 'tier', 'fresh', 'record', 'kinds']);
     await expect(run(pageOf(), { readTake: () => null })).rejects.toThrow(/There is no take at .*whole\.take\.json\. Make it first: npm run perform -- --take whole/);
     await expect(run(pageOf({ commit: 'c'.repeat(40) }))).rejects.toThrow(/nothing was drawn: dist\/ was built from the commit c{40}/);
     await expect(run(pageOf({ built: ['ids'] }))).rejects.toThrow(/draws no `texels` view/);

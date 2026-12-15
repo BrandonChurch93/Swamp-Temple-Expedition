@@ -23,18 +23,30 @@
 // `--record` prints the whole text from the kept record alone: no page is opened, nothing is drawn, and the take
 // file is not read: the take's sha256 in that print is the record's own (the same ruling, point 3 a).
 //
+// `--kinds` (the lead's ruling TX-7 of Dec 14, 2026, point 5, way 1): the kind of each part's mark. It reads the
+// kept record, draws none of its frames again, and draws each part's lowest frame alone three times (texels, ids,
+// and texels with the word `kinds`, by which a measured pixel carries the kind of its mark in the place of its
+// number: src/world/texels.ts, TEXELS_KINDS). It says where the pixels under the bar lie by kind: on sheets, or on
+// the patterns of code. What it reads is kept beside the record and apart from it; the record is not written.
+//
 // The site is drawn only where dist/ was built from the tree's head (./site-head.mjs).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { rootPath } from './config.mjs';
 import { ofHead } from './site-head.mjs';
-import { AT_LEAST_WORDS, HELD_PARTS, readTexels, shown } from './texels-core.mjs';
+import { AT_LEAST_WORDS, HELD_PARTS, kindName, readKinds, readTexels, shown } from './texels-core.mjs';
 import { heldWordOf } from './texels-run.mjs';
-import { NO_PATTERN, NO_PATTERN_NAMED, focalPx, formatTimes, numberOfStep } from '../../src/world/texel-code.mjs';
+import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_KINDS, focalPx, formatTimes, numberOfStep } from '../../src/world/texel-code.mjs';
 
 /** Every flag the command takes beside --texels and --take. */
-export const TAKE_FLAGS = ['texels', 'take', 'tier', 'fresh', 'record'];
+export const TAKE_FLAGS = ['texels', 'take', 'tier', 'fresh', 'record', 'kinds'];
+
+/**
+ * The word that asks the look for the kind of each measured pixel's mark (TX-7, point 5, way 1), as
+ * src/world/texels.ts reads it (TEXELS_KINDS, heldAtOf; tests/tools/texels-take.test.mjs holds the two together).
+ */
+export const KINDS_WORD = 'kinds';
 
 /**
  * The count of pixels at the format under which a part may be missed by the small frames (TX-2, point 9: "a part of
@@ -48,6 +60,9 @@ export const PLAIN_WATER_ROW = NO_PATTERN.findIndex((name) => name.startsWith('t
 
 /** Where the record of a take's run is kept: under out/work, which git ignores. */
 export const recordPathOf = (take) => rootPath('out', 'work', 'texels-take', `${take}.json`);
+
+/** Where what the draws of the kinds read is kept: beside the record of the take, and apart from it. */
+export const kindsPathOf = (recordPath) => `${recordPath.replace(/\.json$/, '')}.kinds.json`;
 
 /** The frames of pass 1: every `every`th from the first. */
 export function framesOfPassOne(frames, every) {
@@ -203,7 +218,7 @@ const wholeAbove0 = (v) => Number.isInteger(v) && v > 0;
  * take (`readTake`: the take's file as bytes, or null), its own record (`recordPath`) and its own clock.
  * Resolves to { lines, record }: the text and what was kept. `say` is handed a line of progress now and then.
  */
-export async function runTexelsTake({ flags, config, capture, readHead, readTake, recordPath, say = () => undefined, now = () => Date.now() }) {
+export async function runTexelsTake({ flags, config, capture, readHead, readTake, recordPath, kindsPath, say = () => undefined, now = () => Date.now() }) {
   const unknown = Object.keys(flags).filter((name) => !TAKE_FLAGS.includes(name));
   if (unknown.length > 0) throw new Error(`measure --texels --take does not know ${unknown.map((name) => `--${name}`).join(', ')}. Its flags are: ${TAKE_FLAGS.map((name) => `--${name}`).join(', ')}. Nothing was drawn.`);
   const name = flags.take;
@@ -221,6 +236,7 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
   if (!(typeof heldAtM === 'number' && heldAtM > 0 && Number.isFinite(heldAtM))) throw new Error('config/showcase.json does not hold quality.measures.texelsHeldAtM, a length above 0 in metres. Nothing was drawn.');
   const leastPx = m.texelsTakeLeastPx;
   if (!wholeAbove0(leastPx)) throw new Error('config/showcase.json does not hold quality.measures.texelsTakeLeastPx, a whole count of pixels above 0. Nothing was drawn.');
+  if (flags.kinds !== undefined) return kindsOfTake({ flags, config, name, capture, readHead, readTake, path: recordPath ?? recordPathOf(name), kindsPath: kindsPath ?? kindsPathOf(recordPath ?? recordPathOf(name)), numbers: { every, round, width, height, bar, heldAtM, leastPx }, say, now });
   if (flags.record !== undefined) return fromRecord({ flags, config, name, path: recordPath ?? recordPathOf(name), numbers: { every, round, width, height, bar, heldAtM, leastPx } });
   const folder = config.performer?.build?.takesFolder;
   if (typeof folder !== 'string') throw new Error('config/showcase.json does not hold performer.build.takesFolder. Nothing was drawn.');
@@ -322,6 +338,16 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
 function fromRecord({ flags, config, name, path, numbers }) {
   if (flags.record !== true) throw new Error('--record takes no word: npm run measure -- --texels --take whole --record. Nothing was read.');
   if (flags.fresh !== undefined) throw new Error('--record draws nothing and --fresh draws every frame again: give one of them. Nothing was read.');
+  const { record, key, format, ofOne, used, takePath } = loadRecord({ flags, config, name, path, numbers });
+  return { lines: linesOfTake({ name, takePath, takeSha: key.take.sha256, take: key.take, tier: key.tier, width: key.width, height: key.height, format, times: key.times, bar: key.bar, every: key.every, round: key.round, passOne: record.passOne, passTwo: record.passTwo, rows: lowestOf(used), ofOne, used, kept: 0, path, commit: key.commit, held: Array.isArray(record.held) ? record.held : [], heldAtM: key.heldAtM, leastPx: numbers.leastPx, seconds: null }), record };
+}
+
+/**
+ * The kept record of a take's run, read and held to what the print from it asks: a run that ended, of the numbers
+ * the config and the flags give now. Gives the record, its key, the format, the frames of the two passes as the run
+ * found them (`used`: frame to what it read) and the lowest of pass 1 (`ofOne`). The record is not written.
+ */
+function loadRecord({ flags, config, name, path, numbers }) {
   const shownPath = path.startsWith(rootPath()) ? path.slice(rootPath().length + 1) : path;
   if (!existsSync(path)) throw new Error(`There is no record at ${shownPath}. Make it first: npm run measure -- --texels --take ${name}. Nothing was read.`);
   let record;
@@ -344,7 +370,163 @@ function fromRecord({ flags, config, name, path, numbers }) {
   if (!ended || !two.every((index) => record.frames[index])) throw new Error(`The record at ${shownPath} is of a run that did not end. Nothing was printed of it. Let it end: npm run measure -- --texels --take ${name}.`);
   const used = Object.fromEntries([...one, ...two].map((index) => [index, record.frames[index]]));
   const takePath = `${config.performer?.build?.takesFolder}/${name}.take.json`;
-  return { lines: linesOfTake({ name, takePath, takeSha: key.take.sha256, take: key.take, tier: key.tier, width: key.width, height: key.height, format, times: key.times, bar: key.bar, every: key.every, round: key.round, passOne: record.passOne, passTwo: record.passTwo, rows: lowestOf(used), ofOne, used, kept: 0, path, commit: key.commit, held: Array.isArray(record.held) ? record.held : [], heldAtM: key.heldAtM, leastPx: numbers.leastPx, seconds: null }), record };
+  return { record, key, format, one, ofOne, used, takePath, shownPath };
+}
+
+/**
+ * What a frame's reading of the kinds keeps: the count of pixels where the two draws are not of one class, and for
+ * each part its measured pixels, those under the bar, and the same for each kind: `[kind, pixels, under]`.
+ */
+export function keptOfKinds(read) {
+  return { differ: read.differ, parts: read.parts.map((row) => [row.part, row.pixels, row.under, row.kinds.map((of) => [of.kind, of.pixels, of.under])]) };
+}
+
+/**
+ * Over the frames whose kinds were read: for each part the kinds of its pixels, summed (`kinds`: kind to pixels and
+ * those under the bar), and the count of those frames it is seen in. `frames`: frame index to keptOfKinds.
+ */
+export function kindsOver(frames) {
+  const parts = new Map();
+  for (const index of Object.keys(frames)) {
+    for (const [part, , , kinds] of frames[index].parts) {
+      let row = parts.get(part);
+      if (!row) parts.set(part, (row = { part, frames: 0, kinds: new Map() }));
+      row.frames += 1;
+      for (const [kind, pixels, under] of kinds) {
+        const of = row.kinds.get(kind) ?? { pixels: 0, under: 0 };
+        of.pixels += pixels;
+        of.under += under;
+        row.kinds.set(kind, of);
+      }
+    }
+  }
+  return parts;
+}
+
+/**
+ * `--kinds` (TX-7, point 5, way 1): the kind of each part's mark, drawn at the part's lowest frame alone. The kept
+ * record is read as `--record` reads it and none of its frames is drawn again; the take must be the one the record
+ * is of; the site is the tree's head. What the draws read is kept at `kindsPath`, apart from the record, with the
+ * site's commit and the record's key: a second run of the same site and record draws no frame again.
+ */
+async function kindsOfTake({ flags, config, name, capture, readHead, readTake, path, kindsPath, numbers, say, now }) {
+  if (flags.kinds !== true) throw new Error('--kinds takes no word: npm run measure -- --texels --take whole --kinds. Nothing was drawn.');
+  if (flags.record !== undefined || flags.fresh !== undefined) throw new Error('--kinds reads the kept record and draws each part\'s lowest frame alone: it goes with neither --record (which draws nothing) nor --fresh (which draws every frame of the take again). Nothing was drawn.');
+  const { record, key, format, one, used, takePath, shownPath } = loadRecord({ flags, config, name, path, numbers });
+  const rows = lowestOf(used);
+  const frames = [...new Set(rows.filter((row) => row.frame !== null).map((row) => row.frame))].sort((a, b) => a - b);
+  const bytes = readTake ? readTake(takePath) : existsSync(rootPath(takePath)) ? readFileSync(rootPath(takePath)) : null;
+  if (bytes === null) throw new Error(`There is no take at ${takePath}. Make it first: npm run perform -- --take ${name}. Nothing was drawn.`);
+  const takeSha = createHash('sha256').update(bytes).digest('hex');
+  if (takeSha !== key.take.sha256) throw new Error(`The take at ${takePath} (sha256 ${takeSha}) is not the take the record at ${shownPath} is of (sha256 ${key.take.sha256}). Nothing was drawn.`);
+  const take = JSON.parse(bytes.toString('utf8')).take;
+  const open = ofHead(capture.openShowcase, readHead);
+  const session = await open({ mode: 'capture', width: key.width, height: key.height, tier: key.tier, query: { scene: 'world' } });
+  const started = now();
+  try {
+    if (!(session.info?.world && session.info.world.drawn === true)) throw new Error('The page does not draw the world: the texels view is the world\'s. Nothing was read.');
+    const views = session.info?.diagnostics?.built;
+    if (!Array.isArray(views) || !views.includes('texels') || !views.includes('ids')) throw new Error(`The page's build draws no \`texels\` view of the world (its diagnostic views: ${Array.isArray(views) ? views.join(', ') : 'none named'}). Nothing was read.`);
+    const commit = session.info?.hashes?.commit ?? null;
+    let kept = { what: 'the kinds of the marks at each part\'s lowest frame of a take (tools/lib/texels-take.mjs, --kinds): what each frame read', key: { commit, of: key }, frames: {} };
+    let keptFrames = 0;
+    if (existsSync(kindsPath)) {
+      try {
+        const had = JSON.parse(readFileSync(kindsPath, 'utf8'));
+        if (JSON.stringify(had.key) === JSON.stringify(kept.key) && had.frames && typeof had.frames === 'object') {
+          kept = { ...kept, frames: had.frames };
+          keptFrames = frames.filter((index) => had.frames[index]).length;
+        }
+      } catch { /* What cannot be read is not gone on from. */ }
+    }
+    const keep = () => {
+      mkdirSync(dirname(kindsPath), { recursive: true });
+      writeFileSync(`${kindsPath}.part`, JSON.stringify(kept));
+      renameSync(`${kindsPath}.part`, kindsPath);
+    };
+    const loaded = await capture.loadTake(session, take);
+    if (loaded?.frames !== key.take.frames) throw new Error(`The page loaded the take with ${String(loaded?.frames)} frames, and the record names ${key.take.frames}. Nothing was read.`);
+    let drawn = 0;
+    for (const index of frames) {
+      if (kept.frames[index]) continue;
+      const got = await frameOf(session, { index, width: key.width, height: key.height, tier: key.tier, word: KINDS_WORD });
+      kept.frames[index] = keptOfKinds(readKinds({ texels: got.texels, kinds: got.held, ids: got.ids, width: got.width, height: got.height, parts: got.parts, times: key.times, bar: key.bar }));
+      drawn += 1;
+      if (drawn % 50 === 0) {
+        keep();
+        say(`texels take kinds: ${drawn} frames drawn of ${frames.length} asked, ${((now() - started) / 1000 / drawn).toFixed(2)} s a frame.`);
+      }
+    }
+    keep();
+    const sum = underSumOf(Object.fromEntries(one.map((index) => [index, used[index]])));
+    return { lines: linesOfKinds({ name, shownPath, kindsPath, key, format, commit, rows, frames, kinds: kept.frames, drawn, keptFrames, sum, seconds: (now() - started) / 1000 }), kinds: kept, record };
+  } finally {
+    await session.close();
+  }
+}
+
+/**
+ * The text of `--kinds`. `rows`: lowestOf over the record's frames; `frames`: the lowest frames, once each;
+ * `kinds`: frame to keptOfKinds; `sum`: underSumOf over pass 1 of the record.
+ */
+export function linesOfKinds({ name, shownPath, kindsPath, key, format, commit, rows, frames, kinds, drawn, keptFrames, sum, seconds }) {
+  const lines = [];
+  const say = (line) => lines.push(`texels take kinds: ${line}`);
+  const shownKinds = kindsPath.startsWith(rootPath()) ? kindsPath.slice(rootPath().length + 1) : kindsPath;
+  const in100 = (part, whole) => `${(Math.floor((10000 * part) / whole + 1e-9) / 100).toFixed(2)} in 100`;
+  const ofKinds = (list) => (list.length === 0 ? 'none' : list.map(([kind, pixels, under]) => `kind ${kind}: ${pixels}, ${under}`).join('; '));
+  const withFrame = rows.filter((row) => row.frame !== null);
+  say(`the kind of each part's mark (the lead's ruling TX-7 of Dec 14, 2026, point 5, way 1), at each part's lowest frame alone. The take ${name}, from the kept record (${shownPath}, of the site of commit ${key.commit ?? 'unnamed'}): its frames are not drawn again and it is not written. The lowest frames of ${withFrame.length} of its ${rows.length} parts are ${frames.length} frames; each is drawn three times on the site of commit ${commit ?? 'unnamed'}, at the ${key.tier} tier, ${key.width}x${key.height} (texels, ids, and texels with the word ${KINDS_WORD}: a measured pixel then carries the kind of its mark in the place of its number): ${drawn} frames drawn in this run in ${seconds.toFixed(0)} s${drawn > 0 ? ` (${(seconds / drawn).toFixed(2)} s a frame)` : ''}; ${keptFrames} kept from an earlier run of the same site and record. Numbers are read for the format ${format.name}, under the bar of ${key.bar}, as the record's are. This is no gate and gives no pass line.`);
+  say('the kinds (src/world/texel-code.mjs, TEXEL_KINDS); kinds 1 and 2 are of a surface that wears a sheet, kinds 3 to 5 of one that wears none:');
+  TEXEL_KINDS.forEach((kind, i) => say(`  kind ${i}: ${kind}`));
+  let differ = 0;
+  for (const index of frames) differ += kinds[index].differ;
+  say(`pixels where the draw of the kinds and the draw of the numbers are not of one class: ${differ} over the ${frames.length} frames (0 where the two are draws of one still). Such a pixel is in no part's row.`);
+  // Each part at its own lowest frame, against what the record holds of it there.
+  const own = new Map();
+  for (const row of withFrame) own.set(row.part, kinds[row.frame].parts.find(([part]) => part === row.part) ?? null);
+  const other = withFrame.filter((row) => { const now = own.get(row.part); return now === null || now[1] !== row.pixels || now[2] !== row.under; });
+  say(`each part at its lowest frame, held against the record: ${withFrame.length - other.length} of ${withFrame.length} parts hold there the pixels and the count under the bar that the record holds${other.length === 0 ? '.' : `; ${other.length} do not (the part; the frame; the record's pixels and those under the bar; this run's):`}`);
+  for (const row of other) { const now = own.get(row.part); say(`  other. ${row.part}: frame ${row.frame}; ${row.pixels}, ${row.under}; ${now === null ? 'not seen measured' : `${now[1]}, ${now[2]}`}`); }
+  // By kind, each part at its own lowest frame alone.
+  const byKind = new Map();
+  for (const row of withFrame) {
+    for (const [kind, pixels, under] of own.get(row.part)?.[3] ?? []) {
+      const of = byKind.get(kind) ?? { pixels: 0, under: 0, parts: 0 };
+      of.pixels += pixels; of.under += under; of.parts += 1;
+      byKind.set(kind, of);
+    }
+  }
+  say('by kind, each part at its own lowest frame alone (the kind; its pixels as drawn; of them under the bar; the parts that hold pixels of it there):');
+  for (const [kind, of] of [...byKind.entries()].sort((a, b) => a[0] - b[0])) say(`  kind ${kind}, ${kindName(kind)}: ${of.pixels}; ${of.under}; ${of.parts}`);
+  // The sum over pass 1 (TX-7, point 6), given to kinds by the kinds each part shows in the frames drawn here.
+  const over = kindsOver(Object.fromEntries(frames.map((index) => [index, kinds[index]])));
+  const given = new Map();
+  const give = (to, row) => { const of = given.get(to) ?? { under: 0, pixels: 0, parts: 0 }; of.under += row.under; of.pixels += row.pixels; of.parts += 1; given.set(to, of); };
+  const kindsOfPart = (part) => [...(over.get(part)?.kinds.keys() ?? [])].sort((a, b) => a - b);
+  for (const row of sum.parts) {
+    const has = kindsOfPart(row.part);
+    give(has.length === 0 ? 'none' : has.length === 1 ? has[0] : 'many', row);
+  }
+  say(`the sum over pass 1 of the record (TX-7, point 6: ${sum.under} of ${sum.pixels} part pixels under the bar over ${sum.frames} frames), given to the kinds. A part's pixels go whole to the one kind of its mark where every measured pixel of it in the frames drawn here (its own lowest frame, and each other part's lowest frame it is seen in) is of that one kind. That a part keeps its kind in the frames of pass 1, which are not drawn here, is taken and not read. (The kind; the pixels under the bar; their share of all under the bar, cut off and not rounded up; the part pixels; the parts):`);
+  const labelOf = (to) => (to === 'none' ? 'parts seen measured in no frame drawn here' : to === 'many' ? 'parts of more than one kind' : `kind ${to}, ${kindName(to)}`);
+  for (const to of [...given.keys()].sort((a, b) => (typeof a === 'number' ? a : a === 'many' ? 100 : 101) - (typeof b === 'number' ? b : b === 'many' ? 100 : 101))) {
+    const of = given.get(to);
+    say(`  given. ${labelOf(to)}: ${of.under}; ${sum.under > 0 ? in100(of.under, sum.under) : 'none'}; ${of.pixels}; ${of.parts}`);
+  }
+  if (sum.half > 0) {
+    say('the parts that hold half of the pixels under the bar over pass 1, the most first, each with the kinds of its mark (the part; its pixels under the bar over pass 1; its lowest frame; then each kind of its pixels in that frame, with the pixels and those under the bar; then, where the frames drawn here show it with other kinds as well, all its kinds):');
+    sum.parts.slice(0, sum.half).forEach((row, i) => {
+      const low = withFrame.find((r) => r.part === row.part);
+      const has = kindsOfPart(row.part);
+      const at = low ? own.get(row.part) : null;
+      say(`  half ${i + 1}. ${row.part}: ${row.under}; ${low ? `frame ${low.frame}` : 'no lowest frame'}; ${at ? ofKinds(at[3]) : 'not seen measured'}${has.length > 1 ? `; over the frames drawn: kinds ${has.join(', ')}` : ''}`);
+    });
+  }
+  say('each part at its lowest frame, in the order of the record\'s print, lowest first (the part; the frame; each kind of its pixels there, with the pixels and those under the bar):');
+  withFrame.forEach((row, i) => { const at = own.get(row.part); say(`  ${i + 1}. ${row.part}: frame ${row.frame}; ${at ? ofKinds(at[3]) : 'not seen measured'}`); });
+  say(`what the draws read is kept at ${shownKinds} (git ignores out/work), apart from the record; the whole run took ${seconds.toFixed(0)} s.`);
+  return lines;
 }
 
 /**

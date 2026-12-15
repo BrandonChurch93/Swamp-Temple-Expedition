@@ -12,8 +12,8 @@ import { readLook } from '../../src/world/look.ts';
 import { tileOf } from '../../src/world/maps.ts';
 import { WordsDrawer, wordsNumbers } from '../../src/core/words.ts';
 import { SECOND_SHEETS, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
-import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_CLASSES, TEXEL_CODE_GLSL, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_MOST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, bytesOf, checkOf, decode, encodeNumber, focalPx, focalPxOfHeight, formatTimes, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
-import { TEXELS_HELD, TEXELS_KEY, TEXELS_SKY, TEXELS_STAND_IN, TEXELS_SUMS_SHARE, TEXELS_WORDS, TILE_KEY, heldAtOf, isWordsSheet, heldWord, noPatternMark, recipeMark, roomWaterMarks, sheetsDrawn, swampWaterMark, tileOfRow, waterMark, wayOf, type TexelsMark } from '../../src/world/texels.ts';
+import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_CLASSES, TEXEL_CODE_GLSL, TEXEL_KINDS, TEXEL_KIND_FINE, TEXEL_KIND_GRAIN, TEXEL_KIND_SHEET_MAPPED, TEXEL_KIND_SHEET_TILED, TEXEL_KIND_UNNAMED, TEXEL_KIND_WATER, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_MOST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, bytesOf, checkOf, decode, encodeNumber, focalPx, focalPxOfHeight, formatTimes, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
+import { TEXELS_HELD, TEXELS_KEY, TEXELS_KINDS, TEXELS_KINDS_ASKED, TEXELS_SKY, TEXELS_STAND_IN, TEXELS_SUMS_SHARE, TEXELS_WORDS, TILE_KEY, heldAtOf, isWordsSheet, heldWord, noPatternMark, recipeMark, roomWaterMarks, sheetsDrawn, swampWaterMark, tileOfRow, waterMark, wayOf, type TexelsMark } from '../../src/world/texels.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
@@ -313,13 +313,47 @@ describe('what the look says of a surface for the view', () => {
   };
 
   it('a surface with no sheet is measured by its recipe; with sheets and the table\'s tileM by the finest sheet drawn, the coarser of its two ways', () => {
-    expect(wayOf(worn({}), null)).toEqual({ way: 'point', pointM: 0.03, from: 'surfaces.fineM' });
+    expect(wayOf(worn({}), null)).toEqual({ way: 'point', pointM: 0.03, from: 'surfaces.fineM', kind: TEXEL_KIND_UNNAMED });
     // Colour 2048 and height 1024 over 1.5 m by 2 m: the finer is the colour; its coarser way is 2 m over 2048.
     expect(wayOf(worn({ map: sheet(2048, 2048), bumpMap: sheet(1024, 1024) }, [1.5, 2]), null)).toMatchObject({ way: 'point', pointM: 2 / 2048 });
     // A height sheet finer than the colour counts where it is drawn.
     expect(wayOf(worn({ map: sheet(512, 512), normalMap: sheet(2048, 2048) }, [1, 1]), null)).toMatchObject({ way: 'point', pointM: 1 / 2048 });
     // A sheet that is not square: each way by its own count of points.
     expect(wayOf(worn({ map: sheet(1024, 512) }, [1, 1]), null)).toMatchObject({ way: 'point', pointM: 1 / 512 });
+  });
+
+  it('the kind of a mark (TX-7, point 5, way 1): a sheet by the table\'s tileM, a sheet by the mesh\'s own mapping, or the pattern of the code its maker names; the word kinds asks for it', () => {
+    expect(TEXEL_KINDS).toHaveLength(6);
+    expect([TEXEL_KIND_UNNAMED, TEXEL_KIND_SHEET_TILED, TEXEL_KIND_SHEET_MAPPED, TEXEL_KIND_FINE, TEXEL_KIND_GRAIN, TEXEL_KIND_WATER]).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(TEXEL_KINDS[TEXEL_KIND_SHEET_TILED]).toContain('tileM');
+    expect(TEXEL_KINDS[TEXEL_KIND_SHEET_MAPPED]).toContain('own mapping');
+    expect(TEXEL_KINDS[TEXEL_KIND_FINE]).toContain('surfaces.fineM');
+    expect(TEXEL_KINDS[TEXEL_KIND_GRAIN]).toContain('grainM');
+    expect(TEXEL_KINDS[TEXEL_KIND_WATER]).toContain('water');
+    // The makers of a mark name its kind.
+    expect(recipeMark('a', 0.03, [0.4, 0.05])).toMatchObject({ kind: TEXEL_KIND_FINE });
+    expect(recipeMark('a', 0.03, [0.4, 0.004])).toMatchObject({ kind: TEXEL_KIND_GRAIN });
+    expect(waterMark([{ lengthM: 3, strength: 1, from: 'long' }], 'a recipe')).toMatchObject({ kind: TEXEL_KIND_WATER });
+    for (const name of surfaceNames(look)) {
+      const mark = markOf(surfaceMaterial(name, look, facts, 'attribute'));
+      const row = lookFile.surfaces.byName[name];
+      expect(mark, name).toMatchObject({ kind: Math.min(row.grainM[0], row.grainM[1]) < lookFile.surfaces.fineM ? TEXEL_KIND_GRAIN : TEXEL_KIND_FINE });
+    }
+    // The way a material is written carries the kind: a sheet's own where it wears one, else the mark's.
+    const marked = (mark: TexelsMark, maps: Partial<Record<'map' | 'normalMap' | 'bumpMap', THREE.Texture>> = {}, tile?: [number, number]) => { const m = worn(maps, tile); m.userData[TEXELS_KEY] = mark; return m; };
+    const grain = recipeMark('a', 0.03, [0.4, 0.004]);
+    expect(wayOf(marked(grain), null)).toMatchObject({ way: 'point', kind: TEXEL_KIND_GRAIN });
+    expect(wayOf(marked(grain, { map: sheet(512, 512) }, [1, 1]), null)).toMatchObject({ way: 'point', kind: TEXEL_KIND_SHEET_TILED });
+    expect(wayOf(marked(grain, { map: sheet(512, 512) }), null)).toMatchObject({ way: 'mapped', kind: TEXEL_KIND_SHEET_MAPPED });
+    // A sheet that is not read yet is not drawn: the kind is the mark's until it is.
+    expect(wayOf(marked(grain, { map: new THREE.Texture() }, [1, 1]), null)).toMatchObject({ way: 'point', kind: TEXEL_KIND_GRAIN });
+    // A mark whose maker names no kind, or one the list does not hold, is of the row of no named kind.
+    for (const kind of [undefined, 0, 6, -1, 1.5]) expect(wayOf(marked({ is: 'measured', pointM: 0.03, from: 'x', kind }), null), String(kind)).toMatchObject({ way: 'point', kind: TEXEL_KIND_UNNAMED });
+    // The word: `kinds`, whole and alone.
+    expect(TEXELS_KINDS).toBe('kinds');
+    expect(heldAtOf(TEXELS_KINDS)).toBe(TEXELS_KINDS_ASKED);
+    for (const word of ['kind', 'Kinds', 'kinds ', 'kinds:1', 'held:0.6 kinds']) expect(() => heldAtOf(word), word).toThrow(/none of its own/);
+    expect(() => heldAtOf('sun')).toThrow(/Its words are held: and a distance above 0 in metres.*and kinds/);
   });
 
   it('a sheet whose row names no tileM is measured from the mesh\'s own mapping, with the size of the finest sheet drawn', () => {

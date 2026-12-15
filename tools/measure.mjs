@@ -11,6 +11,9 @@
 //                                                           record, which lets a stopped run go on, lies in out/work/texels-take/
 //   npm run measure -- --texels --take whole --record        the same text from that kept record alone: nothing is drawn (the lead's
 //                                                           ruling TX-6 of Dec 14, 2026, point 8)
+//   npm run measure -- --texels --take whole --kinds         the kind of each part's mark, from that record and three draws of each
+//                                                           part's lowest frame alone (the lead's ruling TX-7 of Dec 14, 2026,
+//                                                           point 5, way 1): text only, no pass line, in no gate
 // Every measure is read by code from unmarked files. Nothing is drawn on a picture or on a render to measure it:
 // the places of the patches are numbers in the record. A measure has no opinion in it and decides nothing.
 import { existsSync, readFileSync } from 'node:fs';

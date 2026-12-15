@@ -71,6 +71,30 @@ export const NO_PATTERN = Object.freeze([
 export const NO_PATTERN_NAMED = Object.freeze([1, 3]);
 
 /**
+ * The kinds of mark a measured surface has (the lead's ruling TX-7 of Dec 14, 2026, point 5, way 1): what one
+ * texture point of it is the size of. Where the view is asked for with its word `kinds` (./texels.ts, TEXELS_KINDS),
+ * a measured pixel carries in its 11 bits the index of its row here in place of its number; every other pixel is
+ * written as it always is. Rows 1 and 2 are of a surface that wears a sheet: a number under the bar there says the
+ * sheet has too few points for the place it lies on. Rows 3 to 5 are of a surface that wears none: one texture point
+ * of it is the smallest width of a pattern its own drawing code lays over the whole of it. Row 0 is a measured mark
+ * whose maker names no kind.
+ */
+export const TEXEL_KINDS = Object.freeze([
+  'a pattern of the surface\'s code whose mark names no kind',
+  'a sheet, laid as large as the table\'s tileM says',
+  'a sheet, laid by the mesh\'s own mapping',
+  'no sheet: the fine speckle of the surface\'s code (surfaces.fineM of config/look.json)',
+  'no sheet: the grain of the surface\'s code (surfaces.byName, grainM, of config/look.json)',
+  'no sheet: a wave of a water\'s recipe (water of config/look.json)',
+]);
+export const TEXEL_KIND_UNNAMED = 0;
+export const TEXEL_KIND_SHEET_TILED = 1;
+export const TEXEL_KIND_SHEET_MAPPED = 2;
+export const TEXEL_KIND_FINE = 3;
+export const TEXEL_KIND_GRAIN = 4;
+export const TEXEL_KIND_WATER = 5;
+
+/**
  * The share of a water's strongest wave at or over which a wave of its recipe counts as drawn (the lead's ruling
  * TX-2 of Dec 14, 2026, point 6 e): one texture point of a water is the finest length its recipe draws over the
  * whole sheet at this share of its strongest or more, octaves counted. Named here, in the one file the view and its
