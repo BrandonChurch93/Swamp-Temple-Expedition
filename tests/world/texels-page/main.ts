@@ -22,7 +22,8 @@ interface Wall {
   /** A second, coarser colour sheet beside a finer normal or height sheet. */
   colourPx?: [number, number];
   /** What the code that makes the material says of it; with none the material is one the look did not make. */
-  mark?: 'recipe' | 'sky' | 'standIn' | 'noPattern' | 'none';
+  /** `words`: a sheet as the words' own drawer makes one (src/core/words.ts): a raw program that reads its letters from `uLetters`, with no mark. */
+  mark?: 'recipe' | 'sky' | 'standIn' | 'noPattern' | 'none' | 'words';
   fineM?: number;
   grainM?: [number, number];
   /** A card: cut by its sheet's alpha, which is 0 on the left half of the sheet and 1 on the right. */
@@ -63,6 +64,12 @@ function wallOf(wall: Wall): THREE.Mesh {
     if (wall.quarterTurn) uv.setXY(i, v, u);
     else uv.setXY(i, u, v);
   }
+  if (wall.mark === 'words') {
+    const words = new THREE.Mesh(shape, new THREE.RawShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, uniforms: { uLetters: { value: sheet([64, 16], false) } } }));
+    words.position.set(...wall.at);
+    words.rotation.y = (wall.yawDegrees * Math.PI) / 180;
+    return words;
+  }
   const material = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide });
   material.name = `wall ${wall.mark ?? 'recipe'}`;
   const marks: Record<string, TexelsMark | null> = {
@@ -71,6 +78,7 @@ function wallOf(wall: Wall): THREE.Mesh {
     standIn: TEXELS_STAND_IN,
     noPattern: noPatternMark('water that flies'),
     none: null,
+    words: null,
   };
   const mark = marks[wall.mark ?? 'recipe'];
   if (mark) material.userData[TEXELS_KEY] = mark;

@@ -43,6 +43,12 @@
 // material the look did not make); no pattern (a surface of the look whose code lays no pattern at all: each by
 // its row of NO_PATTERN, for the lead's ruling). This file decides no exemption: a surface is what the code that
 // makes its material says of it.
+//
+// THE WORDS SHOWN TO THE WALKER (the lead's ruling TX-7 of Dec 14, 2026, point 3) are no stand-in. The drawer of
+// stand-ins leaves their sheets in the scene for a view of the look's (src/core/standins.ts), one mesh for each
+// line (src/core/words.ts, WordsDrawer); the look did not make their material and lays no mark on it. The view
+// knows a sheet of words by what it is (isWordsSheet) and writes it as a row of its own among the surfaces of no
+// pattern, the whole sheet as the drawer lays it, never as a stand-in.
 import * as THREE from 'three';
 import { NO_PATTERN, TEXEL_CODE_GLSL, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf } from './texel-code.mjs';
 
@@ -104,6 +110,22 @@ export function noPatternMark(startsWith: string): TexelsMark {
   const row = NO_PATTERN.findIndex((name, i) => i > 0 && name.startsWith(startsWith));
   if (row < 0) throw new Error(`NO_PATTERN of src/world/texel-code.mjs has no row that begins "${startsWith}".`);
   return { is: 'noPattern', row };
+}
+
+/** The mark of the words shown to the walker in the world (TX-7, point 3): their own row of NO_PATTERN. */
+export const TEXELS_WORDS: TexelsMark = Object.freeze(noPatternMark('the words shown to the walker'));
+
+/**
+ * Whether a material is the sheet of a line of the words shown to the walker, as the words' own drawer makes it
+ * (src/core/words.ts, WordsDrawer.build: a raw program of its own that reads the line's letters from the sheet
+ * `uLetters`). The look did not make it and lays no mark on it, so the view knows it by this alone;
+ * tests/world/texel-code.test.ts holds the two together with a line made by that drawer.
+ */
+export function isWordsSheet(material: THREE.Material): boolean {
+  const raw = material as THREE.RawShaderMaterial;
+  if (raw.isRawShaderMaterial !== true) return false;
+  const letters = (raw.uniforms as Record<string, { value: unknown } | undefined> | undefined)?.uLetters?.value as { isTexture?: unknown } | null | undefined;
+  return letters?.isTexture === true;
 }
 
 /**
@@ -237,7 +259,9 @@ export type TexelsWay =
 
 export function wayOf(material: THREE.Material, meshMark: TexelsMark | null): TexelsWay {
   const mark = meshMark ?? ((material.userData as Record<string, unknown>)[TEXELS_KEY] as TexelsMark | undefined) ?? null;
-  // A material the look did not make and did not mark is the stand-in drawer's own.
+  // The sheet of a line of words carries no mark: it is told by what it is, and is no stand-in (TX-7, point 3).
+  if (mark === null && isWordsSheet(material)) return { way: 'fixed', cls: TEXEL_NO_PATTERN, bits: (TEXELS_WORDS as { row: number }).row };
+  // Any other material the look did not make and did not mark is the stand-in drawer's own.
   if (mark === null || mark.is === 'standIn') return { way: 'fixed', cls: TEXEL_STAND_IN, bits: 0 };
   if (mark.is === 'noSurface') return { way: 'fixed', cls: TEXEL_NO_SURFACE, bits: 0 };
   if (mark.is === 'noPattern') return { way: 'fixed', cls: TEXEL_NO_PATTERN, bits: mark.row };

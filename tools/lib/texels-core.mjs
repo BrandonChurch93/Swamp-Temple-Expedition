@@ -99,7 +99,8 @@ function valuesOf(steps, pixels) {
  *   times   what a number of the picture as drawn is multiplied by to be the format's (formatTimes)
  *   bar     quality.measures.texelsPerPixelMin
  *   ruled   the rows of NO_PATTERN that a ruling of the lead's names (NO_PATTERN_NAMED: TX-3, point 1 a, water that
- *           flies): a pixel of such a row is let through and counted, with its share of the view
+ *           flies; TX-7, point 3, the words shown to the walker): a pixel of such a row is let through and counted,
+ *           with its share of the view
  *   held    the `texels` view of the same still drawn at a set distance (TX-2, point 7), or null
  *   heldParts  the parts that are given at that distance as well (HELD_PARTS)
  *   waters  the parts that hold a sheet of water (the record's list: `sheets` above 0)
@@ -195,7 +196,7 @@ export function readTexels({ texels, ids = null, width, height, parts = [], time
     underBar, underShare: counts.measured > 0 ? underBar / counts.measured : null,
     underBarDrawn,
     edgeShare: pixels > 0 ? counts.edge / pixels : 0,
-    parts: rows, lowest: rows.slice(0, 10), noPattern: plain, unruled, named: namedPixels, namedShare: pixels > 0 ? namedPixels / pixels : 0,
+    parts: rows, lowest: rows.slice(0, 10), noPattern: plain, unruled, named: namedPixels, namedShare: pixels > 0 ? namedPixels / pixels : 0, namedRows: [...ruled],
     heldRead: held !== null, heldParts: [...heldParts],
     held: rows.filter((row) => heldSet.has(row.part)),
     waters: rows.filter((row) => row.water === true).map((row) => row.part),
@@ -235,7 +236,7 @@ export function linesOf(got, { view, tier, format, drawn, heldAtM = null, readAt
   const c = got.counts;
   lines.push(`texels: ${view} at the ${tier} tier, read for the format ${format.name}: ${format.width}x${format.height}, ${shown(format.fovWidthDegrees)} degrees wide (one pixel takes 1 part in ${format.focalPx.toFixed(1)} of the distance at the picture's middle). Drawn at ${drawn.width}x${drawn.height} with a view ${Number(drawn.fovWidthDegrees.toFixed(3))} degrees wide: each number is the drawn picture's times ${Number(got.times.toFixed(6))}.`);
   if (got.times !== 1) lines.push(`texels: the picture as drawn is not the format's (its size or its camera's width of view): the factor to the format is ${Number(got.times.toFixed(6))}; as drawn, with no factor, ${got.underBarDrawn} of ${c.measured} measured pixels are under the bar (${hundredths(c.measured > 0 ? got.underBarDrawn / c.measured : null)}). The pass line is reckoned for the format alone.`);
-  lines.push(`texels: ${got.pixels} pixels: measured ${c.measured}, no surface ${c.noSurface}, stand-in ${c.standIn}, no pattern ${c.noPattern}; edge ${c.edge} (blended, read as no number). Of the pixels of no pattern, ${got.named} are of a surface the lead has named (water that flies), let through and counted: ${hundredths(got.namedShare)} of the view.`);
+  lines.push(`texels: ${got.pixels} pixels: measured ${c.measured}, no surface ${c.noSurface}, stand-in ${c.standIn}, no pattern ${c.noPattern}; edge ${c.edge} (blended, read as no number). Of the pixels of no pattern, ${got.named} are of a surface the lead has named (${got.namedRows.map((row) => (NO_PATTERN[row] ?? `row ${row}`).split(' (')[0]).join('; ')}), let through and counted: ${hundredths(got.namedShare)} of the view.`);
   if (got.edgeShare > EDGE_SAID_SHARE) lines.push(`texels: edge pixels are more than ${EDGE_SAID_SHARE * 1000} in 1000 of the picture: ${c.edge} of ${got.pixels} (${(1000 * got.edgeShare).toFixed(2)} in 1000). They fail nothing; no number is read from them.`);
   const floor = got.atLeast > 0 ? `; apart from it ${got.atLeast} measured pixels are at the least the code carries (${TEXEL_LEAST} or less: ${AT_LEAST_WORDS}), and count under the bar` : '';
   lines.push(`texels: the least number: ${c.measured === 0 ? 'none (no pixel is measured)' : got.least === null ? 'none above the least the code carries' : `${shown(got.least.number)} texture points per pixel`}${floor}.`);

@@ -51,20 +51,24 @@ const LOG_MOST = Math.log2(TEXEL_MOST);
  * a row mends and no ruling; row 1, water that flies (drops, spray, the torrents' flying water), is named
  * (NO_PATTERN_NAMED); row 2 is not named: it fails, since a sheet of water with no pattern in a judged view is
  * unfinished work, and a finished water that reads so only because the view does not know its drawing program is
- * given a row for that program.
+ * given a row for that program. Row 3, the words shown to the walker in the world, is named by the lead's ruling TX-7
+ * of Dec 14, 2026, point 3: they are no stand-in and are never counted as one; a row of their own among the
+ * surfaces of no pattern, treated as those are.
  */
 export const NO_PATTERN = Object.freeze([
   'a material the texels view has no row for',
   'water that flies (src/world/flying.ts: one plain tone a surface, no pattern)',
   'the plain tone of a sheet of water that no room\'s water holds (src/world/pool.ts, wearPlain)',
+  'the words shown to the walker in the world (src/core/words.ts: one sheet for each line; letters, and no pattern of a surface)',
 ]);
 
 /**
- * The rows of NO_PATTERN that the lead has named (TX-3 of Dec 14, 2026, point 1 a: water that flies). A pixel of a
- * named row is let through and counted: it fails nothing, and the reader prints the count of such pixels and their
- * share of the view, so that a view made mostly of them shows it.
+ * The rows of NO_PATTERN that the lead has named (TX-3 of Dec 14, 2026, point 1 a: water that flies; TX-7 of
+ * Dec 14, 2026, point 3: the words shown to the walker). A pixel of a named row is let through and counted: it
+ * fails nothing, and the reader prints the count of such pixels and their share of the view, so that a view made
+ * mostly of them shows it.
  */
-export const NO_PATTERN_NAMED = Object.freeze([1]);
+export const NO_PATTERN_NAMED = Object.freeze([1, 3]);
 
 /**
  * The share of a water's strongest wave at or over which a wave of its recipe counts as drawn (the lead's ruling

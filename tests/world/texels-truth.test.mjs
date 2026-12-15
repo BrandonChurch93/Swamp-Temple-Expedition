@@ -316,12 +316,14 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
     expect(read.number).toBeGreaterThanOrEqual(hand * (1 - WITHIN));
   });
 
-  it('every pixel has its class, exactly: no surface where nothing stands and on the sky, stand-in on a stand-in and on a material the look did not make, no pattern by its name; a card is cut by its sheet', async () => {
+  it('every pixel has its class, exactly: no surface where nothing stands and on the sky, stand-in on a stand-in and on a material the look did not make, no pattern by its name, the words shown to the walker by theirs; a card is cut by its sheet', async () => {
     const got = await drawn([
       { at: [-2.1, 0.9, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'sky' },
       { at: [-0.7, 0.9, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'standIn' },
       { at: [0.7, 0.9, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'none' },
       { at: [2.1, 0.9, -4], yawDegrees: 0, sizeM: [1, 0.8], mark: 'noPattern' },
+      // A sheet of the words shown to the walker, between the stand-in and the material the look did not make (TX-7, point 3).
+      { at: [0, 0.9, -4], yawDegrees: 0, sizeM: [0.3, 0.8], mark: 'words' },
       // A card whose sheet lies once over it: its left half is cut away, and the wall behind it shows there.
       { at: [0, -0.8, -4], yawDegrees: 0, sizeM: [2, 1.2], sheetPx: [256, 256], repeats: [1, 1], card: true },
       { at: [0, -0.8, -5], yawDegrees: 0, sizeM: [2.4, 1.3], mark: 'standIn' },
@@ -334,6 +336,10 @@ describe('the texels view, held to hand numbers (TX-1, rule 10)', () => {
     const plain = got.at(...pixelAt(2.1, 0.9));
     expect(plain.cls).toBe(TEXEL_NO_PATTERN);
     expect(NO_PATTERN[plain.bits]).toMatch(/^water that flies/);
+    // The words shown to the walker are no stand-in: their own row among the surfaces of no pattern.
+    const words = got.at(...pixelAt(0, 0.9));
+    expect(words.cls).toBe(TEXEL_NO_PATTERN);
+    expect(NO_PATTERN[words.bits]).toMatch(/^the words shown to the walker/);
     expect(got.at(...pixelAt(0, 0.1))).toEqual({ edge: false, cls: TEXEL_NO_SURFACE, bits: 0 });
     expect(got.at(...pixelAt(0.5, -0.8)).cls).toBe(TEXEL_MEASURED);
     expect(got.at(...pixelAt(-0.5, -0.8)).cls).toBe(TEXEL_STAND_IN);

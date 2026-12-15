@@ -10,9 +10,10 @@ import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
 import { tileOf } from '../../src/world/maps.ts';
+import { WordsDrawer, wordsNumbers } from '../../src/core/words.ts';
 import { SECOND_SHEETS, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
-import { NO_PATTERN, TEXEL_CLASSES, TEXEL_CODE_GLSL, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_MOST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, bytesOf, checkOf, decode, encodeNumber, focalPx, focalPxOfHeight, formatTimes, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
-import { TEXELS_HELD, TEXELS_KEY, TEXELS_SKY, TEXELS_STAND_IN, TEXELS_SUMS_SHARE, TILE_KEY, heldAtOf, heldWord, noPatternMark, recipeMark, roomWaterMarks, sheetsDrawn, swampWaterMark, tileOfRow, waterMark, wayOf, type TexelsMark } from '../../src/world/texels.ts';
+import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_CLASSES, TEXEL_CODE_GLSL, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_MOST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, bytesOf, checkOf, decode, encodeNumber, focalPx, focalPxOfHeight, formatTimes, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
+import { TEXELS_HELD, TEXELS_KEY, TEXELS_SKY, TEXELS_STAND_IN, TEXELS_SUMS_SHARE, TEXELS_WORDS, TILE_KEY, heldAtOf, isWordsSheet, heldWord, noPatternMark, recipeMark, roomWaterMarks, sheetsDrawn, swampWaterMark, tileOfRow, waterMark, wayOf, type TexelsMark } from '../../src/world/texels.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
@@ -222,6 +223,34 @@ describe('what the look says of a surface for the view', () => {
     expect(wayOf(new THREE.MeshStandardMaterial(), null)).toEqual({ way: 'fixed', cls: TEXEL_STAND_IN, bits: 0 });
     expect(wayOf(new THREE.MeshBasicMaterial(), TEXELS_SKY)).toEqual({ way: 'fixed', cls: TEXEL_NO_SURFACE, bits: 0 });
     expect(wayOf(new THREE.MeshBasicMaterial(), noPatternMark('the plain tone'))).toEqual({ way: 'fixed', cls: TEXEL_NO_PATTERN, bits: 2 });
+  });
+
+  it('the words shown to the walker are no stand-in: a line made by the words\' own drawer is of their own row among the surfaces of no pattern, a row the lead has named (TX-7, point 3)', () => {
+    expect(NO_PATTERN[3]).toMatch(/^the words shown to the walker/);
+    expect(NO_PATTERN[3]).toContain('src/core/words.ts');
+    expect(TEXELS_WORDS).toEqual({ is: 'noPattern', row: 3 });
+    expect(NO_PATTERN_NAMED).toEqual([1, 3]);
+    // A line as the words' own drawer makes it (src/core/words.ts, WordsDrawer), with a font of one square letter.
+    const square = { capHeight: 100, glyph: () => ({ advance: 120, path: [{ type: 'M' as const, x: 10, y: 0 }, { type: 'L' as const, x: 110, y: 0 }, { type: 'L' as const, x: 110, y: 100 }, { type: 'L' as const, x: 10, y: 100 }, { type: 'Z' as const }] }) };
+    const config = read('config/showcase.json');
+    const drawer = new WordsDrawer(wordsNumbers(config.engine, config.world.tickHz), () => square);
+    drawer.show([{ is: 'words', id: 'a.line', unit: 'landing', text: 'HH', at: [0, 1.5, -2], letterHeightM: 0.05 }], [0, 1.6, 0]);
+    const sheets = drawer.group.children as THREE.Mesh[];
+    expect(sheets).toHaveLength(1);
+    expect(sheets[0].isMesh).toBe(true);
+    const material = sheets[0].material as THREE.Material;
+    // The look made no such material and laid no mark on it: the view knows the sheet by what it is.
+    expect((material.userData as Record<string, unknown>)[TEXELS_KEY]).toBeUndefined();
+    expect(isWordsSheet(material)).toBe(true);
+    expect(wayOf(material, null)).toEqual({ way: 'fixed', cls: TEXEL_NO_PATTERN, bits: 3 });
+    // A mark on the mesh is still the first word.
+    expect(wayOf(material, TEXELS_STAND_IN)).toEqual({ way: 'fixed', cls: TEXEL_STAND_IN, bits: 0 });
+    // Any other material the look did not make stays a stand-in: a raw program with no letters, a standard one.
+    expect(isWordsSheet(new THREE.RawShaderMaterial())).toBe(false);
+    expect(wayOf(new THREE.RawShaderMaterial(), null)).toEqual({ way: 'fixed', cls: TEXEL_STAND_IN, bits: 0 });
+    expect(wayOf(new THREE.RawShaderMaterial({ uniforms: { uLetters: { value: null } } }), null)).toEqual({ way: 'fixed', cls: TEXEL_STAND_IN, bits: 0 });
+    expect(wayOf(new THREE.ShaderMaterial({ uniforms: { uLetters: { value: new THREE.Texture() } } }), null)).toEqual({ way: 'fixed', cls: TEXEL_STAND_IN, bits: 0 });
+    expect(isWordsSheet(new THREE.MeshStandardMaterial())).toBe(false);
   });
 
   it('recipeMark takes the least of the three and names where it stands', () => {
