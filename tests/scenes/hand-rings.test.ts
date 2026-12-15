@@ -8,6 +8,14 @@
 // A water is a water of the ground, or one that a system moves as it stood at the tick before (the rooms of the
 // escape): the scenes read both, and so does the reckoning of this file, by the shapes and by nothing of the
 // scenes' own.
+// And the hand's way against the water (the lead's ruling HR-9 of Dec 14, 2026; src/scenes/water.ts): on the
+// landing's ride a hand held still against his body under the surface says its acts, and one held at one place of
+// the world says none; the first tick of a state, with no kept place, says nothing; and a set-back, which places
+// him, gives a hand that is still under a surface before and after it no act and no ring. The world of the set-back
+// is the test's own: a flat floor under water at the point of the table's first set-back, the scenes' system of the
+// waters, and one system that asks for the set-back when the other hand closes.
+// Broken copies of that, run by hand the same day, each failed a test here: the hand's way taken from the tick
+// before as the state has it; the kept places not set at a set-back; a tick with no kept place taking the state's.
 // Broken copies run by hand on Dec 14, 2026, each failed a test here: the act's row holding in the areas' wet
 // states alone; the scenes asking only the first water of the ground; a ring born for a hand over the surface;
 // the scenes asking only the end of the hand's way; the scenes asking no water that a system moves.
@@ -16,13 +24,14 @@ import { UNIT as BOARDWALK } from '../../src/scenes/boardwalk/system.ts';
 import { UNIT as LANDING } from '../../src/scenes/landing/system.ts';
 import { UNIT as LOGRUN } from '../../src/scenes/logrun/system.ts';
 import { UNIT as ROOTS } from '../../src/scenes/roots/system.ts';
-import { handThroughOf, handThroughRow } from '../../src/scenes/water.ts';
-import type { Shape, TickEvent, Vec3, WorldState } from '../../src/walk/contract.ts';
+import { handThroughOf, handThroughRow, NAME as WATERS, system as waters, type WatersSlot } from '../../src/scenes/water.ts';
+import type { Shape, System, TickEvent, TickInputs, Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import { inside, topOf } from '../../src/walk/geometry.ts';
 import { WALKER_SLOT, handActRow, type WalkerRing, type WalkerWater } from '../../src/walk/marks.ts';
-import { movingOf } from '../../src/walk/state.ts';
+import { makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../../src/walk/state.ts';
 import { allStates, wetStatesOf } from '../../src/walk/table.ts';
-import { handAt, refusedIn, stateIn, tableIn, tick, wayStates, world } from './checks.ts';
+import { flatFloor } from '../../src/walk/testworld.ts';
+import { handAt, refusedIn, SEED, sources, stateIn, tableIn, tick, wayStates, world } from './checks.ts';
 
 const cfg = world.sources.config;
 const b = handThroughOf(world);
@@ -63,10 +72,10 @@ interface Drawn {
 }
 /**
  * The motion: a hand laid at a point and rested there two ticks, then drawn on along x for one tick, fast. What the
- * three ticks said, and the rings the walk bears after them. Where the walker stands still the act is said in the
- * third tick, as the hand is drawn on. Where a floor carries him on (the boat of the landing as it glides in), the
- * hand that rests at its place in the water is left behind by his body, and that is its own going against him
- * (src/scenes/hands.ts): there the act is said in the second tick, at the place where the hand rests.
+ * three ticks said, and the rings the walk bears after them. The act is said in the third tick, as the hand is
+ * drawn on: where the walker stands still, and where a floor carries him on (the boat of the landing as it glides
+ * in), since a hand that rests at its place of the world while his body is carried past says nothing (the lead's
+ * ruling HR-9 of Dec 14, 2026).
  */
 function drawnAt(start: WorldState, p: Vec3): Drawn {
   const to: Vec3 = [p[0] + fast, p[1], p[2]];
@@ -129,11 +138,11 @@ describe('the ring of a hand, wherever a hand meets water', () => {
       expect(got.acts, unit).toBe(1);
       expect(got.refused, unit).toBe(0);
       expect(got.cues.length, unit).toBe(row?.cues.length);
-      // The place: the surface over the hand where it was in the tick of the act. On the deck he stands still, and that is the tick the hand is drawn on.
+      // The place: the surface over the hand where it was in the tick of the act, the tick the hand is drawn on. On the deck he stands still; the boat carries him.
       const hand = got.at as Vec3;
       const carried = (got.before as WorldState).walker.feet.some((v, k) => v !== (got.saidAfter as WorldState).walker.feet[k]);
-      expect(got.said, unit).toBe(carried ? 1 : 2);
-      if (unit === BOARDWALK) expect(carried).toBe(false);
+      expect(got.said, unit).toBe(2);
+      expect(carried, unit).toBe(unit === LANDING);
       for (const p of got.cues) [hand[0], water.top, hand[2]].forEach((v, k) => expect(p[k], unit).toBeCloseTo(v, 9));
       expect(got.after.walker.waterYM, unit).toBeNull();
       expect(got.after.walker.table.at, unit).toBe(first);
@@ -160,6 +169,118 @@ describe('the ring of a hand, wherever a hand meets water', () => {
         expect(Object.hasOwn(got.after.slots, WALKER_SLOT), unit).toBe(false);
       }
     }
+  });
+
+  it('on the landing\'s ride a hand held still against his body under the surface says its acts, each with a ring, as a hand drawn through still water at the boat\'s speed; a hand held at one place of the world says none', () => {
+    const start = makeState(world, SEED, LANDING);
+    const feet = start.walker.feet;
+    const top = Math.max(...ground.filter((w) => inside(w.shape, feet[0], feet[2])).map((w) => topOf(w.shape)));
+    expect(start.walker.waterYM).toBeNull();
+    // The hand a forearm to his side, under the surface.
+    const p: Vec3 = [feet[0], top - UNDER_M, feet[2] + 0.3];
+    const again = Math.max(1, Math.round(b.againSeconds / world.tickSeconds));
+    const ride = (inputsOf: (state: WorldState) => TickInputs) => {
+      let now = start;
+      const [said, born]: [number[], number[]] = [[], []];
+      let [ticks, carriedM, offM, lastCarried] = [0, 0, 0, -1];
+      // The ride: until the boat has carried him no further for a second, two thousand ticks at most.
+      while (ticks < 2000 && ticks - lastCarried <= Math.round(1 / world.tickSeconds)) {
+        const events: TickEvent[] = [];
+        const before = now;
+        now = tick(now, inputsOf(now), events);
+        const step = Math.hypot(now.walker.feet[0] - before.walker.feet[0], now.walker.feet[2] - before.walker.feet[2]);
+        if (step > 0) { lastCarried = ticks; carriedM += step; }
+        // How far the hand stands from the point, over what the floor carried him in this tick after the hand was laid.
+        offM = Math.max(offM, Math.hypot(...[0, 1, 2].map((k) => now.walker.hands.main.p[k] - p[k])) - step);
+        // The hand lies under the water all the way.
+        expect(topOver(ground, now.walker.hands.main.p), `tick ${ticks}`).toBe(top);
+        for (const e of events) if (e.kind === 'table' && e.act === ROW) said.push(ticks);
+        expect(refusedIn(events), `tick ${ticks}`).toEqual([]);
+        for (const r of handRings(now)) if (r.bornTick === now.tick) born.push(ticks);
+        ticks += 1;
+      }
+      return { ticks: lastCarried + 1, carriedM, offM, said, born };
+    };
+    // Still against his body: the same inputs at every tick, the hand's place against his rig as at the first.
+    const first = handAt(start, 'main', p);
+    const still = ride(() => first);
+    expect(still.carriedM).toBeGreaterThan(1);
+    expect(still.offM).toBeGreaterThan(1);
+    expect(still.said.length).toBeGreaterThan(0);
+    // None at the first tick, which has no kept place; the same hand not again before the build's time; a ring born with each act.
+    expect(still.said[0]).toBeGreaterThan(0);
+    still.said.forEach((t, i) => { if (i > 0) expect(t - still.said[i - 1]).toBeGreaterThanOrEqual(again); });
+    expect(still.born).toEqual(still.said);
+    // At one place of the world: the hand asked to the same point at every tick, as the state then stands.
+    const held = ride((state) => handAt(state, 'main', p));
+    expect(held.carriedM).toBeCloseTo(still.carriedM, 9);
+    expect(held.offM).toBeLessThan(1e-9);
+    expect(held.said).toEqual([]);
+    expect(held.born).toEqual([]);
+    console.log(`HAND-RINGS on the landing's ride: ${still.ticks} ticks, carried ${still.carriedM.toFixed(2)} m; a hand still against his body: ${still.said.length} acts, the first at tick ${still.said[0]} (counted from 0), at ticks ${still.said.join(', ')}; a hand at one place of the world: ${held.said.length} acts`);
+  });
+
+  it('the first tick of a state, with no kept place, says nothing, and the next says the act', () => {
+    const first = states.find((s) => s.unit === BOARDWALK)!.id;
+    const start = stateIn(BOARDWALK, first);
+    const water = nearestWater(start.walker.feet) as { x: number; z: number; top: number; farM: number };
+    const p: Vec3 = [water.x, water.top - UNDER_M, water.z];
+    // The hand laid under the surface and rested there; then the waters' slot as it is made, with no kept place.
+    let rested = tick(start, handAt(start, 'main', p), []);
+    rested = tick(rested, handAt(rested, 'main', p), []);
+    const slot = rested.slots[WATERS] as WatersSlot;
+    expect(slot.shown).toBeDefined();
+    const made = waters.make({ world, seed: SEED, preset: BOARDWALK, table: rested.walker.table, walker: rested.walker, stream: () => { throw new Error('no stream is asked'); } });
+    expect(Object.hasOwn(made, 'shown')).toBe(false);
+    const bare: WorldState = { ...rested, slots: { ...rested.slots, [WATERS]: made } };
+    const drawn = (from: WorldState, lengths: number) => { const events: TickEvent[] = []; const after = tick(from, handAt(from, 'main', [p[0] + lengths * fast, p[1], p[2]]), events); return { after, acts: events.filter((e) => e.kind === 'table' && e.act === ROW).length }; };
+    // With the kept place the hand drawn on is said at once; without it not, and at the tick after.
+    expect(drawn(rested, 1).acts).toBe(1);
+    const one = drawn(bare, 1);
+    expect(one.acts).toBe(0);
+    expect(handRings(one.after)).toEqual([]);
+    expect((one.after.slots[WATERS] as WatersSlot).shown).toBeDefined();
+    expect(drawn(one.after, 2).acts).toBe(1);
+  });
+
+  it('a set-back places him and moves him nowhere: a hand still under a surface before and after it says no act and leaves no ring', () => {
+    // The test's own world: a flat floor under a metre of water at the point of the table's first set-back, the scenes' system of the waters, and one system that asks for the set-back when the other hand closes.
+    const DEEP_M = 1;
+    const SIDE_M = 400;
+    const { name: preset, row: back } = setBackPresets(world)[0];
+    const at: Vec3 = [back.point[0], back.point[1], back.point[2]];
+    const site: System<{ idle: true }> = {
+      name: 'site',
+      ground: () => ({ ...flatFloor({ x: at[0], y: at[1], z: at[2] }, SIDE_M), waters: [{ id: 'test water', shape: { kind: 'box', centre: [at[0], at[1] + DEEP_M / 2, at[2]], size: [SIDE_M, DEEP_M, SIDE_M], turnYDeg: 0 } }] }),
+      make: () => ({ idle: true }),
+      step: (slot, t) => { if (t.gripped.other) t.setBack('the test'); return slot; },
+    };
+    const own: World = makeWorld(sources, [site, waters as System]);
+    const still = stillInputs(own);
+    // The hand hangs half way down in the water, still against his body, while he wades on for a second.
+    const hangs = (move: number, grip = false): TickInputs => ({ ...still, hands: { ...still.hands, main: { p: [0.2, DEEP_M / 2, -0.3], q: still.hands.main.q } }, move: { forward: move, right: 0, run: false }, grip: { main: false, other: grip } });
+    let now = makeState(own, SEED, preset);
+    const acts = (events: readonly TickEvent[]) => events.filter((e) => e.kind === 'table' && e.act === handActRow(own)).length;
+    let said = 0;
+    for (let i = 0; i < Math.round(1 / own.tickSeconds); i += 1) { const s = stepState(own, now, hangs(1)); said += acts(s.events); now = s.state; }
+    const gone = now;
+    expect(Math.hypot(gone.walker.feet[0] - at[0], gone.walker.feet[2] - at[2])).toBeGreaterThan(0.3);
+    expect(topOver(own.ground.waters, gone.walker.hands.main.p)).not.toBeNull();
+    // The tick of the set-back: he is put on the point, his hand under the surface there as before.
+    const put = stepState(own, gone, hangs(1, true));
+    expect(put.events.some((e) => e.kind === 'setBack')).toBe(true);
+    expect(put.state.walker.feet[0]).toBeCloseTo(at[0], 9);
+    expect(put.state.walker.feet[2]).toBeCloseTo(at[2], 9);
+    expect(topOver(own.ground.waters, put.state.walker.hands.main.p)).not.toBeNull();
+    // The hand was placed further in one tick than the build's speed asks of a hand drawn through.
+    expect(Math.hypot(...[0, 1, 2].map((k) => put.state.walker.hands.main.p[k] - gone.walker.hands.main.p[k])) / own.tickSeconds).toBeGreaterThan(b.mps);
+    said += acts(put.events);
+    now = put.state;
+    for (let i = 0; i < 5; i += 1) { const s = stepState(own, now, hangs(0)); said += acts(s.events); now = s.state; }
+    expect(said).toBe(0);
+    expect(handRings(now)).toEqual([]);
+    // The places kept at the set-back are his hands' at the point.
+    expect((put.state.slots[WATERS] as WatersSlot).shown?.main).toEqual(put.state.walker.hands.main.p);
   });
 
   it('over every state of the walk: a ring arises where the hand lies under a water at both ends of its way, at that water\'s top, and nowhere else', () => {
