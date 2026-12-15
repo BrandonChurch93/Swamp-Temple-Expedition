@@ -176,7 +176,9 @@
     "rough": "f5a2708eb82acc6f0eb73e5c46d3d6af81af09a5665b1d40e4eccb7285247fc6"
    },
    "sheets": [
-    {"name": "strip under the roof, left wall above the doorway", "x": -2.35, "y": [1.35, 1.645], "z": [-37.3, -36.1], "turned": "+x"}
+    {"name": "strip under the roof, left wall above the doorway", "x": -2.35, "y": [1.35, 1.645], "z": [-37.3, -36.1], "turned": "+x"},
+    {"name": "sheet in the joint at the far top corner of the side doorway", "x": -2.6, "y": [0.5, 1.6], "z": [-37.4, -37.24], "turned": "+x"},
+    {"name": "sheet in the joint at the near top corner of the side doorway", "x": -2.6, "y": [0.5, 1.6], "z": [-36.18, -36.02], "turned": "+x"}
    ]
   },
   {
