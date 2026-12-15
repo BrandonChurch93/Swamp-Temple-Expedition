@@ -642,12 +642,16 @@ export function laterChecks(h) {
     try { under = ctx.run('git', ['merge-base', '--is-ancestor', id, 'HEAD']); } catch { under = null; }
     if (!under || (under.code !== 0 && under.code !== 1)) return fail(`git did not say whether ${id} is the head or an ancestor of it`);
     if (under.code === 1) return fail(`the freeze is logged with ${id}, which is neither the head nor an ancestor of it`);
-    // The kit's own words: the freeze is on the commit the preview was cut from. Where the film tool's kept record names one, it is held.
+    // The kit's own words: the freeze is on the commit the preview was cut from. The id is held against the commit the film
+    // tool's kept record of the preview names. Where no such record is found there is nothing to hold the id against: the
+    // line is not met by a tool and says what is missing. It never passes on the row's word and git's alone (the lead's
+    // ruling of Dec 14, 2026, 10:39 PM MT, point 4).
     const kept = keptPreviews(ctx);
     if (kept.fault) return kept.fault;
-    const commits = (kept.previews ?? []).map((p) => String(p.got.commit ?? ''));
-    if (kept.previews && !commits.includes(id)) return fail(`the freeze is logged with ${id}, and no kept record of the whole-film preview names that commit (they name ${few(commits.map((c) => c || 'none'), 3)}): the kit freezes on the commit the preview was cut from`);
-    return pass(`logged, ${freeze.time}, with ${id}: a commit of this store, the head or an ancestor of it${kept.previews ? ', and the commit a kept record of the whole-film preview names' : '; no record of the whole-film preview is kept to hold the id against (the line of the preview above)'}`);
+    if (!Array.isArray(kept.previews) || kept.previews.length === 0) return notThere(`logged, ${freeze.time}, with ${id}, a commit of this store, the head or an ancestor of it; that alone does not meet the line: the kit freezes on the commit the whole-film preview was cut from, and no kept record of the whole-film preview is found to hold the id against. The line ${kept.none ?? 'waits for the film tool\'s own record of the whole-film preview, kept and committed'}`);
+    const commits = kept.previews.map((p) => String(p.got.commit ?? ''));
+    if (!commits.includes(id)) return fail(`the freeze is logged with ${id}, and no kept record of the whole-film preview names that commit (they name ${few(commits.map((c) => c || 'none'), 3)}): the kit freezes on the commit the preview was cut from`);
+    return pass(`logged, ${freeze.time}, with ${id}: a commit of this store, the head or an ancestor of it, and the commit a kept record of the whole-film preview names`);
   }
 
   /** The REVIEW block of stop 3 (ruling GC-2, point 2 (f)): as Phase 3 reads stop 1, and the row holds the frozen commit's whole id. */

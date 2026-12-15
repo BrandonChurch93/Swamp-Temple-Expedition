@@ -388,10 +388,10 @@ describe('freeze logged', () => {
   it('passes on a row that names a commit of the store, the head or an ancestor of it, by its whole id', () => {
     const ctx = repo({ more: logOf(freezeRow()) });
     const got = lineOf(ctx, LINE.freeze);
-    expect(got.status).toBe(PASS);
+    expect(got.status).toBe(NOT_THERE);
     expect(got.evidence).toContain(MADE_ON);
     expect(got.evidence).toContain(WHEN);
-    expect(got.evidence).toContain('no record of the whole-film preview is kept to hold the id against');
+    expect(got.evidence).toContain('no kept record of the whole-film preview is found to hold the id against');
     expect(ctx.asked).toContain(`git cat-file -e ${MADE_ON}^{commit}`);
     expect(ctx.asked).toContain(`git merge-base --is-ancestor ${MADE_ON} HEAD`);
   });
@@ -427,8 +427,113 @@ describe('freeze logged', () => {
 
   it('counts the last row: the kit logs the freeze again on a new commit', () => {
     const both = { commits: [MADE_ON, OTHER], behind: [MADE_ON] };
-    expect(freeze({ ...both, more: logOf(freezeRow(OTHER), freezeRow(MADE_ON)) }).status).toBe(PASS);
+    expect(freeze({ ...both, more: logOf(freezeRow(OTHER), freezeRow(MADE_ON)) }).status).toBe(NOT_THERE);
     expect(freeze({ ...both, more: logOf(freezeRow(MADE_ON), freezeRow(OTHER)) }).status).toBe(FAIL);
+  });
+});
+
+// The lead's ruling of Dec 14, 2026, 10:39 PM MT, point 4. The kit freezes "on the commit the whole-film preview was cut
+// from". The line holds the logged id against the commit the film tool's kept record of the preview names; where no
+// such record is found it has nothing to hold the id against, so it is not met by a tool and says what is missing. It
+// never passes on the row's word and git's alone. Every row below was red before the mend (the line passed), but the
+// first two of the last case, which hold that a fault still reads as a fault.
+describe('freeze logged, where no kept record of the whole-film preview is found: never a pass', () => {
+  const freeze = (options) => lineOf(repo(options), LINE.freeze);
+  const MISSING = 'no kept record of the whole-film preview is found to hold the id against';
+  const WITH_TIER = `${config.tools.film.folder}/preview/film.json`;
+  /** A kept record of the film tool at the final film's size: no preview. */
+  const atFinalSize = () => keptFilm(filmRecord({ width: config.formats.film.width, height: config.formats.film.height }));
+
+  it('is not met by a tool on a good row where nothing of the film tool is kept, and says what is missing', () => {
+    const ctx = repo({ more: logOf(freezeRow()) });
+    const got = lineOf(ctx, LINE.freeze);
+    expect(got.status).toBe(NOT_THERE);
+    expect(got.evidence).toContain(MISSING);
+    expect(got.evidence).toContain(`waits for the film tool's own record of the whole-film preview (${FROM})`);
+    expect(got.evidence).toContain('npm run keep');
+    expect(got.evidence).toContain('none is kept there');
+    // What the row does hold is still said, and git was still asked: the row is read before the record is missed.
+    expect(got.evidence).toContain(MADE_ON);
+    expect(got.evidence).toContain(WHEN);
+    expect(got.evidence).toContain('the kit freezes on the commit the whole-film preview was cut from');
+    expect(ctx.asked).toContain(`git cat-file -e ${MADE_ON}^{commit}`);
+    expect(ctx.asked).toContain(`git merge-base --is-ancestor ${MADE_ON} HEAD`);
+  });
+
+  it('is not met where records of the film tool are kept and none is at the preview\'s size', () => {
+    const got = freeze({ more: { ...logOf(freezeRow()), ...atFinalSize() } });
+    expect(got.status).toBe(NOT_THERE);
+    expect(got.evidence).toContain(MISSING);
+    expect(got.evidence).toContain(`none at the preview's size (${size.width} by ${size.height})`);
+  });
+
+  it('is not met where the preview\'s record lies under out/keep and git does not hold it', () => {
+    const made = keptFilm();
+    const got = freeze({ more: { ...logOf(freezeRow()), ...made }, uncommitted: Object.keys(made) });
+    expect(got.status).toBe(NOT_THERE);
+    expect(got.evidence).toContain(MISSING);
+  });
+
+  it('does not pass where the one kept record is passed by: kept from another path, it names another commit than the row', () => {
+    // The corner the ruling shuts. The film tool writes its record into the folder of its tier; the reader asks for
+    // another path until its mend, so it passes this record by. The record names another commit than the freeze: a pass
+    // here would be a pass where a fail is due. Held as no pass alone, so the row stands when the reader's path is mended.
+    for (const from of [WITH_TIER, 'out/work/other/film.json']) {
+      const got = freeze({ more: { ...logOf(freezeRow()), ...keptFilm(filmRecord({ commit: OTHER }), { from }) } });
+      expect(got.status, from).not.toBe(PASS);
+    }
+  });
+
+  it('passes on no made repo that holds no kept preview record, whatever the rows of the freeze and the commits of the store', () => {
+    const made = keptFilm();
+    const noPreview = {
+      'nothing kept': {},
+      'kept from another path': { more: keptFilm(filmRecord(), { from: 'out/work/other/film.json' }) },
+      'kept at the final size': { more: atFinalSize() },
+      'kept and not committed': { more: made, uncommitted: Object.keys(made) },
+      'a kept file that is no record of the keep tool': { more: { [`${keepFolder}/film.json`]: filmRecord(), [`${keepFolder}/film.json.record.json`]: JSON.stringify({ tool: 'other', kept: `${keepFolder}/film.json`, from: FROM }) } },
+    };
+    const rows = [[], [freezeRow()], [freezeRow(OTHER)], [freezeRow(OTHER), freezeRow()], [freezeRow(), freezeRow(OTHER)], [freezeRow(MADE_ON.slice(0, 12))]];
+    const stores = [{}, { commits: [MADE_ON, OTHER] }, { commits: [MADE_ON, OTHER], behind: [MADE_ON, OTHER] }, { commits: [] }, { mergeBase: 128 }];
+    const seen = { [PASS]: 0, [FAIL]: 0, [NOT_THERE]: 0 };
+    let missed = 0;
+    for (const [what, keep] of Object.entries(noPreview)) for (const log of rows) for (const store of stores) {
+      const got = freeze({ ...store, ...keep, more: { ...logOf(...log), ...(keep.more ?? {}) } });
+      expect(got.status, `${what}; ${log.length} row(s); ${JSON.stringify(store)}`).not.toBe(PASS);
+      seen[got.status] += 1;
+      if (got.evidence.includes(MISSING)) { missed += 1; expect(got.status).toBe(NOT_THERE); }
+    }
+    expect(seen[PASS]).toBe(0);
+    expect(seen[FAIL] + seen[NOT_THERE]).toBe(Object.keys(noPreview).length * rows.length * stores.length);
+    // The scan is no empty one: rows that every other hold of the line takes are among them, and each says what is missing.
+    expect(missed).toBeGreaterThanOrEqual(Object.keys(noPreview).length * 3);
+  });
+
+  it('leaves the gate of the phase not met where everything else of the record is there', () => {
+    const whole = wholeRecord();
+    const without = Object.fromEntries(Object.entries(whole.more).filter(([file]) => !file.endsWith('film.json') && !file.endsWith('film.json.record.json')));
+    expect(Object.keys(without).length).toBe(Object.keys(whole.more).length - 2);
+    const got = lineOf(repo({ ...whole, more: without }), LINE.freeze);
+    expect(got.status).toBe(NOT_THERE);
+    expect(got.evidence).toContain(MISSING);
+    expect(runGate(repo({ ...whole, more: without }), 6).pass).toBe(false);
+    // With the record kept the line is met again: the same repo, the two files back.
+    expect(lineOf(repo(whole), LINE.freeze).status).toBe(PASS);
+  });
+
+  it('still fails where a fault shows, and still passes where a kept preview record names the id', () => {
+    // A fault is said as a fault and does not turn into waiting: an id the store does not hold, and git not answering.
+    expect(freeze({ more: logOf(freezeRow(OTHER)) })).toMatchObject({ status: FAIL });
+    expect(freeze({ more: logOf(freezeRow()), lsTree: 128 })).toMatchObject({ status: FAIL, evidence: expect.stringContaining('git ls-tree did not run') });
+    const met = freeze({ more: { ...logOf(freezeRow()), ...keptFilm() } });
+    expect(met.status).toBe(PASS);
+    expect(met.evidence).toContain('the commit a kept record of the whole-film preview names');
+    expect(met.evidence).not.toContain('no kept record');
+    expect(met.evidence).not.toContain('no record of the whole-film preview');
+    // The last row counts, with the record there: the pass that the case of the last row held without one.
+    const both = { commits: [MADE_ON, OTHER], behind: [MADE_ON] };
+    expect(freeze({ ...both, more: { ...logOf(freezeRow(OTHER), freezeRow(MADE_ON)), ...keptFilm() } }).status).toBe(PASS);
+    expect(freeze({ ...both, more: { ...logOf(freezeRow(MADE_ON), freezeRow(OTHER)), ...keptFilm() } }).status).toBe(FAIL);
   });
 });
 
