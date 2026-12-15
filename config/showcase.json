@@ -646,6 +646,44 @@
         "modelsNote": "The table of the unit's built models, from the root of the repo, beside the files it names (so the look finds it in their folder): today the table of the sample head alone (src/scenes/causeway/sample/head.ts): under tiers a record for each tier, written by the bake that pipeline/blender/causeway/sample/RECIPE.md names, each naming its file from the root of the repo; under maps the sheets that lie beside the files by material name for every tier alike, none, since the head's normal maps lie inside its files; under mapsByFile, since v90 (Dec 4, 2026), the height sheet of the stone beside each tier's file, by the file's last name. A path, no number. The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head (src/scenes/causeway/sample/) on the lead's word of Dec 3, 2026, 3:50 PM MT.",
         "vinesModels": "public/models/boardwalk/causeway.models.json",
         "vinesModelsNote": "The table of the thick vines that close the way, from the root of the repo (the lead's notes n2630, Dec 4, 2026, 8:10 PM MT, point 1, and n2660, Dec 4, 2026, 9:00 PM MT, point 3: the row causeway.thick-vines-that-close-the-way is the builder's of the near scenes): the one file it names, a first take of the vines standing whole, lies in the boardwalk's folder beside it, where the bake that pipeline/blender/boardwalk/RECIPE.md names writes both, and where the look finds the bark's sheets in the boardwalk's own table by the name of the material. No cut file yet: once the vines are cut, the grey pieces of src/scenes/standins.ts are drawn as before. A path, no number. Added by the builder of the near scenes; the unit's own table (models) stays the sample head's.",
+        "afloat": {
+          "driftSeconds": 75,
+          "driftSecondsNote": "Seconds in which the middle of a length goes once round its circle. The floating leaves' own round (config/look.json, water.leafDriftM 0.12 m at water.leafDriftMps 0.01 m a second: 75.4 s): the same slow water carries both. Unjudged.",
+          "turnSeconds": 46,
+          "turnSecondsNote": "Seconds of one turn to both sides and back. No number of the tree gives it: the round's time divided by the golden ratio (75 / 1.618 = 46.4), so that the turn and the round do not fall in step while the lengths lie at rest in the take. Unjudged.",
+          "bobM": 0.004,
+          "bobMNote": "Metres a length rises over its rest and sinks under it. Half of the smaller depth under the water's level that a length has at rest (length-14: 0.0086 m, MEASURED), rounded down: the lowest point stays under the level and the highest over it at every tick. It is also under 0.0048 m, the height of the look's first ripple longer than a length (1.69 m long at water.rippleSlope 0.018 of config/look.json). Unjudged.",
+          "bobSeconds": 12.5,
+          "bobSecondsNote": "Seconds of one rise and fall. The time that ripple of 1.69 m takes to pass at the middle of the look's speeds (water.rippleSpeedMps 0.05 to 0.22: 0.135 m a second). Unjudged.",
+          "lengths": {
+            "length-12": {
+              "middle": [-2.9387, -1.1905, 16.4915],
+              "middleNote": "MEASURED from the points of the node at rest in the cut file (Dec 14, 2026): the middle of their box, in metres of the world.",
+              "reachM": 0.711,
+              "reachMNote": "MEASURED: the farthest point of the length lies 0.71099 m from that middle; rounded up to a millimetre.",
+              "strayM": 0.0232,
+              "strayMNote": "How far any point of this length may stand from where it lay at rest. Half of this length's own tightest room at rest, rounded down: 0.0465 m, MEASURED, to the face of the head platform's left wing. The other half stays free. The build's starting number (the lead's ruling VD-3 of Dec 14, 2026, point 3a).",
+              "driftM": 0.011,
+              "driftMNote": "The radius of the circle the middle goes round. Half of strayM, rounded down to a millimetre: the bound is shared about evenly between the drift and the turn. Unjudged: it waits for the quality round.",
+              "turnDeg": 0.85,
+              "turnDegNote": "How far the length turns to either side. The other half of strayM, at the far end: 0.85 degrees moves a point 0.711 m from the middle 0.0105 m. With the drift (0.011 m) and the bob (0.004 m), two sums, each by its name. The test's own sum (strayOf in src/scenes/causeway/causeway.test.ts: the way of the middle and the chord of the turn at the reach, each at its largest) is 0.02225 m: a bound, no point stands farther off its rest. The exact most that a point stands off its rest (the drift and the chord in one line, the bob upright) is 0.02192 m. Both are under strayM, 0.0232 m, the check's own number. Unjudged: it waits for the quality round."
+            },
+            "length-14": {
+              "middle": [-4.2433, -1.1808, 16.2278],
+              "middleNote": "MEASURED from the points of the node at rest in the cut file (Dec 14, 2026): the middle of their box, in metres of the world.",
+              "reachM": 0.757,
+              "reachMNote": "MEASURED: the farthest point of the length lies 0.75688 m from that middle; rounded up to a millimetre.",
+              "strayM": 0.1078,
+              "strayMNote": "How far any point of this length may stand from where it lay at rest. Half of this length's own tightest room at rest, rounded down: 0.2157 m, MEASURED, to the face of the head platform's left wing. The other half stays free. The build's starting number (the lead's ruling VD-3 of Dec 14, 2026, point 3a).",
+              "driftM": 0.053,
+              "driftMNote": "The radius of the circle the middle goes round. Half of strayM, rounded down to a millimetre: the bound is shared about evenly between the drift and the turn. Unjudged: it waits for the quality round.",
+              "turnDeg": 4.05,
+              "turnDegNote": "How far the length turns to either side. The other half of strayM, at the far end: 4.05 degrees moves a point 0.757 m from the middle 0.0535 m. With the drift (0.053 m) and the bob (0.004 m), two sums, each by its name. The test's own sum (strayOf in src/scenes/causeway/causeway.test.ts: the way of the middle and the chord of the turn at the reach, each at its largest) is 0.10665 m: a bound, no point stands farther off its rest. The exact most that a point stands off its rest (the drift and the chord in one line, the bob upright) is 0.10657 m. Both are under strayM, 0.1078 m, the check's own number. Unjudged: it waits for the quality round."
+            }
+          },
+          "lengthsNote": "The nodes of the cut file that lie on the water at rest, by name (tests/scenes/causeway-vines.test.ts holds that these are exactly those nodes). For each: middle is the middle of its points at rest and reachM how far its farthest point lies from that middle (both read from the file and held to it by the test within 0.001 m); strayM is how far any point of it may stand from where it lay at rest; driftM is the radius of the circle its middle goes round; turnDeg is how far it turns to either side about the upright line through its middle."
+        },
+        "afloatNote": "The cut lengths that lie on the water beside the way (kit/FAULTS.md, causeway-2; the lead's rulings VD-1 and VD-3 of Dec 14, 2026): once at rest they drift, turn and bob a little, slow and small, as wood lies on still swamp water, by the tick and the seed alone (src/scenes/afloat-pose.ts; src/scenes/causeway/draw.ts, vinesAt). The drift is let in while a length comes down from over its kerb, so that it jumps nowhere as it comes to rest. Every number is a starting number with its reason beside it, set without a picture; how it reads is judged in the quality round. The three periods are keys so that the maker of the portfolio loop can set them (kit/03-METHOD.md: a moving layer of the loop runs on a closed path whose period divides the loop's length; these do not).",
         "sampleHead": {
           "solid": "Near left head (wrapped in roots)",
           "file": "public/models/causeway/head-wrapped-in-roots.glb",

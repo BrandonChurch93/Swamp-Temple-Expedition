@@ -39,6 +39,7 @@ src/hands/take-within.test.ts
 src/hands/tools.test.ts
 src/perform/perform.test.ts
 src/perform/start-words-far.test.ts
+src/scenes/afloat-pose.test.ts
 src/scenes/boardwalk/boardwalk.test.ts
 src/scenes/boardwalk/far-end.test.ts
 src/scenes/boardwalk/models.test.ts
