@@ -102,7 +102,7 @@ The packs: one file of tones made by sums on the builder's machine, outside the 
 | the one gain | 9.22 dB | 1.31 dB |
 | of the file: loudness, true peak | -18.00 LUFS, -5.67 dB | -18.00 LUFS, -3.22 dB |
 
-- The first take twice: the same bytes. Under the trap of the network (tests/sound/no-network-trap.cjs): no entry of the network; the only programs asked to start were git with the words rev-parse, status and diff, which the record helper asks of the tree on this machine, and the trap did not let them start; the stem was the same, byte for byte.
+- The first take twice: the same bytes. Under the trap of the network (tests/sound/no-network-trap.cjs): no entry of the network; the only program asked to start was git, three times: rev-parse twice and status once, which the record helper asks of the tree on this machine (tools/lib/record.mjs, readCommit), and the trap let none of the three start; the stem was the same, byte for byte. Put right on the lead's word (SB-38, point 2 (c)): this row named diff, which the helper does not ask. Held by test since (tests/sound/mix.test.mjs): the three starts as the trap wrote them down, word for word and in their order, and no other; each refused.
 - The machine's own ffmpeg read the stem of the first take at -18.0 LUFS and a true peak of -5.7 dBFS. The test holds the two within 0.1 dB and 0.15 dB of the command's own.
 - On packs of clicks (a click every twentieth of a second) the command ends with 4, the stem and its record are written, the true peak stands at the bound, and the loudness stands more than 1 dB short of the program number. Held by test.
 - These numbers are of tones. They say nothing of the world's sounds: no pack of a kept sound exists in this tree, and none was read.
