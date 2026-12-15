@@ -103,6 +103,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("si
 
 > Cells changed to apply a settled point, each marked "Settled" inside the cell: row Vines that are cut, "What happens" (SP7); row Stone disc, socket and round door, "Parts" (SP3); row Root curtains over the murals, "What happens" (SP8); row Flash and set-back, "Trigger" (SP2); row Spiked logs on ropes, "What happens" (SP16); row Ring heads and the far door, "What happens" (SP15); row Flash and set-back, "Areas" (SP2). Cells changed to apply a later ruling of the manager, each marked "Ruled" inside the cell: row Flash and set-back, "What happens"; row Collapse, sinking and the wave, "What happens"; row Spiked logs on ropes, "Trigger"; row Spiked logs on ropes, "What happens". Every other cell is the World Inventory's.
 
+## Creatures
+
+`kit/02-SUBJECT.md`, Creatures: no row of the table and no line under it names the unit, its area 7a or one of its pictures.
+
 ## Things the walker holds or picks up
 
 `kit/02-SUBJECT.md`, Things the walker holds or picks up, line 149:

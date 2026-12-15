@@ -282,6 +282,10 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 > A room is never lit by a light that comes from nothing. Every pool of light in the tables has its thing: the sun, a hole in the roof that lets its light in, or the walker's lantern. No fire stands anywhere in this world but the lantern. How the light is made: `kit/03-METHOD.md`, Light and the carried light. The `light` diagnostic view shows it. In this project the `fires` diagnostic view shows which sun shafts are on: `fires` in `world/layout.json` holds the sun shafts, since no fire stands here (`kit/04-LOOK.md`, 9. Diagnostic views).
 
+## Air and surface effects by area
+
+`kit/02-SUBJECT.md`, Air and surface effects by area: no row of the table names the unit or a thing it holds.
+
 ## Materials
 
 `kit/02-SUBJECT.md`, Materials, line 214:
