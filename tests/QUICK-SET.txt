@@ -382,7 +382,6 @@ tests/world/spread.test.ts
 tests/world/surfaces.test.ts
 tests/world/tables.test.ts
 tests/world/texel-code.test.ts
-tests/world/texels-truth.test.mjs
 tests/world/thrown.test.ts
 tests/world/water-drawn.test.ts
 tests/world/wear.test.ts
