@@ -103,6 +103,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("si
 
 > Cells changed to apply a settled point, each marked "Settled" inside the cell: row Vines that are cut, "What happens" (SP7); row Stone disc, socket and round door, "Parts" (SP3); row Root curtains over the murals, "What happens" (SP8); row Flash and set-back, "Trigger" (SP2); row Spiked logs on ropes, "What happens" (SP16); row Ring heads and the far door, "What happens" (SP15); row Flash and set-back, "Areas" (SP2). Cells changed to apply a later ruling of the manager, each marked "Ruled" inside the cell: row Flash and set-back, "What happens"; row Collapse, sinking and the wave, "What happens"; row Spiked logs on ropes, "Trigger"; row Spiked logs on ropes, "What happens". Every other cell is the World Inventory's.
 
+## Creatures
+
+`kit/02-SUBJECT.md`, Creatures: no row of the table and no line under it names the unit, its area 7a or one of its pictures.
+
 ## Things the walker holds or picks up
 
 `kit/02-SUBJECT.md`, Things the walker holds or picks up, line 149:
@@ -575,7 +579,7 @@ The sun (`world/layout.json`, `sun`):
 Read each from its file; nothing of them is copied here. Each heading named holds a line that names the unit as the first clause of the rule in the head has it (its name or those words, its area, or its picture); the lines' numbers are given. The files looked through: `AGENTS.md`, the numbered files of `kit/` and `kit/addenda/`.
 
 - `AGENTS.md`, What you are making (lines 14, 36).
-- `kit/00-README.md`, Vocabulary (line 67).
+- `kit/00-README.md`, Vocabulary (line 71).
 - `kit/01-BRIEF.md`, The film (lines 76, 77); The nine moments (line 110).
 - `kit/03-METHOD.md`, The parts register and fallback chain (line 79); Fog and sun shafts (line 192); The performer (line 292).
 - `kit/04-LOOK.md`, 3. The light (lines 46, 49, 54).

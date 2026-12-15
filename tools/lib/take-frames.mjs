@@ -54,3 +54,25 @@ export async function openTake({ capture, take, width, height, tier }) {
     throw error;
   }
 }
+
+/**
+ * The page's side with a watch on its opening, for a caller that bounds the opening of a page (the drawer of the film,
+ * where a bound is handed in: the lead's ruling FC-30 of Dec 14, 2026, point 3). openTake opens the page and loads the
+ * take in one step, so a caller that stops waiting for it holds no page to close; with the watch it does:
+ * `capture` is the page's side as handed in but for `openShowcase`, which keeps the session it opened; `session()`
+ * gives that session, or null while none is open; after `drop()` a session that comes late is closed at once and its
+ * opening fails, so that no take is loaded into a page no one waits for.
+ */
+export function watchOpening(capture) {
+  let session = null; let dropped = false;
+  const openShowcase = async (options) => {
+    const opened = await capture.openShowcase(options);
+    if (dropped) {
+      await opened.close();
+      throw new Error('the page came open after its opening was given up: it is closed');
+    }
+    session = opened;
+    return opened;
+  };
+  return { capture: { ...capture, openShowcase }, session: () => session, drop: () => { dropped = true; } };
+}

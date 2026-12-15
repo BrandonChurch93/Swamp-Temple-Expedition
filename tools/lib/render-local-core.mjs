@@ -24,6 +24,7 @@
 //   folder of its own under out/work/, and prints each (cleanPlan).
 // - Built and tested only. No builder runs it on the film.
 import { posix } from 'node:path';
+import { FILM_QUALITY_AT, qualityFault } from './film-command.mjs';
 
 const isCount = (n) => Number.isInteger(n) && n > 0;
 const isWord = (s) => typeof s === 'string' && s.trim() !== '';
@@ -76,7 +77,12 @@ export function stepOf(flags) {
 export function holesOf({ config, draw, sound = true }) {
   const holes = [];
   if (typeof draw !== 'function') holes.push('nothing draws the frames of a shot yet: the film of the page is not built (src/film/), so there is no drawer to name in LOCAL_DRAW of tools/render-local.mjs');
-  if (typeof config?.tools?.film?.quality !== 'number') holes.push('tools.film.quality is not named (it reads null): no chunk of the film tier is drawn or encoded until the lead names it');
+  const quality = config?.tools?.film?.quality;
+  if (typeof quality !== 'number') holes.push('tools.film.quality is not named (it reads null): no chunk of the film tier is drawn or encoded until the lead names it');
+  // A number that is no quality is a hole as well, in the words the run itself is refused with, letter for letter: the
+  // list asks the function the run asks (film-command's qualityFault), so that a list that names nothing and a run that
+  // refuses cannot disagree (the lead's ruling FC-43 of Dec 14, 2026, point 3).
+  else if (qualityFault(FILM_QUALITY_AT, quality)) holes.push(qualityFault(FILM_QUALITY_AT, quality));
   if (sound && (!isWord(config?.tools?.film?.sound?.encoder) || !isWord(config?.tools?.film?.sound?.bitrate))) holes.push('tools.film.sound.encoder and tools.film.sound.bitrate are not named (they read null): the sound is added at the join, and a join with sound is refused until the lead names them');
   return holes;
 }

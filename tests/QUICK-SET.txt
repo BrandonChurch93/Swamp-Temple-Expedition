@@ -264,11 +264,13 @@ tests/tools/determinism-core.test.mjs
 tests/tools/draw-seconds.test.mjs
 tests/tools/film-command.test.mjs
 tests/tools/film-draw.test.mjs
+tests/tools/film-paths.test.mjs
 tests/tools/film-proof.test.mjs
 tests/tools/film-trial.test.mjs
 tests/tools/film.test.mjs
 tests/tools/frame-list.test.mjs
 tests/tools/gate-answers-0-4.test.mjs
+tests/tools/gate-film-paths.test.mjs
 tests/tools/gate-not-run.test.mjs
 tests/tools/gate-numbers.test.mjs
 tests/tools/gate-phase1.test.mjs
@@ -288,7 +290,9 @@ tests/tools/kept-take-held.test.mjs
 tests/tools/kept-take.test.mjs
 tests/tools/launcher.test.mjs
 tests/tools/lockcheck.test.mjs
+tests/tools/loop.test.mjs
 tests/tools/look.test.mjs
+tests/tools/own-builds.test.mjs
 tests/tools/page-context.test.mjs
 tests/tools/page-door.test.mjs
 tests/tools/page-memory.test.mjs
@@ -308,6 +312,7 @@ tests/tools/secrets.test.mjs
 tests/tools/seq-floor-lines.test.mjs
 tests/tools/seq-floor-second.test.mjs
 tests/tools/seq-floor.test.mjs
+tests/tools/seq-unit-clip.test.mjs
 tests/tools/seq-take.test.mjs
 tests/tools/sets-whole.test.mjs
 tests/tools/site-head.test.mjs

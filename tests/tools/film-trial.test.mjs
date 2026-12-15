@@ -14,6 +14,7 @@ import { finishChunk } from '../../tools/lib/film-run.mjs';
 import { encodePng } from '../../tools/lib/png.mjs';
 import { pageMemoryGb } from '../../tools/lib/page-memory.mjs';
 import { TRIAL_FOLDER, TRIAL_FRAME_SECONDS_AT, TRIAL_PROOF_EVERY, TRIAL_QUALITY_AT, TRIAL_WORDS, trialConfig, trialFaults, trialFrameSeconds, trialLanes, trialQuality } from '../../tools/film-trial.mjs';
+import { TRIAL_OPEN_SECONDS_AT, trialOpenSeconds } from '../../tools/film-trial.mjs';
 
 const real = readConfig();
 const FLAGS = { tier: 'rough', cut: 'out/work/film/trial/made-up/MADE-UP.cut.json', takes: 'out/work/film/trial/made-up/MADE-UP.takes.json' };
@@ -31,10 +32,10 @@ describe('the quality of the trial, a key of its own', () => {
     const before = JSON.stringify(real);
     const made = trialConfig(real);
     expect(JSON.stringify(real)).toBe(before);
-    expect(made.film.roughCut.quality).toBe(real.tools.film.trial.quality);
+    expect(made.tools.film.previewQuality).toBe(real.tools.film.trial.quality);
     expect(made.tools.film.folder).toBe(`${real.tools.film.folder}/${TRIAL_FOLDER}`);
     // Nothing else of the copy differs: put the three back (the quality, the folder, the step of the proof) and it is the config.
-    const back = { ...made, film: { ...made.film, roughCut: { ...made.film.roughCut, quality: real.film.roughCut.quality } }, tools: { ...made.tools, film: { ...made.tools.film, folder: real.tools.film.folder, proof: { ...made.tools.film.proof, everyFrames: real.tools.film.proof.everyFrames } } } };
+    const back = { ...made, tools: { ...made.tools, film: { ...made.tools.film, previewQuality: real.tools.film.previewQuality, folder: real.tools.film.folder, proof: { ...made.tools.film.proof, everyFrames: real.tools.film.proof.everyFrames } } } };
     expect(JSON.stringify(back)).toBe(before);
     // The film command, handed the copy, encodes a preview-size run at the trial's number and writes under the trial folder.
     for (const tier of ['rough', 'preview']) {
@@ -42,15 +43,31 @@ describe('the quality of the trial, a key of its own', () => {
       expect(settings.quality).toBe(real.tools.film.trial.quality);
       expect(settings.folder).toBe(`${real.tools.film.folder}/${TRIAL_FOLDER}/${tier}`);
     }
-    // Handed the config itself, the command reads the rough cut's own number as before: the trial's key is the trial's alone.
-    expect(filmRunSettings({ config: real, tier: 'rough' }).quality).toBe(real.film.roughCut.quality);
+    // Handed the config itself, the command reads the number of its own key (tools.film.previewQuality): the trial's key is the trial's alone.
+    expect(filmRunSettings({ config: real, tier: 'rough' }).quality).toBe(real.tools.film.previewQuality);
     // The film tier stays refused while the film's own quality is unset, in the copy as in the config.
     expect(() => filmRunSettings({ config: made, tier: 'film' })).toThrow(/tools\.film\.quality is not named/);
   });
 
+  // The lead's rulings FC-39 of Dec 14, 2026, row 6, and FC-41, row 3: the trial's own key holds a quality, above 0 and at most 51.
+  it('takes a quality above 0 and at most 51, a fraction among them, and refuses every other number in words that name the trial\'s own key, the value and the range', () => {
+    const of = (quality) => ({ tools: { film: { quality: -1, previewQuality: 60, trial: { quality } } }, film: { roughCut: { quality: 29 } } });
+    for (const value of [51, 50.999, 14.5, 1, 0.001, Number.MIN_VALUE]) expect(trialQuality(of(value)), `${value}`).toBe(value);
+    for (const [value, said] of [[0, '0'], [-0.001, '-0.001'], [-1, '-1'], [51.001, '51.001'], [52, '52'], [1000, '1000']]) {
+      expect(() => trialQuality(of(value)), said).toThrow(new Error(`tools.film.trial.quality is ${said}: a quality is a number above 0 and at most 51, a fraction taken, and nothing is drawn or encoded with another`));
+    }
+    // Where the key holds no number, its kept refusal speaks and not the new one.
+    for (const none of [null, '14', NaN, Infinity]) expect(() => trialQuality(of(none)), String(none)).toThrow(/^tools\.film\.trial\.quality holds no number: /);
+    // The number of the tree today is a quality, and the tool asks its own key before the film command asks its key.
+    expect(trialQuality(real)).toBe(real.tools.film.trial.quality);
+    const tool = readFileSync(rootPath('tools/film-trial.mjs'), 'utf8');
+    expect(tool.indexOf('const quality = trialQuality(read);')).toBeGreaterThan(0);
+    expect(tool.indexOf('const quality = trialQuality(read);')).toBeLessThan(tool.indexOf('const settings = filmRunSettings({ config, tier: flags.tier });'));
+  });
+
   it('leaves the quality as it stands where the config names none for the trial: the command is never handed a made-up number', () => {
     const bare = { ...real, tools: { ...real.tools, film: { ...real.tools.film, trial: undefined } } };
-    expect(trialConfig(bare).film.roughCut.quality).toBe(real.film.roughCut.quality);
+    expect(trialConfig(bare).tools.film.previewQuality).toBe(real.tools.film.previewQuality);
     expect(() => trialQuality(bare)).toThrow(/holds no number/);
   });
 
@@ -111,7 +128,7 @@ describe('the trial proves every frame of every chunk (the lead\'s ruling FC-17,
       return args;
     };
     const trial = filmRunSettings({ config: trialConfig(config), tier: 'rough' });
-    const coarse = filmRunSettings({ config: { ...config, film: { ...real.film, roughCut: { ...real.film.roughCut, quality: 12 } } }, tier: 'rough' });
+    const coarse = filmRunSettings({ config: { ...config, tools: { ...config.tools, film: { ...config.tools.film, previewQuality: 12 } } }, tier: 'rough' });
 
     it('lets a chunk in whose every frame holds both limits, and deletes its frames as always', () => {
       const chunk = chunkOf(trial, 'held');
@@ -258,5 +275,32 @@ describe('the most seconds the drawing of one frame may take in the trial', () =
     expect(trial).toContain('waitRowSeconds: frameSeconds, waitRowAt: TRIAL_FRAME_SECONDS_AT });');
     // The film's own commands do not read it.
     for (const file of ['tools/film.mjs', 'tools/render-local.mjs', 'tools/lib/film-command.mjs', 'tools/lib/film-run.mjs']) expect(readFileSync(rootPath(file), 'utf8')).not.toContain('frameSeconds');
+  });
+});
+
+// The lead's ruling FC-30 of Dec 14, 2026, point 3: a bound on the opening of one page in the trial's drawer.
+describe('the most seconds the opening of one page may take in the trial', () => {
+  it('is read at tools.film.trial.openSeconds and nowhere else, stands at 600 in the tree with a note of its own, and is refused where it is no number above 0', () => {
+    expect(TRIAL_OPEN_SECONDS_AT).toBe('tools.film.trial.openSeconds');
+    expect(trialOpenSeconds(real)).toBe(600);
+    expect(real.tools.film.trial.openSeconds).toBe(600);
+    // The trial's copy of the config still holds it.
+    expect(trialOpenSeconds(trialConfig(real))).toBe(600);
+    expect(trialOpenSeconds({ tools: { film: { trial: { openSeconds: 45.5 } } } })).toBe(45.5);
+    // The note says that it is a starting number with no measure of an opening behind it, and what becomes of an opening that passes it.
+    const note = real.tools.film.trial.openSecondsNote;
+    expect(note).toContain('the lead\'s ruling FC-30 of Dec 14, 2026, point 3');
+    expect(note).toContain('A starting number, the frame\'s own 600: no opening was measured against it');
+    expect(note).toContain('UNKNOWN');
+    expect(note).toContain('a page that comes open late is closed as well');
+    for (const config of [{}, { tools: { film: {} } }, { tools: { film: { trial: {} } } }, { tools: { film: { trial: { openSeconds: null } } } }, { tools: { film: { trial: { openSeconds: 0 } } } }, { tools: { film: { trial: { openSeconds: -600 } } } }, { tools: { film: { trial: { openSeconds: '600' } } } }, { tools: { film: { trial: { openSeconds: Infinity } } } }, { tools: { film: { trial: { frameSeconds: 600 } } } }]) {
+      expect(() => trialOpenSeconds(config)).toThrow(/^tools\.film\.trial\.openSeconds holds no number above 0: the most seconds the opening of one page may take in the trial is read there and nowhere else$/);
+    }
+    // The trial hands the number to its drawer as the bound of an opening, by the name of its key.
+    const trial = readFileSync(rootPath('tools', 'film-trial.mjs'), 'utf8');
+    expect(trial).toContain('const openSeconds = trialOpenSeconds(read);');
+    expect(trial).toContain('say, openSeconds, openSecondsAt: TRIAL_OPEN_SECONDS_AT, gate, frameSeconds, frameSecondsAt: TRIAL_FRAME_SECONDS_AT }),');
+    // The film's own commands do not read it: the four files that do not hold the frame's key do not hold this one either.
+    for (const file of ['tools/film.mjs', 'tools/render-local.mjs', 'tools/lib/film-command.mjs', 'tools/lib/film-run.mjs']) expect(readFileSync(rootPath(file), 'utf8'), file).not.toContain('openSeconds');
   });
 });
