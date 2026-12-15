@@ -113,3 +113,144 @@ describe('the sounds of life', () => {
     expect(lifePlays(stream(), [], GAP, 0, 100)).toEqual([]);
   });
 });
+
+// The counting (the reader's small row (e) of audio/records/live-voice.md, section 12; the lead's word SB-37, point
+// 4 (ii), Dec 14, 2026). The voice asks for the plays of one tick at every tick, with the one stream it holds. The
+// file counted every place's plays from 0 each time, so its work grew with the walk's length. It now goes on from
+// where the last asking with the same stream came to, and counts from 0 again wherever that would not give the same.
+// What is held here: the plays are those of the counting from 0, whatever is asked and in whatever order; and the
+// work of a walk asked tick by tick is the work of the walk asked once.
+describe('the counting of the sounds of life', () => {
+  /** The counting from 0, as the file did it until the row was built: kept here as the measure the file is held to. */
+  function fromZero(under: Stream, places: readonly LifePlace[], gap: { min: number; max: number }, fromSeconds: number, toSeconds: number): ReturnType<typeof lifePlays> {
+    const plays: { play: ReturnType<typeof lifePlays>[number]; order: number }[] = [];
+    places.forEach((place, order) => {
+      const own = under.fork(`life/${place.name}`);
+      let seconds = 0;
+      for (let n = 0; ; n += 1) {
+        seconds += gap.min + own.next() * (gap.max - gap.min);
+        const cue = place.cues[Math.min(place.cues.length - 1, Math.floor(own.next() * place.cues.length))];
+        if (seconds >= toSeconds) break;
+        if (seconds >= fromSeconds) plays.push({ play: { seconds, cue, place: place.name, p: place.p, n, streamName: `life/${place.name}/${n}` }, order });
+      }
+    });
+    return plays.sort((a, b) => a.play.seconds - b.play.seconds || a.order - b.order).map(({ play }) => play);
+  }
+  /** A stream that counts what is asked of it and of the streams forked from it; its numbers are the real stream's. */
+  function counted(seed = 20261214): { stream: Stream; forks: () => number; draws: () => number } {
+    let forks = 0;
+    let draws = 0;
+    const real = stream(seed);
+    const made = {
+      name: real.name,
+      seed: real.seed,
+      fork: (name: string) => {
+        forks += 1;
+        const own = real.fork(name);
+        return { next: () => { draws += 1; return own.next(); } };
+      },
+    };
+    return { stream: made as unknown as Stream, forks: () => forks, draws: () => draws };
+  }
+  const TICK = 1 / 60;
+
+  it('a walk asked tick by tick with one stream gives the plays of the walk asked at once, and its work does not grow with its length: each place\'s stream is made once and each play is drawn once', () => {
+    const TICKS = 36000;
+    const c = counted();
+    const heard: ReturnType<typeof lifePlays> = [];
+    for (let t = 1; t <= TICKS; t += 1) heard.push(...lifePlays(c.stream, PLACES, GAP, (t - 1) * TICK, t * TICK));
+    const whole = fromZero(stream(), PLACES, GAP, 0, TICKS * TICK);
+    expect(heard).toEqual(whole);
+    expect(whole.length).toBeGreaterThan(200);
+    expect(c.forks()).toBe(PLACES.length);
+    // Two numbers a play (its time and its cue), and for each place the one play past the end that the counting stops at.
+    expect(c.draws()).toBe(2 * (whole.length + PLACES.length));
+    // The walk twice as long: twice the plays, and no more work than that.
+    const c2 = counted();
+    for (let t = 1; t <= 2 * TICKS; t += 1) lifePlays(c2.stream, PLACES, GAP, (t - 1) * TICK, t * TICK);
+    expect(c2.draws()).toBe(2 * (fromZero(stream(), PLACES, GAP, 0, 2 * TICKS * TICK).length + PLACES.length));
+    expect(c2.forks()).toBe(PLACES.length);
+  });
+
+  it('with one stream, stretches asked in any order give what the counting from 0 gives: forwards, backwards, over one another, the same one twice, an empty one, and one that begins or ends on a play\'s own time', () => {
+    const one = stream();
+    const whole = fromZero(stream(), PLACES, GAP, 0, 900);
+    const at = whole[40].seconds;
+    const later = whole[90].seconds;
+    const stretches: [number, number][] = [
+      [0, 30], [30, 60], [60, 60], [60, 200], [100, 150], [100, 150], [0, 10], [10, 900], [500, 501], [499, 500.5], [0, 900],
+      [at, at + 0.001], [0, at], [at, later], [later, later + 5], [0, 0], [899, 900], [450, 450], [450, 460], [455, 470], [449.5, 450.25],
+    ];
+    for (const [from, to] of stretches) expect(lifePlays(one, PLACES, GAP, from, to), `${from} to ${to}`).toEqual(fromZero(stream(), PLACES, GAP, from, to));
+    // And drawn by a stream of its own seed, 400 stretches of chance: begun anywhere, of any length up to a minute.
+    const pick = new Stream(5, 'sound/life-test/stretches');
+    for (let i = 0; i < 400; i += 1) {
+      const from = pick.range(0, 800);
+      const to = from + (pick.next() < 0.2 ? 0 : pick.range(0, 60));
+      expect(lifePlays(one, PLACES, GAP, from, to), `${from} to ${to}`).toEqual(fromZero(stream(), PLACES, GAP, from, to));
+    }
+  });
+
+  it('a walk that goes back and begins anew, as the voice does at a tick that is not the one after the last, gives the same plays again', () => {
+    const one = stream();
+    const walk = (fromTick: number, toTick: number): ReturnType<typeof lifePlays> => {
+      const heard: ReturnType<typeof lifePlays> = [];
+      for (let t = fromTick; t <= toTick; t += 1) heard.push(...lifePlays(one, PLACES, GAP, (t - 1) * TICK, t * TICK));
+      return heard;
+    };
+    const first = walk(1, 6000);
+    expect(first).toEqual(fromZero(stream(), PLACES, GAP, 0, 6000 * TICK));
+    expect(walk(1801, 4800)).toEqual(fromZero(stream(), PLACES, GAP, 1800 * TICK, 4800 * TICK));
+    expect(walk(1, 6000)).toEqual(first);
+    expect(walk(6001, 9000)).toEqual(fromZero(stream(), PLACES, GAP, 6000 * TICK, 9000 * TICK));
+  });
+
+  it('what was counted for one asking is never given to another: with the one stream, another gap, other cues of a place, a place moved to another point, a place added, taken away or put elsewhere in the list each give what the counting from 0 gives', () => {
+    const one = stream();
+    const asked = (places: readonly LifePlace[], gap: { min: number; max: number }, from: number, to: number): void => {
+      expect(lifePlays(one, places, gap, from, to)).toEqual(fromZero(stream(), places, gap, from, to));
+    };
+    asked(PLACES, GAP, 0, 200);
+    asked(PLACES, { min: 3, max: 12 }, 200, 300);
+    asked(PLACES, { min: 2, max: 11 }, 300, 400);
+    asked(PLACES, GAP, 400, 500);
+    // Other cues under a place's own name: as many, fewer, more.
+    asked([{ ...PLACES[0], cues: ['L07', 'L08', 'L09'] }, PLACES[1], PLACES[2]], GAP, 500, 600);
+    asked([{ ...PLACES[0], cues: ['L07'] }, PLACES[1], PLACES[2]], GAP, 600, 700);
+    asked([{ ...PLACES[0], cues: ['L01', 'L02', 'L03', 'L04'] }, PLACES[1], PLACES[2]], GAP, 700, 800);
+    asked(PLACES, GAP, 800, 900);
+    // The same cues in a list of its own: the same plays, by what the list holds and not by which list it is.
+    asked(PLACES.map((p) => ({ ...p, cues: [...p.cues] })), GAP, 900, 1000);
+    // A place moved to another point: its times are its own, and each play stands where the place is handed in now.
+    const moved = [{ ...PLACES[0], p: [9, 9, 9] as [number, number, number] }, PLACES[1], PLACES[2]];
+    asked(moved, GAP, 1000, 1100);
+    expect(by(lifePlays(one, moved, GAP, 1100, 1200), 'reeds-west').every((p) => p.p[0] === 9)).toBe(true);
+    expect(by(lifePlays(one, PLACES, GAP, 1100, 1200), 'reeds-west').every((p) => p.p[0] === -4)).toBe(true);
+    // A place added, one taken away, the list turned round.
+    asked([...PLACES, { name: 'new-pool', p: [1, 1, 1], cues: ['L06'] }], GAP, 1200, 1300);
+    asked([PLACES[0], PLACES[2]], GAP, 1300, 1400);
+    asked([...PLACES].reverse(), GAP, 1400, 1500);
+    asked(PLACES, GAP, 1500, 1600);
+  });
+
+  it('two streams asked in turn do not disturb one another, and a stream of the same seed and name made anew is counted by itself', () => {
+    const a = stream();
+    const b = stream(7);
+    for (let i = 0; i < 40; i += 1) {
+      expect(lifePlays(a, PLACES, GAP, i * 10, i * 10 + 10)).toEqual(fromZero(stream(), PLACES, GAP, i * 10, i * 10 + 10));
+      expect(lifePlays(b, PLACES, GAP, i * 7, i * 7 + 20)).toEqual(fromZero(stream(7), PLACES, GAP, i * 7, i * 7 + 20));
+    }
+    expect(lifePlays(stream(), PLACES, GAP, 0, 400)).toEqual(fromZero(stream(), PLACES, GAP, 0, 400));
+    expect(lifePlays(a, PLACES, GAP, 0, 400)).toEqual(fromZero(stream(), PLACES, GAP, 0, 400));
+  });
+
+  it('a refusal leaves nothing behind that changes a later answer: after a place with no cue, a name used twice and a wrong gap, the walk goes on as it would have', () => {
+    const one = stream();
+    const first = lifePlays(one, PLACES, GAP, 0, 100);
+    expect(() => lifePlays(one, [PLACES[0], { name: 'bare', p: [0, 0, 0], cues: [] }], GAP, 100, 300)).toThrow(/has no cue/);
+    expect(() => lifePlays(one, [PLACES[0], PLACES[1], PLACES[0]], GAP, 100, 400)).toThrow(/named twice/);
+    expect(() => lifePlays(one, PLACES, { min: 6, max: 5 }, 100, 200)).toThrow(/most is its least or more/);
+    expect(() => lifePlays(one, PLACES, GAP, 200, 100)).toThrow(/no stretch/);
+    expect([...first, ...lifePlays(one, PLACES, GAP, 100, 200)]).toEqual(fromZero(stream(), PLACES, GAP, 0, 200));
+  });
+});
