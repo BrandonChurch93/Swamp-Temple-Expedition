@@ -1,27 +1,37 @@
 // The drawing behind the reader of the `texels` view (tools/lib/texels-core.mjs): one judged view of the world, in
 // the state the view names, drawn twice by the built page (the `texels` view and the `ids` view), and the pixels of
-// both read by code as the page hands them on. No file is written and no picture is made or opened.
+// both read by code as the page hands them on. Where a held thing is seen in it, the `texels` view is drawn a third
+// time with every surface reckoned straight on at arm's length (quality.measures.texelsHeldAtM; the lead's ruling
+// TX-2 of Dec 14, 2026, point 7). No file is written and no picture is made or opened.
 //
 // The site is drawn only where dist/ was built from the tree's head (tools/lib/site-head.mjs).
 import { viewStill } from './preset-core.mjs';
 import { listOfDrawn } from './record-list.mjs';
 import { ofHead } from './site-head.mjs';
-import { linesOf, readTexels } from './texels-core.mjs';
+import { HELD_PARTS, linesOf, readTexels } from './texels-core.mjs';
 import { focalPx, focalPxOfHeight, formatTimes } from '../../src/world/texel-code.mjs';
+
+/**
+ * The word that asks the page's look for the `texels` view at a set distance: `held:` and the metres, as
+ * src/world/texels.ts reads it (TEXELS_HELD, heldAtOf; tests/tools/texels.test.mjs holds the two together).
+ */
+export const heldWordOf = (metres) => `held:${metres}`;
 
 /** Every flag the reader takes beside --texels. */
 export const TEXELS_FLAGS = ['texels', 'view', 'tier', 'width', 'height'];
 
 /** The pixels of one diagnostic view of a still, as the page hands them on: three bytes a pixel, rows from the top, with the page's record. */
-async function pixelsOf(session, { view, tier, width, height, diagnostic }) {
-  const got = await session.page.evaluate(async ({ view, tier, width, height, diagnostic }) => {
+async function pixelsOf(session, { view, tier, width, height, diagnostic, word = null }) {
+  const got = await session.page.evaluate(async ({ view, tier, width, height, diagnostic, word }) => {
     const s = window.showcase;
     s.setFormat({ width, height });
     s.setTier(tier);
-    s.setDiagnostic(diagnostic);
+    // The second word is the look's to know: the page hands it on as it was given, and says so.
+    const set = s.setDiagnostic(diagnostic, word);
     await s.still(view);
-    return s.pixels();
-  }, { view, tier, width, height, diagnostic });
+    return { ...s.pixels(), word: set?.lightGroup ?? null };
+  }, { view, tier, width, height, diagnostic, word });
+  if ((got.word ?? null) !== word) throw new Error(`The page was asked for the \`${diagnostic}\` view with the word ${word === null ? 'none' : `"${word}"`} and took ${got.word === null || got.word === undefined ? 'none' : `"${got.word}"`}. Nothing was read.`);
   return { rgb: Buffer.from(got.base64, 'base64'), width: got.width, height: got.height, record: got.record };
 }
 
@@ -48,6 +58,8 @@ export async function runTexels({ flags, config, capture, readHead }) {
     if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) throw new Error('--width and --height are whole numbers of pixels, given together.');
   }
   const bar = config.quality?.measures?.texelsPerPixelMin;
+  const heldAtM = config.quality?.measures?.texelsHeldAtM;
+  if (!(typeof heldAtM === 'number' && heldAtM > 0 && Number.isFinite(heldAtM))) throw new Error('config/showcase.json does not hold quality.measures.texelsHeldAtM, a length above 0 in metres. Nothing was drawn.');
   const open = ofHead(capture.openShowcase, readHead);
   const session = await open({ mode: 'capture', width, height, tier, query: { scene: 'world' } });
   try {
@@ -69,9 +81,17 @@ export async function runTexels({ flags, config, capture, readHead }) {
     let times = formatTimes(drawnFocalPx, format.focalPx);
     // A picture drawn in the format itself: the factor is 1, whatever the last bit of the two tangents says.
     if (Math.abs(times - 1) < 1e-9) times = 1;
-    const got = readTexels({ texels: coded.rgb, ids: named.rgb, width: coded.width, height: coded.height, parts: list.parts.map((row) => row.part), times, bar });
+    const picture = { texels: coded.rgb, ids: named.rgb, width: coded.width, height: coded.height, parts: list.parts.map((row) => row.part), times, bar, waters: list.parts.filter((row) => row.sheets > 0).map((row) => row.part) };
+    let got = readTexels(picture);
+    // A held thing is seen measured: the same still once more, every surface reckoned straight on at arm's length.
+    if (got.held.length > 0) {
+      const at = await pixelsOf(session, { view, tier, width, height, diagnostic: 'texels', word: heldWordOf(heldAtM) });
+      viewStill(at.record, view);
+      if (at.width !== coded.width || at.height !== coded.height || JSON.stringify(at.record?.drawnFrom) !== JSON.stringify(from)) throw new Error('The texels view at the set distance is not of the size and the camera of the still. Nothing was read.');
+      got = readTexels({ ...picture, held: at.rgb });
+    }
     const drawn = { width: coded.width, height: coded.height, fovWidthDegrees: (2 * Math.atan(coded.width / 2 / drawnFocalPx) * 180) / Math.PI };
-    return { lines: linesOf(got, { view, tier, format, drawn }), got, record: coded.record };
+    return { lines: linesOf(got, { view, tier, format, drawn, heldAtM }), got, record: coded.record, heldParts: HELD_PARTS };
   } finally {
     await session.close();
   }

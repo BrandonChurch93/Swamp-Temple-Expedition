@@ -1,9 +1,9 @@
-// The reader of the `texels` view (kit/07-QUALITY-BAR.md, Measures: "Texture detail"; the lead's ruling TX-1 of
-// Dec 14, 2026, rule 7). Pure: it is handed the pixels of the `texels` view and of the `ids` view of the same
+// The reader of the `texels` view (kit/07-QUALITY-BAR.md, Measures: "Texture detail"; the lead's rulings TX-1,
+// rule 7, and TX-2 of Dec 14, 2026). Pure: it is handed the pixels of the `texels` view and of the `ids` view of the same
 // still and the names of the parts the still was drawn from, and it answers in numbers and in lines of text.
 // Nothing here draws, opens a page or reads a file; no picture is opened or made. The code in a pixel is read by
 // the one module that also writes it (src/world/texel-code.mjs).
-import { NO_PATTERN, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, decode, numberOfStep } from '../../src/world/texel-code.mjs';
+import { NO_PATTERN, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, decode, numberOfStep } from '../../src/world/texel-code.mjs';
 
 /**
  * The colour a part is drawn with in the `ids` view, each of the three as a share of 1: the colour of its name
@@ -29,9 +29,17 @@ export function idBytesOf(name) {
 export const NO_PART = '(no part of the ids view at these pixels)';
 
 /** How far a byte of the `ids` view may lie from the part's own: the half a count of the write into 8 bits, and a tenth for the page's sums before it. */
-const ID_SLACK = 0.6;
+export const ID_SLACK = 0.6;
 /** The least share of its colour a part is still told by: under it three bytes say too little of a colour. */
-const ID_LEAST_SHARE = 0.05;
+export const ID_LEAST_SHARE = 0.05;
+/** The share of the picture's pixels over which the reader says in a line that edge pixels are many (TX-2, point 6 b). They fail nothing. */
+export const EDGE_SAID_SHARE = 0.001;
+/**
+ * The held things (TX-2, point 7: the lantern, the carried tool, the disc, the idol, the hands and arms), by the
+ * ids of their parts in src/hands/parts.json. The arms are of the two hands' parts: each is one skin from the
+ * fingers up the arm. The reader gives each of them at arm's length as well as where the view has it.
+ */
+export const HELD_PARTS = Object.freeze(['hands.main', 'hands.other', 'hands.machete', 'hands.lantern', 'hands.disc', 'hands.idol']);
 
 /**
  * The parts by the colour of their names. The `ids` view draws a part in the colour of its name times one grey of
@@ -58,14 +66,29 @@ export function partsByColour(names) {
   };
 }
 
-/** The lower middle of a count of steps: the step under which half the pixels, less one for an odd count, lie. */
-function middleStep(steps, count) {
-  let left = Math.floor((count - 1) / 2);
-  for (let step = 0; step <= TEXEL_STEPS; step += 1) {
+/**
+ * The step at or under which `left` + 1 of the counted pixels lie, counting from `from` up: `steps` is the count of
+ * pixels at each step.
+ */
+function stepAt(steps, left, from) {
+  for (let step = from; step <= TEXEL_STEPS; step += 1) {
     if (left < steps[step]) return step;
     left -= steps[step];
   }
   return TEXEL_STEPS;
+}
+
+/**
+ * The two values of a count of steps (TX-2, point 4), over the pixels that carry a number (those above step 0, the
+ * code's least, which are counted apart): the lower middle (the step under which half of them, less one for an odd
+ * count, lie) and the value under which 1 in 100 of them lie (the step of the pixel that has a hundredth of the
+ * others, rounded down, under it: the lowest pixel itself where there are 100 or fewer). Null where no pixel
+ * carries a number.
+ */
+function valuesOf(steps, pixels) {
+  const numbered = pixels - steps[0];
+  if (numbered <= 0) return { numbered: 0, middleStep: null, lowStep: null };
+  return { numbered, middleStep: stepAt(steps, Math.floor((numbered - 1) / 2), 1), lowStep: stepAt(steps, Math.floor((numbered - 1) / 100), 1) };
 }
 
 /**
@@ -75,24 +98,40 @@ function middleStep(steps, count) {
  *   parts   the names of the parts the still was drawn from (the record's list)
  *   times   what a number of the picture as drawn is multiplied by to be the format's (formatTimes)
  *   bar     quality.measures.texelsPerPixelMin
- *   ruled   the rows of NO_PATTERN that a ruling of the lead's names as surfaces with no pattern: none stands yet
+ *   ruled   the rows of NO_PATTERN that a ruling of the lead's lets off: none stands (TX-2, point 5)
+ *   held    the `texels` view of the same still drawn at a set distance (TX-2, point 7), or null
+ *   heldParts  the parts that are given at that distance as well (HELD_PARTS)
+ *   waters  the parts that hold a sheet of water (the record's list: `sheets` above 0)
  * A number is read as the lower end of its step: never higher than the one the page wrote.
+ *
+ * What fails the measure (TX-2, point 6 a and c): a measured pixel under the bar, the pixels at the code's least
+ * among them; a stand-in pixel; a pixel of a surface with no pattern; a picture with no measured pixel. A pixel of
+ * no surface is not counted. An edge pixel fails nothing.
  */
-export function readTexels({ texels, ids = null, width, height, parts = [], times = 1, bar, ruled = [] }) {
+export function readTexels({ texels, ids = null, width, height, parts = [], times = 1, bar, ruled = [], held = null, heldParts = HELD_PARTS, waters = [] }) {
   const pixels = width * height;
   if (texels.length !== pixels * 3) throw new Error(`The texels picture holds ${texels.length} bytes, and ${width}x${height} pixels of three bytes are ${pixels * 3}.`);
   if (ids !== null && ids.length !== texels.length) throw new Error(`The ids picture holds ${ids.length} bytes and the texels picture ${texels.length}: they are not one still.`);
+  if (held !== null && held.length !== texels.length) throw new Error(`The texels picture at the set distance holds ${held.length} bytes and the texels picture ${texels.length}: they are not one still.`);
+  if (held !== null && ids === null) throw new Error('The texels picture at the set distance is read by part, and no ids view of the still was handed in.');
   if (!(typeof bar === 'number' && bar > 0)) throw new Error('The bar (quality.measures.texelsPerPixelMin) is no number above 0.');
   if (!(typeof times === 'number' && times > 0 && Number.isFinite(times))) throw new Error('The factor to the format is no number above 0.');
   const partOf = ids === null ? null : partsByColour(parts);
+  const heldSet = new Set(heldParts);
   const counts = { measured: 0, noSurface: 0, standIn: 0, noPattern: 0, edge: 0 };
   const noPattern = new Map();
   const all = new Uint32Array(TEXEL_STEPS + 1);
   const byPart = new Map();
   // The bar as a step: a pixel is under the bar where its number, read back and brought to the format, is under it.
   const under = new Uint8Array(TEXEL_STEPS + 1);
-  for (let step = 0; step <= TEXEL_STEPS; step += 1) under[step] = numberOfStep(step) * times < bar ? 1 : 0;
+  // The same for the picture as it was drawn, with no factor (TX-2, point 3).
+  const underDrawn = new Uint8Array(TEXEL_STEPS + 1);
+  for (let step = 0; step <= TEXEL_STEPS; step += 1) {
+    under[step] = numberOfStep(step) * times < bar ? 1 : 0;
+    underDrawn[step] = numberOfStep(step) < bar ? 1 : 0;
+  }
   let underBar = 0;
+  let underBarDrawn = 0;
   for (let i = 0; i < pixels; i += 1) {
     const read = decode(texels[i * 3], texels[i * 3 + 1], texels[i * 3 + 2]);
     if (read.edge) { counts.edge += 1; continue; }
@@ -107,31 +146,58 @@ export function readTexels({ texels, ids = null, width, height, parts = [], time
     counts.measured += 1;
     all[read.bits] += 1;
     underBar += under[read.bits];
+    underBarDrawn += underDrawn[read.bits];
     if (partOf !== null) {
       const name = partOf(ids[i * 3], ids[i * 3 + 1], ids[i * 3 + 2]) ?? NO_PART;
       let row = byPart.get(name);
-      if (!row) byPart.set(name, (row = { steps: new Uint32Array(TEXEL_STEPS + 1), pixels: 0, under: 0 }));
+      if (!row) byPart.set(name, (row = { steps: new Uint32Array(TEXEL_STEPS + 1), pixels: 0, under: 0, heldSteps: null, heldPixels: 0 }));
       row.steps[read.bits] += 1;
       row.pixels += 1;
       row.under += under[read.bits];
+      if (held !== null && heldSet.has(name)) {
+        // The same pixel of the same still, reckoned at the set distance: it is measured there as it is here.
+        const at = decode(held[i * 3], held[i * 3 + 1], held[i * 3 + 2]);
+        if (at.edge || at.cls !== TEXEL_MEASURED) throw new Error(`Pixel ${i} is measured in the texels view and not in the texels view at the set distance: the two are not one still.`);
+        row.heldSteps ??= new Uint32Array(TEXEL_STEPS + 1);
+        row.heldSteps[at.bits] += 1;
+        row.heldPixels += 1;
+      }
     }
   }
+  const numberOf = (step) => (step === null ? null : numberOfStep(step) * times);
+  const wholeValues = valuesOf(all, counts.measured);
   let leastStep = null;
-  for (let step = 0; step <= TEXEL_STEPS && leastStep === null; step += 1) if (all[step] > 0) leastStep = step;
-  const numberOf = (step) => numberOfStep(step) * times;
+  for (let step = 1; step <= TEXEL_STEPS && leastStep === null; step += 1) if (all[step] > 0) leastStep = step;
+  const waterSet = new Set(waters);
   const rows = [...byPart.entries()].map(([part, row]) => {
-    const step = middleStep(row.steps, row.pixels);
-    return { part, middle: numberOf(step), middleStep: step, pixels: row.pixels, under: row.under };
-  }).sort((a, b) => a.middleStep - b.middleStep || b.pixels - a.pixels || (a.part < b.part ? -1 : 1));
+    const values = valuesOf(row.steps, row.pixels);
+    const out = { part, middle: numberOf(values.middleStep), middleStep: values.middleStep, low: numberOf(values.lowStep), lowStep: values.lowStep, pixels: row.pixels, under: row.under, atLeast: row.steps[0] };
+    if (waterSet.has(part)) out.water = true;
+    if (row.heldSteps !== null) {
+      const at = valuesOf(row.heldSteps, row.heldPixels);
+      out.held = { middle: numberOf(at.middleStep), low: numberOf(at.lowStep), pixels: row.heldPixels, atLeast: row.heldSteps[0], under: 0 };
+      for (let step = 0; step <= TEXEL_STEPS; step += 1) out.held.under += under[step] * row.heldSteps[step];
+    }
+    return out;
+    // A part with no pixel that carries a number stands first: nothing is lower than the code's least.
+  }).sort((a, b) => (a.middleStep ?? 0) - (b.middleStep ?? 0) || b.pixels - a.pixels || (a.part < b.part ? -1 : 1));
   const plain = [...noPattern.entries()].sort((a, b) => a[0] - b[0]).map(([row, count]) => ({ row, name: NO_PATTERN[row] ?? `row ${row}, which the list does not hold`, pixels: count, ruled: ruled.includes(row) }));
   const unruled = plain.filter((p) => !p.ruled).reduce((sum, p) => sum + p.pixels, 0);
   return {
     width, height, pixels, counts, bar, times,
-    least: leastStep === null ? null : { number: numberOf(leastStep), atEndOfCode: leastStep === 0 },
+    // The least number that is one (above the code's least), and apart from it the count of pixels at the code's least.
+    least: leastStep === null ? null : { number: numberOf(leastStep) },
+    atLeast: all[0],
+    middle: numberOf(wholeValues.middleStep), low: numberOf(wholeValues.lowStep),
     underBar, underShare: counts.measured > 0 ? underBar / counts.measured : null,
+    underBarDrawn,
+    edgeShare: pixels > 0 ? counts.edge / pixels : 0,
     parts: rows, lowest: rows.slice(0, 10), noPattern: plain, unruled,
+    heldRead: held !== null, heldParts: [...heldParts],
+    held: rows.filter((row) => heldSet.has(row.part)),
+    waters: rows.filter((row) => row.water === true).map((row) => row.part),
     // The measure holds only where there is something measured, every measured pixel meets the bar, and no pixel is
-    // a stand-in or of a surface with no pattern that no ruling names.
+    // a stand-in or of a surface with no pattern that no ruling lets off.
     pass: counts.measured > 0 && underBar === 0 && counts.standIn === 0 && unruled === 0,
   };
 }
@@ -146,24 +212,48 @@ export function shown(number) {
 
 const hundredths = (share) => (share === null ? 'none' : `${(100 * share).toFixed(2)} in 100`);
 
+/** The words for the pixels at the code's least (TX-2, point 4). */
+export const AT_LEAST_WORDS = 'a mapping that gives a texture point no area';
+
 /**
- * The reader's text: the format; the counts by class and of edge pixels; the least number; the share of measured
- * pixels under the bar; the ten parts with the lowest middle value, each with its count of pixels; one pass line
- * in the words of the kit's table (kit/07-QUALITY-BAR.md, Measures: "`quality.measures.texelsPerPixelMin` texture
- * points per pixel, or more, on everything in a judged view").
+ * The reader's text: the format; where the picture's own camera is not the format's, the factor and the count
+ * under the bar as drawn; the counts by class and of edge pixels; the least number; the share of measured pixels
+ * under the bar; the ten parts with the lowest middle value, each with its middle value, the value under which 1 in
+ * 100 of its pixels lie, its count of pixels and of them those under the bar and those at the code's least; the
+ * held things at arm's length beside where the view has them; what a water's number is of; how a pixel is given to
+ * a part; one pass line in the words of the kit's table (kit/07-QUALITY-BAR.md, Measures:
+ * "`quality.measures.texelsPerPixelMin` texture points per pixel, or more, on everything in a judged view").
+ *   heldAtM  quality.measures.texelsHeldAtM, where the still was drawn at that distance too
  */
-export function linesOf(got, { view, tier, format, drawn }) {
+export function linesOf(got, { view, tier, format, drawn, heldAtM = null }) {
   const lines = [];
   const c = got.counts;
-  lines.push(`texels: ${view} at the ${tier} tier, read for the format ${format.name}: ${format.width}x${format.height}, ${shown(format.fovWidthDegrees)} degrees wide (one pixel takes 1 part in ${format.focalPx.toFixed(1)} of the distance at the picture's middle). Drawn at ${drawn.width}x${drawn.height} with a view ${Number(drawn.fovWidthDegrees.toFixed(3))} degrees wide: each number as drawn times ${Number(got.times.toFixed(6))}.`);
+  lines.push(`texels: ${view} at the ${tier} tier, read for the format ${format.name}: ${format.width}x${format.height}, ${shown(format.fovWidthDegrees)} degrees wide (one pixel takes 1 part in ${format.focalPx.toFixed(1)} of the distance at the picture's middle). Drawn at ${drawn.width}x${drawn.height} with a view ${Number(drawn.fovWidthDegrees.toFixed(3))} degrees wide: each number is the drawn picture's times ${Number(got.times.toFixed(6))}.`);
+  if (got.times !== 1) lines.push(`texels: the picture as drawn is not the format's (its size or its camera's width of view): the factor to the format is ${Number(got.times.toFixed(6))}; as drawn, with no factor, ${got.underBarDrawn} of ${c.measured} measured pixels are under the bar (${hundredths(c.measured > 0 ? got.underBarDrawn / c.measured : null)}). The pass line is reckoned for the format alone.`);
   lines.push(`texels: ${got.pixels} pixels: measured ${c.measured}, no surface ${c.noSurface}, stand-in ${c.standIn}, no pattern ${c.noPattern}; edge ${c.edge} (blended, read as no number).`);
-  lines.push(`texels: the least number: ${got.least === null ? 'none (no pixel is measured)' : `${shown(got.least.number)}${got.least.atEndOfCode ? ' or less (the least the code carries)' : ''} texture points per pixel`}.`);
+  if (got.edgeShare > EDGE_SAID_SHARE) lines.push(`texels: edge pixels are more than ${EDGE_SAID_SHARE * 1000} in 1000 of the picture: ${c.edge} of ${got.pixels} (${(1000 * got.edgeShare).toFixed(2)} in 1000). They fail nothing; no number is read from them.`);
+  const floor = got.atLeast > 0 ? `; apart from it ${got.atLeast} measured pixels are at the least the code carries (${TEXEL_LEAST} or less: ${AT_LEAST_WORDS}), and count under the bar` : '';
+  lines.push(`texels: the least number: ${c.measured === 0 ? 'none (no pixel is measured)' : got.least === null ? 'none above the least the code carries' : `${shown(got.least.number)} texture points per pixel`}${floor}.`);
   lines.push(`texels: under the bar of ${got.bar}: ${got.underBar} of ${c.measured} measured pixels (${hundredths(got.underShare)}).`);
+  const rowOf = (row) => `${row.middle === null ? 'none' : shown(row.middle)}; ${row.low === null ? 'none' : shown(row.low)}; ${row.pixels}; ${row.under}; ${row.atLeast}`;
   if (got.lowest.length > 0) {
-    lines.push(`texels: the ${got.lowest.length === 10 ? 'ten' : got.lowest.length} parts with the lowest middle value of ${got.parts.length} seen (the part named by the ids view; middle; pixels; of them under the bar):`);
-    got.lowest.forEach((row, i) => lines.push(`texels:   ${i + 1}. ${row.part}: ${shown(row.middle)}; ${row.pixels}; ${row.under}`));
+    lines.push(`texels: the ${got.lowest.length === 10 ? 'ten' : got.lowest.length} parts with the lowest middle value of ${got.parts.length} seen (the part named by the ids view; middle; the value under which 1 in 100 of its pixels lie; pixels; of them under the bar; of them at the least the code carries, ${AT_LEAST_WORDS}, which are in neither value):`);
+    got.lowest.forEach((row, i) => lines.push(`texels:   ${i + 1}. ${row.part}: ${rowOf(row)}`));
   } else lines.push('texels: no part is named: no measured pixel, or no ids view of the still.');
-  for (const row of got.noPattern) lines.push(`texels: no pattern${row.ruled ? ' (ruled)' : ', which no ruling names yet'}: ${row.name}: ${row.pixels} pixels.`);
+  if (heldAtM !== null) {
+    const seen = got.held.filter((row) => row.held);
+    if (seen.length === 0) lines.push(`texels: held things (${got.heldParts.join(', ')}): none is seen measured in this view.`);
+    else {
+      lines.push(`texels: the held things seen, each where the view has it and at arm's length (quality.measures.texelsHeldAtM: ${heldAtM} m from the eye, straight on; one pixel of the format is then ${shown((1000 * heldAtM) / format.focalPx)} mm wide on it). Each: middle; the value under which 1 in 100 of its pixels lie; pixels; under the bar; at the least the code carries. The pass line is of where the view has them:`);
+      for (const row of seen) {
+        lines.push(`texels:   ${row.part}, where the view has it: ${rowOf(row)}`);
+        lines.push(`texels:   ${row.part}, at arm's length: ${rowOf(row.held)}`);
+      }
+    }
+  }
+  if (got.waters.length > 0) lines.push(`texels: water (${got.waters.join(', ')}): the number of a water is of its ripple pattern alone: one texture point of it is the finest length its recipe draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more (TEXEL_WATER_SHARE of src/world/texel-code.mjs). What a water mirrors is not counted.`);
+  if (got.parts.length > 0) lines.push(`texels: a pixel is given to a part where one share of the part's colour in the ids view gives the pixel's three bytes, each within ${ID_SLACK} of a count (ID_SLACK), at a share of ${ID_LEAST_SHARE} or more (ID_LEAST_SHARE): tools/lib/texels-core.mjs.`);
+  for (const row of got.noPattern) lines.push(`texels: no pattern${row.ruled ? ' (let off by a ruling)' : ', which no ruling lets off'}: ${row.name}: ${row.pixels} pixels.`);
   const said = `${got.bar} texture points per pixel, or more, on everything in a judged view (quality.measures.texelsPerPixelMin)`;
   if (got.pass) lines.push(`texels: PASS: ${said}.`);
   else {
@@ -171,7 +261,7 @@ export function linesOf(got, { view, tier, format, drawn }) {
     if (c.measured === 0) why.push('no pixel is measured');
     if (got.underBar > 0) why.push(`${got.underBar} measured pixels are under it`);
     if (c.standIn > 0) why.push(`${c.standIn} pixels are of a stand-in`);
-    if (got.unruled > 0) why.push(`${got.unruled} pixels are of a surface with no pattern that no ruling names`);
+    if (got.unruled > 0) why.push(`${got.unruled} pixels are of a surface with no pattern that no ruling lets off`);
     lines.push(`texels: FAIL: not ${said}: ${why.join('; ')}.`);
   }
   return lines;
