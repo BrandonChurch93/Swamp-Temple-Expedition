@@ -158,6 +158,7 @@ tests/core/hint-session.test.ts
 tests/core/hint-tell-form.test.ts
 tests/core/hint-tell.test.ts
 tests/core/lines-readable.test.ts
+tests/core/loading-bytes.test.ts
 tests/core/loading-files.test.ts
 tests/core/loading-first-frame.test.ts
 tests/core/loading.test.ts
