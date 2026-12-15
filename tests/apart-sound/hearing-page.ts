@@ -57,8 +57,10 @@ const FULL_SCALE = 32767;
  * in seconds (the lead's ruling SB-23 of Dec 14, 2026, point 2). The test page's own number and no number of the build:
  * long enough that every loop of the turn is begun before the browser's clock comes to it, short beside the half second
  * the hearing then watches. Why it is held: src/sound/device.ts begins each sound by itself at the clock as it reads it
- * at that moment, so sounds asked in one turn may begin in different blocks of the browser (MEASURED Dec 14, 2026: 3 of
- * 22 runs of the hearing alone, the four loud loops of case (e) not of one phase). Held, they are all handed one time.
+ * at that moment (read from the source), so sounds asked in one turn may begin in different blocks of the browser.
+ * MEASURED Dec 14, 2026: case (e) was red in 3 of 22 runs of the hearing alone. That its four loud loops were not of one
+ * phase in those runs is what the sums fit, the blocks themselves not seen (audio/records/live-voice.md, 8). Held, they
+ * are all handed one time.
  */
 const HELD_AHEAD_SECONDS = 0.1;
 const WINDOW = 32768;
