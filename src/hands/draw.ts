@@ -18,7 +18,7 @@ import { handsHolding, type HandsSlot } from './slot.ts';
 import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
-import { STONE, STONE_PART, holdPoint, stoneMarks } from './stones.ts';
+import { STONE, holdPoint, stoneMarks, stonePartOf } from './stones.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
@@ -137,10 +137,13 @@ export const drawing: HandsDrawing = {
     // underside lies on that box's floor (./things.json), so it is laid on the place the state has the stone as it
     // is: one that lies rests on the floor it lies on. One in a hand is drawn under that hand's palm as the hand is
     // drawn here (at rest on a walker who stands, or held up), turned with the hand. One that is gone is not drawn.
+    // Each is drawn under the part its entry of the config's list names (./stones.ts, stonePartOf), and under
+    // `hands.stone` where it names none: the site's second stone is a row of its own, `hands.stone.flooded.1`, that
+    // draws the same file, so that every built row stands once in a list (tests/hands/all-drawn.test.ts).
     for (const stone of given.stones?.stones ?? []) {
       if (stone.at === null) continue;
       const hand = stone.is === 'held' && stone.hand !== undefined ? slot.hands[stone.hand].pose : null;
-      list.push({ ...plainModel(world, STONE, STONE_PART, hand ? { p: holdPoint(world, hand), q: hand.q } : { p: stone.at, q: NO_TURN }), piece: stone.id });
+      list.push({ ...plainModel(world, STONE, stonePartOf(world, stone.id), hand ? { p: holdPoint(world, hand), q: hand.q } : { p: stone.at, q: NO_TURN }), piece: stone.id });
     }
 
     // One line of words for each message that shows, at the letter height its message has (the engine's, or
@@ -174,7 +177,8 @@ export const drawing: HandsDrawing = {
     }
     // The loose stone, a built file: one that lies or flies is not on the walker and is named here, so that a
     // still that leaves the hands out keeps it; one in a hand is on him and is not; one that is gone is nowhere.
-    if ((slot.stones?.stones ?? []).some((stone) => stone.at !== null && stone.is !== 'held')) ids.add(STONE_PART);
+    // Each by the part it is drawn under (./stones.ts, stonePartOf).
+    for (const stone of slot.stones?.stones ?? []) if (stone.at !== null && stone.is !== 'held') ids.add(stonePartOf(world, stone.id));
     return [...ids];
   },
 };

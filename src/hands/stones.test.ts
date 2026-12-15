@@ -7,6 +7,8 @@
 // path, the hands' system) with a field of this file's own far to one side of the site: one thin floor of every
 // ground kind, a sheet of water, thin walls, a low block, a pillar. The field's numbers are this file's own, in
 // metres, and no number of the world.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf, markFaultsOf, standInsOf, type BuiltModel, type DrawThing } from '../core/draw.ts';
 import type { Floor, Ground, GroundKind, Shape, Solid, System, TickEvent, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
@@ -22,7 +24,7 @@ import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { handsOf } from './shapes.ts';
 import type { HandsSlot } from './slot.ts';
 import { standingSlot } from './standing.ts';
-import { STONE, STONE_PART, carried, entryOf, firstMet, holdPoint, stoneMarks, stonesMade, type Meetable, type Stone, type StonesPart } from './stones.ts';
+import { STONE, STONE_PART, carried, entryOf, firstMet, holdPoint, stoneMarks, stonePartOf, stonesMade, type Meetable, type Stone, type StonesPart } from './stones.ts';
 import { systems } from './systems.ts';
 import { Walk, handInputs, sources } from './testing.ts';
 
@@ -101,7 +103,11 @@ function withStones(change: Record<string, unknown>): WalkSources {
 /**
  * The entries of the site's list that lie in the boardwalk, chosen by their unit and not by their place in the list
  * (the lead's note LR-28 of Dec 14, 2026, point 2): the stone the cases of the field were written about, while the
- * site had that stone alone. A change of the list's order does not move those cases onto another stone.
+ * site had that stone alone. So the sources of the field (DECK_ALONE) and the rows that read DECK_LIE stay on the
+ * boardwalk's stone when the order of the list is turned. No more than that is held: five kept rows of this file
+ * still take the first entry by its place (the four that read `S.lie[0]` and the one that reads `const [lie] = S.lie`).
+ * With the order turned they are not moved onto another stone without a word; they fail aloud (a scratch copy with
+ * the two entries turned: 5 of the 18 cases red, 13 green; the lead's note LR-30 of Dec 14, 2026, point 8).
  */
 const DECK_LIE = S.lie.filter((lie) => lie.unit === 'boardwalk');
 /**
@@ -181,7 +187,7 @@ const stoneBoxes = (list: readonly DrawThing[]) => standInsOf(list).filter((s) =
 const stoneModels = (list: readonly DrawThing[]): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && t.part === STONE_PART);
 
 describe('the loose stones', () => {
-  it('one stone lies in the world of the site, where the config lays it: on the planks of the boardwalk\'s own deck, whole on that floor, clear of every solid, in a unit of the table', () => {
+  it('two stones lie in the world of the site, each where the config lays it; the first of the list: on the planks of the boardwalk\'s own deck, whole on that floor, clear of every solid, in a unit of the table', () => {
     const world = makeWorld(sources, gatherSystems());
     const state = makeState(world, sources.config.seed, 'boardwalk');
     const part = stonesOf(state);
@@ -917,6 +923,10 @@ describe('the second stone of the site, on the stair of the flooded room', () =>
     const world = makeWorld(sources, gatherSystems());
     return { world, state: makeState(world, sources.config.seed, 'flooded') };
   };
+  /** The part row of the second stone, as the second entry of the config's list names it (./parts.json). */
+  const SECOND_PART = 'hands.stone.flooded.1';
+  /** The stones of the site in a list of the drawing: the built models of the two part rows, in the list's order. */
+  const siteStones = (list: readonly DrawThing[]): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && (t.part === STONE_PART || t.part === SECOND_PART));
   const second = (state: WorldState): Stone => {
     const stone = stonesOf(state).stones.find((s) => s.id === 'flooded.1');
     if (!stone) throw new Error('The test: the site has no stone flooded.1.');
@@ -953,7 +963,7 @@ describe('the second stone of the site, on the stair of the flooded room', () =>
     return stepped.state;
   };
 
-  it('two stones lie in the world of the site, one in each of two units: the second on a step of the stair down into the flooded room, whole on that step of stone, clear of every solid, dry over the room\'s water; each is drawn as a plain stand-in, a piece of its own', () => {
+  it('two stones lie in the world of the site, one in each of two units: the second on a step of the stair down into the flooded room, whole on that step of stone, clear of every solid, dry over the room\'s water; each is drawn as the stone\'s one built file, a piece of its own, under a part row of its own', () => {
     const { world, state } = site();
     const part = stonesOf(state);
     expect(S.lie.map((lie) => lie.unit)).toEqual(['boardwalk', 'flooded']);
@@ -983,12 +993,31 @@ describe('the second stone of the site, on the stair of the flooded room', () =>
     // It lies at every preset, as the first does.
     expect(stonesOf(makeState(world, sources.config.seed, 'start'))).toEqual(part);
     expect(stonesOf(makeState(world, sources.config.seed, 'boardwalk'))).toEqual(part);
-    // The drawing: one plain stand-in for each, flagged, of the one part, each a piece named by its stone.
-    const boxes = stoneBoxes(drawing.draw(handsOf(state), state.tick, world));
-    expect(boxes.map((b) => b.piece)).toEqual(['boardwalk.1', 'flooded.1']);
-    expect(boxes.find((b) => b.piece === 'flooded.1')).toEqual({ is: 'standin', part: STONE_PART, unit: HANDS, standIn: true, piece: 'flooded.1', shape: { kind: 'box', size: [S.acrossM, S.acrossM, S.acrossM] }, pose: { p: at, q: [0, 0, 0, 1] } });
+    // The drawing: the stone's one built file for each, no stand-in, each under a part row of its own and a piece named by its stone.
+    const models = siteStones(drawing.draw(handsOf(state), state.tick, world));
+    expect(models.map((m) => [m.part, m.piece])).toEqual([[STONE_PART, 'boardwalk.1'], [SECOND_PART, 'flooded.1']]);
+    expect(models.find((m) => m.piece === 'flooded.1')).toEqual({ is: 'model', part: SECOND_PART, unit: HANDS, standIn: false, file: thingFile(world, STONE), piece: 'flooded.1', pose: { p: at, q: [0, 0, 0, 1] } });
     expect(faultsOf(drawing.draw(handsOf(state), state.tick, world), UNITS)).toEqual([]);
-    expect(drawing.waiting?.(handsOf(state), state.tick, world)).not.toContain(STONE_PART);
+    expect(drawing.waiting?.(handsOf(state), state.tick, world)).toEqual(expect.arrayContaining([STONE_PART, SECOND_PART]));
+    // No stand-in is drawn for a stone: no plain shape of either part, and none that is a piece of a stone.
+    expect(standInsOf(drawing.draw(handsOf(state), state.tick, world)).filter((b) => b.part === STONE_PART || b.part === SECOND_PART || b.piece === 'boardwalk.1' || b.piece === 'flooded.1')).toEqual([]);
+    // The part is the list's own word (the lead's note LR-31 of Dec 14, 2026, points 3 and 4): the second entry names
+    // its part, the first names none and is drawn under the stone's own row; a stone no entry lays has that row too.
+    expect(S.lie.map((entry) => entry.part)).toEqual([undefined, SECOND_PART]);
+    expect(stonePartOf(world, 'boardwalk.1')).toBe(STONE_PART);
+    expect(stonePartOf(world, 'flooded.1')).toBe(SECOND_PART);
+    expect(stonePartOf(world, 'flooded.2')).toBe(STONE_PART);
+    // Each of the two is a row of ./parts.json, built, made by the one script at the one commit, of the one built file;
+    // the first is used by the boardwalk alone and the second by the flooded room alone.
+    const rows = (JSON.parse(readFileSync(resolve(__dirname, 'parts.json'), 'utf8')) as { parts: { id: string; state: string; usedBy?: string[]; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] }).parts;
+    const [firstRow, secondRow] = [STONE_PART, SECOND_PART].map((id) => rows.filter((row) => row.id === id));
+    expect([firstRow.length, secondRow.length]).toEqual([1, 1]);
+    expect(firstRow[0].usedBy).toEqual(['boardwalk']);
+    expect(secondRow[0].usedBy).toEqual(['flooded']);
+    expect(secondRow[0].state).toBe(firstRow[0].state);
+    expect(secondRow[0].state).toBe('built');
+    expect(secondRow[0].madeOf).toEqual(firstRow[0].madeOf);
+    expect(secondRow[0].madeOf.files).toContain(thingFile(world, STONE));
   });
 
   it('the walker climbs the stair to the step under the second stone, sets his light down, picks the stone up from its step and throws it down into the room: it lands in the water of the flooded room, with the cue of water once and one ring of that unit; the first stone lies as it lay', () => {
@@ -1021,6 +1050,9 @@ describe('the second stone of the site, on the stair of the flooded room', () =>
     tick({ other: { at, closed: true } });
     expect(second(state).is).toBe('held');
     expect(cuesOf(events, 0, PICK_UP)).toEqual(['P01']);
+    // In the hand it is drawn still, once, under its own part, and is on him: told as waiting no more.
+    expect(siteStones(drawing.draw(handsOf(state), state.tick, world)).map((m) => [m.part, m.piece])).toEqual([[STONE_PART, 'boardwalk.1'], [SECOND_PART, 'flooded.1']]);
+    expect(drawing.waiting?.(handsOf(state), state.tick, world)).not.toContain(SECOND_PART);
     // Lifted a metre over its step and thrown down the stair, into the room.
     const dt = world.tickSeconds;
     const start = plus(lies, [0, 1, 0]);
@@ -1045,9 +1077,12 @@ describe('the second stone of the site, on the stair of the flooded room', () =>
     const marks = drawing.marks(handsOf(state), state.tick, world);
     expect(marks).toEqual([{ part: STONE_PART, unit: 'flooded', at: rings[0].at, bornTick: state.tick, strength: 1 }]);
     expect(markFaultsOf(marks, state.tick, UNITS)).toEqual([]);
-    // The first stone lies as it lay, and is the one stone still drawn.
+    // The first stone lies as it lay, and is the one stone still drawn: its built file, under its own part.
     expect(firstOf(state)).toEqual(first);
-    expect(stoneBoxes(drawing.draw(handsOf(state), state.tick, world)).map((b) => b.piece)).toEqual(['boardwalk.1']);
+    expect(siteStones(drawing.draw(handsOf(state), state.tick, world)).map((m) => [m.part, m.piece])).toEqual([[STONE_PART, 'boardwalk.1']]);
+    // The second, gone, is told as waiting no more; the first still is.
+    expect(drawing.waiting?.(handsOf(state), state.tick, world)).toContain(STONE_PART);
+    expect(drawing.waiting?.(handsOf(state), state.tick, world)).not.toContain(SECOND_PART);
     // Nobody was set back, nothing touched him, and no report of the hands was refused.
     expect(events.some((e) => e.kind === 'setBack' || e.kind === 'touch' || (e.kind === 'refused' && e.system === HANDS))).toBe(false);
   });
