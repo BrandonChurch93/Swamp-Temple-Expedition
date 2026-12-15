@@ -56,7 +56,7 @@ export async function runPageStill({ flags = {}, config = readConfig(), draw, pu
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   say(`pagestill: ${PUBLIC}/${still}, ${bytes.length} bytes, ${size.width} by ${size.height}, sha256 ${sha256}`);
   say(`  drawn by the still tool from the view ${PAGE_STILL.view} of the scene ${PAGE_STILL.scene} at the ${PAGE_STILL.tier} tier, at commit ${made.record?.code?.commit ?? 'unknown'}; its record stands beside ${DRAWN_TO}`);
-  say('  a working still: write its commit and its sha256 into the config\'s page.stillNote, which tests/core/page-still.test.ts holds the file to');
+  say('  a working still: write its commit and its sha256 into the config\'s page.stillNote, which tests/core/page-still.test.mjs holds the file to');
   return { file, bytes: bytes.length, width: size.width, height: size.height, sha256, drawn: made };
 }
 
