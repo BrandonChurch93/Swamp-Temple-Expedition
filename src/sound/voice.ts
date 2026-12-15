@@ -34,6 +34,11 @@
 // They begin and end at the tick the walker's state changes, with no cross-over: the kit gives one at the edges of
 // areas, and none within a unit.
 //
+// THE LIVE TRIM (the lead's ruling SB-14 of Dec 14, 2026): every sound's two factors are turned down by one amount,
+// `mix.live.trimDb`, all alike, so the balance the sums ask stands as it stood. A sound's level in dB is its level
+// in the mix and does not carry the trim; the factors, which are what a device makes, do. The trim is a number
+// worked out and not heard (the config's note says from what).
+//
 // Sums alone: nothing is played, no device is named, no clock of the machine is read, and chance comes only from
 // the seeded stream handed in.
 import type { Stream } from '../core/random.ts';
@@ -121,9 +126,9 @@ export interface Ask {
   offsetSeconds: number;
   /** The speed the file plays at. */
   rate: number;
-  /** Its level against the file's own, in dB. */
+  /** Its level against the file's own, in dB, as the mix has it: the live trim is not in it. */
   levelDb: number;
-  /** The factor of the samples in the left and in the right channel: the level as a factor, times the share of the side. */
+  /** The factor of the samples in the left and in the right channel: the level less the live trim, as a factor, times the share of the side. */
   gainLeft: number;
   gainRight: number;
   /** Where it is, in the world's frame; null where it is everywhere in its area. */
@@ -171,6 +176,7 @@ function roomOfTick(world: VoiceWorld, tick: VoiceTick, faults: string[]): RoomA
 export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, stream: Stream): Voiced {
   const { numbers } = world;
   if (!(world.tickSeconds > 0)) throw new Error('the length of a tick is not handed in');
+  if (!(numbers.live.trimDb >= 0)) throw new Error('the live trim: trimDb is 0 or more');
   const seconds = tick.tick * world.tickSeconds;
   const faults: string[] = [];
   const bedIds = new Set(world.beds.map((b) => b.id));
@@ -238,7 +244,7 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
   const above = (p: Vec3): boolean => tick.waterYM === null || p[1] > tick.waterYM;
   const asks: Ask[] = [];
   const ask = (id: string, cue: string, take: number, loop: boolean, offsetSeconds: number, rate: number, levelDb: number, sides: { left: number; right: number }, place: Vec3 | null, muffle: number | null): void => {
-    const gain = gainOf(levelDb);
+    const gain = gainOf(levelDb - numbers.live.trimDb);
     asks.push({ id, cue, take, loop, offsetSeconds, rate, levelDb, gainLeft: gain * sides.left, gainRight: gain * sides.right, place, muffleHz: muffle });
   };
   const halves: Record<string, number> = {};

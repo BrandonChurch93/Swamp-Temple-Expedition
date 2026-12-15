@@ -30,6 +30,7 @@ export const SOUND_PATHS: readonly string[] = [
   'mix.force.quietSpeedMs',
   'mix.lifeGapSeconds.max',
   'mix.lifeGapSeconds.min',
+  'mix.live.trimDb',
   'mix.mechanism.joinSeconds',
   'mix.mechanism.stillSeconds',
   'mix.muffle.shutDoorHz',
@@ -69,6 +70,8 @@ export interface SoundNumbers {
   setBackCues: { causes: Record<string, string>; returnCue: string };
   /** How many sounds may be asked for at once (`mix.voicesAtOnce`): past it a cue gives way (./voice.ts). */
   voices: { atOnce: number };
+  /** The live voice's fixed trim (`mix.live.trimDb`): by how many dB every sound is turned down, all alike (./voice.ts). */
+  live: { trimDb: number };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -133,5 +136,6 @@ export function soundNumbers(config: unknown): SoundNumbers {
     setBack: { dropDb: n('mix.setBack.dropDb'), dropSeconds: n('danger.flashSeconds'), returnSeconds: n('mix.setBack.returnSeconds') },
     setBackCues: { causes, returnCue: text(at(config, 'danger.returnCue'), 'danger.returnCue') },
     voices: { atOnce: n('mix.voicesAtOnce') },
+    live: { trimDb: n('mix.live.trimDb') },
   };
 }

@@ -41,6 +41,8 @@ import { voiceAfter, voiceStart, type Ask, type CueRow, type VoiceKept, type Voi
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const numbers = soundNumbers(JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')));
 const NEAR = 9;
+/** A level as the factor a device makes of it: the level less the live trim (`mix.live.trimDb`, the lead's ruling SB-14 of Dec 14, 2026). */
+const factorOf = (levelDb: number): number => gainOf(levelDb - numbers.live.trimDb);
 const TICK = 1 / 60;
 const SEED = 7;
 const PASSED = 'W99';
@@ -111,7 +113,7 @@ describe('the beds of a tick', () => {
     const level = bedDb(0, numbers.beds);
     expect(a01.place).toBeNull();
     expect(a01.levelDb).toBeCloseTo(level, NEAR);
-    expect(a01.gainLeft).toBeCloseTo(gainOf(level) * sidesOf(0).left, NEAR);
+    expect(a01.gainLeft).toBeCloseTo(factorOf(level) * sidesOf(0).left, NEAR);
     expect(a01.gainRight).toBeCloseTo(a01.gainLeft, NEAR);
     expect([a01.loop, a01.take, a01.rate, a01.muffleHz]).toEqual([true, 0, 1, null]);
   });
@@ -130,8 +132,8 @@ describe('the beds of a tick', () => {
     const a06 = askOf(v, 'bed/A06');
     expect(a06.place).toEqual(place);
     expect(a06.levelDb).toBeCloseTo(heard.levelDb!, NEAR);
-    expect(a06.gainLeft).toBeCloseTo(gainOf(heard.levelDb!) * heard.left, NEAR);
-    expect(a06.gainRight).toBeCloseTo(gainOf(heard.levelDb!) * heard.rightSide, NEAR);
+    expect(a06.gainLeft).toBeCloseTo(factorOf(heard.levelDb!) * heard.left, NEAR);
+    expect(a06.gainRight).toBeCloseTo(factorOf(heard.levelDb!) * heard.rightSide, NEAR);
     // To the right of a head that looks ahead: more of it in the right channel.
     expect(a06.gainRight).toBeGreaterThan(a06.gainLeft);
   });
@@ -253,8 +255,8 @@ describe('a placed bed with ruled places', () => {
     expect(a04.place).toEqual(placeAt(voiceOf('bed/A04/landing').rule, AHEAD.p));
     const heard = heardAt([3, WATER, -4]);
     expect(a04.levelDb).toBeCloseTo(heard.levelDb!, NEAR);
-    expect(a04.gainLeft).toBeCloseTo(gainOf(heard.levelDb!) * heard.left, NEAR);
-    expect(a04.gainRight).toBeCloseTo(gainOf(heard.levelDb!) * heard.rightSide, NEAR);
+    expect(a04.gainLeft).toBeCloseTo(factorOf(heard.levelDb!) * heard.left, NEAR);
+    expect(a04.gainRight).toBeCloseTo(factorOf(heard.levelDb!) * heard.rightSide, NEAR);
     expect(a04.gainRight).toBeGreaterThan(a04.gainLeft);
     expect([a04.cue, a04.loop, a04.take, a04.rate]).toEqual(['A04', true, 0, 1]);
     expect(v.asks.filter((a) => a.id === 'bed/A04')).toEqual([]);
@@ -469,7 +471,7 @@ describe('a cue of the walk', () => {
       expect(ask.gainLeft).toBeCloseTo(ask.gainRight, NEAR);
       // No distance takes anything from it: its level is its own shift, as at the head.
       expect(ask.levelDb).toBeCloseTo(heardPlay(AHEAD, AHEAD.p, [shift.levelDb, 0], { behindShutDoor: false, headUnderWater: false, sourceAboveSurface: true }, numbers).levelDb!, NEAR);
-      expect(ask.gainLeft).toBeCloseTo(gainOf(ask.levelDb) * sidesOf(0).left, NEAR);
+      expect(ask.gainLeft).toBeCloseTo(factorOf(ask.levelDb) * sidesOf(0).left, NEAR);
       expect(v.faults.filter((f) => f.includes('cue'))).toEqual([]);
     }
     expect([askOf(got[0], id).cue, askOf(got[0], id).loop, askOf(got[0], id).offsetSeconds]).toEqual(['S02', false, 0]);
@@ -741,6 +743,58 @@ describe('the bound of voices', () => {
     expect(got.gaveWay).toEqual([]);
     expect(cuesOf(got)).toEqual(['cue/1/0', 'cue/1/1']);
     expect(got.kept.shots.map((x) => x.id)).toEqual(['cue/1/0', 'cue/1/1', 'cue/1/2']);
+  });
+});
+
+// The lead's ruling SB-14 of Dec 14, 2026, points 8 and 9: a fixed trim, the key `mix.live.trimDb`, taken in the sums.
+describe('the live trim', () => {
+  const logrun = { at: 'logrun.run', unit: 'logrun' };
+  const trimmed = (trimDb: number): VoiceWorld => ({ ...world, numbers: { ...numbers, live: { trimDb } } });
+  const ticks = (): VoiceTick[] => [
+    tickOf(1, { stands: logrun, events: [cue('S02', [1, 1.6, -1]), cue('S01', [-3, 1, -4]), cue('S02')] }),
+    tickOf(2, { stands: logrun, head: { p: [2, 1.5, -3], q: [0, Math.SQRT1_2, 0, Math.SQRT1_2] }, events: [cue('S01', [0, 1, -20])] }),
+    tickOf(3, { stands: { at: 'landing.dock', unit: 'landing' } }),
+  ];
+
+  it('turns the two factors of every sound down by the config\'s dB, beds and cues alike, and moves nothing else of it', () => {
+    const none = run(ticks(), SEED, trimmed(0));
+    for (const trimDb of [numbers.live.trimDb, 3, 12.5]) {
+      const got = run(ticks(), SEED, trimmed(trimDb));
+      const factor = gainOf(-trimDb);
+      for (const [i, v] of got.entries()) {
+        expect(v.asks.map((a) => a.id)).toEqual(none[i].asks.map((a) => a.id));
+        expect(v.asks.length).toBeGreaterThan(3);
+        for (const [j, ask] of v.asks.entries()) {
+          const plain = none[i].asks[j];
+          expect(ask.gainLeft, ask.id).toBeCloseTo(plain.gainLeft * factor, NEAR);
+          expect(ask.gainRight, ask.id).toBeCloseTo(plain.gainRight * factor, NEAR);
+          // All else is as with no trim: the level is the mix's and does not carry it.
+          expect({ ...ask, gainLeft: 0, gainRight: 0 }, ask.id).toEqual({ ...plain, gainLeft: 0, gainRight: 0 });
+        }
+        expect(v.room).toEqual(none[i].room);
+        expect(v.faults).toEqual(none[i].faults);
+      }
+    }
+    // With no trim a factor is the level's own, as it was before the ruling.
+    const a09 = askOf(none[0], 'bed/A09');
+    expect(a09.place).toBeNull();
+    expect(a09.gainLeft).toBeCloseTo(gainOf(a09.levelDb) * sidesOf(0).left, NEAR);
+    // The config's trim is over 0: the sums of the page turn every sound down.
+    expect(numbers.live.trimDb).toBeGreaterThan(0);
+  });
+
+  it('does not change which cue gives way to the bound of voices', () => {
+    const beds = run([tickOf(1, { stands: logrun })])[0].asks.length;
+    const of = (trimDb: number): Voiced[] => run(ticks(), SEED, { ...trimmed(trimDb), numbers: { ...numbers, live: { trimDb }, voices: { atOnce: beds + 2 } } });
+    const none = of(0);
+    expect(none.flatMap((v) => v.gaveWay).length).toBeGreaterThan(0);
+    for (const trimDb of [numbers.live.trimDb, 12.5]) expect(of(trimDb).map((v) => v.gaveWay)).toEqual(none.map((v) => v.gaveWay));
+  });
+
+  it('a trim under 0, which would turn the sounds up, is refused, and one that is no number', () => {
+    expect(() => voiceAfter(trimmed(-0.5), voiceStart(), tickOf(1), stream())).toThrow(/the live trim/);
+    expect(() => voiceAfter(trimmed(Number.NaN), voiceStart(), tickOf(1), stream())).toThrow(/the live trim/);
+    expect(() => voiceAfter(trimmed(0), voiceStart(), tickOf(1), stream())).not.toThrow();
   });
 });
 

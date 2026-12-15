@@ -17,6 +17,7 @@ export const configPaths: readonly string[] = [
   'mix.force.quietSpeedMs',
   'mix.lifeGapSeconds.max',
   'mix.lifeGapSeconds.min',
+  'mix.live.trimDb',
   'mix.mechanism.joinSeconds',
   'mix.mechanism.stillSeconds',
   'mix.muffle.shutDoorHz',

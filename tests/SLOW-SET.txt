@@ -67,5 +67,5 @@ tests/apart-sound/take-events.test.ts 44 s (free sound's own run on its machine,
 tests/sound/sampler.test.mjs 27 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 11 cases, 26.57 s; it starts ffmpeg and ffprobe on tones)
 tests/sound/sound-test-videos.test.mjs 32 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 19 cases, 31.61 s; it starts ffmpeg and ffprobe on tones)
 tests/sound/sound-test-match.test.mjs 38 s (free sound's own run on its machine, on its side line cut from 591606c92, Dec 14, 2026: 18 cases, 38.25 s; it starts ffmpeg and ffprobe on tones)
-tests/apart-sound/live-whole.test.ts 70 s (free sound's own run on its machine, on its side line, Dec 14, 2026: 15 cases, 69.55 s; the take once in node, through the live voice)
+tests/apart-sound/live-whole.test.ts 70 s (free sound's own run on its machine, on its side line, Dec 14, 2026: 16 cases, 69.90 s; the take once in node, through the live voice)
 tests/tools/sound-scratch.test.mjs 84 s (free sound's own run on its machine, on its side line, Dec 14, 2026: 3 cases, 84.06 s alone; the case that runs the folder tests/sound within took 83.34 s and has a bound of 300 s of its own, the lead's ruling SB-14; it left the quick list on the lead's word)

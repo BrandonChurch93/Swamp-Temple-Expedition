@@ -60,7 +60,7 @@ Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-v
 - Where the live voice is handed over, the flat voice of cues (src/capture/cue-voice.ts) is handed nothing, so no cue sounds twice, and a take that is played back is silent in the page.
 - Before the visitor has touched the page (a key or a button pressed) the device makes nothing and asks for no file. A sound that runs round waits; a sound that does not and could not begin at its tick is not begun late and is counted.
 - The room: no ring in the page for now (the lead, SB-12, row 5). "The device keeps the ring's length and the first echo it is handed, as built." His reason: "how loud the ring stands and what form it has is a matter of what sounds good, and it must be one ruling for the film's mix and the page, so that both ring alike." PROPOSED and not built, kept here as proposed: one key for the ring's level under the sound, and as form one delay of the first echo's length, fed back so that it has died away after the ring's length.
-- OPEN: no bound at the device's end. Many sounds at once are added as they are asked; nothing holds their sum under full scale. No guard is built now (the lead, SB-12, row 6); he rules on one after the measure of the highest sum through the kept takes. The measure is in section 9: it stands over full scale in both takes.
+- The bound at the device's end: RULED by the lead (SB-14 of Dec 14, 2026, point 8) after the measure of section 9: a guard of two parts, a fixed trim and a limiter of the tree's own code at one place at the end of the chain. Section 11 says what of it is built.
 - OPEN, the lead's word (SB-12, row 6): "a guard against a sum over full scale must stand before any pack reaches a copy that a person hears in a headset".
 - The hearing in a real browser is built (section 8): the gains, the sides and a sound that runs round, as a browser's own engine gives them, are measured there. OPEN still: the muffle as a browser's engine gives it is not measured; and the page of the built site, with the walk's own world, is the runner's.
 - OPEN: the length of a sound. The sums end a sound that is no loop by the sound list's length; the device plays the slice's own length from the pack index. The two may differ.
@@ -114,6 +114,8 @@ The tolerance: a level read may stand 0.1 dB from the level asked, either way. A
 
 MEASURED on the builder's machine, Dec 14, 2026 (the file prints these rows at each run; 4 runs alone, 7 of 7 cases green in each, 9.45 to 9.73 s):
 
+These rows were measured before the live trim (SB-14). With the trim every level asked of the device and every level read stands 7.03 dB lower; section 11 has the rows of (b) read anew.
+
 - (a) Before a press, 3 ticks handed (the tone at each, a cue at the second), a pointer moved over the page and its button: audio contexts made in the page 0; files asked of the device 0; askings of the page after its code stood 0; sounds begun 0; the tone waits; the cue is counted as missed.
 - (b) A key pressed, the tone at 1.414 m to the right: asked -21.010 dB (left -33.851 dB, right -21.242 dB); read -21.011 dB (left -33.851 dB, right -21.243 dB), over 2 windows, every block of each.
 - (b) The tone at 8.485 m to the left: asked -36.573 dB (left -36.805 dB, right -49.414 dB); read -36.574 dB (left -36.806 dB, right -49.414 dB). From near to far the level falls by 15.563 dB as read and as asked.
@@ -146,7 +148,7 @@ NOT MEASURED here: the muffle; the ring (none is made); a sum of many sounds; th
 | the short take of the landing | +2.77 | 1.3753 | right | 1194 | landing | 9 | 219 of 2267 |
 | the first whole take | +14.25 | 5.1601 | right | 13700 | gate | 11 | 8757 of 41394 (8722 before A18 was ruled anew, SB-13) |
 
-No guard is built. The lead rules on one after this row. No real source stands at full scale all the time, so this is the bound of the sum and not a level anyone would read; how it sounds is UNKNOWN.
+These two rows were measured before the live trim; with the trim the numbers are those of section 11. No real source stands at full scale all the time, so this is the bound of the sum and not a level anyone would read; how it sounds is UNKNOWN.
 
 **Row 13: the config's three numbers of each room against the layout's box.** config/showcase.json, `mix.rooms`, against `bounds` of the unit's area in world/layout.json (x across, z along, y height):
 
@@ -202,3 +204,27 @@ MEASURED after the move, at 66fa85e24 (SB-13, point 2 b): tests/tools/sound-scra
 Main has 18 test files in tests/sound, this line has 40. The run within is not under 80 s in any of the three runs, so by the lead's point 3 the numbers go to him and nothing is changed: the case on main and vitest.config.ts stand letter for letter. RULED by the lead (SB-14 of Dec 14, 2026, points 2 and 3): the one case takes a bound of 300 s of its own, with a note above it; nothing else of the case moves and vitest.config.ts stands. The file leaves the quick list on his word and stands in the slow list (84 s alone). The heaviest files left in tests/sound, from one run of the folder (80.98 s, 41 files with the guard file of the new folder): sound-test-match.test.mjs 45.4 s, sound-test-videos.test.mjs 36.5 s, sampler.test.mjs 24.0 s, no-network-new.test.mjs 12.7 s (these four are this line's; each makes scratch folders by the helper's `workDir`, so the case's meaning needs them in the run within), no-network.test.mjs 12.6 s (on main), page-voice.test.ts 10.2 s.
 
 The hearing in a runner's whole run (SB-13, point 4), a reading and no change: vitest.config.ts names the files that run apart as "The test files that open a page of the whole world in a browser, themselves or through a tool they run. Each holds some gigabytes while its page is open". The hearing opens an empty page of a made-up site with a few modules of the sound's code, and no page of the whole world. The words do not fit it letter for letter, so no row was added. RULED by the lead (SB-14, point 5): no row. The hearing stays among the other files, in the quick list. If it ever reads red, or takes more than 60 s, beside other files in a train's batch or in a whole run, the numbers go to the lead, and the row is laid then with the header's words mended.
+
+## 11. The guard of the live voice: the lead's ruling of Dec 14, 2026 (SB-14, points 8 to 14)
+
+RULED: "both, the fixed trim and the limiter of the tree's own code, at one place at the end of the chain". Until the guard is built, measured by the hearing and read by a reader, no pack reaches a copy a person hears in a headset.
+
+**The trim, built.** The key `mix.live.trimDb`, 7.03 dB: a starting number, WORKED OUT AND NOT HEARD. It is the power bound of the kept take before the trim (6.03 dB over full scale at its highest) and the ceiling `mix.truePeakMaxDb` (1 dB under full scale). The sums take it (src/sound/voice.ts): the two factors of every sound are turned down by it, beds and cues alike; a sound's level in dB is the mix's and does not carry it. A trim under 0 is refused. The layer and the device hold no number.
+
+MEASURED through the kept takes with the trim laid in, every source taken at full scale (tests/sound/live-output.ts, `HighestSum`; printed at each run):
+
+| take | plain sum, highest | power sum, highest | ticks with the plain sum over full scale | ticks with the plain sum over the ceiling | ticks with the power sum over the ceiling |
+| --- | --- | --- | --- | --- | --- |
+| the short take of the landing | -4.26 dB (0.6122), right ear, tick 1194 | -9.55 dB (0.3330), left ear, tick 2017 | 0 of 2267 | 0 (its highest stands under the ceiling) | 0 |
+| the first whole take | +7.22 dB (2.2970), right ear, tick 13700, gate, 11 sounds | -1.0003 dB (0.8912), right ear, tick 14460, logrun, 12 sounds | 1605 of 41394 | 1879 of 41394 | 0 |
+
+The plain sum is the gains added as they stand, as if every source stood at full scale and all rose together. The power sum is the root of the sum of their squares, what sources unlike each other come to on the mean. By the plain bound the limiter may work at 1879 ticks of the whole take, by 8.22 dB at most. The power sum stands 0.0003 dB under the ceiling at its highest: the number is worked out to the hundredth of a dB and has no room to spare.
+
+MEASURED in a real browser by the hearing (section 8), with the trim: the tone at 1.414 m to the right, asked -21.010 dB in the mix and -28.040 dB with the trim (left -40.881 dB, right -28.272 dB), read -28.041 dB (left -40.881 dB, right -28.273 dB); at 8.485 m to the left, asked -36.573 dB in the mix and -43.603 dB with the trim, read -43.604 dB. The largest difference between a level read and the level asked over the run: 0.0129 dB, the tolerance 0.1 dB. The hearing's device plays in real time: a real audio context of the browser, read by its own meters; the test waits on the device's clock.
+
+HELD: tests/apart-sound/live-whole.test.ts, 'with the live trim (`mix.live.trimDb`) the power sum of the gains stands at no tick of the whole take over the ceiling (`mix.truePeakMaxDb`)'. If the take or the sums change so that it does, the case reads red and the number is worked out again; the case is not changed to pass (the lead's word).
+
+OPEN:
+- When packs exist, the true sum of the samples is read through the take and the number is worked out anew.
+- The limiter is not built yet: nothing holds the plain sum under the ceiling.
+- A film's mix takes no part of the trim. No mix is built; the choice between one gain for the whole and the limiter's function is the lead's when a mix is ordered.

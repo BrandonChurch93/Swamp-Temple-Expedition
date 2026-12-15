@@ -33,6 +33,8 @@ const PAGE = '<!doctype html><title>The hearing</title><button id="button">A but
 /** What the page may ask for: itself, and code of the tree under these folders. */
 const CODE = /^\/(src|tests\/apart-sound)\/[A-Za-z0-9/_.-]+\.ts$/;
 
+/** The live trim (`mix.live.trimDb`, the lead's ruling SB-14 of Dec 14, 2026): the sums turn every sound's two factors down by it; a sound's level in dB is the mix's and does not carry it. */
+const TRIM_DB = config.mix.live.trimDb;
 /** How far a level read may stand from the level asked, in decibels, either way. */
 const TOLERANCE_DB = 0.1;
 /** Under this size a tone is not there, in a window where all that sounds is steady: a hundred decibels under full scale. */
@@ -134,12 +136,13 @@ async function steady(made, n, place, windows, name) {
       expect(read.shot.high).toBeLessThan(NOT_THERE);
     }
   }
-  // Both ears together stand at the level the sums ask.
+  // Both ears together stand at the level the sums ask: the level of the mix, less the live trim.
   const left = heard.left.at(-1).bed.high;
   const right = heard.right.at(-1).bed.high;
   const levelDb = db(Math.hypot(left, right));
-  expect(Math.abs(levelDb - ask.levelDb)).toBeLessThanOrEqual(TOLERANCE_DB);
-  rows.push(`MEASURED ${name}: the tone at ${metres(place).toFixed(3)} m, ${place[0] > 0 ? 'to the right' : 'to the left'}. Asked ${ask.levelDb.toFixed(3)} dB (left ${db(ask.gainLeft).toFixed(3)} dB, right ${db(ask.gainRight).toFixed(3)} dB). Read ${levelDb.toFixed(3)} dB (left ${db(left).toFixed(3)} dB, right ${db(right).toFixed(3)} dB) over ${windows} window(s) of ${heard.windowSeconds.toFixed(3)} s, ${heard.blocksAWindow} blocks each.`);
+  expect(TRIM_DB).toBeGreaterThan(0);
+  expect(Math.abs(levelDb - (ask.levelDb - TRIM_DB))).toBeLessThanOrEqual(TOLERANCE_DB);
+  rows.push(`MEASURED ${name}: the tone at ${metres(place).toFixed(3)} m, ${place[0] > 0 ? 'to the right' : 'to the left'}. Asked ${ask.levelDb.toFixed(3)} dB in the mix, ${(ask.levelDb - TRIM_DB).toFixed(3)} dB with the live trim of ${TRIM_DB} dB (left ${db(ask.gainLeft).toFixed(3)} dB, right ${db(ask.gainRight).toFixed(3)} dB). Read ${levelDb.toFixed(3)} dB (left ${db(left).toFixed(3)} dB, right ${db(right).toFixed(3)} dB) over ${windows} window(s) of ${heard.windowSeconds.toFixed(3)} s, ${heard.blocksAWindow} blocks each.`);
   return { ask, left, right, levelDb };
 }
 

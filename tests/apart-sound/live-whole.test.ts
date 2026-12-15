@@ -12,7 +12,9 @@
 //   the placed beds sound (the same ruling, rows 7 to 10): each voice by its own name at a place its rule gives, two
 //   voices of one bed half the file apart, and no placed bed is left out for want of a place;
 //   in the escape a room's floor counts as water from the tick the level stands over it, and is never water there
-//   before.
+//   before;
+//   with the live trim the power sum of the gains stands at no tick over the ceiling (the lead's ruling SB-14 of
+//   Dec 14, 2026, point 9): the number of the trim is tied to this take.
 // The counts are printed, not pinned: the walk and its cues are other builders', and may change.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -24,6 +26,7 @@ import type { TickEvent, WorldState } from '../../src/walk/contract.ts';
 import { floorUnderWater } from '../../src/sound/faces.ts';
 import { LiveVoice } from '../../src/sound/live.ts';
 import { BEDS } from '../../src/sound/beds.ts';
+import { gainOf } from '../../src/sound/mixing.ts';
 import { runsAtOfWalk, voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
 import { placeAt } from '../../src/sound/places.ts';
 import { BOAT_STATES, isOutside } from '../../src/sound/triggers.ts';
@@ -50,7 +53,9 @@ let loops: string[] = [];
 let gaveWay = 0;
 let mostAsked = 0;
 /** The highest sum at one tick of the gains of all sounds asked at once (the lead's ruling SB-12, row 6). */
-const highest = new HighestSum();
+/** The ceiling the limiter holds the device's end under (`mix.truePeakMaxDb`), as a factor. */
+const CEILING = gainOf((world.sources.config as unknown as { mix: { truePeakMaxDb: number } }).mix.truePeakMaxDb);
+const highest = new HighestSum(CEILING);
 
 beforeAll(() => {
   const seed = world.sources.config.seed;
@@ -270,6 +275,20 @@ describe('the live voice through the first whole take', () => {
     expect(Number.isFinite(highest.highest!.sum)).toBe(true);
     expect(rows[highest.highest!.tick - 1].unit).toBe(highest.highest!.unit);
     console.log(highest.row('the first whole take'));
+  });
+
+  // The lead's ruling SB-14 of Dec 14, 2026, point 9: "One case in node ties the number to the measure: with the trim, the power sum through the kept take stands at no tick over the ceiling. If the take or the sums change so that it does, the case reads red and the number is worked out again; the case is not changed to pass."
+  it('with the live trim (`mix.live.trimDb`) the power sum of the gains stands at no tick of the whole take over the ceiling (`mix.truePeakMaxDb`)', () => {
+    expect(CEILING).toBeGreaterThan(0);
+    expect(CEILING).toBeLessThan(1);
+    expect(voiceWorld.numbers.live.trimDb).toBeGreaterThan(0);
+    expect(highest.ticks).toBe(rows.length);
+    expect(highest.highestPower).not.toBeNull();
+    expect(highest.highestPower!.sum).toBeLessThanOrEqual(CEILING);
+    expect(highest.powerOverCeiling).toBe(0);
+    // The plain sum, every source at full scale and all risen together, may stand over it: there the limiter may work. Printed, not pinned.
+    expect(highest.overCeiling).toBeGreaterThanOrEqual(highest.over);
+    console.log(`THE LIVE TRIM, the first whole take: ${voiceWorld.numbers.live.trimDb} dB; the power sum stands ${(20 * Math.log10(CEILING / highest.highestPower!.sum)).toFixed(4)} dB under the ceiling at its highest; by the plain bound the limiter may work at ${highest.overCeiling} of ${highest.ticks} ticks, by ${(20 * Math.log10(highest.highest!.sum / CEILING)).toFixed(2)} dB at most`);
   });
 
   it('the counts, printed and not pinned', () => {

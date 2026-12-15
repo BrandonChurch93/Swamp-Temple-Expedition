@@ -127,9 +127,24 @@ describe('the reading of the numbers', () => {
     const note = String(config.mix.voicesAtOnceNote);
     expect(note.startsWith("The build's starting number (the lead's ruling of Dec 14, 2026)")).toBe(true);
     for (const words of ['not measured on a device', 'the gain compared is the gain as heard at that tick, after distance', 'it is counted in what the voice hands back', 'A bed never gives way', 'is not brought back']) expect(note, words).toContain(words);
-    // The two keys stand between the block of the set-back and the note of the whole block, and nothing else was added to the block.
+    // The two keys stand behind the block of the set-back; behind them the block of the live guard (the lead's ruling SB-14 of Dec 14, 2026), then the note of the whole block, and nothing else was added to the block.
     const keys = Object.keys(config.mix);
-    expect(keys.slice(keys.indexOf('setBack'))).toEqual(['setBack', 'voicesAtOnce', 'voicesAtOnceNote', 'note']);
+    expect(keys.slice(keys.indexOf('setBack'))).toEqual(['setBack', 'voicesAtOnce', 'voicesAtOnceNote', 'live', 'note']);
+  });
+
+  // The lead's ruling SB-14 of Dec 14, 2026, point 9: "the key mix.live.trimDb at 7.03 dB as the starting number, marked where your record says it as worked out and not heard".
+  it('mix.live.trimDb is a number of 0 or more, given as the config has it, with a note that says it is worked out and not heard, from what, and which case holds it', () => {
+    expect(typeof config.mix.live.trimDb).toBe('number');
+    expect(config.mix.live.trimDb).toBeGreaterThanOrEqual(0);
+    expect(n.live).toEqual({ trimDb: config.mix.live.trimDb });
+    const note = String(config.mix.live.trimDbNote);
+    expect(note.startsWith("The build's starting number (the lead's ruling SB-14 of Dec 14, 2026), worked out and not heard")).toBe(true);
+    for (const words of ['the power bound of the kept take', 'the ceiling mix.truePeakMaxDb', 'tests/apart-sound/live-whole.test.ts', 'if that reads red the number is worked out again', 'When packs exist the true sum of the samples is read through the take']) expect(note, words).toContain(words);
+    expect(String(config.mix.live.note)).toContain('No one has heard these numbers');
+    // The ceiling the note names stands in the config, under full scale.
+    expect(config.mix.truePeakMaxDb).toBeLessThan(0);
+    // The block holds the trim, its note and one note of its own, and nothing else.
+    expect(Object.keys(config.mix.live)).toEqual(['trimDb', 'trimDbNote', 'note']);
   });
 
   it('gives the rooms as the config has them, a row with no size as a room with none', () => {
