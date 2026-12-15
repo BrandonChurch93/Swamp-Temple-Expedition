@@ -46,7 +46,7 @@
     "rough": "5893c91227a794dadd31dfd4460b0c62d057d29b9017718f733e08afd1f9239d"
    },
    "sheets": [
-    {"name": "foot of the back wall, left", "x": [-2.19, -0.7], "y": [-2.345, -2], "z": -38.91, "turned": "+z"},
+    {"name": "foot of the back wall, left", "x": [-2.19, -0.7], "y": [-2.345, -2], "z": -38.922, "turned": "+z"},
     {"name": "far corner, left: back", "x": [-2.19, -1.97], "y": [-2.345, 1.6], "z": -39, "turned": "+z"},
     {"name": "far corner, left: side", "x": -2.19, "y": [-2.345, 1.6], "z": [-39, -38.8], "turned": "+x"}
    ]
@@ -64,7 +64,7 @@
     "rough": "7f9b3ed73be7c17e749001bc8e3fcc71a9e2434509084844e0f9698a9a032123"
    },
    "sheets": [
-    {"name": "foot of the back wall, right", "x": [0.7, 2.19], "y": [-2.345, -2], "z": -38.91, "turned": "+z"},
+    {"name": "foot of the back wall, right", "x": [0.7, 2.19], "y": [-2.345, -2], "z": -38.922, "turned": "+z"},
     {"name": "far corner, right: back", "x": [1.97, 2.19], "y": [-2.345, 1.6], "z": -39, "turned": "+z"},
     {"name": "far corner, right: side", "x": 2.19, "y": [-2.345, 1.6], "z": [-39, -38.8], "turned": "-x"}
    ]
