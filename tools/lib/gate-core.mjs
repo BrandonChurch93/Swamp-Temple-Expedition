@@ -21,6 +21,7 @@ import { judgedCheck, judgedList } from './judged-core.mjs';
 import { besideNone } from './judge-core.mjs';
 import { WORLD_ADDRESS } from './preset-core.mjs';
 import { laterChecks } from './gate-later.mjs';
+import { sevenChecks } from './gate-seven.mjs';
 
 export const PASS = 'pass';
 export const FAIL = 'fail';
@@ -1454,14 +1455,16 @@ const phase4 = [
   { match: /^the log lists green again on the built `logrun`\.?$/, run: logListsLine },
 ];
 
-// ---- Phases 5 and 6 --------------------------------------------------------------------------------------------------
-// Their checks stand in tools/lib/gate-later.mjs, which is handed this file's own helpers and writes no check of an
-// earlier phase a second time. Phase 7 has no check yet: its lines read "no check is written for this line yet".
+// ---- Phases 5, 6 and 7 -----------------------------------------------------------------------------------------------
+// Their checks stand in tools/lib/gate-later.mjs (5 and 6) and tools/lib/gate-seven.mjs (7), which are handed this file's
+// own helpers and write no check of an earlier phase a second time. Phase 7 is the kit's last phase; its machine checks
+// are those of every gate and, by kit/09-QA-GAUNTLET.md, the walk, the two determinism runs and the frozen build.
 const later = laterChecks({ pass, fail, notThere, short, section, statusLine, runTool, committedKept, keptUnderKeep, walkLine, partsLine, worldDeterminismLine, WORLD_DETERMINISM_LINE, KEPT_RECORDS });
+const seven = sevenChecks({ pass, fail, notThere, short, section, statusLine, runTool, committedKept, keptUnderKeep, walkLine, worldDeterminismLine, WORLD_DETERMINISM_LINE, KEPT_RECORDS, machineAlways }, later.shared);
 
 export const CHECKS = {
   0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways }, 3: { gate: phase3, machine: machineAlways }, 4: { gate: phase4, machine: machineAlways },
-  5: { gate: later[5], machine: machineAlways }, 6: { gate: later[6], machine: machineAlways },
+  5: { gate: later[5], machine: machineAlways }, 6: { gate: later[6], machine: machineAlways }, 7: { gate: seven.gate, machine: seven.machine },
 };
 
 /** Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }. */

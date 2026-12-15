@@ -11,8 +11,8 @@
 //           and holds the facts named; the check holds every fact it can against the tree (the lead's ruling GC-2 of
 //           Dec 14, 2026, 3:15 PM MT). Where the row needs eyes, a signed-out browser or Brandon's word to come to be,
 //           the check does not guess: with no row it answers not there and names what is needed.
-// Phase 7 has no check here: tests/tools/gate.test.mjs holds that every line of the phase after the last one with checks
-// reads "no check is written for this line yet".
+// The checks of Phase 7 stand in tools/lib/gate-seven.mjs, which is handed the small readers of this file (`shared`, at
+// the end of laterChecks): the rows of the record, the freeze, the film tool's kept records. None is written twice.
 //
 // The sound lane's own files (audio/, sound/, pipeline/sound/) are read here and never written; the ledger is read by
 // this file's own small reader, so the gate does not lean on the sound lane's code.
@@ -50,8 +50,8 @@ export const OWED_ENTRY = (w) => `row ${w.row}: ${w.files} ${w.files === 1 ? 'fi
 const OWED_ENTRY_READ = /\brow (\d+): (\d+) files?, (\d+) credits\b/g;
 const LOG_TIME = /^- ((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT): /;
 const SUM_AFTER = /^`?,? \(?sha256:? `?([0-9a-f]{64})`?(?![0-9a-f])/;
-const WHOLE_ID = /(?<![0-9a-z])[0-9a-f]{40}(?![0-9a-z])/;
-const ADDRESS = /https?:\/\/[^\s),;`]+/;
+export const WHOLE_ID = /(?<![0-9a-z])[0-9a-f]{40}(?![0-9a-z])/;
+export const ADDRESS = /https?:\/\/[^\s),;`]+/;
 
 const PROGRESS = 'kit/PROGRESS.md';
 
@@ -526,16 +526,22 @@ export function laterChecks(h) {
   const rateOf = (text) => { const m = String(text ?? '').match(/^(\d+)\/(\d+)$/); return m && Number(m[2]) > 0 ? Number(m[1]) / Number(m[2]) : null; };
   const STREAM_FIELDS = ['width', 'height', 'r_frame_rate', 'nb_read_frames'];
 
-  /** The kept records of the film tool at the preview's size: { fault } (a result), { none: text } or { previews: [{ kept, got }], waitsFor }. */
-  function keptPreviews(ctx) {
+  /** The words of the whole-film preview, for keptFilmsAt. */
+  const PREVIEW = Object.freeze({ key: 'preview', configWords: 'what size a preview has', what: 'the whole-film preview', sizeWords: 'the preview\'s size' });
+
+  /**
+   * The kept records of the film tool at one size of `formats` (`words.key`): { fault } (a result), { none: text } or
+   * { previews: [{ kept, got }], waitsFor }. The preview's size for Phase 6; Phase 7 reads the final film's the same way.
+   */
+  function keptFilmsAt(ctx, words) {
     const { formats } = ctx.config;
     const folder = ctx.config.tools?.film?.folder;
-    const size = formats?.preview;
-    if (typeof folder !== 'string' || !Number.isInteger(size?.width) || !Number.isInteger(size?.height)) return { fault: fail('tools.film.folder and formats.preview do not say where the film tool writes its record and what size a preview has') };
+    const size = formats?.[words.key];
+    if (typeof folder !== 'string' || !Number.isInteger(size?.width) || !Number.isInteger(size?.height)) return { fault: fail(`tools.film.folder and formats.${words.key} do not say where the film tool writes its record and ${words.configWords}`) };
     const committed = h.committedKept(ctx);
     if (!committed) return { fault: fail('git ls-tree did not run: what is committed cannot be read') };
     const from = `${folder}/film.json`;
-    const waitsFor = `waits for the film tool's own record of the whole-film preview (${from}), kept under ${h.KEPT_RECORDS}/ by npm run keep and committed`;
+    const waitsFor = `waits for the film tool's own record of ${words.what} (${from}), kept under ${h.KEPT_RECORDS}/ by npm run keep and committed`;
     const kept = h.keptUnderKeep(ctx, committed).filter((r) => r.record.from === from);
     if (kept.length === 0) return { none: `${waitsFor}: none is kept there` };
     const previews = [];
@@ -547,9 +553,10 @@ export function laterChecks(h) {
       if (!got || typeof got !== 'object' || !got.stream || typeof got.stream !== 'object') return { fault: fail(`${record.kept} cannot be read as the film tool's record: it holds no picture stream as ffprobe read it`) };
       if (got.stream.width === size.width && got.stream.height === size.height) previews.push({ kept: record.kept, got });
     }
-    if (previews.length === 0) return { none: `${waitsFor}: ${kept.length} record(s) of the film tool are kept there, none at the preview's size (${size.width} by ${size.height})` };
+    if (previews.length === 0) return { none: `${waitsFor}: ${kept.length} record(s) of the film tool are kept there, none at ${words.sizeWords} (${size.width} by ${size.height})` };
     return { previews, waitsFor };
   }
+  const keptPreviews = (ctx) => keptFilmsAt(ctx, PREVIEW);
 
   /**
    * The film file read anew, where it lies on this machine with the sum its record names and ffprobe is here (ruling
@@ -695,5 +702,7 @@ export function laterChecks(h) {
     { match: /^the world opens from the deployed address signed out$/, run: signedOutLine },
   ];
 
-  return { 5: phase5, 6: phase6 };
+  // What tools/lib/gate-seven.mjs is handed: the readers of this file that Phase 7 reads by too.
+  const shared = { progressOf, said, rowsThatBegin, rowForm, freezeOf, keptFilmsAt, readAnew, rateOf, few };
+  return { 5: phase5, 6: phase6, shared };
 }
