@@ -608,7 +608,7 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
       const done = await run('kept-wider', { ...GO, sound: soundOf('kept-wider-3', 770) }, { config: at(1), page, said, draw });
       expect(done.code).toBe(0);
       expect(done.soundAnew).toBeUndefined();
-      expect(unused(done)).toEqual([`render:local --go: the chunks are gone and the kept film is NOT used: ${folder}/film.mp4 is the film its record names, and the proof of that record does not cover what today's step asks: its record's proof named 2 of the 6 frame(s) of chunk s01 at a step of 30; the step of today (1) asks 6, and frame 1 of that chunk is among them and was not named. No sound is laid on it: all the chunks of the body are drawn again; the chunk of the opening, where the run has one, is asked by its own rule and is reused where it stands.`]);
+      expect(unused(done)).toEqual([`render:local --go: the chunks of the body are gone and the kept film is NOT used: ${folder}/film.mp4 is the film its record names, and the proof of that record does not cover what today's step asks: its record's proof named 2 of the 6 frame(s) of chunk s01 at a step of 30; the step of today (1) asks 6, and frame 1 of that chunk is among them and was not named. No sound is laid on it: all the chunks of the body are drawn again; the chunk of the opening, where the run has one, is asked by its own rule and is reused where it stands.`]);
       // The row was said before the first shot was drawn.
       expect(order).toHaveLength(3);
       expect(said.findIndex((line) => /the kept film is NOT used/.test(line))).toBeLessThan(order[0]);
@@ -656,7 +656,7 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
     };
     /** The row is said once, with `reason`, before anything is drawn; the body and the opening are drawn again, and the film stands. */
     const saidOnce = ({ done, before }, reason) => {
-      expect(unused(done)).toEqual([`render:local --go: the chunks are gone and the kept film is NOT used: ${reason}. No sound is laid on it: all the chunks of the body are drawn again; the chunk of the opening, where the run has one, is asked by its own rule and is reused where it stands.`]);
+      expect(unused(done)).toEqual([`render:local --go: the chunks of the body are gone and the kept film is NOT used: ${reason}. No sound is laid on it: all the chunks of the body are drawn again; the chunk of the opening, where the run has one, is asked by its own rule and is reused where it stands.`]);
       drawnAgain({ done, before });
       expect(done.said.findIndex((line) => /the kept film is NOT used/.test(line))).toBeLessThan(Math.min(...before));
     };
@@ -696,6 +696,32 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
       saidOnce(got, `${film} stands as its record names it, and it is not the film of these very chunks at this commit (${COMMIT})`);
     });
 
+    // The lead's ruling FC-41 of Dec 14, 2026, row 4c: the two other askings of samePicture, through the row.
+    it('says the same where its record holds another count of chunks: one chunk more than the run has', async () => {
+      const got = await after(() => {
+        const named = json(record);
+        // The record agrees with itself: its proof holds the fourth chunk as well, and its counts are those of four.
+        const last = named.proof.chunks.at(-1);
+        writeFileSync(rootPath(record), JSON.stringify({
+          ...named, frames: named.frames + last.frames, chunks: [...named.chunks, { ...named.chunks[2], id: 's04' }],
+          proof: { ...named.proof, frames: named.proof.frames + proofFrames(last.frames, named.proof.every).length, chunks: [...named.proof.chunks, { ...last, id: 's04' }] },
+        }));
+        expect(joinedCovers({ record: json(record), every: named.proof.every })).toEqual({ covers: true, why: null });
+      });
+      saidOnce(got, `${film} stands as its record names it, and it is not the film of these very chunks at this commit (${COMMIT})`);
+    });
+
+    it('says the same where a chunk of its record has another id, its key the same', async () => {
+      const got = await after(() => {
+        const named = json(record);
+        // The record agrees with itself: its proof names the chunk by the same other id.
+        const other = (rows) => rows.map((row, at) => (at === 1 ? { ...row, id: 's09' } : row));
+        writeFileSync(rootPath(record), JSON.stringify({ ...named, chunks: other(named.chunks), proof: { ...named.proof, chunks: other(named.proof.chunks) } }));
+        expect(joinedCovers({ record: json(record), every: named.proof.every })).toEqual({ covers: true, why: null });
+      });
+      saidOnce(got, `${film} stands as its record names it, and it is not the film of these very chunks at this commit (${COMMIT})`);
+    });
+
     it('is silent where no film lies there: the whole film is drawn, and no word of a kept film is said', async () => {
       const got = await after(() => rmSync(rootPath(film)));
       expect(unused(got.done)).toEqual([]);
@@ -714,7 +740,7 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
       const draw = async (given) => { before.push(said.length); return page.draw(given); };
       const done = await run('kept-unused', { ...GO, sound }, { page, said, draw });
       expect(done.code).toBe(0);
-      expect(unused(done)).toEqual([`render:local --go: the chunks are gone and the kept film is NOT used: ${film} has no record that can be read (${record}). No sound is laid on it: all the chunks of the body are drawn again; the chunk of the opening, where the run has one, is asked by its own rule and is reused where it stands.`]);
+      expect(unused(done)).toEqual([`render:local --go: the chunks of the body are gone and the kept film is NOT used: ${film} has no record that can be read (${record}). No sound is laid on it: all the chunks of the body are drawn again; the chunk of the opening, where the run has one, is asked by its own rule and is reused where it stands.`]);
       expect(before).toHaveLength(3);
       expect(said.findIndex((line) => /the kept film is NOT used/.test(line))).toBeLessThan(Math.min(...before));
       expect([page.calls.shots, page.calls.openings]).toEqual([['s01', 's02', 's03'], []]);
