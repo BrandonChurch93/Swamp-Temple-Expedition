@@ -15,7 +15,8 @@
 //   before;
 //   with the live trim the power sum of the gains stands at no tick over the ceiling (the lead's ruling SB-14 of
 //   Dec 14, 2026, point 9): the number of the trim is tied to this take.
-//   the trim the take asks is worked out and printed, and is the config's (his word SB-15, row 4): made anew by
+//   the trim the take asks is worked out and printed; the config's is not under it, and not deeper than it by more
+//   than the slack `mix.live.trimSlackDb` (his words SB-15, row 4, and SB-16, row 4): made anew by
 //   `npm test -- tests/apart-sound/live-whole.test.ts -t "the take asks"`.
 // The counts are printed, not pinned: the walk and its cues are other builders', and may change.
 import { resolve } from 'node:path';
@@ -297,14 +298,24 @@ describe('the live voice through the first whole take', () => {
   // HOW THE TRIM IS MADE ANEW: this case works it out and prints it, by `npm test -- tests/apart-sound/live-whole.test.ts -t "the take asks"`.
   // The number the take asks is the smallest of two places with which the power sum stands at no tick over the ceiling: the trim the sums ran
   // with, and by how far the highest power sum then stands from the ceiling (a trim turns every gain alike, so the two add up in dB).
-  // The ruled case above reads red only where the take asks MORE than the config has. This one reads red either way, so a trim left
-  // standing while the take moved is seen also where it has become deeper than the take asks. It is an added case; the ruled one is as it was.
-  it('the live trim the take asks, worked out here and printed, is the config\'s (`mix.live.trimDb`): if the take moves and the trim does not, this reads red and names the number', () => {
+  // His ruling SB-16 of the same day, row 4: "Keep a guard both ways, but not to the hundredth in the deep direction. It reads red where the
+  // config's trim is deeper than the take asks by more than a slack. The slack comes from a new key, mix.live.trimSlackDb, at 1 dB."
+  // So: where the take asks more than the config has, by however little, this reads red, as the ruled case above does; where the config's
+  // trim is deeper than the take asks by more than the slack, this reads red, which the ruled case cannot. It is an added case; the ruled one is as it was.
+  it('the live trim the take asks, worked out here and printed: the config\'s (`mix.live.trimDb`) is not under it, and is not deeper than it by more than the slack (`mix.live.trimSlackDb`); else this reads red and names the number', () => {
     const has = voiceWorld.numbers.live.trimDb;
+    const slack = (world.sources.config as unknown as { mix: { live: { trimSlackDb: number } } }).mix.live.trimSlackDb;
+    expect(typeof slack).toBe('number');
+    expect(slack).toBeGreaterThanOrEqual(0);
     const asked = (powerSum: number, trimDb: number): number => Number((Math.ceil((trimDb + 20 * Math.log10(powerSum / CEILING)) * 100 - 1e-6) / 100).toFixed(2));
+    /** In hundredths of a dB, so that no rounding of a sum decides. */
+    const reads = (asks: number, trimDb: number, slackDb: number): 'holds' | 'the trim is too little' | 'the trim is too deep' => {
+      const deeper = Math.round(trimDb * 100) - Math.round(asks * 100);
+      return deeper < 0 ? 'the trim is too little' : deeper > Math.round(slackDb * 100) ? 'the trim is too deep' : 'holds';
+    };
     const asks = asked(highest.highestPower!.sum, has);
-    console.log(`THE LIVE TRIM THE TAKE ASKS: ${asks.toFixed(2)} dB (the config has ${has}); ${rows.length} ticks; the highest power sum at tick ${highest.highestPower!.tick} in the unit ${highest.highestPower!.unit}`);
-    expect(asks, `the take asks a live trim of ${asks.toFixed(2)} dB and config/showcase.json has mix.live.trimDb ${has}: the take has moved, set the key to ${asks.toFixed(2)}`).toBe(has);
+    console.log(`THE LIVE TRIM THE TAKE ASKS: ${asks.toFixed(2)} dB (the config has ${has}, and a slack of ${slack} dB in the deep direction); ${rows.length} ticks; the highest power sum at tick ${highest.highestPower!.tick} in the unit ${highest.highestPower!.unit}`);
+    expect(reads(asks, has, slack), `the take asks a live trim of ${asks.toFixed(2)} dB and config/showcase.json has mix.live.trimDb ${has}, with a slack of ${slack} dB: the take has moved, set the key to ${asks.toFixed(2)}`).toBe('holds');
     // The working out, on numbers known beforehand: a power sum at the ceiling asks what the trim is; 1 dB over it asks 1 dB more; a hair over asks the next hundredth; under it, less.
     expect(asked(CEILING, 7.03)).toBe(7.03);
     expect(asked(CEILING * gainOf(1), 7.03)).toBe(8.03);
@@ -312,6 +323,16 @@ describe('the live voice through the first whole take', () => {
     expect(asked(CEILING * gainOf(-0.0003), 7.03)).toBe(7.03);
     expect(asked(CEILING * gainOf(-0.0101), 7.03)).toBe(7.02);
     expect(asked(CEILING * gainOf(-2), 7.03)).toBe(5.03);
+    // The reading, on numbers known beforehand: a hundredth too little is red; deeper by the slack itself holds, by a hundredth more is red; with no slack a hundredth too deep is red.
+    expect(reads(7.03, 7.03, 1)).toBe('holds');
+    expect(reads(7.04, 7.03, 1)).toBe('the trim is too little');
+    expect(reads(8.5, 7.03, 1)).toBe('the trim is too little');
+    expect(reads(6.5, 7.03, 1)).toBe('holds');
+    expect(reads(6.03, 7.03, 1)).toBe('holds');
+    expect(reads(6.02, 7.03, 1)).toBe('the trim is too deep');
+    expect(reads(5.03, 7.03, 1)).toBe('the trim is too deep');
+    expect(reads(7.03, 7.03, 0)).toBe('holds');
+    expect(reads(7.02, 7.03, 0)).toBe('the trim is too deep');
   });
 
   it('the counts, printed and not pinned', () => {

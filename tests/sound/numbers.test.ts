@@ -143,8 +143,28 @@ describe('the reading of the numbers', () => {
     expect(String(config.mix.live.note)).toContain('No one has heard these numbers');
     // The ceiling the note names stands in the config, under full scale.
     expect(config.mix.truePeakMaxDb).toBeLessThan(0);
-    // The block holds the trim and its note, the limiter's two numbers with a note each (point 10 of the same ruling), and one note of its own, and nothing else.
-    expect(Object.keys(config.mix.live)).toEqual(['trimDb', 'trimDbNote', 'lookAheadSeconds', 'lookAheadSecondsNote', 'releaseSeconds', 'releaseSecondsNote', 'note']);
+    // The block holds the trim and its note, the trim's slack and its note (his ruling SB-16, row 4), the limiter's two numbers with a note each (point 10 of the same ruling), and one note of its own, and nothing else.
+    expect(Object.keys(config.mix.live)).toEqual(['trimDb', 'trimDbNote', 'trimSlackDb', 'trimSlackDbNote', 'lookAheadSeconds', 'lookAheadSecondsNote', 'releaseSeconds', 'releaseSecondsNote', 'note']);
+  });
+
+  // The lead's ruling SB-16 of Dec 14, 2026, row 4: "The slack comes from a new key, mix.live.trimSlackDb, at 1 dB. Its note says that the number is a starting number and has not been heard, and the note must not begin with the 60 letters that collide in tests/core/site.test.mjs."
+  it('mix.live.trimSlackDb is a number of 0 or more with a note that says it is a starting number and has not been heard, and which check reads it; the sums and the page do not read it; no note of the block begins as a note that is carried to the page ends', () => {
+    expect(typeof config.mix.live.trimSlackDb).toBe('number');
+    expect(config.mix.live.trimSlackDb).toBeGreaterThanOrEqual(0);
+    const note = String(config.mix.live.trimSlackDbNote);
+    for (const words of ['a starting number that has not been heard', '"The slack comes from a new key, mix.live.trimSlackDb, at 1 dB."', 'tests/apart-sound/live-whole.test.ts', 'the sums of the sound and the page do not read it']) expect(note, words).toContain(words);
+    // It is the check's number alone: the reading of the sound's numbers does not name it, so it is not carried to the page, and moving it moves nothing the sums are handed.
+    expect(SOUND_PATHS).not.toContain('mix.live.trimSlackDb');
+    const moved = copy();
+    moved.mix.live.trimSlackDb += 1;
+    expect(JSON.stringify(soundNumbers(moved))).toBe(JSON.stringify(n));
+    // The 60 letters that collided in tests/core/site.test.mjs: notes that are carried to the page END with them, and that test reads a note by its first 60 letters. No note of this block begins with them, nor does any note of the mix's starting numbers any more.
+    const COLLIDES = "The build's starting number (addendum 005, rule 23), free to";
+    expect(COLLIDES.length).toBe(60);
+    for (const [key, value] of Object.entries(config.mix.live)) if (typeof value === 'string') expect(value.slice(0, 60), key).not.toBe(COLLIDES);
+    for (const [block, key] of NEW_KEYS) expect(String((at(config, block) as Record<string, unknown>)[`${key}Note`]).slice(0, 60), `${block}.${key}Note`).not.toBe(COLLIDES);
+    // Broken: a note that began so would be found.
+    expect(`${COLLIDES} tune: a number.`.slice(0, 60)).toBe(COLLIDES);
   });
 
   // The lead's ruling SB-14 of Dec 14, 2026, point 10: "Its numbers are config keys: the ceiling is mix.truePeakMaxDb; the look-ahead starts at 5 ms and the letting go at 250 ms, neither heard, marked so."
