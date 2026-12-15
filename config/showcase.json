@@ -640,7 +640,7 @@
               "driftM": 0.011,
               "driftMNote": "The radius of the circle the middle goes round. Half of strayM, rounded down to a millimetre: the bound is shared about evenly between the drift and the turn. Unjudged: it waits for the quality round.",
               "turnDeg": 0.85,
-              "turnDegNote": "How far the length turns to either side. The other half of strayM, at the far end: 0.85 degrees moves a point 0.711 m from the middle 0.0105 m. With the drift (0.011 m) and the bob (0.004 m) no point stands farther off its rest than 0.0223 m. Unjudged: it waits for the quality round."
+              "turnDegNote": "How far the length turns to either side. The other half of strayM, at the far end: 0.85 degrees moves a point 0.711 m from the middle 0.0105 m. With the drift (0.011 m) and the bob (0.004 m), two sums, each by its name. The test's own sum (strayOf in src/scenes/causeway/causeway.test.ts: the way of the middle and the chord of the turn at the reach, each at its largest) is 0.02225 m: a bound, no point stands farther off its rest. The exact most that a point stands off its rest (the drift and the chord in one line, the bob upright) is 0.02192 m. Both are under strayM, 0.0232 m, the check's own number. Unjudged: it waits for the quality round."
             },
             "length-14": {
               "middle": [-4.2433, -1.1808, 16.2278],
@@ -652,7 +652,7 @@
               "driftM": 0.053,
               "driftMNote": "The radius of the circle the middle goes round. Half of strayM, rounded down to a millimetre: the bound is shared about evenly between the drift and the turn. Unjudged: it waits for the quality round.",
               "turnDeg": 4.05,
-              "turnDegNote": "How far the length turns to either side. The other half of strayM, at the far end: 4.05 degrees moves a point 0.757 m from the middle 0.0535 m. With the drift (0.053 m) and the bob (0.004 m) no point stands farther off its rest than 0.1067 m. Unjudged: it waits for the quality round."
+              "turnDegNote": "How far the length turns to either side. The other half of strayM, at the far end: 4.05 degrees moves a point 0.757 m from the middle 0.0535 m. With the drift (0.053 m) and the bob (0.004 m), two sums, each by its name. The test's own sum (strayOf in src/scenes/causeway/causeway.test.ts: the way of the middle and the chord of the turn at the reach, each at its largest) is 0.10665 m: a bound, no point stands farther off its rest. The exact most that a point stands off its rest (the drift and the chord in one line, the bob upright) is 0.10657 m. Both are under strayM, 0.1078 m, the check's own number. Unjudged: it waits for the quality round."
             }
           },
           "lengthsNote": "The nodes of the cut file that lie on the water at rest, by name (tests/scenes/causeway-vines.test.ts holds that these are exactly those nodes). For each: middle is the middle of its points at rest and reachM how far its farthest point lies from that middle (both read from the file and held to it by the test within 0.001 m); strayM is how far any point of it may stand from where it lay at rest; driftM is the radius of the circle its middle goes round; turnDeg is how far it turns to either side about the upright line through its middle."
