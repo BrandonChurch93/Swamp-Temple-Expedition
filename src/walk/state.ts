@@ -1014,7 +1014,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // slot is there while he has a mark or a ring is left, and at no other tick.
   // The rings of his hands: one for each act of a hand through a water that this tick's list holds, at its place, wet feet or dry.
   const wasWater = before.slots[WALKER_SLOT] as WalkerWater | undefined;
-  const handRings = handRingsOf(world, wasWater?.handRings, tick, state.walker.table.at, handActsIn(world, events));
+  // At a tick whose list holds a set-back's event none is born: he was placed, and the act's place is not beside where he stands now; the act and its cue stay in the list (the lead's ruling HR-9 of Dec 14, 2026).
+  const handRings = handRingsOf(world, wasWater?.handRings, tick, state.walker.table.at, events.some((e) => e.kind === 'setBack') ? [] : handActsIn(world, events));
   if (state.walker.waterYM !== null || wasWater?.rings !== undefined || handRings.length > 0) {
     const putBack = events.some((e) => e.kind === 'setBack');
     const mark = state.walker.waterYM === null ? null : walkerOnWater(world, state.walker, (putBack ? movingOf(world, state) : now).flatMap((m) => m.moving.floors), putBack ? null : [to[0] - from[0], to[1] - from[1]], EPS_M);

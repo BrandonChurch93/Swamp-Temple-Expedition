@@ -14,6 +14,9 @@
 // all (the lead's ruling HR-3 of Dec 14, 2026). Broken copies of that, run by hand the same day, each failed a test
 // here: every ring of a hand handed on; the oldest handed on, not the newest; at 0 all handed on; his body's rings
 // cut by the same number; a number that is no whole number let through.
+// And a tick whose list holds a set-back's event bears no ring of a hand, the act and its cue staying in the list
+// (the lead's ruling HR-9 of Dec 14, 2026). A broken copy of that, run by hand the same day, failed a test here:
+// the ring born at the set-back's tick as at any other.
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { markFaultsOf, type WaterMark } from '../core/draw.ts';
@@ -22,7 +25,7 @@ import { drawing } from './draw.ts';
 import { turned } from './geometry.ts';
 import { HAND_ACT, HAND_PART, handActRow, handActsIn, handRingsHanded, handRingsOf, marksOf, ringKeepTicks, WALKER_PART, WALKER_SLOT, type WalkerRing, type WalkerWater } from './marks.ts';
 import { readWalkSources } from './sources-node.ts';
-import { makeState, makeWorld, presetPlace, stepState, stillInputs } from './state.ts';
+import { makeState, makeWorld, presetPlace, setBackPresets, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
 import { wetStatesOf } from './table.ts';
 import { SLOW_TEST_MS, flatFloor } from './testworld.ts';
@@ -307,6 +310,52 @@ describe('the rings of the walker\'s hands', () => {
     expect(handRingsHanded(plain, [])).toEqual([]);
     for (const bad of [-1, 2.5, Number.NaN, Number.POSITIVE_INFINITY, undefined as unknown as number, '3' as unknown as number]) {
       expect(() => withMost(bad), String(bad)).toThrow(/walk\.handRingMax is no whole number of 0 or more/);
+    }
+  });
+
+  it('at a tick whose list holds a set-back\'s event no ring of a hand is born: the act and its cue stay in the list, a ring born before stays by its age, and the same act with no set-back bears its ring', () => {
+    // The test's own world: a flat floor under water at the point of the table's first set-back, and one system that reports the act at two ticks and, where the test says, asks for the set-back at the second.
+    const { name: preset, row: back } = setBackPresets(plain)[0];
+    const point: Vec3 = [back.point[0], back.point[1], back.point[2]];
+    const [EARLY, AT, MORE] = [3, 8, 3];
+    const early: Vec3 = [point[0] - 0.4, point[1] + WADE_M, point[2] + 0.2];
+    const p: Vec3 = [point[0] + 0.4, point[1] + WADE_M, point[2] + 0.3];
+    const asked: boolean[] = [];
+    const worldWith = (putBack: boolean): World => makeWorld(sources, [{
+      name: 'site',
+      ground: () => ({ ...flatFloor({ x: point[0], y: point[1], z: point[2] }, SIDE_M), waters: [{ id: 'test water', shape: box(point, WADE_M) }] }),
+      make: () => ({ idle: true }),
+      step: (slot, tick) => {
+        if (tick.tick === EARLY) tick.act({ verb: HAND_ACT.verb, thing: HAND_ACT.thing }, { p: early });
+        if (tick.tick === AT) {
+          tick.act({ verb: HAND_ACT.verb, thing: HAND_ACT.thing }, { p });
+          if (putBack) asked.push(tick.setBack('the test'));
+        }
+        return slot;
+      },
+    } satisfies System<{ idle: true }> as System]);
+    const withBack = run(worldWith(true), AT + MORE, forward, preset);
+    const without = run(worldWith(false), AT + MORE, forward, preset);
+    expect(asked).toEqual([true]);
+    const born = handsIn(withBack[EARLY - 1].after);
+    expect(born.map((r) => [r.at, r.bornTick])).toEqual([[early, EARLY]]);
+    for (const [ran, putBack] of [[withBack, true], [without, false]] as const) {
+      const { after, events } = ran[AT - 1];
+      expect(after.tick).toBe(AT);
+      expect(events.some((e) => e.kind === 'setBack')).toBe(putBack);
+      // The act and its cue are in the list, the cue at the act's place: the reckoning by itself finds the act.
+      expect(events.filter((e) => e.kind === 'table' && e.act === ROW).length).toBe(1);
+      const cues = events.filter((e) => e.kind === 'cue' && e.from === ROW);
+      expect(cues.length).toBe(row?.cues.length);
+      expect(cues[0].kind === 'cue' ? cues[0].p : undefined).toEqual(p);
+      expect(handActsIn(plain, events)).toEqual([p]);
+      // He was put on the point, or walked on.
+      const off = Math.hypot(after.walker.feet[0] - point[0], after.walker.feet[2] - point[2]);
+      if (putBack) expect(off).toBeLessThan(1e-9); else expect(off).toBeGreaterThan(0);
+      // With the set-back no ring is born, then or after, and the one born before stays; without it the ring is born.
+      for (const later of ran.slice(AT - 1)) expect(handsIn(later.after).map((r) => r.bornTick), `tick ${later.after.tick}`).toEqual(putBack ? [EARLY] : [EARLY, AT]);
+      if (putBack) expect(handsIn(after)).toEqual(born);
+      else expect(handsIn(after)[1].at).toEqual(p);
     }
   });
 
