@@ -3,6 +3,7 @@
 // never reads met, the command never ends 0, and no command starts but a read by git or ffprobe.
 // The checks run on a made-up repo held in memory and, for the rules themselves, on a made phase with made checks, put
 // into the table of checks for one case and taken out again. No test here starts the real gate, a shell or a build.
+// A case under the flag is written here and never into gate.test.mjs or gate-phase1 to gate-phase6: tests/tools/gate-numbers.test.mjs runs those seven files again through its own stand-in of runGate, which hands on only the tree and the phase, so there such a case would run without the flag.
 import { afterEach, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { rootPath } from '../../tools/lib/config.mjs';

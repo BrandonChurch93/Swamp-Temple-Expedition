@@ -263,6 +263,7 @@ tests/tools/gate-phase4.test.mjs
 tests/tools/gate-phase5.test.mjs
 tests/tools/gate-phase6.test.mjs
 tests/tools/gate-phase7.test.mjs
+tests/tools/gate-reads.test.mjs
 tests/tools/gate.test.mjs
 tests/tools/hostcheck-ignored.test.mjs
 tests/tools/hostcheck-twins.test.mjs
