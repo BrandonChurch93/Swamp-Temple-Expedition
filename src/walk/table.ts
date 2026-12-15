@@ -315,7 +315,7 @@ export class AreaBuilder {
   start(what: string, ...names: string[]): void { this.t.start = { what, cues: names.map((n) => this.t.cue(n)) }; }
   /** An act that changes no state, in states of this area. */
   free(verb: string, o: FreeOptions): FreeRow { return this.t.free(verb, o); }
-  /** States that stand in water, as the area knows them. No act holds by the list (`wetStatesOf` hands it to the checks), and no state holds a ground kind. */
+  /** States that stand in water, as the area knows them. No act holds by the list (`wetStatesOf` hands it to the checks), and no state holds a ground kind; the row of the hand through water, which holds in every state, is laid only where this list is not empty (./everywhere.ts), as it is in the whole table. */
   wet(...states: string[]): void { this.t.wet.push(...states); }
   /** A bed of the sound list: the act that starts it and the acts that end it; none where it runs to the end of the walk. */
   bed(name: string, starts: ActRow, ends: ActRow[], open?: OpenMark): void {

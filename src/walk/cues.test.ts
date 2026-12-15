@@ -190,9 +190,9 @@ describe('the acts that change no state', () => {
     for (const verb of ['set down', 'lose']) for (const t of tools) expect(table.handRows.some((h) => h.verb === verb && h.thing === t), `${verb} ${t}`).toBe(true);
     const water = table.free.find((f) => f.cues.includes(cue('Hand through water')))!;
     // The list of the states that stand in water is the areas' own, by the builder run on the sources (the lead's rulings HR-4 and HR-6 of Dec 14, 2026): a list, not every state.
-    const wet: readonly string[] | 'every state' = wetStatesOf(src);
-    expect(wet).not.toBe('every state');
+    const wet: readonly string[] = wetStatesOf(src);
     expect(wet.length).toBeGreaterThan(0);
+    expect(new Set(wet).size).toBeLessThan(table.areas.flatMap((a) => a.states).length);
     // And every one of them has the hand through water: its row holds there (it holds in every state, the ruling HR-3 of the same day).
     for (const s of wet) expect(water.holds === 'every state' || water.holds.includes(s), s).toBe(true);
   });

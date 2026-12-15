@@ -13,11 +13,13 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import type { World } from './contract.ts';
 import { inside, topOf } from './geometry.ts';
+import { HAND_ACT, handActRow } from './marks.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, movingOf, setBackPresets } from './state.ts';
 import { placeOf } from './step.ts';
 import { gatherSystems } from './systems.ts';
-import { allSetBacks, allStates, wetStatesOf } from './table.ts';
+import { allSetBacks, allStates, buildWalkTable, wetStatesOf } from './table.ts';
+import type { WalkTable } from './types.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const seed = sources.config.seed;
@@ -90,17 +92,38 @@ function faultsOf(list: readonly string[], found: Map<string, How>): string[] {
 const rows = site.table.free.filter((f) => f.thing === 'water');
 const found = inWater(site);
 // The list where it now lives: the areas' own, by the builder run on the world's sources (the lead's rulings HR-4 and HR-6 of Dec 14, 2026).
-const held = wetStatesOf(site.sources) as readonly string[] | 'every state';
-const list: readonly string[] = Array.isArray(held) ? held : [];
+const list: readonly string[] = wetStatesOf(site.sources);
 
 describe('the states that stand in water', () => {
   it('are one list of states of the table, with no state twice, of one row said of the water', () => {
     expect(rows.length).toBe(1);
-    expect(held).not.toBe('every state');
     expect(list.length).toBeGreaterThan(0);
     expect(new Set(list).size).toBe(list.length);
     const ids = new Set(allStates(site.table).map((s) => s.id));
     for (const id of list) expect(ids.has(id), id).toBe(true);
+    // A list, not every state: the site has states that stand in no water.
+    expect(list.length).toBeLessThan(ids.size);
+  });
+
+  it('the whole table holds the one row of the hand through water, in every state: the row is laid only where the areas\' list is not empty (./everywhere.ts), and a table of the first areas alone has it from the first area that stands a state in water, and not before', () => {
+    const hand = (table: WalkTable) => table.free.filter((f) => f.verb === HAND_ACT.verb && f.thing === HAND_ACT.thing);
+    for (const whole of [buildWalkTable(sources), site.table]) {
+      expect(hand(whole).length).toBe(1);
+      expect(hand(whole)[0].holds).toBe('every state');
+      expect(allStates(whole).length).toBe(allStates(site.table).length);
+    }
+    expect(handActRow(site)).toBe(hand(site.table)[0].id);
+    // The first areas alone (`upTo` of the builder, which is for a test and which no other caller gives): no row while none of their states is on the list, one from then on.
+    let [without, withRow] = [0, 0];
+    for (let areas = 1; areas <= site.table.areas.length; areas += 1) {
+      const first = buildWalkTable(sources, areas);
+      expect(first.areas.length).toBe(areas);
+      const wet = allStates(first).some((s) => list.includes(s.id));
+      expect(hand(first).length, `the first ${areas} areas`).toBe(wet ? 1 : 0);
+      if (wet) withRow += 1; else without += 1;
+    }
+    expect(without).toBeGreaterThan(0);
+    expect(withRow).toBeGreaterThan(0);
   });
 
   it('are, on the site, the states in which the route stands in water or water rises, and no other', () => {

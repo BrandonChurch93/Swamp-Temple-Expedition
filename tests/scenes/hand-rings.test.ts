@@ -288,7 +288,7 @@ describe('the ring of a hand, wherever a hand meets water', () => {
     let [withRing, without, dryStatesWithRing, moved] = [0, 0, 0, 0];
     const units = new Set<string>();
     const way = wayStates();
-    let offWay = 0;
+    let [offWay, madeWithRing] = [0, 0];
     for (const s of states) {
       // A state the outline stands in is made as the outline comes to it. A state it never stands in (a way back, a
       // wrong turn) is made of the table's walker in the first state of its unit on the way, with the state's id set:
@@ -338,13 +338,13 @@ describe('the ring of a hand, wherever a hand meets water', () => {
         if (waters.length === ground.length) expect(topOver(ground, [hand[0], got.hands[got.said][1], hand[2]]), where).toBe(top);
         else moved += 1;
       }
-      if (rings > 0) { units.add(s.unit); if (!WET.includes(s.id)) dryStatesWithRing += 1; }
+      if (rings > 0) { units.add(s.unit); if (!WET.includes(s.id)) dryStatesWithRing += 1; if (!onWay) madeWithRing += 1; }
     }
     // The case is no empty one: rings arose and did not arise, in more units than one, and in states the areas' list does not name.
     expect(withRing).toBeGreaterThan(states.length);
     expect(without).toBeGreaterThan(states.length);
     expect(units.size).toBeGreaterThan(4);
     expect(dryStatesWithRing).toBeGreaterThan(0);
-    console.log(`HAND-RINGS over every state: ${states.length} states, ${offWay} of them off the outline's way; hands drawn ${withRing + without}; with a ring ${withRing}, without ${without}; units with a ring ${[...units].join(', ')}; states off the areas' list with a ring ${dryStatesWithRing}; rings where a system moves a water ${moved}`);
+    console.log(`HAND-RINGS over every state: ${states.length} states, ${offWay} of them off the outline's way and made by the test, ${madeWithRing} of those with a ring; hands drawn ${withRing + without}; with a ring ${withRing}, without ${without}; units with a ring ${[...units].join(', ')}; states off the areas' list with a ring ${dryStatesWithRing}; rings where a system moves a water ${moved}`);
   }, 60000);
 });
