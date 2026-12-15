@@ -117,6 +117,34 @@ describe('the voice of the page through the short take of the landing', () => {
     expect(VOICE_STREAM).toBe('sound/voice');
   });
 
+  // The lead's ruling SB-60 of Dec 15, 2026, point 6 (a): a count, and no run of a browser. The sums keep a sound that
+  // is no loop for the length the sound list gives its cue, over the play's rate (src/sound/voice.ts), and then ask
+  // for it no more; the device plays a slice for the slice's own length, over the same rate (src/sound/device.ts). So
+  // a slice longer than the list's length would be ended before its end, and nothing would say so. Counted here over
+  // the whole index of the repo as the page reads it (audio/packs.json) and the sound list as the walk reads it
+  // (sound/cues.json): the slices of cues that are no loop and are longer than the list's length by more than a tick
+  // are none; one that is found is named by its cue. A slice whose cue the list gives no length cannot be counted and
+  // is named too, and the count is of one slice at the least, so that it is no count of nothing. The count holds for
+  // the index as it stands, whose placing calls itself a placeholder. How many slices there are, and how many are
+  // shorter than the list's length, is held nowhere.
+  it('over the whole index of the repo no slice of a cue that is no loop is longer than the length the sound list gives its cue by more than a tick', () => {
+    const rows = voiceWorldOf(world).cues;
+    const longer: string[] = [];
+    let counted = 0;
+    for (const [cue, takes] of slices) {
+      const row = rows.get(cue);
+      if (row === undefined || row.seconds.length === 0) { longer.push(`${cue}: the sound list gives it no length`); continue; }
+      if (row.loop) continue;
+      const listSeconds = Math.min(...row.seconds);
+      takes.forEach((slice, n) => {
+        counted += 1;
+        if (slice.seconds > listSeconds + world.tickSeconds) longer.push(`${cue}, slice ${n}: ${slice.seconds} s in the index, ${listSeconds} s in the sound list`);
+      });
+    }
+    expect(longer).toEqual([]);
+    expect(counted).toBeGreaterThan(0);
+  });
+
   it('on a page nobody has touched every tick goes through the sums and nothing is made or asked for: no device, no file, no word', async () => {
     const m = made();
     await walk((state, events) => m.voice.stepped(state.tick, state, events));
