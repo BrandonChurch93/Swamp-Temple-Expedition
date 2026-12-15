@@ -344,4 +344,47 @@ describe('the one rule for what the still\'s path may hold (src/build/still-path
     expect(signs.filter((sign) => mayBeStillPath(`${sign}a.png`)).join('')).toBe([...named, '-'].sort().join(''));
     expect(signs.filter((sign) => mayBeStillPath(`page/a${sign}/b.png`)).join('')).toBe([...named, '-'].sort().join(''));
   });
+
+  it('neither who uses the rule holds a pattern of its own for the path, looked for by every form of call and not by one: no pattern is run on the path, the path is run on no pattern, and where each reads the path no pattern stands at all (the reader\'s note, the lead\'s word SP-30 point 7)', () => {
+    const build = readFileSync(rootPath('src', 'build', 'page-still.ts'), 'utf8');
+    const tool = readFileSync(rootPath('tools', 'page-still.mjs'), 'utf8');
+    /** The path asks a pattern itself: match, matchAll and search take nothing else; replace, replaceAll and split where what they are handed is a pattern, written out, made, or held by a name in capitals. */
+    const PATH_ASKS_A_PATTERN = /\bstill\s*\.\s*(?:match|matchAll|search)\s*\(|\bstill\s*\.\s*(?:replace|replaceAll|split)\s*\(\s*(?:\/|new\s+RegExp|RegExp|[A-Z][A-Z0-9_]+\b)/;
+    /** A pattern is handed the path. */
+    const PATTERN_GIVEN_THE_PATH = /\.\s*(?:test|exec)\s*\(\s*still\b/;
+    /** Every form by which a pattern is run or made. */
+    const FORMS_OF_PATTERN = ['.test(', '.exec(', '.match(', '.matchAll(', '.search(', '.replace(', '.replaceAll(', '.split(', 'RegExp'];
+    /** The whole of a function of a file, from its first row to the row that closes it. */
+    const bodyOf = (text, head) => {
+      const from = text.indexOf(head);
+      expect(text.split(head).length - 1, head).toBe(1);
+      const to = text.indexOf('\n}\n', from);
+      expect(to, head).toBeGreaterThan(from);
+      return text.slice(from, to + 3);
+    };
+    for (const [name, text, head] of [['the build', build, 'export function stillOf('], ['the tool', tool, 'export function pathOfStill(']]) {
+      // Anywhere in the file: the path is handed to no pattern, and asks none itself.
+      expect(text, name).not.toMatch(PATH_ASKS_A_PATTERN);
+      expect(text, name).not.toMatch(PATTERN_GIVEN_THE_PATH);
+      // Where the path is read: no pattern at all, by any form of call, written out or made.
+      const body = bodyOf(text, head);
+      for (const form of FORMS_OF_PATTERN) expect(body.split(form).length - 1, `${name}, where it reads the path: ${form}`).toBe(0);
+      expect(body.split('mayBeStillPath(still)').length - 1, name).toBe(1);
+    }
+    // The forms themselves: each finds a copy of the rule written in its way, in a row as either file would hold it.
+    const rows = [
+      'if (!/^[a-z/]+$/.test(still)) throw new Error(\'no\');', 'if (/^[a-z/]+$/.exec(still) === null) throw new Error(\'no\');', 'if (!still.match(/^[a-z/]+$/)) throw new Error(\'no\');',
+      'if (still.search(/[^a-z/]/) !== -1) throw new Error(\'no\');', 'if ([...still.matchAll(/[^a-z/]/g)].length > 0) throw new Error(\'no\');', 'if (still.replace(/[a-z/]/g, \'\') !== \'\') throw new Error(\'no\');',
+      'if (still.replaceAll(/[a-z/]/g, \'\') !== \'\') throw new Error(\'no\');', 'if (still.split(/[^a-z/]/).length > 1) throw new Error(\'no\');', 'if (!new RegExp(\'^[a-z/]+$\').test(still)) throw new Error(\'no\');',
+      'if (!RegExp(\'^[a-z/]+$\').test(still)) throw new Error(\'no\');', 'if (!OWN_PATTERN.test(still)) throw new Error(\'no\');', 'if (OWN_PATTERN.exec(still) === null) throw new Error(\'no\');',
+      'if (still.split(OWN_PATTERN).length > 1) throw new Error(\'no\');', 'if (still.replace(new RegExp(\'[a-z/]\', \'g\'), \'\') !== \'\') throw new Error(\'no\');',
+    ];
+    for (const row of rows) {
+      const found = PATH_ASKS_A_PATTERN.test(row) || PATTERN_GIVEN_THE_PATH.test(row);
+      expect([found, FORMS_OF_PATTERN.some((form) => row.includes(form))], row).toEqual([true, true]);
+    }
+    // What the tool does with the path beside the rule stays free: its ending, and its parts by the slash.
+    expect(tool).toContain('!still.endsWith(\'.png\')');
+    expect(tool).toContain('...still.split(\'/\')');
+  });
 });
