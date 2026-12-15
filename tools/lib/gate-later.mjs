@@ -18,8 +18,9 @@
 // this file's own small reader, so the gate does not lean on the sound lane's code.
 //
 // The path of the film tool's record of a tier is the film side's own (tools/lib/film-paths.mjs, which imports nothing
-// and reads no file): this file takes the function and types the path nowhere (the lead's ruling on the films, ONE
-// PLACE FOR THE PATHS).
+// and reads no file): for a named tier this file takes the function and types the path nowhere (the lead's ruling on
+// the films, ONE PLACE FOR THE PATHS). The way with no tier, by which Phase 7 reads today, still types the name
+// film.json straight under the folder, as it was.
 import { filmRecordPath } from './film-paths.mjs';
 
 /**
@@ -538,7 +539,8 @@ export function laterChecks(h) {
    * The kept records of the film tool at one size of `formats` (`words.key`): { fault } (a result), { none: text } or
    * { previews: [{ kept, got }], waitsFor }. The preview's size for Phase 6; Phase 7 reads the final film's the same way.
    * Where `words.tier` names a tier, the record counts that was kept from the path the film side's function gives for
-   * that tier; a folder that function refuses is its fault in its own words. With no tier, the path is as it was.
+   * that tier; a folder that function refuses is the line's own fault, in the function's words: the config is at fault
+   * and no check broke. With no tier, the path is as it was.
    */
   function keptFilmsAt(ctx, words) {
     const { formats } = ctx.config;
@@ -547,7 +549,7 @@ export function laterChecks(h) {
     if (typeof folder !== 'string' || !Number.isInteger(size?.width) || !Number.isInteger(size?.height)) return { fault: fail(`tools.film.folder and formats.${words.key} do not say where the film tool writes its record and ${words.configWords}`) };
     const committed = h.committedKept(ctx);
     if (!committed) return { fault: fail('git ls-tree did not run: what is committed cannot be read') };
-    const from = words.tier ? filmRecordPath(folder, words.tier) : `${folder}/film.json`;
+    let from; try { from = words.tier ? filmRecordPath(folder, words.tier) : `${folder}/film.json`; } catch (refused) { return { fault: fail(String(refused?.message ?? refused)) }; }
     const waitsFor = `waits for the film tool's own record of ${words.what} (${from}), kept under ${h.KEPT_RECORDS}/ by npm run keep and committed`;
     const kept = h.keptUnderKeep(ctx, committed).filter((r) => r.record.from === from);
     if (kept.length === 0) return { none: `${waitsFor}: none is kept there` };

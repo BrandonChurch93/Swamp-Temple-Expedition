@@ -717,6 +717,8 @@ describe('the path of the whole-film preview\'s record is the film side\'s own, 
         const got = lineOf(withFolder(repo({ more }), folder), line);
         expect(got.status, JSON.stringify(folder)).toBe(FAIL);
         expect(got.evidence, JSON.stringify(folder)).toContain('tools.film.folder is not named');
+        // The config is at fault and no check broke: the line says the fault as its own, not through the gate's net.
+        expect(got.evidence, JSON.stringify(folder)).not.toContain('the check itself broke');
       }
       expect(runGate(withFolder(repo({ ...wholeRecord(), more: { ...wholeRecord().more, ...more } }), folder), 6).pass).toBe(false);
     }
