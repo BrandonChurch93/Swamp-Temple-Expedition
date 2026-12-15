@@ -373,9 +373,12 @@ describe('the tool as it is started, by node and its path, on a made-up private 
     expect(told.loudnessAfterTheGain.map((r) => r.take)).toEqual(config.elevenlabs.modelTest.sounds.flatMap((s) => LETTERS.map((l) => `${s.cue} ${l}`)));
     expect(told.proofOfTheFrames.faults).toEqual([]);
     const text = readFileSync(record, 'utf8');
-    expect(text.split('\n')[0]).toBe(NOT_TO_BE_READ_OUT);
-    for (const model of config.elevenlabs.modelTest.models) expect(text).toContain(`\`${model}\``);
-    expect(text).toContain(`- The seed: ${config.elevenlabs.soundTest.modelTestSeed}, the config's \`elevenlabs.soundTest.modelTestSeed\`.`);
+    // This run is made with the config's own seed and models, so its record holds the real pick. A red here may print
+    // no row of it (the lead's ruling SB-20 of Dec 14, 2026, row 2): each check holds the plain yes or no of the
+    // text's own check, and never the text.
+    expect(text.split('\n')[0] === NOT_TO_BE_READ_OUT, 'the first row of the record is the row that says it is not to be read out').toBe(true);
+    for (const model of config.elevenlabs.modelTest.models) expect(text.includes(`\`${model}\``), 'the record names each model of the test').toBe(true);
+    expect(text.includes(`- The seed: ${config.elevenlabs.soundTest.modelTestSeed}, the config's \`elevenlabs.soundTest.modelTestSeed\`.`), 'the record holds the row of the seed').toBe(true);
     // The record in the repo is not touched by a run that names another.
     expect(got.stdout).toContain(record);
   });
