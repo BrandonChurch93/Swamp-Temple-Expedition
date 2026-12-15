@@ -143,8 +143,30 @@ describe('the reading of the numbers', () => {
     expect(String(config.mix.live.note)).toContain('No one has heard these numbers');
     // The ceiling the note names stands in the config, under full scale.
     expect(config.mix.truePeakMaxDb).toBeLessThan(0);
-    // The block holds the trim, its note and one note of its own, and nothing else.
-    expect(Object.keys(config.mix.live)).toEqual(['trimDb', 'trimDbNote', 'note']);
+    // The block holds the trim and its note, the limiter's two numbers with a note each (point 10 of the same ruling), and one note of its own, and nothing else.
+    expect(Object.keys(config.mix.live)).toEqual(['trimDb', 'trimDbNote', 'lookAheadSeconds', 'lookAheadSecondsNote', 'releaseSeconds', 'releaseSecondsNote', 'note']);
+  });
+
+  // The lead's ruling SB-14 of Dec 14, 2026, point 10: "Its numbers are config keys: the ceiling is mix.truePeakMaxDb; the look-ahead starts at 5 ms and the letting go at 250 ms, neither heard, marked so."
+  it('the limiter takes the ceiling mix.truePeakMaxDb and the look-ahead and the letting go of mix.live, each more than 0, each with a note that says it is not heard', () => {
+    expect(n.limiter).toEqual({ ceilingDb: config.mix.truePeakMaxDb, lookAheadSeconds: config.mix.live.lookAheadSeconds, releaseSeconds: config.mix.live.releaseSeconds });
+    for (const key of ['lookAheadSeconds', 'releaseSeconds']) {
+      expect(typeof config.mix.live[key], key).toBe('number');
+      expect(config.mix.live[key], key).toBeGreaterThan(0);
+      const note = String(config.mix.live[`${key}Note`]);
+      expect(note.startsWith("The build's starting number (the lead's ruling SB-14 of Dec 14, 2026: "), key).toBe(true);
+      for (const words of ['not heard', 'in seconds', 'src/sound/limiter.ts']) expect(note, `${key} ${words}`).toContain(words);
+    }
+    expect(String(config.mix.live.lookAheadSecondsNote)).toContain('"the look-ahead starts at 5 ms"');
+    expect(String(config.mix.live.releaseSecondsNote)).toContain('"the letting go at 250 ms"');
+    // The letting go is longer than the look-ahead: it turns down faster than it lets go.
+    expect(config.mix.live.releaseSeconds).toBeGreaterThan(config.mix.live.lookAheadSeconds);
+    for (const path of ['mix.truePeakMaxDb', 'mix.live.lookAheadSeconds', 'mix.live.releaseSeconds']) {
+      const cut = copy();
+      const parts = path.split('.');
+      delete parts.slice(0, -1).reduce((v: any, part) => v[part], cut)[parts[parts.length - 1]];
+      expect(() => soundNumbers(cut), path).toThrow(`the config lacks the number \`${path}\``);
+    }
   });
 
   it('gives the rooms as the config has them, a row with no size as a room with none', () => {
@@ -228,7 +250,7 @@ describe('the reading of the numbers', () => {
     const bare = code.replace(/'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`|"(?:[^"\\\n]|\\.)*"/g, "''");
     expect([...bare.matchAll(/(?<![A-Za-z_$.\d])\d+(?:\.\d+)?(?![A-Za-z_$\d])/g)].map((m) => m[0])).toEqual([]);
     const imports = [...code.matchAll(/^\s*import\s+(type\s+)?[^;]*?from\s+'([^']+)';/gm)];
-    expect(imports.map((m) => m[2])).toEqual(['./life.ts', './loops.ts', './mixing.ts', './setback.ts']);
+    expect(imports.map((m) => m[2])).toEqual(['./life.ts', './limiter.ts', './loops.ts', './mixing.ts', './setback.ts']);
     for (const m of imports) expect(Boolean(m[1]), m[2]).toBe(true);
     for (const word of [/\bDate\b/, /\bperformance\b/, /Math\.random/, /node:/, /readFile|writeFile/, /\bprocess\b/, /\bwindow\b/, /\bdocument\b/, /\bfetch\b/, /AudioContext/]) expect(code, String(word)).not.toMatch(word);
   });

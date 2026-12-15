@@ -237,6 +237,7 @@ tests/sound/format.test.mjs
 tests/sound/hand-over.test.ts
 tests/sound/ledger.test.mjs
 tests/sound/life.test.ts
+tests/sound/limiter.test.ts
 tests/sound/live-pure.test.ts
 tests/sound/live.test.ts
 tests/sound/loops.test.ts

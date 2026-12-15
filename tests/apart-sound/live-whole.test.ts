@@ -54,7 +54,7 @@ let gaveWay = 0;
 let mostAsked = 0;
 /** The highest sum at one tick of the gains of all sounds asked at once (the lead's ruling SB-12, row 6). */
 /** The ceiling the limiter holds the device's end under (`mix.truePeakMaxDb`), as a factor. */
-const CEILING = gainOf((world.sources.config as unknown as { mix: { truePeakMaxDb: number } }).mix.truePeakMaxDb);
+const CEILING = gainOf(voiceWorld.numbers.limiter.ceilingDb);
 const highest = new HighestSum(CEILING);
 
 beforeAll(() => {

@@ -87,3 +87,32 @@ describe('the files of the live voice', () => {
     expect(code(READER)).not.toMatch(/\bstate\.[A-Za-z.]+\s*=[^=]|\bworld\.[A-Za-z.]+\s*=[^=]/);
   });
 });
+
+// The limiter (the lead's ruling SB-14 of Dec 14, 2026, point 10: "one pure function in src/sound, the same in node
+// and in the page"). Held as the sums above are held.
+describe('the limiter of the live voice, read as text (src/sound/limiter.ts)', () => {
+  const NAME = 'limiter.ts';
+
+  it('reaches for the sums of ./mixing.ts alone: nothing of a page, of the walk or of a machine', () => {
+    expect(importsOf(NAME)).toEqual([{ typeOnly: false, from: './mixing.ts' }]);
+    expect(code(NAME)).not.toMatch(/\brequire\s*\(|\bimport\s*\(/);
+    expect(code(NAME).split('\n').filter((l) => /^\s*import\b/.test(l))).toHaveLength(1);
+    // What it reaches for reaches for types alone, so the page's worklet carries these two files and no more.
+    expect(importsOf('mixing.ts').every((i) => i.typeOnly)).toBe(true);
+  });
+
+  it('reads no clock of the machine, draws no chance, and names no device, page, file or net', () => {
+    for (const word of MACHINE) expect(code(NAME), String(word)).not.toMatch(word);
+    expect(code(NAME)).not.toMatch(/\bStream\b|\.next\(\)|\.fork\(/);
+  });
+
+  it('holds no number of the mix: the only numbers written in it are 0 and 1, and its three numbers are handed in', () => {
+    expect(numbersOf(NAME).filter((n) => n !== '0' && n !== '1')).toEqual([]);
+    expect(code(NAME)).toMatch(/export function limiterOf\(numbers: LimiterNumbers, sampleRate: number\): Limiter/);
+    expect(code(NAME)).toMatch(/const \{ ceilingDb, lookAheadSeconds, releaseSeconds \} = numbers;/);
+  });
+
+  it('closes off none of the three rules: what runs in it names no music, no joined soundtrack, no frame, no chunk and no key', () => {
+    for (const word of [/music/i, /soundtrack/i, /\bmux/i, /frame/i, /chunk/i, /encode/i, /cache/i, /hash/i, /fingerprint/i, /mp4/i, /\bwav\b/i, /\bkey\b/i]) expect(code(NAME), String(word)).not.toMatch(word);
+  });
+});

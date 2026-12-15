@@ -224,7 +224,30 @@ MEASURED in a real browser by the hearing (section 8), with the trim: the tone a
 
 HELD: tests/apart-sound/live-whole.test.ts, 'with the live trim (`mix.live.trimDb`) the power sum of the gains stands at no tick of the whole take over the ceiling (`mix.truePeakMaxDb`)'. If the take or the sums change so that it does, the case reads red and the number is worked out again; the case is not changed to pass (the lead's word).
 
+**The limiter, built as sums** (src/sound/limiter.ts, `limiterOf`): one function, with no device, page, file, clock or chance in it, for node and for the page alike. Its numbers are the config's: the ceiling `mix.truePeakMaxDb`; the look-ahead `mix.live.lookAheadSeconds`, 0.005 s; the letting go `mix.live.releaseSeconds`, 0.25 s. Neither of the two is heard. HOW IT SOUNDS IS UNKNOWN until Brandon has listened.
+
+What it does, both ears at once: the sound is kept back by the look-ahead (240 samples at 48000 a second). A sample needs the gain 1 where neither ear stands over the ceiling, else the ceiling over the higher ear. The gain goes down in a straight line over the look-ahead and stands at what a sample needs when that sample comes out; it lets go in a straight line, the whole way from nothing to 1 in the release time, so from a gain g the sound is as it went in again after (1 - g) of the release time and twice the look-ahead. Both ears are turned by the one gain. Under the ceiling what comes out is what went in, sample for sample, the look-ahead later. The ceiling held is the highest sample of 32 bits that is not over the config's.
+
+MEASURED in node (tests/sound/limiter.test.ts, 12 cases, about 2 s; chance is the tree's seeded stream):
+- waves of chance 30 dB over the ceiling (the whole band; loud and still by turns; single samples far over in one ear; 30 seconds on end), in blocks of 128, of 1, of 4096 and of unlike lengths: no sample of either ear over the ceiling, and the highest sample at it;
+- under the ceiling, a wave of chance comes out sample for sample, 240 samples later;
+- the straight line down over the look-ahead, each step alike within 0.000001; the straight line up, one step a sample; the sound as it went in again from (1 - g) of the release time and twice the look-ahead on;
+- the same samples out whatever the blocks; a sample that is no number goes in as silence.
+
+THE PEAK BETWEEN THE SAMPLES, read on a wave four times finer (the lead's ruling, point 12), the samples held at the ceiling of -1 dB:
+
+| wave | highest reading of the finer wave, of full scale |
+| --- | --- |
+| six tones of one phase, asked 6 dB over the ceiling: where the wave begins at its crest out of silence | -0.026 dB |
+| the same, while it goes on | -0.983 dB |
+| six tones of one phase, asked 14.25 dB over: at its beginning; while it goes on | -0.026 dB; -0.983 dB |
+| a wave of chance over the whole band, asked 30 dB over | +4.886 dB: OVER FULL SCALE |
+| a tone at a quarter of the rate whose crest the samples miss by 3.01 dB | +2.010 dB: OVER FULL SCALE |
+
+So the 1 dB the ceiling leaves is enough for tones, and for a sound that begins at its crest out of silence by 0.026 dB alone; it is not enough for a wave over the whole band or for a tone the samples miss. The limiter holds the samples: it does not read the wave between them. A limiter that read the finer wave itself would hold these too; it is not built, since the ruling has the samples held at the ceiling. What the packs' sounds are like between their samples is UNKNOWN: no pack exists. The last case of the file holds the two readings as over full scale, so that they are seen; if a limiter on the finer wave is ruled, that case becomes its bound.
+
 OPEN:
 - When packs exist, the true sum of the samples is read through the take and the number is worked out anew.
-- The limiter is not built yet: nothing holds the plain sum under the ceiling.
+- The limiter is built as sums and does not yet stand in the device: in the page nothing holds the plain sum under the ceiling yet.
+- The peak between the samples: the limiter holds the samples, not what lies between them (the numbers above). Whether it is to read the finer wave itself is the lead's to rule. When packs exist, the finer wave of the true sum is read through the take.
 - A film's mix takes no part of the trim. No mix is built; the choice between one gain for the whole and the limiter's function is the lead's when a mix is ordered.
