@@ -974,13 +974,16 @@ export const system: System<EscapeSlot> = {
     }
     const at = tick.table().at;
     const alongM = alongOf(wayOut(world.sources), tick.walker.feet);
-    // Whose move the water counts (the lead's rulings EC-32, EC-42 and EC-43 of Dec 15, 2026): what he carried himself
-    // along the way out with the stick or the keys. His own place in this tick is his feet less the move his head made
-    // inside the rig in this tick (the walk's own two places of the head in the rig, src/walk/state.ts: the one before,
-    // turned by this tick's turn, and the one now); in a tick with no push his own gain is none. A real step and a lean
-    // are the same move of the head inside the rig and earn no time from the water. And ground counts once (the
-    // farthest, below): a push no longer counts whole however his head moves; what his own moves gave back, up to
-    // OWED_BOUND_M, he walks again before the water holds for him.
+    // Whose move the water counts (the lead's rulings EC-32, EC-42, EC-43 and EC-45 of Dec 15, 2026). THE ONE RULE: in
+    // every tick his own move is his feet less the move his head made inside the rig in that tick; those moves are summed
+    // along the way out while a room's water stands, and the water holds for him only in a tick with a push and only for
+    // what takes that sum past its farthest, what he owes being never above OWED_BOUND_M (the farthest, below).
+    // The head's move inside the rig is read from the walk's own two places of the head in the rig (src/walk/state.ts):
+    // the one before, turned by this tick's turn, and the one now. A real step and a lean are the same move of the head
+    // inside the rig and earn no time from the water; where a wall takes a lean, his feet stay and the sum moves by the
+    // lean, back at a wall ahead of him and forward at a wall behind him.
+    // The opening this shuts (one who lets go, leans his head forward into a wall and pushes again) is MEASURED shut at
+    // one wall alone, the pier beside the stair top (./farthest.test.ts, four lean walkers), and claimed at no other.
     // `alongM`, the place under his head, stays what the slot keeps and where the floor ahead of his eyes is read.
     const [was, now] = [tick.before.walker, tick.walker];
     const [wasX, wasZ] = turned(was.feet[0] - was.rig.p[0], was.feet[2] - was.rig.p[2], tick.inputs.turnDeg);
@@ -988,19 +991,27 @@ export const system: System<EscapeSlot> = {
     const pushes = tick.inputs.move.forward !== 0 || tick.inputs.move.right !== 0;
     const ownM = pushes ? alongOf(wayOut(world.sources), [now.feet[0] - (nowX - wasX), now.feet[1], now.feet[2] - (nowZ - wasZ)]) : alongOf(wayOut(world.sources), was.feet);
     const room = roomsOf(world)[slot.water];
-    // The farthest (the lead's rulings EC-42 and EC-43 of Dec 15, 2026). While a room's water stands, his own moves
-    // along the way out are summed with their sign, and a tick has a gain only by what takes that sum past its
+    // The farthest (the lead's rulings EC-42, EC-43 and EC-45 of Dec 15, 2026). While a room's water stands, his own
+    // moves along the way out are summed with their sign (`sumGainM`: in every tick, with a push or without, his feet
+    // less the move of his head in the rig), and a tick with a push has a gain only by what takes that sum past its
     // farthest. Kept as one number, what he owes (`owedM`): the farthest less the sum, never below none and never above
     // OWED_BOUND_M. The sum runs in every tick in which a room's water stands, whether that water rises, climbs by its
     // ease or is held by the stand after a set-back. It begins anew at none where no room's water stands (before the
     // escape and outside, and behind the round door while the sheet is kept), where the room's water changes, at a
     // set-back (`putBack`) and at rest. The slot holds the number only where it is above none, so that the slot of one
     // who owes nothing reads as it did before the rule.
+    // Known and accepted (the lead's ruling EC-45, point 6), three things. A wall at his back that takes his lean or his
+    // step back is a gain with no push: it holds no water in that tick, yet it pays what he owes, so one who paces more
+    // than the bound between a wall ahead and a wall behind earns his whole span. The first push at a wall counts whole,
+    // since nothing is owed yet: once at a wall, and once more each time the sum is set to none. And the slow walker who
+    // lets go of the stick may carry a number under 0.0005 m for a few ticks, with no change of any count.
     const waterStands = room !== undefined && !slot.kept;
     const owedWasM = waterStands && before.water === slot.water && !before.kept ? slot.owedM ?? 0 : 0;
     const ownGainM = ownM - slot.alongM;
     const overM = Math.max(0, ownGainM - owedWasM);
-    const owedM = waterStands ? Math.min(OWED_BOUND_M, Math.max(0, owedWasM - ownGainM)) : 0;
+    // The water is handed nothing in a tick with no push (`ownGainM` is none there); the sum takes that tick as it takes any other.
+    const sumGainM = alongOf(wayOut(world.sources), [now.feet[0] - (nowX - wasX), now.feet[1], now.feet[2] - (nowZ - wasZ)]) - slot.alongM;
+    const owedM = waterStands ? Math.min(OWED_BOUND_M, Math.max(0, owedWasM - sumGainM)) : 0;
     // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
     // While the sheet climbs to the room's floor it goes by the ease of its climb and by no walker; from there it
     // rises as walk's rule has it, at the rate set when he came in.

@@ -12,6 +12,11 @@
 // The walkers, their places and their rocks are this file's own rows, the ones MEASURED for the ruling (Dec 15,
 // 2026, by scripts outside the tree: before the rule the rows marked `was` below). The rooms, their presets and the
 // way are the escape's own lists (src/walk/escapelists.ts); the seed and the walk's numbers are the config's.
+// THE VARIANT (the lead's ruling EC-45 of Dec 15, 2026), the last five cases of this file: the sum takes, in every
+// tick, his feet less the move of his head in the rig, and the water is handed nothing in a tick with no push. Held:
+// the lean walker at the pier (he lets go, leans back, pushes, lets go and leans forward into the wall) wins no time;
+// a set-back leaves no number; a wall behind him that takes his lean hands the water nothing; the boat's deck is no
+// place of the sum; and the slow walker who lets go of the stick and sways is set back when he was before it.
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { TickInputs, WorldState } from '../../walk/contract.ts';
@@ -23,6 +28,8 @@ import { makeState, makeWorld, stepState, stillInputs } from '../../walk/state.t
 import { allActs } from '../../walk/table.ts';
 import { systems } from '../systems.ts';
 import { alongOf, boarding, risesAt, roomAt, roomsOf, UNIT, wayOut, type EscapeSlot } from './system.ts';
+import { areaOf, slotAt } from '../logrun/blockout.ts';
+import { boatOf, lengthOf, mechanism, pointAlong } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -396,5 +403,311 @@ describe('what must not move', () => {
     console.log(`farthest: the boat is carried in ${JSON.stringify(carried)}; a room's water rises in ${faults.length} of them`);
     expect(faults).toEqual([]);
     expect(carried.map((state) => roomAt(world, state))).toEqual(carried.map(() => -1));
+  });
+});
+
+// THE VARIANT (the lead's ruling EC-45 of Dec 15, 2026, point 3: "the sum takes, in every tick, his feet less the
+// move of his head in the rig; the water is handed nothing in a tick with no push, as today"). Before it the sum
+// took a tick with no push as no move, so one who let go, leaned his head forward into a wall and pushed again
+// had each push counted as ground won. The cases below are the lead's rows (a) to (e) of EC-45, point 5.
+
+/** The lean's metres a tick: this file's own row. */
+const LEAN_M_A_TICK = 0.01;
+type LeanStage = 'way' | 'back' | 'push' | 'fore';
+interface Leans { backs: number[]; held: Record<LeanStage, number>; mostHeldInARound: number; rounds: number; owedBeforeBack: number[]; numberedAfterBack: number; numberedInStand: number; standTicks: number }
+/**
+ * The lean walker at the pier beside the stair top, to two set-backs: he goes to the wall as the others do; there he
+ * lets go and leans his head `leanM` back, pushes at `share` with his head still until his feet have rested 2 ticks,
+ * lets go and leans his head forward again (the wall takes it), and so on, round after round. The ticks to each
+ * set-back; the ticks in which the water did not rise though no stand held him, by what he did in them, and the
+ * most of them in one round; what the slot held as owed in the state before each set-back; how often the slot held
+ * a number in the state a set-back made, and in how many of the ticks of the stand after it.
+ */
+function leans(leanM: number, share: number, most: readonly number[]): Leans {
+  let state = makeState(world, seed, TOP);
+  const seen: Leans = { backs: [], held: { way: 0, back: 0, push: 0, fore: 0 }, mostHeldInARound: 0, rounds: 0, owedBeforeBack: [], numberedAfterBack: 0, numberedInStand: 0, standTicks: 0 };
+  let [since, rested, at, stillFor, heldInRound] = [0, 0, 0, 0, 0];
+  let reached = false;
+  let stage: 'back' | 'push' | 'fore' = 'back';
+  let off: P2 = [0, 0];
+  while (seen.backs.length < 2) {
+    since += 1;
+    if (since > (most[seen.backs.length] ?? MOST_TICKS)) { seen.backs.push(Infinity); break; }
+    const feet = feetOf(state);
+    const held = heldBy(state);
+    let dir: P2 | null = null;
+    let part = 1;
+    let now: LeanStage = 'way';
+    if (!reached) { if (rested >= 20) { reached = true; stage = 'back'; at = 0; } else dir = [Math.SQRT1_2, Math.SQRT1_2]; }
+    if (reached && leanM > 0 && !held) {
+      now = stage;
+      if (stage === 'back') at = Math.max(-leanM, at - LEAN_M_A_TICK);
+      else if (stage === 'push') { dir = PIER.push; part = share; }
+      else at = Math.min(0, at + LEAN_M_A_TICK);
+    }
+    const head: P2 = [off[0], off[1] + at];
+    const was = state;
+    const step = stepState(world, state, inputsOf(state, dir, part, head));
+    state = step.state;
+    const moved = gap(feetOf(state), feet);
+    if (step.events.some((e) => e.kind === 'setBack')) {
+      seen.backs.push(since);
+      seen.owedBeforeBack.push(owedIn(was) ?? 0);
+      if (holdsNumber(state)) seen.numberedAfterBack += 1;
+      [since, rested, at, heldInRound] = [0, 0, 0, 0];
+      reached = false;
+      stage = 'back';
+      const [ox, oz] = turned(head[0], head[1], -was.walker.rig.yawDeg);
+      const back = turned(ox, oz, state.walker.rig.yawDeg);
+      off = [back[0], back[1]];
+      continue;
+    }
+    if (held) { seen.standTicks += 1; if (holdsNumber(state)) seen.numberedInStand += 1; continue; }
+    if (!reached) rested = moved < 1e-9 ? rested + 1 : 0;
+    if (!(slotIn(state).surfaceYM > slotIn(was).surfaceYM)) { seen.held[now] += 1; heldInRound += 1; seen.mostHeldInARound = Math.max(seen.mostHeldInARound, heldInRound); }
+    if (reached && leanM > 0) {
+      if (stage === 'back' && at <= -leanM + 1e-12) { stage = 'push'; stillFor = 0; }
+      else if (stage === 'push') { stillFor = moved < 1e-9 ? stillFor + 1 : 0; if (stillFor >= 2) stage = 'fore'; }
+      else if (stage === 'fore' && at >= -1e-12) { stage = 'back'; seen.rounds += 1; heldInRound = 0; }
+    }
+  }
+  return seen;
+}
+
+/** The few ticks (the lead's order EC-45, point 5a): the most ticks in which the water may stand for a lean walker in a whole walk to two set-backs, and the most by which either set-back may come later than the still one's. MEASURED under the variant: 2, 0, 5 and 4 ticks in the four rows below, each one tick of a push in which the last of what he owes is paid and the last place of the number is left over as ground won (the walk's waterNext holds the water on any gain above none); before the variant 740, 2884, 620 and 2583. 8 is those 5 and 3 ticks of room, and no count of the rule. */
+const FEW_TICKS = 8;
+const leanRows = [
+  ['leans 0.3 m and pushes whole', 0.3, 1, '2930 and 5984, the water stood in 740 ticks'],
+  ['leans 0.3 m and pushes at a quarter', 0.3, 0.25, '3628 and 7430, the water stood in 2884 ticks'],
+  ['leans 0.06 m and pushes whole', 0.06, 1, '2880 and 5914, the water stood in 620 ticks'],
+  ['leans 0.06 m and pushes at a quarter', 0.06, 0.25, '3539 and 7218, the water stood in 2583 ticks'],
+] as const;
+
+describe('the variant: one who lets go, leans and pushes again wins no time from the water', () => {
+  const walks = new Map<string, { stands: Seen; leaner: Leans }>();
+  const walked = (name: string, leanM: number, share: number): { stands: Seen; leaner: Leans } => {
+    if (!walks.has(name)) {
+      const stands = atWall(PIER, 0, null, 2);
+      walks.set(name, { stands, leaner: leans(leanM, share, stands.backs.map((n) => n + FEW_TICKS)) });
+    }
+    return walks.get(name)!;
+  };
+
+  // (a) The four lean walkers at the pier beside the stair top. Each was red before the variant: every push after a lean forward into the wall read as ground won.
+  for (const [name, leanM, share, was] of leanRows) {
+    it(`${PIER.name}, one who ${name}: the water stands for him in no more than ${FEW_TICKS} ticks, no more than 1 in a round, and each set-back comes within ${FEW_TICKS} ticks of the still one's (was: set back after ${was})`, () => {
+      const { stands, leaner } = walked(name, leanM, share);
+      expect(stands.backs.every((n) => Number.isFinite(n) && n > 0)).toBe(true);
+      const heldInAll = leaner.held.way + leaner.held.back + leaner.held.push + leaner.held.fore;
+      console.log(`farthest, the variant: ${PIER.name}, ${name}: still ${told(stands.backs)}, leaning ${told(leaner.backs)}, ${leaner.rounds} rounds, the water stood in ${heldInAll} ticks ${JSON.stringify(leaner.held)}, the most in a round ${leaner.mostHeldInARound}`);
+      expect(later(leaner.backs, stands.backs, FEW_TICKS)).toEqual([]);
+      expect(leaner.backs).toHaveLength(2);
+      expect(leaner.backs.map((n, i) => n >= stands.backs[i])).toEqual([true, true]);
+      expect(heldInAll).toBeLessThanOrEqual(FEW_TICKS);
+      expect(leaner.mostHeldInARound).toBeLessThanOrEqual(1);
+      // What stands is a tick of a push, never a tick of a lean.
+      expect([leaner.held.way, leaner.held.back, leaner.held.fore]).toEqual([0, 0, 0]);
+      // The reading is no empty one: he leaned and pushed round after round.
+      expect(leaner.rounds).toBeGreaterThan(20);
+    });
+  }
+
+  // (b) After a set-back the slot holds no number in the state the set-back made, nor in any tick of the stand after it, though he owed in the tick before.
+  it('after a set-back the slot holds no number in the tick he stands again, though he owed in the tick before it, and none through the stand', () => {
+    const seen = leanRows.map(([name, leanM, share]) => ({ name, ...walked(name, leanM, share).leaner }));
+    console.log(`farthest, the variant: after a set-back: ${JSON.stringify(seen.map((s) => ({ row: s.name, owedBefore: s.owedBeforeBack.map((m) => Math.round(m * 1e6) / 1e6), numberedAfter: s.numberedAfterBack, standTicks: s.standTicks, numberedInStand: s.numberedInStand })))}`);
+    expect(seen.map((s) => s.owedBeforeBack.length)).toEqual(seen.map(() => 2));
+    // The reading is no empty one: at some set-back he owed in the tick before.
+    expect(seen.flatMap((s) => s.owedBeforeBack).filter((m) => m > 0).length).toBeGreaterThan(0);
+    expect(seen.map((s) => s.numberedAfterBack)).toEqual(seen.map(() => 0));
+    expect(seen.every((s) => s.standTicks > 0)).toBe(true);
+    expect(seen.map((s) => s.numberedInStand)).toEqual(seen.map(() => 0));
+  });
+});
+
+const HALL_DOOR = 'setback.escape.hallDoor';
+interface Behind { backs: number[]; stood: number; inTicks: number; taken: number; rounds: number; mostOwedM: number; leastOwedAtWallM: number; paidM: number; numberedAfterBack: number }
+/**
+ * A wall behind him: from the hall door's point he goes back and aside (against the way out) until his feet rest for
+ * 20 ticks, in the corner behind the door. There, round after round: he lets go and brings his head `stepM` straight
+ * back, against the way, into the wall (a lean, or a step back: the wall takes it and his feet stay), brings it
+ * forward again, and pushes back to the wall until his feet have rested 2 ticks. He never pushes along the way out.
+ * To two set-backs: the ticks to each; the ticks in which the water did not rise though no stand held him; the
+ * ticks of his head going back and those of them in which his feet stayed; the most the slot held as owed, the
+ * least it held in a tick of his head going back, and what those ticks paid of it.
+ */
+function wallBehind(stepM: number, most: readonly number[] = []): Behind {
+  const aside: P2 = [-Math.SQRT1_2, -Math.SQRT1_2];
+  let state = makeState(world, seed, HALL_DOOR);
+  const seen: Behind = { backs: [], stood: 0, inTicks: 0, taken: 0, rounds: 0, mostOwedM: 0, leastOwedAtWallM: Infinity, paidM: 0, numberedAfterBack: 0 };
+  let [since, rested, a, stillFor] = [0, 0, 0, 0];
+  let reached = false;
+  let stage: 'in' | 'out' | 'push' = 'in';
+  let off: P2 = [0, 0];
+  while (seen.backs.length < 2) {
+    since += 1;
+    if (since > (most[seen.backs.length] ?? MOST_TICKS)) { seen.backs.push(Infinity); break; }
+    const feet = feetOf(state);
+    const held = heldBy(state);
+    let dir: P2 | null = null;
+    let now: 'way' | 'in' | 'out' | 'push' = 'way';
+    if (!reached) { if (rested >= 20) { reached = true; stage = 'in'; a = 0; } else dir = aside; }
+    if (reached && stepM > 0 && !held) {
+      now = stage;
+      if (stage === 'in') a = Math.min(stepM, a + LEAN_M_A_TICK);
+      else if (stage === 'out') a = Math.max(0, a - LEAN_M_A_TICK);
+      else dir = aside;
+    }
+    const head: P2 = [off[0], off[1] - a];
+    const was = state;
+    const step = stepState(world, state, inputsOf(state, dir, 1, head));
+    state = step.state;
+    const moved = gap(feetOf(state), feet);
+    if (step.events.some((e) => e.kind === 'setBack')) {
+      seen.backs.push(since);
+      if (holdsNumber(state)) seen.numberedAfterBack += 1;
+      [since, rested, a] = [0, 0, 0];
+      reached = false;
+      stage = 'in';
+      const [ox, oz] = turned(head[0], head[1], -was.walker.rig.yawDeg);
+      const back = turned(ox, oz, state.walker.rig.yawDeg);
+      off = [back[0], back[1]];
+      continue;
+    }
+    const owed = owedIn(state) ?? 0;
+    seen.mostOwedM = Math.max(seen.mostOwedM, owed);
+    if (held) continue;
+    if (!reached) rested = moved < 1e-9 ? rested + 1 : 0;
+    if (!(slotIn(state).surfaceYM > slotIn(was).surfaceYM)) seen.stood += 1;
+    if (reached && stepM > 0) {
+      if (now === 'in') {
+        seen.inTicks += 1;
+        if (moved < 1e-9) seen.taken += 1;
+        seen.paidM += Math.max(0, (owedIn(was) ?? 0) - owed);
+        seen.leastOwedAtWallM = Math.min(seen.leastOwedAtWallM, owed);
+      }
+      if (stage === 'in' && a >= stepM - 1e-12) stage = 'out';
+      else if (stage === 'out' && a <= 1e-12) { stage = 'push'; stillFor = 0; }
+      else if (stage === 'push') { stillFor = moved < 1e-9 ? stillFor + 1 : 0; if (stillFor >= 2) { stage = 'in'; seen.rounds += 1; } }
+    }
+  }
+  return seen;
+}
+
+/** The slow walker who lets go: through a room of the way out at `share` of his speed, by a plan of each tick (does he push; how far his head is fore of its place in the rig), set-backs and all, to the room's end. The ticks, from his start, at which he was set back, and how his walk ended. */
+function letsGo(roomAt0: number, share: number, plan: (n: number) => { push: boolean; s: number }): { setBackAt: number[]; end: string; ticks: number } {
+  const room = way.rooms[roomAt0];
+  const pts = stretchOf(way.points, room.atM, roomAt0 + 1 < way.rooms.length ? way.rooms[roomAt0 + 1].atM : way.outM);
+  let state = makeState(world, seed, room.preset);
+  const from = feetOf(state);
+  const last = pts[pts.length - 1];
+  const len = gap(last, from);
+  const fore: P2 = [(last[0] - from[0]) / len, (last[1] - from[1]) / len];
+  const setBackAt: number[] = [];
+  let n = 0;
+  let k = 0;
+  while (k < pts.length) {
+    const p = pts[k];
+    let best = gap(p, feetOf(state));
+    let since = 0;
+    let again = false;
+    while (gap(p, feetOf(state)) > 0.1) {
+      n += 1;
+      const { push, s } = plan(n);
+      const [hx, hz] = turned(fore[0] * s, fore[1] * s, -state.walker.rig.yawDeg);
+      const held = { ...still, head: { p: [still.head.p[0] + hx, still.head.p[1], still.head.p[2] + hz] as [number, number, number], q: still.head.q } };
+      const step = stepState(world, state, { ...held, move: push ? moveToward(world, state, held, [p[0], p[1]], share, false) : still.move });
+      state = step.state;
+      if (step.events.some((e) => e.kind === 'setBack')) {
+        setBackAt.push(n);
+        if (setBackAt.length >= 6) return { setBackAt, end: 'six set-backs', ticks: n };
+        k = 0; again = true; break;
+      }
+      const away = gap(p, feetOf(state));
+      if (away < best - 0.01) { best = away; since = 0; } else if ((since += 1) >= 10 * HZ) return { setBackAt, end: 'stopped', ticks: n };
+      if (n > MOST_TICKS) return { setBackAt, end: `not through in ${MOST_TICKS} ticks`, ticks: n };
+    }
+    if (!again) k += 1;
+  }
+  return { setBackAt, end: 'through', ticks: n };
+}
+
+describe('the variant: what must not move', () => {
+  // (c) A wall behind him (the lead's order EC-45, point 5c, and point 6, first: known and accepted, such a wall pays
+  // what he owes; it hands the water nothing). MEASURED at this wall: a head brought 0.6 m back pays the whole 0.5 m
+  // he owes and 0.1 m more; that 0.1 m is a gain with no push.
+  it('one who leans or steps back into a wall behind him wins no tick from the water: set back when the one who stands at that wall is', () => {
+    const stands = wallBehind(0);
+    expect(stands.backs.every((n) => Number.isFinite(n) && n > 0)).toBe(true);
+    expect(stands.stood).toBe(0);
+    for (const [name, stepM] of [['leans 0.3 m back', 0.3], ['steps 0.6 m back', 0.6]] as const) {
+      const seen = wallBehind(stepM, stands.backs);
+      console.log(`farthest, the variant: a wall behind him, the corner behind the hall door, one who ${name}: still ${told(stands.backs)}, he ${told(seen.backs)}, ${seen.rounds} rounds, the wall took his head in ${seen.taken} of ${seen.inTicks} ticks, the water stood in ${seen.stood}; the most he owed ${seen.mostOwedM} m, the least in a tick at the wall ${Math.round(seen.leastOwedAtWallM * 1e6) / 1e6} m, the wall paid ${Math.round(seen.paidM * 1000) / 1000} m in all`);
+      expect(seen.backs).toEqual(stands.backs);
+      expect(seen.stood).toBe(0);
+      expect(seen.numberedAfterBack).toBe(0);
+      expect(seen.mostOwedM).toBeLessThanOrEqual(BOUND_M);
+      // The reading is no empty one: round after round the wall took his head and his feet stayed.
+      expect(seen.rounds).toBeGreaterThan(10);
+      expect(seen.taken).toBeGreaterThan(0.9 * seen.inTicks);
+    }
+  });
+
+  // (d) The boat. He stands ashore in the state he boards from, goes down the flight onto the boat, and on its deck
+  // pushes back and forth and rocks his head for the whole of its line: the slot holds no number in any tick in
+  // which the boat carries him. (No room's water stands in the state he boards from either: he owes nothing there.)
+  it('in the ticks the boat carries him the slot holds no number, though he goes back and forth on its deck and rocks his head', () => {
+    const board = boarding(sources, world.table);
+    const line = wayOut(sources);
+    const from = areaOf(sources, UNIT).boat_from_index!;
+    const [ashore, onto] = [line[from - 2], line[from - 1]];
+    const boat = boatOf(sources);
+    const length = lengthOf(boat.line);
+    const base = makeState(world, seed, UNIT);
+    let state = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, p: [...ashore] }, feet: [...ashore], table: { ...base.walker.table, at: board.from } }, slots: { ...base.slots, [UNIT]: slotAt(mechanism, world, seed, board.from) } } as unknown as WorldState;
+    const m = Math.hypot(onto[0] - ashore[0], onto[2] - ashore[2]);
+    const fore: P2 = [(onto[0] - ashore[0]) / m, (onto[2] - ashore[2]) / m];
+    let [carried, numbered, numberedAshore, least, most, after] = [0, 0, 0, Infinity, -Infinity, 0];
+    for (let n = 1; n <= MOST_TICKS && after < 10 * HZ; n += 1) {
+      const aboard = board.carried.includes(state.walker.table.at);
+      const dir: P2 = !aboard || n % 120 >= 60 ? fore : [-fore[0], -fore[1]];
+      const step = stepState(world, state, inputsOf(state, dir, 1, [0, aboard ? 0.06 * Math.sin((2 * Math.PI * n) / 60) : 0]));
+      state = step.state;
+      expect(step.events.some((e) => e.kind === 'setBack')).toBe(false);
+      if (!board.carried.includes(state.walker.table.at)) { if (holdsNumber(state)) numberedAshore += 1; continue; }
+      carried += 1;
+      if (holdsNumber(state)) numbered += 1;
+      const at = pointAlong(boat.line, slotIn(state).boatM);
+      const onDeck = (state.walker.feet[0] - at[0]) * fore[0] + (state.walker.feet[2] - at[2]) * fore[1];
+      [least, most] = [Math.min(least, onDeck), Math.max(most, onDeck)];
+      if (slotIn(state).boatM >= length - 1e-9) after += 1;
+    }
+    console.log(`farthest, the variant: the boat: carried ${carried} ticks in ${JSON.stringify(board.carried)}, the boat ${Math.round(slotIn(state).boatM * 1000) / 1000} m of ${Math.round(length * 1000) / 1000} m on, he went ${Math.round((most - least) * 1000) / 1000} m back and forth on its deck; the slot held a number in ${numbered} of them (ashore, in ${board.from}: in ${numberedAshore})`);
+    expect(carried).toBeGreaterThan(10 * HZ);
+    expect(slotIn(state).boatM).toBeCloseTo(length, 6);
+    expect(most - least).toBeGreaterThan(0.5);
+    expect(numbered).toBe(0);
+    expect(numberedAshore).toBe(0);
+  });
+
+  // (e) The slow walker who lets go of the stick (the guard: three of the rows in which the variant not taken, the
+  // sum's own gain read as none in a tick with no push but his head's move counted, cost him a set-back more). At a
+  // quarter of his walk he lets go for 60 ticks in every 240 and sways 0.15 m. He is set back when he was before the
+  // variant, to the tick (MEASURED before it and under it: the rows' own ticks).
+  const foreFirst = (n: number): { push: boolean; s: number } => { const u = n % 240; return u < 60 ? { push: false, s: 0.15 * Math.sin((2 * Math.PI * u) / 60) } : { push: true, s: 0 }; };
+  const theWholeTime = (n: number): { push: boolean; s: number } => { const u = n % 240; return { push: !(u >= 90 && u < 150), s: 0.15 * Math.sin((2 * Math.PI * u) / 240) }; };
+  it('the slow walker who lets go of the stick and sways is set back when he was before the variant: 3 rows', () => {
+    const rows = [
+      [0, ALTAR, 'sways the whole time, once in 240 ticks, and lets go as his head goes back', theWholeTime, [2413, 5060]],
+      [2, TOP, 'lets go for 60 ticks in every 240 and sways in them, fore first', foreFirst, [4361]],
+      [3, HALL_DOOR, 'lets go for 60 ticks in every 240 and sways in them, fore first', foreFirst, [3387]],
+    ] as const;
+    for (const [i, preset, name, plan, setBackAt] of rows) {
+      expect(way.rooms[i].preset).toBe(preset);
+      const seen = letsGo(i, 0.25, plan);
+      console.log(`farthest, the variant: the slow walker who lets go, ${preset}, ${name}: set back at ${JSON.stringify(seen.setBackAt)}, ${seen.end} after ${seen.ticks} ticks`);
+      expect(seen.end).toBe('through');
+      expect(seen.setBackAt).toEqual(setBackAt);
+    }
   });
 });

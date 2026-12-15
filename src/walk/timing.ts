@@ -64,9 +64,9 @@ export function standingRiseMps(world: World, room: { fromYM: number; eyesYM: nu
  * The water gains on him then, at the standing rise. Whose move `gainedM` is, is its caller's to say: the escape
  * hands in what he carried himself along the way with the stick or the keys, the move of his feet in the tick less
  * the move his head made inside the rig, and none in a tick with no push; and of that only the ground he does not
- * owe: ground counts once, and what his own moves gave back, up to the escape's bound, he walks again before a
- * tick has a gain (src/scenes/escape/system.ts, `ownM`, `owedM` and `overM`; the lead's rulings EC-32, EC-42 and
- * EC-43 of Dec 15, 2026).
+ * owe: ground counts once, and what his moves gave back, in a tick with a push or without, up to the escape's
+ * bound, he walks again before a tick has a gain (src/scenes/escape/system.ts, `ownM`, `sumGainM`, `owedM` and
+ * `overM`; the lead's rulings EC-32, EC-42, EC-43 and EC-45 of Dec 15, 2026).
  *
  * `eyesAheadYM` is the height his eyes will have on the lowest floor of the way out still ahead of him in the
  * room: its owner reads the floors from the layout and hands it in (the lead's ruling of Dec 3, 2026, 10:04 AM
