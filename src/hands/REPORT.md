@@ -1356,3 +1356,22 @@ Written by the builder of the loose stone on `agent/loose-stone`, not by the bui
 - Where two sheets of water of two units lie over each other at one height (the boardwalk's and the landing's do at the stone's place), the ring's mark takes the unit the table stands in if it is one of them, else the first in the ground's order. Nothing in `src/world/` reads a mark's unit today.
 - The water of a room draws no ring (`src/world/pool.ts` says so itself): a stone thrown into it is gone and its mark stands, and nothing is seen of it there.
 - Gone stays gone until the world is made anew, after a set-back too; a stone that lies or is in a hand at a set-back stays as it is.
+
+## A second loose stone, a trial (the lead's note LR-15 of Dec 14, 2026, point 5, and LR-28, point 2), written 7:45 PM MT, Dec 14, 2026
+
+Written by the builder of the loose stone on `agent/flooded-stone`, a line begun on the head of `agent/loose-stone`. Each line is MEASURED by that builder's own scripts and tests or STATED from its reading; nothing here is called approved or finished, and no picture was made or seen.
+
+- What stands: `hands.build.stones.lie` holds two entries. The second lies in the unit `flooded` at x 0.9, z -29.65: on the stair down into the flooded room, on the step `Step down 4` of `world/layout.json`, to the right of the performer's way. It is made as the stone `flooded.1`, its middle at y -0.75, whole on that step of stone, 0.25 m from the stair's side wall, its underside 0.41 m over the room's water. No code changed: the list lays it by data alone.
+- It is a STAND-IN, as the first is on this line: one plain box of the part `hands.stone`, the piece `flooded.1`. The part's row in `./parts.json` names both stones and is used by `flooded` too. This line is not joined with the built stone: there each laid stone is to have a built file and a part row of its own first.
+- The performer's whole take (seed 1936) keeps clear of it: his feet come no nearer its middle than 0.8706 m, at tick 36259 of 41394, against the 0.25 m of half his body and half the stone; he passes it twice, down and up. The kept take stays as it was kept (`tests/tools/kept-take-held.test.mjs`).
+- A hand reaches it. In the world of the site a walker walked by the inputs of a tick climbs the stair from the room's preset; a free hand that closes within 0.40 m of the stone's middle takes it from every place tried on steps 3 to 7. The desktop's hand, laid by the engine's own sum, reaches it with the head upright from the steps below it (5, 6 and 7), and with the head lowered from every place tried; from the stone's own step and the step above it the upright hand falls short.
+- Thrown down the stair it lands in the water of the flooded room: the cue of water once, one ring of the unit `flooded`, and the first stone lies as it lay.
+
+### What changed in the tests of the first stone
+
+- `./stones.test.ts`: the pin of the count reads two. The cases of the field (the hands' own test world) were written while the site had one stone; a stone of another unit finds that world's plain floor and would lie in the field too. So the helper `fieldWalk` now lays the boardwalk's entries alone where a case gives no sources, and the case of the list builds its list from the boardwalk's entries: both choose by the entry's unit, not by its place in the list. No expectation of those cases changed.
+
+### Open
+
+- How far a walker in a headset must bend for either stone is not ruled: the state sets no limit on an arm. A sum by the drawn arm's length stands in the lead's mail, not here.
+- The helper of the hands' tests lays a hand turned as the world has it; a rig turned in one tick then turns the hand against the body for a tick, and the hands read a stroke of the thing in the main hand. A case that holds that nothing touched the walker walks him and does not turn him. The inputs of a device carry a hand in the rig's own frame (`src/capture/desktop.ts`), so this is the helper's way and not a person's turn: STATED by reading, not tested here.

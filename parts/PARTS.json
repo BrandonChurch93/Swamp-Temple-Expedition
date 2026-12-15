@@ -14804,10 +14804,11 @@
         },
         {
           "id": "hands.stone",
-          "name": "STAND-IN: the loose stone on the boardwalk's deck, a plain shape until a script makes its body: where it lies, at the hold point under the shut hand, thrown and swept along its path, its landing, its ring on the water and its cues",
+          "name": "STAND-IN: the loose stones, one on the boardwalk's deck and one on a step of the stair down into the flooded room, each a plain shape until a script makes its body: where it lies, at the hold point under the shut hand, thrown and swept along its path, its landing, its ring on the water and its cues",
           "unit": "hands",
           "usedBy": [
-            "boardwalk"
+            "boardwalk",
+            "flooded"
           ],
           "method": "The hands and the tools",
           "state": "stand-in",

@@ -1899,9 +1899,16 @@
               1.185,
               47.252
             ]
+          },
+          {
+            "unit": "flooded",
+            "at": [
+              0.9,
+              -29.65
+            ]
           }
         ],
-        "lieNote": "Where each loose stone lies when the world is made: its unit (a unit of the walk's table) and the x and z of its middle in the world, in metres; it rests on the floor under that place. A list, so that a stone of another unit is added by data alone. One stone, on the deck of the boardwalk, as addendum 008, rule 15, has it; the place by the lead's ruling of Dec 14, 2026, 2:25 PM MT. The build's starting numbers (addendum 005, rule 23)."
+        "lieNote": "Where each loose stone lies when the world is made: its unit (a unit of the walk's table) and the x and z of its middle in the world, in metres; it rests on the floor under that place. A list, so that a stone of another unit is added by data alone. One stone, on the deck of the boardwalk, as addendum 008, rule 15, has it; the place by the lead's ruling of Dec 14, 2026, 2:25 PM MT. A second stone, as a trial, on a step of the stair down into the flooded room (world/layout.json, area 7, Step down 4), to the right of the performer's way: the place by the lead's note LR-15 of Dec 14, 2026, point 5. The build's starting numbers (addendum 005, rule 23)."
       },
       "stonesNote": "The loose stones the walker can pick up and throw (kit/02-SUBJECT.md, What the walker can do: picks up loose things; src/hands/stones.ts). A stone is no thing of the walk's table and no tool: the hands keep it in their own part of the state. Each number is the build's starting number (addendum 005, rule 23), free to tune.",
       "handSizeM": [
