@@ -261,6 +261,13 @@ describe('a run over a take', () => {
     await expect(fromRecord({}, { record: 'x' })).rejects.toThrow(/--record takes no word/);
     await expect(fromRecord({}, { tier: 'preview' })).rejects.toThrow(/is of other numbers than the config and the flags give now \(tier\)/);
     await expect(fromRecord({ config: { ...small, quality: { ...small.quality, measures: { ...small.quality.measures, texelsTakeRoundFrames: 3 } } } })).rejects.toThrow(/is of other numbers than the config and the flags give now \(round\)/);
+    // A record of another tier with no tier typed: the print takes the film tier where none is typed, as the run does
+    // (the lead's ruling TX-8 of Dec 14, 2026, point 2), and so refuses it; with its own tier typed it is printed.
+    const preview = JSON.parse(before.toString('utf8'));
+    preview.key.tier = 'preview';
+    writeFileSync(join(folder, 'preview.json'), JSON.stringify(preview));
+    await expect(fromRecord({ recordPath: join(folder, 'preview.json') })).rejects.toThrow(/is of other numbers than the config and the flags give now \(tier\)/);
+    expect((await fromRecord({ recordPath: join(folder, 'preview.json') }, { tier: 'preview' })).lines.join('\n')).toContain('at the preview tier');
     // A record of a run that did not end: a frame of pass 2 is not in it.
     const cut = JSON.parse(before.toString('utf8'));
     delete cut.frames[12];

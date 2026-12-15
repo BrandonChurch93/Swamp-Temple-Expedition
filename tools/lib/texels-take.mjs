@@ -312,8 +312,9 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
 
 /**
  * `--record` (TX-6, point 8): the text of a run from its kept record alone. No page is opened, nothing is drawn and
- * the record is not written. The record must be of a run that ended, and of the numbers the config holds now (the
- * tier, the size, the two passes, the bar, arm's length); the commit of its site is told, not asked of the tree.
+ * the record is not written. The record must be of a run that ended, and of the numbers the config and the flags
+ * give now (the tier, which is the film tier where none is typed; the size, the two passes, the bar, arm's length);
+ * the commit of its site is told, not asked of the tree.
  */
 function fromRecord({ flags, config, name, path, numbers }) {
   if (flags.record !== true) throw new Error('--record takes no word: npm run measure -- --texels --take whole --record. Nothing was read.');
@@ -326,7 +327,9 @@ function fromRecord({ flags, config, name, path, numbers }) {
   if (!key || !key.take || !record.frames || typeof record.frames !== 'object') throw new Error(`The record at ${shownPath} holds no key or no frames. Nothing was printed of it.`);
   const format = { name: 'formats.sceneStill', width: config.formats.sceneStill.width, height: config.formats.sceneStill.height, fovWidthDegrees: config.formats.captureFovDegrees };
   format.focalPx = focalPx(format.width, format.fovWidthDegrees);
-  const now = { tier: typeof flags.tier === 'string' ? flags.tier : key.tier, width: numbers.width, height: numbers.height, every: numbers.every, round: numbers.round, bar: numbers.bar, times: formatTimes(focalPx(numbers.width, config.formats.captureFovDegrees), format.focalPx), heldAtM: numbers.heldAtM };
+  // The film tier where no tier is typed, as the run takes it (the lead's ruling TX-8 of Dec 14, 2026, point 2): a
+  // record of another tier is printed only with that tier typed.
+  const now = { tier: typeof flags.tier === 'string' ? flags.tier : 'film', width: numbers.width, height: numbers.height, every: numbers.every, round: numbers.round, bar: numbers.bar, times: formatTimes(focalPx(numbers.width, config.formats.captureFovDegrees), format.focalPx), heldAtM: numbers.heldAtM };
   const other = Object.keys(now).filter((k) => key[k] !== now[k]);
   if (key.take.name !== name) other.push('take');
   if (other.length > 0) throw new Error(`The record at ${shownPath} is of other numbers than the config and the flags give now (${other.join(', ')}). Nothing was printed of it. Run it again: npm run measure -- --texels --take ${name}.`);
