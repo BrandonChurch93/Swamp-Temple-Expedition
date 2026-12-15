@@ -58,6 +58,7 @@ src/scenes/escape/event-cues.test.ts
 src/scenes/escape/gap-corner.test.ts
 src/scenes/escape/shudder.test.ts
 src/scenes/escape/sinking.test.ts
+src/scenes/escape/stand-water.test.ts
 src/scenes/escape/torrents-top.test.ts
 src/scenes/escape/torrents.test.ts
 src/scenes/escape/whip.test.ts

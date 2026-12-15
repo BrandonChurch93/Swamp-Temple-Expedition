@@ -967,7 +967,12 @@ export const system: System<EscapeSlot> = {
     // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
     // While the sheet climbs to the room's floor it goes by the ease of its climb and by no walker; from there it
     // rises as walk's rule has it, at the rate set when he came in.
-    const rises = !slot.kept && room !== undefined && risesAt(room, at);
+    // In a tick in which the stand after a set-back holds him (the walk's own test, src/walk/state.ts: a flash that runs, or
+    // WalkerPart.stands, read from the state before the step) the water is not stepped at all: it keeps its level and the
+    // count of its climb, whatever set him back, and rises again in the first tick the walk holds him no more. The stand
+    // is not his choice (the lead's rulings EC-22, EC-25 and EC-27 of Dec 14, 2026).
+    const stood = tick.before.walker.flashTicks > 0 || tick.before.walker.stands !== undefined;
+    const rises = !slot.kept && room !== undefined && risesAt(room, at) && !stood;
     const climbedTicks = rises && climbing(slot) ? slot.climbedTicks + 1 : slot.climbedTicks;
     const surfaceYM = !rises ? slot.surfaceYM
       : climbing(slot) ? Math.max(slot.surfaceYM, slot.climbFromYM + (slot.climbToYM - slot.climbFromYM) * eased(climbedTicks / slot.climbTicks))
@@ -1000,7 +1005,8 @@ export const system: System<EscapeSlot> = {
     return { shapes, waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };
   },
   // After a set-back the room's water starts again from its own height, at once: the set-back stands behind the flash.
-  // It rises slower than at the try before, where that try was in the same room (`riseAfterSetBack`).
+  // There it stays for as long as the stand after the set-back holds him (`stood`, in the step above), and it rises from
+  // the first tick after that stand, slower than at the try before where that try was in the same room (`riseAfterSetBack`).
   putBack(slot, back) {
     const went = follow(mechanism, slot, back.world, back.row.to);
     // A sheet kept at the round door is behind the flash: the state he is put back to says which water stands.
