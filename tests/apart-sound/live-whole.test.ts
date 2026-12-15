@@ -15,6 +15,8 @@
 //   before;
 //   with the live trim the power sum of the gains stands at no tick over the ceiling (the lead's ruling SB-14 of
 //   Dec 14, 2026, point 9): the number of the trim is tied to this take.
+//   the trim the take asks is worked out and printed, and is the config's (his word SB-15, row 4): made anew by
+//   `npm test -- tests/apart-sound/live-whole.test.ts -t "the take asks"`.
 // The counts are printed, not pinned: the walk and its cues are other builders', and may change.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -289,6 +291,27 @@ describe('the live voice through the first whole take', () => {
     // The plain sum, every source at full scale and all risen together, may stand over it: there the limiter may work. Printed, not pinned.
     expect(highest.overCeiling).toBeGreaterThanOrEqual(highest.over);
     console.log(`THE LIVE TRIM, the first whole take: ${voiceWorld.numbers.live.trimDb} dB; the power sum stands ${(20 * Math.log10(CEILING / highest.highestPower!.sum)).toFixed(4)} dB under the ceiling at its highest; by the plain bound the limiter may work at ${highest.overCeiling} of ${highest.ticks} ticks, by ${(20 * Math.log10(highest.highest!.sum / CEILING)).toFixed(2)} dB at most`);
+  });
+
+  // The lead's word SB-15 of Dec 14, 2026, row 4: "The trim is a number of one take. It is worked out again, by your script and not by hand, whenever the whole take's length moves."
+  // HOW THE TRIM IS MADE ANEW: this case works it out and prints it, by `npm test -- tests/apart-sound/live-whole.test.ts -t "the take asks"`.
+  // The number the take asks is the smallest of two places with which the power sum stands at no tick over the ceiling: the trim the sums ran
+  // with, and by how far the highest power sum then stands from the ceiling (a trim turns every gain alike, so the two add up in dB).
+  // The ruled case above reads red only where the take asks MORE than the config has. This one reads red either way, so a trim left
+  // standing while the take moved is seen also where it has become deeper than the take asks. It is an added case; the ruled one is as it was.
+  it('the live trim the take asks, worked out here and printed, is the config\'s (`mix.live.trimDb`): if the take moves and the trim does not, this reads red and names the number', () => {
+    const has = voiceWorld.numbers.live.trimDb;
+    const asked = (powerSum: number, trimDb: number): number => Number((Math.ceil((trimDb + 20 * Math.log10(powerSum / CEILING)) * 100 - 1e-6) / 100).toFixed(2));
+    const asks = asked(highest.highestPower!.sum, has);
+    console.log(`THE LIVE TRIM THE TAKE ASKS: ${asks.toFixed(2)} dB (the config has ${has}); ${rows.length} ticks; the highest power sum at tick ${highest.highestPower!.tick} in the unit ${highest.highestPower!.unit}`);
+    expect(asks, `the take asks a live trim of ${asks.toFixed(2)} dB and config/showcase.json has mix.live.trimDb ${has}: the take has moved, set the key to ${asks.toFixed(2)}`).toBe(has);
+    // The working out, on numbers known beforehand: a power sum at the ceiling asks what the trim is; 1 dB over it asks 1 dB more; a hair over asks the next hundredth; under it, less.
+    expect(asked(CEILING, 7.03)).toBe(7.03);
+    expect(asked(CEILING * gainOf(1), 7.03)).toBe(8.03);
+    expect(asked(CEILING * gainOf(0.0001), 7.03)).toBe(7.04);
+    expect(asked(CEILING * gainOf(-0.0003), 7.03)).toBe(7.03);
+    expect(asked(CEILING * gainOf(-0.0101), 7.03)).toBe(7.02);
+    expect(asked(CEILING * gainOf(-2), 7.03)).toBe(5.03);
   });
 
   it('the counts, printed and not pinned', () => {
