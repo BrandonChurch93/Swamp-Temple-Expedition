@@ -676,7 +676,7 @@ describe('the film tier and the copy into deliver/', () => {
     ]);
     expect(JSON.parse(readFileSync(rootPath(folder, LOOP_DELIVER_RECORD), 'utf8'))).toEqual(done.record);
     expect(done.record).toMatchObject({ tool: 'loop', when: 'a time', folder: deliver, commit: COMMIT, size: `${W}x${H}` });
-    expect(said.at(-1)).toMatch(/Nothing under .*\/ was removed or written over\.$/);
+    expect(said.at(-1)).toMatch(/No file under .*\/ was removed or written over; of names the tool took off its own \.part name alone\.$/);
     // The working copies are not delivered.
     expect(listOf(deliver).filter((file) => file.includes('crop'))).toEqual([]);
     // Again: the copies stand and are their sources; nothing is written.
@@ -786,7 +786,7 @@ describe('the film tier and the copy into deliver/', () => {
     const go = `${folderOf('spoilt-go')}/rough`; const goLoop = `${go}/${names.loop.name}`; const chunk = `${go}/chunks/loop.mp4`;
     const taken = [];
     const first = await refusalOf(run('spoilt-go', ROUGH, { nameStep: spoiltStep({ taken }) }));
-    expect(first?.message).toBe(`The loop gets no record: the loop at ${goLoop} is not its source ${chunk} after it took its name: the sha256 of the copy is ${shaOf(goLoop)} and its source's ${shaOf(chunk)}. It is NOT proven. The tool's own name was not taken off and nothing is removed: both names stand, ${goLoop} and ${goLoop}${PART}. Proven, and still under the tool's own name: ${goLoop}${PART} stays where it lies, for this tool removes nothing after a copy that went wrong: move it away yourself, then run again. No record was written.`);
+    expect(first?.message).toBe(`The loop gets no record: the loop at ${goLoop} is not its source ${chunk} after it took its name: the sha256 of the copy is ${shaOf(goLoop)} and its source's ${shaOf(chunk)}. It is NOT proven. The tool's own name was not taken off and no copy is removed: both names stand, ${goLoop} and ${goLoop}${PART}. Proven before the link and not read again since, and still under the tool's own name: ${goLoop}${PART} stays where it lies, for this tool removes nothing after a copy that went wrong: move it away yourself, then run again. No record was written.`);
     expect(taken).toEqual([]);
     expect(listOf(go)).toEqual([names.loop.name, `${names.loop.name}${PART}`, 'chunks', 'frames', VIEW_TAKE].sort());
     expect(shaOf(`${goLoop}${PART}`)).toBe(shaOf(chunk));
@@ -799,7 +799,7 @@ describe('the film tier and the copy into deliver/', () => {
     const loopTo = `${deliver}/${names.loop.name}`; const shotTo = `${deliver}/${names.screenshot.name}`;
     const off = [];
     const second = await refusalOf(run('spoilt', { deliver: true, tier: 'film' }, { over: filmReady, nameStep: spoiltStep({ taken: off, short: true, only: (to) => to.endsWith('.png') }) }));
-    expect(second?.message).toBe(`loop --deliver stops: the portfolio screenshot at ${shotTo} is not its source ${made.screenshot.file} after it took its name: the copy is ${made.screenshot.bytes - 7} bytes long and its source ${made.screenshot.bytes}. It is NOT proven. The tool's own name was not taken off and nothing is removed: both names stand, ${shotTo} and ${shotTo}${PART}. Under its name by this run, proven: ${loopTo}. Proven, and still under the tool's own name: ${shotTo}${PART} stays where it lies, for this tool removes nothing after a copy that went wrong: move it away yourself, then run again. No record was written.`);
+    expect(second?.message).toBe(`loop --deliver stops: the portfolio screenshot at ${shotTo} is not its source ${made.screenshot.file} after it took its name: the copy is ${made.screenshot.bytes - 7} bytes long and its source ${made.screenshot.bytes}. It is NOT proven. The tool's own name was not taken off and no copy is removed: both names stand, ${shotTo} and ${shotTo}${PART}. Under its name by this run, proven: ${loopTo}. Proven before the link and not read again since, and still under the tool's own name: ${shotTo}${PART} stays where it lies, for this tool removes nothing after a copy that went wrong: move it away yourself, then run again. No record was written.`);
     expect(off).toEqual([rootPath(`${loopTo}${PART}`)]);
     expect(listOf(deliver)).toEqual([names.loop.name, names.screenshot.name, `${names.screenshot.name}${PART}`].sort());
     expect(shaOf(loopTo)).toBe(made.loop.sha256);
@@ -823,7 +823,7 @@ describe('the film tier and the copy into deliver/', () => {
     expect(listOf(folder)).not.toContain(LOOP_DELIVER_RECORD);
   });
 
-  it('where the system refuses the link for another reason than a file standing there: names the name and the code, leaves the proven files, removes nothing and writes no record', async () => {
+  it('where the system refuses the link for another reason than a file standing there: names the name and the code, leaves the proven files, removes no copy and writes no record', async () => {
     const names = loopNames({ config: configOf(filmReady), width: W, height: H });
     // At --deliver: both copies are proven and neither takes its name.
     const folder = `${folderOf('nolink')}/film`; const deliver = deliverOf('nolink');
@@ -831,7 +831,7 @@ describe('the film tier and the copy into deliver/', () => {
     const loopTo = `${deliver}/${names.loop.name}`; const shotTo = `${deliver}/${names.screenshot.name}`;
     const taken = [];
     const refusal = await refusalOf(run('nolink', { deliver: true, tier: 'film' }, { over: filmReady, nameStep: refusedStep({ taken, code: 'ENOTSUP' }) }));
-    expect(refusal?.message).toBe(`loop --deliver stops: ${loopTo}${PART} could not take its name ${loopTo}: the system refused the hard link with the code ENOTSUP. No copy went wrong, and this tool removed nothing. Proven by length and sha256, and still under the tool's own names: ${loopTo}${PART} and ${shotTo}${PART}. Move those files away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${deliver}/ has to be a folder that takes them. No record was written.`);
+    expect(refusal?.message).toBe(`loop --deliver stops: ${loopTo}${PART} could not take its name ${loopTo}: the system refused the hard link with the code ENOTSUP. No copy went wrong, and none was removed. Proven by length and sha256, and still under the tool's own names: ${loopTo}${PART} and ${shotTo}${PART}. Move those files away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${deliver}/ has to be a folder that takes them. No record was written.`);
     expect(taken).toEqual([]);
     expect(listOf(deliver)).toEqual([`${names.loop.name}${PART}`, `${names.screenshot.name}${PART}`].sort());
     expect([shaOf(`${loopTo}${PART}`), shaOf(`${shotTo}${PART}`)]).toEqual([made.loop.sha256, made.screenshot.sha256]);
@@ -841,7 +841,7 @@ describe('the film tier and the copy into deliver/', () => {
     const go = `${folderOf('nolink-go')}/rough`; const goLoop = `${go}/${names.loop.name}`;
     const off = [];
     const second = await refusalOf(run('nolink-go', ROUGH, { nameStep: refusedStep({ taken: off, code: 'EPERM' }) }));
-    expect(second?.message).toBe(`The loop gets no record: ${goLoop}${PART} could not take its name ${goLoop}: the system refused the hard link with the code EPERM. No copy went wrong, and this tool removed nothing. Proven by length and sha256, and still under the tool's own name: ${goLoop}${PART}. Move that file away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${go}/ has to be a folder that takes them. No record was written.`);
+    expect(second?.message).toBe(`The loop gets no record: ${goLoop}${PART} could not take its name ${goLoop}: the system refused the hard link with the code EPERM. No copy went wrong, and none was removed. Proven by length and sha256, and still under the tool's own name: ${goLoop}${PART}. Move that file away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${go}/ has to be a folder that takes them. No record was written.`);
     expect(off).toEqual([]);
     expect(listOf(go)).toEqual([`${names.loop.name}${PART}`, 'chunks', 'frames', VIEW_TAKE].sort());
     expect(shaOf(`${goLoop}${PART}`)).toBe(shaOf(`${go}/chunks/loop.mp4`));
@@ -850,7 +850,7 @@ describe('the film tier and the copy into deliver/', () => {
     const part = deliverOf('nolink-one'); const made2 = await run('nolink-one', { go: true, tier: 'film', source: 'view' }, { over: filmReady });
     const one = [];
     const third = await refusalOf(run('nolink-one', { deliver: true, tier: 'film' }, { over: filmReady, nameStep: refusedStep({ taken: one, code: 'ENOTSUP', only: (to) => to.endsWith('.png') }) }));
-    expect(third?.message).toBe(`loop --deliver stops: ${part}/${names.screenshot.name}${PART} could not take its name ${part}/${names.screenshot.name}: the system refused the hard link with the code ENOTSUP. No copy went wrong, and this tool removed nothing. Under its name by this run, proven: ${part}/${names.loop.name}. Proven by length and sha256, and still under the tool's own name: ${part}/${names.screenshot.name}${PART}. Move that file away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${part}/ has to be a folder that takes them. No record was written.`);
+    expect(third?.message).toBe(`loop --deliver stops: ${part}/${names.screenshot.name}${PART} could not take its name ${part}/${names.screenshot.name}: the system refused the hard link with the code ENOTSUP. No copy went wrong, and none was removed. Under its name by this run, proven: ${part}/${names.loop.name}. Proven by length and sha256, and still under the tool's own name: ${part}/${names.screenshot.name}${PART}. Move that file away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${part}/ has to be a folder that takes them. No record was written.`);
     expect(one.map((name) => name.slice(name.lastIndexOf('/') + 1))).toEqual([`${names.loop.name}${PART}`]);
     expect(listOf(part)).toEqual([names.loop.name, `${names.screenshot.name}${PART}`].sort());
     expect([shaOf(`${part}/${names.loop.name}`), shaOf(`${part}/${names.screenshot.name}${PART}`)]).toEqual([made2.loop.sha256, made2.screenshot.sha256]);

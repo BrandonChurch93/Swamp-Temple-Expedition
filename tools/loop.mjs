@@ -96,18 +96,18 @@ function placeCopies({ copies, copier, nameStep, stop }) {
   }
   const placed = new Map();
   for (const [index, { copy, part }] of parts.entries()) {
-    const rest = () => { const left = parts.slice(index).map((row) => row.part); const done = [...placed.keys()]; return `${done.length ? `Under ${done.length === 1 ? 'its name' : 'their names'} by this run, proven: ${done.join(' and ')}. ` : ''}Proven, and still under the tool's own name: ${stay(left)}.`; };
+    const rest = (when = '') => { const left = parts.slice(index).map((row) => row.part); const done = [...placed.keys()]; return `${done.length ? `Under ${done.length === 1 ? 'its name' : 'their names'} by this run, proven: ${done.join(' and ')}. ` : ''}Proven${when}, and still under the tool's own name: ${stay(left)}.`; };
     // Where the link is refused for another reason than a file standing there (the lead's FC-63 of Dec 15, 2026, row 3).
     const refused = () => { const left = parts.slice(index).map((row) => row.part); const done = [...placed.keys()]; const folder = copy.to.slice(0, copy.to.lastIndexOf('/')); return `${done.length ? `Under ${done.length === 1 ? 'its name' : 'their names'} by this run, proven: ${done.join(' and ')}. ` : ''}Proven by length and sha256, and still under the tool's own ${left.length === 1 ? 'name' : 'names'}: ${left.join(' and ')}. Move ${left.length === 1 ? 'that file' : 'those files'} away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${folder}/ has to be a folder that takes them. No record was written.`; };
     try { nameStep.link(rootPath(part), rootPath(copy.to)); } catch (error) {
       throw stop(error?.code === 'EEXIST'
         ? `a file came to stand at ${copy.to} after this run looked there: it is not written over and not removed, and ${copy.what} did not take its name. ${rest()}`
-        : `${part} could not take its name ${copy.to}: the system refused the hard link with the code ${error?.code ?? error?.message}. No copy went wrong, and this tool removed nothing. ${refused()}`);
+        : `${part} could not take its name ${copy.to}: the system refused the hard link with the code ${error?.code ?? error?.message}. No copy went wrong, and none was removed. ${refused()}`);
     }
     // Under its name: there, and by length and sha256 its source still. Read before the tool's own name is taken off and
     // before any record says so (the lead's FC-61 of Dec 15, 2026, row 1): after a read that fails both names stand.
     const there = fileOf(copy.to); const fault = copyFault({ source: copy, copy: there });
-    if (fault) throw stop(`${copy.what} at ${copy.to} is not its source ${copy.source} after it took its name: ${fault}. It is NOT proven. The tool's own name was not taken off and nothing is removed: both names stand, ${copy.to} and ${part}. ${rest()}`);
+    if (fault) throw stop(`${copy.what} at ${copy.to} is not its source ${copy.source} after it took its name: ${fault}. It is NOT proven. The tool's own name was not taken off and no copy is removed: both names stand, ${copy.to} and ${part}. ${rest(' before the link and not read again since')}`);
     try { nameStep.takeOff(rootPath(part)); } catch (error) {
       throw stop(`${copy.what} stands under its name ${copy.to}, but the tool's own name ${part} could not be taken off it (${error?.code ?? error?.message}): the same file stands under both names. Nothing further was done, and no record was written.`);
     }
@@ -146,13 +146,13 @@ function deliverStep({ config, code, settings, names, deliverFolder, freeGb, whe
   for (const copy of copies) {
     const read = placed.get(copy.to) ?? fileOf(copy.to);
     const fault = copyFault({ source: copy, copy: read });
-    if (fault) throw new Error(`loop --deliver stops: ${copy.what} at ${copy.to} is not its source ${copy.source}: ${fault}. It stays where it lies, for this tool removes nothing there; it is NOT proven, and no record of it was written.`);
+    if (fault) throw new Error(`loop --deliver stops: ${copy.what} at ${copy.to} is not its source ${copy.source}: ${fault}. It stays where it lies, for this tool removes no file there and of names takes off its own ${PART} name alone; it is NOT proven, and no record of it was written.`);
     rows.push({ what: copy.what, name: copy.name.name, from: { config: `export.files.${copy.name.key}`, pattern: copy.name.pattern }, source: copy.source, to: copy.to, bytes: read.bytes, sha256: read.sha256, proven: 'by length and sha256, both read from the disk after the copy, against the source read before it', written: !copy.there });
     say(`loop --deliver: ${copy.what}: ${copy.to}, ${read.bytes} bytes, sha256 ${read.sha256}: ${copy.there ? 'it stood there already and is its source' : 'copied'}, proven by length and sha256 against ${copy.source}`);
   }
   const record = { tool: 'loop', what: 'npm run loop -- --deliver: the portfolio loop and the portfolio screenshot copied under their delivery names, each copy proven by length and sha256 against its source.', when: when(), folder: deliverFolder, commit: code.commit, size: `${settings.width}x${settings.height}`, copies: rows };
   writeJson(rootPath(settings.folder, LOOP_DELIVER_RECORD), record);
-  say(`loop --deliver: written: ${settings.folder}/${LOOP_DELIVER_RECORD}. A copy made by this run stood under the tool's own name (its name with ${PART} behind it) until it was proven, and then took its name. Nothing under ${deliverFolder}/ was removed or written over.`);
+  say(`loop --deliver: written: ${settings.folder}/${LOOP_DELIVER_RECORD}. A copy made by this run stood under the tool's own name (its name with ${PART} behind it) until it was proven, and then took its name. No file under ${deliverFolder}/ was removed or written over; of names the tool took off its own ${PART} name alone.`);
   return { step: 'deliver', record, copies: rows, code: 0 };
 }
 
