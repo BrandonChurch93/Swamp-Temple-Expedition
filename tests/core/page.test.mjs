@@ -5378,7 +5378,7 @@ part('window', 'the page in a window', () => {
   /**
    * The window as the browser paints it, read by code. `line` is the line's own box where it stands and `own` the
    * boxes of the page's own words: the rows that cross the line's box are left out of the pale rows, and the pixels
-   * inside any of the boxes out of the count of those that are not black. `under` is the canvas's own picture,
+   * inside any of the boxes out of the count of those that are not the page's ground (page.colours.ground of the config; the count keeps its name). `under` is the canvas's own picture,
    * where the two are to be compared outside the boxes.
    */
   const windowNow = async (page, { line, own, under }) => {
@@ -5400,7 +5400,7 @@ part('window', 'the page in a window', () => {
           continue;
         }
         outside += 1;
-        if (r > 0 || g > 0 || b > 0) notBlack += 1;
+        if (r !== parseInt(CONFIG.page.colours.ground.slice(1, 3), 16) || g !== parseInt(CONFIG.page.colours.ground.slice(3, 5), 16) || b !== parseInt(CONFIG.page.colours.ground.slice(5, 7), 16)) notBlack += 1;
         if (under) {
           const j = (y * under.width + x) * 3;
           if (r !== under.rgb[j] || g !== under.rgb[j + 1] || b !== under.rgb[j + 2]) differ += 1;
@@ -5410,7 +5410,7 @@ part('window', 'the page in a window', () => {
     }
     return { size: [png.width, png.height], paleRows, outside, notBlack, lineLit, differ };
   };
-  /** While the line stands: it is seen, and outside it and the page's own words the window is black, whatever the canvas under the cover holds. */
+  /** While the line stands: it is seen, and outside it and the page's own words the window is the page's ground, each pixel that one colour and no other, whatever the canvas under the cover holds. */
   const nothingShows = async (page, when) => {
     const before = await pageNow(page);
     const seen = await windowNow(page, { line: before.line, own: before.own.map((each) => each.box) });
@@ -5423,13 +5423,13 @@ part('window', 'the page in a window', () => {
     expect(before.canvas.litShare, `${when}: the share of the canvas under the cover that is not black`).toBeGreaterThan(0.5);
     expect(seen.paleRows.length, `${when}: rows of the window over half pale (each channel ${PALE} or more) outside the line's own box, of ${seen.size[1]}: the first ${seen.paleRows[0]}, the last ${seen.paleRows[seen.paleRows.length - 1]}`).toBe(0);
     expect(seen.outside, `${when}: more than half of the window lies outside the line and the page's own words (${before.own.map((each) => each.id).join(', ')})`).toBeGreaterThan((seen.size[0] * seen.size[1]) / 2);
-    expect(seen.notBlack, `${when}: pixels of the window that are not black, of the ${seen.outside} outside the line and the page's own words (${before.own.map((each) => each.id).join(', ')})`).toBe(0);
+    expect(seen.notBlack, `${when}: pixels of the window that are not the page's ground (${CONFIG.page.colours.ground} of config/showcase.json, page.colours.ground), of the ${seen.outside} outside the line and the page's own words (${before.own.map((each) => each.id).join(', ')})`).toBe(0);
     expect(seen.lineLit, `${when}: the line's words are painted in its box`).toBeGreaterThan(0);
     expect([before.covered, after.covered], `${when}: the canvas's box carries the cover`).toEqual([true, true]);
     return before;
   };
 
-  test(`while the loading line stands nothing of the scene shows, in a window of ${WINDOW.width} by ${WINDOW.height} through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on black, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas`, async () => {
+  test(`while the loading line stands nothing of the scene shows, in a window of ${WINDOW.width} by ${WINDOW.height} through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on the page's ground, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas`, async () => {
     const { page, said } = await openAt({ mode: 'live', tier: 'rough' }, `(${framesHeld})();(${loadHeld})();`, WINDOW);
     await page.evaluate(() => { window.showcase.ready.then(() => { window.worldCame = true; }, () => { window.worldCame = false; }); });
     await waitOnPage(page, () => window.framesWaiting() > 0 && window.loadWaits > 0);
