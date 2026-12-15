@@ -20,6 +20,7 @@ import type { Shaft } from './inside.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { standInTriangles, wakeLampLines, wakeLampNumbers, wakeLampOn, wakeSlots, type Wake } from './outside.ts';
 import { waterHue } from './surfaces.ts';
+import { TEXELS_KEY, noPatternMark, roomWaterMarks } from './texels.ts';
 
 interface Box { min: readonly number[]; max: readonly number[] }
 
@@ -648,6 +649,23 @@ export class RoomWater {
     this.lid.frustumCulled = false;
     this.lid.name = 'the top of a room\'s water, from under it';
   }
+
+  // ---- The view of the texture detail (./texels.ts; the lead's rulings TX-1 and TX-2 of Dec 14, 2026). These rows stand together. ----
+  /**
+   * Says what the room's water is in the view of the texture detail, before the view is drawn. A room's water wears
+   * no sheet: its mark is the finest of the waves its code (poolFrag) lays over the whole of it that is drawn at a
+   * tenth of the strongest or more (TX-2, point 6 e; ./texels.ts, roomWaterMarks): one mark for the sheets seen
+   * from over the water, one for the top seen from under it. The plain tone a sheet wears that no room's water
+   * holds (wearPlain) has no pattern: it stays on the list by name (TX-2, point 5).
+   */
+  markTexels(): void {
+    const { over, under } = roomWaterMarks(this.look.water);
+    this.under.userData[TEXELS_KEY] = over;
+    this.over.userData[TEXELS_KEY] = over;
+    this.below.userData[TEXELS_KEY] = under;
+    if (this.plain) this.plain.userData[TEXELS_KEY] = noPatternMark('the plain tone of a sheet of water');
+  }
+  // ---- The end of the rows of the view of the texture detail. ----
 
   /**
    * Says what water the room's water is at this picture: water that has risen in the room (risenOf) wears the look

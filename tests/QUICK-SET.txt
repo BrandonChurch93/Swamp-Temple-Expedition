@@ -326,6 +326,8 @@ tests/tools/stress-middle.test.mjs
 tests/tools/stress.test.mjs
 tests/tools/test-builds.test.mjs
 tests/tools/test-seconds.test.mjs
+tests/tools/texels-take.test.mjs
+tests/tools/texels.test.mjs
 tests/tools/unit-sheet.test.mjs
 tests/tools/working-review.test.mjs
 tests/tools/world.test.mjs
@@ -375,6 +377,8 @@ tests/world/silt-soft.test.ts
 tests/world/spread.test.ts
 tests/world/surfaces.test.ts
 tests/world/tables.test.ts
+tests/world/texel-code.test.ts
+tests/world/texels-truth.test.mjs
 tests/world/thrown.test.ts
 tests/world/water-drawn.test.ts
 tests/world/wear.test.ts

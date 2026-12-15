@@ -20,6 +20,7 @@
 import * as THREE from 'three';
 import { addressOfModel } from '../core/models.ts';
 import { SECOND_SHEETS, type SecondSheets } from './surfaces.ts';
+import { TILE_KEY, tileOfRow } from './texels.ts';
 
 /** What the site answers where a file is not there. */
 const NOT_FOUND = 404;
@@ -128,6 +129,18 @@ export function sheetsOf(table: unknown, material: string, file?: string): Sheet
     if (set.colour !== null || set.normal !== null || set.height !== null) found.second = set;
   }
   return found.colour === null && found.normal === null && found.height === null ? null : found;
+}
+
+/**
+ * The `tileM` of the row that `sheetsOf` reads for a material (the drawn file's own row first, else the unit's):
+ * how large its sheets lie on the surface, across and up, in metres. Null where the row names none: the sheets'
+ * size on the surface is then the mesh's own mapping's to say (./texels.ts; the lead's ruling TX-1 of Dec 14, 2026).
+ */
+export function tileOf(table: unknown, material: string, file?: string): [number, number] | null {
+  const own = file === undefined ? undefined : rowsOfFile(table, file);
+  const maps = own !== undefined && Object.hasOwn(own, material) ? own : (table as { maps?: unknown } | null)?.maps;
+  if (typeof maps !== 'object' || maps === null || !Object.hasOwn(maps, material)) return null;
+  return tileOfRow((maps as Record<string, unknown>)[material]);
 }
 
 /** The sheets of one surface as they were read: null where the table names none or it could not be read. */
@@ -322,6 +335,10 @@ export class Sheets {
         const other = entry.second && secondOf(material) !== null ? entry.second : null;
         const [colour, normal, height, colour2, normal2, height2] = await Promise.all([one(entry.colour), one(entry.normal), one(entry.height), one(other?.colour ?? null), one(other?.normal ?? null), one(other?.height ?? null)]);
         laySheets(material, entry, { colour, normal, height }, this.numbers);
+        // How large the sheets lie, where the table's row says so: the view of the texture detail reads it (./texels.ts).
+        const tile = tileOf(table, named, file);
+        if (tile) material.userData[TILE_KEY] = tile;
+        else delete material.userData[TILE_KEY];
         if (other) laySecond(material, { colour: colour2, normal: normal2, height: height2 }, this.numbers);
       })
       .catch((e: unknown) => {

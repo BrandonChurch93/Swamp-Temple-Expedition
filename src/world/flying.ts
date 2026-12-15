@@ -18,6 +18,7 @@
 // (`sourceDrawn`).
 import * as THREE from 'three';
 import type { LookNumbers, Triple } from './look.ts';
+import { TEXELS_KEY, noPatternMark } from './texels.ts';
 
 /** The one name the look draws without a row of the look file: the white of torn water. */
 export const FOAM = 'foam';
@@ -104,6 +105,8 @@ export class FlyingWater {
   private make(tone: FlyingTone): THREE.MeshStandardMaterial {
     const material = new THREE.MeshStandardMaterial({ roughness: tone.roughness01, metalness: tone.metal01, side: THREE.DoubleSide, flatShading: true });
     material.color.setRGB(tone.colour[0], tone.colour[1], tone.colour[2], THREE.LinearSRGBColorSpace);
+    // In the view of the texture detail (./texels.ts): one plain tone, with no pattern laid over it. Named for the lead's ruling.
+    material.userData[TEXELS_KEY] = noPatternMark('water that flies');
     return material;
   }
 

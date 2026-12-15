@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { LEAST_DISTANCE_CHUNK } from '../core/models.ts';
 import type { LookNumbers, Triple } from './look.ts';
+import { TEXELS_KEY, TEXELS_STAND_IN, recipeMark } from './texels.ts';
 
 /** What every surface of a look shares: the seed, the water's height, and the uniforms of the pass it is drawn in. */
 export interface SurfaceFacts {
@@ -1684,6 +1685,8 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     numbers = s.byName[name];
   }
   const n = numbers;
+  // What the surface is in the view of the texture detail (./texels.ts): a recipe by its finest pattern, or a grey stand-in.
+  material.userData[TEXELS_KEY] = n && name !== null ? recipeMark(name, s.fineM, n.grainM) : TEXELS_STAND_IN;
   if (n) {
     // A metal mirrors what stands around it in its own colour; a flame gives its colour as light, and nothing else does.
     material.metalness = n.metal01;
