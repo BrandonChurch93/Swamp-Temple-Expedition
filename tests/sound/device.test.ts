@@ -259,6 +259,60 @@ describe('the device of the live voice, on a made-up audio context', () => {
     expect(right.gain.asked[right.gain.asked.length - 1]).toEqual(['lead', 0, 12 + TICK]);
   });
 
+  // The lead's ruling SB-65 of Dec 15, 2026, points 3 and 8, the build of (A): the packs are asked for before any touch.
+  it('asked to warm, the device asks for each file the index names exactly once, with no touch and no device made; where the doors have no decoding of their own the bytes wait for the device, and nothing is asked twice after the touch', async () => {
+    const m = made();
+    expect(m.device.packsSettled()).toBe(false);
+    m.device.warm();
+    m.device.warm();
+    await settled();
+    expect(m.asked).toEqual(['pack-01.flac', 'pack-02.flac', 'pack-none.flac']);
+    expect(m.count()).toBe(0);
+    expect(m.context.decoded.length).toBe(0);
+    expect(m.said).toEqual([]);
+    expect(m.device.packsSettled()).toBe(false);
+    expect(m.device.counts()).toEqual({ sounding: 0, waiting: 0, begun: 0, missed: 0, silent: 0, packs: 3 });
+    // At the touch the device is made, and the pack of what waits is decoded by the device itself: no file is asked for again.
+    m.device.start('bed/A07', bed);
+    m.device.wake(true);
+    await settled();
+    m.device.wake();
+    expect(m.count()).toBe(1);
+    expect(m.asked).toEqual(['pack-01.flac', 'pack-02.flac', 'pack-none.flac']);
+    expect(m.context.decoded.length).toBe(1);
+    expect(m.device.counts()).toEqual({ sounding: 1, waiting: 0, begun: 1, missed: 0, silent: 0, packs: 3 });
+  });
+
+  it('where the doors decode by themselves a warmed pack is decoded with no touch and no device made: the packs are settled when each is decoded or has failed, and after the touch a sound begins at its tick from what was decoded', async () => {
+    const m = made();
+    const decoded: ArrayBuffer[] = [];
+    const device = new DeviceOutput(SLICES, { ...m.doors, decode: async (bytes) => { if (bytes.byteLength === 0) throw new Error('nothing to decode'); decoded.push(bytes); return { byTheDoor: bytes }; } });
+    expect(device.packsSettled()).toBe(false);
+    device.warm();
+    expect(device.packsSettled()).toBe(false);
+    await settled();
+    expect(m.asked).toEqual(['pack-01.flac', 'pack-02.flac', 'pack-none.flac']);
+    expect(decoded.length).toBe(2);
+    expect(m.count()).toBe(0);
+    expect(m.context.decoded).toEqual([]);
+    // The file that cannot be decoded is said once, and it too is settled: the start is not held for it.
+    expect(m.said).toEqual(['The sound pack pack-none.flac is not played: nothing to decode.']);
+    expect(device.packsSettled()).toBe(true);
+    expect(device.counts()).toEqual({ sounding: 0, waiting: 0, begun: 0, missed: 0, silent: 0, packs: 3 });
+    // The touch, with a loop that waits: the device is made and runs, and the limiter stands.
+    device.start('bed/A07', bed);
+    device.wake(true);
+    await settled();
+    device.wake();
+    // A sound that is no loop now begins at its own tick: its pack was decoded before the touch, by the door and not by the device.
+    device.start('shot', shot);
+    expect(device.counts()).toEqual({ sounding: 2, waiting: 0, begun: 2, missed: 0, silent: 0, packs: 3 });
+    expect(m.count()).toBe(1);
+    expect(m.asked.length).toBe(3);
+    expect(m.context.decoded).toEqual([]);
+    expect(m.context.sources.map((source) => source.buffer)).toEqual([{ byTheDoor: decoded[0] }, { byTheDoor: decoded[0] }]);
+  });
+
   it('the takes of a cue go round those the packs hold; a cue the packs have no slice for stays silent and asks for nothing', async () => {
     const m = await running();
     for (const take of [0, 1, 2, 3]) m.device.start(`t${take}`, { ...shot, id: `t${take}`, take });

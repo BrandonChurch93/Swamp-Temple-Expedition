@@ -18,7 +18,7 @@ import type { DeviceContext, DeviceParam } from '../../src/sound/device.ts';
 import { LiveVoice } from '../../src/sound/live.ts';
 import { SOUND_PATHS, soundNumbers } from '../../src/sound/numbers.ts';
 import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
-import { liveSound } from '../../src/sound/page.ts';
+import { liveSound, soundHoldsStart } from '../../src/sound/page.ts';
 import { VOICE_STREAM, isWalkState, pageVoice, voiceOfPage, type PageVoice } from '../../src/sound/page-voice.ts';
 import { ringOf } from '../../src/sound/ring.ts';
 import { Written } from './live-output.ts';
@@ -159,6 +159,100 @@ describe('the voice of the page through the short take of the landing', () => {
     expect(counts.leftOut).toEqual({});
     // What has a slice and runs round waits for the touch; what has one and does not is not begun late.
     expect(counts.waiting).toBeGreaterThan(0);
+  });
+
+  // The lead's ruling SB-65 of Dec 15, 2026, points 3, 7 and 8, the build of (A): the packs are asked for at the page's
+  // load, before any touch. The voice asks for nothing by itself, as the case above holds still: it is asked to warm,
+  // by the door of the page (src/sound/page.ts) when the voice comes.
+  it('on a page nobody has touched a voice that is asked to warm asks for each file the index names exactly once: no device, no word, and no file a second time through a whole walk', async () => {
+    const m = made();
+    const files = [...new Set([...slices.values()].flat().map((slice) => slice.file))];
+    expect(files.length).toBe(1);
+    expect(m.asked).toEqual([]);
+    m.voice.warm!();
+    expect(m.asked).toEqual(files);
+    m.voice.warm!();
+    await walk((state, events) => m.voice.stepped(state.tick, state, events));
+    await settled();
+    const counts = m.voice.counts();
+    expect(m.asked).toEqual(files);
+    expect([m.contexts(), m.said]).toEqual([0, []]);
+    expect([counts.ticks, counts.begun, counts.sounding, counts.packs, counts.voices, counts.letGo]).toEqual([inputs.length, 0, 0, 1, 1, false]);
+    // These doors have no decoding of their own: the bytes wait for a device that is never made, and the packs are not settled.
+    expect(m.voice.settled!()).toBe(false);
+  });
+
+  // What the build of (A) is for, counted over the take as it stands: a pack that takes long to come. The made-up doors
+  // hold the bytes back until the test lets them go, and decode by themselves, as the page's do. The sums' own sounds
+  // that are no loop and have a slice begin at ticks 1, 600, 1914 and 2017 of this take (held below, by the sums).
+  // Asked at the load, the pack is there before the first tick; asked first when a sound waits after the touch, as
+  // before the build, it is there after the second of those sounds, and both are left out.
+  // WHAT IS NOT 0, said plainly: with the pack in time the sound of tick 1 is still left out, though the page was
+  // touched before the walk. The device is made at the first tick at which a sound is wanted, and its limiter cannot
+  // stand within that tick (src/sound/device.ts, wake and reach). That is no fault of the pack, and (A) does not mend it.
+  it('a pack that is long in coming: asked at the load it is there before the first tick and 1 sound is missed, the one of the tick the device is made at; asked first after the touch it comes after the second sound and 2 are missed', async () => {
+    const out = new Written();
+    const beside = new LiveVoice(voiceWorldOf(world), new Stream(seed, VOICE_STREAM), out);
+    const shotTicks: number[] = [];
+    let loops = 0;
+    let seen = 0;
+    await walk((state, events) => {
+      beside.after(voiceTickOf(world, state, events as never));
+      for (const call of out.calls.slice(seen)) {
+        if (call.what !== 'start' || !slices.has(call.ask!.cue)) continue;
+        if (call.ask!.loop) loops += 1;
+        else shotTicks.push(state.tick);
+      }
+      seen = out.calls.length;
+    });
+    expect([loops, shotTicks]).toEqual([1, [1, 600, 1914, 2017]]);
+
+    /** A voice whose pack's bytes come when `come()` is called, and whose doors decode by themselves. */
+    function held(): { voice: PageVoice; asked: string[]; contexts: () => number; come: () => void } {
+      const context = new Context();
+      const asked: string[] = [];
+      const coming: (() => void)[] = [];
+      let contexts = 0;
+      const voice = pageVoice(world, slices, seed, {
+        context: () => { contexts += 1; return context; },
+        limiter: async () => ({ connect() {}, disconnect() {} }),
+        bytes: (file) => { asked.push(file); return new Promise((then) => { coming.push(() => then(new ArrayBuffer(8))); }); },
+        decode: async () => ({}),
+        say: () => undefined,
+      });
+      return { voice, asked, contexts: () => contexts, come: () => { for (const then of coming.splice(0)) then(); } };
+    }
+
+    // Asked at the load: the pack comes while the page still loads, and is decoded with no touch and no device.
+    const early = held();
+    early.voice.warm!();
+    expect(early.asked.length).toBe(1);
+    early.come();
+    await settled();
+    expect([early.voice.settled!(), early.contexts()]).toEqual([true, 0]);
+    early.voice.touched();
+    let first = true;
+    await walk(async (state, events) => {
+      early.voice.stepped(state.tick, state, events);
+      if (first) await settled();
+      first = false;
+    });
+    expect(early.asked.length).toBe(1);
+    expect([early.voice.counts().missed, early.voice.counts().begun]).toEqual([1, loops + shotTicks.length - 1]);
+
+    // Not asked at the load, as before the build: asked when the limiter stands and a sound waits, after the first tick;
+    // the bytes come one tick after the second sound that is no loop.
+    const late = held();
+    late.voice.touched();
+    first = true;
+    await walk(async (state, events) => {
+      late.voice.stepped(state.tick, state, events);
+      if (first) { await settled(); expect(late.asked.length).toBe(1); }
+      first = false;
+      if (state.tick === shotTicks[1] + 1) { late.come(); await settled(); }
+    });
+    expect(late.voice.settled!()).toBe(true);
+    expect([late.voice.counts().missed, late.voice.counts().begun]).toEqual([2, loops + shotTicks.length - 2]);
   });
 
   it('what the sums leave out and name is counted by its wording, the tick taken out of it, and is not said on the page', async () => {
@@ -332,6 +426,30 @@ describe('the page\'s own things', () => {
     for (const address of asked) expect(address).toMatch(new RegExp(`^${PACKS_ADDRESS}[A-Za-z0-9._-]+$`));
   });
 
+  it('a browser that decodes by itself is handed each pack with the rate of frames the index names: asked to warm, the voice of the page asks for 1 file under the packs\' address and has it decoded with no touch and no device', async () => {
+    const sources = readWalkSources(ROOT);
+    const asked: string[] = [];
+    const decoded: [number, number][] = [];
+    const touches: (() => void)[] = [];
+    let contexts = 0;
+    const voice = voiceOfPage(sources, packIndex, {
+      context: () => { contexts += 1; return new Context(); },
+      limiter: async () => ({ connect() {}, disconnect() {} }),
+      bytes: async (address) => { asked.push(address); return new ArrayBuffer(8); },
+      decode: async (bytes, sampleRate) => { decoded.push([bytes.byteLength, sampleRate]); return {}; },
+      atTouch: (then) => { touches.push(then); },
+    }, () => undefined);
+    expect([asked, decoded]).toEqual([[], []]);
+    expect(voice!.settled!()).toBe(false);
+    voice!.warm!();
+    await settled();
+    expect(asked.length).toBe(1);
+    expect(asked[0]).toMatch(new RegExp(`^${PACKS_ADDRESS}[A-Za-z0-9._-]+$`));
+    expect(decoded).toEqual([[8, packIndex.sampleRate]]);
+    expect(Number.isInteger(packIndex.sampleRate) && packIndex.sampleRate > 0).toBe(true);
+    expect([contexts, touches.length, voice!.settled!()]).toEqual([0, 1, true]);
+  });
+
   it('no index, and an index that names no slice, is a silent world: no voice, no touch asked for, nothing made', () => {
     const sources = readWalkSources(ROOT);
     const doors = { context: (): never => { throw new Error('made'); }, limiter: (): never => { throw new Error('limiter'); }, bytes: async (): Promise<never> => { throw new Error('asked'); }, atTouch: (): never => { throw new Error('touch'); } };
@@ -354,12 +472,12 @@ describe('the door of the page to its voice', () => {
     expect(makes).toBe(0);
   });
 
-  it('the voice is asked for once, at the first tick; the ticks that pass meanwhile are handed in their order as gone, the last as the tick the page stands at, and every later tick as it comes', async () => {
+  it('the voice is asked for exactly once, at the load, and not again at the first tick; the ticks that pass meanwhile are handed in their order as gone, the last as the tick the page stands at, and every later tick as it comes', async () => {
     const log: string[] = [];
     let makes = 0;
     let done: (voice: PageVoice) => void = () => undefined;
     const stepped = liveSound(false, () => undefined, () => { makes += 1; return new Promise((then) => { done = then; }); })!;
-    expect(makes).toBe(0);
+    expect(makes).toBe(1);
     for (const tick of [1, 2, 3, 4]) stepped(tick, {}, []);
     expect([makes, log]).toEqual([1, []]);
     done(fake(log));
@@ -382,6 +500,81 @@ describe('the door of the page to its voice', () => {
     await settled();
     for (const tick of [2, 3]) expect(() => broken(tick, {}, [])).not.toThrow();
     expect([makes, said]).toEqual([2, ["The world's sound is not played: the code of the voice did not come."]]);
+  });
+
+  // The lead's ruling SB-65 of Dec 15, 2026, points 3 to 5 and 8, the build of (A).
+  it('the voice that comes is asked to warm at once, exactly once, before any tick is handed to it', async () => {
+    const log: string[] = [];
+    let done: (voice: PageVoice) => void = () => undefined;
+    const stepped = liveSound(false, () => undefined, () => new Promise((then) => { done = then; }))!;
+    done({ ...fake(log), warm: () => { log.push('warm'); } });
+    await settled();
+    expect(log).toEqual(['warm', 'gone ']);
+    stepped(1, {}, []);
+    stepped(2, {}, []);
+    expect(log).toEqual(['warm', 'gone ', 'stepped 1', 'stepped 2']);
+  });
+
+  it('the sound holds the start while the packs are on their way and the bound has not passed: yes until they are settled, then no for good', async () => {
+    const said: string[] = [];
+    // The door's clock: the seconds since the page was loaded, made up here. The door is made a while after the load.
+    const clock = { seconds: 0.4 };
+    let ready = false;
+    let done: (voice: PageVoice) => void = () => undefined;
+    liveSound(false, (text) => { said.push(text); }, () => new Promise((then) => { done = then; }), () => clock.seconds);
+    // The voice has not come: the sound holds the start.
+    expect(soundHoldsStart(15)).toBe(true);
+    clock.seconds = 7;
+    done({ ...fake([]), settled: () => ready });
+    await settled();
+    // It has come and its packs are on their way.
+    expect(soundHoldsStart(15)).toBe(true);
+    clock.seconds = 14.5;
+    expect(soundHoldsStart(15)).toBe(true);
+    ready = true;
+    expect(soundHoldsStart(15)).toBe(false);
+    // For good: whatever the voice says later, and however long the bound.
+    ready = false;
+    expect([soundHoldsStart(15), soundHoldsStart(1000)]).toEqual([false, false]);
+    expect(said).toEqual([]);
+  });
+
+  it('past the bound the walk starts without its sound and the page says so exactly once: the bound is counted from the load, in the seconds it is handed, and held to the instant', async () => {
+    const said: string[] = [];
+    // The door is made 3 seconds after the load: the bound is counted from the load and not from the door's making.
+    const clock = { seconds: 3 };
+    let done: (voice: PageVoice) => void = () => undefined;
+    liveSound(false, (text) => { said.push(text); }, () => new Promise((then) => { done = then; }), () => clock.seconds);
+    done({ ...fake([]), settled: () => false });
+    await settled();
+    clock.seconds = 14.999;
+    expect([soundHoldsStart(15), said.length]).toEqual([true, 0]);
+    // The instant of the bound itself is past it.
+    clock.seconds = 15;
+    expect(soundHoldsStart(15)).toBe(false);
+    expect(said).toEqual(['The walk starts without its sound: the sound packs were not there 15 seconds after the page was loaded. A sound begins when they are; one whose moment has passed is not begun late.']);
+    clock.seconds = 300;
+    expect([soundHoldsStart(15), soundHoldsStart(1000)]).toEqual([false, false]);
+    expect(said.length).toBe(1);
+  });
+
+  it('the sound holds no start where there is no sound to wait for: a silent world, a silent world found late, a voice that cannot be made, and a voice that does not say whether its packs are settled', async () => {
+    const said: string[] = [];
+    const clock = { seconds: 0 };
+    expect(liveSound(true, () => undefined, async () => null, () => clock.seconds)).toBeUndefined();
+    expect(soundHoldsStart(15)).toBe(false);
+    liveSound(false, (text) => { said.push(text); }, async () => null, () => clock.seconds);
+    expect(soundHoldsStart(15)).toBe(true);
+    await settled();
+    expect(soundHoldsStart(15)).toBe(false);
+    liveSound(false, (text) => { said.push(text); }, async () => { throw new Error('the code of the voice did not come'); }, () => clock.seconds);
+    await settled();
+    expect(soundHoldsStart(15)).toBe(false);
+    liveSound(false, (text) => { said.push(text); }, async () => fake([]), () => clock.seconds);
+    await settled();
+    expect(soundHoldsStart(15)).toBe(false);
+    // Only the voice that could not be made was said; no word of a bound.
+    expect(said).toEqual(["The world's sound is not played: the code of the voice did not come."]);
   });
 
   it('the page\'s first script carries the door alone: src/sound/page.ts reaches for the voice by types alone, and for its code only when it is asked', () => {

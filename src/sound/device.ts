@@ -98,6 +98,11 @@ export interface DeviceDoors {
   limiter(context: DeviceContext): Promise<DeviceNode>;
   /** The bytes of a pack's file. */
   bytes(file: string): Promise<ArrayBuffer>;
+  /**
+   * Decodes the bytes of a pack with no device made: a door that needs no touch. Where it is not handed in, a pack
+   * is decoded by the device's own context, and so not before the touch.
+   */
+  decode?(bytes: ArrayBuffer): Promise<unknown>;
   /** The words of a fault, said once each. */
   say(text: string): void;
   /** The length of a tick of the walk, in seconds: over it a sound that goes on is led to what is asked of it. */
@@ -130,6 +135,8 @@ const SIDES = [0, 1] as const;
 
 interface Made { source: DeviceSource; filter: DeviceFilter; sides: [DeviceGain, DeviceGain]; join: DeviceNode }
 interface Wanted { ask: Ask; slice: Slice; made: Made | null }
+/** A pack that was asked for: its bytes on their way, whether their decoding was begun, and what came of it. */
+interface Pack { bytes: Promise<ArrayBuffer>; decoding: boolean; buffer: unknown | null; failed: boolean }
 /** A room's ring as made: its send, and whether the send is led to 1 (the room asked) or to 0. */
 interface Rung { send: DeviceGain; on: boolean }
 /** A room by what makes its ring another one. */
@@ -146,7 +153,7 @@ export class DeviceOutput implements SoundOutput {
   private refused = false;
   /** While true, the ticks the device hears of are gone already: a sound that is no loop is not begun. */
   past = false;
-  private readonly packs = new Map<string, { buffer: unknown | null; failed: boolean }>();
+  private readonly packs = new Map<string, Pack>();
   private readonly wanted = new Map<string, Wanted>();
   private readonly said = new Set<string>();
   private roomNow: RoomAsk | null = null;
@@ -291,14 +298,51 @@ export class DeviceOutput implements SoundOutput {
     });
   }
 
-  private pack(file: string, context: DeviceContext): void {
-    if (this.packs.has(file)) return;
-    const row: { buffer: unknown | null; failed: boolean } = { buffer: null, failed: false };
-    this.packs.set(file, row);
-    this.doors.bytes(file).then((bytes) => context.decodeAudioData(bytes)).then(
-      (buffer) => { row.buffer = buffer; this.wake(); },
-      (e: unknown) => { row.failed = true; this.sayOnce(`The sound pack ${file} is not played: ${e instanceof Error ? e.message : String(e)}.`); },
+  /**
+   * Asks for a pack's file, once, and has its bytes decoded, once: by the doors' own decoding where they have one,
+   * which needs no device; else by the device's context (`context`), and where there is none yet the bytes wait for it.
+   */
+  private pack(file: string, context: DeviceContext | null): void {
+    let row = this.packs.get(file);
+    if (row === undefined) {
+      row = { bytes: this.doors.bytes(file), decoding: false, buffer: null, failed: false };
+      this.packs.set(file, row);
+      // Bytes that do not come are said where they are decoded; while they wait for that, they are no fault unheard of.
+      row.bytes.then(undefined, () => undefined);
+    }
+    if (row.decoding) return;
+    const own = this.doors.decode;
+    if (own === undefined && context === null) return;
+    row.decoding = true;
+    const held = row;
+    held.bytes.then((bytes) => (own !== undefined ? own.call(this.doors, bytes) : context!.decodeAudioData(bytes))).then(
+      (buffer) => { held.buffer = buffer; this.wake(); },
+      (e: unknown) => { held.failed = true; this.sayOnce(`The sound pack ${file} is not played: ${e instanceof Error ? e.message : String(e)}.`); },
     );
+  }
+
+  /**
+   * Asks for every file the index names, once each, whether or not the page was touched and before any sound is
+   * wanted: no device is made for it. Asked again, it asks for nothing.
+   */
+  warm(): void {
+    for (const file of this.files()) this.pack(file, this.made);
+  }
+
+  /** True once every file the index names was asked for and is decoded or has failed: nothing of the packs is on its way any more. */
+  packsSettled(): boolean {
+    for (const file of this.files()) {
+      const row = this.packs.get(file);
+      if (row === undefined || (row.buffer === null && !row.failed)) return false;
+    }
+    return true;
+  }
+
+  /** The files the index names, each once, in the index's order. */
+  private files(): string[] {
+    const files = new Set<string>();
+    for (const takes of this.slices.values()) for (const slice of takes) files.add(slice.file);
+    return [...files];
   }
 
   private canSound(file: string): boolean {

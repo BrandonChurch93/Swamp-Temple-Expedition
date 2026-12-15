@@ -55,6 +55,16 @@ export interface PageVoice {
   /** Ticks that passed before the voice was there are handed in their order, as ticks that are gone. */
   gone(ticks: readonly (readonly [number, unknown, readonly unknown[]])[]): void;
   counts(): PageVoiceCounts;
+  /**
+   * Asks for every file the pack index names, once each, before any touch and before any sound is wanted; no
+   * device is made for it. A voice that has no such thing is asked for nothing.
+   */
+  warm?(): void;
+  /**
+   * True once nothing of the packs is on its way any more: each file is decoded or has failed, or the voice was
+   * let go. A voice that has no such thing is taken as settled.
+   */
+  settled?(): boolean;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -130,6 +140,8 @@ export function pageVoice(world: World, slices: ReadonlyMap<string, readonly Sli
       device.past = false;
     },
     counts: () => ({ ...device.counts(), ticks, voices, gaveWay, letGo, leftOut: Object.fromEntries(leftOut) }),
+    warm: () => guarded(() => device.warm()),
+    settled: () => letGo || device.packsSettled(),
   };
 }
 
@@ -141,6 +153,11 @@ export interface Browser {
   limiter(context: DeviceContext, numbers: LimiterNumbers): Promise<DeviceNode>;
   /** The bytes that stand at an address of the site. */
   bytes(address: string): Promise<ArrayBuffer>;
+  /**
+   * Decodes the bytes of a pack at this rate of frames with no audio context that sounds, and so with no touch.
+   * Where the browser has no such thing, a pack is decoded by the device's own context, after the touch.
+   */
+  decode?(bytes: ArrayBuffer, sampleRate: number): Promise<unknown>;
   /** Tells `then` at each touch of the visitor's (a key or a button pressed). */
   atTouch(then: () => void): void;
 }
@@ -154,7 +171,11 @@ export function voiceOfPage(sources: WalkSources, packIndex: unknown, browser: B
   const slices = readPackIndex(packIndex);
   if (slices.size === 0) return null;
   const world = makeWorld(sources, gatherSystems());
-  const voice = pageVoice(world, slices, sources.config.seed, { context: browser.context, limiter: browser.limiter, bytes: (file) => browser.bytes(`${PACKS_ADDRESS}${file}`), say });
+  // The rate of frames the index names for its packs: what the browser's own decoding is handed with the bytes.
+  const sampleRate = isRecord(packIndex) && typeof packIndex.sampleRate === 'number' && packIndex.sampleRate > 0 ? packIndex.sampleRate : null;
+  const own = browser.decode;
+  const decode = own !== undefined && sampleRate !== null ? (bytes: ArrayBuffer): Promise<unknown> => own.call(browser, bytes, sampleRate) : undefined;
+  const voice = pageVoice(world, slices, sources.config.seed, { context: browser.context, limiter: browser.limiter, bytes: (file) => browser.bytes(`${PACKS_ADDRESS}${file}`), ...(decode !== undefined ? { decode } : {}), say });
   browser.atTouch(voice.touched);
   return voice;
 }

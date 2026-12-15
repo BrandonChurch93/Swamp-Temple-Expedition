@@ -16,7 +16,9 @@
 //
 // WHAT IS HELD HERE: (a) before a key or a button is pressed the device makes nothing and asks for no file; (b)
 // after a press the tone stands at the level the sums ask, at two distances, and is the stronger at the ear on the
-// side where the sums place it; (c) the page's own door makes nothing until it is handed a tick, and sounds once it
+// side where the sums place it; (c) the page's own door asks for its voice once, when it is made at the page's load
+// (the lead's rulings SB-65 of Dec 15, 2026, point 7, and SB-67, point 2; until then it made nothing until it was
+// handed a tick), makes no audio context and asks the site for nothing while no tick is handed, and sounds once it
 // is handed ticks and a key is pressed: so sounds a visitor's walk, and so a take played back, which is handed its
 // ticks alike (the lead's ruling SB-22 of Dec 14, 2026, A1: "a played take sounds in the page no less than it does on
 // main"; until then (c) read: a take played back stays silent in the page); (d) a sound that could not begin
@@ -511,21 +513,23 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     rows.push(`MEASURED no limiter, no sound (a page that is not served securely, a key and a button pressed): the device is made and runs, its limiter could not be made; sounds begun 0; files asked 0; askings of the page 0; the highest sample at the output over ${(peaks.toSeconds - peaks.fromSeconds).toFixed(3)} s and the window before: left ${peaks.left}, right ${peaks.right}. Its words, once: "${NO_WORKLET}"`);
   });
 
-  it('(c) the page\'s own door, handed no tick, makes no voice: with a key and a button pressed no audio context is made and nothing is asked for', async () => {
+  it('(c) the page\'s own door, handed no tick, asks for its voice exactly once, at the load, and makes no device: with a key and a button pressed no audio context is made, nothing is asked of the site and nothing is said', async () => {
     const { page: made, faults, since } = await page();
     // The door before its first tick. Until the lead's ruling SB-22 of Dec 14, 2026, A1, this was the door under a
     // take played back, which was handed no tick. Now src/capture/interface.ts hands a take that is played its ticks
     // as it hands a walk's (tests/sound/hand-over.test.ts holds that by the file's own rows), so a played take is the
-    // case below, and this one holds only that a door handed nothing makes nothing.
+    // case below. Until the lead's rulings SB-65 of Dec 15, 2026, point 7, and SB-67, point 2, this case held that a
+    // door handed nothing makes nothing: asked 0, and no hearing behind it. Now the door asks for its voice when it is
+    // made, once, so that the packs can be asked for before a touch; it still makes no audio context.
     await made.evaluate(([c, seed]) => { globalThis.d = globalThis.door(c, seed); }, [config, config.seed]);
     expect(await made.evaluate(() => globalThis.d.handsTicks)).toBe(true);
     await made.keyboard.press('KeyW');
     await made.click('#button');
     await turn(made);
-    expect(await made.evaluate(() => ({ ...globalThis.d.counts(), behind: globalThis.d.hearing() === null }))).toEqual({ asked: 0, contextsOfThePage: 0, said: [], behind: true });
+    expect(await made.evaluate(() => ({ ...globalThis.d.counts(), behind: globalThis.d.hearing() === null }))).toEqual({ asked: 1, contextsOfThePage: 0, said: [], behind: false });
     expect(since()).toEqual([]);
     expect(faults).toEqual([]);
-    rows.push('MEASURED the page\'s own door before its first tick (no tick handed, a key and a button pressed): voices made 0; audio contexts made in the page 0; askings of the page 0. With no audio context there is no sound in the page.');
+    rows.push('MEASURED the page\'s own door before its first tick (no tick handed, a key and a button pressed): voices made 1, asked for at the load; audio contexts made in the page 0; askings of the page 0. With no audio context there is no sound in the page.');
   });
 
   it('(c) the same door, handed ticks, does sound after a press: so sounds a visitor\'s walk, and so a take played back, which is handed its ticks as a walk is', async () => {
