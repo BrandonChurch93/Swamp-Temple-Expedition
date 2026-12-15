@@ -586,6 +586,35 @@ describe('the command as it is started, by node and its path', () => {
     expect(noWave.asked).toEqual([]);
   });
 
+  // The lead's ruling SB-40 of Dec 14, 2026, point 4 (ii): "Not played by a case of the mix: a pack that is no wave file and that decodes. I want that path held by a case. ADD ONE, if the machine's own ffmpeg can make such a pack from made tones in the test's own scratch folder: no bought sound, no file of audio/private, no paid call." And SB-42, point 2 (b): "Where the program is missing the case reads red: never skipped, never green."
+  // The pack is the kind the world's packs are kept in (pipeline/sound/lib/pack.mjs, PACK_FORMAT), which loses nothing: so the stem is the stem of the wave pack, byte for byte.
+  it('a pack that is no wave file and that decodes is played: the tones as a FLAC file, made here by the machine\'s own ffmpeg, give the stem the wave pack gives, byte for byte; ffprobe and ffmpeg are asked for the pack, each once, and nothing of the network', () => {
+    const folder = join(dir, 'packs-flac');
+    spawnSync('mkdir', ['-p', folder]);
+    const made = spawnSync('ffmpeg', ['-v', 'error', '-i', join(packs, 'tones.wav'), '-c:a', 'flac', join(folder, 'tones.flac')], { encoding: 'utf8' });
+    expect(made.error, 'ffmpeg is on this machine, as the other sound tests ask: without it this case is red, and is not left out').toBeUndefined();
+    expect(made.status, made.stderr).toBe(0);
+    const pack = readFileSync(join(folder, 'tones.flac'));
+    expect(pack.subarray(0, 4).toString('ascii')).toBe('fLaC');
+    const indexFile = join(dir, 'index-flac.json');
+    writeFileSync(indexFile, JSON.stringify(madeIndex('tones.flac')));
+    const trapLog = join(dir, 'trap-flac.jsonl');
+    const outFlac = join(dir, 'out-flac');
+    const run = start(['--packs', folder, '--out', outFlac, '--take', TAKE, '--index', indexFile], { trap: trapLog });
+    expect(run.status, run.stderr).toBe(ENDS.bothHold);
+    // The stem of the wave pack, laid under the same trap (the first run above): the same bytes.
+    expect(readFileSync(join(outFlac, stem)).equals(readFileSync(join(out.first, stem)))).toBe(true);
+    const record = JSON.parse(readFileSync(join(outFlac, recordName), 'utf8'));
+    expect(record.packs.files).toEqual([{ file: 'tones.flac', frames: CUES.length * SLICE_SECONDS * PACK_RATE, bytes: pack.length, sha256: sumOf(pack) }]);
+    expect(record.file.sha256).toBe(JSON.parse(readFileSync(join(out.first, recordName), 'utf8')).file.sha256);
+    // The decoder's two programs, each once and each started, then the three of the record helper, which the trap lets not start; nothing of the network.
+    const entries = readFileSync(trapLog, 'utf8').split('\n').filter(Boolean).map((row) => JSON.parse(row));
+    const spawns = entries.filter((e) => e.kind === 'spawn');
+    expect(spawns.map((s) => [s.by, s.command, s.started === false ? 'not started' : 'started'])).toEqual([['spawnSync', 'ffprobe', 'started'], ['spawnSync', 'ffmpeg', 'started'], ...GIT_ASKED_BY_THE_RECORD.map(([by, command]) => [by, command, 'not started'])]);
+    expect(entries.filter((e) => e.kind === 'network')).toEqual([]);
+    expect(entries.filter((e) => !['trap', 'spawn'].includes(e.kind))).toEqual([]);
+  });
+
   it('by reading: of the files of this tree the command loads by its import rows, none calls the sound service, buys, or asks the tree on GitHub; none holds a fetch or an address; the modules they name beside are node\'s own, none of which opens an address, and the build tool that loads the page\'s code', () => {
     // The files that reach out, or that start what reaches out, as tests/sound/no-network-new.test.mjs names them.
     const reachOut = ['pipeline/sound/sound.mjs', 'pipeline/sound/lib/service.mjs', 'pipeline/sound/lib/code.mjs', 'pipeline/sound/lib/buy.mjs', 'pipeline/sound/lib/format.mjs', 'pipeline/sound/lib/onmain.mjs', 'pipeline/sound/placing.mjs'];
