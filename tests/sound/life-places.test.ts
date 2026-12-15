@@ -333,7 +333,9 @@ describe('the hand-over to the walk', () => {
       expect(text.match(/voiceWorldOf\(/g), file).toHaveLength(1);
       expect(text, file).toContain('voiceWorldOf(world)');
     }
+  });
 
+  it('by rows of text: the page and the film\'s mix each make their voice once, from the very value voiceWorldOf gave them, and every other row there that names the value reads a number of it; by the walk of src, pipeline and tools no other file of code there makes a voice', () => {
     // The lead's order SB-47 of Dec 15, 2026, point 2 (the reader's row): the key by which the voice is told where no
     // sound of life begins may be left out (src/sound/voice.ts, `noLifeIn`), so a voice made from any other value
     // than the one `voiceWorldOf` gives would let the rule fall silent. Held here by rows of text.

@@ -732,7 +732,7 @@ describe('life', () => {
     const names = due.map((play) => play.streamName);
     expect(names.length).toBeGreaterThanOrEqual(6);
     // A state of another unit with the same room: the room is no part of the rule.
-    const court = { at: 'gate.court', unit: 'gate', room: 'causeway' };
+    const court = { at: 'gate.backCauseway', unit: 'gate', room: 'causeway' };
     for (const life of [anywhere, ofRoom, ofUnit]) {
       const there = askedWith(SILENT, life, () => back);
       expect([...there.at.keys()]).toEqual([]);
