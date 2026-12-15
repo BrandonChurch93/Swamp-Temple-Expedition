@@ -98,7 +98,7 @@ describe('the drawing of the hands', () => {
     expect(filed.length).toBeGreaterThan(0);
     expect(filed.length).toBeLessThanOrEqual(plain.length);
     const hooks = [partOf('beltHook'), partOf('postHook'), ...filed];
-    expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things, ...hooks, 'hands.stone'].sort());
+    expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things, ...hooks, 'hands.stone', 'hands.stone.flooded.1'].sort());
     for (const part of models) expect(standIns.has(part), part).toBe(false);
     const whole = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, 'model.json'), 'utf8')) as { branch: string; commit: string; scripts: string[]; tools: { branch: string; commit: string; more: { branch: string; commit: string } } };
     // The hands and the things are takes of their own on the one bake branch: each row names the commit of its own.
@@ -109,7 +109,7 @@ describe('the drawing of the hands', () => {
         // A built row names the script that made it, as the record beside the file has it (addendum 005, rule 56).
         expect(row.state).toBe('built');
         expect(row.madeOf.by).toBe(partsOf.scriptMade);
-        const record = row.id === 'hands.stone' ? (whole.tools as unknown as { stone: { branch: string; commit: string } }).stone : hooks.includes(row.id) ? whole.tools.more : things.includes(row.id) ? whole.tools : whole;
+        const record = row.id === 'hands.stone' || row.id === 'hands.stone.flooded.1' ? (whole.tools as unknown as { stone: { branch: string; commit: string } }).stone : hooks.includes(row.id) ? whole.tools.more : things.includes(row.id) ? whole.tools : whole;
         expect(row.madeOf.script?.branch).toBe(record.branch);
         expect(row.madeOf.script?.commit).toBe(record.commit);
         expect(whole.scripts).toContain(row.madeOf.script?.path);

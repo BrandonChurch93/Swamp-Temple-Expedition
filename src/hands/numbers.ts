@@ -15,8 +15,12 @@ export interface StonesBuild {
   fallMps2: number;
   flightMostSeconds: number;
   speedOverTicks: number;
-  /** One entry a stone: the unit it lies in (a unit of the walk's table), and the x and z of its middle in the world. */
-  lie: { unit: string; at: [number, number] }[];
+  /**
+   * One entry a stone: the unit it lies in (a unit of the walk's table), and the x and z of its middle in the world.
+   * `part`, where an entry names one: the row of ./parts.json its stone is drawn under; where it names none, the
+   * stone's own row (./stones.ts, STONE_PART).
+   */
+  lie: { unit: string; at: [number, number]; part?: string }[];
 }
 
 /** hands.build of the config, as the hands read it. */
@@ -108,7 +112,7 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   const toolModels = from.toolModels as Record<string, unknown> | null | undefined;
   if (toolModels === null || typeof toolModels !== 'object' || !TOOL_MODELS.every((key) => Object.hasOwn(toolModels, key)) || !Object.values(toolModels).every((file) => typeof file === 'string' && file.length > 0)) wrong.push('toolModels');
   const stones = from.stones as Record<string, unknown> | null | undefined;
-  const lies = (v: unknown): boolean => Array.isArray(v) && v.every((e: { unit?: unknown; at?: unknown } | null) => e !== null && typeof e === 'object' && typeof e.unit === 'string' && e.unit.length > 0 && Array.isArray(e.at) && e.at.length === 2 && e.at.every(number));
+  const lies = (v: unknown): boolean => Array.isArray(v) && v.every((e: { unit?: unknown; at?: unknown; part?: unknown } | null) => e !== null && typeof e === 'object' && typeof e.unit === 'string' && e.unit.length > 0 && Array.isArray(e.at) && e.at.length === 2 && e.at.every(number) && (e.part === undefined || (typeof e.part === 'string' && e.part.length > 0)));
   if (stones === null || typeof stones !== 'object' || !STONES.every((key) => number(stones[key]) && (stones[key] as number) > 0) || !Number.isInteger(stones.speedOverTicks) || !lies(stones.lie)) wrong.push('stones');
   const arm = from.arm as Record<string, unknown> | null | undefined;
   if (arm === null || typeof arm !== 'object' || !ARM.every((key) => number(arm[key]) && (arm[key] as number) > 0)) wrong.push('arm');

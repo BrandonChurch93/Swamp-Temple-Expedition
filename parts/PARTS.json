@@ -27,7 +27,7 @@
   },
   "counts": {
     "stand-in": 2,
-    "built": 350,
+    "built": 351,
     "fallback": 0,
     "ended": 2
   },
@@ -14532,7 +14532,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/rig.ts",
@@ -14582,7 +14582,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/rig.ts",
@@ -14632,7 +14632,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/built.ts",
@@ -14679,7 +14679,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/built.ts",
@@ -14726,7 +14726,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/built.ts",
@@ -14773,7 +14773,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/built.ts",
@@ -14826,7 +14826,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/built.ts",
@@ -14880,7 +14880,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/built.ts",
@@ -14934,7 +14934,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/built.ts",
@@ -14988,7 +14988,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/messages.ts",
@@ -15029,7 +15029,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "53b289eaad94c74fd4504c447ddb6d0ae6d8a3340194e858e7ef8399e5607647"
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
             },
             {
               "path": "src/hands/built.ts",
@@ -15037,7 +15037,7 @@
             },
             {
               "path": "src/hands/stones.ts",
-              "sha256": "c68252604bfda5b84d6914f7236c41be16e3580b1fb5c21fbab5fc09f5becb39"
+              "sha256": "7c8438d2919aa39205a06e4c394ea6eb73ee518c0d7a2daa856b04aa8f5f8022"
             },
             {
               "path": "src/hands/systems.ts",
@@ -15061,6 +15061,60 @@
             "src/hands/stones.ts": "c68252604bfda5b84d6914f7236c41be16e3580b1fb5c21fbab5fc09f5becb39",
             "src/hands/systems.ts": "7ca2dfc7ace721219f19fe38ff514364a8a49c4ba3da9a257f28ef0f4419392d"
           },
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "hands.stone.flooded.1",
+          "name": "the second loose stone, a trial, on a step of the stair down into the flooded room: the first stone's built file, drawn as a part of its own where it lies, at the hold point under the shut hand and thrown; its ring on the water is the first row's",
+          "unit": "hands",
+          "usedBy": [
+            "flooded"
+          ],
+          "method": "The hands and the tools",
+          "state": "built",
+          "mark": "sample",
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/stone-bake",
+              "commit": "31b0c680cf9a90bb0e412a569f84ddd767363390",
+              "path": "pipeline/blender/hands/tools.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/hands/draw.ts",
+              "sha256": "65d2708554c71757a2e96633923f0dc0b8e72076c527dd1c9898c4b5ff11c8ee"
+            },
+            {
+              "path": "src/hands/built.ts",
+              "sha256": "c39e1c4a6ea4d2ead3b29e93ece46644b7c7fbfb51e4fbd373ba65a97dfffa0e"
+            },
+            {
+              "path": "src/hands/stones.ts",
+              "sha256": "7c8438d2919aa39205a06e4c394ea6eb73ee518c0d7a2daa856b04aa8f5f8022"
+            },
+            {
+              "path": "src/hands/systems.ts",
+              "sha256": "6abb6adf6cdf65f084b31cc2d40fb31b80613893ba78da9aaa143147defd573d"
+            },
+            {
+              "path": "src/hands/things.json",
+              "sha256": "36d48d6e76cbc6d109531d14963489a9e45de6dc904f99aa43da41c27249b115"
+            },
+            {
+              "path": "src/hands/model.json",
+              "sha256": "11608affcddb54704382d8a8f86b2df3a8cc7449e6680927db2a7bebd806c92e"
+            },
+            {
+              "path": "public/models/hands/stone.glb",
+              "sha256": "c3a45d5deeb441959cf034cc58d80cf2cd3450d239ead18938c7eae29e1e026e"
+            }
+          ],
+          "standInSha256": null,
           "light": null,
           "fallback": null
         }
