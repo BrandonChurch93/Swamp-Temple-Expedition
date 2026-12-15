@@ -27,13 +27,16 @@ describe('the scratch folders of the sound\'s tests', () => {
     expect(prefix).toMatch(/\S/);
   });
 
+  // A bound of its own, 300 s (the lead's ruling SB-14, Dec 14, 2026): the time is no part of what this case holds. It
+  // holds a whole folder's run inside one test, and the folder grew from 18 test files to 40. MEASURED, the run within,
+  // alone, 4 cores: 82.49 s, 86.68 s, 83.36 s on the side line of the free sound; 31.14 s at main's head 65ccb543d.
   it('are gone after a run of the sound\'s tests', () => {
     const temp = join(scratch, 'whole');
     const run = runTests([join('tests', 'sound')], temp);
     expect(run.status, run.stdout + run.stderr).toBe(0);
     expect(run.stdout).toMatch(/Tests\s+\d+ passed/);
     expect(left(temp)).toEqual([]);
-  });
+  }, 300_000);
 
   it('are gone after a test that fails, and after one that made its folder before any test ran', () => {
     const temp = join(scratch, 'failing');
