@@ -16,7 +16,7 @@
 // This file names no engine code and draws nothing: the page's start (src/main.ts) hands it the document, the
 // words that are not its own, and the doors. Its words are src/copy.ts's.
 import {
-  AT_A_COMPUTER_WORDS, BEGIN_WORDS, CANNOT_START_WORDS, CREDITS_WORDS, HEADSET_LINES, HOW_TO_MOVE_WORDS, IN_A_HEADSET_WORDS,
+  AT_A_COMPUTER_WORDS, BEGIN_WORDS, CANNOT_START_WORDS, CREDITS_WORDS, HEADSET_LINES, HOW_TO_MOVE_WORDS, IN_A_HEADSET_WORDS, NOTICES_LINK_WORDS,
   ON_THIS_SCREEN_WORDS, READY_WORDS, SMOOTH_TURNING_WORDS, STILL_ALT_WORDS, WALKED_ELSEWHERE_WORDS,
 } from '../copy.ts';
 
@@ -63,7 +63,7 @@ export function answeredWithin<T>(asked: Promise<T>, ms: number, otherwise: T, l
 export const FIRST_VIEW_IDS = {
   view: 'firstView', name: 'firstName', still: 'firstStill', sentence: 'firstSentence', controls: 'firstControls',
   begin: 'begin', session: 'firstSession', onScreen: 'onScreen', smooth: 'firstSmooth', smoothWords: 'firstSmoothWords',
-  how: 'how', credits: 'credits', say: 'firstSay', howPanel: 'howPanel', creditsPanel: 'creditsPanel',
+  how: 'how', credits: 'credits', say: 'firstSay', howPanel: 'howPanel', creditsPanel: 'creditsPanel', notices: 'firstNotices',
 } as const;
 
 /** The parts of the page that lie under the first view: while it stands they take no key and no pointer, and no reader meets them. */
@@ -151,6 +151,8 @@ export class FirstView {
     this.part(ids.credits).textContent = CREDITS_WORDS;
     this.part(ids.howPanel).textContent = howToMoveLines(this.doors.keyLines).join('\n');
     this.part(ids.creditsPanel).textContent = this.doors.credits.join('\n');
+    // The link to the notices of the built site is a part of its own under the lines: it is shown with them and goes with them.
+    this.part(ids.notices).textContent = NOTICES_LINK_WORDS;
     if (this.doors.still !== null) {
       const still = this.part<HTMLImageElement>(ids.still);
       still.alt = STILL_ALT_WORDS;
@@ -192,6 +194,7 @@ export class FirstView {
       if (!open) {
         button.setAttribute('aria-expanded', 'true');
         this.part(panelId).hidden = false;
+        if (panelId === FIRST_VIEW_IDS.creditsPanel) this.part(FIRST_VIEW_IDS.notices).hidden = false;
       }
     });
   }
@@ -204,6 +207,7 @@ export class FirstView {
       if (button.getAttribute('aria-expanded') !== 'true') continue;
       button.setAttribute('aria-expanded', 'false');
       this.part(panelId).hidden = true;
+      if (panelId === ids.creditsPanel) this.part(ids.notices).hidden = true;
       if (handBack) button.focus();
     }
   }

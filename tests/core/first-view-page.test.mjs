@@ -842,3 +842,49 @@ describe('the packages under dependencies and the notices of the built site', ()
     expect([...entries].sort()).toEqual([...rows].sort());
   });
 });
+
+// The link from the Credits to the notices (the lead's word SP-10 of Dec 14, 2026, point 4), on the light site:
+// it is there with the Credits, under their lines, and its address answers with the file the build wrote.
+describe('the link from the Credits to the notices of the built site', () => {
+  it('is hidden until the Credits are open; then it stands under their lines inside the window, is met by Tab after them, and its address answers with the bytes of the notices file the build wrote; Escape on it closes the Credits', async () => {
+    const { NOTICES_FILE } = await import('../../src/build/notices.ts');
+    const { page, said } = await openAt('');
+    await lineGone(page);
+    const ids = FIRST_VIEW_IDS;
+    const linkNow = () => page.evaluate((all) => {
+      const link = document.getElementById(all.notices);
+      const box = (part) => { const r = part.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
+      return { shown: link.getClientRects().length > 0, tag: link.tagName, words: link.textContent, href: link.href, written: link.getAttribute('href'), box: box(link), panel: box(document.getElementById(all.creditsPanel)), begin: box(document.getElementById(all.begin)), credits: box(document.getElementById(all.credits)), focus: document.activeElement?.id ?? null };
+    }, ids);
+    expect((await linkNow()).shown, 'before the Credits are open').toBe(false);
+    await page.focus(`#${ids.credits}`);
+    await page.keyboard.press('Enter');
+    let now = await linkNow();
+    expect([now.shown, now.tag, now.words, now.written]).toEqual([true, 'A', copy.NOTICES_LINK_WORDS, NOTICES_FILE]);
+    expect(now.href, 'an address of the site itself').toBe(new URL(NOTICES_FILE, server.url).href);
+    // Under the lines, as wide as they are, inside the window and over no button.
+    expect([now.box[0], now.box[2]]).toEqual([now.panel[0], now.panel[2]]);
+    expect(Math.abs(now.box[1] - now.panel[3])).toBeLessThanOrEqual(1);
+    expect(now.box[3] - now.box[1]).toBeGreaterThanOrEqual(44);
+    expect(now.panel[1] >= 0 && now.box[3] <= SIZE.height && now.box[2] <= SIZE.width).toBe(true);
+    for (const other of [now.begin, now.credits]) expect(now.box[3] <= other[1], 'the link ends above the buttons').toBe(true);
+    // The panel's own words are the lines of the Credits and nothing else.
+    expect(await page.evaluate((id) => document.getElementById(id).textContent, ids.creditsPanel)).toBe(creditsForPage(readFileSync(rootPath('CREDITS.md'), 'utf8')).join('\n'));
+    // Tab from Credits: the lines, then the link.
+    await page.keyboard.press('Tab');
+    expect((await linkNow()).focus).toBe(ids.creditsPanel);
+    await page.keyboard.press('Tab');
+    expect((await linkNow()).focus).toBe(ids.notices);
+    // What its address answers with: the file as the build wrote it, byte for byte.
+    const got = await page.evaluate(async (address) => { const answer = await fetch(address); return { status: answer.status, bytes: [...new Uint8Array(await answer.arrayBuffer())] }; }, now.href);
+    const wrote = readFileSync(join(DIR, NOTICES_FILE));
+    expect(got.status).toBe(200);
+    expect(wrote.length).toBeGreaterThan(1000);
+    expect(Buffer.from(got.bytes).equals(wrote), `${got.bytes.length} bytes answered, ${wrote.length} written`).toBe(true);
+    await page.keyboard.press('Escape');
+    now = await linkNow();
+    expect([now.shown, now.focus], 'Escape on the link closes the Credits and hands the focus back').toEqual([false, ids.credits]);
+    expect((await viewNow(page)).tick).toBe(0);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+});

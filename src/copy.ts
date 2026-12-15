@@ -36,6 +36,9 @@ export const BEGIN_WORDS = 'Begin the expedition';
 export const HOW_TO_MOVE_WORDS = 'How to move';
 export const CREDITS_WORDS = 'Credits';
 
+/** The link under the lines of the Credits: it opens the file of the built site that holds each package's licence whole (src/build/notices.ts). */
+export const NOTICES_LINK_WORDS = 'The licences of these packages, in full';
+
 /** The small button beside Begin where the browser offers a headset session: it starts the walk on the flat screen and asks no session. */
 export const ON_THIS_SCREEN_WORDS = 'Walk on this screen instead';
 

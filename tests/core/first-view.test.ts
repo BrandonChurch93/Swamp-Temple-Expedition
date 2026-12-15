@@ -773,3 +773,46 @@ describe('index.html: the first view\'s rules', () => {
     }
   });
 });
+
+// The link from the Credits to the notices of the built site (the lead's word SP-10 of Dec 14, 2026, point 3): a
+// part of its own under the lines, so that the lines stay the file's own and nothing else; shown with them, gone
+// with them. Its address is the file the build writes (src/build/notices.ts). On a built site:
+// tests/core/site.test.mjs (the name stands in the page alone, once) and tests/core/first-view-page.test.mjs.
+describe('the link from the Credits to the notices of the built site', () => {
+  const ids = FIRST_VIEW_IDS;
+
+  it('stands in index.html once, after the panel of the Credits, hidden, a real link whose address is the file the build writes and no address beyond the site', async () => {
+    const { NOTICES_FILE } = await import('../../src/build/notices.ts');
+    const html = read('index.html');
+    const link = `<a id="${ids.notices}" hidden href="${NOTICES_FILE}" target="_blank" rel="noopener"></a>`;
+    expect(html.split(link).length - 1).toBe(1);
+    expect(html.split(NOTICES_FILE).length - 1).toBe(1);
+    expect(html.split('<a ').length - 1).toBe(1);
+    expect(html.indexOf(link)).toBeGreaterThan(html.indexOf(`<pre id="${ids.creditsPanel}"`));
+    expect(html.indexOf(link)).toBeLessThan(html.indexOf('</div>', html.indexOf(`<pre id="${ids.creditsPanel}"`)));
+    // No script of the page writes the name: the page's own file holds it, and that alone.
+    for (const file of ['src/main.ts', 'src/capture/first-view.ts', 'src/copy.ts']) expect(read(...file.split('/')), file).not.toContain(NOTICES_FILE);
+  });
+
+  it('says the words of src/copy.ts; it is shown while the Credits are open and at no other time, and the lines of the Credits stay their own', () => {
+    const { doc } = stood();
+    const link = doc.at(ids.notices);
+    link.hidden = true;
+    expect(link.textContent).toBe(copy.NOTICES_LINK_WORDS);
+    expect(copy.NOTICES_LINK_WORDS.length).toBeGreaterThan(0);
+    doc.at(ids.how).send('click');
+    expect(link.hidden, 'How to move is open').toBe(true);
+    doc.at(ids.credits).send('click');
+    expect([link.hidden, doc.at(ids.creditsPanel).hidden], 'the Credits are open').toEqual([false, false]);
+    expect(doc.at(ids.creditsPanel).textContent).toBe('A heading\na row');
+    doc.at(ids.how).send('click');
+    expect([link.hidden, doc.at(ids.creditsPanel).hidden], 'the other button closed them').toEqual([true, true]);
+    doc.at(ids.credits).send('click');
+    doc.at(ids.credits).send('click');
+    expect(link.hidden, 'the same button closed them').toBe(true);
+    doc.at(ids.credits).send('click');
+    link.focus();
+    expect(doc.key('keydown', 'Escape')).toBe(true);
+    expect([link.hidden, doc.at(ids.creditsPanel).hidden, doc.focused], 'Escape closed them and handed the focus back').toEqual([true, true, ids.credits]);
+  });
+});

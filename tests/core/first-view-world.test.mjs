@@ -5,6 +5,7 @@
 // the test. It waits on what the page reports, never on a time, and opens no picture. The file stands among
 // `pageFiles` of vitest.config.ts, because it holds a page of the whole world.
 import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
@@ -68,6 +69,8 @@ describe('the first view at a plain address, on the site as it ships', () => {
     const said = [];
     page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text()}`); });
     page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
+    // The page and its scripts as this build wrote them, against the one written number of tests/core/loading-bytes.test.ts (the lead's word SP-10 of Dec 14, 2026, point 6): within 1 MB of a million bytes.
+    expect(Math.abs(statSync(rootPath('out', 'work', 'test-first-view-world', 'dist', 'index.html')).size + readdirSync(rootPath('out', 'work', 'test-first-view-world', 'dist', 'assets')).reduce((sum, name) => sum + statSync(rootPath('out', 'work', 'test-first-view-world', 'dist', 'assets', name)).size, 0) - Number(/const PAGE_AND_SCRIPTS_BYTES = (\d+);/.exec(readFileSync(rootPath('tests', 'core', 'loading-bytes.test.ts'), 'utf8'))[1])), 'the bytes of index.html and of every file under assets, from the written number of the page and its scripts').toBeLessThan(1e6);
     await context.addInitScript(framesHeld);
     await page.goto(server.url, { waitUntil: 'load' });
     await waitOnPage(page, () => Boolean(window.showcase && window.showcase.ready && typeof window.showcase.state === 'function'));
