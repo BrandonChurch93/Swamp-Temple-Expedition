@@ -3,15 +3,16 @@
 // the cut of it that it reads (src/core/page-config.ts) and reads it strictly: a key that is not there
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
-import { COVERED, LOADING_ID, STAGE_ID, drawnThroughMark, firstFrameAfter, loadingShown } from './capture/loading.ts';
-import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredWithin, firstViewStands, touchAlone } from './capture/first-view.ts';
+import { COVERED, FILES_EVERY_MS, LOADING_FILES_ID, LOADING_ID, STAGE_ID, drawnThroughMark, filesLine, firstFrameAfter, loadingShown, type FileCounts } from './capture/loading.ts';
+import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredAfter, answeredWithin, firstViewStands, notAllowedWords, touchAlone } from './capture/first-view.ts';
 import { keyLines } from './capture/desktop.ts';
-import { sessionOffered, TURNS } from './capture/headset.ts';
+import { SESSION_MODE, TURNS } from './capture/headset.ts';
 import { readHost } from './capture/host.ts';
 import { listInPanel } from './capture/key-list.ts';
 import { PAUSE_LINE } from './capture/pause.ts';
 import { RefusedPress, messageOf } from './capture/refused-press.ts';
 import { CANNOT_START_WORDS, LOADING_WORDS, NO_DOOR_WORDS, STARTS_BY_ITSELF_WORDS, WALKED_ELSEWHERE_WORDS } from './copy.ts';
+import { notAllowedHere, sessionAnswer, type SessionAnswer, type XrAsked } from './capture/why-no-session.ts';
 import { strict } from './core/page-config.ts';
 import { cueVoice } from './capture/cue-voice.ts';
 import { CueSounds, PACKS_ADDRESS, readPackIndex } from './capture/cue-sound.ts';
@@ -36,7 +37,10 @@ function firstViewOf(): FirstView | null {
       keyLines: listInPanel([...keyLines(), PAUSE_LINE]),
       credits: page.credits,
       smooth: config.walk.turn.headset === TURNS[1],
-      uncover: () => document.getElementById(STAGE_ID)?.classList.remove(COVERED),
+      uncover: () => {
+        filesGo();
+        document.getElementById(STAGE_ID)?.classList.remove(COVERED);
+      },
       // The door that exists (./capture/interface.ts, enterHeadset), asked inside the press. Refused or failed, the
       // notice says so (./capture/refused-press.ts) and the console as before; the first view stands and the walk waits.
       enterSession: () => {
@@ -79,13 +83,87 @@ const first: FirstView | null = firstViewOf();
  */
 const startPanel = document.getElementById('startPanel');
 if (!first) startPanel?.setAttribute('inert', '');
+/** Where the page stands, by its own reading (./capture/host.ts): the top page or inside a frame, and what its policy says of the feature a session needs. Null where no first view stands. */
+const host = first ? readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, strict(page.config).host.xrCheck) : null;
+/** What the browser says of a headset session at this page, asked once (./capture/why-no-session.ts): none where no first view stands. */
+const answer: Promise<SessionAnswer> = host ? sessionAnswer(host.xr.allowed, (navigator as unknown as { xr?: XrAsked }).xr, SESSION_MODE) : Promise.resolve('none');
+/**
+ * The same answer where it came after the bound (./capture/first-view.ts, answeredAfter): null where it came
+ * within it, and where no first view stands. Asked for before the two below, so that its bound runs out first:
+ * an answer that either of the two no longer hears is heard here. An answer may come between two of the three
+ * bounds: a yes that comes after the bound of offered is told as a yes here alone, and the gate of start reads
+ * that it came (yesCameLate, below). As long as the visitor has not pressed Begin it is still heard (below; the
+ * lead's word SP-30 of Dec 14, 2026, point 5).
+ */
+const late: Promise<SessionAnswer | null> = first && host ? answeredAfter(answer, SESSION_ANSWER_MS, (run, ms) => setTimeout(run, ms)) : Promise.resolve(null);
 /** Whether the browser offers this page a headset session, said within a bound (./capture/first-view.ts); false where no first view stands. */
 const offered: Promise<boolean> = first
-  ? answeredWithin(sessionOffered(readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, strict(page.config).host.xrCheck).xr.allowed), SESSION_ANSWER_MS, false, (run, ms) => setTimeout(run, ms))
+  ? answeredWithin(answer.then((said) => said === 'yes'), SESSION_ANSWER_MS, false, (run, ms) => setTimeout(run, ms))
   : Promise.resolve(false);
+/**
+ * Case (b) (./capture/why-no-session.ts), said within the same bound: 'forbidden' or 'refused' where the browser has a
+ * headset interface that this page may not use, null in every other case and where the answer has not come. Then the
+ * first view says so in one sentence, and where the page stands inside another page the link beside it is given the
+ * page's own address, read at that moment (the lead's words SP-8, SP-28 and SP-29 of Dec 14, 2026).
+ */
+const notAllowed: Promise<'forbidden' | 'refused' | null> = answeredWithin(answer.then((said) => (notAllowedHere(said) ? said : null)), SESSION_ANSWER_MS, null, (run, ms) => setTimeout(run, ms));
+/** Lays the sentence of case (b), and beside it the link with the page's own address of this moment: the one place that reads the address. */
+function sayWhy(why: 'forbidden' | 'refused' | null): void {
+  if (!first || !host) return;
+  if (why) first.notAllowed(why, !host.topPage, () => location.href);
+}
+if (first && host) void notAllowed.then(sayWhy);
+/** True once a yes came after the bound on a page that had said the phone's sentence: the world is loaded there after all (the gate of start, and startAgain, below). */
+let heardYes = false;
+/**
+ * True once a yes came after the bound, whatever the first view then did with it. Read by the gate of start
+ * alone: a yes that came after offered had said no, while start still waited on notAllowed, has shown the
+ * session's parts and is heard no second time (the reader's row; the lead's word SP-37 of Dec 15, 2026).
+ */
+let yesCameLate = false;
+if (first && host) void late.then((said) => {
+  if (said === 'yes') {
+    yesCameLate = true;
+    if (!first.lateYes()) return;
+    heardYes = true;
+    startAgain();
+  } else if (said !== null && notAllowedHere(said) && first.lateRefusal()) sayWhy(said);
+});
 if (first) void offered.then((yes) => first.sessionOffered(yes));
 /** True once the world is ready: the loading line that goes after it leaves a walk to begin, the one that goes without it a failed start. */
 let worldCame = false;
+
+/**
+ * The count of the world's model files beside the loading line (index.html, `#loadingFiles`; ./capture/loading.ts,
+ * filesLine; the lead's word SP-6 of Dec 14, 2026, point 2). The walk's start hands the reader over when the
+ * world's drawing stands (./capture/interface.ts, StartOptions.files); while the line stands a timer writes the
+ * count into its own element, which is no live region: a screen reader is not told each change. With the line the
+ * count goes too, but for one case: where a file did not load and the first view still covers the scene, it stays
+ * and says how many, until the visitor's press takes the cover away.
+ */
+let readFiles: (() => FileCounts | null) | null = null;
+let filesTimer: number | null = null;
+let lineStands = true;
+/** Writes the count as it is now, under the line where the line stands; answers how many files failed. */
+function countFiles(): number {
+  const counts = readFiles ? readFiles() : null;
+  const count = document.getElementById(LOADING_FILES_ID);
+  const words = filesLine(counts);
+  if (count && words !== '') {
+    const line = document.getElementById(LOADING_ID);
+    if (line && !line.hidden) count.style.top = `${line.getBoundingClientRect().bottom}px`;
+    count.textContent = words;
+    count.hidden = false;
+  }
+  return counts ? counts.failed : 0;
+}
+/** The count goes: its element is hidden and its timer stopped. */
+function filesGo(): void {
+  if (filesTimer !== null) window.clearInterval(filesTimer);
+  filesTimer = null;
+  const count = document.getElementById(LOADING_FILES_ID);
+  if (count) count.hidden = true;
+}
 
 function fail(text: string): never {
   // The notice is the fault's from here on: a press never clears it.
@@ -148,13 +226,22 @@ function flash(strength: number): void {
 
 /**
  * The loading line of index.html goes: the first frame after the world is ready has come, or the world has failed, or this is no person's page (./capture/loading.ts).
- * The cover of the scene goes with it, never before and never after: while the line stands the window is the line on black.
+ * The cover of the scene goes with it, never before and never after: while the line stands the window is the line on the page's ground (config/showcase.json, page.colours.ground).
  */
 function loaded(): void {
   const line = document.getElementById(LOADING_ID);
+  // The count of the files is written once more as the line goes, and its timer stops.
+  const failedFiles = lineStands ? countFiles() : 0;
   if (line) line.hidden = true;
+  lineStands = false;
+  if (filesTimer !== null) window.clearInterval(filesTimer);
+  filesTimer = null;
   // Where the first view stands the cover stays, and the walk holds its start under it, until the visitor's press.
-  if (first && first.lineGone(worldCame)) return;
+  if (first && first.lineGone(worldCame)) {
+    if (failedFiles === 0) filesGo();
+    return;
+  }
+  filesGo();
   document.getElementById(STAGE_ID)?.classList.remove(COVERED);
 }
 if (!loadingShown(location.search)) loaded();
@@ -173,9 +260,21 @@ function drawingSide(): WebGL2RenderingContext | null {
 async function start(): Promise<void> {
   // A phone or a tablet (a screen that is touched and has no mouse, in a browser that offers no headset session):
   // the world is not loaded there. The first view says its one sentence, and the start ends with the same words.
-  if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered)) {
-    first.elsewhere();
-    throw new Error(WALKED_ELSEWHERE_WORDS);
+  if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered) && !heardYes) {
+    // Case (b) on such a screen: the page may be a headset's that was given no leave. The sentence of case (b)
+    // stands (above), the phone's is not said, and the start ends with the words of case (b).
+    const why = host ? await notAllowed : null;
+    if (host && why) {
+      first.notWalkedHere();
+      throw new Error(notAllowedWords(why, !host.topPage));
+    }
+    // A yes that came between the bound of offered and the bound of notAllowed: the browser offers a session
+    // after all, and the first view has shown the session's parts. The phone's sentence is not laid over
+    // them: the start leaves the gate, and the world is loaded as on any page that is offered a session.
+    if (!yesCameLate) {
+      first.elsewhere();
+      throw new Error(WALKED_ELSEWHERE_WORDS);
+    }
   }
   const config = strict(page.config);
   for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
@@ -190,6 +289,12 @@ async function start(): Promise<void> {
     flash,
     // A press of the old panel's button, and its refusal by the browser (./capture/refused-press.ts): null is the press.
     refused: (fault) => (fault === null ? refusedPress.pressed() : refusedPress.refused(fault)),
+    // The count beside the loading line: read by a timer while the line stands (countFiles, above).
+    files: (read) => {
+      readFiles = read;
+      // Where the line never stood (no person's page) it went at the start, above, and no timer is set.
+      if (lineStands) filesTimer = window.setInterval(countFiles, FILES_EVERY_MS);
+    },
     // The walk holds its start while the cover of the loading line stands (./capture/loading.ts, StartHold).
     covered: () => document.getElementById(STAGE_ID)?.classList.contains(COVERED) === true,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
@@ -212,8 +317,8 @@ async function start(): Promise<void> {
   else loaded();
 }
 
-start().catch((e: unknown) => {
-  loaded();
+/** The start has failed, and the line is gone (loaded(), by the two that call this): what the page says and holds then. */
+function ended(e: unknown): void {
   // A helper command waits on window.showcase.ready: a failed start must reject it, never hang it.
   const w = window as unknown as { showcase?: { ready: Promise<unknown> } };
   if (!w.showcase || !w.showcase.ready) {
@@ -228,4 +333,23 @@ start().catch((e: unknown) => {
     notice.textContent = `${CANNOT_START_WORDS} ${e instanceof Error ? e.message : String(e)}`;
   }
   console.error(e);
+}
+/**
+ * The start once more, after a yes that came late on a page that had said the phone's sentence (above): the first
+ * start ended there with the world not loaded. What that end laid is taken back, the rejected promise of the page
+ * and the hidden loading line, and the world is loaded as on any page that is offered a session.
+ */
+function startAgain(): void {
+  delete (window as unknown as { showcase?: unknown }).showcase;
+  const line = document.getElementById(LOADING_ID);
+  if (line) line.hidden = false;
+  lineStands = true;
+  start().catch((e: unknown) => {
+    loaded();
+    ended(e);
+  });
+}
+start().catch((e: unknown) => {
+  loaded();
+  ended(e);
 });

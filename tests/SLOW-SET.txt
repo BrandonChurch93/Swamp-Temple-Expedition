@@ -1,4 +1,4 @@
-# The slow set: test files that take 20 s or more, each with its measured seconds. One file a line: path, seconds, s.
+# The slow set: test files that take 20 s or more, each with its measured seconds, and every file that builds a site or starts a browser, whatever its seconds. One file a line: path, seconds, s.
 # A file stands here only with measured seconds; it runs beside a landing when its builder names it for the changed code, and with the whole suite on each packet's head.
 # Seconds: perform's whole run on c7cea4436 (Dec 10, 2026), and for files newer than that run the deputy's single runs in the lead's clone.
 # Every test file stands in this list or in tests/QUICK-SET.txt; a file in neither fails the gate beside a landing. No file leaves either list without the lead's word.
@@ -24,7 +24,7 @@ tests/core/first-view-world.test.mjs 120 s
 tests/creatures/alligator-gives-way.test.ts 119 s
 src/walk/escapelists.test.ts 93 s
 src/walk/walk.test.ts 58 s
-tests/core/first-view-page.test.mjs 49 s
+tests/core/first-view-page.test.mjs 61 s
 src/walk/pass.test.ts 44 s
 src/scenes/logrun/walk.test.ts 43 s
 src/scenes/escape/made.test.ts 42 s
@@ -73,3 +73,5 @@ src/walk/setback-once.test.ts 49 s (vine drift's own run alone on the tree of th
 src/scenes/flooded/shut.test.ts 75 s (flooded's own run on the files of agent/flooded-floor-shut, Dec 14, 2026: 24 cases, 2 of them expected fails by the tool's own mark, 75.24 s whole; one casting a set, about 28 s the film set and 23 s the rough set, the further aims about 11 s and 8 s more)
 src/scenes/escape/farthest.test.ts 128 s (the escape cues builder's own runs on its machine, Dec 15, 2026: 24 cases, 127.61 s alone; 16 cases, 92.30 s alone, before the variant's 8)
 tests/core/things-ahead.test.ts 326 s (the gate checks builder's own runs alone on its machine, Dec 15, 2026: 6 cases, 326.48 s; the take once in node with the page's list read at every tick; here by the lead's word of 2:52 AM MT, Dec 15)
+tests/core/over-canvas-page.test.mjs 17 s (the start page builder's own run on its machine, Dec 14, 2026: 4 cases, 16.95 s alone; under 20 s, it stands here by its kind, the lead's ruling SP-14: it builds a site and starts a browser)
+tests/core/why-no-session-page.test.mjs 75 s (the start page builder's own run on its machine, Dec 15, 2026: 9 cases, 74.85 s alone at one worker, on the tree of the commit of the yes between two bounds before it was made; with 8 cases it was 72.65 s, with its first 5 cases alone 43.35 s; it stands here by its kind, the lead's ruling SP-14: it builds a site and starts a browser)
