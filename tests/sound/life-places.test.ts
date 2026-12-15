@@ -36,6 +36,31 @@ const config = read('config/showcase.json');
 const soundList = (read('sound/cues.json').cues as { id: string; section: string; description: string }[]).map(({ id, section, description }) => ({ id, section, description }));
 /** The words that explain the list, in a file beside it that nothing loads. */
 const NOTES = 'src/sound/life-places.notes.json';
+/** A file of code, by its name, and a line of comment, by how it begins. */
+const CODE = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|html|py)$/;
+const COMMENT = /^\s*(\/\/|\/\*|\*|#)/;
+/** The walk of src, pipeline and tools: every file of code there, by its whole path. */
+const codeFiles = (): string[] => {
+  const files: string[] = [];
+  const walk = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules') continue;
+      const path = resolve(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (CODE.test(entry.name)) files.push(path);
+    }
+  };
+  for (const dir of ['src', 'pipeline', 'tools']) walk(resolve(ROOT, dir));
+  return files;
+};
+/**
+ * A line of comment in a file that is not Python's: two strokes, a stroke and a star, or a star that is followed by
+ * a blank, a stroke or nothing. A line that begins with `#` or with a star and a name is code there.
+ */
+const COMMENT_JS = /^\s*(\/\/|\/\*|\*(\s|\/|$))/;
+/** The lines of code of a file, not of comment, each without the blanks around it. */
+const codeLines = (path: string): string[] => readFileSync(path, 'utf8').split('\n')
+  .filter((line) => !(path.endsWith('.py') ? COMMENT : COMMENT_JS).test(line)).map((line) => line.trim());
 const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
 /** The twelve cues of the list, as the lead took them. */
@@ -184,18 +209,7 @@ describe('the list on the page', () => {
   // The same by a walk (the reader's small row of PART 148; the lead's word SB-45, point 2): not six files by name,
   // but every file of code under src, pipeline and tools.
   it('by a walk of src, pipeline and tools: no file of code there names the notes but in a line of comment, so nothing loads them; the walk is shown to see a load, since it finds the list\'s own in the one file that loads it', () => {
-    const CODE = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|html|py)$/;
-    const COMMENT = /^\s*(\/\/|\/\*|\*|#)/;
-    const files: string[] = [];
-    const walk = (dir: string): void => {
-      for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        if (entry.name === 'node_modules') continue;
-        const path = resolve(dir, entry.name);
-        if (entry.isDirectory()) walk(path);
-        else if (CODE.test(entry.name)) files.push(path);
-      }
-    };
-    for (const dir of ['src', 'pipeline', 'tools']) walk(resolve(ROOT, dir));
+    const files = codeFiles();
     expect(files.length).toBeGreaterThan(400);
     /** The lines of code, not of comment, that name `word`, each with its file. */
     const naming = (word: string): string[] => files.flatMap((path) => readFileSync(path, 'utf8').split('\n')
@@ -319,6 +333,50 @@ describe('the hand-over to the walk', () => {
       expect(text.match(/voiceWorldOf\(/g), file).toHaveLength(1);
       expect(text, file).toContain('voiceWorldOf(world)');
     }
+
+    // The lead's order SB-47 of Dec 15, 2026, point 2 (the reader's row): the key by which the voice is told where no
+    // sound of life begins may be left out (src/sound/voice.ts, `noLifeIn`), so a voice made from any other value
+    // than the one `voiceWorldOf` gives would let the rule fall silent. Held here by rows of text.
+    // (a) Each of the two makes its voice once, from the very value `voiceWorldOf` gave it: the value is kept under a
+    // name that cannot be set again, the voice is made in one row and of that name, and every other row that names
+    // it reads a number of it and does nothing else with it.
+    const MAKES = /\bnew\s+(?:[\w$]+\s*\.\s*)*LiveVoice\b/;
+    const READS = /(?<!\bdelete\s+)\bvoiceWorld\.numbers(?:\.[A-Za-z_$][\w$]*)+(?![\w$.])(?!\s*(?:[-+*/%|&^]?=(?!=)|\+\+|--))/g;
+    const TWO = [
+      { file: 'src/sound/page-voice.ts', gives: 'const voiceWorld = voiceWorldOf(world);', makes: 'voice = new LiveVoice(voiceWorld, new Stream(seed, VOICE_STREAM), device);' },
+      { file: 'pipeline/sound/mix.mjs', gives: 'const voiceWorld = code.voiceWorldOf(world);', makes: 'const voice = new code.LiveVoice(voiceWorld, new code.Stream(seed, code.VOICE_STREAM), laid);' },
+    ];
+    for (const { file, gives, makes } of TWO) {
+      const lines = codeLines(resolve(ROOT, file));
+      expect(lines.filter((line) => /\bvoiceWorldOf\s*\(/.test(line)), file).toEqual([gives]);
+      expect(lines.filter((line) => MAKES.test(line)), file).toEqual([makes]);
+      const code = lines.join('\n');
+      expect(code.match(READS)?.length ?? 0, file).toBeGreaterThan(0);
+      const rest = code.replace(gives, '').replace(makes, '').replace(READS, '');
+      expect(rest.match(/[^\n]*\bvoiceWorld\b[^\n]*/g) ?? [], file).toEqual([]);
+    }
+    // The mix reaches the two by the names of its own table of the world's code, and that table gives it the same two.
+    expect(codeLines(resolve(ROOT, 'pipeline/sound/mix.mjs')).filter((line) => line.includes('LiveVoice:') || line.includes('voiceWorldOf:')).map((line) => line.match(/LiveVoice: [\w.]+, voiceWorldOf: [\w.]+,/)?.[0])).toEqual(['LiveVoice: live.LiveVoice, voiceWorldOf: ofWalk.voiceWorldOf,']);
+    // (b) By the walk of src, pipeline and tools no other file of code makes a voice. A row that makes one stands in
+    // those two files alone; the voice's own class is named by them and by the file that holds it; that file is
+    // loaded by them and, for a type alone, by the device; the sum under the voice is named by the file that holds
+    // it and by the class, whose one call hands it the world the voice was made with; and `voiceWorldOf` is called by
+    // the two alone.
+    const files = codeFiles();
+    expect(files.length).toBeGreaterThan(400);
+    const naming = (word: RegExp): string[] => files.flatMap((path) => codeLines(path).filter((line) => word.test(line)).map((line) => `${relative(ROOT, path)}: ${line}`)).sort();
+    const filesNaming = (word: RegExp): string[] => [...new Set(naming(word).map((row) => row.slice(0, row.indexOf(': '))))];
+    expect(naming(MAKES)).toEqual(TWO.map(({ file, makes }) => `${file}: ${makes}`).sort());
+    expect(filesNaming(/\bLiveVoice\b/)).toEqual(['pipeline/sound/mix.mjs', 'src/sound/live.ts', 'src/sound/page-voice.ts']);
+    expect(naming(/\blive\.ts\b/).map((row) => row.replace(/\[[^\]]*\]\.map\(load\),$/, '[...].map(load),'))).toEqual([
+      'pipeline/sound/mix.mjs: [...].map(load),',
+      "src/sound/device.ts: import type { SoundOutput } from './live.ts';",
+      "src/sound/page-voice.ts: import { LiveVoice } from './live.ts';",
+    ]);
+    expect(filesNaming(/\bvoiceAfter\b/)).toEqual(['src/sound/live.ts', 'src/sound/voice.ts']);
+    expect(naming(/\bvoiceAfter\s*\(/).filter((row) => !row.includes('export function voiceAfter('))).toEqual(['src/sound/live.ts: const voiced = voiceAfter(this.world, this.kept, tick, this.stream);']);
+    expect(naming(/\bthis\.world\b/).filter((row) => row.startsWith('src/sound/live.ts: '))).toEqual(['src/sound/live.ts: const voiced = voiceAfter(this.world, this.kept, tick, this.stream);']);
+    expect(naming(/\bvoiceWorldOf\s*\(/).filter((row) => !row.includes('export function voiceWorldOf('))).toEqual(TWO.map(({ file, gives }) => `${file}: ${gives}`).sort());
   });
 
   // The lead's ruling SB-43 of Dec 15, 2026, point 4, L1: "while the walk's unit is the escape, no sound of life

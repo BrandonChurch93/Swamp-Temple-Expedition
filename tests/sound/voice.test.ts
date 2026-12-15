@@ -676,7 +676,7 @@ describe('life', () => {
   // room on a state of the escape, and held that on the way back out a place is heard from the room he runs through.
   // On the way back out no sound of life begins now; the room is shown on a state of another unit that has one.
   it('the area he stands in is the room of his state where the row has one, else his unit: at a state of the gate whose room is the causeway a place is heard from the room, not from the unit; on the way back out, in a world that names the escape, it is heard from neither', () => {
-    const through = { at: 'gate.court', unit: 'gate', room: 'causeway' };
+    const through = { at: 'gate.backCauseway', unit: 'gate', room: 'causeway' };
     const ofRoom = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['causeway'] }];
     const ofUnit = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['gate'] }];
     const due = lifePlays(stream(), ofRoom, numbers.lifeGap, 0, lifeSpan * TICK).map((play) => play.streamName);
