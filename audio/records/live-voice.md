@@ -162,7 +162,7 @@ Who reads the config's rows, by search for `mix.rooms`:
 
 ## 10. OPEN: an existing test is red by its time (found Dec 14, 2026, at 41b8fe3fe)
 
-tests/tools/sound-scratch.test.mjs (on main since ce8892202 of Dec 3, 2026; tests/QUICK-SET.txt), case 'are gone after a run of the sound\'s tests', runs the whole folder tests/sound in a run of its own and waits for it, under the bound of 120 s a test that vitest.config.ts gives every test (`testTimeout: 120000`). MEASURED on this line's machine (4 cores):
+tests/tools/sound-scratch.test.mjs (on main since ce8892202 of Dec 3, 2026; tests/QUICK-SET.txt), case 'are gone after a run of the sound's tests', runs the whole folder tests/sound in a run of its own and waits for it, under the bound of 120 s a test that vitest.config.ts gives every test (`testTimeout: 120000`). MEASURED on this line's machine (4 cores):
 
 - At 41b8fe3fe the case is red twice of two, with "Test timed out in 120000ms" (126.5 s and 124.8 s).
 - With the run option `--testTimeout=400000` and nothing else changed the file is green, 3 of 3; the run within took 127.15 s and ended with status 0, the hearing among its 43 files. So the case is red by time alone: no scratch folder is left, and no test within is red.
