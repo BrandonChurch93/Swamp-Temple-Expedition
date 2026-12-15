@@ -118,12 +118,15 @@ const EPS = 1e-6;
 const area = areaOf(sources, UNIT);
 const box = boundsOf(area);
 const ground = groundOf(sources, UNIT, []);
-interface MadeBuild { proudM: number; files?: Record<string, string> }
+interface MadeBuild { proudM: number; shutBesideOpeningM: number; shutShortOfOpeningM: number; files?: Record<string, string> }
 const madeBuild = (JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { units: Record<string, { build: MadeBuild }> }).units[UNIT].build;
 /** The sets of made files: the film set (no tier's own) and each smaller set that the config names, by its tier. */
 const madeSets = (): (string | undefined)[] => [undefined, ...Object.keys(madeBuild.files ?? {})];
 /** The units of the list whose things ride with the walker and have no place of their own in the world. */
 const WITH_THE_WALKER: readonly string[] = ['hands'];
+/** The two allowances of the row of the openings (the head of this file, point 11), each a key of the unit's build in the config: how far beside an opening's rectangle a look may cross its plane, and how far short of that plane it may end. */
+const BESIDE_M = madeBuild.shutBesideOpeningM;
+const SHORT_M = madeBuild.shutShortOfOpeningM;
 /** The preset of the way in: the walker enters this room, its far door shut. */
 const WAY_IN = UNIT;
 const round = (n: number): number => Math.round(n * 1000) / 1000;
@@ -808,4 +811,65 @@ describe('the flooded room is shut at its walls', () => {
       expect(further2.within.count + further2.under.count, set).toBe(0);
     });
   }
+});
+
+// THE ROW OF THE OPENINGS ON MADE LOOKS (the lead's rulings FF-58, row 3 (e), and FF-61, point 4, of Dec 14, 2026): the
+// made hole of this file's point 11. No file is cast at: each look is made from an opening of the layout, from 1 m
+// before its plane on the room's side, square to the plane, and is said to end on a thing of another unit. The rule of
+// the row is asked as the castings ask it (`tellFurther`).
+describe('the row of the openings of the flooded room, on made looks', () => {
+  /** A made look at an opening: from 1 m before its plane, square to it, through the place `off` beside the middle of its rectangle, ending `shortM` short of the plane (or 1 m behind it, where `shortM` is nothing). Told to its row as a look that ends on another unit past no wall. */
+  const toldOf = (op: Opening, off: readonly number[], shortM: number | undefined): Further => {
+    const mid = [0, 1, 2].map((a) => (a === op.axis ? op.at : (op.min[a] + op.max[a]) / 2 + off[a]));
+    const toward = op.at >= (box.min[op.axis] + box.max[op.axis]) / 2 ? 1 : -1;
+    const o = [mid[0], mid[1], mid[2]];
+    o[op.axis] = op.at - toward;
+    const d = [0, 0, 0];
+    d[op.axis] = toward;
+    const count: Count = { looks: 0, onNothing: 0, onTheRoom: 0, onOthersPastNoWall: {}, within: { count: 0, byWall: {}, first: [] }, under: { count: 0, byWall: {}, first: [] } };
+    tellFurther(count, { within: -1, under: -1 }, o, d, shortM === undefined ? 2 : 1 - shortM, { p: mid, axis: op.axis === 1 ? 0 : op.axis, side: toward, wall: 0 }, 'a made unit', 'a made thing');
+    return furtherOf(count);
+  };
+  const STEP_M = 0.01;
+
+  it('reads the two allowances of the row from the config, each no wider than a made file may stand out of its box', () => {
+    expect(BESIDE_M).toBeGreaterThan(0);
+    expect(SHORT_M).toBeGreaterThan(0);
+    expect(BESIDE_M).toBeLessThanOrEqual(madeBuild.proudM);
+    expect(SHORT_M).toBeLessThanOrEqual(madeBuild.proudM);
+    console.log(`SHUT OPENINGS: beside the rectangle ${BESIDE_M} (shutBesideOpeningM), short of the plane ${SHORT_M} (shutShortOfOpeningM); proudM ${madeBuild.proudM}`);
+  });
+
+  it('allows a made look through the middle of every opening, and one that ends short of its plane by less than the allowance; refuses one that ends farther short', () => {
+    expect(openings.length).toBeGreaterThan(0);
+    for (const op of openings) {
+      const through = toldOf(op, [0, 0, 0], undefined);
+      expect(through.byOpening, op.name).toEqual({ [`${op.name}, onto a made unit`]: 1 });
+      const near = toldOf(op, [0, 0, 0], SHORT_M - STEP_M);
+      expect(near.byOpening, `${op.name}, ended ${round(SHORT_M - STEP_M)} short`).toEqual({ [`${op.name}, onto a made unit`]: 1 });
+      // The made hole: a thing of the next unit that stands farther into the opening than the allowance. The look is
+      // counted, and in no allowed row: it stands in a row that a case holds to none, or beside the void.
+      const far = toldOf(op, [0, 0, 0], SHORT_M + STEP_M);
+      expect(far.onOthers, op.name).toBe(1);
+      expect(far.byOpening, `${op.name}, ended ${round(SHORT_M + STEP_M)} short`).toEqual({});
+      expect(far.top.count + far.head.count + far.thin.count + far.beside.count + far.rest.count, op.name).toBe(1);
+      console.log(`SHUT OPENINGS, made looks at ${op.name}: ended ${round(SHORT_M - STEP_M)} short of the plane: allowed; ended ${round(SHORT_M + STEP_M)} short: ${far.rest.count ? 'THE REST' : far.head.count ? "THROUGH A WALL'S HEAD UNDER A ROOF" : far.top.count ? "THROUGH A WALL'S TOP WHERE NO ROOF STANDS" : far.thin.count ? 'ACROSS THE BOX OF A THIN WALL' : far.beside.count ? "THROUGH THE ROOF'S OPENING BESIDE THE VOID" : 'no row'}`);
+    }
+  });
+
+  it('allows a made look that crosses the plane beside the rectangle by less than the allowance, on every side of every opening; refuses one that crosses farther beside it', () => {
+    for (const op of openings) {
+      for (const a of [0, 1, 2]) {
+        if (a === op.axis) continue;
+        for (const side of [-1, 1]) {
+          const half = (op.max[a] - op.min[a]) / 2;
+          const off = (m: number): number[] => [0, 1, 2].map((k) => (k === a ? side * (half + m) : 0));
+          expect(toldOf(op, off(BESIDE_M - STEP_M), undefined).byOpening, `${op.name}, ${round(BESIDE_M - STEP_M)} beside, axis ${a}, side ${side}`).toEqual({ [`${op.name}, onto a made unit`]: 1 });
+          const far = toldOf(op, off(BESIDE_M + STEP_M), undefined);
+          expect(far.onOthers, op.name).toBe(1);
+          expect(far.byOpening, `${op.name}, ${round(BESIDE_M + STEP_M)} beside, axis ${a}, side ${side}`).toEqual({});
+        }
+      }
+    }
+  });
 });
