@@ -1885,6 +1885,27 @@
       "reachMNote": "How near a closing hand must be to a thing (to its grip, or to its side for a thing wider than a hand) to take it, to draw it from where it rides, or to pick it up. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "stowReachM": 0.35,
       "stowReachMNote": "How near an opening hand must be to the place where its thing rides for the thing to be put away there and not set down. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "stones": {
+        "acrossM": 0.1,
+        "acrossMNote": "How far across a loose stone is, in metres: the size of its plain stand-in shape, and twice the half size by which the sweep of its flight grows every floor, every solid and every water it may meet (src/hands/stones.ts). The lead's ruling of Dec 14, 2026, 2:25 PM MT: 0.10 m across. The build's starting number (addendum 005, rule 23), free to tune.",
+        "fallMps2": 9.81,
+        "fallMps2Note": "How fast a stone that has left the hand gains speed downward, in metres a second every second: the fall of a thing on the earth. The stone alone reads it; nothing else of the world falls by it. The build's starting number (addendum 005, rule 23), free to tune.",
+        "flightMostSeconds": 10,
+        "flightMostSecondsNote": "The longest a stone is in the air, in seconds: one that has met nothing by then, or has fallen under the lowest ground of the world, is gone, with no cue. A bound so that no flight runs without end. The build's starting number (addendum 005, rule 23), free to tune.",
+        "speedOverTicks": 3,
+        "speedOverTicksNote": "The whole ticks over which the hand's own speed is measured when it opens on a stone (kit/03-METHOD.md, The hands and the tools: letting go throws it with the hand's real speed): the hand's own move against the body that carries it over the last ticks of this number, divided by their time. A set-back starts the count anew, so its jump throws nothing. The build's starting number (addendum 005, rule 23), free to tune.",
+        "lie": [
+          {
+            "unit": "boardwalk",
+            "at": [
+              1.185,
+              47.252
+            ]
+          }
+        ],
+        "lieNote": "Where each loose stone lies when the world is made: its unit (a unit of the walk's table) and the x and z of its middle in the world, in metres; it rests on the floor under that place. A list, so that a stone of another unit is added by data alone. One stone, on the deck of the boardwalk, as addendum 008, rule 15, has it; the place by the lead's ruling of Dec 14, 2026, 2:25 PM MT. The build's starting numbers (addendum 005, rule 23)."
+      },
+      "stonesNote": "The loose stones the walker can pick up and throw (kit/02-SUBJECT.md, What the walker can do: picks up loose things; src/hands/stones.ts). A stone is no thing of the walk's table and no tool: the hands keep it in their own part of the state. Each number is the build's starting number (addendum 005, rule 23), free to tune.",
       "handSizeM": [
         0.09,
         0.05,

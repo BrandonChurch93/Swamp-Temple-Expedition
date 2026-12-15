@@ -162,6 +162,7 @@ export function heldUpSlot(world: World, slot: HandsSlot): HandsSlot {
   }
   const rides = Object.fromEntries(Object.entries(slot.rides).map(([id, p]) => [id, [p[0], p[1], p[2]]])) as HandsSlot['rides'];
   const up: HandsSlot = { hands, things, body, rides, blade: null, light: null, messages: slot.messages, far: slot.far };
+  if (slot.stones !== undefined) up.stones = slot.stones; // The loose stones (./stones.ts) are carried as given: no hand's pose moves them here.
   for (const tool of world.table.tools) {
     const held = handsHolding(slot, tool.id);
     const to = held.length === 1 ? hands[held[0]].armTo : undefined;
