@@ -16,7 +16,9 @@
 // draws no more calls and no more triangles than the first, since what is drawn once for both (the sun's shadow map)
 // is drawn with the first, where the frame draws it (the config's key engine.headsetShadowEveryFrames says in which
 // frames: the lead's ruling SS-28 of Dec 15, 2026, row 3; with that key set to 1 on the open page the map is drawn
-// in every frame and the second eye draws fewer: the last case);
+// in every frame and the second eye draws fewer: the last case); where no cover is laid the whole frame's counts are
+// the eyes' together, count for count, and with the clock stopped two frames at rest draw the same (the reader's
+// mend, SS-24 of Dec 15, 2026: the last case says at which shadow keys);
 // the buffers are three of the eye's size (two of half floats, the first of them with a
 // depth; one of 8 bits); the times are counted, each over nought, the least not over the mean and the mean not over
 // the greatest; the flat frame says its count and the samples of its tier.
@@ -218,6 +220,11 @@ describe('what a frame of a session costs on the headset emulator, at each tier'
       }
       expect(drew.eyes[0].calls + drew.eyes[1].calls, 'the eyes\' draw calls together are not over the whole frame\'s').toBeLessThanOrEqual(drew.calls);
       expect(drew.eyes[0].triangles + drew.eyes[1].triangles, 'the eyes\' triangles together are not over the whole frame\'s').toBeLessThanOrEqual(drew.triangles);
+      // No cover is laid in this frame: its passes, held above, are the look's two. So what the frame drew is what its
+      // eyes drew, count for count (the reader's mend, SS-24 of Dec 15, 2026): a count that ran on from the frame
+      // before would stand over the eyes' own.
+      expect(drew.calls, 'no cover is laid: the whole frame\'s draw calls are the eyes\' together').toBe(drew.eyes[0].calls + drew.eyes[1].calls);
+      expect(drew.triangles, 'no cover is laid: the whole frame\'s triangles are the eyes\' together').toBe(drew.eyes[0].triangles + drew.eyes[1].triangles);
       // What is drawn once for both eyes is drawn with the first: at the config's keys the second eye draws no more.
       expect(drew.eyes[1].calls, 'the second eye draws no more calls than the first').toBeLessThanOrEqual(drew.eyes[0].calls);
       expect(drew.eyes[1].triangles, 'the second eye draws no more triangles than the first').toBeLessThanOrEqual(drew.eyes[0].triangles);
@@ -244,6 +251,11 @@ describe('what a frame of a session costs on the headset emulator, at each tier'
   // The strength the two rows above held before a session spared the shadow map (the lead's ruling SS-28 of Dec 15,
   // 2026, row 3): with the shadow key set to 1 on the open page (window.showcase.spareHeadset) the map is drawn in
   // every frame, with the first eye, and the second eye draws fewer.
+  // With it, the reader's mend (SS-24 of Dec 15, 2026; the lead's ruling SS-28, row 5): two frames at rest draw the
+  // same, whole and eye by eye. At rest: the page's clock is stopped (window.showcase.step(0)), so that no tick runs
+  // between two frames of the session. Held at the shadow key 1, where every frame draws the map, and at the shadow
+  // key 0, where the map is kept, from the frame after the one that drew it. NOT held at a shadow key of 2 or more:
+  // there one frame in so many draws the map and the frames between do not, so two frames at rest need not draw the same.
   it('at rough, with the shadow key set to 1 on the open page: the frame draws the shadow map, and the second eye draws fewer calls and fewer triangles than the first', async () => {
     let got;
     await onAPage(async (opened) => {
@@ -253,9 +265,21 @@ describe('what a frame of a session costs on the headset emulator, at each tier'
       // Two frames more: the second of them was drawn whole after the key was set.
       await page.waitForFunction((n) => window.showcase.info().world.device.framesDrawn >= n + 2, set.at, { polling: ASK_MS });
       const device = await page.evaluate(() => window.showcase.info().world.device);
-      got = { before, set, device };
+      // At rest: the clock is stopped. A frame is read, and the next one after it, each once it was drawn whole after
+      // the stop or the setting: `from` is the count of frames drawn when that was done.
+      const twoAtRest = async (from) => {
+        await page.waitForFunction((n) => window.showcase.info().world.device.framesDrawn >= n + 2, from, { polling: ASK_MS });
+        const one = await page.evaluate(() => { const d = window.showcase.info().world.device; return { framesDrawn: d.framesDrawn, passes: d.passes, drew: d.drew, spared: d.spared }; });
+        await page.waitForFunction((n) => window.showcase.info().world.device.framesDrawn > n, one.framesDrawn, { polling: ASK_MS });
+        const next = await page.evaluate(() => { const d = window.showcase.info().world.device; return { framesDrawn: d.framesDrawn, passes: d.passes, drew: d.drew, spared: d.spared }; });
+        return [one, next];
+      };
+      const stopped = await page.evaluate(() => { window.showcase.step(0); return { at: window.showcase.info().world.device.framesDrawn, followsRealTime: window.showcase.state().followsRealTime }; });
+      const everyFrame = await twoAtRest(stopped.at);
+      const kept = await twoAtRest(await page.evaluate(() => { window.showcase.spareHeadset({ shadowEveryFrames: 0 }); return window.showcase.info().world.device.framesDrawn; }));
+      got = { before, set, device, stopped, everyFrame, kept };
     });
-    const { before, set, device } = got;
+    const { before, set, device, stopped, everyFrame, kept } = got;
     expect(set.values.shadowEveryFrames, 'the page answers the value in force').toBe(1);
     expect(device.inSession).toBe(true);
     expect(device.spared.shadowEveryFrames, 'the frame\'s report: the shadow key in force').toBe(1);
@@ -264,7 +288,21 @@ describe('what a frame of a session costs on the headset emulator, at each tier'
     expect(drew.eyes.length).toBe(2);
     expect(drew.eyes[1].calls, 'the second eye draws fewer calls than the first').toBeLessThan(drew.eyes[0].calls);
     expect(drew.eyes[1].triangles, 'the second eye draws fewer triangles than the first').toBeLessThan(drew.eyes[0].triangles);
+    // Two frames at rest draw the same (the reader's mend): at the shadow key 1, then at the shadow key 0.
+    expect(stopped.followsRealTime, 'the clock is stopped').toBe(false);
+    for (const [key, drawsMap, [one, next]] of [[1, true, everyFrame], [0, false, kept]]) {
+      expect(next.framesDrawn, `the shadow key at ${key}: a frame, and one drawn after it`).toBeGreaterThan(one.framesDrawn);
+      for (const frame of [one, next]) {
+        expect(frame.spared.shadowEveryFrames, 'the shadow key in force').toBe(key);
+        expect(frame.spared.shadowDrawn, `the shadow key at ${key}, at rest: whether the frame drew the map`).toBe(drawsMap);
+        expect(frame.passes).toEqual([...SESSION_PASSES_LOOK]);
+        expect(frame.drew.calls, 'no cover is laid: the whole frame\'s draw calls are the eyes\' together').toBe(frame.drew.eyes[0].calls + frame.drew.eyes[1].calls);
+        expect(frame.drew.triangles, 'no cover is laid: the whole frame\'s triangles are the eyes\' together').toBe(frame.drew.eyes[0].triangles + frame.drew.eyes[1].triangles);
+      }
+      expect(next.drew, `the shadow key at ${key}: two frames at rest draw the same, whole and eye by eye`).toEqual(one.drew);
+    }
     expect(before.said).toEqual([]);
     console.log(`MEASURE ${JSON.stringify({ tier: 'rough', window: small, set: 'the shadow key at 1 on the open page', spared: device.spared, drew })}`);
+    console.log(`MEASURE ${JSON.stringify({ tier: 'rough', window: small, set: 'two frames at rest, the clock stopped', atShadowKey1: everyFrame.map((f) => f.drew), atShadowKey0: kept.map((f) => f.drew) })}`);
   }, TEST_MS);
 });
