@@ -265,7 +265,7 @@ MEASURED in a real browser by the hearing (section 8), the meters behind the lim
 - the same asked 14.25 dB over (left +13.250 dB, right +7.229 dB): the highest sample left -1.0000 dB, right -7.0206 dB; both ears turned down by 14.340 dB (the quiet tone by 14.338 dB in one run and 14.346 dB in another, each ear alike);
 - letting go: from 0.2767 s after the loud tones end (one tick, the release time and twice the look-ahead) a quiet tone reads its asked level again (asked left -26.021 dB, right -32.041 dB; read -26.021 dB, -32.042 dB);
 - on a page that is not served securely: the device is made and runs, begins nothing, asks for no file, the output reads nothing at either ear, and the words are said once;
-- the file alone: 9 of 9 cases green in 16.15 to 16.39 s (it stays in the quick list, whose rule moves a file at 20 s);
+- the file alone: 9 of 9 cases green in 16.15 to 16.39 s (under the 20 s at which the slow list's rule moves a file; it stands in the slow list all the same, on the lead's word SB-29, because it must run with nothing beside it);
 - a fault put in by hand and taken out again (a worklet that lets everything through): the case of the limiter reads red (a sample of 1.8276 against the ceiling 0.8913).
 
 Why the hearing serves its own site: a browser fetches a worklet's module by a way the test's answering of a made-up site never sees (MEASURED: 0 askings seen, the module did not come, and the device stayed silent with its words). The site is served at this machine's own address, which a browser counts as secure, at a port the machine gives; the folder's guard (tests/apart-sound/held.test.mjs) holds that the hearing alone serves, there alone, and breaks off every other asking.

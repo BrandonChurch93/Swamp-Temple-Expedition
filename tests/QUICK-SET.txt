@@ -134,7 +134,6 @@ src/walk/waiting.test.ts
 src/walk/wet.test.ts
 src/walk/wordswait.test.ts
 tests/apart-sound/built-worklet.test.mjs
-tests/apart-sound/hearing-browser.test.mjs
 tests/apart-sound/held.test.mjs
 tests/core/capture-lib.test.mjs
 tests/core/carried-light.test.ts
