@@ -58,7 +58,7 @@ Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-v
 
 - Where no pack stood when the site was built, the build calls the world silent and the live voice is not handed over: nothing is made and nothing is asked for. That is so on the machine this was built on.
 - Where the live voice is handed over, the flat voice of cues (src/capture/cue-voice.ts) is handed nothing, so no cue sounds twice. A take that is played back is handed its ticks as a walk is and sounds through the live voice (the lead's ruling SB-22 of Dec 14, 2026, A1: "a played take sounds in the page no less than it does on main"; until that ruling it was silent in the page on this line, by his words of SB-8, point 6, and SB-12, point 3 (c), which he withdrew). The film's sound is still made by the mix, not by the page.
-- Before the visitor has touched the page (a key or a button pressed) the device makes nothing and asks for no file. A sound that runs round waits; a sound that does not and could not begin at its tick is not begun late and is counted.
+- Before the visitor has touched the page (a key or a button pressed) the device makes nothing, and by itself it asks for no file; asked to warm, it asks for each file the index names, once, with no device (section 15; these words turned with section 16, until then the row read: makes nothing and asks for no file). A sound that runs round waits; a sound that does not and could not begin at its tick is not begun late and is counted.
 - The room's ring. As it stood until the ruling SB-39: no ring in the page (the lead, SB-12, row 5). "The device keeps the ring's length and the first echo it is handed, as built." His reason: "how loud the ring stands and what form it has is a matter of what sounds good, and it must be one ruling for the film's mix and the page, so that both ring alike." This row held as PROPOSED and not built: one key for the ring's level under the sound, and as form one delay of the first echo's length, fed back so that it has died away after the ring's length. BUILT so on the lead's ruling SB-39 of Dec 14, 2026, point 5 ("I RULE A STARTING NUMBER, as I ruled the number of voices at once: minus 12 dB, one number for all rooms alike. It is a starting number, not judged by ear by anyone; Brandon sets it by listening later"), for the page and the film's mix alike: section 13.
 - The bound at the device's end: RULED by the lead (SB-14 of Dec 14, 2026, point 8) after the measure of section 9: a guard of two parts, a fixed trim and a limiter of the tree's own code at one place at the end of the chain. Section 11 says what of it is built.
 - OPEN, the lead's word (SB-12, row 6): "a guard against a sum over full scale must stand before any pack reaches a copy that a person hears in a headset".
@@ -458,3 +458,26 @@ RULED: (A) is built, the packs are asked for and decoded before any touch, and a
 - No real pack over a real line: how long the pack of the repo takes to come and to be decoded is UNKNOWN.
 - Nothing of how anything sounds: UNKNOWN until Brandon has listened.
 - No start that waits: the flag is held by its cases alone, and nothing reads it.
+
+## 16. The door also hears a click, and a remark kept true: built on the lead's ruling SB-69 of Dec 15, 2026, row 2 (a) and (c)
+
+RULED: (a) "the door also hears click"; (c) row 6 of src/sound/device.ts is mended. NOT BUILT HERE, each waiting on the lead's word: (b) a device made at the first press while nothing waits, which turns two kept cases (tests/sound/device.test.ts, the case that ends 'nothing is left', at its last count; tests/apart-sound/hearing-browser.test.mjs, the turned case (c) of section 15), and (d) the key for the bound (section 15).
+
+**What is built.**
+- src/sound/page.ts: `TOUCH_KINDS`, the kinds of event the door takes for the visitor's touch (a pointer pressed, a key pressed, a click), and `atTouch(then, on)`, which sets one listener for each kind on the window, in the capture phase and passive. The page's own doors listen by it and hold no list of their own. Before, the door heard a pointer pressed and a key pressed alone.
+- Why a click by itself: a button of the page pressed by a key makes a click and no pointer event. Where a listener set earlier on the window stops the key at once, the door heard nothing of that press.
+- A pointer that presses a button is now heard twice, as a pointer pressed and as a click. The second telling asks a device that does not run yet to run once more, and does nothing else.
+- src/sound/device.ts, row 6, the words of a remark, 1 row for 1: a pack is asked for once and decoded once, at `warm`, else at the first sound of it. Row 61 of this record is turned with it.
+- tests/apart-sound/hearing-page.ts: the door of the hearing listens by `atTouch` itself. The hearing's own listening, under the cases that count touches, stays a pointer pressed and a key pressed, so that a button pressed counts once; its remarks say so. No kept case is turned.
+
+**Held** (2 new cases, each seen red once before green; the browser case red against a door that hears two kinds, at its count of touches after the button, 0 for 1):
+- tests/sound/page-voice.test.ts: 'the door takes three kinds of event for the visitor's touch, a pointer pressed, a key pressed and a click: each is listened for once, in the capture phase and passively, on what is handed in, and a click alone tells the touch once'.
+- tests/apart-sound/hearing-browser.test.mjs, in a browser: '(c) the same door hears a click that no pointer made: while a listener set on the window before it stops every key at once, a key is no touch, and the page's button pressed by the Enter key is one touch, after which the door sounds'.
+- MEASURED Dec 15, 2026, by that browser case, one worker: 2 ticks handed; every key stopped at once by a listener set on the window before the door's; a key pressed, then the page's button pressed by the Enter key: touches heard after the key 0, after the button 1; audio contexts 1; sounds begun 1.
+
+**What the cases do not hold.**
+- The first view's own listener: it is not on this line. Whether it stops a key at once for every other listener, or only from going further, is UNKNOWN here; the browser case makes up a listener that stops at once.
+- The built site: no case runs the door's listening in the page the build makes; the hearing's door listens by the same function.
+- A press inside a headset session: no case holds that it is a touch.
+- (b) is not built: with nothing waiting at the press, the device is still made at the first later tick that wants a sound, and the sound of tick 1 is still left out (section 15).
+- Nothing of how anything sounds: UNKNOWN until Brandon has listened.

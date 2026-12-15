@@ -3,7 +3,7 @@
 // (./voice.ts), and no level, side, distance or rule of the mix is worked out here. It holds no number of the mix.
 //
 // A sound is a slice of a pack (../capture/cue-sound.ts: several sounds in one file, with an index that names each
-// sound's start and length). The pack is asked for once, when the first sound of it is asked, and is decoded once.
+// sound's start and length). A pack is asked for once and decoded once: at `warm`, else at the first sound of it.
 //
 // HOW A SOUND IS MADE. One source of the pack's file, run from the slice's start at the speed asked; a loop runs
 // round within its slice. After it, one filter that lets nothing through above the Hz asked (where nothing muffles

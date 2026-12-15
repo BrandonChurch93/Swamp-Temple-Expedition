@@ -18,7 +18,7 @@ import type { DeviceContext, DeviceParam } from '../../src/sound/device.ts';
 import { LiveVoice } from '../../src/sound/live.ts';
 import { SOUND_PATHS, soundNumbers } from '../../src/sound/numbers.ts';
 import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
-import { liveSound, soundHoldsStart } from '../../src/sound/page.ts';
+import { TOUCH_KINDS, atTouch, liveSound, soundHoldsStart } from '../../src/sound/page.ts';
 import { VOICE_STREAM, isWalkState, pageVoice, voiceOfPage, type PageVoice } from '../../src/sound/page-voice.ts';
 import { ringOf } from '../../src/sound/ring.ts';
 import { Written } from './live-output.ts';
@@ -584,5 +584,22 @@ describe('the door of the page to its voice', () => {
     expect(imports).toEqual([{ typeOnly: true, from: './page-voice.ts' }]);
     // With the voice come the limiter's node and the address of the limiter's worklet: nothing of them is in the first script.
     expect(code.match(/\bimport\('[^']+'\)/g)).toEqual(["import('./page-voice.ts')", "import('virtual:showcase-world')", "import('./limiter-node.ts')", "import('./limiter-worklet.ts')"]);
+  });
+
+  // The lead's ruling SB-69 of Dec 15, 2026, row 2 (a): "the door also hears click".
+  it('the door takes three kinds of event for the visitor\'s touch, a pointer pressed, a key pressed and a click: each is listened for once, in the capture phase and passively, on what is handed in, and a click alone tells the touch once', () => {
+    const asked: [string, unknown][] = [];
+    const listeners = new Map<string, () => void>();
+    let touches = 0;
+    atTouch(() => { touches += 1; }, { addEventListener: (kind, then, how) => { asked.push([kind, how]); listeners.set(kind, then); } });
+    expect(TOUCH_KINDS).toEqual(['pointerdown', 'keydown', 'click']);
+    expect(asked).toEqual([['pointerdown', { capture: true, passive: true }], ['keydown', { capture: true, passive: true }], ['click', { capture: true, passive: true }]]);
+    expect(touches).toBe(0);
+    listeners.get('click')!();
+    expect(touches).toBe(1);
+    // The page's own doors listen by this function and by no list of their own.
+    const code = readFileSync(resolve(ROOT, 'src/sound/page.ts'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    expect(code.match(/\.addEventListener\(/g)).toHaveLength(1);
+    expect(code).toContain('atTouch: (then) => atTouch(then),');
   });
 });

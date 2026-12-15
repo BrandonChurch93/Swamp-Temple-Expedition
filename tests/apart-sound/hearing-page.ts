@@ -11,7 +11,7 @@
 //   it, and it alone, to its output: so THE METERS STAND BEHIND THE LIMITER, and read what would leave the page;
 //   the bytes of the one pack are a tone made here by code: a file of silence, a tone, silence, a second tone, in
 //   whole numbers at full scale. No kept sound, no bought sound, no pack, nothing of a sound model;
-//   the touch is the browser's own: a key or a button pressed, heard as src/sound/page.ts hears it.
+//   the touch is the browser's own: a key or a button pressed; the door listens by src/sound/page.ts itself (atTouch).
 // The world of the voice is made up: one bed that runs round, placed where the tick says, and one cue that does not.
 // Where the test hands places of life in (`life`, below), the world holds them too; with none handed in it holds none,
 // as it did before there were any. Each cue of such a place is given a row and the cue's slice of the pack.
@@ -37,7 +37,7 @@ import type { LifePlace } from '../../src/sound/life.ts';
 import { limiterNode } from '../../src/sound/limiter-node.ts';
 import { address as limiterAddress } from '../../src/sound/limiter-worklet.ts';
 import { LiveVoice } from '../../src/sound/live.ts';
-import { liveSound } from '../../src/sound/page.ts';
+import { atTouch, liveSound } from '../../src/sound/page.ts';
 import type { PageVoice } from '../../src/sound/page-voice.ts';
 import { soundNumbers } from '../../src/sound/numbers.ts';
 import { OUTSIDE_BED } from '../../src/sound/triggers.ts';
@@ -197,7 +197,7 @@ function tones(data: Float32Array, block: number, rate: number, hzs: readonly nu
 }
 
 /**
- * `listen`: whether this hearing hears the visitor's touch by itself, as src/sound/page.ts does; `held`: the pack's bytes
+ * `listen`: whether this hearing hears the visitor's touch by itself (a pointer or a key pressed); `held`: the pack's bytes
  * are held back until `release`; `life`: the places of life of the made-up world, none where it is left out.
  */
 export function hearing(config: unknown, seed: number, listen: boolean, held: boolean, life: readonly LifePlace[] = []): Hearing {
@@ -269,7 +269,7 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
   });
   const voice = new LiveVoice(world, new Stream(seed, 'sound/voice'), device);
   const touched = (): void => { touches += 1; device.wake(true); };
-  // The visitor's touch, as src/sound/page.ts hears it.
+  // The visitor's touch: a pointer or a key pressed, so a button counts once. The page hears a click too (atTouch): so the door below.
   if (listen) for (const kind of ['pointerdown', 'keydown']) window.addEventListener(kind, touched, { capture: true, passive: true });
 
   const read = (meter: AnalyserNode, rate: number, shotRate: number): Read => {
@@ -413,8 +413,8 @@ export function door(config: unknown, seed: number): Door {
       gone: (all) => made.gone(all.map(([, state]) => state as Step)),
       counts: () => { throw new Error('the hearing counts for itself'); },
     };
-    // The visitor's touch, heard from when the voice is made, as src/sound/page-voice.ts has it (voiceOfPage).
-    for (const kind of ['pointerdown', 'keydown']) window.addEventListener(kind, voice.touched, { capture: true, passive: true });
+    // The visitor's touch, heard from when the voice is made (src/sound/page-voice.ts, voiceOfPage), by the page's own listening.
+    atTouch(voice.touched);
     behind = made;
     return voice;
   });

@@ -158,7 +158,7 @@ export interface Browser {
    * Where the browser has no such thing, a pack is decoded by the device's own context, after the touch.
    */
   decode?(bytes: ArrayBuffer, sampleRate: number): Promise<unknown>;
-  /** Tells `then` at each touch of the visitor's (a key or a button pressed). */
+  /** Tells `then` at each touch of the visitor's (a pointer pressed, a key pressed, a click: ./page.ts, atTouch). */
   atTouch(then: () => void): void;
 }
 

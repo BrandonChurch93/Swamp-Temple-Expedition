@@ -555,6 +555,30 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     rows.push(`MEASURED the same door handed ticks, as a visitor's walk and a take played back hand them (3 ticks handed, a key pressed): voices made 1; audio contexts 1; the tone read at left ${db(heard.left[0].bed.low).toFixed(3)} dB, right ${db(heard.right[0].bed.low).toFixed(3)} dB, asked left ${db(voiced.asks[0].gainLeft).toFixed(3)} dB, right ${db(voiced.asks[0].gainRight).toFixed(3)} dB.`);
   });
 
+  // The lead's ruling SB-69 of Dec 15, 2026, row 2 (a): "the door also hears click".
+  it('(c) the same door hears a click that no pointer made: while a listener set on the window before it stops every key at once, a key is no touch, and the page\'s button pressed by the Enter key is one touch, after which the door sounds', async () => {
+    const { page: made, faults, since } = await page();
+    // A listener of the window, in the capture phase and set before the door's, that lets no key reach another listener.
+    await made.evaluate(() => { for (const kind of ['keydown', 'keyup']) window.addEventListener(kind, (e) => { e.stopImmediatePropagation(); }, { capture: true }); });
+    await made.evaluate(([c, seed]) => { globalThis.d = globalThis.door(c, seed); }, [config, config.seed]);
+    await made.evaluate(([place]) => { globalThis.d.step({ tick: 1, place }); globalThis.d.step({ tick: 2, place }); }, [NEAR]);
+    await made.waitForFunction(() => globalThis.d.hearing() !== null);
+    // A key that presses no button: stopped before the door hears it, and so no touch.
+    await made.keyboard.press('KeyW');
+    await turn(made);
+    expect(await made.evaluate(() => ({ ...globalThis.d.counts(), ...globalThis.d.hearing().counts() }))).toMatchObject({ asked: 1, contextsOfThePage: 0, contexts: 0, touches: 0, begun: 0, waiting: 1 });
+    // The button by the Enter key: the browser makes a click of it, and no pointer is pressed.
+    await made.focus('#button');
+    await made.keyboard.press('Enter');
+    await turn(made);
+    expect(await made.evaluate(() => globalThis.d.hearing().counts().touches)).toBe(1);
+    await made.waitForFunction(() => globalThis.d.hearing().counts().sounding === 1);
+    expect(await made.evaluate(() => ({ ...globalThis.d.counts(), ...globalThis.d.hearing().counts() }))).toMatchObject({ asked: 1, contextsOfThePage: 1, contexts: 1, touches: 1, files: ['tone.wav'], begun: 1, said: [] });
+    askedTheWorkletAlone(since());
+    expect(faults).toEqual([]);
+    rows.push('MEASURED the same door, a click that no pointer made (2 ticks handed; every key stopped at once by a listener set on the window before the door\'s; a key pressed, then the page\'s button pressed by the Enter key): touches heard after the key 0, after the button 1; audio contexts 1; sounds begun 1.');
+  });
+
   // The lead's ruling SB-51 of Dec 15, 2026, row 3 (the open row L5): "A browser plays a made world that holds a place
   // of life, and the case holds the count of beginnings there".
   it('(g) a place of life in the made-up world, by count: after a key is pressed the device begins one sound more for each time the sums give the place over three of the longest gaps, as many as the same sums give in node, each asked by its own name, and none is missed', async () => {

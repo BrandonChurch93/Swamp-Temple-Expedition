@@ -91,6 +91,27 @@ export function liveSound(silent: boolean, say: (text: string) => void, make: Ma
 }
 
 /**
+ * The kinds of event the door takes for the visitor's touch: a pointer pressed, a key pressed, and a click (the
+ * lead's ruling SB-69 of Dec 15, 2026, row 2 (a)). A click is heard by itself because a button of the page pressed by
+ * a key makes a click and no pointer event, and a listener set earlier may stop the key before it is heard here.
+ * A pointer that presses a button is so heard twice: the second telling asks a device that does not run yet to run.
+ */
+export const TOUCH_KINDS: readonly string[] = ['pointerdown', 'keydown', 'click'];
+
+/** What a touch is listened for on: the window; handed in, so that a test makes one up. */
+export interface TouchTarget {
+  addEventListener(kind: string, then: () => void, how: { capture: boolean; passive: boolean }): void;
+}
+
+/**
+ * Tells `then` at each touch of the visitor's: one listener for each kind of TOUCH_KINDS, in the capture phase, so
+ * that nothing of the page below the window can stop the event before it is heard, and passive: it stops nothing.
+ */
+export function atTouch(then: () => void, on: TouchTarget = window): void {
+  for (const kind of TOUCH_KINDS) on.addEventListener(kind, then, { capture: true, passive: true });
+}
+
+/**
  * The browser's own doors: its audio context, the limiter's sound worklet, the asking for a file of the site, the
  * decoding of a pack by a context that never sounds (and so needs no touch), where the browser has one, and the
  * visitor's touch.
@@ -105,9 +126,7 @@ function browser(limiter: Browser['limiter']): Browser {
       if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
       return answer.arrayBuffer();
     },
-    atTouch: (then) => {
-      for (const kind of ['pointerdown', 'keydown']) window.addEventListener(kind, then, { capture: true, passive: true });
-    },
+    atTouch: (then) => atTouch(then),
   };
 }
 
