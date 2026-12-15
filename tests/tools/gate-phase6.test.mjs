@@ -477,7 +477,7 @@ describe('freeze logged, where no kept record of the whole-film preview is found
     expect(got.evidence).toContain(MISSING);
   });
 
-  it('does not pass where the one kept record is passed by: kept from another path, it names another commit than the row', () => {
+  it('does not pass where the one kept record names another commit than the row, whether it is kept from the tier\'s path or from another path', () => {
     // The corner the ruling shuts. The film tool writes its record into the folder of its tier. Until the mend of the
     // reader's path (the lead's word of Dec 15, 2026, 1:05 AM MT) the reader asked for another path and passed that
     // record by; since the mend it reads the record, finds another commit than the freeze, and fails. The record names
@@ -762,6 +762,35 @@ describe('the path of the whole-film preview\'s record is the film side\'s own, 
     const moved = { ...record, more: { ...without, ...pair(filmRecord()) } };
     expect(lineOf(repo(moved), LINE.preview).status).toBe(NOT_THERE);
     expect(lineOf(repo(moved), LINE.freeze).status).toBe(NOT_THERE);
+    expect(runGate(repo(moved), 6).pass).toBe(false);
+  });
+
+  it('fails in words on a half pair: the record of the keep tool lies under out/keep, and the file it names as kept lies outside it', () => {
+    // The lead's word of Dec 15, 2026, 1:29 AM MT. The record of the keep tool lies under out/keep and git holds it; it
+    // was kept from the path asked for; but the file it names as kept is the bare record in the tier's own folder, which
+    // git holds too, with the very sum the record gives. Nothing under out/work is a record: the line fails and says so.
+    const text = filmRecord();
+    const record = `${keepFolder}/film.json.record.json`;
+    const half = { [FROM]: text, [record]: JSON.stringify({ tool: 'keep', kept: FROM, from: FROM, sha256: `sha-of:${text}`, bytes: text.length }) };
+    // The tree is that corner: two files, the record under out/keep, the kept file outside it, the sum the tree's own.
+    expect(Object.keys(half)).toEqual([FROM, record]);
+    expect(record.startsWith(`${KEPT_RECORDS}/`)).toBe(true);
+    expect(FROM.startsWith(`${KEPT_RECORDS}/`)).toBe(false);
+    expect(repo({ more: half }).sha256(FROM)).toBe(JSON.parse(half[record]).sha256);
+    const words = `${record} names ${FROM}, which git does not hold under ${KEPT_RECORDS}/`;
+    const got = preview({ more: half });
+    expect(got.status).toBe(FAIL);
+    expect(got.evidence).toContain(words);
+    // The freeze line reads the same kept records: the same fault, though the bare record names the very commit of the row.
+    const frozen = freeze({ more: { ...logOf(freezeRow()), ...half } });
+    expect(frozen.status).toBe(FAIL);
+    expect(frozen.evidence).toContain(words);
+    // And the gate of the phase is not met where the record is whole but for that.
+    const whole = wholeRecord();
+    const without = Object.fromEntries(Object.entries(whole.more).filter(([file]) => !file.endsWith('film.json') && !file.endsWith('film.json.record.json')));
+    expect(Object.keys(without).length).toBe(Object.keys(whole.more).length - 2);
+    const moved = { ...whole, more: { ...without, ...half } };
+    expect(lineOf(repo(moved), LINE.preview).status).toBe(FAIL);
     expect(runGate(repo(moved), 6).pass).toBe(false);
   });
 });
