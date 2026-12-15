@@ -1,4 +1,4 @@
-// The count of the world's files beside the loading line (the lead's word SP-6 of Dec 14, 2026, point 2): an
+// The count of the world's model files beside the loading line (the lead's word SP-6 of Dec 14, 2026, point 2): an
 // element of its own, so that the line's words stay whole, and no live region, so that a screen reader is not
 // told each change. Held here with no browser: the words (src/copy.ts), the sentence made of them
 // (src/capture/loading.ts, filesLine), the count the drawer of models gives (src/core/models.ts, fileCounts) and
@@ -15,18 +15,19 @@ const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
 
 describe('the count of the world\'s files beside the loading line', () => {
   it('says how many of the files are loaded, in the words of src/copy.ts with the numbers put in', () => {
-    expect(FILES_LOADED_WORDS).toBe('{loaded} of {files} files loaded.');
-    expect(filesLine({ files: 398, loading: 398, failed: 0 })).toBe('0 of 398 files loaded.');
-    expect(filesLine({ files: 398, loading: 86, failed: 0 })).toBe('312 of 398 files loaded.');
-    expect(filesLine({ files: 398, loading: 0, failed: 0 })).toBe('398 of 398 files loaded.');
+    // The count is of the model files alone, and the sentence says so (the lead's word SP-11 of Dec 14, 2026, point 2).
+    expect(FILES_LOADED_WORDS).toBe('{loaded} of {files} model files loaded.');
+    expect(filesLine({ files: 329, loading: 329, failed: 0 })).toBe('0 of 329 model files loaded.');
+    expect(filesLine({ files: 329, loading: 86, failed: 0 })).toBe('243 of 329 model files loaded.');
+    expect(filesLine({ files: 329, loading: 0, failed: 0 })).toBe('329 of 329 model files loaded.');
   });
 
   it('where a file failed, says how many did not load, and counts none of them as loaded', () => {
     expect(FILES_NOT_LOADED_WORDS).toBe('{failed} did not load.');
-    expect(filesLine({ files: 398, loading: 10, failed: 2 })).toBe('386 of 398 files loaded. 2 did not load.');
-    expect(filesLine({ files: 398, loading: 0, failed: 1 })).toBe('397 of 398 files loaded. 1 did not load.');
+    expect(filesLine({ files: 329, loading: 10, failed: 2 })).toBe('317 of 329 model files loaded. 2 did not load.');
+    expect(filesLine({ files: 329, loading: 0, failed: 1 })).toBe('328 of 329 model files loaded. 1 did not load.');
     // Nothing failed: the second sentence is not there at all.
-    expect(filesLine({ files: 398, loading: 0, failed: 0 })).not.toContain('did not load');
+    expect(filesLine({ files: 329, loading: 0, failed: 0 })).not.toContain('did not load');
   });
 
   it('says nothing where the count is not known or names no file: the element then stays hidden', () => {

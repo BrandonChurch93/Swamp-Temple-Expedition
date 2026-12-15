@@ -784,7 +784,7 @@ describe('the count of the world\'s files beside the loading line', () => {
     const { page, said } = await openAt(search('two'), { init: [HELD_MODELS] });
     await waitOnPage(page, () => document.getElementById('loadingFiles').getClientRects().length > 0);
     const held = await countNow(page);
-    expect(held.words).toBe('0 of 2 files loaded.');
+    expect(held.words).toBe('0 of 2 model files loaded.');
     expect(held.line, 'the line holds its own words alone').toBe(copy.LOADING_WORDS);
     expect([held.parent, held.insideLine, held.liveAbove], 'a child of the body, outside the line, under no live region').toEqual(['BODY', false, false]);
     expect(held.attributes, 'no role and no aria attribute: a screen reader is not told each change').toEqual(['id', 'style']);
@@ -797,7 +797,7 @@ describe('the count of the world\'s files beside the loading line', () => {
     await page.evaluate(() => window.letModels());
     await lineGone(page);
     const gone = await countNow(page);
-    expect([gone.shown, gone.words], 'the last count it wrote, and hidden with the line').toEqual([false, '2 of 2 files loaded.']);
+    expect([gone.shown, gone.words], 'the last count it wrote, and hidden with the line').toEqual([false, '2 of 2 model files loaded.']);
     expect((await viewNow(page)).cannotPress).toBe('false');
     expect(told(said)).toEqual([]);
   }, TEST_MS);
@@ -806,7 +806,7 @@ describe('the count of the world\'s files beside the loading line', () => {
     const { page } = await openAt(search('none'));
     await lineGone(page);
     const now = await countNow(page);
-    expect([now.shown, now.words, now.line]).toEqual([true, '1 of 2 files loaded. 1 did not load.', null]);
+    expect([now.shown, now.words, now.line]).toEqual([true, '1 of 2 model files loaded. 1 did not load.', null]);
     const view = await viewNow(page);
     expect([view.stands, view.covered, view.cannotPress, view.say], 'the world came ready without the file, as it does today').toEqual([true, true, 'false', copy.READY_WORDS]);
     await page.keyboard.press('Enter');
@@ -819,7 +819,7 @@ describe('the count of the world\'s files beside the loading line', () => {
     await lineGone(page);
     const now = await countNow(page);
     expect([now.shown, now.line]).toEqual([false, null]);
-    expect(now.words).toBe('1 of 2 files loaded. 1 did not load.');
+    expect(now.words).toBe('1 of 2 model files loaded. 1 did not load.');
   }, TEST_MS);
 });
 

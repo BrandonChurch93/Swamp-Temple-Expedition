@@ -91,7 +91,7 @@ if (first) void offered.then((yes) => first.sessionOffered(yes));
 let worldCame = false;
 
 /**
- * The count of the world's files beside the loading line (index.html, `#loadingFiles`; ./capture/loading.ts,
+ * The count of the world's model files beside the loading line (index.html, `#loadingFiles`; ./capture/loading.ts,
  * filesLine; the lead's word SP-6 of Dec 14, 2026, point 2). The walk's start hands the reader over when the
  * world's drawing stands (./capture/interface.ts, StartOptions.files); while the line stands a timer writes the
  * count into its own element, which is no live region: a screen reader is not told each change. With the line the
