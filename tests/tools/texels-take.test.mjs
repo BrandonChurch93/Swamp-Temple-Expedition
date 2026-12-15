@@ -1,12 +1,14 @@
 // The texture detail over a whole take (tools/lib/texels-take.mjs; the lead's ruling TX-2 of Dec 14, 2026, point 9):
-// its two passes, each part's lowest with its frame, and the record it goes on from. The page is a stand-in of this
-// file: nothing is drawn, no page is opened, and the record is written to a folder of the test's own.
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+// its two passes, each part's lowest with its frame, and the record it goes on from; beside each lowest, the lowest
+// over the frames where the part holds enough pixels, and the print from the record alone (TX-6 of Dec 14, 2026,
+// point 8). The page is a stand-in of this file: nothing is drawn, no page is opened, and the record is written to a
+// folder of the test's own.
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, lowestOf, recordPathOf, runTexelsTake, runsOf } from '../../tools/lib/texels-take.mjs';
+import { MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, lowestHoldingOf, lowestOf, recordPathOf, runTexelsTake, runsOf } from '../../tools/lib/texels-take.mjs';
 import { idBytesOf, readTexels } from '../../tools/lib/texels-core.mjs';
 import { TEXEL_STAND_IN, bytesOf, encodeNumber, focalPx, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
 
@@ -23,6 +25,12 @@ describe('the numbers of the take\'s two passes', () => {
     for (const key of ['texelsTakeEveryFramesNote', 'texelsTakeRoundFramesNote', 'texelsTakeSizePxNote']) expect(m[key].startsWith('A starting number of the lead\'s ruling TX-2 of Dec 14, 2026')).toBe(true);
     // The small frame has the shape of the format: one factor serves both sides.
     expect(m.texelsTakeSizePx[0] * config.formats.sceneStill.height).toBe(m.texelsTakeSizePx[1] * config.formats.sceneStill.width);
+  });
+
+  it('the least count of pixels for a part\'s second lowest stands there too, with a note that names its ruling (TX-6, point 8)', () => {
+    const m = config.quality.measures;
+    expect(m.texelsTakeLeastPx).toBe(100);
+    expect(m.texelsTakeLeastPxNote.startsWith('A starting number of the lead\'s ruling TX-6 of Dec 14, 2026')).toBe(true);
   });
 
   it('keeps its record under out/work, which git ignores', () => {
@@ -65,6 +73,28 @@ describe('the lowest of each part', () => {
     expect(rows[0]).toMatchObject({ lowStep: null, frame: null, framesSeen: 1, atLeastMost: 2, atLeastFrame: 20 });
   });
 
+  it('beside it, over the frames alone where a part holds a least count of pixels: its lowest there, the frame of it and the count of such frames (TX-6, point 8)', () => {
+    const frames = {
+      0: { counts: [9, 0, 0, 0, 0], noPattern: [], parts: [['wall', 900, 4, 0, 0], ['post', 700, 2, 2, 0], ['rope', null, 5, 5, 5]] },
+      10: { counts: [9, 0, 0, 0, 0], noPattern: [], parts: [['wall', 300, 2, 2, 0], ['post', 600, 3, 3, 0]] },
+      20: { counts: [9, 0, 0, 0, 0], noPattern: [], parts: [['wall', 800, 6, 2, 1], ['wall-far', 800, 4, 4, 0]] },
+      30: { counts: [9, 0, 0, 0, 0], noPattern: [], parts: [['wall', 800, 5, 3, 0]] },
+    };
+    const holding = lowestHoldingOf(frames, 4);
+    // The wall's lowest over all frames is of 2 pixels at frame 10; holding 4 or more it is 800, first at frame 20.
+    expect(lowestOf(frames).find((row) => row.part === 'wall')).toMatchObject({ lowStep: 300, frame: 10, pixels: 2 });
+    expect(holding.get('wall')).toEqual({ part: 'wall', lowStep: 800, frame: 20, pixels: 6, under: 2, frames: 3 });
+    // A count that is just the least counts; one under it does not.
+    expect(holding.get('wall-far')).toEqual({ part: 'wall-far', lowStep: 800, frame: 20, pixels: 4, under: 4, frames: 1 });
+    expect(holding.has('post')).toBe(false);
+    // A part that holds so many and has no pixel that carries a number has a row and no lowest.
+    expect(holding.get('rope')).toEqual({ part: 'rope', lowStep: null, frame: null, pixels: 0, under: 0, frames: 1 });
+    // The lowest over all frames is not moved by it: the same rows with and without.
+    expect(lowestOf(frames).map((row) => [row.part, row.lowStep, row.frame])).toEqual([['rope', null, null], ['wall', 300, 10], ['post', 600, 10], ['wall-far', 800, 20]]);
+    expect(lowestHoldingOf(frames, 1).size).toBe(4);
+    expect(lowestHoldingOf(frames, 7).size).toBe(0);
+  });
+
   it('keeps of a frame what the reader gave: the 1-in-100 step of each part, its pixels, those under the bar, those at the least', () => {
     const texels = Buffer.alloc(6 * 3);
     const ids = Buffer.alloc(6 * 3);
@@ -83,7 +113,8 @@ describe('a run over a take', () => {
   const width = 4;
   const height = 3;
   const frames = 30;
-  const small = { ...config, quality: { ...config.quality, measures: { ...config.quality.measures, texelsTakeEveryFrames: 10, texelsTakeRoundFrames: 2, texelsTakeSizePx: [width, height] } } };
+  const small = { ...config, quality: { ...config.quality, measures: { ...config.quality.measures, texelsTakeEveryFrames: 10, texelsTakeRoundFrames: 2, texelsTakeSizePx: [width, height], texelsTakeLeastPx: 5 } } };
+  // The wall holds 8 pixels of a frame and the post 4: with a least count of 5 the wall alone has a second lowest.
   // The wall is lowest at frame 11, which pass 1 does not read; the post is lowest at frame 20, which it reads.
   const wallAt = (index) => (index === 11 ? 0.25 : index === 10 ? 0.5 : 2);
   const postAt = (index) => (index === 20 ? 0.125 : 4);
@@ -140,8 +171,15 @@ describe('a run over a take', () => {
     expect(text).toContain('held things (hands.main, hands.other, hands.machete, hands.lantern, hands.disc, hands.idol): none is seen measured in a frame read.');
     expect(text).toContain('pass 1: every 10th frame (quality.measures.texelsTakeEveryFrames): 3 frames, 3 drawn');
     expect(text).toContain('2 runs after joining, without the frames of pass 1: 8 frames, 8 drawn');
-    expect(text).toMatch(/1\. post: [0-9.]+; frame 20; 4; 4; seen in 11; at the least 0$/m);
-    expect(text).toMatch(/2\. wall: [0-9.]+; frame 11; 8; 8; seen in 11; at the least 0$/m);
+    expect(text).toMatch(/1\. post: [0-9.]+; frame 20; 4; 4; seen in 11; at the least 0; holding 5 pixels or more: in no frame$/m);
+    expect(text).toMatch(/2\. wall: [0-9.]+; frame 11; 8; 8; seen in 11; at the least 0; holding 5 pixels or more: [0-9.]+; frame 11; 8; 8; in 11 frames$/m);
+    // Both totals are printed, the second beside the first and never in its place (TX-6, point 8).
+    expect(text).toContain('2 parts seen; the lowest of 2 of them is under the bar of 1 (quality.measures.texelsPerPixelMin)');
+    expect(text).toContain(`over the frames alone where a part holds 5 pixels as drawn or more (quality.measures.texelsTakeLeastPx; ${5 * (config.formats.sceneStill.width / width) * (config.formats.sceneStill.height / height)} at the format): 1 parts hold`);
+    expect(text).toContain('1 parts hold so many in some frame; the lowest of 1 of them is under the bar of 1. This too is no gate and gives no pass line.');
+    // What a value is reckoned over, and what the water's mark leaves out, in the output's own words (TX-6, points 3 and 4).
+    expect(text).toContain('is reckoned over its pixels that carry a number; its pixels at the least the code carries (a mapping that gives a texture point no area) are in no value, are counted apart, and still count under the bar.');
+    expect(text).toContain('the mark takes no account of water.rippleFade');
     expect(numberOfStep(wall.lowStep) * times).toBeLessThan(1);
     expect(existsSync(join(folder, 'whole.json'))).toBe(true);
     expect(Object.keys(JSON.parse(readFileSync(join(folder, 'whole.json'), 'utf8')).frames)).toHaveLength(11);
@@ -163,6 +201,41 @@ describe('a run over a take', () => {
     const fresh = pageOf({ commit: 'b'.repeat(40) });
     await runTexelsTake({ flags: { texels: true, take: 'whole', fresh: true }, config: small, capture: fresh.capture, readHead: () => 'b'.repeat(40), readTake: () => take, recordPath: join(folder, 'whole.json') });
     expect(fresh.drawn).toHaveLength(11);
+  });
+
+  it('--record prints the same text from the kept record alone: no page is opened, nothing is drawn, the record is not written (TX-6, point 8)', async () => {
+    const path = join(folder, 'record.json');
+    const made = await run(pageOf({ third: 'hands.lantern' }), { recordPath: path });
+    const before = readFileSync(path);
+    const closed = { openShowcase: async () => { throw new Error('a page was opened'); }, loadTake: async () => { throw new Error('a take was loaded'); } };
+    const fromRecord = (more = {}, flags = {}) => runTexelsTake({ flags: { texels: true, take: 'whole', record: true, ...flags }, config: small, capture: closed, readHead: () => { throw new Error('the head was asked'); }, readTake: () => { throw new Error('the take was read'); }, recordPath: path, ...more });
+    const { lines, record } = await fromRecord();
+    expect(readFileSync(path).equals(before)).toBe(true);
+    expect(record.key.commit).toBe('a'.repeat(40));
+    expect(lines[0]).toContain('printed from the kept record alone');
+    expect(lines[0]).toContain(`The record is of the site of commit ${'a'.repeat(40)}`);
+    expect(lines.at(-1)).toContain('nothing was drawn and the record was not written');
+    // Every row of a part and both totals are the run's own; the rows of the held things too.
+    const rowsOf = (all) => all.filter((line) => /^texels take: {3}/.test(line) || /^texels take: \d+ parts seen;|parts hold so many/.test(line));
+    expect(rowsOf(lines)).toEqual(rowsOf(made.lines));
+    expect(rowsOf(lines).length).toBeGreaterThanOrEqual(5);
+    expect(lines.join('\n')).toContain('3 frames, 3 drawn by the run that made the record in');
+    // The least count is the config's of now, not the record's: another count gives other rows from the same record.
+    const two = await fromRecord({ config: { ...small, quality: { ...small.quality, measures: { ...small.quality.measures, texelsTakeLeastPx: 4 } } } });
+    expect(two.lines.join('\n')).toContain('2 parts hold so many in some frame; the lowest of 2 of them is under the bar of 1.');
+    // What it cannot print truly it refuses.
+    await expect(fromRecord({ recordPath: join(folder, 'no-such.json') })).rejects.toThrow(/There is no record at .*no-such\.json\. Make it first: npm run measure -- --texels --take whole\. Nothing was read\./);
+    await expect(fromRecord({}, { fresh: true })).rejects.toThrow(/--record draws nothing and --fresh draws every frame again/);
+    await expect(fromRecord({}, { record: 'x' })).rejects.toThrow(/--record takes no word/);
+    await expect(fromRecord({}, { tier: 'preview' })).rejects.toThrow(/is of other numbers than the config and the flags give now \(tier\)/);
+    await expect(fromRecord({ config: { ...small, quality: { ...small.quality, measures: { ...small.quality.measures, texelsTakeRoundFrames: 3 } } } })).rejects.toThrow(/is of other numbers than the config and the flags give now \(round\)/);
+    // A record of a run that did not end: a frame of pass 2 is not in it.
+    const cut = JSON.parse(before.toString('utf8'));
+    delete cut.frames[12];
+    writeFileSync(join(folder, 'cut.json'), JSON.stringify(cut));
+    await expect(fromRecord({ recordPath: join(folder, 'cut.json') })).rejects.toThrow(/is of a run that did not end\. Nothing was printed of it\./);
+    writeFileSync(join(folder, 'broken.json'), '{');
+    await expect(fromRecord({ recordPath: join(folder, 'broken.json') })).rejects.toThrow(/cannot be read/);
   });
 
   it('gives a held thing at arm\'s length as well: its lowest frame once more, with the word of the set distance', async () => {
@@ -188,7 +261,7 @@ describe('a run over a take', () => {
   });
 
   it('refuses loudly what it cannot read truly', async () => {
-    expect(TAKE_FLAGS).toEqual(['texels', 'take', 'tier', 'fresh']);
+    expect(TAKE_FLAGS).toEqual(['texels', 'take', 'tier', 'fresh', 'record']);
     await expect(run(pageOf(), { readTake: () => null })).rejects.toThrow(/There is no take at .*whole\.take\.json\. Make it first: npm run perform -- --take whole/);
     await expect(run(pageOf({ commit: 'c'.repeat(40) }))).rejects.toThrow(/nothing was drawn: dist\/ was built from the commit c{40}/);
     await expect(run(pageOf({ built: ['ids'] }))).rejects.toThrow(/draws no `texels` view/);

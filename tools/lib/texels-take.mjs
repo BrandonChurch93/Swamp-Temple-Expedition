@@ -13,18 +13,23 @@
 // It is no gate and gives no pass line: its output is text. No picture is made or opened. It keeps one record, what
 // each frame read, under out/work (which git ignores): a run that is stopped goes on from it.
 //
+// Beside each part's lowest over all the frames read stands, and never in its place, its lowest over the frames
+// alone where it holds quality.measures.texelsTakeLeastPx pixels as drawn or more (the lead's ruling TX-6 of
+// Dec 14, 2026, point 8): the lowest over all frames is often of a few small pixels seen at a grazing angle.
+// `--record` prints the whole text from the kept record alone: no page is opened and nothing is drawn.
+//
 // The site is drawn only where dist/ was built from the tree's head (./site-head.mjs).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { rootPath } from './config.mjs';
 import { ofHead } from './site-head.mjs';
-import { HELD_PARTS, readTexels, shown } from './texels-core.mjs';
+import { AT_LEAST_WORDS, HELD_PARTS, readTexels, shown } from './texels-core.mjs';
 import { heldWordOf } from './texels-run.mjs';
 import { NO_PATTERN, NO_PATTERN_NAMED, focalPx, formatTimes, numberOfStep } from '../../src/world/texel-code.mjs';
 
 /** Every flag the command takes beside --texels and --take. */
-export const TAKE_FLAGS = ['texels', 'take', 'tier', 'fresh'];
+export const TAKE_FLAGS = ['texels', 'take', 'tier', 'fresh', 'record'];
 
 /**
  * The count of pixels at the format under which a part may be missed by the small frames (TX-2, point 9: "a part of
@@ -100,6 +105,27 @@ export function lowestOf(frames) {
   return [...parts.values()].sort((a, b) => (a.lowStep ?? 0) - (b.lowStep ?? 0) || (a.part < b.part ? -1 : 1));
 }
 
+/**
+ * Beside lowestOf, and never in its place (TX-6, point 8): for each part that holds `leastPx` pixels as drawn or
+ * more in some frame, its lowest value over those frames alone and the frame of it (the first where two are equal),
+ * with its pixels and its count under the bar there, and the count of such frames. A frame where it holds so many
+ * and none carries a number moves no lowest; a part with such frames alone has `lowStep` null. A part that holds so
+ * many in no frame has no row. `frames` is the record's, as for lowestOf.
+ */
+export function lowestHoldingOf(frames, leastPx) {
+  const parts = new Map();
+  for (const index of Object.keys(frames).map(Number).sort((a, b) => a - b)) {
+    for (const [part, lowStep, pixels, under] of frames[index].parts) {
+      if (pixels < leastPx) continue;
+      let row = parts.get(part);
+      if (!row) parts.set(part, (row = { part, lowStep: null, frame: null, pixels: 0, under: 0, frames: 0 }));
+      row.frames += 1;
+      if (lowStep !== null && (row.lowStep === null || lowStep < row.lowStep)) Object.assign(row, { lowStep, frame: index, pixels, under });
+    }
+  }
+  return parts;
+}
+
 /** The two draws of one frame, as the page hands them on, with the list of parts asked of the page after each draw. */
 async function frameOf(session, { index, width, height, tier, word = null }) {
   const got = await session.page.evaluate(async ({ index, width, height, tier, word }) => {
@@ -155,6 +181,9 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
   const [width, height] = size;
   const heldAtM = m.texelsHeldAtM;
   if (!(typeof heldAtM === 'number' && heldAtM > 0 && Number.isFinite(heldAtM))) throw new Error('config/showcase.json does not hold quality.measures.texelsHeldAtM, a length above 0 in metres. Nothing was drawn.');
+  const leastPx = m.texelsTakeLeastPx;
+  if (!wholeAbove0(leastPx)) throw new Error('config/showcase.json does not hold quality.measures.texelsTakeLeastPx, a whole count of pixels above 0. Nothing was drawn.');
+  if (flags.record !== undefined) return fromRecord({ flags, config, name, path: recordPath ?? recordPathOf(name), numbers: { every, round, width, height, bar, heldAtM, leastPx } });
   const folder = config.performer?.build?.takesFolder;
   if (typeof folder !== 'string') throw new Error('config/showcase.json does not hold performer.build.takesFolder. Nothing was drawn.');
   const takePath = `${folder}/${name}.take.json`;
@@ -240,23 +269,61 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
     }
     record.held = held;
     keep();
-    return { lines: linesOfTake({ name, takePath, takeSha, take, tier, width, height, format, times, bar, every, round, passOne, passTwo: record.passTwo, rows, ofOne, used, kept, path, commit, held, heldAtM, seconds: (now() - started) / 1000 }), record };
+    return { lines: linesOfTake({ name, takePath, takeSha, take, tier, width, height, format, times, bar, every, round, passOne, passTwo: record.passTwo, rows, ofOne, used, kept, path, commit, held, heldAtM, leastPx, seconds: (now() - started) / 1000 }), record };
   } finally {
     await session.close();
   }
 }
 
-/** The text of a run. */
-export function linesOfTake({ name, takePath, takeSha, take, tier, width, height, format, times, bar, every, round, passOne, passTwo, rows, ofOne, used, kept, path, commit, held = [], heldAtM = null, seconds }) {
+/**
+ * `--record` (TX-6, point 8): the text of a run from its kept record alone. No page is opened, nothing is drawn and
+ * the record is not written. The record must be of a run that ended, and of the numbers the config holds now (the
+ * tier, the size, the two passes, the bar, arm's length); the commit of its site is told, not asked of the tree.
+ */
+function fromRecord({ flags, config, name, path, numbers }) {
+  if (flags.record !== true) throw new Error('--record takes no word: npm run measure -- --texels --take whole --record. Nothing was read.');
+  if (flags.fresh !== undefined) throw new Error('--record draws nothing and --fresh draws every frame again: give one of them. Nothing was read.');
+  const shownPath = path.startsWith(rootPath()) ? path.slice(rootPath().length + 1) : path;
+  if (!existsSync(path)) throw new Error(`There is no record at ${shownPath}. Make it first: npm run measure -- --texels --take ${name}. Nothing was read.`);
+  let record;
+  try { record = JSON.parse(readFileSync(path, 'utf8')); } catch { throw new Error(`The record at ${shownPath} cannot be read. Nothing was printed of it.`); }
+  const key = record?.key;
+  if (!key || !key.take || !record.frames || typeof record.frames !== 'object') throw new Error(`The record at ${shownPath} holds no key or no frames. Nothing was printed of it.`);
+  const format = { name: 'formats.sceneStill', width: config.formats.sceneStill.width, height: config.formats.sceneStill.height, fovWidthDegrees: config.formats.captureFovDegrees };
+  format.focalPx = focalPx(format.width, format.fovWidthDegrees);
+  const now = { tier: typeof flags.tier === 'string' ? flags.tier : key.tier, width: numbers.width, height: numbers.height, every: numbers.every, round: numbers.round, bar: numbers.bar, times: formatTimes(focalPx(numbers.width, config.formats.captureFovDegrees), format.focalPx), heldAtM: numbers.heldAtM };
+  const other = Object.keys(now).filter((k) => key[k] !== now[k]);
+  if (key.take.name !== name) other.push('take');
+  if (other.length > 0) throw new Error(`The record at ${shownPath} is of other numbers than the config and the flags give now (${other.join(', ')}). Nothing was printed of it. Run it again: npm run measure -- --texels --take ${name}.`);
+  // The frames of the two passes, found again from the record as the run found them.
+  const one = framesOfPassOne(key.take.frames, key.every);
+  const ended = record.passOne && record.passTwo && one.every((index) => record.frames[index]);
+  const ofOne = ended ? lowestOf(Object.fromEntries(one.map((index) => [index, record.frames[index]]))) : [];
+  const two = framesOfPassTwo(ofOne.filter((row) => row.frame !== null).map((row) => row.frame), key.round, key.take.frames, new Set(one));
+  if (!ended || !two.every((index) => record.frames[index])) throw new Error(`The record at ${shownPath} is of a run that did not end. Nothing was printed of it. Let it end: npm run measure -- --texels --take ${name}.`);
+  const used = Object.fromEntries([...one, ...two].map((index) => [index, record.frames[index]]));
+  const takePath = `${config.performer?.build?.takesFolder}/${name}.take.json`;
+  return { lines: linesOfTake({ name, takePath, takeSha: key.take.sha256, take: key.take, tier: key.tier, width: key.width, height: key.height, format, times: key.times, bar: key.bar, every: key.every, round: key.round, passOne: record.passOne, passTwo: record.passTwo, rows: lowestOf(used), ofOne, used, kept: 0, path, commit: key.commit, held: Array.isArray(record.held) ? record.held : [], heldAtM: key.heldAtM, leastPx: numbers.leastPx, seconds: null }), record };
+}
+
+/**
+ * The text of a run. `seconds` null: the text is printed from the kept record alone (`--record`), and says so.
+ *   leastPx  quality.measures.texelsTakeLeastPx: where it is given, each part's lowest over the frames where it holds
+ *            so many pixels as drawn stands beside its lowest over all frames, with both totals (TX-6, point 8)
+ */
+export function linesOfTake({ name, takePath, takeSha, take, tier, width, height, format, times, bar, every, round, passOne, passTwo, rows, ofOne, used, kept, path, commit, held = [], heldAtM = null, leastPx = null, seconds }) {
   const lines = [];
+  const shownPath = path.startsWith(rootPath()) ? path.slice(rootPath().length + 1) : path;
+  const drawnWords = seconds === null ? 'drawn by the run that made the record' : 'drawn in this run';
   const number = (step) => (step === null ? 'none' : shown(numberOfStep(step) * times));
   const read = Object.keys(used).length;
+  if (seconds === null) lines.push(`texels take: printed from the kept record alone (${shownPath}): no page is opened and nothing is drawn in this run. The record is of the site of commit ${commit ?? 'unnamed'}, which is not asked of the tree's head: the counts of frames drawn and their seconds are of the run that made it.`);
   lines.push(`texels take: the take ${name} (${takePath}, ${take.frames} frames, sha256 ${takeSha}) on the site of commit ${commit ?? 'unnamed'}, at the ${tier} tier. Each frame read is drawn twice (texels, ids) at ${width}x${height} and read for the format ${format.name}: ${format.width}x${format.height}, ${shown(format.fovWidthDegrees)} degrees wide: each number is the drawn picture's times ${Number(times.toFixed(6))}.`);
   lines.push('texels take: STATED (the lead\'s ruling TX-2 of Dec 14, 2026, point 9): the width of view of a frame is formats.captureFovDegrees of the config; a frame\'s record names no camera.');
   lines.push('texels take: STATED (the same ruling): the list of parts is asked of the page after each draw (window.showcase.testscene.parts()); a frame\'s record holds no list.');
   lines.push(`texels take: a part of fewer than ${MISSED_UNDER_PX} pixels at the format may be missed: one pixel of a frame as drawn covers ${shown((format.width / width) * (format.height / height))} pixels of the format, and the views are read at one sample in each pixel's middle.`);
-  lines.push(`texels take: pass 1: every ${every}th frame (quality.measures.texelsTakeEveryFrames): ${passOne.asked} frames, ${passOne.drawn} drawn in this run in ${passOne.seconds.toFixed(0)} s${passOne.drawn > 0 ? ` (${(passOne.seconds / passOne.drawn).toFixed(2)} s a frame)` : ''}; ${ofOne.length} parts seen.`);
-  lines.push(`texels take: pass 2: every frame of the ${round} round each part's lowest frame of pass 1 (quality.measures.texelsTakeRoundFrames), ${passTwo.runs} runs after joining, without the frames of pass 1: ${passTwo.asked} frames, ${passTwo.drawn} drawn in this run in ${passTwo.seconds.toFixed(0)} s${passTwo.drawn > 0 ? ` (${(passTwo.seconds / passTwo.drawn).toFixed(2)} s a frame)` : ''}.`);
+  lines.push(`texels take: pass 1: every ${every}th frame (quality.measures.texelsTakeEveryFrames): ${passOne.asked} frames, ${passOne.drawn} ${drawnWords} in ${passOne.seconds.toFixed(0)} s${passOne.drawn > 0 ? ` (${(passOne.seconds / passOne.drawn).toFixed(2)} s a frame)` : ''}; ${ofOne.length} parts seen.`);
+  lines.push(`texels take: pass 2: every frame of the ${round} round each part's lowest frame of pass 1 (quality.measures.texelsTakeRoundFrames), ${passTwo.runs} runs after joining, without the frames of pass 1: ${passTwo.asked} frames, ${passTwo.drawn} ${drawnWords} in ${passTwo.seconds.toFixed(0)} s${passTwo.drawn > 0 ? ` (${(passTwo.seconds / passTwo.drawn).toFixed(2)} s a frame)` : ''}.`);
   if (kept > 0) lines.push(`texels take: the record held ${kept} frames of an earlier run of the same site, take, tier and size: they were not drawn again.`);
   // Over the frames read: the classes that fail the measure, and the edge pixels.
   let standInFrames = 0; let standInMost = 0; let standInFrame = null; let edge = 0; let unmeasured = 0;
@@ -278,13 +345,28 @@ export function linesOfTake({ name, takePath, takeSha, take, tier, width, height
   const underBar = rows.filter((row) => row.lowStep === null || numberOfStep(row.lowStep) * times < bar).length;
   const atLeast = rows.filter((row) => row.atLeastMost > 0).length;
   lines.push(`texels take: ${rows.length} parts seen; the lowest of ${underBar} of them is under the bar of ${bar} (quality.measures.texelsPerPixelMin); ${atLeast} have pixels at the least the code carries (a mapping that gives a texture point no area) in some frame. This is no gate and gives no pass line.`);
-  lines.push('texels take: each part, lowest first (the part named by the ids view; its lowest: the least over the frames of the value under which 1 in 100 of its measured pixels lie; the frame of it; its pixels there; of them under the bar; then the frames it is seen in; then, apart, the most pixels at the least the code carries in one frame, with that frame and the count of such frames):');
-  rows.forEach((row, i) => lines.push(`texels take:   ${i + 1}. ${row.part}: ${number(row.lowStep)}; frame ${row.frame ?? 'none'}; ${row.pixels}; ${row.under}; seen in ${row.framesSeen}; at the least ${row.atLeastMost}${row.atLeastMost > 0 ? ` (frame ${row.atLeastFrame}, ${row.atLeastFrames} frames)` : ''}`));
+  // Beside the lowest over all frames, never in its place (TX-6, point 8): over the frames where a part holds enough pixels.
+  const holding = leastPx === null ? null : lowestHoldingOf(used, leastPx);
+  if (holding !== null) {
+    const held100 = [...holding.values()];
+    const underHolding = held100.filter((row) => row.lowStep === null || numberOfStep(row.lowStep) * times < bar).length;
+    lines.push(`texels take: beside it and never in its place (the lead's ruling TX-6 of Dec 14, 2026, point 8), over the frames alone where a part holds ${leastPx} pixels as drawn or more (quality.measures.texelsTakeLeastPx; ${Number((leastPx * (format.width / width) * (format.height / height)).toFixed(1))} at the format): ${held100.length} parts hold so many in some frame; the lowest of ${underHolding} of them is under the bar of ${bar}. This too is no gate and gives no pass line.`);
+  }
+  lines.push(`texels take: STATED (the lead's ruling TX-6 of Dec 14, 2026, point 3): a part's value in a frame, the value under which 1 in 100 lie, is reckoned over its pixels that carry a number; its pixels at the least the code carries (${AT_LEAST_WORDS}) are in no value, are counted apart, and still count under the bar.`);
+  lines.push('texels take: STATED (the same ruling, point 4): the number of a water is of its ripple mark alone, and the mark takes no account of water.rippleFade (config/look.json), by which a recipe lets a ripple go out where the picture cannot hold it.');
+  lines.push(`texels take: each part, lowest first (the part named by the ids view; its lowest: the least over the frames of the value under which 1 in 100 of its measured pixels lie; the frame of it; its pixels there; of them under the bar; then the frames it is seen in; then, apart, the most pixels at the least the code carries in one frame, with that frame and the count of such frames${holding === null ? '' : `; then, beside it, holding ${leastPx} pixels or more: its lowest over those frames alone; the frame of it; its pixels there; of them under the bar; the count of such frames`}):`);
+  const besideOf = (part) => {
+    if (holding === null) return '';
+    const row = holding.get(part);
+    if (!row) return `; holding ${leastPx} pixels or more: in no frame`;
+    return `; holding ${leastPx} pixels or more: ${number(row.lowStep)}; frame ${row.frame ?? 'none'}; ${row.pixels}; ${row.under}; in ${row.frames} frames`;
+  };
+  rows.forEach((row, i) => lines.push(`texels take:   ${i + 1}. ${row.part}: ${number(row.lowStep)}; frame ${row.frame ?? 'none'}; ${row.pixels}; ${row.under}; seen in ${row.framesSeen}; at the least ${row.atLeastMost}${row.atLeastMost > 0 ? ` (frame ${row.atLeastFrame}, ${row.atLeastFrames} frames)` : ''}${besideOf(row.part)}`));
   if (held.length === 0) lines.push(`texels take: held things (${HELD_PARTS.join(', ')}): none is seen measured in a frame read.`);
   else {
     lines.push(`texels take: the held things seen, each at its lowest frame, where the take has it and at arm's length (quality.measures.texelsHeldAtM: ${heldAtM} m from the eye, straight on): the value under which 1 in 100 of its measured pixels lie, both ways; then its pixels there and those under the bar at arm's length:`);
     for (const row of held) lines.push(`texels take:   ${row.part}: frame ${row.frame}; where the take has it ${number(row.lowStep)}; at arm's length ${row.seen ? (row.low === null ? 'none' : shown(row.low)) : 'not read'}; ${row.seen ? `${row.pixels}; ${row.under}` : 'none; none'}`);
   }
-  lines.push(`texels take: the record of what each frame read is kept at ${path.startsWith(rootPath()) ? path.slice(rootPath().length + 1) : path} (git ignores out/work); the whole run took ${seconds.toFixed(0)} s.`);
+  lines.push(`texels take: the record of what each frame read is kept at ${shownPath} (git ignores out/work); ${seconds === null ? 'nothing was drawn and the record was not written' : `the whole run took ${seconds.toFixed(0)} s`}.`);
   return lines;
 }

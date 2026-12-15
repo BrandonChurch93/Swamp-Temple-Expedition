@@ -9,6 +9,8 @@
 //                                                           ruling TX-2 of Dec 14, 2026, point 9; tools/lib/texels-take.mjs): two passes
 //                                                           of small frames at the film tier; text only, no pass line, in no gate; its
 //                                                           record, which lets a stopped run go on, lies in out/work/texels-take/
+//   npm run measure -- --texels --take whole --record        the same text from that kept record alone: nothing is drawn (the lead's
+//                                                           ruling TX-6 of Dec 14, 2026, point 8)
 // Every measure is read by code from unmarked files. Nothing is drawn on a picture or on a render to measure it:
 // the places of the patches are numbers in the record. A measure has no opinion in it and decides nothing.
 import { existsSync, readFileSync } from 'node:fs';

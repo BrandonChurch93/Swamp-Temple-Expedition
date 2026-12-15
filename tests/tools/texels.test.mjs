@@ -240,7 +240,7 @@ describe('the reader\'s text', () => {
     expect(lines[1]).toBe('texels: 11 pixels: measured 8, no surface 0, stand-in 2, no pattern 1; edge 0 (blended, read as no number). Of the pixels of no pattern, 0 are of a surface the lead has named (water that flies), let through and counted: 0.00 in 100 of the view.');
     expect(lines[2]).toMatch(/^texels: the least number: 0\.24\d texture points per pixel\.$/);
     expect(lines[3]).toBe('texels: under the bar of 1: 2 of 8 measured pixels (25.00 in 100).');
-    expect(lines[4]).toBe(`texels: the 2 parts with the lowest middle value of 2 seen (the part named by the ids view; middle; the value under which 1 in 100 of its pixels lie; pixels; of them under the bar; of them at the least the code carries, ${AT_LEAST_WORDS}, which are in neither value):`);
+    expect(lines[4]).toBe(`texels: the 2 parts with the lowest middle value of 2 seen (the part named by the ids view; middle; the value under which 1 in 100 of its pixels lie; pixels; of them under the bar; of them at the least the code carries, ${AT_LEAST_WORDS}. The two values are reckoned over the part's pixels that carry a number; those at the least are in neither value, are counted apart, and still count under the bar):`);
     expect(lines[5]).toMatch(/^texels: {3}1\. near post: 0\.24\d; 0\.24\d; 2; 2; 0$/);
     expect(lines[6]).toMatch(/^texels: {3}2\. far wall: 3\.9\d; 3\.9\d; 6; 0; 0$/);
     // The two numbers of the match stand in the tool's own file, and the output names them (TX-2, point 6 d).
@@ -292,7 +292,7 @@ describe('the reader\'s text', () => {
     // Only a water that is seen is named.
     expect(got.waters).toEqual(['swamp water']);
     const line = linesOf(got, { view: 'v', tier: 'film', format, drawn }).find((l) => l.startsWith('texels: water'));
-    expect(line).toBe(`texels: water (swamp water): the number of a water is of its ripple pattern alone: one texture point of it is the finest length its recipe draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more (TEXEL_WATER_SHARE of src/world/texel-code.mjs). What a water mirrors is not counted.`);
+    expect(line).toBe(`texels: water (swamp water): the number of a water is of its ripple pattern alone: one texture point of it is the finest length its recipe draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more (TEXEL_WATER_SHARE of src/world/texel-code.mjs). What a water mirrors is not counted. The mark takes no account of water.rippleFade (config/look.json), by which a recipe lets a ripple go out where the picture cannot hold it.`);
     expect(linesOf(readTexels({ ...made(many(6, encodeNumber(4), 'far wall')), parts: ['far wall'], bar }), { view: 'v', tier: 'film', format, drawn }).some((l) => l.startsWith('texels: water'))).toBe(false);
   });
 

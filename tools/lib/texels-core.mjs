@@ -242,7 +242,7 @@ export function linesOf(got, { view, tier, format, drawn, heldAtM = null, readAt
   lines.push(`texels: under the bar of ${got.bar}: ${got.underBar} of ${c.measured} measured pixels (${hundredths(got.underShare)}).`);
   const rowOf = (row) => `${row.middle === null ? 'none' : shown(row.middle)}; ${row.low === null ? 'none' : shown(row.low)}; ${row.pixels}; ${row.under}; ${row.atLeast}`;
   if (got.lowest.length > 0) {
-    lines.push(`texels: the ${got.lowest.length === 10 ? 'ten' : got.lowest.length} parts with the lowest middle value of ${got.parts.length} seen (the part named by the ids view; middle; the value under which 1 in 100 of its pixels lie; pixels; of them under the bar; of them at the least the code carries, ${AT_LEAST_WORDS}, which are in neither value):`);
+    lines.push(`texels: the ${got.lowest.length === 10 ? 'ten' : got.lowest.length} parts with the lowest middle value of ${got.parts.length} seen (the part named by the ids view; middle; the value under which 1 in 100 of its pixels lie; pixels; of them under the bar; of them at the least the code carries, ${AT_LEAST_WORDS}. The two values are reckoned over the part's pixels that carry a number; those at the least are in neither value, are counted apart, and still count under the bar):`);
     got.lowest.forEach((row, i) => lines.push(`texels:   ${i + 1}. ${row.part}: ${rowOf(row)}`));
   } else lines.push('texels: no part is named: no measured pixel, or no ids view of the still.');
   if (heldAtM !== null) {
@@ -256,7 +256,7 @@ export function linesOf(got, { view, tier, format, drawn, heldAtM = null, readAt
       }
     }
   }
-  if (got.waters.length > 0) lines.push(`texels: water (${got.waters.join(', ')}): the number of a water is of its ripple pattern alone: one texture point of it is the finest length its recipe draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more (TEXEL_WATER_SHARE of src/world/texel-code.mjs). What a water mirrors is not counted.`);
+  if (got.waters.length > 0) lines.push(`texels: water (${got.waters.join(', ')}): the number of a water is of its ripple pattern alone: one texture point of it is the finest length its recipe draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more (TEXEL_WATER_SHARE of src/world/texel-code.mjs). What a water mirrors is not counted. The mark takes no account of water.rippleFade (config/look.json), by which a recipe lets a ripple go out where the picture cannot hold it.`);
   if (got.parts.length > 0) lines.push(`texels: a pixel is given to a part where one share of the part's colour in the ids view gives the pixel's three bytes, each within ${ID_SLACK} of a count (ID_SLACK), at a share of ${ID_LEAST_SHARE} or more (ID_LEAST_SHARE): tools/lib/texels-core.mjs.`);
   for (const row of got.noPattern) lines.push(`texels: no pattern${row.ruled ? ', named by the lead\'s ruling and let through' : ', which no ruling names: it fails'}: ${row.name}: ${row.pixels} pixels (${hundredths(got.pixels > 0 ? row.pixels / got.pixels : null)} of the view).`);
   const said = `${got.bar} texture points per pixel, or more, on everything in a judged view (quality.measures.texelsPerPixelMin)`;
