@@ -42,13 +42,23 @@ const each = { environment: 'node', testTimeout: 120000, passWithNoTests: false 
  */
 export const ownBuilds = { setupFiles: ['tests/setup/own-builds.mjs'], globalSetup: ['tests/setup/own-builds-end.mjs'] };
 
+/**
+ * The count of workers as typed (VITEST_MAX_WORKERS). The runner writes that name over the count of every project,
+ * `pages` among them, and page files then run side by side. So it is read here once and taken out of the runner's
+ * own process, and handed to the root and to `others` as a plain setting; `pages` keeps to one by its own row.
+ */
+const typed = Number.parseInt(process.env.VITEST_MAX_WORKERS ?? '', 10);
+delete process.env.VITEST_MAX_WORKERS;
+const workers = typed > 0 ? { maxWorkers: typed } : {};
+
 export default defineConfig({
   test: {
     include,
     exclude,
     ...each,
+    ...workers,
     projects: [
-      { test: { name: 'others', include, exclude: [...exclude, ...pageFiles], ...each, ...ownBuilds } },
+      { test: { name: 'others', include, exclude: [...exclude, ...pageFiles], ...each, ...ownBuilds, ...workers } },
       { test: { name: 'pages', include: pageFiles, exclude, ...each, ...ownBuilds, fileParallelism: false } },
     ],
   },
