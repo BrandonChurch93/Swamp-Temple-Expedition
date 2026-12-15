@@ -165,6 +165,8 @@ tests/core/loading.test.ts
 tests/core/look-gather.test.ts
 tests/core/look-keys.test.ts
 tests/core/no-wall-clock.test.ts
+tests/core/over-canvas-page.test.mjs
+tests/core/over-canvas.test.ts
 tests/core/pack-model.test.mjs
 tests/core/packed-model.test.mjs
 tests/core/page-lines.test.ts
