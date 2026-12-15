@@ -302,7 +302,9 @@ describe('the drawing of a room at a shudder', () => {
         // last of its rattleSeconds. Outside those ticks that root stands at rest too (./whip.test.ts holds the root itself).
         const whipped = new Set(whipsOfWalk.filter((w) => w.unit === unit && tick > w.tick && tick - w.tick < whole).map((w) => w.part));
         if (!any) expect(list.map((thing, i) => (isModel(thing) && whipped.has(thing.part) ? rest[i] : thing)), `${unit} at tick ${tick}`).toEqual(rest);
-        for (const [i, was] of rest.entries()) if (isModel(was) && JSON.stringify(list[i]) !== JSON.stringify(was)) movedParts.add(was.part);
+        // A thing is seen to move only at a tick at which no whip of its own runs (the lead's ruling EC-14, point 2b): so the one
+        // whipped root of the hall and of the log run is seen to move by a shudder, as it was before the whip was built.
+        for (const [i, was] of rest.entries()) if (isModel(was) && !whipped.has(was.part) && JSON.stringify(list[i]) !== JSON.stringify(was)) movedParts.add(was.part);
       }
       expect(faults, unit).toEqual([]);
       expect([...movedParts].sort(), unit).toEqual([...rattlersOf(sources, unit).keys()].sort());

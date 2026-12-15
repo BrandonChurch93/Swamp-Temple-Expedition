@@ -49,6 +49,11 @@ function modelsOf(unit: string, state: WorldState, of: World = world, slot: unkn
   const list = drawings[unit].draw(slot as never, state.tick, of) as DrawThing[];
   return new Map(list.flatMap((thing): [string, readonly number[]][] => (thing.is === 'model' ? [[thing.part, thing.pose.p]] : [])));
 }
+/** One model of a room's list at a state, by its part: the whole thing as it is handed to be drawn. */
+function thingOf(unit: string, state: WorldState, part: string, slot: unknown = state.slots[unit]): Extract<DrawThing, { is: 'model' }> {
+  const list = drawings[unit].draw(slot as never, state.tick, world) as DrawThing[];
+  return list.find((thing): thing is Extract<DrawThing, { is: 'model' }> => thing.is === 'model' && thing.part === part)!;
+}
 /** A slot without its marks of the whips. */
 const unwhipped = (slot: unknown): unknown => { const { whipped: _was, ...rest } = slot as Record<string, unknown>; return rest; };
 
@@ -114,6 +119,9 @@ describe('the whip of a root (E10), heard and not seen', () => {
         const off = Math.hypot(p[0] - rest[0], p[2] - rest[2]);
         expect(p[1], `tick ${t}`).toBe(rest[1]);
         expect(off, `tick ${t}`).toBeLessThanOrEqual(cues.rattleM + FLOAT_M);
+        // Unturned, and changed in nothing but its place (the lead's ruling EC-14, point 2a): the root with its place set back is the root at rest.
+        const [thing, atRest] = [thingOf(w.unit, state, w.root.part), thingOf(w.unit, state, w.root.part, bare)];
+        expect({ ...thing, pose: { ...thing.pose, p: atRest.pose.p } }, `tick ${t}`).toStrictEqual(atRest);
         most = Math.max(most, off);
         // What the whip alone adds: the root with the whips' marks against the root without them.
         const by = Math.hypot(p[0] - without.get(w.root.part)![0], p[2] - without.get(w.root.part)![2]);
