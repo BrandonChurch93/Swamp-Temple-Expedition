@@ -25,6 +25,7 @@ import { describe, expect, it } from 'vitest';
 import { pageFiles } from '../../vitest.config.ts';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { buildsTheSite, testFilesOf } from '../../tools/lib/own-builds.mjs';
+import { RULE_SIX, refusalOfTypedWords, refuseTypedWords, typedWordsOfTheRunner } from '../../tools/lib/typed-words.mjs';
 
 /** What the asked process prints: one line, the settings as the runner has settled them for the tree's own file. */
 const MARK = 'SETTLED ';
@@ -292,8 +293,8 @@ describe('the test files that start a tool that starts a browser', () => {
  * The words of rule (vi) as the runner's command line takes them, in either way of writing a name: the word that
  * turns the running of files side by side on, and the words that set isolate, the order of groups, the pool,
  * sequence.concurrent or maxConcurrency. The word that turns the running side by side off is none of them.
+ * The six patterns (RULE_SIX) stand in tools/lib/typed-words.mjs, the one place: vitest.config.ts reads them there too.
  */
-const RULE_SIX = [/--file-?parallelism\b/i, /--(?:no-)?isolate\b/i, /--sequence\.group-?order\b/i, /--pool\b/i, /--sequence\.concurrent\b/i, /--max-?concurrency\b/i];
 const ruleSixWordsOf = (row) => RULE_SIX.map((word) => word.exec(String(row))?.[0]).filter(Boolean);
 
 /** True where a row names a start of the runner: the runner's name with its word `run`, or the command of package.json. */
@@ -325,5 +326,82 @@ describe('no command of the tree that starts the runner types a word of rule (vi
     expect(rows.filter(({ where }) => where.startsWith('tools/lib/gate-core.mjs row ')).length).toBeGreaterThan(0);
     const typed = [...commands, ...rows].flatMap(({ where, row }) => ruleSixWordsOf(row).map((word) => `${where} types ${word}`));
     expect(typed).toEqual([]);
+  });
+});
+
+/**
+ * A run whose own typed command holds a word of rule (vi) does not start (the lead's order of Dec 15, 2026,
+ * 1:56 PM MT): vitest.config.ts calls `refuseTypedWords` of tools/lib/typed-words.mjs near its head. The limit, in
+ * one sentence: only the words of the runner's own command are read, so a process that starts the runner by its
+ * function with settings in hand, as the asked process above does, and a run under another config file are not refused.
+ */
+describe('a typed command that holds a word of rule (vi) starts no run', () => {
+  // The fourteen commands of the two lists above, typed again here: the ten with the word each holds, as it was typed.
+  it.each([
+    ['vitest run --fileParallelism', '--fileParallelism'], ['vitest run --file-parallelism', '--file-parallelism'], ['vitest run --no-isolate', '--no-isolate'], ['vitest run --isolate=false', '--isolate=false'],
+    ['vitest run --sequence.groupOrder=1', '--sequence.groupOrder=1'], ['vitest run --pool=vmThreads', '--pool=vmThreads'], ['vitest run --pool forks', '--pool'], ['vitest run --sequence.concurrent', '--sequence.concurrent'],
+    ['vitest run --maxConcurrency=2', '--maxConcurrency=2'], ['vitest run --max-concurrency 2', '--max-concurrency'],
+  ])('refused, with its word named: %s', (command, word) => {
+    const sentence = refusalOfTypedWords(command.split(' '));
+    expect(sentence).toBeTypeOf('string');
+    expect(sentence.startsWith(`The typed command holds ${JSON.stringify(word)}, and no run starts.`), sentence).toBe(true);
+    expect(sentence.split('\n')).toHaveLength(1);
+  });
+
+  it.each([['vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs'], ['vitest run --maxWorkers=1 tests/tools/gate.test.mjs'], ['vitest run --no-file-parallelism'], ['vitest run -t isolate tests/a-pool.test.ts']])('not refused: %s', (command) => {
+    expect(refusalOfTypedWords(command.split(' '))).toBeNull();
+  });
+
+  it('names every word of the rule a command holds, each once and in the order typed', () => {
+    expect(refusalOfTypedWords(['run', '--pool=threads', 'tests/a.test.mjs', '--no-isolate'])).toMatch(/^The typed command holds "--pool=threads" and "--no-isolate", and no run starts\. /);
+  });
+
+  // A typed word is read alone and must begin with a word of the rule. (The reading of the tree's own rows above
+  // takes a row as one text and would find the word in such a name; no row of the tree holds one.)
+  it.each([['tests/tools/a--pool.test.mjs'], ['tests/--isolate/a.test.ts'], ['notes--file-parallelism.test.mjs'], ['--reporter=--pool'], ['--poolOptions.forks.singleFork'], ['--isolated']])('a path or a word that merely holds a word of the rule is not refused: %s', (word) => {
+    expect(refusalOfTypedWords(['run', word])).toBeNull();
+    expect(() => refuseTypedWords(['node', '/a/node_modules/vitest/vitest.mjs', 'run', word])).not.toThrow();
+  });
+
+  it('reads the words of the runner\'s own command, by each of its entries, and of no other process', () => {
+    for (const entry of ['/a/node_modules/.bin/vitest', '/a/node_modules/vitest/vitest.mjs', 'C:\\a\\node_modules\\vitest\\vitest.mjs', '/a/node_modules/vitest/dist/cli.js', 'vitest']) {
+      expect(typedWordsOfTheRunner(['node', entry, 'run', '--pool=threads']), entry).toEqual(['run', '--pool=threads']);
+      expect(() => refuseTypedWords(['node', entry, 'run', '--pool=threads']), entry).toThrow('The typed command holds "--pool=threads", and no run starts.');
+      expect(() => refuseTypedWords(['node', entry, 'run', '--no-file-parallelism', '--maxWorkers=1']), entry).not.toThrow();
+    }
+    // A worker of the runner; the asked process of this file, whose words stand right after node; a tool; node alone.
+    for (const argv of [['node', '/a/node_modules/vitest/dist/workers/forks.js'], ['node', '--pool=threads'], ['node', '--fileParallelism', '--no-isolate'], ['node', '/a/tools/gate.mjs', '--pool=threads'], ['node', '/a/tests/vitest-notes.mjs', '--pool'], ['node']]) {
+      expect(typedWordsOfTheRunner(argv), argv.join(' ')).toEqual([]);
+      expect(() => refuseTypedWords(argv), argv.join(' ')).not.toThrow();
+    }
+  });
+
+  /**
+   * A start of the runner's own entry in the tree, with `words` typed after `run`. Every started run here names one
+   * test file by a name no file has, so no test file is run by it whatever the config answers, and it is started
+   * without the names a child run is started without: no typed count of workers goes with it.
+   */
+  const noFile = 'tests/tools/no-file-of-this-name--pool.test.mjs';
+  function started(words) {
+    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(VITEST|VITE_|TEST$|NODE_ENV$)/.test(name)));
+    const got = spawnSync(process.execPath, [rootPath('node_modules', 'vitest', 'vitest.mjs'), 'run', noFile, ...words], { cwd: rootPath(), encoding: 'utf8', env: { ...env, NO_COLOR: '1' } });
+    return { status: got.status, said: `${got.stdout}${got.stderr}` };
+  }
+  const NO_FILES = 'No test files found';
+
+  it('the config itself reads its typed command: a run with an allowed word and a file name that holds a word is not refused', () => {
+    expect(existsSync(rootPath(...noFile.split('/')))).toBe(false);
+    const got = started(['--no-file-parallelism']);
+    // The config was read to its end and the runner looked for the file: it answers that there is none.
+    expect(got.said).toContain(NO_FILES);
+    expect(got.said).not.toContain('The typed command holds');
+    expect(got.status).not.toBe(0);
+  });
+
+  it.each([['--pool=threads'], ['--fileParallelism']])('the config itself refuses a started run that types %s, before the runner looks for a file', (word) => {
+    const got = started([word]);
+    expect(got.status, got.said).not.toBe(0);
+    expect(got.said).toContain(`The typed command holds ${JSON.stringify(word)}, and no run starts.`);
+    expect(got.said).not.toContain(NO_FILES);
   });
 });
