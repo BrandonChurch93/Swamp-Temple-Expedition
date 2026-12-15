@@ -211,8 +211,9 @@ all of them; FF-70 ruled the end sheets and lifted FF-50, point 1 for these thre
   and 76 (90) at the further aims down to 0 (0) and 0 (0), and the ceilings beside stand at 0 (FF-70); (3) the
   band beside a rectangle is 0.10 and no longer 0.15 (FF-73, point 4). The row
   `through an opening the layout names` now reads 29200 (27994) at the kept aims and 2877 (2874) at the further
-  aims. WHAT IS NOT MENDED: the looks that end short of the plane on unit roots' stone, 17999 (16617) and
-  2847 (2836), held by their ceilings and no lower; see the one open row of the openings below.
+  aims; of the fall at the kept aims, 23 (18) are the third pass's, at the side doorway (see that pass above).
+  WHAT IS NOT MENDED: the looks that end short of the plane on unit roots' stone, 17999 (16617) and 2847 (2836),
+  held by their ceilings and no lower; see the one open row of the openings below.
 - TWO ROWS FOR THE QUALITY PASS (FF-58, row 3 (f)), measured on the files of `52568df8`, which the third pass did
   not touch at the stair's mouth:
   1. The sight lines that pass between 0.05 and 0.10 beside the rectangle of the stair's mouth. The case allows
