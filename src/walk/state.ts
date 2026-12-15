@@ -848,10 +848,10 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   let dx = hx - wasX;
   let dz = hz - wasZ;
   const length = Math.hypot(inputs.move.forward, inputs.move.right);
-  // After a set-back the move of the inputs is taken as none while the flash runs, and after it till his push has
-  // read at rest for a count of ticks or a count of seconds has passed (WalkerPart.stands): a push held through a
-  // set-back walks him into no second one. His turn, his head and his hands are taken as ever, and what carries
-  // him carries him on.
+  // After a set-back the move of the inputs is taken as none for as long as a flash runs, whether this set-back laid
+  // one or not, and after it till his push has read at rest for a count of ticks or a count of seconds has passed
+  // (WalkerPart.stands): a push held through a set-back walks him into no second one. His turn, his head and his
+  // hands are taken as ever, and what carries him carries him on.
   const stands = before.walker.flashTicks > 0 || before.walker.stands !== undefined;
   const share = stands ? 0 : Math.min(1, length);
   let gait: WalkerPart['gait'] = 'still';
@@ -1019,13 +1019,19 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     if (head.cue) events.push({ kind: 'cue', ...head.cue, p: [at.head.p[0], at.head.p[1], at.head.p[2]] });
     state = { ...state, walker: { ...at, ...(trod.trodM > 0 ? { trodM: trod.trodM } : {}), ...(head.under ? { headUnder: true as const } : {}) } };
   }
-  // The stand after a set-back (WalkerPart.stands): a set-back begins it; it ends when his push has read at rest for
-  // walk.build.setBackRestTicks in a row, or walk.build.setBackStandSeconds after the flash went out, whichever comes first.
-  if (events.some((e) => e.kind === 'setBack')) state = { ...state, walker: { ...state.walker, stands: { restTicks: 0, outTicks: 0 } } };
+  // The stand after a set-back (WalkerPart.stands): a set-back begins it, with a flash or without. It lasts as long
+  // as a flash runs (danger.flashSeconds), and then till his push has read at rest for walk.build.setBackRestTicks
+  // in a row since the set-back, or walk.build.setBackStandSeconds after that time was out, whichever comes first.
+  // A set-back that laid a flash is held by the flash's own count; one that laid none holds him as long in `holdTicks`.
+  const drawn = events.some((e) => e.kind === 'setBack' && e.flashTicks > 0);
+  if (events.some((e) => e.kind === 'setBack')) state = { ...state, walker: { ...state.walker, stands: { restTicks: 0, outTicks: 0, ...(drawn ? {} : { holdTicks: Math.round(cfg.danger.flashSeconds / world.tickSeconds) }) } } };
   else if (before.walker.stands) {
-    const restTicks = length > 0 ? 0 : before.walker.stands.restTicks + 1;
-    const outTicks = before.walker.flashTicks > 0 ? 0 : before.walker.stands.outTicks + 1;
-    if (restTicks < cfg.walk.build.setBackRestTicks && outTicks < Math.round(cfg.walk.build.setBackStandSeconds / world.tickSeconds)) state = { ...state, walker: { ...state.walker, stands: { restTicks, outTicks } } };
+    const was = before.walker.stands;
+    const holdTicks = Math.max(0, (was.holdTicks ?? 0) - 1);
+    // A rest that was whole once stays whole: he who let go for the count inside that time walks as it ends.
+    const restTicks = was.restTicks >= cfg.walk.build.setBackRestTicks ? was.restTicks : length > 0 ? 0 : was.restTicks + 1;
+    const outTicks = (was.holdTicks ?? 0) > 0 || before.walker.flashTicks > 0 ? 0 : was.outTicks + 1;
+    if (holdTicks > 0 || (restTicks < cfg.walk.build.setBackRestTicks && outTicks < Math.round(cfg.walk.build.setBackStandSeconds / world.tickSeconds))) state = { ...state, walker: { ...state.walker, stands: { restTicks, outTicks, ...(holdTicks > 0 ? { holdTicks } : {}) } } };
   }
   // The floor under the flash (WalkerPart.flashApart): a flash that began in this tick sets it whole; else it falls by one, and at 0 it is left out.
   const flashApart = events.some((e) => e.kind === 'setBack' && e.flashTicks > 0) ? Math.round(cfg.walk.build.flashApartSeconds / world.tickSeconds) : Math.max(0, (before.walker.flashApart ?? 0) - 1);

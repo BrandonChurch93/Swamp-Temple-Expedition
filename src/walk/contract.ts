@@ -203,15 +203,15 @@ export interface WalkerPart {
   /** The ticks of the flash that are left; 0 when no flash runs. */
   flashTicks: number;
   /**
-   * The stand after a set-back: there from the tick of the set-back till the first of two, `restTicks` at
-   * walk.build.setBackRestTicks (the ticks in a row whose inputs held no move, TickInputs.move, since the
-   * set-back) or `outTicks` at walk.build.setBackStandSeconds (the ticks since the flash went out). While it is
-   * there, and while the flash runs (`flashTicks` over 0 in the state before), the move of the inputs is taken as
-   * none: he stands where the set-back put him. The turn, the head and the hands are taken as ever, and what
-   * carries him carries him on (kit/02-SUBJECT.md, How danger works: one short flash, never a strobe; the lead's
-   * rulings VD-12 and VD-14 of Dec 14, 2026). Left out where he does not stand so.
+   * The stand after a set-back: he stands for the ticks of danger.flashSeconds, by the flash's own count where
+   * the set-back laid one and by `holdTicks`, counted down, where it laid none; then till the first of two,
+   * `restTicks` at walk.build.setBackRestTicks (the ticks in a row whose inputs held no move, TickInputs.move,
+   * since the set-back) or `outTicks` at walk.build.setBackStandSeconds (the ticks since that time was out).
+   * While it is there, and while a flash runs, the move of the inputs is taken as none: he stands where the
+   * set-back put him. The turn, the head and the hands are taken as ever, and what carries him carries him on
+   * (How danger works; the lead's rulings VD-12, VD-14 and VD-19 of Dec 14, 2026). Left out where he does not.
    */
-  stands?: { restTicks: number; outTicks: number };
+  stands?: { restTicks: number; outTicks: number; holdTicks?: number };
   /**
    * The floor under the flash: the ticks that have yet to pass before a set-back may lay a new flash, counted
    * down by one a tick from walk.build.flashApartSeconds in the tick a flash began. A set-back that comes while
