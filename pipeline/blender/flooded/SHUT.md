@@ -98,3 +98,10 @@ Dec 14, 2026, by the case's own casting against the files of `agent/flooded-floo
   sight lines leave by the wall's outer side at z -28.62 and pass the plane at 1.93 to 2.11 across, beyond the
   wall's box, and 0 (1) passes at 3.56 up, over what a file may reach. The sheet behind the inner side reads 0 (0)
   without it.
+- The case's row of the openings counted looks through the worn hall end of the stair side walls as allowed. The
+  case lets a look pass within 0.15 beside an opening's rectangle. With the hall-end sheets laid, the row
+  `through an opening the layout names` fell from 54091 (54570) to 37973 (37464) at the kept aims and from
+  4285 (4315) to 2953 (2964) at the further aims, all of it in `From the hall, down the stair, onto roots`. Cast
+  on from behind the sheets, those 16118 (17106) and 1332 (1351) looks pass the plane of the stair's mouth at
+  1.21 to 1.35 from the middle; none within the opening's own 1.2. No number of the case was changed for it; a
+  finding for the case, not mended here.
