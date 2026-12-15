@@ -281,3 +281,74 @@ describe('which number was read, and from which of the two sources', () => {
     expect(Number.isFinite(here.gb) && here.gb > 0).toBe(true);
   });
 });
+
+// The lead's ruling FC-23 of Dec 14, 2026, point 3 (the builder's P2): a long wait is seen, not silent.
+describe('a lane that waits says so again each time the seconds have gone by', () => {
+  /** A stand-in clock: `tick()` lets the seconds go by once for every row that runs; `running` counts the rows that run. */
+  const clockOf = () => { const clock = { fns: new Set(), asked: [], stopped: 0 }; clock.every = (seconds, fn) => { clock.asked.push(seconds); clock.fns.add(fn); return () => { if (clock.fns.delete(fn)) clock.stopped += 1; }; }; clock.tick = () => { for (const fn of [...clock.fns]) fn(); }; return clock; };
+
+  it('names who waits, how long by now and for how many open pages, refuses nothing, and is silent once the lane goes on', async () => {
+    const clock = clockOf();
+    const said = [];
+    // At rest 7; with one page open 2.5; after its release 7 again.
+    const reads = [7, 2.5, 7];
+    let at = 0;
+    const gate = pageGate({ pageGb: 5, available: () => reads[Math.min(at++, reads.length - 1)], say: (line) => said.push(line), waitRowSeconds: 600, waitRowAt: 'tools.film.trial.frameSeconds', every: clock.every });
+    const first = await gate.enter('chunk a');
+    // A lane that passes at once starts no clock.
+    expect([clock.asked, clock.fns.size]).toEqual([[], 0]);
+    const second = gate.enter('chunk b');
+    expect(await stateOf(second)).toBe('waits');
+    expect(clock.asked).toEqual([600]);
+    expect(said).toEqual(['chunk b waits: 1 page(s) are open and one more does not fit (2.50 GB free now, 2.00 GB by the reckoning of 5 GB a page, tools.film.trial.pageMemoryGb); it goes on when a page is closed']);
+    clock.tick();
+    clock.tick();
+    expect(said.slice(1)).toEqual([
+      'chunk b still waits: 600 s by now, for 1 open page(s), until one of them is closed (a row every 600 s, tools.film.trial.frameSeconds; nothing is refused by it)',
+      'chunk b still waits: 1200 s by now, for 1 open page(s), until one of them is closed (a row every 600 s, tools.film.trial.frameSeconds; nothing is refused by it)',
+    ]);
+    // The row refused nothing: the lane still waits, the first page is still open.
+    expect(await stateOf(second)).toBe('waits');
+    expect(gate.open()).toBe(1);
+    first();
+    const release = await second;
+    expect(said.at(-1)).toBe('chunk b goes on: a page was closed and one fits now');
+    // The clock of the lane is stopped: seconds that go by now say nothing.
+    expect([clock.fns.size, clock.stopped]).toEqual([0, 1]);
+    clock.tick();
+    expect(said).toHaveLength(4);
+    release();
+    expect(gate.open()).toBe(0);
+  });
+
+  it('is stopped where the lane that waited is refused in the end, starts once for a lane woken twice, and no row is said where no seconds are handed in', async () => {
+    const clock = clockOf();
+    const said = [];
+    // At rest 7; with one page open 2.5; after its release 4: not even one fits, and the lane that waited is refused.
+    const reads = [7, 2.5, 4];
+    let at = 0;
+    const gate = pageGate({ pageGb: 5, available: () => reads[Math.min(at++, reads.length - 1)], say: (line) => said.push(line), waitRowSeconds: 30, every: clock.every });
+    const first = await gate.enter('chunk a');
+    const second = gate.enter('chunk b');
+    expect(await stateOf(second)).toBe('waits');
+    clock.tick();
+    expect(said.at(-1)).toBe('chunk b still waits: 30 s by now, for 1 open page(s), until one of them is closed (a row every 30 s; nothing is refused by it)');
+    first();
+    await expect(second).rejects.toThrow('chunk b: no page is opened: 4.00 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb): not even one fits');
+    expect([clock.asked, clock.fns.size, clock.stopped]).toEqual([[30], 0, 1]);
+    // With no seconds handed in the gate is as it was: no clock is asked for.
+    const quiet = clockOf();
+    const rows = [];
+    let n = 0;
+    const plain = pageGate({ pageGb: 5, available: () => [7, 2.5, 7][Math.min(n++, 2)], say: (line) => rows.push(line), every: quiet.every });
+    const one = await plain.enter('chunk a');
+    const two = plain.enter('chunk b');
+    expect(await stateOf(two)).toBe('waits');
+    expect(quiet.asked).toEqual([]);
+    one();
+    (await two)();
+    expect(rows).toHaveLength(2);
+    // The seconds are a number above 0.
+    for (const waitRowSeconds of [0, -1, '600', NaN]) expect(() => pageGate({ pageGb: 5, available: () => 8, waitRowSeconds, waitRowAt: 'tools.film.trial.frameSeconds' })).toThrow(/^the seconds between two rows of a lane that waits are a number above 0 \(tools\.film\.trial\.frameSeconds\)/);
+  });
+});

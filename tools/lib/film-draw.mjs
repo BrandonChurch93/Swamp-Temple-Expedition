@@ -31,6 +31,10 @@
 //
 // It opens one page for a chunk and closes it behind the chunk. The lanes of a run are the command's (film-run.mjs).
 // Where a gate of the memory is handed in (the trial's: tools/lib/page-memory.mjs), no page is opened before it is passed.
+// Where a bound of one frame's drawing is handed in (the trial's: `tools.film.trial.frameSeconds`; the lead's ruling
+// FC-23 of Dec 14, 2026, point 3), a frame that is not drawn within it fails its chunk in words, the page is closed and
+// the gate is given back: so every open page ends, and with it every wait at the gate. The frames drawn before it stay
+// with their list, as after any stop that is not a fallen context.
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { rootPath } from './config.mjs';
@@ -40,6 +44,15 @@ import { sha256Of, sha256OfFile } from './record.mjs';
 import { openTake } from './take-frames.mjs';
 
 const FRAME = /^frame-\d{6}\.png$/;
+/** A frame that was not drawn within the bound handed to the drawer. */
+export class FrameTooLong extends Error {}
+/** Calls `fn` once `seconds` have gone by; gives the function that calls it off. */
+const afterSeconds = (seconds, fn) => { const timer = setTimeout(fn, seconds * 1000); return () => clearTimeout(timer); };
+/** `promise` as it settles, or the error of `late()` once `seconds` have gone by first; with no bound (null), `promise` itself. */
+const within = (promise, seconds, after, late) => (seconds === null ? promise : new Promise((resolve, reject) => {
+  const stop = after(seconds, () => reject(late()));
+  promise.then((value) => { stop(); resolve(value); }, (error) => { stop(); reject(error); });
+}));
 /** The name the film command wants for the frame at `index` of a chunk. */
 export const frameName = (index) => `frame-${String(index).padStart(6, '0')}.png`;
 /** The one view the page draws. */
@@ -122,10 +135,16 @@ export function chunkFaults({ chunk, settings, read = null }) {
  * in, is asked before every frame and throws where the disk is short; `say(line)` takes the rows of words; `gate`,
  * where one is handed in ({ enter(who) } resolving to a release: tools/lib/page-memory.mjs), is passed before a page
  * is opened and released behind it: it waits where one more page does not fit in memory and refuses where none does.
+ * `frameSeconds`, where one is handed in, is the most seconds the drawing of one frame may take (`frameSecondsAt`
+ * names the key it was read at, for the words): a frame that passes it fails the chunk with a FrameTooLong, the page
+ * is closed and the gate given back, and the frames drawn before it stay with their list. With none (null) a frame
+ * is waited for as long as it takes, as before. `after(seconds, fn)` is the clock, for tests.
  * Returns `draw(chunk, settings)`, which gives { id, frames, drawn, kept, seconds: [each frame drawn] }.
  */
-export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, gate = null }) {
+export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, gate = null, frameSeconds = null, frameSecondsAt = null, after = afterSeconds }) {
   if (typeof load !== 'function' || typeof readTake !== 'function') throw new Error('the drawer of the film is handed the page\'s side (load) and the reader of a take (readTake)');
+  if (frameSeconds !== null && (typeof frameSeconds !== 'number' || !Number.isFinite(frameSeconds) || !(frameSeconds > 0))) throw new Error(`the bound of one frame's drawing is a number of seconds above 0${frameSecondsAt ? ` (${frameSecondsAt})` : ''}; ${JSON.stringify(frameSeconds)} was given`);
+  const bound = `${frameSeconds} s${frameSecondsAt ? ` (${frameSecondsAt})` : ''}`;
   return async function draw(chunk, settings) {
     const refuse = (faults) => { throw new Error(`chunk ${chunk?.id}: nothing of it is drawn: ${faults.join('; ')}`); };
     const first = chunkFaults({ chunk, settings });
@@ -160,11 +179,19 @@ export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, ga
       if (error instanceof ContextFell) throw new ContextFell(`chunk ${chunk.id} failed: ${error.message} No frame of this start was drawn. ${kept.length === 0 ? 'No frame of the chunk was kept from an earlier start, and none lies in its folder.' : `The ${kept.length} frame(s) kept from an earlier start stay, with the list of them: each passed the question in the start that drew it, and its sha256 is held against its row at the next start.`}`, error.answer);
       throw error;
     }
+    let tooLong = false;
     try {
       for (const i of todo) {
         room();
         const index = from + i;
-        const drawn = await page.frame(index);
+        const asked = page.frame(index);
+        // A frame that comes after its bound is no one's any more: its end, whatever it is, is taken and dropped.
+        if (frameSeconds !== null) asked.catch(() => {});
+        const drawn = await within(asked, frameSeconds, after, () => {
+          tooLong = true;
+          const there = Object.keys(list.frames).length;
+          return new FrameTooLong(`chunk ${chunk.id} failed: frame ${index} of the take (${i + 1} of ${chunk.frames}) was not drawn within ${bound}. The page is closed and its place at the gate of the memory is given back. ${there === 0 ? 'No frame of the chunk is kept.' : `The ${there} frame(s) of the chunk drawn before it stay in ${chunk.framesFolder} with their list, and the next start draws the rest alone.`}`);
+        });
         writeFileSync(join(folder, frameName(i)), drawn.png);
         list.frames[frameName(i)] = sha256Of(drawn.png);
         writeList();
@@ -180,7 +207,19 @@ export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, ga
       }
       throw error;
     } finally {
-      try { await page.close(); } finally { release(); }
+      if (!tooLong) {
+        try { await page.close(); } finally { release(); }
+      } else {
+        // The page that did not draw in time may not close in time either: its closing gets the same bound, the gate
+        // is given back whatever became of it, and the error that stands is the frame's.
+        try {
+          const closing = Promise.resolve().then(() => page.close());
+          closing.catch(() => {});
+          await within(closing, frameSeconds, after, () => new Error(`it did not close within ${bound} either`));
+        } catch (error) {
+          say(`film: chunk ${chunk.id}: the page that did not draw in time was not closed (${error.message}); the gate is given back all the same, and it reads the memory the machine can give before the next page`);
+        } finally { release(); }
+      }
     }
     return { id: chunk.id, frames: chunk.frames, drawn: todo.length, kept: kept.length, seconds };
   };

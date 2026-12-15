@@ -13,7 +13,7 @@ import { chunkPlan, encodeArgs, proofFrames } from '../../tools/lib/film-core.mj
 import { finishChunk } from '../../tools/lib/film-run.mjs';
 import { encodePng } from '../../tools/lib/png.mjs';
 import { pageMemoryGb } from '../../tools/lib/page-memory.mjs';
-import { TRIAL_FOLDER, TRIAL_PROOF_EVERY, TRIAL_QUALITY_AT, TRIAL_WORDS, trialConfig, trialFaults, trialLanes, trialQuality } from '../../tools/film-trial.mjs';
+import { TRIAL_FOLDER, TRIAL_FRAME_SECONDS_AT, TRIAL_PROOF_EVERY, TRIAL_QUALITY_AT, TRIAL_WORDS, trialConfig, trialFaults, trialFrameSeconds, trialLanes, trialQuality } from '../../tools/film-trial.mjs';
 
 const real = readConfig();
 const FLAGS = { tier: 'rough', cut: 'out/work/film/trial/made-up/MADE-UP.cut.json', takes: 'out/work/film/trial/made-up/MADE-UP.takes.json' };
@@ -229,5 +229,34 @@ describe('what the trial refuses of its flags', () => {
     expect(TRIAL_WORDS).toMatch(/THIS IS A TRIAL OF THE DRAWER, NOT A FILM/);
     expect(TRIAL_WORDS).toMatch(/nothing of it is shown, copied out or delivered/);
     expect(TRIAL_FOLDER).toBe('trial');
+  });
+});
+
+// The lead's ruling FC-23 of Dec 14, 2026, point 3: a bound on the drawing of one frame in the trial's drawer.
+describe('the most seconds the drawing of one frame may take in the trial', () => {
+  it('is read at tools.film.trial.frameSeconds and nowhere else, stands at 600 in the tree with what it rests on, and is refused where it is no number above 0', () => {
+    expect(TRIAL_FRAME_SECONDS_AT).toBe('tools.film.trial.frameSeconds');
+    expect(trialFrameSeconds(real)).toBe(600);
+    expect(real.tools.film.trial.frameSeconds).toBe(600);
+    // The trial's copy of the config still holds it.
+    expect(trialFrameSeconds(trialConfig(real))).toBe(600);
+    expect(trialFrameSeconds({ tools: { film: { trial: { frameSeconds: 45.5 } } } })).toBe(45.5);
+    // The note says what the number rests on, and that the rendering machine is not known.
+    const note = real.tools.film.trial.note;
+    expect(note).toContain('frameSeconds (the lead\'s ruling FC-23 of Dec 14, 2026, point 3)');
+    expect(note).toContain('on the cloud machine, drawn by software, at 1280 by 720: 12.072 s to 62.581 s a frame over 39 frames');
+    expect(note).toContain('The machine that will render the film is UNKNOWN, so the number is tuned when that machine is known.');
+    // It lies above the slowest frame measured.
+    expect(trialFrameSeconds(real)).toBeGreaterThan(62.581);
+    for (const config of [{}, { tools: { film: {} } }, { tools: { film: { trial: {} } } }, { tools: { film: { trial: { frameSeconds: null } } } }, { tools: { film: { trial: { frameSeconds: 0 } } } }, { tools: { film: { trial: { frameSeconds: -600 } } } }, { tools: { film: { trial: { frameSeconds: '600' } } } }, { tools: { film: { trial: { frameSeconds: Infinity } } } }]) {
+      expect(() => trialFrameSeconds(config)).toThrow(/^tools\.film\.trial\.frameSeconds holds no number above 0: the most seconds the drawing of one frame may take in the trial is read there and nowhere else$/);
+    }
+    // The trial hands the one number to its drawer, as the bound of a frame, and to its gate, as the seconds between two rows of a lane that waits.
+    const trial = readFileSync(rootPath('tools', 'film-trial.mjs'), 'utf8');
+    expect(trial).toContain('const frameSeconds = trialFrameSeconds(read);');
+    expect(trial).toContain('gate, frameSeconds, frameSecondsAt: TRIAL_FRAME_SECONDS_AT }),');
+    expect(trial).toContain('waitRowSeconds: frameSeconds, waitRowAt: TRIAL_FRAME_SECONDS_AT });');
+    // The film's own commands do not read it.
+    for (const file of ['tools/film.mjs', 'tools/render-local.mjs', 'tools/lib/film-command.mjs', 'tools/lib/film-run.mjs']) expect(readFileSync(rootPath(file), 'utf8')).not.toContain('frameSeconds');
   });
 });

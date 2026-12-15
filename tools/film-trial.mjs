@@ -47,6 +47,20 @@ export const TRIAL_WORDS = 'THIS IS A TRIAL OF THE DRAWER, NOT A FILM: a made-up
 
 /** Where the config holds the quality of the trial: a key of the trial's own (the lead's ruling FC-15 of Dec 14, 2026, point 3). */
 export const TRIAL_QUALITY_AT = 'tools.film.trial.quality';
+/** Where the config holds the most seconds the drawing of one frame may take in the trial. */
+export const TRIAL_FRAME_SECONDS_AT = 'tools.film.trial.frameSeconds';
+
+/**
+ * The most seconds the drawing of one frame may take in the trial's drawer, as the config names it (the lead's ruling
+ * FC-23 of Dec 14, 2026, point 3). A frame that passes it fails its chunk in words, the page is closed and the gate of
+ * the memory is given back, so no lane waits without end; while a lane waits, a row says so each time this many
+ * seconds have gone by. Throws where the config names none. npm run film and npm run render:local do not read it.
+ */
+export function trialFrameSeconds(config) {
+  const value = config?.tools?.film?.trial?.frameSeconds;
+  if (typeof value !== 'number' || !Number.isFinite(value) || !(value > 0)) throw new Error(`${TRIAL_FRAME_SECONDS_AT} holds no number above 0: the most seconds the drawing of one frame may take in the trial is read there and nowhere else`);
+  return value;
+}
 
 /** The quality the trial encodes with, as the config names it for the trial alone. Throws in words where it names none. */
 export function trialQuality(config) {
@@ -156,7 +170,9 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
     const memory = availableMemory();
     const lanes = trialLanes({ flags, processes: settings.processes, availableGb: memory.gb, source: memory.source, pageGb, plan: flags.plan === true });
     if (lanes.words) say(`film-trial: ${lanes.words}.`);
-    const gate = pageGate({ pageGb, available: availableMemory, say: (line) => say(`film-trial: ${line}`) });
+    const frameSeconds = trialFrameSeconds(read);
+    say(`film-trial: the drawing of one frame is given at most ${frameSeconds} s (${TRIAL_FRAME_SECONDS_AT}): a frame that passes it fails its chunk in words, the page is closed and the gate of the memory is given back; a lane that waits at the gate says so again every ${frameSeconds} s.`);
+    const gate = pageGate({ pageGb, available: availableMemory, say: (line) => say(`film-trial: ${line}`), waitRowSeconds: frameSeconds, waitRowAt: TRIAL_FRAME_SECONDS_AT });
     const load = async () => { const [capture, { captureOfHead }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs')]); return captureOfHead(capture); };
     const started = process.hrtime.bigint();
     const done = await filmCommand({
@@ -168,7 +184,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
       sha256OfTake: (path) => (existsSync(rootPath(path)) ? sha256OfFile(rootPath(path)) : null),
       standing: readStanding,
       run: runFilm,
-      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say, gate }),
+      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say, gate, frameSeconds, frameSecondsAt: TRIAL_FRAME_SECONDS_AT }),
       undrawn: [undrawnWords()],
       freeGb: () => freeDiskGb(),
       when: () => mountainTime(),

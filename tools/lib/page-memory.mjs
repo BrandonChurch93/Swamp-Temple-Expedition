@@ -68,6 +68,9 @@ export function sourceWords({ gb: value, source }) {
 }
 const withSource = (words, value, source) => { const from = sourceWords({ gb: value, source }); return from ? `${words}; ${from}` : words; };
 
+/** Calls `fn` every `seconds`; gives the function that stops it. */
+const everySeconds = (seconds, fn) => { const timer = setInterval(fn, seconds * 1000); return () => clearInterval(timer); };
+
 /** How many pages fit in `availableGb` at `pageGb` each: a whole number, 0 where not even one. */
 export function pagesThatFit({ availableGb, pageGb }) {
   if (typeof pageGb !== 'number' || !Number.isFinite(pageGb) || !(pageGb > 0)) throw new Error(`the memory of one page is a number above 0 (${PAGE_MEMORY_AT})`);
@@ -97,32 +100,42 @@ export function lanesThatFit({ asked, processes, availableGb, pageGb, source }) 
 /**
  * The gate before a page is opened. `available()` gives the free memory at the moment it is asked: { gb, source }
  * (availableMemory), or the bare number of GB; `say(line)` takes the rows of words. Where a source is given, the
- * refusal and the hold say which number was read and from which of the two sources. `enter(who)` resolves to `release`, to be called once the page is closed (a second call
+ * refusal and the hold say which number was read and from which of the two sources.
+ * `waitRowSeconds`, where one is handed in (the trial's: `tools.film.trial.frameSeconds`, named by `waitRowAt` for the
+ * words; the lead's ruling FC-23 of Dec 14, 2026, point 3), makes a lane that waits say so again each time that many
+ * seconds have gone by: who waits, how long by now, and for how many open pages. The row refuses nothing and ends no
+ * wait. `every(seconds, fn)` is the clock, for tests: it calls `fn` every `seconds` and gives the function that stops it.
+ * `enter(who)` resolves to `release`, to be called once the page is closed (a second call
  * does nothing); it rejects in words where not even one page fits while none is open; it waits, saying so once, where
  * pages are open and one more does not fit, until one of them is released, and asks again. Lanes pass in the order they came.
  */
-export function pageGate({ pageGb, available, say = () => {} }) {
+export function pageGate({ pageGb, available, say = () => {}, waitRowSeconds = null, waitRowAt = null, every = everySeconds }) {
   if (typeof pageGb !== 'number' || !Number.isFinite(pageGb) || !(pageGb > 0)) throw new Error(`the memory of one page is a number above 0 (${PAGE_MEMORY_AT})`);
   if (typeof available !== 'function') throw new Error('the gate is handed the reader of the free memory (available)');
+  if (waitRowSeconds !== null && (typeof waitRowSeconds !== 'number' || !Number.isFinite(waitRowSeconds) || !(waitRowSeconds > 0))) throw new Error(`the seconds between two rows of a lane that waits are a number above 0${waitRowAt ? ` (${waitRowAt})` : ''}; ${JSON.stringify(waitRowSeconds)} was given`);
   let open = 0; let atRest = null; let waiters = []; let line = Promise.resolve();
   const release = () => { open -= 1; const woken = waiters; waiters = []; for (const wake of woken) wake(); };
   const pass = async (who) => {
-    let said = false;
-    for (;;) {
-      const got = available();
-      const now = got !== null && typeof got === 'object' ? got.gb : got;
-      const source = got !== null && typeof got === 'object' ? got.source : undefined;
-      if (typeof now !== 'number' || !Number.isFinite(now)) throw new Error(`${who}: no page is opened: the free memory of this machine could not be read`);
-      if (open === 0) {
-        atRest = now;
-        if (now < pageGb) throw new Error(withSource(`${who}: no page is opened: ${gb(now)} GB of memory are free and one page of the world holds ${pageGb} GB (${PAGE_MEMORY_AT}): not even one fits`, now, source));
-        break;
+    let said = false; let stop = null; let rows = 0;
+    try {
+      for (;;) {
+        const got = available();
+        const now = got !== null && typeof got === 'object' ? got.gb : got;
+        const source = got !== null && typeof got === 'object' ? got.source : undefined;
+        if (typeof now !== 'number' || !Number.isFinite(now)) throw new Error(`${who}: no page is opened: the free memory of this machine could not be read`);
+        if (open === 0) {
+          atRest = now;
+          if (now < pageGb) throw new Error(withSource(`${who}: no page is opened: ${gb(now)} GB of memory are free and one page of the world holds ${pageGb} GB (${PAGE_MEMORY_AT}): not even one fits`, now, source));
+          break;
+        }
+        const reckoned = Math.min(now, atRest - open * pageGb);
+        if (reckoned >= pageGb) break;
+        if (!said) { said = true; say(withSource(`${who} waits: ${open} page(s) are open and one more does not fit (${gb(now)} GB free now, ${gb(atRest - open * pageGb)} GB by the reckoning of ${pageGb} GB a page, ${PAGE_MEMORY_AT}); it goes on when a page is closed`, now, source)); }
+        // A long wait is seen, not silent: a row each time the seconds have gone by. It refuses nothing.
+        if (waitRowSeconds !== null && stop === null) stop = every(waitRowSeconds, () => { rows += 1; say(`${who} still waits: ${rows * waitRowSeconds} s by now, for ${open} open page(s), until one of them is closed (a row every ${waitRowSeconds} s${waitRowAt ? `, ${waitRowAt}` : ''}; nothing is refused by it)`); });
+        await new Promise((wake) => { waiters.push(wake); });
       }
-      const reckoned = Math.min(now, atRest - open * pageGb);
-      if (reckoned >= pageGb) break;
-      if (!said) { said = true; say(withSource(`${who} waits: ${open} page(s) are open and one more does not fit (${gb(now)} GB free now, ${gb(atRest - open * pageGb)} GB by the reckoning of ${pageGb} GB a page, ${PAGE_MEMORY_AT}); it goes on when a page is closed`, now, source)); }
-      await new Promise((wake) => { waiters.push(wake); });
-    }
+    } finally { if (stop) stop(); }
     open += 1;
     if (said) say(`${who} goes on: a page was closed and one fits now`);
     let done = false;

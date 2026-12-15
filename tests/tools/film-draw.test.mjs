@@ -10,7 +10,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { filmCommand, takesOfShots } from '../../tools/lib/film-command.mjs';
 import { chunkPlan, drawnListPath, shotsOf } from '../../tools/lib/film-core.mjs';
-import { UNDRAWN, VIEW, chunkFaults, filmDrawer, frameName, framesKept, undrawnWords } from '../../tools/lib/film-draw.mjs';
+import { FrameTooLong, UNDRAWN, VIEW, chunkFaults, filmDrawer, frameName, framesKept, undrawnWords } from '../../tools/lib/film-draw.mjs';
 import { readStanding, runFilm } from '../../tools/lib/film-run.mjs';
 import { ContextFell } from '../../tools/lib/page-context.mjs';
 import { decodePng, encodePng } from '../../tools/lib/png.mjs';
@@ -416,6 +416,118 @@ describe('the drawer of a chunk of the film', () => {
       // Lane b asks while lane a's page is passed but not opened yet: the machine still says 7 GB, and the reckoning holds b back.
       expect(said).toEqual(['chunk b waits: 1 page(s) are open and one more does not fit (7.00 GB free now, 2.00 GB by the reckoning of 5 GB a page, tools.film.trial.pageMemoryGb); it goes on when a page is closed', 'chunk b goes on: a page was closed and one fits now']);
       expect(gate.open()).toBe(0);
+    });
+  });
+
+  // The lead's ruling FC-23 of Dec 14, 2026, point 3 (the builder's P1): the drawing of one frame has a bound in the
+  // trial's drawer, so every open page ends and with it every wait at the gate of the memory.
+  describe('with a bound on the drawing of one frame handed in (the trial\'s: tools.film.trial.frameSeconds)', () => {
+    /** A stand-in clock: every bound asked for, whether it was called off, and `fire()`, which lets the last live one run out. */
+    const clockOf = () => {
+      const clock = { timers: [] };
+      clock.after = (seconds, fn) => { const timer = { seconds, fn, off: false, ranOut: false }; clock.timers.push(timer); return () => { timer.off = true; }; };
+      clock.fire = () => { const timer = clock.timers.findLast((row) => !row.off && !row.ranOut); timer.ranOut = true; timer.fn(); };
+      clock.live = () => clock.timers.filter((row) => !row.off && !row.ranOut).length;
+      return clock;
+    };
+    const gateOf = (page) => { const gate = { released: 0 }; gate.enter = async () => { page.order.push('gate in'); return () => { gate.released += 1; page.order.push('gate out'); }; }; return gate; };
+    /** A page whose frame `at` of the take never comes; `reached` settles once it was asked for. With `noClose`, its closing never comes either. */
+    const stuck = (at, { noClose = false } = {}) => {
+      const page = standIn();
+      let tell;
+      page.reached = new Promise((resolve) => { tell = resolve; });
+      const draw = page.capture.drawFrame;
+      page.capture.drawFrame = (session, index) => { if (index !== at) return draw(session, index); page.order.push(`frame ${index}`); page.calls.frames.push(index); tell(); return new Promise(() => {}); };
+      if (noClose) {
+        const open = page.capture.openShowcase;
+        page.capture.openShowcase = async (options) => ({ ...(await open(options)), close() { page.order.push('close asked'); return new Promise(() => {}); } });
+      }
+      return page;
+    };
+    const turn = () => new Promise((resolve) => { setTimeout(resolve, 0); });
+    const AT = 'tools.film.trial.frameSeconds';
+
+    it('fails the chunk in words where a frame is not drawn within it, closes the page, gives the gate back, and keeps the frames drawn before it: the next start draws the rest alone', async () => {
+      const page = stuck(12);
+      const clock = clockOf();
+      const gate = gateOf(page);
+      const said = [];
+      const chunk = chunkOf('frame-too-long', { frames: 4, from: 10 });
+      const run = drawerOf(page, { gate, frameSeconds: 600, frameSecondsAt: AT, after: clock.after, say: (line) => said.push(line) })(chunk, settings);
+      const end = run.then(() => null, (error) => error);
+      await page.reached;
+      await turn();
+      // Frames 10 and 11 came in time and their bounds were called off; frame 12's still runs.
+      expect(clock.timers.map((row) => [row.seconds, row.off])).toEqual([[600, true], [600, true], [600, false]]);
+      expect(page.calls.closed).toBe(0);
+      clock.fire();
+      const error = await end;
+      expect(error).toBeInstanceOf(FrameTooLong);
+      expect(error).not.toBeInstanceOf(ContextFell);
+      expect(error.message).toBe(`chunk s01 failed: frame 12 of the take (3 of 4) was not drawn within 600 s (tools.film.trial.frameSeconds). The page is closed and its place at the gate of the memory is given back. The 2 frame(s) of the chunk drawn before it stay in ${chunk.framesFolder} with their list, and the next start draws the rest alone.`);
+      // The page is closed, then the gate is given back; the closing came in time and its bound was called off.
+      expect([page.calls.closed, gate.released, page.order.at(-2), page.order.at(-1)]).toEqual([1, 1, 'close', 'gate out']);
+      expect(clock.live()).toBe(0);
+      expect(said.filter((line) => /was not closed/.test(line))).toEqual([]);
+      // What was drawn before it stays, with its rows; the frame that never came has neither file nor row.
+      expect(names(chunk)).toEqual([frameName(0), frameName(1)]);
+      expect(Object.keys(listOf(chunk).frames)).toEqual([frameName(0), frameName(1)]);
+      // The next start, on a page that draws: the two are kept, the rest is drawn.
+      const next = standIn();
+      expect(await drawerOf(next, { frameSeconds: 600, frameSecondsAt: AT })(chunk, settings)).toMatchObject({ frames: 4, drawn: 2, kept: 2 });
+      expect(next.calls.frames).toEqual([12, 13]);
+      expect(names(chunk)).toEqual([0, 1, 2, 3].map(frameName));
+    });
+
+    it('gives the gate back all the same where the page that did not draw does not close in time either, with the frame\'s error standing and a row that says so', async () => {
+      const page = stuck(10, { noClose: true });
+      const clock = clockOf();
+      const gate = gateOf(page);
+      const said = [];
+      const chunk = chunkOf('frame-and-close-too-long', { frames: 3, from: 10 });
+      const end = drawerOf(page, { gate, frameSeconds: 45, frameSecondsAt: AT, after: clock.after, say: (line) => said.push(line) })(chunk, settings).then(() => null, (error) => error);
+      await page.reached;
+      await turn();
+      clock.fire();
+      await turn();
+      // The closing was asked for and has its own bound, the same seconds; the gate is not given back before it ends.
+      expect([page.order.at(-1), gate.released, clock.live()]).toEqual(['close asked', 0, 1]);
+      clock.fire();
+      const error = await end;
+      expect(error).toBeInstanceOf(FrameTooLong);
+      // The first frame of the chunk never came: nothing of it is kept.
+      expect(error.message).toBe('chunk s01 failed: frame 10 of the take (1 of 3) was not drawn within 45 s (tools.film.trial.frameSeconds). The page is closed and its place at the gate of the memory is given back. No frame of the chunk is kept.');
+      expect(said.at(-1)).toBe('film: chunk s01: the page that did not draw in time was not closed (it did not close within 45 s (tools.film.trial.frameSeconds) either); the gate is given back all the same, and it reads the memory the machine can give before the next page');
+      expect([gate.released, page.order.at(-1)]).toEqual([1, 'gate out']);
+      expect(names(chunk)).toEqual([]);
+      expect(Object.keys(listOf(chunk).frames)).toEqual([]);
+    });
+
+    it('calls every bound off where every frame comes in time, asks for no clock where no bound is handed in, and takes a number above 0 alone', async () => {
+      const page = standIn();
+      const clock = clockOf();
+      const chunk = chunkOf('frames-in-time', { frames: 3, from: 10 });
+      expect(await drawerOf(page, { frameSeconds: 600, after: clock.after })(chunk, settings)).toMatchObject({ drawn: 3, kept: 0 });
+      expect(clock.timers.map((row) => [row.seconds, row.off])).toEqual([[600, true], [600, true], [600, true]]);
+      // With the real clock too: three bounds of an hour are called off, and nothing holds the run open.
+      const real_ = standIn();
+      expect(await drawerOf(real_, { frameSeconds: 3600 })(chunkOf('frames-in-time-real', { frames: 3, from: 10 }), settings)).toMatchObject({ drawn: 3 });
+      // No bound handed in: as before, no clock.
+      const plain = standIn();
+      const none = clockOf();
+      expect(await drawerOf(plain, { after: none.after })(chunkOf('no-bound', { frames: 2, from: 10 }), settings)).toMatchObject({ drawn: 2 });
+      expect(none.timers).toEqual([]);
+      // A page that stops with its own error under a bound: its error, as before, and the bound called off.
+      const stopped = standIn({ stopAt: 11 });
+      const third = clockOf();
+      await expect(drawerOf(stopped, { frameSeconds: 600, after: third.after })(chunkOf('stopped-under-bound', { frames: 3, from: 10 }), settings)).rejects.toThrow(/the page stopped at frame 11/);
+      expect([third.live(), stopped.calls.closed]).toEqual([0, 1]);
+      // A context that falls under a bound is still a fallen context, and nothing of the chunk is kept.
+      const fell = standIn({ fallAt: 11 });
+      const fellChunk = chunkOf('fell-under-bound', { frames: 3, from: 10 });
+      await expect(drawerOf(fell, { frameSeconds: 600, after: clockOf().after })(fellChunk, settings)).rejects.toBeInstanceOf(ContextFell);
+      expect(names(fellChunk)).toEqual([]);
+      for (const frameSeconds of [0, -5, '600', NaN, Infinity]) expect(() => drawerOf(page, { frameSeconds, frameSecondsAt: AT })).toThrow(/^the bound of one frame's drawing is a number of seconds above 0 \(tools\.film\.trial\.frameSeconds\)/);
     });
   });
 });
