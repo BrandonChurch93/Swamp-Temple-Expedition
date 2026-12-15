@@ -16,6 +16,12 @@
 // waters, and one system that asks for the set-back when the other hand closes.
 // Broken copies of that, run by hand the same day, each failed a test here: the hand's way taken from the tick
 // before as the state has it; the kept places not set at a set-back; a tick with no kept place taking the state's.
+// On a floor that carries him the way is the hand's own move and the floor's carry together (the lead's ruling HR-11
+// of the same day): on the ride an act is said at each tick at which the hand is free again and the carry of the
+// tick before was at the build's speed or over, and at no other; a hand moved forward slower than the build's speed
+// on a boat slower than it is said where the two together reach it, and one moved back at the boat's speed is not.
+// Broken copies of that, run by hand the same day, each failed a test here: a hand said once and never again; the
+// hand's way taken from the tick before as the state has it.
 // Broken copies run by hand on Dec 14, 2026, each failed a test here: the act's row holding in the areas' wet
 // states alone; the scenes asking only the first water of the ground; a ring born for a hand over the surface;
 // the scenes asking only the end of the hand's way; the scenes asking no water that a system moves.
@@ -181,7 +187,7 @@ describe('the ring of a hand, wherever a hand meets water', () => {
     const again = Math.max(1, Math.round(b.againSeconds / world.tickSeconds));
     const ride = (inputsOf: (state: WorldState) => TickInputs) => {
       let now = start;
-      const [said, born]: [number[], number[]] = [[], []];
+      const [said, born, carried]: [number[], number[], number[]] = [[], [], []];
       let [ticks, carriedM, offM, lastCarried] = [0, 0, 0, -1];
       // The ride: until the boat has carried him no further for a second, two thousand ticks at most.
       while (ticks < 2000 && ticks - lastCarried <= Math.round(1 / world.tickSeconds)) {
@@ -189,6 +195,7 @@ describe('the ring of a hand, wherever a hand meets water', () => {
         const before = now;
         now = tick(now, inputsOf(now), events);
         const step = Math.hypot(now.walker.feet[0] - before.walker.feet[0], now.walker.feet[2] - before.walker.feet[2]);
+        carried.push(step);
         if (step > 0) { lastCarried = ticks; carriedM += step; }
         // How far the hand stands from the point, over what the floor carried him in this tick after the hand was laid.
         offM = Math.max(offM, Math.hypot(...[0, 1, 2].map((k) => now.walker.hands.main.p[k] - p[k])) - step);
@@ -199,7 +206,7 @@ describe('the ring of a hand, wherever a hand meets water', () => {
         for (const r of handRings(now)) if (r.bornTick === now.tick) born.push(ticks);
         ticks += 1;
       }
-      return { ticks: lastCarried + 1, carriedM, offM, said, born };
+      return { ticks: lastCarried + 1, carriedM, offM, said, born, carried };
     };
     // Still against his body: the same inputs at every tick, the hand's place against his rig as at the first.
     const first = handAt(start, 'main', p);
@@ -211,6 +218,17 @@ describe('the ring of a hand, wherever a hand meets water', () => {
     expect(still.said[0]).toBeGreaterThan(0);
     still.said.forEach((t, i) => { if (i > 0) expect(t - still.said[i - 1]).toBeGreaterThanOrEqual(again); });
     expect(still.born).toEqual(still.said);
+    // And as many as the ride gives (the lead's ruling HR-11 of Dec 14, 2026): an act at each tick at which the hand is free again
+    // and the floor's carry of the tick before was at the build's speed or over; none where that carry was under it.
+    const due: number[] = [];
+    let [freeAndUnder, last] = [0, -again];
+    for (let t = 1; t < still.carried.length; t += 1) {
+      if (t - last < again) continue;
+      if (still.carried[t - 1] / world.tickSeconds >= b.mps) { due.push(t); last = t; } else if (still.carried[t - 1] > 0) freeAndUnder += 1;
+    }
+    expect(still.said).toEqual(due);
+    expect(due.length).toBeGreaterThan(1);
+    expect(freeAndUnder).toBeGreaterThan(0);
     // At one place of the world: the hand asked to the same point at every tick, as the state then stands.
     const held = ride((state) => handAt(state, 'main', p));
     expect(held.carriedM).toBeCloseTo(still.carriedM, 9);
@@ -218,6 +236,49 @@ describe('the ring of a hand, wherever a hand meets water', () => {
     expect(held.said).toEqual([]);
     expect(held.born).toEqual([]);
     console.log(`HAND-RINGS on the landing's ride: ${still.ticks} ticks, carried ${still.carriedM.toFixed(2)} m; a hand still against his body: ${still.said.length} acts, the first at tick ${still.said[0]} (counted from 0), at ticks ${still.said.join(', ')}; a hand at one place of the world: ${held.said.length} acts`);
+  });
+
+  it('on a floor that carries him the hand\'s own move and the floor\'s carry are one way: moved forward slower than the build\'s speed on a boat slower than it, the hand is said where the two together reach it; moved back at the boat\'s speed it says nothing', () => {
+    const start = makeState(world, SEED, LANDING);
+    const feet = start.walker.feet;
+    const top = Math.max(...ground.filter((w) => inside(w.shape, feet[0], feet[2])).map((w) => topOf(w.shape)));
+    const p: Vec3 = [feet[0], top - UNDER_M, feet[2] + 0.3];
+    const first = handAt(start, 'main', p);
+    const dt = world.tickSeconds;
+    const again = Math.max(1, Math.round(b.againSeconds / dt));
+    const acts = (events: readonly TickEvent[]) => events.filter((e) => e.kind === 'table' && e.act === ROW).length;
+    /** A tick from a state with the hand still against his body, or moved against his body by `m` metres along the floor's last carry. */
+    const stepped = (from: WorldState, carry: readonly number[], m: number | null) => {
+      const events: TickEvent[] = [];
+      const hand = from.walker.hands.main.p;
+      const far = Math.hypot(carry[0], carry[2]);
+      const after = tick(from, m === null ? first : handAt(from, 'main', [hand[0] + (m * carry[0]) / far, hand[1], hand[2] + (m * carry[2]) / far]), events);
+      expect(topOver(ground, after.walker.hands.main.p)).toBe(top);
+      return { after, acts: acts(events), carry: [0, 1, 2].map((k) => after.walker.feet[k] - from.walker.feet[k]) };
+    };
+    // Back at the boat's speed, while the boat is fast: at the second tick of the ride, the first with a kept place.
+    const one = stepped(start, [1, 0, 0], null);
+    const fastMps = Math.hypot(one.carry[0], one.carry[2]) / dt;
+    expect(fastMps).toBeGreaterThanOrEqual(b.mps);
+    const back = { still: stepped(one.after, one.carry, null).acts, moved: stepped(one.after, one.carry, -fastMps * dt).acts };
+    // Forward, once the boat is slow: he rides on, the hand still against his body, to the first tick at which the hand is free and the floor's carry of the tick before is under the build's speed.
+    let [now, carry, free] = [one.after, one.carry, 0];
+    let ticks = 1;
+    const slowMps = () => Math.hypot(carry[0], carry[2]) / dt;
+    while (ticks < 2000 && !(free >= again && slowMps() > 0 && slowMps() < b.mps)) {
+      const s = stepped(now, carry, null);
+      free = s.acts > 0 ? 1 : free + 1;
+      [now, carry] = [s.after, s.carry];
+      ticks += 1;
+    }
+    // The hand's own move: half the build's speed, which by itself is not said, and with the carry is.
+    const ownMps = b.mps / 2;
+    expect(slowMps()).toBeGreaterThan(0);
+    expect(slowMps()).toBeLessThan(b.mps);
+    expect(slowMps() + ownMps).toBeGreaterThanOrEqual(b.mps);
+    const forward = { still: stepped(now, carry, null).acts, moved: stepped(now, carry, ownMps * dt).acts };
+    expect({ back, forward }).toEqual({ back: { still: 1, moved: 0 }, forward: { still: 0, moved: 1 } });
+    console.log(`HAND-RINGS on a floor that carries him: at tick 1 the boat's carry ${fastMps.toFixed(4)} m/s, the hand moved back at that speed: ${back.moved} acts (still: ${back.still}); at tick ${ticks} the boat's carry ${slowMps().toFixed(4)} m/s and the hand moved forward at ${ownMps.toFixed(4)} m/s, together ${(slowMps() + ownMps).toFixed(4)} against the build's ${b.mps}: ${forward.moved} acts (still: ${forward.still})`);
   });
 
   it('the first tick of a state, with no kept place, says nothing, and the next says the act', () => {

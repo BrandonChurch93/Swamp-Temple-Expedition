@@ -72,6 +72,7 @@ export const system: System<WatersSlot> = {
       let left = Math.max(0, slot[h.name] - 1);
       shown[h.name] = h.p;
       // From the place it was shown the tick before: what a floor carried him since is in it. No kept place: no way, and nothing said.
+      // So on a floor that carries him the way is the hand's own move and the floor's carry together, less his own step: forward on the gliding boat they add up, back at the boat's speed they come to nothing; off such a floor it is the hand's own move, as before (the lead's ruling HR-11 of Dec 14, 2026).
       const from = slot.shown?.[h.name];
       const own = from === undefined ? 0 : Math.hypot(h.p[0] - from[0] - went[0], h.p[1] - from[1] - went[1], h.p[2] - from[2] - went[2]) / tick.world.tickSeconds;
       const at = tick.table().at;
