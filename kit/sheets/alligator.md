@@ -256,6 +256,19 @@ This sheet gathers what the kit says of this one unit, each line with its file a
   "tier": "film",
   "format": "formats.sceneStill",
   "beside": "none",
+  "state": {
+    "preset": "setback.boardwalk.end",
+    "tick": 479,
+    "note": "The state of boardwalk.test and boardwalk.look, and their tick: the walker stands at his stop at the boardwalk's broken end (world/layout.json: the path point [0, -0.7, 40.6]), the last tick of his 8 s stop there, and the alligator glides on its line below the end of the deck. One state for the three views, so that the animal is judged in the frame the look sample is judged in. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+  },
+  "place": {
+    "lookAt": [
+      1.3,
+      -1.35,
+      37.06
+    ],
+    "note": "No `p`: the walker of the state stands at the stop already. `lookAt` is the middle of the alligator at the view's own tick, to the centimetre, as the world's own run gives it in the view's state: under the water of the boardwalk (the boardwalk's water_level_y of world/layout.json), ahead of the walker's stop and to the right of his line, so that the animal stands in the frame as the view's `camera` asks. Before, it was a point on the water on the walker's line, 1.6 m past his stop, and at the view's tick the animal's nose stood over the frame's upper edge. Moved by engine_builder on the lead's word as the deputy's note n3064 passed it on (Dec 7, 2026, 9:01 AM MT); these words set to the moved point on the lead's word of 10:22 AM MT, as the deputy passed it on at 10:26 AM MT. First proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT)."
+  },
   "lookTargets": [
     "S02",
     "T-F"
@@ -266,7 +279,7 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 ## Its keys
 
-`config/showcase.json`, `units.alligator.keys`: `S02`, `T-F`. `units.alligator.pending`: []. `keysPending`, the entries that name the unit: {}.
+`config/showcase.json`, `units.alligator.keys`: `S02`, `T-F`. `units.alligator.pending`: []. `keysPending`: {}.
 
 `keys.S02`:
 
@@ -345,7 +358,7 @@ Area 1:
     "max": [
       24,
       16,
-      72
+      90
     ]
   },
   "water_level_y": -1.2,
@@ -369,7 +382,7 @@ Area 1:
       "turn_y_deg": 40,
       "moves": true,
       "basis": "ESTIMATED",
-      "note": "Rest at the first sight: 15 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"), re-laid in the sixth pass clear of every trunk and post: away from the landing, round the left of the boardwalk, across the axis 2.0 m past the broken end, then down the right of the crossing, where it lies 3.8 m to the right of the walker's wading path. About 34 m in all.",
+      "note": "Arrival wake (field \"line_before\", seventh pass): crosses the water behind the boat as it glides in (14.6 m, clear of every solid), then goes under and is seen again at its rest 12.2 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"), re-laid in the sixth pass clear of every trunk and post: away from the landing, round the left of the boardwalk, across the axis 2.0 m past the broken end, then down the right of the crossing, where it lies 3.8 m to the right of the walker's wading path. About 34 m in all.",
       "line": [
         [
           -4.0,
@@ -395,6 +408,18 @@ Area 1:
           4.4,
           -1.2,
           28.5
+        ]
+      ],
+      "line_before": [
+        [
+          8.5,
+          -1.2,
+          82.3
+        ],
+        [
+          -6.0,
+          -1.2,
+          84.0
         ]
       ]
     }
@@ -508,7 +533,7 @@ Area 9:
       "in_picture_14_m": 4.2,
       "settled_m": 10.0,
       "basis": "ESTIMATED 4.2 from picture 14 (the third tier just awash); settled 10 is CHOSEN",
-      "note": "Settled point, at the last look back: only the crown of the tree is above the water. With 10 m down, the top of the front is 5.7 m under and the top of the heart trunk (y 22) stands 13 m clear."
+      "note": "Settled point, at the last look back: only the crown of the tree is above the water. With 10 m down, the top of the front (y 5.5) is 3.3 m under and the top of the heart trunk (y 22) stands 13 m clear."
     },
     "caught": "RULED (Dec 2): the water gets the walker when it closes over his eyes. In each room it reaches a standing walker's eyes at about twice the time the room takes at this file's speeds (a planning number); the builder sets the rise in each room and logs it. A walker who keeps moving at this file's speeds is never caught. After a set-back the room's water starts again from its level in inside_levels. Outside the round door nothing catches the walker."
   },
@@ -572,7 +597,7 @@ Area 9:
 Read each from its file; nothing of them is copied here. Each heading holds a line that names the unit.
 
 - `AGENTS.md`, What you are making (lines 9, 14, 34); Showing the work (lines 176, 177).
-- `kit/00-README.md`, Reading order (line 11); Vocabulary (line 67).
+- `kit/00-README.md`, Reading order (line 15); Vocabulary (line 71).
 - `kit/01-BRIEF.md`, What it is (line 12); The nine moments (lines 96, 98, 104); Timing (line 123).
 - `kit/03-METHOD.md`, The parts register and fallback chain (line 85); Light and the carried light (line 178); Water (lines 200, 203); The creatures (lines 214, 229, 230, 234, 237, 238); Where image generation and other tools help (line 374).
 - `kit/04-LOOK.md`, 1. The bar (line 16); 2. What sells the subject (lines 29, 36); 3. The light (line 48); 4. The lens and camera (lines 62, 63, 64).
@@ -582,4 +607,11 @@ Read each from its file; nothing of them is copied here. Each heading holds a li
 - `kit/08-BUILD-ORDER.md`, Phase 2 · Engine and blockout (line 99); Phase 3 · The look sample (quality team) (lines 115, 122, 133, 136, 138, 144, 146); Phase 4 · The remaining units (lines 161, 163, 177); Phase 6 · The whole piece and the film preview (line 220).
 - `kit/09-QA-GAUNTLET.md`, The product (lines 36, 37); The picture (lines 57, 58, 63).
 - `kit/10-KICKOFF.md`, What you will see, in order (lines 59, 61); The three review stops (lines 82, 90).
+- `kit/FAULTS.md`, `alligator` · The alligator (lines 114, 116, 120, 121, 122, 123, 124, 125, 126, 127, 128); `hands` · In your hands (lines 136, 140, 141, 142).
+- `kit/STOPPED-STEPS.md`, Additions (line 29).
 - `kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json` (lines 13, 25, 31, 44, 49); Part B · What the build found, ruled in words (line 66); Why it exists (line 111).
+- `kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change (lines 13, 59, 69); Part B · Rules in words (no data changed) (lines 89, 93, 107, 109, 113, 127); Why it exists (line 138); What it changes (line 154); How the Builder logs this (lines 160, 164).
+- `kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part A · The layout's eighth pass (lines 21, 22, 24); Part B · A view and a rule in words (lines 42, 45).
+- `kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules (lines 9, 11, 15, 16, 17, 19, 20, 24, 26, 28, 29, 32, 34, 48, 57, 64, 65, 69, 78, 79, 81, 82, 84); What is whose (line 89); How the Builder logs this (line 98).
+- `kit/addenda/015-one-skin-the-rig-in-code-no-action-played.md`, Part A · Two lines of the kit that differ (lines 16, 18, 25, 46).
+- `kit/addenda/020-what-this-project-is.md`, Part B · The note, word for word as the lead's mail of about 4:44 PM MST gives it (line 19).
