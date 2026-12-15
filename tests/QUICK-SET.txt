@@ -117,6 +117,7 @@ src/walk/free.test.ts
 src/walk/geometry.test.ts
 src/walk/going.test.ts
 src/walk/handing-in.test.ts
+src/walk/handrings.test.ts
 src/walk/headunder.test.ts
 src/walk/ids.test.ts
 src/walk/kept.test.ts
@@ -221,6 +222,7 @@ tests/scenes/checks-parts.test.ts
 tests/scenes/checks.test.ts
 tests/scenes/escape-waters.test.ts
 tests/scenes/ground-kinds.test.ts
+tests/scenes/hand-rings.test.ts
 tests/scenes/hands-on-back.test.ts
 tests/scenes/hands-on-desk.test.ts
 tests/scenes/hands-on-strays.test.ts

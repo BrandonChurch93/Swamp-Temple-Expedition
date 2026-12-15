@@ -9,5 +9,5 @@ import { marksOf, WALKER_SLOT, type WalkerWater, type WalkerWaterMark } from './
 export const drawing: FolderDrawing<WalkerWater | undefined> & { marks(part: WalkerWater | undefined, tick: number, world: World): readonly WalkerWaterMark[] } = {
   slot: WALKER_SLOT,
   draw: () => [],
-  marks: (part, tick) => marksOf(part, tick),
+  marks: (part, tick, world) => marksOf(part, tick, world),
 };

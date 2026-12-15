@@ -20,10 +20,26 @@
 // - at the tick his mark begins: his first cutting of a surface, his head coming up, his stepping off a floor that
 //   moves into the water;
 // - at the tick he is put into water: the state as it is made, and a set-back.
-// One ring a tick at most. A ring leaves the list when it is older than walk.ringKeepSeconds, wherever he is by
+// One ring of his body a tick at most, and at most one for each hand whose act that tick's list holds (the rings
+// of his hands, below). A ring leaves the list when it is older than walk.ringKeepSeconds, wherever he is by
 // then, and a set-back takes none away. The list is made from the ticks alone. The slot is there while he has a
-// mark or a ring is left: a state in which he has never stood in water holds no such slot.
-import type { Floor, Vec3, WalkerPart, World } from './contract.ts';
+// mark or a ring is left, of his body or of a hand: a state in which he has never stood in water, and never drew
+// a hand through one, holds no such slot.
+//
+// The rings of his hands (the lead's ruling HR-1 of Dec 14, 2026): a hand drawn through a water's surface leaves a
+// ring too. The act is found once, by the scenes, and the walk only carries it (src/scenes/water.ts; the lead's
+// ruling of Dec 3, 2026, 6:28 AM MT): at the point of the tick where his body's rings are made, the walk reads the
+// tick's own list for the act with its place, and a ring is born at that place in that same tick, whether his feet
+// stand in water or not. The act is known in the list by the table's row of it (./everywhere.ts), never by the
+// name of a sound; its place is the one the list gives with the act's cue, the only place the list has of it. The
+// list does not say which hand it was, so the giver of the ring is one name for both hands. Its unit is that of
+// the state of the table he is in, as his body's ring has it: the list gives no unit of the water. Its strength
+// is walk.handRingStrength. These rings stand in a list of their own in the same slot, beside his body's, which
+// stays as it was; they leave by walk.ringKeepSeconds as his body's do, and are made from the ticks alone.
+// Of the rings of his hands the walk hands on to be drawn the newest walk.handRingMax at most (the lead's ruling
+// HR-3 of Dec 14, 2026), so that they do not crowd his body's out of the rings the water draws; his mark and his
+// body's rings are handed on whole, and the list in the slot is not cut: it stays whole until the rings leave.
+import type { Floor, TickEvent, Vec3, WalkerPart, World } from './contract.ts';
 import { headingOf, inside, topOf } from './geometry.ts';
 import { headUnder } from './steps.ts';
 
@@ -31,6 +47,10 @@ import { headUnder } from './steps.ts';
 export const WALKER_SLOT = 'walker on water';
 /** The name of the giver in a mark: the walker's body. */
 export const WALKER_PART = 'walker';
+/** The name of the giver in a ring of a hand: a hand of the walker, either of the two (the tick's list does not say which). */
+export const HAND_PART = 'walker hand';
+/** The act that leaves a hand's ring: the verb and the thing of the table's own row, which ./everywhere.ts makes from these words. */
+export const HAND_ACT = { verb: 'hand through', thing: 'water' } as const;
 
 /** What the slot holds: read from the walker as he stands at the tick's end, and from his own moving in the tick. */
 export interface WalkerOnWater {
@@ -56,10 +76,12 @@ export interface WalkerRing {
   strength: number;
 }
 
-/** What the walk's own slot holds: his mark of this tick, while he has one, and the rings he has left, while any is kept. */
+/** What the walk's own slot holds: his mark of this tick, while he has one, the rings his body has left, while any is kept, and the rings of his hands, while any is kept. */
 export interface WalkerWater {
   mark?: WalkerOnWater;
   rings?: readonly WalkerRing[];
+  /** The rings his hands have left, oldest first: a ring's keys, the strength the config's. Left out while none is kept. */
+  handRings?: readonly WalkerRing[];
 }
 
 /** A mark as the engine's member takes it (src/core/draw.ts, WaterMark): these keys and no other. */
@@ -129,13 +151,66 @@ export function ringsOf(world: World, before: readonly WalkerRing[] | undefined,
   return [...kept, { unit: mark.unit, at: [mark.at[0], mark.at[1], mark.at[2]], bornTick: tick, strength: mark.strength }];
 }
 
+const handRows = new WeakMap<object, string | undefined>();
+/** The id of the table's row of the hand's act (HAND_ACT); undefined in a table that has none: no state of it stands in water. */
+export function handActRow(world: World): string | undefined {
+  if (!handRows.has(world.table)) handRows.set(world.table, world.table.free.find((f) => f.verb === HAND_ACT.verb && f.thing === HAND_ACT.thing)?.id);
+  return handRows.get(world.table);
+}
+
+/**
+ * The places of the hands' acts in a tick's list, in the list's order: one for each act of the table's row that
+ * the list holds. The act is the list's row of the kind `table` that names the row's id; its place is that of the
+ * first cue the same act gave after it (the walk lays an act's place into the list with its cues, ./state.ts, and
+ * nowhere else). An act whose cue came with no place has none, and gives none.
+ */
+export function handActsIn(world: World, events: readonly TickEvent[]): Vec3[] {
+  const row = handActRow(world);
+  const out: Vec3[] = [];
+  if (row === undefined) return out;
+  let open = false;
+  for (const e of events) {
+    if (e.kind === 'table') open = e.act === row && e.event.kind === 'free';
+    else if (open && e.kind === 'cue' && e.from === row && e.p !== undefined) {
+      out.push([e.p[0], e.p[1], e.p[2]]);
+      open = false;
+    }
+  }
+  return out;
+}
+
+/**
+ * The list of his hands' rings at a tick: those of the tick before that are not older than the config keeps them,
+ * and after them one born now at each place of `acts` (handActsIn), in their order. `at` is the state of the
+ * table he is in at the tick's end: a ring born now has that state's unit, and the config's strength.
+ */
+export function handRingsOf(world: World, before: readonly WalkerRing[] | undefined, tick: number, at: string, acts: readonly Vec3[]): WalkerRing[] {
+  const keep = ringKeepTicks(world);
+  const kept = (before ?? []).filter((r) => tick - r.bornTick <= keep);
+  if (acts.length === 0) return kept;
+  const unit = world.table.areas.flatMap((a) => a.states).find((s) => s.id === at)?.unit;
+  if (unit === undefined) throw new Error(`The walk: the table has no state \`${at}\`, in which a hand of the walker went through a water.`);
+  const strength = world.sources.config.walk.handRingStrength;
+  return [...kept, ...acts.map((p): WalkerRing => ({ unit, at: [p[0], p[1], p[2]], bornTick: tick, strength }))];
+}
+
+/**
+ * The rings of his hands that are handed on to be drawn: the newest walk.handRingMax of the list at most, in the
+ * list's own order, oldest first. The list is in the order of birth, so the newest are its last.
+ */
+export function handRingsHanded(world: World, rings: readonly WalkerRing[]): readonly WalkerRing[] {
+  const most = world.sources.config.walk.handRingMax;
+  return rings.length <= most ? rings : rings.slice(rings.length - most);
+}
+
 /**
  * The marks of the slot at a tick, for the engine's member: his mark of the tick first, while he stands in water,
- * and after it the rings he has left, oldest first; none where the slot is not there. A walker who moves hands
- * his mark anew at every tick, born at that tick, with his heading and speed; one who stands hands it without the
- * two. A ring keeps the tick it was born at, and has neither.
+ * after it the rings his body has left, oldest first, and after them the newest rings of his hands, at most
+ * walk.handRingMax of them, oldest first; none where the slot is not there. A walker who moves hands his mark anew
+ * at every tick, born at that tick, with his heading and speed; one who stands hands it without the two. A ring
+ * keeps the tick it was born at, and has neither.
  */
-export function marksOf(slot: WalkerWater | undefined, tick: number): WalkerWaterMark[] {
+export function marksOf(slot: WalkerWater | undefined, tick: number, world: World): WalkerWaterMark[] {
   if (slot === undefined) return [];
   const mark = slot.mark;
   const now: WalkerWaterMark[] = mark === undefined ? [] : [{
@@ -146,6 +221,6 @@ export function marksOf(slot: WalkerWater | undefined, tick: number): WalkerWate
     strength: mark.strength,
     ...(mark.headingDeg === undefined || mark.speedMps === undefined ? {} : { headingDeg: mark.headingDeg, speedMps: mark.speedMps }),
   }];
-  const rings = (slot.rings ?? []).map((r): WalkerWaterMark => ({ part: WALKER_PART, unit: r.unit, at: [r.at[0], r.at[1], r.at[2]], bornTick: r.bornTick, strength: r.strength }));
-  return [...now, ...rings];
+  const ring = (part: string) => (r: WalkerRing): WalkerWaterMark => ({ part, unit: r.unit, at: [r.at[0], r.at[1], r.at[2]], bornTick: r.bornTick, strength: r.strength });
+  return [...now, ...(slot.rings ?? []).map(ring(WALKER_PART)), ...handRingsHanded(world, slot.handRings ?? []).map(ring(HAND_PART))];
 }

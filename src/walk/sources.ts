@@ -88,6 +88,10 @@ export type WalkConfig = ShowcaseConfig & {
     headUnderBandM: number;
     /** How long the walk keeps a ring the walker has left on the water, in seconds (./marks.ts). */
     ringKeepSeconds: number;
+    /** How strong a ring is that a hand of the walker leaves on the water, from 0 to 1 (./marks.ts). */
+    handRingStrength: number;
+    /** How many rings of his hands the walk hands on to be drawn at a tick, at most: the newest (./marks.ts). */
+    handRingMax: number;
     turn: { snapDegrees: number; smoothDegreesPerSecond: number };
     /** The walk's own numbers, each the build's starting number (config, walk.build). */
     build: WalkBuild;
