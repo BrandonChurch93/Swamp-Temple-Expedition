@@ -87,3 +87,69 @@ Nobody has looked at it: no render, no picture written, drawn or opened.
     (floor 4's bed under the knocked-off corner of floor 1) and 0.0665 m at the stair foot; no lap in one plane.
 - No solid moves and no floor changes: what carries the walker is the walk's joined floor, the box. The stones are
   drawn only.
+
+## Floors 6 and 7 at the stair mouth (Dec 14, 2026): no face of them before the made entry walls
+
+The lead's ruling FF-19 of Dec 14, 2026, point 5: "no face of stones 6 and 7 shall stand in the room in front of the
+made entry walls ... the stones' tops still run under the walls' feet with no bare place; the walk's floors and solids
+stay the same bytes". The rows 6 and 7 of the table above are what stood before; this section says what stands now.
+Floors 1 to 5 are the bytes they were.
+
+- What was wrong, MEASURED on agent/flooded-floor at `3fd2d7d179b04a5428302f82d88f7fddaf981be7`: the two floors run
+  from the way out under the entry walls (their boxes: x 0.6 to 1.8 and the mirror, y -2.5 to -2.0, z -31.9182 to
+  -31.5273; the walls' face toward the room z -31.9, toward the way x 1.2 and -1.2; the landing's top y -2.2). Each was
+  one slab as wide and long as its box. The made walls are worn: their surface stands back from the layout's face, so
+  the slab's face stood before it, by up to 0.0571 m at the left and 0.0602 m at the right over the walls' foot.
+- How each is laid now (`underWall` of joined-floors-beside.json; joined-floors-shapes.py with a fourth word, the
+  layout): four rows of one name, so one part and one file.
+  - the slab: from the joint beside floor 2 (x 0.640) to the wall's face toward the way and `mouthM` past it: to
+    x -1.2178 at the left, 1.2007 at the right. Whole length, whole height. It is the floor of the mouth;
+  - the bed under the joint, as before: x 0.574 to 0.760 (and its mirror), top 0.07 m under the floor;
+  - the row under the wall: x from 0.06 m inside the slab (-1.1578; 1.1407) to the floor's far side (1.8), top 0.07 m
+    under the floor (y -2.07), down to the floor's foot, and along the way from `shortM` 0.07 behind the floor's end
+    (z -31.8482, which is 0.0518 behind the walls' layout face) to the floor's other end;
+  - the row before it: the same width, from the floor's end (z -31.9182) to 0.06 m inside the row under the wall
+    (z -31.7882), its top `lowM` 0.02 under the landing's top (y -2.22). The landing is read from the layout by its
+    name (`floorBefore`). Without it the ground was open before the walls' feet: MEASURED in a first try with three
+    rows, looks straight down between the landing's worn edge and the walls' worn surface ended on nothing at up to
+    116 of 130 places across (x 1.2225 to 1.7975, z -31.9025 to -31.8725).
+- MEASURED (Blender 4.5.17, the script of agent/walk-rooms-bake at `bed5407a89d37f2ca6f8b555931ab324b2c52251`, the
+  layout of main at `ad22a5e4efe84fdc594cdce0f0360d6d970a34e8`; two runs gave the same bytes):
+
+  | Floor | Film: bytes, triangles | Rough: bytes, triangles | Bounds of the film file, m (x; y; z) |
+  |---|---|---|---|
+  | 6 | 26,892, 442 | 23,164, 360 | -1.7967 to -0.5727; -2.4977 to -1.9982; -31.9210 to -31.5265 |
+  | 7 | 26,892, 442 | 23,160, 360 | 0.5746 to 1.8001; -2.4998 to -1.9967; -31.9199 to -31.5276 |
+
+  - sha256, film: 6 `6c354eabab7a9c3d022a9f47f2ddc54d915da1813bb721f0b8a7e92620adb8f1`, 7
+    `45a8ee80a3301dae87d00ebfe276202d037f26cbf55f05e31f4a04567e754ebd`.
+  - sha256, rough: 6 `4b3610904fd22d797fe82f46d48c3767857cd3ddac8b911cb81311c639b46c2d`, 7
+    `da9704c5dacb1bc7295ad38071c731452e92ce884ac768ba7ae8caf3903fde6e`.
+  - Floors 1 to 5 of the same runs: the sums this file gives for them above, each one met.
+  - The faces. Rays along the way from the room, on a grid of 0.0025 m, across from x 1.2 to 1.8 at each side, from
+    the landing's top to the floors' top (19,200 rays a side and set), against the made walls of that side as they
+    stand on agent/flooded-floor (the entry wall and the stair side wall; a wall's surface is the first face a ray
+    meets that looks more toward the room than any other way). The stone lies before a wall's surface at 0 rays, in
+    both sets. Where a ray meets both, the stone lies behind by 0.0066 m at the least (the right stone, rough set, in
+    the lowest 0.04 m; 0.0067 film; the left stone 0.0087 film, 0.0094 rough); above the lowest 0.04 m the least is
+    0.0091 right and 0.0130 left (film), 0.0090 and 0.0137 (rough). With `shortM` 0.08 the least was 0.0166; 0.06
+    puts the row before the walls' surface (0.0496 deep at the right).
+  - Not judged, counted: where a ray meets the stone and no wall face that looks toward the room. In the film set
+    the stone stands before the walls' layout face there at 495 rays at the left, all between x 1.2012 and 1.2162,
+    and at 50 at the right, all at x 1.2012: the slab in the made mouth, which is wider than the layout's. At every
+    other such ray the stone lies behind the layout face (under the walls' worn feet and beside their worn corners).
+  - The fourth row's highest point: y -2.2228 (6) and -2.2234 (7), in both sets: nothing of it stands over the
+    landing's top.
+  - The tops, by looks straight down on a grid of 0.005 m, x 1.1525 to 1.8, every made file of the room near: from
+    z -31.9125 to -31.8225 the only looks that end on nothing or deeper than 0.05 m under the landing lie at the
+    stones' far side (x 1.7925 to 1.7975, the worn side and corner of a stone whose box ends at 1.8), as they did
+    before. At z -31.9175, the stones' worn end under the landing's worn edge, 7 looks of 130 at the left and 56 at
+    the right do (the film set; before: 7 and 59): at the right the landing's own edge is broken away between x 1.31
+    and 1.60, and looks before the stones' end (z -31.9275 and -31.9225) end on nothing there at 12 and 13 places,
+    with these stones and with the ones before. That is the landing's, not these floors'.
+- Left open, MEASURED and not mended: beside the walls' worn corners at the mouth the slab does not reach the made
+  stair wall's foot, and what lies under the look there is the fourth row, 0.22 m under the floor: at 9 of 76 places
+  along each stair wall (z -31.8907 to -31.8457), 0.0074 to 0.0408 m wide at the left, 0.0058 to 0.0126 m at the
+  right, and 0.1284 m at one place at the right where the wall's corner is worn away at the room's face. A slab wide
+  enough to fill them would stand before the walls' worn corners.
+- No solid moves and no floor changes: the stones are drawn only.

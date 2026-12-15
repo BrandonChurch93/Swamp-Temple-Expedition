@@ -14,6 +14,11 @@
 # joined-floors-shapes.py writes from joined-floors-beside.json. The first run is as it was, so the three floors'
 # files are the bytes they were. Written: <out>/beside/floor-joined-where-the-layout-lists-none-{4,5,6,7}.glb, the
 # same under <out>/beside/rough/, and that run's tables.
+#
+# Floors 6 and 7 run under the entry walls (the lead's ruling FF-19 of Dec 14, 2026, point 5: no face of them stands
+# in the room in front of the made walls): joined-floors-shapes.py reads those walls from the layout of MAIN, by the
+# names `underWall` of joined-floors-beside.json gives, and lays each of the two as four rows. Floors 1 to 5 are the
+# bytes they were.
 set -eu
 REPO=${1:?the repository}; WORK=${2:?a folder to work in}; OUT=${3:?the folder to write}; BL=${4:-blender}
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -24,5 +29,5 @@ git -C "$REPO" archive $WALK pipeline/blender/roots pipeline/blender/sideroom pi
 git -C "$REPO" archive $MAIN config/showcase.json config/look.json world/layout.json world/inventory.json | tar -x -C "$WORK"
 python3 "$HERE/joined-floors-shapes.py" "$WORK/pipeline/blender/flooded/shapes.json" "$WORK/joined-floors-shapes.json"
 cd "$WORK" && "$BL" -b --python pipeline/blender/flooded/build.py -- --out "$OUT" --shapes "$WORK/joined-floors-shapes.json"
-python3 "$HERE/joined-floors-shapes.py" "$WORK/pipeline/blender/flooded/shapes.json" "$WORK/joined-floors-beside-shapes.json" "$HERE/joined-floors-beside.json"
+python3 "$HERE/joined-floors-shapes.py" "$WORK/pipeline/blender/flooded/shapes.json" "$WORK/joined-floors-beside-shapes.json" "$HERE/joined-floors-beside.json" "$WORK/world/layout.json"
 "$BL" -b --python pipeline/blender/flooded/build.py -- --out "$OUT/beside" --shapes "$WORK/joined-floors-beside-shapes.json"

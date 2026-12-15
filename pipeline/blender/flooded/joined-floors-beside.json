@@ -69,5 +69,21 @@
     0.3909090909090914
    ]
   }
- ]
+ ],
+ "underWall": {
+  "note": "The lead's ruling FF-19 of Dec 14, 2026, point 5: no face of floors 6 and 7 shall stand in the room in front of the made entry walls, and their tops still run under the walls' feet with no bare place. Each floor named here runs under the wall named with it (`wall`, a solid of world/layout.json, read there by its name) and is laid as four rows of one name (joined-floors-shapes.py says how they are cut). Metres. `mouthM`: how far past the layout wall's face toward the way the slab ends. The made walls are worn and the made mouth is wider than the layout's: MEASURED on agent/flooded-floor at 3fd2d7d179b04a5428302f82d88f7fddaf981be7, by rays from the room on a grid of 0.0025 m over the height of the floors, the first column that meets a wall lies 0.0237 past the layout's face at the left and 0.0087 at the right, in both sets; a block is worn up to 0.006 out of its box, so the slab ends that much before it. `shortM`: how far behind the floor's end the row under the wall begins. The floor's box stands 0.0182 out of the wall toward the room, and the made walls' surface toward the room (the first face a ray meets that looks more toward the room than any other way) lies up to 0.0378 behind the layout's face at the left and 0.0469 at the right, 0.0420 and 0.0496 in the lowest 0.04 m (the same rays, the film set; the rough set's are no deeper): 0.07 puts the row 0.0518 behind the layout's face and is the least whole hundredth that leaves it behind that surface at every place measured; 0.06 puts it 0.0418 behind and does not. `floorBefore`: the floor one stands on before the wall, a solid of the layout read by its name; `lowM`: how far under its top the fourth row's top lies, so that the row's own roughness (up to 0.006) stands nowhere over that floor. What the run gives is MEASURED in JOINED-FLOORS.md.",
+  "shortM": 0.07,
+  "floorBefore": "Wading ledge: landing at the foot of the stair",
+  "lowM": 0.02,
+  "rows": {
+   "Floor joined where the layout lists none, 6": {
+    "wall": "Entry wall, left of the stair mouth",
+    "mouthM": 0.0178
+   },
+   "Floor joined where the layout lists none, 7": {
+    "wall": "Entry wall, right of the stair mouth",
+    "mouthM": 0.0007
+   }
+  }
+ }
 }
