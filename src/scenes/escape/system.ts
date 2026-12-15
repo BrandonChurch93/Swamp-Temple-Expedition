@@ -22,9 +22,9 @@ import { doorState, gapPoint, shutRows, UNIT as GATE, type GateSlot } from '../g
 import { thingOf } from '../area.ts';
 import type { MovingShape } from '../../walk/contract.ts';
 import type { Stream } from '../../core/random.ts';
-import { overheadRoots } from './overhead.ts';
+import { overheadRoots, type OverheadRoot } from './overhead.ts';
 import { gritMarksNext, gritOf, gritsOf, withGritMarks, type Grit } from './grit.ts';
-import { eventCuesOf, fromWay, rattleTicks, type Shook } from './shudder.ts';
+import { eventCuesOf, fromWay, mayRattle, rattleTicks, withWhipped, type Shook, type Whipped } from './shudder.ts';
 
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
 
@@ -49,8 +49,10 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * rattle lasts (./shudder.ts). A slot at rest, made at once or put back bears neither.
  * And a third of the same kind: `grit`, the marks of the bursts of grit that fall with the small debris, two at
  * most, each for as long as its burst is handed (./grit.ts). A slot at rest, made at once or put back bears none.
+ * And a fourth: `whipped`, the last whip of a root (E10) and the one root it was given at, for as long as that
+ * root rattles from it (./shudder.ts; the lead's ruling EC-6, point 6). A slot at rest, made at once or put back bears none.
  */
-export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean; owed?: OwedCue[]; shook?: Shook; grit?: Grit[] }
+export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean; owed?: OwedCue[]; shook?: Shook; grit?: Grit[]; whipped?: Whipped }
 
 /** The three cues that the escape gives at events of its own in each run inside the temple, by what they are. */
 export type EventCue = 'shudder' | 'debris' | 'roots';
@@ -702,20 +704,31 @@ export function debrisPlace(world: World, room: number, feet: readonly number[],
  * where he stands behind it), or the last one behind him where none lies ahead. Nothing in a room with none.
  */
 export function rootsPlace(world: World, room: number, feet: readonly number[]): Vec3 | null {
+  return rootsAt(world, room, feet)?.p ?? null;
+}
+
+/** The one root overhead that the roots' cue (E10) is given at, with the cue's place at it (`rootsPlace`). Nothing in a room with none. */
+export function rootsAt(world: World, room: number, feet: readonly number[]): { root: OverheadRoot; p: Vec3 } | null {
   const of = roomsOf(world)[room];
   if (of === undefined) return null;
   const way = wayOut(world.sources);
   const fromM = Math.max(alongOf(way, feet), alongOf(way, of.point));
-  const roots = overheadRoots(world.sources, of.area.unit).map((r) => { const p: Vec3 = [(r.min[0] + r.max[0]) / 2, r.min[1], (r.min[2] + r.max[2]) / 2]; return { p, m: alongOf(way, p) }; }).sort((x, y) => x.m - y.m);
+  const roots = overheadRoots(world.sources, of.area.unit).map((r) => { const p: Vec3 = [(r.min[0] + r.max[0]) / 2, r.min[1], (r.min[2] + r.max[2]) / 2]; return { root: r, p, m: alongOf(way, p) }; }).sort((x, y) => x.m - y.m);
   if (roots.length === 0) return null;
-  return (roots.find((r) => r.m >= fromM) ?? roots[roots.length - 1]).p;
+  const at = roots.find((r) => r.m >= fromM) ?? roots[roots.length - 1];
+  return { root: at.root, p: at.p };
 }
 
 /**
  * The slot with what it owes and its last shudder written in, each without its key while it says nothing; and
  * with the marks of its bursts of grit (./grit.ts), none where none is named: a slot put back bears none.
+ * The mark of its last whip of a root is written in the same way, and is gone where none is named.
  */
-export function withEventCues(slot: EscapeSlot, owed: readonly OwedCue[], shook: Shook | undefined, grits: readonly Grit[] = []): EscapeSlot {
+export function withEventCues(slot: EscapeSlot, owed: readonly OwedCue[], shook: Shook | undefined, grits: readonly Grit[] = [], whipped?: Whipped): EscapeSlot {
+  return withWhipped(withOwedAndShook(slot, owed, shook, grits), whipped);
+}
+
+function withOwedAndShook(slot: EscapeSlot, owed: readonly OwedCue[], shook: Shook | undefined, grits: readonly Grit[]): EscapeSlot {
   const sameOwed = (slot.owed ?? []).length === owed.length && owed.every((o, i) => o === slot.owed![i]);
   const sameShook = slot.shook === shook || (slot.shook !== undefined && shook !== undefined && slot.shook.tick === shook.tick && slot.shook.unit === shook.unit && slot.shook.phase === shook.phase);
   if (sameOwed && sameShook) return withGritMarks(slot, grits);
@@ -739,6 +752,8 @@ export function withEventCues(slot: EscapeSlot, owed: readonly OwedCue[], shook:
  * is kept while the burst is handed, with the height it ends at as the tick has the water and with the part of its
  * square that is free of the layout's solids; a run of another room and the round door passed take the mark away,
  * and a set-back takes every one. Where the walker stands ends no burst: the rooms leave out the grains near his eyes.
+ * With the roots overhead the one root the cue is given at is marked (`whipped`), where it may rattle, and kept for
+ * as long as its rattle lasts, for its room's folder to read (./shudder.ts; the lead's ruling EC-6, point 6).
  */
 export function eventCuesNext(slot: EscapeSlot, taken: readonly Pick<ActRow, 'id' | 'to'>[], tick: { tick: number; world: World; walker: { feet: readonly number[] }; stream(part?: string): Stream }, landed: boolean): { slot: EscapeSlot; give: { cue: string; p?: Vec3; owed: OwedCue }[]; dropped: OwedCue[]; without: OwedCue[] } {
   const world = tick.world;
@@ -752,6 +767,7 @@ export function eventCuesNext(slot: EscapeSlot, taken: readonly Pick<ActRow, 'id
   if (dropped.length > 0) owed = owed.filter((o) => o.room === room);
   const hz = world.sources.config.clock.tickHz;
   let shook = slot.shook !== undefined && tick.tick - slot.shook.tick > rattleTicks(numbers, hz) ? undefined : slot.shook;
+  let whipped = slot.whipped !== undefined && tick.tick - slot.whipped.tick > rattleTicks(numbers, hz) ? undefined : slot.whipped;
   const give: { cue: string; p?: Vec3; owed: OwedCue }[] = [];
   const without: OwedCue[] = [];
   while (!landed && give.length === 0) {
@@ -766,15 +782,18 @@ export function eventCuesNext(slot: EscapeSlot, taken: readonly Pick<ActRow, 'id
       give.push({ cue: ids.shudder, owed: due });
       shook = { tick: tick.tick, unit: roomsOf(world)[due.room].area.unit, phase: due.phase };
     } else {
-      const p = due.cue === 'debris' ? debrisPlace(world, due.room, tick.walker.feet, due.side) : rootsPlace(world, due.room, tick.walker.feet);
+      const at = due.cue === 'roots' ? rootsAt(world, due.room, tick.walker.feet) : null;
+      const p = due.cue === 'debris' ? debrisPlace(world, due.room, tick.walker.feet, due.side) : (at?.p ?? null);
       if (p) give.push({ cue: ids[due.cue], p, owed: due });
       else without.push(due);
+      // The whip is heard and not seen: the one root it is given at rattles from this tick, where it may (`mayRattle`).
+      if (at && mayRattle(world.sources, at.root, numbers)) whipped = { tick: tick.tick, unit: at.root.unit, part: at.root.part, phase: due.phase };
     }
   }
   // The grit: a burst at each place the small debris is given from in this tick, seeded by the draw of its run; it ends at the floor of the way there, or at the sheet where that stands higher.
   const grits = gritMarksNext(gritOf(world.sources), gritsOf(slot), { tick: tick.tick, tickHz: hz, unit: roomsOf(world)[room]?.area.unit, bodyWidthM: world.sources.config.walk.bodyWidthM, besideM: numbers.debrisBesideM },
     give.flatMap((g) => (g.owed.cue === 'debris' && g.p ? [{ p: g.p, seed: g.owed.phase }] : [])), (p) => Math.max(p[1] - numbers.debrisOverM, sheetAt(slot, world, p[0], p[2])), (x, z, withinM, lowYM, highYM) => solidNear(world.sources, x, z, withinM, lowYM, highYM));
-  return { slot: withEventCues(slot, owed, shook, grits), give, dropped, without };
+  return { slot: withEventCues(slot, owed, shook, grits, whipped), give, dropped, without };
 }
 
 /** The height the walker stands at on the boat: that of the first point of the way out that lies on the boat as it waits. */

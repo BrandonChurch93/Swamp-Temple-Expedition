@@ -25,7 +25,7 @@ import { drawing as hallDrawing } from '../roots/draw.ts';
 import { system as hallSystem } from '../roots/system.ts';
 import { systems } from '../systems.ts';
 import { cueLog, walkOut, withNumbers, withoutEventCues, withSystem } from './event-cues-checks.ts';
-import { eventCuesOf, headOverFloorM, mayRattle, namedToRattle, rattleBy, rattleNext, rattleOff, rattlersOf, rattlesOf, rattleTicks, rattleUnits, stayStill, withRattle, type Rattle, type Rattler, type Shook } from './shudder.ts';
+import { eventCuesOf, headOverFloorM, mayRattle, namedToRattle, rattleBy, rattleNext, rattleOff, rattlersOf, rattlesOf, rattleTicks, rattleUnits, stayStill, withRattle, type Rattle, type Rattler, type Shook, type Whipped } from './shudder.ts';
 import { roomsOf, UNIT } from './system.ts';
 import { wayOut } from './way.ts';
 
@@ -279,11 +279,14 @@ describe('the mark a room\'s slot keeps of a shudder', () => {
   });
 });
 
+/** The whips of the roots in the walk, by the escape's own key: the tick of each, its room and the one root it names. */
+const whipsOfWalk: Whipped[] = [...new Map(walked.states.flatMap((s): [string, Whipped][] => { const w = (s.slots[UNIT] as { whipped?: Whipped }).whipped; return w ? [[`${w.tick}|${w.part}`, w]] : []; })).values()];
+
 describe('the drawing of a room at a shudder', () => {
   /** The ticks of the walk at which a room's slot bears a mark, with two ticks before the first and after the last of each stretch. */
   const marked = (unit: string): number[] => walked.states.filter((s, i) => [-2, -1, 0, 1, 2].some((k) => rattlesOf(walked.states[i + k]?.slots[unit]).length > 0)).map((s) => s.tick);
 
-  it('is the room\'s drawing at rest with its rattling things moved and nothing else: the same things in the same order, none turned, each within rattleM of its place, a hanging thing sideways alone, a lying thing up alone, none in the walker\'s way; every rattling thing is seen to move; outside a shudder\'s seconds every thing stands at its place', () => {
+  it('is the room\'s drawing at rest with its rattling things moved and nothing else: the same things in the same order, none turned, each within rattleM of its place, a hanging thing sideways alone, a lying thing up alone, none in the walker\'s way; every rattling thing is seen to move; outside a shudder\'s seconds every thing stands at its place, but the one root that a whip names, for the seconds of its own rattle and no longer', () => {
     for (const unit of ROOMS) {
       const ticks = marked(unit);
       expect(ticks.length, unit).toBeGreaterThan(whole);
@@ -294,7 +297,11 @@ describe('the drawing of a room at a shudder', () => {
         const { list, rest } = drawn(unit, state);
         faults.push(...drawFaults(unit, rest, list, `${unit} at tick ${tick}`));
         const any = rattlesOf(state.slots[unit]).length > 0;
-        if (!any) expect(list, `${unit} at tick ${tick}`).toEqual(rest);
+        // Outside a shudder's seconds every thing stands at rest. One exception (the lead's ruling EC-11, part C): the one
+        // root that the escape's key `whipped` names, and only while its rattle runs, from the tick after the mark's to the
+        // last of its rattleSeconds. Outside those ticks that root stands at rest too (./whip.test.ts holds the root itself).
+        const whipped = new Set(whipsOfWalk.filter((w) => w.unit === unit && tick > w.tick && tick - w.tick < whole).map((w) => w.part));
+        if (!any) expect(list.map((thing, i) => (isModel(thing) && whipped.has(thing.part) ? rest[i] : thing)), `${unit} at tick ${tick}`).toEqual(rest);
         for (const [i, was] of rest.entries()) if (isModel(was) && JSON.stringify(list[i]) !== JSON.stringify(was)) movedParts.add(was.part);
       }
       expect(faults, unit).toEqual([]);

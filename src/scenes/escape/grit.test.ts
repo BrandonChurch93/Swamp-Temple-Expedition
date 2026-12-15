@@ -675,7 +675,7 @@ describe('the view and the rest of the world, with the grit on', () => {
     expect(viewFault(moved, the().off.states[t])).toContain('head');
   });
 
-  it('THE GRIT WRITES ONE KEY (EC-5, point 3, the first case): the world with the cues on and the grit on is the world with the cues on and the grit off at every tick but for the key `grit` alone, in the slots, in the walker and in the events; and the world without the grit differs from the world with the cues off by the three keys of the cues alone', () => {
+  it('THE GRIT WRITES ONE KEY (EC-5, point 3, the first case): the world with the cues on and the grit on is the world with the cues on and the grit off at every tick but for the key `grit` alone, in the slots, in the walker and in the events; and the world without the grit differs from the world with the cues off by the four keys of the cues alone', () => {
     const g = the().gritless;
     let withKey = 0;
     for (let i = 0; i < walked.states.length; i += 1) {
@@ -684,8 +684,9 @@ describe('the view and the rest of the world, with the grit on', () => {
       expect(slotsBut(walked.states[i], ['grit']), `tick ${i}`).toBe(text);
       expect(JSON.stringify(walked.states[i].walker), `tick ${i}`).toBe(JSON.stringify(g.states[i].walker));
       if (JSON.stringify(walked.states[i].slots).includes('"grit":')) withKey += 1;
-      // The old, strict form, which the word `grit` in the helper's list of keys does not loosen: three keys, no more.
-      expect(slotsBut(g.states[i], ['owed', 'shook', 'rattle']), `tick ${i}`).toBe(JSON.stringify(the().off.states[i].slots));
+      // The old, strict form, which the word `grit` in the helper's list of keys does not loosen: the cues' own keys, no more.
+      // They are four since the whip of a root leaves its mark (`whipped`, ./shudder.ts; held from its side in ./whip.test.ts).
+      expect(slotsBut(g.states[i], ['owed', 'shook', 'rattle', 'whipped']), `tick ${i}`).toBe(JSON.stringify(the().off.states[i].slots));
     }
     expect(withKey).toBeGreaterThan(400);
     expect(JSON.stringify(walked.events)).toBe(JSON.stringify(g.events));
