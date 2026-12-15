@@ -382,3 +382,39 @@ describe('the hands outside a session and under a take, in the headset emulator:
     });
   }, TEST_MS);
 });
+
+/** The preset whose floor carries the walker from its first tick: the boat of the start. */
+const CARRIED_PRESET = 'start';
+/** How many ticks the carried walker is read through, how near a hand stays against his rig, and how far the floor carries him in a tick at the least, in metres. The file's own numbers. */
+const CARRIED = { ticks: 12, stillM: 1e-6, movedM: 0.005 };
+
+describe('the hands of a session on a floor that carries the walker, in the headset emulator (the lead\'s ruling of 4:39 PM MT, Dec 14, 2026)', () => {
+  it('at the preset start, the device held still while the boat moves: in every frame each hand stands at the same place against the rig the eyes stand on; the state\'s own slot stands behind by the floor\'s move, and a frame that drew that slot instead is caught', async () => {
+    await onAPage(async (opened) => {
+      const { page, said, state, step, eyes } = await entered(opened, { mode: 'live', tier: 'rough', device: 'headset', preset: CARRIED_PRESET });
+      const ballOf = (list, hand) => list.find((p) => p.part === partOf(hand)).ball.middle;
+      const frames = [];
+      for (let t = 0; t < CARRIED.ticks; t += 1) {
+        await step(1);
+        const s = await state();
+        const read = await eyes();
+        expect(read.hands.slots, `tick ${s.tick}: the frame draws the hands' slot from the device`).toEqual([HANDS]);
+        // The hand's ball against the rig of this tick, in the rig's own frame: the rig's turn undone.
+        frames.push({ rig: s.walker.rig, balls: read.hands.parts, onRig: Object.fromEntries(HAND_NAMES.map((hand) => [hand, inWorld(minus(ballOf(read.hands.parts, hand), s.walker.rig.p), -s.walker.rig.yawDeg)])) });
+      }
+      const went = frames.slice(1).map((f, i) => far(f.rig.p, frames[i].rig.p));
+      expect(Math.min(...went), 'the floor carried the walker in every tick').toBeGreaterThan(CARRIED.movedM);
+      const off = Math.max(...HAND_NAMES.flatMap((hand) => frames.map((f) => far(f.onRig[hand], frames[0].onRig[hand]))));
+      expect(off, 'each hand against the rig of the eyes, in every frame').toBeLessThan(CARRIED.stillM);
+      // The session left with no tick made, the flat page draws the state's own slot: one tick's floor move behind.
+      // A frame of the session that drew that slot instead would stand there too, and not where the last frame drew the hand.
+      expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
+      const flat = await page.evaluate(() => window.showcase.testscene.parts());
+      const last = frames[frames.length - 1];
+      const behind = HAND_NAMES.map((hand) => far(ballOf(last.balls, hand), ballOf(flat, hand)));
+      for (const b of behind) expect(b, 'the frame drew the hand ahead of the state\'s slot by the floor\'s move').toBeGreaterThan(went[went.length - 1] / 2);
+      console.log(`the hands on the boat of the start, ${CARRIED.ticks} ticks: the floor carried the rig ${Math.min(...went).toFixed(4)} to ${Math.max(...went).toFixed(4)} m a tick; a hand against the rig moved ${off.toExponential(2)} m at the most; the state's slot stands ${behind.map((b) => b.toFixed(4)).join(' and ')} m behind the frame's hands`);
+      expect(said).toEqual([]);
+    });
+  }, TEST_MS);
+});

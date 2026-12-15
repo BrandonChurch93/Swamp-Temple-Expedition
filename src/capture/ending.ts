@@ -2,13 +2,29 @@
 // last state, which no act leaves (the seam's `ended`, ./walked.ts). There the page tells the visitor once that
 // the walk is over, and one key starts it again from the start; before the end the key does nothing. This file
 // holds only that rule: it reads no device and no state and draws nothing, so it runs in node as it runs on the
-// page (./interface.ts makes the ticks and reads the key).
+// page (./interface.ts makes the ticks and reads the key). In a headset's session the same end has words and an
+// act of its own (SESSION_ENDED_WORDS, SessionEnding, below); the page's words and its key stand as they stood.
 
 /** The key that starts the walk again at its end, by where it lies on the keyboard (KeyboardEvent.code). */
 export const AGAIN_KEY = 'Enter';
 
 /** What the page tells the visitor once, when the walk has ended. */
 export const ENDED_WORDS = `The expedition is over: you are away from the temple. Press ${AGAIN_KEY} to walk it again from the landing.`;
+
+/**
+ * The end in a headset's session (the lead's ruling SS-2 of Dec 14, 2026, thing 3), where the page's words are not
+ * seen and no key is at hand: the first sentence stands in the world as one more line of words
+ * (../core/ending-session.ts) from the tick the walk has ended; while both controllers' triggers are held down the
+ * line says the second; held through the whole length, the walk starts again, as AGAIN_KEY starts it on the page.
+ */
+export const SESSION_ENDED_WORDS = 'The expedition is over. Hold both triggers to walk it again.';
+export const SESSION_HOLDING_WORDS = 'Keep holding to walk it again.';
+
+/**
+ * The colour the eyes of a session go to at the start-again, red, green and blue of 255: the page's own dark, as
+ * the rule of `html, body` in index.html has it (held to that rule by tests/core/ending-session.test.ts).
+ */
+export const AGAIN_DARK_COLOUR: readonly [number, number, number] = [0, 0, 0];
 
 export class Ending {
   /** True once the words of this end were given: they are given once, not at every tick that follows. */
@@ -30,5 +46,42 @@ export class Ending {
     if (!ended || code !== AGAIN_KEY) return false;
     this.said = false;
     return true;
+  }
+}
+
+/**
+ * The end in a session, from tick to tick: what the line says, and whether the walk starts again. It reads no
+ * device: it is handed, after each tick, whether the walk has ended and whether both triggers are down.
+ */
+export class SessionEnding {
+  /** For how many ticks, without a break, both triggers have been down at the end. */
+  private held = 0;
+  private readonly holdTicks: number;
+
+  /** `holdTicks`: the length both triggers are held through, in ticks (engine.headsetAgainHoldSeconds at the clock's ticks). */
+  constructor(holdTicks: number) {
+    if (!Number.isInteger(holdTicks) || holdTicks < 1) throw new Error(`engine.headsetAgainHoldSeconds gives ${String(holdTicks)} ticks: a whole number of ticks, 1 or more.`);
+    this.holdTicks = holdTicks;
+  }
+
+  /**
+   * After a tick. Before the end: no words, nothing starts, and no hold is counted, however long the triggers
+   * are down. At the end: the first sentence; while both triggers are down, the second, and the ticks are
+   * counted; let go, the count is none again and the first sentence stands. At the tick that makes the length
+   * the walk starts again: `again` is true, once, and there are no words.
+   */
+  after(ended: boolean, bothDown: boolean): { words: string | null; again: boolean } {
+    if (!ended) {
+      this.held = 0;
+      return { words: null, again: false };
+    }
+    if (!bothDown) {
+      this.held = 0;
+      return { words: SESSION_ENDED_WORDS, again: false };
+    }
+    this.held += 1;
+    if (this.held < this.holdTicks) return { words: SESSION_HOLDING_WORDS, again: false };
+    this.held = 0;
+    return { words: null, again: true };
   }
 }

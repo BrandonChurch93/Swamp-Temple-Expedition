@@ -16,10 +16,21 @@ export function flashStrength(flashTicks: number, wholeTicks: number): number {
 
 /**
  * The colour of the cover, red, green and blue of 255: the flat page's own, as the rule of `#flash` in index.html
- * has it (held to that rule by tests/core/flash-session.test.ts). A session's own picture is covered with the same
- * (./interface.ts hands it to the drawer with the strength; ../core/session-flash.ts lays it).
+ * has it (held to that rule by tests/core/flash-session.test.ts). The flat page's alone: a session's own picture
+ * is covered with SESSION_FLASH_COLOUR, below.
  */
 export const FLASH_COLOUR: readonly [number, number, number] = [255, 255, 255];
+
+/**
+ * The colour of the set-back's sign in a headset's session, red, green and blue of 255: the page's own dark, as the
+ * rule of `html, body` in index.html has it (held to that rule by tests/core/flash-dark.test.ts). The lead's ruling
+ * SS-12 of Dec 14, 2026, point 10: in a session the sign is a dip to the dark and never the flat page's white. The
+ * cover is mixed over what stands in each eye by its strength, so with this colour every part of every pixel can
+ * only fall or stay: a dimming, whole at the frame that first shows the new place, and never a brightening.
+ * ./interface.ts hands it to the drawer with the strength; ../core/session-flash.ts lays it. How it feels in a
+ * real headset is UNKNOWN.
+ */
+export const SESSION_FLASH_COLOUR: readonly [number, number, number] = [0, 0, 0];
 
 export class Flash {
   /** The strength the page was handed last; none before the first. */

@@ -932,7 +932,7 @@ export class StandInWorld implements DrawableScene {
     const passes = this.drawEyesInSession(frame, seconds, tier, ground);
     // The set-back's sign (./session-flash.ts): laid over the eyes after they are drawn, with a look and without, so
     // that it is the last thing of the frame as the flat page's cover lies over the whole page. No strength, no draw.
-    return this.sessionFlash.lay(frame.renderer, this.sessionCamera, flash) ? [...passes, SESSION_PASS_FLASH] : passes;
+    return this.sessionFlash.lay(frame.renderer, this.sessionCamera, flash) ? [...passes, flash?.as ?? SESSION_PASS_FLASH] : passes;
   }
 
   /** The eyes of a frame of a session, as drawInSession says them: with the look where one draws, plain otherwise. */

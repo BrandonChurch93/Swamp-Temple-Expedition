@@ -72,6 +72,11 @@ export interface PageConfig {
     headsetGripClosed01: number;
     /** The greatest strength of the set-back's sign in a headset's session, as a share of the flat page's own (src/core/session-flash.ts). */
     headsetFlashStrength01: number;
+    /** The end of the walk in a headset's session (src/capture/ending.ts, SessionEnding; ./ending-session.ts): the hold that starts it again, when its line is laid anew, and the dark of the start-again. */
+    headsetAgainHoldSeconds: number;
+    headsetEndingAwayDegrees: number;
+    headsetEndingAwaySeconds: number;
+    headsetAgainDarkSeconds: number;
     /** How many megabytes of whole frames a page at rest keeps (src/core/sampler.ts, keptFrames). */
     windowKeptFramesMostMb: number;
   };
@@ -179,6 +184,10 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.headsetSnapStick01': 'number',
   'engine.headsetGripClosed01': 'number',
   'engine.headsetFlashStrength01': 'number',
+  'engine.headsetAgainHoldSeconds': 'number',
+  'engine.headsetEndingAwayDegrees': 'number',
+  'engine.headsetEndingAwaySeconds': 'number',
+  'engine.headsetAgainDarkSeconds': 'number',
   'engine.windowKeptFramesMostMb': 'number',
 };
 
