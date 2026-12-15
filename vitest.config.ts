@@ -46,10 +46,14 @@ export const ownBuilds = { setupFiles: ['tests/setup/own-builds.mjs'], globalSet
  * The count of workers as typed (VITEST_MAX_WORKERS). The runner writes that name over the count of every project,
  * `pages` among them, and page files then run side by side. So it is read here once and taken out of the runner's
  * own process, and handed to the root and to `others` as a plain setting; `pages` keeps to one by its own row.
+ * A name that is set holds a whole count above 0 and nothing else, or no run starts; a name not set is allowed.
  */
-const typed = Number.parseInt(process.env.VITEST_MAX_WORKERS ?? '', 10);
+const typed = process.env.VITEST_MAX_WORKERS;
+if (typed !== undefined && !/^0*[1-9][0-9]*$/.test(typed)) {
+  throw new Error(`VITEST_MAX_WORKERS is set to ${JSON.stringify(typed)}. Allowed there: a whole number above 0 in digits alone, such as 1 or 2. Or leave the name unset, for the runner's own count.`);
+}
 delete process.env.VITEST_MAX_WORKERS;
-const workers = typed > 0 ? { maxWorkers: typed } : {};
+const workers = typed === undefined ? {} : { maxWorkers: Number(typed) };
 
 export default defineConfig({
   test: {
@@ -59,7 +63,7 @@ export default defineConfig({
     ...workers,
     projects: [
       { test: { name: 'others', include, exclude: [...exclude, ...pageFiles], ...each, ...ownBuilds, ...workers } },
-      { test: { name: 'pages', include: pageFiles, exclude, ...each, ...ownBuilds, fileParallelism: false } },
+      { test: { name: 'pages', include: pageFiles, exclude, ...each, ...ownBuilds, fileParallelism: false, maxWorkers: 1 } },
     ],
   },
 });
