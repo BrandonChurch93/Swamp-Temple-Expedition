@@ -1174,7 +1174,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-bake",
-          "commit": "c6ff57b2",
+          "commit": "755999e8",
           "path": "pipeline/blender/flooded/joined-floors.sh"
         }
       }
@@ -1194,7 +1194,7 @@
         ],
         "script": {
           "branch": "agent/flooded-floor-bake",
-          "commit": "c6ff57b2",
+          "commit": "755999e8",
           "path": "pipeline/blender/flooded/joined-floors.sh"
         }
       }

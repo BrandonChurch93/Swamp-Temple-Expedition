@@ -17,6 +17,10 @@
 //      in both sets, with the door standing and with the door down: no face of it lies in one plane with a face of
 //      another made file of the room that looks the same way, over more than LAP_M; its top is left out over the
 //      door's plan, and beside that plan its top runs under the wall at both sides; with its own broken copies.
+//   7. the stair mouth (the lead's ruling FF-19 of Dec 14, 2026, point 5): where a floor beside the way runs under
+//      walls and stands out of them toward a lower floor, read from its made file in both sets: no face of it stands
+//      in the room before the made walls' surface, over the strip from the lower floor's top up to its own; its top
+//      closes the ground before and under the walls' feet; with its own broken copies.
 // Nothing here is a typed copy of a place: the stretches, the walls and the walker's line are read from the layout,
 // the blockout and the config.
 import { readFileSync } from 'node:fs';
@@ -31,6 +35,7 @@ import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld, standAt } from '../../walk/state.ts';
 import { gatherSystems } from '../../walk/systems.ts';
 import { areaOf, boundsOf, groundOf, joinsOf, wayOf, type Join } from '../logrun/blockout.ts';
+import { partId } from '../logrun/blockout.ts';
 import { floorWorld } from '../logrun/checks.ts';
 import { drawing } from './draw.ts';
 import { greyOf } from './made.ts';
@@ -558,6 +563,198 @@ function lifted(file: MadeFile, m: number): MadeFile {
   return { ...file, tris, min: file.min.map((n, i) => (i === 1 ? n + m : n)), max: file.max.map((n, i) => (i === 1 ? n + m : n)) };
 }
 
+/**
+ * Measure 7 (the lead's ruling FF-19 of Dec 14, 2026, point 5: "no face of stones 6 and 7 shall stand in the room in
+ * front of the made entry walls ... the stones' tops still run under the walls' feet with no bare place").
+ *
+ * A MOUTH is a floor beside the way, at one of its ends along the way, where (a) walls of the walk stand on it and it
+ * stands out of them at that end, and (b) the layout's own floor under that end lies lower than it: there the floor
+ * is a step up before a wall, and whatever of it stands before the wall is seen from the lower floor. Nothing of a
+ * mouth is typed: the walls are `wallsAt`'s, the lower floor is a floor of the layout, the made files are the parts
+ * of those names.
+ *
+ * The faces. Rays run along the way from the lower floor's side, on a grid of FINE_M, over the STRIP: across from
+ * the walls' face toward the way out to the floor's far side, in height from the lower floor's top up to the floor's
+ * own. Each ray is stopped first by the floor's made file somewhere (or nowhere) and meets the made walls' SURFACE
+ * where it first crosses a face of them that looks toward the lower floor (the greatest part of its normal). A made
+ * wall is worn: its surface stands back from the layout's face, its foot does not everywhere reach down to the lower
+ * floor, and its mouth is wider than the layout's.
+ *   - Where the ray meets both, the stone must lie behind the walls' surface by PLANE_M at least (two faces nearer
+ *     than that lie in one plane: the lead's number of FF-4).
+ *   - Where it meets the stone and no wall face (under a worn foot), the stone must lie that far behind the
+ *     layout's face of the walls.
+ *   - A column of rays in which none meets a wall face is the made mouth's own: what stands there is the floor of
+ *     the mouth, which the walker steps onto. It is counted and not judged.
+ *
+ * The ground. Looks run straight down on the same grid over the plan of the strip, the whole length of the floor,
+ * PLANE_M inside its ends and twice that inside its far side (a made stone's side is worn into its box, and its
+ * corner is worn round: MEASURED on Dec 14, 2026, the left stone's far corner toward the room gives way 0.008 m
+ * from its side and 0.006 m from its end, in the film set).
+ *   - No hole: under every look the stone has a face that looks up, no deeper than `proudM` under the lower floor.
+ *   - Under the walls: further behind the walls' deepest surface (as the rays met it) than an eighth of a body's
+ *     width, the stone has an up-looking face within `proudM` of its own floor's top: the top runs under the wall.
+ * Between the two the walls' worn surface stands; what lies there is held by the first rule alone.
+ */
+/** The grid of measure 7: a sixteenth of the grid of the other measures. The strip is no higher than a step. */
+const FINE_M = GRID_M / 16;
+
+/** A floor beside the way at an end where it stands out of walls toward a lower floor of the layout. */
+interface Mouth {
+  join: Join; s: Stretch;
+  /** The side of the way it lies on (-1 or 1), and the way a look from the lower floor runs along the stretch (-1 or 1). */
+  side: number; dir: number;
+  /** Along the way: the floor's end toward the lower floor, its other end, and the layout's face of the walls. */
+  end: number; other: number; plane: number;
+  /** Across the way: the walls' face toward the way, and the floor's far side. */
+  from: number; far: number;
+  /** The top of the lower floor, the names of the walls, and the parts their made files are handed in for. */
+  before: number; walls: string[]; wallParts: string[];
+}
+
+function mouthsOf(w: World): Mouth[] {
+  const out: Mouth[] = [];
+  const ids = besideIds();
+  for (const s of stretchesOf(w)) {
+    const across = s.along === 2 ? 0 : 2;
+    const mid = s.join.shape;
+    for (const join of joins.filter((j) => ids.includes(j.id))) {
+      const shape = join.shape;
+      if (shape.kind !== 'box' || mid.kind !== 'box') continue;
+      // Beside this stretch: at its place along the way and at its height.
+      if (Math.abs(shape.centre[s.along] - mid.centre[s.along]) > EPS || Math.abs(topOf(shape) - s.top) > EPS) continue;
+      const side = Math.sign(shape.centre[across] - s.middle);
+      const far = shape.centre[across] + (side * shape.size[across]) / 2;
+      for (const dir of [1, -1]) {
+        const end = shape.centre[s.along] - (dir * shape.size[s.along]) / 2;
+        const other = shape.centre[s.along] + (dir * shape.size[s.along]) / 2;
+        // The walls that stand on it and that it stands out of at this end: their face toward this end lies inside its length.
+        const stand = w.ground.solids.filter((solid) => {
+          const wall = solid.shape;
+          if (wall.kind !== 'box' || wall.turnYDeg !== 0 || !wallsAt(w, s.top).includes(wall)) return false;
+          const face = wall.centre[s.along] - (dir * wall.size[s.along]) / 2;
+          const lapsAcross = Math.min(wall.centre[across] + wall.size[across] / 2, shape.centre[across] + shape.size[across] / 2) - Math.max(wall.centre[across] - wall.size[across] / 2, shape.centre[across] - shape.size[across] / 2);
+          return lapsAcross > EPS && dir * (face - end) > EPS && dir * (other - face) > EPS;
+        });
+        if (stand.length === 0) continue;
+        const faces = stand.map((solid) => solid.shape.centre[s.along] - (dir * (solid.shape as { size: number[] }).size[s.along]) / 2);
+        const plane = dir > 0 ? Math.min(...faces) : Math.max(...faces);
+        const from = side > 0
+          ? Math.min(...stand.map((solid) => solid.shape.centre[across] - (solid.shape as { size: number[] }).size[across] / 2))
+          : Math.max(...stand.map((solid) => solid.shape.centre[across] + (solid.shape as { size: number[] }).size[across] / 2));
+        // The layout's floor one stands on before the walls: under the part of the floor that stands out, at a quarter of its width from its far side.
+        const [x, z] = planOf(s, (end + plane) / 2, shape.centre[across] + (side * shape.size[across]) / 4);
+        const lower = listed(w.ground.floors).filter((f) => inside(f.shape, x, z) && topOf(f.shape) < s.top - EPS).map((f) => topOf(f.shape));
+        if (lower.length === 0) continue;
+        out.push({ join, s, side, dir, end, other, plane, from, far, before: Math.max(...lower), walls: stand.map((solid) => solid.id), wallParts: stand.map((solid) => partId(UNIT, solid.id)) });
+      }
+    }
+  }
+  return out;
+}
+
+/** Where a straight line along one axis of the world, through a point's two other numbers, crosses faces: each crossing's place along that axis. */
+function crossings(faces: readonly Face[], axis: number, at: readonly number[]): number[] {
+  const [i, j] = [0, 1, 2].filter((a) => a !== axis);
+  const out: number[] = [];
+  for (const f of faces) {
+    if (f.min[i] > at[i] || f.max[i] < at[i] || f.min[j] > at[j] || f.max[j] < at[j]) continue;
+    const [a, b, c] = f.p;
+    const d = (b[i] - a[i]) * (c[j] - a[j]) - (b[j] - a[j]) * (c[i] - a[i]);
+    if (Math.abs(d) < 1e-14) continue;
+    const u = ((at[i] - a[i]) * (c[j] - a[j]) - (at[j] - a[j]) * (c[i] - a[i])) / d;
+    const v = ((b[i] - a[i]) * (at[j] - a[j]) - (b[j] - a[j]) * (at[i] - a[i])) / d;
+    if (u < 0 || v < 0 || u + v > 1) continue;
+    out.push(a[axis] + u * (b[axis] - a[axis]) + v * (c[axis] - a[axis]));
+  }
+  return out;
+}
+
+/** A point of the world from a place along a stretch, a place across it and a height. */
+const pointOf = (s: Stretch, a: number, c: number, y: number): number[] => (s.along === 2 ? [c, y, a] : [a, y, c]);
+
+/** The box of the world a mouth's measure reads: the strip across, from the lower floor's top less `proudM` up to the floor's top and `proudM`, the floor's length and `proudM` before it. */
+function mouthBox(m: Mouth): { min: number[]; max: number[] } {
+  const reach = madeBuild.proudM;
+  const [a0, a1] = [Math.min(m.end - m.dir * reach, m.other), Math.max(m.end - m.dir * reach, m.other)];
+  const [c0, c1] = [Math.min(m.from, m.far), Math.max(m.from, m.far)];
+  const [lo, hi] = [pointOf(m.s, a0, c0, m.before - reach), pointOf(m.s, a1, c1, m.s.top + reach)];
+  return { min: lo, max: hi };
+}
+
+/**
+ * Measure 7, the faces. `judged` counts the rays that met the stone and a wall face, `least` is the least the stone
+ * lay behind the walls' surface on them, `deepest` the furthest a wall's surface stood back from the layout's face,
+ * `open` the rays that met the stone and no wall face in a column that has one, `mouth` the rays that met the stone
+ * in a column that has none.
+ */
+function facesBefore(m: Mouth, stone: MadeFile, walls: readonly MadeFile[]): { faults: string[]; judged: number; least: number; deepest: number; open: number; mouth: number } {
+  const { s } = m;
+  const { min, max } = mouthBox(m);
+  const own = facesIn(stone, min, max);
+  const surface = walls.flatMap((file) => facesIn(file, min, max)).filter((f) => f.axis === s.along && f.sign === -m.dir);
+  const first = (faces: readonly Face[], at: readonly number[]): number | null => {
+    const met = crossings(faces, s.along, at).filter((a) => m.dir * (m.other - a) >= 0);
+    return met.length === 0 ? null : m.dir > 0 ? Math.min(...met) : Math.max(...met);
+  };
+  let judged = 0; let least = Infinity; let deepest = -Infinity; let open = 0; let mouth = 0;
+  let before = 0; let worst = Infinity; let where = '';
+  const columns = Math.floor(Math.abs(m.far - m.from) / FINE_M);
+  const rows = Math.floor((s.top - m.before) / FINE_M);
+  for (let k = 0; k < columns; k += 1) {
+    const c = m.from + m.side * (k + 0.5) * FINE_M;
+    const rays: { y: number; stone: number | null; wall: number | null }[] = [];
+    for (let r = 0; r < rows; r += 1) {
+      const y = m.before + (r + 0.5) * FINE_M;
+      const at = pointOf(s, 0, c, y);
+      rays.push({ y, stone: first(own, at), wall: first(surface, at) });
+    }
+    for (const ray of rays) if (ray.wall !== null) deepest = Math.max(deepest, m.dir * (ray.wall - m.plane));
+    if (rays.every((ray) => ray.wall === null)) { mouth += rays.filter((ray) => ray.stone !== null).length; continue; }
+    for (const ray of rays) {
+      if (ray.stone === null) continue;
+      const behind = m.dir * (ray.stone - (ray.wall ?? m.plane));
+      if (ray.wall === null) open += 1; else { judged += 1; least = Math.min(least, behind); }
+      if (behind < PLANE_M) { before += 1; if (behind < worst) { worst = behind; where = `${round(c)} across, ${round(ray.y)} high`; } }
+    }
+  }
+  const faults = before === 0 ? [] : [`${stone.path}: at ${before} places its face lies less than ${PLANE_M} m behind the surface of ${m.walls.join(' and ')}; at the worst ${round(-worst)} m before it, at ${where}`];
+  return { faults, judged, least, deepest, open, mouth };
+}
+
+/** Measure 7, the ground. `places` counts the looks, `under` those that lie under the walls behind their worn surface. */
+function groundUnder(m: Mouth, stone: MadeFile, deepest: number): { faults: string[]; places: number; under: number } {
+  const { s } = m;
+  const { min, max } = mouthBox(m);
+  const tops = facesIn(stone, min, max).filter((f) => f.n[1] > 0);
+  const reach = madeBuild.proudM;
+  let places = 0; let under = 0; let holes = 0; let short = 0; let holeAt = ''; let shortAt = '';
+  const columns = Math.floor((Math.abs(m.far - m.from) - 2 * PLANE_M) / FINE_M);
+  const steps = Math.floor((Math.abs(m.other - m.end) - 2 * PLANE_M) / FINE_M);
+  for (let k = 0; k < columns; k += 1) {
+    const c = m.from + m.side * (k + 0.5) * FINE_M;
+    for (let i = 0; i < steps; i += 1) {
+      const a = m.end + m.dir * (PLANE_M + (i + 0.5) * FINE_M);
+      const met = crossings(tops, 1, pointOf(s, a, c, 0));
+      const top = Math.max(-Infinity, ...met);
+      places += 1;
+      if (!(top >= m.before - reach)) { holes += 1; if (holeAt === '') holeAt = `${round(c)} across, ${round(a)} along`; }
+      if (m.dir * (a - m.plane) - deepest <= GRID_M) continue;
+      under += 1;
+      if (!met.some((y) => Math.abs(y - s.top) <= reach)) { short += 1; if (shortAt === '') shortAt = `${round(c)} across, ${round(a)} along`; }
+    }
+  }
+  const faults: string[] = [];
+  if (holes > 0) faults.push(`${stone.path}: at ${holes} places of ${places} no top of it closes the ground before or under ${m.walls.join(' and ')}, the first at ${holeAt}`);
+  if (short > 0) faults.push(`${stone.path}: at ${short} places of ${under} under ${m.walls.join(' and ')} no top of it lies within ${reach} m of the floor's, the first at ${shortAt}`);
+  return { faults, places, under };
+}
+
+/** A made file moved along the way of a stretch by some metres: a broken copy. */
+function movedAlong(file: MadeFile, s: Stretch, m: number): MadeFile {
+  const tris = Float32Array.from(file.tris, (n, i) => (i % 3 === s.along ? n + m : n));
+  return { ...file, tris, min: file.min.map((n, i) => (i === s.along ? n + m : n)), max: file.max.map((n, i) => (i === s.along ? n + m : n)) };
+}
+
 describe('the flooded room\'s joined floors, across the whole width of the way', () => {
   it('finds the stretches of the way that the layout gives no floor, each with places to measure', () => {
     const stretches = stretchesOf(world);
@@ -668,6 +865,37 @@ describe('the flooded room\'s joined floors, across the whole width of the way',
       const sunkM = s.top - Math.max(...under.map((piece) => Math.max(piece.yFrom, piece.yTo)));
       expect(sunkM, set).toBeGreaterThan(PLANE_M);
       expect(sameWayLaps(down.map((f) => (f === stone ? lifted(f, sunkM) : f)), lifted(stone, sunkM), min, max).faults, set).not.toEqual([]);
+    }
+  });
+
+  it('7. at the stair mouth no face of a floor beside the way stands in the room before the made walls it runs under, and its top closes the ground before and under their feet; the broken copies fail', () => {
+    const mouths = mouthsOf(world);
+    // A mouth at each side of the way.
+    expect(mouths.map((m) => m.side).sort()).toEqual([-1, 1]);
+    for (const tier of madeSets()) {
+      const set = tier ?? 'the film set';
+      const files = madeFilesOf(tier, restSlot());
+      for (const m of mouths) {
+        const at = `${set}, ${m.join.part}`;
+        const stone = files.find((f) => f.part === m.join.part)!;
+        const walls = files.filter((f) => m.wallParts.includes(f.part));
+        expect(walls.length, at).toBe(m.wallParts.length);
+        const faces = facesBefore(m, stone, walls);
+        expect(faces.faults, at).toEqual([]);
+        expect(faces.judged, at).toBeGreaterThan(0);
+        expect(faces.least, at).toBeGreaterThanOrEqual(PLANE_M);
+        const ground = groundUnder(m, stone, faces.deepest);
+        expect(ground.faults, at).toEqual([]);
+        expect(ground.under, at).toBeGreaterThan(0);
+        expect(ground.places, at).toBeGreaterThan(ground.under);
+        console.log(`MOUTH ${at}: under ${m.walls.join(' and ')}, before them a floor at ${round(m.before)}; ${faces.judged} rays met the stone and a wall face, the stone behind by ${faces.least.toFixed(4)} m at the least; the walls' surface stands back ${faces.deepest.toFixed(4)} m at the most; ${faces.open} rays met the stone under a worn foot, ${faces.mouth} in the made mouth; ${ground.places} looks down, ${ground.under} of them under the walls`);
+        // Broken copy 1: moved an eighth of a body's width toward the lower floor, the stone stands before the walls' surface.
+        expect(facesBefore(m, movedAlong(stone, m.s, -m.dir * GRID_M), walls).faults, at).not.toEqual([]);
+        // Broken copy 2: moved an eighth of a body's width across, toward the way, the stone leaves the ground open at its far side.
+        expect(groundUnder(m, movedAcross(stone, m.s, -m.side * GRID_M), faces.deepest).faults, at).not.toEqual([]);
+        // Broken copy 3: lowered by `proudM`, no top of the stone lies at the floor's height under the walls.
+        expect(groundUnder(m, lifted(stone, -madeBuild.proudM), faces.deepest).faults, at).not.toEqual([]);
+      }
     }
   });
 });
