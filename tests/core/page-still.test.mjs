@@ -275,6 +275,23 @@ describe('the one rule for what the still\'s path may hold (src/build/still-path
     }
   });
 
+  it('one list of paths, handed to both the build and the tool: both refuse the same ones, and those are the ones the rule refuses (the lead\'s word SP-25 point 2 b)', () => {
+    // Every path of the list ends in .png where the rule could take it, so the one thing more the tool asks
+    // plays no part here: what is left is the rule alone, and a copy of it that drifts in either shows.
+    const signs = Array.from({ length: 0x180 }, (_, code) => String.fromCharCode(code));
+    const LIST = [...new Set([...TAKEN, ...REFUSED, ...signs.flatMap((sign) => [`page/a${sign}b.png`, `${sign}a.png`, `page/${sign}a.png`, `page/a${sign}/b.png`, `page/a.${sign}.png`])])];
+    const refusedByBuild = LIST.filter((still) => saidBy(() => stillOf({ page: { still } }, () => true)) !== null);
+    const refusedByTool = LIST.filter((still) => saidBy(() => pathOfStill({ page: { still } })) !== null);
+    expect(refusedByTool).toEqual(refusedByBuild);
+    expect(refusedByBuild).toEqual(LIST.filter((still) => !mayBeStillPath(still)));
+    // The list is not empty on either side, and what each takes it hands back as it stands.
+    const taken = LIST.filter((still) => !refusedByBuild.includes(still));
+    expect([LIST.length > 1500, refusedByBuild.length > 1000, taken.length > 200]).toEqual([true, true, true]);
+    expect(REFUSED.filter((still) => !refusedByBuild.includes(still) || !refusedByTool.includes(still))).toEqual([]);
+    expect(TAKEN.filter((still) => !taken.includes(still))).toEqual([]);
+    for (const still of taken) expect([stillOf({ page: { still } }, () => true), pathOfStill({ page: { still } })], JSON.stringify(still)).toEqual([still, still]);
+  });
+
   it('stands in one place: the build and the tool both take it from src/build/still-path.mjs, and neither holds a pattern of its own for the path', () => {
     const build = readFileSync(rootPath('src', 'build', 'page-still.ts'), 'utf8');
     const tool = readFileSync(rootPath('tools', 'page-still.mjs'), 'utf8');
