@@ -9,7 +9,7 @@ import type { Floor, Ground, Place, Shape, System, Vec3, Water, World } from '..
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { allMechanisms, buildWalkTable } from '../../walk/table.ts';
-import { gapTo, inside, topOf } from '../../walk/geometry.ts';
+import { gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
 import { standingRiseMps, waterNext } from '../../walk/timing.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, rowsBetween, METHOD, partId, report, routeAreas, slotAt, statesOf, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
@@ -963,6 +963,17 @@ export const system: System<EscapeSlot> = {
     }
     const at = tick.table().at;
     const alongM = alongOf(wayOut(world.sources), tick.walker.feet);
+    // Whose move the water counts (the lead's ruling EC-32 of Dec 15, 2026): what he carried himself along the way out
+    // with the stick or the keys. His own place in this tick is his feet less the move his head made inside the rig in
+    // this tick (the walk's own two places of the head in the rig, src/walk/state.ts: the one before, turned by this
+    // tick's turn, and the one now); in a tick with no push his own gain is none. A real step and a lean are the same
+    // move of the head inside the rig and earn no time from the water; a push counts whole, however his head moves.
+    // `alongM`, the place under his head, stays what the slot keeps and where the floor ahead of his eyes is read.
+    const [was, now] = [tick.before.walker, tick.walker];
+    const [wasX, wasZ] = turned(was.feet[0] - was.rig.p[0], was.feet[2] - was.rig.p[2], tick.inputs.turnDeg);
+    const [nowX, nowZ] = [now.feet[0] - now.rig.p[0], now.feet[2] - now.rig.p[2]];
+    const pushes = tick.inputs.move.forward !== 0 || tick.inputs.move.right !== 0;
+    const ownM = pushes ? alongOf(wayOut(world.sources), [now.feet[0] - (nowX - wasX), now.feet[1], now.feet[2] - (nowZ - wasZ)]) : alongOf(wayOut(world.sources), was.feet);
     const room = roomsOf(world)[slot.water];
     // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
     // While the sheet climbs to the room's floor it goes by the ease of its climb and by no walker; from there it
@@ -976,7 +987,7 @@ export const system: System<EscapeSlot> = {
     const climbedTicks = rises && climbing(slot) ? slot.climbedTicks + 1 : slot.climbedTicks;
     const surfaceYM = !rises ? slot.surfaceYM
       : climbing(slot) ? Math.max(slot.surfaceYM, slot.climbFromYM + (slot.climbToYM - slot.climbFromYM) * eased(climbedTicks / slot.climbTicks))
-      : waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, slot.riseMps, eyesAhead(world, room, alongM, tick.walker.head.p[1] - tick.walker.feet[1]));
+      : waterNext(world, slot.surfaceYM, tick.walker.head.p[1], ownM - slot.alongM, slot.riseMps, eyesAhead(world, room, alongM, tick.walker.head.p[1] - tick.walker.feet[1]));
     const length = lengthOf(boatOf(world.sources).line);
     const boatM = boarding(world.sources, world.table).carried.includes(at) ? Math.min(length, slot.boatM + buildOf(world.sources).boatSpeedMps * world.tickSeconds) : slot.boatM;
     // The wave goes by the boat's metres: the cue of each of its moments falls in the tick the boat carries him past it, once (addendum 009, rule 8).

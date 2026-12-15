@@ -56,6 +56,7 @@ src/scenes/crossing/models.test.ts
 src/scenes/escape/door.test.ts
 src/scenes/escape/event-cues.test.ts
 src/scenes/escape/gap-corner.test.ts
+src/scenes/escape/rock-head.test.ts
 src/scenes/escape/shudder.test.ts
 src/scenes/escape/sinking.test.ts
 src/scenes/escape/stand-water.test.ts
