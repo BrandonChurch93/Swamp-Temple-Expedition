@@ -38,6 +38,9 @@ export const TAKE_FLAGS = ['texels', 'take', 'tier', 'fresh', 'record'];
  */
 export const MISSED_UNDER_PX = 20;
 
+/** The row of NO_PATTERN that is the plain tone of a sheet of water (src/world/pool.ts, wearPlain). */
+export const PLAIN_WATER_ROW = NO_PATTERN.findIndex((name) => name.startsWith('the plain tone of a sheet of water'));
+
 /** Where the record of a take's run is kept: under out/work, which git ignores. */
 export const recordPathOf = (take) => rootPath('out', 'work', 'texels-take', `${take}.json`);
 
@@ -341,7 +344,11 @@ export function linesOfTake({ name, takePath, takeSha, take, tier, width, height
     }
   }
   lines.push(`texels take: over the ${read} frames read: stand-in pixels in ${standInFrames} frames${standInFrames > 0 ? ` (the most ${standInMost}, in frame ${standInFrame})` : ''}; edge pixels ${edge} in all; frames with no measured pixel ${unmeasured}.`);
-  for (const [row, have] of [...plain.entries()].sort((a, b) => a[0] - b[0])) lines.push(`texels take: no pattern${NO_PATTERN_NAMED.includes(row) ? ', named by the lead\'s ruling and let through' : ', which no ruling names: it fails where a judged view shows it'}: ${NO_PATTERN[row] ?? `row ${row}, which the list does not hold`}: in ${have.frames} frames (the most ${have.most} pixels, in frame ${have.frame}).`);
+  for (const [row, have] of [...plain.entries()].sort((a, b) => a[0] - b[0])) {
+    lines.push(`texels take: no pattern${NO_PATTERN_NAMED.includes(row) ? ', named by the lead\'s ruling and let through' : ', which no ruling names: it fails where a judged view shows it'}: ${NO_PATTERN[row] ?? `row ${row}, which the list does not hold`}: in ${have.frames} frames (the most ${have.most} pixels, in frame ${have.frame}).`);
+    // The plain tone of a sheet of water: which sheet it lies on, no frame's record says (TX-7, point 4).
+    if (row === PLAIN_WATER_ROW) lines.push('texels take: STATED (the lead\'s ruling TX-7 of Dec 14, 2026, point 4): a frame\'s record does not say which sheet of water is plain in that frame. The draw lays the plain tone from the room the eyes stand in (src/world/index.ts, drawSample; src/world/pool.ts, wearPlain); the record\'s list lookLeftOut asks each sheet at its own place and reads the same whatever room the eyes stand in. This print counts the pixels of the plain tone and names no sheet.');
+  }
   const underBar = rows.filter((row) => row.lowStep === null || numberOfStep(row.lowStep) * times < bar).length;
   const atLeast = rows.filter((row) => row.atLeastMost > 0).length;
   lines.push(`texels take: ${rows.length} parts seen; the lowest of ${underBar} of them is under the bar of ${bar} (quality.measures.texelsPerPixelMin); ${atLeast} have pixels at the least the code carries (a mapping that gives a texture point no area) in some frame. This is no gate and gives no pass line.`);

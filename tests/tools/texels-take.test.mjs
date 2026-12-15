@@ -238,6 +238,28 @@ describe('a run over a take', () => {
     await expect(fromRecord({ recordPath: join(folder, 'broken.json') })).rejects.toThrow(/cannot be read/);
   });
 
+  it('says in one row that a frame\'s record does not say which sheet of water is plain in that frame, where the take holds the plain tone (TX-7, point 4)', async () => {
+    const path = join(folder, 'plain.json');
+    const made = await run(pageOf(), { recordPath: path });
+    const row = 'a frame\'s record does not say which sheet of water is plain in that frame';
+    // A take with no pixel of the plain tone has no such row.
+    expect(made.lines.join('\n')).not.toContain(row);
+    // The same record with the plain tone of a sheet of water (row 2 of NO_PATTERN) in one frame.
+    const record = JSON.parse(readFileSync(path, 'utf8'));
+    record.frames[10].noPattern = [[2, 3]];
+    record.frames[10].counts[3] = 3;
+    writeFileSync(path, JSON.stringify(record));
+    const { lines } = await runTexelsTake({ flags: { texels: true, take: 'whole', record: true }, config: small, capture: {}, recordPath: path });
+    const said = lines.filter((line) => line.includes(row));
+    expect(said).toHaveLength(1);
+    expect(said[0]).toContain('STATED (the lead\'s ruling TX-7 of Dec 14, 2026, point 4)');
+    expect(said[0]).toContain('lookLeftOut');
+    expect(said[0]).toContain('src/world/pool.ts, wearPlain');
+    expect(said[0]).toContain('names no sheet');
+    // It stands under the row of the plain tone itself.
+    expect(lines[lines.indexOf(said[0]) - 1]).toContain('the plain tone of a sheet of water');
+  });
+
   it('gives a held thing at arm\'s length as well: its lowest frame once more, with the word of the set distance', async () => {
     const page = pageOf({ third: 'hands.lantern' });
     const { lines, record } = await run(page, { recordPath: join(folder, 'held.json') });
