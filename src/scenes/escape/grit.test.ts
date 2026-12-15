@@ -502,6 +502,11 @@ describe('what the grit costs and how it reads', () => {
     for (const source of both) expect(sourceDrawn(source, look), source.piece).toBe(true);
     expect(GRIT_SURFACE).toBe('loose-stone');
     expect(Object.keys(look.surfaces.byName)).toContain(GRIT_SURFACE);
+    // Two rows of the case as it stood before this pass, written back as they stood (the lead's word FF-111 point 4 of Dec 15, 2026): the escape's own
+    // torrents fly at that tick, and the same source under the surface of the first of them, a surface the look has a row for, is drawn by the look.
+    const torrents = particlesOf(escapeDrawing.draw(state.slots[UNIT] as never, t, world) as DrawThing[]);
+    expect(torrents.length).toBeGreaterThan(0);
+    expect(sourceDrawn({ ...both[0], surface: torrents[0].surface }, look)).toBe(true);
     // The drawer is told by the look whether a source is drawn (src/core/look-hook.ts, sourceDrawn); one handed the
     // look's own answer has the grit in the picture and reads nothing of it as a stand-in's.
     const counted = { part: grit.part, unit: UNIT, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 2 };
