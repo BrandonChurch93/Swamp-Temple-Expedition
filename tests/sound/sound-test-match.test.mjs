@@ -68,6 +68,12 @@ const soundOf = (cue, mark, sound) => ({ cue, take: `${cue} ${mark}`, takeNumber
 const make = (sounds, { levels = LEVELS, matcher, name = 'match.mp4', dir = workDir(), kind = 'modelTest' } = {}) =>
   makeVideo({ kind, sounds, project: 'Swamp Temple Expedition', number: '02', name, outDir: dir, size: SIZE, levels, audioKbps: KBPS, shape: QUICK, ...(matcher ? { matcher } : {}) });
 const cardsOf = (made) => made.record.cards.filter((c) => !c.first);
+// The lead's ruling SB-22 of Dec 14, 2026, A2: a red prints nothing a tool wrote to its fault channel; "For a fault
+// channel give its length in bytes." It fails on the ground the row it took the place of failed on: an end that is not 0.
+/** A tool ended 0. A red tells its end and the length of its fault channel in bytes, never what it wrote there. */
+function endedWell(got) {
+  expect(got.status === 0, `the tool ended ${String(got.status)} and not 0; its fault channel holds ${Buffer.byteLength(String(got.stderr ?? ''), 'utf8')} bytes, which are not printed`).toBe(true);
+}
 
 describe('the numbers of the match, as the config holds them', () => {
   it('are four keys beside elevenlabs.soundTest.reviewPeakDb, each a number with a note that says it is a starting number of the lead\'s ruling SB-5 of Dec 14, 2026', () => {
@@ -382,7 +388,7 @@ describe('the tool as it is started, by node and its path, on a made-up private 
     for (const [flag, file] of [['--model-test', 'Swamp Temple Expedition - Sound Model Test 02 - 1280x720.mp4'], ['--bracket-test', 'Swamp Temple Expedition - Sound Bracket Test 02 - 1280x720.mp4']]) {
       const out = join(workDir(), 'out');
       const { got, entries } = run([flag, '--number', '02', '--private', privateDir, '--out', out, '--record', join(workDir(), 'model-test.md'), '--audio-kbps', String(KBPS)]);
-      expect(got.status, got.stderr).toBe(0);
+      endedWell(got);
       expect(entries.filter((e) => e.kind === 'network')).toEqual([]);
       const record = JSON.parse(readFileSync(join(out, `${file}.record.json`), 'utf8'));
       expect(record.match).toMatchObject({ ...numbers, firstCard: 'the words of the match stand on it' });

@@ -82,6 +82,29 @@ function powerAt(sound, hz) {
 const modelByPitch = (sound) => [...MODELS, SPEECH].map((m) => [m, powerAt(sound, HZ[m])]).sort((p, q) => q[1] - p[1])[0][0];
 const withoutSamples = (sounds) => JSON.stringify(sounds.map(({ sound, ...rest }) => rest));
 
+// The lead's ruling SB-22 of Dec 14, 2026, A2: a red of this file prints no text it found, no word it found and
+// nothing a tool wrote to its fault channel: "a yes or no with a plain message; a count where it helps; the row number
+// of a find where it helps; never the text found, never the word found, never what the tool wrote to its fault
+// channel. For a fault channel give its length in bytes." Each of the two below fails on the ground the row it took
+// the place of failed on: a word that stands in the text; an end of the tool that is not 0.
+/** A text holds none of the words. A red tells how many finds there are and in which rows of the text, never the word and never the text. */
+function holdsNone(text, words, what) {
+  expect(typeof text === 'string', `${what} is a text`).toBe(true);
+  const rows = text.split('\n');
+  const finds = [];
+  for (const word of words) rows.forEach((row, at) => { if (row.includes(word)) finds.push(at + 1); });
+  const where = [...new Set(finds)].sort((a, b) => a - b);
+  expect(finds.length === 0, `${what} holds a word it may not hold: ${finds.length} find(s), in ${where.length} of its ${rows.length} row(s), the first rows ${where.slice(0, 12).join(', ')}; neither the word nor the text is printed`).toBe(true);
+}
+/** A tool's fault channel holds these words of the test's own. A red tells the channel's length in bytes, never what stands there. */
+function saysInFault(got, words) {
+  expect(typeof got.stderr === 'string' && got.stderr.includes(words), `the tool's fault channel (${Buffer.byteLength(String(got.stderr ?? ''), 'utf8')} bytes, not printed) holds the words "${words}"`).toBe(true);
+}
+/** A tool ended 0. A red tells its end and the length of its fault channel in bytes, never what it wrote there. */
+function endedWell(got) {
+  expect(got.status === 0, `the tool ended ${String(got.status)} and not 0; its fault channel holds ${Buffer.byteLength(String(got.stderr ?? ''), 'utf8')} bytes, which are not printed`).toBe(true);
+}
+
 describe('the pick of A, by the seed', () => {
   it('gives the same pick for the same seed, a pick for each sound, and the other model as B', () => {
     const one = pickOfA({ seed: SEED, cues: IDS, models: MODELS });
@@ -150,7 +173,8 @@ describe('the sounds of the model test, from a made-up private repo of tones', (
       expect(Object.keys(s).sort()).toEqual(['cue', 'found', 'mark', 'name', 'sound', 'take', 'takeNumber']);
     });
     // What the video's maker gets, and what is counted, hold no model's name and no file's name.
-    for (const word of [...MODELS, SPEECH, '.wav', 'model-test']) { expect(withoutSamples(got.sounds)).not.toContain(word); expect(JSON.stringify(got.held)).not.toContain(word); }
+    holdsNone(withoutSamples(got.sounds), [...MODELS, SPEECH, '.wav', 'model-test'], 'what the video\'s maker gets');
+    holdsNone(JSON.stringify(got.held), [...MODELS, SPEECH, '.wav', 'model-test'], 'what is counted');
     expect(got.never).toEqual(neverOf(own));
     expect(got.never.sort()).toEqual([...MODELS, SPEECH].sort());
     // The pick, for the record alone, says which model each letter is, with the clip's file and sum.
@@ -169,7 +193,7 @@ describe('the sounds of the model test, from a made-up private repo of tones', (
     const got = modelTestSounds({ privateDir, config: own, cues, ledgerRows, seed: SEED, decode });
     expect(got.held).toEqual({ asked: 6, inLedger: 6, found: 5, notFound: 1 });
     expect(got.sounds.filter((s) => !s.found).length).toBe(1);
-    expect(withoutSamples(got.sounds)).not.toContain(MODELS[0]);
+    holdsNone(withoutSamples(got.sounds), [MODELS[0]], 'what the video\'s maker gets');
     const noRow = modelTestSounds({ privateDir: madeUp(workDir()).privateDir, config: own, cues, ledgerRows: ledgerRows.map((r) => (r.cue_file === gone ? { ...r, outcome: 'failed' } : r)), seed: SEED, decode });
     expect(noRow.held).toEqual({ asked: 6, inLedger: 5, found: 5, notFound: 1 });
   });
@@ -205,7 +229,7 @@ describe('the video of the model test, made from tones', () => {
 
   it('holds no model\'s name and no clip\'s file name in its record, its time list or the three files beside it', () => {
     const texts = [JSON.stringify(made.record), made.timeList, readFileSync(`${made.path}.record.json`, 'utf8'), readFileSync(`${made.path}.times.txt`, 'utf8')];
-    for (const text of texts) for (const word of [...MODELS, SPEECH, '.wav', 'model-test/']) expect(text).not.toContain(word);
+    texts.forEach((text, n) => holdsNone(text, [...MODELS, SPEECH, '.wav', 'model-test/'], `text ${n + 1} of the ${texts.length} (the record, the time list, the record's file, the time list's file)`));
     expect(readdirSync(dir).sort()).toEqual(['model-test.mp4', 'model-test.mp4.record.json', 'model-test.mp4.times.txt']);
   });
 
@@ -265,7 +289,7 @@ describe('the bracket test, from a made-up private repo of tones', () => {
     });
     expect(BY_SPEECH_MODEL).toBe('Made by the speech model from words in brackets.');
     expect(BY_SOUND_MODEL).toBe('Made by the sound-effects model.');
-    for (const word of [...MODELS, SPEECH, '.wav']) expect(withoutSamples(got.sounds)).not.toContain(word);
+    holdsNone(withoutSamples(got.sounds), [...MODELS, SPEECH, '.wav'], 'what the video\'s maker gets');
     // The other sound-effects model named by the config: the other clip plays second.
     const turned = copyOf(own); turned.elevenlabs.soundModel = MODELS[0];
     expect(modelByPitch(bracketTestSounds({ ...repo, config: turned, cues, decode }).sounds[1].sound)).toBe(MODELS[0]);
@@ -282,7 +306,8 @@ describe('the bracket test, from a made-up private repo of tones', () => {
       expect(card.peakAfterDb).toBeLessThanOrEqual(LEVELS.aimDb + 1e-9);
       expect(typeof card.loudnessAfterGain.rmsDb).toBe('number');
     });
-    for (const word of [...MODELS, SPEECH, '.wav']) { expect(JSON.stringify(made.record)).not.toContain(word); expect(made.timeList).not.toContain(word); }
+    holdsNone(JSON.stringify(made.record), [...MODELS, SPEECH, '.wav'], 'the record');
+    holdsNone(made.timeList, [...MODELS, SPEECH, '.wav'], 'the time list');
     expect(made.record.what).toBe('the bracket test of the sound test, 01');
     expect(made.record.proofOfTheFrames.faults).toEqual([]);
   });
@@ -359,15 +384,13 @@ describe('the tool as it is started, by node and its path, on a made-up private 
     const out = join(workDir(), 'out');
     const record = join(workDir(), 'model-test.md');
     const { got, entries } = run(['--model-test', '--number', '01', '--private', privateDir, '--out', out, '--record', record, '--audio-kbps', String(KBPS)]);
-    expect(got.status, got.stderr).toBe(0);
+    endedWell(got);
     expect(entries.filter((e) => e.kind === 'network')).toEqual([]);
     for (const s of entries.filter((e) => e.kind === 'spawn')) expect(['ffmpeg', 'ffprobe']).toContain(s.command);
     const name = 'Swamp Temple Expedition - Sound Model Test 01 - 1280x720.mp4';
     expect(readdirSync(out).sort()).toEqual([name, `${name}.held.json`, `${name}.record.json`, `${name}.times.txt`]);
-    for (const word of [...names, '.wav']) {
-      expect(got.stdout).not.toContain(word);
-      for (const file of readdirSync(out).filter((f) => !f.endsWith('.mp4'))) expect(readFileSync(join(out, file), 'utf8')).not.toContain(word);
-    }
+    holdsNone(got.stdout, [...names, '.wav'], 'what the tool printed');
+    readdirSync(out).filter((f) => !f.endsWith('.mp4')).forEach((file, n, all) => holdsNone(readFileSync(join(out, file), 'utf8'), [...names, '.wav'], `file ${n + 1} of the ${all.length} beside the video`));
     expect(got.stdout).toContain('it is printed nowhere');
     const told = JSON.parse(got.stdout.slice(0, got.stdout.lastIndexOf('}') + 1));
     expect(told.loudnessAfterTheGain.map((r) => r.take)).toEqual(config.elevenlabs.modelTest.sounds.flatMap((s) => LETTERS.map((l) => `${s.cue} ${l}`)));
@@ -387,15 +410,15 @@ describe('the tool as it is started, by node and its path, on a made-up private 
     const { privateDir } = madeUp(workDir(), config);
     const out = join(workDir(), 'out');
     const { got } = run(['--bracket-test', '--number', '01', '--private', privateDir, '--out', out, '--audio-kbps', String(KBPS)]);
-    expect(got.status, got.stderr).toBe(0);
+    endedWell(got);
     const name = 'Swamp Temple Expedition - Sound Bracket Test 01 - 1280x720.mp4';
     expect(readdirSync(out).sort()).toEqual([name, `${name}.held.json`, `${name}.record.json`, `${name}.times.txt`]);
-    for (const word of names) expect(got.stdout).not.toContain(word);
+    holdsNone(got.stdout, names, 'what the tool printed');
     const lacking = madeUp(workDir(), config, { leaveOut: [clipName('bracket', config.elevenlabs.bracketTest.sounds[0], config.elevenlabs.bracketTest.model)] });
     const none = join(workDir(), 'out');
     const refused = run(['--bracket-test', '--number', '01', '--private', lacking.privateDir, '--out', none, '--audio-kbps', String(KBPS)]);
     expect(refused.got.status).not.toBe(0);
-    expect(refused.got.stderr).toContain('5 of 6 clips are there with a kept row of the ledger: no video is made');
+    saysInFault(refused.got, '5 of 6 clips are there with a kept row of the ledger: no video is made');
     expect(existsSync(none)).toBe(false);
   });
 
@@ -407,13 +430,13 @@ describe('the tool as it is started, by node and its path, on a made-up private 
     writeFileSync(list, JSON.stringify({ sounds: [{ cue: 'T01', take: 'T01.1', takeNumber: 1, name: 'Tone 1', description: 'A plain tone made by sums.', file, checks: { passed: true, failed: [] }, placed: 'placeholder' }] }));
     const out = join(dir, 'out');
     const { got } = run(['--sampler', '--list', list, '--number', '03', '--group', 'Tones', '--out', out, '--audio-kbps', String(KBPS), '--of-the-test']);
-    expect(got.status, got.stderr).toBe(0);
+    endedWell(got);
     const name = 'Swamp Temple Expedition - Sound Test 03 - Tones - 1280x720.mp4';
     expect(readdirSync(out).sort()).toEqual([name, `${name}.record.json`, `${name}.times.txt`]);
     const lists = join(dir, 'lists');
     const none = run(['--test-lists', '--private', join(dir, 'no-such-repo'), '--out', lists]);
     expect(none.got.status).not.toBe(0);
-    expect(none.got.stderr).toContain('no list is written while a take is not there or is unlike its record');
+    saysInFault(none.got, 'no list is written while a take is not there or is unlike its record');
     expect(existsSync(lists)).toBe(false);
   });
 });
