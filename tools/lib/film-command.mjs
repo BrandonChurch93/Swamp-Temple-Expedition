@@ -19,6 +19,7 @@
 // that is handed in (`--takes`), because nothing in the kit or the config says yet where the performer's takes of the
 // shots lie.
 import { chunkPlan, filmSettings, lanes, reuse, secondProof, shotsOf } from './film-core.mjs';
+import { filmTierFolder } from './film-paths.mjs';
 
 const isCount = (n) => Number.isInteger(n) && n > 0;
 const isWord = (s) => typeof s === 'string' && s.trim() !== '';
@@ -74,7 +75,7 @@ export function filmRunSettings({ config, tier, sound = false }) {
   // The second proof (the lead's ruling of Dec 9, 2026, 6:10 PM MT): no chunk is proven by the first alone.
   if (!isBlock(block.proof?.parts) || !isCount(block.proof.parts.across) || !isCount(block.proof.parts.down) || typeof block.proof.maxPartDifference !== 'number') throw new Error('tools.film.proof.parts (across, down) and tools.film.proof.maxPartDifference are not named: no chunk is proven without the second proof, and the lead names its limit');
   return filmSettings({
-    folder: `${block.folder.replace(/\/+$/, '')}/${tier}`, fps, width: size.width, height: size.height, tier, quality,
+    folder: filmTierFolder(block.folder, tier), fps, width: size.width, height: size.height, tier, quality,
     processes: config.work?.renderProcessesPerMachine, freeDiskGb: config.work?.freeDiskGb,
     encoder: block.encoder, file: config.tools?.animatic?.file, proof: block.proof,
     ...(sound ? { sound: { encoder: block.sound.encoder, bitrate: block.sound.bitrate } } : {}),
