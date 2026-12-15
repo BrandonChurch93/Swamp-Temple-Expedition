@@ -145,6 +145,7 @@ tests/core/cue-sound.test.ts
 tests/core/desktop-focus.test.ts
 tests/core/desktop-return.test.ts
 tests/core/desktop.test.ts
+tests/core/ending-session.test.ts
 tests/core/eye-drawn.test.ts
 tests/core/first-view.test.ts
 tests/core/flash-session.test.ts

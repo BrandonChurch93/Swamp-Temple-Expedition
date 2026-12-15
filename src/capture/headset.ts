@@ -56,6 +56,8 @@ const SIDE_OF: Record<HandName, Side> = { main: MAIN_HAND_SIDE, other: OTHER_HAN
 export class HeadsetDevice {
   private n: HeadsetNumbers;
   private tracked: Tracked | null = null;
+  /** How far each controller's trigger was pulled at the newest frame, by its side (readTriggers); none before the first. */
+  private triggers: Partial<Record<Side, number>> = {};
   /** A snap turn is one turn a flick: the stick must come back to rest before the next. */
   private snapArmed = true;
   /** True once a frame of a session was read: from then on the device makes the ticks. */
@@ -109,6 +111,22 @@ export class HeadsetDevice {
   head(): Pose | null {
     const t = this.tracked;
     return t ? { p: [t.head.p[0], t.head.p[1], t.head.p[2]], q: [t.head.q[0], t.head.q[1], t.head.q[2], t.head.q[3]] } : null;
+  }
+
+  /**
+   * Takes how far the controllers' triggers are pulled at a frame of the session (readTriggers). No tick reads
+   * them: `take` gives the walk nothing of a trigger. The page asks of them at the walk's end alone (./ending.ts).
+   */
+  pull(triggers: Partial<Record<Side, number>>): void {
+    this.triggers = { ...triggers };
+  }
+
+  /**
+   * True where both controllers' triggers are held down at the newest frame: each pulled as far as a hand counts
+   * as closed (engine.headsetGripClosed01), or further. One alone is not both; a bare hand has no trigger.
+   */
+  bothTriggersDown(): boolean {
+    return (['left', 'right'] as const).every((side) => (this.triggers[side] ?? 0) >= this.n.gripClosed01);
   }
 
   /** A stick's push along one way, with nothing inside the dead zone. */
@@ -170,6 +188,7 @@ const poseOf = (t: RigidTransformLike): Pose => ({ p: [t.position.x, t.position.
 /**
  * What a frame of a session tracks, in `space` (the floor space). In the layout WebXR calls xr-standard a
  * controller's squeeze is button 1 and its stick is axes 2 and 3; a tracked hand's pinch is button 0.
+ * A controller's trigger, button 0, is read beside this (readTriggers): it is no part of what a tick is made of.
  * Null while the session does not know where the head is.
  */
 export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
@@ -190,6 +209,22 @@ export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
     };
   }
   return { head: poseOf(viewer.transform), hands };
+}
+
+/**
+ * How far the trigger of each controller is pulled at a frame of a session, 0 to 1, by its side: in the layout
+ * WebXR calls xr-standard a controller's trigger is button 0. A bare hand has no trigger (its button 0 is its
+ * pinch, which closes the hand) and is left out, as is a side with no controller.
+ */
+export function readTriggers(frame: Pick<FrameLike, 'session'>): Partial<Record<Side, number>> {
+  const out: Partial<Record<Side, number>> = {};
+  for (const source of frame.session.inputSources) {
+    if (source.handedness !== 'left' && source.handedness !== 'right') continue;
+    if (source.hand) continue;
+    const pad = source[PAD_OF_SOURCE] ?? null;
+    if (pad) out[source.handedness] = pad.buttons[0]?.value ?? 0;
+  }
+  return out;
 }
 
 /** The floor space of WebXR: its origin on the floor under the walker, which is the rig of the contract. */
@@ -253,12 +288,15 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
   session.addEventListener('end', () => {
     on = false;
     manager.setAnimationLoop(null);
+    // No session, no trigger held: a hold does not reach over into the next session.
+    device.pull({});
     ended();
   });
   manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
     if (!on) return;
     const tracked = readTracked(frame, manager.getReferenceSpace());
     if (tracked) device.read(tracked);
+    device.pull(readTriggers(frame));
     const elapsed = last === null ? 0 : (timeMs - last) / 1000;
     last = timeMs;
     each(elapsed);

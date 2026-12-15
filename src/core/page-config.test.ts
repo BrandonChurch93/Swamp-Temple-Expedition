@@ -22,6 +22,10 @@ interface RuledKey {
  */
 const RULED_KEYS: readonly RuledKey[] = [
   { path: 'engine.headsetFlashStrength01', date: 'Dec 14, 2026', ruling: 'SS-2, thing 1a: the greatest strength of the set-back\'s sign in a session' },
+  { path: 'engine.headsetAgainHoldSeconds', date: 'Dec 14, 2026', ruling: 'SS-2, thing 3, 3b: the length both triggers are held through to walk it again' },
+  { path: 'engine.headsetEndingAwayDegrees', date: 'Dec 14, 2026', ruling: 'SS-2, thing 3, 3f: how far the head looks away before the end\'s line is laid anew' },
+  { path: 'engine.headsetEndingAwaySeconds', date: 'Dec 14, 2026', ruling: 'SS-2, thing 3, 3f: how long the head looks away before the end\'s line is laid anew' },
+  { path: 'engine.headsetAgainDarkSeconds', date: 'Dec 14, 2026', ruling: 'SS-2, thing 3, 3h: the count the eyes come back over from the dark of the start-again' },
   { path: 'messages.headsetLineLowestM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the lowest height of the line of words in a session' },
   { path: 'messages.headsetLineHighestM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the highest height of the line of words in a session' },
   { path: 'messages.headsetLineDropM', date: 'Dec 14, 2026', ruling: 'SS-3, thing 5: the drop of the line of words under the head in a session' },

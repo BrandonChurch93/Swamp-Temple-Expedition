@@ -18,6 +18,8 @@ import * as THREE from 'three';
 export interface SessionFlashAsk {
   strength: number;
   colour: readonly [number, number, number];
+  /** The name the pass has among the passes of the frame, where the cover is another than the set-back's sign (./ending-session.ts, the dark of a start-again); left out, SESSION_PASS_FLASH. */
+  as?: string;
 }
 
 /** The name of the pass among the passes a frame of a session says it ran: there only in a frame the sign was laid in. */
