@@ -227,8 +227,8 @@ describe('the second promise: nothing off the allow list fetched, placed or pack
 
   it('fetched: what reaches out in the sound code stands in three files that neither line of the placing loads, counted here; no other file fetches, clones, pulls or names an address', () => {
     const dir = rootPath('pipeline', 'sound');
-    const files = ['placing.mjs', 'sound.mjs', ...readdirSync(join(dir, 'lib')).filter((n) => n.endsWith('.mjs')).sort().map((n) => `lib/${n}`)];
-    expect(readdirSync(dir).sort()).toEqual(['lib', 'placing.mjs', 'sound.mjs']);
+    const files = ['mix.mjs', 'placing.mjs', 'sound.mjs', ...readdirSync(join(dir, 'lib')).filter((n) => n.endsWith('.mjs')).sort().map((n) => `lib/${n}`)];
+    expect(readdirSync(dir).sort()).toEqual(['lib', 'mix.mjs', 'placing.mjs', 'sound.mjs']);
     expect(readdirSync(join(dir, 'lib')).every((n) => n.endsWith('.mjs') && statSync(join(dir, 'lib', n)).isFile())).toBe(true);
     // The code of each file, without its lines of comment.
     const code = new Map(files.map((f) => [f, readFileSync(join(dir, f), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n')]));
@@ -264,7 +264,7 @@ describe('the second promise: nothing off the allow list fetched, placed or pack
 describe('fetched is not held to the allow list, and the tool says so wherever it fetches', () => {
   it('no line of the sound code fetches without the line said on the line before it: three of the private sound repo in sound.mjs, one of this repo in lib/code.mjs', () => {
     const dir = rootPath('pipeline', 'sound');
-    const files = ['placing.mjs', 'sound.mjs', ...readdirSync(join(dir, 'lib')).filter((n) => n.endsWith('.mjs')).sort().map((n) => `lib/${n}`)];
+    const files = ['mix.mjs', 'placing.mjs', 'sound.mjs', ...readdirSync(join(dir, 'lib')).filter((n) => n.endsWith('.mjs')).sort().map((n) => `lib/${n}`)];
     const sites = [];
     for (const file of files) {
       const lines = readFileSync(join(dir, file), 'utf8').split('\n');

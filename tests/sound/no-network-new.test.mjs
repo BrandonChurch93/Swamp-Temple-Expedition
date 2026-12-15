@@ -1,6 +1,9 @@
 // The new files of pipeline/sound make no network call: the tool of the samplers and of the listening file
 // (pipeline/sound/lib/sampler.mjs) and its lists (pipeline/sound/lib/sampler-core.mjs). Beside
 // tests/sound/no-network.test.mjs, which holds the placing; that file and its trap are not changed.
+// With them, by the lead's ruling SB-34 of Dec 14, 2026: the sums of the film's mix (pipeline/sound/lib/mix-core.mjs)
+// are read here as the others are; the mix's command (pipeline/sound/mix.mjs) is held by a test of its own, named in
+// a list below, since it loads the build tool and the record helper, which the reading here does not allow.
 //
 // Three ways: (1) by reading: every new file, and every file it loads, names no module that opens an address,
 // holds no fetch, no address and no word of git, and starts two programs by name, ffmpeg and ffprobe; the file that
@@ -20,8 +23,14 @@ import { wavBytes } from '../../pipeline/sound/lib/wav.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TRAP = join(HERE, 'no-network-trap.cjs');
-// Every new file of pipeline/sound. A file added there later is named here, or the first test fails.
-const NEW_FILES = ['pipeline/sound/lib/sampler.mjs', 'pipeline/sound/lib/sampler-core.mjs'];
+// Every new file of pipeline/sound that this test reads. A file added there later is named here or in the list after
+// this one, or the first test fails.
+const NEW_FILES = ['pipeline/sound/lib/sampler.mjs', 'pipeline/sound/lib/sampler-core.mjs', 'pipeline/sound/lib/mix-core.mjs'];
+// A new file of pipeline/sound that another test holds under the same trap, with that test (the lead's ruling SB-34 of
+// Dec 14, 2026, points 2 and 3). The list is never words alone: the first test holds, for each row, that the named
+// test stands in the tree, stands on one of the two lists of test files, and names the path in its text.
+const HELD_BY_A_TEST_OF_ITS_OWN = [{ path: 'pipeline/sound/mix.mjs', test: 'tests/sound/mix.test.mjs' }];
+const TEST_LISTS = ['tests/QUICK-SET.txt', 'tests/SLOW-SET.txt'];
 // The files of pipeline/sound that stood before them, as the tree held them when these were written.
 const STOOD_BEFORE = ['lib/buy.mjs', 'lib/cause.mjs', 'lib/checks.mjs', 'lib/code.mjs', 'lib/fix.mjs', 'lib/format.mjs', 'lib/ledger.mjs', 'lib/onmain.mjs', 'lib/pack.mjs', 'lib/place.mjs', 'lib/plan.mjs', 'lib/prompts.mjs', 'lib/records.mjs', 'lib/service.mjs', 'lib/wav.mjs'];
 // The modules a new file or a file it loads may name beside files of the repo. None opens an address.
@@ -53,13 +62,22 @@ const foldersOfCases = [];
 const TOOL_SCRATCH = 'sound-sampler-';
 
 describe('the new files of pipeline/sound make no network call', () => {
-  it('the new files are the two named here: a file added to pipeline/sound is held by this test or by the placing\'s', () => {
+  it('the new files are the three named here and the one of the added list: a file added to pipeline/sound is held by this test, by the placing\'s, or by the test the added list names for it', () => {
     const all = [];
     const walk = (dir) => { for (const e of readdirSync(rootPath(dir), { withFileTypes: true })) { if (e.isDirectory()) walk(`${dir}/${e.name}`); else all.push(`${dir}/${e.name}`); } };
     walk('pipeline/sound');
     const stood = ['pipeline/sound/sound.mjs', 'pipeline/sound/placing.mjs', ...STOOD_BEFORE.map((f) => `pipeline/sound/${f}`)];
     for (const path of NEW_FILES) expect(all).toContain(path);
-    for (const path of all.filter((p) => /\.(mjs|cjs|js|ts)$/.test(p))) expect([...stood, ...NEW_FILES], `${path} is a file of pipeline/sound that no list of this test names`).toContain(path);
+    for (const path of all.filter((p) => /\.(mjs|cjs|js|ts)$/.test(p))) expect([...stood, ...NEW_FILES, ...HELD_BY_A_TEST_OF_ITS_OWN.map((row) => row.path)], `${path} is a file of pipeline/sound that no list of this test names`).toContain(path);
+    // The added list: each row's file stands, and its test stands in the tree, on one of the two lists, and names it.
+    const listed = TEST_LISTS.flatMap((list) => readFileSync(rootPath(list), 'utf8').split('\n').filter((row) => row !== '' && !row.startsWith('#')).map((row) => row.split(' ')[0]));
+    for (const { path, test } of HELD_BY_A_TEST_OF_ITS_OWN) {
+      expect(all, `${path} of the added list is no file of pipeline/sound`).toContain(path);
+      expect(NEW_FILES, `${path} stands on both lists`).not.toContain(path);
+      expect(existsSync(rootPath(test)), `${test}, named to hold ${path}, does not stand in the tree`).toBe(true);
+      expect(listed, `${test}, named to hold ${path}, stands on neither ${TEST_LISTS.join(' nor ')}`).toContain(test);
+      expect(readFileSync(rootPath(test), 'utf8').includes(path), `${test}, named to hold ${path}, does not name that path in its text`).toBe(true);
+    }
   });
 
   it('by reading: the files they load name no module that opens an address, hold no fetch and no address, and start ffmpeg and ffprobe alone', () => {

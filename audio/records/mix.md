@@ -1,0 +1,125 @@
+# Swamp Temple Expedition: the film's mix of the world's sound
+
+The record of the command `node pipeline/sound/mix.mjs` and its sums (pipeline/sound/lib/mix-core.mjs), built on the lead's rulings of Dec 14, 2026: SB-21 (the plan asked for), SB-23 points 8 to 11 (a cue with no place; way two), SB-26 (the plan taken as written; the rate, the file, the level, the three ends, tones only, the world's stem), SB-33 point 3 (the end no take reaches). Every number here was printed on the builder's machine on Dec 14, 2026, by tones made by sums. No sound of a kept take was read, no file under audio/private was read or listed, no address was opened and no paid call was made. How anything sounds is UNKNOWN until Brandon has listened; no row here says how it sounds.
+
+## 1. What the command writes: the world's stem, and nothing else
+
+- The command writes two files into the folder it is given: `<take>.world.wav`, the stem, and `<take>.world.record.json`, its record.
+- The stem holds the sound of the world alone: the beds, the cues of the walk, the set-backs' sounds, as the voice of the live page asks them. No music and no spoken word is in it, and none is laid under it or over it by this command. The lead, SB-26 point 7: music and spoken words "stay stems of their own and are not baked into it".
+- The level of the world under music "is one config knob at Brandon's number, a later step, not built now" (the same point). Nothing of it is built.
+- The live page's mix stays as it is. No source of the live voice was changed for the mix.
+- The command has no row in package.json (the lead, SB-21 point 5). It is started by node and its path: `node pipeline/sound/mix.mjs --packs <folder> --out <folder> [--take <name>] [--index <file>]`. It has no folder of its own for packs or for what it writes; both are given each time.
+- No key was added to any config. Should a key for sound ever be added, it stands outside the hash of the picture's render (the lead, SB-26 point 7).
+
+## 2. How it is made: way two
+
+The lead, SB-23 point 9: "The mix plays the take in node and asks the voice's own sums tick by tick."
+
+- The take is played once by the performer, in node, with nothing drawn. After every tick the voice of the live page (src/sound/live.ts, with src/sound/voice.ts behind it) is handed what the page hands it (src/sound/of-walk.ts), with the same seed and the same named stream of chance as the page's voice (src/sound/page-voice.ts).
+- What the voice asks is laid by pipeline/sound/lib/mix-core.mjs, which stands where the page's device stands: a sound begins, its gains and its muffle are set, it ends.
+- No number of the voice is in the command or in its sums. Held by test: with other numbers handed to the voice, what is laid follows them, sample for sample (tests/sound/mix.test.mjs).
+- The same take gives the same stem, byte for byte. Held by test on the first take, twice by the command; MEASURED also with and without the trap of the network.
+
+## 3. The time of a sound
+
+- The first sample of the stem is the start of the take, where the picture's first frame stands (tick 0; src/core/clock.ts, `tickOfFrame`: a frame's tick is its number times the ticks of a frame).
+- The sound of a tick begins at the sample of its time: the tick's number times the length of a tick, at the rate. At 48000 samples a second and 60 ticks a second a tick is 800 samples.
+- The voice is first asked at the take's first tick, which is tick 1. So the stem holds nothing in its first tick (MEASURED, held by test). The record names the first and the last tick.
+- After the last tick one tick follows, in which what still sounds is led out to nothing.
+- kit/07-QUALITY-BAR.md: "In a clip, every sound event of the take starts within one frame of its cause." Held by test: every sound begins at the sample of the tick it was asked at, and every cue's sound at the tick of its cue event.
+
+## 4. The rate
+
+- The stem runs at the `sampleRate` the pack index names (audio/packs.json): 48000 now. The command reads it there and writes it in its record (the lead, SB-26 point 3). No key was added.
+- A pack that runs at another rate than the index names ends the command with 1, nothing written.
+- One difference from the page (the lead, SB-26 point 8): the page's device runs at its own rate, 44100 in the test browser by the builder's measure, and the mix at the pack index's rate.
+
+## 5. The file
+
+The lead, SB-26 point 4: "a plain wave file, two channels, whole numbers of 24 bits. It is no key: it stands in mix-core as the file's kind, named once with its why, and is written in the record."
+
+- It stands in pipeline/sound/lib/mix-core.mjs as `FILE_KIND`, with its why: two channels are the two ears; 24 bits hold more than the 16 of a kept take, so the one gain of the mix costs the takes no step of theirs; a plain wave file is read by every tool with no decoder.
+- No dither. A sample is rounded to the nearest whole number; the record says so.
+- A sample past full scale is never written: the writer stops if one would be, and the command ends not 0. Held by test.
+
+## 6. The level, and the three ends
+
+kit/12-SOUND.md, 8, and the lead, SB-26 point 5: the whole by one gain to `mix.programLufs` (-18 now), with no true peak over `mix.truePeakMaxDb` (-1 now). The peak holds. No limiter, and no gain that moves. Both numbers are read from config/showcase.json; neither stands in the command.
+
+- The loudness is the gated loudness of the whole by ITU-R BS.1770; the true peak is read at four times the rate. Both are measured on the whole numbers of the file, read back.
+- Where one gain cannot hold both, the gain is lowered until no true peak stands over the bound; the stem and its record are still written; the record and the last row say the loudness reached, the program number, and that it was not reached.
+- The live trim of the page is one factor on every sound alike; the one gain takes it out again. No number of it is read.
+
+The ends, told apart (`ENDS` in mix-core, written in every record):
+
+| End | When | What is written |
+| --- | --- | --- |
+| 0 | the program loudness is reached and the peak holds | the stem and its record |
+| 3 | a cue event has no place and its cue is not on the list `mix.heardAllRound` | nothing |
+| 4 | the peak's bound kept the loudness short of the program number | the stem and its record |
+| 1 | any other fault | nothing |
+
+Why 3 and 4: not 1, with which any other fault ends a command, and not 2, with which the sound's own command ends where it stops (pipeline/sound/sound.mjs).
+
+## 7. A cue with no place
+
+The lead, SB-23 point 8: "A cue of mix.heardAllRound without a place is laid at the head's own place of its tick by the voice's own sum; any other cue without a place stops the command with a plain row that names its tick, sender and cue."
+
+- The list is `mix.heardAllRound` of config/showcase.json: E11 now. It grows only by a ruling of the lead, one cue at a time (SB-21).
+- Held by test: a cue of the list with no place is laid alike in both ears, by the voice's own sum, beginning at the sample of its tick; the same cue with a place to one side is not alike in both ears; a cue with no place and no row on the list stops its tick before the voice is asked, and nothing of the tick is laid. The row reads, for instance: "tick 20, sender test, cue E11: the cue event has no place, and the cue is not on the list mix.heardAllRound".
+- NO TAKE AT THIS HEAD REACHES THE END 3 BY RUNNING THE COMMAND. MEASURED Dec 14, 2026: the first take holds 9 cue events, the whole take 519, and none of them is without a place. So the end 3 is held by made rows through the very function the command calls (`layTick` and `endOf` of mix-core; tests/sound/mix-core.test.mjs and tests/sound/mix.test.mjs), and not by a run of the command (the lead, SB-33 point 3).
+- OPEN, by the same point: the first time a take holds a cue event without a place, the end 3 is also held by one run of the command on that take.
+
+## 8. Where the mix is not the page
+
+Each row stands in every record the command writes.
+
+- Nothing waits for a touch or for a pack: every sound the voice asks begins at its tick.
+- No limiter: the live guard is the page's.
+- The rate is the pack index's; the page's device runs at its own.
+- A sound off its own speed is read between two samples in a straight line; speed, muffle and gains are led sample by sample over the tick they are asked in.
+- The muffle is a low-pass of the second order by the sum the browsers publish for theirs, with the resonance the browsers have where nobody sets one (`BROWSER_LOW_PASS_Q_DB` in mix-core: the page's device sets none).
+- No ring is made of the room the voice asks for, as the page makes none.
+
+## 9. MEASURED on tones (Dec 14, 2026, the builder's machine; printed, not pinned by a test)
+
+The packs: one file of tones made by sums on the builder's machine, outside the tree, with an index made beside it that names slices for some cues and not for others. A sound asked of a cue with no slice makes no sound and is counted and named in the record.
+
+| | the first take (`landing`) | the whole take (`whole`) |
+| --- | --- | --- |
+| end | 0 | 0 |
+| seconds the command took | 6.9 | 71.6 |
+| ticks, first to last | 2267, 1 to 2267 | 41394, 1 to 41394 |
+| length of the take | 37.783 s | 689.900 s |
+| cue events, of them with no place | 9, 0 | 519, 0 |
+| sounds begun, set, ended | 5, 2719, 5 | 267, 56839, 267 |
+| most at once | 2 | 5 |
+| gave way, past their slice's end | 0, 0 | 0, 0 |
+| asked of cues with no slice | 11 sounds of 8 cues | 282 sounds of 62 cues |
+| samples an ear, at 48000 | 1815200 (37.817 s) | 33116800 (689.933 s) |
+| bytes of the stem | 10891244 | 198700844 |
+| as laid: loudness, true peak | -27.22 LUFS, -14.90 dB | -19.31 LUFS, -4.53 dB |
+| the one gain | 9.22 dB | 1.31 dB |
+| of the file: loudness, true peak | -18.00 LUFS, -5.67 dB | -18.00 LUFS, -3.22 dB |
+
+- The first take twice: the same bytes. Under the trap of the network (tests/sound/no-network-trap.cjs): no entry of the network; the only programs asked to start were git with the words rev-parse, status and diff, which the record helper asks of the tree on this machine, and the trap did not let them start; the stem was the same, byte for byte.
+- The machine's own ffmpeg read the stem of the first take at -18.0 LUFS and a true peak of -5.7 dBFS. The test holds the two within 0.1 dB and 0.15 dB of the command's own.
+- On packs of clicks (a click every twentieth of a second) the command ends with 4, the stem and its record are written, the true peak stands at the bound, and the loudness stands more than 1 dB short of the program number. Held by test.
+- These numbers are of tones. They say nothing of the world's sounds: no pack of a kept sound exists in this tree, and none was read.
+
+## 10. The tests
+
+- tests/sound/mix-core.test.mjs, 29 cases, in the quick list: the sums alone, with no file and no take.
+- tests/sound/mix.test.mjs, 13 cases, in the slow list: behind the voice on made-up ticks and on the first take; the command as it is started, three runs of the first take on made packs and five that end with 1.
+- The whole take is not played by a test. One run of the command on it takes about 72 s on the builder's machine.
+
+## 11. What stands open
+
+- How the stem sounds: UNKNOWN until Brandon has listened.
+- The end 3 by a run of the command, the first time a take holds a cue event without a place (section 7).
+- The level of the world under music: one config knob at Brandon's number, a later step (section 1).
+- Music and spoken words: stems of their own; who lays the stems together, and where, is not ruled.
+- A pack of kept sounds: none exists here. The whole run on true packs, its loudness, its true peak and whether the program number is reached, is measured when one does.
+- The length of a sound: the voice takes it from the sound list (`seconds`), not from the pack's own slice. Where the two differ the mix follows the voice, and counts a sound that stands past its slice's end (0 in both runs above).
+- The room's ring, a shut door's muffle, the life of the swamp, speed and force choosing a file, and a mechanism's start, loop and stop: the live voice does not yet do them (audio/records/live-voice.md, section 12), so the mix, which asks the voice, does not either. When the voice does, the mix follows with no change, but for the ring, which the mix would have to make as the page's device would.
+- No row in package.json, by the lead's word.

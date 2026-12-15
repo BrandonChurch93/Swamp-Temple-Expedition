@@ -242,6 +242,7 @@ tests/sound/limiter.test.ts
 tests/sound/live-pure.test.ts
 tests/sound/live.test.ts
 tests/sound/loops.test.ts
+tests/sound/mix-core.test.mjs
 tests/sound/mixing.test.ts
 tests/sound/numbers.test.ts
 tests/sound/no-network-new.test.mjs
