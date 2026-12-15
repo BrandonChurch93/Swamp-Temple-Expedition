@@ -11,12 +11,19 @@
 // BASE, TRAIN and MEMBER are commits; their registers are read from git, never from the working tree. `names`, `gone`
 // and `carried` change nothing. `lay` writes one file, the register, in one go at its end; it joins nothing and makes
 // nothing anew.
-// `names` prints a second list where there is one: the ids both registers hold whose rows differ. Such a row stays the
-// train's in `lay`, and the remake at the joined head then reads it from the lists; the list is there to be read.
+// `names` prints a second list after the first: the ids both registers hold whose rows differ, under a row of its own
+// with their count, which is printed also where it is 0. Such a row stays the train's in `lay`, and the remake at the
+// joined head then reads it from the lists; the list is there to be read.
 // `gone` is for the rule that a member's line which took a row out of the register stops the join: it ends 1 where
 // there is such an id, and says of each whether the train's register still holds it. BASE must be a commit at which
 // the two lines part as git gives it (git merge-base --all TRAIN MEMBER): read against any other commit the answer
-// could be none where there is one, so the way refuses it.
+// could be none where there is one, so the way refuses it. Where git names more than one such commit, the member's
+// register is read against the register of each, and an id gone against any is printed with that commit.
+// THE LIMITS, said plainly, one row each:
+//   `gone` reads registers, not the lists of the folders: a row taken out of a list on a line whose register was not made anew does not show.
+//   The second list of `names` says that rows differ, not how.
+//   The tool does not find BASE: it refuses a wrong one, and the caller names one of the commits git gives.
+//   `gone` ends 1 both where an id is gone and where it refuses: the ids stand on stdout, the words of a refusal on stderr.
 // A register that is no JSON, at any commit or on disk, ends every way with plain words and exit 1, nothing written;
 // so does one that is JSON and no register: no units with their parts, a thing among the parts that is no row, or
 // an id that stands twice (the register's own rule: an id is never used twice).
@@ -27,11 +34,9 @@ import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { readConfig, rootPath } from './lib/config.mjs';
 import { partsSettings, registerText, standInState } from './lib/parts-core.mjs';
+import { rowFaultOf } from './lib/parts-run.mjs';
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
-const named = (value) => typeof value === 'string' && value.trim().length > 0;
-/** What a thing that is no row is, in plain words, for the fault. */
-const kindOf = (value) => (value === null ? 'null' : Array.isArray(value) ? 'a list' : isObject(value) ? 'an object with no id' : `the ${typeof value} ${JSON.stringify(value)}`);
 
 /** A register from its text. `where` names it in the fault. Throws where the text is no register: this step never guesses one. */
 export function registerOf(text, where) {
@@ -40,15 +45,10 @@ export function registerOf(text, where) {
   if (!isObject(register?.units) || Object.values(register.units).some((body) => !Array.isArray(body?.parts))) throw new Error(`${where} is JSON and no register (no units with their parts): nothing is joined and nothing is written`);
   // Every thing among the parts is a row with its id, and no id stands twice: the register says of its own rows that
   // an id is "never used twice", and `npm run parts` writes no register that holds one twice. A register that breaks
-  // either is not read as if it kept them: which of two rows of one id is the part's would be a guess.
-  const seen = new Map();
-  for (const [unit, body] of Object.entries(register.units)) {
-    for (const [at, row] of body.parts.entries()) {
-      if (!isObject(row) || !named(row.id)) throw new Error(`${where} holds among the parts of the unit ${unit} a thing that is no row (${kindOf(row)}, at place ${at + 1} of its parts): nothing is joined and nothing is written`);
-      if (seen.has(row.id)) throw new Error(`${where} holds the id ${row.id} twice (in the unit ${seen.get(row.id)}${seen.get(row.id) === unit ? ', twice' : ` and in the unit ${unit}`}), and an id of the register is never used twice: nothing is joined and nothing is written`);
-      seen.set(row.id, unit);
-    }
-  }
+  // either is not read as if it kept them: which of two rows of one id is the part's would be a guess. The reading is
+  // the one `npm run parts` holds its register on disk to (tools/lib/parts-run.mjs, rowFaultOf).
+  const fault = rowFaultOf(register);
+  if (fault !== null) throw new Error(`${where} ${fault}: nothing is joined and nothing is written`);
   return register;
 }
 
@@ -83,16 +83,16 @@ export function idsGone(base, train, member) {
 }
 
 /**
- * What `names` prints, row by row: the count and the ids to lay in, then, where there is one, the second list: the
- * ids both hold whose rows differ, under a row of its own with their count. Where no row differs nothing more is
- * printed than the first list.
+ * What `names` prints, row by row: the count and the ids to lay in, then the second list: the ids both hold whose
+ * rows differ, under a row of its own with their count. Where no row differs that row is printed with its 0: a guard
+ * says 0 and is not silent (the lead's ruling GC-33 point 3 (a)).
  */
 export function namesLines(train, member) {
   const ids = idsToLay(train, member);
   const differ = idsThatDiffer(train, member);
   return [
     `rows: train ${rowsOf(train).size}, member ${rowsOf(member).size}; ids the member holds and the train does not: ${ids.length}`, ...ids,
-    ...(differ.length > 0 ? [`ids both hold whose rows differ: ${differ.length}`, ...differ] : []),
+    `ids both hold whose rows differ: ${differ.length}`, ...differ,
   ];
 }
 
@@ -109,18 +109,46 @@ export function goneLines(base, train, member) {
 }
 
 /**
+ * What `gone` prints where TRAIN and MEMBER part at more than one commit (the lead's ruling GC-33 point 3 (c)): the
+ * member's register is read against the register of each, since a row that only one of them holds would not show
+ * against another. `bases` is [{ commit, register }], in git's order. For each a row with its commit and its count,
+ * then every id gone against it, with the commit it is gone against. `gone` counts the ids gone against any. Where
+ * there is one commit alone, the print is that of `goneLines`.
+ */
+export function goneAgainstLines(bases, train, member) {
+  if (bases.length === 1) return goneLines(bases[0].register, train, member);
+  const lines = [`the two lines part at ${bases.length} commits (git merge-base --all); the member's register is read against each`];
+  const ids = new Set();
+  for (const { commit, register } of bases) {
+    const gone = idsGone(register, train, member);
+    lines.push(`against ${commit}: rows: base ${rowsOf(register).size}, train ${rowsOf(train).size}, member ${rowsOf(member).size}; ids the base holds and the member does not: ${gone.length}`);
+    for (const row of gone) { ids.add(row.id); lines.push(`${row.id}  ${row.train ? 'the train holds it' : 'the train does not hold it'}  gone against ${commit}`); }
+  }
+  lines.push(`ids gone against any of them: ${ids.size}`);
+  return { lines, gone: ids.size };
+}
+
+const askGit = (args) => spawnSync('git', args, { cwd: rootPath(), encoding: 'utf8' });
+
+/**
  * Holds BASE against the commits at which TRAIN and MEMBER part, as git gives them. Throws where git gives no answer
  * or where BASE is none of them: read against an older commit, a row that came in and went out since would not show,
- * and the answer would be none where there is one. Returns the whole id of BASE. `run` is for tests.
+ * and the answer would be none where there is one. Returns { base, all }: the whole id of BASE, and every commit at
+ * which the two part, in git's order. `run` is for tests.
  */
-export function partingOf(base, train, member, run = (args) => spawnSync('git', args, { cwd: rootPath(), encoding: 'utf8' })) {
+export function partingsOf(base, train, member, run = askGit) {
   const answer = (args) => { const got = run(args); return got && got.status === 0 && typeof got.stdout === 'string' ? got.stdout.split('\n').map((line) => line.trim()).filter(Boolean) : null; };
   const id = answer(['rev-parse', '--verify', '--quiet', `${base}^{commit}`]);
   if (id === null || id.length !== 1) throw new Error(`git knows no commit ${base}: nothing is said of what is gone and nothing is written`);
   const parts = answer(['merge-base', '--all', `${train}^{commit}`, `${member}^{commit}`]);
   if (parts === null || parts.length === 0) throw new Error(`git does not say where ${train} and ${member} part: nothing is said of what is gone and nothing is written`);
   if (!parts.includes(id[0])) throw new Error(`${base} is not where ${train} and ${member} part (git merge-base --all gives ${parts.join(', ')}): read against it the answer could be none where there is one, so nothing is said and nothing is written`);
-  return id[0];
+  return { base: id[0], all: parts };
+}
+
+/** The whole id of BASE, held as `partingsOf` holds it. `run` is for tests. */
+export function partingOf(base, train, member, run = askGit) {
+  return partingsOf(base, train, member, run).base;
 }
 
 /**
@@ -170,6 +198,20 @@ export function registerAt(commit, path, run = (args) => spawnSync('git', args, 
   return got.stdout;
 }
 
+/**
+ * The way `gone`, whole, but for its print: the three registers are read from git; BASE is held to be a commit at
+ * which the two lines part (`partingsOf`), and the way refuses any other; where they part at more than one commit the
+ * register of each is read and the member's is read against each. Returns { lines, gone }. `git` and `show` are for
+ * tests: the answers of git to `partingsOf` and to `registerAt`.
+ */
+export function goneWay(base, train, member, path, { git, show } = {}) {
+  const of = (commit) => registerOf(registerAt(commit, path, show), `${path} at ${commit}`);
+  const [baseOf, trainOf, memberOf] = [base, train, member].map(of);
+  const partings = partingsOf(base, train, member, git);
+  const bases = partings.all.map((commit) => ({ commit, register: commit === partings.base ? baseOf : of(commit) }));
+  return goneAgainstLines(bases, trainOf, memberOf);
+}
+
 function main(argv) {
   const [way, ...rest] = argv;
   const settings = partsSettings(readConfig());
@@ -193,9 +235,7 @@ function main(argv) {
   }
   if (way === 'gone' && rest.length === 3) {
     const [base, train, member] = rest;
-    const [baseOf, trainOf, memberOf] = [base, train, member].map((commit) => registerOf(registerAt(commit, path), at(commit)));
-    partingOf(base, train, member);
-    const { lines, gone } = goneLines(baseOf, trainOf, memberOf);
+    const { lines, gone } = goneWay(base, train, member, path);
     for (const line of lines) console.log(line);
     return gone === 0 ? 0 : 1;
   }

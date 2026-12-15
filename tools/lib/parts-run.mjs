@@ -71,11 +71,36 @@ export function notARegister(value) {
   return unit === undefined ? null : `its unit ${unit} holds no list of parts`;
 }
 
+const named = (value) => typeof value === 'string' && value.trim().length > 0;
+/** What a thing that is no row is, in plain words, for the fault. */
+const kindOf = (value) => (value === null ? 'null' : Array.isArray(value) ? 'a list' : isObject(value) ? 'an object with no id' : `the ${typeof value} ${JSON.stringify(value)}`);
+
+/**
+ * What a register holds among its parts that breaks its own rules, in plain words that name the unit and the id; null
+ * where it holds none. Every thing among the parts is a row with its id, and no id stands twice: the register says of
+ * its own rows that an id is "never used twice", and `npm run parts` writes no register that holds one twice. The
+ * words begin with "holds", for the caller to say which register. One reading for the join step
+ * (tools/parts-join.mjs, registerOf) and for `npm run parts` (readParts): the lead's rulings GC-28 row 4 (b, c) and
+ * GC-33 point 3 (d). `register` is one that has its units with their lists of parts.
+ */
+export function rowFaultOf(register) {
+  const seen = new Map();
+  for (const [unit, body] of Object.entries(register.units)) {
+    for (const [at, row] of body.parts.entries()) {
+      if (!isObject(row) || !named(row.id)) return `holds among the parts of the unit ${unit} a thing that is no row (${kindOf(row)}, at place ${at + 1} of its parts)`;
+      if (seen.has(row.id)) return `holds the id ${row.id} twice (in the unit ${seen.get(row.id)}${seen.get(row.id) === unit ? ', twice' : ` and in the unit ${unit}`}), and an id of the register is never used twice`;
+      seen.set(row.id, unit);
+    }
+  }
+  return null;
+}
+
 /**
  * Gathers the register from the repo on disk. Returns the settings, the register as it would be written
  * (`text`), the faults, the waiting units, and whether the file on disk reads the same (`same`). A register that is
  * not there is read as no register; one that is there and is no JSON throws, with plain words (tools/parts.mjs ends 1),
- * and so does one that is JSON and no register (`notARegister`).
+ * and so does one that is JSON and no register (`notARegister`), and one that holds among its parts a thing that is no
+ * row or an id twice (`rowFaultOf`): the gathering would pass over the one and keep the later of the two, with no word.
  */
 export function readParts(config, repo = repoOnDisk()) {
   const settings = partsSettings(config);
@@ -89,6 +114,10 @@ export function readParts(config, repo = repoOnDisk()) {
     // hold, with no word of it.
     const why = notARegister(before);
     if (why !== null) throw new Error(`${settings.register} is on disk and reads as JSON that is no register (${why}): what it keeps of each part cannot be read, so the register is not made anew and nothing is written. Put the file right (after a join that clashed in it: node tools/parts-join.mjs lay TRAIN MEMBER), then run npm run parts again.`);
+    // One that is a register and holds a thing that is no row, or an id twice, is the same fault: the gathering passes
+    // over the thing and keeps the later of two rows with one id, so what it kept of that part would be a guess.
+    const fault = rowFaultOf(before);
+    if (fault !== null) throw new Error(`${settings.register} is on disk and ${fault}: what it keeps of each part cannot be read, so the register is not made anew and nothing is written. Put the file right by hand (which row is the part's is not for a tool to choose), then run npm run parts again.`);
   }
   const head = { about: before?.about ?? null, started: before?.started ?? null, marks: before?.marks ?? null };
   const got = gatherParts({ settings, repo, before, head });

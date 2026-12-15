@@ -143,7 +143,7 @@ describe('the join step for the register of parts', () => {
     // Run on the tree as it stands: reads only. A way it does not know ends 2; a commit git does not know ends 1 with the plain words.
     const run = (...args) => spawnSync(process.execPath, [rootPath('tools', 'parts-join.mjs'), ...args], { cwd: rootPath(), encoding: 'utf8' });
     const before = readFileSync(rootPath(settings.register), 'utf8');
-    expect(run('names', 'HEAD', 'HEAD')).toMatchObject({ status: 0, stdout: expect.stringMatching(/^rows: train (\d+), member \1; ids the member holds and the train does not: 0\n$/) });
+    expect(run('names', 'HEAD', 'HEAD')).toMatchObject({ status: 0, stdout: expect.stringMatching(/^rows: train (\d+), member \1; ids the member holds and the train does not: 0\nids both hold whose rows differ: 0\n$/) });
     expect(run('names', 'HEAD', '0000000000000000000000000000000000000000')).toMatchObject({ status: 1, stdout: '', stderr: `parts-join: git gives no ${settings.register} at 0000000000000000000000000000000000000000: nothing is joined and nothing is written\n` });
     expect(run('lay', 'HEAD', '0000000000000000000000000000000000000000').status).toBe(1);
     expect(run('lay', 'HEAD').status).toBe(2);
