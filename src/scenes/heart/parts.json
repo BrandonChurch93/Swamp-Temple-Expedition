@@ -725,7 +725,7 @@
     {
       "id": "heart.fallen-slab-carved-with-ripple-rings-near-left",
       "name": "Fallen slab carved with ripple rings, near left",
-      "method": "Scenery from the pictures",
+      "method": "The places",
       "state": "built",
       "madeOf": {
         "by": "script",
@@ -745,7 +745,7 @@
     {
       "id": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
       "name": "Fallen fragment carved with ripple rings, near right",
-      "method": "Scenery from the pictures",
+      "method": "The places",
       "state": "built",
       "madeOf": {
         "by": "script",
