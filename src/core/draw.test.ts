@@ -256,4 +256,18 @@ describe('a source of particles in the drawing contract', () => {
     expect(faultsOf(four, units)).toEqual([]);
     expect(faultsOf([...four, { ...source, piece: 'e', perSecond: 1, lifeS: 1 }], units)).toEqual([`the sources of particles of the list have ${PARTICLES_MOST_LIST + 1} in the air at once, over the ${PARTICLES_MOST_LIST} a list may have`]);
   });
+
+  it('takes the round a source keeps clear (`clearOf`) as a point of two numbers and a distance above zero, and names any other', () => {
+    const round = { at: [1, 2] as [number, number], withinM: 0.5 };
+    const list: DrawList = [{ ...source, clearOf: round }];
+    expect(faultsOf(list, units)).toEqual([]);
+    expect(particlesOf(list)).toEqual([{ ...source, clearOf: round }]);
+    // Plain data, and no field of a source without it.
+    expect(JSON.parse(JSON.stringify(list))).toEqual(list);
+    expect('clearOf' in source).toBe(false);
+    const fault = 'thing 0 (small.torrent): the round it keeps clear is not a point of two numbers and a distance above zero';
+    for (const wrong of [{ at: [1, 2, 3], withinM: 0.5 }, { at: [1], withinM: 0.5 }, { at: [1, Number.NaN], withinM: 0.5 }, { at: [1, 2], withinM: 0 }, { at: [1, 2], withinM: -1 }, { at: [1, 2] }, { withinM: 0.5 }, { at: '1 2', withinM: 0.5 }, null, 0.5]) {
+      expect(faultsOf([{ ...source, clearOf: wrong } as never], units), JSON.stringify(wrong)).toEqual([fault]);
+    }
+  });
 });

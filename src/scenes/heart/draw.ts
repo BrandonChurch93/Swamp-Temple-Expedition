@@ -14,6 +14,7 @@ import { goneDrawing } from '../logrun/takes.ts';
 import { crownStandIns, hungOf, madeOf } from './crown.ts';
 import { ROOTS, rootsModels, rootsOf } from './roots.ts';
 import { dressingOf, stoneOf } from './stone.ts';
+import { withGrit } from '../escape/grit.ts';
 import { withRattle } from '../escape/shudder.ts';
 import { UNIT, type HeartSlot } from './system.ts';
 import rows from './parts.json';
@@ -45,7 +46,8 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
     // The tree's dressing (the roots down its trunk and over the altar) has no stand-in: it is drawn with the stone, lower by what the temple took it down.
     // So have the low boughs that hang under the crown (./crown.ts).
     // At a shudder of the escape the heart's named things rattle off their places for a while (../escape/shudder.ts).
-    return withRattle([...things, ...rooted, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM)], UNIT, part, tick, world);
+    // After them the bursts of grit that fall in the heart with the escape's small debris (../escape/grit.ts).
+    return withGrit(withRattle([...things, ...rooted, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM)], UNIT, part, tick, world), part, tick, world);
   },
 });
 

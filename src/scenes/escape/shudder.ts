@@ -1,10 +1,15 @@
-// The shudder of the escape as the world shows it (kit/03-METHOD.md, The escape: "The shaking is in the world:
-// things rattle, grit falls, cracks run"; the lead's rulings EC-2 and EC-3 of Dec 14, 2026): from the tick the
+// The shudder of the escape as the world shows it. For the view: kit/02-SUBJECT.md row 376, "Nothing shakes the
+// walker's view: the flood shakes things in the world, not the view", and kit/04-LOOK.md row 67, "No camera path,
+// no zoom, no added shake" (the lead's rulings EC-2, EC-3 and EC-6 of Dec 14, 2026). From the tick the
 // escape's system gives the shudder's cue (E11) in a run of a room, named made things of that room rattle for
 // `units.escape.build.eventCues.rattleSeconds`, each a few millimetres off its place, fading. Drawn things are
-// moved and none is added; nothing is turned; no solid, no floor and no water is touched, and nothing of the
-// walker is read or moved: his view never answers. The flooded room has no such thing: its shudder is heard and
-// not seen. This file holds what the rooms' folders share: the numbers of the config, what the escape's slot says
+// moved and none is added; nothing is turned; no solid, no floor and no water is touched. A rattling thing is
+// drawn only: it has no solid and moves `rattleM` (0.008 m) at most, so a walker who is off the line of the way
+// and stands at one meets nothing new. The escape's system reads his feet for the two places of its cues and
+// writes nothing of him: his view never answers. The flooded room has no such thing: its shudder is heard and
+// not seen. And the whip of a root (E10) is shown the same way, by the same numbers: the one root overhead that
+// cue is given at rattles from the cue's tick, and no other thing (the lead's ruling EC-6, point 6).
+// This file holds what the rooms' folders share: the numbers of the config, what the escape's slot says
 // of its last shudder, the mark a room's slot keeps of it, which things may rattle, and how far each stands off
 // its place at a tick. It reads the rooms' bake tables through the rooms' own modules and is read by the rooms'
 // systems and drawings; it does not read the escape's system (the heart's system is read by it).
@@ -61,12 +66,43 @@ export const rattlesOf = (slot: unknown): readonly Rattle[] => (slot as { rattle
 /** The whole ticks a rattle lasts. */
 export const rattleTicks = (numbers: EventCues, tickHz: number): number => Math.round(numbers.rattleSeconds * tickHz);
 
-/** The slot without its marks: after a set-back every thing stands at its place again (kit/03-METHOD.md, The escape: what falls stands again). */
-export function rattleOff<S>(slot: S): S {
+/**
+ * What the escape's slot says of the last whip of a root (E10) while that root rattles: the tick its cue was given
+ * at, the unit of its room, the part of the one root it was given at, and its run's draw of the stream. It is
+ * written only for a root that may rattle (`mayRattle`), under the key `whipped`.
+ */
+export interface Whipped { tick: number; unit: string; part: string; phase: number }
+
+/** The mark a room's slot keeps of one whip while its root rattles from it: a rattle's mark, and the part of the one root that rattles by it. Under the key `whipped`, the oldest first. */
+export interface Whip extends Rattle { part: string }
+
+/** The marks of the whips in a room's slot, the oldest first; none while no root rattles from one (the key `whipped` is then absent). */
+export const whipsOf = (slot: unknown): readonly Whip[] => { const has = (slot as { whipped?: unknown } | undefined | null)?.whipped; return Array.isArray(has) ? (has as Whip[]) : []; };
+
+/** The escape's slot with the mark of its last whip written in, or without the key where there is none. */
+export function withWhipped<S>(slot: S, whipped: Whipped | undefined): S {
+  const has = (slot as { whipped?: Whipped }).whipped;
+  if (has === whipped || (has !== undefined && whipped !== undefined && has.tick === whipped.tick && has.unit === whipped.unit && has.part === whipped.part && has.phase === whipped.phase)) return slot;
+  const { whipped: _was, ...rest } = slot as S & { whipped?: Whipped };
+  return (whipped ? { ...rest, whipped: { tick: whipped.tick, unit: whipped.unit, part: whipped.part, phase: whipped.phase } } : rest) as S;
+}
+
+/** A slot without the key `whipped`. */
+function whipOff<S>(slot: S): S {
+  if ((slot as { whipped?: unknown } | undefined | null)?.whipped === undefined) return slot;
+  const { whipped: _was, ...rest } = slot as S & { whipped?: unknown };
+  return rest as S;
+}
+
+/** A slot without the key `rattle`. */
+function shudderOff<S>(slot: S): S {
   if ((slot as { rattle?: Rattle[] } | undefined | null)?.rattle === undefined) return slot;
   const { rattle: _was, ...rest } = slot as S & { rattle?: Rattle[] };
   return rest as S;
 }
+
+/** The slot without its marks, of the shudders and of the whips: after a set-back every thing stands at its place again (kit/03-METHOD.md, The escape: what falls stands again). */
+export const rattleOff = <S>(slot: S): S => whipOff(shudderOff(slot));
 
 /**
  * A room's slot after a tick, with the marks of the shudders its things rattle from: one taken from the escape's
@@ -74,19 +110,43 @@ export function rattleOff<S>(slot: S): S {
  * this room and is newer than every mark kept; each kept from the room's own slot of the tick before while its
  * rattle lasts, also where the walker has left the room (a rattle already begun runs out as it would); and each
  * gone once it has run out, the key with the last of them. A second shudder ends no first one: both run out.
+ * The marks of the whips of the roots are kept beside them in the same way (`whipNext`).
  */
 export function rattleNext<S>(slot: S, before: S, unit: string, tick: Pick<TickContext, 'tick' | 'before' | 'world'>): S {
+  return whipNext(shudderNext(slot, before, unit, tick), before, unit, tick);
+}
+
+function shudderNext<S>(slot: S, before: S, unit: string, tick: Pick<TickContext, 'tick' | 'before' | 'world'>): S {
   const numbers = eventCuesOf(tick.world.sources);
   const was = rattlesOf(before);
   const shook = (tick.before.slots[UNIT] as { shook?: Shook } | undefined)?.shook;
-  if (numbers === undefined || (was.length === 0 && shook === undefined)) return rattleOff(slot);
+  if (numbers === undefined || (was.length === 0 && shook === undefined)) return shudderOff(slot);
   const whole = rattleTicks(numbers, tick.world.sources.config.clock.tickHz);
   const taken = shook !== undefined && shook.unit === unit && was.every((r) => shook.tick > r.fromTick) ? [...was, { fromTick: shook.tick, phase: shook.phase }] : was;
   const now = taken.filter((r) => tick.tick - r.fromTick < whole);
-  if (now.length === 0) return rattleOff(slot);
+  if (now.length === 0) return shudderOff(slot);
   const has = rattlesOf(slot);
   if (has.length === now.length && now.every((r, i) => has[i].fromTick === r.fromTick && has[i].phase === r.phase)) return slot;
-  return { ...rattleOff(slot), rattle: now.map((r) => ({ fromTick: r.fromTick, phase: r.phase })) } as S;
+  return { ...shudderOff(slot), rattle: now.map((r) => ({ fromTick: r.fromTick, phase: r.phase })) } as S;
+}
+
+/**
+ * The same for the whips of the roots (E10), under the key `whipped`: a mark taken from the escape's slot as it
+ * stood a tick ago, where that whip was given in this room and is newer than every mark kept; each kept while its
+ * rattle lasts, and each gone once it has run out, the key with the last of them.
+ */
+function whipNext<S>(slot: S, before: S, unit: string, tick: Pick<TickContext, 'tick' | 'before' | 'world'>): S {
+  const numbers = eventCuesOf(tick.world.sources);
+  const was = whipsOf(before);
+  const whipped = (tick.before.slots[UNIT] as { whipped?: Whipped } | undefined)?.whipped;
+  if (numbers === undefined || (was.length === 0 && whipped === undefined)) return whipOff(slot);
+  const whole = rattleTicks(numbers, tick.world.sources.config.clock.tickHz);
+  const taken = whipped !== undefined && whipped.unit === unit && was.every((r) => whipped.tick > r.fromTick) ? [...was, { fromTick: whipped.tick, phase: whipped.phase, part: whipped.part }] : was;
+  const now = taken.filter((r) => tick.tick - r.fromTick < whole);
+  if (now.length === 0) return whipOff(slot);
+  const has = whipsOf(slot);
+  if (has.length === now.length && now.every((r, i) => has[i].fromTick === r.fromTick && has[i].phase === r.phase && has[i].part === r.part)) return slot;
+  return { ...whipOff(slot), whipped: now.map((r) => ({ fromTick: r.fromTick, phase: r.phase, part: r.part })) } as S;
 }
 
 /** How a thing rattles: one that hangs or stands over the walker's head sways sideways; one that lies on a floor hops, and never stands under its place. */
@@ -182,8 +242,9 @@ export const headOverFloorM = (sources: WalkSources): number => sources.config.w
  * Whether a named thing may rattle (the plan's row 19, which the lead's ruling EC-3, point 3 (d), lets decide):
  * its box in the layout's frame, grown on every side by the most a rattle moves it, lies wholly over the walker's
  * head on the highest floor of the way in its room, or at least half a body's width beside the line of the way
- * out. So no rattling thing ever comes to the walker, to his head or across his way. A thing whose table gives no
- * box cannot be held to this and stays still.
+ * out. So no rattling thing lies on the line of the way or under the height of a head on it. A walker who is off
+ * that line can stand at one: it is drawn only, has no solid and moves `rattleM` (0.008 m) at most. A thing
+ * whose table gives no box cannot be held to this and stays still.
  */
 export function mayRattle(sources: WalkSources, thing: Pick<Rattler, 'unit' | 'min' | 'max'>, numbers: Pick<EventCues, 'rattleM'> | undefined = eventCuesOf(sources)): boolean {
   if (numbers === undefined || thing.min === undefined || thing.max === undefined) return false;
@@ -258,17 +319,23 @@ export function rattleBy(numbers: EventCues, tickHz: number, rattles: readonly R
  * A room's list of things to draw with its rattling things moved as the tick has them: each made file of a
  * thing that rattles stands off its place by `rattleBy`, turned as it was; every other thing, and every thing
  * while the room's slot bears no mark, is handed on as it is, in its order. Nothing is added and nothing left out.
+ * The one root a whip was given at stands off its place in the same way, from that whip's tick (the key `whipped`).
  */
 export function withRattle(list: readonly DrawThing[], unit: string, slot: unknown, tick: number, world: { sources: WalkSources }): DrawThing[] {
   const rattles = rattlesOf(slot);
+  const whips = whipsOf(slot);
   const numbers = eventCuesOf(world.sources);
-  if (rattles.length === 0 || numbers === undefined) return list as DrawThing[];
+  if ((rattles.length === 0 && whips.length === 0) || numbers === undefined) return list as DrawThing[];
   const rattlers = rattlersOf(world.sources, unit);
   const hz = world.sources.config.clock.tickHz;
   return list.map((thing) => {
-    const of = thing.is === 'model' ? rattlers.get(thing.part) : undefined;
-    if (thing.is !== 'model' || of === undefined) return thing;
-    const by = rattleBy(numbers, hz, rattles, thing.part, of.how, tick);
+    if (thing.is !== 'model') return thing;
+    // A root rattles from the shudders of its room where it is named to, and from each whip given at it; it sways. Together never farther than `rattleM` (`rattleBy`).
+    const of = rattlers.get(thing.part);
+    const own = whips.filter((w) => w.part === thing.part);
+    const from = [...(of ? rattles : []), ...own];
+    if (from.length === 0) return thing;
+    const by = rattleBy(numbers, hz, from, thing.part, of?.how ?? 'sways', tick);
     if (by[0] === 0 && by[1] === 0 && by[2] === 0) return thing;
     return { ...thing, pose: { p: [thing.pose.p[0] + by[0], thing.pose.p[1] + by[1], thing.pose.p[2] + by[2]], q: [...thing.pose.q] } };
   });

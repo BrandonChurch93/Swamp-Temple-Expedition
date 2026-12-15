@@ -9,6 +9,7 @@ import type { WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, buildOf, span, walkedInto } from '../logrun/blockout.ts';
 import { goneMechanism, goneReach, goneSystem, type GoneSlot } from '../logrun/takes.ts';
 import { ROOTS } from './roots.ts';
+import { gritNext, gritOff } from '../escape/grit.ts';
 import { rattleNext, rattleOff } from '../escape/shudder.ts';
 
 export const UNIT = 'heart';
@@ -47,8 +48,9 @@ function withCut(slot: HeartSlot, before: HeartSlot, tick: number): HeartSlot {
 export const system: System<HeartSlot> = {
   ...plain,
   // With the mark of the escape's shudder while the heart's named things rattle (../escape/shudder.ts); a set-back takes the mark away.
-  step: (before, tick) => rattleNext(withCut(plain.step(before, tick), before, tick.tick), before, UNIT, tick),
-  putBack: (slot, back) => rattleOff(withCut(plain.putBack!(slot, back), slot, back.tick)),
+  // And with the marks of the bursts of grit that fall in the heart (../escape/grit.ts); a set-back takes them away as well.
+  step: (before, tick) => gritNext(rattleNext(withCut(plain.step(before, tick), before, tick.tick), before, UNIT, tick), UNIT, tick),
+  putBack: (slot, back) => gritOff(rattleOff(withCut(plain.putBack!(slot, back), slot, back.tick))),
 };
 /** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */
 export const reach = goneReach(UNIT);
