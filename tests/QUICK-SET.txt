@@ -34,7 +34,6 @@ src/hands/light.test.ts
 src/hands/reach.test.ts
 src/hands/rig.test.ts
 src/hands/standing.test.ts
-src/hands/stones.test.ts
 src/hands/take-within.test.ts
 src/hands/tools.test.ts
 src/perform/perform.test.ts
@@ -320,7 +319,6 @@ tests/tools/seq-unit-clip.test.mjs
 tests/tools/seq-take.test.mjs
 tests/tools/sets-whole.test.mjs
 tests/tools/site-head.test.mjs
-tests/tools/sound-scratch.test.mjs
 tests/tools/status-check.test.mjs
 tests/tools/status.test.mjs
 tests/tools/still-says.test.mjs
@@ -382,7 +380,6 @@ tests/world/spread.test.ts
 tests/world/surfaces.test.ts
 tests/world/tables.test.ts
 tests/world/texel-code.test.ts
-tests/world/texels-truth.test.mjs
 tests/world/thrown.test.ts
 tests/world/water-drawn.test.ts
 tests/world/wear.test.ts
