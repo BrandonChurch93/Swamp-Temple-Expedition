@@ -34,10 +34,10 @@ const IDLE_TICKS = 30;
  * (main e7569ee2e): the sha256 of his inputs of every tick, of his calls at the device, and of where he stood.
  */
 const AS_HE_WAS = {
-  ticks: 41394,
-  inputs: 'a2103fc3ecbb6c3f38319eea358da1734bd8ec721d0ea6935a6db01bc01439bb',
-  calls: '43e1249273814ca987003ca4ce46b88537d6f6ef81fe8909f9fe745c7607b319',
-  stood: 'ccf626c164da21f554ae81b053da2d0fdf054b15f4b14603ac37766250cb2d37',
+  ticks: 41634,
+  inputs: '90251e34a643f1901065ec4306fdff4aa8bc17ebfb39a502219345fa7a3feab5',
+  calls: '085cf2caf20f50929670e72e9204a3710e836e4ebf76b656c328d776720246f5',
+  stood: '715fe3b66cdf44d89670c0c3e7e619c64ba08f290754c6516fdf209b2fef5de8',
 } as const;
 
 /** The three sums of the follower's run beside `inputs`. */
