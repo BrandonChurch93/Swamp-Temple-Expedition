@@ -31,6 +31,8 @@
     "parts": "node tools/parts.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
     "lockcheck": "node tools/lockcheck.mjs",
+    "secrets": "node tools/secrets.mjs",
+    "secrets-history": "node tools/secrets.mjs --history",
     "judged": "node tools/judged.mjs",
     "seq": "node tools/seq.mjs",
     "crops": "node tools/crops.mjs",
