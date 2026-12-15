@@ -3,7 +3,7 @@
 // still and the names of the parts the still was drawn from, and it answers in numbers and in lines of text.
 // Nothing here draws, opens a page or reads a file; no picture is opened or made. The code in a pixel is read by
 // the one module that also writes it (src/world/texel-code.mjs).
-import { NO_PATTERN, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, decode, numberOfStep } from '../../src/world/texel-code.mjs';
+import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_LEAST, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_STEPS, TEXEL_WATER_SHARE, decode, numberOfStep } from '../../src/world/texel-code.mjs';
 
 /**
  * The colour a part is drawn with in the `ids` view, each of the three as a share of 1: the colour of its name
@@ -98,17 +98,18 @@ function valuesOf(steps, pixels) {
  *   parts   the names of the parts the still was drawn from (the record's list)
  *   times   what a number of the picture as drawn is multiplied by to be the format's (formatTimes)
  *   bar     quality.measures.texelsPerPixelMin
- *   ruled   the rows of NO_PATTERN that a ruling of the lead's lets off: none stands (TX-2, point 5)
+ *   ruled   the rows of NO_PATTERN that a ruling of the lead's names (NO_PATTERN_NAMED: TX-3, point 1 a, water that
+ *           flies): a pixel of such a row is let through and counted, with its share of the view
  *   held    the `texels` view of the same still drawn at a set distance (TX-2, point 7), or null
  *   heldParts  the parts that are given at that distance as well (HELD_PARTS)
  *   waters  the parts that hold a sheet of water (the record's list: `sheets` above 0)
  * A number is read as the lower end of its step: never higher than the one the page wrote.
  *
  * What fails the measure (TX-2, point 6 a and c): a measured pixel under the bar, the pixels at the code's least
- * among them; a stand-in pixel; a pixel of a surface with no pattern; a picture with no measured pixel. A pixel of
- * no surface is not counted. An edge pixel fails nothing.
+ * among them; a stand-in pixel; a pixel of a surface with no pattern that no ruling names; a picture with no measured
+ * pixel. A pixel of no surface is not counted. An edge pixel fails nothing.
  */
-export function readTexels({ texels, ids = null, width, height, parts = [], times = 1, bar, ruled = [], held = null, heldParts = HELD_PARTS, waters = [] }) {
+export function readTexels({ texels, ids = null, width, height, parts = [], times = 1, bar, ruled = NO_PATTERN_NAMED, held = null, heldParts = HELD_PARTS, waters = [] }) {
   const pixels = width * height;
   if (texels.length !== pixels * 3) throw new Error(`The texels picture holds ${texels.length} bytes, and ${width}x${height} pixels of three bytes are ${pixels * 3}.`);
   if (ids !== null && ids.length !== texels.length) throw new Error(`The ids picture holds ${ids.length} bytes and the texels picture ${texels.length}: they are not one still.`);
@@ -183,6 +184,8 @@ export function readTexels({ texels, ids = null, width, height, parts = [], time
   }).sort((a, b) => (a.middleStep ?? 0) - (b.middleStep ?? 0) || b.pixels - a.pixels || (a.part < b.part ? -1 : 1));
   const plain = [...noPattern.entries()].sort((a, b) => a[0] - b[0]).map(([row, count]) => ({ row, name: NO_PATTERN[row] ?? `row ${row}, which the list does not hold`, pixels: count, ruled: ruled.includes(row) }));
   const unruled = plain.filter((p) => !p.ruled).reduce((sum, p) => sum + p.pixels, 0);
+  // The pixels of the named rows: let through and counted, with their share of the view (TX-3, point 1 a).
+  const namedPixels = counts.noPattern - unruled;
   return {
     width, height, pixels, counts, bar, times,
     // The least number that is one (above the code's least), and apart from it the count of pixels at the code's least.
@@ -192,12 +195,12 @@ export function readTexels({ texels, ids = null, width, height, parts = [], time
     underBar, underShare: counts.measured > 0 ? underBar / counts.measured : null,
     underBarDrawn,
     edgeShare: pixels > 0 ? counts.edge / pixels : 0,
-    parts: rows, lowest: rows.slice(0, 10), noPattern: plain, unruled,
+    parts: rows, lowest: rows.slice(0, 10), noPattern: plain, unruled, named: namedPixels, namedShare: pixels > 0 ? namedPixels / pixels : 0,
     heldRead: held !== null, heldParts: [...heldParts],
     held: rows.filter((row) => heldSet.has(row.part)),
     waters: rows.filter((row) => row.water === true).map((row) => row.part),
     // The measure holds only where there is something measured, every measured pixel meets the bar, and no pixel is
-    // a stand-in or of a surface with no pattern that no ruling lets off.
+    // a stand-in or of a surface with no pattern that no ruling names.
     pass: counts.measured > 0 && underBar === 0 && counts.standIn === 0 && unruled === 0,
   };
 }
@@ -225,12 +228,14 @@ export const AT_LEAST_WORDS = 'a mapping that gives a texture point no area';
  * "`quality.measures.texelsPerPixelMin` texture points per pixel, or more, on everything in a judged view").
  *   heldAtM  quality.measures.texelsHeldAtM, where the still was drawn at that distance too
  */
-export function linesOf(got, { view, tier, format, drawn, heldAtM = null }) {
+export function linesOf(got, { view, tier, format, drawn, heldAtM = null, readAt = null }) {
   const lines = [];
+  // The first words, where the view is not the one the measure is read at (TX-3, point 4).
+  if (readAt !== null) lines.push(`texels: ${view} is not the view this measure is read at: for its unit the walker's still, ${readAt}, is read in place of the test view (kit/07-QUALITY-BAR.md, Measures, Texture detail). What follows is of ${view}, says what it holds, and gives no pass line. Read the measure: npm run measure -- --texels --view ${readAt}`);
   const c = got.counts;
   lines.push(`texels: ${view} at the ${tier} tier, read for the format ${format.name}: ${format.width}x${format.height}, ${shown(format.fovWidthDegrees)} degrees wide (one pixel takes 1 part in ${format.focalPx.toFixed(1)} of the distance at the picture's middle). Drawn at ${drawn.width}x${drawn.height} with a view ${Number(drawn.fovWidthDegrees.toFixed(3))} degrees wide: each number is the drawn picture's times ${Number(got.times.toFixed(6))}.`);
   if (got.times !== 1) lines.push(`texels: the picture as drawn is not the format's (its size or its camera's width of view): the factor to the format is ${Number(got.times.toFixed(6))}; as drawn, with no factor, ${got.underBarDrawn} of ${c.measured} measured pixels are under the bar (${hundredths(c.measured > 0 ? got.underBarDrawn / c.measured : null)}). The pass line is reckoned for the format alone.`);
-  lines.push(`texels: ${got.pixels} pixels: measured ${c.measured}, no surface ${c.noSurface}, stand-in ${c.standIn}, no pattern ${c.noPattern}; edge ${c.edge} (blended, read as no number).`);
+  lines.push(`texels: ${got.pixels} pixels: measured ${c.measured}, no surface ${c.noSurface}, stand-in ${c.standIn}, no pattern ${c.noPattern}; edge ${c.edge} (blended, read as no number). Of the pixels of no pattern, ${got.named} are of a surface the lead has named (water that flies), let through and counted: ${hundredths(got.namedShare)} of the view.`);
   if (got.edgeShare > EDGE_SAID_SHARE) lines.push(`texels: edge pixels are more than ${EDGE_SAID_SHARE * 1000} in 1000 of the picture: ${c.edge} of ${got.pixels} (${(1000 * got.edgeShare).toFixed(2)} in 1000). They fail nothing; no number is read from them.`);
   const floor = got.atLeast > 0 ? `; apart from it ${got.atLeast} measured pixels are at the least the code carries (${TEXEL_LEAST} or less: ${AT_LEAST_WORDS}), and count under the bar` : '';
   lines.push(`texels: the least number: ${c.measured === 0 ? 'none (no pixel is measured)' : got.least === null ? 'none above the least the code carries' : `${shown(got.least.number)} texture points per pixel`}${floor}.`);
@@ -253,16 +258,18 @@ export function linesOf(got, { view, tier, format, drawn, heldAtM = null }) {
   }
   if (got.waters.length > 0) lines.push(`texels: water (${got.waters.join(', ')}): the number of a water is of its ripple pattern alone: one texture point of it is the finest length its recipe draws over the whole sheet at ${TEXEL_WATER_SHARE} of its strongest or more (TEXEL_WATER_SHARE of src/world/texel-code.mjs). What a water mirrors is not counted.`);
   if (got.parts.length > 0) lines.push(`texels: a pixel is given to a part where one share of the part's colour in the ids view gives the pixel's three bytes, each within ${ID_SLACK} of a count (ID_SLACK), at a share of ${ID_LEAST_SHARE} or more (ID_LEAST_SHARE): tools/lib/texels-core.mjs.`);
-  for (const row of got.noPattern) lines.push(`texels: no pattern${row.ruled ? ' (let off by a ruling)' : ', which no ruling lets off'}: ${row.name}: ${row.pixels} pixels.`);
+  for (const row of got.noPattern) lines.push(`texels: no pattern${row.ruled ? ', named by the lead\'s ruling and let through' : ', which no ruling names: it fails'}: ${row.name}: ${row.pixels} pixels (${hundredths(got.pixels > 0 ? row.pixels / got.pixels : null)} of the view).`);
   const said = `${got.bar} texture points per pixel, or more, on everything in a judged view (quality.measures.texelsPerPixelMin)`;
-  if (got.pass) lines.push(`texels: PASS: ${said}.`);
+  const through = got.named > 0 ? `; ${got.named} pixels of a surface with no pattern that the lead has named are let through (${hundredths(got.namedShare)} of the view)` : '';
+  if (readAt !== null) lines.push(`texels: NO PASS LINE: ${view} is not the view the measure is read at; it is read at ${readAt}.`);
+  else if (got.pass) lines.push(`texels: PASS: ${said}${through}.`);
   else {
     const why = [];
     if (c.measured === 0) why.push('no pixel is measured');
     if (got.underBar > 0) why.push(`${got.underBar} measured pixels are under it`);
     if (c.standIn > 0) why.push(`${c.standIn} pixels are of a stand-in`);
-    if (got.unruled > 0) why.push(`${got.unruled} pixels are of a surface with no pattern that no ruling lets off`);
-    lines.push(`texels: FAIL: not ${said}: ${why.join('; ')}.`);
+    if (got.unruled > 0) why.push(`${got.unruled} pixels are of a surface with no pattern that no ruling names`);
+    lines.push(`texels: FAIL: not ${said}: ${why.join('; ')}${through}.`);
   }
   return lines;
 }

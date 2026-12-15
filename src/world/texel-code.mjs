@@ -22,6 +22,11 @@
 // reader says of such a pixel that its number is at the end of the code (`end`: -1 or 1), never a number of its own.
 // These are the code's own shape, as a file format has one, and no number of the kit's: the bar the numbers are
 // held to is the config's (quality.measures.texelsPerPixelMin).
+//
+// Where a surface wears no sheet, one texture point of it is the smallest width of any pattern its own drawing code
+// lays over the whole of it. Near to, such a surface reads far under 1, though code has no sheet to run out of: that
+// is meant (the lead's ruling TX-3 of Dec 14, 2026, point 2): the number then says what the eye says, a surface
+// smooth at arm's length.
 
 /** The classes, by the two bits that carry them. */
 export const TEXEL_CLASSES = Object.freeze(['measured', 'noSurface', 'standIn', 'noPattern']);
@@ -41,15 +46,25 @@ const LOG_MOST = Math.log2(TEXEL_MOST);
 
 /**
  * The surfaces whose own drawing code lays no pattern at all, by name: the index of a row is what a pixel of the
- * class `noPattern` carries. Row 0 is a material the view has no row for. The lead's ruling TX-2 of Dec 14, 2026,
- * point 5: no row is let off; each stays on the list by name and a pixel of it fails the measure where it is seen,
- * until the surface wears a pattern. A let-off is ruled one by one, when a judged view shows such a pixel.
+ * class `noPattern` carries. Row 0 is a material the view has no row for. The lead's ruling TX-3 of Dec 14, 2026,
+ * point 1, on each row: row 0 is never named: it fails until the material has a row, a gap of the instrument that
+ * a row mends and no ruling; row 1, water that flies (drops, spray, the torrents' flying water), is named
+ * (NO_PATTERN_NAMED); row 2 is not named: it fails, since a sheet of water with no pattern in a judged view is
+ * unfinished work, and a finished water that reads so only because the view does not know its drawing program is
+ * given a row for that program.
  */
 export const NO_PATTERN = Object.freeze([
   'a material the texels view has no row for',
   'water that flies (src/world/flying.ts: one plain tone a surface, no pattern)',
   'the plain tone of a sheet of water that no room\'s water holds (src/world/pool.ts, wearPlain)',
 ]);
+
+/**
+ * The rows of NO_PATTERN that the lead has named (TX-3 of Dec 14, 2026, point 1 a: water that flies). A pixel of a
+ * named row is let through and counted: it fails nothing, and the reader prints the count of such pixels and their
+ * share of the view, so that a view made mostly of them shows it.
+ */
+export const NO_PATTERN_NAMED = Object.freeze([1]);
 
 /**
  * The share of a water's strongest wave at or over which a wave of its recipe counts as drawn (the lead's ruling

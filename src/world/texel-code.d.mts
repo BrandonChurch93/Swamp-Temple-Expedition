@@ -8,6 +8,7 @@ export declare const TEXEL_LEAST: number;
 export declare const TEXEL_MOST: number;
 export declare const TEXEL_STEPS: number;
 export declare const NO_PATTERN: readonly string[];
+export declare const NO_PATTERN_NAMED: readonly number[];
 export declare const TEXEL_WATER_SHARE: number;
 export declare function checkOf(data: number): number;
 export declare function stepOf(number: number): number;

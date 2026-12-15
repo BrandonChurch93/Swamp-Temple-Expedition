@@ -36,6 +36,20 @@ async function pixelsOf(session, { view, tier, width, height, diagnostic, word =
 }
 
 /**
+ * The walker's still that is read in place of a view, or null (the lead's ruling TX-3 of Dec 14, 2026, point 4;
+ * kit/07-QUALITY-BAR.md, Measures, Texture detail: "For `roots`, `spider` and `escape` the walker's still,
+ * `<unit>.walker`, is read in place of the test view"). The config names it: the view `<unit>.walker` of the same
+ * unit whose `place.ofView` is the view asked for. Asked for such a view, the reader says so in its first words and
+ * prints no PASS: the measure for its unit is read at the walker's still.
+ */
+export function walkerStillOf(views, view) {
+  const unit = views?.[view]?.unit;
+  if (typeof unit !== 'string') return null;
+  const name = `${unit}.walker`;
+  return name !== view && views[name]?.unit === unit && views[name]?.place?.ofView === view ? name : null;
+}
+
+/**
  * One run of the reader. `capture` is the engine's capture module (tools/lib/capture.mjs); a test hands in its own.
  * Resolves to { lines, got }: the text and the numbers behind it.
  *   The format the numbers are read for is the scene stills' (formats.sceneStill, formats.captureFovDegrees wide).
@@ -46,6 +60,7 @@ export async function runTexels({ flags, config, capture, readHead }) {
   if (unknown.length > 0) throw new Error(`measure --texels does not know ${unknown.map((name) => `--${name}`).join(', ')}. Its flags are: ${TEXELS_FLAGS.map((name) => `--${name}`).join(', ')}. Nothing was drawn.`);
   const view = flags.view;
   if (typeof view !== 'string' || !Object.hasOwn(config.views ?? {}, view)) throw new Error(`Give --texels --view <view>, a view of the config's \`views\`. Example: npm run measure -- --texels --view boardwalk.look. Nothing was drawn.`);
+  const readAt = walkerStillOf(config.views, view);
   const tier = typeof flags.tier === 'string' ? flags.tier : 'film';
   if (!config.tiers[tier] || typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier. The tiers are: rough, preview, film.`);
   const format = { name: 'formats.sceneStill', width: config.formats.sceneStill.width, height: config.formats.sceneStill.height, fovWidthDegrees: config.formats.captureFovDegrees };
@@ -91,7 +106,9 @@ export async function runTexels({ flags, config, capture, readHead }) {
       got = readTexels({ ...picture, held: at.rgb });
     }
     const drawn = { width: coded.width, height: coded.height, fovWidthDegrees: (2 * Math.atan(coded.width / 2 / drawnFocalPx) * 180) / Math.PI };
-    return { lines: linesOf(got, { view, tier, format, drawn, heldAtM }), got, record: coded.record, heldParts: HELD_PARTS };
+    // A view whose unit is read at the walker's still gives no pass line (TX-3, point 4).
+    if (readAt !== null) got = { ...got, pass: false, readAt };
+    return { lines: linesOf(got, { view, tier, format, drawn, heldAtM, readAt }), got, record: coded.record, heldParts: HELD_PARTS };
   } finally {
     await session.close();
   }

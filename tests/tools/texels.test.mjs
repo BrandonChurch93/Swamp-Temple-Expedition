@@ -7,10 +7,10 @@ import { describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { measuresTable } from '../../tools/measure.mjs';
 import { AT_LEAST_WORDS, EDGE_SAID_SHARE, HELD_PARTS, ID_LEAST_SHARE, ID_SLACK, NO_PART, idBytesOf, idColourOf, linesOf, partsByColour, readTexels, shown } from '../../tools/lib/texels-core.mjs';
-import { TEXELS_FLAGS, heldWordOf, runTexels } from '../../tools/lib/texels-run.mjs';
+import { TEXELS_FLAGS, heldWordOf, runTexels, walkerStillOf } from '../../tools/lib/texels-run.mjs';
 import { heldAtOf, heldWord } from '../../src/world/texels.ts';
 import { colourOfName } from '../../src/core/standins.ts';
-import { NO_PATTERN, TEXEL_LEAST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf, encodeNumber, focalPx } from '../../src/world/texel-code.mjs';
+import { NO_PATTERN, NO_PATTERN_NAMED, TEXEL_LEAST, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf, encodeNumber, focalPx } from '../../src/world/texel-code.mjs';
 
 const config = readConfig();
 
@@ -68,7 +68,14 @@ describe('the reader of the texels view', () => {
     const got = readTexels({ ...made([...many(5, a, 'planks'), ...many(3, bytesOf(TEXEL_NO_SURFACE, 0), null), ...many(2, b, 'crate'), ...many(4, bytesOf(TEXEL_NO_PATTERN, 1), 'spray'), [blend, 'planks']]), parts: ['planks', 'crate', 'spray'], bar });
     expect(got.counts).toEqual({ measured: 5, noSurface: 3, standIn: 2, noPattern: 4, edge: 1 });
     expect(got.pixels).toBe(15);
-    expect(got.noPattern).toEqual([{ row: 1, name: NO_PATTERN[1], pixels: 4, ruled: false }]);
+    // Water that flies is the one row the lead has named (TX-3, point 1 a): let through, counted, with its share of the view.
+    expect(NO_PATTERN_NAMED).toEqual([1]);
+    expect(NO_PATTERN[1]).toMatch(/^water that flies/);
+    expect(got.noPattern).toEqual([{ row: 1, name: NO_PATTERN[1], pixels: 4, ruled: true }]);
+    expect(got.named).toBe(4);
+    expect(got.namedShare).toBe(4 / 15);
+    expect(got.unruled).toBe(0);
+    // The stand-in pixels fail it still.
     expect(got.pass).toBe(false);
   });
 
@@ -196,10 +203,15 @@ describe('the reader of the texels view', () => {
     expect(pass([...good, ...sky, [[1, 2, 3], 'wall']])).toBe(true);
     expect(pass([...good, ...many(1, encodeNumber(0.99), 'wall')])).toBe(false);
     expect(pass([...good, ...many(1, bytesOf(TEXEL_STAND_IN, 0), 'crate')])).toBe(false);
-    expect(pass([...good, ...many(1, bytesOf(TEXEL_NO_PATTERN, 1), 'spray')])).toBe(false);
+    // The lead's ruling TX-3, point 1: water that flies (row 1) is named: let through and counted. A material the
+    // view has no row for (row 0) is never named and fails; the plain tone of a sheet of water (row 2) fails.
+    expect(pass([...good, ...many(1, bytesOf(TEXEL_NO_PATTERN, 1), 'spray')])).toBe(true);
     expect(pass([...good, ...many(1, bytesOf(TEXEL_NO_PATTERN, 0), 'spray')])).toBe(false);
-    // A row that a ruling names does not fail it; the reader is handed no ruling today.
-    expect(pass([...good, ...many(1, bytesOf(TEXEL_NO_PATTERN, 1), 'spray')], { ruled: [1] })).toBe(true);
+    expect(pass([...good, ...many(1, bytesOf(TEXEL_NO_PATTERN, 2), 'spray')])).toBe(false);
+    // With no row named, water that flies fails as the others do.
+    expect(pass([...good, ...many(1, bytesOf(TEXEL_NO_PATTERN, 1), 'spray')], { ruled: [] })).toBe(false);
+    // A view of water that flies alone holds nothing measured, and does not pass.
+    expect(pass(many(6, bytesOf(TEXEL_NO_PATTERN, 1), 'spray'))).toBe(false);
     // A picture with nothing measured in it holds nothing to pass.
     expect(pass(sky)).toBe(false);
     // A number at the least the code carries is under any bar.
@@ -225,7 +237,7 @@ describe('the reader\'s text', () => {
     expect(lines.every((line) => line.startsWith('texels: '))).toBe(true);
     expect(lines[0]).toContain('boardwalk.look at the film tier, read for the format formats.sceneStill: 2720x1530, 70 degrees wide');
     expect(lines[0]).toContain('1 part in 1942.3');
-    expect(lines[1]).toBe('texels: 11 pixels: measured 8, no surface 0, stand-in 2, no pattern 1; edge 0 (blended, read as no number).');
+    expect(lines[1]).toBe('texels: 11 pixels: measured 8, no surface 0, stand-in 2, no pattern 1; edge 0 (blended, read as no number). Of the pixels of no pattern, 0 are of a surface the lead has named (water that flies), let through and counted: 0.00 in 100 of the view.');
     expect(lines[2]).toMatch(/^texels: the least number: 0\.24\d texture points per pixel\.$/);
     expect(lines[3]).toBe('texels: under the bar of 1: 2 of 8 measured pixels (25.00 in 100).');
     expect(lines[4]).toBe(`texels: the 2 parts with the lowest middle value of 2 seen (the part named by the ids view; middle; the value under which 1 in 100 of its pixels lie; pixels; of them under the bar; of them at the least the code carries, ${AT_LEAST_WORDS}, which are in neither value):`);
@@ -234,11 +246,11 @@ describe('the reader\'s text', () => {
     // The two numbers of the match stand in the tool's own file, and the output names them (TX-2, point 6 d).
     expect([ID_SLACK, ID_LEAST_SHARE]).toEqual([0.6, 0.05]);
     expect(lines[7]).toBe('texels: a pixel is given to a part where one share of the part\'s colour in the ids view gives the pixel\'s three bytes, each within 0.6 of a count (ID_SLACK), at a share of 0.05 or more (ID_LEAST_SHARE): tools/lib/texels-core.mjs.');
-    expect(lines[8]).toBe(`texels: no pattern, which no ruling lets off: ${NO_PATTERN[2]}: 1 pixels.`);
+    expect(lines[8]).toBe(`texels: no pattern, which no ruling names: it fails: ${NO_PATTERN[2]}: 1 pixels (9.09 in 100 of the view).`);
     const last = lines.filter((line) => /^texels: (PASS|FAIL)/.test(line));
     expect(last.length).toBe(1);
     // What the pass line does today (TX-2, point 6 a): a stand-in pixel fails it, a pixel of a surface with no pattern fails it, each with its count.
-    expect(lines.at(-1)).toBe('texels: FAIL: not 1 texture points per pixel, or more, on everything in a judged view (quality.measures.texelsPerPixelMin): 2 measured pixels are under it; 2 pixels are of a stand-in; 1 pixels are of a surface with no pattern that no ruling lets off.');
+    expect(lines.at(-1)).toBe('texels: FAIL: not 1 texture points per pixel, or more, on everything in a judged view (quality.measures.texelsPerPixelMin): 2 measured pixels are under it; 2 pixels are of a stand-in; 1 pixels are of a surface with no pattern that no ruling names.');
     // The picture was drawn as the format is: no line of a factor.
     expect(lines.some((line) => line.includes('as drawn, with no factor'))).toBe(false);
     // The pass line's words are the kit's own, of its table of measures.
@@ -369,5 +381,47 @@ describe('the command of the measure', () => {
     await expect(runTexels({ flags: { texels: true, view: 'boardwalk.look', still: 'x.png' }, config, capture: pageOf(picture).capture, readHead: () => 'a'.repeat(40) })).rejects.toThrow(/does not know --still/);
     await expect(runTexels({ flags: { texels: true, view: 'boardwalk.look' }, config, capture: pageOf({ ...picture, state: null }).capture, readHead: () => 'a'.repeat(40) })).rejects.toThrow(/names no state/);
     expect(TEXELS_FLAGS).toEqual(['texels', 'view', 'tier', 'width', 'height']);
+  });
+});
+
+describe('the rulings TX-3 of Dec 14, 2026, in the reader', () => {
+  const format = { name: 'formats.sceneStill', width: 2720, height: 1530, fovWidthDegrees: 70, focalPx: focalPx(2720, 70) };
+  const drawn = { width: 2720, height: 1530, fovWidthDegrees: 70 };
+  const bar = config.quality.measures.texelsPerPixelMin;
+
+  it('lets water that flies through and prints its count and its share of the view, so that a view made mostly of it shows it', () => {
+    const got = readTexels({ ...made([...many(2, encodeNumber(4), 'far wall'), ...many(6, bytesOf(TEXEL_NO_PATTERN, 1), 'spray')]), parts: ['far wall', 'spray'], bar });
+    expect(got.pass).toBe(true);
+    const lines = linesOf(got, { view: 'escape.walker', tier: 'film', format, drawn });
+    expect(lines[1]).toBe('texels: 8 pixels: measured 2, no surface 0, stand-in 0, no pattern 6; edge 0 (blended, read as no number). Of the pixels of no pattern, 6 are of a surface the lead has named (water that flies), let through and counted: 75.00 in 100 of the view.');
+    expect(lines).toContain(`texels: no pattern, named by the lead's ruling and let through: ${NO_PATTERN[1]}: 6 pixels (75.00 in 100 of the view).`);
+    expect(lines.at(-1)).toBe('texels: PASS: 1 texture points per pixel, or more, on everything in a judged view (quality.measures.texelsPerPixelMin); 6 pixels of a surface with no pattern that the lead has named are let through (75.00 in 100 of the view).');
+  });
+
+  it('says in the code\'s own file that a surface with no sheet reads far under 1 near to, and that this is meant', () => {
+    const text = readFileSync(rootPath('src/world/texel-code.mjs'), 'utf8');
+    expect(text).toContain('that\n// is meant (the lead\'s ruling TX-3 of Dec 14, 2026, point 2): the number then says what the eye says, a surface\n// smooth at arm\'s length.');
+  });
+
+  it('names the walker\'s still that is read in place of a test view, from the config, for the kit\'s three units and no other', () => {
+    expect(walkerStillOf(config.views, 'roots.test')).toBe('roots.walker');
+    expect(walkerStillOf(config.views, 'spider.test')).toBe('spider.walker');
+    expect(walkerStillOf(config.views, 'escape.test')).toBe('escape.walker');
+    const others = Object.keys(config.views).filter((view) => !['roots.test', 'spider.test', 'escape.test'].includes(view));
+    expect(others.length).toBeGreaterThan(10);
+    for (const view of others) expect(walkerStillOf(config.views, view)).toBeNull();
+    // The kit's row names the three.
+    const kit = readFileSync(rootPath('kit/07-QUALITY-BAR.md'), 'utf8').split('\n').find((row) => row.startsWith('| Texture detail'));
+    expect(kit).toContain('For `roots`, `spider` and `escape` the walker\'s still, `<unit>.walker`, is read in place of the test view');
+  });
+
+  it('asked for such a test view, says so in its first words and prints no PASS, whatever the picture holds', () => {
+    const got = readTexels({ ...made(many(6, encodeNumber(4), 'far wall')), parts: ['far wall'], bar });
+    expect(got.pass).toBe(true);
+    const lines = linesOf({ ...got, pass: false, readAt: 'roots.walker' }, { view: 'roots.test', tier: 'film', format, drawn, readAt: 'roots.walker' });
+    expect(lines[0]).toMatch(/^texels: roots\.test is not the view this measure is read at: for its unit the walker's still, roots\.walker, is read in place of the test view \(kit\/07-QUALITY-BAR\.md, Measures, Texture detail\)/);
+    expect(lines.some((line) => /PASS:/.test(line))).toBe(false);
+    expect(lines.some((line) => /FAIL:/.test(line))).toBe(false);
+    expect(lines.at(-1)).toBe('texels: NO PASS LINE: roots.test is not the view the measure is read at; it is read at roots.walker.');
   });
 });
