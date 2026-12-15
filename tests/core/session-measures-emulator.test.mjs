@@ -12,11 +12,13 @@
 //   4. THE TIME from one frame of a session to the next (info().world.device.frameTimes), in real time. Beside
 //      it, the time of each of the flat view's first frames of the same page: no steady time of the flat view.
 // Held, at each tier: the passes are the look's two; a count is said for the whole frame and for each of two eyes,
-// each eye of half the window's width; the eyes' counts together are not over the whole frame's; the second eye
-// draws no more calls and no more triangles than the first, since what is drawn once for both (the sun's shadow map)
-// is drawn with the first, where the frame draws it (the config's key engine.headsetShadowEveryFrames says in which
-// frames: the lead's ruling SS-28 of Dec 15, 2026, row 3; with that key set to 1 on the open page the map is drawn
-// in every frame and the second eye draws fewer: the last case); where no cover is laid the whole frame's counts are
+// each eye of half the window's width; the eyes' counts together are not over the whole frame's; what is drawn once
+// for both eyes (the sun's shadow map) is drawn with the first, so, by the report's own word (spared.shadowDrawn):
+// in a frame that drew the map the second eye draws fewer calls and fewer triangles than the first, and in a frame
+// that drew none it draws the same. Asked of the frame that is measured and, at each tier, of a frame of each kind
+// (the lead's ruling SS-33 of Dec 15, 2026, row 4: nothing is asked more loosely than before a session spared the
+// map; the config's key engine.headsetShadowEveryFrames says in which frames the map is drawn, and the shadow key is
+// set on the open page for the two kinds and set back); where no cover is laid the whole frame's counts are
 // the eyes' together, count for count, and with the clock stopped two frames at rest draw the same (the reader's
 // mend, SS-24 of Dec 15, 2026: the last case says at which shadow keys);
 // the buffers are three of the eye's size (two of half floats, the first of them with a
@@ -178,6 +180,33 @@ ${HOLD_FRAMES}`);
   return { flat, session, said, seconds: { ready: readySeconds, flat: flatSeconds, session: (Date.now() - began) / 1000 - readySeconds - flatSeconds } };
 }
 
+/** How many frames after a setting a frame of a kind is waited for at most: the file's own number. */
+const KIND_FRAMES = 6;
+
+/**
+ * A frame of each kind, on the open page of a session, after its measures are read (the lead's ruling SS-33 of Dec
+ * 15, 2026, row 4): one that drew the sun's shadow map, with the shadow key set to 1 (the map in every frame), and
+ * one that drew none, with the shadow key set to 0 (the map is kept), each drawn whole after the key was set and read
+ * in the page with the frame's own report. The key the page held is set back.
+ */
+async function ofEachKind(page) {
+  const held = await page.evaluate(() => window.showcase.info().world.device.spared.shadowEveryFrames);
+  const setAt = (every) => page.evaluate((n) => { window.showcase.spareHeadset({ shadowEveryFrames: n }); return window.showcase.info().world.device.framesDrawn; }, every);
+  /**
+   * A frame drawn whole after the setting, read where it is found: the first, two or more after the setting, whose
+   * report says the map drawn or not, as asked; and the frame so many after the setting whatever it says, so that a
+   * page that never draws such a frame is told by its case and not by a wait that runs out.
+   */
+  const frameThat = async (from, drewMap) => (await page.waitForFunction(([n, asked, most]) => {
+    const d = window.showcase.info().world.device;
+    return d.framesDrawn >= n + 2 && (d.spared.shadowDrawn === asked || d.framesDrawn >= n + most) ? { framesDrawn: d.framesDrawn, passes: d.passes, drew: d.drew, spared: d.spared } : null;
+  }, [from, drewMap, KIND_FRAMES], { polling: ASK_MS })).jsonValue();
+  const withMap = await frameThat(await setAt(1), true);
+  const withNone = await frameThat(await setAt(0), false);
+  await setAt(held);
+  return { held, withMap, withNone };
+}
+
 describe('what a frame of a session costs on the headset emulator, at each tier', () => {
   it('the config names the three tiers this file measures', () => {
     expect(TIERS).toEqual(['rough', 'preview', 'film']);
@@ -186,8 +215,11 @@ describe('what a frame of a session costs on the headset emulator, at each tier'
   for (const tier of TIERS) {
     it(`at ${tier}: the passes, the draw calls and triangles whole and eye by eye beside the flat frame's, the buffers of an eye, and the times of the session's frames`, async () => {
       let got;
-      await onAPage(async (opened) => { got = await measured(opened, tier); });
-      const { flat, session, said, seconds } = got;
+      await onAPage(async (opened) => {
+        const read = await measured(opened, tier);
+        got = { ...read, kinds: await ofEachKind(opened.page) };
+      });
+      const { flat, session, said, seconds, kinds } = got;
       const device = session.device;
 
       // The flat view's frame of the same page, before the session: its count, and the samples of its tier.
@@ -225,9 +257,27 @@ describe('what a frame of a session costs on the headset emulator, at each tier'
       // before would stand over the eyes' own.
       expect(drew.calls, 'no cover is laid: the whole frame\'s draw calls are the eyes\' together').toBe(drew.eyes[0].calls + drew.eyes[1].calls);
       expect(drew.triangles, 'no cover is laid: the whole frame\'s triangles are the eyes\' together').toBe(drew.eyes[0].triangles + drew.eyes[1].triangles);
-      // What is drawn once for both eyes is drawn with the first: at the config's keys the second eye draws no more.
-      expect(drew.eyes[1].calls, 'the second eye draws no more calls than the first').toBeLessThanOrEqual(drew.eyes[0].calls);
-      expect(drew.eyes[1].triangles, 'the second eye draws no more triangles than the first').toBeLessThanOrEqual(drew.eyes[0].triangles);
+      // What is drawn once for both eyes is drawn with the first. By the report's own word (the lead's ruling SS-33 of
+      // Dec 15, 2026, row 4): in a frame that drew the map the second eye draws fewer, in a frame that drew none the same.
+      const byTheWord = (frame, which) => {
+        expect(typeof frame.spared.shadowDrawn, `${which}: the report says whether the frame drew the shadow map`).toBe('boolean');
+        expect(frame.drew.eyes.length, `${which}: two eyes`).toBe(2);
+        if (frame.spared.shadowDrawn) {
+          expect(frame.drew.eyes[1].calls, `${which} drew the map: the second eye draws fewer calls than the first`).toBeLessThan(frame.drew.eyes[0].calls);
+          expect(frame.drew.eyes[1].triangles, `${which} drew the map: the second eye draws fewer triangles than the first`).toBeLessThan(frame.drew.eyes[0].triangles);
+        } else {
+          expect(frame.drew.eyes[1].calls, `${which} drew no map: the second eye draws the same calls as the first`).toBe(frame.drew.eyes[0].calls);
+          expect(frame.drew.eyes[1].triangles, `${which} drew no map: the second eye draws the same triangles as the first`).toBe(frame.drew.eyes[0].triangles);
+        }
+      };
+      byTheWord({ drew, spared: device.spared }, 'the frame that is measured');
+      // A frame of each kind at this tier: one that drew the map, one that drew none.
+      expect(kinds.withMap.spared.shadowDrawn, 'with the shadow key at 1 the frame drew the shadow map').toBe(true);
+      expect(kinds.withNone.spared.shadowDrawn, 'with the shadow key at 0 a later frame drew no map').toBe(false);
+      for (const [frame, which] of [[kinds.withMap, 'the frame with the shadow key at 1'], [kinds.withNone, 'the frame with the shadow key at 0']]) {
+        expect(frame.passes, `${which}: the look's two passes, no cover`).toEqual([...SESSION_PASSES_LOOK]);
+        byTheWord(frame, which);
+      }
 
       // 3. The buffers of an eye: three of the eye's size.
       expect(device.eyeBuffers).toEqual({ width: EYE.width, height: EYE.height, buffers: BUFFERS });
@@ -248,9 +298,9 @@ describe('what a frame of a session costs on the headset emulator, at each tier'
     }, TEST_MS);
   }
 
-  // The strength the two rows above held before a session spared the shadow map (the lead's ruling SS-28 of Dec 15,
-  // 2026, row 3): with the shadow key set to 1 on the open page (window.showcase.spareHeadset) the map is drawn in
-  // every frame, with the first eye, and the second eye draws fewer.
+  // With the shadow key set to 1 on the open page (window.showcase.spareHeadset) the map is drawn in every frame,
+  // with the first eye, and the second eye draws fewer (asked at each tier above as well: the lead's ruling SS-33 of
+  // Dec 15, 2026, row 4).
   // With it, the reader's mend (SS-24 of Dec 15, 2026; the lead's ruling SS-28, row 5): two frames at rest draw the
   // same, whole and eye by eye. At rest: the page's clock is stopped (window.showcase.step(0)), so that no tick runs
   // between two frames of the session. Held at the shadow key 1, where every frame draws the map, and at the shadow
