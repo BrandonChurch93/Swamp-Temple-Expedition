@@ -247,6 +247,12 @@ describe('a run over a take', () => {
     expect(lines[0]).toContain('printed from the kept record alone');
     expect(lines[0]).toContain(`The record is of the site of commit ${'a'.repeat(40)}`);
     expect(lines.at(-1)).toContain('nothing was drawn and the record was not written');
+    // The take's sha256 in the print is the record's own: the take file is not read, and the first line says so
+    // (the lead's ruling TX-8 of Dec 14, 2026, point 3 a). A run reads the take and does not say it.
+    expect(lines[0]).toContain(`The take's sha256 in this print (${record.key.take.sha256}) is the record's own: the take file is not read.`);
+    expect(made.lines.join('\n')).not.toContain('is the record\'s own');
+    // The second lowest has no pass of its own, and both prints say so (the same ruling, point 3 b).
+    for (const all of [lines, made.lines]) expect(all.find((line) => line.includes('parts hold so many'))).toContain('The second lowest has no pass of its own: it is read over the frames of pass 1 and those pass 2 read round each part\'s lowest of pass 1, so its true lowest may lie in a frame that was never read.');
     // Every row of a part and both totals are the run's own; the rows of the held things too.
     const rowsOf = (all) => all.filter((line) => /^texels take: {3}/.test(line) || /^texels take: \d+ parts seen;|parts hold so many/.test(line));
     expect(rowsOf(lines)).toEqual(rowsOf(made.lines));

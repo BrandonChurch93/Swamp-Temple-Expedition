@@ -18,7 +18,10 @@
 // Dec 14, 2026, point 8): the lowest over all frames is often of a few small pixels seen at a grazing angle.
 // Beside them the sum (the lead's ruling TX-7 of Dec 14, 2026, point 6): over pass 1 alone, the part pixels under
 // the bar of all part pixels, and the parts that hold half of them, the most first.
-// `--record` prints the whole text from the kept record alone: no page is opened and nothing is drawn.
+// That second lowest has no pass of its own (the lead's ruling TX-8 of Dec 14, 2026, point 3 b): pass 2 is chosen
+// round each part's lowest over all frames of pass 1, so its true lowest may lie in a frame that was never read.
+// `--record` prints the whole text from the kept record alone: no page is opened, nothing is drawn, and the take
+// file is not read: the take's sha256 in that print is the record's own (the same ruling, point 3 a).
 //
 // The site is drawn only where dist/ was built from the tree's head (./site-head.mjs).
 import { createHash } from 'node:crypto';
@@ -355,7 +358,7 @@ export function linesOfTake({ name, takePath, takeSha, take, tier, width, height
   const drawnWords = seconds === null ? 'drawn by the run that made the record' : 'drawn in this run';
   const number = (step) => (step === null ? 'none' : shown(numberOfStep(step) * times));
   const read = Object.keys(used).length;
-  if (seconds === null) lines.push(`texels take: printed from the kept record alone (${shownPath}): no page is opened and nothing is drawn in this run. The record is of the site of commit ${commit ?? 'unnamed'}, which is not asked of the tree's head: the counts of frames drawn and their seconds are of the run that made it.`);
+  if (seconds === null) lines.push(`texels take: printed from the kept record alone (${shownPath}): no page is opened and nothing is drawn in this run. The record is of the site of commit ${commit ?? 'unnamed'}, which is not asked of the tree's head: the counts of frames drawn and their seconds are of the run that made it. The take's sha256 in this print (${takeSha}) is the record's own: the take file is not read.`);
   lines.push(`texels take: the take ${name} (${takePath}, ${take.frames} frames, sha256 ${takeSha}) on the site of commit ${commit ?? 'unnamed'}, at the ${tier} tier. Each frame read is drawn twice (texels, ids) at ${width}x${height} and read for the format ${format.name}: ${format.width}x${format.height}, ${shown(format.fovWidthDegrees)} degrees wide: each number is the drawn picture's times ${Number(times.toFixed(6))}.`);
   lines.push('texels take: STATED (the lead\'s ruling TX-2 of Dec 14, 2026, point 9): the width of view of a frame is formats.captureFovDegrees of the config; a frame\'s record names no camera.');
   lines.push('texels take: STATED (the same ruling): the list of parts is asked of the page after each draw (window.showcase.testscene.parts()); a frame\'s record holds no list.');
@@ -392,7 +395,7 @@ export function linesOfTake({ name, takePath, takeSha, take, tier, width, height
   if (holding !== null) {
     const held100 = [...holding.values()];
     const underHolding = held100.filter((row) => row.lowStep === null || numberOfStep(row.lowStep) * times < bar).length;
-    lines.push(`texels take: beside it and never in its place (the lead's ruling TX-6 of Dec 14, 2026, point 8), over the frames alone where a part holds ${leastPx} pixels as drawn or more (quality.measures.texelsTakeLeastPx; ${Number((leastPx * (format.width / width) * (format.height / height)).toFixed(1))} at the format): ${held100.length} parts hold so many in some frame; the lowest of ${underHolding} of them is under the bar of ${bar}. This too is no gate and gives no pass line.`);
+    lines.push(`texels take: beside it and never in its place (the lead's ruling TX-6 of Dec 14, 2026, point 8), over the frames alone where a part holds ${leastPx} pixels as drawn or more (quality.measures.texelsTakeLeastPx; ${Number((leastPx * (format.width / width) * (format.height / height)).toFixed(1))} at the format): ${held100.length} parts hold so many in some frame; the lowest of ${underHolding} of them is under the bar of ${bar}. This too is no gate and gives no pass line. The second lowest has no pass of its own: it is read over the frames of pass 1 and those pass 2 read round each part's lowest of pass 1, so its true lowest may lie in a frame that was never read.`);
   }
   // The sum over pass 1 alone (TX-7, point 6): where the pixels under the bar lie, part by part. From the record alone.
   const sum = underSumOf(Object.fromEntries(framesOfPassOne(take.frames, every).filter((index) => used[index]).map((index) => [index, used[index]])));
