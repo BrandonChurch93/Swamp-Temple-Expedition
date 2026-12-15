@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { afterEach, vi } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { filmCommand, takesOfShots } from '../../tools/lib/film-command.mjs';
 import { chunkPlan, drawnListPath, shotsOf } from '../../tools/lib/film-core.mjs';
@@ -781,6 +782,62 @@ describe('the drawer of a chunk of the film', () => {
       expect(fifth.timers).toEqual([]);
       // A number above 0 alone.
       for (const openSeconds of [0, -5, '600', NaN, Infinity]) expect(() => drawerOf(page, { openSeconds, openSecondsAt: AT }), String(openSeconds)).toThrow(/^the bound of a page's opening is a number of seconds above 0 \(tools\.film\.trial\.openSeconds\); /);
+    });
+  });
+
+  // The lead's ruling FC-30 of Dec 14, 2026, point 6: the drawer's real clock turns seconds by times 1000.
+  describe('with the drawer\'s real clock, under timers made by the test tool', () => {
+    afterEach(() => { vi.useRealTimers(); });
+    const made = () => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    /** Lets every promise that can go on, go on, with no timer. */
+    const settle = async () => { for (let i = 0; i < 50; i += 1) await Promise.resolve(); };
+    const stateOf = async (promise) => { let state = 'waits'; promise.then(() => { state = 'ended'; }, (error) => { state = error; }); await settle(); return state; };
+
+    it('a bound of 7 s on a frame has not run out one thousandth of a second before its time and has run out at its time', async () => {
+      made();
+      // A page whose frame 11 of the take never comes.
+      const page = standIn();
+      let tell;
+      const reached = new Promise((resolve) => { tell = resolve; });
+      const draw = page.capture.drawFrame;
+      page.capture.drawFrame = (session, index) => { if (index !== 11) return draw(session, index); page.calls.frames.push(index); tell(); return new Promise(() => {}); };
+      const chunk = chunkOf('real-clock-frame', { frames: 3, from: 10 });
+      // No clock handed in: the drawer's own.
+      const run = drawerOf(page, { frameSeconds: 7, frameSecondsAt: 'tools.film.trial.frameSeconds' })(chunk, settings);
+      await reached;
+      await settle();
+      // Frame 10 came in time and its clock was called off; frame 11's runs alone.
+      expect(vi.getTimerCount()).toBe(1);
+      vi.advanceTimersByTime(6999);
+      expect(await stateOf(run)).toBe('waits');
+      expect(page.calls.closed).toBe(0);
+      vi.advanceTimersByTime(1);
+      const error = await stateOf(run);
+      expect(error).toBeInstanceOf(FrameTooLong);
+      expect(error.message).toMatch(/^chunk s01 failed: frame 11 of the take \(2 of 3\) was not drawn within 7 s \(tools\.film\.trial\.frameSeconds\)\. /);
+      expect([page.calls.closed, vi.getTimerCount()]).toEqual([1, 0]);
+    });
+
+    it('a bound of 9 s on an opening has not run out one thousandth of a second before its time and has run out at its time', async () => {
+      made();
+      // A page that is open and whose take never loads.
+      const page = standIn();
+      let tell;
+      const reached = new Promise((resolve) => { tell = resolve; });
+      page.capture.loadTake = () => { tell(); return new Promise(() => {}); };
+      const chunk = chunkOf('real-clock-opening', { frames: 3, from: 10 });
+      const run = drawerOf(page, { openSeconds: 9, openSecondsAt: 'tools.film.trial.openSeconds' })(chunk, settings);
+      await reached;
+      await settle();
+      expect(vi.getTimerCount()).toBe(1);
+      vi.advanceTimersByTime(8999);
+      expect(await stateOf(run)).toBe('waits');
+      expect(page.calls.closed).toBe(0);
+      vi.advanceTimersByTime(1);
+      const error = await stateOf(run);
+      expect(error).toBeInstanceOf(OpeningTooLong);
+      expect(error.message).toMatch(/^chunk s01 failed: its page did not stand open, with the take loaded, within 9 s \(tools\.film\.trial\.openSeconds\)\. /);
+      expect([page.calls.closed, page.calls.frames, vi.getTimerCount()]).toEqual([1, [], 0]);
     });
   });
 });
