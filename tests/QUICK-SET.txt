@@ -252,6 +252,7 @@ tests/tools/draw-seconds.test.mjs
 tests/tools/film-command.test.mjs
 tests/tools/film-draw.test.mjs
 tests/tools/film-proof.test.mjs
+tests/tools/film-trial.test.mjs
 tests/tools/film.test.mjs
 tests/tools/frame-list.test.mjs
 tests/tools/gate-phase1.test.mjs

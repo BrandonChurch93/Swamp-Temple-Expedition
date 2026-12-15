@@ -14,6 +14,8 @@
 //   --takes   a JSON file: for each shot id { "take": the path of the take's file, "sha256": the file's sha256 (held
 //             to the file where named), "from": the frame of the take the shot starts on, "view": "walker" or left out }.
 //   --tier    rough or preview: a preview-size run. The tier `film` is refused here.
+//             The quality is the trial's own, `tools.film.trial.quality` (the lead's ruling FC-15, point 3), measured
+//             so that every frame holds tools.film.proof.maxMeanDifference: not the rough cut's and not the film's.
 //   --lanes   how many chunks are drawn at once: a whole number, at most work.renderProcessesPerMachine.
 //   --plan    says what stands, what would be drawn and why, and in which lanes. Draws and writes nothing.
 //
@@ -35,11 +37,32 @@ import { readWalkTake } from './lib/stress-run.mjs';
 export const TRIAL_FOLDER = 'trial';
 export const TRIAL_WORDS = 'THIS IS A TRIAL OF THE DRAWER, NOT A FILM: a made-up cut list; nothing of it is a preview, and nothing of it is shown, copied out or delivered';
 
-/** The config with the film's folder moved into its folder named trial. Nothing else of it changes, and no file is written. */
+/** Where the config holds the quality of the trial: a key of the trial's own (the lead's ruling FC-15 of Dec 14, 2026, point 3). */
+export const TRIAL_QUALITY_AT = 'tools.film.trial.quality';
+
+/** The quality the trial encodes with, as the config names it for the trial alone. Throws in words where it names none. */
+export function trialQuality(config) {
+  const quality = config?.tools?.film?.trial?.quality;
+  if (typeof quality !== 'number' || !Number.isFinite(quality)) throw new Error(`${TRIAL_QUALITY_AT} holds no number: the trial encodes with a quality of its own, read there and nowhere else (the rough cut's and the film's are not the trial's)`);
+  return quality;
+}
+
+/**
+ * The config as the trial hands it to the film command: the film's folder moved into its folder named trial, and the
+ * quality a preview-size run reads (film.roughCut.quality) standing at the trial's own (tools.film.trial.quality) in
+ * this copy alone. The config handed in is not changed, nothing else of it differs, and no file is written: the rough
+ * cut's own number and the film's (tools.film.quality) stay in the config file as they are.
+ */
 export function trialConfig(config) {
   const block = config?.tools?.film;
   if (block === null || typeof block !== 'object' || typeof block.folder !== 'string' || block.folder.trim() === '') return config;
-  return { ...config, tools: { ...config.tools, film: { ...block, folder: `${block.folder.replace(/\/+$/, '')}/${TRIAL_FOLDER}` } } };
+  const quality = block.trial?.quality;
+  const own = typeof quality === 'number' && Number.isFinite(quality);
+  return {
+    ...config,
+    ...(own ? { film: { ...config.film, roughCut: { ...config.film?.roughCut, quality } } } : {}),
+    tools: { ...config.tools, film: { ...block, folder: `${block.folder.replace(/\/+$/, '')}/${TRIAL_FOLDER}` } },
+  };
 }
 
 /** What the trial refuses of its flags, before anything is read: [] where nothing. `root` is the tree's root. */
@@ -66,11 +89,14 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
   const faults = trialFaults({ flags });
   if (faults.length) fail(faults.join('; '));
   try {
-    const config = trialConfig(readConfig());
+    const read = readConfig();
+    const quality = trialQuality(read);
+    const config = trialConfig(read);
     // The settings first: a run the config refuses reads no list and no take.
     const settings = filmRunSettings({ config, tier: flags.tier });
     const say = (line) => console.log(line);
     say(`film-trial: ${TRIAL_WORDS}. It lies under ${settings.folder}/.`);
+    say(`film-trial: the quality of this trial is ${quality}, the trial's own (${TRIAL_QUALITY_AT}); the rough cut's (film.roughCut.quality, ${JSON.stringify(read.film?.roughCut?.quality ?? null)}) and the film's (tools.film.quality, ${JSON.stringify(read.tools?.film?.quality ?? null)}) are not the trial's and stay as they are.`);
     const room = () => { const fault = diskFault({ freeGb: freeDiskGb(), needGb: settings.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
     // The page's side is asked for only once a chunk has a frame to draw, and stands behind the door of the head.
     const load = async () => { const [capture, { captureOfHead }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs')]); return captureOfHead(capture); };
