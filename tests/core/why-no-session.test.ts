@@ -626,11 +626,15 @@ describe('an answer that comes after the bound is still heard, as long as Begin 
     // gate at the head of start(). A copy of them made here would hold only itself: the case above this one copied
     // how the three are derived and left the gate out, and so it did not see this window. The three answers are
     // derived here as there, which the rows held by text (below, and at the end of the first three cases) say of src/main.ts.
-    const ends = ['let heardYes = false;', 'if (first) void offered.then((yes) => first.sessionOffered(yes));', '  if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered)'].map((row) => main.indexOf(row));
-    // The gate ends where the world's loading begins: the first row of that after the gate's head.
-    ends.push(main.indexOf('  const config = strict(page.config);', ends[2]));
+    // The rows are found by their words and never by their numbers, and a miss is red (the lead's word SP-40 of Dec
+    // 15, 2026). Four rows bound the two pieces: where the first piece begins and ends, where the gate begins, and
+    // where the world's loading begins after it. Each must stand in src/main.ts once and only once: where one is
+    // not found, or is found more than once, the case fails here and names it.
+    const bounds = ['let heardYes = false;', 'if (first) void offered.then((yes) => first.sessionOffered(yes));', '  if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered)', '  const config = strict(page.config);\n  for (const w of page.warnings)'];
+    for (const row of bounds) expect(main.split(row).length - 1, `how often src/main.ts holds a row that this case looks for: ${JSON.stringify(row)}`).toBe(1);
+    const ends = bounds.map((row) => main.indexOf(row));
     expect(ends.every((at) => at > 0)).toBe(true);
-    expect([...ends].sort((a, b) => a - b)).toEqual(ends);
+    expect([...ends].sort((a, b) => a - b), 'the four stand in this order').toEqual(ends);
     const LOADS = 'the start goes on to load the world';
     const names = ['first', 'host', 'late', 'offered', 'notAllowed', 'touchAlone', 'window', 'startAgain', 'sayWhy', 'notAllowedHere', 'notAllowedWords', 'WALKED_ELSEWHERE_WORDS'];
     const pageRows = new Function(...names, `${main.slice(ends[0], ends[1])}\nreturn async () => {\n${main.slice(ends[2], ends[3])}  return ${JSON.stringify(LOADS)};\n};`) as (...given: unknown[]) => () => Promise<string>;
