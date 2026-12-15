@@ -16,6 +16,7 @@ export const pageFiles = [
   'tests/tools/determinism.test.mjs',
   'tests/tools/preset.test.mjs',
   'tests/tools/seq.test.mjs',
+  'tests/world/boardwalk-light.test.mjs',
   'tests/world/dark-bay.test.mjs',
 ];
 
