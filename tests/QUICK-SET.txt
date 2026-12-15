@@ -275,6 +275,8 @@ tests/tools/lockcheck.test.mjs
 tests/tools/look.test.mjs
 tests/tools/page-door.test.mjs
 tests/tools/parts-hash.test.mjs
+tests/tools/parts-join-more.test.mjs
+tests/tools/parts-join.test.mjs
 tests/tools/parts-planned.test.mjs
 tests/tools/parts.test.mjs
 tests/tools/record-list.test.mjs
