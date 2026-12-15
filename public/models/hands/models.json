@@ -98,6 +98,18 @@
    ],
    "triangles": 15024,
    "bytes": 639176
+  },
+  {
+   "thing": "stone",
+   "file": "stone.glb",
+   "nodes": [
+    "stone"
+   ],
+   "materials": [
+    "loose-stone"
+   ],
+   "triangles": 392,
+   "bytes": 21876
   }
  ],
  "maps": {
@@ -223,6 +235,18 @@
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
    "height": "idol-stone-mottled-green.height.png",
    "of": "idol"
+  },
+  "loose-stone": {
+   "colour": "loose-stone.colour.png",
+   "sizePx": 256,
+   "bytes": {
+    "colour": 29218
+   },
+   "wornBy": [
+    "stone"
+   ],
+   "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
+   "of": "stone"
   }
  },
  "mapsByFile": {
@@ -290,6 +314,16 @@
      "height": 413687
     },
     "of": "idol"
+   }
+  },
+  "stone.glb": {
+   "loose-stone": {
+    "colour": "loose-stone.colour.png",
+    "sizePx": 256,
+    "bytes": {
+     "colour": 29218
+    },
+    "of": "stone"
    }
   }
  }
