@@ -5,6 +5,8 @@
 // the test. It waits on what the page reports, never on a time, and opens no picture. The file stands among
 // `pageFiles` of vitest.config.ts, because it holds a page of the whole world.
 import { execFileSync } from 'node:child_process';
+import { readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
@@ -19,6 +21,8 @@ const [PAGE_WAIT_MS, LOAD_WAIT_MS, STEP_MS] = [182000, 900000, 100];
 const TEST_MS = 2 * LOAD_WAIT_MS;
 /** The frames handed out while the world loads: the line goes with the third frame after ready at the soonest (src/capture/loading.ts, firstFrameAfter). */
 const FRAMES_UNDER_LOAD = 2;
+/** Where the models, their sheets and their tables lie in the built site, as a path of it: tests/core/loading-bytes.test.ts sums them from the tree's tables. */
+const MODELS_UNDER = '/models/';
 let server; let launched;
 // The display's frames, handed out by the test (tests/core/page.test.mjs, `framesHeld`); and the world's coming, noted by the page.
 const framesHeld = () => {
@@ -68,6 +72,9 @@ describe('the first view at a plain address, on the site as it ships', () => {
     const said = [];
     page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text()}`); });
     page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
+    // What the site answers this page with, by its path, from the page's own file until the line has gone: summed below, where the line goes.
+    const answered = new Set();
+    page.on('response', (answer) => { if (answer.ok() && answer.url().startsWith(server.url)) answered.add(new URL(answer.url()).pathname); });
     await context.addInitScript(framesHeld);
     await page.goto(server.url, { waitUntil: 'load' });
     await waitOnPage(page, () => Boolean(window.showcase && window.showcase.ready && typeof window.showcase.state === 'function'));
@@ -103,6 +110,18 @@ describe('the first view at a plain address, on the site as it ships', () => {
     }
     expect(handed, 'frames of the ready world were drawn before the line went').toBeGreaterThan(0);
     await page.keyboard.up('w');
+    // The page and its scripts, as this build wrote them and as a plain address loaded them until the line had gone: every file the
+    // site answered with that does not lie under the models' folder, each by its bytes in the built folder, in whatever folder of the
+    // site it lies. Against the one written number of tests/core/loading-bytes.test.ts, which counts by the same names (the lead's words
+    // SP-10 of Dec 14, 2026, point 6, and SP-13, point 4): no further from it than a million bytes, which is 1 MB. Where the config
+    // names a still of the first view (`page.still`), that file is the page's own too and stands in neither number: its bytes under
+    // the public folder are added to the written one, as the lead's word SP-11, point 4, adds them to that file's sum.
+    const own = [...answered].filter((path) => !path.startsWith(MODELS_UNDER)).sort();
+    const ownBytes = own.reduce((sum, path) => sum + statSync(join(DIR, path === '/' ? 'index.html' : path)).size, 0);
+    const stillNamed = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8')).page?.still;
+    const written = Number(/const PAGE_AND_SCRIPTS_BYTES = (\d+);/.exec(readFileSync(rootPath('tests', 'core', 'loading-bytes.test.ts'), 'utf8'))[1]) + (typeof stillNamed === 'string' ? statSync(rootPath('public', ...stillNamed.split('/'))).size : 0);
+    expect([own.includes('/'), own.some((path) => path.endsWith('.js')), answered.size > own.length], 'the page, its scripts, and files of the models beside them were answered').toEqual([true, true, true]);
+    expect(Math.abs(ownBytes - written), `the page and its scripts are ${ownBytes} bytes in ${own.length} files (${own.join(' ')}); the written number, with the bytes of the still where the config names one, is ${written}`).toBeLessThan(1e6);
     // The line has gone: one press of Begin. The cover and the first view go at that press, and the walk is at its start.
     expect((await now(page)).cannotPress, 'the line has gone: Begin can be pressed').toBe('false');
     await pressBegin(page);

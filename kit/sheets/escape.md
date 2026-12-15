@@ -1005,7 +1005,7 @@ The sun (`world/layout.json`, `sun`):
 Read each from its file; nothing of them is copied here. Each heading named holds a line that names the unit as the first clause of the rule in the head has it (its name, its area, one of its pictures, or that settled point); the lines' numbers are given. The files looked through: `AGENTS.md`, the numbered files of `kit/` and `kit/addenda/`.
 
 - `AGENTS.md`, What you are making (lines 14, 25, 34).
-- `kit/00-README.md`, Vocabulary (lines 67, 72).
+- `kit/00-README.md`, Vocabulary (lines 71, 76).
 - `kit/01-BRIEF.md`, The film (line 76); The nine moments (lines 103, 104, 106).
 - `kit/03-METHOD.md`, The parts register and fallback chain (lines 81, 88); The places (line 118); Light and the carried light (line 174); Fog and sun shafts (line 192); The creatures (lines 214, 230, 237); Rooms that break (lines 250, 251, 253, 254, 255, 256, 257, 260); Words in the world (line 307); On the headset later (line 364).
 - `kit/04-LOOK.md`, 1. The bar (line 17); 3. The light (lines 46, 52, 54, 56); 4. The lens and camera (line 63).
@@ -1021,4 +1021,6 @@ Read each from its file; nothing of them is copied here. Each heading named hold
 - `kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules (lines 16, 36, 38, 48, 52, 53, 65, 68, 69, 77, 78, 83, 84); How the Builder logs this (line 98).
 - `kit/addenda/014-the-layouts-ninth-pass.md`, Part B · The roots on the hall's walls and floor (line 33).
 - `kit/addenda/015-one-skin-the-rig-in-code-no-action-played.md`, Part A · Two lines of the kit that differ (line 34).
-- `kit/addenda/README.md`, Addenda (lines 25, 26, 30).
+- `kit/addenda/019-playable-from-landing-to-escape-quality-last.md`, Part B · The lead's five points (line 19).
+- `kit/addenda/021-what-this-project-is-the-flood-at-the-end.md`, Part B · The added words, word for word as the lead's mail of 9:49 AM MT gives them (line 15).
+- `kit/addenda/README.md`, Addenda (lines 25, 26, 30, 35).

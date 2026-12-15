@@ -382,6 +382,13 @@ export interface Particles {
   bornTick: number;
   /** A height in metres, in the world's frame, under which a particle is not drawn (the water it falls into). Left out, none. */
   floorYM?: number;
+  /**
+   * A round kept clear, seen from above: a point of the floor plan (x and z, metres, the world's frame) and a
+   * distance above zero. A particle nearer to the point than that, seen from above, is not drawn at that tick, at
+   * whatever height it is (the round about a walker's eyes that the escape's grit keeps clear, the lead's ruling
+   * EC-6 of Dec 14, 2026, point 1). It is said by the list of each tick and kept by no one. Left out, none.
+   */
+  clearOf?: { at: [number, number]; withinM: number };
 }
 
 /** One thing to draw. */
@@ -579,6 +586,10 @@ function particlesFaults(thing: Particles): string[] {
   if (!Number.isInteger(thing.seed)) faults.push('its seed is not a whole number');
   if (!Number.isInteger(thing.bornTick) || thing.bornTick < 0) faults.push('the tick it began at is not a whole number, 0 or more');
   if (thing.floorYM !== undefined && !(typeof thing.floorYM === 'number' && Number.isFinite(thing.floorYM))) faults.push('the height under which its particles are not drawn is not a number');
+  if (thing.clearOf !== undefined) {
+    const clear = thing.clearOf as { at?: unknown; withinM?: unknown } | null;
+    if (!clear || !Array.isArray(clear.at) || clear.at.length !== 2 || !finite(clear.at) || !positive(clear.withinM)) faults.push('the round it keeps clear is not a point of two numbers and a distance above zero');
+  }
   if (positive(thing.perSecond) && positive(thing.lifeS) && thing.perSecond * thing.lifeS > PARTICLES_MOST) {
     faults.push(`it has ${thing.perSecond * thing.lifeS} particles in the air at once, over the ${PARTICLES_MOST} a source may have`);
   }

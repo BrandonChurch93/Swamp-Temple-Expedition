@@ -2,8 +2,8 @@
 // bones set from the state (./rig.ts); the machete, its sheath and the lantern, each a built file laid on the
 // place the state gives (./built.ts); the hook on the belt and the hook on the mooring post, each a built file
 // where its grey box stood; the stone disc, a built file too; the jade idol, still a grey stand-in; and the pick-up messages that show, each as its words and its place.
-// The loose stones (./stones.ts): each a plain grey stand-in box where the state has it, until a script makes its
-// body; and the rings they leave on the water, handed to the engine as marks (`marks`), of which the hands draw nothing.
+// The loose stones (./stones.ts): each the built file of the stone, laid on the place the state has it; and the
+// rings they leave on the water, handed to the engine as marks (`marks`), of which the hands draw nothing.
 // The rows of ./parts.json say which is which: built by script, or built by code where code is the planned method
 // (the pick-up messages, kit/03-METHOD.md, Words in the world; addendum 005, rule 55).
 import { NO_TURN, type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3, type WaterMark } from '../core/draw.ts';
@@ -19,7 +19,7 @@ import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
 import { trackedSlot, type Carries, type TrackedHands } from './tracked.ts';
-import { STONE_PART, holdPoint, stoneMarks } from './stones.ts';
+import { STONE, holdPoint, stoneMarks, stonePartOf } from './stones.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
@@ -139,14 +139,19 @@ export const drawing: HandsDrawing = {
       } else list.push(box(part, sizeOf(world, tool), thing.pose));
     }
 
-    // The loose stones: each a plain grey box of its size where the state has it, a stand-in until a script makes its
-    // body (./parts.json, `hands.stone`). One in a hand is drawn under that hand's palm as the hand is drawn here
-    // (at rest on a walker who stands, or held up), turned with the hand. One that is gone is not drawn.
+    // The loose stones: each the built file of the stone (hands.build.toolModels, `stone`; ./parts.json,
+    // `hands.stone`; a script made its body, ./model.json, tools.stone), where its grey box stood. The file's origin
+    // is the middle of the box the walk measures a stone with (hands.build.stones.acrossM on every side) and its
+    // underside lies on that box's floor (./things.json), so it is laid on the place the state has the stone as it
+    // is: one that lies rests on the floor it lies on. One in a hand is drawn under that hand's palm as the hand is
+    // drawn here (at rest on a walker who stands, or held up), turned with the hand. One that is gone is not drawn.
+    // Each is drawn under the part its entry of the config's list names (./stones.ts, stonePartOf), and under
+    // `hands.stone` where it names none: the site's second stone is a row of its own, `hands.stone.flooded.1`, that
+    // draws the same file, so that every built row stands once in a list (tests/hands/all-drawn.test.ts).
     for (const stone of given.stones?.stones ?? []) {
       if (stone.at === null) continue;
-      const across = buildOf(world).stones.acrossM;
       const hand = stone.is === 'held' && stone.hand !== undefined ? slot.hands[stone.hand].pose : null;
-      list.push(box(STONE_PART, [across, across, across], hand ? { p: holdPoint(world, hand), q: hand.q } : { p: stone.at, q: NO_TURN }, stone.id));
+      list.push({ ...plainModel(world, STONE, stonePartOf(world, stone.id), hand ? { p: holdPoint(world, hand), q: hand.q } : { p: stone.at, q: NO_TURN }), piece: stone.id });
     }
 
     // One line of words for each message that shows, at the letter height its message has (the engine's, or
@@ -181,10 +186,10 @@ export const drawing: HandsDrawing = {
       const thing = slot.things[tool.id];
       if (thing?.pose && OFF_THE_WALKER.includes(thing.place)) ids.add(partOf(tool.id));
     }
-    // The loose stone is named nowhere here while it is a stand-in: each id of this list is a built file of the
-    // drawing's (tests/hands/all-drawn.test.ts holds every one to a model of the list), and a still that leaves
-    // the hands out leaves the stand-in out with them. Open, and said so in ./REPORT.md: once a script has made
-    // the stone's body, a stone that lies or flies is not on the walker and is named here; one in a hand is not.
+    // The loose stone, a built file: one that lies or flies is not on the walker and is named here, so that a
+    // still that leaves the hands out keeps it; one in a hand is on him and is not; one that is gone is nowhere.
+    // Each by the part it is drawn under (./stones.ts, stonePartOf).
+    for (const stone of slot.stones?.stones ?? []) if (stone.at !== null && stone.is !== 'held') ids.add(stonePartOf(world, stone.id));
     return [...ids];
   },
 };

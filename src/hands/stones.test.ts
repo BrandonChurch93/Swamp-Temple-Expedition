@@ -7,21 +7,24 @@
 // path, the hands' system) with a field of this file's own far to one side of the site: one thin floor of every
 // ground kind, a sheet of water, thin walls, a low block, a pillar. The field's numbers are this file's own, in
 // metres, and no number of the world.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { faultsOf, markFaultsOf, standInsOf, type DrawThing } from '../core/draw.ts';
+import { faultsOf, markFaultsOf, standInsOf, type BuiltModel, type DrawThing } from '../core/draw.ts';
 import type { Floor, Ground, GroundKind, Shape, Solid, System, TickEvent, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
 import { bottomOf, inside, topOf } from '../walk/geometry.ts';
 import { ringKeepTicks } from '../walk/marks.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import { floorAt, makeState, makeWorld, setBackPresets, stepState } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
+import { thingBox, thingFile } from './built.ts';
 import { drawing } from './draw.ts';
 import { heldUpSlot } from './held-up.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { handsOf } from './shapes.ts';
 import type { HandsSlot } from './slot.ts';
 import { standingSlot } from './standing.ts';
-import { STONE, STONE_PART, carried, entryOf, firstMet, holdPoint, stoneMarks, stonesMade, type Meetable, type Stone, type StonesPart } from './stones.ts';
+import { STONE, STONE_PART, carried, entryOf, firstMet, holdPoint, stoneMarks, stonePartOf, stonesMade, type Meetable, type Stone, type StonesPart } from './stones.ts';
 import { systems } from './systems.ts';
 import { Walk, handInputs, sources } from './testing.ts';
 
@@ -86,7 +89,7 @@ const fieldSystem = (asked: Asked): System => ({
 });
 
 /** A walk of the hands' test world with the field in it. */
-function fieldWalk(preset = 'start', from: WalkSources = sources): { w: Walk; asked: Asked } {
+function fieldWalk(preset = 'start', from: WalkSources = DECK_ALONE): { w: Walk; asked: Asked } {
   const asked: Asked = { setBack: false, said: null };
   return { w: new Walk({ preset, hands: [fieldSystem(asked), ...systems], sources: from }), asked };
 }
@@ -96,6 +99,24 @@ function withStones(change: Record<string, unknown>): WalkSources {
   const config = sources.config as unknown as { hands: { build: { stones: object } } };
   return { ...sources, config: { ...sources.config, hands: { ...config.hands, build: { ...config.hands.build, stones: { ...config.hands.build.stones, ...change } } } } as unknown as WalkSources['config'] };
 }
+
+/**
+ * The entries of the site's list that lie in the boardwalk, chosen by their unit and not by their place in the list
+ * (the lead's note LR-28 of Dec 14, 2026, point 2): the stone the cases of the field were written about, while the
+ * site had that stone alone. So the sources of the field (DECK_ALONE) and the rows that read DECK_LIE stay on the
+ * boardwalk's stone when the order of the list is turned. No more than that is held: five kept rows of this file
+ * still take the first entry by its place (the four that read `S.lie[0]` and the one that reads `const [lie] = S.lie`).
+ * With the order turned they are not moved onto another stone without a word; they fail aloud (a scratch copy with
+ * the two entries turned: 5 of the 18 cases red, 13 green; the lead's note LR-30 of Dec 14, 2026, point 8).
+ */
+const DECK_LIE = S.lie.filter((lie) => lie.unit === 'boardwalk');
+/**
+ * The sources of a walk of the field where a case gives none: the site's own, with the boardwalk's stone alone laid.
+ * A stone of another unit of the site finds the plain floor of the hands' test world under it and would lie in the
+ * field's world too; the cases of the field are about one stone, and run in the world they ran in before the site
+ * had a second (the lead's note LR-15 of Dec 14, 2026, point 5). The second stone has its own cases, at the end.
+ */
+const DECK_ALONE = withStones({ lie: DECK_LIE });
 
 const stonesOf = (state: WorldState): StonesPart => {
   const part = handsOf(state).stones;
@@ -162,14 +183,16 @@ function fly(w: Walk): Vec3[] {
 
 const drawn = (w: Walk): DrawThing[] => drawing.draw(w.hands, w.state.tick, w.world);
 const stoneBoxes = (list: readonly DrawThing[]) => standInsOf(list).filter((s) => s.part === STONE_PART);
+/** The stone as the drawing draws it since a script made its body: the built models of the stone's part (./built.ts). */
+const stoneModels = (list: readonly DrawThing[]): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && t.part === STONE_PART);
 
 describe('the loose stones', () => {
-  it('one stone lies in the world of the site, where the config lays it: on the planks of the boardwalk\'s own deck, whole on that floor, clear of every solid, in a unit of the table', () => {
+  it('two stones lie in the world of the site, each where the config lays it; the first of the list: on the planks of the boardwalk\'s own deck, whole on that floor, clear of every solid, in a unit of the table', () => {
     const world = makeWorld(sources, gatherSystems());
     const state = makeState(world, sources.config.seed, 'boardwalk');
     const part = stonesOf(state);
     // Every entry of the config's list has its stone in the world of the site: none lies over no floor.
-    expect(S.lie.length).toBe(1);
+    expect(S.lie.length).toBe(2);
     expect(part.stones.length).toBe(S.lie.length);
     expect(part.rings).toBeUndefined();
     const [lie] = S.lie;
@@ -197,18 +220,21 @@ describe('the loose stones', () => {
     const stands = AT_START.state.walker.rig.p;
     const other = OTHER_UNIT;
     expect(TABLE_UNITS).toContain(other);
-    const lie = [...S.lie, { unit: 'boardwalk', at: [FAR + 1000, 1000] }, { unit: 'boardwalk', at: [stands[0], stands[2]] }, { unit: other, at: [padOf('mud').shape.centre[0], padOf('mud').shape.centre[2]] }];
+    const lie = [...DECK_LIE, { unit: 'boardwalk', at: [FAR + 1000, 1000] }, { unit: 'boardwalk', at: [stands[0], stands[2]] }, { unit: other, at: [padOf('mud').shape.centre[0], padOf('mud').shape.centre[2]] }];
     const { w } = fieldWalk('start', withStones({ lie }));
     expect(stonesOf(w.state).stones.map((s) => `${s.id} ${s.unit} ${s.is}`)).toEqual(['boardwalk.1 boardwalk lies', 'boardwalk.3 boardwalk lies', `${other}.1 ${other} lies`]);
     expect(placeOf(stoneOf(w, 2))).toEqual([padOf('mud').shape.centre[0], HALF, padOf('mud').shape.centre[2]]);
-    // Each is drawn, a piece of its own.
-    expect(stoneBoxes(drawn(w)).map((s) => s.piece)).toEqual(['boardwalk.1', 'boardwalk.3', `${other}.1`]);
+    // Each is drawn, a piece of its own: the stone's built file at the place of each, and no stand-in box.
+    expect(stoneModels(drawn(w)).map((s) => s.piece)).toEqual(['boardwalk.1', 'boardwalk.3', `${other}.1`]);
+    expect(stoneModels(drawn(w)).map((s) => [s.file, s.pose.p])).toEqual([0, 1, 2].map((i) => [thingFile(w.world, STONE), placeOf(stoneOf(w, i))]));
+    expect(stoneBoxes(drawn(w))).toEqual([]);
     expect(() => fieldWalk('start', withStones({ lie: [{ unit: 'no unit of the table', at: [0, 0] }] }))).toThrow(/no unit of the walk's table/);
     // Where the list is empty the hands' part of the state holds no word of a stone: the bytes of a world without one.
     const none = fieldWalk('start', withStones({ lie: [] })).w;
     expect(Object.hasOwn(none.hands, 'stones')).toBe(false);
     none.wait(3);
     expect(JSON.stringify(none.hands).includes('stones')).toBe(false);
+    expect(stoneModels(drawn(none))).toEqual([]);
     expect(stoneBoxes(drawn(none))).toEqual([]);
     expect(drawing.marks(none.hands, none.state.tick, none.world)).toEqual([]);
     // The numbers are read from the config and held to their shape.
@@ -280,14 +306,25 @@ describe('the loose stones', () => {
     expect(takenOf(full.events, 0, PICK_UP)).toBe(1);
   });
 
-  it('the stone is carried at the hold point under the palm of the shut hand, and the drawing draws one plain stand-in for it: where it lies, in the hand, and no more once it is gone', () => {
+  it('the stone is carried at the hold point under the palm of the shut hand, and the drawing draws the one built file of the stone for it: where it lies, in the hand, and no more once it is gone', () => {
     const { w } = fieldWalk();
-    const lying = stoneBoxes(drawn(w));
+    const lying = stoneModels(drawn(w));
     expect(lying.length).toBe(1);
-    expect(lying[0]).toEqual({ is: 'standin', part: STONE_PART, unit: HANDS, standIn: true, piece: 'boardwalk.1', shape: { kind: 'box', size: [S.acrossM, S.acrossM, S.acrossM] }, pose: { p: placeOf(stoneOf(w)), q: [0, 0, 0, 1] } });
+    // The whole of what is drawn: the file the config names for the stone, built and no stand-in, the stone's own piece, on the place the state has it, not turned.
+    expect(lying[0]).toEqual({ is: 'model', part: STONE_PART, unit: HANDS, standIn: false, file: thingFile(w.world, STONE), piece: 'boardwalk.1', pose: { p: placeOf(stoneOf(w)), q: [0, 0, 0, 1] } });
+    expect(stoneBoxes(drawn(w))).toEqual([]);
+    // The file stands inside the box the walk measures a stone with, its origin that box's middle, its underside on that
+    // box's floor (./things.json, as the hand-in wrote it from the bake): laid on the stone's place it rests on the floor the stone lies on.
+    const built = thingBox(STONE);
+    expect(built.min[1]).toBeCloseTo(-HALF, 6);
+    for (const axis of [0, 1, 2]) {
+      expect(built.min[axis]).toBeGreaterThanOrEqual(-HALF - 1e-6);
+      expect(built.max[axis]).toBeLessThanOrEqual(HALF + 1e-6);
+    }
+    expect(placeOf(stoneOf(w))[1] + built.min[1]).toBeCloseTo(floorAt(w.world.ground, placeOf(stoneOf(w))[0], placeOf(stoneOf(w))[2]) ?? Number.NaN, 6);
     expect(faultsOf(drawn(w), UNITS)).toEqual([]);
-    // A stand-in is named nowhere as waiting in the world: that list holds built files alone (tests/hands/all-drawn.test.ts).
-    expect(drawing.waiting?.(w.hands, w.state.tick, w.world)).not.toContain(STONE_PART);
+    // A built file that lies in the world is named as waiting there (tests/hands/all-drawn.test.ts holds every such name to a model of the list).
+    expect(drawing.waiting?.(w.hands, w.state.tick, w.world)).toContain(STONE_PART);
     take(w);
     for (const to of [[FAR, 1, 0], [FAR + 1, 1.5, 2], [FAR - 3, 0.7, -1]] as Vec3[]) {
       w.tick({ other: { at: to, closed: true } });
@@ -296,8 +333,10 @@ describe('the loose stones', () => {
       // Under the palm by half the hand's thickness and half the stone: no number of its own.
       expect(placeOf(stoneOf(w))).toEqual(holdPoint(w.world, hand));
       expect(placeOf(stoneOf(w))[1]).toBeCloseTo(to[1] - PALM, 12);
-      const held = stoneBoxes(drawn(w));
+      const held = stoneModels(drawn(w));
       expect(held.length).toBe(1);
+      expect(held[0].file).toBe(thingFile(w.world, STONE));
+      expect(stoneBoxes(drawn(w))).toEqual([]);
       expect(held[0].pose).toEqual({ p: holdPoint(w.world, w.hands.hands.other.pose), q: w.hands.hands.other.pose.q });
       // The hand is shut and holds nothing of the table: it is drawn as a shut hand is drawn today.
       expect(w.hands.hands.other.closed).toBe(true);
@@ -306,7 +345,7 @@ describe('the loose stones', () => {
     // In a hand it is on the walker: it is not named as waiting. Held up into his view it is drawn with the hand held up.
     expect(drawing.waiting?.(w.hands, w.state.tick, w.world)).not.toContain(STONE_PART);
     const up = drawing.heldUp(w.hands, w.state.tick, w.world);
-    const shown = stoneBoxes(drawing.draw(up, w.state.tick, w.world));
+    const shown = stoneModels(drawing.draw(up, w.state.tick, w.world));
     expect(shown.length).toBe(1);
     expect(shown[0].pose.p).toEqual(holdPoint(w.world, up.hands.other.pose));
     expect(faultsOf(drawn(w), UNITS)).toEqual([]);
@@ -314,6 +353,7 @@ describe('the loose stones', () => {
     throwFrom(w, [FAR, 1, 20], [0, 0, 0]);
     fly(w);
     expect(stoneOf(w)).toEqual({ id: 'boardwalk.1', unit: 'boardwalk', is: 'gone', at: null });
+    expect(stoneModels(drawn(w))).toEqual([]);
     expect(stoneBoxes(drawn(w))).toEqual([]);
     expect(drawing.waiting?.(w.hands, w.state.tick, w.world)).not.toContain(STONE_PART);
   });
@@ -332,7 +372,10 @@ describe('the loose stones', () => {
         expect(slot, `${when}, ${name}`).not.toBeNull();
         // The very stones of the given slot, not a copy and not moved.
         expect(slot?.stones === given, `${when}, ${name}`).toBe(true);
-        expect(stoneBoxes(drawing.draw(slot as HandsSlot, w.state.tick, w.world)).length, `${when}, ${name}`).toBe(given?.stones.some((x) => x.at !== null) ? 1 : 0);
+        const shown = stoneModels(drawing.draw(slot as HandsSlot, w.state.tick, w.world));
+        expect(shown.length, `${when}, ${name}`).toBe(given?.stones.some((x) => x.at !== null) ? 1 : 0);
+        for (const one of shown) expect(one.file, `${when}, ${name}`).toBe(thingFile(w.world, STONE));
+        expect(stoneBoxes(drawing.draw(slot as HandsSlot, w.state.tick, w.world)), `${when}, ${name}`).toEqual([]);
         expect(drawing.marks(slot as HandsSlot, w.state.tick, w.world), `${when}, ${name}`).toEqual(stoneMarks(given));
       }
       // The drawing's own two members give the same slots; the given slot is not changed.
@@ -857,4 +900,246 @@ describe('where a loose stone lies, against the performer\'s whole take', () => 
     console.log(lies.map((lie, i) => `the stone of ${lie.unit} at ${lie.at.join(', ')}: his feet come no nearer than ${least[i].m.toFixed(4)} m, at tick ${least[i].tick} of ${ticks}; clear is ${clear.toFixed(4)} m`).join('\n'));
     for (const [i, lie] of lies.entries()) expect(least[i].m, `the stone of ${lie.unit}, at tick ${least[i].tick}`).toBeGreaterThanOrEqual(clear);
   }, 1500000);
+});
+
+// The second stone of the site (the lead's note LR-15 of Dec 14, 2026, point 5: "AREA 7, A SECOND STONE ... Place:
+// Step down 4, x 0.9, z -29.65"): on the stair down into the flooded room, to the right of the performer's way. All
+// in the world of the site. The walker is walked by the inputs of a tick, as a person walks him: up the stair from
+// where the room's preset stands him, to a step beside the stone. The desktop's hand is laid by the engine's own sum
+// (../capture/hand-rest.ts, handHeld) with the numbers the page reads (../walk/person.ts, desktopNumbersOf).
+import { handHeld } from '../capture/hand-rest.ts';
+import { facing, inRig, turned } from '../walk/geometry.ts';
+import { desktopNumbersOf } from '../walk/person.ts';
+
+describe('the second stone of the site, on the stair of the flooded room', () => {
+  /** The step the second stone lies on, and the room's water, as world/layout.json names them. */
+  const STEP = 'Step down 4';
+  const ROOM_WATER = 'Water of the flooded room';
+  /** How near his feet must come to a place he is walked to, in metres, and the ticks a walk may take: the test's own. */
+  const ARRIVES_M = 0.02;
+  const WALK_TICKS = 1500;
+
+  const site = (): { world: World; state: WorldState } => {
+    const world = makeWorld(sources, gatherSystems());
+    return { world, state: makeState(world, sources.config.seed, 'flooded') };
+  };
+  /** The part row of the second stone, as the second entry of the config's list names it (./parts.json). */
+  const SECOND_PART = 'hands.stone.flooded.1';
+  /** The stones of the site in a list of the drawing: the built models of the two part rows, in the list's order. */
+  const siteStones = (list: readonly DrawThing[]): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && (t.part === STONE_PART || t.part === SECOND_PART));
+  const second = (state: WorldState): Stone => {
+    const stone = stonesOf(state).stones.find((s) => s.id === 'flooded.1');
+    if (!stone) throw new Error('The test: the site has no stone flooded.1.');
+    return stone;
+  };
+  /**
+   * He is walked along the ground to a place by the move of each tick, his hands as they are; then, where a point is
+   * given, turned in one tick to face it. The helper of the hands' tests lays a hand turned as the world has it
+   * (./testing.ts, inRig), so a turn of the rig turns the hand against his body for a tick, which the hands read as a
+   * stroke of the thing in the main hand: a case that holds that nothing touched him walks him and does not turn him.
+   */
+  const walkTo = (world: World, from: WorldState, to: readonly [number, number], faces: Vec3 | null, events: TickEvent[] = []): WorldState => {
+    let state = from;
+    for (let i = 0; ; i += 1) {
+      const feet = state.walker.feet;
+      const [dx, dz] = [to[0] - feet[0], to[1] - feet[2]];
+      const far = Math.hypot(dx, dz);
+      if (far < ARRIVES_M / 2) break;
+      if (i > WALK_TICKS) throw new Error(`The test: the walker does not come to ${to.join(', ')}; he stands at ${feet.join(', ')}.`);
+      const [ax, az] = facing(state.walker.rig.yawDeg);
+      const [rx, rz] = turned(1, 0, state.walker.rig.yawDeg);
+      // Slower over the last few centimetres, so that he stops at the place and not past it.
+      const share = Math.min(1, far / 0.05);
+      const stepped = stepState(world, state, { ...handInputs(world, state, {}), move: { forward: ((dx * ax + dz * az) / far) * share, right: ((dx * rx + dz * rz) / far) * share, run: false } });
+      state = stepped.state;
+      events.push(...stepped.events);
+    }
+    if (faces === null) return state;
+    const feet = state.walker.feet;
+    let turnDeg = Math.atan2(-(faces[0] - feet[0]), -(faces[2] - feet[2])) * (180 / Math.PI) - state.walker.rig.yawDeg;
+    turnDeg -= 360 * Math.round(turnDeg / 360);
+    const stepped = stepState(world, state, { ...handInputs(world, state, {}), turnDeg });
+    events.push(...stepped.events);
+    return stepped.state;
+  };
+
+  it('two stones lie in the world of the site, one in each of two units: the second on a step of the stair down into the flooded room, whole on that step of stone, clear of every solid, dry over the room\'s water; each is drawn as the stone\'s one built file, a piece of its own, under a part row of its own', () => {
+    const { world, state } = site();
+    const part = stonesOf(state);
+    expect(S.lie.map((lie) => lie.unit)).toEqual(['boardwalk', 'flooded']);
+    expect(part.stones.map((s) => `${s.id} ${s.unit} ${s.is}`)).toEqual(['boardwalk.1 boardwalk lies', 'flooded.1 flooded lies']);
+    expect(part.rings).toBeUndefined();
+    const lie = S.lie.find((entry) => entry.unit === 'flooded');
+    if (!lie) throw new Error('The test: the list of the config has no entry of the unit flooded.');
+    const stone = second(state);
+    expect(world.table.areas.flatMap((a) => a.states).some((s) => s.unit === lie.unit)).toBe(true);
+    const at = placeOf(stone);
+    expect([at[0], at[2]]).toEqual(lie.at);
+    // The floor under it: the highest one there, the step the layout names in the area of the stone's own unit, of stone.
+    const under = world.ground.floors.filter((f) => inside(f.shape, at[0], at[2])).sort((a, b) => topOf(b.shape) - topOf(a.shape))[0];
+    expect(under.id).toBe(STEP);
+    const areas = (sources.layout as unknown as { areas: { unit?: string; solids?: { name: string }[] }[] }).areas.filter((a) => (a.solids ?? []).some((s) => s.name === STEP));
+    expect(areas.map((a) => a.unit)).toEqual([lie.unit]);
+    expect(under.ground).toBe('stone');
+    expect(at[1]).toBeCloseTo(topOf(under.shape) + HALF, 12);
+    for (const [dx, dz] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) expect(inside(under.shape, at[0] + dx * HALF, at[2] + dz * HALF), 'a corner of the stone is over its step').toBe(true);
+    for (const solid of world.ground.solids) expect(entryOf(solid.shape, HALF, at, at), solid.id).toBeNull();
+    // It lies dry: no water of the ground lies over its place at or above its underside.
+    const waters = world.ground.waters.filter((w) => inside(w.shape, at[0], at[2]) && topOf(w.shape) >= at[1] - HALF);
+    expect(waters.map((w) => w.id)).toEqual([]);
+    const room = world.ground.waters.find((w) => w.id === ROOM_WATER);
+    expect(room).toBeDefined();
+    expect(at[1] - HALF).toBeGreaterThan(topOf((room as { shape: Shape }).shape));
+    // It lies at every preset, as the first does.
+    expect(stonesOf(makeState(world, sources.config.seed, 'start'))).toEqual(part);
+    expect(stonesOf(makeState(world, sources.config.seed, 'boardwalk'))).toEqual(part);
+    // The drawing: the stone's one built file for each, no stand-in, each under a part row of its own and a piece named by its stone.
+    const models = siteStones(drawing.draw(handsOf(state), state.tick, world));
+    expect(models.map((m) => [m.part, m.piece])).toEqual([[STONE_PART, 'boardwalk.1'], [SECOND_PART, 'flooded.1']]);
+    expect(models.find((m) => m.piece === 'flooded.1')).toEqual({ is: 'model', part: SECOND_PART, unit: HANDS, standIn: false, file: thingFile(world, STONE), piece: 'flooded.1', pose: { p: at, q: [0, 0, 0, 1] } });
+    expect(faultsOf(drawing.draw(handsOf(state), state.tick, world), UNITS)).toEqual([]);
+    expect(drawing.waiting?.(handsOf(state), state.tick, world)).toEqual(expect.arrayContaining([STONE_PART, SECOND_PART]));
+    // No stand-in is drawn for a stone: no plain shape of either part, and none that is a piece of a stone.
+    expect(standInsOf(drawing.draw(handsOf(state), state.tick, world)).filter((b) => b.part === STONE_PART || b.part === SECOND_PART || b.piece === 'boardwalk.1' || b.piece === 'flooded.1')).toEqual([]);
+    // The part is the list's own word (the lead's note LR-31 of Dec 14, 2026, points 3 and 4): the second entry names
+    // its part, the first names none and is drawn under the stone's own row; a stone no entry lays has that row too.
+    expect(S.lie.map((entry) => entry.part)).toEqual([undefined, SECOND_PART]);
+    expect(stonePartOf(world, 'boardwalk.1')).toBe(STONE_PART);
+    expect(stonePartOf(world, 'flooded.1')).toBe(SECOND_PART);
+    expect(stonePartOf(world, 'flooded.2')).toBe(STONE_PART);
+    // Each of the two is a row of ./parts.json, built, made by the one script at the one commit, of the one built file;
+    // the first is used by the boardwalk alone and the second by the flooded room alone.
+    const rows = (JSON.parse(readFileSync(resolve(__dirname, 'parts.json'), 'utf8')) as { parts: { id: string; state: string; usedBy?: string[]; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] }).parts;
+    const [firstRow, secondRow] = [STONE_PART, SECOND_PART].map((id) => rows.filter((row) => row.id === id));
+    expect([firstRow.length, secondRow.length]).toEqual([1, 1]);
+    expect(firstRow[0].usedBy).toEqual(['boardwalk']);
+    expect(secondRow[0].usedBy).toEqual(['flooded']);
+    expect(secondRow[0].state).toBe(firstRow[0].state);
+    expect(secondRow[0].state).toBe('built');
+    expect(secondRow[0].madeOf).toEqual(firstRow[0].madeOf);
+    expect(secondRow[0].madeOf.files).toContain(thingFile(world, STONE));
+  });
+
+  it('the walker climbs the stair to the step under the second stone, sets his light down, picks the stone up from its step and throws it down into the room: it lands in the water of the flooded room, with the cue of water once and one ring of that unit; the first stone lies as it lay', () => {
+    const { world, state: from } = site();
+    const events: TickEvent[] = [];
+    const lies = placeOf(second(from));
+    const firstOf = (state: WorldState): Stone | undefined => stonesOf(state).stones.find((s) => s.id === 'boardwalk.1');
+    const first = firstOf(from);
+    expect(first?.is).toBe('lies');
+    // Up the stair from the foot, then to the step below the stone, a little over a quarter of a metre from it.
+    const below: [number, number] = [lies[0], lies[2] - 0.3];
+    let state = walkTo(world, walkTo(world, from, [0, below[1]], null, events), below, null, events);
+    const feet = state.walker.feet;
+    expect(Math.hypot(feet[0] - below[0], feet[2] - below[1])).toBeLessThan(ARRIVES_M);
+    expect(feet[1]).toBeCloseTo(floorAt(world.ground, below[0], below[1]) as number, 9);
+    expect(feet[1]).toBeLessThan(lies[1] - HALF);
+    expect(state.walker.table.at.startsWith('flooded.')).toBe(true);
+    expect(second(state)).toEqual(second(from));
+    const tick = (ask: Parameters<typeof handInputs>[2] = {}): void => { const stepped = stepState(world, state, handInputs(world, state, ask)); state = stepped.state; events.push(...stepped.events); };
+    // Both hands are full. The other hand sets what it holds down a metre from the stone, on the far side of his feet.
+    expect(handsOf(state).hands.other.holds).not.toBeNull();
+    const aside: Vec3 = [lies[0], feet[1] + 0.5, lies[2] - 1];
+    expect(Math.hypot(aside[0] - lies[0], aside[2] - lies[2])).toBeGreaterThan(N.reachM * 2);
+    tick({ other: { at: aside, closed: true } });
+    tick({ other: { at: aside, closed: false } });
+    expect(handsOf(state).hands.other.holds).toBeNull();
+    // The free hand closes on the stone.
+    const at = plus(lies, [0, HALF, 0]);
+    tick({ other: { at, closed: false } });
+    tick({ other: { at, closed: true } });
+    expect(second(state).is).toBe('held');
+    expect(cuesOf(events, 0, PICK_UP)).toEqual(['P01']);
+    // In the hand it is drawn still, once, under its own part, and is on him: told as waiting no more.
+    expect(siteStones(drawing.draw(handsOf(state), state.tick, world)).map((m) => [m.part, m.piece])).toEqual([[STONE_PART, 'boardwalk.1'], [SECOND_PART, 'flooded.1']]);
+    expect(drawing.waiting?.(handsOf(state), state.tick, world)).not.toContain(SECOND_PART);
+    // Lifted a metre over its step and thrown down the stair, into the room.
+    const dt = world.tickSeconds;
+    const start = plus(lies, [0, 1, 0]);
+    const v: Vec3 = [-1, 1.2, -3];
+    for (let k = S.speedOverTicks + 1; k >= 1; k -= 1) tick({ other: { at: handFor(plus(start, times(v, -dt * k))), closed: true } });
+    tick({ other: { at: handFor(start), closed: false } });
+    expect(second(state).is).toBe('flies');
+    for (let i = 0; second(state).is === 'flies'; i += 1) {
+      if (i > mostTicks(world)) throw new Error('The test: the stone is in the air longer than the longest flight.');
+      tick();
+    }
+    expect(second(state)).toEqual({ id: 'flooded.1', unit: 'flooded', is: 'gone', at: null });
+    expect(cuesOf(events, 0, THROW)).toEqual(['P02']);
+    expect(takenOf(events, 0, THROW)).toBe(1);
+    const rings = stonesOf(state).rings ?? [];
+    expect(rings.length).toBe(1);
+    // The water it met: the room's own, whose surface the ring lies on; the ring is of the unit he stands in.
+    const water = world.ground.waters.filter((x) => inside(x.shape, rings[0].at[0], rings[0].at[2]) && topOf(x.shape) === rings[0].at[1]);
+    expect(water.map((x) => x.id)).toEqual([ROOM_WATER]);
+    expect(state.walker.table.at.startsWith('flooded.')).toBe(true);
+    expect(rings[0]).toEqual({ unit: 'flooded', at: rings[0].at, bornTick: state.tick, strength: 1 });
+    const marks = drawing.marks(handsOf(state), state.tick, world);
+    expect(marks).toEqual([{ part: STONE_PART, unit: 'flooded', at: rings[0].at, bornTick: state.tick, strength: 1 }]);
+    expect(markFaultsOf(marks, state.tick, UNITS)).toEqual([]);
+    // The first stone lies as it lay, and is the one stone still drawn: its built file, under its own part.
+    expect(firstOf(state)).toEqual(first);
+    expect(siteStones(drawing.draw(handsOf(state), state.tick, world)).map((m) => [m.part, m.piece])).toEqual([[STONE_PART, 'boardwalk.1']]);
+    // The second, gone, is told as waiting no more; the first still is.
+    expect(drawing.waiting?.(handsOf(state), state.tick, world)).toContain(STONE_PART);
+    expect(drawing.waiting?.(handsOf(state), state.tick, world)).not.toContain(SECOND_PART);
+    // Nobody was set back, nothing touched him, and no report of the hands was refused.
+    expect(events.some((e) => e.kind === 'setBack' || e.kind === 'touch' || (e.kind === 'refused' && e.system === HANDS))).toBe(false);
+  });
+
+  it('the desktop\'s hand reaches the second stone: head upright from the step below it, and with the head lowered from the stone\'s own step, where the hand of an upright head falls short', () => {
+    const { world, state: from } = site();
+    const lies = placeOf(second(from));
+    const d = desktopNumbersOf(world);
+    const keys = { desktopHandSideM: d.handSideM, desktopHandDownM: d.handDownM, desktopHandNearM: d.handNearM };
+    const takes = N.reachM + HALF;
+    const hand: HandName = 'other';
+    /** The nearest the mouse and the wheel lay the hand to a point of the rig's frame: by whole degrees to each stop, and by the wheel's notches. */
+    const nearest = (headUpM: number, to: Vec3): { gapM: number; pose: TickInputs['hands'][HandName] } => {
+      let best: { gapM: number; pose: TickInputs['hands'][HandName] } | null = null;
+      for (let reachM = d.handNearM; reachM <= d.handFarM + 1e-9; reachM += d.handWheelStepM) {
+        for (let yawDeg = -d.pitchLimitDegrees; yawDeg <= d.pitchLimitDegrees; yawDeg += 1) {
+          for (let pitchDeg = -d.pitchLimitDegrees; pitchDeg <= d.pitchLimitDegrees; pitchDeg += 1) {
+            const pose = handHeld(hand, [0, headUpM, 0], 0, keys, { yawDeg, pitchDeg, reachM });
+            const gapM = Math.hypot(pose.p[0] - to[0], pose.p[1] - to[1], pose.p[2] - to[2]);
+            if (best === null || gapM < best.gapM) best = { gapM, pose };
+          }
+        }
+      }
+      if (best === null) throw new Error('The test: the desktop has no reach.');
+      return best;
+    };
+    /** From a standing place, facing the stone, with the head at a height: how near the hand is laid, and what the stone is after the hand closes there. */
+    const tries = (to: readonly [number, number], headUpM: number): { gapM: number; is: Stone['is'] } => {
+      let state = walkTo(world, walkTo(world, from, [0, to[1]], null), to, lies);
+      const feet = state.walker.feet;
+      expect(Math.hypot(feet[0] - to[0], feet[2] - to[1])).toBeLessThan(ARRIVES_M);
+      const tick = (ask: Parameters<typeof handInputs>[2], pose?: TickInputs['hands'][HandName]): void => {
+        const inputs = handInputs(world, state, ask);
+        state = stepState(world, state, { ...inputs, head: { p: [0, headUpM, 0], q: inputs.head.q }, hands: pose ? { ...inputs.hands, [hand]: pose } : inputs.hands }).state;
+      };
+      // The light is set down a metre from the stone, on the far side of his feet.
+      const off = Math.hypot(feet[0] - lies[0], feet[2] - lies[2]);
+      const aside: Vec3 = [lies[0] + (feet[0] - lies[0]) / off, feet[1] + 0.5, lies[2] + (feet[2] - lies[2]) / off];
+      tick({ [hand]: { at: aside, closed: true } });
+      tick({ [hand]: { at: aside, closed: false } });
+      expect(handsOf(state).hands[hand].holds).toBeNull();
+      const best = nearest(headUpM, inRig(lies, state.walker));
+      tick({ [hand]: { closed: false } }, best.pose);
+      tick({ [hand]: { closed: true } }, best.pose);
+      return { gapM: best.gapM, is: second(state).is };
+    };
+    // Head upright, from the step below the stone: within the taking distance, and the stone is in the hand.
+    const below = tries([lies[0], lies[2] - 0.3], d.eyeHeightM);
+    expect(below.gapM).toBeLessThan(takes);
+    expect(below.is).toBe('held');
+    // From the stone's own step, 0.4 m beside it: the upright hand falls short and takes nothing; with the head lowered it takes the stone.
+    const beside: [number, number] = [lies[0] - 0.4, lies[2]];
+    const upright = tries(beside, d.eyeHeightM);
+    expect(upright.gapM).toBeGreaterThan(takes);
+    expect(upright.is).toBe('lies');
+    const lowered = tries(beside, d.loweredHeadM);
+    expect(lowered.gapM).toBeLessThan(takes);
+    expect(lowered.is).toBe('held');
+  });
 });

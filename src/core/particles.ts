@@ -28,7 +28,8 @@ export function bornAtOf(source: Pick<Particles, 'bornTick' | 'perSecond'>, k: n
  * Particle k is born at `bornAtOf`; it is in the air from then for `lifeS` seconds; its place is where it was
  * born, a point of the box from the place of the pose, and from there its speed (the source's and its own stray) times its age, less the
  * pull on the height. Where it was born and how it strays come from `hash01` of the source's seed and k. Before
- * the source's tick nothing is in the air. A particle under `floorYM` is left out. Never more than
+ * the source's tick nothing is in the air. A particle under `floorYM` is left out, and so is one inside the
+ * round the source keeps clear (`clearOf`: nearer to its point than its distance, seen from above). Never more than
  * `PARTICLES_MOST` are told: of more, the newest.
  */
 export function particlesAt(source: Particles, tick: number, ticksPerSecond: number): Float32Array {
@@ -52,6 +53,8 @@ export function particlesAt(source: Particles, tick: number, ticksPerSecond: num
     });
     place[1] -= (source.pull * age * age) / 2;
     if (source.floorYM !== undefined && place[1] < source.floorYM) continue;
+    // The round kept clear, by squares alone: no root is taken.
+    if (source.clearOf !== undefined && (place[0] - source.clearOf.at[0]) * (place[0] - source.clearOf.at[0]) + (place[2] - source.clearOf.at[1]) * (place[2] - source.clearOf.at[1]) < source.clearOf.withinM * source.clearOf.withinM) continue;
     out.push(place[0], place[1], place[2], ageTicks / lifeTicks);
   }
   const most = PARTICLES_MOST * PARTICLE_NUMBERS;

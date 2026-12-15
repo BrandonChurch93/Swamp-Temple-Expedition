@@ -649,6 +649,15 @@ export class ModelsDrawer {
     return [...this.placed.values()].filter((placed) => placed.thing.part === part).map((placed) => placed.root);
   }
 
+  /**
+   * The files of the shown list, counted: how many it names (each once), how many are still on their way and how
+   * many failed. The loading line of a visitor's page reads it (src/capture/loading.ts, filesLine).
+   */
+  fileCounts(): { files: number; loading: number; failed: number } {
+    const states = [...new Set(this.models.map((thing) => this.fileOf(thing)))].map((file) => this.stateOf(file));
+    return { files: states.length, loading: states.filter((state) => state === 'loading').length, failed: states.filter((state) => state === 'failed').length };
+  }
+
   /** The models of the shown list: how many it names, how many are drawn, and the files that failed, with the reason. */
   describe(): { named: number; drawn: number; loading: number; failed: { file: string; why: string; node?: string }[]; lightGroups: string[] } {
     const files = [...new Set(this.models.map((thing) => this.fileOf(thing)))];

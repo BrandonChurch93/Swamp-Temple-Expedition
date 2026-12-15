@@ -12,6 +12,7 @@
 // low mist and the dust are the room's air (./air.ts).
 import * as THREE from 'three';
 import type { LookNumbers, ShaftSplit, Triple } from './look.ts';
+import { TEXELS_KEY, TEXELS_STAND_IN } from './texels.ts';
 
 /** One shaft of daylight: `at` is the layout's place of it, `along` a unit direction the light travels, `halfWidthM` half its width at the opening. */
 export interface Shaft {
@@ -28,6 +29,13 @@ export interface Shaft {
   tint: Triple;
   /** What the group's light is multiplied by in this shaft's air alone (the mist it stands in), where the look file's row names one (`airTint` of `inside.shaftMistTimesByFire`); with none, `tint` holds in the air too. */
   airTint?: Triple;
+  /**
+   * The way this shaft's light runs in its air alone, where the look file's row names one (`airAlong`, `airAt` of
+   * `inside.shaftMistTimesByFire`): a unit way, and the place the middle passes (the shaft's own where the row names
+   * none). Its gaps keep the shaft's own way across. With none, `along` and `through` hold in the air too. Read by
+   * the mist's pass alone (./air.ts).
+   */
+  airWay?: { along: Triple; through: Triple };
   /** The opening the light comes in by, where its place lies in one: the box's middle, its sizes, and the axis the wall or the roof is cut through. */
   opening?: { centre: Triple; size: Triple; out: number };
   /** What hangs across the opening and lets the light through in gaps (`inside.shaftSplitByFire`): `across` is a unit way across the opening's face. */
@@ -243,7 +251,21 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
         else if (across[opening.out] !== 0) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file leaves the face of its opening: the gaps follow one another across the opening, not through it.`);
         split = { ...row, across };
       }
-      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(airTint ? { airTint: [airTint[0], airTint[1], airTint[2]] as Triple } : {}), ...(opening ? { opening } : {}), ...(split ? { split } : {}) });
+      // The air's own way (`airAlong`, `airAt`): for a light that has no hole to pass alone (the light of a room under the open sky).
+      const airRow = inside.shaftAirWayByFire?.[fire.name];
+      let airWay: Shaft['airWay'];
+      if (airRow) {
+        if (opening) throw new Error(`\`inside.shaftMistTimesByFire.${fire.name}\` of the look file names a way of its own for the shaft's air (airAlong), and the shaft comes through an opening of world/layout.json: the air has a way of its own only where the light has no hole to pass.`);
+        const airAlong = unit(airRow.along, `\`inside.shaftMistTimesByFire.${fire.name}.airAlong\` of the look file`);
+        // The gaps keep their own way across (the row's, as the stone has it); a way of the air that runs along it leaves no gaps to count.
+        if (split) {
+          const a = split.across;
+          if (!(Math.hypot(airAlong[1] * a[2] - airAlong[2] * a[1], airAlong[2] * a[0] - airAlong[0] * a[2], airAlong[0] * a[1] - airAlong[1] * a[0]) > ALONG_ITSELF)) throw new Error(`\`inside.shaftMistTimesByFire.${fire.name}.airAlong\` of the look file runs along the way its gaps follow one another (\`inside.shaftSplitByFire.${fire.name}.across\`): the gaps lie across the light's way in the air too.`);
+        }
+        const airAt = airRow.at ?? through;
+        airWay = { along: airAlong, through: [airAt[0], airAt[1], airAt[2]] };
+      }
+      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(airTint ? { airTint: [airTint[0], airTint[1], airTint[2]] as Triple } : {}), ...(airWay ? { airWay } : {}), ...(opening ? { opening } : {}), ...(split ? { split } : {}) });
     }
   }
   for (const name of Object.keys(inside.shaftAlongByFire)) {
@@ -299,6 +321,8 @@ export class InsideLook {
     this.group = openings;
     this.standIn = look.standIn;
     this.plain = new THREE.MeshStandardMaterial({ roughness: look.standIn.roughness01, metalness: 0, side: THREE.DoubleSide });
+    // In the view of the texture detail (./texels.ts) what wears it is a stand-in.
+    this.plain.userData[TEXELS_KEY] = TEXELS_STAND_IN;
     this.strength = light.strength;
     this.share = n.bounce01;
     this.shafts = shaftsOf(layout, n);

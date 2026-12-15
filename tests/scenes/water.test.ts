@@ -1,23 +1,30 @@
 // The hand drawn through the water (src/scenes/water.ts): said by the scenes once for every water of the world,
 // in the states the table's row holds in, at the surface over the hand and with the row's cue; not for a hand
 // that is slow, that is over the surface, that only comes into the water, or that the walker's going carries
-// along; and not again for the same hand before the build's time is over.
+// along; and not again for the same hand before the build's time is over. The row holds in every state (the
+// lead's ruling HR-3 of Dec 14, 2026); the states that stand in water are the areas' own list (`wetStatesOf` of
+// src/walk/table.ts, on the world's sources), which this file reads where it read the row's (the rulings HR-4 and
+// HR-6 of the same day).
 import { describe, expect, it } from 'vitest';
 import { UNIT as CROSSING } from '../../src/scenes/crossing/system.ts';
+import { UNIT as LOGRUN } from '../../src/scenes/logrun/system.ts';
+import { UNIT as ROOTS } from '../../src/scenes/roots/system.ts';
 import { systems } from '../../src/scenes/systems.ts';
 import { handThroughOf, handThroughRow, NAME, surfaceOver, type WatersSlot } from '../../src/scenes/water.ts';
 import type { TickEvent, TickInputs, Vec3, WorldState } from '../../src/walk/contract.ts';
-import { topOf } from '../../src/walk/geometry.ts';
+import { inside, topOf } from '../../src/walk/geometry.ts';
 import { stillInputs } from '../../src/walk/state.ts';
-import { allStates } from '../../src/walk/table.ts';
+import { allStates, wetStatesOf } from '../../src/walk/table.ts';
 import { actsIn, handAt, lastStateOf, pathOf, refusedIn, stateIn, tick, walkTo, wayStates, world } from './checks.ts';
 
 const b = handThroughOf(world);
 const row = handThroughRow(world);
-if (!row || row.holds === 'every state') throw new Error('tests/scenes/water.test.ts: the table has no row of the build\'s verb and thing that holds in a list of states.');
-const held = row.holds;
+const held = wetStatesOf(world.sources) as readonly string[] | 'every state';
+if (!row || held === 'every state') throw new Error('tests/scenes/water.test.ts: the table has no row of the build\'s verb and thing, or its states that stand in water are no list of states.');
 const unitOf = new Map(allStates(world.table).map((s) => [s.id, s.unit]));
 const wet = held.find((s) => unitOf.get(s) === CROSSING) as string;
+/** The units of the two presets that have no water of the ground within a hand's reach (measured on Dec 14, 2026: 4.86 m off at the log run's first stand, none within 8 m in the hall of roots). */
+const DRY_UNITS = [LOGRUN, ROOTS];
 const dt = world.tickSeconds;
 const again = Math.max(1, Math.round(b.againSeconds / dt));
 const waters = world.ground.waters;
@@ -78,7 +85,7 @@ describe('the hand drawn through the water', () => {
     });
   });
 
-  it('is not said for a hand that is slow, over the surface or only coming into the water, and in no state the row does not hold in', () => {
+  it('is not said for a hand that is slow, over the surface or only coming into the water, and not in a state that is not on the areas\' list and has no water within the hand\'s reach', () => {
     const water = waters.find((w) => w.id.startsWith(`${CROSSING}.`)) ?? waters[0];
     const p = under(water.shape);
     const top = topOf(water.shape);
@@ -98,15 +105,28 @@ describe('the hand drawn through the water', () => {
     expect(actsIn(events)).toEqual([]);
     tick(came, handAt(came, 'main', [p[0] + 2 * fast, p[1], p[2]]), events);
     expect(actsIn(events)).toEqual([row.id]);
-    // In a state the row does not hold in: nothing said, and nothing asked of the table that it refuses.
-    const dry = wayStates().find((s) => !held.includes(s)) as string;
-    expect(dry).toBeDefined();
-    events = [];
-    const preset = unitOf.get(dry) as string;
-    drawnFrom(rested(stateIn(preset, dry), 'main', p, events), 'main', p, fast, 30, events);
-    expect(actsIn(events)).toEqual([]);
-    expect(said(events)).toEqual([]);
-    expect(refusedIn(events)).toEqual([]);
+    // In a state that is not on the areas' list and has no water within the hand's reach (the lead's ruling HR-4 of
+    // Dec 14, 2026): nothing said, and nothing asked of the table that it refuses. The reach is an arm's length, the
+    // farthest a desktop hand is reached out (engine.desktopHandFarM); the hand is drawn on within it, at a height
+    // under the top of every water of the ground, so that only the plan keeps it out of one.
+    const reach = (world.sources.config as unknown as { engine: { desktopHandFarM: number } }).engine.desktopHandFarM;
+    expect(reach).toBeGreaterThan(0);
+    const low = Math.min(...waters.map((w) => topOf(w.shape))) - 0.05;
+    const dryStates = wayStates().filter((s) => !held.includes(s) && DRY_UNITS.includes(unitOf.get(s) as string));
+    expect(DRY_UNITS.every((unit) => dryStates.some((s) => unitOf.get(s) === unit))).toBe(true);
+    for (const unit of DRY_UNITS) {
+      const dry = dryStates.find((s) => unitOf.get(s) === unit) as string;
+      const start = stateIn(unit, dry);
+      const feet = start.walker.feet;
+      // No water of the ground within reach of him in plan: none holds a point of a square of twice the reach to each side about his feet, on a grid finer than the hand's whole way.
+      for (let dx = -2 * reach; dx <= 2 * reach; dx += 0.1) for (let dz = -2 * reach; dz <= 2 * reach; dz += 0.1) expect(waters.some((w) => inside(w.shape, feet[0] + dx, feet[2] + dz)), `${dry}: ${dx.toFixed(1)}, ${dz.toFixed(1)}`).toBe(false);
+      const q: Vec3 = [feet[0] + reach - 30 * fast, low, feet[2]];
+      events = [];
+      drawnFrom(rested(start, 'main', q, events), 'main', q, fast, 30, events);
+      expect(actsIn(events), dry).toEqual([]);
+      expect(said(events), dry).toEqual([]);
+      expect(refusedIn(events), dry).toEqual([]);
+    }
   });
 
   it('is not said again for the same hand before the build\'s time is over, and is said for the other hand meanwhile', () => {

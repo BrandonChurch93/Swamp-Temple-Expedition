@@ -17,6 +17,7 @@ import { marchStepsOf } from './look.ts';
 import { airOfTheRun } from './over-air.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
+import { TEXELS_KEY, TEXELS_SKY, TEXELS_STAND_IN, swampWaterMark } from './texels.ts';
 import { leafMeanCover } from './afloat.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
 import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, glowUniforms, surfaceMaterial, thrownUniforms, wornName } from './surfaces.ts';
@@ -1282,6 +1283,23 @@ export class OutsideLook implements DrawableScene {
     set(this.water, new Float32Array(sheets));
     this.triangles = (solid.length + water.length) / 9;
   }
+
+  // ---- The view of the texture detail (./texels.ts; the lead's rulings TX-1 and TX-2 of Dec 14, 2026). These rows stand together. ----
+  /**
+   * The look's own scene as the clean picture holds it (the world with its guest, and the water), for the view of
+   * the texture detail to draw by its own program; and what the look's own things are in that view. The stand-ins
+   * the look draws from the picture (`solid`) are stand-ins whatever they wear. The sky's dome is no surface. The
+   * swamp's water wears no sheet: its mark is the finest of the ripples its code lays over the whole of it that is
+   * drawn at a tenth of the strongest or more (TX-2, point 6 e; ./texels.ts, swampWaterMark).
+   */
+  texelsScene(): THREE.Scene {
+    const water = swampWaterMark(this.facts.look.water);
+    this.solid.userData[TEXELS_KEY] = TEXELS_STAND_IN;
+    this.skyMaterial.userData[TEXELS_KEY] = TEXELS_SKY;
+    this.waterMaterial.userData[TEXELS_KEY] = water;
+    return this.scene;
+  }
+  // ---- The end of the rows of the view of the texture detail. ----
 
   /**
    * Hands the look what the drawer of built models draws: one object that holds every model where it stands.

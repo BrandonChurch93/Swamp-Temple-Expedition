@@ -269,10 +269,10 @@ describe('the headset emulator of the tests (iwer, a dev dependency)', () => {
 describe('the notices of the packages that ship', () => {
   const read = (...parts) => readFileSync(rootPath(...parts), 'utf8');
 
-  it('lie in the built site as THIRD-PARTY-NOTICES.txt, and no built page or script names the file', () => {
+  it('lie in the built site as THIRD-PARTY-NOTICES.txt, and one other built file alone names the file, once: the page, where the name is the address of the Credits panel\'s link (the lead\'s word SP-10 of Dec 14, 2026)', () => {
     const files = built();
     expect(files.map((f) => f.name)).toContain(NOTICES);
-    for (const f of files) if (f.name !== NOTICES) expect(f.text, f.name).not.toContain('THIRD-PARTY');
+    expect(files.filter((f) => f.name !== NOTICES && f.text.includes('THIRD-PARTY')).map((f) => [f.name, f.text.split('THIRD-PARTY').length - 1, f.text.split(`<a id="firstNotices" hidden href="${NOTICES}"`).length - 1])).toEqual([['index.html', 1, 1]]);
   });
 
   it('name three.js as installed, with its version, its copyright line and the MIT permission text word for word', () => {

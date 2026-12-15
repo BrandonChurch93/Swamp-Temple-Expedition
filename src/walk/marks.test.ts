@@ -140,7 +140,7 @@ describe('the walker\'s mark on the water', () => {
       expect(Object.keys(after.slots)).toEqual(['site']);
       expect(handed(world, after)).toEqual([]);
     }
-    expect(marksOf(undefined, hz)).toEqual([]);
+    expect(marksOf(undefined, hz, world)).toEqual([]);
   });
 
   it('the deeper he stands the stronger the mark, up to his eyes; with his head under there is none, and it is there again as his head comes up', () => {
@@ -213,8 +213,11 @@ describe('the walker\'s mark on the water', () => {
     expect(slot.at).toEqual([back.state.walker.feet[0], back.state.walker.waterYM, back.state.walker.feet[2]]);
     expect(Object.hasOwn(slot, 'headingDeg')).toBe(false);
     expect(Object.hasOwn(slot, 'speedMps')).toBe(false);
-    // The tick after he wades on, and the heading and the speed are there again.
-    const next = stepState(world, back.state, forward(still));
+    // He lets go while the sign runs, as the stand of a set-back asks (src/walk/state.ts, `stands`); the tick after he wades on, and the heading and the speed are there again.
+    let stood = back.state;
+    while (stood.walker.stands || stood.walker.flashTicks > 0) stood = stepState(world, stood, still).state;
+    expect(stood.tick - back.state.tick).toBe(Math.round(cfg.danger.flashSeconds * hz));
+    const next = stepState(world, stood, forward(still));
     expect(slotOf(next.state)!.speedMps).toBeGreaterThan(0);
   });
 

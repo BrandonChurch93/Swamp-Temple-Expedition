@@ -9,6 +9,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
+import { gritNext, gritOff } from '../escape/grit.ts';
 import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
 import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, kept, report, slotAt, statesOf, thingActs, thingsOf, walkShape, walkedInto, wayTo, type Mechanism, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { inSceneForm, reachMarginM } from '../logrun/takes.ts';
@@ -188,7 +189,8 @@ export const system: System<FloodedSlot> = {
     report(tick, reachOf(slot, tick.world), (_reach, row) => { const next = mechanism.on(slot, row, tick.world); slot = { ...next, at: row.to }; });
     slot = follow(mechanism, slot, tick.world, tick.table().at);
     // The door goes down by the tick, in the seconds the config gives the whole of its way.
-    return sunkAtTick(slot.sunk && slot.share < 1 ? { ...slot, share: wholeAt(slot.share + tick.world.tickSeconds / buildOf(tick.world.sources).doorSinkSeconds) } : slot, before, tick);
+    // With the marks of the bursts of grit that fall in the room with the escape's small debris (../escape/grit.ts).
+    return gritNext(sunkAtTick(slot.sunk && slot.share < 1 ? { ...slot, share: wholeAt(slot.share + tick.world.tickSeconds / buildOf(tick.world.sources).doorSinkSeconds) } : slot, before, tick), UNIT, tick);
   },
   // The far door stops the body until it is wholly down, where it stands on its way; down, its top lies at the floor and it stops nobody.
   moving: (slot, _tick, world) => ({
@@ -196,8 +198,8 @@ export const system: System<FloodedSlot> = {
     waters: [],
     floors: [],
   }),
-  // A walker who is put back finds a door that had started down wholly down.
-  putBack: (slot, back) => { const next = follow(mechanism, slot, back.world, back.row.to); return next.sunk ? { ...next, share: 1 } : next; },
+  // A walker who is put back finds a door that had started down wholly down. A set-back takes the marks of the grit away.
+  putBack: (slot, back) => { const next = gritOff(follow(mechanism, slot, back.world, back.row.to)); return next.sunk ? { ...next, share: 1 } : next; },
 };
 
 /** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */

@@ -1,0 +1,73 @@
+{
+ "format": "things-ahead/1",
+ "what": "The things ahead: every thing whose model file the list the page draws first names after the start of a walk, one row for each. A row holds the part and its unit, the scene's own label of the file where it has one, the file, and the files by tier as the thing hands them (at a tier that is not named there the drawer draws `file`).",
+ "source": "The performer's whole take, played once in node; not the scenes' tables. The tables under public/models are of several shapes, and the tier and the form of a file are told by each scene's own code. So this list holds the performer's way through the walk. tests/core/things-ahead.test.ts holds it to the take row for row, and holds it whole against the tree: the model files the start names and the files of these rows are together every model file under public/models.",
+ "writtenBy": "THINGS_AHEAD=write npx vitest run tests/core/things-ahead.test.ts",
+ "readBy": "No code of the page yet. A later step hands these rows to the drawer of built models before the walk begins.",
+ "tiers": [
+  "rough",
+  "preview",
+  "film"
+ ],
+ "things": [
+  {
+   "part": "boardwalk.vine-curtain-across-the-boardwalk",
+   "unit": "boardwalk",
+   "piece": "cut",
+   "file": "public/models/boardwalk/vine-curtain-across-the-boardwalk.cut.glb",
+   "files": {}
+  },
+  {
+   "part": "causeway.thick-vines-that-close-the-way",
+   "unit": "causeway",
+   "piece": null,
+   "file": "public/models/boardwalk/causeway-thick-vines-that-close-the-way.cut.glb",
+   "files": {}
+  },
+  {
+   "part": "escape.falling-blocks-in-the-hall",
+   "unit": "escape",
+   "piece": null,
+   "file": "public/models/escape/made/falling-blocks-in-the-hall.glb",
+   "files": {
+    "rough": "public/models/escape/made/rough/falling-blocks-in-the-hall.glb"
+   }
+  },
+  {
+   "part": "escape.the-wave",
+   "unit": "escape",
+   "piece": null,
+   "file": "public/models/escape/made/the-wave.glb",
+   "files": {
+    "rough": "public/models/escape/made/rough/the-wave.glb"
+   }
+  },
+  {
+   "part": "escape.torrents-through-the-side-walls-of-the-hall",
+   "unit": "escape",
+   "piece": null,
+   "file": "public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb",
+   "files": {
+    "rough": "public/models/escape/made/rough/torrents-through-the-side-walls-of-the-hall.glb"
+   }
+  },
+  {
+   "part": "gate.leafy-vines-and-hanging-roots-over-the-door",
+   "unit": "gate",
+   "piece": "cut",
+   "file": "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.cut.glb",
+   "files": {
+    "rough": "public/models/gate/stone/rough/leafy-vines-and-hanging-roots-over-the-door.cut.glb"
+   }
+  },
+  {
+   "part": "heart.roots-round-the-idol",
+   "unit": "heart",
+   "piece": "cut",
+   "file": "public/models/heart/stone/roots-round-the-idol.cut.glb",
+   "files": {
+    "rough": "public/models/heart/stone/rough/roots-round-the-idol.cut.glb"
+   }
+  }
+ ]
+}

@@ -11,6 +11,8 @@ import { withDressing } from './dressing.ts';
 import { withLogs } from './logs.ts';
 import { withStone } from './stone.ts';
 import { logAt, logsOf, mechanism, UNIT, type LogRunSlot } from './system.ts';
+import { withGrit } from '../escape/grit.ts';
+import { withRattle } from '../escape/shudder.ts';
 
 /** The log run as grey stand-ins alone, as the state has it: what the made things are laid over, thing for thing. */
 export const grey: FolderDrawing<LogRunSlot | undefined> = {
@@ -46,5 +48,7 @@ export const logged: FolderDrawing<LogRunSlot | undefined> = {
 /** The log run as the page draws it: the made stone, the made logs, and after them the dressing (the roots through the roof's hole: ./dressing.ts), which is no thing of the layout and goes down with the temple as the stone does. */
 export const drawing: FolderDrawing<LogRunSlot | undefined> = {
   slot: UNIT,
-  draw: (part, tick, world) => withDressing(logged.draw(part, tick, world), world.sources, (part ?? mechanism.rest(world)).sink?.downM ?? 0),
+  // At a shudder of the escape the log run's named things rattle off their places for a while (../escape/shudder.ts).
+  // After everything else the bursts of grit that fall in the log run with the escape's small debris (../escape/grit.ts).
+  draw: (part, tick, world) => withGrit(withRattle(withDressing(logged.draw(part, tick, world), world.sources, (part ?? mechanism.rest(world)).sink?.downM ?? 0), UNIT, part, tick, world), part, tick, world),
 };

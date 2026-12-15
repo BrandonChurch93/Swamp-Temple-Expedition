@@ -12,6 +12,9 @@
 // WHERE A STONE LIES. `hands.build.stones.lie` of the config lists each stone: its unit and the x and z of its
 // middle. When the world is made it rests on the floor under that place. A world whose ground has no floor there
 // has no such stone (a test's own world; ./stones.test.ts holds the world of the site to the floor).
+// An entry may name its `part`: the row of ./parts.json its stone is drawn under (`stonePartOf`), so that each stone
+// the site lays is a part of its own; an entry that names none is drawn under the stone's own row, `hands.stone`.
+// The part is the drawing's alone: the state carries none of it, and the ring of every stone is of `hands.stone`.
 //
 // THE PICK-UP. At the tick a hand closes: where it holds nothing, no thing of the table is within reach of it, and
 // a stone lies within `hands.build.reachM` of it (to the stone's side), the nearest such stone is in that hand.
@@ -56,7 +59,7 @@ import { HANDS, buildOf, type HandName } from './numbers.ts';
 
 /** The thing of the table's two rows (`free:pick up:stone`, `free:throw:stone`). */
 export const STONE = 'stone';
-/** The part id of a stone as it is drawn, and of the ring it leaves: its row in ./parts.json. */
+/** The part id of a stone as it is drawn where its entry of the list names no part of its own (`stonePartOf`), and of the ring every stone leaves: its row in ./parts.json. */
 export const STONE_PART = `${HANDS}.${STONE}`;
 /** How strong the ring of a thrown stone is: the whole (../world/outside.ts, Ring: "1 = a thrown stone"). */
 const RING_STRENGTH = 1;
@@ -94,6 +97,21 @@ const apart = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1],
 
 /** The units of the walk's table. */
 const unitsOf = (world: World): string[] => [...new Set(world.table.areas.flatMap((a) => a.states.map((s) => s.unit)))];
+
+/**
+ * The part a stone is drawn under, by its id (`<unit>.<nth of that unit's entries>`, as `stonesMade` numbers them):
+ * the one its entry of `hands.build.stones.lie` names, and where the entry names none, or no entry is this stone's,
+ * the stone's own row (STONE_PART). Read from the config at the drawing; the state holds no part.
+ */
+export function stonePartOf(world: World, id: string): string {
+  const count = new Map<string, number>();
+  for (const lie of buildOf(world).stones.lie) {
+    const nth = (count.get(lie.unit) ?? 0) + 1;
+    count.set(lie.unit, nth);
+    if (`${lie.unit}.${nth}` === id) return lie.part ?? STONE_PART;
+  }
+  return STONE_PART;
+}
 
 /** The stones as the world is made: each where the config lays it, on the floor under that place. Undefined where none has a floor under it. */
 export function stonesMade(world: World): StonesPart | undefined {

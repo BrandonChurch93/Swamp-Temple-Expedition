@@ -603,6 +603,11 @@ describe('the lead\'s word SP-3: the world first, then the walker\'s own start',
     await plain.page.mouse.click(begin.x, begin.y);
     await plain.page.keyboard.press('Enter');
     await plain.page.keyboard.press('Space');
+    // The lead's word SP-30 of Dec 14, 2026, point 2: the six frames are counted, and the tick read, only once the
+    // page's own object is laid (src/capture/interface.ts lays it whole, after two awaited loads of src/main.ts).
+    // The session's part, which this case waited for above, has its box long before that; under load the read
+    // came first and found no tick at all. The wait is waitOnPage's own, PAGE_WAIT_MS, a third of the case's limit.
+    await waitOnPage(plain.page, () => Boolean(window.showcase && typeof window.showcase.state === 'function'));
     await framesPass(plain.page, 6);
     const held = await viewNow(plain.page);
     expect([held.stands, held.beginShown, held.cannotPress, held.covered, held.tick]).toEqual([true, true, 'true', true, 0]);
@@ -736,5 +741,353 @@ describe('where the walk cannot be walked', () => {
     const now = await viewNow(page);
     expect(now.stands).toBe(false);
     expect(now.notice.startsWith(copy.CANNOT_START_WORDS) || /WebGL/.test(now.notice), now.notice).toBe(true);
+  }, TEST_MS);
+});
+
+// The count of the world's files beside the loading line (the lead's word SP-6 of Dec 14, 2026, point 2): an element
+// of its own, no live region. The small world draws a built model where the address names its file (`model`, and
+// `also` for a second), and neither is a word of the page itself: the first view stands there. The files' load is
+// held by the page's own fetch, so "while they load" is a state the test stands in.
+describe('the count of the world\'s files beside the loading line', () => {
+  const FOLDER = 'files-of-the-count';
+  const HELD_MODELS = `(() => { const real = window.fetch.bind(window); let go; const held = new Promise((come) => { go = come; }); window.letModels = go; window.fetch = async (what, ...rest) => { if (String(what).endsWith('.glb')) await held; return real(what, ...rest); }; })();`;
+  let search;
+
+  beforeAll(async () => {
+    const { mkdirSync, writeFileSync } = await import('node:fs');
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { MODEL_ENDING, PUBLIC_DIR } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    mkdirSync(join(DIR, FOLDER), { recursive: true });
+    for (const name of ['one', 'two']) writeFileSync(join(DIR, FOLDER, `${name}${MODEL_ENDING}`), sheetGlb({ colour: [0.9, 0.5, 0.1], normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${FOLDER}/${name}${MODEL_ENDING}`;
+    // `none` is a file the site does not hold: the site answers 404 for it.
+    search = (also, more = {}) => `?${new URLSearchParams({ ...more, [MODEL_WORD.key]: file('one'), [MODEL_WORD.also]: file(also) }).toString()}`;
+  }, TEST_MS);
+
+  /** The count's element on the page now, beside the line and the first view's block. */
+  const countNow = (page) => page.evaluate((ids) => {
+    const count = document.getElementById('loadingFiles');
+    const box = (part) => { const r = part.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; };
+    return {
+      shown: count.getClientRects().length > 0,
+      words: count.textContent,
+      line: document.getElementById('loading').hidden ? null : document.getElementById('loading').textContent,
+      attributes: [...count.attributes].map((one) => one.name).sort(),
+      parent: count.parentElement.tagName,
+      insideLine: document.getElementById('loading').contains(count),
+      liveAbove: Boolean(count.closest('[role], [aria-live]')),
+      describes: document.getElementById(ids.begin).getAttribute('aria-describedby'),
+      count: box(count),
+      lineBox: box(document.getElementById('loading')),
+      block: box(document.getElementById('firstBlock')),
+      takesPress: getComputedStyle(count).pointerEvents,
+    };
+  }, FIRST_VIEW_IDS);
+
+  it('stands under the line while the files load, in an element of its own that is no live region: none of 2, then both; the line keeps its words whole; when the line goes the count goes with it', async () => {
+    const { page, said } = await openAt(search('two'), { init: [HELD_MODELS] });
+    await waitOnPage(page, () => document.getElementById('loadingFiles').getClientRects().length > 0);
+    const held = await countNow(page);
+    expect(held.words).toBe('0 of 2 model files loaded.');
+    expect(held.line, 'the line holds its own words alone').toBe(copy.LOADING_WORDS);
+    expect([held.parent, held.insideLine, held.liveAbove], 'a child of the body, outside the line, under no live region').toEqual(['BODY', false, false]);
+    expect(held.attributes, 'no role and no aria attribute: a screen reader is not told each change').toEqual(['id', 'style']);
+    expect(held.describes, 'Begin is described by the line alone').toBe('loading');
+    expect(held.takesPress).toBe('none');
+    // Its box lies under the line's and over the first view's block: it covers neither.
+    expect(held.count.top).toBeGreaterThanOrEqual(held.lineBox.bottom);
+    expect(held.count.bottom).toBeLessThanOrEqual(held.block.top);
+    expect((await viewNow(page)).cannotPress, 'Begin cannot be pressed while the files load').toBe('true');
+    await page.evaluate(() => window.letModels());
+    await lineGone(page);
+    const gone = await countNow(page);
+    expect([gone.shown, gone.words], 'the last count it wrote, and hidden with the line').toEqual([false, '2 of 2 model files loaded.']);
+    expect((await viewNow(page)).cannotPress).toBe('false');
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('where a file did not load, says how many; Begin opens all the same; the count stays while the first view covers the scene and goes at the press', async () => {
+    const { page } = await openAt(search('none'));
+    await lineGone(page);
+    const now = await countNow(page);
+    expect([now.shown, now.words, now.line]).toEqual([true, '1 of 2 model files loaded. 1 did not load.', null]);
+    const view = await viewNow(page);
+    expect([view.stands, view.covered, view.cannotPress, view.say], 'the world came ready without the file, as it does today').toEqual([true, true, 'false', copy.READY_WORDS]);
+    await page.keyboard.press('Enter');
+    await waitOnPage(page, () => window.showcase.state().tick > 0);
+    expect((await countNow(page)).shown, 'gone with the cover').toBe(false);
+  }, TEST_MS);
+
+  it('at an address of the review menu, where no first view stands, the count goes with the line, a failed file or none', async () => {
+    const { page } = await openAt(search('none', { mode: 'live' }));
+    await lineGone(page);
+    const now = await countNow(page);
+    expect([now.shown, now.line]).toEqual([false, null]);
+    expect(now.words).toBe('1 of 2 model files loaded. 1 did not load.');
+  }, TEST_MS);
+});
+
+// The packages under `dependencies` of package.json against the notices of the built site (the lead's word SP-6 of
+// Dec 14, 2026, point 4): one that has a row in the table the Credits are cut from has an entry of the notices, and
+// one that CREDITS.md lists as a tool that does not ship has none. No page is opened: the files of the site are read.
+describe('the packages under dependencies and the notices of the built site', () => {
+  it('a package with a row in the table of the Credits has an entry of the notices, a package without one has none; and every entry of the notices is a row of that table', async () => {
+    const { NOTICES_FILE } = await import('../../src/build/notices.ts');
+    const { SHIPPED_HEADING } = await import('../../src/build/credits.ts');
+    const entries = [...readFileSync(join(DIR, NOTICES_FILE), 'utf8').matchAll(/^Package: (.+)$/gm)].map((found) => found[1]);
+    expect(entries.length).toBeGreaterThan(0);
+    // The page's Credits: the heading, then a line for each row, the row's package first.
+    const rows = creditsForPage(readFileSync(rootPath('CREDITS.md'), 'utf8')).slice(1).map((line) => line.split(/[ ,]/)[0]);
+    expect(creditsForPage(readFileSync(rootPath('CREDITS.md'), 'utf8'))[0]).toBe(SHIPPED_HEADING);
+    const names = Object.keys(JSON.parse(readFileSync(rootPath('package.json'), 'utf8')).dependencies);
+    expect(names.length).toBeGreaterThan(0);
+    for (const name of names) expect(entries.includes(name), `${name}: an entry of the notices`).toBe(rows.includes(name));
+    expect(names.filter((name) => rows.includes(name)).length, 'the packages under dependencies that ship').toBeGreaterThan(0);
+    expect([...entries].sort()).toEqual([...rows].sort());
+  });
+});
+
+// The link from the Credits to the notices (the lead's word SP-10 of Dec 14, 2026, point 4), on the light site:
+// it is there with the Credits, under their lines, and its address answers with the file the build wrote.
+describe('the link from the Credits to the notices of the built site', () => {
+  it('is hidden until the Credits are open; then it stands under their lines inside the window, is met by Tab after them, and its address answers with the bytes of the notices file the build wrote; Escape on it closes the Credits', async () => {
+    const { NOTICES_FILE } = await import('../../src/build/notices.ts');
+    const { page, said } = await openAt('');
+    await lineGone(page);
+    const ids = FIRST_VIEW_IDS;
+    const linkNow = () => page.evaluate((all) => {
+      const link = document.getElementById(all.notices);
+      const box = (part) => { const r = part.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
+      return { shown: link.getClientRects().length > 0, tag: link.tagName, words: link.textContent, href: link.href, written: link.getAttribute('href'), box: box(link), panel: box(document.getElementById(all.creditsPanel)), begin: box(document.getElementById(all.begin)), credits: box(document.getElementById(all.credits)), focus: document.activeElement?.id ?? null };
+    }, ids);
+    expect((await linkNow()).shown, 'before the Credits are open').toBe(false);
+    await page.focus(`#${ids.credits}`);
+    await page.keyboard.press('Enter');
+    let now = await linkNow();
+    expect([now.shown, now.tag, now.words, now.written]).toEqual([true, 'A', copy.NOTICES_LINK_WORDS, NOTICES_FILE]);
+    expect(now.href, 'an address of the site itself').toBe(new URL(NOTICES_FILE, server.url).href);
+    // Under the lines, as wide as they are, inside the window and over no button.
+    expect([now.box[0], now.box[2]]).toEqual([now.panel[0], now.panel[2]]);
+    expect(Math.abs(now.box[1] - now.panel[3])).toBeLessThanOrEqual(1);
+    expect(now.box[3] - now.box[1]).toBeGreaterThanOrEqual(44);
+    expect(now.panel[1] >= 0 && now.box[3] <= SIZE.height && now.box[2] <= SIZE.width).toBe(true);
+    for (const other of [now.begin, now.credits]) expect(now.box[3] <= other[1], 'the link ends above the buttons').toBe(true);
+    // The panel's own words are the lines of the Credits and nothing else.
+    expect(await page.evaluate((id) => document.getElementById(id).textContent, ids.creditsPanel)).toBe(creditsForPage(readFileSync(rootPath('CREDITS.md'), 'utf8')).join('\n'));
+    // Tab from Credits: the lines, then the link.
+    await page.keyboard.press('Tab');
+    expect((await linkNow()).focus).toBe(ids.creditsPanel);
+    await page.keyboard.press('Tab');
+    expect((await linkNow()).focus).toBe(ids.notices);
+    // What its address answers with: the file as the build wrote it, byte for byte.
+    const got = await page.evaluate(async (address) => { const answer = await fetch(address); return { status: answer.status, bytes: [...new Uint8Array(await answer.arrayBuffer())] }; }, now.href);
+    const wrote = readFileSync(join(DIR, NOTICES_FILE));
+    expect(got.status).toBe(200);
+    expect(wrote.length).toBeGreaterThan(1000);
+    expect(Buffer.from(got.bytes).equals(wrote), `${got.bytes.length} bytes answered, ${wrote.length} written`).toBe(true);
+    await page.keyboard.press('Escape');
+    now = await linkNow();
+    expect([now.shown, now.focus], 'Escape on the link closes the Credits and hands the focus back').toEqual([false, ids.credits]);
+    expect((await viewNow(page)).tick).toBe(0);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+});
+
+// The still of the first view on the built page (kit/02-SUBJECT.md, The page; the lead's words SP-7 and SP-11 of
+// Dec 14, 2026). The light site is built from the repo's config, so it carries the working still the config names.
+// Held by what the page and the site answer, never by a picture: that the built page's own markup asks for the still
+// (SP-11, point 4: not a script after the world has begun to load), that the site is asked for it once, that the
+// first view shows it whole in the window, and that the phone's view and the failed start show it too.
+describe('the still of the first view on the built page', () => {
+  const STILL = `/${CONFIG.page.still}`;
+  /** The size the still was drawn at (tools/page-still.mjs, PAGE_STILL; tests/core/page-still.test.mjs holds the file to it). */
+  const DRAWN = [1920, 1080];
+  const stillNow = (page) => page.evaluate((id) => {
+    const img = document.getElementById(id);
+    const box = img.getBoundingClientRect();
+    return {
+      shown: img.getClientRects().length > 0,
+      hidden: img.hidden,
+      loaded: img.complete ? [img.naturalWidth, img.naturalHeight] : null,
+      alt: img.alt,
+      written: img.getAttribute('src'),
+      address: img.currentSrc ? new URL(img.currentSrc).pathname : null,
+      box: [box.left, box.top, box.width, box.height],
+      window: [0, 0, window.innerWidth, window.innerHeight],
+    };
+  }, FIRST_VIEW_IDS.still);
+  const stillLoaded = (page) => waitOnPage(page, (id) => { const img = document.getElementById(id); return img.complete && img.naturalWidth > 0; }, FIRST_VIEW_IDS.still);
+
+  it('the built page\'s own markup asks for it: the built index.html names it in its one img, and with every script of the site refused the site is asked for the still, once, and answers; the img stays hidden, since no script has shown it', async () => {
+    const html = readFileSync(join(DIR, 'index.html'), 'utf8');
+    expect(html.match(/<img\b[^>]*>/g)).toEqual([`<img id="${FIRST_VIEW_IDS.still}" hidden alt="" src="./${CONFIG.page.still}" />`]);
+    expect(atOnce, 'a file the built page names in its own index.html').toContain(STILL);
+    const { context, page } = await openPage(launched.browser, SIZE);
+    open.push(context);
+    context.setDefaultTimeout(PAGE_WAIT_MS);
+    const asked = []; const refused = []; const answered = [];
+    page.on('response', (response) => { if (response.ok()) answered.push(new URL(response.url()).pathname); });
+    await page.route('**/*', async (route) => {
+      const path = new URL(route.request().url()).pathname;
+      asked.push(path);
+      if (path.endsWith('.js')) { refused.push(path); await route.abort().catch(() => undefined); } else await route.continue().catch(() => undefined);
+    });
+    await page.goto(server.url, { waitUntil: 'load' });
+    await stillLoaded(page);
+    expect(refused.length, 'the page named a script, and it was refused').toBeGreaterThan(0);
+    expect(await page.evaluate(() => typeof window.showcase), 'no script of the page has run').toBe('undefined');
+    expect([asked.filter((path) => path === STILL).length, answered.filter((path) => path === STILL).length]).toEqual([1, 1]);
+    const now = await stillNow(page);
+    expect([now.loaded, now.address, now.written]).toEqual([DRAWN, STILL, `./${CONFIG.page.still}`]);
+    expect([now.hidden, now.shown, now.alt]).toEqual([true, false, '']);
+  }, TEST_MS);
+
+  it('at a plain address the first view shows it, whole in the window and with its alt text; the site is asked for it once in the whole load, and the still goes with the first view at the press', async () => {
+    const { page, asked, said } = await openAt('');
+    await lineGone(page);
+    await stillLoaded(page);
+    const now = await stillNow(page);
+    expect([now.shown, now.hidden, now.loaded, now.address, now.alt]).toEqual([true, false, DRAWN, STILL, copy.STILL_ALT_WORDS]);
+    expect(now.box, 'the still\'s box is the window').toEqual(now.window);
+    expect(asked.filter((path) => path === STILL), 'asked for by the markup, and not again by the script').toHaveLength(1);
+    await page.keyboard.press('Enter');
+    const begun = await viewNow(page);
+    expect([begun.stands, begun.covered, (await stillNow(page)).shown]).toEqual([false, false, false]);
+    expect(said.filter((line) => line.includes(CONFIG.page.still))).toEqual([]);
+  }, TEST_MS);
+
+  it('a phone or a tablet shows it beside its one sentence, and a failed start beside its own (kit/02-SUBJECT.md rows 356 and 358): shown, loaded, whole in the window, with its alt text', async () => {
+    for (const [init, words] of [[TOUCHED, copy.WALKED_ELSEWHERE_WORDS], [NO_WEBGL, copy.CANNOT_START_WORDS]]) {
+      const { page, asked } = await openAt('', { init: [init] });
+      await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
+      await stillLoaded(page);
+      const view = await viewNow(page);
+      expect([view.sentence, view.stands, view.buttons], words).toEqual([words, true, []]);
+      const now = await stillNow(page);
+      expect([now.shown, now.hidden, now.loaded, now.address, now.alt], words).toEqual([true, false, DRAWN, STILL, copy.STILL_ALT_WORDS]);
+      expect(now.box, words).toEqual(now.window);
+      expect(asked.filter((path) => path === STILL), words).toHaveLength(1);
+    }
+  }, TEST_MS);
+});
+
+// The block at the foot of the first view, in the windows a headset's browser has (the lead's word SP-11 of Dec 14,
+// 2026, points 5 and 6). STATED by the lead there, from Meta's pages on its headset browser: the window is 1280 by
+// 670 CSS px by default, 500 by 495 at the least; a thing to press should be at least 48 by 48 CSS px. What is held,
+// by the boxes the page itself answers and by no picture:
+//   - at 1280 by 670 every thing to press is at least 48 by 48, the block is 199 px high or less, and its foot
+//     stands 24 px over the window's foot;
+//   - with no panel open the middle third of the window each way is free at 1920 by 1080, 1280 by 720 and 1280 by
+//     670, while the loading line and the count under it stand: the line and the count are part of what is asked;
+//   - at 800 by 500 and at 500 by 495 no box of words and no button of the block reaches above half the window.
+// Each holds where the browser offers no session and where it offers one: the two states of the block.
+describe('the block at the foot of the first view, in the windows a headset\'s browser has', () => {
+  const FOLDER = 'files-of-the-block';
+  const HELD_MODELS = `(() => { const real = window.fetch.bind(window); let go; const held = new Promise((come) => { go = come; }); window.letModels = go; window.fetch = async (what, ...rest) => { if (String(what).endsWith('.glb')) await held; return real(what, ...rest); }; })();`;
+  /** The least side of a thing to press, in CSS px. */
+  const PRESS_PX = 48;
+  /** The most the block may be high at the default window, and how far its foot stands over the window's foot, in CSS px. */
+  const BLOCK_HIGH_PX = 199;
+  const FOOT_PX = 24;
+  const DEFAULT = { width: 1280, height: 670 };
+  const WIDE = [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }, DEFAULT];
+  const SMALL = [{ width: 800, height: 500 }, { width: 500, height: 495 }];
+  const STATES = [{ state: 'plain', offered: false }, { state: 'offered', offered: true }];
+  /** The parts of the block that hold words or take a press, by the names of this file. */
+  const OF_BLOCK = ['name', 'sentence', 'begin', 'onScreen', 'label', 'how', 'credits', 'say'];
+  const TO_PRESS = ['begin', 'onScreen', 'label', 'how', 'credits'];
+  let search;
+
+  beforeAll(async () => {
+    const { mkdirSync, writeFileSync } = await import('node:fs');
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { MODEL_ENDING, PUBLIC_DIR } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    mkdirSync(join(DIR, FOLDER), { recursive: true });
+    for (const name of ['one', 'two']) writeFileSync(join(DIR, FOLDER, `${name}${MODEL_ENDING}`), sheetGlb({ colour: [0.9, 0.5, 0.1], normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${FOLDER}/${name}${MODEL_ENDING}`;
+    search = `?${new URLSearchParams({ [MODEL_WORD.key]: file('one'), [MODEL_WORD.also]: file('two') }).toString()}`;
+  }, TEST_MS);
+
+  /** The boxes on the page now, in CSS px: the window, the block, and every part that has a box, by its name here. */
+  const boxesNow = (page) => page.evaluate((ids) => {
+    const at = (id) => document.getElementById(id);
+    const box = (part) => { const r = part.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; };
+    const parts = {
+      name: at(ids.name), sentence: at(ids.sentence), begin: at(ids.begin), onScreen: at(ids.onScreen), label: at(ids.smooth).labels[0],
+      how: at(ids.how), credits: at(ids.credits), say: at(ids.say), line: at('loading'), count: at('loadingFiles'),
+    };
+    return {
+      window: { width: window.innerWidth, height: window.innerHeight },
+      block: box(at('firstBlock')),
+      parts: Object.fromEntries(Object.entries(parts).filter(([, part]) => part.getClientRects().length > 0).map(([name, part]) => [name, box(part)])),
+      panels: [ids.howPanel, ids.creditsPanel, ids.notices].filter((id) => at(id).getClientRects().length > 0),
+      count: at('loadingFiles').textContent,
+    };
+  }, FIRST_VIEW_IDS);
+
+  /** The first view in a window of `size`, its files held so that the loading line and the count stand, in one of its two states. */
+  async function blockAt(size, offered) {
+    const { page } = await openAt(search, { init: offered ? [HELD_MODELS, OFFERED] : [HELD_MODELS], size });
+    await waitOnPage(page, () => document.getElementById('loadingFiles').getClientRects().length > 0);
+    if (offered) await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.session);
+    const now = await boxesNow(page);
+    await page.context().close();
+    const where = `${size.width} by ${size.height}, ${offered ? 'offered' : 'plain'}`;
+    expect(now.window, where).toEqual(size);
+    expect(now.count, where).toBe('0 of 2 model files loaded.');
+    expect(now.panels, `${where}: no panel is open`).toEqual([]);
+    expect(Object.keys(now.parts).sort(), `${where}: what has a box`).toEqual([...(offered ? TO_PRESS : ['begin', 'how', 'credits']), 'name', 'say', 'line', 'count'].sort());
+    return { now, where };
+  }
+
+  const pressableAll = ({ now, where }) => {
+    for (const name of TO_PRESS.filter((one) => now.parts[one])) {
+      expect(now.parts[name].width, `${where}: ${name}, its width`).toBeGreaterThanOrEqual(PRESS_PX);
+      expect(now.parts[name].height, `${where}: ${name}, its height`).toBeGreaterThanOrEqual(PRESS_PX);
+    }
+  };
+  const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+  it('at 1280 by 670, plain and offered: Begin, the two small buttons, the button of the flat screen and the label of the box are each at least 48 by 48 CSS px; the block is 199 px high or less, and its foot stands 24 px over the window\'s foot', async () => {
+    for (const { offered } of STATES) {
+      const at = await blockAt(DEFAULT, offered);
+      pressableAll(at);
+      expect(at.now.block.height, `${at.where}: the block's height`).toBeLessThanOrEqual(BLOCK_HIGH_PX);
+      expect(Math.abs(DEFAULT.height - at.now.block.bottom - FOOT_PX), `${at.where}: the block's foot over the window's`).toBeLessThanOrEqual(0.5);
+    }
+  }, TEST_MS);
+
+  it('with no panel open the middle third of the window each way is free at 1920 by 1080, 1280 by 720 and 1280 by 670, plain and offered, while the loading line and the count under it stand; the count lies under the line and over the block', async () => {
+    for (const size of WIDE) {
+      for (const { offered } of STATES) {
+        const { now, where } = await blockAt(size, offered);
+        const middle = { left: size.width / 3, right: (2 * size.width) / 3, top: size.height / 3, bottom: (2 * size.height) / 3 };
+        expect(meets(now.block, middle), `${where}: the block`).toBe(false);
+        for (const [name, box] of Object.entries(now.parts)) expect(meets(box, middle), `${where}: ${name}`).toBe(false);
+        expect(now.parts.count.top, `${where}: the count under the line`).toBeGreaterThanOrEqual(now.parts.line.bottom);
+        expect(now.parts.count.bottom, `${where}: the count over the block`).toBeLessThanOrEqual(now.block.top);
+        pressableAll({ now, where });
+      }
+    }
+  }, TEST_MS);
+
+  it('at 800 by 500 and at 500 by 495, plain and offered: no box of words and no button of the block reaches above half the window\'s height; each stands inside the window, and each thing to press is at least 48 by 48 CSS px there too', async () => {
+    for (const size of SMALL) {
+      for (const { offered } of STATES) {
+        const { now, where } = await blockAt(size, offered);
+        expect(now.block.top, `${where}: the block's top`).toBeGreaterThanOrEqual(size.height / 2);
+        for (const name of OF_BLOCK.filter((one) => now.parts[one])) {
+          const box = now.parts[name];
+          expect(box.top, `${where}: ${name}, its top`).toBeGreaterThanOrEqual(size.height / 2);
+          expect([box.left >= 0, box.right <= size.width, box.bottom <= size.height - FOOT_PX + 0.5], `${where}: ${name}, inside the window and over its foot`).toEqual([true, true, true]);
+        }
+        // The count lies under the line here too, where the line's words run to a second row.
+        expect(now.parts.count.top, `${where}: the count under the line`).toBeGreaterThanOrEqual(now.parts.line.bottom);
+        expect(now.parts.count.bottom, `${where}: the count over the block`).toBeLessThanOrEqual(now.block.top);
+        pressableAll({ now, where });
+      }
+    }
   }, TEST_MS);
 });

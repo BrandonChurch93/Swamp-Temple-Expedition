@@ -523,6 +523,13 @@ part('window', 'the page in a window', () => {
   for (const size of [{ width: 1356, height: 848 }, { width: 800, height: 600 }]) {
     test(`fills a window of ${size.width}x${size.height} in live mode, at the size it is shown, and again after a resize`, async () => {
       const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1', scene: 'testscene' }, undefined, size, 'light');
+      // The loading line stands over this page too until the first frame after the world is ready, and a picture
+      // taken under it is the line's and not the scene's (the case of the two sides, below). So the case waits
+      // until the line is gone, at both sizes; the page draws on its own, and the wait hands out no frames. By
+      // the start page builder's measure of Dec 15, 2026 the line was gone already at the picture in 3 runs of 3
+      // at each size without this row, and the row cost about a second: whether the line can stand there is not
+      // known, and the row is laid so that it cannot (the lead's ruling SP-38 of Dec 15, 2026).
+      await waitOnPage(page, () => document.getElementById('loading').hidden);
       const { first, second, next } = await fillsItsWindow(page, size);
       expect(first.scene).toBe('lightscene');
       // The line of ?stats=1 names the size of the frame it speaks of.
@@ -554,6 +561,17 @@ part('window', 'the page in a window', () => {
     test(`a page whose seam is given ${side.given}, opened with no word on the scene, fills its window with ${side.drawings ? 'the world' : 'the test scene'}, and again after a resize`, async () => {
       const size = { width: 800, height: 600 };
       const { page, said } = await openAt({ tier: 'rough', ...side.query }, undefined, size, 'light');
+      // The loading line stands over the page until the first frame after the world is ready, and a picture taken
+      // under it is the line's and not the scene's: the session builder saw this case red once that way, a picture
+      // of 13909 bytes against the floor of 20000 (STATED by it; its two probes gave 385.5 to 680.6 ms and 3 to 4
+      // frames between the page's ready and the line's going). So the case waits until the line is gone, as three
+      // cases of this file do since ee24a19f4d183bf180ea5606021266b14f7001f4; this page draws on its own, so the
+      // wait hands out no frames. It ends by the file's one limit, and ends the case red, where the line never
+      // goes. The lead's ruling named the side given no drawing first (SP-33 of Dec 14 and SP-34 of Dec 15, 2026)
+      // and then both (SP-38 of Dec 15, 2026): on the side given one drawing the line stood at the picture in 1
+      // run of 3 without the wait, by the start page builder's measure of Dec 15, 2026. Both sides of this loop
+      // wait now.
+      await waitOnPage(page, () => document.getElementById('loading').hidden); // the walk holds its start under the loading line (src/capture/loading.ts, StartHold)
       const { first } = await fillsItsWindow(page, size);
       const world = await page.evaluate(() => window.showcase.info().world);
       expect(world.drawings.length).toBe(side.drawings);
@@ -565,7 +583,16 @@ part('window', 'the page in a window', () => {
     });
   }
 
-  test('the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize', async () => {
+  // A known thing of this case, said plainly (the lead's ruling SP-38 of Dec 15, 2026, from the start page
+  // builder's measure of that day on a copy outside its clone). At the picture that fillsItsWindow takes, the
+  // world of the site as it ships is still loading (the page's own line said 22 of 329 model files) and the
+  // first view with its still stands over the page: so the floor of 20000 speaks here for the first view over
+  // the page and not for the scene. In the one run that went on until the line was gone, the first view still
+  // stood over the covered page at its picture. What this case holds of the scene it holds by the page's own
+  // word: the frames it has shown, the scene it names, whether the world is drawn, and the defaults. No wait for
+  // the loading line is laid here: it is a wait for the whole world, about 150 s on that machine against a case
+  // of about 70 s, and with the frames handed back to back it ran into the limit of framesUntil in 2 runs of 2.
+  test('the site as it ships, opened with no parameters, fills its window and stands, by the page\'s own word, on the scene its own list of drawings names, and again after a resize; the picture it takes is of the first view over the page while the world loads, not of the scene', async () => {
     const size = { width: 800, height: 600 };
     const { page, said } = await openAt({}, framesHeld, size, 'shipped');
     await holdFrames(page);
@@ -5378,7 +5405,7 @@ part('window', 'the page in a window', () => {
   /**
    * The window as the browser paints it, read by code. `line` is the line's own box where it stands and `own` the
    * boxes of the page's own words: the rows that cross the line's box are left out of the pale rows, and the pixels
-   * inside any of the boxes out of the count of those that are not black. `under` is the canvas's own picture,
+   * inside any of the boxes out of the count of those that are not the page's ground (page.colours.ground of the config; the count keeps its name). `under` is the canvas's own picture,
    * where the two are to be compared outside the boxes.
    */
   const windowNow = async (page, { line, own, under }) => {
@@ -5400,7 +5427,7 @@ part('window', 'the page in a window', () => {
           continue;
         }
         outside += 1;
-        if (r > 0 || g > 0 || b > 0) notBlack += 1;
+        if (r !== parseInt(CONFIG.page.colours.ground.slice(1, 3), 16) || g !== parseInt(CONFIG.page.colours.ground.slice(3, 5), 16) || b !== parseInt(CONFIG.page.colours.ground.slice(5, 7), 16)) notBlack += 1;
         if (under) {
           const j = (y * under.width + x) * 3;
           if (r !== under.rgb[j] || g !== under.rgb[j + 1] || b !== under.rgb[j + 2]) differ += 1;
@@ -5410,7 +5437,7 @@ part('window', 'the page in a window', () => {
     }
     return { size: [png.width, png.height], paleRows, outside, notBlack, lineLit, differ };
   };
-  /** While the line stands: it is seen, and outside it and the page's own words the window is black, whatever the canvas under the cover holds. */
+  /** While the line stands: it is seen, and outside it and the page's own words the window is the page's ground, each pixel that one colour and no other, whatever the canvas under the cover holds. */
   const nothingShows = async (page, when) => {
     const before = await pageNow(page);
     const seen = await windowNow(page, { line: before.line, own: before.own.map((each) => each.box) });
@@ -5423,13 +5450,13 @@ part('window', 'the page in a window', () => {
     expect(before.canvas.litShare, `${when}: the share of the canvas under the cover that is not black`).toBeGreaterThan(0.5);
     expect(seen.paleRows.length, `${when}: rows of the window over half pale (each channel ${PALE} or more) outside the line's own box, of ${seen.size[1]}: the first ${seen.paleRows[0]}, the last ${seen.paleRows[seen.paleRows.length - 1]}`).toBe(0);
     expect(seen.outside, `${when}: more than half of the window lies outside the line and the page's own words (${before.own.map((each) => each.id).join(', ')})`).toBeGreaterThan((seen.size[0] * seen.size[1]) / 2);
-    expect(seen.notBlack, `${when}: pixels of the window that are not black, of the ${seen.outside} outside the line and the page's own words (${before.own.map((each) => each.id).join(', ')})`).toBe(0);
+    expect(seen.notBlack, `${when}: pixels of the window that are not the page's ground (${CONFIG.page.colours.ground} of config/showcase.json, page.colours.ground), of the ${seen.outside} outside the line and the page's own words (${before.own.map((each) => each.id).join(', ')})`).toBe(0);
     expect(seen.lineLit, `${when}: the line's words are painted in its box`).toBeGreaterThan(0);
     expect([before.covered, after.covered], `${when}: the canvas's box carries the cover`).toEqual([true, true]);
     return before;
   };
 
-  test(`while the loading line stands nothing of the scene shows, in a window of ${WINDOW.width} by ${WINDOW.height} through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on black, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas`, async () => {
+  test(`while the loading line stands nothing of the scene shows, in a window of ${WINDOW.width} by ${WINDOW.height} through a load held by code: with the world part loaded and with it ready and drawn the window is the line and the page's own words on the page's ground, no row of it over half pale; when the line goes the cover goes with it and the window shows the canvas`, async () => {
     const { page, said } = await openAt({ mode: 'live', tier: 'rough' }, `(${framesHeld})();(${loadHeld})();`, WINDOW);
     await page.evaluate(() => { window.showcase.ready.then(() => { window.worldCame = true; }, () => { window.worldCame = false; }); });
     await waitOnPage(page, () => window.framesWaiting() > 0 && window.loadWaits > 0);

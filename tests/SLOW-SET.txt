@@ -1,17 +1,19 @@
-# The slow set: test files that take 20 s or more, each with its measured seconds. One file a line: path, seconds, s.
+# The slow set: test files that take 20 s or more, each with its measured seconds, and every file that builds a site or starts a browser, whatever its seconds. A file that stands here by its seconds leaves only under 16 s. One file a line: path, seconds, s.
 # A file stands here only with measured seconds; it runs beside a landing when its builder names it for the changed code, and with the whole suite on each packet's head.
 # Seconds: perform's whole run on c7cea4436 (Dec 10, 2026), and for files newer than that run the deputy's single runs in the lead's clone.
 # Every test file stands in this list or in tests/QUICK-SET.txt; a file in neither fails the gate beside a landing. No file leaves either list without the lead's word.
 tests/core/page.test.mjs 1181 s
 src/perform/whole.test.ts 603 s
 tests/tools/determinism.test.mjs 487 s
+tests/world/boardwalk-light.test.mjs 381 s
 tests/hands/reading-places.test.mjs 363 s
 tests/tools/preset.test.mjs 325 s
 tests/tools/seq.test.mjs 308 s
 tests/creatures/whole-take.test.ts 276 s
 tests/hands/desk-run.test.mjs 192 s
 tests/hands/page.test.mjs 190 s
-tests/core/site.test.mjs 162 s
+tests/world/dark-bay.test.mjs 183 s
+tests/core/site.test.mjs 102 s (the start page builder's own run at join 12 of train 4, Dec 15, 2026, the name VITEST_MAX_WORKERS=1 and the word --maxWorkers=1 both typed: 15 cases, 101.63 s; written anew from 162 s by the lead's word TX-16)
 tests/hands/dropped-emulator.test.mjs 153 s
 tests/hands/emulator.test.mjs 142 s
 tests/hands/lost-emulator.test.mjs 141 s
@@ -22,7 +24,7 @@ tests/core/first-view-world.test.mjs 120 s
 tests/creatures/alligator-gives-way.test.ts 119 s
 src/walk/escapelists.test.ts 93 s
 src/walk/walk.test.ts 58 s
-tests/core/first-view-page.test.mjs 49 s
+tests/core/first-view-page.test.mjs 93 s (the start page builder's own run at join 12 of train 4, Dec 15, 2026, the name VITEST_MAX_WORKERS=1 and the word --maxWorkers=1 both typed: 27 cases, 93.16 s alone; written anew from 61 s by the lead's word TX-16)
 src/walk/pass.test.ts 44 s
 src/scenes/logrun/walk.test.ts 43 s
 src/scenes/escape/made.test.ts 42 s
@@ -33,7 +35,7 @@ src/scenes/escape/escape.test.ts 34 s
 tests/scenes/hands-on.test.ts 33 s
 src/walk/behind.test.ts 30 s
 src/scenes/causeway/sample/fallen.test.ts 27 s
-tests/creatures/spider.test.ts 26 s
+tests/creatures/spider.test.ts 30 s (vine drift's own run alone on the tree of the commit that wrote this row, Dec 14, 2026: 32 cases with its sixth run, 29.63 s; 26 s before that run was added)
 src/walk/loglists.test.ts 25 s
 src/walk/setbacklists.test.ts 25 s
 tests/creatures/alligator-judged.test.ts 25 s
@@ -65,6 +67,26 @@ src/scenes/escape/gap-angles.test.ts 35 s (far's own run on 6b0963ac3, Dec 11, 2
 src/scenes/escape/gap-leads.test.ts 50 s (the deputy's single run in the lead's clone, the trial of batches 111 to 116, Dec 11, 2026: 4 cases, 50.41 s)
 src/walk/person-coarse.test.ts 311 s (the deputy's single run in the lead's clone, the trial of batches 111 to 116, Dec 11, 2026: 5 cases, 310.99 s; walk's own run on its machine 63 s)
 src/scenes/escape/gap-sideways.test.ts 44 s (far's own run on 94ebb95e8, Dec 11, 2026: 4 cases, 44 s; the deputy's single run in the lead's clone beside its landing, the trial g140)
+src/scenes/escape/event-cues-take.test.ts 106 s (the escape cues builder's own runs on its machine, Dec 14, 2026, never alone: 5 cases, 106.23 s in a run of 42 files on e15c864760f19ff4313e2f390db36b66ab8d0a1c, 105.53 s in a run of 384 files on its parent 81520ce2946b9523fa62ac3dd25960fc0b3453d8)
+src/scenes/escape/grit.test.ts 69 s (the escape cues builder's own runs on its machine, Dec 14, 2026, on 04c556fbc70072108dc7eff527d8c4c0f8263baa: 20 cases, 68.90 s alone, 68.02 s in a run of 385 files)
+src/walk/setback-once.test.ts 49 s (vine drift's own run alone on the tree of the commit that wrote this row, Dec 14, 2026: 67 cases, 49.21 s; moved here from the quick set by the lead's word VD-20)
+src/scenes/flooded/shut.test.ts 75 s (flooded's own run on the files of agent/flooded-floor-shut, Dec 14, 2026: 24 cases, 2 of them expected fails by the tool's own mark, 75.24 s whole; one casting a set, about 28 s the film set and 23 s the rough set, the further aims about 11 s and 8 s more)
+src/scenes/escape/farthest.test.ts 128 s (the escape cues builder's own runs on its machine, Dec 15, 2026: 24 cases, 127.61 s alone; 16 cases, 92.30 s alone, before the variant's 8)
+tests/core/things-ahead.test.ts 326 s (the gate checks builder's own runs alone on its machine, Dec 15, 2026: 6 cases, 326.48 s; the take once in node with the page's list read at every tick; here by the lead's word of 2:52 AM MT, Dec 15)
+tests/core/over-canvas-page.test.mjs 25 s (the start page builder's own run at join 12 of train 4, Dec 15, 2026, the name VITEST_MAX_WORKERS=1 and the word --maxWorkers=1 both typed: 4 cases, 24.72 s; before it 17 s, its own run of Dec 14, 2026: 16.95 s alone; it stands here by its seconds and by its kind, the lead's ruling SP-14: it builds a site and starts a browser; written anew by the lead's word TX-16)
+tests/core/why-no-session-page.test.mjs 75 s (the start page builder's own run on its machine, Dec 15, 2026: 9 cases, 74.85 s alone at one worker, on the tree of the commit of the yes between two bounds before it was made; with 8 cases it was 72.65 s, with its first 5 cases alone 43.35 s; it stands here by its kind, the lead's ruling SP-14: it builds a site and starts a browser)
+tests/world/texels-truth.test.mjs 20 s (the texels view builder's own run on its machine at join 11 of train 4, eaaa0d305beb0742cd284eda92d9fb3a6566869a, Dec 15, 2026, one worker typed: 10 cases, 19938 ms alone; under 20 s, it stands here by its kind: it builds a site and starts a browser; moved here from the quick set by the lead's word TX-16)
+tests/tools/sound-scratch.test.mjs 35 s (the gate checks builder's own run on its machine at join 15 of train 4, 0fdfb451a4a23e92b62e4eca8bbe4eb82113498c, Dec 15, 2026, one worker typed, no network and no sound credential set: 3 cases, 35.26 s alone; it stands here by its seconds; moved here from the quick set by the lead's word TX-17)
+src/hands/stones.test.ts 47 s (the texels view builder's own run on its machine at the head of agent/lists-mend before this row, ae2d76078523a5aa2a624204da662c737dc703f6, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 18 cases, 46.54 s alone, the whole run 48.73 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-19)
+tests/tools/render-local-cuts.test.mjs 48 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 68 cases, 48.12 s alone, the whole run 49.10 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
+tests/core/flash.test.ts 47 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 6 cases, 47.11 s alone, the whole run 49.75 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
+tests/tools/kept-take-held.test.mjs 47 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 4 cases, 47.08 s alone, the whole run 48.60 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
+tests/creatures/spider-mercy.test.ts 36 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 5 cases, 36.14 s alone, the whole run 38.75 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
+src/walk/doorrolls.test.ts 25 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 5 cases, 24.54 s alone, the whole run 26.39 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
+src/scenes/escape/gap-corner.test.ts 22 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 4 cases, 21.70 s alone, the whole run 23.70 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
+src/walk/edges.test.ts 20 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 6 cases, 1 of them an expected fail by the tool's own mark, 20.32 s alone, the whole run 32.47 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
+src/walk/arrival.test.ts 20 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 10 cases, 20.22 s alone, the whole run 21.81 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
+src/scenes/escape/event-cues.test.ts 20 s (the texels view builder's own run on its machine at join 20 of train 4, f19742a6017797d856ae08cff6452cfd6d9effb2, Dec 15, 2026, one worker typed, the name VITEST_MAX_WORKERS=1: 20 cases, 20.10 s alone, the whole run 25.43 s; it stands here by its seconds; moved here from the quick set by the lead's word TX-24)
 tests/core/flash-session-emulator.test.mjs 60 s (session-walker's own run on the tree of the commit that moves its case to the dark, Dec 14, 2026: 1 case, 59.76 s; before that on c771ec989 57.07 s; a headset emulator page file on the built site; not run in the lead's clone)
 tests/hands/hands-frame-emulator.test.mjs 357 s (session-walker's own run on the tree of the commit that brings its fourth case, Dec 14, 2026: 4 cases, 357.30 s; with 3 cases on b12dd9a7e 247.10 s; a headset emulator page file on the built site; not run in the lead's clone)
 tests/core/hint-height-emulator.test.mjs 205 s (session-walker's own run on f510ccbe5, Dec 14, 2026: 3 cases, 204.85 s; a headset emulator page file on the built site; not run in the lead's clone)

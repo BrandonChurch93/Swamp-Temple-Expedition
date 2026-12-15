@@ -18,6 +18,16 @@
  */
 export const LOADING_WORDS = 'The swamp is loading: about 165 MB, a minute or more.';
 
+/**
+ * The count of the world's model files beside the loading line, in an element of its own (index.html,
+ * `#loadingFiles`; the lead's word SP-6 of Dec 14, 2026, point 2). The script puts the numbers in for the names in
+ * braces (src/capture/loading.ts, filesLine). What is counted is the files of the models alone (src/core/models.ts,
+ * fileCounts), not the sheets and tables beside them, and the sentence says so (the lead's word SP-11 of Dec 14,
+ * 2026, point 2). The second sentence is added only where a file failed.
+ */
+export const FILES_LOADED_WORDS = '{loaded} of {files} model files loaded.';
+export const FILES_NOT_LOADED_WORDS = '{failed} did not load.';
+
 /** What the script adds to the loading line where no first view stands (an address of the review menu, mode=live): there the walk starts by itself. */
 export const STARTS_BY_ITSELF_WORDS = 'The walk starts by itself when it is ready.';
 
@@ -27,6 +37,9 @@ export const BEGIN_WORDS = 'Begin the expedition';
 /** The two small buttons under it (kit/02-SUBJECT.md, The page). */
 export const HOW_TO_MOVE_WORDS = 'How to move';
 export const CREDITS_WORDS = 'Credits';
+
+/** The link under the lines of the Credits: it opens the file of the built site that holds each package's licence whole (src/build/notices.ts). */
+export const NOTICES_LINK_WORDS = 'The licences of these packages, in full';
 
 /** The small button beside Begin where the browser offers a headset session: it starts the walk on the flat screen and asks no session. */
 export const ON_THIS_SCREEN_WORDS = 'Walk on this screen instead';
@@ -40,6 +53,22 @@ export const READY_WORDS = 'The walk is ready.';
  * begins with the config's `name`.
  */
 export const WALKED_ELSEWHERE_WORDS = "Swamp Temple Expedition is walked at a computer with keys and a mouse, or in a headset's own browser.";
+
+/**
+ * Why no headset session can start here, where the browser has a headset interface and this page may not use it
+ * (src/capture/why-no-session.ts, case b; the lead's words SP-8, SP-28 and SP-29 of Dec 14, 2026). Each says what
+ * the page has read and gives no cause it has not read:
+ *   IN_ANOTHER_PAGE_WORDS where the page stands inside another page; the link beside it, with the words
+ *     OPEN_BY_ITSELF_WORDS, holds the page's own address and opens it in a tab of its own;
+ *   POLICY_FORBIDS_WORDS where the page is the top page and its policy was read as forbidding the feature;
+ *   BROWSER_REFUSED_WORDS where the page is the top page and the browser refused the question.
+ * No link stands beside the last two. None is said in place of a walk: at a computer the flat walk begins as it
+ * does elsewhere.
+ */
+export const IN_ANOTHER_PAGE_WORDS = 'This address is shown inside another page, and there it cannot start a headset session.';
+export const OPEN_BY_ITSELF_WORDS = 'Open this address in a tab of its own';
+export const POLICY_FORBIDS_WORDS = 'The policy of this page does not allow it to start a headset session.';
+export const BROWSER_REFUSED_WORDS = 'This browser refused to say whether a headset session can start at this address.';
 
 /** What the still of the first view is, for a reader that sees no picture (its alt text). */
 export const STILL_ALT_WORDS = 'A still of the landing, where the walk begins.';

@@ -15,7 +15,7 @@ import { cutToPaths, gatherConfigPaths, pathsForFolders } from './src/build/page
 import { unitBoxes, viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
 import { creditsForPage } from './src/build/credits.ts';
-import { stillOf } from './src/build/page-still.ts';
+import { markupWithStill, stillOf } from './src/build/page-still.ts';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { packSite } from './src/build/pack-site.ts';
 import { soundStepOfTheBuild } from './src/build/sound-packs.ts';
@@ -77,6 +77,24 @@ function showcaseFacts(): Plugin {
         credits: creditsForPage(readFileSync(resolve(root, 'CREDITS.md'), 'utf8')),
       };
       return `export const page = ${JSON.stringify(page)};\nexport const build = ${JSON.stringify(build)};\n`;
+    },
+  };
+}
+
+/**
+ * The still of the first view in the page's own markup (src/build/page-still.ts, markupWithStill): where the
+ * config names one, index.html leaves the build with the path in its one img, so the page asks for the picture
+ * as its markup is read. The path is checked as the page's facts check it: a file that is not there fails the build.
+ * The step writes into the repository's own index.html alone, known by the path of the file the build hands it,
+ * and fails loudly there; any other page built with these plugins (a site of the tests with a page of its own) is
+ * left as it is (the lead's word SP-19 of Dec 14, 2026).
+ */
+function stillInMarkup(): Plugin {
+  return {
+    name: 'showcase-still-in-markup',
+    transformIndexHtml(html, ctx) {
+      if (resolve(ctx.filename) !== resolve(root, 'index.html')) return html;
+      return markupWithStill(html, stillOf(readRawConfig(root), (path) => existsSync(resolve(root, PUBLIC_DIR, path))));
     },
   };
 }
@@ -231,7 +249,7 @@ function soundPacks(): Plugin {
 export default defineConfig({
   root,
   base: './',
-  plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices(), mouseOfTheBuild(), packedModels(), soundPacks()],
+  plugins: [showcaseFacts(), showcaseWorld(), stillInMarkup(), thirdPartyNotices(), mouseOfTheBuild(), packedModels(), soundPacks()],
   // What the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders): the files of the
   // build's own pipeline, copied into the site, each at its path under that folder; a model among them is then
   // written again smaller, with the same corners and triangles (packedModels(), above). They are no

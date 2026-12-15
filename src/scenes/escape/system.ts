@@ -9,7 +9,7 @@ import type { Floor, Ground, Place, Shape, System, Vec3, Water, World } from '..
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { allMechanisms, buildWalkTable } from '../../walk/table.ts';
-import { inside, topOf } from '../../walk/geometry.ts';
+import { gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
 import { standingRiseMps, waterNext } from '../../walk/timing.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, rowsBetween, METHOD, partId, report, routeAreas, slotAt, statesOf, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
@@ -21,6 +21,10 @@ import { BY_WALKER, KIND, START_UNIT_KEY } from '../logrun/words.ts';
 import { doorState, gapPoint, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
 import { thingOf } from '../area.ts';
 import type { MovingShape } from '../../walk/contract.ts';
+import type { Stream } from '../../core/random.ts';
+import { overheadRoots, type OverheadRoot } from './overhead.ts';
+import { gritMarksNext, gritOf, gritsOf, withGritMarks, type Grit } from './grit.ts';
+import { eventCuesOf, fromWay, mayRattle, rattleTicks, withWhipped, type Shook, type Whipped } from './shudder.ts';
 
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
 
@@ -40,8 +44,36 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * `kept`: true from the tick the walker is through the gap of the round door until that door is shut for good;
  * the sheet of the last room is drawn as it stood for so long, neither rising nor falling (the lead's ruling of
  * Dec 3, 2026, 11:58 AM MT: the sheet never goes at once where he can see it).
+ * And two keys that are there only while they say something (`eventCuesNext`): `owed`, the cues at events that
+ * the runs of the room he is in have still to give, and `shook`, the last shudder given, for as long as its
+ * rattle lasts (./shudder.ts). A slot at rest, made at once or put back bears neither.
+ * And a third of the same kind: `grit`, the marks of the bursts of grit that fall with the small debris, two at
+ * most, each for as long as its burst is handed (./grit.ts). A slot at rest, made at once or put back bears none.
+ * And a fourth: `whipped`, the last whip of a root (E10) and the one root it was given at, for as long as that
+ * root rattles from it (./shudder.ts; the lead's ruling EC-6, point 6). A slot at rest, made at once or put back bears none.
+ * And a fifth: `owedM`, what the walker owes the room's water, in metres along the way out (the farthest, in the
+ * step below; the lead's rulings EC-42 and EC-43 of Dec 15, 2026). It is there only where it is above none: a slot
+ * at rest, made at once or put back, and the slot of one who owes nothing bear none.
  */
-export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean }
+export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; owedM?: number; boatM: number; fell: string[]; fallen: number[]; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean; owed?: OwedCue[]; shook?: Shook; grit?: Grit[]; whipped?: Whipped }
+
+/**
+ * The most the walker can owe a room's water, in metres along the way out (`EscapeSlot.owedM`; the lead's ruling
+ * EC-42 of Dec 15, 2026, point 4: 0.5 m, and no other bound is measured). The escape's own number, set by the build
+ * and read in this one row; a key of config/showcase.json may follow on the lead's word (EC-43, point 5), and this
+ * row is then the one place that reads it.
+ */
+const OWED_BOUND_M = 0.5;
+
+/** The three cues that the escape gives at events of its own in each run inside the temple, by what they are. */
+export type EventCue = 'shudder' | 'debris' | 'roots';
+
+/**
+ * A cue at an event that a run still owes: which of the three, the run's act in the table, the room of that run
+ * (its place in the rooms), the tick it is due at, and the run's two draws of the stream: the side of the way the
+ * debris lies on (1 or -1) and the whole number the rattle's phases come from.
+ */
+export interface OwedCue { cue: EventCue; run: string; room: number; tick: number; side: number; phase: number }
 
 /** The id of the side that steers a walker into the last gap of the round door. */
 export const GAP_STEER = 'escape.gapSteer';
@@ -556,6 +588,225 @@ export function fallActs(world: Pick<World, 'sources' | 'table'>): string[] {
   }, world.sources);
 }
 
+/** The names in the sound list of the three cues at events (the list's and the table's ids; none is written here). */
+const EVENT_CUE_NAMES: Record<EventCue, string> = { shudder: 'Shudder', debris: 'Small debris patters down', roots: 'Roots whip and snap overhead' };
+
+/**
+ * The three cues at events by their ids in the sound list, each a cue of the walk's row whose cues the walk
+ * leaves to this system at its own events (`cuesAtEvents`, as `fallCues` above reads the two of the blocks).
+ */
+export function eventCueIds(world: Pick<World, 'sources' | 'table'>): Record<EventCue, string> {
+  return kept(world.table, 'the cues at events', () => {
+    const left = allMechanisms(world.table).filter((m) => m.cuesAtEvents).flatMap((m) => m.cues ?? []);
+    const named = (name: string): string => {
+      const cue = world.sources.cues.find((c) => c.name === name);
+      if (!cue) throw new Error(`The escape: the sound list has no cue named "${name}", and a run inside the temple gives it.`);
+      if (!left.includes(cue.id)) throw new Error(`The escape: no row of the walk's table leaves "${name}" (${cue.id}) to the unit's system at its own events, and a run inside the temple gives it.`);
+      return cue.id;
+    };
+    return { shudder: named(EVENT_CUE_NAMES.shudder), debris: named(EVENT_CUE_NAMES.debris), roots: named(EVENT_CUE_NAMES.roots) };
+  }, world.sources);
+}
+
+/**
+ * The runs of the escape inside the temple: the acts that set off the walk's row marked `cuesAtEvents` ("what
+ * falls goes with every run inside the temple, from the altar to the round door") and lead into a room.
+ */
+export function runActs(world: World): string[] {
+  return kept(world.table, 'the runs inside the temple', () => {
+    const rows = allMechanisms(world.table).filter((m) => m.cuesAtEvents).flatMap((m) => m.setOffBy);
+    const acts = world.table.areas.flatMap((a) => a.acts);
+    return [...new Set(rows)].filter((id) => { const row = acts.find((r) => r.id === id); return row !== undefined && roomAt(world, row.to) >= 0; });
+  }, world.sources);
+}
+
+/**
+ * What a run inside the temple owes, from the tick it begins at (the lead's order EC-1 of Dec 14, 2026, rider 2:
+ * "one E11, then one E09, then, only where rider 3 allows it, one E10. Each has a tick of its own, later than the
+ * tick the run begins, from the seeded random the tree already uses and from numbers in config/showcase.json"):
+ * the shudder after its seconds, the small debris after its seconds from the shudder, and, in a room whose made
+ * parts hold roots overhead (./overhead.ts), the roots after their seconds from the debris. Five draws of the
+ * stream, always in this order, whatever the room: the three waits, the side of the debris, the rattle's number.
+ */
+export function owedBy(world: World, run: Pick<ActRow, 'id' | 'to'>, atTick: number, stream: Stream): OwedCue[] {
+  const numbers = eventCuesOf(world.sources);
+  const room = roomAt(world, run.to);
+  if (numbers === undefined || room < 0) return [];
+  const hz = world.sources.config.clock.tickHz;
+  const after = (least: number, most: number): number => Math.max(1, Math.round(stream.range(least, most) * hz));
+  const shudder = atTick + after(numbers.shudderLeastSeconds, numbers.shudderMostSeconds);
+  const debris = shudder + after(numbers.debrisLeastSeconds, numbers.debrisMostSeconds);
+  const roots = debris + after(numbers.rootsLeastSeconds, numbers.rootsMostSeconds);
+  const side = stream.next() < 0.5 ? -1 : 1;
+  const phase = stream.int(0, 0x7ffffffe);
+  const owed = (cue: EventCue, tick: number): OwedCue => ({ cue, run: run.id, room, tick, side, phase });
+  const hasRoots = overheadRoots(world.sources, roomsOf(world)[room].area.unit).length > 0;
+  return [owed('shudder', shudder), owed('debris', debris), ...(hasRoots ? [owed('roots', roots)] : [])];
+}
+
+/** How far it is from one point of the way that is tried for the debris to the next, in metres: a quarter of a metre. */
+const DEBRIS_STEP_M = 0.25;
+
+/** Every solid of the layout that fills its box, with its shape seen from above and its underside and top: all but the empty spaces. */
+function fullSolids(sources: WalkSources): { shape: Shape; bottom: number; top: number }[] {
+  return kept(sources, 'escape/the solids that fill their boxes', () => routeAreas(sources).flatMap((area) => area.solids.filter((s) => s.kind !== KIND.void && s.size !== undefined).map((s) => {
+    const shape = walkShape(s);
+    const [bottom, top] = shape.kind === 'box' ? [shape.centre[1] - shape.size[1] / 2, shape.centre[1] + shape.size[1] / 2] : [shape.centre[1] - shape.heightM / 2, shape.centre[1] + shape.heightM / 2];
+    return { shape, bottom, top };
+  })));
+}
+
+/** Whether a point lies in a solid of the layout, as the layout places it. */
+export const inSolid = (sources: WalkSources, p: readonly number[]): boolean => fullSolids(sources).some((s) => p[1] >= s.bottom && p[1] <= s.top && inside(s.shape, p[0], p[2]));
+
+/** Whether a solid of the layout stands within so many metres of a point, seen from above, between two heights: one that only meets a height from under or from over stands in neither. */
+export const solidNear = (sources: WalkSources, x: number, z: number, withinM: number, lowYM: number, highYM: number): boolean => fullSolids(sources).some((s) => s.top > lowYM + 1e-6 && s.bottom < highYM - 1e-6 && gapTo(s.shape, x, z) <= withinM);
+
+/** Whether a point lies inside the temple: within the box of a room of the escape, and on no side of it. */
+export const inTemple = (world: World, p: readonly number[]): boolean => roomsOf(world).some((r) => { const b = boundsOf(r.area); return [0, 1, 2].every((k) => p[k] > b.min[k] && p[k] < b.max[k]); });
+
+/** Where the temple ends along the way out: the end of the last room's stretch, the last point of the way inside it. */
+export const templeEndM = (world: World): number => { const rooms = roomsOf(world); return rooms.length === 0 ? 0 : rooms[rooms.length - 1].endM; };
+
+/**
+ * The place the small debris (E09) is heard from at the tick of its event, or nothing where there is none (the
+ * lead's ruling EC-3, points 3 (a) and U5): beside the way and never over it. The point of the way out
+ * `debrisAheadM` ahead of the walker (of the room's point, where he stands behind it), held back to the last
+ * point of the way inside the temple; `debrisOverM` over the way's floor there; and off the way's line by
+ * `debrisBesideM`, to the side the run drew, or to the other where the first is not free. A place is free where
+ * it lies inside the temple, in no solid of the layout, no nearer to any stretch of the way's line than
+ * `debrisBesideM`, and at least a body's width from the walker's feet, seen from above. Where the first point is
+ * not free on either side, the next point ahead is tried, a quarter of a metre on, as far as the temple's end;
+ * then the points back toward the walker, never behind him. With no free place the cue is not given.
+ */
+export function debrisPlace(world: World, room: number, feet: readonly number[], side: number): Vec3 | null {
+  const numbers = eventCuesOf(world.sources);
+  const of = roomsOf(world)[room];
+  if (numbers === undefined || of === undefined) return null;
+  const way = wayOut(world.sources);
+  const body = world.sources.config.walk.bodyWidthM;
+  const fromM = Math.max(alongOf(way, feet), alongOf(way, of.point));
+  const endM = templeEndM(world);
+  const firstM = Math.min(fromM + numbers.debrisAheadM, endM);
+  const tried: number[] = [];
+  for (let m = firstM; m <= endM + 1e-9; m += DEBRIS_STEP_M) tried.push(Math.min(m, endM));
+  for (let m = firstM - DEBRIS_STEP_M; m >= fromM - 1e-9; m -= DEBRIS_STEP_M) tried.push(m);
+  for (const m of tried) {
+    const on = pointAlong(way, m);
+    const [a, b] = [pointAlong(way, Math.max(0, m - 1e-3)), pointAlong(way, m + 1e-3)];
+    const length = Math.hypot(b[0] - a[0], b[2] - a[2]);
+    if (!(length > 0)) continue;
+    // Across the way's line, seen from above: to the left of the way he goes for one side, to the right for the other.
+    const across = [-(b[2] - a[2]) / length, (b[0] - a[0]) / length];
+    for (const to of [side, -side]) {
+      const p: Vec3 = [on[0] + across[0] * to * numbers.debrisBesideM, on[1] + numbers.debrisOverM, on[2] + across[1] * to * numbers.debrisBesideM];
+      if (!inTemple(world, p) || inSolid(world.sources, p)) continue;
+      if (fromWay(way, p[0], p[2]) < numbers.debrisBesideM - 1e-9) continue;
+      if (Math.hypot(p[0] - feet[0], p[2] - feet[2]) < body) continue;
+      return p;
+    }
+  }
+  return null;
+}
+
+/**
+ * The place the roots overhead (E10) are heard from at the tick of their event: the middle of the underside of
+ * the box of such a root of the room (./overhead.ts), the first one ahead of the walker along the way out (of the room's point,
+ * where he stands behind it), or the last one behind him where none lies ahead. Nothing in a room with none.
+ */
+export function rootsPlace(world: World, room: number, feet: readonly number[]): Vec3 | null {
+  return rootsAt(world, room, feet)?.p ?? null;
+}
+
+/** The one root overhead that the roots' cue (E10) is given at, with the cue's place at it (`rootsPlace`). Nothing in a room with none. */
+export function rootsAt(world: World, room: number, feet: readonly number[]): { root: OverheadRoot; p: Vec3 } | null {
+  const of = roomsOf(world)[room];
+  if (of === undefined) return null;
+  const way = wayOut(world.sources);
+  const fromM = Math.max(alongOf(way, feet), alongOf(way, of.point));
+  const roots = overheadRoots(world.sources, of.area.unit).map((r) => { const p: Vec3 = [(r.min[0] + r.max[0]) / 2, r.min[1], (r.min[2] + r.max[2]) / 2]; return { root: r, p, m: alongOf(way, p) }; }).sort((x, y) => x.m - y.m);
+  if (roots.length === 0) return null;
+  const at = roots.find((r) => r.m >= fromM) ?? roots[roots.length - 1];
+  return { root: at.root, p: at.p };
+}
+
+/**
+ * The slot with what it owes and its last shudder written in, each without its key while it says nothing; and
+ * with the marks of its bursts of grit (./grit.ts), none where none is named: a slot put back bears none.
+ * The mark of its last whip of a root is written in the same way, and is gone where none is named.
+ */
+export function withEventCues(slot: EscapeSlot, owed: readonly OwedCue[], shook: Shook | undefined, grits: readonly Grit[] = [], whipped?: Whipped): EscapeSlot {
+  return withWhipped(withOwedAndShook(slot, owed, shook, grits), whipped);
+}
+
+function withOwedAndShook(slot: EscapeSlot, owed: readonly OwedCue[], shook: Shook | undefined, grits: readonly Grit[]): EscapeSlot {
+  const sameOwed = (slot.owed ?? []).length === owed.length && owed.every((o, i) => o === slot.owed![i]);
+  const sameShook = slot.shook === shook || (slot.shook !== undefined && shook !== undefined && slot.shook.tick === shook.tick && slot.shook.unit === shook.unit && slot.shook.phase === shook.phase);
+  if (sameOwed && sameShook) return withGritMarks(slot, grits);
+  const { owed: _owed, shook: _shook, ...rest } = slot;
+  return withGritMarks({ ...rest, ...(owed.length > 0 ? { owed: owed.map((o) => ({ ...o })) } : {}), ...(shook ? { shook: { tick: shook.tick, unit: shook.unit, phase: shook.phase } } : {}) }, grits);
+}
+
+/**
+ * The cues at events in one tick (the lead's orders EC-1, riders 1 to 4, and EC-3, point 3, of Dec 14, 2026).
+ * `taken` are the rows of the table the walk took since the tick before; `landed` says that a cue of a block was
+ * given in this tick. A run among the rows owes its cues from this tick on (`owedBy`), each due at a later tick:
+ * none is given at the tick a run begins. What the runs of another room owed is dropped: the slot keeps only what
+ * the room of its state owes, so nothing is given for a room he has left, by a run of another room or through the
+ * round door (point 3 (b)). Of what is due, one cue is given in a tick, the earliest first, and none in a tick a
+ * block lands in: no two cues of the walk's row of what falls share a tick, and a cue that waits is given at the
+ * next free tick. The shudder has no place; the debris and the roots are given at their places as the tick has
+ * the walker (`debrisPlace`, `rootsPlace`), and one that has no place is not given, takes no tick and is told in
+ * `without`. The last shudder is kept for as long as its rattle lasts, for the rooms' folders to read
+ * (./shudder.ts). Nothing of the walker is changed, and nothing of the water, the blocks or the boat.
+ * With the small debris a burst of grit begins at its place (./grit.ts; the lead's order EC-4, point 3): its mark
+ * is kept while the burst is handed, with the height it ends at as the tick has the water and with the part of its
+ * square that is free of the layout's solids; a run of another room and the round door passed take the mark away,
+ * and a set-back takes every one. Where the walker stands ends no burst: the rooms leave out the grains near his eyes.
+ * With the roots overhead the one root the cue is given at is marked (`whipped`), where it may rattle, and kept for
+ * as long as its rattle lasts, for its room's folder to read (./shudder.ts; the lead's ruling EC-6, point 6).
+ */
+export function eventCuesNext(slot: EscapeSlot, taken: readonly Pick<ActRow, 'id' | 'to'>[], tick: { tick: number; world: World; walker: { feet: readonly number[] }; stream(part?: string): Stream }, landed: boolean): { slot: EscapeSlot; give: { cue: string; p?: Vec3; owed: OwedCue }[]; dropped: OwedCue[]; without: OwedCue[] } {
+  const world = tick.world;
+  const numbers = eventCuesOf(world.sources);
+  if (numbers === undefined) return { slot: withEventCues(slot, [], undefined), give: [], dropped: [], without: [] };
+  const runs = runActs(world);
+  let owed: OwedCue[] = slot.owed ?? [];
+  for (const row of taken) if (runs.includes(row.id)) owed = [...owed, ...owedBy(world, row, tick.tick, tick.stream(`cues at events/${row.id}`))];
+  const room = roomAt(world, slot.at);
+  const dropped = owed.filter((o) => o.room !== room);
+  if (dropped.length > 0) owed = owed.filter((o) => o.room === room);
+  const hz = world.sources.config.clock.tickHz;
+  let shook = slot.shook !== undefined && tick.tick - slot.shook.tick > rattleTicks(numbers, hz) ? undefined : slot.shook;
+  let whipped = slot.whipped !== undefined && tick.tick - slot.whipped.tick > rattleTicks(numbers, hz) ? undefined : slot.whipped;
+  const give: { cue: string; p?: Vec3; owed: OwedCue }[] = [];
+  const without: OwedCue[] = [];
+  while (!landed && give.length === 0) {
+    // The earliest of what is due; of two due at one tick, the one owed longer.
+    let first = -1;
+    for (let i = 0; i < owed.length; i += 1) if (owed[i].tick <= tick.tick && (first < 0 || owed[i].tick < owed[first].tick)) first = i;
+    if (first < 0) break;
+    const due = owed[first];
+    owed = owed.filter((_o, i) => i !== first);
+    const ids = eventCueIds(world);
+    if (due.cue === 'shudder') {
+      give.push({ cue: ids.shudder, owed: due });
+      shook = { tick: tick.tick, unit: roomsOf(world)[due.room].area.unit, phase: due.phase };
+    } else {
+      const at = due.cue === 'roots' ? rootsAt(world, due.room, tick.walker.feet) : null;
+      const p = due.cue === 'debris' ? debrisPlace(world, due.room, tick.walker.feet, due.side) : (at?.p ?? null);
+      if (p) give.push({ cue: ids[due.cue], p, owed: due });
+      else without.push(due);
+      // The whip is heard and not seen: the one root it is given at rattles from this tick, where it may (`mayRattle`).
+      if (at && mayRattle(world.sources, at.root, numbers)) whipped = { tick: tick.tick, unit: at.root.unit, part: at.root.part, phase: due.phase };
+    }
+  }
+  // The grit: a burst at each place the small debris is given from in this tick, seeded by the draw of its run; it ends at the floor of the way there, or at the sheet where that stands higher.
+  const grits = gritMarksNext(gritOf(world.sources), gritsOf(slot), { tick: tick.tick, tickHz: hz, unit: roomsOf(world)[room]?.area.unit, bodyWidthM: world.sources.config.walk.bodyWidthM, besideM: numbers.debrisBesideM },
+    give.flatMap((g) => (g.owed.cue === 'debris' && g.p ? [{ p: g.p, seed: g.owed.phase }] : [])), (p) => Math.max(p[1] - numbers.debrisOverM, sheetAt(slot, world, p[0], p[2])), (x, z, withinM, lowYM, highYM) => solidNear(world.sources, x, z, withinM, lowYM, highYM));
+  return { slot: withEventCues(slot, owed, shook, grits, whipped), give, dropped, without };
+}
+
 /** The height the walker stands at on the boat: that of the first point of the way out that lies on the boat as it waits. */
 export function deckYM(sources: WalkSources): number {
   const boat = boatOf(sources);
@@ -658,10 +909,10 @@ export function reachOf(slot: EscapeSlot, world: World): Reach[] {
  * and no block is made at once before his eyes. (A slot made at once, at a preset or behind a set-back, goes by
  * `follow` and has its rows behind it.)
  */
-function walked(slot: EscapeSlot, world: World, at: string): EscapeSlot {
+function walked(slot: EscapeSlot, world: World, at: string, taken?: ActRow[]): EscapeSlot {
   if (slot.at === at) return slot;
   let next = slot;
-  for (const row of rowsBetween(world.table, slot.at, at)) next = { ...mechanism.on({ ...next, at: row.from }, row, world), at: row.to };
+  for (const row of rowsBetween(world.table, slot.at, at)) { next = { ...mechanism.on({ ...next, at: row.from }, row, world), at: row.to }; taken?.push(row); }
   return { ...next, at };
 }
 
@@ -710,9 +961,11 @@ export const system: System<EscapeSlot> = {
   make: (at) => sunkAtMake({ ...slotAt(mechanism, at.world, at.seed, at.table.at), alongM: alongOf(wayOut(at.world.sources), at.walker.feet) }, at),
   step(before, tick) {
     const world = tick.world;
-    let slot = walked(before, world, tick.table().at);
+    // The rows of the table that the walk took since the tick before, as they are taken: a run among them owes its cues at events (`eventCuesNext`).
+    const taken: ActRow[] = [];
+    let slot = walked(before, world, tick.table().at, taken);
     report(tick, reachOf(slot, world), (_reach, row) => { const next = mechanism.on(slot, row, world); slot = { ...next, at: row.to }; });
-    slot = walked(slot, world, tick.table().at);
+    slot = walked(slot, world, tick.table().at, taken);
     // The sheet kept since he went through the gap is drawn no more once the round door is shut for good; the door
     // is the gate's, read as it stood a tick ago (and a world with no gate has no door to see it through).
     if (slot.kept) {
@@ -721,15 +974,57 @@ export const system: System<EscapeSlot> = {
     }
     const at = tick.table().at;
     const alongM = alongOf(wayOut(world.sources), tick.walker.feet);
+    // Whose move the water counts (the lead's rulings EC-32, EC-42, EC-43 and EC-45 of Dec 15, 2026). THE ONE RULE: in
+    // every tick his own move is his feet less the move his head made inside the rig in that tick; those moves are summed
+    // along the way out while a room's water stands, and the water holds for him only in a tick with a push and only for
+    // what takes that sum past its farthest, what he owes being never above OWED_BOUND_M (the farthest, below).
+    // The head's move inside the rig is read from the walk's own two places of the head in the rig (src/walk/state.ts):
+    // the one before, turned by this tick's turn, and the one now. A real step and a lean are the same move of the head
+    // inside the rig and earn no time from the water; where a wall takes a lean, his feet stay and the sum moves by the
+    // lean, back at a wall ahead of him and forward at a wall behind him.
+    // The opening this shuts (one who lets go, leans his head forward into a wall and pushes again) is MEASURED shut at
+    // one wall alone, the pier beside the stair top (./farthest.test.ts, four lean walkers), and claimed at no other.
+    // `alongM`, the place under his head, stays what the slot keeps and where the floor ahead of his eyes is read.
+    const [was, now] = [tick.before.walker, tick.walker];
+    const [wasX, wasZ] = turned(was.feet[0] - was.rig.p[0], was.feet[2] - was.rig.p[2], tick.inputs.turnDeg);
+    const [nowX, nowZ] = [now.feet[0] - now.rig.p[0], now.feet[2] - now.rig.p[2]];
+    const pushes = tick.inputs.move.forward !== 0 || tick.inputs.move.right !== 0;
+    const ownM = pushes ? alongOf(wayOut(world.sources), [now.feet[0] - (nowX - wasX), now.feet[1], now.feet[2] - (nowZ - wasZ)]) : alongOf(wayOut(world.sources), was.feet);
     const room = roomsOf(world)[slot.water];
+    // The farthest (the lead's rulings EC-42, EC-43 and EC-45 of Dec 15, 2026). While a room's water stands, his own
+    // moves along the way out are summed with their sign (`sumGainM`: in every tick, with a push or without, his feet
+    // less the move of his head in the rig), and a tick with a push has a gain only by what takes that sum past its
+    // farthest. Kept as one number, what he owes (`owedM`): the farthest less the sum, never below none and never above
+    // OWED_BOUND_M. The sum runs in every tick in which a room's water stands, whether that water rises, climbs by its
+    // ease or is held by the stand after a set-back. It begins anew at none where no room's water stands (before the
+    // escape and outside, and behind the round door while the sheet is kept), where the room's water changes, at a
+    // set-back (`putBack`) and at rest. The slot holds the number only where it is above none, so that the slot of one
+    // who owes nothing reads as it did before the rule.
+    // Known and accepted (the lead's ruling EC-45, point 6), three things. A wall at his back that takes his lean or his
+    // step back is a gain with no push: it holds no water in that tick, yet it pays what he owes, so one who paces more
+    // than the bound between a wall ahead and a wall behind earns his whole span. The first push at a wall counts whole,
+    // since nothing is owed yet: once at a wall, and once more each time the sum is set to none. And the slow walker who
+    // lets go of the stick may carry a number under 0.0005 m for a few ticks, with no change of any count.
+    const waterStands = room !== undefined && !slot.kept;
+    const owedWasM = waterStands && before.water === slot.water && !before.kept ? slot.owedM ?? 0 : 0;
+    const ownGainM = ownM - slot.alongM;
+    const overM = Math.max(0, ownGainM - owedWasM);
+    // The water is handed nothing in a tick with no push (`ownGainM` is none there); the sum takes that tick as it takes any other.
+    const sumGainM = alongOf(wayOut(world.sources), [now.feet[0] - (nowX - wasX), now.feet[1], now.feet[2] - (nowZ - wasZ)]) - slot.alongM;
+    const owedM = waterStands ? Math.min(OWED_BOUND_M, Math.max(0, owedWasM - sumGainM)) : 0;
     // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
     // While the sheet climbs to the room's floor it goes by the ease of its climb and by no walker; from there it
     // rises as walk's rule has it, at the rate set when he came in.
-    const rises = !slot.kept && room !== undefined && risesAt(room, at);
+    // In a tick in which the stand after a set-back holds him (the walk's own test, src/walk/state.ts: a flash that runs, or
+    // WalkerPart.stands, read from the state before the step) the water is not stepped at all: it keeps its level and the
+    // count of its climb, whatever set him back, and rises again in the first tick the walk holds him no more. The stand
+    // is not his choice (the lead's rulings EC-22, EC-25 and EC-27 of Dec 14, 2026).
+    const stood = tick.before.walker.flashTicks > 0 || tick.before.walker.stands !== undefined;
+    const rises = !slot.kept && room !== undefined && risesAt(room, at) && !stood;
     const climbedTicks = rises && climbing(slot) ? slot.climbedTicks + 1 : slot.climbedTicks;
     const surfaceYM = !rises ? slot.surfaceYM
       : climbing(slot) ? Math.max(slot.surfaceYM, slot.climbFromYM + (slot.climbToYM - slot.climbFromYM) * eased(climbedTicks / slot.climbTicks))
-      : waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, slot.riseMps, eyesAhead(world, room, alongM, tick.walker.head.p[1] - tick.walker.feet[1]));
+      : waterNext(world, slot.surfaceYM, tick.walker.head.p[1], overM, slot.riseMps, eyesAhead(world, room, alongM, tick.walker.head.p[1] - tick.walker.feet[1]));
     const length = lengthOf(boatOf(world.sources).line);
     const boatM = boarding(world.sources, world.table).carried.includes(at) ? Math.min(length, slot.boatM + buildOf(world.sources).boatSpeedMps * world.tickSeconds) : slot.boatM;
     // The wave goes by the boat's metres: the cue of each of its moments falls in the tick the boat carries him past it, once (addendum 009, rule 8).
@@ -737,10 +1032,15 @@ export const system: System<EscapeSlot> = {
     // A block falls by the tick, in the seconds the config gives the fall.
     const perTick = world.tickSeconds / buildOf(world.sources).blockFallSeconds;
     const fallen = slot.fallen.some((f) => f < 1) ? slot.fallen.map((f) => (f + perTick >= 1 - 1e-9 ? 1 : f + perTick)) : slot.fallen;
-    const next = { ...slot, surfaceYM, climbedTicks, alongM, boatM, fallen };
+    const { owedM: _owedWas, ...bare } = slot;
+    const next: EscapeSlot = { ...bare, surfaceYM, climbedTicks, alongM, boatM, fallen, ...(owedM > 0 ? { owedM } : {}) };
     // What a block meets: its cue falls in the tick it lands, from the place of contact, once (the walk's row marked `cuesAtEvents`).
-    for (const given of fallCuesBetween(slot, next, world)) tick.cue(given.cue, given.p);
-    return sunkAtTick(next, before, tick);
+    const landed = fallCuesBetween(slot, next, world);
+    for (const given of landed) tick.cue(given.cue, given.p);
+    // The shudder, the small debris and the roots overhead: each at a tick of its own after the tick its run began, never in a tick a block lands in (`eventCuesNext`).
+    const events = eventCuesNext(next, taken, tick, landed.length > 0);
+    for (const given of events.give) tick.cue(given.cue, given.p);
+    return sunkAtTick(events.slot, before, tick);
   },
   moving(slot, _tick, world) {
     // No floor of the boat, and no step onto it, stands at the foot of the flight before the boat has come there.
@@ -754,12 +1054,15 @@ export const system: System<EscapeSlot> = {
     return { shapes, waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };
   },
   // After a set-back the room's water starts again from its own height, at once: the set-back stands behind the flash.
-  // It rises slower than at the try before, where that try was in the same room (`riseAfterSetBack`).
+  // There it stays for as long as the stand after the set-back holds him (`stood`, in the step above), and it rises from
+  // the first tick after that stand, slower than at the try before where that try was in the same room (`riseAfterSetBack`).
   putBack(slot, back) {
-    const went = follow(mechanism, slot, back.world, back.row.to);
+    // What he owed the water (`owedM`) is dropped: the room's water begins anew for him, and so does the farthest.
+    const { owedM: _owedWas, ...went } = follow(mechanism, slot, back.world, back.row.to);
     // A sheet kept at the round door is behind the flash: the state he is put back to says which water stands.
     const next = went.kept ? { ...went, kept: false, water: roomAt(back.world, back.row.to), surfaceYM: 0 } : went;
     const room = roomsOf(back.world)[next.water];
-    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, riseMps: room ? riseAfterSetBack(back.world, room, !slot.kept && slot.water === next.water ? slot.riseMps : undefined) : next.riseMps, ...NO_CLIMB, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1) };
+    // What the runs before the set-back still owed is dropped, and the shudder's mark with it: the next run of the room owes its own.
+    return withEventCues({ ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, riseMps: room ? riseAfterSetBack(back.world, room, !slot.kept && slot.water === next.water ? slot.riseMps : undefined) : next.riseMps, ...NO_CLIMB, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1) }, [], undefined);
   },
 };
