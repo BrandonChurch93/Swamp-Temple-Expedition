@@ -27,7 +27,7 @@ import { listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
-import { StartHold } from './loading.ts';
+import { StartHold, type FileCounts } from './loading.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -90,6 +90,12 @@ export interface StartOptions {
    * of Dec 14, 2026, point 3). Where the page gives none, a refusal goes to the console alone, as it did.
    */
   refused?(fault: unknown): void;
+  /**
+   * The count of the world's model files, for the page's loading line (./loading.ts, filesLine; the lead's word
+   * SP-6 of Dec 14, 2026, point 2): called once, when the world's drawing stands, with a reader that counts the
+   * files of the shown list as they are at that moment. It is never called where the page draws no world.
+   */
+  files?(read: () => FileCounts | null): void;
   /**
    * Whether the page still covers the scene (../main.ts: the loading line stands, and the cover with it). While it
    * answers true the visitor's walk holds its start (./loading.ts, StartHold): no tick runs and the device hears no
@@ -236,6 +242,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         return boxes !== undefined && Object.hasOwn(boxes, unit) ? distanceToBox(from, boxes[unit]) : null;
       } : null), seam?.look ?? null)
     : null;
+  // The page's loading line counts the world's files by this reader (StartOptions, files).
+  if (grey) o.files?.(() => grey.modelFiles());
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;
   /**

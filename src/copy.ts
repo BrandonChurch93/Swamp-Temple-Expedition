@@ -18,6 +18,14 @@
  */
 export const LOADING_WORDS = 'The swamp is loading: about 165 MB, a minute or more.';
 
+/**
+ * The count of the world's files beside the loading line, in an element of its own (index.html, `#loadingFiles`;
+ * the lead's word SP-6 of Dec 14, 2026, point 2). The script puts the numbers in for the names in braces
+ * (src/capture/loading.ts, filesLine). The second sentence is added only where a file failed.
+ */
+export const FILES_LOADED_WORDS = '{loaded} of {files} files loaded.';
+export const FILES_NOT_LOADED_WORDS = '{failed} did not load.';
+
 /** What the script adds to the loading line where no first view stands (an address of the review menu, mode=live): there the walk starts by itself. */
 export const STARTS_BY_ITSELF_WORDS = 'The walk starts by itself when it is ready.';
 

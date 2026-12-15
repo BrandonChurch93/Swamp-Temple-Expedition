@@ -5,6 +5,7 @@
 // frame is made (a frame is read from the canvas, which the line is never part of). This file holds only the
 // words and that rule: it reads no device and no state, so it runs in node as it runs on the page. The drawing
 // side is handed in by the page's start, and read for one thing: whether it has caught up.
+import { FILES_LOADED_WORDS, FILES_NOT_LOADED_WORDS } from '../copy.ts';
 
 /** The id of the line's element in index.html. */
 export const LOADING_ID = 'loading';
@@ -25,6 +26,26 @@ export const COVERED = 'covered';
 
 /** What the page says from its first paint until the world is ready: the page's words stand in ../copy.ts, and this name hands them on. */
 export { LOADING_WORDS } from '../copy.ts';
+
+/** The id of the element beside the line that counts the world's files (index.html): an element of its own, and no live region. */
+export const LOADING_FILES_ID = 'loadingFiles';
+
+/** How often the page reads the count while the line stands, in milliseconds: a timer of the page, not the display's frames, which a loading page may be handed seldom. */
+export const FILES_EVERY_MS = 250;
+
+/** The files of the world's models, counted: how many the world names, how many are still on their way, how many failed. */
+export interface FileCounts { files: number; loading: number; failed: number }
+
+/**
+ * What the count beside the line says (the lead's word SP-6 of Dec 14, 2026, point 2): how many of the world's
+ * files are loaded, and, where a file failed, how many did not load. Nothing where the count is not known or
+ * names no file: the element then stays hidden. The words are src/copy.ts's, with the numbers put in.
+ */
+export function filesLine(counts: FileCounts | null): string {
+  if (counts === null || !(counts.files > 0)) return '';
+  const loaded = FILES_LOADED_WORDS.replace('{loaded}', String(counts.files - counts.loading - counts.failed)).replace('{files}', String(counts.files));
+  return counts.failed > 0 ? `${loaded} ${FILES_NOT_LOADED_WORDS.replace('{failed}', String(counts.failed))}` : loaded;
+}
 
 /** Whether the line stays for the address the page was opened at (location.search): the plain address and mode=live alone. */
 export function loadingShown(search: string): boolean {

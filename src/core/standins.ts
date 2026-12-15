@@ -1101,6 +1101,11 @@ export class StandInWorld implements DrawableScene {
     await this.look?.settled?.();
   }
 
+  /** The files of the picture's built models, counted (./models.ts, fileCounts); null where the picture draws no built model. */
+  modelFiles(): { files: number; loading: number; failed: number } | null {
+    return this.models ? this.models.fileCounts() : null;
+  }
+
   /** What stands in the picture, counted from the list it is drawn from. */
   describe(): Record<string, unknown> {
     // What carries the flag: the stand-ins, and the built models drawn for a part that is still one.

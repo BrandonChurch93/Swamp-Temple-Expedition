@@ -19,6 +19,8 @@
       #stats { position: fixed; left: 0; right: 0; bottom: 0; padding: 4px 10px; background: #000; color: #9a947f; font: 12px/1.4 ui-monospace, monospace; }
       #loading { position: fixed; left: 0; right: 0; top: 12%; margin: 0; padding: 14px 20px; text-align: center; background: #000; color: #d8d2c0; font: 18px/1.5 system-ui, sans-serif; pointer-events: none; }
       #loading[hidden] { display: none; }
+      #loadingFiles { position: fixed; left: 0; right: 0; top: calc(12% + 55px); margin: 0; padding: 0 20px 6px; text-align: center; color: #d8d2c0; font: 14px/1.4 system-ui, sans-serif; pointer-events: none; }
+      #loadingFiles[hidden] { display: none; }
       #stage.covered::after { content: ""; position: absolute; inset: 0; background: #000; pointer-events: none; }
       #probe { position: fixed; inset: 0; padding: 20px; background: #000; color: #d8d2c0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; overflow: auto; user-select: all; }
       #firstView { position: fixed; inset: 0; box-sizing: border-box; padding: calc(12vh + 96px) 20px 24px; overflow: auto; background: #000; color: #d8d2c0; color-scheme: dark; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; font: 16px/1.5 system-ui, sans-serif; }
@@ -76,6 +78,7 @@
       </div>
     </div>
     <p id="loading" role="status">The swamp is loading: about 165 MB, a minute or more.</p>
+    <p id="loadingFiles" hidden></p>
     <noscript>Swamp Temple Expedition needs JavaScript and WebGL2.</noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>

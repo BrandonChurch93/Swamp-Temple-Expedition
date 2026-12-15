@@ -738,3 +738,87 @@ describe('where the walk cannot be walked', () => {
     expect(now.notice.startsWith(copy.CANNOT_START_WORDS) || /WebGL/.test(now.notice), now.notice).toBe(true);
   }, TEST_MS);
 });
+
+// The count of the world's files beside the loading line (the lead's word SP-6 of Dec 14, 2026, point 2): an element
+// of its own, no live region. The small world draws a built model where the address names its file (`model`, and
+// `also` for a second), and neither is a word of the page itself: the first view stands there. The files' load is
+// held by the page's own fetch, so "while they load" is a state the test stands in.
+describe('the count of the world\'s files beside the loading line', () => {
+  const FOLDER = 'files-of-the-count';
+  const HELD_MODELS = `(() => { const real = window.fetch.bind(window); let go; const held = new Promise((come) => { go = come; }); window.letModels = go; window.fetch = async (what, ...rest) => { if (String(what).endsWith('.glb')) await held; return real(what, ...rest); }; })();`;
+  let search;
+
+  beforeAll(async () => {
+    const { mkdirSync, writeFileSync } = await import('node:fs');
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { MODEL_ENDING, PUBLIC_DIR } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    mkdirSync(join(DIR, FOLDER), { recursive: true });
+    for (const name of ['one', 'two']) writeFileSync(join(DIR, FOLDER, `${name}${MODEL_ENDING}`), sheetGlb({ colour: [0.9, 0.5, 0.1], normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${FOLDER}/${name}${MODEL_ENDING}`;
+    // `none` is a file the site does not hold: the site answers 404 for it.
+    search = (also, more = {}) => `?${new URLSearchParams({ ...more, [MODEL_WORD.key]: file('one'), [MODEL_WORD.also]: file(also) }).toString()}`;
+  }, TEST_MS);
+
+  /** The count's element on the page now, beside the line and the first view's block. */
+  const countNow = (page) => page.evaluate((ids) => {
+    const count = document.getElementById('loadingFiles');
+    const box = (part) => { const r = part.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; };
+    return {
+      shown: count.getClientRects().length > 0,
+      words: count.textContent,
+      line: document.getElementById('loading').hidden ? null : document.getElementById('loading').textContent,
+      attributes: [...count.attributes].map((one) => one.name).sort(),
+      parent: count.parentElement.tagName,
+      insideLine: document.getElementById('loading').contains(count),
+      liveAbove: Boolean(count.closest('[role], [aria-live]')),
+      describes: document.getElementById(ids.begin).getAttribute('aria-describedby'),
+      count: box(count),
+      lineBox: box(document.getElementById('loading')),
+      block: box(document.getElementById('firstBlock')),
+      takesPress: getComputedStyle(count).pointerEvents,
+    };
+  }, FIRST_VIEW_IDS);
+
+  it('stands under the line while the files load, in an element of its own that is no live region: none of 2, then both; the line keeps its words whole; when the line goes the count goes with it', async () => {
+    const { page, said } = await openAt(search('two'), { init: [HELD_MODELS] });
+    await waitOnPage(page, () => document.getElementById('loadingFiles').getClientRects().length > 0);
+    const held = await countNow(page);
+    expect(held.words).toBe('0 of 2 files loaded.');
+    expect(held.line, 'the line holds its own words alone').toBe(copy.LOADING_WORDS);
+    expect([held.parent, held.insideLine, held.liveAbove], 'a child of the body, outside the line, under no live region').toEqual(['BODY', false, false]);
+    expect(held.attributes, 'no role and no aria attribute: a screen reader is not told each change').toEqual(['id', 'style']);
+    expect(held.describes, 'Begin is described by the line alone').toBe('loading');
+    expect(held.takesPress).toBe('none');
+    // Its box lies under the line's and over the first view's block: it covers neither.
+    expect(held.count.top).toBeGreaterThanOrEqual(held.lineBox.bottom);
+    expect(held.count.bottom).toBeLessThanOrEqual(held.block.top);
+    expect((await viewNow(page)).cannotPress, 'Begin cannot be pressed while the files load').toBe('true');
+    await page.evaluate(() => window.letModels());
+    await lineGone(page);
+    const gone = await countNow(page);
+    expect([gone.shown, gone.words], 'the last count it wrote, and hidden with the line').toEqual([false, '2 of 2 files loaded.']);
+    expect((await viewNow(page)).cannotPress).toBe('false');
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('where a file did not load, says how many; Begin opens all the same; the count stays while the first view covers the scene and goes at the press', async () => {
+    const { page } = await openAt(search('none'));
+    await lineGone(page);
+    const now = await countNow(page);
+    expect([now.shown, now.words, now.line]).toEqual([true, '1 of 2 files loaded. 1 did not load.', null]);
+    const view = await viewNow(page);
+    expect([view.stands, view.covered, view.cannotPress, view.say], 'the world came ready without the file, as it does today').toEqual([true, true, 'false', copy.READY_WORDS]);
+    await page.keyboard.press('Enter');
+    await waitOnPage(page, () => window.showcase.state().tick > 0);
+    expect((await countNow(page)).shown, 'gone with the cover').toBe(false);
+  }, TEST_MS);
+
+  it('at an address of the review menu, where no first view stands, the count goes with the line, a failed file or none', async () => {
+    const { page } = await openAt(search('none', { mode: 'live' }));
+    await lineGone(page);
+    const now = await countNow(page);
+    expect([now.shown, now.line]).toEqual([false, null]);
+    expect(now.words).toBe('1 of 2 files loaded. 1 did not load.');
+  }, TEST_MS);
+});

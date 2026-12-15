@@ -3,7 +3,7 @@
 // the cut of it that it reads (src/core/page-config.ts) and reads it strictly: a key that is not there
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
-import { COVERED, LOADING_ID, STAGE_ID, drawnThroughMark, firstFrameAfter, loadingShown } from './capture/loading.ts';
+import { COVERED, FILES_EVERY_MS, LOADING_FILES_ID, LOADING_ID, STAGE_ID, drawnThroughMark, filesLine, firstFrameAfter, loadingShown, type FileCounts } from './capture/loading.ts';
 import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredWithin, firstViewStands, touchAlone } from './capture/first-view.ts';
 import { keyLines } from './capture/desktop.ts';
 import { sessionOffered, TURNS } from './capture/headset.ts';
@@ -36,7 +36,10 @@ function firstViewOf(): FirstView | null {
       keyLines: listInPanel([...keyLines(), PAUSE_LINE]),
       credits: page.credits,
       smooth: config.walk.turn.headset === TURNS[1],
-      uncover: () => document.getElementById(STAGE_ID)?.classList.remove(COVERED),
+      uncover: () => {
+        filesGo();
+        document.getElementById(STAGE_ID)?.classList.remove(COVERED);
+      },
       // The door that exists (./capture/interface.ts, enterHeadset), asked inside the press. Refused or failed, the
       // notice says so (./capture/refused-press.ts) and the console as before; the first view stands and the walk waits.
       enterSession: () => {
@@ -86,6 +89,38 @@ const offered: Promise<boolean> = first
 if (first) void offered.then((yes) => first.sessionOffered(yes));
 /** True once the world is ready: the loading line that goes after it leaves a walk to begin, the one that goes without it a failed start. */
 let worldCame = false;
+
+/**
+ * The count of the world's files beside the loading line (index.html, `#loadingFiles`; ./capture/loading.ts,
+ * filesLine; the lead's word SP-6 of Dec 14, 2026, point 2). The walk's start hands the reader over when the
+ * world's drawing stands (./capture/interface.ts, StartOptions.files); while the line stands a timer writes the
+ * count into its own element, which is no live region: a screen reader is not told each change. With the line the
+ * count goes too, but for one case: where a file did not load and the first view still covers the scene, it stays
+ * and says how many, until the visitor's press takes the cover away.
+ */
+let readFiles: (() => FileCounts | null) | null = null;
+let filesTimer: number | null = null;
+let lineStands = true;
+/** Writes the count as it is now, under the line where the line stands; answers how many files failed. */
+function countFiles(): number {
+  const counts = readFiles ? readFiles() : null;
+  const count = document.getElementById(LOADING_FILES_ID);
+  const words = filesLine(counts);
+  if (count && words !== '') {
+    const line = document.getElementById(LOADING_ID);
+    if (line && !line.hidden) count.style.top = `${line.getBoundingClientRect().bottom}px`;
+    count.textContent = words;
+    count.hidden = false;
+  }
+  return counts ? counts.failed : 0;
+}
+/** The count goes: its element is hidden and its timer stopped. */
+function filesGo(): void {
+  if (filesTimer !== null) window.clearInterval(filesTimer);
+  filesTimer = null;
+  const count = document.getElementById(LOADING_FILES_ID);
+  if (count) count.hidden = true;
+}
 
 function fail(text: string): never {
   // The notice is the fault's from here on: a press never clears it.
@@ -152,9 +187,18 @@ function flash(strength: number): void {
  */
 function loaded(): void {
   const line = document.getElementById(LOADING_ID);
+  // The count of the files is written once more as the line goes, and its timer stops.
+  const failedFiles = lineStands ? countFiles() : 0;
   if (line) line.hidden = true;
+  lineStands = false;
+  if (filesTimer !== null) window.clearInterval(filesTimer);
+  filesTimer = null;
   // Where the first view stands the cover stays, and the walk holds its start under it, until the visitor's press.
-  if (first && first.lineGone(worldCame)) return;
+  if (first && first.lineGone(worldCame)) {
+    if (failedFiles === 0) filesGo();
+    return;
+  }
+  filesGo();
   document.getElementById(STAGE_ID)?.classList.remove(COVERED);
 }
 if (!loadingShown(location.search)) loaded();
@@ -190,6 +234,12 @@ async function start(): Promise<void> {
     flash,
     // A press of the old panel's button, and its refusal by the browser (./capture/refused-press.ts): null is the press.
     refused: (fault) => (fault === null ? refusedPress.pressed() : refusedPress.refused(fault)),
+    // The count beside the loading line: read by a timer while the line stands (countFiles, above).
+    files: (read) => {
+      readFiles = read;
+      // Where the line never stood (no person's page) it went at the start, above, and no timer is set.
+      if (lineStands) filesTimer = window.setInterval(countFiles, FILES_EVERY_MS);
+    },
     // The walk holds its start while the cover of the loading line stands (./capture/loading.ts, StartHold).
     covered: () => document.getElementById(STAGE_ID)?.classList.contains(COVERED) === true,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
