@@ -831,7 +831,7 @@ describe('the film tier and the copy into deliver/', () => {
     const loopTo = `${deliver}/${names.loop.name}`; const shotTo = `${deliver}/${names.screenshot.name}`;
     const taken = [];
     const refusal = await refusalOf(run('nolink', { deliver: true, tier: 'film' }, { over: filmReady, nameStep: refusedStep({ taken, code: 'ENOTSUP' }) }));
-    expect(refusal?.message).toBe(`loop --deliver stops: ${loopTo}${PART} could not take its name ${loopTo}: the system refused the hard link with the code ENOTSUP. No copy went wrong, and none was removed. Proven by length and sha256, and still under the tool's own names: ${loopTo}${PART} and ${shotTo}${PART}. Move those files away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${deliver}/ has to be a folder that takes them. No record was written.`);
+    expect(refusal?.message).toBe(`loop --deliver stops: ${loopTo}${PART} could not take its name ${loopTo}: the system refused the hard link with the code ENOTSUP. No copy went wrong, and none was removed. Proven by length and sha256, and still under the tool's own names: ${loopTo}${PART} and ${shotTo}${PART}. Move those files away yourself before another run. If ${deliver}/ lies where no hard links are taken, another run ends the same way: it has to lie where they are taken. No record was written.`);
     expect(taken).toEqual([]);
     expect(listOf(deliver)).toEqual([`${names.loop.name}${PART}`, `${names.screenshot.name}${PART}`].sort());
     expect([shaOf(`${loopTo}${PART}`), shaOf(`${shotTo}${PART}`)]).toEqual([made.loop.sha256, made.screenshot.sha256]);
@@ -841,7 +841,7 @@ describe('the film tier and the copy into deliver/', () => {
     const go = `${folderOf('nolink-go')}/rough`; const goLoop = `${go}/${names.loop.name}`;
     const off = [];
     const second = await refusalOf(run('nolink-go', ROUGH, { nameStep: refusedStep({ taken: off, code: 'EPERM' }) }));
-    expect(second?.message).toBe(`The loop gets no record: ${goLoop}${PART} could not take its name ${goLoop}: the system refused the hard link with the code EPERM. No copy went wrong, and none was removed. Proven by length and sha256, and still under the tool's own name: ${goLoop}${PART}. Move that file away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${go}/ has to be a folder that takes them. No record was written.`);
+    expect(second?.message).toBe(`The loop gets no record: ${goLoop}${PART} could not take its name ${goLoop}: the system refused the hard link with the code EPERM. No copy went wrong, and none was removed. Proven by length and sha256, and still under the tool's own name: ${goLoop}${PART}. Move that file away yourself before another run. If ${go}/ lies where no hard links are taken, another run ends the same way: it has to lie where they are taken. No record was written.`);
     expect(off).toEqual([]);
     expect(listOf(go)).toEqual([`${names.loop.name}${PART}`, 'chunks', 'frames', VIEW_TAKE].sort());
     expect(shaOf(`${goLoop}${PART}`)).toBe(shaOf(`${go}/chunks/loop.mp4`));
@@ -850,7 +850,7 @@ describe('the film tier and the copy into deliver/', () => {
     const part = deliverOf('nolink-one'); const made2 = await run('nolink-one', { go: true, tier: 'film', source: 'view' }, { over: filmReady });
     const one = [];
     const third = await refusalOf(run('nolink-one', { deliver: true, tier: 'film' }, { over: filmReady, nameStep: refusedStep({ taken: one, code: 'ENOTSUP', only: (to) => to.endsWith('.png') }) }));
-    expect(third?.message).toBe(`loop --deliver stops: ${part}/${names.screenshot.name}${PART} could not take its name ${part}/${names.screenshot.name}: the system refused the hard link with the code ENOTSUP. No copy went wrong, and none was removed. Under its name by this run, proven: ${part}/${names.loop.name}. Proven by length and sha256, and still under the tool's own name: ${part}/${names.screenshot.name}${PART}. Move that file away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${part}/ has to be a folder that takes them. No record was written.`);
+    expect(third?.message).toBe(`loop --deliver stops: ${part}/${names.screenshot.name}${PART} could not take its name ${part}/${names.screenshot.name}: the system refused the hard link with the code ENOTSUP. No copy went wrong, and none was removed. Under its name by this run, proven: ${part}/${names.loop.name}. Proven by length and sha256, and still under the tool's own name: ${part}/${names.screenshot.name}${PART}. Move that file away yourself before another run. If ${part}/ lies where no hard links are taken, another run ends the same way: it has to lie where they are taken. No record was written.`);
     expect(one.map((name) => name.slice(name.lastIndexOf('/') + 1))).toEqual([`${names.loop.name}${PART}`]);
     expect(listOf(part)).toEqual([names.loop.name, `${names.screenshot.name}${PART}`].sort());
     expect([shaOf(`${part}/${names.loop.name}`), shaOf(`${part}/${names.screenshot.name}${PART}`)]).toEqual([made2.loop.sha256, made2.screenshot.sha256]);
