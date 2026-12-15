@@ -32,6 +32,33 @@
 //          by the lead's ruling FF-37, point 6. When that pass closes the band, case (c) turns, its mark comes off
 //          and the ceilings of (b) go to 0.
 //   7. The broken copy: with the made file of the shut far door taken out of the list, looks are counted at that door.
+//   8. THE FURTHER ROWS (the lead's rulings FF-41, point 4 (3), FF-43, points 2, 3 and 5, and FF-44, points 4 and 5, of
+//      Dec 14, 2026). Every look that ends on another unit stands in exactly one printed row, and the rows add up to
+//      the count of such looks. Beside the looks that run deep through or under a wall (points 4 to 6), a look, asked
+//      in this order:
+//      - runs ACROSS THE BOX OF A THIN WALL: a wall thinner than twice `proudM`, in which no point lies deep, so that
+//        the rows of point 4 can never count it;
+//      - leaves THROUGH AN OPENING THE LAYOUT NAMES: it crosses the plane of one of the area's three openings (its
+//        list `doors`, the same three as its list `openings`), or the foot of the void of its roof, within the
+//        opening's rectangle widened by `proudM`; or it ends no farther than `proudM` short of that plane, on a thing
+//        of the next unit that stands proud into the opening. Such a look is allowed, and counted;
+//      - runs THROUGH A WALL'S HEAD: a point of it lies in the plan of a wall or of a corner, no lower than `proudM`
+//        under its top and no higher than its top (the stretch that point 4 leaves free), where the place does not
+//        lie deep in taller walls that stand on it: THROUGH A WALL'S TOP WHERE NO ROOF STANDS over that place, or
+//        THROUGH A WALL'S HEAD UNDER A ROOF where a roof of the layout stands on it;
+//      - leaves THROUGH THE ROOF'S OPENING BESIDE THE VOID: it crosses the level of the void's foot inside the
+//        rectangle of the roofs of that level, under no roof and over no wall. The layout leaves that part of the
+//        roof open and names it by no void: the count is printed apart and held by nothing (the lead holds that
+//        opening open, FF-43, point 3);
+//      - THE REST, which is held to none.
+//   9. THE FURTHER AIMS, cast apart, so that the kept rows, their aims and their numbers stay as they are: a band of
+//      `HEAD_ROWS` rows of the grid under the top of every wall, and aims over the middle of every wall's face on a
+//      grid of the body's width; the walls over an opening and the thin wall are aimed at with the others.
+//  10. Five cases more a set, on both castings: (d) no look through a wall's top where no roof stands; (e) no look
+//      through a wall's head under a roof; (f) no look across the box of a thin wall, with its broken copy, the made
+//      file of the thin wall taken out of the list; (g) the rows add up and the rest is none; (h) the further aims
+//      find no look that runs deep through or under a wall. A look that ends on nothing is counted and held by
+//      nothing (the lead's ruling FF-43, point 4).
 // THE LIMITS OF THE GRID, measured on Dec 14, 2026. The eyes stand on a grid of the body's width: a set casts 2623614
 // looks. At half that grid a set casts 12949170 looks and takes about 90 s, too near the limit of one test; it found
 // the same holes, and two things this grid passes: under the foot course 7 looks of the film set and 4 of the rough
@@ -384,6 +411,7 @@ function countOf(heap: Heap, tree: Tree, eyes: readonly Eye[], aims: readonly Ai
       if (heap.unitOf[face] === own) { out.onTheRoom += 1; continue; }
       const unit = heap.units[heap.unitOf[face]];
       const wall = wallOnTheWay(o, d, t);
+      tellFurther(out, wall, o, d, t, aim, unit, heap.parts[heap.partOf[face]]);
       if (wall.within < 0 && wall.under < 0) { out.onOthersPastNoWall[unit] = (out.onOthersPastNoWall[unit] ?? 0) + 1; continue; }
       const passed = wall.within >= 0 ? out.within : out.under;
       passed.count += 1;
@@ -393,6 +421,183 @@ function countOf(heap: Heap, tree: Tree, eyes: readonly Eye[], aims: readonly Ai
     }
   }
   return out;
+}
+
+// The further rows and the further aims (the head of this file, points 8 to 10).
+
+/** A box of the layout that is not turned: its name and its corners. */
+interface Slab { name: string; min: number[]; max: number[] }
+const slabOf = (name: string, centre: readonly number[], size: readonly number[]): Slab => ({ name, min: centre.map((c, i) => c - size[i] / 2), max: centre.map((c, i) => c + size[i] / 2) });
+/** The roofs of the room: its things of the kind ceiling. */
+const roofs: Slab[] = thingsOf(sources, UNIT).filter((t) => t.solid.kind === KIND.ceiling).map((t) => {
+  const shape = walkShape(t.solid);
+  if (shape.kind !== 'box' || shape.turnYDeg !== 0) throw new Error(`${t.name}: this file reads a roof as a box that is not turned`);
+  return slabOf(t.name, shape.centre, shape.size);
+});
+/** The voids of the room: the holes the layout names in its roof. */
+const voids: Slab[] = area.solids.filter((s) => s.kind === KIND.void).map((s) => {
+  if (s.size === undefined || (s.turn_y_deg ?? 0) !== 0) throw new Error(`${s.name}: this file reads a void as a box that is not turned`);
+  return slabOf(s.name, s.centre, s.size);
+});
+/** An opening the layout names: the plane it lies in (the axis square to it, and its place on that axis) and its rectangle in that plane, as the least and the most of the two other axes. A void lies flat: its plane is its foot, the roof's underside. */
+interface Opening { name: string; axis: 0 | 1 | 2; at: number; min: number[]; max: number[] }
+/** The planes of the faces of the walls and of the room's box, square to one axis. */
+const facePlanes = (k: 0 | 2): number[] => [box.min[k], box.max[k], ...walls.flatMap((w) => [w.min[k], w.max[k]])];
+const openings: Opening[] = [
+  ...(area.doors ?? []).map((door): Opening => {
+    const p = door.p;
+    if (p === null || door.width === null || door.height === null) throw new Error(`${door.name}: the layout gives this opening no place or no size`);
+    // An opening stands upright in the plane of a face of a wall or of the room's box: the one axis on which its place lies in such a plane is square to it.
+    const axes = ([0, 2] as const).filter((k) => facePlanes(k).some((v) => Math.abs(v - p[k]) < EPS));
+    if (axes.length !== 1) throw new Error(`${door.name}: this file reads an opening as lying in the plane of one face of a wall or of the room's box`);
+    const axis = axes[0];
+    const other = axis === 0 ? 2 : 0;
+    const min = [0, p[1] - door.height / 2, 0];
+    const max = [0, p[1] + door.height / 2, 0];
+    min[axis] = p[axis]; max[axis] = p[axis];
+    min[other] = p[other] - door.width / 2; max[other] = p[other] + door.width / 2;
+    return { name: door.name, axis, at: p[axis], min, max };
+  }),
+  ...voids.map((v): Opening => ({ name: v.name, axis: 1, at: v.min[1], min: v.min, max: v.max })),
+];
+/** The thin walls: thinner than twice `proudM`, so that no point lies deep in them. Their numbers in `walls`. */
+const thinWalls: number[] = walls.map((_, i) => i).filter((i) => Math.min(walls[i].max[0] - walls[i].min[0], walls[i].max[2] - walls[i].min[2]) < 2 * madeBuild.proudM);
+/** The rows of the band of the further aims under the top of a wall. */
+const HEAD_ROWS = 6;
+
+/** The further aims of every wall: the band under its top and the aims over the middle of its faces, left out where the kept aims are left out. */
+function furtherAimsOf(): { band: Aim[]; middles: Aim[] } {
+  const band: Aim[] = [];
+  const middles: Aim[] = [];
+  walls.forEach((w, wall) => {
+    for (const axis of [0, 2] as const) {
+      const other = axis === 0 ? 2 : 0;
+      for (const side of [-1, 1]) {
+        const at = side < 0 ? w.min[axis] : w.max[axis];
+        const push = (to: Aim[], a: number, y: number): void => {
+          const p = [0, y, 0];
+          p[axis] = at;
+          p[other] = a;
+          const beyond = [p[0], p[1], p[2]];
+          beyond[axis] += side * GRID_M / 2;
+          if (walls.some((v, i) => i !== wall && beyond[0] > v.min[0] && beyond[0] < v.max[0] && beyond[2] > v.min[2] && beyond[2] < v.max[2])) return;
+          if (beyond[0] < box.min[0] || beyond[0] > box.max[0] || beyond[2] < box.min[2] || beyond[2] > box.max[2]) return;
+          to.push({ p, axis, side, wall });
+        };
+        const a0 = w.min[other];
+        const a1 = w.max[other];
+        // The band at the head: rows of the grid under the top.
+        for (let i = 0; a0 + (i + 0.5) * GRID_M < a1; i += 1) {
+          for (let j = 0; j < HEAD_ROWS; j += 1) push(band, a0 + (i + 0.5) * GRID_M, w.max[1] - (j + 0.5) * GRID_M);
+        }
+        // The middle of the face: a grid of the body's width, from the foot to the top.
+        for (let i = 0; a0 + (i + 0.5) * EYE_GRID_M < a1; i += 1) {
+          for (let j = 0; w.min[1] + (j + 0.5) * EYE_GRID_M < w.max[1]; j += 1) push(middles, a0 + (i + 0.5) * EYE_GRID_M, w.min[1] + (j + 0.5) * EYE_GRID_M);
+        }
+      }
+    }
+  });
+  return { band, middles };
+}
+
+/** The stretch of a look that lies in a box, in lengths of the look's own arrow between the eye (0) and the place where it ends (t); nothing where it runs past the box. */
+function stretchIn(o: readonly number[], d: readonly number[], t: number, min: readonly number[], max: readonly number[]): [number, number] | undefined {
+  let s0 = 0;
+  let s1 = t;
+  for (let a = 0; a < 3; a += 1) {
+    if (d[a] === 0) { if (o[a] < min[a] || o[a] > max[a]) return undefined; continue; }
+    const u = (min[a] - o[a]) / d[a];
+    const v = (max[a] - o[a]) / d[a];
+    s0 = Math.max(s0, Math.min(u, v));
+    s1 = Math.min(s1, Math.max(u, v));
+    if (s0 > s1) return undefined;
+  }
+  return [s0, s1];
+}
+
+const inPlanOf = (b: { min: number[]; max: number[] }, x: number, z: number): boolean => x >= b.min[0] - EPS && x <= b.max[0] + EPS && z >= b.min[2] - EPS && z <= b.max[2] + EPS;
+
+/** The opening of the layout a look leaves through: it crosses the opening's plane, or ends no farther than `proudM` short of it, within the opening's rectangle widened by `proudM`. Its number in `openings`, or -1. */
+function openingOnTheWay(o: readonly number[], d: readonly number[], t: number): number {
+  const m = madeBuild.proudM;
+  return openings.findIndex((op) => {
+    if (d[op.axis] === 0) return false;
+    const s = (op.at - o[op.axis]) / d[op.axis];
+    if (s <= 0) return false;
+    const u = Math.min(s, t);
+    const p = [o[0] + d[0] * u, o[1] + d[1] * u, o[2] + d[2] * u];
+    if (Math.abs(p[op.axis] - op.at) > m) return false;
+    return [0, 1, 2].every((a) => a === op.axis || (p[a] >= op.min[a] - m && p[a] <= op.max[a] + m));
+  });
+}
+
+/** The head of a wall, or of a corner, a look runs through: a point of the look lies in its plan, no lower than `proudM` under its top and no higher than its top, where the place does not lie deep in taller walls that stand on it; read at the two ends and the middle of the look's stretch in that head. The first such head along the look, and whether a roof of the layout stands on it there; nothing where there is none. */
+function headOnTheWay(o: readonly number[], d: readonly number[], t: number): { wall: number; roofed: boolean } | undefined {
+  const m = madeBuild.proudM;
+  let best: { wall: number; roofed: boolean } | undefined;
+  let bestAt = Infinity;
+  shell.forEach((w, wall) => {
+    const top = w.max[1];
+    const stretch = stretchIn(o, d, t, [w.min[0], top - m, w.min[2]], [w.max[0], top, w.max[2]]);
+    if (!stretch) return;
+    for (const s of [stretch[0], (stretch[0] + stretch[1]) / 2, stretch[1]]) {
+      if (s >= bestAt) return;
+      const x = o[0] + d[0] * s;
+      const z = o[2] + d[2] * s;
+      // Taller walls that stand on this place hold it where it lies deep in them, by the rule of point 4: the head is no free side there.
+      if (deepIn(x, top + m + EPS, z) >= 0) continue;
+      // A roof stands on the place where the place lies inside the roof's plan, not on its edge, and the roof's foot is no higher than `proudM` over the top.
+      best = { wall, roofed: roofs.some((r) => x > r.min[0] + EPS && x < r.max[0] - EPS && z > r.min[2] + EPS && z < r.max[2] - EPS && r.min[1] <= top + m && r.max[1] > top) };
+      bestAt = s;
+      return;
+    }
+  });
+  return best;
+}
+
+/** Whether a look leaves through the part of the roof's opening that no void names: it crosses the level of a void's foot inside the rectangle of the roofs of that level, under no roof and over no wall. */
+function besideTheVoid(o: readonly number[], d: readonly number[], t: number): boolean {
+  if (d[1] === 0) return false;
+  return voids.some((v) => {
+    const s = (v.min[1] - o[1]) / d[1];
+    if (!(s > 0 && s < t)) return false;
+    const x = o[0] + d[0] * s;
+    const z = o[2] + d[2] * s;
+    const level = roofs.filter((r) => r.min[1] <= v.min[1] + EPS && r.max[1] > v.min[1]);
+    if (level.length === 0) return false;
+    const within = (k: 0 | 2, c: number): boolean => c >= Math.min(...level.map((r) => r.min[k])) && c <= Math.max(...level.map((r) => r.max[k]));
+    return within(0, x) && within(2, z) && !level.some((r) => inPlanOf(r, x, z)) && !shell.some((w) => inPlanOf(w, x, z));
+  });
+}
+
+/** The further rows of one casting: the looks that end on another unit, each in exactly one row. `deep`: under or through a wall (the kept rows). */
+interface Further { onOthers: number; deep: number; thin: Passed; byOpening: Record<string, number>; top: Passed; head: Passed; beside: Passed; rest: Passed }
+/** The count of one set carries its further rows, where a look ends on another unit. */
+interface Count { further?: Further }
+const noFurther = (): Further => ({ onOthers: 0, deep: 0, thin: { count: 0, byWall: {}, first: [] }, byOpening: {}, top: { count: 0, byWall: {}, first: [] }, head: { count: 0, byWall: {}, first: [] }, beside: { count: 0, byWall: {}, first: [] }, rest: { count: 0, byWall: {}, first: [] } });
+const furtherOf = (count: Count): Further => count.further ?? noFurther();
+const sumOf = (row: Record<string, number>): number => Object.values(row).reduce((a, b) => a + b, 0);
+/** A row of looks in words: its number, by wall and unit, and the first of them. */
+const rowOfPassed = (p: Passed): string => `${p.count} ${JSON.stringify(p.byWall)}${p.first.length > 0 ? `; the first: ${p.first.join(' | ')}` : ''}`;
+
+/** A look that ends on another unit is told to its one further row (the head of this file, point 8). */
+function tellFurther(out: Count, wall: { within: number; under: number }, o: readonly number[], d: readonly number[], t: number, aim: Aim, unit: string, on: string): void {
+  const f = (out.further ??= noFurther());
+  f.onOthers += 1;
+  if (wall.within >= 0 || wall.under >= 0) { f.deep += 1; return; }
+  const tell = (p: Passed, key: string): void => {
+    p.count += 1;
+    p.byWall[key] = (p.byWall[key] ?? 0) + 1;
+    if (p.first.length < 3) p.first.push(`eye [${o.map(round).join(', ')}] aimed at [${aim.p.map(round).join(', ')}] ends at [${o.map((c, a) => round(c + d[a] * t)).join(', ')}] on ${on}`);
+  };
+  const thin = thinWalls.find((i) => stretchIn(o, d, t, walls[i].min, walls[i].max) !== undefined);
+  if (thin !== undefined) { tell(f.thin, `${walls[thin].name}, onto ${unit}`); return; }
+  const opening = openingOnTheWay(o, d, t);
+  if (opening >= 0) { const key = `${openings[opening].name}, onto ${unit}`; f.byOpening[key] = (f.byOpening[key] ?? 0) + 1; return; }
+  const head = headOnTheWay(o, d, t);
+  if (head) { tell(head.roofed ? f.head : f.top, `${shell[head.wall].name}, onto ${unit}`); return; }
+  if (besideTheVoid(o, d, t)) { tell(f.beside, `onto ${unit}`); return; }
+  tell(f.rest, `aimed at ${walls[aim.wall].name}, onto ${unit}`);
 }
 
 const drawings = gatherDrawings();
@@ -405,6 +610,9 @@ const listOnTheWayIn = (): DrawList => {
 describe('the flooded room is shut at its walls', () => {
   const eyes = eyesOf();
   const aims = aimsOf();
+  const further = furtherAimsOf();
+  /** The further aims, cast apart from the kept ones: the bands at the heads, then the middles of the faces. */
+  const furtherAims: Aim[] = [...further.band, ...further.middles];
 
   it('reads its walls, its eyes and its aims from the layout', () => {
     expect(Number.isFinite(floorY)).toBe(true);
@@ -430,6 +638,36 @@ describe('the flooded room is shut at its walls', () => {
     // Every set has its ceiling, and no ceiling names a set that is none.
     expect(Object.keys(UNDER_THE_REACH_MAY).sort()).toEqual(madeSets().map(nameOf).sort());
     console.log(`SHUT: ${walls.length} walls (${walls.filter((w) => w.stands).length} on the floor, the far door one of them), ${corners.length} corners (${corners.map((c) => c.name).join('; ')}), ${eyes.length} eyes at ${eyes.length / EYE_SHARES.length} places, ${aims.length} aims; proudM ${madeBuild.proudM}`);
+  });
+
+  it('reads its roofs, its openings, its thin walls and its further aims from the layout', () => {
+    // The roofs stand over the room, and the layout names a void in them.
+    expect(roofs.length).toBeGreaterThan(0);
+    expect(voids.length).toBeGreaterThan(0);
+    for (const v of voids) expect(roofs.some((r) => r.min[1] <= v.min[1] + EPS && r.max[1] > v.min[1]), v.name).toBe(true);
+    // The openings are the area's own: its list `doors` names the same openings, at the same places, as its list `openings`.
+    const named = (area as unknown as { openings?: { name: string; centre: number[]; width: number; height: number }[] }).openings ?? [];
+    expect(named.length).toBeGreaterThan(0);
+    expect((area.doors ?? []).map((door) => ({ name: door.name, centre: door.p, width: door.width, height: door.height }))).toEqual(named.map((o) => ({ name: o.name, centre: o.centre, width: o.width, height: o.height })));
+    expect(openings.length).toBe(named.length + voids.length);
+    // The far door's own opening is one of them: its plane is the door's face to the room.
+    const doorWall = walls.find((w) => w.part === doors[0].part)!;
+    expect(openings.filter((op) => op.axis === 2 && Math.abs(op.at - doorWall.max[2]) < EPS && op.min[0] >= doorWall.min[0] - EPS && op.max[0] <= doorWall.max[0] + EPS).length).toBe(1);
+    // A thin wall is a wall in which no point lies deep; every other wall has a deep point at its middle.
+    expect(thinWalls.length).toBeGreaterThan(0);
+    walls.forEach((w, i) => {
+      const mid = [0, 1, 2].map((a) => (w.min[a] + w.max[a]) / 2);
+      expect(deepIn(mid[0], mid[1], mid[2]) >= 0, w.name).toBe(!thinWalls.includes(i));
+    });
+    // Every wall is aimed at by the further aims, at its head and over the middle of a face: the walls over an opening and the thin walls with the others.
+    walls.forEach((w, i) => {
+      expect(further.band.filter((a) => a.wall === i).length, w.name).toBeGreaterThan(0);
+      expect(further.middles.filter((a) => a.wall === i).length, w.name).toBeGreaterThan(0);
+    });
+    // No further aim is a kept aim: the kept casting is not cast twice.
+    const kept = new Set(aims.map((a) => `${a.wall} ${a.axis} ${a.side} ${a.p.map(round).join(' ')}`));
+    expect(furtherAims.filter((a) => kept.has(`${a.wall} ${a.axis} ${a.side} ${a.p.map(round).join(' ')}`)).length).toBe(0);
+    console.log(`SHUT FURTHER: ${roofs.length} roofs (${roofs.map((r) => r.name).join('; ')}), ${openings.length} openings (${openings.map((op) => `${op.name}: square to axis ${op.axis} at ${round(op.at)}`).join('; ')}), ${thinWalls.length} thin walls (${thinWalls.map((i) => walls[i].name).join('; ')}), ${furtherAims.length} further aims (${further.band.length} in the bands of ${HEAD_ROWS} rows at the heads, ${further.middles.length} over the middles of the faces)`);
   });
 
   for (const tier of madeSets()) {
@@ -479,6 +717,79 @@ describe('the flooded room is shut at its walls', () => {
     it.fails(`(c) the whole rule, an expected fail while the band below the foot course stands open: no look from the room ends on another unit through or under a wall at all: ${set}`, () => {
       const { count } = casting();
       expect(count.within.count + count.under.count, set).toBe(0);
+    });
+
+    /** The second casting of this set, of the further aims, made by the first case that asks for it; and the further rows of both castings. */
+    let second: Count | undefined;
+    const furtherRows = (): { own: Further; more: Further; count: Count; second: Count } => {
+      const { heap, tree, count } = casting();
+      if (!second) {
+        second = countOf(heap, tree, eyes, furtherAims);
+        console.log(`SHUT ${set}, THE FURTHER AIMS: ${second.looks} looks: ${second.onTheRoom} end on the room, ${second.onNothing} on nothing, ${JSON.stringify(second.onOthersPastNoWall)} on another unit past no wall; WITHIN THE REACH OF THE WALLS' FILES ${rowOfPassed(second.within)}; UNDER THE REACH OF THE WALLS' FILES ${rowOfPassed(second.under)}`);
+        for (const [aimsName, f] of [['THE KEPT AIMS', furtherOf(count)], ['THE FURTHER AIMS', furtherOf(second)]] as const) {
+          console.log(`SHUT ${set}, ${aimsName}: ${f.onOthers} looks end on another unit = ${f.deep} deep under or through a wall + ${f.top.count} through a wall's top where no roof stands + ${f.head.count} through a wall's head under a roof + ${f.thin.count} across the box of a thin wall + ${sumOf(f.byOpening)} through an opening the layout names + ${f.beside.count} through the roof's opening beside the void + ${f.rest.count} the rest`);
+          console.log(`SHUT ${set}, ${aimsName}: THROUGH A WALL'S TOP WHERE NO ROOF STANDS ${rowOfPassed(f.top)}`);
+          console.log(`SHUT ${set}, ${aimsName}: THROUGH A WALL'S HEAD UNDER A ROOF ${rowOfPassed(f.head)}`);
+          console.log(`SHUT ${set}, ${aimsName}: ACROSS THE BOX OF A THIN WALL ${rowOfPassed(f.thin)}`);
+          console.log(`SHUT ${set}, ${aimsName}: THROUGH AN OPENING THE LAYOUT NAMES (allowed) ${sumOf(f.byOpening)} ${JSON.stringify(f.byOpening)}`);
+          console.log(`SHUT ${set}, ${aimsName}: THROUGH THE ROOF'S OPENING BESIDE THE VOID (counted apart, held by nothing) ${rowOfPassed(f.beside)}`);
+          console.log(`SHUT ${set}, ${aimsName}: THE REST ${rowOfPassed(f.rest)}`);
+        }
+      }
+      return { own: furtherOf(count), more: furtherOf(second), count, second };
+    };
+
+    it(`(d) no look from the room ends on another unit through a wall's top where no roof stands: ${set}`, () => {
+      const { own, more } = furtherRows();
+      expect(own.top.byWall, `${set}, the kept aims`).toEqual({});
+      expect(more.top.byWall, `${set}, the further aims`).toEqual({});
+      expect(own.top.count + more.top.count, set).toBe(0);
+    });
+
+    it(`(e) no look from the room ends on another unit through a wall's head under a roof: ${set}`, () => {
+      const { own, more } = furtherRows();
+      expect(own.head.byWall, `${set}, the kept aims`).toEqual({});
+      expect(more.head.byWall, `${set}, the further aims`).toEqual({});
+      expect(own.head.count + more.head.count, set).toBe(0);
+    });
+
+    it(`(f) no look from the room ends on another unit across the box of a thin wall: ${set}`, () => {
+      const { own, more } = furtherRows();
+      const { heap, tree } = casting();
+      expect(own.thin.byWall, `${set}, the kept aims`).toEqual({});
+      expect(more.thin.byWall, `${set}, the further aims`).toEqual({});
+      expect(own.thin.count + more.thin.count, set).toBe(0);
+      // The broken copy: without the made file of a thin wall, looks at that wall end on another unit across its box.
+      for (const i of thinWalls) {
+        const part = heap.parts.indexOf(walls[i].part);
+        expect(part, walls[i].name).toBeGreaterThanOrEqual(0);
+        const broken = furtherOf(countOf(heap, tree, eyes, furtherAims.filter((a) => a.wall === i), part));
+        console.log(`SHUT ${set}, the broken copy without ${walls[i].part}: ${broken.onOthers} looks at that wall end on another unit, ACROSS THE BOX OF A THIN WALL ${broken.thin.count} ${JSON.stringify(broken.thin.byWall)}`);
+        expect(broken.thin.count, `${set}: ${walls[i].name}`).toBeGreaterThan(0);
+      }
+    });
+
+    it(`(g) every look that ends on another unit stands in one row, the rows add up, and the rest is none: ${set}`, () => {
+      const { own, more, count, second: further2 } = furtherRows();
+      for (const [f, c] of [[own, count], [more, further2]] as const) {
+        expect(f.deep + f.top.count + f.head.count + f.thin.count + sumOf(f.byOpening) + f.beside.count + f.rest.count, set).toBe(f.onOthers);
+        // The further rows hold the kept rows: the looks deep under or through a wall, and the looks on another unit past no wall.
+        expect(f.deep, set).toBe(c.within.count + c.under.count);
+        expect(f.onOthers - f.deep, set).toBe(sumOf(c.onOthersPastNoWall));
+        expect(f.onOthers, set).toBe(c.looks - c.onNothing - c.onTheRoom);
+      }
+      expect(own.rest.byWall, `${set}, the kept aims`).toEqual({});
+      expect(more.rest.byWall, `${set}, the further aims`).toEqual({});
+      expect(own.rest.count + more.rest.count, set).toBe(0);
+    });
+
+    it(`(h) the further aims find no look from the room that ends on another unit deep under or through a wall: ${set}`, () => {
+      const { second: further2 } = furtherRows();
+      expect(further2.looks).toBeGreaterThan(0);
+      expect(further2.onTheRoom).toBeGreaterThan(further2.looks / 2);
+      expect(further2.within.byWall, set).toEqual({});
+      expect(further2.under.byWall, set).toEqual({});
+      expect(further2.within.count + further2.under.count, set).toBe(0);
     });
   }
 });
