@@ -325,6 +325,7 @@ tests/tools/still.test.mjs
 tests/tools/stress-middle.test.mjs
 tests/tools/stress.test.mjs
 tests/tools/test-builds.test.mjs
+tests/tools/test-seconds.test.mjs
 tests/tools/unit-sheet.test.mjs
 tests/tools/working-review.test.mjs
 tests/tools/world.test.mjs
