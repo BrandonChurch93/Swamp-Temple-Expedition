@@ -181,3 +181,14 @@ grid 0.005 apart on the plane of the side doorway, 0.15 to each side of each jam
      One (1) more in the rest. Tables: `out/lookup-film.txt`, 9715 bytes, sha256
      01757f24499a7516b3a41367d35e776a6876d7d7f1542f2a7adc1c9381773fd7, and `out/lookup-rough.txt`, 9731 bytes,
      sha256 13121c34850c4c3e1893034b83e2a033e15508163495650f6e8efdead55f49f5, on the builder's machine.
+  7. The counts the case allows outside the rectangle (FF-67, point 3), measured at the case's own grid on the
+     files of `c4409bef`. Every sight line outside a rectangle is at the stair's mouth; the other three openings
+     read 0 beside and 0 short. Kept aims: inside the rectangle 10050 (10218) at the mouth and 1151 (1159) at the
+     side doorway; beside it 8750 (9452), the farthest 0.0458; ended short of the plane 17999 (16617), the
+     farthest 0.0638. Further aims: inside 30 (38); beside 76 (90), the farthest 0.0859; ended short 2847 (2836),
+     the farthest 0.0617. A sight line that ends short and stands beside too is counted as ended short: 4902
+     (4230) kept, the farthest beside 0.0615 (0.0620); 464 (625) further, 0.0581 (0.0582). The case's ceilings
+     stand at exactly these counts (the table `OUTSIDE_THE_RECTANGLE_MAY` in `src/scenes/flooded/shut.test.ts`,
+     held by case (i), one for each set). This is not a small band: of the allowed sight lines at the mouth,
+     26749 of 36799 (26069 of 36287) by the kept aims are outside the rectangle or end short. Such a ceiling
+     turns red only when the count grows on the whole; a bake that adds a few and loses a few is not seen.
