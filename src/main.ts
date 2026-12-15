@@ -4,7 +4,7 @@
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
 import { COVERED, FILES_EVERY_MS, LOADING_FILES_ID, LOADING_ID, STAGE_ID, drawnThroughMark, filesLine, firstFrameAfter, loadingShown, type FileCounts } from './capture/loading.ts';
-import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredWithin, firstViewStands, notAllowedWords, touchAlone } from './capture/first-view.ts';
+import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredAfter, answeredWithin, firstViewStands, notAllowedWords, touchAlone } from './capture/first-view.ts';
 import { keyLines } from './capture/desktop.ts';
 import { SESSION_MODE, TURNS } from './capture/headset.ts';
 import { readHost } from './capture/host.ts';
@@ -87,6 +87,13 @@ if (!first) startPanel?.setAttribute('inert', '');
 const host = first ? readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, strict(page.config).host.xrCheck) : null;
 /** What the browser says of a headset session at this page, asked once (./capture/why-no-session.ts): none where no first view stands. */
 const answer: Promise<SessionAnswer> = host ? sessionAnswer(host.xr.allowed, (navigator as unknown as { xr?: XrAsked }).xr, SESSION_MODE) : Promise.resolve('none');
+/**
+ * The same answer where it came after the bound (./capture/first-view.ts, answeredAfter): null where it came
+ * within it, and where no first view stands. Asked for before the two below, so that its bound runs out first
+ * and no answer falls between them. As long as the visitor has not pressed Begin it is still heard (below; the
+ * lead's word SP-30 of Dec 14, 2026, point 5).
+ */
+const late: Promise<SessionAnswer | null> = first && host ? answeredAfter(answer, SESSION_ANSWER_MS, (run, ms) => setTimeout(run, ms)) : Promise.resolve(null);
 /** Whether the browser offers this page a headset session, said within a bound (./capture/first-view.ts); false where no first view stands. */
 const offered: Promise<boolean> = first
   ? answeredWithin(answer.then((said) => said === 'yes'), SESSION_ANSWER_MS, false, (run, ms) => setTimeout(run, ms))
@@ -98,7 +105,21 @@ const offered: Promise<boolean> = first
  * page's own address, read at that moment (the lead's words SP-8, SP-28 and SP-29 of Dec 14, 2026).
  */
 const notAllowed: Promise<'forbidden' | 'refused' | null> = answeredWithin(answer.then((said) => (notAllowedHere(said) ? said : null)), SESSION_ANSWER_MS, null, (run, ms) => setTimeout(run, ms));
-if (first && host) void notAllowed.then((why) => { if (why) first.notAllowed(why, !host.topPage, () => location.href); });
+/** Lays the sentence of case (b), and beside it the link with the page's own address of this moment: the one place that reads the address. */
+function sayWhy(why: 'forbidden' | 'refused' | null): void {
+  if (!first || !host) return;
+  if (why) first.notAllowed(why, !host.topPage, () => location.href);
+}
+if (first && host) void notAllowed.then(sayWhy);
+/** True once a yes came after the bound on a page that had said the phone's sentence: the world is loaded there after all (the gate of start, and startAgain, below). */
+let heardYes = false;
+if (first && host) void late.then((said) => {
+  if (said === 'yes') {
+    if (!first.lateYes()) return;
+    heardYes = true;
+    startAgain();
+  } else if (said !== null && notAllowedHere(said) && first.lateRefusal()) sayWhy(said);
+});
 if (first) void offered.then((yes) => first.sessionOffered(yes));
 /** True once the world is ready: the loading line that goes after it leaves a walk to begin, the one that goes without it a failed start. */
 let worldCame = false;
@@ -230,7 +251,7 @@ function drawingSide(): WebGL2RenderingContext | null {
 async function start(): Promise<void> {
   // A phone or a tablet (a screen that is touched and has no mouse, in a browser that offers no headset session):
   // the world is not loaded there. The first view says its one sentence, and the start ends with the same words.
-  if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered)) {
+  if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered) && !heardYes) {
     // Case (b) on such a screen: the page may be a headset's that was given no leave. The sentence of case (b)
     // stands (above), the phone's is not said, and the start ends with the words of case (b).
     const why = host ? await notAllowed : null;
@@ -282,8 +303,8 @@ async function start(): Promise<void> {
   else loaded();
 }
 
-start().catch((e: unknown) => {
-  loaded();
+/** The start has failed, and the line is gone (loaded(), by the two that call this): what the page says and holds then. */
+function ended(e: unknown): void {
   // A helper command waits on window.showcase.ready: a failed start must reject it, never hang it.
   const w = window as unknown as { showcase?: { ready: Promise<unknown> } };
   if (!w.showcase || !w.showcase.ready) {
@@ -298,4 +319,23 @@ start().catch((e: unknown) => {
     notice.textContent = `${CANNOT_START_WORDS} ${e instanceof Error ? e.message : String(e)}`;
   }
   console.error(e);
+}
+/**
+ * The start once more, after a yes that came late on a page that had said the phone's sentence (above): the first
+ * start ended there with the world not loaded. What that end laid is taken back, the rejected promise of the page
+ * and the hidden loading line, and the world is loaded as on any page that is offered a session.
+ */
+function startAgain(): void {
+  delete (window as unknown as { showcase?: unknown }).showcase;
+  const line = document.getElementById(LOADING_ID);
+  if (line) line.hidden = false;
+  lineStands = true;
+  start().catch((e: unknown) => {
+    loaded();
+    ended(e);
+  });
+}
+start().catch((e: unknown) => {
+  loaded();
+  ended(e);
 });

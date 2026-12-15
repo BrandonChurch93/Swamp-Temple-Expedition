@@ -16,6 +16,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FIRST_VIEW_IDS, FirstView, SESSION_ANSWER_MS, TOUCH_ALONE, UNDER_FIRST_VIEW, answeredWithin, notAllowedWords, touchAlone } from '../../src/capture/first-view.ts';
 import type { FirstViewDoors } from '../../src/capture/first-view.ts';
+import { answeredAfter } from '../../src/capture/first-view.ts';
 import { SESSION_MODE } from '../../src/capture/headset.ts';
 import { readHost } from '../../src/capture/host.ts';
 import { notAllowedHere, ownAddress, sessionAnswer } from '../../src/capture/why-no-session.ts';
@@ -311,7 +312,7 @@ describe('the first view in the three cases', () => {
     expect([view.state, calls]).toEqual(['begun', ['pressed', 'enterSession', 'uncover']]);
   });
 
-  it('an answer that comes after the bound, a yes or a refusal: the page stays as case (a); the session\'s parts stay hidden and nothing is said of case (b)', async () => {
+  it('an answer that comes after the bound, a yes or a refusal: the two answers that end at the bound stay as case (a), the session\'s parts hidden and nothing said of case (b); what hears the late answer itself is held below (the lead\'s word SP-30, point 5)', async () => {
     const { doc, view } = stood();
     const waits: (() => void)[] = [];
     const later = (run: () => void): void => { waits.push(run); };
@@ -414,5 +415,209 @@ describe('the words, the part and the page\'s start', () => {
     expect(order.every((at) => at > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(main.split('first.elsewhere()').length - 1).toBe(1);
+  });
+});
+
+// The lead's word SP-30 of Dec 14, 2026, point 5: as long as Begin has not been pressed, an answer that comes
+// after the bound of 2,000 ms is still heard: a late yes lays case (c), a late refusal lays case (b). After Begin
+// nothing changes. The ground: a headset's own browser may count as a screen that is touched alone, and if its
+// answer is slow once the walker would be left at the phone's sentence with nothing to press.
+describe('an answer that comes after the bound is still heard, as long as Begin has not been pressed', () => {
+  const main = read_('src', 'main.ts');
+  /** The phone's page as the bound leaves it on a screen that is touched alone: no session offered, the phone's sentence, nothing to press. */
+  function phones(): ReturnType<typeof stood> {
+    const page = stood();
+    page.view.sessionOffered(false);
+    page.view.elsewhere();
+    page.view.lineGone(false);
+    return page;
+  }
+
+  it('answeredAfter: null where the answer came within the bound and where the ask failed, the answer itself where it came after; it asks one wait of the bound, and never ends where no answer comes', async () => {
+    const waits: { run: () => void; ms: number }[] = [];
+    const later = (run: () => void, ms: number): void => { waits.push({ run, ms }); };
+    expect(await answeredAfter(Promise.resolve('yes'), SESSION_ANSWER_MS, later)).toBe(null);
+    expect(waits.map((wait) => wait.ms)).toEqual([SESSION_ANSWER_MS]);
+    // The bound running out after the answer changes nothing.
+    waits[0].run();
+    expect(await answeredAfter(Promise.reject(new Error('no answer')), SESSION_ANSWER_MS, later)).toBe(null);
+    for (const said of ['yes', 'refused', 'no', 'none'] as const) {
+      let answer: (said: SessionAnswer) => void = () => undefined;
+      const slow = answeredAfter(new Promise<SessionAnswer>((say) => { answer = say; }), SESSION_ANSWER_MS, later);
+      waits[waits.length - 1].run();
+      answer(said);
+      expect(await slow).toBe(said);
+    }
+    // A failed ask after the bound is null too; and with no answer nothing is ever said.
+    let fail: (e: Error) => void = () => undefined;
+    const failing = answeredAfter(new Promise<SessionAnswer>((_, no) => { fail = no; }), SESSION_ANSWER_MS, later);
+    waits[waits.length - 1].run();
+    fail(new Error('no answer'));
+    expect(await failing).toBe(null);
+    let ended = false;
+    void answeredAfter(new Promise<SessionAnswer>(() => undefined), SESSION_ANSWER_MS, later).then(() => { ended = true; });
+    waits[waits.length - 1].run();
+    for (let n = 0; n < 5; n += 1) await Promise.resolve();
+    expect(ended).toBe(false);
+  });
+
+  it('a late yes before the press, while the world loads and once it is ready: case (c) is laid; the session\'s parts show, nothing is said, Begin asks the session inside its press, and the page is told to start nothing', async () => {
+    for (const worldReady of [false, true]) {
+      const { doc, view, calls } = stood();
+      view.sessionOffered(false);
+      if (worldReady) view.lineGone(true);
+      expect(doc.at(ids.session).hidden).toBe(true);
+      expect(view.lateYes(), 'the world is loading or loaded already').toBe(false);
+      expect([doc.at(ids.session).hidden, why(doc), view.state]).toEqual([false, SILENT, worldReady ? 'ready' : 'loading']);
+      if (!worldReady) view.lineGone(true);
+      doc.at(ids.begin).send('click');
+      expect(calls).toEqual(['pressed', 'enterSession']);
+    }
+  });
+
+  it('a late refusal before the press: case (b) is to be laid, and the page lays it as it lays one that came in time; the flat walk begins at the press all the same', () => {
+    for (const worldReady of [false, true]) {
+      const { doc, view, calls } = stood();
+      view.sessionOffered(false);
+      if (worldReady) view.lineGone(true);
+      expect(view.lateRefusal()).toBe(true);
+      view.notAllowed('refused', true, own);
+      expect(why(doc)).toEqual({ shown: true, words: copy.IN_ANOTHER_PAGE_WORDS, link: { shown: true, words: copy.OPEN_BY_ITSELF_WORDS, href: OWN } });
+      expect([doc.at(ids.session).hidden, doc.at(ids.controls).hidden, view.state]).toEqual([true, false, worldReady ? 'ready' : 'loading']);
+      if (!worldReady) view.lineGone(true);
+      doc.at(ids.begin).send('click');
+      expect([calls, view.state]).toEqual([['pressed', 'uncover'], 'begun']);
+    }
+  });
+
+  it('after Begin nothing changes: once the visitor has begun, while a session is asked, and after a failed start, a late yes and a late refusal are not heard', async () => {
+    // Begun on the flat screen.
+    const begun = stood();
+    begun.view.sessionOffered(false);
+    begun.view.lineGone(true);
+    begun.doc.at(ids.begin).send('click');
+    expect(begun.view.state).toBe('begun');
+    expect([begun.view.lateYes(), begun.view.lateRefusal()]).toEqual([false, false]);
+    expect([begun.doc.at(ids.session).hidden, why(begun.doc), begun.view.state, begun.calls]).toEqual([true, SILENT, 'begun', ['pressed', 'uncover']]);
+    // While a session is asked: the press has been made.
+    const entering = stood();
+    entering.view.sessionOffered(true);
+    entering.view.lineGone(true);
+    entering.doc.at(ids.begin).send('click');
+    expect(entering.view.state).toBe('entering');
+    expect([entering.view.lateYes(), entering.view.lateRefusal(), entering.view.state, why(entering.doc)]).toEqual([false, false, 'entering', SILENT]);
+    // A failed start says its own sentence, and that stands.
+    const failed = stood();
+    failed.view.sessionOffered(false);
+    failed.view.lineGone(false);
+    expect(failed.view.state).toBe('failed');
+    expect([failed.view.lateYes(), failed.view.lateRefusal()]).toEqual([false, false]);
+    expect([failed.doc.at(ids.session).hidden, failed.doc.at(ids.sentence).textContent, failed.doc.at(ids.controls).hidden, why(failed.doc)]).toEqual([true, copy.CANNOT_START_WORDS, true, SILENT]);
+  });
+
+  it('on a screen that is touched alone, where the phone\'s sentence stands: a late yes takes the sentence away, brings the controls back with Begin holding the focus, shows the session\'s parts, and tells the page to load the world now; then Begin asks the session', () => {
+    const { doc, view, calls } = phones();
+    const sentence = doc.at(ids.sentence);
+    expect([view.state, sentence.hidden, sentence.textContent, doc.at(ids.controls).hidden]).toEqual(['elsewhere', false, copy.WALKED_ELSEWHERE_WORDS, true]);
+    doc.focused = null;
+    expect(view.lateYes(), 'the page must load the world now').toBe(true);
+    expect([view.state, sentence.hidden, sentence.textContent, doc.at(ids.controls).hidden, doc.at(ids.session).hidden, doc.focused]).toEqual(['loading', true, '', false, false, ids.begin]);
+    expect([why(doc), view.stands]).toEqual([SILENT, true]);
+    // The world is not there yet: Begin takes no press. Once it is, Begin asks the session.
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual([]);
+    expect(view.lineGone(true)).toBe(true);
+    expect(view.state).toBe('ready');
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual(['pressed', 'enterSession']);
+    // Heard a second time, it starts nothing again.
+    const twice = phones();
+    expect([twice.view.lateYes(), twice.view.lateYes()]).toEqual([true, false]);
+  });
+
+  it('on a screen that is touched alone, where the phone\'s sentence stands: a late refusal takes the phone\'s sentence away and case (b) is laid; nothing is left to press but its link, and no world is asked for', () => {
+    const { doc, view, calls } = phones();
+    expect(view.lateRefusal()).toBe(true);
+    view.notAllowed('refused', true, own);
+    const sentence = doc.at(ids.sentence);
+    expect([view.state, sentence.hidden, sentence.textContent, doc.at(ids.controls).hidden]).toEqual(['elsewhere', true, '', true]);
+    expect(why(doc)).toEqual({ shown: true, words: copy.IN_ANOTHER_PAGE_WORDS, link: { shown: true, words: copy.OPEN_BY_ITSELF_WORDS, href: OWN } });
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual([]);
+    // Where case (b) stood there already (it came in time), neither late answer changes it or starts a world.
+    const there = stood();
+    there.view.sessionOffered(false);
+    there.view.notAllowed('forbidden', true, own);
+    there.view.notWalkedHere();
+    const before = why(there.doc);
+    expect([there.view.lateYes(), there.view.lateRefusal()]).toEqual([false, false]);
+    expect([there.view.state, why(there.doc), there.doc.at(ids.controls).hidden, there.doc.at(ids.session).hidden]).toEqual(['elsewhere', before, true, true]);
+  });
+
+  it('an answer that comes between the two bounds is heard twice and not lost, and the second hearing changes nothing (as src/main.ts derives the three from the one answer)', async () => {
+    for (const said of ['yes', 'refused'] as const) {
+      const { doc, view } = stood();
+      const waits: (() => void)[] = [];
+      const later = (run: () => void): void => { waits.push(run); };
+      let answer: (said: SessionAnswer) => void = () => undefined;
+      const asked = new Promise<SessionAnswer>((say) => { answer = say; });
+      const addresses: string[] = [];
+      const sayWhy = (why: 'forbidden' | 'refused' | null): void => { if (why) view.notAllowed(why, true, () => { addresses.push(OWN); return OWN; }); };
+      const late = answeredAfter(asked, SESSION_ANSWER_MS, later);
+      const offered = answeredWithin(asked.then((heard) => heard === 'yes'), SESSION_ANSWER_MS, false, later);
+      const notAllowed = answeredWithin(asked.then((heard) => (notAllowedHere(heard) ? heard : null)), SESSION_ANSWER_MS, null, later);
+      void offered.then((yes) => view.sessionOffered(yes));
+      void notAllowed.then(sayWhy);
+      const starts: boolean[] = [];
+      void late.then((heard) => {
+        if (heard === 'yes') starts.push(view.lateYes());
+        else if (heard !== null && notAllowedHere(heard) && view.lateRefusal()) sayWhy(heard);
+      });
+      // The bound of the late answer runs out first, since it was asked for first; the answer comes before the other two run out.
+      expect(waits.length).toBe(3);
+      waits[0]();
+      answer(said);
+      expect([await late, await offered, await notAllowed]).toEqual(said === 'yes' ? ['yes', true, null] : ['refused', false, 'refused']);
+      for (let n = 0; n < 5; n += 1) await Promise.resolve();
+      waits[1]();
+      waits[2]();
+      if (said === 'yes') expect([doc.at(ids.session).hidden, why(doc), starts, view.state]).toEqual([false, SILENT, [false], 'loading']);
+      else expect([doc.at(ids.session).hidden, why(doc), addresses.length, view.state]).toEqual([true, { shown: true, words: copy.IN_ANOTHER_PAGE_WORDS, link: { shown: true, words: copy.OPEN_BY_ITSELF_WORDS, href: OWN } }, 2, 'loading']);
+    }
+  });
+
+  it('the page\'s start (src/main.ts): the late answer is asked for before the two of the bound, from the same one answer and the window\'s own timer; a late yes on the phone\'s page starts the world once more, past the gate of the screen that is touched alone; a late refusal is laid by the one place that reads the address', () => {
+    const lateRow = 'const late: Promise<SessionAnswer | null> = first && host ? answeredAfter(answer, SESSION_ANSWER_MS, (run, ms) => setTimeout(run, ms)) : Promise.resolve(null);';
+    expect(main.split(lateRow).length - 1).toBe(1);
+    expect(main.split('answeredAfter(').length - 1).toBe(1);
+    expect(main.indexOf(lateRow)).toBeGreaterThan(main.indexOf('const answer: Promise<SessionAnswer>'));
+    expect(main.indexOf(lateRow)).toBeLessThan(main.indexOf('const offered: Promise<boolean>'));
+    expect(main.indexOf('const offered: Promise<boolean>')).toBeLessThan(main.indexOf('const notAllowed: Promise<'));
+    expect(main.split('sessionAnswer(').length - 1, 'the browser is asked once').toBe(1);
+    // What hears it.
+    const heard = main.slice(main.indexOf('void late.then((said) => {'), main.indexOf('/** True once the world is ready'));
+    expect(main.split('if (first && host) void late.then((said) => {').length - 1, 'heard wherever a first view stands and the host is read').toBe(1);
+    const order = ['if (said === \'yes\') {', 'if (!first.lateYes()) return;', 'heardYes = true;', 'startAgain();', '} else if (said !== null && notAllowedHere(said) && first.lateRefusal()) sayWhy(said);'].map((row) => heard.indexOf(row));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(main.split('first.lateYes()').length - 1).toBe(1);
+    expect(main.split('first.lateRefusal()').length - 1).toBe(1);
+    // The gate of the screen that is touched alone lets the second start through, and that alone.
+    expect(main).toContain('touchAlone((query) => window.matchMedia(query).matches) && !(await offered) && !heardYes) {');
+    expect(main.split('heardYes = ').length - 1, 'laid as false, and set in the one place').toBe(2);
+    expect(main).toContain('let heardYes = false;');
+    // The start once more: what the first end laid is taken back, and the same end stands behind both starts.
+    const again = main.slice(main.indexOf('function startAgain(): void {'));
+    const steps = ['delete (window as unknown as { showcase?: unknown }).showcase;', 'if (line) line.hidden = false;', 'lineStands = true;', 'start().catch((e: unknown) => {\n    loaded();\n    ended(e);\n  });'].map((row) => again.indexOf(row));
+    expect(steps.every((at) => at > 0)).toBe(true);
+    expect([...steps].sort((a, b) => a - b)).toEqual(steps);
+    expect(main.split('start().catch((e: unknown) => {').length - 1, 'the first start and the start once more').toBe(2);
+    expect(main.split('ended(e);').length - 1, 'both end the same way').toBe(2);
+    expect(main).toContain('\nstart().catch((e: unknown) => {\n  loaded();\n  ended(e);\n});\n');
+    expect(main.split('startAgain()').length - 1, 'named once and called once').toBe(2);
+    // One place reads the address, and both the answer in time and the late one are laid by it.
+    expect(main.split('location.href').length - 1).toBe(1);
+    expect(main).toContain('if (first && host) void notAllowed.then(sayWhy);');
+    expect(main.split('sayWhy(').length - 1).toBe(2);
   });
 });

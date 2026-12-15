@@ -21,6 +21,7 @@ import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { FIRST_VIEW_IDS, TOUCH_ALONE } from '../../src/capture/first-view.ts';
+import { SESSION_ANSWER_MS } from '../../src/capture/first-view.ts';
 import * as copy from '../../src/copy.ts';
 
 /** How long one answer of the page is waited for before the page is given up. A constant of this file, not a setting. */
@@ -45,6 +46,16 @@ const YES = MADE('Promise.resolve(true)');
 const NO = MADE('Promise.resolve(false)');
 /** The refusal the text of WebXR names. */
 const REFUSES = MADE('Promise.reject(new DOMException(\'the made interface refuses the question\', \'SecurityError\'))');
+/**
+ * A made headset interface that answers when the test says so, and not before (the lead's word SP-30, point 5):
+ * `window.xrSay(yes)` gives its question's answer, `window.xrRefuse()` refuses it as the text of WebXR names.
+ * Every question is given the same answer. Beside it the page's own timers of the bound are counted as they run
+ * out (window.boundsRun; src/capture/first-view.ts, SESSION_ANSWER_MS): the timers are the window's own and
+ * run as they would, so a case waits on what the page reports and on no time of its own.
+ */
+const HELD = `(() => { window.xrAsked = 0; window.sessionsAsked = 0; window.boundsRun = 0; let say; let refuse; const held = new Promise((yes, no) => { say = yes; refuse = no; }); held.catch(() => undefined); window.xrSay = (yes) => say(yes); window.xrRefuse = () => refuse(new DOMException('the made interface refuses the question', 'SecurityError')); const xr = { isSessionSupported: () => { window.xrAsked += 1; return held; }, requestSession: async () => { window.sessionsAsked += 1; throw new Error('the made interface gives no session'); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); const real = window.setTimeout.bind(window); window.setTimeout = (run, ms, ...rest) => real((...given) => { if (ms === ${SESSION_ANSWER_MS}) window.boundsRun += 1; return typeof run === 'function' ? run(...given) : undefined; }, ms, ...rest); })();`;
+/** How many timers of the bound the page's start sets: the late answer's, then the two that end at the bound (src/main.ts). */
+const BOUNDS = 3;
 /** A browser with no headset interface at all. */
 const NONE = '(() => { Object.defineProperty(Navigator.prototype, \'xr\', { get: () => undefined, configurable: true }); })();';
 /** A screen that is touched and has no mouse, as the page asks the window (as tests/core/first-view-page.test.mjs makes it). */
@@ -257,5 +268,88 @@ describe('why no headset session can start, on the page', () => {
     const there = await whyNow(phone.at);
     expect([there.sentence, there.shown, there.words, there.link]).toEqual([copy.WALKED_ELSEWHERE_WORDS, false, '', SILENT_LINK]);
     expect(await phone.at.evaluate(() => window.sentenceChanges)).toEqual([`words ${copy.WALKED_ELSEWHERE_WORDS}`, 'attribute hidden']);
+  }, TEST_MS);
+
+  it('an answer that comes after the bound, before the press (the lead\'s word SP-30, point 5): the page is case (a) when the bound has run out; a late yes then lays case (c), and Begin asks the session; a late refusal lays case (b), and Begin starts the flat walk', async () => {
+    expect(SESSION_ANSWER_MS).toBe(2000);
+    const yes = await openAtTop([HELD]);
+    await waitOnPage(yes.at, (bounds) => window.boundsRun >= bounds, BOUNDS);
+    await ready(yes.at);
+    const atBound = await whyNow(yes.at);
+    expect([atBound.shown, atBound.words, atBound.session, atBound.begin, atBound.sentence], 'case (a) at the bound').toEqual([false, '', false, true, null]);
+    await yes.at.evaluate(() => window.xrSay(true));
+    await waitOnPage(yes.at, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.session);
+    const laid = await whyNow(yes.at);
+    expect([laid.shown, laid.words, laid.link, laid.session, laid.stands, laid.sessionsAsked]).toEqual([false, '', SILENT_LINK, true, true, 0]);
+    await yes.at.click(`#${FIRST_VIEW_IDS.begin}`);
+    await waitOnPage(yes.at, () => window.sessionsAsked === 1);
+    // A refusal that comes late.
+    const refused = await openAtTop([HELD]);
+    await waitOnPage(refused.at, (bounds) => window.boundsRun >= bounds, BOUNDS);
+    await ready(refused.at);
+    expect((await whyNow(refused.at)).shown).toBe(false);
+    await refused.at.evaluate(() => window.xrRefuse());
+    await waitOnPage(refused.at, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.why);
+    const said = await whyNow(refused.at);
+    expect([said.top, said.allowed, said.words, said.link, said.session, said.begin]).toEqual([true, true, copy.BROWSER_REFUSED_WORDS, SILENT_LINK, false, true]);
+    await refused.at.click(`#${FIRST_VIEW_IDS.begin}`);
+    await waitOnPage(refused.at, (id) => document.getElementById(id).getClientRects().length === 0, FIRST_VIEW_IDS.view);
+    expect(await refused.at.evaluate(() => window.sessionsAsked), 'the flat walk, and no session asked').toBe(0);
+    expect(told(refused.said)).toEqual([]);
+  }, TEST_MS);
+
+  it('after Begin nothing changes: the visitor begins the flat walk when the bound has run out, and a yes or a refusal that comes then lays nothing; the session\'s parts and the sentence of case (b) stay hidden', async () => {
+    for (const late of ['yes', 'refusal']) {
+      const { at, said } = await openAtTop([HELD]);
+      await waitOnPage(at, (bounds) => window.boundsRun >= bounds, BOUNDS);
+      await ready(at);
+      await at.click(`#${FIRST_VIEW_IDS.begin}`);
+      await waitOnPage(at, (id) => document.getElementById(id).getClientRects().length === 0, FIRST_VIEW_IDS.view);
+      // The answer is given, and it has been heard by everything that waited on it once the page's own turns after
+      // it have run: what hears it is chained to the one answer with no timer and no frame between, so a turn of the
+      // page's timers after it comes after them all. Two are waited, in the one call that gives the answer and reads
+      // the parts: while the walk draws, each call of the test waits behind a frame, and a frame is slow here.
+      const parts = await at.evaluate(async ({ given, ids }) => {
+        if (given === 'yes') window.xrSay(true); else window.xrRefuse();
+        for (let turn = 0; turn < 2; turn += 1) await new Promise((done) => setTimeout(done, 0));
+        return { session: document.getElementById(ids.session).hidden, why: document.getElementById(ids.why).hidden, words: document.getElementById(ids.whyWords).textContent, link: document.getElementById(ids.whyLink).hidden, view: document.getElementById(ids.view).hidden, asked: window.sessionsAsked };
+      }, { given: late, ids: FIRST_VIEW_IDS });
+      expect(parts, late).toEqual({ session: true, why: true, words: '', link: true, view: true, asked: 0 });
+      expect(told(said), late).toEqual([]);
+      // The page is ended before the next is opened: a walk that has begun goes on drawing, and beside it the next
+      // page's world took 54 s to come ready on this machine, where alone it takes 2 s.
+      await at.context().close();
+    }
+  }, TEST_MS);
+
+  it('on a screen that is touched alone the bound leaves the phone\'s sentence and no world; a late yes takes the sentence away, shows Begin and the session\'s parts, and the world loads after all; a late refusal, inside a frame, takes the phone\'s sentence away and lays the sentence of case (b) with its link, and no world', async () => {
+    const yes = await openAtTop([TOUCHED, HELD]);
+    await waitOnPage(yes.at, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
+    const phone = await whyNow(yes.at);
+    expect([phone.sentence, phone.begin, phone.pressed, phone.world, phone.shown]).toEqual([copy.WALKED_ELSEWHERE_WORDS, false, [], false, false]);
+    expect(await yes.at.evaluate(() => window.boundsRun), 'the bound has run out').toBeGreaterThanOrEqual(BOUNDS);
+    expect(await yes.at.evaluate(() => window.showcase.ready.then(() => 'ready', (e) => String(e.message ?? e))), 'the first start ended in the phone\'s words').toBe(copy.WALKED_ELSEWHERE_WORDS);
+    await yes.at.evaluate(() => window.xrSay(true));
+    await waitOnPage(yes.at, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.begin);
+    await ready(yes.at);
+    const loaded = await whyNow(yes.at);
+    expect([loaded.sentence, loaded.begin, loaded.session, loaded.world, loaded.shown, loaded.words, loaded.stands]).toEqual([null, true, true, true, false, '', true]);
+    expect(await yes.at.evaluate((id) => document.activeElement && document.activeElement.id, FIRST_VIEW_IDS.begin), 'Begin holds the focus').toBe(FIRST_VIEW_IDS.begin);
+    expect(loaded.asked, 'the first view asked once, and the walk\'s own start panel once when the world was loaded').toBe(ASKED_IN_ALL);
+    await yes.at.click(`#${FIRST_VIEW_IDS.begin}`);
+    await waitOnPage(yes.at, () => window.sessionsAsked === 1);
+    // What the page said on its way: the end of the first start, in the phone's words, once, and nothing else.
+    expect(told(yes.said).filter((line) => !line.includes(copy.WALKED_ELSEWHERE_WORDS)).filter((line) => !line.includes('the made interface gives no session'))).toEqual([]);
+    expect(told(yes.said).filter((line) => line.includes(copy.WALKED_ELSEWHERE_WORDS)).length).toBe(1);
+
+    // A refusal that comes late, inside a frame that was given the leave.
+    const refused = await openInFrame([TOUCHED, HELD], FEATURE);
+    await waitOnPage(refused.at, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
+    expect((await whyNow(refused.at)).sentence).toBe(copy.WALKED_ELSEWHERE_WORDS);
+    await refused.at.evaluate(() => window.xrRefuse());
+    await waitOnPage(refused.at, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.why);
+    const said = await whyNow(refused.at);
+    expect([said.top, said.allowed, said.sentence, said.words, said.link.shown, said.link.href]).toEqual([false, true, null, copy.IN_ANOTHER_PAGE_WORDS, true, refused.inner]);
+    expect([said.pressed, said.world, said.begin]).toEqual([[FIRST_VIEW_IDS.whyLink], false, false]);
   }, TEST_MS);
 });

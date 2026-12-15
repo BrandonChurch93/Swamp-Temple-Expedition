@@ -68,6 +68,23 @@ export function answeredWithin<T>(asked: Promise<T>, ms: number, otherwise: T, l
   });
 }
 
+/**
+ * The answer that was asked, where it came after `ms`: null where it came within `ms`, and where the ask failed.
+ * It never ends where the answer never comes. `later` is the window's setTimeout. The bound of answeredWithin
+ * stands as it stood: what has not been said by then is taken as none. But a browser may be slow once, and a
+ * headset's own browser may count as a screen that is touched alone: so the answer that comes after the bound is
+ * still heard, as long as the visitor has not begun (FirstView, lateYes and lateRefusal; the lead's word SP-30
+ * of Dec 14, 2026, point 5). Asked for before answeredWithin on the same answer, its bound runs out first: an
+ * answer that comes between the two is heard twice and never lost, and hearing it twice changes nothing.
+ */
+export function answeredAfter<T>(asked: Promise<T>, ms: number, later: (run: () => void, ms: number) => unknown): Promise<T | null> {
+  return new Promise<T | null>((answer) => {
+    let passed = false;
+    later(() => { passed = true; }, ms);
+    asked.then((said) => answer(passed ? said : null), () => answer(null));
+  });
+}
+
 /** The ids of the first view's parts in index.html. */
 export const FIRST_VIEW_IDS = {
   view: 'firstView', name: 'firstName', still: 'firstStill', sentence: 'firstSentence', controls: 'firstControls',
@@ -356,6 +373,54 @@ export class FirstView {
     this.now = 'elsewhere';
     this.closePanels(false);
     this.part(FIRST_VIEW_IDS.controls).hidden = true;
+  }
+
+  /** Whether the phone's sentence is what the first view says now: the start ended there, and the world is not loaded. */
+  private get phones(): boolean {
+    return this.now === 'elsewhere' && this.part(FIRST_VIEW_IDS.sentence).textContent === WALKED_ELSEWHERE_WORDS;
+  }
+
+  /** The phone's sentence goes, and with it its part. */
+  private unsay(): void {
+    const sentence = this.part(FIRST_VIEW_IDS.sentence);
+    sentence.hidden = true;
+    sentence.textContent = '';
+  }
+
+  /**
+   * A yes that came after the bound (answeredAfter): the browser offers this page a headset session after all.
+   * It is heard as long as the visitor has not pressed Begin, and lays case (c): the session's parts show, and
+   * Begin asks the session from its press. Where the phone's sentence stands, on a screen that is touched alone,
+   * the sentence goes, the controls come back with Begin holding the focus, and the first view waits for the
+   * world again: then the answer is true, and the page must load the world now (src/main.ts). Everywhere else
+   * the answer is false. Nothing once Begin has been pressed, and nothing after any other end.
+   */
+  lateYes(): boolean {
+    if (this.now === 'loading' || this.now === 'ready') {
+      this.sessionOffered(true);
+      return false;
+    }
+    if (!this.phones) return false;
+    this.unsay();
+    this.part(FIRST_VIEW_IDS.controls).hidden = false;
+    this.now = 'loading';
+    this.sessionOffered(true);
+    this.part(FIRST_VIEW_IDS.begin).focus();
+    return true;
+  }
+
+  /**
+   * A refusal that came after the bound (answeredAfter): case (b) after all. The answer says whether the sentence
+   * of case (b) is to be laid now (notAllowed): true as long as the visitor has not pressed Begin, and where the
+   * phone's sentence stands; there the phone's sentence goes first, since the sentence of case (b) is the one
+   * that is true of such a page, and nothing is left to press but its link. False once Begin has been pressed,
+   * and after any other end: then nothing changes.
+   */
+  lateRefusal(): boolean {
+    if (this.now === 'loading' || this.now === 'ready') return true;
+    if (!this.phones) return false;
+    this.unsay();
+    return true;
   }
 
   /** No WebGL, or a failed start, before the visitor has begun. */
