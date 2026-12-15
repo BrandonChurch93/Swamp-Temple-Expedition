@@ -7,7 +7,7 @@
 // is written under the tree's out/work/. The marks of a build are put together from parts, so that this file's
 // own text is not read as a file that builds the site.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -186,7 +186,7 @@ describe('the end of the tests', () => {
     const here = JSON.stringify(link ? linked(root) : root);
     writeFileSync(join(root, 'setup.mjs'), `import { afterAll, expect } from 'vitest';\nimport { removeWhenEnded } from ${lib};\nremoveWhenEnded(afterAll, expect.getState().testPath, { root: ${here}, env: {} });\n`);
     writeFileSync(join(root, 'end.mjs'), `import { endStep } from ${lib};\nexport default (project) => endStep(project, { root: ${here}, env: {} });\n`);
-    writeFileSync(join(root, 'vitest.config.mjs'), `import { defineConfig } from 'vitest/config';\nexport default defineConfig({ test: { include: ['tests/*.test.mjs'], environment: 'node', ${setup ? `setupFiles: ['./setup.mjs'], ` : ''}globalSetup: ['./end.mjs'] } });\n`);
+    writeFileSync(join(root, 'vitest.config.mjs'), `import { defineConfig } from 'vitest/config';\nexport default defineConfig({ cacheDir: 'cache', test: { include: ['tests/*.test.mjs'], environment: 'node', ${setup ? `setupFiles: ['./setup.mjs'], ` : ''}globalSetup: ['./end.mjs'] } });\n`);
     for (const [name, stops] of files) {
       const folder = `test-sample-run-${name}`;
       file(root, `tests/${name}.test.mjs`, [
@@ -208,6 +208,14 @@ describe('the end of the tests', () => {
     } catch (error) {
       code = error.status; said = `${error.stdout ?? ''}${error.stderr ?? ''}`;
     }
+    // Every room's run keeps its results cache inside the room, by the row `cacheDir` of its config. Left to itself
+    // the runner keeps that cache under node_modules, and through the link that is one file for the tree's own runs
+    // and for every room: each run reads it at its start and writes it whole at its end, a room's run among them.
+    const cache = join(root, 'cache', 'vitest');
+    expect(existsSync(cache), 'the room holds no cache folder of its own').toBe(true);
+    const kept = readdirSync(cache).map((name) => join(cache, name, 'results.json'));
+    expect(kept).toHaveLength(1);
+    expect(JSON.parse(readFileSync(kept[0], 'utf8')).results.map(([key]) => key).sort()).toEqual(files.map(([name]) => `:tests/${name}.test.mjs`).sort());
     return { root, code, said };
   }
 
