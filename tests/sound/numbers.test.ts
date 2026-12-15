@@ -87,6 +87,20 @@ describe('the keys of the world\'s sound in the config', () => {
     expect(soundNumbers(longer).setBack.dropSeconds).toBe(0.75);
   });
 
+  // The lead's ruling SB-41 of Dec 14, 2026, point 2: "In config/showcase.json set mix.lifeGapSeconds.min to 20 and mix.lifeGapSeconds.max to 60, those two numbers, and one row of the note beside them that says: starting numbers of the lead's ruling SB-40 of Dec 14, 2026, set by count and not judged by ear, in the place of the planner's 4 and 20."
+  // The note beside them is read here as the block's own note, which holds the planner's row on the key: no key is added, and the keys that stood before stand as they stood (the case below).
+  it('mix.lifeGapSeconds is the lead\'s two starting numbers, 20 and 60, and the block\'s note says in one row, behind the planner\'s row on the key, whose they are and that no ear judged them', () => {
+    expect(config.mix.lifeGapSeconds).toEqual({ min: 20, max: 60 });
+    expect(soundNumbers(config).lifeGap).toEqual({ min: 20, max: 60 });
+    const note = String(config.mix.note);
+    const planners = 'lifeGapSeconds is the least and the most time between two sounds of life in one place, picked by seed.';
+    const leads = "The 20 and the 60 of lifeGapSeconds are starting numbers of the lead's ruling SB-40 of Dec 14, 2026, set by count and not judged by ear, in the place of the planner's 4 and 20.";
+    expect(note.split(leads).length - 1).toBe(1);
+    expect(note).toContain(`${planners} ${leads} variation is the most`);
+    // The note begins as it began: what reads a note by its first letters finds the same.
+    expect(note.startsWith("Starting numbers, the planner's (Dec 1, 2026). Nobody in the build can hear:")).toBe(true);
+  });
+
   it('the keys that stood before stand as they stood, with mix.note last of the block', () => {
     expect(Object.keys(config.mix).slice(0, 9)).toEqual(['programLufs', 'truePeakMaxDb', 'bedsBelowEventsDb', 'soundUnderMusicDb', 'lifeGapSeconds', 'variation', 'rooms', 'roomsNote', 'muffle']);
     expect(Object.keys(config.mix).at(-1)).toBe('note');

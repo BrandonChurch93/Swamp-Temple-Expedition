@@ -3183,8 +3183,8 @@
     "bedsBelowEventsDb": 18,
     "soundUnderMusicDb": 12,
     "lifeGapSeconds": {
-      "min": 4,
-      "max": 20
+      "min": 20,
+      "max": 60
     },
     "variation": {
       "pitchCents": 100,
@@ -3336,7 +3336,7 @@
       "releaseSecondsNote": "The build's starting number (the lead's ruling SB-14 of Dec 14, 2026: \"the letting go at 250 ms\"), not heard: how long the limiter of the live voice takes to let go the whole way, from nothing to full, in seconds, in a straight line; from a gain g it is back at full after (1 - g) of this time (src/sound/limiter.ts).",
       "note": "The guard of the live voice (the lead's ruling SB-14 of Dec 14, 2026): what stands between the sums and a headset. No one has heard these numbers. A film's mix takes none of them: it brings the whole to programLufs by one gain. Read by src/sound/numbers.ts; the code of src/sound holds no number of its own."
     },
-    "note": "Starting numbers, the planner's (Dec 1, 2026). Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 3, in the whole-film preview, the first mix he hears; the videos of the sound test and the samplers are single sounds, not a mix. programLufs is the loudness of a finished video's sound: previews, samplers and the film. bedsBelowEventsDb is how far the beds sit under a near event. soundUnderMusicDb is how far the world's sound sits under his music in the film; it leaves the live mix unchanged. lifeGapSeconds is the least and the most time between two sounds of life in one place, picked by seed. variation is the most each play is shifted in pitch and in level, by seed. Full text: kit/12-SOUND.md, 8. In the world."
+    "note": "Starting numbers, the planner's (Dec 1, 2026). Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 3, in the whole-film preview, the first mix he hears; the videos of the sound test and the samplers are single sounds, not a mix. programLufs is the loudness of a finished video's sound: previews, samplers and the film. bedsBelowEventsDb is how far the beds sit under a near event. soundUnderMusicDb is how far the world's sound sits under his music in the film; it leaves the live mix unchanged. lifeGapSeconds is the least and the most time between two sounds of life in one place, picked by seed. The 20 and the 60 of lifeGapSeconds are starting numbers of the lead's ruling SB-40 of Dec 14, 2026, set by count and not judged by ear, in the place of the planner's 4 and 20. variation is the most each play is shifted in pitch and in level, by seed. Full text: kit/12-SOUND.md, 8. In the world."
   },
   "sampler": {
     "card": {
