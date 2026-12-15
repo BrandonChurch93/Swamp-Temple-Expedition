@@ -20,7 +20,7 @@ import { LiveVoice } from '../../src/sound/live.ts';
 import { soundNumbers } from '../../src/sound/numbers.ts';
 import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
 import { voiceAfter, voiceStart, type Ask, type CueRow, type RoomAsk, type VoiceKept, type VoiceTick, type VoiceWorld } from '../../src/sound/voice.ts';
-import { Written, heldTo } from './live-output.ts';
+import { HighestSum, Written, heldTo } from './live-output.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const STREAM = 'sound/voice';
@@ -200,6 +200,29 @@ describe('a scripted run of the walk: the short take of the landing', () => {
     expect(out.roomNow).toBeNull();
     console.log([`THE LIVE VOICE, the short take of the landing: ${inputs.length} ticks; asked: start ${started.length}, set ${out.calls.filter((c) => c.what === 'set').length}, end ${ended.length}, room ${out.calls.filter((c) => c.what === 'room').length}; the most at once ${out.most}`,
       ...[...faults].map(([kind, ticks]) => `  left out, ${ticks} ticks: ${kind}`)].join('\n'));
+  });
+
+  // The lead's ruling SB-12 of Dec 14, 2026, row 6: "through each kept take, the highest sum at one tick of the gains as heard of all sounds asked at once, every source taken at full scale, in decibels against full scale, with its tick and unit."
+  it('the highest sum at one tick of the gains of all sounds asked at once is measured and printed through the short take of the landing; it is held by no bound', () => {
+    const sums = new Stream(seed, STREAM);
+    const highest = new HighestSum();
+    let kept: VoiceKept = voiceStart();
+    let state = makeState(world, seed, played.list.preset);
+    for (const input of inputs) {
+      const stepped = stepState(world, state, input);
+      state = stepped.state;
+      const tick = voiceTickOf(world, state, stepped.events);
+      const due = voiceAfter(voiceWorld, kept, tick, sums);
+      kept = due.kept;
+      highest.add(tick.tick, tick.stands.unit, due.asks);
+    }
+    expect(highest.ticks).toBe(inputs.length);
+    expect(highest.highest).not.toBeNull();
+    expect(highest.highest!.sum).toBeGreaterThan(0);
+    expect(Number.isFinite(highest.highest!.sum)).toBe(true);
+    expect(highest.highest!.tick).toBeGreaterThanOrEqual(1);
+    expect(highest.highest!.tick).toBeLessThanOrEqual(inputs.length);
+    console.log(highest.row('the short take of the landing'));
   });
 
   // The lead's ruling of Dec 14, 2026, 4:34 PM MT, point 6: "what gave way is counted in what the voice hands back, with a test that holds the count at 0 for the kept takes."

@@ -28,7 +28,7 @@ import { runsAtOfWalk, voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk
 import { placeAt } from '../../src/sound/places.ts';
 import { BOAT_STATES, isOutside } from '../../src/sound/triggers.ts';
 import { voiceAfter, voiceStart, type VoiceKept } from '../../src/sound/voice.ts';
-import { Written, heldTo } from './live-output.ts';
+import { HighestSum, Written, heldTo } from './live-output.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const NO_CLOCK = 0;
@@ -49,6 +49,8 @@ let loops: string[] = [];
 /** How many sounds gave way over the whole take, and the most the sums asked at one tick. */
 let gaveWay = 0;
 let mostAsked = 0;
+/** The highest sum at one tick of the gains of all sounds asked at once (the lead's ruling SB-12, row 6). */
+const highest = new HighestSum();
 
 beforeAll(() => {
   const seed = world.sources.config.seed;
@@ -73,6 +75,7 @@ beforeAll(() => {
     cueEvents += events.filter((e) => e.kind === 'cue').length;
     gaveWay += due.gaveWay.length;
     mostAsked = Math.max(mostAsked, due.asks.length);
+    highest.add(tick.tick, tick.stands.unit, due.asks);
     for (const f of due.faults) { const kind = f.replace(/tick \d+/, 'tick N'); faults.set(kind, (faults.get(kind) ?? 0) + 1); }
     rows.push({
       tick: tick.tick, at: tick.stands.at, unit: tick.stands.unit, room: tick.stands.room, beds: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => a.cue),
@@ -234,6 +237,16 @@ describe('the live voice through the first whole take', () => {
     expect(gaveWay).toBe(0);
     expect(mostAsked).toBeGreaterThan(0);
     expect(mostAsked).toBeLessThanOrEqual(voiceWorld.numbers.voices.atOnce);
+  });
+
+  // The lead's ruling SB-12 of Dec 14, 2026, row 6: "through each kept take, the highest sum at one tick of the gains as heard of all sounds asked at once, every source taken at full scale, in decibels against full scale, with its tick and unit."
+  it('the highest sum at one tick of the gains of all sounds asked at once is measured and printed through the whole take; it is held by no bound', () => {
+    expect(highest.ticks).toBe(rows.length);
+    expect(highest.highest).not.toBeNull();
+    expect(highest.highest!.sum).toBeGreaterThan(0);
+    expect(Number.isFinite(highest.highest!.sum)).toBe(true);
+    expect(rows[highest.highest!.tick - 1].unit).toBe(highest.highest!.unit);
+    console.log(highest.row('the first whole take'));
   });
 
   it('the counts, printed and not pinned', () => {

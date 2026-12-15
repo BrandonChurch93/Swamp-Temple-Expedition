@@ -58,7 +58,7 @@ Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-v
 - Where the live voice is handed over, the flat voice of cues (src/capture/cue-voice.ts) is handed nothing, so no cue sounds twice, and a take that is played back is silent in the page.
 - Before the visitor has touched the page (a key or a button pressed) the device makes nothing and asks for no file. A sound that runs round waits; a sound that does not and could not begin at its tick is not begun late and is counted.
 - The room: no ring in the page for now (the lead, SB-12, row 5). "The device keeps the ring's length and the first echo it is handed, as built." His reason: "how loud the ring stands and what form it has is a matter of what sounds good, and it must be one ruling for the film's mix and the page, so that both ring alike." PROPOSED and not built, kept here as proposed: one key for the ring's level under the sound, and as form one delay of the first echo's length, fed back so that it has died away after the ring's length.
-- OPEN: no bound at the device's end. Many sounds at once are added as they are asked; nothing holds their sum under full scale. No guard is built now (the lead, SB-12, row 6); he rules on one after the measure of the highest sum through the kept takes.
+- OPEN: no bound at the device's end. Many sounds at once are added as they are asked; nothing holds their sum under full scale. No guard is built now (the lead, SB-12, row 6); he rules on one after the measure of the highest sum through the kept takes. The measure is in section 9: it stands over full scale in both takes.
 - OPEN, the lead's word (SB-12, row 6): "a guard against a sum over full scale must stand before any pack reaches a copy that a person hears in a headset".
 - The hearing in a real browser is built (section 8): the gains, the sides and a sound that runs round, as a browser's own engine gives them, are measured there. OPEN still: the muffle as a browser's engine gives it is not measured; and the page of the built site, with the walk's own world, is the runner's.
 - OPEN: the length of a sound. The sums end a sound that is no loop by the sound list's length; the device plays the slice's own length from the pack index. The two may differ.
@@ -117,3 +117,46 @@ MEASURED on the builder's machine, Dec 14, 2026 (the file prints these rows at e
 UNKNOWN: how any of it sounds. These are levels read by code, and nobody has listened.
 
 NOT MEASURED here: the muffle; the ring (none is made); a sum of many sounds; the walk's own world and the kept packs in a browser; the page of the built site and a take played back in it (the runner's files); any headset.
+
+## 9. Rows owed to the lead (SB-12, rows 5, 6 and 13), MEASURED on Dec 14, 2026
+
+**Row 5: does the film's mix make a ring today?** It makes none, because there is no film mix yet. By search of the tree (planning/ and out/ not searched):
+
+- package.json has the script row `"sound": "node pipeline/sound/sound.mjs"` and no script row named mix.
+- kit/12-SOUND.md names the command: "The soundtrack of a video is mixed afterwards from the world's own event log (`npm run mix`)".
+- tools/measure.mjs: `'npm run sound and, once it is built, npm run mix'`. src/capture/interface.ts: "The take's sound events, for `npm run mix`. None exists yet."
+- No file under tools/, pipeline/, src/ or tests/ names a node or a filter that makes a ring (searched: amix, aecho, afir, reverb, convolver, createConvolver, createDelay).
+- The ring's length and the first echo are worked out in src/sound/mixing.ts (`roomOf`), called by src/sound/voice.ts alone (`roomOfTick`), handed on by src/sound/live.ts and kept by src/sound/device.ts (`roomAsked`). Nothing reads what the device keeps.
+
+**Row 6: the highest sum at one tick of the gains of all sounds asked at once, every source taken at full scale.** The gains are those the sums ask at each ear, added as they stand: what the device's end would come to if every source stood at full scale and all rose together. Measured in node, no browser (tests/sound/live-output.ts, `HighestSum`; printed at each run by tests/sound/live.test.ts and tests/sound/live-whole.test.ts). The performer has two takes, and tools/kept-take.json names the second as the kept one (41394 ticks):
+
+| take | highest sum, dB against full scale | sum of gains | ear | tick | unit | sounds asked at once | ticks with a side's sum over full scale |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the short take of the landing | +2.77 | 1.3753 | right | 1194 | landing | 9 | 219 of 2267 |
+| the first whole take | +14.25 | 5.1601 | right | 13700 | gate | 11 | 8722 of 41394 |
+
+No guard is built. The lead rules on one after this row. No real source stands at full scale all the time, so this is the bound of the sum and not a level anyone would read; how it sounds is UNKNOWN.
+
+**Row 13: the config's three numbers of each room against the layout's box.** config/showcase.json, `mix.rooms`, against `bounds` of the unit's area in world/layout.json (x across, z along, y height):
+
+| unit | config: width, length, height (m) | layout box: x, z, y (m) | |
+| --- | --- | --- | --- |
+| landing | 42, 28, 18.2 | 42, 46, 18.2 | DIFFERS: length 28 against 46 |
+| boardwalk | 26, 18, 18.2 | 26, 18, 18.2 | same |
+| crossing | 20, 18.25, 18.2 | 20, 18.25, 18.2 | same |
+| causeway | 18, 17.75, 18.2 | 18, 17.75, 18.2 | same |
+| gate | 18, 7.2, 22.2 | 18, 7.2, 22.2 | same |
+| logrun | 3.7, 12, 4 | 3.7, 12, 4 | same |
+| roots | 6.6, 15, 7.2 | 6.6, 15, 7.2 | same |
+| flooded | 5.3, 10.9, 5.9 | 5.3, 10.9, 5.9 | same |
+| sideroom | 4, 5.65, 4.2 | 5.65, 4, 4.2 | same, width and length changed over, by the config's own note ("The side room is entered from the side, so its lengthM is the box's size away from the route and its widthM the size along it") |
+| heart | 11.2, 12.7, 24.5 | 11.2, 12.7, 24.5 | same |
+| escape | no size ("the way back out: each stretch takes the room of the unit it runs through") | 42, 124.2, 24.5 | |
+
+Who reads the config's rows, by search for `mix.rooms`:
+
+- src/sound/numbers.ts reads the list whole into the sums' numbers (`rooms`, each with its `size`), and names the path among the paths the sound reads; src/sound/config-paths.ts names it for the page's cut of the config.
+- src/sound/of-walk.ts reads the units of the rows, and no size.
+- The live voice does not read the three numbers. It takes a room's size from the layout's box, the one its faces were measured on (src/sound/voice.ts, `roomOfTick`), by the config's own note: "the layout wins if the two ever differ". So the landing's 28 m changes nothing that the live voice asks today.
+- No other file of src/, tools/ or pipeline/ reads the rows. Of the tests, tests/sound/numbers.test.ts reads them (that the rows are read as written, that a row with a number missing is refused, and that each size gives a ring over 0).
+

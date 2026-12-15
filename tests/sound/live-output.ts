@@ -59,3 +59,30 @@ export function heldTo(out: Written, asks: readonly Ask[], room: RoomAsk | null,
   out.fresh.clear();
   expect(out.roomNow, where).toEqual(room);
 }
+
+/**
+ * The highest sum at one tick of the gains of all sounds asked at once, a side, every source taken at full scale
+ * (the lead's ruling SB-12 of Dec 14, 2026, row 6). The gains are those the sums ask at each ear, added as they
+ * stand: what the device's end would come to if every source stood at full scale and all rose together. It is a
+ * measure and no bound: no guard is built.
+ */
+export class HighestSum {
+  highest: { sum: number; side: 'left' | 'right'; tick: number; unit: string; sounds: number } | null = null;
+  /** Ticks at which the sum of a side stands over full scale. */
+  over = 0;
+  ticks = 0;
+
+  add(tick: number, unit: string, asks: readonly Ask[]): void {
+    this.ticks += 1;
+    const sides = { left: asks.reduce((sum, ask) => sum + ask.gainLeft, 0), right: asks.reduce((sum, ask) => sum + ask.gainRight, 0) };
+    if (sides.left > 1 || sides.right > 1) this.over += 1;
+    for (const side of ['left', 'right'] as const) if (this.highest === null || sides[side] > this.highest.sum) this.highest = { sum: sides[side], side, tick, unit, sounds: asks.length };
+  }
+
+  /** The measure in words, for the print. */
+  row(take: string): string {
+    const h = this.highest;
+    if (h === null) return `THE HIGHEST SUM, ${take}: no tick was handed`;
+    return `THE HIGHEST SUM, ${take}: ${(20 * Math.log10(h.sum)).toFixed(2)} dB against full scale (a sum of gains of ${h.sum.toFixed(4)}) at the ${h.side} ear, at tick ${h.tick} in the unit ${h.unit}, of ${h.sounds} sounds asked at once; ticks at which a side's sum stands over full scale: ${this.over} of ${this.ticks}`;
+  }
+}
