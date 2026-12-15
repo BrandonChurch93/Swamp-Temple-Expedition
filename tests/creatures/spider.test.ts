@@ -52,6 +52,8 @@ beforeAll(() => {
   runs.lantern = play(true, { hits: true, stepsBack: true, lamp: true });
   runs.caught = play(true, { hits: false, stepsBack: false });
   runs.noHit = play(true, { hits: false, stepsBack: true });
+  // The walker who never steps back, and who keeps his push through the stand of each set-back.
+  runs.holdsOn = play(true, { hits: false, stepsBack: false, holdsOn: true });
 }, PLAYS_MS);
 
 describe('the spider: the checks of the method on a legged rig', () => {
@@ -528,6 +530,32 @@ describe('the spider: every line of its `does` is played, each started by the ta
     for (const t of ticks) for (const e of t.events) if (e.kind === 'setBack') { expect(e.by).toBe(n.setBackWhat); expect(t.spider.action).toBe('webs'); }
     // A walker who steps back is not caught.
     expect(runs.fight.ticks.flatMap((t) => t.events).filter((e) => e.kind === 'setBack')).toEqual([]);
+  });
+
+  it('waits for a walker who keeps his push through the stand of a set-back: it drops when he has stood his stand and backed the fight\'s distance off, 201 ticks after the set-back and not 90', () => {
+    const { world, ticks } = runs.holdsOn;
+    const n = spiderNumbers(world);
+    const wait = spiderDropTicks(world);
+    const hz = sources.config.clock.tickHz;
+    const stand = Math.round(sources.config.danger.flashSeconds * hz) + Math.round(sources.config.walk.build.setBackStandSeconds * hz);
+    const backs = ticks.filter((t) => t.events.some((e) => e.kind === 'setBack')).map((t) => t.state.tick);
+    expect(begins(ticks, 'drop').slice(0, 3)).toEqual([90, 787, 1484]);
+    expect(backs.slice(0, 2)).toEqual([586, 1283]);
+    const at = (tick: number) => ticks.find((t) => t.state.tick === tick)!;
+    const off = (t: Tick) => distFlat(t.state.walker.feet as Vec3, n.landed);
+    for (const back of backs.slice(0, 2)) {
+      // He holds his push back from the tick after the set-back on, and stands on the point for the whole stand all the same.
+      const stood = ticks.filter((t) => t.state.tick > back && t.state.tick <= back + stand);
+      expect(stood.every((t) => t.inputs.move.forward === -1)).toBe(true);
+      expect(stood.every((t) => off(t) === off(at(back)))).toBe(true);
+      // The drop was due a beat after his return and waited for him, in plain sight: it starts in the first tick he stands the fight's distance off.
+      const dropped = at(back + 201);
+      expect(dropped.spider.action).toBe('drop');
+      expect(201).toBeGreaterThan(wait);
+      expect(off(dropped)).toBeGreaterThanOrEqual(n.fightGapM);
+      expect(off(at(back + 200))).toBeLessThan(n.fightGapM);
+      expect(at(back + wait).spider.waits).toBe(true);
+    }
   });
 
   it('rears only at its place and in the states of the fight; strikes on the table\'s step back, or when its rear has run out', () => {
