@@ -14,7 +14,7 @@ import { JOIN_WORDS, LOOP_DELIVER_RECORD, LOOP_FOLDER, LOOP_RECORD, LOOP_SECONDS
 import { ContextFell } from '../../tools/lib/page-context.mjs';
 import { decodePng, encodePng } from '../../tools/lib/png.mjs';
 import { takeFaults, walkTakeOf } from '../../tools/lib/seq-core.mjs';
-import { VIEW_TAKE, WALK_TAKE, runLoop } from '../../tools/loop.mjs';
+import { PART, VIEW_TAKE, WALK_TAKE, runLoop } from '../../tools/loop.mjs';
 
 const W = 64; const H = 36;
 const sha = (data) => createHash('sha256').update(data).digest('hex');
@@ -93,6 +93,9 @@ const ROUGH = { go: true, tier: 'rough', source: 'view', seconds: '0.4' };
 const changedCopy = (only = () => true) => (from, to) => { copyFileSync(from, to, constants.COPYFILE_EXCL); if (only(to)) { const bytes = readFileSync(to); bytes[bytes.length - 1] ^= 1; writeFileSync(to, bytes); } };
 const shortCopy = (only = () => true) => (from, to) => { copyFileSync(from, to, constants.COPYFILE_EXCL); if (only(to)) writeFileSync(to, readFileSync(to).subarray(0, -7)); };
 const refusalOf = (running) => running.then(() => null, (error) => error);
+/** A copier that copies as the system does and, where `only(to)` says so, also lays a file of another hand under the name the copy is to take. */
+const OTHER = 'a file of another hand';
+const lateFile = (only = () => true) => (from, to) => { copyFileSync(from, to, constants.COPYFILE_EXCL); if (only(to)) writeFileSync(to.slice(0, -PART.length), OTHER); };
 /** That a run that failed left no record and neither of the two files. */
 const nothingMade = (name, tier = 'rough') => {
   const names = listOf(`${folderOf(name)}/${tier}`);
@@ -166,6 +169,13 @@ describe('the rules of the loop', () => {
     expect(entry).toMatch(/await runLoop\(\{/);
     expect(entry).not.toMatch(/copier/i);
     expect(() => stepOf({ go: true, copier: 'x' })).toThrow(/the loop knows no flag --copier/);
+    // The pin: a copy takes its name by a hard link, which writes over nothing, and never by a rename; the tool takes
+    // off two kinds of path and no third: the chunk whose streams are wrong, and its own name of a copy that was proven.
+    expect(PART).toBe('.part');
+    expect(text.match(/linkSync\(rootPath\(part\), rootPath\(copy\.to\)\)/g)).toHaveLength(1);
+    expect(text).not.toMatch(/renameSync|rmSync|rmdirSync/);
+    expect(text.match(/unlinkSync\(/g)).toHaveLength(2);
+    expect(text).toMatch(/^    try \{ unlinkSync\(rootPath\(part\)\); \} catch/m);
   });
 
   it('names the two files from export.files alone, the blank filled with the size', () => {
@@ -505,25 +515,50 @@ describe('a run of the loop on stand-in frames', () => {
       expect(listOf(`${folderOf('proof')}/rough/chunks`)).not.toContain('loop.json');
     });
 
-    it('to a loop whose file under its delivery name is not the proven chunk, by one byte or by its length', async () => {
+    it('to a loop whose copy is not the proven chunk, by one byte or by its length: no file takes the delivery name', async () => {
       const names = loopNames({ config: configOf(), width: W, height: H });
       for (const [name, copier, words] of [
-        ['copy-changed', changedCopy(), /: the sha256 of the copy is [0-9a-f]{64} and its source's [0-9a-f]{64}\.$/],
-        ['copy-short', shortCopy(), /: the copy is \d+ bytes long and its source \d+\.$/],
+        ['copy-changed', changedCopy(), /: the sha256 of the copy is [0-9a-f]{64} and its source's [0-9a-f]{64}\. Expected: /],
+        ['copy-short', shortCopy(), /: the copy is \d+ bytes long and its source \d+\. Expected: /],
       ]) {
-        const folder = `${folderOf(name)}/rough`;
+        const folder = `${folderOf(name)}/rough`; const part = `${folder}/${names.loop.name}${PART}`; const chunk = `${folder}/chunks/loop.mp4`;
         const refusal = await refusalOf(run(name, ROUGH, { copier }));
-        expect(refusal?.message, name).toContain(`The loop gets no record: ${folder}/${names.loop.name} is not the chunk that was proven (${folder}/chunks/loop.mp4): `);
+        expect(refusal?.message, name).toContain(`The loop gets no record: the copy of the loop at ${part} is not its source ${chunk}: `);
         expect(refusal.message, name).toMatch(words);
-        // What stands after it: neither record and no screenshot; the proven chunk and its record; and the file that
-        // is not the chunk, still under the delivery name in the working folder.
-        expect(listOf(folder), name).toEqual([names.loop.name, 'chunks', 'frames', VIEW_TAKE].sort());
+        // The words say what was expected and what was found, by length and by sha256, and that the file stays.
+        expect(refusal.message, name).toContain(`Expected: ${readFileSync(rootPath(chunk)).length} bytes, sha256 ${shaOf(chunk)}. Found: ${readFileSync(rootPath(part)).length} bytes, sha256 ${shaOf(part)}. It is NOT proven, and no file took its name: nothing stands under ${folder}/${names.loop.name} by this run. ${part} stays where it lies, for this tool removes nothing after a copy that went wrong: move it away yourself, then run again. No record was written.`);
+        // What stands after it: no file under the delivery name, neither record and no screenshot; the proven chunk and
+        // its record; and the copy that is not the chunk, under the tool's own name.
+        expect(listOf(folder), name).toEqual([`${names.loop.name}${PART}`, 'chunks', 'frames', VIEW_TAKE].sort());
         expect(listOf(`${folder}/frames`), name).toEqual([]);
-        expect(shaOf(`${folder}/${names.loop.name}`), name).not.toBe(shaOf(`${folder}/chunks/loop.mp4`));
         expect(listOf(`${folder}/chunks`), name).toEqual(['loop.json', 'loop.mp4']);
-        // The next run takes that file for no loop: it writes over none of it and says so.
-        await expect(run(name, ROUGH), name).rejects.toThrow(/A loop stands in .* already .*this tool writes over none of it/);
+        // The next run names that file, stops before it draws, and leaves it byte for byte.
+        const before = shaOf(part);
+        await expect(run(name, ROUGH), name).rejects.toThrow(`${part} lies there from a run that did not end: this tool writes over none of it and removes none of it. Move that file away yourself, then run again. Nothing was drawn or written.`);
+        expect(shaOf(part), name).toBe(before);
+        expect(listOf(folder), name).toEqual([`${names.loop.name}${PART}`, 'chunks', 'frames', VIEW_TAKE].sort());
       }
+    });
+
+    it('where a file under the tool\'s own name lay there before the run, untouched; and the step to the delivery name writes over nothing', async () => {
+      const names = loopNames({ config: configOf(), width: W, height: H });
+      // A file lay under the tool's own name before the run: the run names it and stops; it is there byte for byte.
+      const folder = `${folderOf('part-before')}/rough`; const part = `${folder}/${names.loop.name}${PART}`;
+      mkdirSync(rootPath(folder), { recursive: true }); writeFileSync(rootPath(part), OTHER);
+      let drawn = 0;
+      await expect(run('part-before', ROUGH, { draw: () => { drawn += 1; } })).rejects.toThrow(`${part} lies there from a run that did not end: this tool writes over none of it and removes none of it. Move that file away yourself, then run again. Nothing was drawn or written.`);
+      expect(drawn).toBe(0);
+      expect(listOf(folder)).toEqual([`${names.loop.name}${PART}`]);
+      expect(readFileSync(rootPath(part), 'utf8')).toBe(OTHER);
+
+      // A file came to stand under the delivery name after the run looked there: the step refuses, the file is as it
+      // was, the proven copy stays under the tool's own name, and no record is written.
+      const late = `${folderOf('late')}/rough`; const lateLoop = `${late}/${names.loop.name}`;
+      const refusal = await refusalOf(run('late', ROUGH, { copier: lateFile() }));
+      expect(refusal?.message).toBe(`The loop gets no record: a file came to stand at ${lateLoop} after this run looked there: it is not written over and not removed, and the loop did not take its name. Proven, and still under the tool's own name: ${lateLoop}${PART} stays where it lies, for this tool removes nothing after a copy that went wrong: move it away yourself, then run again. No record was written.`);
+      expect(readFileSync(rootPath(lateLoop), 'utf8')).toBe(OTHER);
+      expect(shaOf(`${lateLoop}${PART}`)).toBe(shaOf(`${late}/chunks/loop.mp4`));
+      expect(listOf(late)).toEqual([names.loop.name, `${names.loop.name}${PART}`, 'chunks', 'frames', VIEW_TAKE].sort());
     });
 
     it('and no frame where the drawing context fell under either chunk', async () => {
@@ -633,37 +668,79 @@ describe('the film tier and the copy into deliver/', () => {
     expect(shaOf(`${deliver}/${names.loop.name}`)).toBe(made.loop.sha256);
   });
 
-  it('refuses a copy into deliver/ that came out changed or short, by sha256 or by length, names the file and writes no record', async () => {
+  it('refuses a copy into deliver/ that came out changed or short, by sha256 or by length, names the file and writes no record: no file takes a delivery name', async () => {
     const config = configOf(filmReady);
     const names = loopNames({ config, width: W, height: H });
     const folder = `${folderOf('badcopy')}/film`; const deliver = deliverOf('badcopy');
     const flags = { deliver: true, tier: 'film' };
     const made = await run('badcopy', { go: true, tier: 'film', source: 'view' }, { over: filmReady });
     const loopTo = `${deliver}/${names.loop.name}`; const shotTo = `${deliver}/${names.screenshot.name}`;
+    const parts = [`${names.loop.name}${PART}`, `${names.screenshot.name}${PART}`].sort();
+    const stay = `${loopTo}${PART} and ${shotTo}${PART} stay where they lie, for this tool removes nothing after a copy that went wrong: move them away yourself, then run again. No record was written.`;
 
-    // The copy of the loop comes out with one byte changed, the same length: refused by sha256, the file named.
-    const first = await refusalOf(run('badcopy', flags, { over: filmReady, copier: changedCopy() }));
-    expect(first?.message).toContain(`loop --deliver stops: the copy of the portfolio loop at ${loopTo} is not its source ${made.loop.file}: the sha256 of the copy is ${shaOf(loopTo)} and its source's ${made.loop.sha256}. The copy stays where it lies`);
-    expect(first.message).toMatch(/it is NOT proven, and no record/);
-    // What stands after it: the changed copy, still under the delivery name; no screenshot; no record of a delivery;
-    // the source as it was.
-    expect(listOf(deliver)).toEqual([names.loop.name]);
-    expect(readFileSync(rootPath(loopTo)).length).toBe(made.loop.bytes);
-    expect(shaOf(loopTo)).not.toBe(made.loop.sha256);
+    // The copy of the loop comes out with one byte changed, the same length; the screenshot's is right. Refused by
+    // sha256, the file named, with what was expected and what was found. Both were to be proven before either took its
+    // name, so neither did: both stay under the tool's own names, the right one as well.
+    const first = await refusalOf(run('badcopy', flags, { over: filmReady, copier: changedCopy((to) => to.endsWith(`.mp4${PART}`)) }));
+    expect(first?.message).toBe(`loop --deliver stops: the copy of the portfolio loop at ${loopTo}${PART} is not its source ${made.loop.file}: the sha256 of the copy is ${shaOf(`${loopTo}${PART}`)} and its source's ${made.loop.sha256}. Expected: ${made.loop.bytes} bytes, sha256 ${made.loop.sha256}. Found: ${made.loop.bytes} bytes, sha256 ${shaOf(`${loopTo}${PART}`)}. It is NOT proven, and no file took its name: nothing stands under ${loopTo} or ${shotTo} by this run. ${stay}`);
+    expect(listOf(deliver)).toEqual(parts);
+    expect(shaOf(`${loopTo}${PART}`)).not.toBe(made.loop.sha256);
+    expect(shaOf(`${shotTo}${PART}`)).toBe(made.screenshot.sha256);
     expect(listOf(folder)).not.toContain(LOOP_DELIVER_RECORD);
     expect(shaOf(made.loop.file)).toBe(made.loop.sha256);
-    // The next --deliver does not take that file for the loop: it names it and copies nothing.
-    await expect(run('badcopy', flags, { over: filmReady })).rejects.toThrow(/loop --deliver stops: a file lies at .* that is not the portfolio loop \(the sha256 of the copy is [0-9a-f]{64} and its source's [0-9a-f]{64}\)\..*Nothing was copied\./);
-    expect(listOf(deliver)).toEqual([names.loop.name]);
+    // The next --deliver names both files, copies nothing, and leaves them byte for byte.
+    const sums = [shaOf(`${loopTo}${PART}`), shaOf(`${shotTo}${PART}`)];
+    await expect(run('badcopy', flags, { over: filmReady })).rejects.toThrow(`loop --deliver stops: ${loopTo}${PART} and ${shotTo}${PART} lie there from a run that did not end: this tool writes over none of it and removes none of it. Move those files away yourself, then run again. Nothing was copied.`);
+    expect(listOf(deliver)).toEqual(parts);
+    expect([shaOf(`${loopTo}${PART}`), shaOf(`${shotTo}${PART}`)]).toEqual(sums);
     expect(listOf(folder)).not.toContain(LOOP_DELIVER_RECORD);
 
-    // That file moved away by hand. Now the loop is copied as it is and the screenshot comes out short: refused by length.
-    rmSync(rootPath(loopTo));
-    const second = await refusalOf(run('badcopy', flags, { over: filmReady, copier: shortCopy((to) => to.endsWith('.png')) }));
-    expect(second?.message).toContain(`loop --deliver stops: the copy of the portfolio screenshot at ${shotTo} is not its source ${made.screenshot.file}: the copy is ${made.screenshot.bytes - 7} bytes long and its source ${made.screenshot.bytes}. The copy stays where it lies`);
-    expect(listOf(deliver)).toEqual([names.loop.name, names.screenshot.name].sort());
-    expect(shaOf(loopTo)).toBe(made.loop.sha256);
-    expect(readFileSync(rootPath(shotTo)).length).toBe(made.screenshot.bytes - 7);
+    // Those files moved away by hand. Now the loop is copied as it is and the screenshot comes out short: refused by length.
+    for (const part of parts) rmSync(rootPath(deliver, part));
+    const second = await refusalOf(run('badcopy', flags, { over: filmReady, copier: shortCopy((to) => to.endsWith(`.png${PART}`)) }));
+    expect(second?.message).toBe(`loop --deliver stops: the copy of the portfolio screenshot at ${shotTo}${PART} is not its source ${made.screenshot.file}: the copy is ${made.screenshot.bytes - 7} bytes long and its source ${made.screenshot.bytes}. Expected: ${made.screenshot.bytes} bytes, sha256 ${made.screenshot.sha256}. Found: ${made.screenshot.bytes - 7} bytes, sha256 ${shaOf(`${shotTo}${PART}`)}. It is NOT proven, and no file took its name: nothing stands under ${loopTo} or ${shotTo} by this run. ${stay}`);
+    expect(listOf(deliver)).toEqual(parts);
+    expect(shaOf(`${loopTo}${PART}`)).toBe(made.loop.sha256);
+    expect(readFileSync(rootPath(`${shotTo}${PART}`)).length).toBe(made.screenshot.bytes - 7);
     expect(listOf(folder)).not.toContain(LOOP_DELIVER_RECORD);
+
+    // Moved away by hand again: the tool's own copier now, and both files stand under their names alone, with the record.
+    for (const part of parts) rmSync(rootPath(deliver, part));
+    const done = await run('badcopy', flags, { over: filmReady });
+    expect(listOf(deliver)).toEqual([names.loop.name, names.screenshot.name].sort());
+    expect([shaOf(loopTo), shaOf(shotTo)]).toEqual([made.loop.sha256, made.screenshot.sha256]);
+    expect(done.copies.map((copy) => copy.written)).toEqual([true, true]);
+    expect(listOf(folder)).toContain(LOOP_DELIVER_RECORD);
+  });
+
+  it('writes over no file that came to stand under a delivery name after it looked: the first file has its name, the second keeps the tool\'s own', async () => {
+    const names = loopNames({ config: configOf(filmReady), width: W, height: H });
+    const folder = `${folderOf('latecopy')}/film`; const deliver = deliverOf('latecopy');
+    const flags = { deliver: true, tier: 'film' };
+    const made = await run('latecopy', { go: true, tier: 'film', source: 'view' }, { over: filmReady });
+    const loopTo = `${deliver}/${names.loop.name}`; const shotTo = `${deliver}/${names.screenshot.name}`;
+
+    // Both copies are proven. The loop takes its name. Under the screenshot's a file of another hand stands by then.
+    const refusal = await refusalOf(run('latecopy', flags, { over: filmReady, copier: lateFile((to) => to.endsWith(`.png${PART}`)) }));
+    expect(refusal?.message).toBe(`loop --deliver stops: a file came to stand at ${shotTo} after this run looked there: it is not written over and not removed, and the portfolio screenshot did not take its name. Under its name by this run, proven: ${loopTo}. Proven, and still under the tool's own name: ${shotTo}${PART} stays where it lies, for this tool removes nothing after a copy that went wrong: move it away yourself, then run again. No record was written.`);
+    expect(listOf(deliver)).toEqual([names.loop.name, names.screenshot.name, `${names.screenshot.name}${PART}`].sort());
+    expect(shaOf(loopTo)).toBe(made.loop.sha256);
+    expect(readFileSync(rootPath(shotTo), 'utf8')).toBe(OTHER);
+    expect(shaOf(`${shotTo}${PART}`)).toBe(made.screenshot.sha256);
+    expect(listOf(folder)).not.toContain(LOOP_DELIVER_RECORD);
+    // The next --deliver names the file of another hand, copies nothing and touches nothing.
+    await expect(run('latecopy', flags, { over: filmReady })).rejects.toThrow(/loop --deliver stops: a file lies at .* that is not the portfolio screenshot \(the copy is \d+ bytes long and its source \d+\)\..*Nothing was copied\./);
+    expect(readFileSync(rootPath(shotTo), 'utf8')).toBe(OTHER);
+    // The file of another hand moved away: the tool's own name is still named and still untouched.
+    rmSync(rootPath(shotTo));
+    await expect(run('latecopy', flags, { over: filmReady })).rejects.toThrow(`loop --deliver stops: ${shotTo}${PART} lies there from a run that did not end: this tool writes over none of it and removes none of it. Move that file away yourself, then run again. Nothing was copied.`);
+    expect(shaOf(`${shotTo}${PART}`)).toBe(made.screenshot.sha256);
+    // That one moved away too: the loop stood there already and is its source; the screenshot is copied; the record is written.
+    rmSync(rootPath(`${shotTo}${PART}`));
+    const done = await run('latecopy', flags, { over: filmReady });
+    expect(done.copies.map((copy) => copy.written)).toEqual([false, true]);
+    expect(listOf(deliver)).toEqual([names.loop.name, names.screenshot.name].sort());
+    expect([shaOf(loopTo), shaOf(shotTo)]).toEqual([made.loop.sha256, made.screenshot.sha256]);
+    expect(listOf(folder)).toContain(LOOP_DELIVER_RECORD);
   });
 });
