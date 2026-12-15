@@ -52,10 +52,30 @@ export function repoOnDisk({ tracked = trackedFiles, behindHead = commitBehindHe
   };
 }
 
+const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+/** The members of the register that the next making reads from the one on disk: the three of its head, and the units. */
+export const REGISTER_MEMBERS = ['about', 'started', 'marks', 'units'];
+
+/**
+ * Why a value that was parsed from the register's file is no register, in plain words; null where it is one. A
+ * register is an object that holds the members the next making reads from it (`REGISTER_MEMBERS`), with every unit an
+ * object that holds its list of parts. `npm run parts` has written no other: the lead's ruling GC-27 row 5 (b).
+ */
+export function notARegister(value) {
+  if (Array.isArray(value)) return value.length === 0 ? 'an empty list' : 'a list';
+  if (!isObject(value)) return `the value ${JSON.stringify(value)}`;
+  const lacks = REGISTER_MEMBERS.filter((member) => !(member in value));
+  if (lacks.length > 0) return `an object without ${lacks.map((member) => `\`${member}\``).join(', ')}`;
+  if (!isObject(value.units)) return 'its `units` is no object';
+  const [unit] = Object.entries(value.units).find(([, body]) => !isObject(body) || !Array.isArray(body.parts)) ?? [];
+  return unit === undefined ? null : `its unit ${unit} holds no list of parts`;
+}
+
 /**
  * Gathers the register from the repo on disk. Returns the settings, the register as it would be written
  * (`text`), the faults, the waiting units, and whether the file on disk reads the same (`same`). A register that is
- * not there is read as no register; one that is there and is no JSON throws, with plain words (tools/parts.mjs ends 1).
+ * not there is read as no register; one that is there and is no JSON throws, with plain words (tools/parts.mjs ends 1),
+ * and so does one that is JSON and no register (`notARegister`).
  */
 export function readParts(config, repo = repoOnDisk()) {
   const settings = partsSettings(config);
@@ -65,6 +85,10 @@ export function readParts(config, repo = repoOnDisk()) {
   // lose every sum, start and mark it kept, with no word of it. After a join that clashed in it the file is such a file.
   if (onDisk !== null) {
     try { before = JSON.parse(onDisk); } catch { throw new Error(`${settings.register} is on disk and does not read as JSON: what it keeps of each part cannot be read, so the register is not made anew and nothing is written. Put the file right (after a join that clashed in it: node tools/parts-join.mjs lay TRAIN MEMBER), then run npm run parts again.`); }
+    // One that is JSON and no register is the same fault: read as today it would be made anew from what it does not
+    // hold, with no word of it.
+    const why = notARegister(before);
+    if (why !== null) throw new Error(`${settings.register} is on disk and reads as JSON that is no register (${why}): what it keeps of each part cannot be read, so the register is not made anew and nothing is written. Put the file right (after a join that clashed in it: node tools/parts-join.mjs lay TRAIN MEMBER), then run npm run parts again.`);
   }
   const head = { about: before?.about ?? null, started: before?.started ?? null, marks: before?.marks ?? null };
   const got = gatherParts({ settings, repo, before, head });

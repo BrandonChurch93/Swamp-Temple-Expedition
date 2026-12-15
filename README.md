@@ -136,6 +136,7 @@ No generated sound file is in this repo, and none is published at an address by 
 - `world/inventory.json` and `world/layout.json`: every thing in the world, where each stands and how big it is.
 - `sound/cues.json`: the sound list. `audio/`: the ledger of the sound calls and the record of each cue, as text.
 - `parts/PARTS.json`: the register of every part, written by `npm run parts`.
+- `tools/parts-join.mjs`: the join step for the register where two lines are joined and clash in it. It is no command of `package.json`: it is run as `node tools/parts-join.mjs`, and its four ways (`names`, `gone`, `lay`, `carried`) stand at the top of the file.
 - `cut/`: the cut list of the film.
 - `references/approved/`: the pictures the build is measured against. `references/drafts/`: every picture round, kept as a record.
 - `src/`: the page and the engine. `tools/`: the helper commands. `tests/`: their tests. `pipeline/`: records of what the asset tools made. `public/models/`: the built models and their sheets.
