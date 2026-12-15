@@ -25,14 +25,22 @@ const include = ['src/**/*.test.ts', 'tests/**/*.test.{ts,mjs}'];
 const exclude = ['planning/**', 'node_modules/**', 'dist/**', 'out/**', '.tools/**', 'audio/**'];
 const each = { environment: 'node', testTimeout: 120000, passWithNoTests: false } as const;
 
+/**
+ * The builds of the site that test files write under out/work/, each into a folder of its own
+ * (tools/lib/own-builds.mjs). The setup file removes a file's own folder when the file has ended, pass or fail;
+ * the end step fails the run where such a folder still stands at the end of the tests. Both hold for every run
+ * that reads this file: `npm test`, a plain `npx vitest run`, and so the gate.
+ */
+export const ownBuilds = { setupFiles: ['tests/setup/own-builds.mjs'], globalSetup: ['tests/setup/own-builds-end.mjs'] };
+
 export default defineConfig({
   test: {
     include,
     exclude,
     ...each,
     projects: [
-      { test: { name: 'others', include, exclude: [...exclude, ...pageFiles], ...each } },
-      { test: { name: 'pages', include: pageFiles, exclude, ...each, fileParallelism: false } },
+      { test: { name: 'others', include, exclude: [...exclude, ...pageFiles], ...each, ...ownBuilds } },
+      { test: { name: 'pages', include: pageFiles, exclude, ...each, ...ownBuilds, fileParallelism: false } },
     ],
   },
 });

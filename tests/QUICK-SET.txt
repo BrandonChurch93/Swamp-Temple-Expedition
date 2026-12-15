@@ -287,6 +287,7 @@ tests/tools/kept-take.test.mjs
 tests/tools/launcher.test.mjs
 tests/tools/lockcheck.test.mjs
 tests/tools/look.test.mjs
+tests/tools/own-builds.test.mjs
 tests/tools/page-context.test.mjs
 tests/tools/page-door.test.mjs
 tests/tools/page-memory.test.mjs
