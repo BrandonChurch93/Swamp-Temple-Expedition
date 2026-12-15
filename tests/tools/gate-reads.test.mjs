@@ -151,15 +151,41 @@
 //     after other code on its row. A name that is no file of the tree (a package) is read as a part of node by that
 //     name, and is a fault by the table. One taking has a row of its own: tools/lib/record.mjs takes node:os whole
 //     (WHOLE_OS), and the things of `os` it names are held. A taking that goes is a red row as well: the table then
-//     says what is no longer so.
+//     says what is no longer so. (These words said any other shape is a fault. That was too wide: four shapes were
+//     found by no reading of the takings at all, and so by no fault, until rule (a) below. The reader's finding.)
 //   (4) `process` is held by file and name (PROCESS): argv, env, exit and version are the whole list, each in the
 //     one file that names it; `process` with no name after it, or with another, is a fault. No loaded file names
 //     globalThis, fetch, eval or Worker as a whole word (NEVER); Function stands beside them, being eval by another
 //     name. Of the eight words rule (d) began with: writeFileSync and appendFileSync, node:http, node:https,
 //     node:net and worker_threads are shut by the table of takings, fetch by NEVER, process.binding by PROCESS.
+//   THREE MORE OF RULE (d), on the reader's findings (the lead's ruling of Dec 15, 2026; each shown red first; each
+//   of the forms named was run through node 20.20.2 itself, which takes it):
+//   (a) Every row of code of a loaded file that holds the whole word `import` is one of three kinds: a taking that
+//     is, whole, of the one shape (ONE_ROW; 29 rows today); the row of node:os in tools/lib/record.mjs (WHOLE_OS); the
+//     row of `import.meta` in tools/lib/config.mjs, letter for letter (META_ROW), which takes nothing. Any other row
+//     that holds the word is a fault (`wordFaults`). So the shapes the reading of the takings never found are faults:
+//     a name in quotes under another name (`import { 'writeFileSync' as w } from 'node:fs';`, and the same from a
+//     file of the tree, which the walk did not follow), a comment between `from` and the name, a comment that holds
+//     a quote mark inside the braces, and a file loaded by a call with a comment before its bracket
+//     (`import /* note */ ('node:fs')`). The word in quoted words or in a comment after code is a false alarm on the
+//     safe side.
+//   (b) An export with `from` is a fault, by a narrower rule, since the word `export` stands in quoted words in the
+//     loaded files today: where `export` is followed by a brace or a star, with spaces, row ends and comments between
+//     passed over, its row is, whole, names in braces and no `from` (EXPORT_ROW; one such row today). Every export
+//     with `from` opens with a brace or a star, so each is a fault, the form with a name in quotes among them
+//     (`export { 'writeFileSync' as w } from 'node:fs';`). One shape is left to another rule: a star that opens a
+//     row of its own after `export` is on a row `codeOf` empties, and is the fault of rule (c) of the second commit.
+//   (c) `global` and `WebSocket` stand in NEVER: `global` is globalThis by node's own name
+//     (`global['pro' + 'cess']`), and `WebSocket` reaches out as fetch does (in node 20.20.2 it is there only under a
+//     flag; later nodes have it with none).
 //   NOT SEEN, said plainly: a name built from pieces (`'pro' + 'cess'`), or a function made from text through a
 //     thing (`[].at.constructor('return this')()`); `keep` handed on under another name on a receiver that is not ctx
-//     or context (`const k = c.keep;`); what tools/lib/record.mjs and tools/gate.mjs do with the names they are
+//     or context (`const k = c.keep;`); `keep` read one row at a time and with no comment taken out (the reader's
+//     finding; not built, by the lead's ruling): `ctx.`, `keep` and the bracket each on a row of its own read as no
+//     row of keep, and so does a comment on both sides of `keep` on one row (`ctx. /* a */ keep /* b */ (`), both
+//     held below as made rows; the words `import` and `export` on a row `codeOf` empties inside a text in backticks
+//     (the limit of rule (c) of the three more rules of the second commit);
+//     what tools/lib/record.mjs and tools/gate.mjs do with the names they are
 //     held to (record.mjs writes where its caller says; the gate's command names the places); a file the gate
 //     reaches by a way the walk does not follow, as said above. A word of NEVER in a comment after code or in quoted
 //     words is a false alarm on the safe side.
@@ -1063,8 +1089,8 @@ const FS_READS = ['closeSync', 'existsSync', 'readFileSync', 'readSync', 'readdi
 const OPEN_ROW = "  bytes: (path, n) => { try { const fd = openSync(rootPath(path), 'r'); const head = Buffer.alloc(n); const got = readSync(fd, head, 0, n, 0); closeSync(fd); return head.subarray(0, got); } catch { return null; } },";
 /** The names of `process` each loaded file holds (way (4)). A file that is not named does not name `process`. A row changes as a row of TAKES does. */
 const PROCESS = { 'tools/gate.mjs': ['env', 'exit'], 'tools/lib/config.mjs': ['argv'], 'tools/lib/record.mjs': ['version'] };
-/** The words no loaded file names as a whole word (way (4)). */
-const NEVER = ['globalThis', 'fetch', 'eval', 'Worker', 'Function'];
+/** The words no loaded file names as a whole word (way (4)). `global` and `WebSocket` were added by the lead's ruling of Dec 15, 2026, (c): `global` is globalThis by node's own name, and `WebSocket` reaches out as fetch does. */
+const NEVER = ['globalThis', 'fetch', 'eval', 'Worker', 'Function', 'global', 'WebSocket'];
 /** The one row of tools/gate.mjs that makes `ctx.keep` (way (1)): the name is joined after the gate's own kept name, inside the gate's folder. */
 const KEEP_MADE = '  keep: (name, text) => writeText(join(outDir, `${kept}-${name}`), text),';
 /** Every row of another loaded file that calls or names `keep`, letter for letter (way (1)). A row changes as a row of TAKES does. */
@@ -1138,6 +1164,40 @@ function shutFaults(files) {
       for (const n of g) if (!h.includes(n)) faults.push(`${name} takes ${n} from ${from}: the table does not hold it`);
       for (const n of h) if (!g.includes(n)) faults.push(`${name} does not take ${n} from ${from}: the table holds what is no longer so`);
       if (from === 'node:fs' && name !== RECORD) for (const n of g) if (!FS_READS.includes(n) && !(name === GATE && n === 'openSync')) faults.push(`${name} takes ${n} from node:fs: no name of the list that reads, and the file is not ${RECORD}`);
+    }
+  }
+  return faults;
+}
+
+/** tools/lib/config.mjs, which asks where it stands itself. */
+const CONFIG = 'tools/lib/config.mjs';
+/** The one row of the loaded files that names `import` and takes nothing: tools/lib/config.mjs reads its own place from `import.meta`. Letter for letter. A row changes as a row of TAKES does. */
+const META_ROW = "export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');";
+/** The one shape of an export in braces: names on one row, and no `from`. */
+const EXPORT_ROW = /^export \{ [\w$]+(?:, [\w$]+)* \};$/;
+/** `export` with a brace or a star after it, spaces, row ends and comments between passed over. Every export with `from` opens so. */
+const EXPORT_LIST = /\bexport\b(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*[{*]/g;
+
+/**
+ * The faults of the two rules on the words `import` and `export` over the files the gate's command loads, a Map of name
+ * to text (the lead's ruling of Dec 15, 2026, (a) and (b); the reader's findings on rule (d)). (a) Every row of code
+ * that holds the whole word `import` is one of three kinds: a taking that is, whole, of the one shape (ONE_ROW); the
+ * row of node:os in tools/lib/record.mjs (WHOLE_OS); the row of `import.meta` in tools/lib/config.mjs (META_ROW). (b)
+ * Where `export` is followed by a brace or a star, its row is, whole, names in braces and no `from` (EXPORT_ROW). It
+ * stands beside `shutFaults` and is asked of the same files; what `shutFaults` says of a row is as it was.
+ */
+function wordFaults(files) {
+  const faults = [];
+  for (const [name, source] of files) {
+    const code = codeOf(source);
+    const rows = code.split('\n');
+    rows.forEach((row, i) => {
+      if (!/\bimport\b/.test(row) || ONE_ROW.test(row) || (name === RECORD && row === WHOLE_OS) || (name === CONFIG && row === META_ROW)) return;
+      faults.push(`${name}, row ${i + 1}: holds the word import and is none of the three kinds held: a taking that is, whole, names in braces on one row; the row of node:os in ${RECORD}; the row of import.meta in ${CONFIG}`);
+    });
+    for (const m of code.matchAll(EXPORT_LIST)) {
+      const row = code.slice(0, m.index).split('\n').length;
+      if (!EXPORT_ROW.test(rows[row - 1])) faults.push(`${name}, row ${row}: export with a brace or a star after it, on a row that is not, whole, names in braces and no from: an export with from takes from another file`);
     }
   }
   return faults;
@@ -1233,5 +1293,91 @@ describe('what the loaded files may take and name, held shut (rule (d): the lead
   it('THE LIMIT of rule (d), held as made rows: each reads clean here', () => {
     // Said in the head's words. If one of these ever reads as a fault, that limit is gone and those words are set right.
     for (const more of ["const p = [].at.constructor('return this')()['pro' + 'cess'];", "const c = ctx; const k = c.keep;\nk('../x.txt', text);"]) expect(shutFaults(withMore(other, more)), more).toEqual([]);
+  });
+
+  it('(a) every row of code that holds the word import is one of three kinds: a taking whole in the one shape, the row of node:os, the row of import.meta (the reader\'s findings on rule (d))', () => {
+    const at = (name) => expect.stringMatching(new RegExp(`^${name.replace(/[.\/]/g, '\\$&')}, row \\d+: holds the word import and is none of the three kinds held: `));
+    // The real files: no fault; and the three kinds are there to be read.
+    expect(wordFaults(files)).toEqual([]);
+    const holding = [...files].flatMap(([name, source]) => codeOf(source).split('\n').filter((row) => /\bimport\b/.test(row)).map((row) => ({ name, row })));
+    expect(holding.filter(({ row }) => ONE_ROW.test(row)).length).toBeGreaterThan(20);
+    expect(holding.filter(({ row }) => !ONE_ROW.test(row))).toEqual([{ name: CONFIG, row: META_ROW }, { name: RECORD, row: WHOLE_OS }]);
+    // The reader's forms, each taken by node itself (run with node 20.20.2 on Dec 15, 2026) and found by no reading
+    // of the takings until this rule: a name in quotes under another name, from node and from a file of the tree; a
+    // comment between `from` and the name; a comment that holds a quote mark inside the braces; and a file loaded by
+    // a call with a comment between the word and its bracket.
+    for (const more of [
+      "import { 'writeFileSync' as w } from 'node:fs';",
+      "import { 'writeText' as w } from './record.mjs';",
+      "import { writeFileSync } from /* note */ 'node:fs';",
+      "import { /* ' */ writeFileSync } from 'node:fs';",
+      "const fs = await import /* note */ ('node:fs');",
+    ]) expect(wordFaults(withMore(other, more)), more).toEqual([at(other)]);
+    // Every other shape of a taking is a fault here as well, and so is the word alone.
+    for (const more of ["import * as fs from 'node:fs';", "import fs from 'node:fs';", 'import { readFileSync } from "node:fs";', "import './things.mjs';", "const a = 1; import { join } from 'node:path';", "import { join } from 'node:path'; // note", "const fs = await import('node:fs');", 'const here = import.meta.url;', 'const text = `${(await import(name)).default}`;']) expect(wordFaults(withMore(LIBS[1], more)), more).toEqual([at(LIBS[1])]);
+    // Braces over rows: the row the word stands in is the fault.
+    expect(wordFaults(withMore(LIBS[0], "import {\n  readFileSync,\n} from 'node:fs';"))).toEqual([at(LIBS[0])]);
+    // The two rows with a place of their own are held to their file: each in another file is a fault, and so is the
+    // row of import.meta with more on it.
+    expect(wordFaults(withMore(other, WHOLE_OS))).toEqual([at(other)]);
+    expect(wordFaults(withMore(LIBS[2], META_ROW))).toEqual([at(LIBS[2])]);
+    expect(wordFaults(withTurned(CONFIG, META_ROW, `${META_ROW} const fs = await import('node:fs');`))).toEqual([at(CONFIG)]);
+    expect(wordFaults(withTurned(CONFIG, 'import.meta.url', 'import.meta.resolve(name)'))).toEqual([at(CONFIG)]);
+    // A taking that is whole in the one shape is no fault here, whatever it takes: the tables of `shutFaults` judge it.
+    expect(wordFaults(withMore(LIBS[1], "import { writeFileSync } from 'node:fs';"))).toEqual([]);
+    expect(shutFaults(withMore(LIBS[1], "import { writeFileSync } from 'node:fs';")).length).toBe(2);
+    // False alarms on the safe side, held as made rows: the word in quoted words, and in a comment after code.
+    expect(wordFaults(withMore(other, "const say = 'no import here';"))).toEqual([at(other)]);
+    expect(wordFaults(withMore(other, 'const a = 1; // an import of old'))).toEqual([at(other)]);
+    // Other words that only hold the letters are no fault.
+    expect(wordFaults(withMore(other, 'const imports = 1, important = 2, reimport = 3;'))).toEqual([]);
+  });
+
+  it('(b) an export with from is a fault: where export is followed by a brace or a star, its row is, whole, names in braces and no from', () => {
+    const at = (name) => expect.stringMatching(new RegExp(`^${name.replace(/[.\/]/g, '\\$&')}, row \\d+: export with a brace or a star after it, on a row that is not, whole, names in braces and no from: an export with from takes from another file$`));
+    // The real files: one export in braces today, and it is whole on its row.
+    const lists = [...files.values()].flatMap((source) => { const code = codeOf(source); const rows = code.split('\n'); return [...code.matchAll(EXPORT_LIST)].map((m) => rows[code.slice(0, m.index).split('\n').length - 1]); });
+    expect(lists.length).toBeGreaterThan(0);
+    for (const row of lists) expect(row).toMatch(EXPORT_ROW);
+    // The reader's form and its kin, each taken by node itself: found by no reading of the takings until this rule.
+    for (const more of [
+      "export { 'writeFileSync' as w } from 'node:fs';",
+      "export { writeFileSync as 'w' } from 'node:fs';",
+      "export { 'writeText' as w } from './record.mjs';",
+      "export { /* ' */ writeFileSync } from 'node:fs';",
+    ]) expect(wordFaults(withMore(other, more)), more).toEqual([at(other)]);
+    // Every other export with from, in any shape: a star, a star under a name, braces over rows, a comment or a row end before the brace.
+    for (const more of ["export * from 'node:fs';", "export * as fs from 'node:fs';", "export { writeFileSync } from 'node:fs';", "export {\n  writeFileSync,\n} from 'node:fs';", "export /* note */ { writeFileSync } from 'node:fs';", "export\n{ writeFileSync } from 'node:fs';", "export // note\n  { writeText } from './record.mjs';", "const a = 1; export { writeText } from './record.mjs';"]) expect(wordFaults(withMore(LIBS[2], more)), more).toEqual([at(LIBS[2])]);
+    // A star that opens the next row is on a row `codeOf` empties: not seen here, and the fault of that row by rule (c) of the three more rules.
+    expect(wordFaults(withMore(LIBS[2], "export // note\n  * from './record.mjs';"))).toEqual([]);
+    expect(walkFaults(withMore(LIBS[2], "export // note\n  * from './record.mjs';"))).toEqual([expect.stringMatching(/, row \d+: a row that opens with a star stands in no comment that opens a row: the row is not read here$/)]);
+    // Not such: names in braces whole on one row with no from, and an export of a thing made in the file.
+    for (const more of ['const a = 1, b = 2;\nexport { a, b };', 'export const { a, b } = c;', 'export default { a: 1 };', 'export function f() {}', 'export const star = 2 * 3;']) expect(wordFaults(withMore(other, more)), more).toEqual([]);
+    // False alarms on the safe side, held as made rows: names in braces with a comment after them, and the letters in quoted words.
+    expect(wordFaults(withMore(other, 'const a = 1;\nexport { a }; // note'))).toEqual([at(other)]);
+    expect(wordFaults(withMore(other, "const say = 'export { a }';"))).toEqual([at(other)]);
+  });
+
+  it('(c) no loaded file names global or WebSocket: both stand in NEVER', () => {
+    expect(NEVER).toEqual(['globalThis', 'fetch', 'eval', 'Worker', 'Function', 'global', 'WebSocket']);
+    expect(shutFaults(withMore(other, "const p = global['pro' + 'cess'];"))).toEqual([`${other} names global`]);
+    expect(shutFaults(withMore(LIBS[0], 'const p = global.process;'))).toEqual([`${LIBS[0]} names of process: (no name after it); held: nothing`, `${LIBS[0]} names global`]);
+    expect(shutFaults(withMore(other, 'const s = new WebSocket(url);'))).toEqual([`${other} names WebSocket`]);
+    // globalThis is named once, by its own word; other words that only hold the letters are no fault.
+    expect(shutFaults(withMore(other, "const p = globalThis['pro' + 'cess'];"))).toEqual([`${other} names globalThis`]);
+    expect(shutFaults(withMore(other, 'const globals = 1, websocket = 2, WebSockets = 3;'))).toEqual([]);
+  });
+
+  it('THE LIMIT of the rules on import and export, and of keep read one row at a time, held as made rows: each reads clean here', () => {
+    // Said in the head's words. If one of these ever reads as a fault, that limit is gone and those words are set right.
+    // `keep` is read one row at a time and with no comment taken out (the reader's finding; not built, by the lead's
+    // ruling of Dec 15, 2026): `ctx.`, `keep` and the bracket each on a row of its own, and a comment on both sides of
+    // `keep` on one row, read as no row of keep. Node takes both and calls keep (run with node 20.20.2).
+    for (const more of ["ctx.\nkeep\n('../x.txt', text);", "ctx. /* a */ keep /* b */ ('../x.txt', text);"]) expect(shutFaults(withMore(LIBS[0], more)), more).toEqual([]);
+    // With a comment on one side alone the row is seen.
+    for (const more of ["ctx. /* a */ keep('../x.txt', text);", "ctx.keep /* b */ ('../x.txt', text);"]) expect(shutFaults(withMore(LIBS[0], more)).length, more).toBe(1);
+    // The words import and export are asked of the rows `codeOf` leaves: inside a text in backticks a row that opens
+    // with a comment mark is emptied with the code it holds, which is the limit of rule (c) of the three more rules.
+    expect(wordFaults(withMore(other, "const t = `\n/* a\n * ${(await import('node:fs')).writeFileSync}\n`;"))).toEqual([]);
   });
 });
