@@ -113,6 +113,8 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run keep -- --file <file> --to <folder>` | Copies a chosen output to a tracked folder, with its record beside it. |
 | `npm run hostcheck` | Builds the site clean, measures it against `budgets.site`, and checks the headset feature at the live address. |
 | `npm run lockcheck -- --folder <path>` | Refuses a folder that is to be published where any file of it names the browser's hold on the mouse, or where its page's script names no commit, a dirty tree, or (with `--commit <sha>`) another commit; says the folder's files and bytes against `budgets.site`. It builds nothing and writes nothing. |
+| `npm run secrets` | Searches every tracked file for a key, a token or a password and prints one line a find: the file, the row and the kind of thing found, never the thing itself. With `--built <folder>` it reads a built folder too. |
+| `npm run secrets-history` | The same search over every file of every commit the store of this machine holds, and over every commit message. |
 | `npm run probe` | Serves the page in probe mode and gives its address. |
 | `npm run audiomap` | Maps the music file: tempo, bars, hits and sections. With no file, the marked grid of the config. |
 | `npm run cut` | Checks the cut list against the music map and `film`. |
