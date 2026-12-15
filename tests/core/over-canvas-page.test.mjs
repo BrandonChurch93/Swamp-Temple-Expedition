@@ -194,6 +194,8 @@ describe('what lies over the canvas, on the page', () => {
     const withStats = await overNow(stats.page);
     holdsTo('review', withStats, 'a review address with stats');
     expect([withStats.shows.includes('stats'), withStats.shows.includes(FIRST_VIEW_IDS.view), withStats.cover]).toEqual([true, false, false]);
+    // The world is in: the loading line and its count, which the table lets show at a review address until then, have no box now.
+    expect(withStats.boxed.filter((id) => ['loading', 'loadingFiles'].includes(id)), 'a review address with stats, its world in').toEqual([]);
     await done(stats);
     const probe = await openAt('?mode=probe');
     await framesPass(probe.page, 3);

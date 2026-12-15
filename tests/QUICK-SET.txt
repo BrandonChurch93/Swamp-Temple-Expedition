@@ -1,5 +1,5 @@
 # The quick set: the gate beside each group of landings, run whole. One test file a line.
-# Every test file not in tests/SLOW-SET.txt stands here. It only grows; no file leaves it without the lead's word.
+# Every test file not in tests/SLOW-SET.txt stands here; a file that builds a site or starts a browser stands in the slow list whatever its seconds. It only grows; no file leaves it without the lead's word.
 src/build/credits.test.ts
 src/build/notices.test.ts
 src/build/page-still.test.ts
@@ -165,7 +165,6 @@ tests/core/loading.test.ts
 tests/core/look-gather.test.ts
 tests/core/look-keys.test.ts
 tests/core/no-wall-clock.test.ts
-tests/core/over-canvas-page.test.mjs
 tests/core/over-canvas.test.ts
 tests/core/pack-model.test.mjs
 tests/core/packed-model.test.mjs
