@@ -441,6 +441,12 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     const light = { reachM: LOOK.lightGroups[LANTERN].reachM, leastM: LOOK.inside.lanternLeastM };
     const distanceM = Math.abs(face.at - first.light.at[0]);
     const start = [face.at, (BAY.wallY[0] + BAY.wallY[1]) / 2, (BAY.z[0] + BAY.z[1]) / 2];
+    // The cells read, printed before they are held: at least half of the wall's cells, in each reading and on each
+    // wall, as in (iii) (the lead's mail DB-5 of Dec 14, 2026, point 2 a). The row that holds more than 4 stays below.
+    const walls = [['shipped', 'first', 'second'], ['flat', 'flatFirst', 'flatSecond']];
+    const cellsRead = Object.fromEntries(Object.keys(READINGS).map((reading) => [reading, Object.fromEntries(walls.map(([site, a, b]) => [site, readingOf(cells, reading).filter((cell) => steady(cell, a, b, READINGS[reading].framesEach)).length]))]));
+    console.log(`dark bay, (ii) the cells read: ${JSON.stringify({ cells: cells.length, halfOfTheCells: cells.length / 2, cellsRead })}`);
+    for (const reading of Object.keys(READINGS)) for (const [site] of walls) expect(cellsRead[reading][site], `${reading}, ${site}: the cells read, of ${cells.length} cells of the wall`).toBeGreaterThanOrEqual(cells.length / 2);
     const rows = {};
     let exact = null;
     for (const reading of Object.keys(READINGS)) {
