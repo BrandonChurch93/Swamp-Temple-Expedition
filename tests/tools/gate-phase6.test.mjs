@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { gateOf, runGate, partsLine, walkLine, worldDeterminismLine, KEPT_RECORDS, WORLD_DETERMINISM_LINE, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
 import { WORDS } from '../../tools/lib/gate-later.mjs';
+import { filmRecordPath, filmFilePath } from '../../tools/lib/film-paths.mjs';
 
 const config = readConfig();
 const real = (p) => readFileSync(rootPath(p), 'utf8');
@@ -33,14 +34,14 @@ const GREEN = ['tests green', '`determinism` green', '`hostcheck` green', 'the p
 // ---- the made-up record of the film tool ---------------------------------------------------------------------------------
 const { fps, maxSeconds } = config.film;
 const size = config.formats.preview;
-const FROM = `${config.tools.film.folder}/film.json`;
+const FROM = `${config.tools.film.folder}/preview/film.json`;
 // Ids and sums are made up here, at run time: each of its whole length, and none is a real one.
 const idOf = (letter) => letter.repeat(40);
 const sumOf = (n) => n.toString(16).padStart(2, '0').repeat(32);
 const MADE_ON = idOf('c');
 const OTHER = idOf('d');
 const FILM_SUM = sumOf(10);
-const FILM_AT = `${config.tools.film.folder}/film.mp4`;
+const FILM_AT = `${config.tools.film.folder}/preview/film.mp4`;
 const keepFolder = `${KEPT_RECORDS}/phase-6`;
 /** The film tool's record as tools/lib/film-run.mjs writes it: the frames joined, their length, the commit, the stream as ffprobe read it. */
 function filmRecord({ frames = maxSeconds * fps, counted = frames, seconds = frames / fps, rate = `${fps}/1`, width = size.width, height = size.height, commit = MADE_ON, sha256 = FILM_SUM, stream } = {}) {
@@ -440,6 +441,8 @@ describe('freeze logged', () => {
 describe('freeze logged, where no kept record of the whole-film preview is found: never a pass', () => {
   const freeze = (options) => lineOf(repo(options), LINE.freeze);
   const MISSING = 'no kept record of the whole-film preview is found to hold the id against';
+  // The path of tier preview, in letters. Since the mend of the reader's path (the lead's word of Dec 15, 2026, 1:05 AM
+  // MT) it is the path the gate asks for, the same letters as FROM; before it, it was a path the gate passed by.
   const WITH_TIER = `${config.tools.film.folder}/preview/film.json`;
   /** A kept record of the film tool at the final film's size: no preview. */
   const atFinalSize = () => keptFilm(filmRecord({ width: config.formats.film.width, height: config.formats.film.height }));
@@ -475,9 +478,12 @@ describe('freeze logged, where no kept record of the whole-film preview is found
   });
 
   it('does not pass where the one kept record is passed by: kept from another path, it names another commit than the row', () => {
-    // The corner the ruling shuts. The film tool writes its record into the folder of its tier; the reader asks for
-    // another path until its mend, so it passes this record by. The record names another commit than the freeze: a pass
-    // here would be a pass where a fail is due. Held as no pass alone, so the row stands when the reader's path is mended.
+    // The corner the ruling shuts. The film tool writes its record into the folder of its tier. Until the mend of the
+    // reader's path (the lead's word of Dec 15, 2026, 1:05 AM MT) the reader asked for another path and passed that
+    // record by; since the mend it reads the record, finds another commit than the freeze, and fails. The record names
+    // another commit than the freeze: a pass here would be a pass where a fail is due. Held as no pass alone, so the
+    // row stood through the mend. That a record kept from a path the reader does not ask for is passed by is held by
+    // the second path of the loop, and for the path of before the mend by its own case at the end of this file.
     for (const from of [WITH_TIER, 'out/work/other/film.json']) {
       const got = freeze({ more: { ...logOf(freezeRow()), ...keptFilm(filmRecord({ commit: OTHER }), { from }) } });
       expect(got.status, from).not.toBe(PASS);
@@ -637,5 +643,97 @@ describe('the world opens from the deployed address signed out', () => {
     expect(lineOf(watched, LINE.signedOut).status).toBe(PASS);
     expect(read).not.toContain(STILL);
     expect(bytes).not.toContain(STILL);
+  });
+});
+
+// The lead's ruling on the films (ONE PLACE FOR THE PATHS) and the lead's word of Dec 15, 2026, 1:05 AM MT. The gate
+// takes the path of the preview's record from the film side's own function (tools/lib/film-paths.mjs) and types it
+// nowhere: `tools.film.folder`, then the tier, then the name. The tier preview alone counts as the whole-film preview.
+// FROM and FILM_AT above hold the path in letters; the first case holds that the function gives those very letters.
+// No case here ends in a pass: each tree is one where a pass would be a pass that is not due.
+describe('the path of the whole-film preview\'s record is the film side\'s own, for tier preview alone', () => {
+  const FOLDER = config.tools.film.folder;
+  const BEFORE = `${FOLDER}/film.json`;
+  const OVER = () => filmRecord({ frames: maxSeconds * fps + 1 });
+  const freeze = (options) => lineOf(repo(options), LINE.freeze);
+  const MISSING = 'no kept record of the whole-film preview is found to hold the id against';
+  const withFolder = (ctx, folder) => ({ ...ctx, config: { ...config, tools: { ...config.tools, film: { ...config.tools.film, folder } } } });
+
+  it('asks for the record where the film side\'s function lays it for tier preview, and reads the record kept from there', () => {
+    expect(Object.keys(config.tiers)).toContain('preview');
+    expect(filmRecordPath(FOLDER, 'preview')).toBe(FROM);
+    expect(filmFilePath(FOLDER, 'preview')).toBe(FILM_AT);
+    // With nothing kept, the line names the path it waits for: the function's own answer.
+    const waits = preview();
+    expect(waits.status).toBe(NOT_THERE);
+    expect(waits.evidence).toContain(`waits for the film tool's own record of the whole-film preview (${filmRecordPath(FOLDER, 'preview')})`);
+    // A record kept from the function's own answer is read: one frame over the limit, it fails the line.
+    const read = preview({ more: keptFilm(OVER(), { from: filmRecordPath(FOLDER, 'preview') }) });
+    expect(read.status).toBe(FAIL);
+    expect(read.evidence).toContain(`over film.maxSeconds (${maxSeconds})`);
+  });
+
+  it('passes by a record kept from the path of before the mend, straight under the folder: not there, on both lines', () => {
+    expect(BEFORE).not.toBe(FROM);
+    // A whole record, kept from the old path: not read, so no pass.
+    const whole = preview({ more: keptFilm(filmRecord(), { from: BEFORE }) });
+    expect(whole.status).toBe(NOT_THERE);
+    expect(whole.evidence).toContain('none is kept there');
+    expect(whole.evidence).toContain(`(${FROM})`);
+    // A record with a fault, kept from the old path: not read, so no fail either. It is passed by.
+    expect(preview({ more: keptFilm(OVER(), { from: BEFORE }) }).status).toBe(NOT_THERE);
+    // The freeze has nothing to hold its id against.
+    const frozen = freeze({ more: { ...logOf(freezeRow()), ...keptFilm(filmRecord(), { from: BEFORE }) } });
+    expect(frozen.status).toBe(NOT_THERE);
+    expect(frozen.evidence).toContain(MISSING);
+    // And the gate of the phase is not met on a record that is whole but for where its film record was kept from.
+    const record = wholeRecord();
+    const moved = { ...record, more: { ...record.more, ...keptFilm(filmRecord(), { from: BEFORE }) } };
+    expect(lineOf(repo(moved), LINE.preview).status).toBe(NOT_THERE);
+    expect(runGate(repo(moved), 6).pass).toBe(false);
+  });
+
+  it('passes by a record of another tier: the rough tier is drawn at the preview\'s size, and is no whole-film preview', () => {
+    for (const tier of ['rough', 'film']) {
+      expect(Object.keys(config.tiers), tier).toContain(tier);
+      const from = filmRecordPath(FOLDER, tier);
+      expect(from, tier).not.toBe(FROM);
+      // The record is at the preview's size and whole: only where it was kept from tells it apart.
+      const whole = preview({ more: keptFilm(filmRecord(), { from }) });
+      expect(whole.status, tier).toBe(NOT_THERE);
+      expect(whole.evidence, tier).toContain('none is kept there');
+      expect(preview({ more: keptFilm(OVER(), { from }) }).status, tier).toBe(NOT_THERE);
+      const frozen = freeze({ more: { ...logOf(freezeRow()), ...keptFilm(filmRecord(), { from }) } });
+      expect(frozen.status, tier).toBe(NOT_THERE);
+      expect(frozen.evidence, tier).toContain(MISSING);
+    }
+  });
+
+  it('fails in words where tools.film.folder is blank: no path is made of a folder that is not named', () => {
+    for (const folder of ['', '   ']) {
+      // A whole record lies kept from each path a plain join of the blank folder could give: none of them is read.
+      const more = { ...logOf(freezeRow()), ...keptFilm(filmRecord(), { from: `${folder}/preview/film.json` }), ...keptFilm(filmRecord(), { name: 'film-2.json', from: `${folder}/film.json` }) };
+      for (const line of [LINE.preview, LINE.freeze]) {
+        const got = lineOf(withFolder(repo({ more }), folder), line);
+        expect(got.status, JSON.stringify(folder)).toBe(FAIL);
+        expect(got.evidence, JSON.stringify(folder)).toContain('tools.film.folder is not named');
+      }
+      expect(runGate(withFolder(repo({ ...wholeRecord(), more: { ...wholeRecord().more, ...more } }), folder), 6).pass).toBe(false);
+    }
+  });
+
+  it('gives the same path for a folder written with a closing stroke', () => {
+    for (const folder of [`${FOLDER}/`, `${FOLDER}//`]) {
+      expect(filmRecordPath(folder, 'preview'), folder).toBe(FROM);
+      const waits = lineOf(withFolder(repo(), folder), LINE.preview);
+      expect(waits.status, folder).toBe(NOT_THERE);
+      expect(waits.evidence, folder).toContain(`whole-film preview (${FROM}),`);
+      // The record kept from the path without the stroke is the one read: one frame over, it fails the line.
+      const read = lineOf(withFolder(repo({ more: keptFilm(OVER()) }), folder), LINE.preview);
+      expect(read.status, folder).toBe(FAIL);
+      expect(read.evidence, folder).toContain(`over film.maxSeconds (${maxSeconds})`);
+      // A record kept from the path with the stroke left in is passed by.
+      expect(lineOf(withFolder(repo({ more: keptFilm(filmRecord(), { from: `${folder}/preview/film.json` }) }), folder), LINE.preview).status, folder).toBe(NOT_THERE);
+    }
   });
 });

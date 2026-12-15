@@ -16,6 +16,11 @@
 //
 // The sound lane's own files (audio/, sound/, pipeline/sound/) are read here and never written; the ledger is read by
 // this file's own small reader, so the gate does not lean on the sound lane's code.
+//
+// The path of the film tool's record of a tier is the film side's own (tools/lib/film-paths.mjs, which imports nothing
+// and reads no file): this file takes the function and types the path nowhere (the lead's ruling on the films, ONE
+// PLACE FOR THE PATHS).
+import { filmRecordPath } from './film-paths.mjs';
 
 /**
  * THE FIXED WORDS of the rows of the record, in this one place. A row of the Session log counts where it reads
@@ -526,12 +531,14 @@ export function laterChecks(h) {
   const rateOf = (text) => { const m = String(text ?? '').match(/^(\d+)\/(\d+)$/); return m && Number(m[2]) > 0 ? Number(m[1]) / Number(m[2]) : null; };
   const STREAM_FIELDS = ['width', 'height', 'r_frame_rate', 'nb_read_frames'];
 
-  /** The words of the whole-film preview, for keptFilmsAt. */
-  const PREVIEW = Object.freeze({ key: 'preview', configWords: 'what size a preview has', what: 'the whole-film preview', sizeWords: 'the preview\'s size' });
+  /** The words of the whole-film preview, for keptFilmsAt. `tier`: the tier preview alone counts as the whole-film preview. */
+  const PREVIEW = Object.freeze({ key: 'preview', tier: 'preview', configWords: 'what size a preview has', what: 'the whole-film preview', sizeWords: 'the preview\'s size' });
 
   /**
    * The kept records of the film tool at one size of `formats` (`words.key`): { fault } (a result), { none: text } or
    * { previews: [{ kept, got }], waitsFor }. The preview's size for Phase 6; Phase 7 reads the final film's the same way.
+   * Where `words.tier` names a tier, the record counts that was kept from the path the film side's function gives for
+   * that tier; a folder that function refuses is its fault in its own words. With no tier, the path is as it was.
    */
   function keptFilmsAt(ctx, words) {
     const { formats } = ctx.config;
@@ -540,7 +547,7 @@ export function laterChecks(h) {
     if (typeof folder !== 'string' || !Number.isInteger(size?.width) || !Number.isInteger(size?.height)) return { fault: fail(`tools.film.folder and formats.${words.key} do not say where the film tool writes its record and ${words.configWords}`) };
     const committed = h.committedKept(ctx);
     if (!committed) return { fault: fail('git ls-tree did not run: what is committed cannot be read') };
-    const from = `${folder}/film.json`;
+    const from = words.tier ? filmRecordPath(folder, words.tier) : `${folder}/film.json`;
     const waitsFor = `waits for the film tool's own record of ${words.what} (${from}), kept under ${h.KEPT_RECORDS}/ by npm run keep and committed`;
     const kept = h.keptUnderKeep(ctx, committed).filter((r) => r.record.from === from);
     if (kept.length === 0) return { none: `${waitsFor}: none is kept there` };
