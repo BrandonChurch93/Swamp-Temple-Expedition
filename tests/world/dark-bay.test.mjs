@@ -16,8 +16,11 @@
 //   (iii) the shading follows the normals the look bends (the log run's walls wear no normal map: their relief is
 //         the made file's own shape and the look's made grain): the lantern's light on the wall as the site ships,
 //         against the same on a wall whose faces are lit flat, in both frames of (ii);
-//   (iv)  no seam where live light meets baked light: no light of the log run is baked today, so there is no join
-//         to measure. One case holds that this is so, and turns red the day it is not: the measure is owed then.
+//   (iv)  no seam where live light meets baked light: no baked sheet of the log run is found today, so there is no
+//         join to measure. One case is the tripwire for that: it reads the made files and the table of the log run
+//         for images, sheets and unwraps, and turns red the day one arrives: the measure is owed then. It is no
+//         proof that no light is baked: light in the points' colours, in another table, as a glow number or in code
+//         is not read by it.
 //
 // The bounds are the lead's (mail DB-2, point 6) and stand below as `RULED`, each with its ground. Every number is
 // printed, and written to out/work/dark-bay/numbers.json beside the frames it was made from.
@@ -88,9 +91,11 @@ const RULED = {
   // with it lit, in the plain picture. Ground: kit/02-SUBJECT.md, SP10: inside, the lantern is the walker's own
   // light everywhere the daylight of a roof hole does not reach; the main light is more than half.
   outOverLitMost: 0.5,
-  // (ii) The pool's move lies within this many metres of the hand's move, along it and across it, and each pool's
-  // middle within as many of the foot of its flame. Ground: `wearM` of the wall's stone in config/look.json
-  // (surfaces.coursesByName), the width of a block's worn edge: the scale at which the wall itself bends the light.
+  // (ii) The pool's move lies within this many metres of the hand's move, along it, across it and as one distance
+  // on the wall (the lead's word of mail DB-4, Dec 14, 2026, 6:19 PM MT, point 1: two bounds held one by one admit
+  // a move near 0.17 m off), and each pool's middle within as many of the foot of its flame. Ground: `wearM` of the
+  // wall's stone in config/look.json (surfaces.coursesByName), the width of a block's worn edge: the scale at which
+  // the wall itself bends the light.
   poolWithinM: 0.12,
   // (iii) Each of the three spreads is at least this many times its own rounding. Ground: a wall whose faces the
   // lantern lit flat gives the rounding itself.
@@ -142,8 +147,12 @@ const DIST = rootPath('dist');
 const OUT_MARK = 'tests/world/dark-bay-page alone';
 /** The table of the log run's made files (public/models/boardwalk/logrun.models.json). */
 const TABLE_FILE = rootPath(...CONFIG.units.logrun.build.models.split('/'));
-/** The kinds of sheet a table names today (src/world/maps.ts): none of them holds light. */
-const SHEET_WORDS = ['colour', 'normal', 'height', 'alpha', 'second'];
+/**
+ * The kinds of sheet the log run's table may name: the three of the fourth case's title (the lead's ruling of mail
+ * DB-4, Dec 14, 2026, 6:19 PM MT, point 4). Any other word turns the case red, the words alpha and second among
+ * them, which stood in this list before: a part that needs another kind is the lead's ruling then.
+ */
+const SHEET_WORDS = ['colour', 'normal', 'height'];
 
 /** The frames and the numbers: they stay when the test has ended. */
 const WORK = rootPath('out', 'work', 'dark-bay');
@@ -422,7 +431,7 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
   const steady = (cell, a, b, framesEach) => cell.sums[a] > 0 && cell.sums[b] > 0 && roundingOf(cell.pixels, cell.sums[a], cell.sums[b], framesEach) <= ROUNDING_MOST;
   const total = (cells, name) => cells.reduce((sum, cell) => sum + cell.sums[name], 0);
 
-  test(`(ii) the pool moves with the hand: between the take's two frames the pool's middle on the wall moves the way the hand moves, within ${RULED.poolWithinM} m of the hand's move along it and across it, and each pool's middle stands within ${RULED.poolWithinM} m of the foot of its flame`, () => {
+  test(`(ii) the pool moves with the hand: between the take's two frames the pool's middle on the wall moves the way the hand moves, within ${RULED.poolWithinM} m of the hand's move along it, across it and as one distance on the wall, and each pool's middle stands within ${RULED.poolWithinM} m of the foot of its flame`, () => {
     const { face, first, second, pixels, cells } = cellsOfTake();
     // The take stands the walker in the bay, with the same head in both frames, and moves the flame.
     expect(second.head).toEqual(first.head);
@@ -445,12 +454,14 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
         const against = moveAgainst(move, hand);
         const off = (pool, flame) => Math.hypot(pool[1] - flame[1], pool[2] - flame[2]);
         const acrossM = Math.sqrt(Math.max(against.lengthM ** 2 - against.along ** 2, 0));
-        if (reading === 'lanternOnly' && site === 'shipped') exact = { alongM: against.along, acrossM, handM: against.handM, firstFromFootM: off(pools.first, first.light.at), secondFromFootM: off(pools.second, second.light.at) };
+        // The one distance between the pool's move and the hand's move, both on the wall (the wall's face stands across x: the heights and the lengths along the wall).
+        const fromHandM = Math.hypot(move[1] - hand[1], move[2] - hand[2]);
+        if (reading === 'lanternOnly' && site === 'shipped') exact = { alongM: against.along, acrossM, fromHandM, handM: against.handM, firstFromFootM: off(pools.first, first.light.at), secondFromFootM: off(pools.second, second.light.at) };
         rows[reading][site] = {
           cellsRead: read.length, cells: cells.length,
           poolFirst: pools.first.map((n) => round(n, 3)), poolSecond: pools.second.map((n) => round(n, 3)),
           poolMove: move.map((n) => round(n, 3)), poolMoveM: round(against.lengthM, 3), poolMoveOverHandMove: round(against.ratio, 3),
-          cosineToHandMove: round(against.cosine, 5), degreesFromHandMove: round((Math.acos(Math.min(1, Math.max(-1, against.cosine))) * 180) / Math.PI, 2), alongHandMoveM: round(against.along, 3), acrossHandMoveM: round(acrossM, 3),
+          cosineToHandMove: round(against.cosine, 5), degreesFromHandMove: round((Math.acos(Math.min(1, Math.max(-1, against.cosine))) * 180) / Math.PI, 2), alongHandMoveM: round(against.along, 3), acrossHandMoveM: round(acrossM, 3), poolMoveFromHandMoveOnTheWallM: round(fromHandM, 3),
           firstPoolFromFlameFootM: round(off(pools.first, first.light.at), 3), secondPoolFromFlameFootM: round(off(pools.second, second.light.at), 3),
           unexplained: round(pools.residual), strengthLog: round(pools.strength), steps: pools.steps,
         };
@@ -470,6 +481,7 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     // The lead's bounds, on the lantern's light alone on the wall as it ships.
     expect(Math.abs(exact.alongM - exact.handM), 'the pool\'s move along the hand\'s move, against the hand\'s move, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
     expect(exact.acrossM, 'the pool\'s move across the hand\'s move, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
+    expect(exact.fromHandM, 'the distance between the pool\'s move and the hand\'s move, both on the wall, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
     expect(exact.firstFromFootM, 'the first pool\'s middle from the foot of its flame, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
     expect(exact.secondFromFootM, 'the second pool\'s middle from the foot of its flame, in metres').toBeLessThanOrEqual(RULED.poolWithinM);
   });
@@ -478,9 +490,15 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     const { cells, first, second } = cellsOfTake();
     const rows = {};
     let exact = null;
+    const steadyOf = (reading) => readingOf(cells, reading).filter((cell) => steady(cell, 'first', 'flatFirst', READINGS[reading].framesEach) && steady(cell, 'second', 'flatSecond', READINGS[reading].framesEach));
+    // The cells read are at least half of the wall's cells (the lead's word of mail DB-4, point 6): a wall of which
+    // few cells are steady would pass the spreads on those few alone. The count is printed before it is held.
+    const cellsRead = Object.fromEntries(Object.keys(READINGS).map((reading) => [reading, steadyOf(reading).length]));
+    console.log(`dark bay, (iii) the cells read: ${JSON.stringify({ cells: cells.length, halfOfTheCells: cells.length / 2, cellsRead })}`);
+    for (const reading of Object.keys(READINGS)) expect(cellsRead[reading], `${reading}: the cells read, of ${cells.length} cells of the wall`).toBeGreaterThanOrEqual(cells.length / 2);
     for (const reading of Object.keys(READINGS)) {
       const each = READINGS[reading].framesEach;
-      const read = readingOf(cells, reading).filter((cell) => steady(cell, 'first', 'flatFirst', each) && steady(cell, 'second', 'flatSecond', each));
+      const read = steadyOf(reading);
       expect(read.length, `${reading}: cells to read`).toBeGreaterThan(4);
       // The relief's part of the shading, cell by cell: the logarithm of the light on the wall as it ships over the
       // light on the same wall with its faces lit flat. A wall whose faces the lantern lit flat gives 0 in every cell.
@@ -522,18 +540,20 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
     expect(exact.second, 'the relief\'s spread in the second frame').toBeGreaterThanOrEqual(RULED.reliefLeast);
   });
 
-  test('(iv) no seam to measure: no light of the log run is baked today: no made file of the log run holds a sheet or a second unwrap, and its table names no kind of sheet but colour, normal and height', () => {
-    // Where baked light would stand: a map baked to a model's own unwrap cannot tile and stays inside the model's
+  test('(iv) a tripwire for sheets, images and unwraps, and no proof that no light is baked (light in the points\' colours, in another table, as a glow number or in code is not read by it): every made file the log run\'s table names is read and the folder holds no other; none holds an image, a sheet or a second unwrap; the table names no kind of sheet but colour, normal and height. No seam of live and baked light is measured while it is green', () => {
+    // Where a baked sheet would stand: a map baked to a model's own unwrap cannot tile and stays inside the model's
     // file (src/world/maps.ts), as an image of the file laid by an unwrap of its own; a sheet beside the files is
     // named in the unit's table by its kind. The day one of these arrives in the log run, read whether it holds
     // light: if it does, live light meets baked light there, and the fourth measure (a measure across the join,
     // in the dark bay) is owed in this file.
     const table = JSON.parse(readFileSync(TABLE_FILE, 'utf8'));
+    const folder = join(TABLE_FILE, '..');
     const files = table.parts.map((part) => part.file);
-    expect(files.length).toBeGreaterThan(0);
     const found = [];
-    for (const file of files) {
-      const head = headOf(readFileSync(join(TABLE_FILE, '..', file)));
+    // Each made file the table names is read once.
+    const read = [...new Set(files)];
+    for (const file of read) {
+      const head = headOf(readFileSync(join(folder, file)));
       if (head.images > 0 || head.textures > 0) found.push(`${file} holds ${head.images} image(s) and ${head.textures} sheet(s) of its own`);
       for (const set of head.unwraps) if (set !== 'TEXCOORD_0') found.push(`${file} holds a second unwrap, ${set}`);
     }
@@ -542,9 +562,20 @@ describe('the dark bay of the log run, lit by the lantern alone', () => {
         for (const word of Object.keys(row ?? {})) if (!SHEET_WORDS.includes(word)) found.push(`${where}.${material} names a sheet of the kind "${word}"`);
       }
     }
+    // The made files of the log run that stand in the table's folder: the unit's name, a dash, and the ending of a made file.
+    const inFolder = readdirSync(folder).filter((name) => name.startsWith(`${table.unit}-`) && name.endsWith('.glb')).sort();
+    const notNamed = inFolder.filter((name) => !files.includes(name));
+    numbers.noSeam = {
+      note: 'A tripwire for sheets, images and unwraps, and no proof that no light is baked: light in the points\' colours, in another table, as a glow number or in code is not read. While `found` and `notNamedByTheTable` are empty, no baked sheet of the log run is found and no join of live and baked light is measured.',
+      table: relative(ROOT, TABLE_FILE).split(sep).join('/'), parts: table.parts.length, filesRead: read.length, madeFilesOfTheLogRunInTheFolder: inFolder.length, notNamedByTheTable: notNamed,
+      sheetsNamedByTheTable: Object.keys(table.maps ?? {}).length + Object.keys(table.mapsByFile ?? {}).length, kindsOfSheetAdmitted: SHEET_WORDS, found,
+    };
+    console.log(`dark bay, (iv) the tripwire for sheets: ${JSON.stringify(numbers.noSeam)}`);
+    expect(files.length).toBeGreaterThan(0);
+    expect(typeof table.unit === 'string' && table.unit.length > 0, 'the table names its unit: the folder\'s made files of the log run are found by it').toBe(true);
+    expect(read.length, 'the made files read, against the parts the table names').toBe(table.parts.length);
+    expect(notNamed, 'made files of the log run in the folder that the table does not name').toEqual([]);
     expect(found, 'baked light may have arrived in the log run: the fourth measure, no seam where live light meets baked light, is owed').toEqual([]);
-    numbers.noSeam = { note: 'No light of the log run is baked: there is no join of live and baked light to measure.', table: relative(ROOT, TABLE_FILE).split(sep).join('/'), filesRead: files.length, sheetsNamedByTheTable: Object.keys(table.maps ?? {}).length + Object.keys(table.mapsByFile ?? {}).length };
-    console.log(`dark bay, (iv) no seam to measure: ${JSON.stringify(numbers.noSeam)}`);
   });
 
   test('the frames the numbers were made from stand in out/work/dark-bay/frames, each with its size and its checksum', () => {
