@@ -24,6 +24,12 @@ export interface SessionFlashAsk {
   as?: string;
 }
 
+/** What a cover was laid with, as the shader was handed it: how strong, 0 to 1, and the colour, red, green and blue of 255. */
+export interface SessionFlashLaid {
+  strength: number;
+  colour: readonly [number, number, number];
+}
+
 /** The name of the pass among the passes a frame of a session says it ran: there only in a frame the sign was laid in. */
 export const SESSION_PASS_FLASH = 'flash';
 
@@ -64,6 +70,8 @@ export function sessionStrength(strength: number, most01: number): number {
 export class SessionFlash {
   private readonly scene = new THREE.Scene();
   private readonly material: THREE.RawShaderMaterial;
+  /** What the last ask laid, as the shader was handed it; null where it laid nothing. */
+  private last: SessionFlashLaid | null = null;
 
   constructor() {
     const geometry = new THREE.BufferGeometry();
@@ -93,9 +101,12 @@ export class SessionFlash {
    */
   lay(renderer: THREE.WebGLRenderer, camera: THREE.Camera, ask: SessionFlashAsk | null): boolean {
     const strength = ask ? coverStrength(ask.strength) : 0;
+    this.last = null;
     if (!ask || strength === 0) return false;
     this.material.uniforms.uColour.value.set(ask.colour[0] / 255, ask.colour[1] / 255, ask.colour[2] / 255);
     this.material.uniforms.uStrength.value = strength;
+    // What is said of the cover is read back from what the shader holds, not from what was asked.
+    this.last = { strength: this.material.uniforms.uStrength.value as number, colour: [ask.colour[0], ask.colour[1], ask.colour[2]] };
     const cleared = renderer.autoClear;
     renderer.autoClear = false;
     try {
@@ -104,5 +115,15 @@ export class SessionFlash {
       renderer.autoClear = cleared;
     }
     return true;
+  }
+
+  /**
+   * What the last call of lay() laid: the strength the shader was handed, 0 to 1, and the colour, red, green and
+   * blue of 255. Null where that call drew nothing. A frame's report names it beside the pass (the lead's ruling
+   * SS-17 of Dec 14, 2026, point 7): the colours of an eye bound a cover's strength only from one side where the
+   * world behind it is dark, so the number itself is said.
+   */
+  get laid(): SessionFlashLaid | null {
+    return this.last;
   }
 }

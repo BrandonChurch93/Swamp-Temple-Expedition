@@ -37,6 +37,15 @@ const config = readConfig();
 const dir = rootPath('out', 'work', 'test-core-flash-none', 'dist');
 /** How long the build, or one test, may take in all: the file's own bound, no number of the world. */
 const TEST_MS = 900000;
+/**
+ * How long the page may take to stand ready, and a take to be loaded or refused, in milliseconds: the two waits'
+ * own bound (the lead's ruling SS-17 of Dec 14, 2026, point 8), where before they ran to the page's bound of
+ * TEST_MS. 120 seconds. The reason: on the machine this was written on, whose browser draws without a graphics
+ * card, the page stood ready in 0.7 s and 0.9 s and the take was loaded in 3.1 s (measured once, Dec 14, 2026);
+ * 120 s is some forty times the longest of those, room for a slower machine, and less than a seventh of TEST_MS,
+ * so that a page that never stands ready is told of in two minutes and by its own wait.
+ */
+const OPEN_MS = 120000;
 /** How often a wait asks the page, in milliseconds: by time and not by the display's frames, which this file holds back. The file's own number. */
 const ASK_EVERY_MS = 100;
 /** The page is drawn small: what is read of the session's layer is counted, not looked at. The file's own number, none of the world's. */
@@ -150,9 +159,9 @@ async function setBackOn(opened, query, o) {
     window.addEventListener('webglcontextlost', () => { window.contextLost = true; }, true);
   });
   await page.goto(`${server.url}?${new URLSearchParams(query).toString()}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), undefined, { polling: ASK_EVERY_MS });
+  await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), undefined, { polling: ASK_EVERY_MS, timeout: OPEN_MS });
   // A take that is not played has a fault said of it: the wait ends on either, and the fault fails the case below.
-  if (o.take) await page.waitForFunction(() => { const a = window.showcase.info().world.autopilot; return a.loaded === true || a.fault !== null; }, undefined, { polling: ASK_EVERY_MS });
+  if (o.take) await page.waitForFunction(() => { const a = window.showcase.info().world.autopilot; return a.loaded === true || a.fault !== null; }, undefined, { polling: ASK_EVERY_MS, timeout: OPEN_MS });
   // The clock is stepped from here on: it follows real time no more.
   await page.evaluate(() => window.showcase.step(0));
   const state = () => page.evaluate(() => window.showcase.state());

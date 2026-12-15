@@ -396,6 +396,12 @@ const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
 export const SESSION_PASSES: readonly string[] = ['scene'];
 /** The passes of a frame of a session where a look draws the sample: the look's own passes and the frame's last pass, once for each eye. */
 export const SESSION_PASSES_LOOK: readonly string[] = ['look', 'grade'];
+/** The cover of a frame of a session as its report says it: the name of the pass among the frame's passes, how strong it was laid, 0 to 1, and its colour, red, green and blue of 255. */
+export interface SessionCover {
+  pass: string;
+  strength: number;
+  colour: readonly [number, number, number];
+}
 /** What a session's draw does to the colour it writes, said where the page says what ran. */
 export const SESSION_COLOUR = 'the flat view\'s filmic curve and the display\'s transfer, applied in the drawer\'s own shaders; no grade of a look, no vignette, no pattern against banding';
 /**
@@ -433,6 +439,8 @@ export class StandInWorld implements DrawableScene {
   private readonly eyeCameras: THREE.PerspectiveCamera[] = [];
   /** The set-back's sign in a session's own picture: the cover laid over the eyes (./session-flash.ts). */
   private readonly sessionFlash = new SessionFlash();
+  /** The cover the last frame of a session was laid with; null where it laid none (sessionCover, below). */
+  private sessionCovered: SessionCover | null = null;
   private readonly kept = new Map<string, Kept>();
   /** The sources of particles of the picture, each with its one mesh, under its part and piece. */
   private readonly sources = new Map<string, KeptSource>();
@@ -932,7 +940,18 @@ export class StandInWorld implements DrawableScene {
     const passes = this.drawEyesInSession(frame, seconds, tier, ground);
     // The set-back's sign (./session-flash.ts): laid over the eyes after they are drawn, with a look and without, so
     // that it is the last thing of the frame as the flat page's cover lies over the whole page. No strength, no draw.
-    return this.sessionFlash.lay(frame.renderer, this.sessionCamera, flash) ? [...passes, flash?.as ?? SESSION_PASS_FLASH] : passes;
+    const laid = this.sessionFlash.lay(frame.renderer, this.sessionCamera, flash) ? this.sessionFlash.laid : null;
+    this.sessionCovered = laid ? { pass: flash?.as ?? SESSION_PASS_FLASH, strength: laid.strength, colour: laid.colour } : null;
+    return this.sessionCovered ? [...passes, this.sessionCovered.pass] : passes;
+  }
+
+  /**
+   * The cover the last frame of a session was laid with (drawInSession): the name its pass has among that frame's
+   * passes, and the strength and the colour the shader was handed (./session-flash.ts, laid). Null where that
+   * frame laid none. So a frame's report says how strong the pass it names was, and not only that it ran.
+   */
+  get sessionCover(): SessionCover | null {
+    return this.sessionCovered;
   }
 
   /** The eyes of a frame of a session, as drawInSession says them: with the look where one draws, plain otherwise. */

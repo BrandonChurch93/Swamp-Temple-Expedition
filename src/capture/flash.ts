@@ -26,7 +26,12 @@ export const FLASH_COLOUR: readonly [number, number, number] = [255, 255, 255];
  * rule of `html, body` in index.html has it (held to that rule by tests/core/flash-dark.test.ts). The lead's ruling
  * SS-12 of Dec 14, 2026, point 10: in a session the sign is a dip to the dark and never the flat page's white. The
  * cover is mixed over what stands in each eye by its strength, so with this colour every part of every pixel can
- * only fall or stay: a dimming, whole at the frame that first shows the new place, and never a brightening.
+ * only fall or stay: a dimming and never a brightening. Where the walk lays a flash for a set-back
+ * (`walker.flashTicks` at its whole count at that tick), the cover is whole at the frame that first shows the new
+ * place. Where the walk sets him back and lays none, the eyes move to the new place with no dip at all: the sign
+ * reads the walk's count and nothing else, so the walk's own floor between two flashes is the session's too
+ * (inside the 2 s of the last flash's beginning the walk lays none: the walk's number, src/walk/, none of this
+ * file's; the lead's ruling SS-17 of Dec 14, 2026, point 6).
  * ./interface.ts hands it to the drawer with the strength; ../core/session-flash.ts lays it. How it feels in a
  * real headset is UNKNOWN.
  */

@@ -275,9 +275,20 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
           }
           expect(isFlatWhole(eye), `count ${count} of ${WHOLE}, eye ${i}: not the white of the flat page's flash`).toBe(false);
         }
+        // The frame's own report of the cover it laid (the lead's ruling SS-17 of Dec 14, 2026, point 7): the bound
+        // above holds a cover's strength from one side only where the world behind it is dark, so the number the
+        // shader was handed is held itself, to the bit: the walk's strength for this count times the config's
+        // greatest strength of a session, under the name of the pass and in the cover's colour. Asked softly, so
+        // that one run names every count that fails.
+        expect.soft(read.cover, `count ${count} of ${WHOLE}: the frame says how strong the pass it names was laid`).toEqual({ pass: SESSION_PASS_FLASH, strength: inSession, colour: COVER });
         // The browser states an element's opacity in six digits: the flat page's cover is held to the strength to five.
         expect(Number(await coverOfPage()), `the flat page's cover at count ${count}`).toBeCloseTo(strength, 5);
       }
+
+      // The same report at the frames read before the fall: no cover before the set-back, and at the tick of the
+      // set-back the cover at the config's greatest strength of a session whole (the walk's strength there is 1).
+      expect.soft(before.cover, 'before the set-back the frame says no cover was laid').toBeNull();
+      expect.soft(whole.cover, 'at the tick of the set-back the frame says the pass it names was laid at the greatest strength of a session').toEqual({ pass: SESSION_PASS_FLASH, strength: MOST, colour: COVER });
 
       // The count at nought: the eyes are the world's again.
       s = await state();
@@ -287,6 +298,7 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
       expect(s.tick).toBe(setBackTick + WHOLE);
       const after = await eyes();
       expect(after.passes, 'the flash over: the frame names no pass of the sign').not.toContain(SESSION_PASS_FLASH);
+      expect.soft(after.cover, 'the flash over: the frame says no cover was laid').toBeNull();
       for (const [i, eye] of sized(after).entries()) {
         expect(isCoverWhole(eye), `the flash over, eye ${i}: the world is drawn again`).toBe(false);
         expect(isFlatWhole(eye), `the flash over, eye ${i}: not the white of the flat page's flash`).toBe(false);

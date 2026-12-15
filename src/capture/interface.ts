@@ -13,7 +13,7 @@
 import { FixedClock } from '../core/clock.ts';
 import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, viewHeightDegrees, type DrawableScene } from '../core/renderer.ts';
-import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
+import { STANDIN_VIEWS, StandInWorld, type SessionCover } from '../core/standins.ts';
 import type { LookWithout } from '../core/look-hook.ts';
 import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
@@ -614,8 +614,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       })
     : null;
   let session: { leave(): Promise<void> } | null = null;
-  /** What was drawn into the session so far: its frames, and the passes the last one was made of. */
-  const sessionShown = { frames: 0, passes: [] as readonly string[] };
+  /** What was drawn into the session so far: its frames, the passes the last one was made of, and the cover that one was laid with (the name of its pass, how strong, its colour); null where it laid none. */
+  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null };
   const desktop = drawsWorld && deviceAsked !== 'headset' && (mode === 'live' || deviceAsked === 'desktop')
     ? new DesktopDevice({
         eyeHeightM: config.walk.eyeHeightM,
@@ -806,8 +806,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // is no part of what a session draws, so the drawer lays a cover of its own over the eyes, at the strength the
     // state has at this tick. Its colour is the page's own dark and not the flat page's white (the lead's ruling
     // SS-12 of Dec 14, 2026, point 10): in a session the sign is a dip to the dark, whole at the frame that first
-    // shows the new place. Where the flat page is handed a strength and nowhere else: on a visitor's walk, and not
-    // under a take that autopilot plays.
+    // shows the new place where the walk lays a flash for the set-back; where the walk lays none (inside its own
+    // floor between two flashes), the eyes move to the new place with no dip (the lead's ruling SS-17, point 6).
+    // Where the flat page is handed a strength and nowhere else: on a visitor's walk, and not under a take that
+    // autopilot plays.
     // The greatest strength of the sign in a session is the config's (engine.headsetFlashStrength01): at 1, the flat page's own strength.
     const sign = visitorMode && !handed.loaded && run !== null ? { strength: sessionStrength(seam!.flash?.(run.state) ?? 0, config.engine.headsetFlashStrength01), colour: SESSION_FLASH_COLOUR } : null;
     // The dark of a start-again made in this session (../core/ending-session.ts): the same cover in the page's own dark,
@@ -833,6 +835,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         marked = three.xr.getCamera().cameras.map(bytesOf);
       }
       sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier, null, cover);
+      // What the drawer says it laid over the eyes, read back from the drawer and not from what it was asked for.
+      sessionShown.cover = grey!.sessionCover;
       sessionShown.frames += 1;
       if (marked) {
         const eyes = three.xr.getCamera().cameras.map((eye, at) => {
@@ -855,7 +859,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // The hands as this frame drew them: the slots drawn where the device has the hands at this frame, the poses
         // the device gave, and the ball each part of those slots fills as drawn (../core/standins.ts, partsOfList).
         const hands = { slots: [...handsShown.slots], device: handsShown.device, parts: handsShown.slots.length ? grey!.partsOfList().filter((p) => handsShown.slots.includes(p.unit)).map((p) => ({ part: p.part, ball: p.ball })) : [] };
-        const answer = { eyes, passes: [...sessionShown.passes], framesDrawn: sessionShown.frames, tick: run!.tick, hands };
+        // The cover of this frame beside its passes: the strength the pass it names was laid with, and its colour (the lead's ruling SS-17 of Dec 14, 2026, point 7).
+        const laid = sessionShown.cover ? { pass: sessionShown.cover.pass, strength: sessionShown.cover.strength, colour: [...sessionShown.cover.colour] } : null;
+        const answer = { eyes, passes: [...sessionShown.passes], cover: laid, framesDrawn: sessionShown.frames, tick: run!.tick, hands };
         for (const resolve of eyesAsked.splice(0)) resolve(answer);
       }
     } finally {
@@ -1252,7 +1258,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * What the eyes of the session hold after its next frame, read from the session's layer: for each eye its
      * part of the layer, how many of its pixels were drawn, and a number that differs where the pixels differ.
      * A pixel is drawn where it does not hold the colour of the layer's clear: that frame is drawn twice, over
-     * two clears, so that a pixel drawn black is told from one that nothing drew (./eye-drawn.ts).
+     * two clears, so that a pixel drawn black is told from one that nothing drew (./eye-drawn.ts). Beside the
+     * passes that frame was made of, `cover` says what was laid over the eyes: the name of its pass, the strength
+     * the shader was handed and the colour; null where the frame laid none.
      */
     headsetEyes(): Promise<Record<string, unknown>> {
       if (!session) throw new Error('No session runs: enterHeadset() first.');
