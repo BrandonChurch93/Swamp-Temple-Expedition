@@ -22,8 +22,16 @@
 import type { Stream } from '../core/random.ts';
 import type { Vec3 } from '../walk/contract.ts';
 
-/** A place a thing of life could be, with the cues of group L that could sound there. Its name is its own, never used twice. */
-export interface LifePlace { name: string; p: Vec3; cues: readonly string[] }
+/** A lot at which nothing sounds: a place's time comes and goes in silence (./life-places.ts: a cue the sound list calls rare). */
+export const NO_SOUND = '';
+/**
+ * A place a thing of life could be, with the cues of group L that could sound there. Its name is its own, never
+ * used twice. `cues` are its lots, each as likely as the next at each of its times: a cue named twice has two, and
+ * NO_SOUND is a lot at which nothing sounds. `heardFrom`: the areas the walker may stand in for the place to sound
+ * (the lead's ruling SB-40 of Dec 14, 2026, point 7 (b)); where it is left out the place sounds wherever he stands.
+ * This file gives every time of a place with its lot; the voice leaves out what may not sound (./voice.ts).
+ */
+export interface LifePlace { name: string; p: Vec3; cues: readonly string[]; heardFrom?: readonly string[] }
 /** The least and the most time between two sounds of life in one place (`mix.lifeGapSeconds`). */
 export interface LifeGap { min: number; max: number }
 export interface LifePlay {

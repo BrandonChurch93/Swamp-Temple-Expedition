@@ -45,7 +45,7 @@ import type { Stream } from '../core/random.ts';
 import type { Pose, TickEvent, Vec3 } from '../walk/contract.ts';
 import { BED_ASKS, bedShares, bedsFor, crossAt, type Bed } from './beds.ts';
 import { floorUnderWater, keepsOf, type FaceIs, type RoomFaceRows } from './faces.ts';
-import { lifePlays, type LifePlace } from './life.ts';
+import { NO_SOUND, lifePlays, type LifePlace } from './life.ts';
 import { placeAt, type PlacedVoice } from './places.ts';
 import { bedDb, dbOf, gainOf, heardPlay, muffleHz, roomOf, sidesOf, variationOf } from './mixing.ts';
 import type { SoundNumbers } from './numbers.ts';
@@ -212,9 +212,18 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
     // A cue the walk gives with no place is heard all round and is not placed (the lead's word, Dec 14, 2026, 4:37 PM MT).
     shot(`cue/${tick.tick}/${index}`, e.cue, e.p === undefined ? null : [e.p[0], e.p[1], e.p[2]], true);
   });
-  // Life: what has come due since the tick before.
+  // Life: what has come due since the tick before. A place sounds only while the walker stands in an area it is
+  // heard from (the lead's ruling SB-40 of Dec 14, 2026, point 7 (b)): the room of his state where the row has one,
+  // else his unit, as the room's ring takes it below. A time that comes while he stands elsewhere passes in silence
+  // and is not put off; so does a silent lot. What has begun is a sound like any other and plays to its end.
   if (world.life.length > 0) {
-    for (const play of lifePlays(stream, world.life, numbers.lifeGap, Math.max(0, seconds - world.tickSeconds), seconds)) shot(play.streamName, play.cue, [play.p[0], play.p[1], play.p[2]], true);
+    const stoodIn = tick.stands.room ?? tick.stands.unit;
+    for (const play of lifePlays(stream, world.life, numbers.lifeGap, Math.max(0, seconds - world.tickSeconds), seconds)) {
+      if (play.cue === NO_SOUND) continue;
+      const from = world.life.find((place) => place.name === play.place)?.heardFrom;
+      if (from !== undefined && !from.includes(stoodIn)) continue;
+      shot(play.streamName, play.cue, [play.p[0], play.p[1], play.p[2]], true);
+    }
   }
 
   // The beds: the table's, with the words they wait for and by the walk's own rows where it has them, crossed over

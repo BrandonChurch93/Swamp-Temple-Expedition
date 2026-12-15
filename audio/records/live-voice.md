@@ -43,7 +43,7 @@ What each of a room's six faces is (stone, water or open) is measured from the l
 
 - The places of the placed beds A04, A10, A11 and A18 are ruled and built: section 6. A placed bed with no ruled place and none handed in is still left out and named; with the ruling none is.
 - A cue the walk gives with no place (the lead, Dec 14, 2026, 4:37 PM MT) is heard all round and is not placed: at the head, both sides alike, and no distance takes anything from it. Built so; it is no fault.
-- The life of the swamp (src/sound/life.ts): no places are handed in, so none of it is asked.
+- The life of the swamp (src/sound/life.ts): the list of its places and the rule of where a place is heard from are built (section 14). The walk's voice is not yet handed the list, so none of it is asked on the page or in the mix.
 - A shut door between a sound and the head: nothing handed to the voice says so, so nothing is muffled by a door.
 - The cross-over of beds begins at the tick the walker's unit changes and is done `mix.bedCrossM` metres on: the walk tells when an edge is passed, not how far ahead one lies.
 - The config's three numbers of a room (`mix.rooms`: width, length, height) are read by nobody in the live voice, which takes a room's size from the layout's box; the landing's length there is 28 m against the layout's 46 m (section 9). Left as they are, no change (the lead, SB-13, point 9).
@@ -290,7 +290,7 @@ Six things the plan speaks of and the line does not yet do live:
 | --- | --- | --- | --- |
 | 1 | The room's ring | BUILT on the lead's ruling SB-39 of Dec 14, 2026, point 5 (section 13): the page's device makes it and the film's mix lays it, of the same three numbers of one sum (src/sound/ring.ts) at the config's one number `mix.roomRingDb`. Until then: worked out by the voice and handed to the device, which kept it and sounded none; the mix made none either. | Brandon's listening, which sets the number. A ruling on the form and on how the number is read, both the build's and ruled by nobody. A ruling on the live trim, which was worked out without the ring. A measure in a real browser: none is made. |
 | 2 | A shut door's muffle | Nothing handed to the voice says a door is shut, so nothing is muffled by a door (src/sound/voice.ts). | The walk handing in which doors stand shut between a sound and the head; a ruling on that hand-over. |
-| 3 | The life of the swamp | The sums stand (src/sound/life.ts); no place of a thing of life is known to the walk, so none is asked. | The places where the things of life could be, ruled or given by the world; then the hand-over to the voice. |
+| 3 | The life of the swamp | THE LIST AND THE RULE ARE BUILT on the lead's ruling SB-40 of Dec 14, 2026, point 7 (section 14): fifteen places and twelve cues in a file of their own (src/sound/life-places.json), each point held to the layout's own numbers by a test; a place sounds only while the walker stands in its area or in one the layout joins to it; a rare cue sounds a fifth as often. The walk's voice is not yet handed the list (src/sound/of-walk.ts, `voiceWorldOf`, takes none unless given), so none is asked on the page or in the mix. Until then: the sums stood (src/sound/life.ts) and no place of a thing of life was known to the walk. | The hand-over of the list to the walk's voice. Brandon's listening, which sets the gap, the fifth and the list itself: every number is a starting number set by count. |
 | 4 | Speed and force choosing a cue's file and its level | The sum stands (src/sound/mixing.ts, `forceOf`); a cue of the walk carries no speed, so a cue's files are given in turn, by count. | The walk writing a speed with a cue event; a ruling on that, since it is the walk's contract. |
 | 5 | A mechanism's start, loop and stop | src/sound/loops.ts is called by nothing; the walk gives a mechanism's loop as one cue, and it is played once, whole. | The walk telling the stretches in which the hands keep a thing moving; a ruling on that hand-over. |
 | 6 | The reader of a take's event log | src/sound/events.ts is loaded by no file under src, pipeline or tools, only by its two tests (MEASURED by the builder's word search, Dec 14, 2026). The mix was built the other way (way two: it asks the voice tick by tick). | Nothing. RULED TO STAY by the lead (SB-39 of Dec 14, 2026, point 2: "It stays where it is with its two tests; nothing moves and nothing leaves."). Why: no source loads it, and the guard of the lead's ruling SB-21, point 3, reads the whole take through it (tests/apart-sound/take-events.test.ts), so a change of the shape of the walk's cue event reads red there. UNKNOWN: that the built page does not hold the file; the page was not built to see. |
@@ -367,3 +367,36 @@ As it stands and ruled by nobody:
 - A sound that began in the room left is no longer sent to that room's ring once its send has come to 0, and is sent to the ring of the room entered.
 
 The tests: tests/sound/ring.test.ts (8 cases, the sum and its text), tests/sound/device-ring.test.ts (6, the device), tests/sound/mix-ring.test.mjs (9, the mix against a sum made anew), one case each in tests/sound/numbers.test.ts (the key and its note), tests/sound/page-voice.test.ts (the page hands the sum with the config's number) and tests/sound/mix.test.mjs (the command's record of the rooms rung). Each was seen red once on a copy broken by hand.
+
+## 14. The life of the swamp: the list and the rule, built on the lead's ruling SB-40 of Dec 14, 2026, point 7
+
+The ruling: "THE LIFE OF THE SWAMP: my ruling by count and not by ear. Every number here is a starting number until Brandon has listened." How any of it sounds is UNKNOWN until Brandon has listened, and nothing here claims it.
+
+What is built:
+
+- THE LIST'S HOME (point 7 (f)): src/sound/life-places.json, a file of its own. Fifteen places and twelve cues of group L, "TAKEN as written: none struck, none moved, L08 left out" (point 7 (a)). Each place names a thing of the layout and holds the thing's centre as its point; two places (3 and 7) name a water too and hold the thing's place across and along at that water's height. None stands in the log run, in the side room or in the escape.
+- THE TEST OF ITS OWN (point 7 (f)): tests/sound/life-places.test.ts holds every point of the list to the layout's own numbers for the thing it names, number for number. It moves each thing of a copy of the layout by a hundredth of a metre, each of its three numbers, and reads that the place resting on it is named and no other; so a change of world/layout.json turns the test red.
+- WHERE A PLACE IS HEARD FROM (point 7 (b), the builder's way (iii), ORDERED): "a place may sound only while the walker stands in its own area or in an area the layout joins to it. A sound that has begun plays to its end." The joins are read from the layout's own rows of doors, both ways (src/sound/life-places.ts, `joinedBy`): nine joins, and the escape, whose one row leads to itself, is joined to none. The area the walker stands in is the room of his state where the walk's row has one, else his unit, as the room's ring takes it (src/sound/voice.ts). A time of a place that comes while he stands elsewhere passes in silence and is not put off. Beyond `mix.distance.farM` a sound is not played, as before.
+- PLACE 8 ("For place 8 say which area you count it to, and why"): counted to the causeway. The layout names its trunk under the crossing; its point lies in the causeway's box and not in the crossing's, and the walker too is counted by where he stands; the sound list puts its one cue, L05, after the crossing. So it is heard from the causeway, the crossing and the gate. The test holds the boxes.
+- THE GAP (point 7 (c); the lead's word SB-41): `mix.lifeGapSeconds` of config/showcase.json, least 20 and most 60 seconds, in the place of the planner's 4 and 20.
+- RARE (point 7 (d)): "a cue the sound list calls rare (L04, L05 and L17 on your list) sounds about a fifth as often at its place as a cue not called rare would." Built as A WEIGHT OF THE CUE, by lots (src/sound/life-places.ts, `lotsOf`): every cue of a place has as many lots as the next; of the lots of a rare cue one in five names the cue and four are silent (src/sound/life.ts, `NO_SOUND`). Why this and not a gap of the place's own: places 2, 3 and 6 hold a rare cue beside one that is not, and a gap of the place would have made the cue beside it rare too; places 8 and 11 hold rare cues alone, and a weight among the cues alone would have left them as often as any place. The five (`rare.oneIn`) stands in the list's file; the config was not opened for it.
+
+THE MEASURE BY COUNT (point 7 (e)), MEASURED by sum on Dec 14, 2026, and held by tests/sound/life-places.test.ts; a draw of the seed over 400000 seconds agrees with the sum within a twentieth in every area. For the area the walker stands in: the places that may sound, and the seconds between two beginnings of a sound of life on the average.
+
+| area the walker stands in | places that may sound | seconds between two beginnings, gap 20 to 60 | the before: the same rule with the planner's gap of 4 to 20 |
+| --- | --- | --- | --- |
+| landing | 5 | 9.52 | 2.86 |
+| boardwalk | 7 | 6.9 | 2.07 |
+| crossing | 6 | 8.33 | 2.5 |
+| causeway | 6 | 10 | 3 |
+| gate | 4 | 16.67 | 5 |
+| logrun | 2 | 33.33 | 10 |
+| roots | 2 | 20 | 6 |
+| flooded | 4 | 10 | 3 |
+| sideroom | 1 | 40 | 12 |
+| heart | 3 | 13.33 | 4 |
+| escape | 0 | none | none |
+
+- No area reads oftener than one beginning in 4 seconds with the gap of 20 to 60 (the lead's bound: "If any area reads oftener than one beginning in 4 seconds, tell me before you build further"); the test holds the bound.
+- The before of the rule: all fifteen places heard from everywhere and no silent lot, as the sums stood, read one beginning in 0.8 seconds with the gap of 4 to 20, and one in 2.67 seconds with 20 to 60.
+- No state of the walk stands in the escape with no room of its own (MEASURED over the walk's table, Dec 14, 2026), so the row of the escape is the sum's and is never stood in.

@@ -30,7 +30,7 @@ import { Stream } from '../../src/core/random.ts';
 import type { Pose, TickEvent, Vec3 } from '../../src/walk/contract.ts';
 import { BEDS, bedShares, bedsFor, crossAt } from '../../src/sound/beds.ts';
 import { keepsOf, roomFaces, type Closing, type RoomFaceRows } from '../../src/sound/faces.ts';
-import { lifePlays } from '../../src/sound/life.ts';
+import { NO_SOUND, lifePlays } from '../../src/sound/life.ts';
 import { placeAt, placedVoices, type PlaceArea, type PlacedVoice, type RuledPlace } from '../../src/sound/places.ts';
 import { bedDb, dbOf, gainOf, heardPlay, roomOf, sidesOf, variationOf } from '../../src/sound/mixing.ts';
 import { soundNumbers } from '../../src/sound/numbers.ts';
@@ -623,6 +623,98 @@ describe('life', () => {
     due.forEach((p) => expect(started.get(p.streamName)! * TICK - p.seconds, p.streamName).toBeGreaterThan(0));
     due.forEach((p) => expect(started.get(p.streamName)! * TICK - p.seconds, p.streamName).toBeLessThanOrEqual(TICK + 1e-9));
     expect(run(Array.from({ length: 5 }, (_, i) => tickOf(i + 1))).every((v) => v.asks.every((a) => a.id.startsWith('bed/')))).toBe(true);
+  });
+
+  // The lead's ruling SB-40 of Dec 14, 2026, point 7 (b): "a place may sound only while the walker stands in its own
+  // area or in an area the layout joins to it. A sound that has begun plays to its end."
+  const REEDS: Vec3 = [3, 0, -4];
+  const landing = { at: 'landing.dock', unit: 'landing' };
+  const boardwalk = { at: 'boardwalk.bend', unit: 'boardwalk' };
+  const gate = { at: 'gate.court', unit: 'gate' };
+  const lifeSpan = Math.ceil((numbers.lifeGap.max * 6) / TICK);
+  /** The ticks at which each sound of life is asked, by its id, where the walker stands as `standsAt` says for each tick. */
+  const askedAt = (life: VoiceWorld['life'], standsAt: (t: number) => VoiceTick['stands'], ticks = lifeSpan): { at: Map<string, number[]>; faults: string[]; turns: Record<string, number> } => {
+    const s = stream();
+    let kept = voiceStart();
+    const at = new Map<string, number[]>();
+    const faults: string[] = [];
+    for (let t = 1; t <= ticks; t += 1) {
+      const v = voiceAfter({ ...world, life }, kept, tickOf(t, { stands: standsAt(t) }), s);
+      kept = v.kept;
+      for (const a of v.asks) if (a.id.startsWith('life/')) at.set(a.id, [...(at.get(a.id) ?? []), t]);
+      faults.push(...v.faults);
+    }
+    return { at, faults, turns: kept.played };
+  };
+  /** The tick at which a play of life begins: the first at or after its time. */
+  const beginsAt = (seconds: number): number => Math.max(1, Math.ceil(seconds / TICK - 1e-9));
+
+  it('a place that says where it is heard from sounds only while the walker stands in one of those areas; where he stands elsewhere its time passes in silence and no fault is named; a place that says nothing of it sounds wherever he stands', () => {
+    const heard = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['landing', 'boardwalk'] }];
+    const due = lifePlays(stream(), heard, numbers.lifeGap, 0, lifeSpan * TICK);
+    expect(due.length).toBeGreaterThanOrEqual(6);
+    const names = due.map((play) => play.streamName);
+    // In its own area, and in the other it is heard from: every one of its times sounds.
+    expect([...askedAt(heard, () => landing).at.keys()]).toEqual(names);
+    expect([...askedAt(heard, () => boardwalk).at.keys()]).toEqual(names);
+    // In an area it is not heard from: none, and the faults are those of the same walk with no place of life at all.
+    const away = askedAt(heard, () => gate);
+    expect([...away.at.keys()]).toEqual([]);
+    expect(away.faults).toEqual(askedAt([], () => gate).faults);
+    // The same place with no word of where it is heard from sounds there as anywhere.
+    expect([...askedAt([{ name: 'reeds', p: REEDS, cues: ['S02'] }], () => gate).at.keys()]).toEqual(names);
+    // Half the walk in the area and half out of it: the times of the first half sound, those of the second do not, and none is put off.
+    const turn = beginsAt(due[Math.floor(due.length / 2)].seconds);
+    const half = askedAt(heard, (t) => (t < turn ? landing : gate));
+    expect([...half.at.keys()]).toEqual(due.filter((play) => beginsAt(play.seconds) < turn).map((play) => play.streamName));
+    expect(half.at.size).toBeGreaterThan(0);
+    expect(half.at.size).toBeLessThan(due.length);
+    for (const play of due) if (half.at.has(play.streamName)) expect(half.at.get(play.streamName)![0], play.streamName).toBe(beginsAt(play.seconds));
+  });
+
+  it('the area he stands in is the room of his state where the row has one, else his unit: on the way back out a place is heard from the room, not from the unit of the escape', () => {
+    const back = { at: 'escape.flight', unit: 'escape', room: 'causeway' };
+    const ofRoom = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['causeway'] }];
+    const ofUnit = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['escape'] }];
+    const due = lifePlays(stream(), ofRoom, numbers.lifeGap, 0, lifeSpan * TICK).map((play) => play.streamName);
+    expect(due.length).toBeGreaterThan(0);
+    expect([...askedAt(ofRoom, () => back).at.keys()]).toEqual(due);
+    expect([...askedAt(ofUnit, () => back).at.keys()]).toEqual([]);
+  });
+
+  it('a sound of life that has begun plays to its end, though the walker has stepped out of every area it is heard from', () => {
+    const heard = [{ name: 'reeds', p: REEDS, cues: ['S02'], heardFrom: ['landing'] }];
+    const first = lifePlays(stream(), heard, numbers.lifeGap, 0, lifeSpan * TICK)[0];
+    const begins = beginsAt(first.seconds);
+    const ticks = begins + Math.ceil(4 / TICK);
+    const stays = askedAt(heard, () => landing, ticks).at.get(first.streamName)!;
+    // He stands in the area at the tick it begins and is out of it from the next tick on.
+    const leaves = askedAt(heard, (t) => (t <= begins ? landing : gate), ticks).at.get(first.streamName)!;
+    expect(stays[0]).toBe(begins);
+    // Its file is 2 s long at its own speed: it is asked at every tick of that length, well past the tick he left at.
+    expect(stays.length).toBeGreaterThan(Math.floor(1 / TICK));
+    expect(stays).toEqual(Array.from({ length: stays.length }, (_, i) => begins + i));
+    expect(leaves).toEqual(stays);
+    // Had he been out of the area one tick sooner, it would not have begun.
+    expect(askedAt(heard, (t) => (t < begins ? landing : gate), ticks).at.has(first.streamName)).toBe(false);
+  });
+
+  it('a silent lot starts nothing: no sound is asked, no fault is named and no file takes its turn; beside a lot with a cue, only the times that drew the cue sound', () => {
+    const silent = askedAt([{ name: 'reeds', p: REEDS, cues: [NO_SOUND] }], () => landing);
+    const none = askedAt([], () => landing);
+    expect([...silent.at.keys()]).toEqual([]);
+    expect(silent.faults).toEqual(none.faults);
+    expect(silent.turns).toEqual(none.turns);
+    const mixed = [{ name: 'reeds', p: REEDS, cues: [NO_SOUND, 'S02', NO_SOUND] }];
+    const due = lifePlays(stream(), mixed, numbers.lifeGap, 0, lifeSpan * TICK);
+    const sounding = due.filter((play) => play.cue === 'S02');
+    expect(sounding.length).toBeGreaterThan(0);
+    expect(sounding.length).toBeLessThan(due.length);
+    expect(due.every((play) => play.cue === 'S02' || play.cue === NO_SOUND)).toBe(true);
+    const got = askedAt(mixed, () => landing);
+    expect([...got.at.keys()]).toEqual(sounding.map((play) => play.streamName));
+    expect(got.faults).toEqual(none.faults);
+    expect(got.turns).toEqual({ ...none.turns, S02: sounding.length });
   });
 });
 

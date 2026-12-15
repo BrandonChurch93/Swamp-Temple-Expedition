@@ -1,0 +1,25 @@
+{
+  "note": "Where the things of life could be (kit/12-SOUND.md, 8. In the world): fifteen places and twelve cues of group L, taken as written by the lead's ruling SB-40 of Dec 14, 2026, point 7 (a). Every point is the centre of a thing the layout names, as world/layout.json writes it; where a row names a water too, the point is the thing's place across and along at the height of that water. tests/sound/life-places.test.ts holds every point to the layout's own numbers, so a change of the layout turns it red. A place may sound only while the walker stands in its area or in an area the layout joins to it by a door, and a sound that has begun plays to its end (point 7 (b)); the joins are read from the layout and are not written here. The time between two sounds of a place is the config's mix.lifeGapSeconds. Every number here is a starting number set by count and not judged by ear; how any of it sounds is UNKNOWN until Brandon has listened.",
+  "rare": {
+    "cues": ["L04", "L05", "L17"],
+    "oneIn": 5,
+    "note": "A cue the sound list calls rare sounds about a fifth as often at its place as a cue not called rare would (the lead's ruling SB-40 of Dec 14, 2026, point 7 (d)). The way: a weight of the cue. Every cue of a place has as many lots as the next; of the lots of a rare cue one in oneIn sounds and the others are silent. The cues are those of this list whose row of sound/cues.json says rare. oneIn is a starting number, set by the lead's count and not judged by ear."
+  },
+  "places": [
+    {"n": 1, "name": "landing: Trunk, far left", "area": "landing", "thing": {"area": "landing", "name": "Trunk, far left"}, "p": [-11.0, 6.9, 50.0], "cues": ["L02", "L16"]},
+    {"n": 2, "name": "landing: Trunk, far right", "area": "landing", "thing": {"area": "landing", "name": "Trunk, far right"}, "p": [13.6, 6.9, 48.3], "cues": ["L06", "L17"]},
+    {"n": 3, "name": "landing: water at the foot of Trunk, left far", "area": "landing", "thing": {"area": "landing", "name": "Trunk, left far"}, "water": {"area": "landing", "name": "Swamp water, landing"}, "p": [-8.0, -1.21, 58.0], "cues": ["L01", "L04"]},
+    {"n": 4, "name": "landing: Dock post, far right", "area": "landing", "thing": {"area": "landing", "name": "Dock post, far right"}, "p": [5.89, -0.95, 62.73], "cues": ["L13"]},
+    {"n": 5, "name": "boardwalk: Trunk, boardwalk left", "area": "boardwalk", "thing": {"area": "boardwalk", "name": "Trunk, boardwalk left"}, "p": [-5.5, 6.9, 47.0], "cues": ["L02", "L16"]},
+    {"n": 6, "name": "crossing: Trunk, crossing left far", "area": "crossing", "thing": {"area": "crossing", "name": "Trunk, crossing left far"}, "p": [-8.5, 6.9, 34.0], "cues": ["L06", "L17"]},
+    {"n": 7, "name": "crossing: water at the foot of Trunk, crossing right 2", "area": "crossing", "thing": {"area": "crossing", "name": "Trunk, crossing right 2"}, "water": {"area": "crossing", "name": "Swamp water, crossing"}, "p": [8.0, -1.21, 31.5], "cues": ["L01", "L07"]},
+    {"n": 8, "name": "crossing: Trunk behind the platform, left", "area": "causeway", "areaNote": "The layout names this trunk under the crossing; its point lies in the causeway's box and not in the crossing's. It is counted to the area its point lies in, as the walker is counted to the area he stands in; the sound list puts its one cue, L05, after the crossing.", "thing": {"area": "crossing", "name": "Trunk behind the platform, left"}, "p": [-8.5, 6.9, 17.0], "cues": ["L05"]},
+    {"n": 9, "name": "causeway: Swamp water, causeway left", "area": "causeway", "thing": {"area": "causeway", "name": "Swamp water, causeway left"}, "p": [-5.2, -1.21, 12.875], "cues": ["L01", "L07"]},
+    {"n": 10, "name": "causeway: Swamp water, causeway right", "area": "causeway", "thing": {"area": "causeway", "name": "Swamp water, causeway right"}, "p": [5.2, -1.21, 12.875], "cues": ["L07"]},
+    {"n": 11, "name": "gate: Trunk in the fog, right of the front", "area": "gate", "thing": {"area": "gate", "name": "Trunk in the fog, right of the front"}, "p": [7.8, 6.9, 0.5], "cues": ["L05", "L17"]},
+    {"n": 12, "name": "roots: Stepped vault, course 3, left", "area": "roots", "thing": {"area": "roots", "name": "Stepped vault, course 3, left"}, "p": [-1.6, 6.075, -20.5], "cues": ["L15"]},
+    {"n": 13, "name": "flooded: Roof slabs, main", "area": "flooded", "thing": {"area": "flooded", "name": "Roof slabs, main"}, "p": [0.0, 1.75, -34.45], "cues": ["L10"]},
+    {"n": 14, "name": "heart: Fluted pier, near left", "area": "heart", "thing": {"area": "heart", "name": "Fluted pier, near left"}, "p": [-3.26, 0.4, -47.56], "cues": ["L10", "L15"]},
+    {"n": 15, "name": "heart: Pier with roots, near right", "area": "heart", "thing": {"area": "heart", "name": "Pier with roots, near right"}, "p": [3.46, 0.6, -47.51], "cues": ["L14"]}
+  ]
+}
