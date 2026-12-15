@@ -71,7 +71,7 @@ describe('the one door the tools open their page at', () => {
     const text = read('tools', 'lib', 'capture.mjs');
     const lines = linesOf('tools', 'lib', 'capture.mjs');
     // Every name openShowcase takes. One more turns this red: see the head of this file.
-    expect(takes(text, 'openShowcase')).toEqual(['mode', 'width', 'height', 'tier', 'query', 'before']);
+    expect(takes(text, 'openShowcase')).toEqual(['mode', 'width', 'height', 'tier', 'query', 'before', 'launcher']);
     // The server is started with nothing handed in, the address is the server's own with the query behind it, and
     // the page is sent there and nowhere else.
     expect(lines.filter((line) => /serveDist\(/.test(line))).toEqual(['const server = await serveDist();']);

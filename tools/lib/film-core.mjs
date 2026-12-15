@@ -123,9 +123,15 @@ export function chunkPlan({ shots, takes, settings, commit }) {
   if (none.length) throw new Error(`${none.length} of the ${shots.length} shots have no take with its sha256 (and a first frame that is no negative number): ${none.map((s) => s.id).join(', ')}`);
   return shots.map((shot, index) => {
     const parts = keyParts({ take: takes[shot.id].sha256, from: takes[shot.id].from ?? 0, frames: shot.frames, settings, commit });
-    return { id: shot.id, index, first: shot.first, last: shot.last, frames: shot.frames, parts, key: chunkKey(parts), file: `${settings.folder}/chunks/${shot.id}.mp4`, record: `${settings.folder}/chunks/${shot.id}.json`, framesFolder: `${settings.folder}/frames/${shot.id}` };
+    // The take's path travels on the chunk beside its sha256, for the drawer (tools/lib/film-draw.mjs). It is beside the
+    // key, not in it: the same bytes at another path are the same chunk. `view` is there only where the list names one.
+    const take = { file: takes[shot.id].file ?? null, sha256: takes[shot.id].sha256, from: takes[shot.id].from ?? 0, ...(takes[shot.id].view !== undefined ? { view: takes[shot.id].view } : {}) };
+    return { id: shot.id, index, first: shot.first, last: shot.last, frames: shot.frames, parts, key: chunkKey(parts), file: `${settings.folder}/chunks/${shot.id}.mp4`, record: `${settings.folder}/chunks/${shot.id}.json`, framesFolder: `${settings.folder}/frames/${shot.id}`, take };
   });
 }
+
+/** Where the drawer's list of the frames it has written of a chunk lies (tools/lib/film-draw.mjs): beside the chunk's frames folder, never in it. */
+export const drawnListPath = (chunk) => `${chunk.framesFolder}.drawn.json`;
 
 const PART_WORDS = { take: 'its take', from: 'the frame of the take it starts on', frames: 'its count of frames', tier: 'its tier', width: 'its size', height: 'its size', commit: 'the commit of the code that draws it', encode: 'the settings of the encode' };
 
@@ -134,8 +140,11 @@ const PART_WORDS = { take: 'its take', from: 'the frame of the take it starts on
  * proven (chunkRecord); `files` gives for a path the sha256 of the file that lies there now, and nothing where none lies.
  * A chunk is reused only where its key is the record's, its file is the one the record names and its proof passed; each
  * chunk to draw says why. Nothing unchanged is drawn again, and nothing changed is passed over.
+ * `every` is the step of today's proof: handed in, a chunk is reused only where its record's proof names every frame
+ * that step asks of it (proofCovers). Such a chunk is drawn again: its drawn frames were deleted when its record was
+ * written, so nothing is left to prove the standing file against.
  */
-export function reuse({ chunks, records = {}, files = {}, second = null }) {
+export function reuse({ chunks, records = {}, files = {}, second = null, every = null }) {
   return chunks.map((chunk) => {
     const was = records[chunk.id];
     const draw = (why) => ({ ...chunk, reused: false, why });
@@ -149,8 +158,53 @@ export function reuse({ chunks, records = {}, files = {}, second = null }) {
     if (files[chunk.file] !== was.sha256) return draw('its file is not the one its record names (sha256)');
     if (was.proof?.pass !== true) return draw('its record holds no proof that passed');
     if (second && !secondHeld(was.proof.parts, second)) return draw(`its record holds no second proof that passes by ${second.across} by ${second.down} equal parts and the limit ${second.limit}`);
+    // The step of today (the lead's rulings FC-20 point 4 and FC-22 points 2 and 3 of Dec 14, 2026): a chunk stands
+    // only where its record's proof names every frame that today's step asks of it. Where no step is handed in, the
+    // reading is as it was.
+    if (every !== null) {
+      const covered = proofCovers({ frames: chunk.frames, proof: was.proof, every });
+      if (!covered.covers) return draw(covered.why);
+    }
     return { ...chunk, reused: true, why: 'its key has not changed, its file is the one its record names, its proof passed' };
   });
+}
+
+/**
+ * Whether the proof a chunk's record holds names every frame that the step of today asks of the chunk (the lead's
+ * rulings FC-20 point 4 and FC-22 point 3 of Dec 14, 2026). `frames` is the chunk's count of frames, `proof` the
+ * record's proof, `every` today's step. A record holds the count of the frames its proof named (`frames`) and, since
+ * those rulings, the step the proof was made by (`every`). A count alone does not say which frames (5 frames at a step
+ * of 2 and at a step of 3 both name 3, not the same 3), so:
+ * - a record that holds its step covers today's where every frame today's step names is among the frames its own step
+ *   named. Both lists are made by proofFrames, the function that names the frames of a proof; no step is divided by
+ *   another (8 frames at a step of 3 name 0, 3, 6, 7 and at a step of 2 name 0, 2, 4, 6, 7: 2 and 4 are not among the
+ *   first). A count beside the step that is not the count the step names does not cover;
+ * - a record without its step covers today's only where its count is the chunk's whole count of frames;
+ * - a record with neither covers nothing.
+ * Gives { covers, asked, missing, why }: `asked` the count today's step asks, `missing` the first frame asked today
+ * that the record's proof did not name (null where none or where it cannot be told), `why` the reason in words where
+ * it does not cover (null where it does).
+ */
+export function proofCovers({ frames, proof, every }) {
+  const asked = proofFrames(frames, every);
+  const count = proof?.frames;
+  const step = proof?.every;
+  const today = `the step of today (${every}) asks ${asked.length}`;
+  const no = (why, missing = null) => ({ covers: false, asked: asked.length, missing, why: `${why}: it is drawn again` });
+  if (isCount(step)) {
+    const named = proofFrames(frames, step);
+    const words = `its record's proof named ${named.length} of the chunk's ${frames} frame(s) at a step of ${step}`;
+    if (count !== undefined && count !== named.length) return no(`its record's proof says it named ${JSON.stringify(count)} of the chunk's ${frames} frame(s) at a step of ${step}, and that step names ${named.length}: the record does not agree with itself`);
+    const among = new Set(named);
+    const missing = asked.find((index) => !among.has(index));
+    if (missing !== undefined) return no(`${words}; ${today}, and frame ${missing} is among them and was not named`, missing);
+    return { covers: true, asked: asked.length, missing: null, why: null };
+  }
+  if (isCount(count)) {
+    if (count === frames) return { covers: true, asked: asked.length, missing: null, why: null };
+    return no(`its record's proof named ${count} of the chunk's ${frames} frame(s) and does not say at which step; ${today}, and a count without its step covers only where it is the chunk's whole count`);
+  }
+  return no(`its record's proof holds neither the count of the frames it named nor the step it was made by; ${today} of the chunk's ${frames} frame(s)`);
 }
 
 /** The chunks to draw in at most `processes` lanes (`work.renderProcessesPerMachine`), each in the order of the film, the frames spread as evenly as whole chunks allow. */
@@ -350,6 +404,6 @@ export function chunkRecord({ chunk, sha256: fileSha256, bytes, stream, proof })
  * proof that passed. An empty list where the film can be joined. (The same reading as `reuse`: a chunk that would be
  * drawn again is no chunk to join.)
  */
-export function joinFaults({ chunks, records, files, second = null }) {
-  return reuse({ chunks, records, files, second }).filter((c) => !c.reused).map((c) => `chunk ${c.id}: ${c.why}`);
+export function joinFaults({ chunks, records, files, second = null, every = null }) {
+  return reuse({ chunks, records, files, second, every }).filter((c) => !c.reused).map((c) => `chunk ${c.id}: ${c.why}`);
 }

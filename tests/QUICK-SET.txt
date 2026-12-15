@@ -259,7 +259,9 @@ tests/tools/cut.test.mjs
 tests/tools/determinism-core.test.mjs
 tests/tools/draw-seconds.test.mjs
 tests/tools/film-command.test.mjs
+tests/tools/film-draw.test.mjs
 tests/tools/film-proof.test.mjs
+tests/tools/film-trial.test.mjs
 tests/tools/film.test.mjs
 tests/tools/frame-list.test.mjs
 tests/tools/gate-answers-0-4.test.mjs
@@ -280,9 +282,12 @@ tests/tools/hostcheck.test.mjs
 tests/tools/judged.test.mjs
 tests/tools/kept-take-held.test.mjs
 tests/tools/kept-take.test.mjs
+tests/tools/launcher.test.mjs
 tests/tools/lockcheck.test.mjs
 tests/tools/look.test.mjs
+tests/tools/page-context.test.mjs
 tests/tools/page-door.test.mjs
+tests/tools/page-memory.test.mjs
 tests/tools/parts-hash.test.mjs
 tests/tools/parts-join-more.test.mjs
 tests/tools/parts-join.test.mjs
@@ -291,6 +296,8 @@ tests/tools/parts.test.mjs
 tests/tools/record-list.test.mjs
 tests/tools/record.test.mjs
 tests/tools/redraw-core.test.mjs
+tests/tools/render-local-cuts.test.mjs
+tests/tools/render-local.test.mjs
 tests/tools/runner.test.mjs
 tests/tools/secrets-looked-at.test.mjs
 tests/tools/secrets.test.mjs
@@ -306,6 +313,8 @@ tests/tools/status.test.mjs
 tests/tools/still-says.test.mjs
 tests/tools/still-sheets.test.mjs
 tests/tools/still.test.mjs
+tests/tools/stress-middle.test.mjs
+tests/tools/stress.test.mjs
 tests/tools/test-builds.test.mjs
 tests/tools/unit-sheet.test.mjs
 tests/tools/working-review.test.mjs

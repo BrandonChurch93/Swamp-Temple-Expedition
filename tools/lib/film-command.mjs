@@ -61,7 +61,9 @@ export function filmRunSettings({ config, tier, sound = false }) {
 
 /**
  * The take of each shot. `list` is the list handed in with --takes: for each shot id `{ take, from }`, the path of the
- * take's file and the frame of the take the shot starts on (0 where left out). `sha256OfTake(path)` gives the sha256 of
+ * take's file and the frame of the take the shot starts on (0 where left out); beside them, where the list names
+ * them, `sha256` (the take file's sha256, held to the file) and `view` (the view the shot is seen from; it travels to
+ * the drawer, which says what it draws). `sha256OfTake(path)` gives the sha256 of
  * the file that lies there, and nothing where none lies. Throws and names every shot that has no take, every take whose
  * file is not there, and every name in the list that is no shot of the cut list.
  */
@@ -78,7 +80,13 @@ export function takesOfShots({ list, shots, sha256OfTake }) {
   const sumOf = (path) => { if (!seen.has(path)) seen.set(path, sha256OfTake(path) ?? null); return seen.get(path); };
   const gone = shots.filter((shot) => !/^[0-9a-f]{64}$/.test(sumOf(list[shot.id].take) ?? ''));
   if (gone.length) throw new Error(`${gone.length} of the ${shots.length} shots name a take whose file is not there: ${gone.map((s) => `${s.id} (${list[s.id].take})`).join(', ')}`);
-  return Object.fromEntries(shots.map((shot) => [shot.id, { sha256: sumOf(list[shot.id].take), from: list[shot.id].from ?? 0, file: list[shot.id].take }]));
+  // Where the list names the take's sha256 it is held to the file: another file at the path is no take of the shot.
+  const other = shots.filter((shot) => list[shot.id].sha256 !== undefined && list[shot.id].sha256 !== sumOf(list[shot.id].take));
+  if (other.length) throw new Error(`${other.length} of the ${shots.length} shots name a take whose file is not the one the list names by its sha256: ${other.map((s) => `${s.id} (${list[s.id].take}: the list says ${list[s.id].sha256}, the file is ${sumOf(list[s.id].take)})`).join(', ')}`);
+  // The view a shot is seen from, where the list names one: a word. What a drawer draws of it is the drawer's to say.
+  const badView = shots.filter((shot) => list[shot.id].view !== undefined && !isWord(list[shot.id].view));
+  if (badView.length) throw new Error(`the view of a shot is a word: ${badView.map((s) => `${s.id} (${JSON.stringify(list[s.id].view)})`).join(', ')}`);
+  return Object.fromEntries(shots.map((shot) => [shot.id, { sha256: sumOf(list[shot.id].take), from: list[shot.id].from ?? 0, file: list[shot.id].take, ...(list[shot.id].view !== undefined ? { view: list[shot.id].view } : {}) }]));
 }
 
 /** The lines of a plan, for the screen: what stands, what would be drawn and why, in which lanes, and the film's length. */
@@ -94,28 +102,45 @@ export function planLines({ plan, settings }) {
 }
 
 /**
- * The command. `flags` are the command's flags (tier, takes, sound, plan); `config` the config as read; `cutList`
- * cut/CUTLIST.json as read; `takesList` the list of --takes as read; `code` the commit and whether tracked files differ
+ * The command. `flags` are the command's flags (tier, takes, sound, plan, cut, lanes); `config` the config as read;
+ * `cutList` the cut list as read (cut/CUTLIST.json, or the file of --cut: the flag names it, its reader is the
+ * entry's); `--lanes` sets how many chunks are drawn at once in this run, a whole number from 1 to the config's
+ * work.renderProcessesPerMachine, which stays as it is; `undrawn`, where a drawer comes with it, are the drawer's rows
+ * of words on what it does not draw, said with the plan; `takesList` the list of --takes as read; `code` the commit and whether tracked files differ
  * from it; `sha256OfTake`, `standing(chunks)` (the records and files that lie there: film-run's readStanding) and
  * `run(args)` (film-run's runFilm) are the disk's and ffmpeg's side, handed in; `draw(chunk, settings)` draws a chunk's
  * frames, and is nothing where the page's film is not built. Returns the lines for the screen and what was done.
  * Refuses, before anything is written: a run with no tier, no block, no quality, no size, a join with sound that has no
  * encoder, a shot without a take, code that no commit holds, and a run with nothing to draw the frames.
  */
-export async function filmCommand({ flags, config, cutList, takesList, code, sha256OfTake, standing, run, draw, freeGb, when }) {
-  const known = ['tier', 'takes', 'sound', 'plan'];
+export async function filmCommand({ flags, config, cutList, takesList, code, sha256OfTake, standing, run, draw, undrawn, freeGb, when }) {
+  const known = ['tier', 'takes', 'sound', 'plan', 'cut', 'lanes'];
   const strange = Object.keys(flags ?? {}).filter((name) => !known.includes(name));
   if (strange.length) throw new Error(`the film knows no flag --${strange.join(', --')}: its flags are --${known.join(', --')}`);
   if (flags.plan !== undefined && flags.plan !== true) throw new Error(`--plan takes no value; ${JSON.stringify(flags.plan)} was given`);
   if (flags.sound !== undefined && !isWord(flags.sound)) throw new Error('--sound takes the path of the file of the mixed sound');
-  const settings = filmRunSettings({ config, tier: flags.tier, sound: flags.sound !== undefined });
+  if (flags.cut !== undefined && !isWord(flags.cut)) throw new Error('--cut takes the path of a cut list');
+  const read = filmRunSettings({ config, tier: flags.tier, sound: flags.sound !== undefined });
+  // The lanes of this run: the config's count where no flag names one; a flag names fewer or as many, never more.
+  let settings = read;
+  if (flags.lanes !== undefined) {
+    const lanesAsked = typeof flags.lanes === 'number' ? flags.lanes : (typeof flags.lanes === 'string' && /^\d+$/.test(flags.lanes) ? Number(flags.lanes) : NaN);
+    if (!isCount(lanesAsked)) throw new Error(`--lanes takes a whole number, 1 or more; ${JSON.stringify(flags.lanes)} was given`);
+    if (lanesAsked > read.processes) throw new Error(`--lanes is at most work.renderProcessesPerMachine (${read.processes}); ${lanesAsked} was given`);
+    settings = { ...read, processes: lanesAsked };
+  }
   if (!/^[0-9a-f]{40}$/.test(code?.commit ?? '')) throw new Error('git names no commit here: a chunk is keyed by the commit of the code that draws it');
   if (code.changed !== false) throw new Error('tracked files differ from the commit: a chunk is keyed by the commit of the code that draws it, so the film is drawn from a clean working copy alone');
   const shots = shotsOf(cutList);
   const takes = takesOfShots({ list: takesList, shots, sha256OfTake });
   const chunks = chunkPlan({ shots, takes, settings, commit: code.commit });
-  const plan = reuse({ chunks, ...standing(chunks), second: secondProof(settings) });
-  const lines = planLines({ plan, settings });
+  const plan = reuse({ chunks, ...standing(chunks), second: secondProof(settings), every: settings.proof.everyFrames });
+  const lines = [
+    ...planLines({ plan, settings }),
+    ...(flags.cut !== undefined ? [`film: the cut list is ${flags.cut}, given with --cut`] : []),
+    ...(flags.lanes !== undefined ? [`film: the lanes of this run are ${settings.processes}, given with --lanes (work.renderProcessesPerMachine is ${read.processes})`] : []),
+    ...(Array.isArray(undrawn) ? undrawn.map((row) => `film: ${row}`) : []),
+  ];
   if (flags.plan === true) return { lines: [...lines, 'film: --plan: nothing is drawn, encoded, joined or written'], plan, settings, drawn: [], reused: [], film: null };
   if (typeof draw !== 'function') throw new Error('nothing draws the frames of a chunk yet: the film of the page is not built (src/film/). With --plan the film says what it would draw and writes nothing');
   const done = await run({ settings, cutList, takes, commit: code.commit, draw: (chunk) => draw(chunk, settings), freeGb, when, ...(flags.sound !== undefined ? { sound: flags.sound } : {}) });
