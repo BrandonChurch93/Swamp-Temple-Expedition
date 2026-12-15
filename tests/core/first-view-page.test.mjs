@@ -966,3 +966,123 @@ describe('the still of the first view on the built page', () => {
     }
   }, TEST_MS);
 });
+
+// The block at the foot of the first view, in the windows a headset's browser has (the lead's word SP-11 of Dec 14,
+// 2026, points 5 and 6). STATED by the lead there, from Meta's pages on its headset browser: the window is 1280 by
+// 670 CSS px by default, 500 by 495 at the least; a thing to press should be at least 48 by 48 CSS px. What is held,
+// by the boxes the page itself answers and by no picture:
+//   - at 1280 by 670 every thing to press is at least 48 by 48, the block is 199 px high or less, and its foot
+//     stands 24 px over the window's foot;
+//   - with no panel open the middle third of the window each way is free at 1920 by 1080, 1280 by 720 and 1280 by
+//     670, while the loading line and the count under it stand: the line and the count are part of what is asked;
+//   - at 800 by 500 and at 500 by 495 no box of words and no button of the block reaches above half the window.
+// Each holds where the browser offers no session and where it offers one: the two states of the block.
+describe('the block at the foot of the first view, in the windows a headset\'s browser has', () => {
+  const FOLDER = 'files-of-the-block';
+  const HELD_MODELS = `(() => { const real = window.fetch.bind(window); let go; const held = new Promise((come) => { go = come; }); window.letModels = go; window.fetch = async (what, ...rest) => { if (String(what).endsWith('.glb')) await held; return real(what, ...rest); }; })();`;
+  /** The least side of a thing to press, in CSS px. */
+  const PRESS_PX = 48;
+  /** The most the block may be high at the default window, and how far its foot stands over the window's foot, in CSS px. */
+  const BLOCK_HIGH_PX = 199;
+  const FOOT_PX = 24;
+  const DEFAULT = { width: 1280, height: 670 };
+  const WIDE = [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }, DEFAULT];
+  const SMALL = [{ width: 800, height: 500 }, { width: 500, height: 495 }];
+  const STATES = [{ state: 'plain', offered: false }, { state: 'offered', offered: true }];
+  /** The parts of the block that hold words or take a press, by the names of this file. */
+  const OF_BLOCK = ['name', 'sentence', 'begin', 'onScreen', 'label', 'how', 'credits', 'say'];
+  const TO_PRESS = ['begin', 'onScreen', 'label', 'how', 'credits'];
+  let search;
+
+  beforeAll(async () => {
+    const { mkdirSync, writeFileSync } = await import('node:fs');
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { MODEL_ENDING, PUBLIC_DIR } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    mkdirSync(join(DIR, FOLDER), { recursive: true });
+    for (const name of ['one', 'two']) writeFileSync(join(DIR, FOLDER, `${name}${MODEL_ENDING}`), sheetGlb({ colour: [0.9, 0.5, 0.1], normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${FOLDER}/${name}${MODEL_ENDING}`;
+    search = `?${new URLSearchParams({ [MODEL_WORD.key]: file('one'), [MODEL_WORD.also]: file('two') }).toString()}`;
+  }, TEST_MS);
+
+  /** The boxes on the page now, in CSS px: the window, the block, and every part that has a box, by its name here. */
+  const boxesNow = (page) => page.evaluate((ids) => {
+    const at = (id) => document.getElementById(id);
+    const box = (part) => { const r = part.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; };
+    const parts = {
+      name: at(ids.name), sentence: at(ids.sentence), begin: at(ids.begin), onScreen: at(ids.onScreen), label: at(ids.smooth).labels[0],
+      how: at(ids.how), credits: at(ids.credits), say: at(ids.say), line: at('loading'), count: at('loadingFiles'),
+    };
+    return {
+      window: { width: window.innerWidth, height: window.innerHeight },
+      block: box(at('firstBlock')),
+      parts: Object.fromEntries(Object.entries(parts).filter(([, part]) => part.getClientRects().length > 0).map(([name, part]) => [name, box(part)])),
+      panels: [ids.howPanel, ids.creditsPanel, ids.notices].filter((id) => at(id).getClientRects().length > 0),
+      count: at('loadingFiles').textContent,
+    };
+  }, FIRST_VIEW_IDS);
+
+  /** The first view in a window of `size`, its files held so that the loading line and the count stand, in one of its two states. */
+  async function blockAt(size, offered) {
+    const { page } = await openAt(search, { init: offered ? [HELD_MODELS, OFFERED] : [HELD_MODELS], size });
+    await waitOnPage(page, () => document.getElementById('loadingFiles').getClientRects().length > 0);
+    if (offered) await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.session);
+    const now = await boxesNow(page);
+    await page.context().close();
+    const where = `${size.width} by ${size.height}, ${offered ? 'offered' : 'plain'}`;
+    expect(now.window, where).toEqual(size);
+    expect(now.count, where).toBe('0 of 2 model files loaded.');
+    expect(now.panels, `${where}: no panel is open`).toEqual([]);
+    expect(Object.keys(now.parts).sort(), `${where}: what has a box`).toEqual([...(offered ? TO_PRESS : ['begin', 'how', 'credits']), 'name', 'say', 'line', 'count'].sort());
+    return { now, where };
+  }
+
+  const pressableAll = ({ now, where }) => {
+    for (const name of TO_PRESS.filter((one) => now.parts[one])) {
+      expect(now.parts[name].width, `${where}: ${name}, its width`).toBeGreaterThanOrEqual(PRESS_PX);
+      expect(now.parts[name].height, `${where}: ${name}, its height`).toBeGreaterThanOrEqual(PRESS_PX);
+    }
+  };
+  const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+  it('at 1280 by 670, plain and offered: Begin, the two small buttons, the button of the flat screen and the label of the box are each at least 48 by 48 CSS px; the block is 199 px high or less, and its foot stands 24 px over the window\'s foot', async () => {
+    for (const { offered } of STATES) {
+      const at = await blockAt(DEFAULT, offered);
+      pressableAll(at);
+      expect(at.now.block.height, `${at.where}: the block's height`).toBeLessThanOrEqual(BLOCK_HIGH_PX);
+      expect(Math.abs(DEFAULT.height - at.now.block.bottom - FOOT_PX), `${at.where}: the block's foot over the window's`).toBeLessThanOrEqual(0.5);
+    }
+  }, TEST_MS);
+
+  it('with no panel open the middle third of the window each way is free at 1920 by 1080, 1280 by 720 and 1280 by 670, plain and offered, while the loading line and the count under it stand; the count lies under the line and over the block', async () => {
+    for (const size of WIDE) {
+      for (const { offered } of STATES) {
+        const { now, where } = await blockAt(size, offered);
+        const middle = { left: size.width / 3, right: (2 * size.width) / 3, top: size.height / 3, bottom: (2 * size.height) / 3 };
+        expect(meets(now.block, middle), `${where}: the block`).toBe(false);
+        for (const [name, box] of Object.entries(now.parts)) expect(meets(box, middle), `${where}: ${name}`).toBe(false);
+        expect(now.parts.count.top, `${where}: the count under the line`).toBeGreaterThanOrEqual(now.parts.line.bottom);
+        expect(now.parts.count.bottom, `${where}: the count over the block`).toBeLessThanOrEqual(now.block.top);
+        pressableAll({ now, where });
+      }
+    }
+  }, TEST_MS);
+
+  it('at 800 by 500 and at 500 by 495, plain and offered: no box of words and no button of the block reaches above half the window\'s height; each stands inside the window, and each thing to press is at least 48 by 48 CSS px there too', async () => {
+    for (const size of SMALL) {
+      for (const { offered } of STATES) {
+        const { now, where } = await blockAt(size, offered);
+        expect(now.block.top, `${where}: the block's top`).toBeGreaterThanOrEqual(size.height / 2);
+        for (const name of OF_BLOCK.filter((one) => now.parts[one])) {
+          const box = now.parts[name];
+          expect(box.top, `${where}: ${name}, its top`).toBeGreaterThanOrEqual(size.height / 2);
+          expect([box.left >= 0, box.right <= size.width, box.bottom <= size.height - FOOT_PX + 0.5], `${where}: ${name}, inside the window and over its foot`).toEqual([true, true, true]);
+        }
+        // The count lies under the line here too, where the line's words run to a second row.
+        expect(now.parts.count.top, `${where}: the count under the line`).toBeGreaterThanOrEqual(now.parts.line.bottom);
+        expect(now.parts.count.bottom, `${where}: the count over the block`).toBeLessThanOrEqual(now.block.top);
+        pressableAll({ now, where });
+      }
+    }
+  }, TEST_MS);
+});
