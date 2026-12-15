@@ -97,10 +97,12 @@ function placeCopies({ copies, copier, nameStep, stop }) {
   const placed = new Map();
   for (const [index, { copy, part }] of parts.entries()) {
     const rest = () => { const left = parts.slice(index).map((row) => row.part); const done = [...placed.keys()]; return `${done.length ? `Under ${done.length === 1 ? 'its name' : 'their names'} by this run, proven: ${done.join(' and ')}. ` : ''}Proven, and still under the tool's own name: ${stay(left)}.`; };
+    // Where the link is refused for another reason than a file standing there (the lead's FC-63 of Dec 15, 2026, row 3).
+    const refused = () => { const left = parts.slice(index).map((row) => row.part); const done = [...placed.keys()]; const folder = copy.to.slice(0, copy.to.lastIndexOf('/')); return `${done.length ? `Under ${done.length === 1 ? 'its name' : 'their names'} by this run, proven: ${done.join(' and ')}. ` : ''}Proven by length and sha256, and still under the tool's own ${left.length === 1 ? 'name' : 'names'}: ${left.join(' and ')}. Move ${left.length === 1 ? 'that file' : 'those files'} away yourself before another run. In a folder that takes no hard links another run ends the same way, so ${folder}/ has to be a folder that takes them. No record was written.`; };
     try { nameStep.link(rootPath(part), rootPath(copy.to)); } catch (error) {
       throw stop(error?.code === 'EEXIST'
         ? `a file came to stand at ${copy.to} after this run looked there: it is not written over and not removed, and ${copy.what} did not take its name. ${rest()}`
-        : `${part} could not take its name ${copy.to} (${error?.code ?? error?.message}). ${rest()}`);
+        : `${part} could not take its name ${copy.to}: the system refused the hard link with the code ${error?.code ?? error?.message}. No copy went wrong, and this tool removed nothing. ${refused()}`);
     }
     // Under its name: there, and by length and sha256 its source still. Read before the tool's own name is taken off and
     // before any record says so (the lead's FC-61 of Dec 15, 2026, row 1): after a read that fails both names stand.
@@ -130,7 +132,7 @@ function deliverStep({ config, code, settings, names, deliverFolder, freeGb, whe
     return { ...copy, source: copy.record.file, bytes: copy.record.bytes, sha256: copy.record.sha256, to, there, fault: there ? copyFault({ source: copy.record, copy: there }) : null };
   });
   const taken = copies.filter((copy) => copy.fault);
-  if (taken.length) throw stop(`${taken.map((copy) => `a file lies at ${copy.to} that is not ${copy.what} (${copy.fault})`).join('; ')}. The loop never removes and never writes over anything under ${deliverFolder}/: move that file yourself, then run --deliver again`);
+  if (taken.length) throw stop(`${taken.map((copy) => `a file lies at ${copy.to} that is not ${copy.what} (${copy.fault})`).join('; ')}. The loop never writes over and never removes a file under ${deliverFolder}/; of names it takes off its own ${PART} name alone: move that file yourself, then run --deliver again`);
   const lying = partsLying(copies.map((copy) => copy.to));
   if (lying.length) throw stop(lyingWords(lying));
   const toWrite = copies.filter((copy) => !copy.there).reduce((sum, copy) => sum + copy.bytes, 0);
