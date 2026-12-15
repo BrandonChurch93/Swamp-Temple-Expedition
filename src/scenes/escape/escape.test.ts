@@ -7,12 +7,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf, type DrawList, type FolderDrawing } from '../../core/draw.ts';
+import { particlesOf, standInsOf, type DrawList, type FolderDrawing, type Particles } from '../../core/draw.ts';
 import type { Ground, Shape, System, TickEvent, TickInputs, World, WorldState } from '../../walk/contract.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { bottomOf, topOf } from '../../walk/geometry.ts';
+import { drawAll, gatherDrawings } from '../../capture/world.ts';
 import { flyingToneOf } from '../../world/flying.ts';
 import { readLook } from '../../world/look.ts';
 import { systems } from '../systems.ts';
@@ -20,7 +21,7 @@ import { areaOf, boundsOf, follow, partRows, routeAreas, slotAt, standIn, states
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { builtByCode, builtSheetsOf } from '../../../tests/scenes/checks.ts';
 import { drawing as page, risingOf } from './draw.ts';
-import { grit, GRIT_SURFACE } from './grit.ts';
+import { grit, GRIT_PIECES, GRIT_SURFACE, gritOf, withGritMarks, type Grit } from './grit.ts';
 import { bake, handedIn } from './made.ts';
 import { sinkingOf, swamp } from './sinking.ts';
 import { alongOf, begun, boarding, boatFloor, boatLeftLanding, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, fallCues, fallCuesBetween, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, waveAt, waveCues, waveCuesBetween, waveMoments, underWater, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
@@ -276,12 +277,21 @@ describe('the escape, drawn', () => {
     const byCode = builtByCode();
     // The second exception (the lead's rulings FF-99 point 8 and FF-101 point 2 of Dec 15, 2026; the leave of the escape cues builder, EC-51, points 4a to 4e): a row
     // whose part is the escape's own, is handed as sources of particles and has no made file, and whose surface the look has a row for, so that the look draws it by
-    // a line of its own (src/world/flying.ts, flyingToneOf). It is decided by code and no name is typed: of the surfaces such parts name, those the look as it lies
-    // has a tone for. Today the grit, under the look's row it names, and no other. Such a row reads built, by code, and names no script. A first pass, unjudged.
+    // a line of its own (src/world/flying.ts, flyingToneOf). It is decided by code and no name is typed (the lead's word FF-117 point 5 of Dec 15, 2026, on the
+    // reader's note): every source of particles that a folder's drawing hands under the escape's unit is gathered as the page gathers (src/capture/world.ts,
+    // gatherDrawings and drawAll), from the escape's own lists read above and from the list of every folder that has a slot in a state of the escape, each slot bearing
+    // one burst as ./grit.ts keeps one (the rooms hand the grit; the escape's own drawing never does). Of the parts so handed that have no made file, the list holds those
+    // whose every source names a surface the look as it lies has a tone for. Today the grit, under the look's row it names, and no other. What no list read here
+    // hands is not found. Such a row reads built, by code, and names no script. A first pass, unjudged.
     const lookOf = (sources.config as unknown as { look: { file: string; lightGroups: string[] } }).look;
     const look = readLook(JSON.parse(readFileSync(resolve(ROOT, lookOf.file), 'utf8')) as Parameters<typeof readLook>[0], lookOf.lightGroups, sources.layout.areas.map((a) => String(a.id)));
-    const ownSources = [{ part: grit.part, surface: GRIT_SURFACE }];
-    const lookDrawnOf = (by: typeof look): string[] => ownSources.filter((own) => flyingToneOf(own.surface, by) !== null).map((own) => own.part);
+    const burstAt = makeState(world, seed, UNIT);
+    const burstBoxM = gritOf(sources)!.boxM;
+    const burst = (unit: string): Grit => ({ tick: burstAt.tick, unit, p: [burstAt.walker.feet[0], burstAt.walker.feet[1], burstAt.walker.feet[2]], seed, piece: GRIT_PIECES[0], box: [-burstBoxM, -burstBoxM, burstBoxM, burstBoxM], endYM: burstAt.walker.feet[1] });
+    const burstSlots = Object.fromEntries(Object.entries(burstAt.slots).map(([name, slot]) => [name, slot !== null && typeof slot === 'object' && !Array.isArray(slot) ? withGritMarks(slot, [burst(name)]) : slot]));
+    const flying = particlesOf([...seen, ...drawAll(gatherDrawings().filter((d) => d.slot in burstAt.slots), burstSlots, burstAt.tick, world)]).filter((source) => source.unit === UNIT);
+    const lookDrawnOf = (by: typeof look, handed: readonly Particles[] = flying): string[] => [...new Set(handed.map((source) => source.part))]
+      .filter((part) => !handedIn.some((r) => r.part === part) && handed.filter((source) => source.part === part).every((source) => flyingToneOf(source.surface, by) !== null)).sort();
     const lookDrawn = lookDrawnOf(look);
     const builtFaults = (rows: typeof onDisk.parts, admitted: readonly string[] = builtAlone, drawn: readonly string[] = lookDrawn): string[] => rows.flatMap((row) => {
       const made = handedIn.find((r) => r.part === row.id);
@@ -307,6 +317,16 @@ describe('the escape, drawn', () => {
     // The second exception is the grit and no other row: the list made from the look's rows is held exact, so that a fourth row let through is red. The grit
     // withheld alone, its row alone is caught in the same words; and with both exceptions withheld the three rows are caught, in the list's order.
     expect(lookDrawn).toEqual([grit.part]);
+    // What the list is made from: the grit's sources are among those gathered, each under the surface the grit names, and so are sources of a part that has a
+    // made file (the torrents), which the list leaves out. And a fourth row let through is found: one source of the grit's handed under another name, a
+    // part that has no made file, puts that part on the list beside the grit, which the exact list above does not take.
+    const gritFlying = flying.filter((source) => source.part === grit.part);
+    expect(gritFlying.length).toBeGreaterThan(0);
+    expect([...new Set(gritFlying.map((source) => source.surface))]).toEqual([GRIT_SURFACE]);
+    expect(flying.some((source) => handedIn.some((r) => r.part === source.part))).toBe(true);
+    const another = `${grit.part}-under-another-name`;
+    expect(handedIn.some((r) => r.part === another)).toBe(false);
+    expect(lookDrawnOf(look, [...flying, { ...gritFlying[0], part: another }])).toEqual([grit.part, another].sort());
     expect(builtFaults(onDisk.parts, builtAlone, [])).toEqual([`${grit.part}: it reads built and no made file is handed in for it`]);
     expect(builtFaults(onDisk.parts, [], [])).toEqual([`${rising.part}: it reads built and no made file is handed in for it`, `${swamp.part}: it reads built and no made file is handed in for it`, `${grit.part}: it reads built and no made file is handed in for it`]);
     // Red, the one way: read with a look that has no row for the surface the grit names, the list is empty, and the grit's row, which reads built by code, is
