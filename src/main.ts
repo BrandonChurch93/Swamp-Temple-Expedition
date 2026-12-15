@@ -7,6 +7,7 @@ import { COVERED, LOADING_ID, STAGE_ID, drawnThroughMark, firstFrameAfter, loadi
 import { strict } from './core/page-config.ts';
 import { cueVoice } from './capture/cue-voice.ts';
 import { CueSounds, PACKS_ADDRESS, readPackIndex } from './capture/cue-sound.ts';
+import { liveSound } from './sound/page.ts';
 
 // The pack index, where the repo holds one (kit/12-SOUND.md, 10): text, taken into the code at build time. None: a silent world.
 const packIndexes = import.meta.glob('../audio/packs.json', { eager: true, import: 'default' }) as Record<string, unknown>;
@@ -84,13 +85,16 @@ async function start(): Promise<void> {
   const config = strict(page.config);
   for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
   const { startShowcase } = await import('./capture/interface.ts');
+  // The live voice of the visitor's own walk (./sound/page.ts). Where it is handed over, the cues are its own and the flat voice of cues is handed nothing.
+  const stepped = liveSound(page.silentWorld, (text) => console.warn(`showcase: ${text}`));
   await startShowcase({
     config,
     page,
     build,
     fail,
     tell,
-    happened: cueSounds(),
+    happened: stepped ? undefined : cueSounds(),
+    stepped,
     flash,
     // The walk holds its start while the cover of the loading line stands (./capture/loading.ts, StartHold).
     covered: () => document.getElementById(STAGE_ID)?.classList.contains(COVERED) === true,

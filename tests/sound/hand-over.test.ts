@@ -90,8 +90,18 @@ describe('the hand-over of the live voice in the page (src/capture/interface.ts)
     expect(block.match(/run\.(tick|state|eventsAt)\b/g)).toEqual(['run.tick', 'run.state', 'run.eventsAt', 'run.tick']);
   });
 
-  it('is not yet joined to the page: src/main.ts hands no stepped (stage two, on the lead\'s word)', () => {
+  // Stage two, released by the lead on Dec 14, 2026 (4:34 PM MT, point 8). Until then this case read: 'is not yet
+  // joined to the page: src/main.ts hands no stepped (stage two, on the lead\'s word)'.
+  it('is joined to the page: src/main.ts makes stepped once, from the build\'s word of a silent world, hands it over once, and where it hands it the flat voice of cues is handed nothing', () => {
     const main = readFileSync(resolve(ROOT, 'src', 'main.ts'), 'utf8');
-    expect(main).not.toMatch(/\bstepped\b/);
+    const rowsOf = (row: string) => main.split(`\n${row}\n`).length - 1;
+    expect(rowsOf("import { liveSound } from './sound/page.ts';")).toBe(1);
+    expect(rowsOf('  const stepped = liveSound(page.silentWorld, (text) => console.warn(`showcase: ${text}`));')).toBe(1);
+    expect(rowsOf('    happened: stepped ? undefined : cueSounds(),')).toBe(1);
+    expect(rowsOf('    stepped,')).toBe(1);
+    expect(main.split('liveSound').length - 1).toBe(2);
+    // The page's first script reaches for nothing else of src/sound, and makes no sound by a door of its own.
+    expect(main.match(/from '\.\/sound\/[^']+'/g)).toEqual(["from './sound/page.ts'"]);
+    expect(main).not.toMatch(/\bfetch\(|AudioContext|new Audio\b/);
   });
 });

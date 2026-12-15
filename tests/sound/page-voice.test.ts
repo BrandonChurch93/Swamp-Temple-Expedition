@@ -1,0 +1,297 @@
+// The live voice on the page (src/sound/page-voice.ts, src/sound/page.ts, src/sound/config-paths.ts): the walk's own
+// short take of the landing, stepped here tick by tick as the page would hand it over, through the sums, the layer
+// and the device, on a made-up audio context that makes no sound. Stage two of the lead's ruling of Dec 14, 2026.
+// Nothing is drawn, no page is opened, no sound file is read and none is asked for: the doors are the test's.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../src/build/page-cut.ts';
+import { PACKS_ADDRESS, readPackIndex } from '../../src/capture/cue-sound.ts';
+import { Stream } from '../../src/core/random.ts';
+import { names, worldOf } from '../../src/perform/perform-node.ts';
+import { perform } from '../../src/perform/take.ts';
+import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, stepState } from '../../src/walk/state.ts';
+import { configPaths } from '../../src/sound/config-paths.ts';
+import type { DeviceContext, DeviceParam } from '../../src/sound/device.ts';
+import { LiveVoice } from '../../src/sound/live.ts';
+import { SOUND_PATHS, soundNumbers } from '../../src/sound/numbers.ts';
+import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
+import { liveSound } from '../../src/sound/page.ts';
+import { VOICE_STREAM, isWalkState, pageVoice, voiceOfPage, type PageVoice } from '../../src/sound/page-voice.ts';
+import { Written } from './live-output.ts';
+
+const ROOT = resolve(import.meta.dirname, '..', '..');
+const raw = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8'));
+const packIndex = JSON.parse(readFileSync(resolve(ROOT, 'audio/packs.json'), 'utf8'));
+
+/** A made-up audio context: it counts what is made of it and what is stopped, and runs as soon as it is asked to. */
+class Context implements DeviceContext {
+  state = 'suspended';
+  currentTime = 0;
+  readonly sampleRate = 48000;
+  readonly destination = 'out';
+  sources = 0;
+  stopped = 0;
+  loops = 0;
+  private param = (value: number): DeviceParam => ({ value, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} });
+  private node = () => ({ connect() {}, disconnect() {} });
+  async resume(): Promise<void> { this.state = 'running'; }
+  async decodeAudioData(): Promise<unknown> { return {}; }
+  createBufferSource() {
+    this.sources += 1;
+    const count = this;
+    let loop = false;
+    return { ...this.node(), buffer: null, get loop() { return loop; }, set loop(v: boolean) { loop = v; if (v) count.loops += 1; }, loopStart: 0, loopEnd: 0, playbackRate: this.param(1), start() {}, stop() { count.stopped += 1; } };
+  }
+  createGain() { return { ...this.node(), gain: this.param(1) }; }
+  createBiquadFilter() { return { ...this.node(), type: '', frequency: this.param(0) }; }
+  createChannelMerger() { return this.node(); }
+}
+
+const settled = async (): Promise<void> => { for (let i = 0; i < 8; i += 1) await Promise.resolve(); };
+
+describe('the keys of the config the sound reads on the page', () => {
+  it('the list is the list of the sums, path for path, and its file imports nothing', () => {
+    expect([...configPaths]).toEqual([...SOUND_PATHS]);
+    expect(new Set(configPaths).size).toBe(configPaths.length);
+    expect(readFileSync(resolve(ROOT, 'src/sound/config-paths.ts'), 'utf8')).not.toMatch(/^\s*import\s/m);
+  });
+
+  it('the sums read the same numbers from the cut the page carries as from the whole config; a cut without the sound\'s list lacks them, by name', async () => {
+    const lists = await gatherConfigPaths(ROOT);
+    expect(lists.sound).toEqual([...configPaths]);
+    const cut = cutToPaths(raw, pathsForFolders(lists));
+    expect(soundNumbers(cut)).toEqual(soundNumbers(raw));
+    const { sound: _sound, ...others } = lists;
+    expect(() => soundNumbers(cutToPaths(raw, pathsForFolders(others)))).toThrow(/mix/);
+    // What the list adds to the page's cut: the mix alone, and of it no note.
+    const added = Object.keys(cut).filter((key) => !Object.hasOwn(cutToPaths(raw, pathsForFolders(others)), key));
+    expect(added).toEqual(['mix']);
+    expect(JSON.stringify((cut as { mix: unknown }).mix)).not.toMatch(/[Nn]ote"/);
+  });
+});
+
+describe('the voice of the page through the short take of the landing', () => {
+  const world = worldOf(ROOT);
+  const played = perform(world, names(ROOT).first);
+  const inputs = (played.list.steps[0] as { inputs: TickInputs[] }).inputs;
+  const seed = played.list.seed ?? world.sources.config.seed;
+  const slices = readPackIndex(packIndex);
+
+  function made(): { voice: PageVoice; context: Context; contexts: () => number; asked: string[]; said: string[] } {
+    const context = new Context();
+    const asked: string[] = [];
+    const said: string[] = [];
+    let contexts = 0;
+    const voice = pageVoice(world, slices, seed, { context: () => { contexts += 1; return context; }, bytes: async (file) => { asked.push(file); return new ArrayBuffer(8); }, say: (text) => { said.push(text); } });
+    return { voice, context, contexts: () => contexts, asked, said };
+  }
+
+  /** The take, stepped once by the walk's own stepState: the state after each tick and what happened in it, as the page would hand them over. */
+  const taken: [WorldState, readonly unknown[]][] = [];
+  {
+    let state = makeState(world, seed, played.list.preset);
+    for (const input of inputs) {
+      const stepped = stepState(world, state, input);
+      state = stepped.state;
+      taken.push([state, stepped.events]);
+    }
+  }
+  /** Hands each tick of the take to `each`, in its order. */
+  async function walk(each: (state: WorldState, events: readonly unknown[]) => void | Promise<void>): Promise<void> {
+    for (const [state, events] of taken) await each(state, events);
+  }
+
+  it('the index of the repo names slices, and of the beds of the landing one alone', () => {
+    expect(slices.size).toBeGreaterThan(1);
+    expect(inputs.length).toBeGreaterThan(0);
+    expect(VOICE_STREAM).toBe('sound/voice');
+  });
+
+  it('on a page nobody has touched every tick goes through the sums and nothing is made or asked for: no device, no file, no word', async () => {
+    const m = made();
+    await walk((state, events) => m.voice.stepped(state.tick, state, events));
+    await settled();
+    const counts = m.voice.counts();
+    expect(counts.ticks).toBe(inputs.length);
+    expect([m.contexts(), m.asked, m.said]).toEqual([0, [], []]);
+    expect([counts.begun, counts.sounding, counts.packs, counts.voices, counts.gaveWay, counts.letGo]).toEqual([0, 0, 0, 1, 0, false]);
+    // What the sums leave out and name is counted by its wording and is not said on the page.
+    expect(Object.keys(counts.leftOut).length).toBeGreaterThan(0);
+    for (const ticks of Object.values(counts.leftOut)) expect(ticks).toBeLessThanOrEqual(inputs.length);
+    for (const wording of Object.keys(counts.leftOut)) expect(wording).not.toMatch(/tick [0-9]/);
+    // What has a slice and runs round waits for the touch; what has one and does not is not begun late.
+    expect(counts.waiting).toBeGreaterThan(0);
+  });
+
+  it('on a page that was touched the device is made once, each pack is asked for once by its own name, and what the device is asked is what the sums give: every sound of theirs that has a slice begins, waits or is counted as missed', async () => {
+    const m = made();
+    const out = new Written();
+    const beside = new LiveVoice(voiceWorldOf(world), new Stream(seed, VOICE_STREAM), out);
+    m.voice.touched();
+    let first = true;
+    await walk(async (state, events) => {
+      m.voice.stepped(state.tick, state, events);
+      beside.after(voiceTickOf(world, state, events as never));
+      // After the first tick the made-up device is let run and its pack is decoded, as a browser's would be a little later.
+      if (first) await settled();
+      first = false;
+    });
+    const counts = m.voice.counts();
+    expect(m.contexts()).toBe(1);
+    expect(m.asked).toEqual([...new Set([...slices.values()].flat().map((s) => s.file))].filter((file) => m.asked.includes(file)));
+    expect(new Set(m.asked).size).toBe(m.asked.length);
+    expect(m.said).toEqual([]);
+    expect(counts).toMatchObject({ ticks: inputs.length, voices: 1, gaveWay: 0, letGo: false, waiting: 0 });
+    const starts = out.calls.filter((c) => c.what === 'start');
+    const withSlice = starts.filter((c) => slices.has(c.ask!.cue));
+    expect(withSlice.length).toBeGreaterThan(0);
+    expect(counts.silent).toBe(starts.length - withSlice.length);
+    expect(counts.begun + counts.missed).toBe(withSlice.length);
+    expect(m.context.sources).toBe(counts.begun);
+    // What sounds at the end is what the sums have sounding, of what has a slice.
+    expect(counts.sounding).toBe([...out.sounding.values()].filter((ask) => slices.has(ask.cue)).length);
+    expect(m.context.loops).toBe(withSlice.filter((c) => c.ask!.loop).length);
+  });
+
+  it('a tick that is not the one after the last ends every sound and begins the voice anew; a state that is not the walk\'s is passed by', async () => {
+    const m = made();
+    m.voice.touched();
+    const states: [WorldState, readonly unknown[]][] = [];
+    await walk((state, events) => { states.push([state, events]); });
+    const few = states.slice(0, 6);
+    for (const [state, events] of few) { m.voice.stepped(state.tick, state, events); await settled(); }
+    const before = m.voice.counts();
+    expect(before.voices).toBe(1);
+    expect(before.sounding).toBeGreaterThan(0);
+    expect(m.context.stopped).toBe(0);
+    // The stand-in scene's state, and nothing at all: no tick of the voice.
+    for (const other of [{ tick: 7, camera: {} }, null, 7, { tick: 7, walker: { table: {} } }]) m.voice.stepped(7, other, []);
+    expect(isWalkState(few[0][0])).toBe(true);
+    expect(m.voice.counts()).toEqual(before);
+    // The walk begun anew: its first tick again.
+    m.voice.stepped(few[0][0].tick, few[0][0], few[0][1]);
+    const after = m.voice.counts();
+    expect(after.voices).toBe(2);
+    expect(m.context.stopped).toBe(before.sounding);
+    // What sounds now is of the new voice alone: all that began at its first tick (the device runs now, so a sound of that tick that is no loop begins too).
+    expect(after.sounding).toBe(after.begun - before.begun);
+    expect(after.sounding).toBeGreaterThanOrEqual(before.sounding);
+    expect(m.said).toEqual([]);
+  });
+
+  it('a fault never stops the walk: what the sums throw is said once, the voice is let go and every later tick is passed by', async () => {
+    const m = made();
+    const states: WorldState[] = [];
+    await walk((state) => { states.push(state); });
+    const odd = { ...states[0], walker: { ...states[0].walker, table: { ...states[0].walker.table, at: 'nowhere.at.all' } } };
+    expect(() => m.voice.stepped(odd.tick, odd, [])).not.toThrow();
+    expect(m.said).toEqual(["The world's sound has stopped: the walk's table has no state nowhere.at.all."]);
+    for (const state of states.slice(0, 5)) expect(() => m.voice.stepped(state.tick, state, [])).not.toThrow();
+    expect(() => m.voice.touched()).not.toThrow();
+    expect(m.said.length).toBe(1);
+    expect(m.voice.counts()).toMatchObject({ ticks: 0, letGo: true });
+  });
+
+  it('ticks that are gone go through the sums in their order: what runs round begins, and what does not is not begun late', async () => {
+    const m = made();
+    m.voice.touched();
+    const states: [WorldState, readonly unknown[]][] = [];
+    await walk((state, events) => { states.push([state, events]); });
+    m.voice.stepped(states[0][0].tick, states[0][0], states[0][1]);
+    await settled();
+    const from = m.voice.counts();
+    m.voice.gone(states.slice(1).map(([state, events]) => [state.tick, state, events] as const));
+    const counts = m.voice.counts();
+    expect(counts.ticks).toBe(inputs.length);
+    expect(counts.voices).toBe(1);
+    // Nothing that is no loop began in the ticks that are gone.
+    // All that began, before and in the ticks that are gone, runs round.
+    expect(counts.begun).toBeGreaterThan(0);
+    expect(counts.begun).toBe(m.context.loops);
+    expect(m.context.sources).toBe(m.context.loops);
+    expect(counts.missed).toBeGreaterThan(from.missed);
+  });
+});
+
+describe('the page\'s own things', () => {
+  it('the voice of the page is made from the sources the build hands over and the index of the repo: the touch is asked for once, and a pack is asked for under the packs\' address', async () => {
+    const sources = readWalkSources(ROOT);
+    const asked: string[] = [];
+    const touches: (() => void)[] = [];
+    const context = new Context();
+    const voice = voiceOfPage(sources, packIndex, { context: () => context, bytes: async (address) => { asked.push(address); return new ArrayBuffer(8); }, atTouch: (then) => { touches.push(then); } }, () => undefined);
+    expect(voice).not.toBeNull();
+    expect(touches.length).toBe(1);
+    const world = worldOf(ROOT);
+    const first = stepState(world, makeState(world, sources.config.seed, perform(world, names(ROOT).first).list.preset), (perform(world, names(ROOT).first).list.steps[0] as { inputs: TickInputs[] }).inputs[0]);
+    voice!.stepped(first.state.tick, first.state, first.events);
+    expect(asked).toEqual([]);
+    touches[0]();
+    await settled();
+    expect(asked.length).toBeGreaterThan(0);
+    for (const address of asked) expect(address).toMatch(new RegExp(`^${PACKS_ADDRESS}[A-Za-z0-9._-]+$`));
+  });
+
+  it('no index, and an index that names no slice, is a silent world: no voice, no touch asked for, nothing made', () => {
+    const sources = readWalkSources(ROOT);
+    const doors = { context: (): never => { throw new Error('made'); }, bytes: async (): Promise<never> => { throw new Error('asked'); }, atTouch: (): never => { throw new Error('touch'); } };
+    expect(voiceOfPage(sources, undefined, doors, () => undefined)).toBeNull();
+    expect(voiceOfPage(sources, { sampleRate: 48000, packs: [] }, doors, () => undefined)).toBeNull();
+  });
+});
+
+describe('the door of the page to its voice', () => {
+  const fake = (log: string[]): PageVoice => ({
+    stepped: (tick) => { log.push(`stepped ${tick}`); },
+    touched: () => undefined,
+    gone: (all) => { log.push(`gone ${all.map(([tick]) => tick).join(' ')}`); },
+    counts: () => { throw new Error('not asked'); },
+  });
+
+  it('where the build calls the world silent the walk is handed nothing, and nothing is made', () => {
+    let makes = 0;
+    expect(liveSound(true, () => undefined, async () => { makes += 1; return null; })).toBeUndefined();
+    expect(makes).toBe(0);
+  });
+
+  it('the voice is asked for once, at the first tick; the ticks that pass meanwhile are handed in their order as gone, the last as the tick the page stands at, and every later tick as it comes', async () => {
+    const log: string[] = [];
+    let makes = 0;
+    let done: (voice: PageVoice) => void = () => undefined;
+    const stepped = liveSound(false, () => undefined, () => { makes += 1; return new Promise((then) => { done = then; }); })!;
+    expect(makes).toBe(0);
+    for (const tick of [1, 2, 3, 4]) stepped(tick, {}, []);
+    expect([makes, log]).toEqual([1, []]);
+    done(fake(log));
+    await settled();
+    stepped(5, {}, []);
+    expect(log).toEqual(['gone 1 2 3', 'stepped 4', 'stepped 5']);
+    expect(makes).toBe(1);
+  });
+
+  it('a silent world found late, and a voice that cannot be made, stop nothing: the second is said once, and no tick is kept', async () => {
+    const said: string[] = [];
+    let makes = 0;
+    const none = liveSound(false, (text) => { said.push(text); }, async () => { makes += 1; return null; })!;
+    none(1, {}, []);
+    await settled();
+    for (const tick of [2, 3]) expect(() => none(tick, {}, [])).not.toThrow();
+    expect([makes, said]).toEqual([1, []]);
+    const broken = liveSound(false, (text) => { said.push(text); }, async () => { makes += 1; throw new Error('the code of the voice did not come'); })!;
+    broken(1, {}, []);
+    await settled();
+    for (const tick of [2, 3]) expect(() => broken(tick, {}, [])).not.toThrow();
+    expect([makes, said]).toEqual([2, ["The world's sound is not played: the code of the voice did not come."]]);
+  });
+
+  it('the page\'s first script carries the door alone: src/sound/page.ts reaches for the voice by types alone, and for its code only when it is asked', () => {
+    const text = readFileSync(resolve(ROOT, 'src/sound/page.ts'), 'utf8');
+    const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    const imports = [...code.matchAll(/^\s*import\s+(type\s+)?[^;]*?from\s+'([^']+)';/gm)].map((m) => ({ typeOnly: m[1] !== undefined, from: m[2] }));
+    expect(imports).toEqual([{ typeOnly: true, from: './page-voice.ts' }]);
+    expect(code.match(/\bimport\('[^']+'\)/g)).toEqual(["import('./page-voice.ts')", "import('virtual:showcase-world')"]);
+  });
+});

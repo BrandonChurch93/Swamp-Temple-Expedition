@@ -47,4 +47,20 @@ What each of a room's six faces is (stone, water or open) is measured from the l
 - The walk's own table of `beds` differs from the kit's table for A13, A15, A16, A17, A18 and A19. Built by the kit's table (src/sound/beds.ts); the rows that differ went to the lead.
 - The loops of mechanisms M02 and M06 are asked once, whole, as src/capture/cue-sound.ts does.
 - When a sound that is no loop is over is worked out by the sums from the sound list's own lengths (`seconds`, `files`).
-- Stage two (src/main.ts, a device, a real browser) was released by the lead on Dec 14, 2026, 4:34 PM MT, point 8; it is not in this commit.
+
+## 5. Stage two: the voice on the page (released by the lead on Dec 14, 2026, 4:34 PM MT, point 8)
+
+Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-voice.ts), its door (src/sound/page.ts), the list of the config's keys the sound reads on the page (src/sound/config-paths.ts), and the rows of src/main.ts that hand the walk `stepped`. Held in node against a made-up audio context (tests/sound/device.test.ts, tests/sound/page-voice.test.ts). Nothing of it was run in a browser, and nothing was heard.
+
+- Where no pack stood when the site was built, the build calls the world silent and the live voice is not handed over: nothing is made and nothing is asked for. That is so on the machine this was built on.
+- Where the live voice is handed over, the flat voice of cues (src/capture/cue-voice.ts) is handed nothing, so no cue sounds twice, and a take that is played back is silent in the page.
+- Before the visitor has touched the page (a key or a button pressed) the device makes nothing and asks for no file. A sound that runs round waits; a sound that does not and could not begin at its tick is not begun late and is counted.
+- OPEN: the room. The device keeps the room the sums ask (its ring's length and its first echo) and makes no ring of it: how loud a ring stands against the sound itself, and what form the ring has, are no numbers of the config. None was made up.
+- OPEN: no bound at the device's end. Many sounds at once are added as they are asked; nothing holds their sum under full scale.
+- OPEN: a hearing in a real browser. The gains, the sides, the muffle and the loops as a browser's own engine gives them are not measured yet.
+- OPEN: the length of a sound. The sums end a sound that is no loop by the sound list's length; the device plays the slice's own length from the pack index. The two may differ.
+- The pack index of the repo (audio/packs.json, its placing a placeholder) holds one bed, A07; the other beds have no slice and stay silent on the page.
+- What the sums leave out and name (the placed beds with no place) is not said on the page: it is counted by its wording (src/sound/page-voice.ts, `leftOut`).
+- A tick that is not the one after the last one handed ends every sound and begins the voice anew from its seeded stream (`sound/voice`, from the config's seed).
+- The page's cut of the config carries one more top key by the sound's list: `mix`, of it the 25 paths the sums read and no note.
+- The ticks that pass while the code of the voice is on its way are handed to the sums in their order as ticks that are gone.

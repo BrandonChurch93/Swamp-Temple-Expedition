@@ -226,6 +226,7 @@ tests/sound/beds.test.ts
 tests/sound/buy.test.mjs
 tests/sound/cause.test.mjs
 tests/sound/code.test.mjs
+tests/sound/device.test.ts
 tests/sound/events.test.ts
 tests/sound/faces.test.ts
 tests/sound/files.test.mjs
@@ -243,6 +244,7 @@ tests/sound/no-network-new.test.mjs
 tests/sound/no-network.test.mjs
 tests/sound/onmain.test.mjs
 tests/sound/pack.test.mjs
+tests/sound/page-voice.test.ts
 tests/sound/place.test.mjs
 tests/sound/promises.test.mjs
 tests/sound/pure.test.ts
