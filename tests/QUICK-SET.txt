@@ -155,6 +155,7 @@ tests/core/frame-list.test.ts
 tests/core/hand-rest.test.ts
 tests/core/headset-hands.test.ts
 tests/core/headset-quiet.test.ts
+tests/core/headset-stone.test.ts
 tests/core/headset.test.ts
 tests/core/hint-again.test.ts
 tests/core/hint-height.test.ts
