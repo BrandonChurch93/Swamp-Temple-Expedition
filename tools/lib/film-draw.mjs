@@ -41,26 +41,30 @@ import { rootPath } from './config.mjs';
 import { drawnListPath } from './film-core.mjs';
 import { ContextFell } from './page-context.mjs';
 import { sha256Of, sha256OfFile } from './record.mjs';
-import { openTake } from './take-frames.mjs';
+import { openTake, watchOpening } from './take-frames.mjs';
 
 const FRAME = /^frame-\d{6}\.png$/;
 /** A frame that was not drawn within the bound handed to the drawer. */
 export class FrameTooLong extends Error {}
+/** A page that did not stand open, with the take loaded, within the bound handed to the drawer. */
+export class OpeningTooLong extends Error {}
 /** Calls `fn` once `seconds` have gone by; gives the function that calls it off. */
 const afterSeconds = (seconds, fn) => { const timer = setTimeout(fn, seconds * 1000); return () => clearTimeout(timer); };
 /**
  * What `start()` asks for, as it settles, or the error of `late()` once `seconds` have gone by first; with no bound
  * (null), what `start()` asks for and nothing else. `start` is the step that begins the ask: it is called here, once,
  * so the row that asks reads as one (the lead's ruling FC-27 of Dec 14, 2026, point 2). An ask that comes after its
- * bound is no one's any more: its end, whatever it is, is taken and dropped.
+ * bound is no one's any more: its end, whatever it is, is taken and dropped; where `behind` is handed in, what an ask
+ * gives after its bound is handed to it first (the opening of a page: the page that came late is closed).
  */
-const within = (start, seconds, after, late) => {
+const within = (start, seconds, after, late, behind = null) => {
   const asked = (async () => start())();
   if (seconds === null) return asked;
   asked.catch(() => {});
   return new Promise((resolve, reject) => {
-    const stop = after(seconds, () => reject(late()));
-    asked.then((value) => { stop(); resolve(value); }, (error) => { stop(); reject(error); });
+    let out = false;
+    const stop = after(seconds, () => { out = true; reject(late()); });
+    asked.then((value) => { stop(); if (out && behind) behind(value); resolve(value); }, (error) => { stop(); reject(error); });
   });
 };
 /** The name the film command wants for the frame at `index` of a chunk. */
@@ -148,13 +152,24 @@ export function chunkFaults({ chunk, settings, read = null }) {
  * `frameSeconds`, where one is handed in, is the most seconds the drawing of one frame may take (`frameSecondsAt`
  * names the key it was read at, for the words): a frame that passes it fails the chunk with a FrameTooLong, the page
  * is closed and the gate given back, and the frames drawn before it stay with their list. With none (null) a frame
- * is waited for as long as it takes, as before. `after(seconds, fn)` is the clock, for tests.
+ * is waited for as long as it takes, as before. `openSeconds`, where one is handed in, is the most seconds the opening
+ * of the page may take, from the gate's grant until the page stands open with the take loaded (`openSecondsAt` names
+ * its key; the lead's ruling FC-30 of Dec 14, 2026, point 3): an opening that passes it fails the chunk with an
+ * OpeningTooLong, whatever of the page is open by then is closed under the close's bound, the gate is given back
+ * whatever became of that close, and a page that comes open late is closed as well. With none (null) no clock is
+ * asked for and the opening is waited for as long as it takes. `after(seconds, fn)` is the clock, for tests.
  * Returns `draw(chunk, settings)`, which gives { id, frames, drawn, kept, seconds: [each frame drawn] }.
  */
-export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, gate = null, frameSeconds = null, frameSecondsAt = null, after = afterSeconds }) {
+export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, gate = null, frameSeconds = null, frameSecondsAt = null, openSeconds = null, openSecondsAt = null, after = afterSeconds }) {
   if (typeof load !== 'function' || typeof readTake !== 'function') throw new Error('the drawer of the film is handed the page\'s side (load) and the reader of a take (readTake)');
   if (frameSeconds !== null && (typeof frameSeconds !== 'number' || !Number.isFinite(frameSeconds) || !(frameSeconds > 0))) throw new Error(`the bound of one frame's drawing is a number of seconds above 0${frameSecondsAt ? ` (${frameSecondsAt})` : ''}; ${JSON.stringify(frameSeconds)} was given`);
+  if (openSeconds !== null && (typeof openSeconds !== 'number' || !Number.isFinite(openSeconds) || !(openSeconds > 0))) throw new Error(`the bound of a page's opening is a number of seconds above 0${openSecondsAt ? ` (${openSecondsAt})` : ''}; ${JSON.stringify(openSeconds)} was given`);
   const bound = `${frameSeconds} s${frameSecondsAt ? ` (${frameSecondsAt})` : ''}`;
+  const openBound = `${openSeconds} s${openSecondsAt ? ` (${openSecondsAt})` : ''}`;
+  // The close of a page that did not come open in time stands under the close's bound: the frame's, as the close of a
+  // page that did not draw in time does; where no bound of a frame is handed in, under the opening's own.
+  const closeSeconds = frameSeconds ?? openSeconds;
+  const closeBound = frameSeconds !== null ? bound : openBound;
   return async function draw(chunk, settings) {
     const refuse = (faults) => { throw new Error(`chunk ${chunk?.id}: nothing of it is drawn: ${faults.join('; ')}`); };
     const first = chunkFaults({ chunk, settings });
@@ -177,12 +192,34 @@ export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, ga
     const seconds = [];
     if (todo.length === 0) return { id: chunk.id, frames: chunk.frames, drawn: 0, kept: kept.length, seconds };
 
-    const capture = await load();
+    const side = await load();
+    // With a bound on the opening the page's side is watched (take-frames.mjs, watchOpening), so that what is open of
+    // the page when the bound runs out can be closed here; with none the page's side is the one handed in.
+    const watch = openSeconds === null ? null : watchOpening(side);
+    const capture = watch ? watch.capture : side;
     // The gate of the memory, where one is handed in (tools/lib/page-memory.mjs; the trial hands one in): passed before
     // the page is opened, and given back once the page is closed, whatever became of the chunk.
     const release = gate ? await gate.enter(`chunk ${chunk.id}`) : () => {};
-    let page;
-    try { page = await openTake({ capture, take: read.take, width: settings.width, height: settings.height, tier: settings.tier }); } catch (error) {
+    let page; let shut = false;
+    try {
+      // The bound of the opening stands round the whole of it, from the gate's grant to its end. A page that comes
+      // open after it is no one's: it is closed, whatever becomes of that close, unless it was closed here already.
+      page = await within(async () => await openTake({ capture, take: read.take, width: settings.width, height: settings.height, tier: settings.tier }), openSeconds, after, () => {
+        watch.drop();
+        return new OpeningTooLong(`chunk ${chunk.id} failed: its page did not stand open, with the take loaded, within ${openBound}. ${watch.session() ? 'The page, which was open and not ready, is closed' : 'No page had come open yet, and one that comes open late is closed at once'}, and its place at the gate of the memory is given back. No frame of this start was drawn. ${kept.length === 0 ? 'No frame of the chunk was kept from an earlier start, and none lies in its folder.' : `The ${kept.length} frame(s) kept from an earlier start stay, with the list of them, and the next start draws the rest alone.`}`);
+      }, (late) => { if (!shut) Promise.resolve().then(() => late.close()).catch(() => {}); });
+    } catch (error) {
+      if (error instanceof OpeningTooLong) {
+        // Whatever of the page is open by now is closed under the close's bound; the gate is given back whatever
+        // became of that close, and the error that stands is the opening's.
+        const open = watch.session();
+        try {
+          if (open) { await within(() => open.close(), closeSeconds, after, () => new Error(`it did not close within ${closeBound} either`)); shut = true; }
+        } catch (closing) {
+          say(`film: chunk ${chunk.id}: the page that did not come open in time was not closed (${closing.message}); the gate is given back all the same, and it reads the memory the machine can give before the next page`);
+        } finally { release(); }
+        throw error;
+      }
       release();
       // The context found fallen at the question before the first frame (openTake closed the page itself): no frame of
       // this start was drawn, and what an earlier start kept stays as the head of this file says.

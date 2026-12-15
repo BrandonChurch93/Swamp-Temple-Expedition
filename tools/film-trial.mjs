@@ -49,6 +49,8 @@ export const TRIAL_WORDS = 'THIS IS A TRIAL OF THE DRAWER, NOT A FILM: a made-up
 export const TRIAL_QUALITY_AT = 'tools.film.trial.quality';
 /** Where the config holds the most seconds the drawing of one frame may take in the trial. */
 export const TRIAL_FRAME_SECONDS_AT = 'tools.film.trial.frameSeconds';
+/** Where the config holds the most seconds the opening of one page may take in the trial. */
+export const TRIAL_OPEN_SECONDS_AT = 'tools.film.trial.openSeconds';
 
 /**
  * The most seconds the drawing of one frame may take in the trial's drawer, as the config names it (the lead's ruling
@@ -59,6 +61,18 @@ export const TRIAL_FRAME_SECONDS_AT = 'tools.film.trial.frameSeconds';
 export function trialFrameSeconds(config) {
   const value = config?.tools?.film?.trial?.frameSeconds;
   if (typeof value !== 'number' || !Number.isFinite(value) || !(value > 0)) throw new Error(`${TRIAL_FRAME_SECONDS_AT} holds no number above 0: the most seconds the drawing of one frame may take in the trial is read there and nowhere else`);
+  return value;
+}
+
+/**
+ * The most seconds the opening of one page may take in the trial's drawer, from the gate's grant until the page stands
+ * open with the take loaded, as the config names it (the lead's ruling FC-30 of Dec 14, 2026, point 3). An opening
+ * that passes it fails its chunk in words, what is open of the page is closed and the gate of the memory is given
+ * back. Throws where the config names none. npm run film and npm run render:local do not read it.
+ */
+export function trialOpenSeconds(config) {
+  const value = config?.tools?.film?.trial?.openSeconds;
+  if (typeof value !== 'number' || !Number.isFinite(value) || !(value > 0)) throw new Error(`${TRIAL_OPEN_SECONDS_AT} holds no number above 0: the most seconds the opening of one page may take in the trial is read there and nowhere else`);
   return value;
 }
 
@@ -172,6 +186,8 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
     if (lanes.words) say(`film-trial: ${lanes.words}.`);
     const frameSeconds = trialFrameSeconds(read);
     say(`film-trial: the drawing of one frame is given at most ${frameSeconds} s (${TRIAL_FRAME_SECONDS_AT}): a frame that passes it fails its chunk in words, the page is closed and the gate of the memory is given back; a lane that waits at the gate says so again every ${frameSeconds} s.`);
+    const openSeconds = trialOpenSeconds(read);
+    say(`film-trial: the opening of one page, from the gate's grant until it stands open with the take loaded, is given at most ${openSeconds} s (${TRIAL_OPEN_SECONDS_AT}): an opening that passes it fails its chunk in words, what is open of the page is closed and the gate of the memory is given back.`);
     const gate = pageGate({ pageGb, available: availableMemory, say: (line) => say(`film-trial: ${line}`), waitRowSeconds: frameSeconds, waitRowAt: TRIAL_FRAME_SECONDS_AT });
     const load = async () => { const [capture, { captureOfHead }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs')]); return captureOfHead(capture); };
     const started = process.hrtime.bigint();
@@ -184,7 +200,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
       sha256OfTake: (path) => (existsSync(rootPath(path)) ? sha256OfFile(rootPath(path)) : null),
       standing: readStanding,
       run: runFilm,
-      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say, gate, frameSeconds, frameSecondsAt: TRIAL_FRAME_SECONDS_AT }),
+      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say, openSeconds, openSecondsAt: TRIAL_OPEN_SECONDS_AT, gate, frameSeconds, frameSecondsAt: TRIAL_FRAME_SECONDS_AT }),
       undrawn: [undrawnWords()],
       freeGb: () => freeDiskGb(),
       when: () => mountainTime(),

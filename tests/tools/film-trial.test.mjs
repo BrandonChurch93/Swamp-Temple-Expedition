@@ -14,6 +14,7 @@ import { finishChunk } from '../../tools/lib/film-run.mjs';
 import { encodePng } from '../../tools/lib/png.mjs';
 import { pageMemoryGb } from '../../tools/lib/page-memory.mjs';
 import { TRIAL_FOLDER, TRIAL_FRAME_SECONDS_AT, TRIAL_PROOF_EVERY, TRIAL_QUALITY_AT, TRIAL_WORDS, trialConfig, trialFaults, trialFrameSeconds, trialLanes, trialQuality } from '../../tools/film-trial.mjs';
+import { TRIAL_OPEN_SECONDS_AT, trialOpenSeconds } from '../../tools/film-trial.mjs';
 
 const real = readConfig();
 const FLAGS = { tier: 'rough', cut: 'out/work/film/trial/made-up/MADE-UP.cut.json', takes: 'out/work/film/trial/made-up/MADE-UP.takes.json' };
@@ -258,5 +259,32 @@ describe('the most seconds the drawing of one frame may take in the trial', () =
     expect(trial).toContain('waitRowSeconds: frameSeconds, waitRowAt: TRIAL_FRAME_SECONDS_AT });');
     // The film's own commands do not read it.
     for (const file of ['tools/film.mjs', 'tools/render-local.mjs', 'tools/lib/film-command.mjs', 'tools/lib/film-run.mjs']) expect(readFileSync(rootPath(file), 'utf8')).not.toContain('frameSeconds');
+  });
+});
+
+// The lead's ruling FC-30 of Dec 14, 2026, point 3: a bound on the opening of one page in the trial's drawer.
+describe('the most seconds the opening of one page may take in the trial', () => {
+  it('is read at tools.film.trial.openSeconds and nowhere else, stands at 600 in the tree with a note of its own, and is refused where it is no number above 0', () => {
+    expect(TRIAL_OPEN_SECONDS_AT).toBe('tools.film.trial.openSeconds');
+    expect(trialOpenSeconds(real)).toBe(600);
+    expect(real.tools.film.trial.openSeconds).toBe(600);
+    // The trial's copy of the config still holds it.
+    expect(trialOpenSeconds(trialConfig(real))).toBe(600);
+    expect(trialOpenSeconds({ tools: { film: { trial: { openSeconds: 45.5 } } } })).toBe(45.5);
+    // The note says that it is a starting number with no measure of an opening behind it, and what becomes of an opening that passes it.
+    const note = real.tools.film.trial.openSecondsNote;
+    expect(note).toContain('the lead\'s ruling FC-30 of Dec 14, 2026, point 3');
+    expect(note).toContain('A starting number, the frame\'s own 600: no opening was measured against it');
+    expect(note).toContain('UNKNOWN');
+    expect(note).toContain('a page that comes open late is closed as well');
+    for (const config of [{}, { tools: { film: {} } }, { tools: { film: { trial: {} } } }, { tools: { film: { trial: { openSeconds: null } } } }, { tools: { film: { trial: { openSeconds: 0 } } } }, { tools: { film: { trial: { openSeconds: -600 } } } }, { tools: { film: { trial: { openSeconds: '600' } } } }, { tools: { film: { trial: { openSeconds: Infinity } } } }, { tools: { film: { trial: { frameSeconds: 600 } } } }]) {
+      expect(() => trialOpenSeconds(config)).toThrow(/^tools\.film\.trial\.openSeconds holds no number above 0: the most seconds the opening of one page may take in the trial is read there and nowhere else$/);
+    }
+    // The trial hands the number to its drawer as the bound of an opening, by the name of its key.
+    const trial = readFileSync(rootPath('tools', 'film-trial.mjs'), 'utf8');
+    expect(trial).toContain('const openSeconds = trialOpenSeconds(read);');
+    expect(trial).toContain('say, openSeconds, openSecondsAt: TRIAL_OPEN_SECONDS_AT, gate, frameSeconds, frameSecondsAt: TRIAL_FRAME_SECONDS_AT }),');
+    // The film's own commands do not read it: the four files that do not hold the frame's key do not hold this one either.
+    for (const file of ['tools/film.mjs', 'tools/render-local.mjs', 'tools/lib/film-command.mjs', 'tools/lib/film-run.mjs']) expect(readFileSync(rootPath(file), 'utf8'), file).not.toContain('openSeconds');
   });
 });
