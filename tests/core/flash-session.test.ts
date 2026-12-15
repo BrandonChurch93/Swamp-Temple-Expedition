@@ -1,12 +1,18 @@
 // The set-back's sign in a session's own picture: the numbers it is handed (src/core/session-flash.ts;
-// src/capture/flash.ts, FLASH_COLOUR). No page and nothing drawn here: the drawn session is read in the headset
-// emulator by tests/core/flash-session-emulator.test.mjs. What is held here:
-//   - the cover's colour in a session is the flat page's own: the colour the rule of `#flash` in index.html names;
+// src/capture/flash.ts, FLASH_COLOUR and SESSION_FLASH_COLOUR). No page and nothing drawn here: the drawn session
+// is read in the headset emulator by tests/core/flash-session-emulator.test.mjs. What is held here:
+//   - the flat page's cover has the flat page's own colour, the colour the rule of `#flash` in index.html names
+//     (FLASH_COLOUR); a session's cover is not that colour but the page's own dark (SESSION_FLASH_COLOUR; the
+//     lead's ruling SS-12 of Dec 14, 2026, point 10: "in a session the sign is a dip to the page's own dark, never
+//     white"), and that the dark is the colour the rule of `html, body` names is held by
+//     tests/core/flash-dark.test.ts. The words of this header and the name of the first case were corrected to
+//     say so (the lead's SS-14 of Dec 14, 2026, point 2: words alone, no body of a case changed);
 //   - the cover takes no strength of its own: within 0 to 1 it is the strength it is handed, bit for bit, and the
 //     strength it is handed is the walk's own count over the whole count of danger.flashSeconds;
 //   - the greatest strength of the sign in a session is one key of the config, engine.headsetFlashStrength01 (the
 //     lead's ruling SS-2 of Dec 14, 2026, 1a), set to 1 today: the walk's strength is multiplied by it, so that at 1
-//     the session's sign is the flat page's own, bit for bit, at every count; lower, it is as much weaker; at 0, none;
+//     the session's sign has the flat page's own strength, bit for bit, at every count; lower, it is as much weaker;
+//     at 0, none;
 //   - the drawer of the eyes takes the sign as its last argument and lays it with the cover of
 //     src/core/session-flash.ts, and the page hands it only where the flat page is handed a strength.
 import { readFileSync } from 'node:fs';
@@ -25,7 +31,7 @@ function ofHex(hex: string): number[] {
 }
 
 describe("the set-back's sign in a session: what the cover is handed", () => {
-  it("has the flat page's own colour: the colour the rule of #flash in index.html names", () => {
+  it("on the flat page has the flat page's own colour, the colour the rule of #flash in index.html names; a session's cover is the page's own dark instead, which tests/core/flash-dark.test.ts holds", () => {
     const rule = /#flash\s*\{([^}]*)\}/.exec(read('index.html'));
     expect(rule, 'index.html has a rule of #flash').not.toBeNull();
     const colour = /background(?:-color)?\s*:\s*#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\s*[;}]/.exec(`${rule![1]};`);
@@ -84,7 +90,7 @@ describe("the set-back's sign in a session: what the cover is handed", () => {
     expect(SESSION_PASS_FLASH).toBe('flash');
     const page = read('src/capture/interface.ts');
     // One sum of the strength in the session's frame, the seam's own, under the same two conditions as the flat page's.
-    expect(page).toMatch(/visitorMode && !handed\.loaded && run !== null \? \{ strength: sessionStrength\(seam!\.flash\?\.\(run\.state\) \?\? 0, config\.engine\.headsetFlashStrength01\), colour: FLASH_COLOUR \} : null/);
+    expect(page).toMatch(/visitorMode && !handed\.loaded && run !== null \? \{ strength: sessionStrength\(seam!\.flash\?\.\(run\.state\) \?\? 0, config\.engine\.headsetFlashStrength01\), colour: SESSION_FLASH_COLOUR \} : null/);
     // The key is read in the session's frame alone: the flat page's cover does not read it.
     expect(page.match(/headsetFlashStrength01/g)?.length).toBe(2);
     expect(read('src/main.ts')).not.toMatch(/headsetFlashStrength01/);

@@ -5,6 +5,11 @@
 // the page is handed a strength at each tick where it changed (src/capture/flash.ts) and sets the cover's opacity to
 // it. A cover of the flat page is no part of what a session draws into its own layer. This file reads whether the
 // session's own picture shows the sign.
+// The sign's colour in a session (the lead's ruling SS-12 of Dec 14, 2026, points 10 and 11): "in a session the sign
+// is a dip to the page's own dark, never white ... The flat page's flash stays white." This file was moved with that
+// ruling: the colour it expects of the eyes became the page's own dark, it asks no less than before, and it holds
+// besides that no colour brighter than a cover of that strength leaves stands in an eye, and that no eye is ever
+// the white of the flat page's flash.
 // On the site as it is built, in mode live, with the emulator (iwer, a dev dependency) put into the page by the
 // browser's driver, as tests/core/hint-session-emulator.test.mjs does it: the page is opened at the log run's own
 // preset, a session is entered, and the stick of the other hand walks the walker straight ahead from the sill. On
@@ -16,17 +21,22 @@
 // Never from a screenshot of the page, which would hold the flat page's cover too, and never from the cover itself.
 // Held of the session's picture:
 //   - before the set-back no eye is the cover's colour whole (the reading is not blind);
-//   - at the tick of the set-back, where the strength is 1, every pixel of every eye that has a size is the colour
-//     of the flat page's cover (read from the rule of `#flash` in index.html): one colour, as many pixels as the eye has;
+//   - at the tick of the set-back, where the strength is 1, every pixel of every eye that has a size is the page's
+//     own dark (read from the rule of `html, body` in index.html): one colour, as many pixels as the eye has;
 //   - while the walk counts down, at the strength the flat page's own sum gives for the state's count
 //     (flashStrength of src/capture/flash.ts: no new strength), every colour the reading names stands no further
-//     from the cover's colour than a cover of that strength leaves it: (1 - strength) of 255 in each of red, green and blue;
+//     from the cover's colour than a cover of that strength leaves it: (1 - strength) of 255 in each of red, green
+//     and blue. The cover's colour being the dark, that is: no colour the reading names is brighter than a cover of
+//     that strength leaves the brightest it could be;
+//   - from the set-back to the end of the flash no eye is the white of the flat page's flash (the rule of `#flash`),
+//     and at the set-back no colour of an eye is that white;
 //   - when the count is at nought the eyes are the world's again, and they stay so through as many ticks again as
 //     the flash lasted: one flash, never repeated. The state's count stays at nought through them.
 // The greatest strength of the sign in a session is the config's engine.headsetFlashStrength01 (the lead's ruling
-// SS-2 of Dec 14, 2026, 1a), 1 today: the case reads it. At 1 the session's sign is the flat page's own, as above;
-// were it lower, the session's strength is the flat page's times it, and the bounds here follow it.
-// Held of the flat page beside it: its cover is handed the same strengths as before (1 at the set-back, 0 at the end).
+// SS-2 of Dec 14, 2026, 1a), 1 today: the case reads it. At 1 the session's sign has the flat page's own strength, as
+// above; were it lower, the session's strength is the flat page's times it, and the bounds here follow it.
+// Held of the flat page beside it: its cover is handed the same strengths as before (1 at the set-back, 0 at the end),
+// and its colour stays the white of its own rule.
 // The clock is stepped (window.showcase.step), so no wall time is waited on; the test hands the page's display
 // frames out itself and waits for the frame the device read, never for a time. A page whose graphics context the
 // machine lost is taken once more, and no third time (tests/hands/once-more.mjs).
@@ -40,6 +50,7 @@ import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { flashStrength } from '../../src/capture/flash.ts';
+import { SESSION_PASS_FLASH } from '../../src/core/session-flash.ts';
 import { handHeld } from '../../src/capture/hand-rest.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
 import { MACHINE_ENDS, onceMore } from '../hands/once-more.mjs';
@@ -62,17 +73,20 @@ const MOST = config.engine.headsetFlashStrength01;
 /** How far a byte of the layer may stand from the sum of a cover laid over it: the rounding of one byte. The file's own bound. */
 const A_BYTE = 1;
 
-/** The colour of the flat page's cover, red, green and blue of 255, read from the rule of `#flash` in index.html. */
-function coverColour() {
+/** The colour a rule of index.html names, red, green and blue of 255: `found` finds the rule's body, `name` is the rule's for a failure's words. */
+function colourOfRule(found, name) {
   const page = readFileSync(rootPath('index.html'), 'utf8');
-  const rule = /#flash\s*\{([^}]*)\}/.exec(page);
-  if (!rule) throw new Error('index.html holds no rule of #flash: the flat page has no cover to read the colour of.');
+  const rule = found.exec(page);
+  if (!rule) throw new Error(`index.html holds no rule of ${name}: there is no colour to read.`);
   const hex = /background:\s*#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s*;/.exec(rule[1]);
-  if (!hex) throw new Error(`The rule of #flash in index.html names no colour this test reads: ${rule[1].trim()}`);
+  if (!hex) throw new Error(`The rule of ${name} in index.html names no colour this test reads: ${rule[1].trim()}`);
   const digits = hex[1].length === 3 ? [...hex[1]].map((d) => d + d) : [hex[1].slice(0, 2), hex[1].slice(2, 4), hex[1].slice(4, 6)];
   return digits.map((d) => Number.parseInt(d, 16));
 }
-const COVER = coverColour();
+/** The colour of the flat page's cover, read from the rule of `#flash` in index.html: the white no eye of a session is ever. */
+const FLAT = colourOfRule(/#flash\s*\{([^}]*)\}/, '#flash');
+/** The colour of the session's cover: the page's own dark, read from the rule of `html, body` in index.html (the lead's ruling SS-12 of Dec 14, 2026, point 10). */
+const COVER = colourOfRule(/html,\s*body\s*\{([^}]*)\}/, 'html, body');
 
 let server;
 let launched;
@@ -120,9 +134,15 @@ const stepUntilSetBack = (page, bound) => page.evaluate((most) => {
 const sized = (read) => read.eyes.filter((eye) => eye.pixels > 0);
 /** True where an eye is the cover's colour whole: one colour, the cover's, on as many pixels as the eye has. */
 const isCoverWhole = (eye) => eye.colours.length === 1 && eye.colours[0][3] === eye.pixels && COVER.every((c, i) => eye.colours[0][i] === c);
+/** True where an eye is the white of the flat page's flash whole. */
+const isFlatWhole = (eye) => eye.colours.length === 1 && eye.colours[0][3] === eye.pixels && FLAT.every((c, i) => eye.colours[0][i] === c);
+/** True where a colour of a reading is the white of the flat page's flash. */
+const isFlat = (colour) => FLAT.every((c, i) => colour[i] === c);
 
 describe('the set-back\'s sign in a session of the headset emulator', () => {
-  it('stands in the session\'s own picture: at the set-back every pixel of each eye is the colour of the flat page\'s cover, it falls with the walk\'s own count at the flat page\'s own strength, and it is one flash, never repeated', async () => {
+  it('stands in the session\'s own picture as a dip to the page\'s own dark: at the set-back every pixel of each eye is the dark, it falls with the walk\'s own count at the flat page\'s own strength, no eye is ever the white of the flat page\'s flash, and it is one sign, never repeated', async () => {
+    expect(COVER, 'the session\'s cover is not the flat page\'s: the dark and the white are two colours').not.toEqual(FLAT);
+    for (const c of [0, 1, 2]) expect(COVER[c], 'the dark is darker than the white in every part').toBeLessThan(FLAT[c]);
     const hz = config.clock.tickHz;
     const sideOfHand = (hand) => (hand === 'main' ? MAIN_HAND_SIDE : OTHER_HAND_SIDE);
     expect(WHOLE, 'the flash lasts more than a tick').toBeGreaterThan(3);
@@ -200,6 +220,8 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
       const before = await eyes();
       expect(before.tick).toBe(s.tick);
       for (const [i, eye] of sized(before).entries()) expect(isCoverWhole(eye), `before the set-back, eye ${i}: the world is drawn, not the cover's colour whole`).toBe(false);
+      // The dark is also what an eye holds that nothing drew: so the frame's own list of passes is read beside the colours. Before the set-back it names no pass of the sign.
+      expect(before.passes, 'before the set-back the frame names no pass of the sign').not.toContain(SESSION_PASS_FLASH);
 
       // The stick of the other hand, pushed away, walks him straight ahead into the logs: one touches him.
       await stick(sideOfHand('other'), 0, -1);
@@ -210,19 +232,23 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
       expect(s.walker.table.at).toBe(SILL);
       const setBackTick = s.tick;
 
-      // The tick of the set-back, the strength whole: every pixel of every eye is the colour of the flat page's cover.
+      // The tick of the set-back, the strength whole: every pixel of every eye is the page's own dark, and none is the flat page's white.
       expect(flashStrength(s.walker.flashTicks, WHOLE)).toBe(1);
       const whole = await eyes();
       expect(whole.tick).toBe(setBackTick);
+      expect(whole.passes, 'at the set-back the frame names the pass of the sign: the dark was laid, it is not an eye nothing drew').toContain(SESSION_PASS_FLASH);
       for (const [i, eye] of sized(whole).entries()) {
         if (MOST === 1) {
-          // The config's number at 1, as it stands today: the session's sign is the flat page's own, whole.
+          // The config's number at 1, as it stands today: the session's sign is whole, at the flat page's own strength.
           expect(eye.colours.map((c) => c.slice(0, 3)), `at the set-back, eye ${i}: the session's own picture is one colour, the cover's`).toEqual([COVER]);
           expect(eye.colours[0][3], `at the set-back, eye ${i}: every pixel of the eye`).toBe(eye.pixels);
         } else {
           // Eased by the config's number: no colour stands further from the cover's than a cover of that strength leaves it.
           for (const colour of eye.colours) for (const c of [0, 1, 2]) expect(Math.abs(colour[c] - COVER[c]), `at the set-back eased to ${MOST}, eye ${i}`).toBeLessThanOrEqual((1 - MOST) * 255 + A_BYTE);
         }
+        // Never the white of the flat page's flash: not the eye whole, and no colour of it.
+        expect(isFlatWhole(eye), `at the set-back, eye ${i}: not the white of the flat page's flash`).toBe(false);
+        for (const colour of eye.colours) expect(isFlat(colour), `at the set-back, eye ${i}: the colour ${colour.slice(0, 3).join(' ')} is not the flat page's white`).toBe(false);
       }
       // The flat page's cover was handed the same: whole.
       expect(Number(await coverOfPage()), 'the flat page\'s cover at the set-back').toBe(1);
@@ -240,10 +266,14 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
         const inSession = strength * MOST;
         const read = await eyes();
         expect(read.tick).toBe(s.tick);
+        expect(read.passes, `count ${count} of ${WHOLE}: the frame names the pass of the sign`).toContain(SESSION_PASS_FLASH);
         for (const [i, eye] of sized(read).entries()) {
           for (const colour of eye.colours) {
             for (const c of [0, 1, 2]) expect(Math.abs(colour[c] - COVER[c]), `count ${count} of ${WHOLE} (strength ${inSession}), eye ${i}, the colour ${colour.slice(0, 3).join(' ')} on ${colour[3]} pixels`).toBeLessThanOrEqual((1 - inSession) * 255 + A_BYTE);
+            // The same bound said of brightness: no part of a colour stands brighter than a dark cover of that strength leaves the brightest part there could be.
+            for (const c of [0, 1, 2]) expect(colour[c], `count ${count} of ${WHOLE} (strength ${inSession}), eye ${i}: no brighter than the cover leaves`).toBeLessThanOrEqual(COVER[c] + (1 - inSession) * 255 + A_BYTE);
           }
+          expect(isFlatWhole(eye), `count ${count} of ${WHOLE}, eye ${i}: not the white of the flat page's flash`).toBe(false);
         }
         // The browser states an element's opacity in six digits: the flat page's cover is held to the strength to five.
         expect(Number(await coverOfPage()), `the flat page's cover at count ${count}`).toBeCloseTo(strength, 5);
@@ -256,7 +286,11 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
       expect(s.walker.flashTicks).toBe(0);
       expect(s.tick).toBe(setBackTick + WHOLE);
       const after = await eyes();
-      for (const [i, eye] of sized(after).entries()) expect(isCoverWhole(eye), `the flash over, eye ${i}: the world is drawn again`).toBe(false);
+      expect(after.passes, 'the flash over: the frame names no pass of the sign').not.toContain(SESSION_PASS_FLASH);
+      for (const [i, eye] of sized(after).entries()) {
+        expect(isCoverWhole(eye), `the flash over, eye ${i}: the world is drawn again`).toBe(false);
+        expect(isFlatWhole(eye), `the flash over, eye ${i}: not the white of the flat page's flash`).toBe(false);
+      }
       expect(Number(await coverOfPage()), 'the flat page\'s cover, the flash over').toBe(0);
 
       // One flash, never repeated: he stands, and through as many ticks again the count stays at nought and the

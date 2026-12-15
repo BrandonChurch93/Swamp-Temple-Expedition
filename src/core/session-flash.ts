@@ -3,13 +3,15 @@
 // cover laid over the page (index.html, the rule of `#flash`), whose opacity the page sets to the strength it is
 // handed (src/main.ts, flash). A cover of the flat page is no part of what a session draws into its layer
 // (MEASURED in the emulator, tests/core/flash-session-emulator.test.mjs, red on main at 591606c92). So the drawer
-// lays the same cover inside the session: one colour over every pixel of each eye, after the eyes are drawn,
+// lays a cover of its own inside the session: one colour over every pixel of each eye, after the eyes are drawn,
 // mixed in at the strength, which is the opacity of the flat page's cover: what stands there keeps (1 - strength)
 // of itself. At strength 1 every pixel is the cover's colour; at 0 nothing is drawn at all.
+// The colour in a session is the page's own dark and not the flat page's white (the lead's ruling SS-12 of
+// Dec 14, 2026, point 10: a dip to the dark, never a brightening): mixed over a pixel, the dark can only lower it.
 // No number of its own: the colour and the strength are handed in (src/capture/flash.ts has both, the strength
 // from the walk's own count of danger.flashSeconds). The greatest strength the sign has in a session is one number
 // of the config, engine.headsetFlashStrength01 (the lead's ruling SS-2 of Dec 14, 2026, 1a): the page multiplies
-// the walk's strength by it (sessionStrength, below), so that at 1 the session's sign is the flat page's own, and
+// the walk's strength by it (sessionStrength, below), so that at 1 the session's sign has the flat page's own strength, and
 // one number eases it after a first try in a real headset with no new build. It reads no clock and no state. How it looks or feels in a
 // headset is not said here: UNKNOWN on a real headset (kit/02-SUBJECT.md).
 import * as THREE from 'three';

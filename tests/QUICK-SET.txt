@@ -148,6 +148,7 @@ tests/core/desktop.test.ts
 tests/core/ending-session.test.ts
 tests/core/eye-drawn.test.ts
 tests/core/first-view.test.ts
+tests/core/flash-dark.test.ts
 tests/core/flash-session.test.ts
 tests/core/flash.test.ts
 tests/core/font-pairs.test.mjs

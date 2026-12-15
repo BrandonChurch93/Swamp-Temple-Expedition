@@ -23,7 +23,7 @@ import { hintWordsOf, sessionWordsHeightM, tableAtOf } from '../core/hint-sessio
 import { againDarkStrength, EndingLine, endingWordsOf, SESSION_PASS_DARK, standingOf, ticksOfSeconds } from '../core/ending-session.ts';
 import { sessionStrength } from '../core/session-flash.ts';
 import { AGAIN_DARK_COLOUR, Ending, SessionEnding } from './ending.ts';
-import { Flash, FLASH_COLOUR } from './flash.ts';
+import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_LINE } from './pause.ts';
 import { listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
@@ -48,7 +48,7 @@ import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type PictureLea
 const DEVICES: readonly string[] = ['desktop', 'headset'];
 const HELD_UP = "The still is of a view beside no picture that names its folder's own unit: what that folder hands in is drawn held up into the walker's own view, as its drawing gives it (`heldUp`), in place of how the state has it; the state is not moved (the row's own words of its camera; the lead's note n2145, point 6: what falls outside the frame is not seen).";
 const HANDS_OUT = "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views).";
-const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. The set-back's sign alone is laid over the eyes after them, by the drawer: the flat page's cover in its own colour and at its own strength. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. The hands, and what they hold, are drawn where the device has them at every drawn frame of a session; the walk's state reads the device at a tick alone. Not built: a switch for a left-handed walker, the grade in a session.";
+const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. The set-back's sign alone is laid over the eyes after them, by the drawer: a cover in the page's own dark at the flat page's own strength, a dip to the dark and never the flat page's white. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. The hands, and what they hold, are drawn where the device has them at every drawn frame of a session; the walk's state reads the device at a tick alone. Not built: a switch for a left-handed walker, the grade in a session.";
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -803,11 +803,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (visitorMode) clock.follow(elapsedSeconds);
     showWorld();
     // The set-back's sign in the session's own picture (./flash.ts; ../core/session-flash.ts): the flat page's cover
-    // is no part of what a session draws, so the drawer lays the same cover over the eyes, at the strength the
-    // state has at this tick and in the flat page's own colour. Where the flat page is handed a strength and nowhere
-    // else: on a visitor's walk, and not under a take that autopilot plays.
-    // The greatest strength of the sign in a session is the config's (engine.headsetFlashStrength01): at 1, the flat page's own.
-    const sign = visitorMode && !handed.loaded && run !== null ? { strength: sessionStrength(seam!.flash?.(run.state) ?? 0, config.engine.headsetFlashStrength01), colour: FLASH_COLOUR } : null;
+    // is no part of what a session draws, so the drawer lays a cover of its own over the eyes, at the strength the
+    // state has at this tick. Its colour is the page's own dark and not the flat page's white (the lead's ruling
+    // SS-12 of Dec 14, 2026, point 10): in a session the sign is a dip to the dark, whole at the frame that first
+    // shows the new place. Where the flat page is handed a strength and nowhere else: on a visitor's walk, and not
+    // under a take that autopilot plays.
+    // The greatest strength of the sign in a session is the config's (engine.headsetFlashStrength01): at 1, the flat page's own strength.
+    const sign = visitorMode && !handed.loaded && run !== null ? { strength: sessionStrength(seam!.flash?.(run.state) ?? 0, config.engine.headsetFlashStrength01), colour: SESSION_FLASH_COLOUR } : null;
     // The dark of a start-again made in this session (../core/ending-session.ts): the same cover in the page's own dark,
     // whole at the tick of the start-again and less at each tick after it. A set-back's sign, where one stands, goes before it.
     const dark = againDarkLeft > 0 ? { strength: againDarkStrength(againDarkLeft, ticksOfSeconds(config.engine.headsetAgainDarkSeconds, config.clock.tickHz)), colour: AGAIN_DARK_COLOUR, as: SESSION_PASS_DARK } : null;
