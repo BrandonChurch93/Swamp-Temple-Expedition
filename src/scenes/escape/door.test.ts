@@ -34,9 +34,12 @@ function wayFaults(of: World): string[] {
   const go = (to: readonly number[]): void => {
     for (let i = 0; i < 6000 && farFrom(now, to) > 0.05; i += 1) {
       const before = now;
-      now = walkTo(now, to, { of, events, maxTicks: 1 });
+      // After a set-back he lets go while the sign runs and until his stand is out (src/walk/state.ts, `stands`): no push, and nothing has stopped him.
+      const stands = before.walker.stands !== undefined || before.walker.flashTicks > 0;
+      now = stands ? tick(now, stillInputs(of), events, of) : walkTo(now, to, { of, events, maxTicks: 1 });
       const how = doorOf(now).stands;
       if (seen[seen.length - 1] !== how) seen.push(how);
+      if (stands) continue;
       if (farFrom(now, before.walker.feet) === 0) { faults.push(`the walker is stopped at ${now.walker.feet.map((v) => v.toFixed(2)).join(', ')} on the way to ${to.map((v) => v.toFixed(2)).join(', ')}, the table in ${now.walker.table.at}, the door ${how}`); break; }
     }
   };

@@ -96,6 +96,7 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run world` | Checks `world/inventory.json` and `world/layout.json` against the config, and draws the plan of the route from the layout. |
 | `npm run pictures` | Checks every approved picture against its recorded sha256. |
 | `npm run gate -- --phase 0` | Runs the checks the kit sets for a phase, one line a check: pass, FAIL or not there. |
+| `npm run gate -- --phase 0 --no-machine` | Prints the same lines and starts none of the machine checks (the build, the tests, the walk). The reads by `git` and `ffprobe` still start: a line reads the tree and a film file through them, and the record of the print names its commit. The lines are kept under a name of their own, `out/work/gates/phase-0-not-run.txt` and `.json`, beside those of the gate. A print under this flag is a look and no gate: it never reads met and never ends 0. |
 | `npm run clock` | Ticks the build's clock and prints the quality hours used and left. |
 | `npm run status` | Gathers the newest stills, the newest finished preview video and the status lines into `out/status/`. |
 | `npm run review -- --list <file> --out <folder>` | Writes the working review page from a list of pictures. |
@@ -113,16 +114,104 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run keep -- --file <file> --to <folder>` | Copies a chosen output to a tracked folder, with its record beside it. |
 | `npm run hostcheck` | Builds the site clean, measures it against `budgets.site`, and checks the headset feature at the live address. |
 | `npm run lockcheck -- --folder <path>` | Refuses a folder that is to be published where any file of it names the browser's hold on the mouse, or where its page's script names no commit, a dirty tree, or (with `--commit <sha>`) another commit; says the folder's files and bytes against `budgets.site`. It builds nothing and writes nothing. |
+| `npm run secrets` | Searches every tracked file for a key, a token or a password and prints one line a find: the file, the row and the kind of thing found, never the thing itself. With `--built <folder>` it reads a built folder too. |
+| `npm run secrets-history` | The same search over every file of every commit the store of this machine holds, and over every commit message. |
 | `npm run probe` | Serves the page in probe mode and gives its address. |
 | `npm run audiomap` | Maps the music file: tempo, bars, hits and sections. With no file, the marked grid of the config. |
 | `npm run cut` | Checks the cut list against the music map and `film`. |
 | `npm run animatic -- --number 02` | Makes the rough cut from the pictures on the cut list, with no 3D. |
-| `npm run film -- --tier preview --takes <list> --plan` | The film command. With `--plan` it says what stands and what would be drawn, and draws and writes nothing. Without `--plan` it stops before anything is written, because the film of the page is not built. |
+| `npm run film -- --tier preview --takes <list> --plan` | The film command. With `--plan` it says what stands and what would be drawn, and draws and writes nothing. Without `--plan` it stops before anything is written, because the film of the page is not built. A run at the preview's size (the tiers `rough` and `preview`, both drawn at the size `formats.preview`) reads its quality at a key of its own, `tools.film.previewQuality` (14, a starting number; the note beside the key holds the measure), and stops at once, in words that name the key, where it holds no number; the tier `film` reads `tools.film.quality`; `film.roughCut.quality` (29) is the animatic's and seq's alone and is not read by the film command. Its proof holds every frame of every chunk against its frame as drawn (`tools.film.proof.everyFrames` reads 1). A chunk that stands is used again only where the proof in its record names every frame that the step of today asks of it (the record holds the step its proof was made by); where it does not, the chunk is drawn again and encoded again, and the plan says why. Not built yet: on the day a drawer is named in `tools/film.mjs`, the key of the joined file must hold the sha256 of the cut list it was joined by. |
+| `npm run loop -- --tier rough --source view --seconds 8 --plan` | The portfolio loop and the portfolio screenshot: `--plan`, `--go` or `--deliver`, one at a time. With `--plan` it says what it would draw and writes nothing. `--go` stops before anything is drawn, because no drawer is named in the tool yet. At the tier `film` every step stops while the drawer, `tools.film.quality` or `film.loop.seconds` is not there. What it writes lies under `out/work/loop/`; a loop below the tier `film` is a working loop and is never delivered. Built and tested with stand-ins only; no loop has been drawn. |
+| `npm run stress -- --walk <take file> --spans <name:unit:first:count> --quality <number>` | For each span of frames named, measures the seconds a frame takes to draw, encodes the span, picture only, at the film's encoder settings, and says in numbers what the encoding did to it. Until the film of the page is built, a span is frames of the walk's take in a unit, not a shot of the cut list. It judges nothing: the kit names no bound for it. At a format or tier other than the film's (`--format`, `--tier`) its record is marked as a proof of the wiring and not a measure at the delivery settings. Not yet run on the film. |
+| `npm run render:local -- --test --reference <png>` | The final render on a machine with a graphics card, in that machine's own Chrome: `--test`, `--go`, `--clean`, `--deliver` or `--clean-films`, one at a time. The steps are under Rendering on the MacBook Pro, below. Built and tested with stand-ins only; never yet run on a machine with a graphics card. |
+| `npm run render:reference` | Writes the reference still that `npm run render:local -- --test` is held against, with a record beside it: the commit, the format, the tier, the frame, the PNG's length and sha256, and the page's own words on its renderer. It draws the still by the same calls as the test step. It is the one step that may draw in software, because the cloud has no graphics card, and its record says so. Built and tested with stand-ins only; not yet run on the page. |
 | `npm run sound` | The one command that buys sound. With no flag it is a dry run: it makes no call and prints every call it would make. |
 
 With `dev`, `build` and `test` above, these are all the commands of `package.json`.
 
-Not in `package.json` today: `render:local`, `mix`. The kit plans `render:local` for the final render on a machine with a graphics card, with steps for the MacBook Pro in this file (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178), and `mix` for the soundtrack (`kit/05-ARCHITECTURE.md`, line 214). Neither is built, so this file gives no steps for them.
+Not in `package.json` today: `mix`. The kit plans it for the soundtrack (`kit/05-ARCHITECTURE.md`, line 214). It is not built, so this file gives no steps for it.
+
+Also not in `package.json`: `node tools/film-trial.mjs --cut <a made-up cut list> --takes <list> --tier rough --lanes 1`. It is a trial of the film's drawer and makes no film. It hands the film command a drawer that draws a chunk's frames from a take of the walk, through the walker's own eyes (`tools/lib/film-draw.mjs`), over a made-up cut list; it refuses `cut/CUTLIST.json`, by its path and, under any other name, by its bytes (a cut list whose sha256 is that of `cut/CUTLIST.json`), and it refuses the tier `film`. What it writes lies under `out/work/film/trial/` and is no preview: nothing of it is shown, copied out or delivered. It encodes at a quality of its own, `tools.film.trial.quality` in `config/showcase.json` (14: the one of four measured numbers at which every frame of a first real chunk of 30 held `tools.film.proof.maxMeanDifference`; the note beside the key holds the measure), laid for its run alone where the film command reads the quality of a preview-size run (`tools.film.previewQuality`); that number in the config, the rough cut's 29 and the film's unset quality are not the trial's and are not changed by it. The trial proves every frame: it hands the command a step of 1 for its proof, so every frame of every chunk is held against its frame as drawn by the limits as they stand (`tools.film.proof.maxMeanDifference` over the whole frame, `tools.film.proof.maxPartDifference` over each part), and a chunk with one frame beyond a limit does not enter the join, in words that name the frame, the channel and the number. It opens no page that does not fit in memory (`tools/lib/page-memory.mjs`; one page of the world is reckoned at `tools.film.trial.pageMemoryGb`): its lanes are the least of `--lanes`, of `work.renderProcessesPerMachine` and of the pages that fit, a lane waits where a second page does not fit beside the open ones, and the trial refuses in words where not even one fits. The refusal and the wait say which number was read and from where: the row MemAvailable of `/proc/meminfo`, or, on a machine without that row, what the system calls free, which is commonly far less than the machine can give. The drawing of one frame has a bound in the trial, `tools.film.trial.frameSeconds` (600 s, a starting number; the note beside the key holds what it rests on): a frame that is not drawn within it fails its chunk in words, the page is closed and its place at the gate is given back, the frames drawn before it stay with their list, and the next start draws the rest alone; so no page stays open without end, and no lane waits for memory without end. A lane that still waits says so again each time that many seconds have gone by, with who waits, how long by now and for how many open pages; that row refuses nothing. `npm run film` and `npm run render:local` read neither key. The opening of a page has a bound of its own in the trial, `tools.film.trial.openSeconds` (600 s, a starting number with no measure of an opening behind it), from the gate's grant until the page stands open with the take loaded: an opening that passes it fails its chunk in words that name the chunk and the key, what is open of the page by then is closed under the bound of a close, its place at the gate is given back whatever became of that close, and a page that comes open late is closed as well; `npm run film` and `npm run render:local` do not read that key either. The drawer does not draw a shot seen from any other view, the opening with the prompt, or words over the picture, and every run says so in words; a chunk that asks for another view is refused, never faked. `npm run film` takes `--cut` (another cut list) and `--lanes` (how many chunks are drawn at once, at most `work.renderProcessesPerMachine`) as well, and still draws nothing.
+
+## Rendering on the MacBook Pro
+
+A DRAFT. These steps have never yet been run on a machine with a graphics card: the command behind them is built and is tested with stand-ins only, on machines that have none. Nothing of the film has been drawn with it, and no final render is started without Brandon's word.
+
+UNKNOWN until they are measured on the machine that renders, once Brandon has given his word for a render:
+
+- how the opening of the machine's own Chrome behaves there (`npm run render:local`, the test step and the go step): every test of it uses a stand-in browser or the cloud's headless one;
+- how `npm run render:local` and `npm run stress` behave on a graphics card: neither has run on one, and every second and every number they have printed so far is of software drawing;
+- whether that Chrome obeys the two switches that ease or turn off its watch over the graphics process, `--gpu-watchdog-timeout-seconds` and `--disable-gpu-watchdog`: no command of this repo passes either switch.
+
+The kit plans the final render on a machine with a graphics card, as two steps: one still first, then the whole film (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178). After them come the copy into `deliver/` and the two steps that delete. Both steps that draw run in the Chrome that is installed on that machine. The command downloads no browser. It looks for Chrome in its usual place; `--chrome <path>` names another. Both steps read what the page itself says it draws with, and refuse to draw where that names a software renderer.
+
+Before either step, on that machine: a fresh clone of this repo, Node 20 or newer, `npm ci`, and ffmpeg with ffprobe on the path.
+
+The reference still comes first, from the cloud, in a clean copy of the tree at the commit the render is made from:
+
+```
+npm run render:reference
+```
+
+It writes two files, which travel together with the hand-off and are not committed (`out/work/` is not tracked):
+
+- `out/work/render-local/reference/reference.png`, the still, and
+- `out/work/render-local/reference/reference.json`, its record: the commit, the format, the tier, the frame, the PNG's length and sha256, and the page's own words on its renderer. The cloud has no graphics card, so this one step may draw in software, and the record says so in words.
+
+On the machine with the graphics card the test step expects the two at the same two paths, inside the clone, which stands at the same commit. Copy both there, side by side, under the same names. `--out <file.png>` writes them elsewhere under `out/work/` or outside the tree, never under `deliver/`; the record always lies beside the still, under the same name ending `.json`. A reference that lies there is written over only with `--over`.
+
+Both this step and the test step ask the page, behind the reading of the hands after each frame and before anything is written, whether its drawing context was lost: the canvas's own answer, and a count of the times it was lost and given back since the tool's first question. A context that fell ends the step in words with a code that is not 0, and neither a still nor a record is written. A still whose pixels are all of one value is refused the same way. `npm run stress` and `npm run budget` ask the same question behind every frame, and so do `npm run seq`, `npm run still` and `npm run determinism`: before the first frame and behind every frame, and a context that fell ends the command before anything of that frame is written. On Dec 14, 2026, before these checks, the cloud wrote a reference that was black in every pixel; no such still is a reference.
+
+Step 1, the test. It draws one still at the film's size and tier, holds it against the same still as the cloud drew it, prints the PSNR, the seconds the frame took and the machine, and stops.
+
+```
+npm run render:local -- --test --reference out/work/render-local/reference/reference.png
+```
+
+- With no `--reference` it refuses at once, before anything is drawn. The reference is a still of drawn pixels, a PNG at the film's size, never a frame of an encoded file.
+- It reads the record beside the reference first, before anything is opened, and refuses in words that name both sides: a reference with no record; one whose sha256 is not the record's; one whose record names another commit than the clone's; one whose record names another format, tier, frame or take than the step is about to draw. Then it reads the page's own words on its renderer, and only then draws.
+- With no other flag the still is frame 45 of the heavy test scene, as `npm run budget` draws it. `--take <walk take file> --frame <n>` names another.
+- It prints `work.sharePsnrDb` of the config beside the PSNR, to be read with it. That number is not a bound of this test: the test judges nothing.
+- It writes `out/work/render-local/test.json` and the still it drew, `out/work/render-local/test/still.png`.
+
+Step 2, the go. It draws the whole film shot by shot, encodes each shot as a chunk and joins the chunks with the sound, in two cuts. Every frame is drawn once and encoded once. The prompt opening is a chunk of its own. The Without Prompt cut is joined from the chunks of the body; the With Prompt cut from the opening's chunk and the same chunks of the body. Neither join draws or encodes a frame.
+
+```
+git clone <the private sound repo> audio/private
+npm run render:local -- --go --space <GB> --takes <list> --sound audio/private/<the mixed soundtrack>
+```
+
+- Today this step stops in words before anything is opened, drawn or written, and names what is not there yet: the film of the page is not built, and `tools.film.quality`, `tools.film.sound.encoder` and `tools.film.sound.bitrate` of the config are not named.
+- The sound is added at the join, to each cut. The body's sound is the same in both and starts on frame 0 of the body; the opening is silent. The mixed soundtrack lies in the private sound repo, which is cloned at `audio/private/` on that machine before this step. A change to the sound, or to a sound setting, draws no frame and encodes no chunk again: only the joins are made again. Where the chunks are already deleted, the new sound is laid on the kept films, the picture copied, where the proof in a kept film's record covers what the step of today asks (`tools.film.proof.everyFrames`; the record holds the step its proof was made by, and a record that holds no step covers only where its proof named every frame of the film). Where the proof of the Without Prompt cut's record does not cover it, the whole film is drawn again; where the With Prompt cut's alone does not, that cut is not made by this run, and the run says why.
+- Where the cut list names a prompt opening that cannot be drawn yet (no count of frames, `film.promptText` not in, or no drawer), the body is made, the step says what the With Prompt cut waits for, and it ends with a code other than 0. Today that is so.
+- `--space <GB>` must be given: the space on that machine this render may fill. The code holds no number of its own for it. The step reckons what it will write, reads the machine's free disk, and refuses where the reckoned sum passes the space given, or passes the free disk less `work.freeDiskGb`. The frames of a shot are deleted as soon as its chunk is encoded.
+- It can be stopped and run again: a chunk that stands is kept, and only what is missing is drawn.
+- `--from <shot id> --to <shot id>` runs a short range of shots first, without sound, in `out/work/render-local/range/`, and reckons the space of the whole film from the bytes it measured.
+- The Without Prompt cut is written to `out/work/render-local/film.mp4` with its record, `film.json`; the With Prompt cut to `with-prompt.mp4` with `with-prompt.json`; the measures of the run to `render-local.json`.
+
+Afterwards, the render files are deleted:
+
+```
+npm run render:local -- --clean
+```
+
+It removes only the paths the run itself wrote into its own list, `out/work/render-local/written.list`, as it made them, all inside `out/work/render-local/`, and prints each: the drawn frames and the scratch. It leaves the two joined films and the records, so that a later change of sound asks for no new drawing, and it touches nothing outside that folder.
+
+Step 3, the copy into `deliver/`, a step of its own after the join:
+
+```
+npm run render:local -- --deliver
+```
+
+It copies both cuts into `deliver/` under the delivery names of the config (`export.files.withPrompt` and `export.files.withoutPrompt`, with `<Res>` written as the film's size) and proves each copy by length and sha256 against its source. Both cuts must stand first. Where a name cannot be read from the config it refuses in words and copies nothing. It never removes and never writes over anything under `deliver/`: where a file of that name lies there and is not the film, it stops and names it.
+
+Step 4, the last: the kept joined films are deleted, once the delivered copies are checked by their sums. The written steps end here, with the render files deleted (`kit/09-QA-GAUNTLET.md`, line 117; house rule 9). It is a flag of its own:
+
+```
+npm run render:local -- --clean-films
+```
+
+It removes `film.mp4` and `with-prompt.mp4` from `out/work/render-local/` only where their copies under `deliver/` stand proven by length and sha256, read anew; where one is not proven, it removes none. The records stay. After it, a change of sound asks for a new drawing.
 
 ## Where the sound files live
 
@@ -136,6 +225,7 @@ No generated sound file is in this repo, and none is published at an address by 
 - `world/inventory.json` and `world/layout.json`: every thing in the world, where each stands and how big it is.
 - `sound/cues.json`: the sound list. `audio/`: the ledger of the sound calls and the record of each cue, as text.
 - `parts/PARTS.json`: the register of every part, written by `npm run parts`.
+- `tools/parts-join.mjs`: the join step for the register where two lines are joined and clash in it. It is no command of `package.json`: it is run as `node tools/parts-join.mjs`, and its four ways (`names`, `gone`, `lay`, `carried`) stand at the top of the file. Its limits stand there too, one row each: `gone` reads registers and not the lists of the folders; the second list of `names` says that rows differ and not how; the tool does not find BASE, it refuses a wrong one; `gone` ends 1 both where an id is gone and where it refuses.
 - `cut/`: the cut list of the film.
 - `references/approved/`: the pictures the build is measured against. `references/drafts/`: every picture round, kept as a record.
 - `src/`: the page and the engine. `tools/`: the helper commands. `tests/`: their tests. `pipeline/`: records of what the asset tools made. `public/models/`: the built models and their sheets.

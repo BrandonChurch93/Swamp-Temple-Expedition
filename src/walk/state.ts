@@ -179,6 +179,11 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
   // The hold under a low roof (sunkOf): its margin is a length of the config, and so is the room the eye needs under the stone.
   if (!(sources.config.walk.build.lowRoofMarginM > 0)) throw new Error('The walk: walk.build.lowRoofMarginM is no length, and a head is laid lower beside a low roof over it.');
   if (!(sources.config.engine.cameraNearM >= 0)) throw new Error('The walk: engine.cameraNearM is no length, and a head is held that far under a low roof.');
+  // The stand after a set-back (WalkerPart.stands): its two counts are numbers of the config.
+  if (!(Number.isInteger(sources.config.walk.build.setBackRestTicks) && sources.config.walk.build.setBackRestTicks >= 1)) throw new Error('The walk: walk.build.setBackRestTicks is no count of ticks, and a walker who was set back stands till his push has rested that long.');
+  if (!(Number.isFinite(sources.config.walk.build.setBackStandSeconds) && sources.config.walk.build.setBackStandSeconds >= 0)) throw new Error('The walk: walk.build.setBackStandSeconds is no time, and a walker who was set back and holds his push stands that long after the flash.');
+  // The floor under the flash (WalkerPart.flashApart): no shorter than the flash itself.
+  if (!(Number.isFinite(sources.config.walk.build.flashApartSeconds) && sources.config.walk.build.flashApartSeconds >= sources.config.danger.flashSeconds)) throw new Error('The walk: walk.build.flashApartSeconds is no time or is under danger.flashSeconds, and a set-back lays a flash only that long after the last one began.');
   return { sources, table, systems, ground, tickSeconds: 1 / hz };
 }
 
@@ -845,7 +850,12 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   let dx = hx - wasX;
   let dz = hz - wasZ;
   const length = Math.hypot(inputs.move.forward, inputs.move.right);
-  const share = Math.min(1, length);
+  // After a set-back the move of the inputs is taken as none for as long as a flash runs, whether this set-back laid
+  // one or not, and after it till his push has read at rest for a count of ticks or a count of seconds has passed
+  // (WalkerPart.stands): a push held through a set-back walks him into no second one. His turn, his head and his
+  // hands are taken as ever, and what carries him carries him on.
+  const stands = before.walker.flashTicks > 0 || before.walker.stands !== undefined;
+  const share = stands ? 0 : Math.min(1, length);
   let gait: WalkerPart['gait'] = 'still';
   if (share > 0) {
     const wet = before.walker.waterYM !== null;
@@ -974,8 +984,11 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
         } else {
           for (const cue of row.cues) events.push({ kind: 'cue', cue, from: row.id, p: point });
         }
-        const flashTicks = Math.round(cfg.danger.flashSeconds / world.tickSeconds);
-        events.push({ kind: 'setBack', id: row.id, cause: row.cause, point, by: by.by, flashSeconds: cfg.danger.flashSeconds, flashTicks });
+        // The floor under the flash (WalkerPart.flashApart): this set-back lays a flash only where the last one began
+        // long enough ago. Sooner, he is put back as ever and no flash is laid: one that runs, runs out as it was.
+        const lays = (before.walker.flashApart ?? 0) <= 1;
+        const flashTicks = lays ? Math.round(cfg.danger.flashSeconds / world.tickSeconds) : Math.max(0, before.walker.flashTicks - 1);
+        events.push({ kind: 'setBack', id: row.id, cause: row.cause, point, by: by.by, flashSeconds: lays ? cfg.danger.flashSeconds : 0, flashTicks: lays ? flashTicks : 0 });
         // The body stands on the point: the rig is put so that the head is over it.
         const yawDeg = facesOf(world, row, rig.yawDeg);
         const [ox, oz] = turned(inputs.head.p[0], inputs.head.p[2], yawDeg);
@@ -1008,6 +1021,23 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     if (head.cue) events.push({ kind: 'cue', ...head.cue, p: [at.head.p[0], at.head.p[1], at.head.p[2]] });
     state = { ...state, walker: { ...at, ...(trod.trodM > 0 ? { trodM: trod.trodM } : {}), ...(head.under ? { headUnder: true as const } : {}) } };
   }
+  // The stand after a set-back (WalkerPart.stands): a set-back begins it, with a flash or without. It lasts as long
+  // as a flash runs (danger.flashSeconds), and then till his push has read at rest for walk.build.setBackRestTicks
+  // in a row since the set-back, or walk.build.setBackStandSeconds after that time was out, whichever comes first.
+  // A set-back that laid a flash is held by the flash's own count; one that laid none holds him as long in `holdTicks`.
+  const drawn = events.some((e) => e.kind === 'setBack' && e.flashTicks > 0);
+  if (events.some((e) => e.kind === 'setBack')) state = { ...state, walker: { ...state.walker, stands: { restTicks: 0, outTicks: 0, ...(drawn ? {} : { holdTicks: Math.round(cfg.danger.flashSeconds / world.tickSeconds) }) } } };
+  else if (before.walker.stands) {
+    const was = before.walker.stands;
+    const holdTicks = Math.max(0, (was.holdTicks ?? 0) - 1);
+    // A rest that was whole once stays whole: he who let go for the count inside that time walks as it ends.
+    const restTicks = was.restTicks >= cfg.walk.build.setBackRestTicks ? was.restTicks : length > 0 ? 0 : was.restTicks + 1;
+    const outTicks = (was.holdTicks ?? 0) > 0 || before.walker.flashTicks > 0 ? 0 : was.outTicks + 1;
+    if (holdTicks > 0 || (restTicks < cfg.walk.build.setBackRestTicks && outTicks < Math.round(cfg.walk.build.setBackStandSeconds / world.tickSeconds))) state = { ...state, walker: { ...state.walker, stands: { restTicks, outTicks, ...(holdTicks > 0 ? { holdTicks } : {}) } } };
+  }
+  // The floor under the flash (WalkerPart.flashApart): a flash that began in this tick sets it whole; else it falls by one, and at 0 it is left out.
+  const flashApart = events.some((e) => e.kind === 'setBack' && e.flashTicks > 0) ? Math.round(cfg.walk.build.flashApartSeconds / world.tickSeconds) : Math.max(0, (before.walker.flashApart ?? 0) - 1);
+  if (flashApart > 0) state = { ...state, walker: { ...state.walker, flashApart } };
   // 7. His mark on the water and the rings he leaves behind (./marks.ts): the walk's own slot. The mark is there
   // only while his body cuts a water's surface: it is read from him as he stands now and from his own moving in
   // this tick; a set-back put him where he stands. A ring is born with a mark and leaves by its age alone, so the

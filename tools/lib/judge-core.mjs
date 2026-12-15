@@ -66,7 +66,8 @@ export function compareKey(config, keyId) {
   return { key: keyId, file: key.file };
 }
 
-const titled = (name) => name.split(' ').map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
+/** A unit's name as a file name carries it: each word begins with a capital. One rule for a still and for a clip (tools/lib/seq-core.mjs, unitClip). */
+export const titled = (name) => name.split(' ').map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
 
 /** The name of a unit's still beside its picture, from the pattern of export.files: <Unit>, <NN> and <Res> filled in. */
 export function compareFileName(pattern, { unitName, number, width, height }) {

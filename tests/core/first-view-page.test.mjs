@@ -1,0 +1,740 @@
+// The visitor's first view on the page itself, in the workspace's own browser (src/capture/first-view.ts;
+// kit/02-SUBJECT.md, The page; the lead's word SP-2 of Dec 14, 2026, point 11). The file builds the light site of
+// the page tests (tests/core/light-page/: the same page, style, start and engine, with the small world of the tests)
+// into a folder of its own under out/work/, and opens no page of the whole world.
+//
+// What is held, by what the page itself answers and never by a picture:
+//   - at a plain address the first view is there before the world is ready, and Begin cannot be pressed;
+//   - at the frame where the loading line goes Begin can be pressed, a polite live region says so, the focus stays;
+//   - no tick before the press, ticks after it; the cover goes at the press and not before;
+//   - Tab reaches Begin, then the other controls in the order they stand; Enter and Space press;
+//   - the panels open, close on Escape and hand the focus back to their buttons;
+//   - an address with one stray word: the first view stands; an address with a word of the page: it does not;
+//   - where the browser offers a session: Begin asks it from its press, the small button starts the flat walk and
+//     asks none, and the box of smooth turning sets the old box;
+//   - the lead's word SP-3 of Dec 14, 2026: no button enters a session before the world is ready; the walk's clock
+//     does not run before the walker's own start, which in a headset is the first frame of the session he entered;
+//     a press the browser refuses says one sentence in the notice, and the next press takes it away;
+//   - a screen that is touched and has no mouse, with no session offered: one sentence, nothing to press, and the
+//     world is not loaded; no WebGL: one sentence and nothing to press.
+//
+// No test here waits on wall time: each waits on what the page reports. A load is held by the test itself (the
+// files the page asks for after its first script wait until the test lets them go) and the display's frames are
+// handed out by the test, so "before the world is ready" and "the frame where the line goes" are states the test
+// stands in, on a quick machine and on a slow one alike.
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
+import { ROOT, rootPath } from '../../tools/lib/config.mjs';
+import { serveDist } from '../../tools/lib/serve.mjs';
+import { ADDRESS_WORDS, FIRST_VIEW_IDS, SESSION_ANSWER_MS, TOUCH_ALONE, UNDER_FIRST_VIEW, howToMoveLines } from '../../src/capture/first-view.ts';
+import { keyLines } from '../../src/capture/desktop.ts';
+import { TURNS } from '../../src/capture/headset.ts';
+import { listInPanel } from '../../src/capture/key-list.ts';
+import { PAUSE_LINE } from '../../src/capture/pause.ts';
+import { creditsForPage } from '../../src/build/credits.ts';
+import * as copy from '../../src/copy.ts';
+
+/** How long one answer of the page is waited for before the page is given up. A constant of this file, not a setting. */
+const PAGE_WAIT_MS = 120000;
+/** How long one test, or the build before them, may take in all. */
+const TEST_MS = 3 * PAGE_WAIT_MS;
+/** How often the page is asked while a test waits on it. */
+const ASK_EVERY_MS = 50;
+/** The milliseconds between two frames the test hands out: a tenth of a second, some ticks of the walk. */
+const STEP_MS = 100;
+const SIZE = { width: 960, height: 600 };
+const DIR = rootPath('out', 'work', 'test-first-view', 'dist-light');
+const CONFIG = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
+
+let server;
+let launched;
+/** The files the built page names in its own index.html and the scripts those load at once: what a held load lets through. */
+let atOnce = [];
+const open = [];
+
+const waitOnPage = (page, ask, arg) => page.waitForFunction(ask, arg, { polling: ASK_EVERY_MS, timeout: PAGE_WAIT_MS });
+
+// The display's frames, handed out by the test (as tests/core/page.test.mjs hands them): from the page's first script
+// on, a frame the page asks for waits in a list, and `window.frame(ms)` runs that list once, `ms` after the last.
+const framesHeld = () => {
+  if (window.framesWaiting) return;
+  const waiting = new Map();
+  let handle = Number.MAX_SAFE_INTEGER;
+  window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
+  window.cancelAnimationFrame = (which) => { waiting.delete(which); };
+  let handed = performance.now();
+  window.frame = (after) => {
+    const asked = [...waiting.values()];
+    waiting.clear();
+    const now = after === undefined ? performance.now() : handed + after;
+    handed = now;
+    for (const each of asked) each(now);
+    return asked.length;
+  };
+  window.framesWaiting = () => waiting.size;
+};
+/** A browser that offers a headset session and gives none: every ask of a session is counted and refused. */
+const OFFERED = `(() => { window.sessionsAsked = 0; const xr = { isSessionSupported: async () => true, requestSession: async () => { window.sessionsAsked += 1; throw new Error('the stub gives no session'); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
+/** A browser that offers a headset session and never answers an ask of one: every ask is counted and stays open. */
+const PENDING = `(() => { window.sessionsAsked = 0; const xr = { isSessionSupported: async () => true, requestSession: () => { window.sessionsAsked += 1; return new Promise(() => {}); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
+/**
+ * The headset emulator (iwer, a dev dependency), put into the page by the browser's driver before the page's own
+ * code runs, as tests/core/page.test.mjs puts it: no file of a site holds it. Every ask of a session is counted.
+ */
+const EMULATOR = `${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
+;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });
+;(() => { window.sessionsAsked = 0; const real = navigator.xr.requestSession.bind(navigator.xr); navigator.xr.requestSession = (...all) => { window.sessionsAsked += 1; return real(...all); }; })();`;
+/**
+ * The world's readiness, held by the test: the light site's small world is ready as soon as its code has come, so
+ * the page's own promise of it (window.showcase.ready) is made to wait here until the test calls
+ * `window.letWorldBeReady()`. Nothing of the page is changed: the page reads the promise it is given.
+ */
+const READY_HELD = `(() => {
+  let go; const held = new Promise((yes) => { go = yes; });
+  window.letWorldBeReady = () => go();
+  let page;
+  Object.defineProperty(window, 'showcase', { configurable: true, get: () => page, set: (made) => {
+    page = made;
+    if (!made || typeof made !== 'object') return;
+    let ready = made.ready;
+    Object.defineProperty(made, 'ready', { configurable: true, enumerable: true, get: () => ready, set: (given) => { ready = given && typeof given.then === 'function' ? Promise.all([given, held]).then(([first]) => first) : given; } });
+  } });
+})();`;
+/** A browser that never says whether it offers a session: the ask stays open. */
+const SILENT = `(() => { const xr = { isSessionSupported: () => new Promise(() => {}), requestSession: async () => { throw new Error('the stub gives no session'); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
+/** A screen that is touched and has no mouse, as the page asks the window: the two facts hold, every other question is the browser's own. */
+const TOUCHED = `(() => { const real = window.matchMedia.bind(window); const facts = ${JSON.stringify(TOUCH_ALONE)}; window.matchMedia = (query) => (facts.includes(query) ? { matches: true, media: query, addEventListener() {}, removeEventListener() {} } : real(query)); })();`;
+/** A browser with no WebGL2: the canvas gives no drawing side. */
+const NO_WEBGL = `(() => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function getContext(kind, ...rest) { return /webgl/i.test(String(kind)) ? null : real.call(this, kind, ...rest); }; })();`;
+
+/**
+ * Opens the light site at an address. `search` is what stands behind the address ('' for the plain one). With
+ * `hold` the files the page asks for after its first script wait until `letLoad()`; `asked` names every file the
+ * page asked for, by its path. `said` holds the console's warnings and errors.
+ */
+async function openAt(search, { init = [], size = SIZE, hold = false } = {}) {
+  const { context, page } = await openPage(launched.browser, size);
+  open.push(context);
+  context.setDefaultTimeout(PAGE_WAIT_MS);
+  const said = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
+  for (const script of init) await context.addInitScript(script);
+  const asked = [];
+  let letLoad = () => undefined;
+  const let_ = new Promise((go) => { letLoad = go; });
+  await page.route('**/*', async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    asked.push(path);
+    if (hold && !atOnce.includes(path)) await let_;
+    await route.continue().catch(() => undefined);
+  });
+  await page.goto(`${server.url}${search}`, { waitUntil: 'load' });
+  return { page, said, asked, letLoad };
+}
+
+/** What the first view is on the page now, in words and numbers. */
+const viewNow = (page) => page.evaluate((ids) => {
+  const at = (id) => document.getElementById(id);
+  const shown = (id) => { const part = at(id); return Boolean(part) && part.getClientRects().length > 0; };
+  const state = window.showcase && typeof window.showcase.state === 'function' ? window.showcase.state() : null;
+  return {
+    stands: shown(ids.view),
+    name: at(ids.name).textContent,
+    nameIs: at(ids.name).tagName,
+    begin: at(ids.begin).textContent,
+    beginShown: shown(ids.begin),
+    cannotPress: at(ids.begin).getAttribute('aria-disabled'),
+    disabledAttribute: at(ids.begin).hasAttribute('disabled'),
+    focus: document.activeElement ? document.activeElement.id : null,
+    line: at('loading').hidden ? null : at('loading').textContent,
+    covered: at('stage').classList.contains('covered'),
+    say: at(ids.say).textContent,
+    sentence: shown(ids.sentence) ? at(ids.sentence).textContent : null,
+    session: shown(ids.session),
+    panels: [ids.howPanel, ids.creditsPanel].filter((id) => shown(id)),
+    expanded: [ids.how, ids.credits].map((id) => at(id).getAttribute('aria-expanded')),
+    buttons: [...at(ids.view).querySelectorAll('button, input')].filter((one) => one.getClientRects().length > 0).map((one) => one.id),
+    inert: ['stage', 'keys', 'hint', 'startPanel', 'stats'].filter((id) => at(id).hasAttribute('inert')),
+    notice: at('notice') && !at('notice').hidden ? at('notice').textContent : null,
+    tick: state ? state.tick : null,
+    world: Boolean(window.showcase && typeof window.showcase.state === 'function'),
+  };
+}, FIRST_VIEW_IDS);
+
+/** One frame of the display, handed out STEP_MS after the one before it; how many asks of the page it ran. */
+const frame = (page) => page.evaluate((ms) => window.frame(ms), STEP_MS);
+
+/** Hands frames out until the loading line has gone; says how many it took. The world must be ready. */
+async function framesUntilTheLineGoes(page) {
+  const until = Date.now() + PAGE_WAIT_MS;
+  for (let handed = 0; ; handed += 1) {
+    if (await page.evaluate(() => document.getElementById('loading').hidden)) return handed;
+    expect(Date.now(), `the line went within the ${handed} frames handed to the page`).toBeLessThan(until);
+    await waitOnPage(page, () => window.framesWaiting() > 0);
+    await frame(page);
+  }
+}
+
+/** Waits until the world is ready and the loading line has gone, on a page whose frames run by themselves. */
+async function lineGone(page) {
+  await waitOnPage(page, () => Boolean(window.showcase && window.showcase.ready));
+  await page.evaluate(() => window.showcase.ready);
+  await waitOnPage(page, () => document.getElementById('loading').hidden);
+}
+
+/** Lets `count` frames of the display pass on a page whose frames run by themselves: the page counts them, no time is slept. */
+const framesPass = (page, count) => page.evaluate((n) => new Promise((done) => {
+  const next = (left) => (left === 0 ? done(n) : requestAnimationFrame(() => next(left - 1)));
+  next(n);
+}), count);
+
+/**
+ * Presses Tab twice round, from Begin, which holds the focus: what is met is the controls of `order`, each after the
+ * one before it and Begin after the last, and nothing else of the page. A step on which the focus has left the page
+ * for the browser's own frame (no control of the page holds it) is counted and left out.
+ */
+async function roundByTab(page, order) {
+  expect((await viewNow(page)).focus, 'Begin holds the focus').toBe(order[0]);
+  const met = [];
+  let left = 0;
+  for (let n = 0; n < 2 * (order.length + 1) && met.length < 2 * order.length; n += 1) {
+    await page.keyboard.press('Tab');
+    const focus = (await viewNow(page)).focus;
+    if (focus) met.push(focus);
+    else left += 1;
+  }
+  expect(met, 'twice round by Tab').toEqual([...order.slice(1), ...order, order[0]]);
+  expect(left, 'the focus left the page at most once a round').toBeLessThanOrEqual(2);
+}
+
+/** The console of a page, without the one line of a world that has no sound yet. */
+const told = (said) => said.filter((line) => !line.includes('silent-world'));
+
+beforeAll(async () => {
+  const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
+  // Another test file may build the site at the same time, into a folder of its own: the build is told that it may run alongside.
+  execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'core', 'light-page', 'vite.config.ts'), '--outDir', DIR, '--emptyOutDir', '--logLevel', 'error', '--bypass-lock'], { cwd: ROOT, stdio: 'pipe' });
+  // What the page loads at once: its own file, the scripts it names, and the scripts those import as they are read.
+  const html = readFileSync(join(DIR, 'index.html'), 'utf8');
+  const named = [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map((m) => `/${m[1]}`);
+  const seen = new Set(named);
+  for (const path of named) {
+    if (!path.endsWith('.js')) continue;
+    for (const m of readFileSync(join(DIR, path), 'utf8').matchAll(/(?:from|import)\s*"\.\/([^"]+)"/g)) {
+      const next = `${path.slice(0, path.lastIndexOf('/'))}/${m[1]}`;
+      if (!seen.has(next)) { seen.add(next); named.push(next); }
+    }
+  }
+  atOnce = ['/', '/index.html', ...named];
+  server = await serveDist({ dir: DIR });
+  launched = await launchBrowser();
+}, TEST_MS);
+
+afterEach(async () => {
+  for (const context of open.splice(0)) await context.close().catch(() => undefined);
+}, TEST_MS);
+
+afterAll(async () => {
+  for (const context of open.splice(0)) await context.close().catch(() => undefined);
+  await launched?.browser.close().catch(() => undefined);
+  await server?.close();
+}, TEST_MS);
+
+describe('the first view at a plain address', () => {
+  it('is there before ready, with its heading, Begin and the small buttons; Begin holds the focus and cannot be pressed; when the loading line goes Begin can be pressed and a live region says so, the focus not moved; no tick runs before the press, the cover goes at the press, and ticks run after it', async () => {
+    const { page, said, asked, letLoad } = await openAt('', { init: [`(${framesHeld})();`], hold: true });
+    // The page's own script has run and nothing it asked for afterwards has come: the world is not there at all.
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.view);
+    const before = await viewNow(page);
+    expect(before.world, 'the world is not loaded yet: the load is held').toBe(false);
+    expect(before.stands).toBe(true);
+    expect([before.nameIs, before.name]).toEqual(['H1', CONFIG.name]);
+    expect(before.begin).toBe(copy.BEGIN_WORDS);
+    expect(before.buttons, 'the controls that show: no session is offered').toEqual([FIRST_VIEW_IDS.begin, FIRST_VIEW_IDS.how, FIRST_VIEW_IDS.credits]);
+    expect(before.focus, 'Begin holds the focus').toBe(FIRST_VIEW_IDS.begin);
+    expect([before.cannotPress, before.disabledAttribute], 'aria-disabled, and no disabled attribute').toEqual(['true', false]);
+    expect(before.line, 'the loading line stands with it, and says nothing of a walk that starts by itself').toBe(copy.LOADING_WORDS);
+    expect(before.covered).toBe(true);
+    expect(before.say).toBe('');
+    expect(before.inert).toEqual([...UNDER_FIRST_VIEW]);
+    expect(await page.evaluate(() => document.querySelectorAll('h1').length), 'one h1').toBe(1);
+    expect(await page.title()).toBe(CONFIG.name);
+    // The accessible names: each button's own words; Begin is told of the loading line while it cannot be pressed.
+    expect(await page.evaluate((id) => document.getElementById(id).getAttribute('aria-describedby'), FIRST_VIEW_IDS.begin)).toBe('loading');
+    expect(await page.evaluate((ids) => [ids.how, ids.credits].map((id) => document.getElementById(id).textContent), FIRST_VIEW_IDS)).toEqual([copy.HOW_TO_MOVE_WORDS, copy.CREDITS_WORDS]);
+
+    // A press does nothing: by Enter, by Space and by the pointer.
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Space');
+    const at = await page.evaluate((id) => { const box = document.getElementById(id).getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; }, FIRST_VIEW_IDS.begin);
+    await page.mouse.click(at.x, at.y);
+    const pressed = await viewNow(page);
+    expect([pressed.stands, pressed.covered, pressed.cannotPress, pressed.focus, pressed.world]).toEqual([true, true, 'true', FIRST_VIEW_IDS.begin, false]);
+    expect(asked.filter((path) => !atOnce.includes(path)).length, 'the page has asked for the world\'s first files, and they wait').toBeGreaterThan(0);
+
+    // The focus is put on a small button, to see below that it is not moved when the walk is ready.
+    await page.keyboard.press('Tab');
+    expect((await viewNow(page)).focus).toBe(FIRST_VIEW_IDS.how);
+
+    // The load is let go. The world comes ready; the line waits for a frame of it, and the test hands the frames out.
+    letLoad();
+    await waitOnPage(page, () => Boolean(window.showcase && window.showcase.ready));
+    await page.evaluate(() => window.showcase.ready);
+    const ready = await viewNow(page);
+    expect(ready.line, 'the world is ready and no frame has been handed out: the line stands').toBe(copy.LOADING_WORDS);
+    expect([ready.cannotPress, ready.say, ready.tick], 'Begin cannot be pressed while the line stands').toEqual(['true', '', 0]);
+    await page.mouse.click(at.x, at.y);
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Space');
+    expect([(await viewNow(page)).stands, (await viewNow(page)).covered], 'a press with the world ready and the line standing does nothing').toEqual([true, true]);
+    // The visitor moves the focus on, to the next control: where the line goes it must stay there.
+    await page.keyboard.press('Tab');
+    const handed = await framesUntilTheLineGoes(page);
+    expect(handed, 'frames of the ready world were drawn before the line went').toBeGreaterThan(0);
+
+    // The frame where the line goes: Begin can be pressed, the live region says so, the focus is where it was.
+    const can = await viewNow(page);
+    expect(can.line).toBe(null);
+    expect(can.cannotPress).toBe('false');
+    expect(can.say).toBe(copy.READY_WORDS);
+    expect(await page.evaluate((id) => document.getElementById(id).getAttribute('role'), FIRST_VIEW_IDS.say), 'a polite live region').toBe('status');
+    expect(can.focus, 'the focus is not moved').toBe(FIRST_VIEW_IDS.how);
+    expect([can.stands, can.covered], 'the first view and the cover stay').toEqual([true, true]);
+    expect(can.tick).toBe(0);
+
+    // No tick before the press: frames go by, each a tenth of a second after the one before, and keys of the walk are pressed.
+    const start = await page.evaluate(() => JSON.stringify(window.showcase.state().walker?.rig ?? null));
+    for (const n of [1, 2, 3, 4, 5]) {
+      if (n === 3) { await page.keyboard.down('w'); await page.keyboard.press('p'); }
+      await waitOnPage(page, () => window.framesWaiting() > 0);
+      expect(await frame(page), 'a frame of the page waited to be run').toBeGreaterThan(0);
+      const held = await viewNow(page);
+      expect(held.tick, `frame ${n} after the line went, before the press: the tick of the walk`).toBe(0);
+      expect([held.stands, held.covered], `frame ${n} before the press`).toEqual([true, true]);
+    }
+    await page.keyboard.up('w');
+    expect(await page.evaluate(() => JSON.stringify(window.showcase.state().walker?.rig ?? null)), 'the walker stands where the page was opened').toBe(start);
+
+    // The press, by Enter on Begin: the cover goes with it, at once, and the first view with it.
+    await page.keyboard.press('Shift+Tab');
+    expect((await viewNow(page)).focus).toBe(FIRST_VIEW_IDS.begin);
+    await page.keyboard.press('Enter');
+    const begun = await viewNow(page);
+    expect([begun.stands, begun.covered], 'the first view and the cover are gone at the press').toEqual([false, false]);
+    expect(begun.inert).toEqual([]);
+    expect(begun.tick, 'no frame has been handed out since the press').toBe(0);
+    // Ticks after it: the frame that first finds the cover gone may still show the start; the next runs the ticks of its own time.
+    let ticks = 0;
+    for (let n = 0; n < 4 && ticks === 0; n += 1) {
+      await waitOnPage(page, () => window.framesWaiting() > 0);
+      await frame(page);
+      ticks = (await viewNow(page)).tick;
+    }
+    expect(ticks, 'the walk runs its ticks after the press').toBeGreaterThan(0);
+    await waitOnPage(page, () => window.framesWaiting() > 0);
+    await frame(page);
+    expect((await viewNow(page)).tick, 'the walk goes on at the next frame').toBeGreaterThan(ticks);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('Tab reaches Begin, then How to move, then Credits, in the order they stand, and back; each control shows by a rule of focus; Space presses Begin', async () => {
+    const { page, said } = await openAt('');
+    await lineGone(page);
+    expect((await viewNow(page)).focus, 'Begin holds the focus from the start').toBe(FIRST_VIEW_IDS.begin);
+    // Tab is pressed twice round: Begin, then the others in their order, and nothing else of the page is met.
+    const met = [FIRST_VIEW_IDS.begin, FIRST_VIEW_IDS.how, FIRST_VIEW_IDS.credits];
+    await roundByTab(page, met);
+    // The order they are met is the order they stand, from the top down and from the left on.
+    const boxes = await page.evaluate((ids) => ids.map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return [r.top, r.left]; }), met);
+    for (let n = 1; n < boxes.length; n += 1) expect(boxes[n][0] > boxes[n - 1][0] || (boxes[n][0] === boxes[n - 1][0] && boxes[n][1] > boxes[n - 1][1]), `${met[n]} stands after ${met[n - 1]}`).toBe(true);
+    // And back, by Shift and Tab.
+    await page.focus(`#${FIRST_VIEW_IDS.credits}`);
+    await page.keyboard.press('Shift+Tab');
+    expect((await viewNow(page)).focus).toBe(FIRST_VIEW_IDS.how);
+    await page.keyboard.press('Shift+Tab');
+    expect((await viewNow(page)).focus).toBe(FIRST_VIEW_IDS.begin);
+    // By numbers: the focused control carries an outline at least 2 pixels wide, and the sizes are those the rules ask.
+    const drawn = await page.evaluate((ids) => Object.fromEntries([ids.begin, ids.how, ids.credits].map((id) => {
+      const part = document.getElementById(id);
+      part.focus();
+      const style = getComputedStyle(part);
+      return [id, { outline: `${style.outlineStyle} ${style.outlineWidth}`, shows: part.matches(':focus-visible'), height: part.getBoundingClientRect().height }];
+    })), FIRST_VIEW_IDS);
+    for (const [id, one] of Object.entries(drawn)) {
+      expect(one.shows, `${id} shows its focus after a key`).toBe(true);
+      expect(one.outline, id).toBe('solid 2px');
+      expect(one.height, `${id}: its height in CSS pixels`).toBeGreaterThanOrEqual(id === FIRST_VIEW_IDS.begin ? 48 : 44);
+    }
+    // Nothing in the first view moves or fades: no part of it has a transition or an animation.
+    const moving = await page.evaluate((id) => [document.getElementById(id), ...document.getElementById(id).querySelectorAll('*')].filter((part) => {
+      const style = getComputedStyle(part);
+      return style.animationName !== 'none' || style.transitionDuration.split(',').some((one) => parseFloat(one) > 0);
+    }).map((part) => part.id || part.tagName), FIRST_VIEW_IDS.view);
+    expect(moving).toEqual([]);
+    expect((await viewNow(page)).tick, 'no tick while the keys were pressed').toBe(0);
+    // Space on Begin begins.
+    await page.focus(`#${FIRST_VIEW_IDS.begin}`);
+    await page.keyboard.press('Space');
+    const begun = await viewNow(page);
+    expect([begun.stands, begun.covered]).toEqual([false, false]);
+    await waitOnPage(page, () => window.showcase.state().tick > 0);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('the panels open by Enter and by Space, close on Escape and hand the focus back to their buttons; How to move holds the key lines as the code gives them and the headset\'s lines, Credits the lines cut from CREDITS.md; no key of them reaches the walk', async () => {
+    const { page, said } = await openAt('');
+    await lineGone(page);
+    const ids = FIRST_VIEW_IDS;
+    await page.focus(`#${ids.how}`);
+    await page.keyboard.press('Enter');
+    let now = await viewNow(page);
+    expect(now.panels).toEqual([ids.howPanel]);
+    expect(now.expanded).toEqual(['true', 'false']);
+    expect(now.focus, 'the focus stays on the button that opened the panel').toBe(ids.how);
+    expect(await page.evaluate((id) => document.getElementById(id).textContent, ids.howPanel)).toBe(howToMoveLines(listInPanel([...keyLines(), PAUSE_LINE])).join('\n'));
+    // Tab goes on through Credits to the open panel, which can be read and scrolled by keys; Escape there hands the focus back.
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    expect((await viewNow(page)).focus).toBe(ids.howPanel);
+    await page.keyboard.press('Escape');
+    now = await viewNow(page);
+    expect(now.panels).toEqual([]);
+    expect(now.expanded).toEqual(['false', 'false']);
+    expect(now.focus, 'the focus is handed back to How to move').toBe(ids.how);
+    // Credits, by Space; Escape from its own button.
+    await page.focus(`#${ids.credits}`);
+    await page.keyboard.press('Space');
+    now = await viewNow(page);
+    expect(now.panels).toEqual([ids.creditsPanel]);
+    expect(now.expanded).toEqual(['false', 'true']);
+    const credits = await page.evaluate((id) => document.getElementById(id).textContent, ids.creditsPanel);
+    expect(credits).toBe(creditsForPage(readFileSync(rootPath('CREDITS.md'), 'utf8')).join('\n'));
+    await page.keyboard.press('Escape');
+    now = await viewNow(page);
+    expect(now.panels).toEqual([]);
+    expect(now.focus, 'the focus is handed back to Credits').toBe(ids.credits);
+    // One panel at a time: the other button closes the first; the same button pressed again closes its own.
+    await page.click(`#${ids.how}`);
+    await page.click(`#${ids.credits}`);
+    expect((await viewNow(page)).panels).toEqual([ids.creditsPanel]);
+    await page.click(`#${ids.credits}`);
+    expect((await viewNow(page)).panels).toEqual([]);
+    // An open panel lies inside the window, and Begin is not under it: by their boxes.
+    await page.click(`#${ids.how}`);
+    const boxes = await page.evaluate((all) => Object.fromEntries([all.howPanel, all.begin, all.how, all.credits].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return [id, [r.left, r.top, r.right, r.bottom]]; })), ids);
+    const overlap = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    for (const id of [ids.begin, ids.how, ids.credits]) expect(overlap(boxes[ids.howPanel], boxes[id]), `the open panel does not lie over ${id}`).toBe(false);
+    expect(boxes[ids.howPanel][0] >= 0 && boxes[ids.howPanel][1] >= 0 && boxes[ids.howPanel][2] <= SIZE.width && boxes[ids.howPanel][3] <= SIZE.height, 'the open panel lies inside the window').toBe(true);
+    await page.keyboard.press('Escape');
+    // The walk heard none of it: no tick, the cover and the first view stand, and the pause of the walk was not asked.
+    now = await viewNow(page);
+    expect([now.stands, now.covered, now.tick]).toEqual([true, true, 0]);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+});
+
+describe('where the first view stands', () => {
+  it('stands at an address with one stray word, and the walk waits for the press there too', async () => {
+    const { page, said } = await openAt('?fbclid=IwAR0abc');
+    await lineGone(page);
+    const now = await viewNow(page);
+    expect([now.stands, now.covered, now.cannotPress, now.say, now.tick]).toEqual([true, true, 'false', copy.READY_WORDS, 0]);
+    expect(await page.evaluate(() => window.showcase.info().mode)).toBe('live');
+    await page.keyboard.press('Enter');
+    await waitOnPage(page, () => window.showcase.state().tick > 0);
+    expect((await viewNow(page)).stands).toBe(false);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('does not stand at an address with a word of the page: the page starts by itself as before, and its loading line says so', async () => {
+    const { page, said, letLoad } = await openAt('?mode=live', { hold: true });
+    // Before the world is ready: no first view, and the line holds both sentences, the second laid by the script.
+    await waitOnPage(page, (words) => document.getElementById('loading').textContent === words, `${copy.LOADING_WORDS} ${copy.STARTS_BY_ITSELF_WORDS}`);
+    const before = await viewNow(page);
+    expect([before.stands, before.world, before.covered]).toEqual([false, false, true]);
+    expect(before.inert, 'where no first view stands only the old start panel is inert, until the world is ready').toEqual(['startPanel']);
+    letLoad();
+    await lineGone(page);
+    await waitOnPage(page, () => window.showcase.state().tick > 0);
+    const after = await viewNow(page);
+    expect([after.stands, after.covered, after.line]).toEqual([false, false, null]);
+    expect(after.inert).toEqual([]);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('does not stand at an address with a word of the page beside a stray word, nor at any one word of the list', async () => {
+    const one = await openAt('?utm_source=share&tier=rough');
+    await waitOnPage(one.page, () => Boolean(window.showcase && window.showcase.ready));
+    expect((await viewNow(one.page)).stands).toBe(false);
+    await one.page.context().close();
+    // Every word of the list, each alone with an empty word behind it: the script decides before anything is loaded, so the load is held and never let go.
+    for (const word of ADDRESS_WORDS) {
+      const { page } = await openAt(`?${word}=`, { hold: true });
+      await page.waitForLoadState('load');
+      await page.evaluate(() => new Promise((done) => { setTimeout(done, 0); }));
+      expect((await viewNow(page)).stands, word).toBe(false);
+      await page.context().close();
+    }
+  }, TEST_MS);
+});
+
+describe('where the browser offers a headset session', () => {
+  it('the small button of the flat screen and the box of smooth turning stand under Begin and are met by Tab in that order; the box holds the old box\'s state and sets it; the small button starts the walk and asks no session', async () => {
+    const { page, said } = await openAt('', { init: [OFFERED] });
+    await lineGone(page);
+    const ids = FIRST_VIEW_IDS;
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, ids.session);
+    const now = await viewNow(page);
+    expect(now.buttons).toEqual([ids.begin, ids.onScreen, ids.smooth, ids.how, ids.credits]);
+    expect(await page.evaluate((id) => document.getElementById(id).textContent, ids.onScreen)).toBe(copy.ON_THIS_SCREEN_WORDS);
+    expect(await page.evaluate((id) => document.getElementById(id).labels[0].textContent.trim(), ids.smooth), 'the box is named by its label').toBe(copy.SMOOTH_TURNING_WORDS);
+    await roundByTab(page, [ids.begin, ids.onScreen, ids.smooth, ids.how, ids.credits]);
+    const sizes = await page.evaluate((all) => [all.onScreen, all.smooth].map((id) => { const part = document.getElementById(id); return (part.labels && part.labels[0] ? part.labels[0] : part).getBoundingClientRect().height; }), ids);
+    for (const height of sizes) expect(height).toBeGreaterThanOrEqual(44);
+    // Its state is the old box's state, which is the config's own way of turning; no default is changed.
+    const boxes = () => page.evaluate((id) => ({ first: document.getElementById(id).checked, old: document.getElementById('smooth').checked, turn: window.showcase.info().world.headset?.turn ?? null }), ids.smooth);
+    const smoothByConfig = CONFIG.walk.turn.headset === TURNS[1];
+    expect(await boxes()).toEqual({ first: smoothByConfig, old: smoothByConfig, turn: CONFIG.walk.turn.headset });
+    // Set by Space: the old box follows, and the walk turns the way the box says. Set back: both follow again.
+    await page.focus(`#${ids.smooth}`);
+    await page.keyboard.press('Space');
+    expect(await boxes()).toEqual({ first: !smoothByConfig, old: !smoothByConfig, turn: TURNS[smoothByConfig ? 0 : 1] });
+    await page.keyboard.press('Space');
+    expect(await boxes()).toEqual({ first: smoothByConfig, old: smoothByConfig, turn: CONFIG.walk.turn.headset });
+    expect((await viewNow(page)).tick).toBe(0);
+    // The small button: the flat walk, and no session asked.
+    await page.focus(`#${ids.onScreen}`);
+    await page.keyboard.press('Enter');
+    await waitOnPage(page, () => window.showcase.state().tick > 0);
+    const begun = await viewNow(page);
+    expect([begun.stands, begun.covered]).toEqual([false, false]);
+    expect(await page.evaluate(() => window.sessionsAsked), 'no session was asked').toBe(0);
+    expect(await page.evaluate(() => window.showcase.info().world.headset?.inSession ?? false)).toBe(false);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('Begin asks the session from its own press, once, through the door that exists; while the browser has not answered the cover stays, no tick runs and no press is taken', async () => {
+    const { page, said } = await openAt('', { init: [PENDING] });
+    await lineGone(page);
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.session);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
+    // The ask is made inside the press itself: the page counts it before the click's own handlers have ended.
+    const inPress = await page.evaluate((id) => {
+      const begin = document.getElementById(id);
+      begin.click();
+      return window.sessionsAsked;
+    }, FIRST_VIEW_IDS.begin);
+    expect(inPress, 'the session is asked from the same press').toBe(1);
+    await framesPass(page, 12);
+    const asking = await viewNow(page);
+    expect([asking.stands, asking.covered, asking.cannotPress, asking.tick], 'the walk waits while the session is asked').toEqual([true, true, 'true', 0]);
+    // No press is taken meanwhile: neither a second ask, nor the flat walk.
+    await page.keyboard.press('Enter');
+    await page.evaluate((id) => document.getElementById(id).click(), FIRST_VIEW_IDS.onScreen);
+    await framesPass(page, 12);
+    const still = await viewNow(page);
+    expect([still.stands, still.covered, still.tick]).toEqual([true, true, 0]);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(1);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('a browser that does not say within the bound whether it offers one is taken as offering none: the session\'s parts stay away, and Begin starts the flat walk', async () => {
+    const { page, said } = await openAt('', { init: [SILENT] });
+    await lineGone(page);
+    const now = await viewNow(page);
+    expect(now.session).toBe(false);
+    expect(now.buttons).toEqual([FIRST_VIEW_IDS.begin, FIRST_VIEW_IDS.how, FIRST_VIEW_IDS.credits]);
+    expect(SESSION_ANSWER_MS).toBe(2000);
+    await page.keyboard.press('Enter');
+    await waitOnPage(page, () => window.showcase.state().tick > 0);
+    expect((await viewNow(page)).stands).toBe(false);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+});
+
+describe('the lead\'s word SP-3: the world first, then the walker\'s own start', () => {
+  it('no button enters a headset before the world is ready: the old panel\'s button is shown at a review address and takes no press and no key, Begin at a plain address is shown and takes none; once the world is ready each enters at its press', async () => {
+    // A review address: the old start panel is shown as soon as the browser offers a session, and the world is not ready.
+    const review = await openAt('?mode=live', { init: [READY_HELD, OFFERED] });
+    await waitOnPage(review.page, () => document.getElementById('startPanel').getClientRects().length > 0);
+    const old = () => review.page.evaluate(() => {
+      const button = document.getElementById('enter');
+      const box = button.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const top = document.elementFromPoint(x, y);
+      return { x, y, shown: box.width > 0 && box.height > 0, inert: document.getElementById('startPanel').hasAttribute('inert'), top: top ? top.id || top.tagName : null, focus: document.activeElement ? document.activeElement.id || document.activeElement.tagName : null, asked: window.sessionsAsked, line: !document.getElementById('loading').hidden };
+    });
+    const before = await old();
+    expect([before.shown, before.inert, before.line], 'shown, inert, and the loading line still stands').toEqual([true, true, true]);
+    expect(before.top, 'the button is not what a pointer meets at its own place').not.toBe('enter');
+    // A real press of the pointer at the button's place, and the keys that would reach and press it.
+    await review.page.mouse.click(before.x, before.y);
+    for (let n = 0; n < 4; n += 1) {
+      await review.page.keyboard.press('Tab');
+      expect((await old()).focus, 'Tab does not reach the button').not.toBe('enter');
+      await review.page.keyboard.press('Enter');
+      await review.page.keyboard.press('Space');
+    }
+    await framesPass(review.page, 6);
+    const pressed = await old();
+    expect(pressed.asked, 'no session was asked before the world is ready').toBe(0);
+    expect((await viewNow(review.page)).notice).toBe(null);
+    // The world is ready: the same press at the same place enters (here the stub refuses, and the page says so).
+    await review.page.evaluate(() => window.letWorldBeReady());
+    await review.page.evaluate(() => window.showcase.ready);
+    await waitOnPage(review.page, () => !document.getElementById('startPanel').hasAttribute('inert'));
+    const ready = await old();
+    expect([ready.shown, ready.inert, ready.top]).toEqual([true, false, 'enter']);
+    await review.page.mouse.click(ready.x, ready.y);
+    await waitOnPage(review.page, () => window.sessionsAsked === 1);
+    await review.page.context().close();
+
+    // A plain address: Begin is shown and holds the focus, and neither the pointer nor a key presses it before the world is ready.
+    const plain = await openAt('', { init: [READY_HELD, OFFERED] });
+    await waitOnPage(plain.page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.session);
+    const begin = await plain.page.evaluate((id) => { const box = document.getElementById(id).getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; }, FIRST_VIEW_IDS.begin);
+    await plain.page.mouse.click(begin.x, begin.y);
+    await plain.page.keyboard.press('Enter');
+    await plain.page.keyboard.press('Space');
+    await framesPass(plain.page, 6);
+    const held = await viewNow(plain.page);
+    expect([held.stands, held.beginShown, held.cannotPress, held.covered, held.tick]).toEqual([true, true, 'true', true, 0]);
+    expect(held.inert, 'the old panel lies under the first view, inert').toContain('startPanel');
+    expect(await plain.page.evaluate(() => window.sessionsAsked), 'no session was asked before the world is ready').toBe(0);
+    await plain.page.evaluate(() => window.letWorldBeReady());
+    await waitOnPage(plain.page, (id) => document.getElementById(id).getAttribute('aria-disabled') === 'false', FIRST_VIEW_IDS.begin);
+    await plain.page.mouse.click(begin.x, begin.y);
+    await waitOnPage(plain.page, () => window.sessionsAsked === 1);
+  }, TEST_MS);
+
+  it('the walk waits for the walker in a headset: Begin enters the session from its press, no tick runs before the session\'s first frame, and the first tick is run by a frame of the session', async () => {
+    const { page, said } = await openAt('', { init: [`(${framesHeld})();`, EMULATOR] });
+    await waitOnPage(page, () => Boolean(window.showcase && window.showcase.ready));
+    await page.evaluate(() => window.showcase.ready);
+    await framesUntilTheLineGoes(page);
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.session);
+    const now = () => page.evaluate(() => {
+      const device = window.showcase.info().world.headset;
+      return { tick: window.showcase.state().tick, inSession: device.inSession, frames: device.frames, asked: window.sessionsAsked, covered: document.getElementById('stage').classList.contains('covered') };
+    });
+    // Frames of the flat page before the press: the walk holds its start.
+    for (let n = 0; n < 5; n += 1) await frame(page);
+    expect(await now()).toEqual({ tick: 0, inSession: false, frames: 0, asked: 0, covered: true });
+    await page.keyboard.press('Enter');
+    await waitOnPage(page, () => window.showcase.info().world.headset.inSession === true);
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length === 0, FIRST_VIEW_IDS.view);
+    // The session is entered and no frame of it has run: the cover is gone, and the clock has not moved.
+    expect(await now()).toEqual({ tick: 0, inSession: true, frames: 0, asked: 1, covered: false });
+    // Frames are handed out one by one: the tick never moves before the device has read a frame of the session.
+    let read = await now();
+    const until = Date.now() + PAGE_WAIT_MS;
+    while (read.tick === 0) {
+      expect(Date.now(), `a tick ran within the frames handed out (${read.frames} read by the session)`).toBeLessThan(until);
+      await waitOnPage(page, () => window.framesWaiting() > 0);
+      await frame(page);
+      read = await now();
+    }
+    expect(read.inSession).toBe(true);
+    expect(read.frames, 'the first tick came with a frame of the session').toBeGreaterThan(0);
+    expect(read.asked).toBe(1);
+    expect((await viewNow(page)).notice).toBe(null);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('a refused press, with a stubbed refusal: one plain sentence in the notice, the page\'s words and then the fault\'s own message; the walk waits and the first view stands; the next press takes the notice away', async () => {
+    const { page, said } = await openAt('', { init: [OFFERED] });
+    await lineGone(page);
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.session);
+    await page.keyboard.press('Enter');
+    await waitOnPage(page, () => !document.getElementById('notice').hidden);
+    const refused = await viewNow(page);
+    expect(refused.notice.startsWith(`${copy.COULD_NOT_ENTER_WORDS} `)).toBe(true);
+    expect(refused.notice).toContain('the stub gives no session');
+    // The fault's own message is the one the console is told, as before.
+    const noted = told(said).filter((line) => line.includes('No session was entered. '));
+    expect(noted.length).toBe(1);
+    expect(refused.notice).toBe(`${copy.COULD_NOT_ENTER_WORDS} ${noted[0].slice(noted[0].indexOf('No session was entered. ') + 'No session was entered. '.length)}`);
+    // The walk waits: the first view stands with Begin to press again, the focus where it was, the cover on, no tick.
+    await framesPass(page, 12);
+    const waiting = await viewNow(page);
+    expect([waiting.stands, waiting.covered, waiting.cannotPress, waiting.focus, waiting.tick]).toEqual([true, true, 'false', FIRST_VIEW_IDS.begin, 0]);
+    // The notice lies over the first view: at its own place it is what a pointer meets.
+    expect(await page.evaluate(() => { const box = document.getElementById('notice').getBoundingClientRect(); const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2); return top ? top.id : null; })).toBe('notice');
+    // The next press of Begin takes the notice away inside the press; refused again, the sentence is written anew.
+    const inPress = await page.evaluate((id) => { document.getElementById(id).click(); return document.getElementById('notice').hidden; }, FIRST_VIEW_IDS.begin);
+    expect(inPress, 'the notice clears at the next press').toBe(true);
+    await waitOnPage(page, () => !document.getElementById('notice').hidden);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(2);
+    expect((await viewNow(page)).notice).toBe(refused.notice);
+    // The small button: the notice goes at its press, and the walk starts on the flat screen.
+    await page.focus(`#${FIRST_VIEW_IDS.onScreen}`);
+    await page.keyboard.press('Enter');
+    await waitOnPage(page, () => window.showcase.state().tick > 0);
+    const flat = await viewNow(page);
+    expect([flat.stands, flat.covered, flat.notice]).toEqual([false, false, null]);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(2);
+    // The old panel's button, now free: refused, the same sentence; at its next press the notice goes inside the press.
+    await page.evaluate(() => document.getElementById('enter').click());
+    await waitOnPage(page, () => !document.getElementById('notice').hidden);
+    expect((await viewNow(page)).notice).toBe(refused.notice);
+    expect(await page.evaluate(() => document.getElementById('notice').classList.contains('overFirstView'))).toBe(false);
+    expect(await page.evaluate(() => { document.getElementById('enter').click(); return document.getElementById('notice').hidden; })).toBe(true);
+    await waitOnPage(page, () => !document.getElementById('notice').hidden);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(4);
+    expect(told(said).every((line) => line.includes('No session was entered. ')), told(said).join(' | ')).toBe(true);
+  }, TEST_MS);
+});
+
+describe('where the walk cannot be walked', () => {
+  it('a screen that is touched and has no mouse, in a browser that offers no session: one sentence that names both ways in, nothing to press, and the world is not loaded', async () => {
+    const { page, asked } = await openAt('', { init: [TOUCHED] });
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
+    const now = await viewNow(page);
+    expect(now.sentence).toBe(copy.WALKED_ELSEWHERE_WORDS);
+    expect([now.stands, now.covered]).toEqual([true, true]);
+    expect(now.buttons, 'nothing to press').toEqual([]);
+    expect(now.beginShown).toBe(false);
+    expect(now.line, 'the loading line is gone: nothing loads').toBe(null);
+    expect(now.notice, 'the notice of the review menu stays away').toBe(null);
+    expect([now.nameIs, now.name], 'the heading stays').toEqual(['H1', CONFIG.name]);
+    expect(now.world).toBe(false);
+    // Not loaded: the page asked for its own file and its first script, and for nothing after them.
+    expect(asked.filter((path) => !atOnce.includes(path) && path !== '/favicon.ico')).toEqual([]);
+    // The page's ready is a failed one, in the same words, so that a tool that waits on it is told.
+    const ready = await page.evaluate(() => window.showcase.ready.then(() => 'ready', (e) => String(e.message ?? e)));
+    expect(ready).toBe(copy.WALKED_ELSEWHERE_WORDS);
+  }, TEST_MS);
+
+  it('the same screen in a browser that offers a session (a headset\'s own browser): the first view stands with Begin, and the world loads', async () => {
+    const { page } = await openAt('', { init: [TOUCHED, OFFERED] });
+    await lineGone(page);
+    const now = await viewNow(page);
+    expect(now.sentence).toBe(null);
+    expect([now.stands, now.cannotPress, now.session]).toEqual([true, 'false', true]);
+  }, TEST_MS);
+
+  it('no WebGL: one sentence and nothing to press; the fault\'s own words go to the console and the notice of the review menu stays away', async () => {
+    const { page, said } = await openAt('', { init: [NO_WEBGL] });
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
+    const now = await viewNow(page);
+    expect(now.sentence).toBe(copy.CANNOT_START_WORDS);
+    expect(now.buttons).toEqual([]);
+    expect([now.stands, now.line, now.notice]).toEqual([true, null, null]);
+    expect(said.length, 'the console holds the fault').toBeGreaterThan(0);
+  }, TEST_MS);
+
+  it('no WebGL at an address of the review menu: the notice says so in its own words, as before, and no first view stands', async () => {
+    const { page } = await openAt('?mode=live', { init: [NO_WEBGL] });
+    await waitOnPage(page, () => { const notice = document.getElementById('notice'); return Boolean(notice) && !notice.hidden; });
+    const now = await viewNow(page);
+    expect(now.stands).toBe(false);
+    expect(now.notice.startsWith(copy.CANNOT_START_WORDS) || /WebGL/.test(now.notice), now.notice).toBe(true);
+  }, TEST_MS);
+});

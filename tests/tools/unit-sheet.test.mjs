@@ -1,7 +1,9 @@
 // Tests of `npm run sheet -- --unit <unit>`: a unit's sheet made again from the config, the layout and the kit's lines it copies.
 // They run on a made-up repo held in memory; the last ones read the real one. No picture is read or made.
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { CONFIG_FILE, readConfig } from '../../tools/lib/config.mjs';
+import { CONFIG_FILE, ROOT, readConfig } from '../../tools/lib/config.mjs';
 import { lookSampleUnit } from '../../tools/lib/gate-core.mjs';
 import { AREA_LISTS, oneLine, overLines, readRaw, sheetAgain, tight, unitAreas } from '../../tools/lib/unit-sheet-core.mjs';
 import { SHEETS, partLine, repoFiles, runUnitSheet } from '../../tools/lib/unit-sheet-run.mjs';
@@ -424,5 +426,25 @@ describe('the sheet of the look sample as it is committed', () => {
   it('reads no file outside the repo', () => {
     expect(disk.read('../outside.md')).toBe(null);
     expect(disk.read('/etc/hostname')).toBe(null);
+  });
+});
+
+describe('the sheets of the units as they are committed', () => {
+  const disk = repoFiles();
+  // The sections a sheet holds, as the kit names them (kit/08-BUILD-ORDER.md, Phase 3: "The sheet holds the unit's rows of ..."). The gate
+  // reads the same sentence and fails a sheet that lacks one (tools/lib/gate-core.mjs, sheetOf); this holds every sheet to it without a gate asked.
+  const NINE = ['The route', 'Light by area', 'Air and surface effects by area', 'Mechanisms', 'Creatures', 'Materials', 'The units', 'Views no picture shows', 'Framing checks'];
+  const named = (((disk.read('kit/08-BUILD-ORDER.md') || '').match(/The sheet holds the unit's rows of `[^`]+` \(([^)]+)\)/) || [])[1] || '').split(/,\s*/).map((s) => s.trim()).filter(Boolean);
+  const sheets = readdirSync(join(ROOT, SHEETS)).filter((f) => f.endsWith('.md')).sort();
+  const headings = (file) => new Set((disk.read(`${SHEETS}/${file}`) || '').split('\n').filter((r) => /^## /.test(r)).map((r) => r.slice(3).trim()));
+
+  it('the kit names the nine sections of a sheet, and they are these', () => {
+    expect(named).toEqual(NINE);
+  });
+
+  it('every sheet under kit/sheets holds each of the nine as a heading, also where the unit has nothing of that kind', () => {
+    expect(sheets.length).toBeGreaterThan(0);
+    const lacking = sheets.map((file) => ({ file, lacks: NINE.filter((s) => !headings(file).has(s)) })).filter((r) => r.lacks.length > 0);
+    expect(lacking).toEqual([]);
   });
 });

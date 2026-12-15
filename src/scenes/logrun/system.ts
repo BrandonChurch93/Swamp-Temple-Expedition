@@ -15,6 +15,8 @@ import { actsFrom } from '../../walk/step.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { topOf } from '../../walk/geometry.ts';
 import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
+import { gritNext, gritOff } from '../escape/grit.ts';
+import { rattleNext, rattleOff } from '../escape/shudder.ts';
 import { areaOf, boundsOf, boxBetween, buildOf, follow, groundOf, grown, reachMarginM, report, slotAt, span, stateRow, swings, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 import { inSceneForm } from './takes.ts';
@@ -204,7 +206,9 @@ export const system: System<LogRunSlot> = {
     const met = report(tick, reachOf(slot, tick.world), (reach, row) => {
       slot = { ...withLogDown(slot, logs.length, logs.findIndex((l) => l.part === reach.id)), at: row.to };
     }, before.met);
-    return sunkAtTick(withMet(follow(mechanism, slot, tick.world, tick.table().at), met), before, tick);
+    // With the mark of the escape's shudder while the log run's named things rattle (../escape/shudder.ts).
+    // And with the marks of the bursts of grit that fall in the log run (../escape/grit.ts).
+    return gritNext(rattleNext(sunkAtTick(withMet(follow(mechanism, slot, tick.world, tick.table().at), met), before, tick), before, UNIT, tick), UNIT, tick);
   },
   moving(slot, tick, world): Moving {
     return {
@@ -219,7 +223,8 @@ export const system: System<LogRunSlot> = {
   // A set-back leaves the logs as they are: those that swing swing on, and a cut log stays down. One by the logs
   // themselves is counted, and at the count of the mercy the logs that hang give way.
   putBack(slot, back) {
-    const next = follow(mechanism, slot, back.world, back.row.to);
+    // The shudder's mark is taken away: every thing stands at its place again. The marks of the grit go with it.
+    const next = gritOff(rattleOff(follow(mechanism, slot, back.world, back.row.to)));
     const ours = areaOf(back.world.sources, UNIT).obstacles.some((o) => o.name === back.row.id);
     return ours ? withBacks(next, (next.backs ?? 0) + 1) : next;
   },

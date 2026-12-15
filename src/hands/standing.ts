@@ -42,5 +42,5 @@ export function standingSlot(world: World, slot: HandsSlot, standing: Standing):
     const pose = thing.place === 'hand' && held.length > 0 ? heldPose(world, tool, held.map((h) => hands[h].pose)) : thing.place === 'rides' ? ridePose(world, tool, body) : copy(thing.pose);
     things[tool.id] = { ...thing, pose };
   }
-  return { hands, things, body, rides, blade: null, light: null, messages: slot.messages, far: slot.far };
+  return { hands, things, body, rides, blade: null, light: null, messages: slot.messages, far: slot.far, ...(slot.stones === undefined ? {} : { stones: slot.stones }) };
 }

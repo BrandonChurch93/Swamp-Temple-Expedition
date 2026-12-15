@@ -5,6 +5,7 @@
 // whole of the layout's travel. A ring whose catch holds is drawn pulled, by the travel the layout gives it.
 // Once the walker is out of the temple all of it is drawn lower, by the metres the temple is down.
 import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
+import { withGrit } from '../escape/grit.ts';
 import { lowered } from '../escape/sinking.ts';
 import { drawThings, standIn } from '../logrun/blockout.ts';
 import { withMade } from './made.ts';
@@ -17,13 +18,14 @@ const sheetOf = (thing: DrawThing): DrawThing => (thing.is === 'standin' && thin
 
 export const drawing: FolderDrawing<FloodedSlot | undefined> = {
   slot: UNIT,
-  draw(part, _tick, world) {
+  draw(part, tick, world) {
     const slot = part ?? mechanism.rest(world);
     const sinkers = sinkersOf(world.sources, world.table);
     const held = heldAt(world, slot.at);
-    return withMade(world.sources, lowered(drawThings(world.sources, UNIT, (thing) => {
+    // After the room's things the bursts of grit that fall in it with the escape's small debris (../escape/grit.ts).
+    return withGrit(withMade(world.sources, lowered(drawThings(world.sources, UNIT, (thing) => {
       if (sinkers.some((s) => s.part === thing.part)) return [standIn(thing, sunkBy(slot, thing))];
       return held.includes(thing.part) ? [standIn(thing, pulledBy(world, slot.at, thing))] : undefined;
-    }), slot.sink)).map(sheetOf);
+    }), slot.sink)).map(sheetOf), part, tick, world);
   },
 };

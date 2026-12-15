@@ -37,6 +37,7 @@ import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase as openSite, recordOf, sha256, standInTake, writeOut } from './lib/capture.mjs';
+import { contextHolds } from './lib/page-context.mjs';
 import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { readToolState } from './lib/record.mjs';
 import { ofHead } from './lib/site-head.mjs';
@@ -141,6 +142,12 @@ async function main() {
     if (held) { await held.idle(); letThrough.push({ process: step.process, files: [...held.went], stillHeld: held.waiting() }); }
     if (record === null) record = recordOf(session, { drawnBy: readToolState() });
     loadedNow = await load(session);
+    // The question to the page whether its drawing context fell (tools/lib/page-context.mjs; the lead's ruling FC-16 of
+    // Dec 14, 2026, point 3a): once for every process, behind the door and before its first frame, and behind every
+    // frame, behind the reading of the hands. A fallen context ends the run in words before anything is written: its
+    // frame is compared with none. (The page's own error of a lost context is another thing: that draw is made once
+    // more in a fresh process, as before; tools/lib/redraw-core.mjs.)
+    await contextHolds(session, 'before the first frame');
     takeIds.push(loadedNow.id);
   };
   for (const [n, step] of plan.entries()) {
@@ -161,6 +168,7 @@ async function main() {
         });
         if (redrawn) redraws.push({ process: step.process, how: step.how, index });
         await mayKeep(opened, loadedNow, index, { given });
+        await contextHolds(opened, `behind frame ${index}`);
         draws.push({ how: step.how, process: step.process, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
         say(`  ${`process ${step.process}, ${step.how}:`.padEnd(25)} frame ${index}  ${d.sha256}  ${d.seconds.toFixed(2)} s`);
       }
