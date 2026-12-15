@@ -14,6 +14,7 @@ export const pageFiles = [
   'tests/hands/emulator.test.mjs',
   'tests/hands/page.test.mjs',
   'tests/hands/reading.test.mjs',
+  'tests/hands/route-emulator.test.mjs',
   'tests/tools/determinism.test.mjs',
   'tests/tools/preset.test.mjs',
   'tests/tools/seq.test.mjs',
