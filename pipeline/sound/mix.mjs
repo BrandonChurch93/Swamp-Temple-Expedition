@@ -74,7 +74,13 @@ function readPacks(slices, packsDir, sampleRate) {
   for (const file of files) {
     const path = join(packsDir, file);
     if (!existsSync(path)) throw new Error(`the pack ${file} of the index is not in the folder ${packsDir}`);
-    const sound = decodeFile(path);
+    // A pack that is not read is named here: the decoder's own row names it only where its program happens to (the lead's ruling SB-40 of Dec 14, 2026, point 4 (i)).
+    let sound;
+    try {
+      sound = decodeFile(path);
+    } catch (e) {
+      throw new Error(`the pack ${file} of the index is not read: ${e instanceof Error ? e.message : String(e)}`);
+    }
     if (sound.channels.length !== 1) throw new Error(`the pack ${file} holds ${sound.channels.length} channels: a pack of the world holds one`);
     if (sound.sampleRate !== sampleRate) throw new Error(`the pack ${file} runs at ${sound.sampleRate} samples a second, and the index names ${sampleRate}`);
     packs.set(file, sound.channels[0]);

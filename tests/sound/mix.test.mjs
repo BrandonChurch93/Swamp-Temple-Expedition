@@ -527,12 +527,12 @@ describe('the command as it is started, by node and its path', () => {
   // refuses in two places: its first program cannot read the file, or its second cannot decode it. One case for each
   // (the lead's ruling SB-38 of Dec 14, 2026, point 2 (d)). Both refusals begin with the same words, so each run is
   // laid under the trap with a log of its own, and the log tells which of the two programs were asked.
-  const notAWave = (name, bytes) => {
+  const notAWave = (name, bytes, file = `${name}.pack`) => {
     const folder = join(dir, `packs-${name}`);
     spawnSync('mkdir', ['-p', folder]);
-    writeFileSync(join(folder, `${name}.pack`), bytes);
+    writeFileSync(join(folder, file), bytes);
     const indexFile = join(dir, `index-${name}.json`);
-    writeFileSync(indexFile, JSON.stringify(madeIndex(`${name}.pack`)));
+    writeFileSync(indexFile, JSON.stringify(madeIndex(file)));
     const trapLog = join(dir, `trap-${name}.jsonl`);
     const none = join(dir, `out-${name}`);
     const run = start(['--packs', folder, '--out', none, '--take', TAKE, '--index', indexFile], { trap: trapLog });
@@ -561,6 +561,29 @@ describe('the command as it is started, by node and its path', () => {
     expect(existsSync(none)).toBe(false);
     expect(asked).toEqual([['spawnSync', 'ffprobe', 'started'], ['spawnSync', 'ffmpeg', 'started']]);
     expect(entries.filter((e) => e.kind === 'network')).toEqual([]);
+  });
+
+  // The lead's ruling SB-40 of Dec 14, 2026, point 4 (i): "The row the command prints at a pack that is no wave file and does not decode does not name the pack: MEND IT, so that the row names the pack's file." And SB-42, point 2 (a): "the refusal names the pack, as the rows beside it do."
+  it('the row of a pack that is not read names the pack\'s file: at each of the two places the decoder refuses, and at a file with a wave file\'s name that is none, which no program is asked for', () => {
+    const words = notAWave('words-named', Buffer.from('these are words and no sound\n'.repeat(64)));
+    const strangeBytes = Buffer.from(tones());
+    strangeBytes.writeUInt16LE(0x7777, 20);
+    const strange = notAWave('strange-named', strangeBytes);
+    const noWave = notAWave('no-wave', Buffer.from('these are words and no sound\n'.repeat(64)), 'no-wave.wav');
+    expect(words.run.stderr).toContain('the pack words-named.pack of the index is not read: the file does not decode: ');
+    expect(strange.run.stderr).toContain('the pack strange-named.pack of the index is not read: the file does not decode: ');
+    expect(noWave.run.stderr).toContain('the pack no-wave.wav of the index is not read: not a WAV file');
+    // The pack is named once in the row, by the command, whatever the program's own row holds.
+    for (const [made, file] of [[words, 'words-named.pack'], [strange, 'strange-named.pack'], [noWave, 'no-wave.wav']]) {
+      expect(made.run.status, made.run.stderr).toBe(ANY_OTHER_FAULT);
+      expect(made.run.stderr.split(`the pack ${file} of the index is not read: `).length, file).toBe(2);
+      expect(made.run.stderr.trim().endsWith('Nothing is written.'), file).toBe(true);
+      expect(existsSync(made.none), file).toBe(false);
+      expect(made.entries.filter((e) => e.kind === 'network'), file).toEqual([]);
+    }
+    expect(words.asked).toEqual([['spawnSync', 'ffprobe', 'started']]);
+    expect(strange.asked).toEqual([['spawnSync', 'ffprobe', 'started'], ['spawnSync', 'ffmpeg', 'started']]);
+    expect(noWave.asked).toEqual([]);
   });
 
   it('by reading: of the files of this tree the command loads by its import rows, none calls the sound service, buys, or asks the tree on GitHub; none holds a fetch or an address; the modules they name beside are node\'s own, none of which opens an address, and the build tool that loads the page\'s code', () => {
