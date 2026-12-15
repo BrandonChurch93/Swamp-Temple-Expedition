@@ -856,4 +856,29 @@ describe('the film tier and the copy into deliver/', () => {
     expect([shaOf(`${part}/${names.loop.name}`), shaOf(`${part}/${names.screenshot.name}${PART}`)]).toEqual([made2.loop.sha256, made2.screenshot.sha256]);
     expect(listOf(`${folderOf('nolink-one')}/film`)).not.toContain(LOOP_DELIVER_RECORD);
   });
+
+  it('refuses a file that stood under its delivery name, was its source at the first look and is not at the second: it stays where it lies, and no record is written', async () => {
+    const names = loopNames({ config: configOf(filmReady), width: W, height: H });
+    const folder = `${folderOf('turned')}/film`; const deliver = deliverOf('turned');
+    const made = await run('turned', { go: true, tier: 'film', source: 'view' }, { over: filmReady });
+    const loopTo = `${deliver}/${names.loop.name}`; const shotTo = `${deliver}/${names.screenshot.name}`;
+    // The loop stands under its delivery name before the run and is its source; the screenshot does not stand there yet.
+    mkdirSync(rootPath(deliver), { recursive: true });
+    copyFileSync(rootPath(made.loop.file), rootPath(loopTo));
+    expect(shaOf(loopTo)).toBe(made.loop.sha256);
+    // A copier handed in by the test: it copies as the system does, and while it does another hand changes one byte of the loop that stood there.
+    const asked = [];
+    const turning = (from, to) => { asked.push(to); copyFileSync(from, to, constants.COPYFILE_EXCL); const bytes = readFileSync(rootPath(loopTo)); bytes[bytes.length - 1] ^= 1; writeFileSync(rootPath(loopTo), bytes); };
+    const refusal = await refusalOf(run('turned', { deliver: true, tier: 'film' }, { over: filmReady, copier: turning }));
+    const changed = shaOf(loopTo);
+    expect(changed).not.toBe(made.loop.sha256);
+    expect(refusal?.message).toBe(`loop --deliver stops: the portfolio loop at ${loopTo} is not its source ${made.loop.file}: the sha256 of the copy is ${changed} and its source's ${made.loop.sha256}. It stays where it lies, for this tool removes no file there and of names takes off its own ${PART} name alone; it is NOT proven, and no record of it was written.`);
+    // One copy was asked of the copier, the screenshot's, and the loop that stood there was not copied again.
+    expect(asked).toEqual([rootPath(`${shotTo}${PART}`)]);
+    // The changed file stays where it lies, as long as it was; the screenshot stands under its name and is its source; no name of the tool's own is left.
+    expect(listOf(deliver)).toEqual([names.loop.name, names.screenshot.name].sort());
+    expect(readFileSync(rootPath(loopTo)).length).toBe(made.loop.bytes);
+    expect(shaOf(shotTo)).toBe(made.screenshot.sha256);
+    expect(listOf(folder)).not.toContain(LOOP_DELIVER_RECORD);
+  });
 });
