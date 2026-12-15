@@ -24,6 +24,7 @@
 // frame is kept no page is opened. A frame is written before its row is: a frame cut short has no row and is drawn again.
 //
 // It opens one page for a chunk and closes it behind the chunk. The lanes of a run are the command's (film-run.mjs).
+// Where a gate of the memory is handed in (the trial's: tools/lib/page-memory.mjs), no page is opened before it is passed.
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { rootPath } from './config.mjs';
@@ -112,10 +113,12 @@ export function chunkFaults({ chunk, settings, read = null }) {
  * The drawer. `load()` gives the capture module ({ openShowcase, loadTake, drawFrame }), behind the door of the head
  * where it runs as a command, and is asked only once a page is needed; `readTake(path)` gives the walk's take file as
  * read ({ take, sha256 }: tools/lib/stress-run.mjs, readWalkTake) and may be awaited; `room()`, where one is handed
- * in, is asked before every frame and throws where the disk is short; `say(line)` takes the rows of words.
+ * in, is asked before every frame and throws where the disk is short; `say(line)` takes the rows of words; `gate`,
+ * where one is handed in ({ enter(who) } resolving to a release: tools/lib/page-memory.mjs), is passed before a page
+ * is opened and released behind it: it waits where one more page does not fit in memory and refuses where none does.
  * Returns `draw(chunk, settings)`, which gives { id, frames, drawn, kept, seconds: [each frame drawn] }.
  */
-export function filmDrawer({ load, readTake, room = () => {}, say = () => {} }) {
+export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, gate = null }) {
   if (typeof load !== 'function' || typeof readTake !== 'function') throw new Error('the drawer of the film is handed the page\'s side (load) and the reader of a take (readTake)');
   return async function draw(chunk, settings) {
     const refuse = (faults) => { throw new Error(`chunk ${chunk?.id}: nothing of it is drawn: ${faults.join('; ')}`); };
@@ -140,7 +143,11 @@ export function filmDrawer({ load, readTake, room = () => {}, say = () => {} }) 
     if (todo.length === 0) return { id: chunk.id, frames: chunk.frames, drawn: 0, kept: kept.length, seconds };
 
     const capture = await load();
-    const page = await openTake({ capture, take: read.take, width: settings.width, height: settings.height, tier: settings.tier });
+    // The gate of the memory, where one is handed in (tools/lib/page-memory.mjs; the trial hands one in): passed before
+    // the page is opened, and given back once the page is closed, whatever became of the chunk.
+    const release = gate ? await gate.enter(`chunk ${chunk.id}`) : () => {};
+    let page;
+    try { page = await openTake({ capture, take: read.take, width: settings.width, height: settings.height, tier: settings.tier }); } catch (error) { release(); throw error; }
     try {
       for (const i of todo) {
         room();
@@ -161,7 +168,7 @@ export function filmDrawer({ load, readTake, room = () => {}, say = () => {} }) 
       }
       throw error;
     } finally {
-      await page.close();
+      try { await page.close(); } finally { release(); }
     }
     return { id: chunk.id, frames: chunk.frames, drawn: todo.length, kept: kept.length, seconds };
   };

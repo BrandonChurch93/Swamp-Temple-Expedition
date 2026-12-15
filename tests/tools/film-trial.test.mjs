@@ -11,7 +11,8 @@ import { filmRunSettings } from '../../tools/lib/film-command.mjs';
 import { chunkPlan, encodeArgs, proofFrames } from '../../tools/lib/film-core.mjs';
 import { finishChunk } from '../../tools/lib/film-run.mjs';
 import { encodePng } from '../../tools/lib/png.mjs';
-import { TRIAL_FOLDER, TRIAL_PROOF_EVERY, TRIAL_QUALITY_AT, TRIAL_WORDS, trialConfig, trialFaults, trialQuality } from '../../tools/film-trial.mjs';
+import { pageMemoryGb } from '../../tools/lib/page-memory.mjs';
+import { TRIAL_FOLDER, TRIAL_PROOF_EVERY, TRIAL_QUALITY_AT, TRIAL_WORDS, trialConfig, trialFaults, trialLanes, trialQuality } from '../../tools/film-trial.mjs';
 
 const real = readConfig();
 const FLAGS = { tier: 'rough', cut: 'out/work/film/trial/made-up/MADE-UP.cut.json', takes: 'out/work/film/trial/made-up/MADE-UP.takes.json' };
@@ -139,6 +140,50 @@ describe('the trial proves every frame of every chunk (the lead\'s ruling FC-17,
       const record = finishChunk({ settings: coarse, chunk, args: bent('10') });
       expect(record.proof).toMatchObject({ pass: true, frames: 2 });
     }, 60000);
+  });
+});
+
+describe('the lanes of a trial, by what fits in memory (the lead\'s ruling FC-15, point 4)', () => {
+  it('reads the memory of a page from the trial\'s own block, which the trial\'s copy of the config still holds', () => {
+    expect(pageMemoryGb(real)).toBe(5);
+    expect(pageMemoryGb(trialConfig(real))).toBe(5);
+    expect(real.work.renderPageMemoryGb).toBeUndefined();
+  });
+
+  it('lowers --lanes to what fits and hands the command the lowered flag, in words', () => {
+    const flags = { cut: 'made-up.json', takes: 'takes.json', tier: 'rough', lanes: '2' };
+    const got = trialLanes({ flags, processes: 2, availableGb: 7, pageGb: 5 });
+    expect(got.flags).toEqual({ ...flags, lanes: 1 });
+    expect(got.lanes).toBe(1);
+    expect(got.words).toBe('the lanes of this run are 1: the least of the flag (2), work.renderProcessesPerMachine (2) and what fits (7.00 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb), so 1 page(s) fit)');
+    // The flags handed in are not changed.
+    expect(flags.lanes).toBe('2');
+  });
+
+  it('lowers the config\'s count too where no --lanes was given, and leaves the flags as they came where all fit', () => {
+    const flags = { cut: 'made-up.json', takes: 'takes.json', tier: 'rough' };
+    expect(trialLanes({ flags, processes: 2, availableGb: 7, pageGb: 5 })).toMatchObject({ flags: { ...flags, lanes: 1 }, lanes: 1 });
+    const roomy = trialLanes({ flags, processes: 2, availableGb: 30, pageGb: 5 });
+    expect(roomy.flags).toBe(flags);
+    expect(roomy.lanes).toBe(2);
+    const one = { ...flags, lanes: '1' };
+    expect(trialLanes({ flags: one, processes: 2, availableGb: 30, pageGb: 5 }).flags).toBe(one);
+  });
+
+  it('refuses in words where not even one page fits; a plan says so and goes on, for it opens no page', () => {
+    const flags = { cut: 'made-up.json', takes: 'takes.json', tier: 'rough', lanes: '1' };
+    expect(() => trialLanes({ flags, processes: 2, availableGb: 3.5, pageGb: 5 })).toThrow('no page is opened: 3.50 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb), so 0 page(s) fit: not even one');
+    const plan = trialLanes({ flags: { ...flags, plan: true }, processes: 2, availableGb: 3.5, pageGb: 5, plan: true });
+    expect(plan.lanes).toBe(0);
+    expect(plan.flags.lanes).toBe('1');
+    expect(plan.words).toMatch(/not even one\. A run would refuse here; --plan opens no page and goes on$/);
+  });
+
+  it('leaves a --lanes the command refuses to the command, in its words', () => {
+    for (const lanes of ['0', '3', 'two', '1.5', true, '']) {
+      const flags = { tier: 'rough', lanes };
+      expect(trialLanes({ flags, processes: 2, availableGb: 7, pageGb: 5 })).toEqual({ flags, lanes: null, words: null });
+    }
   });
 });
 

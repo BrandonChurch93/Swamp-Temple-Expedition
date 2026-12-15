@@ -299,6 +299,94 @@ describe('the drawer of a chunk of the film', () => {
       expect(page.calls.closed).toBe(1);
     });
   });
+
+  describe('with the gate of the memory handed in (the trial\'s: tools/lib/page-memory.mjs)', () => {
+    /** A stand-in gate that writes into the page's own order: 'gate in' when it is passed, 'gate out' at its release. */
+    const gateOf = (page, { refuse = null } = {}) => {
+      const gate = { asked: [], released: 0 };
+      gate.enter = async (who) => {
+        gate.asked.push(who);
+        if (refuse) throw new Error(`${who}: ${refuse}`);
+        page.order.push('gate in');
+        return () => { gate.released += 1; page.order.push('gate out'); };
+      };
+      return gate;
+    };
+
+    it('passes the gate before the page is opened and gives it back behind the page\'s closing', async () => {
+      const page = standIn();
+      const gate = gateOf(page);
+      const chunk = chunkOf('gate', { frames: 2, from: 10 });
+      expect(await drawerOf(page, { gate })(chunk, settings)).toMatchObject({ drawn: 2, kept: 0 });
+      expect(gate.asked).toEqual(['chunk s01']);
+      expect([page.order.indexOf('gate in') < page.order.indexOf('open'), page.order.at(-2), page.order.at(-1)]).toEqual([true, 'close', 'gate out']);
+      expect(gate.released).toBe(1);
+    });
+
+    it('opens no page and draws nothing where the gate refuses, in the gate\'s words', async () => {
+      const page = standIn();
+      const gate = gateOf(page, { refuse: 'no page is opened: 3.50 GB of memory are free and one page of the world holds 5 GB (tools.film.trial.pageMemoryGb): not even one fits' });
+      const chunk = chunkOf('gate-refused', { frames: 2, from: 10 });
+      await expect(drawerOf(page, { gate })(chunk, settings)).rejects.toThrow(/^chunk s01: no page is opened: 3\.50 GB of memory are free/);
+      expect([page.calls.open.length, page.calls.frames, page.calls.closed]).toEqual([0, [], 0]);
+      expect(names(chunk)).toEqual([]);
+    });
+
+    it('gives the gate back where the context fell under the chunk, and where the page stopped', async () => {
+      const fell = standIn({ fallAt: 11 });
+      const gateA = gateOf(fell);
+      await expect(drawerOf(fell, { gate: gateA })(chunkOf('gate-fell', { frames: 3, from: 10 }), settings)).rejects.toBeInstanceOf(ContextFell);
+      expect([gateA.released, fell.calls.closed, fell.order.at(-1)]).toEqual([1, 1, 'gate out']);
+      const stopped = standIn({ stopAt: 11 });
+      const gateB = gateOf(stopped);
+      await expect(drawerOf(stopped, { gate: gateB })(chunkOf('gate-stopped', { frames: 3, from: 10 }), settings)).rejects.toThrow('the page stopped at frame 11');
+      expect([gateB.released, stopped.calls.closed, stopped.order.at(-1)]).toEqual([1, 1, 'gate out']);
+    });
+
+    it('gives the gate back where the page cannot be opened for the take', async () => {
+      const heavy = standIn({ world: { reachedBy: { world: 'scene=world' }, state: true, drawn: false } });
+      const gate = gateOf(heavy);
+      await expect(drawerOf(heavy, { gate })(chunkOf('gate-heavy', { frames: 2, from: 10 }), settings)).rejects.toThrow();
+      expect(gate.asked).toEqual(['chunk s01']);
+      expect(gate.released).toBe(1);
+      expect(heavy.calls.frames).toEqual([]);
+    });
+
+    it('does not ask the gate where every frame of the chunk is kept, nor where the chunk is refused: no page is opened there', async () => {
+      const chunk = chunkOf('gate-kept', { frames: 2, from: 10 });
+      await drawerOf(standIn())(chunk, settings);
+      const page = standIn();
+      const gate = gateOf(page);
+      expect(await drawerOf(page, { gate })(chunk, settings)).toMatchObject({ drawn: 0, kept: 2 });
+      await expect(drawerOf(page, { gate })(chunkOf('gate-view', { frames: 2, from: 10, take: { view: 'camera' } }), settings)).rejects.toThrow(/nothing of it is drawn/);
+      expect([gate.asked, page.calls.loaded, page.calls.open.length]).toEqual([[], 0, 0]);
+    });
+
+    it('with the real gate, draws the chunks of two lanes one page at a time where one page fits', async () => {
+      const { pageGate } = await import('../../tools/lib/page-memory.mjs');
+      const pages = [standIn(), standIn()];
+      const order = [];
+      const said = [];
+      let open = 0;
+      const gate = pageGate({ pageGb: 5, available: () => 7 - 4.5 * open, say: (line) => said.push(line) });
+      // Every page tells the case when it opens and closes; `open` is the memory the stand-in machine holds.
+      const loadOf = (page, name) => async () => {
+        const capture = await page.load();
+        return { ...capture, async openShowcase(options) { const session = await capture.openShowcase(options); open += 1; order.push(`${name} opens`); return { ...session, async close() { await session.close(); open -= 1; order.push(`${name} closes`); } }; } };
+      };
+      const one = { ...chunkOf('gate-lane-a', { frames: 2, from: 10 }), id: 'a' };
+      const two = { ...chunkOf('gate-lane-b', { frames: 2, from: 20 }), id: 'b' };
+      const got = await Promise.all([
+        filmDrawer({ load: loadOf(pages[0], 'a'), readTake, gate })(one, settings),
+        filmDrawer({ load: loadOf(pages[1], 'b'), readTake, gate })(two, settings),
+      ]);
+      expect(got.map((row) => row.drawn)).toEqual([2, 2]);
+      expect(order).toEqual(['a opens', 'a closes', 'b opens', 'b closes']);
+      // Lane b asks while lane a's page is passed but not opened yet: the machine still says 7 GB, and the reckoning holds b back.
+      expect(said).toEqual(['chunk b waits: 1 page(s) are open and one more does not fit (7.00 GB free now, 2.00 GB by the reckoning of 5 GB a page, tools.film.trial.pageMemoryGb); it goes on when a page is closed', 'chunk b goes on: a page was closed and one fits now']);
+      expect(gate.open()).toBe(0);
+    });
+  });
 });
 
 describe('the film command with the drawer handed in, on frames made by code', () => {

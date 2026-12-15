@@ -21,6 +21,9 @@
 // so every frame of every chunk is held against its frame as drawn, by the limits as they stand. A chunk with one
 // frame beyond a limit does not enter the join; the words name the frame, the channel and the number.
 //   --lanes   how many chunks are drawn at once: a whole number, at most work.renderProcessesPerMachine.
+//             The trial draws in fewer where fewer pages fit in memory (tools/lib/page-memory.mjs,
+//             `tools.film.trial.pageMemoryGb`): a lane waits where a second page does not fit, and the trial refuses
+//             in words where not even one does.
 //   --plan    says what stands, what would be drawn and why, and in which lanes. Draws and writes nothing.
 //
 // WHAT IS DRAWN AND WHAT IS NOT stands in tools/lib/film-draw.mjs and is said by every run in words: the walker's
@@ -34,6 +37,7 @@ import { LIST_PATH } from './lib/cut-run.mjs';
 import { filmCommand, filmRunSettings } from './lib/film-command.mjs';
 import { diskFault } from './lib/film-core.mjs';
 import { filmDrawer, undrawnWords } from './lib/film-draw.mjs';
+import { PAGE_MEMORY_AT, availableMemoryGb, lanesThatFit, pageGate, pageMemoryGb } from './lib/page-memory.mjs';
 import { readStanding, runFilm } from './lib/film-run.mjs';
 import { readWalkTake } from './lib/stress-run.mjs';
 
@@ -80,6 +84,26 @@ export function trialConfig(config) {
   };
 }
 
+/**
+ * The lanes of a trial, by what fits in memory (the lead's ruling FC-15 of Dec 14, 2026, point 4): the least of
+ * --lanes, of `processes` (work.renderProcessesPerMachine) and of the pages of `pageGb` that fit in `availableGb`.
+ * Returns { flags, lanes, words }: the flags as the film command gets them (--lanes lowered where fewer fit, else as
+ * they came), the count, and the row of words. A --lanes the command refuses is left to the command, in its words
+ * (`words` is then null). Where not even one page fits it throws in words; with `plan` it says so and goes on, for
+ * a plan opens no page.
+ */
+export function trialLanes({ flags, processes, availableGb, pageGb, plan = false }) {
+  const given = flags.lanes;
+  const asked = given === undefined ? undefined : (typeof given === 'number' ? given : (typeof given === 'string' && /^\d+$/.test(given) ? Number(given) : NaN));
+  if (asked !== undefined && (!Number.isInteger(asked) || asked < 1 || asked > processes)) return { flags, lanes: null, words: null };
+  const fit = lanesThatFit({ asked, processes, availableGb, pageGb });
+  if (fit.lanes === 0) {
+    if (!plan) throw new Error(fit.words);
+    return { flags, lanes: 0, words: `${fit.words}. A run would refuse here; --plan opens no page and goes on` };
+  }
+  return { flags: fit.lanes < (asked ?? processes) ? { ...flags, lanes: fit.lanes } : flags, lanes: fit.lanes, words: fit.words };
+}
+
 /** What the trial refuses of its flags, before anything is read: [] where nothing. `root` is the tree's root. */
 export function trialFaults({ flags, root = rootPath() }) {
   const faults = [];
@@ -115,10 +139,16 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
     say(`film-trial: the quality of this trial is ${quality}, the trial's own (${TRIAL_QUALITY_AT}); the rough cut's (film.roughCut.quality, ${JSON.stringify(read.film?.roughCut?.quality ?? null)}) and the film's (tools.film.quality, ${JSON.stringify(read.tools?.film?.quality ?? null)}) are not the trial's and stay as they are.`);
     const room = () => { const fault = diskFault({ freeGb: freeDiskGb(), needGb: settings.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
     // The page's side is asked for only once a chunk has a frame to draw, and stands behind the door of the head.
+    // The memory of a page (tools/lib/page-memory.mjs): the lanes are the least of the flag, the config and what fits;
+    // a lane waits where a second page does not fit, and the trial refuses where not even one does.
+    const pageGb = pageMemoryGb(read);
+    const lanes = trialLanes({ flags, processes: settings.processes, availableGb: availableMemoryGb(), pageGb, plan: flags.plan === true });
+    if (lanes.words) say(`film-trial: ${lanes.words}.`);
+    const gate = pageGate({ pageGb, available: availableMemoryGb, say: (line) => say(`film-trial: ${line}`) });
     const load = async () => { const [capture, { captureOfHead }] = await Promise.all([import('./lib/capture.mjs'), import('./lib/site-head.mjs')]); return captureOfHead(capture); };
     const started = process.hrtime.bigint();
     const done = await filmCommand({
-      flags,
+      flags: lanes.flags,
       config,
       cutList: readJson(flags.cut, 'the made-up cut list'),
       takesList: readJson(flags.takes, 'the list of takes'),
@@ -126,7 +156,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
       sha256OfTake: (path) => (existsSync(rootPath(path)) ? sha256OfFile(rootPath(path)) : null),
       standing: readStanding,
       run: runFilm,
-      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say }),
+      draw: filmDrawer({ load, readTake: (path) => readWalkTake(rootPath(path)), room, say, gate }),
       undrawn: [undrawnWords()],
       freeGb: () => freeDiskGb(),
       when: () => mountainTime(),
