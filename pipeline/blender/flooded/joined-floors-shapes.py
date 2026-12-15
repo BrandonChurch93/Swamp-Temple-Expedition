@@ -36,10 +36,15 @@ behind the floor's end that stands out of the wall to the floor's other end. Bef
 stands out of the wall and the row is cut short, a fourth row of the same name closes the ground at the wall's foot:
 from the floor's end to `bed.intoM` inside the third row, across the same width, its top `lowM` under the top of the
 floor one stands on before the wall (`floorBefore`, a solid of the layout, read there by its name), so that nothing
-of it stands over that floor and no look down at the wall's worn foot ends on nothing. The script stops where the
-floor does not stand out of the wall at one end alone, where `shortM` does not reach behind the wall's face, or
-where the floor before the wall does not lie under the floor's end with its top between the floor's foot and the
-third row's top.
+of it stands over that floor and no look down at the wall's worn foot ends on nothing. With `cutBackM` (the lead's
+ruling FF-26 of Dec 14, 2026, point 4: that row's top must not lie in the plane of the lower floor's worn top where
+the two overlap in plan) the fourth row begins `cutBackM` behind the floor's end, clear of the lower floor in plan,
+and a fifth row of the same name, the lip, closes the ground it leaves: from the floor's end to `bed.intoM` inside
+the fourth row, across the same width, its top `lipLowM` under the top of the floor before the wall. Without
+`cutBackM` the four rows are laid as they were. The script stops where the floor does not stand out of the wall at
+one end alone, where `shortM` does not reach behind the wall's face, where the floor before the wall does not lie
+under the floor's end with its top between the floor's foot and the third row's top, or where the lip does not lie
+between the floor's foot and the fourth row's top with some of the fourth row left behind it.
 
     python3 joined-floors-shapes.py <the flooded room's shapes.json> <the file to write> <joined-floors-beside.json> <world/layout.json>
 """
@@ -96,10 +101,17 @@ if len(sys.argv) > 3:
         if not (f['centre'][2] - f['size'][2] / 2 < end <= f['centre'][2] + f['size'][2] / 2 and all(abs(x - f['centre'][0]) <= f['size'][0] / 2 for x in (inner, far)) and foot < low < top):
             raise SystemExit(f"{row['name']}: {under['floorBefore']} does not lie under the floor's end, across its width under the wall, with its top between the floor's foot and the bed's top")
         d0, d1 = (z0, u0 + bed['intoM']) if out_low else (u1 - bed['intoM'], z1)
+        back = under.get('cutBackM', 0.0)                                    # the fourth row cut back from the floor's end, and the lip that closes the ground it leaves
+        if back:
+            lip = f['centre'][1] + f['size'][1] / 2 - under['lipLowM']
+            if not (0 < back and back + bed['intoM'] < d1 - d0 and foot < lip < low): raise SystemExit(f"{row['name']}: the lip must lie between the floor's foot and the fourth row's top, and `cutBackM` with `bed.intoM` must leave some of the fourth row behind it")
+            l0, l1 = (d0, d0 + back + bed['intoM']) if out_low else (d1 - back - bed['intoM'], d1)
+            d0, d1 = (d0 + back, d1) if out_low else (d0, d1 - back)
         rows.append({'name': row['name'], 'centre': [(near + cut) / 2, row['centre'][1], row['centre'][2]], 'size': [abs(cut - near), row['size'][1], row['size'][2]]})
         rows.append({'name': row['name'], 'centre': [(b0 + b1) / 2, top - bed['deepM'] / 2, row['centre'][2]], 'size': [abs(b1 - b0), bed['deepM'], row['size'][2]]})
         rows.append({'name': row['name'], 'centre': [(inner + far) / 2, (foot + top) / 2, (u0 + u1) / 2], 'size': [abs(far - inner), top - foot, u1 - u0]})
         rows.append({'name': row['name'], 'centre': [(inner + far) / 2, (foot + low) / 2, (d0 + d1) / 2], 'size': [abs(far - inner), low - foot, d1 - d0]})
+        if back: rows.append({'name': row['name'], 'centre': [(inner + far) / 2, (foot + lip) / 2, (l0 + l1) / 2], 'size': [abs(far - inner), lip - foot, l1 - l0]})
     joins = {'note': beside['note'], 'of': beside.get('of', {}), 'rows': rows}
 shapes['things'] = {'joins': joins}
 shapes['only'] = []

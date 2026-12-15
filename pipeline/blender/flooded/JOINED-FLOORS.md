@@ -153,3 +153,60 @@ Floors 1 to 5 are the bytes they were.
   right, and 0.1284 m at one place at the right where the wall's corner is worn away at the room's face. A slab wide
   enough to fill them would stand before the walls' worn corners.
 - No solid moves and no floor changes: the stones are drawn only.
+
+## Floors 6 and 7: the low row cut back, a lip under the landing's edge (the lead's ruling FF-26, point 4)
+
+Dec 14, 2026. The lead's ruling FF-26, point 4: "The stones' low row must not lie in the plane of the landing's worn
+top where the two overlap in plan: lower it or cut it back, whichever is the smaller change". Floors 1 to 5 are the
+bytes they were.
+
+- What was wrong, MEASURED on agent/flooded-floor at `dd8bb06f5919f974aaf3cb32e29eafbd7cabdf59` with the words of
+  src/scenes/flooded/whole-width.test.ts (`lapOf`, PLANE_M 0.005, LAP_M 0.001): the fourth row began at the floor's
+  end (z -31.9182), 0.0182 before the walls' layout face, which is the end of the landing's box (z -31.9). There it
+  lay under the landing's worn edge. Where up-looking faces of the two share a field in plan (z -31.9167 to
+  -31.9068) the landing's lie between y -2.2494 and -2.2063 and the row's lay between -2.2285 and -2.2234: in one
+  plane over more than LAP_M at 1 pair of faces (floor 6) and 3 (floor 7) in the film set, 2 and 2 in the rough set.
+- How each is laid now (`underWall.cutBackM`, `underWall.lipLowM`; joined-floors-shapes.py): five rows of one name,
+  so one part and one file as before. The slab, the bed and the row under the wall are as they were.
+  - the fourth row, cut back: it begins `cutBackM` 0.025 behind the floor's end (z -31.8932, which is 0.0068 behind
+    the landing's box) and runs to z -31.7882 as before, its top `lowM` 0.02 under the landing's top (y -2.22) as
+    before. It shares no field in plan with an up-looking face of the landing any more;
+  - the fifth row, the lip: the same width, from the floor's end (z -31.9182) to 0.06 m inside the fourth row
+    (z -31.8332), its top `lipLowM` 0.07 under the landing's top (y -2.27), down to the floor's foot.
+- Which of the two the ruling names: cut back, by 0.025 m; and under the landing's edge, where the ground must stay
+  closed, lowered by 0.05 m (from 0.02 to 0.07 under the landing's top). Neither alone:
+  - cut back with no lip, the ground lies open in the first 0.025 m behind the floor's end, where measure 7 of that
+    test looks straight down from 0.0066 m behind the end on;
+  - the whole fourth row lowered to 0.07 and not cut back (a try, MEASURED, not kept): no pair in one plane either,
+    but the slot between the row's top and the walls' worn feet (about y -2.19) grows from about 0.03 m to 0.08 m
+    along the whole wall. Counted by looks from the landing (7,818 eyes, 0.4 m to 1.9 m high, 4,800 points of the
+    ground before the walls' feet, 37,526,400 looks, the film set, every made file of the room): the looks that end
+    on no face of the room rose from 703,675 to 1,000,445 at the left and from 431,754 to 570,802 at the right, and
+    in the part at the right where the landing's own edge is broken away (x 1.31 to 1.60) from 63 to 23,385. With
+    the row cut back and the lip they are 788,025 at the left, 482,879 at the right and 1,802 in that part: more
+    than before by what leaves sideways through the 0.025 m between the landing's edge and the cut row, out past
+    the stones' far side (x 1.8), where no made file of the room stands under the entry walls. Those looks end in
+    shade behind the room, not judged here.
+- MEASURED (Blender 4.5.17, the script of agent/walk-rooms-bake at `bed5407a89d37f2ca6f8b555931ab324b2c52251`, the
+  layout of main at `ad22a5e4efe84fdc594cdce0f0360d6d970a34e8`; two runs gave the same bytes):
+
+  | Floor | Film: bytes, triangles | Rough: bytes, triangles | Bounds of the film file, m (x; y; z) |
+  |---|---|---|---|
+  | 6 | 33,060, 550 | 28,504, 450 | -1.7967 to -0.5727; -2.4977 to -1.9982; -31.9210 to -31.5265 |
+  | 7 | 33,060, 550 | 28,500, 450 | 0.5746 to 1.8001; -2.5001 to -1.9967; -31.9199 to -31.5276 |
+
+  - sha256, film: 6 `fbf3a09cbd2186e37606acd27bdc28da824990c7fec9b980b6365aafb89fd962`, 7
+    `47c5360b0643d6585dec58b979941a5a54b25f5f06578f5db00017cbaf60c09e`.
+  - sha256, rough: 6 `d9a9f3d70d82c0b9372f472321cec0acc9ca01a0dfd96bf72bb1fc2dfdab2490`, 7
+    `61879e8c1a56c3688bb6e435e0c239cb81473593318f0cf5f07bbcfb48c804bb`.
+  - Floors 1, 2, 4 and 5 of the same runs: the sums this file gives for them above, each one met. Floor 3 is the
+    door script's on agent/scenes-far-bake and is not taken from this run.
+  - Pairs of faces of a stone and of the landing that look the same way and lie in one plane (PLANE_M) over more
+    than LAP_M: 0, in both sets, both stones (before: 1 and 3 film, 2 and 2 rough). Where the lip lies under the
+    landing, its highest point lies 0.0718 m (6) and 0.0723 m (7) under the landing's top in the film set, 0.0718
+    and 0.0721 in the rough set; the landing's faces over it lie 0.0286 m (6) and 0.0402 m (7) over it at the least
+    in the film set, 0.0393 and 0.0402 in the rough set.
+  - Measure 7 of that test (no face before the made walls; the ground closed before and under their feet) holds as
+    it did: the stone behind the walls' surface by 0.0094 m (6) and 0.0070 m (7) at the least in the film set,
+    0.0101 and 0.0070 in the rough set; 22,748 looks down a stone, none on nothing.
+- No solid moves and no floor changes: the stones are drawn only.

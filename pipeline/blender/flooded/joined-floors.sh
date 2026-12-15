@@ -19,6 +19,11 @@
 # in the room in front of the made walls): joined-floors-shapes.py reads those walls from the layout of MAIN, by the
 # names `underWall` of joined-floors-beside.json gives, and lays each of the two as four rows. Floors 1 to 5 are the
 # bytes they were.
+#
+# Since the lead's ruling FF-26 of Dec 14, 2026, point 4 (the low row before the walls must not lie in the plane of
+# the landing's worn top where the two overlap in plan), that row is cut back by `underWall.cutBackM` and a fifth
+# row, the lip, lies `underWall.lipLowM` under the landing's top where it was: five rows each. Floors 1 to 5 are
+# the bytes they were.
 set -eu
 REPO=${1:?the repository}; WORK=${2:?a folder to work in}; OUT=${3:?the folder to write}; BL=${4:-blender}
 HERE=$(cd "$(dirname "$0")" && pwd)
