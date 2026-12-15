@@ -15,7 +15,7 @@ export const LOADING_ID = 'loading';
  * stands on the visitor's page, nothing of the scene shows: the window is the line on black."). Before the world
  * is ready the page draws what it has, and what it has is part of a world (MEASURED by the deputy on the built
  * page of f4be589b9: whole rows of the canvas pale behind the line in its first frames). So the canvas's box in
- * index.html carries this class from the first paint, and the style there lays black over the whole box
+ * index.html carries this class from the first paint, and the style there lays the page's ground over the whole box
  * for it; the page's start takes the class away in the same breath as it hides the line (../main.ts, `loaded`),
  * so the two stand and go together. The canvas under the cover is as it was: it is drawn, read and asked as
  * before, and the cover takes no click. The page's own words (the list of the keys, a tell, a fault's notice)

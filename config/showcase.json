@@ -125,6 +125,20 @@
     "xrCheck": "xr-spatial-tracking",
     "note": "While the build runs the live address is a site published from the build chat, named by name and slug, public so it opens signed out. Afterwards the repo must deploy as it stands on Brandon's own hosting; his other projects are on Vercel (STATED in the VR Poker kit). A headset can enter the world only from a page that is allowed the browser feature in xrCheck; Phase 0 measures that at the live address (kit/05-ARCHITECTURE.md, Hosting and the live address). The live address is deployed from the lead's workspace and carries the sound packs. A deploy made from this repo alone builds a silent world, because no generated sound is in this repo, and that is not a failure. How Brandon's own hosting gets the packs waits on his answer to the question of where generated sound may live (kit/12-SOUND.md, 10. Where the sound files live; the manager's call (Dec 2, 2026)). How the world runs on a real Quest is UNKNOWN and is the Quest stage's work."
   },
+  "page": {
+    "note": "What the page itself wears, outside the drawing of the world (the lead's words SP-7 and SP-11 of Dec 14, 2026). The page's style is written in index.html as plain numbers, since the page's cut of this file carries no key of this group; tests/core/first-view.test.ts holds the two equal, rule by rule.",
+    "colours": {
+      "note": "The colours of the page's surfaces and words, each a plain hex of six signs. By kit/02-SUBJECT.md row 357 (STATED by the lead in SP-7) no surface of the page is pure black or pure white. The flash (#flash in index.html, #fff) is no colour of this group: it is the plan's set-back sign, and its colour is ruled with that sign, not here.",
+      "ground": "#1d1b16",
+      "groundNote": "A starting number, set by the builder of the first view on Dec 14, 2026 (the lead's word SP-11, point 7), taken from config/look.json, surround.belowColour [0.012, 0.011, 0.008] in linear light, written in sRGB; it is not the look's very darkest tone. The look's owners tune it, and every change is logged. Every rule of index.html that was pure black wears it: the page behind the drawing, the cover over the stage, the loading line, the stats line, the probe, the first view and the grounds of its words.",
+      "words": "#d8d2c0",
+      "wordsNote": "The colour of the page's words, as index.html has held it since before the first view; written here as a key and not chosen anew (SP-11, point 7). On the ground it reads 11.39 to 1 by the WCAG 2.1 sum (MEASURED by tests/core/first-view.test.ts).",
+      "quiet": "#9a947f",
+      "quietNote": "The page's quieter tone, as index.html has held it since before the first view; written here as a key and not chosen anew (SP-11, point 7). It is the edge of the buttons and panels, and the letters of the stats line, a review tool. On the ground it reads 5.67 to 1: no line a visitor must read in order to begin wears it as letters (SP-11, point 9).",
+      "raised": "#2a2820",
+      "raisedNote": "The ground of the buttons and of the open panels, as index.html has held it since before the first view; written here as a key and not chosen anew (SP-11, point 7)."
+    }
+  },
   "quality": {
     "aim": 9,
     "minimum": 7,

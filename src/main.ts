@@ -183,7 +183,7 @@ function flash(strength: number): void {
 
 /**
  * The loading line of index.html goes: the first frame after the world is ready has come, or the world has failed, or this is no person's page (./capture/loading.ts).
- * The cover of the scene goes with it, never before and never after: while the line stands the window is the line on black.
+ * The cover of the scene goes with it, never before and never after: while the line stands the window is the line on the page's ground (config/showcase.json, page.colours.ground).
  */
 function loaded(): void {
   const line = document.getElementById(LOADING_ID);

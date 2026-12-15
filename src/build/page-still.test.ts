@@ -24,7 +24,8 @@ describe('the still of the first view', () => {
 
   it('is null for the config as the repo holds it: no key is written there', () => {
     const raw = readRawConfig(ROOT) as Record<string, unknown>;
-    expect('page' in raw).toBe(false);
+    // The lead's word SP-18 of Dec 14, 2026: the config's page names no still.
+    expect((raw.page as { still?: unknown }).still).toBeUndefined();
     expect(stillOf(raw, none)).toBeNull();
     expect(readFileSync(resolve(ROOT, 'config', 'showcase.json'), 'utf8')).not.toContain('"still"');
   });

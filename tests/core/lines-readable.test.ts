@@ -76,8 +76,8 @@ describe('the loading line, readable over any fog', () => {
     const ratio = contrast(words, ground);
     // The guideline asks 4.5 for words to read and 7 for its higher mark.
     expect(ratio).toBeGreaterThanOrEqual(7);
-    // The ratio by name, as the style stands: #d8d2c0 on #000.
-    expect(Math.round(ratio * 100) / 100).toBe(13.9);
+    // The ratio by name, as the style stands: #d8d2c0 on #1d1b16.
+    expect(Math.round(ratio * 100) / 100).toBe(11.39);
     // The ground is under the words: it has room above and below them.
     expect(rule.padding).toMatch(/^[1-9]\d*px 20px$/);
   });

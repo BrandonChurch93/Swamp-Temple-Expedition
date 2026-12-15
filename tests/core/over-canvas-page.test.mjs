@@ -202,6 +202,8 @@ describe('what lies over the canvas, on the page', () => {
     const inProbe = await overNow(probe.page);
     holdsTo('review', inProbe, 'a review address in the mode probe');
     expect([inProbe.shows.includes('probe'), inProbe.shows.includes(FIRST_VIEW_IDS.view)]).toEqual([true, false]);
+    // The mode probe is no person's page: the loading line and its count have no box there at all (the lead's word SP-17 of Dec 14, 2026).
+    expect(inProbe.boxed.filter((id) => ['loading', 'loadingFiles'].includes(id)), 'a review address in the mode probe').toEqual([]);
     await done(probe);
     // The plain address beside them, before the press and after it.
     const plain = await openAt('');

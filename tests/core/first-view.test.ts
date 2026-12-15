@@ -680,9 +680,66 @@ describe('index.html: the first view\'s parts', () => {
   it('holds no logo and no picture of its own: one img, with no address until the config names a still', () => {
     expect(html.match(/<img\b/g)).toHaveLength(1);
     expect(html).not.toMatch(/<svg\b|<picture\b|<canvas\b[^>]*id="logo/i);
-    expect(JSON.parse(read('config', 'showcase.json')).page).toBeUndefined();
+    // The lead's word SP-15 of Dec 14, 2026: the config's page names no still, and its keys are those the ground commit laid and no other.
+    expect(JSON.parse(read('config', 'showcase.json')).page.still).toBeUndefined();
+    expect(Object.keys(JSON.parse(read('config', 'showcase.json')).page)).toEqual(['note', 'colours']);
   });
 });
+
+// The colours of the page (the lead's words SP-7 and SP-11 of Dec 14, 2026). STATED by the lead from
+// kit/02-SUBJECT.md, row 357: the page's surfaces are never pure black or pure white. The colours stand in the
+// config as keys of the page (config/showcase.json, page.colours). The page's cut of the config carries no key of
+// that group, so index.html writes them as plain numbers, and this file holds the two equal, rule by rule.
+//   The flash (#flash, #fff) is named and left as it is: it is the plan's set-back sign, and its colour is ruled
+//   with that sign, not here. The see-through grounds of the old start panel, the keys and the hint stay as main
+//   holds them (SP-11, point 8): what lies behind them shows through, and each is named below.
+const colours = JSON.parse(read('config', 'showcase.json')).page.colours as Record<string, string>;
+const KEYS = ['ground', 'words', 'quiet', 'raised'];
+/** The rules that were pure black before the ground was laid: the five main held, then the four of the first view. */
+const WERE_BLACK = ['html, body', '#stats', '#loading', '#stage.covered::after', '#probe', '#firstView', '#firstName', '#firstSentence, #firstSay', '#firstSession label'];
+/** The one rule of pure white, and how it writes it. */
+const FLASH = { selector: '#flash', written: '#fff' };
+/** The rules whose ground is seen through, and how each writes it. */
+const SEEN_THROUGH = { selectors: ['#startPanel', '#keys', '#hint'], written: 'rgba(0, 0, 0, 0.7)' };
+
+/** Every colour a rule's body writes, by any of the ways a style can: a hash number, a function, or the two names. */
+const written = (body: string): string[] => [
+  ...[...body.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => m[0].toLowerCase()),
+  ...[...body.matchAll(/\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\([^)]*\)/g)].map((m) => m[0].toLowerCase()),
+  ...[...body.matchAll(/:\s*[^;]*?\b(black|white)\b/g)].map((m) => m[1]),
+];
+/** Whether a colour as written is pure black or pure white, see-through or not. */
+const pure = (colour: string): boolean => {
+  if (colour === 'black' || colour === 'white') return true;
+  if (colour.startsWith('#')) {
+    const signs = colour.slice(1);
+    const six = signs.length <= 4 ? [...signs.slice(0, 3)].map((sign) => sign + sign).join('') : signs.slice(0, 6);
+    return six === '000000' || six === 'ffffff';
+  }
+  const numbers = (/\(([^)]*)\)/.exec(colour)?.[1] ?? '').split(/[\s,/]+/).filter((one) => one !== '').slice(0, 3);
+  if (/^rgba?\(/.test(colour)) return numbers.every((one) => /^0(?:\.0+)?%?$/.test(one)) || numbers.every((one) => /^(?:255|100%)$/.test(one));
+  // Any other function is not read here: it is taken as a fault below, so that none passes unread.
+  return true;
+};
+/** What a style block breaks of the page's colours, each fault in words; nothing where it holds. */
+const faults = (text: string, keys: Record<string, string>): string[] => {
+  const all = [...text.matchAll(/^\s*([^{}\n]+?)\s*\{([^{}]*)\}\s*$/gm)].map((m) => ({ selector: m[1], body: m[2] }));
+  const values = KEYS.map((key) => keys[key]);
+  const found: string[] = [];
+  for (const rule of all) {
+    for (const colour of written(rule.body)) {
+      const named = (rule.selector === FLASH.selector && colour === FLASH.written) || (SEEN_THROUGH.selectors.includes(rule.selector) && colour === SEEN_THROUGH.written);
+      if (pure(colour) && !named) found.push(`${rule.selector}: ${colour} is pure black or pure white`);
+      if (ofFirstView(rule.selector) && !values.includes(colour)) found.push(`${rule.selector}: ${colour} is no key of the config's page`);
+    }
+  }
+  for (const selector of WERE_BLACK) {
+    const rule = all.find((one) => one.selector === selector);
+    const ground = rule ? setBy(rule.body, 'background') : null;
+    if (ground !== keys.ground) found.push(`${selector}: its ground is ${ground ?? 'not set'}, not the config's ${keys.ground}`);
+  }
+  return found;
+};
 
 describe('index.html: the first view\'s rules', () => {
   it('are found', () => {
@@ -712,11 +769,16 @@ describe('index.html: the first view\'s rules', () => {
     for (const rule of firstRules) expect(rule.body, rule.selector).not.toMatch(/\bopacity\b|\btransform\b|\bfilter\b/);
   });
 
-  it('brings no new colour: every colour of its rules stands in a rule the page had before it', () => {
-    const before = new Set(otherRules.flatMap((rule) => coloursOf(rule.body)));
-    const own = new Set(firstRules.flatMap((rule) => coloursOf(rule.body)));
-    expect(own.size).toBeGreaterThan(0);
-    for (const colour of own) expect(before.has(colour), colour).toBe(true);
+  it('no rule of the page is pure black or pure white, but the flash, which is named and left; every colour of the first view is a key of the config\'s page; each of the nine rules that were pure black wears the config\'s ground', () => {
+    expect(faults(style, colours)).toEqual([]);
+    // The nine, each by its own row.
+    for (const selector of WERE_BLACK) expect(setBy(rules.find((rule) => rule.selector === selector)?.body ?? '', 'background'), selector).toBe(colours.ground);
+    // The flash stands as main holds it, the one rule of pure white; the three see-through grounds are those three and no fourth.
+    expect(setBy(rules.find((rule) => rule.selector === FLASH.selector)?.body ?? '', 'background')).toBe(FLASH.written);
+    expect(rules.filter((rule) => written(rule.body).some((colour) => pure(colour))).map((rule) => rule.selector)).toEqual([FLASH.selector, ...SEEN_THROUGH.selectors]);
+    // Every key is worn by the first view, so that none stands in the config unread.
+    const own = new Set(firstRules.flatMap((rule) => written(rule.body)));
+    expect([...own].sort()).toEqual(KEYS.map((key) => colours[key]).sort());
     // And none written another way.
     for (const rule of firstRules) expect(rule.body, rule.selector).not.toMatch(/\brgba?\(|\bhsla?\(|\bcolor-mix\(|\bgradient\(/);
   });
@@ -764,7 +826,7 @@ describe('index.html: the first view\'s rules', () => {
     expect(contrast('#777777', '#ffffff')).toBeLessThan(4.5);
   });
 
-  it('changes no rule of the loading line, the keys, the hint, the start panel or the stats: each stands as main holds it', () => {
+  it('the first view writes no rule of the loading line, the keys, the hint, the start panel or the stats', () => {
     // The rules as they stood at the cut (591606c928b4fc0045fe1d905c71d352b5992bae), by their selectors: none of them is a rule of the first view.
     for (const id of ['loading', 'keys', 'hint', 'startPanel', 'stats']) {
       const own = rules.filter((rule) => new RegExp(`#${id}\\b`).test(rule.selector));
@@ -814,5 +876,55 @@ describe('the link from the Credits to the notices of the built site', () => {
     link.focus();
     expect(doc.key('keydown', 'Escape')).toBe(true);
     expect([link.hidden, doc.at(ids.creditsPanel).hidden, doc.focused], 'Escape closed them and handed the focus back').toEqual([true, true, ids.credits]);
+  });
+});
+
+// The colours of the page, further: the config's keys, the check against broken copies, and the words' contrast
+// (the lead's word SP-11 of Dec 14, 2026, points 7 and 9). The helpers stand above the rules' cases.
+describe('the page\'s colours, as keys of the config', () => {
+  it('the config holds four colours of the page, each a plain number of six signs with its note, none of them pure black or pure white; the ground\'s note says that it is a starting number and where it is taken from', () => {
+    expect(Object.keys(colours).filter((key) => key !== 'note' && !key.endsWith('Note')).sort()).toEqual([...KEYS].sort());
+    for (const key of KEYS) {
+      expect(colours[key], key).toMatch(/^#[0-9a-f]{6}$/);
+      expect(pure(colours[key]), key).toBe(false);
+      expect(typeof colours[`${key}Note`] === 'string' && colours[`${key}Note`].length > 40, `${key}Note`).toBe(true);
+    }
+    expect(new Set(KEYS.map((key) => colours[key])).size, 'four colours, no two alike').toBe(KEYS.length);
+    expect(colours.groundNote).toMatch(/starting number/);
+    expect(colours.groundNote).toContain('surround.belowColour');
+    expect(colours.note, 'the flash is named where the colours stand').toContain('#flash');
+  });
+
+  it('the check itself refuses a broken copy of the style: a rule back at pure black, a second pure white, a colour of the first view that is no key, and a pure black written another way', () => {
+    const change = (from: string, to: string): string => {
+      expect(style.split(from).length - 1, from).toBe(1);
+      return style.replace(from, to);
+    };
+    const name = `#firstName { margin: 0; padding: 4px 14px; background: ${colours.ground};`;
+    expect(faults(change(name, name.replace(colours.ground, '#000')), colours)).toEqual(['#firstName: #000 is pure black or pure white', '#firstName: #000 is no key of the config\'s page', `#firstName: its ground is #000, not the config's ${colours.ground}`]);
+    const hint = '#hint { position: fixed;';
+    expect(faults(change(hint, `${hint} border-color: #ffffff;`), colours)).toEqual(['#hint: #ffffff is pure black or pure white']);
+    const begin = '#begin { min-height: 48px;';
+    expect(faults(change(begin, `${begin} color: #e9e2cf;`), colours)).toEqual(['#begin: #e9e2cf is no key of the config\'s page']);
+    // Written another way, in a rule that is not one of the three named: the see-through black of those three is a fault anywhere else.
+    const notice = '#notice { position: fixed;';
+    for (const other of ['black', 'white', 'rgb(0 0 0)', 'rgb(255, 255, 255)', SEEN_THROUGH.written, '#0000', 'hsl(0 0% 0%)']) {
+      expect(faults(change(notice, `${notice} outline-color: ${other};`), colours), other).toEqual([`#notice: ${other} is pure black or pure white`]);
+    }
+    // And a config with another ground: the nine no longer wear it.
+    expect(faults(style, { ...colours, ground: '#201e19' }).filter((one) => one.includes('its ground is'))).toHaveLength(WERE_BLACK.length);
+  });
+
+  it('by numbers: the words of the first view reach 7 to 1 or more on every ground the first view lays, and no rule of the first view writes letters in the quiet tone, which is its edges\' colour', () => {
+    const grounds = new Set(firstRules.map((rule) => setBy(rule.body, 'background')).filter((one): one is string => one !== null));
+    const letters = new Set(firstRules.map((rule) => setBy(rule.body, 'color')).filter((one): one is string => one !== null));
+    expect([...grounds].sort()).toEqual([colours.ground, colours.raised].sort());
+    expect([...letters]).toEqual([colours.words]);
+    for (const ground of grounds) expect(contrast(colours.words, ground), `${colours.words} on ${ground}`).toBeGreaterThanOrEqual(7);
+    // The numbers by name, as the config stands: the words on the ground, the words on a button, and the quiet tone on the ground.
+    const two = (ratio: number): number => Math.round(ratio * 100) / 100;
+    expect([two(contrast(colours.words, colours.ground)), two(contrast(colours.words, colours.raised)), two(contrast(colours.quiet, colours.ground))]).toEqual([11.39, 9.77, 5.67]);
+    // The quiet tone is worn as letters by one rule of the page alone, the stats line, a review tool that a plain address never shows.
+    expect(rules.filter((rule) => setBy(rule.body, 'color') === colours.quiet).map((rule) => rule.selector)).toEqual(['#stats']);
   });
 });

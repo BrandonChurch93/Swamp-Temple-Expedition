@@ -6,7 +6,7 @@
     <link rel="icon" href="data:," />
     <title>Swamp Temple Expedition</title>
     <style>
-      html, body { margin: 0; height: 100%; background: #000; color: #d8d2c0; font: 14px/1.4 system-ui, sans-serif; }
+      html, body { margin: 0; height: 100%; background: #1d1b16; color: #d8d2c0; font: 14px/1.4 system-ui, sans-serif; }
       #stage { position: fixed; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
       #view { display: block; flex: none; }
       #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
@@ -16,26 +16,26 @@
       #startPanel button { appearance: none; box-sizing: border-box; height: 36px; max-width: 200px; margin: 0; padding: 6px 12px; border: 1px solid #9a947f; border-radius: 0; background: #2a2820; color: #d8d2c0; font: inherit; white-space: nowrap; cursor: pointer; }
       #keys { position: fixed; left: 0; bottom: 24px; margin: 0; padding: 10px 14px; max-width: 96ch; background: rgba(0, 0, 0, 0.7); color: #d8d2c0; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, monospace; pointer-events: none; }
       #hint { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); padding: 8px 14px; background: rgba(0, 0, 0, 0.7); color: #d8d2c0; font: 16px/1.4 system-ui, sans-serif; pointer-events: none; }
-      #stats { position: fixed; left: 0; right: 0; bottom: 0; padding: 4px 10px; background: #000; color: #9a947f; font: 12px/1.4 ui-monospace, monospace; }
-      #loading { position: fixed; left: 0; right: 0; top: 12%; margin: 0; padding: 14px 20px; text-align: center; background: #000; color: #d8d2c0; font: 18px/1.5 system-ui, sans-serif; pointer-events: none; }
+      #stats { position: fixed; left: 0; right: 0; bottom: 0; padding: 4px 10px; background: #1d1b16; color: #9a947f; font: 12px/1.4 ui-monospace, monospace; }
+      #loading { position: fixed; left: 0; right: 0; top: 12%; margin: 0; padding: 14px 20px; text-align: center; background: #1d1b16; color: #d8d2c0; font: 18px/1.5 system-ui, sans-serif; pointer-events: none; }
       #loading[hidden] { display: none; }
       #loadingFiles { position: fixed; left: 0; right: 0; top: calc(12% + 55px); margin: 0; padding: 0 20px 6px; text-align: center; color: #d8d2c0; font: 14px/1.4 system-ui, sans-serif; pointer-events: none; }
       #loadingFiles[hidden] { display: none; }
-      #stage.covered::after { content: ""; position: absolute; inset: 0; background: #000; pointer-events: none; }
-      #probe { position: fixed; inset: 0; padding: 20px; background: #000; color: #d8d2c0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; overflow: auto; user-select: all; }
-      #firstView { position: fixed; inset: 0; box-sizing: border-box; padding: calc(12vh + 96px) 20px 24px; overflow: auto; background: #000; color: #d8d2c0; color-scheme: dark; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; font: 16px/1.5 system-ui, sans-serif; }
+      #stage.covered::after { content: ""; position: absolute; inset: 0; background: #1d1b16; pointer-events: none; }
+      #probe { position: fixed; inset: 0; padding: 20px; background: #1d1b16; color: #d8d2c0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; overflow: auto; user-select: all; }
+      #firstView { position: fixed; inset: 0; box-sizing: border-box; padding: calc(12vh + 96px) 20px 24px; overflow: auto; background: #1d1b16; color: #d8d2c0; color-scheme: dark; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; font: 16px/1.5 system-ui, sans-serif; }
       #firstView[hidden], #firstView [hidden] { display: none; }
       #firstStill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       #firstBlock { grid-row: 2; position: relative; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
       #firstControls { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-      #firstName { margin: 0; padding: 4px 14px; background: #000; color: #d8d2c0; text-align: center; font: 28px/1.3 system-ui, sans-serif; }
-      #firstSentence, #firstSay { box-sizing: border-box; margin: 0; padding: 4px 14px; max-width: 60ch; min-height: 32px; background: #000; color: #d8d2c0; text-align: center; }
+      #firstName { margin: 0; padding: 4px 14px; background: #1d1b16; color: #d8d2c0; text-align: center; font: 28px/1.3 system-ui, sans-serif; }
+      #firstSentence, #firstSay { box-sizing: border-box; margin: 0; padding: 4px 14px; max-width: 60ch; min-height: 32px; background: #1d1b16; color: #d8d2c0; text-align: center; }
       #firstView button { appearance: none; box-sizing: border-box; margin: 0; border: 1px solid #9a947f; border-radius: 0; background: #2a2820; color: #d8d2c0; font: inherit; cursor: pointer; }
       #begin { min-height: 48px; padding: 10px 28px; font-size: 20px; }
       #begin[aria-disabled="true"] { cursor: default; }
       #firstSession, #firstSmall { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
       #firstSession button, #firstSmall button { min-height: 44px; padding: 8px 16px; font-size: 14px; }
-      #firstSession label { box-sizing: border-box; min-height: 44px; padding: 8px 12px; display: flex; gap: 8px; align-items: center; background: #000; color: #d8d2c0; font-size: 14px; }
+      #firstSession label { box-sizing: border-box; min-height: 44px; padding: 8px 12px; display: flex; gap: 8px; align-items: center; background: #1d1b16; color: #d8d2c0; font-size: 14px; }
       #firstView :focus-visible { outline: 2px solid #d8d2c0; outline-offset: 2px; }
       #firstPanels { grid-row: 1; align-self: end; position: relative; box-sizing: border-box; width: 100%; max-width: calc(96ch + 34px); max-height: 100%; min-height: 0; padding-bottom: 12px; display: flex; flex-direction: column; font: 13px/1.5 ui-monospace, monospace; }
       #notice.overFirstView { z-index: 1; }
