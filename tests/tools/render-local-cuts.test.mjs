@@ -474,6 +474,19 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
         expect(readdirSync(rootPath(folder)).filter((name) => name.includes('resound'))).toEqual([]);
       });
 
+      it('keeps the step of the proof and proof.chunks in both records after a sound laid anew: both films still stand at the step of today (the lead\'s ruling FC-33, point 6d)', () => {
+        const step = configOf().tools.film.proof.everyFrames;
+        const counts = [{ id: 's01', frames: 6 }, { id: 's02', frames: 4 }, { id: 's03', frames: 8 }];
+        const body = json(`${folder}/film.json`); const withPrompt = json(`${folder}/with-prompt.json`);
+        // These are the records written by the laying of the sound, not the join's.
+        expect([typeof body.soundLaidAnew?.pictureSha256, typeof withPrompt.soundLaidAnew?.pictureSha256]).toEqual(['string', 'string']);
+        expect(body.proof).toMatchObject({ pass: true, every: step, chunks: counts });
+        expect(withPrompt.proof).toMatchObject({ pass: true, every: step, chunks: [{ id: 'prompt', frames: 5 }, ...counts] });
+        expect([body.proof.frames, withPrompt.proof.frames]).toEqual([counts, [{ frames: 5 }, ...counts]].map((rows) => rows.reduce((sum, row) => sum + proofFrames(row.frames, step).length, 0)));
+        for (const record of [body, withPrompt]) expect(joinedCovers({ record, every: step })).toEqual({ covers: true, why: null });
+        for (const name of ['film', 'with-prompt']) expect(standingFilm({ file: `${folder}/${name}.mp4`, record: `${folder}/${name}.json`, every: step }).why).toBeUndefined();
+      });
+
       it('removes no kept film by --clean-films where the copies under deliver/ are not the films: none goes, and the code is not 0', async () => {
         // The films carry a new sound now; the copies under the delivery folder are of the sound before.
         const kept = await run('two', { 'clean-films': true });
@@ -521,6 +534,105 @@ describe('a run of render:local in two cuts, on stand-ins', () => {
         // A second time there is nothing to remove.
         expect(await run('two', { 'clean-films': true })).toMatchObject({ code: 0, removed: [] });
       });
+    });
+  });
+
+  describe('a film whose chunks were proven at a wider step than today\'s (the lead\'s ruling FC-28, point 2: render:local\'s four calls, held by what they do)', () => {
+    const folder = folderOf('wider');
+    const at = (everyFrames) => configOf((config) => { config.tools.film.proof.everyFrames = everyFrames; });
+    const record = (chunk) => json(`${folder}/chunks/${chunk}.json`);
+    const proofs = () => CHUNKS.map((chunk) => [record(chunk).proof.frames, record(chunk).proof.every]);
+    const reckoned = (done) => done.said.filter((line) => /reckoned to fill/.test(line));
+    /** What the run's own row says stands and what is drawn (the plan of render:local itself, planNow). */
+    const counted = (done) => done.said.map((line) => /; (\d+ stand and are reused, \d+ are drawn)$/.exec(line)).filter(Boolean).map((found) => found[1]);
+    const widen = (chunk) => { const value = record(chunk); value.proof.every = 30; value.proof.frames = 2; writeFileSync(rootPath(folder, 'chunks', `${chunk}.json`), JSON.stringify(value)); };
+    let sound;
+    beforeAll(async () => { sound = soundOf('wider', 330); await run('wider', { ...GO, sound }, { config: at(30) }); });
+
+    it('made at a step of 30, every chunk\'s record holds two frames and its step, the opening\'s too; at that step they all stand, nothing is drawn and the space is reckoned from them', async () => {
+      expect(proofs()).toEqual([[2, 30], [2, 30], [2, 30], [2, 30]]);
+      const same = await run('wider', { ...GO, sound }, { config: at(30) });
+      expect(same.code).toBe(0);
+      expect([same.page.calls.shots, same.page.calls.openings]).toEqual([[], []]);
+      expect(reckoned(same)).toHaveLength(1);
+      expect(reckoned(same)[0]).toMatch(/the encoded bytes are reckoned from the 4 chunk\(s\) that stand, 23 frames, at their own bytes a frame\./);
+    });
+
+    it('at a step of 1 the run\'s own plan counts no shot as standing (planNow) and every shot is drawn again, the opening is drawn again (openingStands), and none of them is counted as standing where the space is reckoned (stood)', async () => {
+      const fine = await run('wider', { ...GO, sound }, { config: at(1) });
+      expect(fine.code).toBe(0);
+      expect(fine.page.calls.shots).toEqual(['s01', 's02', 's03']);
+      expect(fine.page.calls.openings).toEqual([{ id: 'prompt', frames: 5, text: TEXT }]);
+      // The run's own row of what stands is planNow's: none of the three shots stands.
+      expect(counted(fine)).toEqual(['0 stand and are reused, 3 are drawn']);
+      expect(reckoned(fine)).toHaveLength(1);
+      expect(reckoned(fine)[0]).toMatch(/The sum holds the drawn frames alone: no chunk stands yet/);
+      // Their new records hold every frame, and at today's step they stand again.
+      expect(proofs()).toEqual([[5, 1], [6, 1], [4, 1], [8, 1]]);
+      const again = await run('wider', { ...GO, sound }, { config: at(1) });
+      expect([again.page.calls.shots, again.page.calls.openings]).toEqual([[], []]);
+      expect(counted(again)).toEqual(['3 stand and are reused, 0 are drawn']);
+      expect(reckoned(again)[0]).toMatch(/reckoned from the 4 chunk\(s\) that stand, 23 frames/);
+    });
+
+    it('at the join of the With Prompt cut the opening is asked again: its record came to hold a wider step while a shot was drawn, and the cut is not joined (joinWithPrompt)', async () => {
+      // The last shot's record says a step of 30: it is drawn again. While it is drawn, the opening's record comes to say 30 too.
+      widen('s03');
+      const page = standIn();
+      const draw = async (given) => { await page.draw(given); widen('prompt'); };
+      await expect(run('wider', { ...GO, sound }, { config: at(1), page, draw })).rejects.toThrow(/The With Prompt cut is not joined: chunk prompt: its record's proof named 2 of the chunk's 5 frame\(s\) at a step of 30; the step of today \(1\) asks 5, and frame 1 is among them and was not named: it is drawn again\./);
+      // The opening stood when the run began and was not drawn; the one shot was.
+      expect([page.calls.shots, page.calls.openings]).toEqual([['s03'], []]);
+      expect(proofs()).toEqual([[2, 30], [6, 1], [4, 1], [8, 1]]);
+    });
+  });
+
+  describe('the kept films where the chunks are gone and a proof does not cover the step of today (the lead\'s ruling FC-33, point 6a)', () => {
+    const folder = folderOf('kept-wider');
+    const at = (everyFrames) => configOf((config) => { config.tools.film.proof.everyFrames = everyFrames; });
+    const unused = (done) => done.said.filter((line) => /the kept film is NOT used/.test(line));
+    beforeAll(async () => { await run('kept-wider', { ...GO, sound: soundOf('kept-wider-1', 550) }, { config: at(30) }); await run('kept-wider', { clean: true }); });
+
+    it('at the step the kept film was joined at, a new sound is laid on it and no word of an unused film is said', async () => {
+      expect(there(`${folder}/chunks`)).toBe(false);
+      expect(json(`${folder}/film.json`).proof).toMatchObject({ every: 30, frames: 6 });
+      const same = await run('kept-wider', { ...GO, sound: soundOf('kept-wider-2', 660) }, { config: at(30) });
+      expect(same).toMatchObject({ code: 0, soundAnew: true, drawn: [] });
+      expect([same.page.calls.shots, same.page.calls.openings]).toEqual([[], []]);
+      expect(unused(same)).toEqual([]);
+    });
+
+    it('at a step of 1 says why the kept film is not used, before anything is drawn, and draws the whole film again', async () => {
+      const said = []; const page = standIn(); const order = [];
+      const draw = async (given) => { order.push(said.length); return page.draw(given); };
+      const done = await run('kept-wider', { ...GO, sound: soundOf('kept-wider-3', 770) }, { config: at(1), page, said, draw });
+      expect(done.code).toBe(0);
+      expect(done.soundAnew).toBeUndefined();
+      expect(unused(done)).toEqual([`render:local --go: the chunks are gone and the kept film is NOT used: ${folder}/film.mp4 is the film its record names, and the proof of that record does not cover what today's step asks: its record's proof named 2 of the 6 frame(s) of chunk s01 at a step of 30; the step of today (1) asks 6, and frame 1 of that chunk is among them and was not named. No sound is laid on it: the whole film is drawn again.`]);
+      // The row was said before the first shot was drawn.
+      expect(order).toHaveLength(3);
+      expect(said.findIndex((line) => /the kept film is NOT used/.test(line))).toBeLessThan(order[0]);
+      expect(page.calls.shots).toEqual(['s01', 's02', 's03']);
+      expect(page.calls.openings).toEqual([{ id: 'prompt', frames: 5, text: TEXT }]);
+      // The film joined now holds every frame in its proof, and stands at a step of 1.
+      expect(json(`${folder}/film.json`).proof).toMatchObject({ every: 1, frames: 18 });
+      expect(standingFilm({ file: `${folder}/film.mp4`, record: `${folder}/film.json`, every: 1 }).why).toBeUndefined();
+    });
+
+    it('where the proof of the With Prompt cut\'s record alone does not cover, the sound is laid on the body, that cut is not made, the run says why and ends with code 1', async () => {
+      await run('kept-wider', { clean: true });
+      // The With Prompt cut's record comes to say a step of 30: two frames of each of its four chunks.
+      const record = json(`${folder}/with-prompt.json`);
+      expect(record.proof).toMatchObject({ every: 1, frames: 23 });
+      writeFileSync(rootPath(folder, 'with-prompt.json'), JSON.stringify({ ...record, proof: { ...record.proof, every: 30, frames: 8 } }));
+      const was = shaOf(`${folder}/with-prompt.mp4`);
+      const done = await run('kept-wider', { ...GO, sound: soundOf('kept-wider-4', 880) }, { config: at(1) });
+      expect(done).toMatchObject({ code: 1, soundAnew: true, drawn: [], withPrompt: null });
+      expect([done.page.calls.shots, done.page.calls.openings]).toEqual([[], []]);
+      expect(unused(done)).toEqual([]);
+      expect(done.said.join('\n')).toContain(`render:local --go: The With Prompt cut is NOT made: it does not stand in ${folder}/ as a film of the opening and these chunks (${folder}/with-prompt.mp4 is the film its record names, and the proof of that record does not cover what today's step asks: its record's proof named 2 of the 5 frame(s) of chunk prompt at a step of 30; the step of today (1) asks 5, and frame 1 of that chunk is among them and was not named), and the chunks it is joined from are gone. It is joined by a --go that draws.`);
+      // The With Prompt cut's file is untouched.
+      expect(shaOf(`${folder}/with-prompt.mp4`)).toBe(was);
     });
   });
 
@@ -806,6 +918,29 @@ describe('a joined film that stands for render:local, by the step of today\'s pr
     cut('with-prompt', { frames: 23, proof: { pass: true, frames: 8, every: 30, chunks: [{ id: 'prompt', frames: 5 }, ...counts] }, chunks: [{ id: 'prompt', key: 'kp' }, ...rows] });
     const go = () => deliverStep({ config, say: () => {}, folder: run, deliverFolder: to, named: 'With Prompt', freeGb: () => 500, when: () => 'now' });
     expect(go).toThrow(new RegExp(`^render:local --deliver stops: both cuts stand, each as its record names it, before either is copied, and the With Prompt cut does not: ${run}/with-prompt\\.mp4 is the film its record names, and the proof of that record does not cover what today's step asks: its record's proof named 2 of the 5 frame\\(s\\) of chunk prompt at a step of 30; the step of today \\(1\\) asks 5, and frame 1 of that chunk is among them and was not named\\. Nothing was copied\\.$`));
+    expect(existsSync(rootPath(to))).toBe(false);
+  });
+
+  it('stops --deliver in the words of its other stops where the config names no step of the proof, before anything is copied (the lead\'s ruling FC-33, point 6c)', () => {
+    const run = `${folder}/deliver-no-step`; const to = `${folder}/deliver-no-step-deliver`;
+    mkdirSync(rootPath(run), { recursive: true });
+    const cut = (name, value) => {
+      const bytes = Buffer.from(`the bytes of ${name}, with a step`);
+      writeFileSync(rootPath(run, `${name}.mp4`), bytes);
+      writeFileSync(rootPath(run, `${name}.json`), JSON.stringify({ file: `${run}/${name}.mp4`, sha256: sha(bytes), bytes: bytes.length, commit: COMMIT, ...value }));
+    };
+    // Both cuts stand, each proven at every frame: nothing but the config's step is amiss.
+    cut('film', { frames: 18, proof: { pass: true, frames: 18, every: 1, chunks: counts }, chunks: rows });
+    cut('with-prompt', { frames: 23, proof: { pass: true, frames: 23, every: 1, chunks: [{ id: 'prompt', frames: 5 }, ...counts] }, chunks: [{ id: 'prompt', key: 'kp' }, ...rows] });
+    const go = (config) => () => deliverStep({ config, say: () => {}, folder: run, deliverFolder: to, named: 'With Prompt', freeGb: () => 500, when: () => 'now' });
+    const lost = configOf((config) => { delete config.tools.film.proof.everyFrames; });
+    expect(go(lost)).toThrow(/^render:local --deliver stops: the config names no step of the proof: tools\.film\.proof\.everyFrames reads null, and it is a whole number above 0\. Whether a cut stands is asked of the proof in its record by that step\. Nothing was copied\.$/);
+    for (const [value, read] of [[null, 'null'], [0, '0'], [-1, '-1'], [1.5, '1\\.5'], ['1', '"1"']]) {
+      expect(go(configOf((config) => { config.tools.film.proof.everyFrames = value; })), read).toThrow(new RegExp(`^render:local --deliver stops: the config names no step of the proof: tools\\.film\\.proof\\.everyFrames reads ${read}, .*\\. Nothing was copied\\.$`));
+    }
+    expect(existsSync(rootPath(to))).toBe(false);
+    // With the step named the same two cuts pass this stop: the step goes on to its next question, the size of the films.
+    expect(go(configOf())).toThrow(/^render:local --deliver stops: the films are .* and the delivery is at formats\.film, .*\. Nothing was copied\.$/);
     expect(existsSync(rootPath(to))).toBe(false);
   });
 });

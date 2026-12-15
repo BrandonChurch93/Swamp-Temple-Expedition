@@ -377,7 +377,7 @@ describe('the entry, tools/film.mjs', () => {
     } else expect(got.stderr).toMatch(/^film: the list of takes/);
   });
 
-  it('reads, in the repo as it stands, the preview\'s size and the rough cut\'s quality, and no sound while its encoder is null', () => {
+  it('reads, in the repo as it stands, the preview\'s size and the quality of its own key, and no sound while its encoder is null', () => {
     // Until the second proof's parts and limit stand in the config (the lead names the limit), every run is refused.
     if (typeof real.tools.film.proof.maxPartDifference !== 'number') {
       expect(() => filmRunSettings({ config: real, tier: 'preview' })).toThrow(/tools\.film\.proof\.parts \(across, down\) and tools\.film\.proof\.maxPartDifference are not named/);

@@ -155,10 +155,14 @@ export function deliverStep({ config, say, folder, deliverFolder, named, freeGb,
   const stop = (words) => new Error(`render:local --deliver stops: ${words}. Nothing was copied.`);
   if (typeof named !== 'string' || named.trim() === '') throw stop('the cut list names no prompt opening and so no cut that carries it (promptOpening.cut of cut/CUTLIST.json): which of film.cuts is the film with the opening is the cut list\'s to say, not the code\'s');
   let cuts; try { cuts = cutsOf({ config, withPrompt: named }); } catch (error) { throw stop(error.message); }
+  // Whether a cut stands is asked of its record by the step of today's proof: a config that names none stops the step in
+  // its own words, as every other fault of it does (the lead's ruling FC-33 of Dec 14, 2026, point 6c).
+  const every = config?.tools?.film?.proof?.everyFrames;
+  if (!Number.isInteger(every) || every < 1) throw stop(`the config names no step of the proof: tools.film.proof.everyFrames reads ${JSON.stringify(every ?? null)}, and it is a whole number above 0. Whether a cut stands is asked of the proof in its record by that step`);
   const sources = [
     { which: 'withPrompt', cut: cuts.withPrompt, file: `${folder}/${WITH_PROMPT.film}`, record: `${folder}/${WITH_PROMPT.record}` },
     { which: 'withoutPrompt', cut: cuts.withoutPrompt, file: `${folder}/film.mp4`, record: `${folder}/film.json` },
-  ].map((source) => ({ ...source, ...standingFilm({ ...source, every: config?.tools?.film?.proof?.everyFrames }) }));
+  ].map((source) => ({ ...source, ...standingFilm({ ...source, every }) }));
   const missing = sources.filter((source) => source.why);
   if (missing.length) throw stop(`both cuts stand, each as its record names it, before either is copied, and ${missing.map((source) => `the ${source.cut} cut does not: ${source.why}`).join('; ')}`);
   const [withPrompt, body] = sources;

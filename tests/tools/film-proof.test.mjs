@@ -187,6 +187,23 @@ describe('a chunk that stands, by the step of today\'s proof', () => {
     expect(proofCovers({ frames: 4, proof: { frames: 4, every: 1 }, every: 1 })).toEqual({ covers: true, asked: 4, missing: null, why: null });
   });
 
+  it('with a step and no count in its record: covers by its step, as a record with both does (the lead\'s ruling FC-28, point 3)', () => {
+    // The step alone says which frames the proof named: the count beside it is held to the step only where it is there.
+    expect(proofCovers({ frames: 4, proof: { every: 1 }, every: 1 })).toEqual({ covers: true, asked: 4, missing: null, why: null });
+    expect(proofCovers({ frames: 4, proof: { every: 1 }, every: 30 })).toEqual({ covers: true, asked: 2, missing: null, why: null });
+    expect(proofCovers({ frames: 4, proof: { every: 30 }, every: 30 })).toEqual({ covers: true, asked: 2, missing: null, why: null });
+    expect(proofCovers({ frames: 4, proof: { every: 30 }, every: 1 })).toEqual({ covers: false, asked: 4, missing: 1, why: 'its record\'s proof named 2 of the chunk\'s 4 frame(s) at a step of 30; the step of today (1) asks 4, and frame 1 is among them and was not named: it is drawn again' });
+    // Steps that do not nest, on 8 frames: 3 names 0, 3, 6, 7 and 2 names 0, 2, 4, 6, 7.
+    expect(proofCovers({ frames: 8, proof: { every: 3 }, every: 2 })).toMatchObject({ covers: false, missing: 2 });
+    // The same through the plan and through the join: used again at its own step, drawn again and refused at a finer one.
+    expect(held({ every: 30 }, 30).map((c) => [c.reused, c.why])).toEqual([[true, stands], [true, stands]]);
+    expect(held({ every: 1 }, 1).map((c) => c.reused)).toEqual([true, true]);
+    expect(held({ every: 30 }, 1).map((c) => c.reused)).toEqual([false, false]);
+    const records = Object.fromEntries(chunks.map((chunk) => [chunk.id, recordOf(chunk, { every: 30 })]));
+    expect(joinFaults({ chunks, records, files: filesOf(chunks), second: secondProof(settings), every: 30 })).toEqual([]);
+    expect(joinFaults({ chunks, records, files: filesOf(chunks), second: secondProof(settings), every: 1 })).toEqual(chunks.map((chunk) => `chunk ${chunk.id}: its record's proof named 2 of the chunk's 4 frame(s) at a step of 30; the step of today (1) asks 4, and frame 1 is among them and was not named: it is drawn again`));
+  });
+
   it('is drawn again where its record was made at a step of 30 and the step of today is 1, and says why in words', () => {
     const why = 'its record\'s proof named 2 of the chunk\'s 4 frame(s) at a step of 30; the step of today (1) asks 4, and frame 1 is among them and was not named: it is drawn again';
     expect(held({ frames: 2, every: 30 }, 1).map((c) => [c.reused, c.why])).toEqual([[false, why], [false, why]]);
@@ -507,5 +524,27 @@ describe('the second proof, on frames made by code', () => {
     const drawAndLose = (chunk) => { drawn.push(chunk.id); draw(chunk); strip(one); };
     await expect(run(settings, { draw: drawAndLose })).rejects.toThrow(/^The film is not joined: chunk s01: its record holds no second proof that passes by 2 by 2 equal parts and the limit 3\.$/);
     expect(drawn).toEqual(['s02']);
+  });
+
+  it('asks every chunk for the step of its proof again at the join: a record that came to hold a wider step while another chunk was drawn stops the join (the lead\'s ruling FC-28, point 2: the join\'s own call)', async () => {
+    const name = 'wider-at-the-join';
+    const at = (everyFrames) => fresh(name, { maxMeanDifference: 0.5, everyFrames, ...SECOND });
+    await run(at(1));
+    const settings = at(1);
+    const [one, two] = planOf(settings);
+    const read = (chunk) => JSON.parse(readFileSync(rootPath(chunk.record), 'utf8'));
+    const widen = (chunk) => { const record = read(chunk); record.proof.every = 30; record.proof.frames = 2; writeFileSync(rootPath(chunk.record), JSON.stringify(record)); };
+    expect([read(one).proof.every, read(one).proof.frames, read(two).proof.every, read(two).proof.frames]).toEqual([1, 4, 1, 4]);
+    // The second chunk's record says a step of 30: at today's 1 it is drawn again. While it is drawn, the first chunk's
+    // record comes to say a step of 30 too. The plan of this run read it as standing; the join asks again and stops.
+    widen(two);
+    const drawn = [];
+    const drawAndWiden = (chunk) => { drawn.push(chunk.id); draw(chunk); widen(one); };
+    await expect(run(settings, { draw: drawAndWiden })).rejects.toThrow(/^The film is not joined: chunk s01: its record's proof named 2 of the chunk's 4 frame\(s\) at a step of 30; the step of today \(1\) asks 4, and frame 1 is among them and was not named: it is drawn again\.$/);
+    expect(drawn).toEqual(['s02']);
+    expect([read(one).proof.every, read(two).proof.every]).toEqual([30, 1]);
+    // The same records at a step of 30 today: both cover, nothing is drawn and the film is joined. The step is what stopped it.
+    const wide = await run(at(30), { draw: () => { throw new Error('nothing is drawn where every chunk stands'); } });
+    expect([wide.drawn, wide.reused]).toEqual([[], ['s01', 's02']]);
   });
 });
