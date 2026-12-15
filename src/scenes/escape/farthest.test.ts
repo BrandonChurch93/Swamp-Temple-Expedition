@@ -332,6 +332,15 @@ describe('what must not move', () => {
       expect(seen.filter((s) => s.setBacks > 0 || s.end !== 'through').map((s) => `${s.row}: ${s.end} after ${s.ticks} ticks`)).toEqual([]);
     });
   }
+  // The slow walker at a thirty-second of his walk, his head rocked fore and aft 0.06 m once in 60 ticks (the lead's
+  // VD-55, point 6, and VD-56, point 4): a case a room. He is the list's own walker: he goes by the points of the
+  // walk's own list, and these cases say nothing of a walker who takes a corner of the way's line wide.
+  for (const [i, room] of way.rooms.entries()) {
+    it(`the list's own slow walker at a thirty-second of his walk, his head rocked fore and aft 0.06 m once in 60 ticks, is not set back on his way through the room of ${room.preset}`, () => {
+      const seen = through(i, 1 / 32, 'fore and aft', 0.06, 60);
+      expect({ setBacks: seen.setBacks, end: seen.end }).toEqual({ setBacks: 0, end: 'through' });
+    });
+  }
 
   // The stair top's own point (./rock-head.test.ts holds "no later"): with a rock that keeps his feet on the top he is set back when the still one is, to the tick.
   it("one who stands at the stair top's own point and rocks his head 0.06 m is set back when the still one is, at the first set-back and at the one after it", () => {
