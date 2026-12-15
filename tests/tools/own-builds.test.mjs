@@ -7,7 +7,7 @@
 // is written under the tree's out/work/. The marks of a build are put together from parts, so that this file's
 // own text is not read as a file that builds the site.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -330,7 +330,8 @@ describe('a building file of the run that the walk did not find', () => {
     expect(missedByTheWalk([a, far, plain], { root })).toEqual([{ file: 'elsewhere/far.test.mjs' }]);
     const other = room();
     const out = file(other, 'tests/out.test.mjs', source('test-sample-own-out'));
-    expect(missedByTheWalk([out], { root })).toEqual([{ file: out.split('\\').join('/') }]);
+    // A file outside the root is named by its real path, which is not its path as given where the temporary folder is reached through a link.
+    expect(missedByTheWalk([out], { root })).toEqual([{ file: realpathSync(out).split('\\').join('/') }]);
   });
 
   it('ends the run 1 with a row of its own, beside the row of a folder that stands', () => {
