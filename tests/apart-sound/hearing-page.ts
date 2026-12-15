@@ -13,6 +13,8 @@
 //   whole numbers at full scale. No kept sound, no bought sound, no pack, nothing of a sound model;
 //   the touch is the browser's own: a key or a button pressed, heard as src/sound/page.ts hears it.
 // The world of the voice is made up: one bed that runs round, placed where the tick says, and one cue that does not.
+// Where the test hands places of life in (`life`, below), the world holds them too; with none handed in it holds none,
+// as it did before there were any. Each cue of such a place is given a row and the cue's slice of the pack.
 // The numbers are the config's, handed in. The walk's own world (src/sound/page-voice.ts, src/sound/of-walk.ts) is
 // not here: it is held without a browser in ./page-voice.test.ts, and in the built site by the runner's files.
 //
@@ -31,6 +33,7 @@
 import { Stream } from '../../src/core/random.ts';
 import type { Bed } from '../../src/sound/beds.ts';
 import { DeviceOutput, type DeviceContext, type Slice } from '../../src/sound/device.ts';
+import type { LifePlace } from '../../src/sound/life.ts';
 import { limiterNode } from '../../src/sound/limiter-node.ts';
 import { address as limiterAddress } from '../../src/sound/limiter-worklet.ts';
 import { LiveVoice } from '../../src/sound/live.ts';
@@ -99,12 +102,22 @@ export interface Peaks { left: number; right: number; readings: number; longestS
 export interface Step { tick: number; place: Vec3; shot?: Vec3 }
 /** What a tick gave: what the sums ask, what they name and leave out, and the device's clock (null where there is no device). */
 export interface Voiced { asks: Asked[]; faults: string[]; clockSeconds: number | null }
+/** The name a sound of life begins with (src/sound/life.ts: life, its place, its number at the place). */
+const LIFE = 'life/';
+/** What a stretch of ticks gave: how many were handed; the names of the sounds of life the sums asked in it, each once, in the order they were first asked; and what the sums named and left out, each once. */
+export interface Walked { ticks: number; life: string[]; faults: string[] }
 
 export interface Hearing {
   /** Hands a tick to the sums and the device. */
   tick(step: Step): Voiced;
   /** Ticks that are gone, handed in their order as src/sound/page-voice.ts hands them. */
   gone(steps: readonly Step[]): void;
+  /**
+   * Hands `count` ticks from the tick `from` on, in their order and in one turn of the page, the bed at `place` at each.
+   * The ticks are the walk's time and not the device's clock: they are handed as fast as the page counts them, and what
+   * the sums ask at each is asked of the device then.
+   */
+  walk(from: number, count: number, place: Vec3): Walked;
   /** The visitor has touched the page, as src/sound/page-voice.ts is told. */
   touched(): void;
   /** Waits `settleSeconds` and a whole window of the device's clock, then reads `windows` windows, each a whole window after the one before. Null where no device is made. */
@@ -183,18 +196,31 @@ function tones(data: Float32Array, block: number, rate: number, hzs: readonly nu
   });
 }
 
-/** `listen`: whether this hearing hears the visitor's touch by itself, as src/sound/page.ts does; `held`: the pack's bytes are held back until `release`. */
-export function hearing(config: unknown, seed: number, listen: boolean, held: boolean): Hearing {
+/**
+ * `listen`: whether this hearing hears the visitor's touch by itself, as src/sound/page.ts does; `held`: the pack's bytes
+ * are held back until `release`; `life`: the places of life of the made-up world, none where it is left out.
+ */
+export function hearing(config: unknown, seed: number, listen: boolean, held: boolean, life: readonly LifePlace[] = []): Hearing {
   const numbers = soundNumbers(config);
   const bed: Bed = { id: BED, name: 'The tone', words: 'A tone made by code.', unitsWords: UNIT, units: [UNIT], from: 'its place', asks: {} };
   // The sums read what is outside from the row A01 of the table of beds: the made-up table has one, for a unit the hearing never stands in.
   const outside: Bed = { id: OUTSIDE_BED, name: 'Outside', words: 'No sound: the row the sums read what is outside from.', unitsWords: ELSEWHERE, units: [ELSEWHERE], from: 'everywhere in its area', asks: {} };
   const cues = new Map<string, CueRow>([[BED, { id: BED, loop: true, seconds: [LAYOUT.bedSeconds] }], [SHOT, { id: SHOT, loop: false, seconds: [LAYOUT.shotSeconds] }]]);
-  const world: VoiceWorld = { tickSeconds: TICK_SECONDS, numbers, beds: [outside, bed], cues, faces: new Map(), floorYM: new Map(), placed: new Map(), runsAt: new Map(), life: [] };
+  const world: VoiceWorld = { tickSeconds: TICK_SECONDS, numbers, beds: [outside, bed], cues, faces: new Map(), floorYM: new Map(), placed: new Map(), runsAt: new Map(), life };
+  const shotSlice: Slice = { file: PACK, startSeconds: LAYOUT.silence + LAYOUT.bedSeconds + LAYOUT.silence, seconds: LAYOUT.shotSeconds };
   const slices = new Map<string, Slice[]>([
     [BED, [{ file: PACK, startSeconds: LAYOUT.silence, seconds: LAYOUT.bedSeconds }]],
-    [SHOT, [{ file: PACK, startSeconds: LAYOUT.silence + LAYOUT.bedSeconds + LAYOUT.silence, seconds: LAYOUT.shotSeconds }]],
+    [SHOT, [shotSlice]],
   ]);
+  // A cue of a place of life is a cue that does not run round: it is given a row of its own and the cue's tone of the pack.
+  for (const place of life) {
+    for (const cue of place.cues) {
+      if (cue === '' || cue === SHOT) continue;
+      if (cue === BED || cue === OUTSIDE_BED) throw new Error(`the hearing: the place of life ${place.name} names the bed ${cue}, and a bed is no sound of life`);
+      cues.set(cue, { id: cue, loop: false, seconds: [LAYOUT.shotSeconds] });
+      slices.set(cue, [shotSlice]);
+    }
+  }
   let ear: Ear | null = null;
   // The time the device's clock is held at while `ask` asks its loops; null at every other time: the browser's own clock.
   let heldAt: number | null = null;
@@ -319,6 +345,16 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
       device.past = true;
       for (const step of steps) tick(step);
       device.past = false;
+    },
+    walk(from, count, place) {
+      const names = new Set<string>();
+      const faults = new Set<string>();
+      for (let n = from; n < from + count; n += 1) {
+        const voiced = tick({ tick: n, place });
+        for (const ask of voiced.asks) if (ask.id.startsWith(LIFE)) names.add(ask.id);
+        for (const fault of voiced.faults) faults.add(fault);
+      }
+      return { ticks: count, life: [...names], faults: [...faults] };
     },
     touched,
     ask(loops) {

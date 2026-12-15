@@ -24,7 +24,13 @@
 // plain sum stands over the ceiling leave the page with no sample over it, from their first block on, at the
 // ceiling and not under it, both ears turned by one amount, and a quiet tone stands at its own level again after
 // the time the config sets; (f) NO LIMITER, NO SOUND: where the browser gives no worklet the device stays silent,
-// says in words why, and asks for no file.
+// says in words why, and asks for no file; (g) A PLACE OF LIFE, BY COUNT (the lead's ruling SB-51 of Dec 15, 2026,
+// row 3, on the open row L5): the made-up world is handed one place of life, heard from where the hearing stands,
+// and after a press the ticks of three of the longest gaps of the config are handed. The count of beginnings the
+// device keeps rises by the count of times the sums give that place, and that count is held against the same sums
+// counted in node, from 0, with a stream of the same seed and name (src/sound/life.ts). By count alone: the ticks
+// are handed faster than the device's clock runs, so when on that clock a sound of life begins is not held, nor how
+// long it sounds, and no meter is read for it.
 //
 // WHAT IS NOT: how anything sounds. A model cannot hear: the rows printed are levels read by code. The page of the
 // built site, with the walk's own world and a take played back in it, is the runner's (the built-site files).
@@ -39,6 +45,9 @@ import { createServer } from 'node:http';
 import { resolve, sep } from 'node:path';
 import { transformWithOxc } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { Stream } from '../../src/core/random.ts';
+import { lifePlays } from '../../src/sound/life.ts';
+import { soundNumbers } from '../../src/sound/numbers.ts';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -97,6 +106,18 @@ const LET_GO_SECONDS = TICK_SECONDS + RELEASE_SECONDS + 2 * LOOK_AHEAD_SECONDS;
 const LET_GO_LATE_SECONDS = 0.5;
 /** The words of a device whose limiter could not be made, on a page that is not served securely. */
 const NO_WORKLET = "The world's sound is not played: its limiter could not be made, and without it no sound is let out: this browser gives the page no sound worklet (it gives one to a page that is served securely).";
+
+/**
+ * A PLACE OF LIFE of the made-up world (case (g)): one place with one cue of its own, heard from the unit the hearing
+ * stands in (./hearing-page.ts, UNIT). The name of the stream is the one the page's side makes its voice with.
+ */
+const LIFE_PLACE = { name: 'made-up', p: [2, 0, -2], cues: ['T03'], heardFrom: ['here'] };
+const VOICE_STREAM = 'sound/voice';
+/** The least and the most time between two sounds of life in one place, as the sums read it from the config. */
+const LIFE_GAP = soundNumbers(config).lifeGap;
+/** The ticks handed after the press: this many of the longest gaps, so the place has at least that many times in them. */
+const LIFE_LEAST = 3;
+const LIFE_TICKS = Math.round((LIFE_LEAST * LIFE_GAP.max) / TICK_SECONDS);
 
 const db = (size) => 20 * Math.log10(size);
 const metres = (place) => Math.hypot(...place);
@@ -179,8 +200,8 @@ const notBegun = (heard, ask) => {
 };
 const turn = (made) => made.evaluate(() => new Promise((done) => setTimeout(done, 0)));
 const counts = (made) => made.evaluate(() => globalThis.h.counts());
-/** Makes the hearing of a page: `listen`, `held` as ./hearing-page.ts has them. */
-const hearing = (made, held = false) => made.evaluate(([c, seed, h]) => { globalThis.h = globalThis.hearing(c, seed, true, h); }, [config, config.seed, held]);
+/** Makes the hearing of a page: `listen`, `held`, `life` as ./hearing-page.ts has them. */
+const hearing = (made, held = false, life = []) => made.evaluate(([c, seed, h, l]) => { globalThis.h = globalThis.hearing(c, seed, true, h, l); }, [config, config.seed, held, life]);
 const tick = (made, step) => made.evaluate((s) => globalThis.h.tick(s), step);
 const sounding = (made, count) => made.waitForFunction((n) => globalThis.h.counts().sounding === n, count);
 
@@ -528,5 +549,36 @@ describe('the hearing: the live voice in a real browser, its levels read by code
     askedTheWorkletAlone(since());
     expect(faults).toEqual([]);
     rows.push(`MEASURED the same door handed ticks, as a visitor's walk and a take played back hand them (3 ticks handed, a key pressed): voices made 1; audio contexts 1; the tone read at left ${db(heard.left[0].bed.low).toFixed(3)} dB, right ${db(heard.right[0].bed.low).toFixed(3)} dB, asked left ${db(voiced.asks[0].gainLeft).toFixed(3)} dB, right ${db(voiced.asks[0].gainRight).toFixed(3)} dB.`);
+  });
+
+  // The lead's ruling SB-51 of Dec 15, 2026, row 3 (the open row L5): "A browser plays a made world that holds a place
+  // of life, and the case holds the count of beginnings there".
+  it('(g) a place of life in the made-up world, by count: after a key is pressed the device begins one sound more for each time the sums give the place over three of the longest gaps, as many as the same sums give in node, each asked by its own name, and none is missed', async () => {
+    const { page: made, faults, since } = await page();
+    await hearing(made, false, [LIFE_PLACE]);
+    await tick(made, { tick: 1, place: FAR });
+    await made.keyboard.press('KeyW');
+    await sounding(made, 1);
+    // The device runs and the pack is decoded: the tone alone has begun, and nothing was missed.
+    expect(await counts(made)).toMatchObject({ contexts: 1, contextsOfThePage: 1, files: ['tone.wav'], packs: 1, begun: 1, sounding: 1, waiting: 0, missed: 0, silent: 0, touches: 1, state: 'running', said: [] });
+    // Node's side: the times of the place from 0 to the end of the last tick handed, counted anew with a stream of the same seed and name.
+    const last = 1 + LIFE_TICKS;
+    const due = lifePlays(new Stream(config.seed, VOICE_STREAM), [LIFE_PLACE], LIFE_GAP, 0, last * TICK_SECONDS);
+    expect(due.map((play) => play.cue)).toEqual(due.map(() => LIFE_PLACE.cues[0]));
+    expect(due.length).toBeGreaterThanOrEqual(LIFE_LEAST);
+    expect(due.length).toBeLessThanOrEqual(Math.ceil((last * TICK_SECONDS) / LIFE_GAP.min));
+    // The browser's side: the ticks 2 to the last, handed in their order.
+    const walked = await made.evaluate(([from, count, place]) => globalThis.h.walk(from, count, place), [2, LIFE_TICKS, FAR]);
+    expect(walked.ticks).toBe(LIFE_TICKS);
+    expect(walked.faults).toEqual(NO_RING);
+    // The sums in the page asked the sounds of life that node's sums give, each once and by its own name, in their order.
+    expect(walked.life).toEqual(due.map((play) => play.streamName));
+    // THE COUNT OF BEGINNINGS: the device began one sound for each of them, beside the tone; none was missed and none had no slice.
+    const now = await counts(made);
+    expect(now.begun).toBe(1 + due.length);
+    expect(now).toMatchObject({ contexts: 1, contextsOfThePage: 1, files: ['tone.wav'], packs: 1, missed: 0, silent: 0, state: 'running', said: [] });
+    askedTheWorkletAlone(since());
+    expect(faults).toEqual([]);
+    rows.push(`MEASURED a place of life in the made-up world, by count (a key pressed, then ${LIFE_TICKS} ticks handed, ${LIFE_LEAST} of the longest gaps of the config): times of the place by the sums in node ${due.length}; sounds of life asked by the sums in the page ${walked.life.length}; beginnings counted by the device ${now.begun}, the tone 1 and the place ${now.begun - 1}; missed ${now.missed}. No meter was read for it.`);
   });
 });
