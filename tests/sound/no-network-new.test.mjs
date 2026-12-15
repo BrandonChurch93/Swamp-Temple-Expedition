@@ -47,6 +47,10 @@ function closure(roots) {
   return { files, outside: [...outside].sort() };
 }
 const codeOf = (text) => text.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n');
+// The folders the cases below made for themselves, to hold them gone at the end of the file.
+const foldersOfCases = [];
+// The tool's own scratch folder begins with this name (pipeline/sound/lib/sampler.mjs, `mkdtempSync`).
+const TOOL_SCRATCH = 'sound-sampler-';
 
 describe('the new files of pipeline/sound make no network call', () => {
   it('the new files are the two named here: a file added to pipeline/sound is held by this test or by the placing\'s', () => {
@@ -90,12 +94,16 @@ describe('the new files of pipeline/sound make no network call', () => {
 
   it('by running: the tool asks nothing of the network and starts only ffmpeg and ffprobe; where no network is, the file is the same byte for byte', () => {
     const dir = workDir();
+    foldersOfCases.push(dir);
     const files = [220, 440].map((hz, i) => { const p = join(dir, `tone-${i + 1}.wav`); writeFileSync(p, wavBytes(tonePcm({ seconds: 0.5, sampleRate: 48000, channels: 1, hz, peak: 0.3 }), { channels: 1, sampleRate: 48000 })); return p; });
     const list = join(dir, 'list.json');
     writeFileSync(list, JSON.stringify({ sounds: files.map((file, i) => ({ cue: `T0${i + 1}`, take: `T0${i + 1}.1`, takeNumber: 1, name: `Tone ${i + 1}`, description: 'A plain tone made by sums.', file, checks: { passed: true, failed: [] }, placed: 'placeholder' })) }));
     const once = (name, noNet) => {
       const log = join(dir, `${name}.jsonl`);
-      const env = { ...process.env, NO_NETWORK_LOG: log, GIT_ALLOW_PROTOCOL: 'file', GIT_TERMINAL_PROMPT: '0' };
+      // The tool is handed a scratch folder of its own, the folder of this case (the lead's ruling SB-12, Dec 14, 2026,
+      // point 4): what it lays down while it works lies there and not in the system's scratch folder, where
+      // tests/sound/sampler.test.mjs, run at the same time by another worker, expects none of the tool's folders.
+      const env = { ...process.env, NO_NETWORK_LOG: log, GIT_ALLOW_PROTOCOL: 'file', GIT_TERMINAL_PROMPT: '0', TMPDIR: dir };
       delete env.SOUND_CREDENTIAL;
       delete env.NODE_OPTIONS;
       const args = ['--require', TRAP, rootPath('pipeline/sound/lib/sampler.mjs'), '--sampler', '--list', list, '--number', '01', '--group', 'Tones', '--audio-kbps', '256', '--out', join(dir, name)];
@@ -112,6 +120,12 @@ describe('the new files of pipeline/sound make no network call', () => {
         expect(s.by).toBe('spawnSync');
         expect(s).not.toHaveProperty('started');
       }
+      // Who clears: the tool itself clears its scratch folder when it ends. It lay in the folder of this case (the
+      // programs it started were handed paths within it) and it is gone.
+      const scratchPaths = spawns.flatMap((sp) => sp.args).filter((arg) => arg.includes(TOOL_SCRATCH));
+      expect(scratchPaths.length).toBeGreaterThan(0);
+      for (const path of scratchPaths) expect(path.startsWith(join(dir, TOOL_SCRATCH)), path).toBe(true);
+      expect(readdirSync(dir).filter((n) => n.startsWith(TOOL_SCRATCH))).toEqual([]);
       const made = readdirSync(join(dir, name)).filter((f) => f.endsWith('.mp4'));
       expect(made).toEqual(['Swamp Temple Expedition - Sound Sampler 01 - Tones - 1280x720.mp4']);
       return createHash('sha256').update(readFileSync(join(dir, name, made[0]))).digest('hex');
@@ -130,5 +144,12 @@ describe('the new files of pipeline/sound make no network call', () => {
     expect(run.status).toBe(7);
     const entries = readFileSync(log, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
     expect(entries.filter((e) => e.kind === 'network')).toEqual([{ kind: 'network', what: 'fetch' }]);
+  });
+
+  it('the scratch folder handed to the tool is gone at the end: the helper clears the folder of a case after the case, and nothing of it is left', () => {
+    // tests/sound/helpers.mjs clears every folder of `workDir()` after the case that made it. The case that runs the
+    // tool above made one and handed it to the tool as its scratch folder; here, a case later, it is no more.
+    expect(foldersOfCases.length).toBe(1);
+    for (const dir of foldersOfCases) expect(existsSync(dir), dir).toBe(false);
   });
 });
