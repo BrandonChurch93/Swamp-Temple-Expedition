@@ -4,14 +4,15 @@
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
 import { COVERED, FILES_EVERY_MS, LOADING_FILES_ID, LOADING_ID, STAGE_ID, drawnThroughMark, filesLine, firstFrameAfter, loadingShown, type FileCounts } from './capture/loading.ts';
-import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredWithin, firstViewStands, touchAlone } from './capture/first-view.ts';
+import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredWithin, firstViewStands, notAllowedWords, touchAlone } from './capture/first-view.ts';
 import { keyLines } from './capture/desktop.ts';
-import { sessionOffered, TURNS } from './capture/headset.ts';
+import { SESSION_MODE, TURNS } from './capture/headset.ts';
 import { readHost } from './capture/host.ts';
 import { listInPanel } from './capture/key-list.ts';
 import { PAUSE_LINE } from './capture/pause.ts';
 import { RefusedPress, messageOf } from './capture/refused-press.ts';
 import { CANNOT_START_WORDS, LOADING_WORDS, NO_DOOR_WORDS, STARTS_BY_ITSELF_WORDS, WALKED_ELSEWHERE_WORDS } from './copy.ts';
+import { notAllowedHere, sessionAnswer, type SessionAnswer, type XrAsked } from './capture/why-no-session.ts';
 import { strict } from './core/page-config.ts';
 import { cueVoice } from './capture/cue-voice.ts';
 import { CueSounds, PACKS_ADDRESS, readPackIndex } from './capture/cue-sound.ts';
@@ -82,10 +83,22 @@ const first: FirstView | null = firstViewOf();
  */
 const startPanel = document.getElementById('startPanel');
 if (!first) startPanel?.setAttribute('inert', '');
+/** Where the page stands, by its own reading (./capture/host.ts): the top page or inside a frame, and what its policy says of the feature a session needs. Null where no first view stands. */
+const host = first ? readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, strict(page.config).host.xrCheck) : null;
+/** What the browser says of a headset session at this page, asked once (./capture/why-no-session.ts): none where no first view stands. */
+const answer: Promise<SessionAnswer> = host ? sessionAnswer(host.xr.allowed, (navigator as unknown as { xr?: XrAsked }).xr, SESSION_MODE) : Promise.resolve('none');
 /** Whether the browser offers this page a headset session, said within a bound (./capture/first-view.ts); false where no first view stands. */
 const offered: Promise<boolean> = first
-  ? answeredWithin(sessionOffered(readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, strict(page.config).host.xrCheck).xr.allowed), SESSION_ANSWER_MS, false, (run, ms) => setTimeout(run, ms))
+  ? answeredWithin(answer.then((said) => said === 'yes'), SESSION_ANSWER_MS, false, (run, ms) => setTimeout(run, ms))
   : Promise.resolve(false);
+/**
+ * Case (b) (./capture/why-no-session.ts), said within the same bound: 'forbidden' or 'refused' where the browser has a
+ * headset interface that this page may not use, null in every other case and where the answer has not come. Then the
+ * first view says so in one sentence, and where the page stands inside another page the link beside it is given the
+ * page's own address, read at that moment (the lead's words SP-8, SP-28 and SP-29 of Dec 14, 2026).
+ */
+const notAllowed: Promise<'forbidden' | 'refused' | null> = answeredWithin(answer.then((said) => (notAllowedHere(said) ? said : null)), SESSION_ANSWER_MS, null, (run, ms) => setTimeout(run, ms));
+if (first && host) void notAllowed.then((why) => { if (why) first.notAllowed(why, !host.topPage, () => location.href); });
 if (first) void offered.then((yes) => first.sessionOffered(yes));
 /** True once the world is ready: the loading line that goes after it leaves a walk to begin, the one that goes without it a failed start. */
 let worldCame = false;
@@ -218,6 +231,13 @@ async function start(): Promise<void> {
   // A phone or a tablet (a screen that is touched and has no mouse, in a browser that offers no headset session):
   // the world is not loaded there. The first view says its one sentence, and the start ends with the same words.
   if (first && touchAlone((query) => window.matchMedia(query).matches) && !(await offered)) {
+    // Case (b) on such a screen: the page may be a headset's that was given no leave. The sentence of case (b)
+    // stands (above), the phone's is not said, and the start ends with the words of case (b).
+    const why = host ? await notAllowed : null;
+    if (host && why) {
+      first.notWalkedHere();
+      throw new Error(notAllowedWords(why, !host.topPage));
+    }
     first.elsewhere();
     throw new Error(WALKED_ELSEWHERE_WORDS);
   }

@@ -31,6 +31,8 @@
       #firstName { margin: 0; padding: 4px 14px; background: #1d1b16; color: #d8d2c0; text-align: center; font: 28px/1.3 system-ui, sans-serif; }
       #firstSentence, #firstSay { box-sizing: border-box; margin: 0; padding: 4px 14px; max-width: 60ch; min-height: 32px; background: #1d1b16; color: #d8d2c0; text-align: center; }
       #firstSay { width: fit-content; margin: 6px auto 0; }
+      #firstWhy { box-sizing: border-box; margin: 0; padding: 4px 14px; max-width: 60ch; background: #1d1b16; color: #d8d2c0; text-align: center; }
+      #firstWhy a { display: inline-block; box-sizing: border-box; min-height: 48px; padding: 12px 8px; color: #d8d2c0; }
       #firstView button { appearance: none; box-sizing: border-box; margin: 0; border: 1px solid #9a947f; border-radius: 0; background: #2a2820; color: #d8d2c0; font: inherit; cursor: pointer; }
       #begin { min-height: 48px; padding: 10px 28px; font-size: 20px; }
       #begin[aria-disabled="true"] { cursor: default; }
@@ -63,6 +65,7 @@
       <div id="firstBlock">
         <h1 id="firstName"></h1>
         <p id="firstSentence" hidden role="status"></p>
+        <p id="firstWhy" hidden role="status"><span id="firstWhyWords"></span> <a id="firstWhyLink" hidden target="_blank" rel="noopener"></a></p>
         <div id="firstControls">
           <button id="begin" type="button" aria-disabled="true" aria-describedby="loading"></button>
           <div id="firstSession" hidden>

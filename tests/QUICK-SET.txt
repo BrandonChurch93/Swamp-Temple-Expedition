@@ -181,6 +181,7 @@ tests/core/turn-keys.test.ts
 tests/core/types.test.mjs
 tests/core/view-cameras.test.mjs
 tests/core/water-marks.test.ts
+tests/core/why-no-session.test.ts
 tests/core/words-length.test.mjs
 tests/core/world-run.test.ts
 tests/creatures/all-drawn.test.ts

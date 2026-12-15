@@ -1,0 +1,418 @@
+// Why no headset session can start at this address (src/capture/why-no-session.ts; the lead's words SP-8 and
+// SP-28 of Dec 14, 2026), by text and by numbers, with a made browser. No page is opened and nothing is drawn.
+// The first view tells three cases apart, and what is held here, by name:
+//   (a) the browser has no headset interface, or it answers no: nothing is said, and the page is as it was;
+//   (b) the browser has the interface and this page may not use it, by a policy that forbids the feature or by a
+//       question the browser refuses: one sentence in the first view; inside another page it says so and the
+//       link that index.html holds, empty and hidden, is given the page's own address as it reads at that
+//       moment (the lead's word SP-29: no code makes an element); at the top page the sentence says only what
+//       was read, a policy or a refusal, and no link shows; the flat walk begins at the press as elsewhere; on
+//       a screen that is touched alone the world is not loaded and the phone's sentence is never said;
+//   (c) the page is allowed and the browser answers yes: Begin asks the session, as it did;
+//   - what a page inside a frame can know of its own address, and what the link then holds;
+//   - the words stand in src/copy.ts, the part in index.html, and the page's start (src/main.ts) asks once.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { FIRST_VIEW_IDS, FirstView, SESSION_ANSWER_MS, TOUCH_ALONE, UNDER_FIRST_VIEW, answeredWithin, notAllowedWords, touchAlone } from '../../src/capture/first-view.ts';
+import type { FirstViewDoors } from '../../src/capture/first-view.ts';
+import { SESSION_MODE } from '../../src/capture/headset.ts';
+import { readHost } from '../../src/capture/host.ts';
+import { notAllowedHere, ownAddress, sessionAnswer } from '../../src/capture/why-no-session.ts';
+import type { SessionAnswer, XrAsked } from '../../src/capture/why-no-session.ts';
+import * as copy from '../../src/copy.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const read_ = (...parts: string[]): string => readFileSync(resolve(ROOT, ...parts), 'utf8');
+const FEATURE = JSON.parse(read_('config', 'showcase.json')).host.xrCheck as string;
+
+/** A made headset interface: it counts what it is asked, and answers as it is told to. */
+function made(answer: () => Promise<unknown>): { xr: XrAsked; asked: string[] } {
+  const asked: string[] = [];
+  return { asked, xr: { isSessionSupported: (mode: string) => { asked.push(mode); return answer(); } } };
+}
+/** The refusal the text of WebXR names: a rejection whose name is SecurityError. */
+const securityError = (): Error => Object.assign(new Error('the document is not allowed to use this feature'), { name: 'SecurityError' });
+
+describe('what the browser says of a headset session (src/capture/why-no-session.ts)', () => {
+  it('case (a), no headset interface at all: none, whatever the page\'s policy says, and nothing is asked', async () => {
+    for (const allowed of [true, false, null]) {
+      for (const xr of [undefined, null, {}, { isSessionSupported: 'yes' } as unknown as XrAsked]) {
+        expect(await sessionAnswer(allowed, xr, SESSION_MODE), `${String(allowed)} ${JSON.stringify(xr)}`).toBe('none');
+      }
+    }
+  });
+
+  it('case (a), the browser answers no: no, where the policy allows the feature and where it could not be read; anything but a plain yes is no', async () => {
+    for (const allowed of [true, null]) {
+      for (const said of [false, undefined, null, 'true', 1]) {
+        const browser = made(() => Promise.resolve(said));
+        expect(await sessionAnswer(allowed, browser.xr, SESSION_MODE), `${String(allowed)} ${String(said)}`).toBe('no');
+        expect(browser.asked).toEqual([SESSION_MODE]);
+      }
+    }
+  });
+
+  it('case (b) by a policy that forbids the feature: forbidden, and the browser is not asked, so it writes nothing into the console', async () => {
+    for (const answer of [() => Promise.resolve(true), () => Promise.resolve(false), () => Promise.reject(securityError())]) {
+      const browser = made(answer);
+      expect(await sessionAnswer(false, browser.xr, SESSION_MODE)).toBe('forbidden');
+      expect(browser.asked).toEqual([]);
+    }
+    // The policy as the page reads it inside a frame that was given no leave (src/capture/host.ts).
+    const inFrame = readHost({ self: {}, top: {}, document: { permissionsPolicy: { allowsFeature: () => false } } }, FEATURE);
+    expect([inFrame.topPage, inFrame.xr.allowed]).toEqual([false, false]);
+    expect(await sessionAnswer(inFrame.xr.allowed, made(() => Promise.resolve(true)).xr, SESSION_MODE)).toBe('forbidden');
+  });
+
+  it('case (b) by a question the browser refuses: refused, told apart from the answer no; by the name the text of WebXR gives, by any other name, and where the question throws at once', async () => {
+    for (const allowed of [true, null]) {
+      const byName = made(() => Promise.reject(securityError()));
+      expect(await sessionAnswer(allowed, byName.xr, SESSION_MODE), String(allowed)).toBe('refused');
+      expect(byName.asked).toEqual([SESSION_MODE]);
+      expect(await sessionAnswer(allowed, made(() => Promise.reject(new Error('another fault'))).xr, SESSION_MODE)).toBe('refused');
+      expect(await sessionAnswer(allowed, made(() => Promise.reject('no words')).xr, SESSION_MODE)).toBe('refused');
+      expect(await sessionAnswer(allowed, made(() => { throw securityError(); }).xr, SESSION_MODE)).toBe('refused');
+    }
+    // A browser that gives the page no way to read its policy (src/capture/host.ts: null) is asked, and its refusal is heard.
+    const unread = readHost({ self: {}, top: {}, document: {} }, FEATURE);
+    expect(unread.xr.allowed).toBe(null);
+    expect(await sessionAnswer(unread.xr.allowed, made(() => Promise.reject(securityError())).xr, SESSION_MODE)).toBe('refused');
+  });
+
+  it('case (c), allowed and yes: yes, asked once, for the kind of session the walker enters', async () => {
+    expect(SESSION_MODE).toBe('immersive-vr');
+    for (const allowed of [true, null]) {
+      const browser = made(() => Promise.resolve(true));
+      expect(await sessionAnswer(allowed, browser.xr, SESSION_MODE), String(allowed)).toBe('yes');
+      expect(browser.asked).toEqual(['immersive-vr']);
+    }
+  });
+
+  it('case (b) is the two answers forbidden and refused, and no other', () => {
+    const all: SessionAnswer[] = ['none', 'no', 'forbidden', 'refused', 'yes'];
+    expect(all.filter((answer) => notAllowedHere(answer))).toEqual(['forbidden', 'refused']);
+  });
+
+  it('what a page inside a frame can know of its own address: all of it; the link holds it whole, with its search and its hash, and a document with no address of the web gets none', () => {
+    for (const address of ['https://host.example/', 'https://host.example/app/index.html?shared=1&x=y#part', 'http://127.0.0.1:4173/?a=b', 'HTTPS://Host.Example/a']) {
+      expect(ownAddress(address), address).toBe(address);
+    }
+    for (const address of ['about:srcdoc', 'about:blank', 'blob:https://host.example/3f6c', 'data:text/html,hello', 'file:///home/a/index.html', 'javascript:void 0', '', 'https://', 'https:///a', 'https://host.example/a b']) {
+      expect(ownAddress(address), address).toBe(null);
+    }
+  });
+});
+
+// A document of this file, as index.html stands before any script: parts by their ids. It has no way to make an
+// element: a first view that tried would fail here.
+class Part {
+  hidden = false;
+  textContent = '';
+  checked = false;
+  alt = '';
+  src = '';
+  readonly attributes = new Map<string, string>();
+  readonly heard = new Map<string, ((e: unknown) => void)[]>();
+  private readonly doc: Doc;
+  readonly id: string;
+  constructor(doc: Doc, id: string) { this.doc = doc; this.id = id; }
+  setAttribute(name: string, value: string): void { this.attributes.set(name, value); }
+  getAttribute(name: string): string | null { return this.attributes.get(name) ?? null; }
+  removeAttribute(name: string): void { this.attributes.delete(name); }
+  addEventListener(kind: string, run: (e: unknown) => void): void { this.heard.set(kind, [...(this.heard.get(kind) ?? []), run]); }
+  focus(): void { this.doc.focused = this.id; }
+  send(kind: string): void { for (const run of this.heard.get(kind) ?? []) run({ type: kind }); }
+}
+class Doc {
+  focused: string | null = null;
+  readonly parts = new Map<string, Part>();
+  readonly defaultView = { addEventListener: (): void => undefined };
+  constructor(ids: readonly string[]) { for (const id of ids) this.parts.set(id, new Part(this, id)); }
+  getElementById(id: string): Part | null { return this.parts.get(id) ?? null; }
+  at(id: string): Part {
+    const part = this.parts.get(id);
+    if (!part) throw new Error(`no part ${id}`);
+    return part;
+  }
+}
+
+const ids = FIRST_VIEW_IDS;
+/** A first view on a document of this file: the parts that index.html hides are hidden, the sentence of case (b) and its link among them. */
+function stood(): { doc: Doc; view: FirstView; calls: string[] } {
+  const doc = new Doc([...Object.values(ids), ...UNDER_FIRST_VIEW]);
+  for (const id of [ids.view, ids.still, ids.sentence, ids.why, ids.whyLink, ids.session, ids.howPanel, ids.creditsPanel, ids.notices]) doc.at(id).hidden = true;
+  doc.at(ids.begin).setAttribute('aria-disabled', 'true');
+  for (const id of [ids.how, ids.credits]) doc.at(id).setAttribute('aria-expanded', 'false');
+  for (const id of [ids.whyLink, ids.notices]) { doc.at(id).setAttribute('target', '_blank'); doc.at(id).setAttribute('rel', 'noopener'); }
+  const calls: string[] = [];
+  const doors: FirstViewDoors = {
+    name: 'The name of the piece', still: null, keyLines: ['W  forward'], credits: ['a row'], smooth: false,
+    uncover: () => { calls.push('uncover'); },
+    enterSession: () => { calls.push('enterSession'); return Promise.resolve(true); },
+    pressed: () => { calls.push('pressed'); },
+    setSmooth: () => undefined,
+  };
+  const view = new FirstView(doc as unknown as Document, doors);
+  view.stand();
+  return { doc, view, calls };
+}
+const OWN = 'https://host.example/app/?shared=1#part';
+const own = (): string => OWN;
+/** The part of case (b) as a visitor meets it: whether it shows, its sentence, and its link (whether it shows, its words, its address or null). */
+function why(doc: Doc): { shown: boolean; words: string; link: { shown: boolean; words: string; href: string | null } } {
+  const link = doc.at(ids.whyLink);
+  return { shown: !doc.at(ids.why).hidden, words: doc.at(ids.whyWords).textContent, link: { shown: !link.hidden, words: link.textContent, href: link.getAttribute('href') } };
+}
+const SILENT = { shown: false, words: '', link: { shown: false, words: '', href: null } };
+
+describe('the first view in the three cases', () => {
+  it('case (a): nothing is said; the part of the sentence stays hidden and empty, its link hidden, empty and with no address, and the phone\'s page is the phone\'s as it was', () => {
+    const computer = stood();
+    computer.view.sessionOffered(false);
+    expect(why(computer.doc)).toEqual(SILENT);
+    expect([computer.doc.at(ids.controls).hidden, computer.doc.at(ids.session).hidden]).toEqual([false, true]);
+    const phone = stood();
+    phone.view.sessionOffered(false);
+    phone.view.elsewhere();
+    expect([phone.doc.at(ids.sentence).hidden, phone.doc.at(ids.sentence).textContent]).toEqual([false, copy.WALKED_ELSEWHERE_WORDS]);
+    expect(why(phone.doc)).toEqual(SILENT);
+  });
+
+  it('case (b) inside another page, by a forbidden policy and by a refused question alike: one sentence says so, and the link beside it shows with its words and the page\'s own address, whole; it opens as index.html wrote it', () => {
+    for (const answer of ['forbidden', 'refused'] as const) {
+      const { doc, view } = stood();
+      view.sessionOffered(false);
+      view.notAllowed(answer, true, own);
+      expect(why(doc), answer).toEqual({ shown: true, words: copy.IN_ANOTHER_PAGE_WORDS, link: { shown: true, words: copy.OPEN_BY_ITSELF_WORDS, href: OWN } });
+      // How it opens is the file's word, and the script lays nothing over it.
+      expect([doc.at(ids.whyLink).getAttribute('target'), doc.at(ids.whyLink).getAttribute('rel')]).toEqual(['_blank', 'noopener']);
+      expect([...doc.at(ids.whyLink).attributes.keys()].sort()).toEqual(['href', 'rel', 'target']);
+      // Said again, it is laid again and not twice.
+      view.notAllowed(answer, true, own);
+      expect(why(doc)).toEqual({ shown: true, words: copy.IN_ANOTHER_PAGE_WORDS, link: { shown: true, words: copy.OPEN_BY_ITSELF_WORDS, href: OWN } });
+    }
+    // The lead's words for it: the address is shown inside another page and cannot start a headset session.
+    expect(copy.IN_ANOTHER_PAGE_WORDS).toMatch(/^This address is shown inside another page\b/);
+    expect(copy.IN_ANOTHER_PAGE_WORDS).toMatch(/\bcannot start a headset session\b/);
+  });
+
+  it('the address the link is given is the page\'s own, read from the page at that moment and not before: it is asked once at each saying, and a page whose address has changed since gets the address it has then', () => {
+    const { doc, view } = stood();
+    const read: string[] = [];
+    let now = 'https://host.example/app/';
+    const address = (): string => { read.push(now); return now; };
+    expect(read, 'nothing is read while the first view stands and says nothing').toEqual([]);
+    now = 'https://host.example/app/?shared=1#part';
+    view.notAllowed('forbidden', true, address);
+    expect([read, why(doc).link.href]).toEqual([['https://host.example/app/?shared=1#part'], 'https://host.example/app/?shared=1#part']);
+    now = 'https://host.example/app/?shared=1#later';
+    view.notAllowed('forbidden', true, address);
+    expect([read.length, why(doc).link.href]).toEqual([2, 'https://host.example/app/?shared=1#later']);
+    // The page's start hands in the page's own location, to be read then (src/main.ts).
+    expect(read_('src', 'main.ts')).toContain('first.notAllowed(why, !host.topPage, () => location.href);');
+    // At the top page no link shows, and the address is not read at all.
+    const top = stood();
+    top.view.notAllowed('forbidden', false, address);
+    expect(read.length).toBe(2);
+  });
+
+  it('case (b): the flat walk stays usable; the first view stands as it stood, the session\'s parts stay away, and Begin starts the walk on the flat screen at its press and asks no session', () => {
+    const { doc, view, calls } = stood();
+    doc.at(ids.how).send('click');
+    view.sessionOffered(false);
+    view.notAllowed('forbidden', true, own);
+    expect(view.state).toBe('loading');
+    expect([doc.at(ids.controls).hidden, doc.at(ids.session).hidden, doc.at(ids.howPanel).hidden], 'the controls stand, an open panel stays open').toEqual([false, true, false]);
+    expect([doc.at(ids.sentence).hidden, doc.at(ids.sentence).textContent], 'the one sentence of an end is not said').toEqual([true, '']);
+    expect(view.lineGone(true)).toBe(true);
+    expect([view.state, doc.at(ids.begin).getAttribute('aria-disabled'), doc.at(ids.why).hidden]).toEqual(['ready', 'false', false]);
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual(['pressed', 'uncover']);
+    expect([view.state, doc.at(ids.view).hidden]).toEqual(['begun', true]);
+    // Once the visitor has begun nothing more is said, and the address is not read.
+    doc.at(ids.whyWords).textContent = '';
+    let read = 0;
+    view.notAllowed('refused', true, () => { read += 1; return OWN; });
+    expect([doc.at(ids.whyWords).textContent, read]).toEqual(['', 0]);
+  });
+
+  it('case (b) inside another page, where the page has no address that opens by itself: the sentence alone; the link stays hidden and empty and holds no address, and one that was laid before is taken back', () => {
+    const { doc, view } = stood();
+    view.notAllowed('forbidden', true, () => 'about:srcdoc');
+    expect(why(doc)).toEqual({ shown: true, words: copy.IN_ANOTHER_PAGE_WORDS, link: SILENT.link });
+    view.notAllowed('forbidden', true, own);
+    expect(why(doc).link).toEqual({ shown: true, words: copy.OPEN_BY_ITSELF_WORDS, href: OWN });
+    view.notAllowed('forbidden', true, () => 'blob:https://host.example/3f6c');
+    expect(why(doc)).toEqual({ shown: true, words: copy.IN_ANOTHER_PAGE_WORDS, link: SILENT.link });
+  });
+
+  it('case (b) at the top page: each sentence says only what was read. A policy read as forbidding: the sentence of the policy. A refused question: that the browser refused, and no cause. Neither speaks of another page, and no link shows', () => {
+    const forbidden = stood();
+    forbidden.view.notAllowed('forbidden', false, own);
+    expect(why(forbidden.doc)).toEqual({ shown: true, words: copy.POLICY_FORBIDS_WORDS, link: SILENT.link });
+    const refused = stood();
+    refused.view.notAllowed('refused', false, own);
+    expect(why(refused.doc)).toEqual({ shown: true, words: copy.BROWSER_REFUSED_WORDS, link: SILENT.link });
+    expect(copy.POLICY_FORBIDS_WORDS).toMatch(/\bpolicy\b/);
+    expect(copy.BROWSER_REFUSED_WORDS).toMatch(/\bbrowser refused\b/);
+    // The refusal's sentence names no cause: no policy, no frame, no other page.
+    expect(copy.BROWSER_REFUSED_WORDS).not.toMatch(/policy|because|another page|frame|allow/i);
+    for (const words of [copy.POLICY_FORBIDS_WORDS, copy.BROWSER_REFUSED_WORDS]) {
+      expect(words).not.toMatch(/another page/);
+      expect(words).toMatch(/\bheadset session\b/);
+    }
+    // The three sentences are three, and which is said is one rule (notAllowedWords).
+    expect(new Set([copy.IN_ANOTHER_PAGE_WORDS, copy.POLICY_FORBIDS_WORDS, copy.BROWSER_REFUSED_WORDS]).size).toBe(3);
+    expect([notAllowedWords('forbidden', true), notAllowedWords('refused', true), notAllowedWords('forbidden', false), notAllowedWords('refused', false)])
+      .toEqual([copy.IN_ANOTHER_PAGE_WORDS, copy.IN_ANOTHER_PAGE_WORDS, copy.POLICY_FORBIDS_WORDS, copy.BROWSER_REFUSED_WORDS]);
+  });
+
+  it('case (b) on a screen that is touched alone: the phone\'s sentence is never shown; the sentence of case (b) and its link stand, nothing else is left to press, and no later end says it either', () => {
+    expect(TOUCH_ALONE).toEqual(['(hover: none)', '(pointer: coarse)']);
+    expect([touchAlone(() => true), touchAlone((query) => query === '(hover: none)'), touchAlone((query) => query === '(pointer: coarse)'), touchAlone(() => false)]).toEqual([true, false, false, false]);
+    const { doc, view, calls } = stood();
+    doc.at(ids.credits).send('click');
+    view.sessionOffered(false);
+    view.notAllowed('refused', true, own);
+    view.notWalkedHere();
+    expect(view.state).toBe('elsewhere');
+    expect([doc.at(ids.controls).hidden, doc.at(ids.creditsPanel).hidden, doc.at(ids.notices).hidden]).toEqual([true, true, true]);
+    expect(why(doc)).toEqual({ shown: true, words: copy.IN_ANOTHER_PAGE_WORDS, link: { shown: true, words: copy.OPEN_BY_ITSELF_WORDS, href: OWN } });
+    const sentence = doc.at(ids.sentence);
+    expect([sentence.hidden, sentence.textContent]).toEqual([true, '']);
+    // The phone's call after it, the line going with no world, and a failed start: none of them says the phone's sentence.
+    view.elsewhere();
+    expect(view.lineGone(false)).toBe(true);
+    view.failed();
+    expect([view.state, sentence.hidden, sentence.textContent]).toEqual(['elsewhere', true, '']);
+    expect(why(doc).words).not.toContain(copy.WALKED_ELSEWHERE_WORDS);
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual([]);
+    // It ends the loading alone: once the world is ready, or after another end, it changes nothing.
+    const ready = stood();
+    ready.view.lineGone(true);
+    ready.view.notWalkedHere();
+    expect([ready.view.state, ready.doc.at(ids.controls).hidden]).toEqual(['ready', false]);
+  });
+
+  it('case (c), allowed and yes: nothing is said; the session\'s parts show and Begin asks the session inside its press, as it did', async () => {
+    const { doc, view, calls } = stood();
+    view.sessionOffered(true);
+    expect(why(doc)).toEqual(SILENT);
+    expect(doc.at(ids.session).hidden).toBe(false);
+    view.lineGone(true);
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual(['pressed', 'enterSession']);
+    expect(view.state).toBe('entering');
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect([view.state, calls]).toEqual(['begun', ['pressed', 'enterSession', 'uncover']]);
+  });
+
+  it('an answer that comes after the bound, a yes or a refusal: the page stays as case (a); the session\'s parts stay hidden and nothing is said of case (b)', async () => {
+    const { doc, view } = stood();
+    const waits: (() => void)[] = [];
+    const later = (run: () => void): void => { waits.push(run); };
+    let answer: (said: SessionAnswer) => void = () => undefined;
+    const asked = new Promise<SessionAnswer>((say) => { answer = say; });
+    // As src/main.ts derives the two from the one answer.
+    const offered = answeredWithin(asked.then((said) => said === 'yes'), SESSION_ANSWER_MS, false, later);
+    const notAllowed = answeredWithin(asked.then((said) => (notAllowedHere(said) ? said : null)), SESSION_ANSWER_MS, null, later);
+    void offered.then((yes) => view.sessionOffered(yes));
+    void notAllowed.then((said) => { if (said) view.notAllowed(said, true, own); });
+    for (const run of waits) run();
+    answer('yes');
+    expect([await offered, await notAllowed]).toEqual([false, null]);
+    await Promise.resolve();
+    expect([doc.at(ids.session).hidden, why(doc)]).toEqual([true, SILENT]);
+    // The same with a refusal that comes late.
+    let refuse: (said: SessionAnswer) => void = () => undefined;
+    const second = new Promise<SessionAnswer>((say) => { refuse = say; });
+    const lateWaits: (() => void)[] = [];
+    const lateNotAllowed = answeredWithin(second.then((said) => (notAllowedHere(said) ? said : null)), SESSION_ANSWER_MS, null, (run) => { lateWaits.push(run); });
+    lateWaits[0]();
+    refuse('refused');
+    expect(await lateNotAllowed).toBe(null);
+  });
+});
+
+describe('the words, the part and the page\'s start', () => {
+  const html = read_('index.html');
+  const main = read_('src', 'main.ts');
+  const SENTENCES = [copy.IN_ANOTHER_PAGE_WORDS, copy.POLICY_FORBIDS_WORDS, copy.BROWSER_REFUSED_WORDS];
+
+  it('the four lines stand in src/copy.ts, three plain sentences and a label; no script holds them as letters', () => {
+    expect(SENTENCES).toEqual([
+      'This address is shown inside another page, and there it cannot start a headset session.',
+      'The policy of this page does not allow it to start a headset session.',
+      'This browser refused to say whether a headset session can start at this address.',
+    ]);
+    expect(copy.OPEN_BY_ITSELF_WORDS).toBe('Open this address in a tab of its own');
+    for (const words of SENTENCES) expect(words).toMatch(/^[A-Z][A-Za-z ,']+\.$/);
+    expect(copy.OPEN_BY_ITSELF_WORDS).toMatch(/^[A-Z][A-Za-z ]+$/);
+    for (const file of ['src/main.ts', 'src/capture/first-view.ts', 'src/capture/why-no-session.ts', 'index.html']) {
+      for (const words of [...SENTENCES, copy.OPEN_BY_ITSELF_WORDS]) expect(read_(...file.split('/')).includes(words), `${file}: ${words}`).toBe(false);
+    }
+  });
+
+  it('index.html holds the part once, hidden, a polite live region between the one sentence and the controls; in it the place of the words, empty, and the link, empty and hidden, with no address as written; it opens with the same words as the link to the notices', () => {
+    const link = `<a id="${ids.whyLink}" hidden target="_blank" rel="noopener"></a>`;
+    const part = `<p id="${ids.why}" hidden role="status"><span id="${ids.whyWords}"></span> ${link}</p>`;
+    expect(html.split(part).length - 1).toBe(1);
+    for (const id of [ids.why, ids.whyWords, ids.whyLink]) expect(html.split(`id="${id}"`).length - 1, id).toBe(1);
+    const at = html.indexOf(part);
+    expect(at).toBeGreaterThan(html.indexOf(`<p id="${ids.sentence}"`));
+    expect(at).toBeLessThan(html.indexOf(`<div id="${ids.controls}"`));
+    const tag = /<a id="firstWhyLink"[^>]*>/.exec(html)?.[0] ?? '';
+    expect(tag).not.toMatch(/href/);
+    const notices = /<a id="firstNotices"[^>]*>/.exec(html)?.[0] ?? '';
+    const opens = (one: string): (string | undefined)[] => [/ target="([^"]*)"/.exec(one)?.[1], / rel="([^"]*)"/.exec(one)?.[1]];
+    expect(opens(tag)).toEqual(opens(notices));
+    expect(opens(tag)).toEqual(['_blank', 'noopener']);
+  });
+
+  it('no code makes the link: the first view and the page\'s start make no element and lay no markup (the kept rule of tests/core/over-canvas.test.ts)', () => {
+    for (const file of ['src/main.ts', 'src/capture/first-view.ts', 'src/capture/why-no-session.ts']) {
+      expect(read_(...file.split('/')), file).not.toMatch(/createElement|insertAdjacent|innerHTML|outerHTML|\.append\(|\.appendChild\(|\.prepend\(|cloneNode/);
+    }
+  });
+
+  it('index.html: the sentence and its link wear the page\'s ground and words and no other colour, the link is at least 48 CSS pixels high with its edge counted in, and the rule that hides a hidden part of the first view outranks the link\'s own', () => {
+    const colours = JSON.parse(read_('config', 'showcase.json')).page.colours as Record<string, string>;
+    const style = html.slice(html.indexOf('<style>') + '<style>'.length, html.indexOf('</style>'));
+    const rules = [...style.matchAll(/^\s*([^{}\n]+?)\s*\{([^{}]*)\}\s*$/gm)].map((m) => ({ selector: m[1], body: m[2] }));
+    const setBy = (body: string, property: string): string | null => new RegExp(`(?:^|;)\\s*${property}:\\s*([^;]+)`).exec(body)?.[1].trim() ?? null;
+    const own_ = rules.filter((rule) => rule.selector.includes(`#${ids.why}`));
+    expect(own_.map((rule) => rule.selector)).toEqual([`#${ids.why}`, `#${ids.why} a`]);
+    const [sentence, link] = own_.map((rule) => rule.body);
+    expect([setBy(sentence, 'background'), setBy(sentence, 'color')]).toEqual([colours.ground, colours.words]);
+    expect([setBy(link, 'background'), setBy(link, 'color')]).toEqual([null, colours.words]);
+    expect(Number(/^(\d+)px$/.exec(setBy(link, 'min-height') ?? '')?.[1])).toBeGreaterThanOrEqual(48);
+    expect([setBy(link, 'box-sizing'), setBy(link, 'display')]).toEqual(['border-box', 'inline-block']);
+    for (const body of [sentence, link]) expect(body).not.toMatch(/text-decoration|outline|opacity|transform|filter|(?:^|;)\s*(?:max-)?height:/);
+    // The link's rule sets a display of its own: the rule of the hidden parts must win over it. Ids, then classes
+    // and attributes, then tags: (1, 1, 0) for the hidden parts against (1, 0, 1) for the link.
+    const hides = rules.find((rule) => rule.selector.split(',').map((one) => one.trim()).includes(`#${ids.view} [hidden]`));
+    expect(hides && setBy(hides.body, 'display')).toBe('none');
+    const weight = (selector: string): number[] => [(selector.match(/#/g) ?? []).length, (selector.match(/\.|\[/g) ?? []).length, (selector.match(/(?:^|\s)[a-z]/g) ?? []).length];
+    expect([weight(`#${ids.view} [hidden]`), weight(`#${ids.why} a`)]).toEqual([[1, 1, 0], [1, 0, 1]]);
+  });
+
+  it('the page\'s start asks the browser once and tells the three cases apart from that one answer, each within the bound; on a screen touched alone case (b) is asked before the phone\'s sentence is said (src/main.ts)', () => {
+    expect(SESSION_ANSWER_MS).toBe(2000);
+    expect(main.split('sessionAnswer(').length - 1).toBe(1);
+    expect(main).toContain('sessionAnswer(host.xr.allowed, (navigator as unknown as { xr?: XrAsked }).xr, SESSION_MODE)');
+    expect(main).not.toMatch(/\bsessionOffered\(readHost|\bisSessionSupported\b/);
+    expect(main).toContain('answeredWithin(answer.then((said) => said === \'yes\'), SESSION_ANSWER_MS, false, (run, ms) => setTimeout(run, ms))');
+    expect(main).toContain('answeredWithin(answer.then((said) => (notAllowedHere(said) ? said : null)), SESSION_ANSWER_MS, null, (run, ms) => setTimeout(run, ms))');
+    expect(main).toContain('if (why) first.notAllowed(why, !host.topPage, () => location.href);');
+    expect(main.split('location.href').length - 1, 'the address is read in that one place').toBe(1);
+    const phone = main.slice(main.indexOf('touchAlone((query) => window.matchMedia(query).matches) && !(await offered)'));
+    const order = ['const why = host ? await notAllowed : null;', 'if (host && why) {', 'first.notWalkedHere();', 'throw new Error(notAllowedWords(why, !host.topPage));', 'first.elsewhere();', 'throw new Error(WALKED_ELSEWHERE_WORDS);'].map((row) => phone.indexOf(row));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(main.split('first.elsewhere()').length - 1).toBe(1);
+  });
+});

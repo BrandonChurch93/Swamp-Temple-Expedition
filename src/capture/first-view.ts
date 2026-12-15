@@ -9,6 +9,13 @@
 // stands under it. On a phone or a tablet, and where the start has failed, it is the still and one
 // sentence, with nothing to press.
 //
+// Where the browser has a headset interface and this page may not use it (./why-no-session.ts, case b; the
+// lead's words SP-8, SP-28 and SP-29 of Dec 14, 2026) the first view says so in a sentence of its own, and where
+// the page stands inside another page the link beside it, which index.html holds empty and hidden, is given the
+// page's own address. No element is made here. The flat walk begins as it does elsewhere; on a screen that is
+// touched alone the world is not loaded, and the phone's sentence is not said, since the page cannot tell a
+// phone from a headset that was given no leave.
+//
 // Where it stands: at every address but those that hold a word the page itself reads (ADDRESS_WORDS): such an
 // address is one of the review menu, and its page starts by itself, as it always did. A stray word that the
 // place of a shared link added to the address changes nothing.
@@ -19,6 +26,8 @@ import {
   AT_A_COMPUTER_WORDS, BEGIN_WORDS, CANNOT_START_WORDS, CREDITS_WORDS, HEADSET_LINES, HOW_TO_MOVE_WORDS, IN_A_HEADSET_WORDS, NOTICES_LINK_WORDS,
   ON_THIS_SCREEN_WORDS, READY_WORDS, SMOOTH_TURNING_WORDS, STILL_ALT_WORDS, WALKED_ELSEWHERE_WORDS,
 } from '../copy.ts';
+import { BROWSER_REFUSED_WORDS, IN_ANOTHER_PAGE_WORDS, OPEN_BY_ITSELF_WORDS, POLICY_FORBIDS_WORDS } from '../copy.ts';
+import { ownAddress } from './why-no-session.ts';
 
 /**
  * The words of the address that the page reads: the mode and the review menu (./interface.ts, ./loading.ts,
@@ -64,7 +73,19 @@ export const FIRST_VIEW_IDS = {
   view: 'firstView', name: 'firstName', still: 'firstStill', sentence: 'firstSentence', controls: 'firstControls',
   begin: 'begin', session: 'firstSession', onScreen: 'onScreen', smooth: 'firstSmooth', smoothWords: 'firstSmoothWords',
   how: 'how', credits: 'credits', say: 'firstSay', howPanel: 'howPanel', creditsPanel: 'creditsPanel', notices: 'firstNotices',
+  why: 'firstWhy', whyWords: 'firstWhyWords', whyLink: 'firstWhyLink',
 } as const;
+
+/**
+ * The one sentence of case (b) (./why-no-session.ts), by what the page has read and by nothing else:
+ *   inside another page: that the address is shown inside another page and cannot start a headset session there;
+ *   at the top page, the policy read as forbidding the feature: that the page's policy does not allow it;
+ *   at the top page, the question refused: that the browser refused the question, and no cause.
+ */
+export function notAllowedWords(answer: 'forbidden' | 'refused', inFrame: boolean): string {
+  if (inFrame) return IN_ANOTHER_PAGE_WORDS;
+  return answer === 'forbidden' ? POLICY_FORBIDS_WORDS : BROWSER_REFUSED_WORDS;
+}
 
 /** The parts of the page that lie under the first view: while it stands they take no key and no pointer, and no reader meets them. */
 export const UNDER_FIRST_VIEW: readonly string[] = ['stage', 'keys', 'hint', 'startPanel', 'stats'];
@@ -296,6 +317,45 @@ export class FirstView {
     if (this.now !== 'loading') return;
     this.now = 'elsewhere';
     this.sentence(WALKED_ELSEWHERE_WORDS);
+  }
+
+  /**
+   * Case (b) of ./why-no-session.ts: the browser has a headset interface, and this page may not use it. One
+   * sentence says so (notAllowedWords), in a part of its own, a polite live region. `inFrame` says whether the
+   * page stands inside another page: there the link that index.html holds beside the sentence, empty and hidden,
+   * is given the page's own address, read at this moment by `address` (the page's location.href), and its words,
+   * and is shown; it opens the address in a tab of its own, as index.html says. Where the page is the top page,
+   * or its address is none that opens by itself (./why-no-session.ts, ownAddress), the link stays empty and
+   * hidden and holds no address. No element is made. Nothing else of the first view changes: Begin, the small
+   * buttons and the panels stand as they stood, and the flat walk begins at the press. Said again, it is laid
+   * again, once, with the address of that moment. Nothing once the visitor has begun.
+   */
+  notAllowed(answer: 'forbidden' | 'refused', inFrame: boolean, address: () => string): void {
+    if (this.now === 'begun') return;
+    const link = this.part<HTMLAnchorElement>(FIRST_VIEW_IDS.whyLink);
+    const own = inFrame ? ownAddress(address()) : null;
+    this.part(FIRST_VIEW_IDS.whyWords).textContent = notAllowedWords(answer, inFrame);
+    if (own !== null) {
+      link.setAttribute('href', own);
+      link.textContent = OPEN_BY_ITSELF_WORDS;
+    } else {
+      link.removeAttribute('href');
+      link.textContent = '';
+    }
+    link.hidden = own === null;
+    this.part(FIRST_VIEW_IDS.why).hidden = false;
+  }
+
+  /**
+   * Case (b) on a screen that is touched alone: the world is not loaded here, as on a phone, and nothing is left
+   * to press but the link of the sentence that notAllowed() laid. The phone's sentence is not said: such a page
+   * may be a headset's, and the sentence of case (b) is the one that is true of it.
+   */
+  notWalkedHere(): void {
+    if (this.now !== 'loading') return;
+    this.now = 'elsewhere';
+    this.closePanels(false);
+    this.part(FIRST_VIEW_IDS.controls).hidden = true;
   }
 
   /** No WebGL, or a failed start, before the visitor has begun. */

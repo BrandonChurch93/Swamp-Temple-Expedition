@@ -850,7 +850,18 @@ describe('the link from the Credits to the notices of the built site', () => {
     const link = `<a id="${ids.notices}" hidden href="${NOTICES_FILE}" target="_blank" rel="noopener"></a>`;
     expect(html.split(link).length - 1).toBe(1);
     expect(html.split(NOTICES_FILE).length - 1).toBe(1);
-    expect(html.split('<a ').length - 1).toBe(1);
+    // The lead's word SP-29 of Dec 14, 2026: index.html holds a second link, the one beside the sentence that says
+    // why no headset session can start (tests/core/why-no-session.test.ts). The bare count went from 1 to 2. The
+    // link to the notices is held once by its own mark, above and here by its id; the second by its own id: once,
+    // inside the part of that sentence, hidden, and with no address as written.
+    expect(html.split('<a ').length - 1).toBe(2);
+    expect(html.split(`<a id="${ids.notices}"`).length - 1).toBe(1);
+    const second = `<a id="${ids.whyLink}" hidden target="_blank" rel="noopener"></a>`;
+    expect(html.split(second).length - 1).toBe(1);
+    expect(html.split(`<a id="${ids.whyLink}"`).length - 1).toBe(1);
+    expect(html.indexOf(second)).toBeGreaterThan(html.indexOf(`<p id="${ids.why}" hidden`));
+    expect(html.indexOf(second)).toBeLessThan(html.indexOf('</p>', html.indexOf(`<p id="${ids.why}" hidden`)));
+    expect([...html.matchAll(/<a [^>]*>/g)].filter((tag) => tag[0].includes('href')).map((tag) => tag[0])).toEqual([link.slice(0, -'</a>'.length)]);
     expect(html.indexOf(link)).toBeGreaterThan(html.indexOf(`<pre id="${ids.creditsPanel}"`));
     expect(html.indexOf(link)).toBeLessThan(html.indexOf('</div>', html.indexOf(`<pre id="${ids.creditsPanel}"`)));
     // No script of the page writes the name: the page's own file holds it, and that alone.
