@@ -22,6 +22,13 @@
 //  - the cut list's "at most" has an allowance of a billionth of a second for the sums of floats (EPS of
 //    tools/lib/cut-core.mjs). No tree here says that a body over the number by that much is met: the trees
 //    stand 0.005 s to each side, and at the number;
+//    ONE CHANGE IS LEFT UNHELD HERE, AND BY NO TEST OF THE TREE: in tools/lib/cut-core.mjs the body's length
+//    is held as "over film.bodySeconds plus the allowance"; turned into "at or over film.bodySeconds plus the
+//    allowance" it stays green. The two differ only for a body that is over the number by the allowance to
+//    the last bit, and a tree at that place would have to say that such a body is met, which is not a thing
+//    a test of this file may say. The allowance stays as it is (the lead's ruling GC-5, point 1, of Dec 14,
+//    2026): it guards a sum of decimals against the noise of floating numbers, and a film's length moves in
+//    whole frames, so nothing that is truly too long passes by it;
 //  - the inner bounds of a check (the count of letters of a "could not" on the Wake-up line, a tick from
 //    0, a cause of danger.causes, the rows of elevenlabs.order, a cue of one file, a least play over 0)
 //    are no number of the kit's gate lines; they are bounds the checks set themselves, held here as they
