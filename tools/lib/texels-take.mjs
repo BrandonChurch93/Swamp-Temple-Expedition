@@ -16,6 +16,8 @@
 // Beside each part's lowest over all the frames read stands, and never in its place, its lowest over the frames
 // alone where it holds quality.measures.texelsTakeLeastPx pixels as drawn or more (the lead's ruling TX-6 of
 // Dec 14, 2026, point 8): the lowest over all frames is often of a few small pixels seen at a grazing angle.
+// Beside them the sum (the lead's ruling TX-7 of Dec 14, 2026, point 6): over pass 1 alone, the part pixels under
+// the bar of all part pixels, and the parts that hold half of them, the most first.
 // `--record` prints the whole text from the kept record alone: no page is opened and nothing is drawn.
 //
 // The site is drawn only where dist/ was built from the tree's head (./site-head.mjs).
@@ -127,6 +129,36 @@ export function lowestHoldingOf(frames, leastPx) {
     }
   }
   return parts;
+}
+
+/**
+ * The sum (the lead's ruling TX-7 of Dec 14, 2026, point 6): over the frames handed in, each part's pixels as drawn
+ * and those of them under the bar, summed; the parts in order, the most pixels under the bar first (by name where
+ * two are equal); and `half`, the count of the first of them that together hold half or more of all the pixels under
+ * the bar (0 where none is under it). `frames` is the record's, as for lowestOf. Only what a part's row holds is in
+ * the sum: a pixel that is no measured pixel of a part (a stand-in, a surface with no pattern, no surface, an edge)
+ * is in no row.
+ */
+export function underSumOf(frames) {
+  const parts = new Map();
+  let pixels = 0;
+  let under = 0;
+  const indexes = Object.keys(frames);
+  for (const index of indexes) {
+    for (const [part, , partPixels, partUnder] of frames[index].parts) {
+      let row = parts.get(part);
+      if (!row) parts.set(part, (row = { part, under: 0, pixels: 0, frames: 0 }));
+      row.under += partUnder;
+      row.pixels += partPixels;
+      row.frames += 1;
+      pixels += partPixels;
+      under += partUnder;
+    }
+  }
+  const rows = [...parts.values()].sort((x, y) => y.under - x.under || (x.part < y.part ? -1 : 1));
+  let half = 0;
+  for (let held = 0; under > 0 && 2 * held < under; half += 1) held += rows[half].under;
+  return { frames: indexes.length, pixels, under, parts: rows, half };
 }
 
 /** The two draws of one frame, as the page hands them on, with the list of parts asked of the page after each draw. */
@@ -358,6 +390,14 @@ export function linesOfTake({ name, takePath, takeSha, take, tier, width, height
     const held100 = [...holding.values()];
     const underHolding = held100.filter((row) => row.lowStep === null || numberOfStep(row.lowStep) * times < bar).length;
     lines.push(`texels take: beside it and never in its place (the lead's ruling TX-6 of Dec 14, 2026, point 8), over the frames alone where a part holds ${leastPx} pixels as drawn or more (quality.measures.texelsTakeLeastPx; ${Number((leastPx * (format.width / width) * (format.height / height)).toFixed(1))} at the format): ${held100.length} parts hold so many in some frame; the lowest of ${underHolding} of them is under the bar of ${bar}. This too is no gate and gives no pass line.`);
+  }
+  // The sum over pass 1 alone (TX-7, point 6): where the pixels under the bar lie, part by part. From the record alone.
+  const sum = underSumOf(Object.fromEntries(framesOfPassOne(take.frames, every).filter((index) => used[index]).map((index) => [index, used[index]])));
+  const in100 = (part, whole) => `${(Math.floor((10000 * part) / whole + 1e-9) / 100).toFixed(2)} in 100`;
+  lines.push(`texels take: the sum (the lead's ruling TX-7 of Dec 14, 2026, point 6), from the record alone, over the ${sum.frames} frames of pass 1 alone: ${sum.under} of ${sum.pixels} part pixels as drawn lie under the bar of ${bar}${sum.pixels > 0 ? ` (${in100(sum.under, sum.pixels)})` : ''}; ${sum.half} of ${sum.parts.length} parts hold half of them. Pass 1 is every ${every}th frame, ${every === 10 ? 'an even tenth of the take' : `an even part of the take, 1 frame in ${every}`}; pass 2 crowds round the lowest frames and is not in the sum. Pixels in no part's row (a stand-in, a surface with no pattern, no surface, an edge) are not in the sum. This is no gate and gives no pass line.`);
+  if (sum.half > 0) {
+    lines.push('texels take: the parts that hold half of the pixels under the bar, the most first (the part; its pixels under the bar, summed over the frames of pass 1; of its pixels; the frames of pass 1 it is seen in; its share of all the pixels under the bar, cut off and not rounded up):');
+    sum.parts.slice(0, sum.half).forEach((row, i) => lines.push(`texels take:   sum ${i + 1}. ${row.part}: ${row.under}; ${row.pixels}; ${row.frames}; ${in100(row.under, sum.under)}`));
   }
   lines.push(`texels take: STATED (the lead's ruling TX-6 of Dec 14, 2026, point 3): a part's value in a frame, the value under which 1 in 100 lie, is reckoned over its pixels that carry a number; its pixels at the least the code carries (${AT_LEAST_WORDS}) are in no value, are counted apart, and still count under the bar.`);
   lines.push('texels take: STATED (the same ruling, point 4): the number of a water is of its ripple mark alone, and the mark takes no account of water.rippleFade (config/look.json), by which a recipe lets a ripple go out where the picture cannot hold it.');

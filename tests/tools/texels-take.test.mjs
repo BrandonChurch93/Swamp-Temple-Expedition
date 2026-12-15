@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, lowestHoldingOf, lowestOf, recordPathOf, runTexelsTake, runsOf } from '../../tools/lib/texels-take.mjs';
+import { MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, lowestHoldingOf, lowestOf, recordPathOf, runTexelsTake, runsOf, underSumOf } from '../../tools/lib/texels-take.mjs';
 import { idBytesOf, readTexels } from '../../tools/lib/texels-core.mjs';
 import { TEXEL_STAND_IN, bytesOf, encodeNumber, focalPx, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
 
@@ -95,6 +95,32 @@ describe('the lowest of each part', () => {
     expect(lowestHoldingOf(frames, 7).size).toBe(0);
   });
 
+  it('sums each part\'s pixels under the bar over the frames it is handed, the most first, and counts the parts that hold half of them (TX-7, point 6)', () => {
+    // A frame's row of a part: its name, the step of its value, its pixels, of them under the bar, of them at the least.
+    const frames = {
+      0: { parts: [['wall', 5, 100, 60, 0], ['post', 9, 10, 10, 0]] },
+      10: { parts: [['wall', 4, 80, 30, 0], ['door', 7, 50, 0, 0], ['step', 2, 20, 20, 0]] },
+      20: { parts: [['post', 3, 30, 20, 0], ['beam', 3, 40, 30, 0]] },
+    };
+    const sum = underSumOf(frames);
+    expect(sum).toMatchObject({ frames: 3, pixels: 330, under: 170 });
+    // The most first; two of one count stand by name. A part with none under the bar keeps its row, last.
+    expect(sum.parts).toEqual([
+      { part: 'wall', under: 90, pixels: 180, frames: 2 },
+      { part: 'beam', under: 30, pixels: 40, frames: 1 },
+      { part: 'post', under: 30, pixels: 40, frames: 2 },
+      { part: 'step', under: 20, pixels: 20, frames: 1 },
+      { part: 'door', under: 0, pixels: 50, frames: 1 },
+    ]);
+    // Half of 170 is 85: the wall alone holds 90.
+    expect(sum.half).toBe(1);
+    // Where the first holds less than half, the next are counted until half is held: 30 of 80, then 60.
+    expect(underSumOf({ 0: frames[20], 10: { parts: [['step', 2, 20, 20, 0]] } }).half).toBe(2);
+    // Nothing under the bar: no part holds half of nothing.
+    expect(underSumOf({ 0: { parts: [['door', 7, 50, 0, 0]] } })).toMatchObject({ pixels: 50, under: 0, half: 0 });
+    expect(underSumOf({})).toEqual({ frames: 0, pixels: 0, under: 0, parts: [], half: 0 });
+  });
+
   it('keeps of a frame what the reader gave: the 1-in-100 step of each part, its pixels, those under the bar, those at the least', () => {
     const texels = Buffer.alloc(6 * 3);
     const ids = Buffer.alloc(6 * 3);
@@ -177,6 +203,12 @@ describe('a run over a take', () => {
     expect(text).toContain('2 parts seen; the lowest of 2 of them is under the bar of 1 (quality.measures.texelsPerPixelMin)');
     expect(text).toContain(`over the frames alone where a part holds 5 pixels as drawn or more (quality.measures.texelsTakeLeastPx; ${5 * (config.formats.sceneStill.width / width) * (config.formats.sceneStill.height / height)} at the format): 1 parts hold`);
     expect(text).toContain('1 parts hold so many in some frame; the lowest of 1 of them is under the bar of 1. This too is no gate and gives no pass line.');
+    // The sum over pass 1 alone (TX-7, point 6): frames 0, 10 and 20, the wall's 8 pixels and the post's 4, all under the bar at this size.
+    expect(text).toContain('over the 3 frames of pass 1 alone: 36 of 36 part pixels as drawn lie under the bar of 1 (100.00 in 100); 1 of 2 parts hold half of them.');
+    expect(text).toContain('Pass 1 is every 10th frame, an even tenth of the take');
+    expect(text).toContain('Pixels in no part\'s row (a stand-in, a surface with no pattern, no surface, an edge) are not in the sum. This is no gate and gives no pass line.');
+    expect(text).toMatch(/^texels take: {3}sum 1\. wall: 24; 24; 3; 66\.66 in 100$/m);
+    expect(text).not.toMatch(/sum 2\./);
     // What a value is reckoned over, and what the water's mark leaves out, in the output's own words (TX-6, points 3 and 4).
     expect(text).toContain('is reckoned over its pixels that carry a number; its pixels at the least the code carries (a mapping that gives a texture point no area) are in no value, are counted apart, and still count under the bar.');
     expect(text).toContain('the mark takes no account of water.rippleFade');
