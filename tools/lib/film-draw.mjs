@@ -158,6 +158,10 @@ export function chunkFaults({ chunk, settings, read = null }) {
  * OpeningTooLong, whatever of the page is open by then is closed under the close's bound, the gate is given back
  * whatever became of that close, and a page that comes open late is closed as well. With none (null) no clock is
  * asked for and the opening is waited for as long as it takes. `after(seconds, fn)` is the clock, for tests.
+ * Shown by no case (the lead's ruling FC-39 of Dec 14, 2026, row 7): where no page had come open when the bound ran
+ * out, the place at the gate is given back while that opening may still be coming and using memory; the gate's own
+ * reading of the machine's free memory before the next page is the guard then, and the cases hand the gate a fixed
+ * number, so that path is not shown.
  * Returns `draw(chunk, settings)`, which gives { id, frames, drawn, kept, seconds: [each frame drawn] }.
  */
 export function filmDrawer({ load, readTake, room = () => {}, say = () => {}, gate = null, frameSeconds = null, frameSecondsAt = null, openSeconds = null, openSecondsAt = null, after = afterSeconds }) {

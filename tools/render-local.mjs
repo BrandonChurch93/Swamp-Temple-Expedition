@@ -274,7 +274,7 @@ async function goStep({ flags, config, say: tell, folder, load, draw, drawOpenin
   const before = check();
 
   const say = sayer(folder, tell);
-  if (keptUnused) say(`render:local --go: the chunks are gone and the kept film is NOT used: ${keptUnused}. No sound is laid on it: the whole film is drawn again.`);
+  if (keptUnused) say(`render:local --go: the chunks are gone and the kept film is NOT used: ${keptUnused}. No sound is laid on it: all the chunks of the body are drawn again; the chunk of the opening, where the run has one, is asked by its own rule and is reused where it stands.`);
   const note = listOf(folder);
   const toDraw = before.plan.filter((chunk) => !chunk.reused);
   say(`render:local --go: ${ranged ? `a short range, ${range.from} to ${range.to}, joined without sound` : 'the whole film'}: ${chunks.length} chunks, ${before.reckoned.frames} frames at ${settings.width} by ${settings.height}, tier ${settings.tier}, quality ${settings.quality}, in ${runFolder}/; ${chunks.length - toDraw.length} stand and are reused, ${toDraw.length} are drawn`);
