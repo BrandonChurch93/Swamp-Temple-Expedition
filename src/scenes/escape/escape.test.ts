@@ -13,12 +13,14 @@ import { readWalkSources } from '../../walk/sources-node.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { bottomOf, topOf } from '../../walk/geometry.ts';
+import { flyingToneOf } from '../../world/flying.ts';
+import { readLook } from '../../world/look.ts';
 import { systems } from '../systems.ts';
 import { areaOf, boundsOf, follow, partRows, routeAreas, slotAt, standIn, statesOf, thingsOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { builtByCode, builtSheetsOf } from '../../../tests/scenes/checks.ts';
 import { drawing as page, risingOf } from './draw.ts';
-import { grit } from './grit.ts';
+import { grit, GRIT_SURFACE } from './grit.ts';
 import { bake, handedIn } from './made.ts';
 import { sinkingOf, swamp } from './sinking.ts';
 import { alongOf, begun, boarding, boatFloor, boatLeftLanding, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, fallCues, fallCuesBetween, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, waveAt, waveCues, waveCuesBetween, waveMoments, underWater, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
@@ -263,7 +265,7 @@ describe('the escape, drawn', () => {
     // does. The list of the layout is held with each built row read as the row it began as.
     const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
     const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
-    // The one exception to a row that reads built with no made file (the lead's rulings of Dec 11, 2026, 12:13 AM MT and 2:36 AM MT, on ruling W3): a row
+    // The first exception to a row that reads built with no made file (the lead's rulings of Dec 11, 2026, 12:13 AM MT and 2:36 AM MT, on ruling W3): a row
     // whose part is drawn as a built sheet of water and nowhere as a stand-in, decided with the scenes check's own helper of ruling W3 (builtSheetsOf).
     // Here they are the swamp over the temple, which is in the scene once the temple is down, and the rising water, which is in the scene in each state of a
     // room (the deputy's notes n4056 and n4079 of Dec 11, 2026): so the lists read are the temple down and every state of the table. Such a row reads built,
@@ -272,8 +274,18 @@ describe('the escape, drawn', () => {
     const seen = [...sunk, ...states.flatMap((state) => page.draw(at(state.id), 0, world))];
     const builtAlone = [...new Set(builtSheetsOf(seen).map((t) => t.part))].filter((id) => !standInsOf(seen).some((t) => t.part === id)).sort();
     const byCode = builtByCode();
-    const builtFaults = (rows: typeof onDisk.parts, admitted: readonly string[] = builtAlone): string[] => rows.flatMap((row) => {
+    // The second exception (the lead's rulings FF-99 point 8 and FF-101 point 2 of Dec 15, 2026; the leave of the escape cues builder, EC-51, points 4a to 4e): a row
+    // whose part is the escape's own, is handed as sources of particles and has no made file, and whose surface the look has a row for, so that the look draws it by
+    // a line of its own (src/world/flying.ts, flyingToneOf). It is decided by code and no name is typed: of the surfaces such parts name, those the look as it lies
+    // has a tone for. Today the grit, under the look's row it names, and no other. Such a row reads built, by code, and names no script. A first pass, unjudged.
+    const lookOf = (sources.config as unknown as { look: { file: string; lightGroups: string[] } }).look;
+    const look = readLook(JSON.parse(readFileSync(resolve(ROOT, lookOf.file), 'utf8')) as Parameters<typeof readLook>[0], lookOf.lightGroups, sources.layout.areas.map((a) => String(a.id)));
+    const ownSources = [{ part: grit.part, surface: GRIT_SURFACE }];
+    const lookDrawnOf = (by: typeof look): string[] => ownSources.filter((own) => flyingToneOf(own.surface, by) !== null).map((own) => own.part);
+    const lookDrawn = lookDrawnOf(look);
+    const builtFaults = (rows: typeof onDisk.parts, admitted: readonly string[] = builtAlone, drawn: readonly string[] = lookDrawn): string[] => rows.flatMap((row) => {
       const made = handedIn.find((r) => r.part === row.id);
+      if (!made && !admitted.includes(row.id) && drawn.includes(row.id)) return row.state === byCode.state && row.madeOf.by === byCode.by && !row.madeOf.script ? [] : [`${row.id}: the look draws it by a line of its own and its row does not read built by code with no script`];
       if (!made && admitted.includes(row.id)) return row.state === byCode.state && row.madeOf.by === byCode.by && !row.madeOf.script ? [] : [`${row.id}: it is drawn as a built sheet of water and its row does not read built by code with no script`];
       if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
       // A made file that is laid and drawn while its row's word waits for the lead's look (the lead's note n2630 of Dec 4, 2026,
@@ -286,12 +298,23 @@ describe('the escape, drawn', () => {
     });
     expect(handedIn.length).toBeGreaterThan(0);
     expect(builtFaults(onDisk.parts)).toEqual([]);
-    // The exception is the two waters and no other row: withheld, each water's row is caught as before; and each row turned back to a stand-in's, with the sheet still built, is caught.
+    // The first exception is the two waters and no other row: withheld, each water's row is caught as before; and each row turned back to a stand-in's, with the sheet still built, is caught.
     expect(builtAlone).toEqual([rising.part, swamp.part]);
     expect(builtFaults(onDisk.parts, [])).toEqual([`${rising.part}: it reads built and no made file is handed in for it`, `${swamp.part}: it reads built and no made file is handed in for it`]);
     // And one by one: with one water admitted, the other's row alone is caught.
     expect(builtFaults(onDisk.parts, [rising.part])).toEqual([`${swamp.part}: it reads built and no made file is handed in for it`]);
     expect(builtFaults(onDisk.parts, [swamp.part])).toEqual([`${rising.part}: it reads built and no made file is handed in for it`]);
+    // The second exception is the grit and no other row: the list made from the look's rows is held exact, so that a fourth row let through is red. The grit
+    // withheld alone, its row alone is caught in the same words; and with both exceptions withheld the three rows are caught, in the list's order.
+    expect(lookDrawn).toEqual([grit.part]);
+    expect(builtFaults(onDisk.parts, builtAlone, [])).toEqual([`${grit.part}: it reads built and no made file is handed in for it`]);
+    expect(builtFaults(onDisk.parts, [], [])).toEqual([`${rising.part}: it reads built and no made file is handed in for it`, `${swamp.part}: it reads built and no made file is handed in for it`, `${grit.part}: it reads built and no made file is handed in for it`]);
+    // Red, the one way: read with a look that has no row for the surface the grit names, the list is empty, and the grit's row, which reads built by code, is
+    // caught as a row that reads built with no made file.
+    const lookWithout = { ...look, surfaces: { ...look.surfaces, byName: Object.fromEntries(Object.entries(look.surfaces.byName).filter(([name]) => name !== GRIT_SURFACE)) } } as typeof look;
+    expect(Object.keys(look.surfaces.byName)).toContain(GRIT_SURFACE);
+    expect(lookDrawnOf(lookWithout)).toEqual([]);
+    expect(builtFaults(onDisk.parts, builtAlone, lookDrawnOf(lookWithout))).toEqual([`${grit.part}: it reads built and no made file is handed in for it`]);
     // The row whose words a water's row is turned back to: with both waters built, the one row of the escape that reads a stand-in still is one a made file
     // is handed in for, so it is no longer asked to have none.
     const standInRow = onDisk.parts.find((row) => !builtStates.includes(row.state) && !row.madeOf.script && !builtAlone.includes(row.id))!;
@@ -305,12 +328,17 @@ describe('the escape, drawn', () => {
     const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && !builtStates.includes(row.state));
     expect(waits).toBeDefined();
     expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, madeOf: { ...row.madeOf, script: onDisk.parts.find((r) => r.madeOf.script)!.madeOf.script } } : row)))).not.toEqual([]);
+    // Red, the other way: the look has the row and draws the grit, and the grit's row read as the stand-in it was is caught; and so is the grit's row where it
+    // names a script, as a water's is.
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === grit.part ? { ...row, state: standInRow.state, madeOf: { ...row.madeOf, by: standInRow.madeOf.by } } : row)))).toEqual([`${grit.part}: the look draws it by a line of its own and its row does not read built by code with no script`]);
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === grit.part ? { ...row, madeOf: { ...row.madeOf, script: onDisk.parts.find((r) => r.madeOf.script)!.madeOf.script } } : row)))).toEqual([`${grit.part}: the look draws it by a line of its own and its row does not read built by code with no script`]);
     // The dressing (the torrents through the hall's side walls) is the escape's own too, and no thing of the layout
     // (./made.ts): its row stands after the escape's other own parts, and it has no stand-in to be drawn at rest.
     const own = [rising, swamp, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: rising.method })), grit];
     const asked = partRows(sources, UNIT, own) as { parts: { id: string }[] };
-    // Each water's row, built as a sheet of water, is read here as the row it began as too (the water turned back): the layout's list is held as before.
-    const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) || builtAlone.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+    // Each water's row, built as a sheet of water, is read here as the row it began as too (the water turned back), and so is the grit's, built by code under
+    // the look's row: the layout's list is held as before.
+    const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) || builtAlone.includes(row.id) || lookDrawn.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     // The list with everything of the escape in it: the first slot that has the wave in the scene.
     const list = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world);
     expect(partsFaults(sources, UNIT, file, list, own)).toEqual([]);
