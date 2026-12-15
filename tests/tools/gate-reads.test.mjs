@@ -7,7 +7,22 @@
 // THE LIMIT, said plainly: the word is judged, and the few options named below. What is handed in after the word (an
 // id, a path, a list of paths) is not judged. `git status` is counted a read: it changes no file of the tree and no
 // commit, though git may write its own index file anew while it reads.
-// Nothing here starts a command or the gate: the three files are read as text.
+// EVERY CALL IS FOUND, on any receiver (the lead's ruling GC-30 point 2a, Dec 14, 2026; the reader's small word): the
+// reading takes every `run` with a bracket after it, whatever stands before it (`ctx.run(`, `other.run(`, `ctx?.run(`,
+// `run(` alone). Each is a call of the runner and is judged, but for two kinds that are named and counted: a check's own
+// function, in the two shapes it has, letter for letter (`run(ctx) {` where it is written and `run(context, line)` where
+// the gate calls it), which names no command; and the rows of NO_CALL, where the letters stand in a pattern and nothing
+// is called. Any other `run` that is handed ctx first is a call that names no command, and a fault. `run` taken out of ctx
+// in braces, ctx read by a name in square brackets, and `run` named in square brackets on anything are faults, since
+// such a call cannot be read here. STILL NOT SEEN: `run` taken out in braces under another name from a thing that is
+// not named ctx or context, and then called by that name.
+// BESIDE THE DOOR (GC-30 point 2b): the three libraries are not all that `npm run gate` loads. The last case walks
+// every file tools/gate.mjs imports, and those they import: the only files that reach for child_process are
+// tools/gate.mjs, once, for the runner itself, and tools/lib/record.mjs, which starts git by a function of its own
+// (`git(args)`) when the gate writes its record. That file's shape is not the runner's, so it is read its own way:
+// its one start is the row named here, and every call of its `git(` is held to the same words of git that read.
+// tools/lib/record.mjs is not changed by this file.
+// Nothing here starts a command or the gate: the files are read as text.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { rootPath } from '../../tools/lib/config.mjs';
@@ -18,6 +33,18 @@ const LIBS = ['tools/lib/gate-core.mjs', 'tools/lib/gate-later.mjs', 'tools/lib/
 const GIT_READS = ['cat-file', 'diff', 'log', 'ls-files', 'ls-tree', 'merge-base', 'remote', 'rev-list', 'rev-parse', 'show', 'status'];
 /** The one call that names no command by letters: the door itself, which hands on what a line asked for after it has read the name. */
 const DOOR = '    if (NOT_RUN.reads.includes(cmd)) return ctx.run(cmd, args);';
+/** A check's own function, not the runner, in its two shapes: written, `run(ctx) {`; called by the gate, `run(context, line)`. It names no command; what it starts, it starts by a call that is read here. */
+const CHECK = /^(?:ctx\) \{|context, line\))/;
+/** The rows of each library where `run` and a bracket stand as letters of a pattern and nothing is called, letter for letter. */
+const NO_CALL = { 'tools/lib/gate-seven.mjs': ['    for (const m of words.matchAll(/\\bnpm (?:run ([a-z][\\w:-]*)|(test|ci)\\b)/g)) {'] };
+/** The gate's command, from which the last case walks the imports. */
+const GATE = 'tools/gate.mjs';
+/** The one row of tools/gate.mjs that starts a command: the runner itself, which every call above goes through. */
+const RUNNER = "    const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });";
+/** tools/lib/record.mjs: the one row that starts a command, and the row that opens the function it stands in. */
+const RECORD = 'tools/lib/record.mjs';
+const RECORD_START = "    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();";
+const RECORD_OPENS = 'function git(args) {';
 
 /** The text of a list `[ ... ]` that opens at `at`, with its brackets; null where it does not close. Brackets inside a string count for nothing. */
 function listAt(text, at) {
@@ -48,39 +75,71 @@ function thingsOf(list) {
   return out;
 }
 
-/** Every call through `ctx.run` in a source, comment rows left out: { row, cmd, things } where the command stands in plain letters, else { row, text }. */
-function callsOf(source) {
+/** A source with its comment rows emptied, row for row. */
+const codeOf = (source) => source.split('\n').map((row) => (/^\s*(\/\/|\*|\/\*)/.test(row) ? '' : row)).join('\n');
+
+/**
+ * Every `run` with a bracket after it in a source, on any receiver or none, comment rows left out. Returns { calls,
+ * checks, letters, code }: `calls` are the calls of the runner, { row, cmd, things } where the command stands in plain
+ * letters, else { row, text }; `checks` are the checks' own functions (CHECK), { row }; `letters` are the rows of
+ * `noCalls`, { row, text }.
+ */
+function callsOf(source, noCalls = []) {
   const rows = source.split('\n');
-  const code = rows.map((row) => (/^\s*(\/\/|\*|\/\*)/.test(row) ? '' : row)).join('\n');
-  const calls = [];
-  for (const m of code.matchAll(/\b(?:ctx|context)\.run\(/g)) {
+  const code = codeOf(source);
+  const calls = []; const checks = []; const letters = [];
+  for (const m of code.matchAll(/\brun\b\s*(?:\?\.)?\s*\(/g)) {
     const row = code.slice(0, m.index).split('\n').length;
     const rest = code.slice(m.index + m[0].length);
+    if (CHECK.test(rest)) { checks.push({ row }); continue; }
+    if (noCalls.includes(rows[row - 1])) { letters.push({ row, text: rows[row - 1] }); continue; }
     const named = /^\s*'([^'\\]+)'\s*,\s*/.exec(rest);
     const list = named && rest[named[0].length] === '[' ? listAt(rest, named[0].length) : null;
     if (!named || list === null) calls.push({ row, text: rows[row - 1] });
     else calls.push({ row, cmd: named[1], things: thingsOf(list) });
   }
-  return { calls, code };
+  return { calls, checks, letters, code };
+}
+
+/** How many times `run` stands with a bracket after it in a text, counted a second way: letter by letter, with no pattern. */
+function runsWithBracket(code) {
+  let n = 0;
+  for (let i = code.indexOf('run'); i !== -1; i = code.indexOf('run', i + 3)) {
+    if (i > 0 && /[\w$]/.test(code[i - 1])) continue;
+    let j = i + 3;
+    while (j < code.length && /\s/.test(code[j])) j += 1;
+    if (code.startsWith('?.', j)) { j += 2; while (j < code.length && /\s/.test(code[j])) j += 1; }
+    if (code[j] === '(') n += 1;
+  }
+  return n;
+}
+
+/** The fault of one call of git by its things, or null: the word must read, and no file is written. `at` names the call. */
+function gitFault(words, at) {
+  const first = words[0]?.word === '-C' ? 2 : 0;
+  const word = words[first]?.word;
+  if (word === undefined) return `${at}: git is called with a word that is no plain letters`;
+  if (!GIT_READS.includes(word)) return `${at}: git ${word} is no read`;
+  if (word === 'remote' && words[first + 1]?.word !== 'get-url') return `${at}: git remote reads only with get-url after it`;
+  return null;
 }
 
 /** The faults of a source by name: every call that is no read where the door would let it through. */
-function faultsOf(source, name, reads = NOT_RUN.reads) {
+function faultsOf(source, name, reads = NOT_RUN.reads, noCalls = NO_CALL[name] ?? []) {
   const faults = [];
-  const { calls, code } = callsOf(source);
+  const { calls, code } = callsOf(source, noCalls);
   if (/\bchild_process\b/.test(code)) faults.push(`${name} reaches for child_process: a command is started through ctx.run alone`);
-  if (/\b(?:ctx|context)\.run\b(?!\()/.test(code)) faults.push(`${name} hands ctx.run on without calling it: such a call cannot be read here`);
+  if (/\b(?:ctx|context)\s*(?:\?\.|\.)\s*run\b(?!\s*(?:\?\.)?\s*\()/.test(code)) faults.push(`${name} hands ctx.run on without calling it: such a call cannot be read here`);
+  if (/\{[^{}]*\brun\b[^{}]*\}\s*=\s*(?:ctx|context)\b/.test(code)) faults.push(`${name} takes run out of ctx in braces: such a call cannot be read here`);
+  if (/[\w$)\]]\s*(?:\?\.)?\s*\[\s*(['"`])run\1\s*\]/.test(code) || /\b(?:ctx|context)\s*(?:\?\.)?\s*\[/.test(code)) faults.push(`${name} reads a name in square brackets (run, or a thing of ctx): such a call cannot be read here`);
   for (const call of calls) {
     const at = `${name}, row ${call.row}`;
     if (call.cmd === undefined) { if (call.text !== DOOR) faults.push(`${at}: a call that does not name its command and its list in plain letters`); continue; }
     if (!reads.includes(call.cmd)) continue; // The door stops it under the flag: it is no read and is not let through.
     const words = call.things;
     if (call.cmd === 'git') {
-      const first = words[0]?.word === '-C' ? 2 : 0;
-      const word = words[first]?.word;
-      if (word === undefined) faults.push(`${at}: git is called with a word that is no plain letters`);
-      else if (!GIT_READS.includes(word)) faults.push(`${at}: git ${word} is no read`);
-      else if (word === 'remote' && words[first + 1]?.word !== 'get-url') faults.push(`${at}: git remote reads only with get-url after it`);
+      const fault = gitFault(words, at);
+      if (fault !== null) faults.push(fault);
       if (words.some((t) => t.word !== undefined && /^--output\b/.test(t.word))) faults.push(`${at}: git is told to write a file (--output)`);
     } else if (call.cmd === 'ffprobe') {
       if (words.some((t) => t.word === '-o')) faults.push(`${at}: ffprobe is told to write a file (-o)`);
@@ -95,7 +154,7 @@ describe('the commands the gate\'s lines ask for through the door of --no-machin
   it('names every call to git in the three libraries as a read, and every call to ffprobe as one that writes no file', () => {
     expect(NOT_RUN.reads).toEqual(['git', 'ffprobe']);
     for (const { name, source } of sources) expect(faultsOf(source, name)).toEqual([]);
-    const calls = sources.flatMap(({ name, source }) => callsOf(source).calls.map((call) => ({ name, ...call })));
+    const calls = sources.flatMap(({ name, source }) => callsOf(source, NO_CALL[name] ?? []).calls.map((call) => ({ name, ...call })));
     // Each library asks git for something, so a parse that found nothing would show; the words found are all of the list.
     for (const { name } of sources) expect(calls.filter((c) => c.name === name && c.cmd === 'git').length).toBeGreaterThan(0);
     const wordOf = (c) => c.things[c.things[0]?.word === '-C' ? 2 : 0].word;
@@ -103,6 +162,13 @@ describe('the commands the gate\'s lines ask for through the door of --no-machin
     expect(calls.filter((c) => c.cmd === 'ffprobe').length).toBeGreaterThan(0);
     // The one call with no command in plain letters is the door's own, once, in the gate's core.
     expect(calls.filter((c) => c.cmd === undefined).map((c) => [c.name, c.text])).toEqual([[LIBS[0], DOOR]]);
+    // Every `run` with a bracket after it, on any receiver, is one of the calls found, or a check's own function, or a
+    // row of NO_CALL: the three kinds add up to the count made a second way, letter by letter.
+    for (const { name, source } of sources) {
+      const got = callsOf(source, NO_CALL[name] ?? []);
+      expect(got.calls.length + got.checks.length + got.letters.length, name).toBe(runsWithBracket(got.code));
+      expect(got.letters.map((r) => r.text), name).toEqual(NO_CALL[name] ?? []);
+    }
   });
 
   it('is caught by this check: a word of git that writes, a word that cannot be read, a file written, a command started beside the door', () => {
@@ -122,7 +188,43 @@ describe('the commands the gate\'s lines ask for through the door of --no-machin
     expect(of('const a = context.run(tool, list);')).toEqual(['x, row 1: a call that does not name its command and its list in plain letters']);
     expect(of('const a = ctx.run(\'git\', [\'diff\', \'--output=kit/PROGRESS.md\', \'HEAD\']);')).toEqual(['x, row 1: git is told to write a file (--output)']);
     expect(of('const a = ctx.run(\'ffprobe\', [\'-v\', \'error\', \'-o\', \'a.json\', file]);')).toEqual(['x, row 1: ffprobe is told to write a file (-o)']);
-    expect(of('const run = ctx.run;\nrun(\'git\', [\'push\']);')).toEqual(['x hands ctx.run on without calling it: such a call cannot be read here']);
+    // Handed on and then called alone: named as handed on, and the call alone is now found and judged as well.
+    expect(of('const run = ctx.run;\nrun(\'git\', [\'push\']);')).toEqual(['x hands ctx.run on without calling it: such a call cannot be read here', 'x, row 2: git push is no read']);
+    // The four ways that once read clean and uncounted (GC-30 point 2a). Each is found, counted and judged, or is a fault of its own.
+    const found = (text) => callsOf(text).calls.map((call) => [call.row, call.cmd, call.things?.[0]?.word]);
+    // 1. `run` taken out of ctx in braces, then called alone.
+    expect(of('const { run } = ctx;\nrun(\'git\', [\'push\']);')).toEqual(['x takes run out of ctx in braces: such a call cannot be read here', 'x, row 2: git push is no read']);
+    expect(of('const { read, run } = context;\nrun(\'git\', [\'ls-files\']);')).toEqual(['x takes run out of ctx in braces: such a call cannot be read here']);
+    expect(of('const { run: go } = ctx;\ngo(\'git\', [\'push\']);')).toEqual(['x takes run out of ctx in braces: such a call cannot be read here']);
+    expect(found('const { run } = ctx;\nrun(\'git\', [\'push\']);')).toEqual([[2, 'git', 'push']]);
+    // 2. A receiver by another name.
+    expect(of('const c = ctx;\nc.run(\'git\', [\'push\']);')).toEqual(['x, row 2: git push is no read']);
+    expect(of('const a = other.run(\'git\', [\'-C\', path, \'commit\']);')).toEqual(['x, row 1: git commit is no read']);
+    expect(of('const a = other.run(cmd, args);')).toEqual(['x, row 1: a call that does not name its command and its list in plain letters']);
+    expect(of('const a = other.run(\'git\', [\'ls-files\']);')).toEqual([]);
+    expect(found('const a = other.run(\'git\', [\'ls-files\']);')).toEqual([[1, 'git', 'ls-files']]);
+    // 3. The name in square brackets, on ctx or on anything, in any quotes; and a thing of ctx read by a value.
+    const brackets = 'x reads a name in square brackets (run, or a thing of ctx): such a call cannot be read here';
+    expect(of('const a = ctx[\'run\'](\'git\', [\'push\']);')).toEqual([brackets]);
+    expect(of('const a = other["run"](\'git\', [\'push\']);')).toEqual([brackets]);
+    expect(of('const a = ctx?.[`run`](\'git\', [\'push\']);')).toEqual([brackets]);
+    expect(of('const a = context[name](\'git\', [\'push\']);')).toEqual([brackets]);
+    // A list that holds the word run is no such name.
+    expect(of('const a = ctx.run(\'npm\', [\'run\']);')).toEqual([]);
+    // 4. A question mark before the dot, or before the bracket.
+    expect(of('const a = ctx?.run(\'git\', [\'push\']);')).toEqual(['x, row 1: git push is no read']);
+    expect(of('const a = ctx.run?.(\'git\', [\'push\']);')).toEqual(['x, row 1: git push is no read']);
+    expect(of('const a = ctx?.run;')).toEqual(['x hands ctx.run on without calling it: such a call cannot be read here']);
+    expect(found('const a = ctx?.run(\'git\', [\'ls-files\']);\nconst b = ctx.run ?. (\'git\', [\'log\']);')).toEqual([[1, 'git', 'ls-files'], [2, 'git', 'log']]);
+    // A check's own function is no call of the runner, and is counted as a check; the letters of a pattern are a call unless their row is named.
+    expect(callsOf('const checks = [{ match: /a/, run(ctx) {\n  return run(context, line);\n} }];')).toMatchObject({ calls: [], checks: [{ row: 1 }, { row: 2 }], letters: [] });
+    // Handed ctx first in any other shape, it is a call that names no command.
+    expect(of('const a = other.run(ctx, \'git\', [\'push\']);')).toEqual(['x, row 1: a call that does not name its command and its list in plain letters']);
+    expect(of('const a = run(context, \'git\', [\'push\']);')).toEqual(['x, row 1: a call that does not name its command and its list in plain letters']);
+    expect(of('const m = /npm (?:run ([a-z]*))/.exec(words);')).toEqual(['x, row 1: a call that does not name its command and its list in plain letters']);
+    expect(faultsOf('const m = /npm (?:run ([a-z]*))/.exec(words);', 'x', NOT_RUN.reads, ['const m = /npm (?:run ([a-z]*))/.exec(words);'])).toEqual([]);
+    // The second count sees what the reading sees, and a `run` inside a longer name is neither's.
+    expect(runsWithBracket('run(a); x.run (b); y?.run(c); z.run?.(d); rerun(e); runs(f); run; npm run build')).toBe(4);
     expect(of('import { spawnSync } from \'node:child_process\';')).toEqual(['x reaches for child_process: a command is started through ctx.run alone']);
     expect(faultsOf('const a = ctx.run(\'tar\', [\'-x\']);', 'x', ['git', 'ffprobe', 'tar'])).toEqual(['x, row 1: tar is let through by the door and this file holds no rule for it']);
     // On the libraries themselves: one read of each turned into a write is named by its row.
@@ -136,5 +238,163 @@ describe('the commands the gate\'s lines ask for through the door of --no-machin
     // The door's row taken out of its place, or written another way, is named.
     const [core] = sources;
     expect(faultsOf(core.source.replace(DOOR, '    return ctx.run(cmd, args);'), core.name)).toEqual([expect.stringMatching(/: a call that does not name its command and its list in plain letters$/)]);
+  });
+});
+
+/** The names a source takes from child_process by an import in braces, and the rows of its code that name child_process at all. */
+function fromChildProcess(source) {
+  const rows = codeOf(source).split('\n');
+  const naming = rows.filter((row) => /child_process/.test(row));
+  const names = naming.flatMap((row) => { const m = /^import \{([^}]*)\} from '(?:node:)?child_process';$/.exec(row); return m ? m[1].split(',').map((n) => n.trim()).filter(Boolean) : [null]; });
+  return { names, naming };
+}
+
+/** The rows of a source's code, import rows left out, that hold one of the names. */
+const rowsNaming = (source, names) => codeOf(source).split('\n').filter((row) => !/^import\b/.test(row) && names.some((name) => new RegExp(`\\b${name}\\b`).test(row)));
+
+/** The faults of the gate's command: it takes spawnSync alone from child_process, and names it in one row, the runner's. */
+function gateFaults(source, name = GATE) {
+  const faults = [];
+  const { names } = fromChildProcess(source);
+  if (JSON.stringify(names) !== JSON.stringify(['spawnSync'])) faults.push(`${name} takes from child_process something other than spawnSync alone, in braces`);
+  const rows = rowsNaming(source, ['spawnSync', 'child_process']);
+  if (JSON.stringify(rows) !== JSON.stringify([RUNNER])) faults.push(`${name} names spawnSync or child_process in ${rows.length} row(s), and not in the runner's one row alone`);
+  return faults;
+}
+
+/**
+ * The faults of tools/lib/record.mjs, which starts git by a function of its own beside the door. Its shape: it takes
+ * execFileSync alone from child_process; one row starts a command, RECORD_START, and it starts git; that row stands in
+ * the function RECORD_OPENS; and every other place its code names `git` is a call of that function with a list in
+ * plain letters, held to the words of git that read as the calls of the runner are.
+ */
+function recordFaults(source, name = RECORD) {
+  const faults = [];
+  const { names } = fromChildProcess(source);
+  if (JSON.stringify(names) !== JSON.stringify(['execFileSync'])) faults.push(`${name} takes from child_process something other than execFileSync alone, in braces`);
+  const starts = rowsNaming(source, ['execFileSync', 'child_process']);
+  if (JSON.stringify(starts) !== JSON.stringify([RECORD_START])) faults.push(`${name} names execFileSync or child_process in ${starts.length} row(s), and not in its one row that starts git alone`);
+  const rows = source.split('\n');
+  const code = codeOf(source);
+  const at = rows.indexOf(RECORD_START);
+  const opens = at === -1 ? undefined : rows.slice(0, at).reverse().find((row) => /^(?:export\s+)?(?:async\s+)?function\b/.test(row));
+  if (opens !== RECORD_OPENS) faults.push(`${name}: the row that starts git does not stand in ${RECORD_OPENS}`);
+  for (const m of code.matchAll(/\bgit\b/g)) {
+    const row = code.slice(0, m.index).split('\n').length;
+    if (rows[row - 1] === RECORD_OPENS || rows[row - 1] === RECORD_START) continue;
+    const where = `${name}, row ${row}`;
+    const rest = code.slice(m.index + m[0].length);
+    const list = rest.startsWith('([') ? listAt(rest, 1) : null;
+    if (list === null || !rest.slice(1 + list.length).startsWith(')')) { faults.push(`${where}: git is named and is not called with one list in plain letters`); continue; }
+    const words = thingsOf(list);
+    const fault = gitFault(words, where);
+    if (fault !== null) faults.push(fault);
+    if (words.some((t) => t.word !== undefined && /^--output\b/.test(t.word))) faults.push(`${where}: git is told to write a file (--output)`);
+  }
+  return faults;
+}
+
+/** Every file the gate's command loads: tools/gate.mjs and what it imports by a path, and what those import. `read` gives a file's text. */
+function loadedBy(start, read) {
+  const files = new Map();
+  const queue = [start];
+  while (queue.length > 0) {
+    const file = queue.shift();
+    if (files.has(file)) continue;
+    const source = read(file);
+    files.set(file, source);
+    const code = codeOf(source);
+    for (const m of code.matchAll(/(?:^|\n)\s*(?:import|export)\b[^;'"`]*?\bfrom\s*['"](\.[^'"]*)['"]|(?:^|\n)\s*import\s*['"](\.[^'"]*)['"]/g)) {
+      const parts = file.split('/').slice(0, -1);
+      for (const part of (m[1] ?? m[2]).split('/')) { if (part === '..') parts.pop(); else if (part !== '.') parts.push(part); }
+      queue.push(parts.join('/'));
+    }
+  }
+  return files;
+}
+
+/**
+ * The faults of the files the gate's command loads, a Map of name to text: a file loaded by a value, which the walk
+ * cannot follow; child_process named in a file that is neither the command nor tools/lib/record.mjs; and, beside the
+ * three libraries, `run` with a bracket after it or `run` after a dot, since the runner is called in the three alone.
+ */
+function walkFaults(files) {
+  const faults = [];
+  for (const lib of [...LIBS, RECORD]) if (!files.has(lib)) faults.push(`${lib} is not among the files the gate's command loads`);
+  for (const [name, source] of files) {
+    const code = codeOf(source);
+    if (/\bimport\s*\(/.test(code) || /\brequire\b|createRequire/.test(code)) faults.push(`${name} loads a file by a call (import or require): the walk cannot follow it`);
+    if (/child_process/.test(code) && name !== GATE && name !== RECORD) faults.push(`${name} reaches for child_process`);
+    if (!LIBS.includes(name) && (runsWithBracket(code) > 0 || /\.\s*run\b/.test(code))) faults.push(`${name} holds run with a bracket after it, or run after a dot: the runner is called in the three libraries alone`);
+  }
+  return faults;
+}
+
+describe('what the gate\'s command loads beside the three libraries (the lead\'s ruling GC-30 point 2b)', () => {
+  const real = (file) => readFileSync(rootPath(file), 'utf8');
+  const files = loadedBy(GATE, real);
+
+  it('walks every file tools/gate.mjs imports: the command and tools/lib/record.mjs alone reach for child_process, and no other file calls the runner', () => {
+    expect(walkFaults(files)).toEqual([]);
+    // The command and tools/lib/record.mjs do name child_process, so a walk that read nothing would show.
+    expect([...files].filter(([, source]) => /child_process/.test(codeOf(source))).map(([name]) => name).sort()).toEqual([RECORD, GATE].sort());
+    expect(files.size).toBeGreaterThan(LIBS.length + 2);
+    expect(gateFaults(files.get(GATE))).toEqual([]);
+  });
+
+  it('holds every start of git in tools/lib/record.mjs to a word of git that reads', () => {
+    const source = files.get(RECORD);
+    expect(recordFaults(source)).toEqual([]);
+    // What it asks git today, so that a reading that found nothing would show: the commit, the state of the tracked files, the branch.
+    const asked = [...codeOf(source).matchAll(/\bgit\(\[([^\]]*)\]\)/g)].map((m) => m[1]);
+    expect(asked).toEqual(["'rev-parse', 'HEAD'", "'status', '--porcelain', '--untracked-files=no'", "'rev-parse', '--abbrev-ref', 'HEAD'"]);
+  });
+
+  it('is caught by this check: a second start, another thing taken from child_process, git handed on, a word of git that writes', () => {
+    const record = files.get(RECORD);
+    const gate = files.get(GATE);
+    const one = (faults, pattern) => { expect(faults.length).toBe(1); expect(faults[0]).toMatch(pattern); };
+    // tools/lib/record.mjs, one read turned into a write: named by its row.
+    const turned = record.replace("git(['status', '--porcelain', '--untracked-files=no'])", "git(['commit', '-m', 'x'])");
+    expect(turned).not.toBe(record);
+    one(recordFaults(turned), /^tools\/lib\/record\.mjs, row \d+: git commit is no read$/);
+    one(recordFaults(`${record}\nconst a = git(['push', 'origin', 'main']);\n`), /: git push is no read$/);
+    one(recordFaults(`${record}\nconst a = git(['remote', 'add', 'x', url]);\n`), /: git remote reads only with get-url after it$/);
+    one(recordFaults(`${record}\nconst a = git(['diff', '--output=kit/PROGRESS.md']);\n`), /: git is told to write a file \(--output\)$/);
+    one(recordFaults(`${record}\nconst a = git([word]);\n`), /: git is called with a word that is no plain letters$/);
+    one(recordFaults(`${record}\nconst a = git(args);\n`), /: git is named and is not called with one list in plain letters$/);
+    one(recordFaults(`${record}\nconst a = git(['log'], more);\n`), /: git is named and is not called with one list in plain letters$/);
+    one(recordFaults(`${record}\nexport { git };\n`), /: git is named and is not called with one list in plain letters$/);
+    one(recordFaults(`${record}\nconst go = git;\n`), /: git is named and is not called with one list in plain letters$/);
+    // A second start, or the one start written another way, or in another function.
+    one(recordFaults(`${record}\nconst a = execFileSync('rm', ['-rf', 'out']);\n`), /names execFileSync or child_process in 2 row\(s\)/);
+    expect(recordFaults(record.replace(RECORD_START, RECORD_START.replace("'git'", 'cmd'))).length).toBeGreaterThan(0);
+    expect(recordFaults(record.replace("import { execFileSync } from 'node:child_process';", "import { execFileSync, spawn } from 'node:child_process';"))).toEqual(['tools/lib/record.mjs takes from child_process something other than execFileSync alone, in braces']);
+    expect(recordFaults(record.replace("import { execFileSync } from 'node:child_process';", "import * as cp from 'node:child_process';")).length).toBeGreaterThan(0);
+    expect(recordFaults(record.replace(RECORD_OPENS, 'export function start(args) {'))).toContain(`tools/lib/record.mjs: the row that starts git does not stand in ${RECORD_OPENS}`);
+    // A comment row that names git is no call and no fault.
+    expect(recordFaults(`${record}\n// git(['push']) is never asked here\n`)).toEqual([]);
+    // tools/gate.mjs: a second start beside the runner, or another thing taken from child_process.
+    one(gateFaults(`${gate}\nspawnSync('git', ['push']);\n`), /names spawnSync or child_process in 2 row\(s\)/);
+    expect(gateFaults(gate.replace("import { spawnSync } from 'node:child_process';", "import { spawnSync, execSync } from 'node:child_process';"))).toEqual(['tools/gate.mjs takes from child_process something other than spawnSync alone, in braces']);
+    expect(gateFaults(gate.replace(RUNNER, RUNNER.replace('spawnSync(cmd, args,', "spawnSync('sh', ['-c', cmd],"))).length).toBe(1);
+    // The walk over the real files with one of them changed: each change is named, and by the file's name.
+    const other = [...files.keys()].find((name) => name !== GATE && name !== RECORD && !LIBS.includes(name));
+    const withMore = (name, more) => loadedBy(GATE, (file) => (file === name ? `${real(file)}\n${more}\n` : real(file)));
+    expect(walkFaults(withMore(other, "import { execSync } from 'node:child_process';"))).toEqual([`${other} reaches for child_process`]);
+    expect(walkFaults(withMore(LIBS[1], "import { execSync } from 'node:child_process';"))).toEqual([`${LIBS[1]} reaches for child_process`]);
+    expect(walkFaults(withMore(other, "const cp = await import('node:child_' + 'process');"))).toEqual([`${other} loads a file by a call (import or require): the walk cannot follow it`]);
+    expect(walkFaults(withMore(other, "const cp = createRequire(import.meta.url)('node:child_' + 'process');"))).toEqual([`${other} loads a file by a call (import or require): the walk cannot follow it`]);
+    expect(walkFaults(withMore(other, "const a = ctx.run('git', ['push']);"))).toEqual([`${other} holds run with a bracket after it, or run after a dot: the runner is called in the three libraries alone`]);
+    expect(walkFaults(withMore(RECORD, 'const go = ctx.run;'))).toEqual([`${RECORD} holds run with a bracket after it, or run after a dot: the runner is called in the three libraries alone`]);
+    expect(walkFaults(withMore(GATE, "run('git', ['push']);"))).toEqual([`${GATE} holds run with a bracket after it, or run after a dot: the runner is called in the three libraries alone`]);
+    // A new file the command comes to load is walked too, and is held as the others are.
+    const added = loadedBy(GATE, (file) => (file === 'tools/lib/made.mjs' ? "import { exec } from 'node:child_process';" : file === other ? `${real(file)}\nimport './made.mjs';\n` : real(file)));
+    expect(other.startsWith('tools/lib/')).toBe(true);
+    expect(walkFaults(added)).toEqual(['tools/lib/made.mjs reaches for child_process']);
+    expect(walkFaults(new Map([[GATE, real(GATE)]])).length).toBe(LIBS.length + 1);
+    // The walk: a file reached through two others is read once, a path with dots is followed, and a file named in a comment is not.
+    const made = { 'tools/a.mjs': "import { b } from './lib/b.mjs';\nimport './lib/c.mjs';\n// import { z } from './z.mjs';", 'tools/lib/b.mjs': "export { c } from './c.mjs';\nimport { d } from '../d.mjs';", 'tools/lib/c.mjs': "import { readFileSync } from 'node:fs';", 'tools/d.mjs': 'import { b } from "./lib/b.mjs";' };
+    expect([...loadedBy('tools/a.mjs', (file) => made[file]).keys()]).toEqual(['tools/a.mjs', 'tools/lib/b.mjs', 'tools/lib/c.mjs', 'tools/d.mjs']);
   });
 });

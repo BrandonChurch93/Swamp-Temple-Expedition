@@ -96,7 +96,7 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run world` | Checks `world/inventory.json` and `world/layout.json` against the config, and draws the plan of the route from the layout. |
 | `npm run pictures` | Checks every approved picture against its recorded sha256. |
 | `npm run gate -- --phase 0` | Runs the checks the kit sets for a phase, one line a check: pass, FAIL or not there. |
-| `npm run gate -- --phase 0 --no-machine` | Prints the same lines and starts none of the machine checks (the build, the tests, the walk). A print under this flag is a look and no gate: it never reads met and never ends 0. |
+| `npm run gate -- --phase 0 --no-machine` | Prints the same lines and starts none of the machine checks (the build, the tests, the walk). The reads by `git` and `ffprobe` still start: a line reads the tree and a film file through them, and the record of the print names its commit. The lines are kept under a name of their own, `out/work/gates/phase-0-not-run.txt` and `.json`, beside those of the gate. A print under this flag is a look and no gate: it never reads met and never ends 0. |
 | `npm run clock` | Ticks the build's clock and prints the quality hours used and left. |
 | `npm run status` | Gathers the newest stills, the newest finished preview video and the status lines into `out/status/`. |
 | `npm run review -- --list <file> --out <folder>` | Writes the working review page from a list of pictures. |
