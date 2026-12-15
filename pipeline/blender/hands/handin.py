@@ -321,7 +321,13 @@ def tools_in(tools, root, under, served, config, branch, commit):
 
 MORE_FILES = {'beltHook': 'belt-hook', 'postHook': 'post-hook', 'disc': 'disc', 'idol': 'idol'}       # the key of hands.build.toolModels, and the name tools.py --things more gives the thing's file and its row of the record
 
-def more_in(tools, root, under, served, config, branch, commit, was):
+MORE_TAKE = {'record': 'more.nodes.json', 'key': 'more', 'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take> --sheets <take>', 'python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>'],
+             'note': 'The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above.'}
+STONE_FILES = {'stone': 'stone'}       # the loose stone: the key of hands.build.toolModels, and the name tools.py --things stone gives its file and its row of its record
+STONE_TAKE = {'record': 'stone.nodes.json', 'key': 'stone', 'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things stone --config <the config of the tree handed in to> --out <take> --sheets <take>', 'python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>'],
+              'note': 'The loose stone is of this commit of its own bake branch, cut from the head of the things\' bake branch and never merged into main; the other things stay of the commits named above.'}
+
+def more_in(tools, root, under, served, config, branch, commit, was, kinds=None, take=None):
     """The things beside the three (tools.py --things more: the two hooks, the stone disc, the idol): their files to where
     hands.build.toolModels names them, their rows into the folder's table and into src/hands/things.json. A thing
     the config names no file for is left out, and said. The other things, their sheets and their rows stay as the
@@ -330,26 +336,29 @@ def more_in(tools, root, under, served, config, branch, commit, was):
     hook's row names the sheet the bake made for it, under its file's name alone, since the lantern's sheet stands
     under that material's name in maps. Where the
     bake made a colour sheet for a material (more.nodes.json, maps: the stone disc's, the idol's), the sheet goes
-    into the folder, turned as the look reads it, and its row stands under maps and under the file's own name."""
+    into the folder, turned as the look reads it, and its row stands under maps and under the file's own name.
+    kinds and take, where given, name another such take in the place of these four: the loose stone's (STONE_FILES, STONE_TAKE), a file and a record
+    of its own, so that these four, their sheets and their rows stay as the tree has them when the stone comes in."""
+    kinds = kinds or MORE_FILES; take = take or MORE_TAKE
     models = config['hands']['build'].get('toolModels') or {}
-    given = {k: name for k, name in MORE_FILES.items() if k in models}
-    for k in MORE_FILES:
+    given = {k: name for k, name in kinds.items() if k in models}
+    for k in kinds:
         if k not in given: print('hands.build.toolModels names no file for %s: left out' % k)
-    if not given: raise SystemExit('hands.build.toolModels names no file for any of %s' % list(MORE_FILES))
+    if not given: raise SystemExit('hands.build.toolModels names no file for any of %s' % list(kinds))
     if not was.get('table'): raise SystemExit('the things are not handed in yet: these go into their table')
     known = json.load(open(os.path.join(root, 'config', 'look.json')))['surfaces']['byName']
-    rec = json.load(open(os.path.join(tools, 'more.nodes.json')))
+    rec = json.load(open(os.path.join(tools, take['record'])))
     table_path = os.path.join(root, was['table']['file']); table = json.load(open(table_path))
     things_path = os.path.join(root, 'src', 'hands', 'things.json'); things = json.load(open(things_path))
     files = dict(was['files']); record = dict(was['record']); by_file = dict(table.get('mapsByFile', {}))
     made = rec.get('maps', {}); sheets = dict(was.get('sheets', {})); folder = os.path.dirname(table_path)
-    for material in [m for m, row in table['maps'].items() if row.get('of') in MORE_FILES]:       # the sheets these things had before go: each take brings its own
+    for material in [m for m, row in table['maps'].items() if row.get('of') in kinds]:       # the sheets these things had before go: each take brings its own
         for k in ('colour', 'height'): sheets.pop(table['maps'][material].get(k), None)
         del table['maps'][material]
-    rows = [row for row in table['parts'] if row['thing'] not in MORE_FILES]
-    for key in MORE_FILES:
-        for row in by_file.get(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), {}).values(): sheets.pop(row.get('colour'), None); sheets.pop(row.get('height'), None)       # a sheet a file had of its own goes with its row
-        things['things'].pop(key, None); files.pop(key, None); record.pop(MORE_FILES[key], None); by_file.pop(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), None)
+    rows = [row for row in table['parts'] if row['thing'] not in kinds]
+    for key in kinds:
+        for row in by_file.get(os.path.basename(models.get(key, kinds[key] + '.glb')), {}).values(): sheets.pop(row.get('colour'), None); sheets.pop(row.get('height'), None)       # a sheet a file had of its own goes with its row
+        things['things'].pop(key, None); files.pop(key, None); record.pop(kinds[key], None); by_file.pop(os.path.basename(models.get(key, kinds[key] + '.glb')), None)
     for key, name in given.items():
         dst = os.path.join(under, models[key])
         if os.path.dirname(dst) != os.path.dirname(table_path): raise SystemExit('%s does not lie in the folder of the table %s' % (models[key], was['table']['file']))
@@ -370,8 +379,7 @@ def more_in(tools, root, under, served, config, branch, commit, was):
     table['parts'] = rows; table['mapsByFile'] = by_file
     dump(table, table_path); dump(things, things_path)
     return dict(was, files=files, sheets=sheets, record=record, table=dict(facts(table_path), file=was['table']['file']),
-                more={'branch': branch, 'commit': commit, 'things': list(given), 'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take> --sheets <take>', 'python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>'],
-                      'note': 'The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above.'})
+                **{take['key']: {'branch': branch, 'commit': commit, 'things': list(given), 'commands': take['commands'], 'note': take['note']}})
 
 def main(hand, tools, root, served, branch, commit):
     hand = None if hand == '-' else hand; tools = None if tools == '-' else tools
@@ -380,7 +388,8 @@ def main(hand, tools, root, served, branch, commit):
     record = hand_in(hand, root, under, config['hands']['build']['models'], config['hands']['build'].get('lighterModels', {}), branch, commit, was, config) if hand else was
     if not record: raise SystemExit('no record of the hands stands at %s, and no take of the hand was given' % path)
     record['note'] = NOTE
-    if tools and os.path.exists(os.path.join(tools, 'more.nodes.json')): record['tools'] = more_in(tools, root, under, served, config, branch, commit, record.get('tools', {}))
+    if tools and os.path.exists(os.path.join(tools, STONE_TAKE['record'])): record['tools'] = more_in(tools, root, under, served, config, branch, commit, record.get('tools', {}), STONE_FILES, STONE_TAKE)       # the loose stone's take: a record of its own
+    elif tools and os.path.exists(os.path.join(tools, MORE_TAKE['record'])): record['tools'] = more_in(tools, root, under, served, config, branch, commit, record.get('tools', {}))
     elif tools: record['tools'] = tools_in(tools, root, under, served, config, branch, commit)
     elif record.get('tools', {}).get('table'):       # the table as it lies now, with the hands' row in it
         record['tools']['table'].update(facts(os.path.join(root, record['tools']['table']['file'])))

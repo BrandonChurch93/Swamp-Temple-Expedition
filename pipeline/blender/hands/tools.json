@@ -12,7 +12,8 @@
   "postHook": "hands.build.postHookM",
   "discName": "hands.items.disc.name",
   "postHookOut": "hands.build.postHookOutM",
-  "idolName": "hands.items.idol.name"
+  "idolName": "hands.items.idol.name",
+  "stoneAcross": "hands.build.stones.acrossM"
  },
  "materials": {
   "steel": "machete-steel",
@@ -26,7 +27,8 @@
   "copper": "tool-copper",
   "stone": "disc-stone-pitted-grey",
   "jade": "idol-stone-mottled-green",
-  "hookIron": "lantern-tin"
+  "hookIron": "lantern-tin",
+  "looseStone": "disc-stone-pitted-grey"
  },
  "swatches": {
   "steel": {
@@ -1925,6 +1927,65 @@
      "to": 0.72
     }
    ]
+  },
+  "looseStone": {
+   "note": "The loose stone (the lead's ruling LR-12 of Dec 14, 2026, points 8 and 9: the smallest way, an existing name of the look with a sheet of its own for the stone's file alone, no look key). It wears the look's surface of the disc's stone by that name and a colour sheet of its own under its file's name (sheets.fileOf), as the post's hook wears the lantern's tin. The base tone is the disc's stone's own number, so that the look's tint for that name meets a sheet of the same standing; over it a river stone's wear by rule: broad paler patches where it is rubbed, darker damp stains, fine dark pits, a few pale specks. No crack and no layer of height: a thing a hand's breadth across. No picture was read to make it and none was made to judge it: how it looks is unjudged. The builder's starting numbers.",
+   "colour": [
+    0.055,
+    0.057,
+    0.048
+   ],
+   "rough": 0.85,
+   "wear": [
+    {
+     "note": "paler rubbed patches",
+     "colour": [
+      0.078,
+      0.08,
+      0.072
+     ],
+     "perMetre": 30.0,
+     "detail": 6.0,
+     "from": 0.5,
+     "to": 0.66
+    },
+    {
+     "note": "darker damp stains",
+     "colour": [
+      0.036,
+      0.037,
+      0.032
+     ],
+     "perMetre": 18.0,
+     "detail": 7.0,
+     "from": 0.54,
+     "to": 0.8
+    },
+    {
+     "note": "pale specks",
+     "colour": [
+      0.2,
+      0.2,
+      0.185
+     ],
+     "perMetre": 110.0,
+     "detail": 2.0,
+     "from": 0.74,
+     "to": 0.78
+    },
+    {
+     "note": "fine dark pits",
+     "colour": [
+      0.01,
+      0.01,
+      0.01
+     ],
+     "perMetre": 320.0,
+     "detail": 2.0,
+     "from": 0.68,
+     "to": 0.74
+    }
+   ]
   }
  },
  "machete": {
@@ -2908,7 +2969,8 @@
    "copper": 512,
    "rust": 512,
    "leather": 512,
-   "hookIron": 256
+   "hookIron": 256,
+   "looseStone": 256
   },
   "pxNote": "The side of each sheet in pixels, by the swatch that wears it. The copper sheet is 512 since the lantern's twists share it with the machete's wound wire (Dec 5, 2026): at 256 the twists' faces lay under a pixel.",
   "marginPx": 8,
@@ -2924,7 +2986,8 @@
   "handInMostBytes": 10000000,
   "handInMostBytesNote": "The lead's ruling of 9:07 AM MT, Dec 3, 2026: no file over 10 MB comes to agent/hands from the bake.",
   "fileOf": {
-   "hookIron": "post-hook-iron"
+   "hookIron": "post-hook-iron",
+   "looseStone": "loose-stone"
   },
   "fileOfNote": "A swatch whose sheet is not named by its material: the post's hook wears the name of the lantern's tin and a sheet of its own, so its sheet's file is named here and stands in the page's table under the hook's file alone (mapsByFile), never in the place of the lantern's.",
   "plainPlace01": 0.002,
@@ -3487,6 +3550,34 @@
    "triangles": 14000,
    "note": "One stone (the lead's note n3040 of Dec 5, 2026, point 3: what is furthest from the approved picture; the fifteenth form beside T-D still read as a body with limbs laid on it as proud blocks, the picture's as one stone with its limbs cut on it). The closed forms are melted into one skin: voxel01 is the side of the cells the forms are filled into, a share of half the box across; smoothTimes and smoothBy soften that skin, so that a limb runs into the body by a round hollow and no seam stands between two forms; triangles is how many the skin keeps at most. The skin is then fitted back to the box the forms stood in, so the figure's size does not shrink. Without this key the forms stay as they are, set into one another. After the first view of the one stone beside T-D (the seams were gone, but the legs stood as soft lumps and the rings on the head's sides had melted away): finer cells and half the softening, so that a limb keeps its planes; the rings on the head's sides are no part of the skin: they are laid onto it after, as they were. After its second view (the rings stood again, the limbs kept their planes; the arm still read as a square beam laid on the side): a little more softening, with the limbs rounder and less proud in their own tables. After the same view (the limbs' planes met in soft corners): less softening, so that the creases stay. Then (k157: beside its two approved pictures and in the walker's own look the idol read as a figure put together of boxes, each form meeting the next in a hard crease; the pictures' idol is one river-worn stone, every limb a rounded band, the forms running into one another through soft valleys): the one skin softened 24 times before it is thinned, so that the creases between the forms become soft valleys. Then (k165, Dec 8, 2026: beside the anchor picture the figure read as a pile of rounded lumps; the picture has one long back, the arm as one flat band and square planes at knee and foot; and under 24 softenings a squarer cut of the limbs changed nothing the eye could tell, take k163): softened 12 times where 24 stood, half-way back toward the 4 of before k157; the cut of the limbs, the cells and the count of triangles stay. Then (the view of take k165 beside take k164 and beside the anchor picture, from the walker's close look and from the left quarter: the two read all but alike; the creases under the arm and between the legs stand a little sharper, the figure is still a pile of rounded lumps, no long back, no flat band and no square plane came of it; not plainly nearer, so not kept): 24 again. The lumps come of the forms themselves, not of the softening.",
    "smoothNote": "After the same view: the planes of knee and shin stood soft; two softenings, not four, keep their ridges. After the view of the idol where it waits (Dec 6, 2026: it read as blocks with hard edges; the picture's figure is soft-edged, worn by hands): smoothed nine times where it was smoothed twice. Then (beside the picture the built figure read as moulded from soft clay, the picture's as cut in flat planes with hard edges between them): seven times in the place of nine. Then (k123: beside the picture every edge was soft as soap; the picture's planes meet in clear ridges): four rounds where seven stood."
+  }
+ },
+ "looseStone": {
+  "note": "The loose stone (kit/03-METHOD.md, The hands and the tools; addendum 008, rule 15; the lead's ruling LR-12 of Dec 14, 2026, point 8): a river stone made by rule alone, tools.py --things stone, a file of its own beside its own record (stone.nodes.json), so that no other thing is made again with it. A ball of few faces, pressed flatter and a little narrower one way, its underside flatter than its top and cut to a flat it rests on, dented by a few hollows whose places, widths and depths come from one seed. Its widest measure is the config's (hands.build.stones.acrossM), across the file's x; its origin is the middle of its own box. No picture is read. The builder's starting numbers.",
+  "seed": 7,
+  "around": 18,
+  "rows": 11,
+  "countNote": "around: points round the stone. rows: rings of points from its underside to its top. 18 by 11 is 360 triangles of the sides and 32 of the two ends.",
+  "deep01": 0.84,
+  "high01": 0.68,
+  "under01": 0.55,
+  "rest01": 0.88,
+  "shapeNote": "Shares of the stone's width before the dents: deep01 how far it reaches the other way across, high01 how high it stands. under01: how far the underside bulges, as a share of the top's bulge. rest01: the flat it rests on is cut at this share of the underside's depth.",
+  "dents": {
+   "count": 7,
+   "wideDeg": [
+    34.0,
+    62.0
+   ],
+   "deep01": [
+    0.05,
+    0.13
+   ],
+   "height01": [
+    -0.35,
+    0.95
+   ],
+   "note": "count hollows, each about a direction from the stone's middle drawn by the seed (height01: between which heights of the unit ball), wideDeg wide to its rim, deep01 of the radius at its middle; soft from rim to middle."
   }
  }
 }

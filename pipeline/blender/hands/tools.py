@@ -2,6 +2,7 @@
 #
 #   blender -b --python pipeline/blender/hands/tools.py -- --out <folder> [--render <folder>] [--samples n]
 #   blender -b --python pipeline/blender/hands/tools.py -- --things more --out <folder>       the things beside those three alone: the two hooks (the belt's and the mooring post's) and the stone disc
+#   blender -b --python pipeline/blender/hands/tools.py -- --things stone --out <folder> [--sheets <folder>]       the loose stone alone, a file and a record of its own (stone.glb, stone.nodes.json)
 #
 # Shape numbers: tools.json beside this file. Sizes: config/showcase.json, by the paths that file names.
 # Frames (Blender X, Y, Z; the exporter turns them into the model file's x, -z, y):
@@ -643,6 +644,62 @@ def more(out):
     json.dump(record, open(os.path.join(out, 'more.nodes.json'), 'w'), indent=1)
     print('MORE', json.dumps(record))
 
+# ---- the loose stone -------------------------------------------------------------------------------------------
+
+def stone():
+    """The loose stone the walker picks up and throws (addendum 008, rule 15; the lead's ruling LR-12 of Dec 14, 2026,
+    points 8 and 9): a river stone made by rule alone. A ball of few faces, pressed flatter and a little narrower one
+    way, its underside flatter than its top and cut to a flat it rests on, dented by a few hollows whose places, widths
+    and depths come from one seed (tools.json, looseStone). No picture is read. +Z up; its widest measure, across X, is
+    the config's (hands.build.stones.acrossM); its origin is the middle of its own box. It wears the look's surface of
+    the disc's stone by that name, and with --sheets a colour sheet of its own under its file's name."""
+    N = T['looseStone']; across = at(T['config']['stoneAcross']); A = N['around']; rows = N['rows']; D = N['dents']; rnd = random.Random(N['seed'])
+    def step(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+    dents = []
+    for _ in range(D['count']):                                           # each hollow: a direction from the middle, how wide to its rim, how deep at its middle
+        a = rnd.uniform(0.0, 2 * math.pi); h = rnd.uniform(*D['height01']); wide = rad(rnd.uniform(*D['wideDeg'])); deep = rnd.uniform(*D['deep01'])
+        flat = math.sqrt(max(0.0, 1 - h * h)); dents.append((Vector((flat * math.cos(a), flat * math.sin(a), h)), wide, deep))
+    half = (0.5, 0.5 * N['deep01'], 0.5 * N['high01']); cut = -N['rest01'] * N['under01'] * half[2]       # shares of the width: the three half measures, and the height of the flat it rests on
+    rings = []
+    for j in range(rows):
+        lat = (-0.5 + (j + 0.5) / rows) * math.pi; ring = []
+        for k in range(A):
+            a = k / A * 2 * math.pi; d = Vector((math.cos(lat) * math.cos(a), math.cos(lat) * math.sin(a), math.sin(lat)))
+            r = 1.0 - sum(deep * step(1.0 - d.angle(to) / wide) for to, wide, deep in dents)
+            z = r * d.z * half[2] * (N['under01'] if d.z < 0 else 1.0)
+            ring.append(Vector((r * d.x * half[0], r * d.y * half[1], max(cut, z))))
+        rings.append(ring)
+    pts = [p for ring in rings for p in ring]
+    lo = [min(p[i] for p in pts) for i in range(3)]; hi = [max(p[i] for p in pts) for i in range(3)]
+    grow = across / (hi[0] - lo[0]); mid = Vector([(lo[i] + hi[i]) / 2 for i in range(3)])       # as wide as the config says, whatever the hollows took; the origin at the middle of the box
+    rings = [[(p - mid) * grow for p in ring] for ring in rings]
+    sh = Shape(); sh.loft(rings, 'looseStone'); ob = sh.mesh('stone')
+    lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
+    if abs((hi[0] - lo[0]) - across) > 1e-6: raise SystemExit('the stone is %.6f m across, not the %.6f m of the config' % (hi[0] - lo[0], across))
+    for i in (1, 2):
+        if hi[i] - lo[i] > across + 1e-9: raise SystemExit('the stone is wider on axis %d (%.6f m) than across (%.6f m)' % (i, hi[i] - lo[i], across))
+    for i in range(3):
+        if abs(lo[i] + hi[i]) > 1e-6: raise SystemExit('the stone\'s origin is not the middle of its box on axis %d: %.6f to %.6f' % (i, lo[i], hi[i]))
+    rest = [v.co for v in ob.data.vertices if v.co.z - lo[2] < 1e-7]       # the flat it rests on: the points at its lowest height
+    rlo = [min(p[i] for p in rest) for i in range(2)]; rhi = [max(p[i] for p in rest) for i in range(2)]
+    mean = [sum(v.co[i] for v in ob.data.vertices) / len(ob.data.vertices) for i in range(2)]
+    if len(rest) < 3 or any(not (rlo[i] < mean[i] < rhi[i]) for i in range(2)): raise SystemExit('the stone does not rest: %d points at its lowest height, from %s to %s, its middle over %s' % (len(rest), rlo, rhi, mean))
+    return ob, {'acrossM': round(across, 6), 'leastM': [round(v, 6) for v in lo], 'mostM': [round(v, 6) for v in hi], 'seed': N['seed'], 'dents': len(dents),
+                'rest': {'points': len(rest), 'leastM': [round(v, 6) for v in rlo], 'mostM': [round(v, 6) for v in rhi]}}
+
+def stone_out(out):
+    """The loose stone alone, a file of its own beside its own record: --things stone. No other thing is made again by
+    it. With --sheets <folder> it gets a colour sheet of its own, baked from the layers of wear of its swatch as the
+    other things' are, under its file's name (sheets.fileOf): the disc's sheet stands under the material's name."""
+    if not out: raise SystemExit('--things stone: --out <folder> is needed')
+    st, form = stone(); record = {'unit': 'hands', 'stone': dict(count(st), form=form)}
+    os.makedirs(out, exist_ok=True); sheet = flag('sheets')
+    if sheet: unwrap([st])
+    record['stone']['bytes'] = write([st], os.path.join(out, 'stone.glb'))
+    if sheet: record['maps'] = sheets([st], sheet, worn_only=True)
+    json.dump(record, open(os.path.join(out, 'stone.nodes.json'), 'w'), indent=1)
+    print('STONE', json.dumps(record))
+
 # ---- files and working renders ---------------------------------------------------------------------------------
 
 def unwrap(objs):
@@ -800,6 +857,7 @@ def shoot(co, v, png):
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     if flag('things') == 'more': return more(flag('out'))
+    if flag('things') == 'stone': return stone_out(flag('out'))
     mach = machete(); she = sheath(); lan, flame = lantern()
     record = {'unit': 'hands', 'machete': count(mach), 'sheath': count(she), 'lantern': count(lan), 'lantern-flame': count(flame)}
     Rg = T['lantern']['ring']; Rl = at(T['config']['lantern'])[0] / 2       # the ring of wire the lantern hangs by, as it was made: the rig lays the wire in the hook of the forefinger
